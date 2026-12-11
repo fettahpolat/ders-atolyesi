@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana sayfa · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css">
+
+</head>
+<body class="" data-tk="l+MgUjog">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo-mark.png" alt="Küçükçekmece Belediyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  
+  <div class="tctl">
+    <span class="tbadge" hidden>Öğretmen modu</span>
+    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+    <form id="tform" class="tpop" hidden autocomplete="off">
+      <label for="pin">Öğretmen şifresi</label>
+      <div class="trow">
+        <input type="password" id="pin" placeholder="Şifre">
+        <button class="btn primary" type="submit">Aç</button>
+      </div>
+      <p id="gerr" class="gerr" hidden>Şifre yanlış.</p>
+    </form>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Ders Atölyesi</h1>
+    <p>Haftalık oturumların tahta sunumu, sınıf defteri metinleri ve bilgisayar
+    görevleri burada toplanıyor. Derste akıllı tahtada bu sayfalar açılır.</p>
+  </section>
+  <section class="cards"><a class="ccard" href="tasarim.html" style="--ac:#b45309;--acs:#fef3c7">
+  <span class="cgrade">5. sınıf</span>
+  <h2>Tasarım Odaklı Düşünme</h2>
+  <p>Öğrenci çevresindeki problemleri fark eder, fikir üretir, eskizler ve basit prototiplerle çözüm geliştirir. Haftada bir ders, 30+30 dakika.</p>
+  <span class="cmeta">34 oturum · 11 işlendi · 2 materyal hazır</span>
+</a><a class="ccard" href="dijital.html" style="--ac:#0e7490;--acs:#cffafe">
+  <span class="cgrade">4. sınıf</span>
+  <h2>Dijital Dünya 101</h2>
+  <p>Öğrenci dijital teknolojileri güvenli, etik ve üretken biçimde kullanmayı öğrenir; siber güvenlik, yapay zekâ okuryazarlığı ve dijital vatandaşlık kazanır. 34 hafta, haftada 60 dakika.</p>
+  <span class="cmeta">34 oturum · 11 işlendi · 2 materyal hazır</span>
+</a></section>
+  <section class="howto">
+    <h3>Nasıl kullanılır</h3>
+    <ol>
+      <li>Dersi seç, haftanın oturumuna gir.</li>
+      <li><b>Tahta sunumunu aç</b> düğmesine bas, tam ekran yap.</li>
+      <li>Oklarla ilerle. Her sayfa tek fikir, arka sıradan okunacak boyutta.</li>
+      <li>Kazanım ve etkinlik metnini oturum sayfasından kopyala, sınıf defterine yaz.</li>
+    </ol>
+  </section>
+</main>
+<footer class="foot">
+  <img class="flogo" src="assets/logo.png" alt="Küçükçekmece Belediyesi">
+  <span class="fname">Kemal Çebi</span>
+  <span class="ftitle">Küçükçekmece Belediye Başkanı</span>
+  <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi</span>
+</footer>
+<script src="js/site.js"></script>
+<script>initTeacherBar();</script>
+
+</body>
+</html>
