@@ -3,6 +3,8 @@
 
 var HESAP_AD = { beklemede: 'Onay bekliyor', aktif: 'Aktif', pasif: 'Pasif' };
 var GRUP_AD = { ogretmen: 'Öğretmen', yonetim: 'Yönetim', gelistirici: 'Yazılım geliştirici' };
+// Haftalık bağlantı denetiminin sonucu GitHub Pages'te durur (artifact kopyasında eski kalabilir)
+var DA_PAGES = 'https://fettahpolat.github.io/ders-atolyesi/';
 var DURUM_AD = { beklemede: 'Onay bekliyor', onaylandi: 'Onaylandı', reddedildi: 'Reddedildi' };
 var DURUM_SINIF = { beklemede: 'bek', onaylandi: 'ok', reddedildi: 'red' };
 
@@ -106,13 +108,18 @@ function initGiris() {
 function initHesapPanel() {
   var kok = document.getElementById('pn'), yuk = document.getElementById('pn-yuk');
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
-  var sb, ben, P, GERCEK, V = {}, ONIZ = false, SEKME = '';
+  var sb, ben, P, GERCEK, V = {}, U = {}, ONIZ = false, SEKME = '';
 
   function hata(e) { alert(hataMetni(e)); }
   function rpc(ad, arg) {
     return sb.rpc(ad, arg).then(function (r) { if (r.error) throw r.error; return r.data; });
   }
   function sec(q) { return q.then(function (r) { if (r.error) throw r.error; return r.data || []; }); }
+  function parca(ids, fn) { // uzun listeleri parça parça getir
+    var p = [], i;
+    for (i = 0; i < ids.length; i += 150) p.push(fn(ids.slice(i, i + 150)));
+    return Promise.all(p).then(function (a) { return [].concat.apply([], a); });
+  }
   function Y(k) { return daYetki(P, k); }
   function YH(l) { return daHerhangi(P, l); }
 
@@ -149,8 +156,129 @@ function initHesapPanel() {
         .then(function (o) { V.oturumlar = o; }, function () {});
     }).then(function () {
       if (ONIZ) onizSuz();
-      ciz();
+      return Promise.all([uyariVerisi(), baglantiRaporu(), katalogEsitle()]);
+    }).then(ciz);
+  }
+
+  /* ====================================================== UYARI KUTUSU VERİSİ
+     Hepsi kişinin kendi satır kurallarıyla okunur: öğretmen yalnız kendi şubelerini,
+     zümre başkanı zümresini, koordinatör hepsini görür. Hata olursa panel yine açılır. */
+  function uyariVerisi() {
+    U = { subeler: [], oturumlar: [], yoklamalar: [], kayit: [], ogrenciler: [] };
+    if (P.durum !== 'aktif' || !YH(['sinif_yonet', 'yoklama_al', 'zumre_gor', 'tum_gor'])) return Promise.resolve();
+    var genis = YH(['zumre_gor', 'tum_gor']);
+    return sec(sb.from('subeler').select('id, ad, ders_id, ogretmen_id, guncel_oturum_id, baslangic')).then(function (sl) {
+      sl = sl.filter(function (s) {
+        if (s.ogretmen_id === P.id) return true;
+        if (!genis) return false;
+        return Y('tum_gor') || ders(s.ders_id).zumre_id === P.zumre_id || Y('yetki_yonet');
+      });
+      U.subeler = sl;
+      var sIds = sl.map(function (s) { return s.id; }), dIds = [];
+      sl.forEach(function (s) { if (dIds.indexOf(s.ders_id) < 0) dIds.push(s.ders_id); });
+      if (!sIds.length) return;
+      var once = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10);
+      return Promise.all([
+        sec(sb.from('oturumlar').select('id, ders_id, no, baslik').in('ders_id', dIds).order('no')),
+        parca(sIds, function (p) { return sec(sb.from('yoklamalar').select('id, sube_id, tarih').in('sube_id', p).gte('tarih', once)); }),
+        parca(sIds, function (p) { return sec(sb.from('ogrenciler').select('id, sube_id, etiket, aktif').in('sube_id', p)); })
+      ]).then(function (a) {
+        U.oturumlar = a[0]; U.yoklamalar = a[1]; U.ogrenciler = a[2];
+        var yIds = U.yoklamalar.map(function (y) { return y.id; });
+        return parca(yIds, function (p) { return sec(sb.from('yoklama_kayit').select('yoklama_id, ogrenci_id, durum').in('yoklama_id', p)); });
+      }).then(function (k) { U.kayit = k; });
+    }).catch(function (e) { U.hata = hataMetni(e); });
+  }
+  function baglantiRaporu() {
+    V.baglanti = null;
+    if (!YH(['gelistirici', 'katalog_duzenle'])) return Promise.resolve();
+    function al(adres) {
+      return fetch(adres + (adres.indexOf('?') < 0 ? '?t=' : '&t=') + Date.now(), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    }
+    return al(DA_PAGES + 'durum/baglantilar.json').catch(function () { return al('durum/baglantilar.json'); })
+      .then(function (j) { V.baglanti = j; }, function () { V.baglanti = null; });
+  }
+  /* Otomatik yayın: site yayınlanınca katalog.json değişir; katalog yetkilisi paneli açınca
+     veritabanındaki ders/oturum listesi kendiliğinden güncellenir (06_otomasyon.sql). */
+  function katalogEsitle() {
+    V.katalog = null;
+    if (ONIZ || !daYetki(GERCEK, 'katalog_duzenle')) return Promise.resolve();
+    var j;
+    return fetch('katalog.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('katalog.json okunamadı (' + r.status + ')');
+      return r.json();
+    }).then(function (x) {
+      j = x;
+      return sec(sb.from('sistem').select('deger').eq('anahtar', 'katalog_surumu'));
+    }).then(function (r) {
+      if (r[0] && r[0].deger === j.surum) { V.katalog = { durum: 'ayni' }; return; }
+      return rpc('katalog_esitle', { p: { dersler: j.dersler }, p_surum: j.surum }).then(function (d) {
+        V.katalog = { durum: 'esitlendi', oturum: d && d.oturum };
+      });
+    }).catch(function (e) { V.katalog = { durum: 'hata', mesaj: hataMetni(e) }; });
+  }
+
+  function uyarilar() {
+    var L = [], bugun = new Date(); bugun.setMinutes(bugun.getMinutes() - bugun.getTimezoneOffset());
+    var bug = bugun.toISOString().slice(0, 10), sekiz = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10);
+    function ekle(tur, metin, link) { L.push({ tur: tur, metin: metin, link: link }); }
+    function subeAdi(s) {
+      return '<b>' + hx(s.ad) + '</b> <small>' + hx(ders(s.ders_id).ad) + (s.ogretmen_id !== P.id ? ' · ' + kisiAd(kisi(s.ogretmen_id)) : '') + '</small>';
+    }
+    U.subeler.forEach(function (s) {
+      var link = s.ogretmen_id === P.id ? 'sinif.html' : 'rapor.html';
+      var ogr = U.ogrenciler.filter(function (o) { return o.sube_id === s.id && o.aktif; });
+      var ys = U.yoklamalar.filter(function (y) { return y.sube_id === s.id; }).sort(function (a, b) { return a.tarih < b.tarih ? 1 : -1; });
+      // Üst üste 2 ders gelmeyenler
+      var gelmeyen = ogr.filter(function (o) {
+        var son = [];
+        ys.forEach(function (y) {
+          if (son.length >= 2) return;
+          var k = U.kayit.find(function (x) { return x.yoklama_id === y.id && x.ogrenci_id === o.id; });
+          if (k) son.push(k.durum);
+        });
+        return son.length === 2 && son[0] === 'yok' && son[1] === 'yok';
+      }).map(function (o) { return hx(o.etiket); });
+      if (gelmeyen.length) ekle('kirmizi', subeAdi(s) + ': ' + gelmeyen.join(', ') + ' üst üste 2 derse gelmedi.', link);
+      // Plana göre geride
+      var k = U.oturumlar.filter(function (o) { return o.ders_id === s.ders_id; });
+      var go = k.find(function (o) { return o.id === s.guncel_oturum_id; }), plan = daPlanNo(s.baslangic, k.length);
+      if (go && plan && plan - go.no >= 2) ekle('turuncu', subeAdi(s) + ': plana göre ' + (plan - go.no) + ' hafta geride (şu an Oturum ' + go.no + ', plan Oturum ' + plan + ').', link);
+      // Yoklama / ders kaydı eksik
+      if (ogr.length && s.baslangic && s.baslangic <= sekiz && !(ys[0] && ys[0].tarih >= sekiz))
+        ekle('turuncu', subeAdi(s) + ': son 8 günde ders kaydı yok' + (ys[0] ? ' (son kayıt ' + ys[0].tarih.split('-').reverse().join('.') + ').' : '.'), link);
     });
+    if (Y('uye_onayla')) { var b = bekleyenler().length; if (b) ekle('mavi', '<b>' + b + ' kişi</b> hesap onayı bekliyor.', '#yonetim'); }
+    if (Y('ders_onayla')) {
+      var ds = V.secimler.filter(function (s) { return s.durum === 'beklemede' && s.ogretmen_id !== P.id && (Y('yetki_yonet') || ders(s.ders_id).zumre_id === P.zumre_id); }).length;
+      if (ds) ekle('mavi', '<b>' + ds + ' ders seçimi</b> onay bekliyor.', '#yonetim');
+    }
+    if (Y('oneri_yonet')) { var yo = V.oneriler.filter(function (g) { return g.durum === 'yeni'; }).length; if (yo) ekle('mavi', '<b>' + yo + ' yeni öneri</b> gelmiş.', '#gelistirici'); }
+    if (V.baglanti) {
+      (V.baglanti.hepsi || []).forEach(function (x) {
+        if (x.durum === 'ok') return;
+        ekle(x.durum === 'engelli' ? 'mavi' : 'turuncu', (x.durum === 'engelli' ? 'Site otomatik denemeyi reddetti, elle bak: ' : 'Bağlantı açılmıyor: ') +
+          '<a href="' + hx(x.url) + '" target="_blank" rel="noopener">' + hx(x.url.replace(/^https?:\/\//, '').slice(0, 60)) + '</a> <small>(' + hx((x.oturumlar || []).join(', ')) + ')</small>', null);
+      });
+      var gun = V.baglanti.zaman ? Math.floor((Date.now() - new Date(V.baglanti.zaman).getTime()) / 864e5) : 99;
+      if (gun > 9) ekle('mavi', 'Bağlantı denetimi ' + gun + ' gündür çalışmadı.', null);
+    }
+    if (V.katalog && V.katalog.durum === 'hata') ekle('turuncu', 'Ders kataloğu veritabanına yazılamadı: ' + hx(V.katalog.mesaj), null);
+    if (V.katalog && V.katalog.durum === 'esitlendi') ekle('mavi', 'Ders kataloğu sitenin son hâline göre güncellendi.', null);
+    if (U.hata) ekle('mavi', 'Şube uyarıları okunamadı: ' + hx(U.hata), null);
+    return L;
+  }
+  function bolumUyari() {
+    if (P.durum !== 'aktif') return '';
+    var L = uyarilar(), sira = { kirmizi: 0, turuncu: 1, mavi: 2 };
+    var ilgili = YH(['sinif_yonet', 'yoklama_al', 'zumre_gor', 'tum_gor', 'uye_onayla', 'ders_onayla', 'oneri_yonet', 'gelistirici', 'katalog_duzenle']);
+    if (!L.length) return ilgili ? '<section class="pkart uyarikutu bos"><b>Dikkat edilecekler:</b> şu an bir şey yok.</section>' : '';
+    L.sort(function (a, b) { return sira[a.tur] - sira[b.tur]; });
+    return '<section class="pkart uyarikutu"><h2>Dikkat edilecekler</h2><ul class="uyari">' + L.map(function (u) {
+      return '<li class="' + u.tur + '">' + u.metin + (u.link ? ' <a class="git" href="' + u.link + '"' +
+        (u.link.charAt(0) === '#' ? ' data-sekme="' + u.link.slice(1) + '"' : '') + '>Aç</a>' : '') + '</li>';
+    }).join('') + '</ul>' + (V.baglanti ? '<p class="note">Bağlantılar internetten denenir; okul ağında bir sitenin engelli olup olmadığını bu denetim bilemez.</p>' : '') + '</section>';
   }
 
   /* Önizlemede veriyi o yetkilerin göreceği kadarına indir (veritabanı kurallarıyla aynı mantık) */
@@ -209,7 +337,6 @@ function initHesapPanel() {
     if (ONIZ) h.push('<section class="pkart oniz"><b>Önizleme:</b> ' + hx(P._oniz) + ' gözüyle görüyorsun. ' +
       'Kendi hesabının verileriyle gösterilir; düğmeler kapalı, hiçbir şey kaydedilmez. ' +
       '<button class="btn" type="button" data-oniz="">Kendi görünümüme dön</button></section>');
-    var bek = Y('uye_onayla') ? bekleyenler().length : 0;
     h.push('<section class="pkart"><div class="pbas"><h1>Merhaba, ' + hx(P.ad_soyad || ben.email) + '</h1>' +
       (P.durum !== 'aktif' ? durumRozet(P.durum) : (P.unvan ? rozet(unvanAd(P.unvan)) : '')) +
       (Y('yetki_yonet') ? ' ' + rozet('Tam yetkili') : '') +
@@ -217,8 +344,8 @@ function initHesapPanel() {
       '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button></div>' +
       '<div class="ad-duzen" style="margin-top:12px"><input type="text" id="ad-yeni" value="' + hx(P.ad_soyad) +
       '" placeholder="Ad soyad"><button class="btn" data-a="ad" type="button">Adımı kaydet</button></div>' +
-      (bek ? '<p class="note" style="margin-top:12px"><a href="#yonetim" data-sekme="yonetim"><b>' + bek + ' kişi</b> hesap onayını bekliyor.</a></p>' : '') +
       '</section>');
+    h.push(bolumUyari());
 
     if (P.durum === 'beklemede') {
       h.push('<section class="pkart"><h2>Hesabın onay bekliyor</h2><p class="note">Hesabın onaylanınca derslerini seçebileceksin. Onaylandıktan sonra bu sayfayı yenile.</p></section>');
@@ -269,7 +396,7 @@ function initHesapPanel() {
     }).join('') : '';
     return '<section class="pkart"><h2>Sınıflarım</h2>' +
       (hafta ? '<h3 style="margin:6px 0">Bu haftam</h3><table class="ptab">' + hafta + '</table><p class="note" style="margin-top:8px">Bir hafta geciktiysen Sınıflarım sayfasından oturumunu geri alabilirsin.</p>' : '') +
-      '<p class="note">' + (sinif ? 'Şube aç, öğrenci listeni kur, yoklama al ve konu kazanımlarını işaretle.' : 'Şubelerinin katılım ve kazanım raporları.') +
+      '<p class="note">' + (sinif ? 'Ders bitince Sınıflarım’da “Ders bitti” ekranını doldur: yoklama, kazanım ve işlendi işareti tek kayıtta; şube sonraki oturuma geçer, sınıf defteri metni hazır olur.' : 'Şubelerinin katılım ve kazanım raporları.') +
       '</p><div class="ad-duzen">' + (sinif ? '<a class="btn primary" href="sinif.html">Sınıflarım</a>' : '') +
       (rapor ? '<a class="btn' + (sinif ? '' : ' primary') + '" href="rapor.html">Raporlarım</a>' : '') + '</div></section>';
   }
@@ -490,6 +617,10 @@ function initHesapPanel() {
       '</b>onay bekleyen</div><div><b>' + say(function (k) { return k.durum === 'pasif'; }) + '</b>pasif</div><div><b>' + V.oneriler.length + '</b>öneri</div></div>' +
       '<p class="note">Site sürümü: <code>' + hx(surum) + '</code> · Mimari belgesi ve değişiklik günlüğü: <code>docs/MIMARI.md</code> (GitHub deposu). ' +
       'Kişi sayıları senin görebildiğin hesaplardır.</p>' +
+      '<p class="note"><b>Bağlantı bekçisi:</b> ' + (V.baglanti ? 'son deneme ' + tarih(V.baglanti.zaman) + ', ' + V.baglanti.toplam + ' bağlantı, ' +
+        V.baglanti.sorunlu + ' sorunlu.' : 'rapor henüz yok (GitHub her pazartesi çalıştırır).') +
+      ' <b>Katalog:</b> ' + (!V.katalog ? 'bu hesap eşitlemez.' : V.katalog.durum === 'ayni' ? 'veritabanı sitedeki son hâliyle aynı.'
+        : V.katalog.durum === 'esitlendi' ? 'az önce eşitlendi.' : 'eşitlenemedi: ' + hx(V.katalog.mesaj)) + '</p>' +
       '<h3 style="margin:14px 0 6px">Yetki kataloğu</h3><table class="ptab"><tr><th>Kod</th><th>Ad</th><th>Panel</th><th>Ne sağlar</th><th>Kişi</th></tr>' + katalog + '</table></section>';
   }
 

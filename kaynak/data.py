@@ -11,13 +11,11 @@ yalnizca Supabase girisiyle, veritabanindan okunur.
 SITE = {
     "title": "Ders Atölyesi",
     "owner": "Fettah Polat",      # sitede gorunmuyor, ic kayit
-    "mayor": "Kemal Çebi",
-    "mayor_title": "Küçükçekmece Belediye Başkanı",
     "subtitle": "Küçükçekmece Belediyesi · Çocuk Üniversitesi",
-    "logo": "assets/logo.png",
-    "logo_mark": "assets/logo-mark.png",
+    "logo": "assets/cocuk-universitesi.png",
+    "logo_mark": "assets/cocuk-universitesi-mark.png",
     "logo_color": "#004891",
-    "logo_alt": "Küçükçekmece Belediyesi",
+    "logo_alt": "Çocuk Üniversitesi",
     # Supabase baglantisi (ikisi de herkese acik bilgilerdir; gizli anahtar
     # buraya ASLA yazilmaz). Bos ise ogretmen girisi kapali kalir.
     "supabase_url": "https://ncinqbhxxrqsgsebanjm.supabase.co",

@@ -1,0 +1,64 @@
+# Otomatik yayın ve bağlantı bekçisi (docs/MIMARI.md, bölüm 3)
+# - kaynak/, css/, js/ veya assets/ değişince siteyi yeniden derler, çıkan HTML'leri depoya yazar.
+# - Her pazartesi 06.00'da (TR) derslerdeki dış bağlantıları dener: durum/baglantilar.json
+# Yalnızca GitHub'ın kendi geçici anahtarını (GITHUB_TOKEN) kullanır; gizli anahtar gerekmez.
+name: Yayın ve bağlantı bekçisi
+
+on:
+  push:
+    branches: [main]
+    paths: ['kaynak/**', 'css/**', 'js/**', 'assets/**']
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: yayin
+  cancel-in-progress: false
+
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Siteyi derle
+        run: |
+          cd kaynak
+          DA_GIZLI=/tmp/gizli python3 build.py
+          cp -r out/* ..
+
+      - name: Bağlantıları dene
+        if: github.event_name != 'push'
+        run: cd kaynak && python3 baglanti_bekcisi.py
+
+      - name: Değişiklik varsa depoya yaz
+        id: kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- *.html js/ayarlar.js supabase/02_katalog.sql katalog.json
+          [ -d durum ] && git add -- durum
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+            echo "yazildi=0" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Otomatik yayın: site yeniden derlendi${{ github.event_name != 'push' && ', bağlantılar denendi' || '' }}"
+            git pull --rebase -q origin main && git push
+            echo "yazildi=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pages yayınını tetikle
+        if: steps.kaydet.outputs.yazildi == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

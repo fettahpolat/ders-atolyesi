@@ -81,8 +81,8 @@ def foot(depth=0):
             if SITE.get("logo") else "")
     return f"""<footer class="foot">
   {logo}
-  <span class="fname">{esc(SITE['mayor'])}</span>
-  <span class="ftitle">{esc(SITE['mayor_title'])}</span>
+  {f'<span class="fname">{esc(SITE["mayor"])}</span>' if SITE.get("mayor") else ""}
+  {f'<span class="ftitle">{esc(SITE["mayor_title"])}</span>' if SITE.get("mayor_title") else ""}
   <span class="fsub">{esc(SITE['subtitle'])}</span>
 </footer>"""
 
@@ -1012,6 +1012,22 @@ HESAP_CSS = """<style>
 .ybar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#eee}
 .ysay{white-space:nowrap;color:var(--mut,#667)}
 .lj{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 10px;vertical-align:middle}
+.hsekme{flex-wrap:wrap}.hsekme button{min-width:110px}
+.uyarikutu{border-left:6px solid #c9822b}.uyarikutu.bos{border-left-color:#0f7b4f;padding:12px 18px;font-size:15px}
+.uyari{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:6px}
+.uyari li{padding:8px 12px;border-radius:10px;font-size:15px;background:#eef4fb;border-left:4px solid #004891}
+.uyari li.kirmizi{background:#fdecea;border-left-color:#b42318}.uyari li.turuncu{background:#fff4e0;border-left-color:#c9822b}
+.uyari .git{margin-left:6px;font-weight:700;white-space:nowrap}
+.islendi{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;padding:10px 12px;border-radius:10px;background:#e6f5ee;font-size:15px;cursor:pointer}
+.islendi input{width:20px;height:20px;margin-top:2px;flex:none}
+.dfbas{margin:20px 0 6px;font-size:16px}
+.dfkutu{display:grid;gap:8px}
+.dfsat{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line,#e2e2e2);border-radius:10px;background:#fbfbfa}
+.dfsat p{margin:0;font-size:15px}.dfsat .btn{padding:5px 10px;font-size:13px}
+.dfgun{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:12px}
+.dfgun .dfust{margin-bottom:8px}
+.dfgun.eksik{background:#fff4e0;border-color:#e0a84a;font-size:15px}
+@media(max-width:640px){.dfsat{grid-template-columns:1fr}}
 .kaydedildi{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f7b4f;color:#fff;padding:8px 18px;border-radius:99px;font-weight:700}
 @media(max-width:640px){.ysat{grid-template-columns:1fr}.ptab{font-size:14px}}
 </style>"""
@@ -1062,6 +1078,24 @@ on conflict (kod) do update set modul_id = excluded.modul_id, no = excluded.no, 
     out.append("commit;")
     return "\n".join(out) + "\n"
 
+def build_katalog_json():
+    """Panelin veritabanına yazdığı katalog (06_otomasyon.sql: katalog_esitle)."""
+    dersler = []
+    for sira, (key, c) in enumerate(COURSES.items(), 1):
+        mods = []
+        for msira, (mad, ss) in enumerate(c["modules"], 1):
+            ots = []
+            for no, title, tool, st in ss:
+                skey = f"{key}-{no}"
+                ots.append({"kod": skey, "no": int(no), "baslik": title, "arac": tool, "durum": st,
+                            "icerik": public_session(SESSIONS[skey]) if skey in SESSIONS else None})
+            mods.append({"sira": msira, "ad": mad, "oturumlar": ots})
+        dersler.append({"kod": key, "zumre": "Bilişim", "ad": c["title"], "sinif": c["grade"], "renk": c["accent"],
+                        "renk_acik": c["accent_soft"], "tanitim": c.get("intro", ""), "sira": sira, "moduller": mods})
+    govde = json.dumps({"dersler": dersler}, ensure_ascii=False, sort_keys=True)
+    surum = hashlib.sha1(govde.encode("utf-8")).hexdigest()[:12]
+    return json.dumps({"surum": surum, "dersler": dersler}, ensure_ascii=False, sort_keys=True) + "\n"
+
 def build_notlar_sql():
     out = ["-- Ders Atölyesi · öğretmen notları (GİZLİ: herkese açık depoya konmaz)", "begin;"]
     for skey, d in SESSIONS.items():
@@ -1100,6 +1134,7 @@ def main():
     files["rapor.html"] = build_rapor()
     files["js/ayarlar.js"] = build_ayarlar()
     files["supabase/02_katalog.sql"] = build_katalog_sql()
+    files["katalog.json"] = build_katalog_json()
     # tarayici onbellegi eski dosyayi vermesin: css/js adreslerine surum ekle
     kok = os.path.dirname(os.path.abspath(__file__)) + "/.."
     def surum(yol):

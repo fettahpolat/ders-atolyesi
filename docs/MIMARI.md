@@ -51,6 +51,12 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/02_katalog.sql` | Ders/modül/oturum kataloğu verisi |
 | `supabase/04_ogrenci_yoklama.sql` | Şube, öğrenci, yoklama, kazanım, öneri tabloları |
 | `supabase/05_yetkiler.sql` | Yetki sistemi; 01 ve 04'teki kuralların yerini alır |
+| `supabase/06_otomasyon.sql` | `yoklamalar.islendi`, `sistem` tablosu, `ders_bitti` ve `katalog_esitle` RPC'leri |
+| `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
+| `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
+| `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
+| `.github/workflows/yayin.yml` | Otomatik yayın ve haftalık bağlantı denetimi |
+| `assets/cocuk-universitesi.png`, `-mark.png` | Çocuk Üniversitesi logosu (altbilgi 240px, başlık 120px yükseklik; kaynak şeffaf PNG'den kırpılıp küçültüldü). Logo `data.py` SITE'tan gelir; başkan adı alanı boşsa altbilgide yazılmaz |
 | `docs/MIMARI.md` | Bu belge |
 
 ## 3. Derleme ve yayın
@@ -69,6 +75,44 @@ cd kaynak && python3 build.py && cp -r out/* ..
   (main, Pages açık) ve Claude artifact'i (aynı dosyalar). Kaynak dosyalar
   da GitHub'a gider.
 - Yayından sonra Pages'teki dosyaların özeti yereldekiyle karşılaştırılır.
+
+### 3.1 Otomatik yayın (GitHub Actions, `.github/workflows/yayin.yml`)
+
+- **Ne zaman:** `kaynak/`, `css/`, `js/` ya da `assets/` değişip main'e
+  gönderilince; her pazartesi 03.00 UTC (06.00 TR); elle "Run workflow".
+- **Ne yapar:** `build.py`'yi çalıştırır (öğretmen notları olmadan; notlar
+  zaten HTML'e girmez, çıktı aynıdır), çıkan `*.html`, `js/ayarlar.js`,
+  `supabase/02_katalog.sql`, `katalog.json` değiştiyse depoya yazar ve
+  Pages yayınını tetikler. Zamanlı ve elle çalıştırmada bağlantı bekçisini
+  de çalıştırıp `durum/baglantilar.json` yazar.
+- **Anahtar:** yalnızca GitHub'ın kendi geçici `GITHUB_TOKEN`'ı; depoya
+  gizli anahtar (secret) eklenmez, ücretli servis yoktur.
+- **Sonuç:** GitHub'dan `data.py` düzenlense bile site kendiliğinden
+  derlenir. Workflow depoya commit attığı için yerelde çalışmaya başlamadan
+  önce `git pull --rebase` yapılır.
+- **Katalog veritabanına:** `katalog.json` içindeki `surum`, `sistem`
+  tablosundaki `katalog_surumu` ile farklıysa, `katalog_duzenle` yetkili
+  biri paneli açtığında panel `katalog_esitle` RPC'sini çağırır (ekler ve
+  günceller, hiçbir şey silmez). Böylece `02_katalog.sql`'yi elle
+  çalıştırmaya gerek kalmaz. Sonuç panelin uyarı kutusunda ve Sistem
+  bölümünde görünür.
+- **Artifact:** Claude artifact'i bu akışa bağlı değildir; her değişiklikte
+  elle yayınlanır.
+
+### 3.2 Bağlantı bekçisi (`kaynak/baglanti_bekcisi.py`)
+
+- `data.py`'deki bütün `http(s)` adreslerini toplar (hangi oturumda
+  geçtiğiyle), her birini 20 sn zaman aşımıyla dener.
+- Sonuç: `ok` (<400) · `engelli` (401/403/405/429: site otomatik denemeyi
+  reddetti, elle bakılmalı) · `acilmiyor` (diğer hatalar).
+- `durum/baglantilar.json`: `{zaman, toplam, sorunlu, hepsi:[{url,
+  oturumlar, durum, kod, hata, son_basarili}]}`.
+- Panel bu dosyayı önce `fettahpolat.github.io/ders-atolyesi/durum/...`
+  adresinden, olmazsa göreli yoldan okur; `gelistirici` ve
+  `katalog_duzenle` yetkililerine uyarı olarak gösterir.
+- Deneme internetten yapılır; **belediye/okul ağındaki engelleri
+  bilemez.** Bu ortamın (Claude) ağı dış sitelere kapalı olduğu için ilk
+  gerçek rapor GitHub Actions'ın ilk çalışmasıyla oluşur.
 
 ## 4. Kullanıcılar: durum, unvan, yetki
 
@@ -141,10 +185,11 @@ Fettah: unvan Zümre başkanı, durum aktif, 15 yetkinin hepsi.
 | `ogretmen_ders` | Öğretmenin ders seçimi; durum beklemede/onaylandi/reddedildi |
 | `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası |
 | `ogrenciler` | KVKK: yalnızca kod (Ö01) ya da baş harf; ad soyad yok |
-| `yoklamalar`, `yoklama_kayit` | Gün bazında yoklama ve katılım (1-3) |
+| `yoklamalar`, `yoklama_kayit` | Gün bazında yoklama ve katılım (1-3); `islendi`: o gün oturum işlendi |
 | `kazanimlar` | Öğrenci × oturum seviyesi (1-3) |
 | `geri_bildirim` | Öneri/istek; durum yeni/inceleniyor/yapildi; yanıt |
 | `islem_kaydi` | Yönetim işlemleri günlüğü |
+| `sistem` | Anahtar/değer (ör. `katalog_surumu`); herkes okur, yalnız RPC yazar |
 
 ### 5.1 Yardımcı fonksiyonlar (security definer)
 
@@ -156,6 +201,18 @@ Fettah: unvan Zümre başkanı, durum aktif, 15 yetkinin hepsi.
 
 `hesap_durumu`, `yetki_ver`, `unvan_kaydet`, `ders_secimi_karar`,
 `geri_bildirim_yanitla`, `ilk_yoneticiyi_ata` (yalnızca SQL Editor'den).
+
+06 ile gelenler:
+
+- `ders_bitti(p_sube, p_tarih, p_oturum, p_kayit, p_kazanim, p_islendi)`:
+  **security invoker** (çağıranın kendi kurallarıyla çalışır). Tek işlemde
+  yoklamayı (işlendi işaretiyle), yoklama satırlarını ve kazanımları yazar
+  (seviye 0 = işareti kaldır). `p_islendi` ise şubeyi o oturumdan sonraki
+  oturuma geçirir; şube zaten ilerideyse geri almaz. Bir parça yasaksa
+  hiçbiri kaydedilmez. Dönüş: `{yoklama_id, ilerledi, sonraki_no}`.
+- `katalog_esitle(p, p_surum)`: security definer, `katalog_duzenle` ya da tam
+  yetki. `katalog.json` biçimindeki dersleri/modülleri/oturumları ekler,
+  günceller (silmez), `sistem.katalog_surumu` yazar, işlem kaydına ekler.
 
 ### 5.3 RLS özeti
 
@@ -169,9 +226,10 @@ Fettah: unvan Zümre başkanı, durum aktif, 15 yetkinin hepsi.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05`. 05 tekrar çalıştırılabilir. 05'ten
-sonra 01 ya da 04 **yeniden çalıştırılmaz** (eski kuralları geri getirir);
-şema değişikliği yeni bir `06_...sql` dosyasıyla yapılır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06`. 05 ve 06 tekrar
+çalıştırılabilir. 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz** (eski
+kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı dosyayla
+(`07_...sql`) yapılır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
 ## 6. Sayfalar ve paneller
@@ -180,7 +238,7 @@ sonra 01 ya da 04 **yeniden çalıştırılmaz** (eski kuralları geri getirir);
 |---|---|---|
 | `giris.html` | herkes | Giriş ve kayıt; yeni kayıt "beklemede" olur |
 | `panel.html` | girişli | Yetkilere göre sekmeler (aşağıda) |
-| `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim; sekmeler yetkiye göre |
+| `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim; sekmeler yetkiye göre (6.3) |
 | `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
 | `index.html` | herkes | Girişli öğretmene "Senin haftan" kutusu |
@@ -202,6 +260,19 @@ Sekme, kişinin o gruptan en az bir yetkisi varsa görünür. Adres sonuna
 - Öneri/istek formu: oneri_gonder olup oneri_yonet olmayan herkese, ilk
   sekmenin sonunda.
 
+- **Dikkat edilecekler (uyarı kutusu)**: başlığın altında, sekmelerden önce.
+  Hepsi kişinin kendi satır kurallarıyla okunur; öğretmen yalnız kendi
+  şubelerini, zümre başkanı (zumre_gor) zümresini öğretmen adıyla,
+  tum_gor hepsini görür.
+  - Kırmızı: öğrencinin kayıtlı son 2 dersinde de "Yok" (son 70 gün).
+  - Turuncu: şube plana göre **2 hafta ya da daha fazla** geride; derse
+    başlama tarihi 8 günden eskiyken son 8 günde ders kaydı yok; açılmayan
+    bağlantı; katalog yazılamadı.
+  - Mavi: onay bekleyen hesap (uye_onayla), ders seçimi (ders_onayla), yeni
+    öneri (oneri_yonet), elle bakılacak bağlantı, bağlantı denetimi 9 günden
+    eski, katalog eşitlendi bilgisi.
+  - Uyarı yoksa "şu an bir şey yok" satırı (ilgili yetkisi olana).
+
 ### 6.2 Önizleme
 
 Geliştirici, bir unvanın gözüyle paneli, Sınıflarım'ı ve Raporlar'ı açar.
@@ -211,10 +282,33 @@ sekmede ve yalnızca `gelistirici` yetkisi olan için geçerlidir
 yetkilerin göreceği kadarına indirilir; düğmeler kapalıdır, hiçbir şey
 kaydedilmez.
 
+### 6.3 Sınıflarım sekmeleri (`js/sinif.js`)
+
+Şube açılınca ilk sekme **Ders bitti** (yoklama_al ya da kazanim_gir varsa),
+yoksa Öğrenciler.
+
+- **Ders bitti**: tarih + oturum (varsayılan şubenin şu anki oturumu; o
+  tarihte kayıt varsa onun oturumu). Her öğrenci için yoklama ve katılım
+  (yoklama_al), konu kazanımı (kazanim_gir). "Oturum N işlendi" kutusu
+  (varsayılan işaretli; sinif_yonet varsa şube sonraki oturuma geçer).
+  "Dersi bitir ve kaydet" → `ders_bitti` RPC. Altında o oturumun sınıf
+  defteri metni ve Kopyala düğmeleri. Oturum değiştirilince girilen
+  yoklama korunur.
+- **Öğrenciler**, **Yoklama**, **Konu kazanımı**: ayrı ayrı düzenleme
+  (eski ekranlar).
+- **Sınıf defteri**: şubenin bütün ders kayıtları, yeniden eskiye: tarih,
+  oturum, gelen/toplam, işlendi rozeti, kazanım ve etkinlik metni (oturum
+  içeriğindeki `notebook`; PostgREST `notebook:icerik->notebook`), tek tek
+  ya da hepsi birlikte kopyalama. Derse başlama tarihinden itibaren haftada
+  bir sayılır; **bitmiş** bir haftada kayıt yoksa "bu hafta için ders kaydı
+  yok" kutusu çıkar (tatil haftası olabilir).
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
-   (tekrar çalışabilirlik). Yetki senaryoları (öğretmen kapsamı, kendine
+   (tekrar çalışabilirlik), 06 iki kez. Yetki testi (39 kontrol) ve otomasyon
+   testi (21 kontrol: ders bitti, işlendi, ilerleme, başkasının şubesi,
+   koordinatör salt okunur, katalog eşitleme yetkisi, silmeme). Yetki senaryoları (öğretmen kapsamı, kendine
    yetki verememe, koordinatör salt okunur, tam yetkili atama, zümre başkanı
    sınırları, pasif hesap) tek tek denenir.
 2. **jsdom duman testi**: sahte Supabase istemcisiyle panel, sınıf, rapor ve
@@ -233,8 +327,21 @@ kaydedilmez.
 - Koordinatör için yazdırılabilir dönem raporu (PDF).
 - Katalog düzenleme ekranı (şimdilik SQL ile).
 - Diğer zümrelerin dersleri eklendiğinde zümre seçimli kayıt.
+- Pages şu an "daldan yayın" modunda; GitHub Actions ile yayına geçmek
+  istenirse depo ayarlarından (Settings → Pages → Source: GitHub Actions)
+  yapılır, workflow'a deploy adımı eklenir.
+- Haftalık e-posta özeti (seçilmedi).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-12** · Belediye logosu ve belediye başkanının adı kaldırıldı;
+  başlık ve altbilgide Çocuk Üniversitesi logosu var. Altbilgi alt yazısı
+  "Küçükçekmece Belediyesi · Çocuk Üniversitesi" olarak kaldı.
+- **2026-12-12** · Otomasyonlar (`06_otomasyon.sql`): Ders bitti ekranı
+  (yoklama + kazanım + işlendi tek kayıtta, şube sonraki oturuma geçer),
+  Sınıf defteri sekmesi (tarihli kayıt, kopyala, eksik haftalar), panelde
+  Dikkat edilecekler kutusu, otomatik yayın (GitHub Actions + `katalog.json`
+  ile veritabanına kendiliğinden katalog yazımı), haftalık bağlantı bekçisi.
 
 - **2026-12-12** · Rol sistemi kaldırıldı; yerine durum + unvan + yetki
   (`05_yetkiler.sql`). Panel üç sekmeye ayrıldı (Öğretmen, unvan adlı
