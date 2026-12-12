@@ -325,12 +325,6 @@ def build_session(skey):
     </div>
   </section>
 
-  {f'''<details class="panel vpanel">
-    <summary><span class="vt">Tinkercad anlatım videosu</span><span class="vhint">aç</span></summary>
-    <video class="vid" src="{STUDENT[skey]["video"]}" controls preload="none" playsinline></video>
-    <p class="note">{esc(STUDENT[skey].get("video_note", ""))}</p>
-  </details>''' if skey in STUDENT and STUDENT[skey].get("video") else ""}
-
   {flow_html(skey, d)}
 
   <section class="panel" id="defter">
@@ -351,12 +345,6 @@ def build_session(skey):
     <h3>Tahta sunumu sayfaları</h3>
     <ol class="slidelist">{sl}</ol>
   </section>
-
-  {f'''<details class="panel vpanel">
-    <summary><span class="vt">Ders videosu</span><span class="vhint">aç</span></summary>
-    <video class="vid" src="{d["video"]}" controls preload="none" playsinline></video>
-    <p class="note">{esc(d.get("video_note", ""))}</p>
-  </details>''' if d.get("video") else ""}
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
