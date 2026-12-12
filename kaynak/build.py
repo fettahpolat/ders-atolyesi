@@ -934,7 +934,35 @@ def build_sinif():
 </main>
 {FOOT}"""
     return page("Sınıflarım", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
+
+def build_sunum():
+    """Ogretmenin yukledigi PDF'i tahta sunumu olarak gosterir (js/sunum.js)."""
+    body = """<div class="board" style="--ac:#2f6fdf;--acs:#e6eefc">
+  <div class="bbar">
+    <a class="bx" href="sinif.html">&larr; Sınıflarım</a>
+    <span class="btitle">Sunum</span>
+    <span class="bnav">
+      <span id="cnt"></span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>"""
+    return page("Sunum", body, cls="boardpage",
+                script='<script src="js/sunum.js"></script><script>initSunum();</script>')
 
 def build_rapor():
     body = f"""{header(0, [("Panel", "panel.html"), ("Raporlar", None)])}
@@ -1132,6 +1160,7 @@ def main():
     files["panel.html"] = build_panel()
     files["sinif.html"] = build_sinif()
     files["rapor.html"] = build_rapor()
+    files["sunum.html"] = build_sunum()
     files["js/ayarlar.js"] = build_ayarlar()
     files["supabase/02_katalog.sql"] = build_katalog_sql()
     files["katalog.json"] = build_katalog_json()
@@ -1144,7 +1173,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/sinif.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/sinif.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

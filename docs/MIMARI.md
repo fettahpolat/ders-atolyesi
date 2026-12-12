@@ -20,6 +20,7 @@ Tarayıcı (statik site, GitHub Pages)
 Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
    ├─ Auth: e-posta + şifre (e-posta onayı kapalı; onayı panelden yetkili verir)
    ├─ Postgres: tablolar + satır kuralları (RLS) + RPC fonksiyonları
+   ├─ Storage: gizli "sunumlar" kovası (öğretmen PDF'leri; toplam 1 GB, dosya 50 MB)
    └─ Sitede yalnızca URL ve herkese açık (publishable) anahtar bulunur
 ```
 
@@ -44,7 +45,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ayarlar.js` | Supabase URL ve herkese açık anahtar (build üretir) |
 | `js/site.js` | Ortak: Supabase bağlantısı, oturum, yetki yardımcıları, "Bu haftam" |
 | `js/hesap.js` | Giriş/kayıt ekranı ve panel (sekmeler, onaylar, yetki atama) |
-| `js/sinif.js` | Sınıflarım (şube, öğrenci, yoklama, kazanım) ve Raporlar |
+| `js/sinif.js` | Sınıflarım (şube, öğrenci, yoklama, kazanım, sunumlar) ve Raporlar |
+| `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
+| `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
 | `js/supabase.js` | Supabase istemci kütüphanesi (dış kaynak, küçültülmüş) |
 | `js/avi.js, cizim.js, makine.js, oneri.js` | Sınıf oyunları |
 | `supabase/01_sema.sql` | Temel şema: zümre, profil, katalog, öğretmen-ders, işlem kaydı |
@@ -52,6 +55,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/04_ogrenci_yoklama.sql` | Şube, öğrenci, yoklama, kazanım, öneri tabloları |
 | `supabase/05_yetkiler.sql` | Yetki sistemi; 01 ve 04'teki kuralların yerini alır |
 | `supabase/06_otomasyon.sql` | `yoklamalar.islendi`, `sistem` tablosu, `ders_bitti` ve `katalog_esitle` RPC'leri |
+| `supabase/07_kurumlar.sql` | Kurumlar, kurum üyeleri, `subeler.kurum_id`, kurum yöneticisi kapsamı |
+| `supabase/08_sunumlar.sql` | `sunumlar` tablosu, "sunumlar" Storage kovası ve dosya kuralları |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -140,9 +145,11 @@ Rol sistemi yoktur; her kişinin profilinde üç alan vardır:
 | `ders_onayla` | Yönetim | Ders seçimlerini onaylamak |
 | `katalog_duzenle` | Yönetim | Ders, modül, oturum, öğretmen notu düzenlemek |
 | `zumre_gor` | Yönetim | Zümresindeki öğretmenleri ve şubelerini görmek |
+| `kurum_gor` | Yönetim | Yöneticisi olduğu kurum(lar)ın şubelerini, öğretmen adlarını, raporlarını görmek (salt okunur) |
 | `tum_gor` | Yönetim | Bütün zümreleri, şubeleri, raporları görmek (salt okunur) |
 | `kayit_gor` | Yönetim | İşlem kaydını görmek |
 | `yetki_yonet` | Yönetim | **Tam yetki**: kişilere unvan/yetki vermek, unvan şablonları, tüm zümreler |
+| `kurum_yonet` | Yönetim | Kurum açmak/yeniden adlandırmak/kapatmak; kişileri kuruma öğretmen ya da yönetici olarak eklemek |
 | `oneri_yonet` | Yazılım geliştirici | Gelen önerileri görmek ve yanıtlamak |
 | `gelistirici` | Yazılım geliştirici | Önizleme ve sistem bilgisi |
 
@@ -154,9 +161,31 @@ Rol sistemi yoktur; her kişinin profilinde üç alan vardır:
 | Zümre başkanı | Öğretmen + uye_onayla, ders_onayla, katalog_duzenle, zumre_gor, kayit_gor |
 | Koordinatör | tum_gor, kayit_gor, oneri_gonder |
 | Yazılım geliştirici | oneri_yonet, gelistirici |
+| Kurum yöneticisi | kurum_gor |
 
 Tam yetkili kişi (yetki_yonet) panelden yeni unvan ekleyebilir.
-Fettah: unvan Zümre başkanı, durum aktif, 15 yetkinin hepsi.
+Fettah: unvan Zümre başkanı, durum aktif, 17 yetkinin hepsi (07 ile
+kurum_gor ve kurum_yonet eklendi).
+
+### 4.4 Kurumlar (07)
+
+- **Kurum**: dersin verildiği yer (okul, merkez). Bir öğretmen birden çok
+  kurumda ders verebilir (`kurum_uyeleri`, görev `ogretmen`). Her şube tek
+  kuruma bağlıdır (`subeler.kurum_id`, zorunlu).
+- **Kurum yöneticisi** = `kurum_gor` yetkisi + o kurumda `yonetici` üyeliği.
+  İkisi birlikte gerekir: yetki "ne yapabilir", üyelik "hangi kurumda"
+  sorusunun cevabıdır. Yalnızca o kurumun şubelerini, öğrencilerini
+  (kod), yoklama/kazanımını ve öğretmen **adlarını** görür; hiçbir şeyi
+  değiştiremez. Profilleri okuyamaz (unvan ve yetkiler gizli kalır); adlar
+  `kisi_adlari` RPC'siyle gelir.
+- Şube açarken öğretmen üye olduğu kurumlardan birini seçer; tek kurumu
+  varsa kendiliğinden o seçilir (tetikleyici `sube_kurum_doldur`).
+  Hiçbir kuruma eklenmemiş öğretmen şube açamaz.
+- Kuruma ekleme: `kurum_yonet` herkesi ve her görevi; `uye_onayla` hesap
+  onaylarken ya da kendi zümresindeki öğretmeni yalnızca `ogretmen`
+  görevine ekler.
+- İlk çalıştırmada "Çocuk Üniversitesi" kurumu açılır; mevcut şubeler ve
+  öğretmenler ona bağlanır. Adı panelden değiştirilebilir.
 
 ### 4.3 Kurallar
 
@@ -183,7 +212,10 @@ Fettah: unvan Zümre başkanı, durum aktif, 15 yetkinin hepsi.
 | `donemler`, `dersler`, `moduller`, `oturumlar` | Ders kataloğu |
 | `ogretmen_notlari` | Oturum başına öğretmen notu (yalnızca dersi verenler okur) |
 | `ogretmen_ders` | Öğretmenin ders seçimi; durum beklemede/onaylandi/reddedildi |
-| `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası |
+| `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası; `kurum_id` (07) |
+| `kurumlar` | ad (benzersiz), aktif |
+| `kurum_uyeleri` | kurum × kişi × görev (`ogretmen` / `yonetici`) |
+| `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
 | `ogrenciler` | KVKK: yalnızca kod (Ö01) ya da baş harf; ad soyad yok |
 | `yoklamalar`, `yoklama_kayit` | Gün bazında yoklama ve katılım (1-3); `islendi`: o gün oturum işlendi |
 | `kazanimlar` | Öğrenci × oturum seviyesi (1-3) |
@@ -196,6 +228,9 @@ Fettah: unvan Zümre başkanı, durum aktif, 15 yetkinin hepsi.
 `yetkim(k)`, `aktif_mi()`, `tam_yetkili()`, `benim_zumrem()`,
 `zumrede_yetkim(k, z)`, `zumreyi_gorur_mu(z)`, `dersi_veriyor_mu(d)`,
 `subede_yetkim(k, s)`, `subeyi_gorur_mu(s)`, `ust_yetkili_mi(hedef)`.
+07: `kurumda_mi(k, gorev)`, `kurumu_gorur_mu(k)`; `subeyi_gorur_mu`
+kurum yöneticisini de kapsar.
+08: `sunumu_gorur_mu(ogretmen, ders, paylas)`, `sunum_dosyasini_gorur_mu(yol)`.
 
 ### 5.2 RPC
 
@@ -214,11 +249,33 @@ Fettah: unvan Zümre başkanı, durum aktif, 15 yetkinin hepsi.
   yetki. `katalog.json` biçimindeki dersleri/modülleri/oturumları ekler,
   günceller (silmez), `sistem.katalog_surumu` yazar, işlem kaydına ekler.
 
+07 ile gelenler:
+
+- `kurum_kaydet(p_id, p_ad, p_aktif)`: kurum_yonet ya da tam. `p_id` boşsa
+  yeni kurum; döner: kurum kimliği. İşlem kaydına yazar.
+- `kurum_uyelik(p_kurum, p_kisi, p_gorev, p_ekle)`: kuruma ekler/çıkarır
+  (yetki kuralı 4.4'te).
+- `kisi_adlari(p_ids)`: yalnızca ad soyad döner; kişinin kendisi, görebildiği
+  şubelerin öğretmenleri ve görebildiği kurumların üyeleri için.
+
+08 ile gelen: `sunum_alani()` → `{bayt, adet, sinir}` (gelistirici ya da tam).
+
 ### 5.3 RLS özeti
 
 - Katalog: herkes okur, yazma `katalog_duzenle` ya da tam yetki.
 - Şube ve altı: sahibi kendi yetkisiyle yazar (sinif_yonet, yoklama_al,
   kazanim_gir); okuma sahibine, zümresinde `zumre_gor`a ve `tum_gor`a açık.
+- Kurum: aktif herkes kurum adlarını okur. Üyelik: kendi satırı,
+  kurumu gören, kurum_yonet, uye_onayla. Şube eklerken/düzenlerken öğretmen
+  o kurumun öğretmen üyesi olmalı.
+- Sunum: okuma sahibine, dersin zümresini gören zumre_gor/tum_gor/tam'a,
+  `paylas` açıksa o dersi onaylı veren öğretmenlere. Ekleme yalnız kendi
+  adına, sinif_yonet ile, verdiği (ya da şubesi olan) derse; oturum o
+  dersin olmalı. Dosya, sahip ve ders sonradan değişmez (tetikleyici).
+  Silme sahibine.
+- Storage "sunumlar": yükleme yalnız kendi klasörüne (`<uid>/<uuid>.pdf`),
+  okuma kendi klasörü ya da görebildiği sunumun dosyası, silme kendi
+  klasörü. Kova gizli, yalnız `application/pdf`, 50 MB.
 - Öneri: gönderen kendininkini görür; `oneri_yonet` hepsini görür.
 - İşlem kaydı: `kayit_gor`.
 - Ders: `INSERT ... RETURNING` SELECT kuralını da denetler; SELECT kuralları
@@ -226,10 +283,11 @@ Fettah: unvan Zümre başkanı, durum aktif, 15 yetkinin hepsi.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06`. 05 ve 06 tekrar
-çalıştırılabilir. 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz** (eski
-kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı dosyayla
-(`07_...sql`) yapılır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08`. 05–08
+tekrar çalıştırılabilir. 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
+(eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
+dosyayla (`09_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
 ## 6. Sayfalar ve paneller
@@ -242,6 +300,7 @@ kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı dosyay
 | `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
 | `index.html` | herkes | Girişli öğretmene "Senin haftan" kutusu |
+| `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
 
 ### 6.1 Panel sekmeleri (`js/hesap.js`)
 
@@ -252,11 +311,16 @@ Sekme, kişinin o gruptan en az bir yetkisi varsa görünür. Adres sonuna
   Derslerim + Ders seç (ders_sec).
 - **Yönetim paneli** (adı kişinin unvanıdır, ör. "Zümre başkanı paneli"):
   Onay bekleyen hesaplar (uye_onayla), Ders seçimi onayları (ders_onayla),
-  Zümre öğretmenleri (zumre_gor / uye_onayla), Genel bakış (tum_gor),
+  **Kurumum** (kurum_gor: yöneticisi olduğu her kurumun sayıları, öğretmen
+  adları, şube tablosu ve kuruma süzülmüş rapor bağlantısı),
+  Zümre öğretmenleri (zumre_gor / uye_onayla; öğretmenin kurumları yazılır),
+  Genel bakış (tum_gor), **Kurumlar** (kurum_yonet: kurum aç, yeniden adlandır,
+  kapat, üye ekle/çıkar), onay satırında kurum seçimi (uye_onayla),
   Kişiler, unvanlar ve yetkiler + Unvan şablonları (yetki_yonet),
   Son işlemler (kayit_gor).
 - **Yazılım geliştirici paneli**: Önizleme (gelistirici), Gelen öneriler
-  (oneri_yonet), Sistem: sayılar, site sürümü, yetki kataloğu (gelistirici).
+  (oneri_yonet), Sistem: sayılar, site sürümü, bağlantı/katalog durumu,
+  sunum dosyalarının kapladığı yer, yetki kataloğu (gelistirici).
 - Öneri/istek formu: oneri_gonder olup oneri_yonet olmayan herkese, ilk
   sekmenin sonunda.
 
@@ -271,6 +335,9 @@ Sekme, kişinin o gruptan en az bir yetkisi varsa görünür. Adres sonuna
   - Mavi: onay bekleyen hesap (uye_onayla), ders seçimi (ders_onayla), yeni
     öneri (oneri_yonet), elle bakılacak bağlantı, bağlantı denetimi 9 günden
     eski, katalog eşitlendi bilgisi.
+  - Sunum dosyaları 1 GB'ın %80'ini geçince turuncu, %95'ini geçince kırmızı
+    (gelistirici / tam).
+  - Kurum yöneticisi kendi kurumunun şubeleri için aynı uyarıları görür.
   - Uyarı yoksa "şu an bir şey yok" satırı (ilgili yetkisi olana).
 
 ### 6.2 Önizleme
@@ -280,7 +347,8 @@ Geliştirici, bir unvanın gözüyle paneli, Sınıflarım'ı ve Raporlar'ı aç
 sekmede ve yalnızca `gelistirici` yetkisi olan için geçerlidir
 (`daOnizProfil`). Veri kişinin kendi hesabıyla okunur ve ekranda o
 yetkilerin göreceği kadarına indirilir; düğmeler kapalıdır, hiçbir şey
-kaydedilmez.
+kaydedilmez. Sınıflarım'da şube açma, sekme ve tarih düğmeleri önizlemede
+de çalışır (yalnızca gezinme).
 
 ### 6.3 Sınıflarım sekmeleri (`js/sinif.js`)
 
@@ -302,18 +370,52 @@ yoksa Öğrenciler.
   ya da hepsi birlikte kopyalama. Derse başlama tarihinden itibaren haftada
   bir sayılır; **bitmiş** bir haftada kayıt yoksa "bu hafta için ders kaydı
   yok" kutusu çıkar (tatil haftası olabilir).
+- **Sunumlar** (sinif_yonet): şubenin dersi için PDF yükleme (başlık,
+  oturum, "diğer öğretmenler de kullanabilsin" kutusu), liste, Tahtada aç,
+  Paylaş, Sil. Şubenin "Bu hafta" satırında o oturumun sunumu için
+  "Sunumum" / "Paylaşılan sunum" düğmesi çıkar.
+- Birden çok kurumda ders veren öğretmen için şube listesinde ve başlıkta
+  kurum adı yazar; şube açarken kurum seçilir.
+
+### 6.4 Sunum (PDF → tahta)
+
+- **Neden PDF**: tarayıcı PowerPoint (.pptx) dosyasını kendisi gösteremez.
+  Dönüştürmek için sunucu ya da ücretli bir servis gerekir (ücretsiz plan
+  dışında). Öğretmen PowerPoint'te Dosya > Farklı Kaydet > PDF yapar;
+  slaytlar aynen görünür, animasyon ve ses PDF'e geçmez. .pptx seçilirse
+  site bunu açıklar ve yüklemez.
+- **Yükleme** (`sunumYukle`): uzantı/tür ve 50 MB denetimi → dosyanın
+  `%PDF-` ile başladığı ve pdf.js ile açıldığı denetimi (sayfa sayısı
+  buradan) → Storage'a `<uid>/<uuid>.pdf` → `sunumlar` satırı. Satır
+  yazılamazsa dosya geri silinir. Silmede önce dosya, sonra satır.
+- **Gösterim** (`initSunum`): satır RLS ile okunur, dosya indirilir, her
+  sayfa bir `.slide.pdfslide` içinde tuvale çizilir; yalnızca açık sayfa ve
+  iki komşusu çizilir, pencere boyutu ya da tam ekran değişince yeniden.
+  Gezinme, kalem, süre sayacı `initBoard`/`initTools` (diğer tahta
+  sunumlarıyla aynı).
+- **Güvenlik**: pdf.js `isEvalSupported: false` ile açılır (PDF yazı
+  tiplerinden kod üretimi kapalı). Kova gizlidir; bağlantıyı bilen ama
+  yetkisi olmayan açamaz.
+- **Kota**: ücretsiz planda toplam 1 GB. Panelde Sistem satırı ve uyarı
+  kutusu doluluğu gösterir. Dolarsa eski sunumlar silinir ya da plan
+  yükseltmesi Fettah'ın kararıdır.
 
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
    (tekrar çalışabilirlik), 06 iki kez. Yetki testi (39 kontrol) ve otomasyon
    testi (21 kontrol: ders bitti, işlendi, ilerleme, başkasının şubesi,
-   koordinatör salt okunur, katalog eşitleme yetkisi, silmeme). Yetki senaryoları (öğretmen kapsamı, kendine
+   koordinatör salt okunur, katalog eşitleme yetkisi, silmeme), kurum testi
+   (27 kontrol, `07`), sunum testi (21 kontrol, `08`; Storage tabloları
+   yerelde taklit şemayla). Yetki senaryoları (öğretmen kapsamı, kendine
    yetki verememe, koordinatör salt okunur, tam yetkili atama, zümre başkanı
    sınırları, pasif hesap) tek tek denenir.
 2. **jsdom duman testi**: sahte Supabase istemcisiyle panel, sınıf, rapor ve
    her unvanın önizlemesi çizilir; RPC çağrılarının parametreleri kontrol
-   edilir.
+   edilir. İki kurumlu öğretmen, kurum yöneticisi, kuruma süzülmüş rapor,
+   sunum yükleme (pptx, 60 MB, PDF olmayan dosya reddi), paylaş/sil sırası ve
+   `sunum.html` sayfa çizimi de denenir. pdf.js gerçek bir PDF ile Node'da
+   açılarak denenir.
 3. **Canlı deneme**: Supabase SQL Editor'de, test kullanıcıları SQL ile
    oluşturulup bir `DO` bloğu içinde kullanıcı değiştirilerek
    (`request.jwt.claims`) senaryolar çalıştırılır; blok sonunda hata
@@ -331,9 +433,21 @@ yoksa Öğrenciler.
   istenirse depo ayarlarından (Settings → Pages → Source: GitHub Actions)
   yapılır, workflow'a deploy adımı eklenir.
 - Haftalık e-posta özeti (seçilmedi).
+- Kurum yöneticisinin kendi kurumuna öğretmen eklemesi (şimdilik yalnız
+  kurum_yonet ve uye_onayla ekler).
+- Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-12** · Öğretmen sunumları (`08_sunumlar.sql`): Sınıflarım >
+  Sunumlar'dan PDF yükleme, `sunum.html` ile tahtada tam ekran gösterim
+  (pdf.js sitenin içinde), paylaşma, panelde depolama doluluğu. PowerPoint
+  için "PDF olarak kaydet" yönlendirmesi. 07 ve 08 canlı veritabanında
+  çalıştırıldı; mevcut kayıtlar Çocuk Üniversitesi kurumuna bağlandı.
+- **2026-12-12** · Çok kurumlu yapı (`07_kurumlar.sql`): kurumlar, kurum
+  üyeleri, şubenin kurumu, kurum yöneticisi unvanı ve kapsamı, panelde
+  Kurumum ve Kurumlar bölümleri, onayda kurum seçimi, raporlarda kurum
+  süzgeci. Önizlemede Sınıflarım sekmeleri arasında gezinme açıldı.
 - **2026-12-12** · Belediye logosu ve belediye başkanının adı kaldırıldı;
   başlık ve altbilgide Çocuk Üniversitesi logosu var. Altbilgi alt yazısı
   "Küçükçekmece Belediyesi · Çocuk Üniversitesi" olarak kaldı.

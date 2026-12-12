@@ -1,0 +1,1 @@
+pdf.js 3.11.174 (legacy build), Mozilla, Apache-2.0. npm pdfjs-dist@3.11.174.
