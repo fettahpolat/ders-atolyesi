@@ -235,6 +235,10 @@ function initVault() {
 }
 
 /* ---------- ders akisi ---------- */
+function hiddenSteps(sk) {
+  try { return JSON.parse(localStorage.getItem('dfs:' + sk) || '[]'); } catch (e) { return []; }
+}
+
 function initFlow() {
   var host = document.querySelector('.flow');
   if (!host) return;
@@ -248,8 +252,14 @@ function initFlow() {
 
   function paint() {
     var done = load(), L = getLinks(sk), next = null;
+    var gizli = hiddenSteps(sk), sira = 0;
     steps.forEach(function (el) {
       var k = el.dataset.k, need = el.dataset.need;
+      if (gizli.indexOf(k) >= 0) { el.hidden = true; return; }
+      el.hidden = false;
+      sira += 1;
+      var no = el.querySelector('.fno');
+      if (no) no.textContent = sira;
       var go = el.querySelector('.fgo');
       var href = go.dataset.href;
       if (need && L[need]) href = L[need];
@@ -365,4 +375,124 @@ function initSteps() {
     else if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
     else if (e.key === 'f' || e.key === 'F') document.getElementById('fs').click();
   });
+}
+
+/* ---------- ogretmen paneli ---------- */
+function initPanel() {
+  var raw = document.getElementById('tdata'), fraw = document.getElementById('fdata');
+  if (!raw || !fraw) return;
+  var packs = JSON.parse(raw.textContent), meta = JSON.parse(fraw.textContent);
+  var gate = document.getElementById('gate'), vault = document.getElementById('vault');
+  var work = document.getElementById('pwork'), box = document.getElementById('tncontent');
+  var secili = new URLSearchParams(location.search).get('o');
+
+  function skey(s) { return 'dfs:' + s; }
+  function gizli(s) { try { return JSON.parse(localStorage.getItem(skey(s)) || '[]'); } catch (e) { return []; } }
+  function gizliYaz(s, a) {
+    try { a.length ? localStorage.setItem(skey(s), JSON.stringify(a)) : localStorage.removeItem(skey(s)); }
+    catch (e) {}
+  }
+
+  function adimlariCiz(s) {
+    var m = meta[s], g = gizli(s), ul = document.getElementById('p-steps');
+    ul.innerHTML = m.adimlar.map(function (a) {
+      var acik = g.indexOf(a.k) < 0;
+      return '<li class="ptog' + (acik ? '' : ' off') + '">' +
+        '<label><input type="checkbox" data-sk="' + a.k + '"' + (acik ? ' checked' : '') + '>' +
+        '<span class="ptt"><b>' + a.t + '</b><i>' + a.s + '</i></span></label></li>';
+    }).join('');
+  }
+
+  function sec(s) {
+    var m = meta[s];
+    if (!m) return;
+    secili = s;
+    work.hidden = false;
+    document.querySelector('.pcourses').hidden = true;
+    document.getElementById('p-grade').textContent = m.ders + ' · ' + m.sinif + ' · Oturum ' + m.no;
+    document.getElementById('p-title').textContent = m.baslik;
+    document.getElementById('p-open').href = s + '.html';
+    work.style.setProperty('--ac', m.renk);
+    work.style.setProperty('--acs', m.renks);
+    adimlariCiz(s);
+    var L = {};
+    try { L = JSON.parse(localStorage.getItem('dl:' + s) || '{}'); } catch (e) {}
+    document.querySelectorAll('#p-links input[data-k]').forEach(function (i) {
+      i.value = L[i.dataset.k] || '';
+      var def = m['def'][i.dataset.k];
+      if (def) i.placeholder = 'Şu an: ' + def;
+    });
+    box.innerHTML = packs[s] ? (unpack(packs[s], tPin()) || '') : '';
+    history.replaceState(null, '', '?o=' + s);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function render() {
+    if (!tkOk(tPin())) { gate.hidden = false; vault.hidden = true; return; }
+    gate.hidden = true; vault.hidden = false;
+    if (secili && meta[secili]) sec(secili);
+  }
+
+  vault.addEventListener('click', function (e) {
+    var p = e.target.closest('.pick');
+    if (p) { sec(p.dataset.o); return; }
+    if (e.target.closest('#p-close')) {
+      work.hidden = true;
+      document.querySelector('.pcourses').hidden = false;
+      history.replaceState(null, '', location.pathname);
+      return;
+    }
+    if (e.target.closest('#p-allon')) {
+      gizliYaz(secili, []); adimlariCiz(secili);
+      document.getElementById('p-smsg').textContent = 'Tüm adımlar açık.';
+      setTimeout(function () { document.getElementById('p-smsg').textContent = ''; }, 2500);
+      return;
+    }
+    if (e.target.closest('#p-reset')) {
+      try { localStorage.removeItem(skey(secili)); localStorage.removeItem('df:' + secili); } catch (er) {}
+      adimlariCiz(secili);
+      document.getElementById('p-smsg').textContent = 'Varsayılana döndü.';
+      setTimeout(function () { document.getElementById('p-smsg').textContent = ''; }, 2500);
+      return;
+    }
+    if (e.target.closest('#lsave')) {
+      var o = {}, bad = null;
+      document.querySelectorAll('#p-links input[data-k]').forEach(function (i) {
+        var v = i.value.trim();
+        if (!v) return;
+        if (!/^https?:\/\//i.test(v)) { bad = i; return; }
+        o[i.dataset.k] = v;
+      });
+      var msg = document.getElementById('lmsg');
+      if (bad) { msg.textContent = 'Bağlantı https:// ile başlamalı.'; msg.className = 'lmsg bad'; bad.focus(); return; }
+      try { localStorage.setItem('dl:' + secili, JSON.stringify(o)); }
+      catch (er) { msg.textContent = 'Kaydedilemedi.'; msg.className = 'lmsg bad'; return; }
+      msg.textContent = 'Kaydedildi.'; msg.className = 'lmsg ok';
+      setTimeout(function () { msg.textContent = ''; }, 2500);
+      return;
+    }
+    if (e.target.closest('#lexport')) {
+      var out = document.getElementById('lout');
+      var cur = {};
+      try { cur = JSON.parse(localStorage.getItem('dl:' + secili) || '{}'); } catch (er) {}
+      out.hidden = !out.hidden;
+      out.value = JSON.stringify({ oturum: secili, baglantilar: cur, kapali_adimlar: gizli(secili) }, null, 2);
+      if (!out.hidden) out.select();
+    }
+  });
+
+  vault.addEventListener('change', function (e) {
+    var cb = e.target.closest('#p-steps input[type=checkbox]');
+    if (!cb) return;
+    var g = gizli(secili), k = cb.dataset.sk, i = g.indexOf(k);
+    if (cb.checked) { if (i >= 0) g.splice(i, 1); } else if (i < 0) { g.push(k); }
+    gizliYaz(secili, g);
+    cb.closest('.ptog').classList.toggle('off', !cb.checked);
+    var msg = document.getElementById('p-smsg');
+    msg.textContent = 'Kaydedildi.'; msg.className = 'lmsg ok';
+    setTimeout(function () { msg.textContent = ''; }, 2000);
+  });
+
+  document.addEventListener('tmode', render);
+  render();
 }

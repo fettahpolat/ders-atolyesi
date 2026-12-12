@@ -384,3 +384,51 @@ button.tlink.on{border-color:var(--ink);color:var(--ink);font-weight:600}
 .fstep.nolink{grid-template-columns:38px 1fr auto}
 .fstep.nolink .ftxt i::after{content:" · bağlantı eklenmedi";color:var(--line2)}
 body.tmode .fstep.nolink .ftxt i::after{content:" · bağlantıyı aşağıdan ekle";color:var(--ac)}
+
+/* ---------- kapali video bolumu ---------- */
+.vpanel{padding:0;overflow:hidden}
+.vpanel>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  cursor:pointer;padding:18px 24px;list-style:none;font-family:var(--serif);font-size:19px}
+.vpanel>summary::-webkit-details-marker{display:none}
+.vpanel>summary .vhint{font-family:var(--sans);font-size:13.5px;font-weight:600;
+  color:var(--ac);background:var(--acs);padding:5px 13px;border-radius:999px;flex:none}
+.vpanel[open]>summary .vhint::after{content:"";}
+.vpanel[open]>summary .vhint{color:var(--mut);background:var(--paper);border:1px solid var(--line)}
+.vpanel[open]>summary .vhint{font-size:0}
+.vpanel[open]>summary .vhint::before{content:"kapat";font-size:13.5px}
+.vpanel>summary:hover .vhint{background:var(--ac);color:#fff}
+.vpanel .vid,.vpanel .note{margin:0 24px 20px}
+.vwrap{margin-top:8px}
+.vwrap>summary{cursor:pointer;font-size:min(2.2vw,2.8vh);font-weight:600;color:var(--ac);
+  border:2px solid var(--ac);border-radius:999px;padding:.5em 1.3em;display:inline-block;
+  list-style:none}
+.vwrap>summary::-webkit-details-marker{display:none}
+.vwrap>summary:hover{background:var(--acs)}
+.vwrap[open]>summary{margin-bottom:10px}
+.vwrap .vid{max-height:40vh;width:auto}
+
+/* ---------- ogretmen paneli ---------- */
+.phead{margin-bottom:26px}
+.phead h1{font-family:var(--serif);font-size:34px;margin:0 0 8px}
+.pcourses{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.pcourse{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.pcourse h3{font-family:var(--serif);font-size:20px;margin:10px 0 14px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{margin-bottom:8px}
+.pick{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;
+  font-family:inherit;font-size:15.5px;padding:11px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--paper)}
+.pick:hover{border-color:var(--ac);background:var(--acs)}
+.pno{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:#fff;border:1px solid var(--line2);font-size:14px;font-weight:700;color:var(--mut)}
+.pick:hover .pno{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pselhead h2{font-family:var(--serif);font-size:27px;margin:10px 0 0;letter-spacing:-.4px}
+.ptoggles{list-style:none;margin:0 0 16px;padding:0}
+.ptog{border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:var(--paper)}
+.ptog label{display:flex;align-items:flex-start;gap:13px;padding:13px 15px;cursor:pointer}
+.ptog input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ac);cursor:pointer;flex:none}
+.ptog .ptt{display:flex;flex-direction:column;gap:2px}
+.ptog .ptt b{font-size:16px;color:var(--ink)}
+.ptog .ptt i{font-style:normal;font-size:14px;color:var(--mut)}
+.ptog.off{opacity:.5}
+.ptog.off .ptt b{text-decoration:line-through;text-decoration-color:var(--line2)}

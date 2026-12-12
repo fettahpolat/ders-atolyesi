@@ -39,11 +39,11 @@
     </div>
   </section>
 
-  <section class="panel">
-    <h3>Tinkercad anlatım videosu</h3>
-    <video class="vid" src="assets/tasarim-11-tinkercad.mp4" controls preload="metadata" playsinline></video>
+  <details class="panel vpanel">
+    <summary><span class="vt">Tinkercad anlatım videosu</span><span class="vhint">aç</span></summary>
+    <video class="vid" src="assets/tasarim-11-tinkercad.mp4" controls preload="none" playsinline></video>
     <p class="note">43 saniye, Türkçe sesli ve altyazılı. Ses bilgisayar üretimi. Önce bunu izletip sonra adımlara geç.</p>
-  </section>
+  </details>
 
   <section class="panel flow" data-sk="tasarim-11">
   <h3>Ders akışı</h3>
@@ -85,7 +85,7 @@
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li></ol>
   <div class="factions">
-    <button class="btn fedit" type="button">Bağlantıları düzenle</button>
+    <a class="btn fedit" href="ogretmen.html?o=tasarim-11">Öğretmen panelinde düzenle</a>
     <button class="btn freset" type="button">Akışı sıfırla</button>
   </div>
 </section>
@@ -109,11 +109,11 @@
     <ol class="slidelist"><li><span class="sn">1</span>Açılış: Kitap okurken boynun ağrıyor mu?</li><li><span class="sn">2</span>Kavram 1: Maket</li><li><span class="sn">3</span>Kavram 2: Prototip</li><li><span class="sn">4</span>Kavram 3: Düşük Sadakat</li><li><span class="sn">5</span>Kavram 4: Hızlı Yanıl, Ucuz Yanıl</li><li><span class="sn">6</span>Video: Ali'nin Kitap Standı</li><li><span class="sn">7</span>Görev 1: Kâğıt Kitap Standı (elde)</li><li><span class="sn">8</span>Görev 2: Tinkercad'de Üç Fikir</li><li><span class="sn">9</span>Kontrol listesi</li><li><span class="sn">10</span>Tasarım günlüğü</li></ol>
   </section>
 
-  <section class="panel">
-    <h3>Ders videosu</h3>
-    <video class="vid" src="assets/tasarim-11-video.mp4" controls preload="metadata" playsinline></video>
+  <details class="panel vpanel">
+    <summary><span class="vt">Ders videosu</span><span class="vhint">aç</span></summary>
+    <video class="vid" src="assets/tasarim-11-video.mp4" controls preload="none" playsinline></video>
     <p class="note">45 saniye, sessiz, altyazılı. Altyazıları sen ya da gönüllü bir öğrenci sesli okur.</p>
-  </section>
+  </details>
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
@@ -121,29 +121,6 @@
     <p><b>Çalışmazsa:</b> Tinkercad açılmazsa üç stand fikri A4'ün arkasına çizilir.</p>
   </section>
 
-  <section class="panel tonly" data-sk="tasarim-11"
-    data-def-kahoot="https://create.kahoot.it/creator/16380060-e955-4495-a7a8-1df3036bcdb8"
-    data-def-arac="https://www.tinkercad.com" hidden>
-    <h3>Öğretmen · bu oturumun bağlantıları</h3>
-    <p class="note">Bağlantıları buraya yapıştır ve kaydet. Ders akışındaki düğmeler ve
-    tahta sunumunun üst çubuğu bunları kullanır. Buraya yazdığın adres, hazır gelen
-    araç adresinin yerine geçer.</p>
-    <div class="lfield"><label for="l-kahoot">Kahoot</label>
-      <input type="url" id="l-kahoot" data-k="kahoot" placeholder="https://create.kahoot.it/..."></div>
-    <div class="lfield"><label for="l-video">Video</label>
-      <input type="url" id="l-video" data-k="video" placeholder="https://..."></div>
-    <div class="lfield"><label for="l-arac">Araç</label>
-      <input type="url" id="l-arac" data-k="arac" placeholder="Tinkercad, Quick Draw vb. adresi"></div>
-    <div class="lfield"><label for="l-ek">Ek bağlantı</label>
-      <input type="url" id="l-ek" data-k="ek" placeholder="https://..."></div>
-    <div class="lactions">
-      <button class="btn primary" id="lsave" type="button">Kaydet</button>
-      <a class="btn" href="ogretmen.html?o=tasarim-11">Öğretmen notunu aç</a>
-      <button class="btn" id="lexport" type="button">Bağlantıları dışa aktar</button>
-      <span id="lmsg" class="lmsg"></span>
-    </div>
-    <textarea id="lout" class="lout" hidden readonly rows="4"></textarea>
-  </section>
 </main>
 <footer class="foot">
   <img class="flogo" src="assets/logo.png" alt="Küçükçekmece Belediyesi">

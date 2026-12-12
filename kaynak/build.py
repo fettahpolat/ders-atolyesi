@@ -301,7 +301,7 @@ def flow_html(skey, d):
   <p class="note">Sırayla ilerle. Her adımı bitirince sağdaki tiki işaretle; sıradaki adım öne çıkar.</p>
   <ol class="flist">{''.join(out)}</ol>
   <div class="factions">
-    <button class="btn fedit" type="button">Bağlantıları düzenle</button>
+    <a class="btn fedit" href="ogretmen.html?o={skey}">Öğretmen panelinde düzenle</a>
     <button class="btn freset" type="button">Akışı sıfırla</button>
   </div>
 </section>"""
@@ -325,11 +325,11 @@ def build_session(skey):
     </div>
   </section>
 
-  {f'''<section class="panel">
-    <h3>Tinkercad anlatım videosu</h3>
-    <video class="vid" src="{STUDENT[skey]["video"]}" controls preload="metadata" playsinline></video>
+  {f'''<details class="panel vpanel">
+    <summary><span class="vt">Tinkercad anlatım videosu</span><span class="vhint">aç</span></summary>
+    <video class="vid" src="{STUDENT[skey]["video"]}" controls preload="none" playsinline></video>
     <p class="note">{esc(STUDENT[skey].get("video_note", ""))}</p>
-  </section>''' if skey in STUDENT and STUDENT[skey].get("video") else ""}
+  </details>''' if skey in STUDENT and STUDENT[skey].get("video") else ""}
 
   {flow_html(skey, d)}
 
@@ -352,11 +352,11 @@ def build_session(skey):
     <ol class="slidelist">{sl}</ol>
   </section>
 
-  {f'''<section class="panel">
-    <h3>Ders videosu</h3>
-    <video class="vid" src="{d["video"]}" controls preload="metadata" playsinline></video>
+  {f'''<details class="panel vpanel">
+    <summary><span class="vt">Ders videosu</span><span class="vhint">aç</span></summary>
+    <video class="vid" src="{d["video"]}" controls preload="none" playsinline></video>
     <p class="note">{esc(d.get("video_note", ""))}</p>
-  </section>''' if d.get("video") else ""}
+  </details>''' if d.get("video") else ""}
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
@@ -364,29 +364,6 @@ def build_session(skey):
     <p><b>Çalışmazsa:</b> {esc(d['backup'])}</p>
   </section>
 
-  <section class="panel tonly" data-sk="{skey}"
-    data-def-kahoot="{esc(d['kahoot'].get('url') or '')}"
-    data-def-arac="{esc(d.get('tool_url') or '')}" hidden>
-    <h3>Öğretmen · bu oturumun bağlantıları</h3>
-    <p class="note">Bağlantıları buraya yapıştır ve kaydet. Ders akışındaki düğmeler ve
-    tahta sunumunun üst çubuğu bunları kullanır. Buraya yazdığın adres, hazır gelen
-    araç adresinin yerine geçer.</p>
-    <div class="lfield"><label for="l-kahoot">Kahoot</label>
-      <input type="url" id="l-kahoot" data-k="kahoot" placeholder="https://create.kahoot.it/..."></div>
-    <div class="lfield"><label for="l-video">Video</label>
-      <input type="url" id="l-video" data-k="video" placeholder="https://..."></div>
-    <div class="lfield"><label for="l-arac">Araç</label>
-      <input type="url" id="l-arac" data-k="arac" placeholder="Tinkercad, Quick Draw vb. adresi"></div>
-    <div class="lfield"><label for="l-ek">Ek bağlantı</label>
-      <input type="url" id="l-ek" data-k="ek" placeholder="https://..."></div>
-    <div class="lactions">
-      <button class="btn primary" id="lsave" type="button">Kaydet</button>
-      <a class="btn" href="ogretmen.html?o={skey}">Öğretmen notunu aç</a>
-      <button class="btn" id="lexport" type="button">Bağlantıları dışa aktar</button>
-      <span id="lmsg" class="lmsg"></span>
-    </div>
-    <textarea id="lout" class="lout" hidden readonly rows="4"></textarea>
-  </section>
 </main>
 {FOOT}"""
     return page(f"Oturum {d['no']} · {d['title']}", body,
@@ -408,8 +385,9 @@ def build_student(skey):
     st = STUDENT[skey]
     d = SESSIONS[skey]
     c = COURSES[d["course"]]
-    vid = (f'<div class="sart"><video class="vid" src="{st["video"]}" controls '
-           f'preload="metadata" playsinline></video></div>') if st.get("video") else ""
+    vid = (f'<details class="vwrap"><summary>Anlatım videosunu aç</summary>'
+           f'<video class="vid" src="{st["video"]}" controls preload="none" playsinline>'
+           f'</video></details>') if st.get("video") else ""
     cards = [f"""<section class="sstep on" data-i="0">
   <span class="sno">Başlamadan</span>
   <h2>{esc(st['title'])}</h2>
@@ -540,25 +518,99 @@ def teacher_note_html(skey):
 def build_teacher():
     pin = SITE["teacher_pin"]
     payload = {k: xor_pack(teacher_note_html(k), pin) for k in SESSIONS}
-    index_items = "".join(
-        f'<li><a href="#" data-o="{k}">Oturum {SESSIONS[k]["no"]} · {esc(SESSIONS[k]["title"])}'
-        f'<span class="cg">{esc(COURSES[SESSIONS[k]["course"]]["title"])}</span></a></li>'
-        for k in SESSIONS)
-    body = f"""{header(0, [("Öğretmen bölümü", None)])}
+
+    meta = {}
+    for k, d in SESSIONS.items():
+        c = COURSES[d["course"]]
+        meta[k] = {
+            "ders": c["title"], "sinif": c["grade"], "no": d["no"], "baslik": d["title"],
+            "renk": c["accent"], "renks": c["accent_soft"],
+            "adimlar": [{"k": s["k"], "t": s["t"], "s": s["s"]} for s in flow_steps(k, d)],
+            "def": {"kahoot": d["kahoot"].get("url") or "", "arac": d.get("tool_url") or ""},
+        }
+
+    kartlar = []
+    for key, c in COURSES.items():
+        oturumlar = sorted([k for k in SESSIONS if SESSIONS[k]["course"] == key],
+                           key=lambda k: SESSIONS[k]["no"])
+        if not oturumlar:
+            continue
+        lis = "".join(
+            f'<li><button class="pick" type="button" data-o="{k}">'
+            f'<span class="pno">{SESSIONS[k]["no"]}</span>'
+            f'<span class="ptt">{esc(SESSIONS[k]["title"])}</span></button></li>'
+            for k in oturumlar)
+        kartlar.append(f"""<section class="pcourse" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+  <h3><span class="cgrade">{esc(c['grade'])}</span>{esc(c['title'])}</h3>
+  <ul class="plist">{lis}</ul>
+</section>""")
+
+    body = f"""{header(0, [("Öğretmen paneli", None)])}
 <main class="wrap">
   <section id="gate" class="gate">
-    <h1>Öğretmen bölümü</h1>
-    <p>Öğretmen notu ve bu haftanın anlatım rehberi burada.
+    <h1>Öğretmen paneli</h1>
+    <p>Dersin akışını, bağlantılarını ve öğretmen notunu buradan düzenlersin.
     Yukarıdaki <b>Öğretmen</b> düğmesinden şifreyi gir.</p>
   </section>
+
   <section id="vault" hidden>
-    <nav class="tnindex"><h3>Hazır oturumlar</h3><ul>{index_items}</ul></nav>
-    <div id="tncontent"></div>
+    <section class="phead">
+      <h1>Öğretmen paneli</h1>
+      <p class="note">Bir oturum seç, ders akışını kendine göre ayarla. Yaptığın
+      değişiklikler bu tarayıcıda saklanır, derste oturum sayfası onları kullanır.</p>
+    </section>
+    <div class="pcourses">{''.join(kartlar)}</div>
+
+    <div id="pwork" hidden>
+      <section class="panel pselhead">
+        <span class="cgrade" id="p-grade"></span>
+        <h2 id="p-title"></h2>
+        <div class="actions">
+          <a class="btn primary" id="p-open" href="#">Oturum sayfasını aç</a>
+          <button class="btn" id="p-close" type="button">Başka oturum seç</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Ders akışı adımları</h3>
+        <p class="note">Bu derste kullanmayacağın adımın tikini kaldır; oturum
+        sayfasındaki akıştan çıkar. Sıralama ders işleyişine göre sabittir.</p>
+        <ul class="ptoggles" id="p-steps"></ul>
+        <div class="lactions">
+          <button class="btn" id="p-allon" type="button">Hepsini aç</button>
+          <button class="btn" id="p-reset" type="button">Varsayılana dön</button>
+          <span id="p-smsg" class="lmsg"></span>
+        </div>
+      </section>
+
+      <section class="panel" id="p-links">
+        <h3>Bağlantılar</h3>
+        <p class="note">Buraya yazdığın adres, hazır gelenin yerine geçer. Boş
+        bırakırsan hazır olan kullanılır.</p>
+        <div class="lfield"><label for="l-kahoot">Kahoot</label>
+          <input type="url" id="l-kahoot" data-k="kahoot" placeholder="https://create.kahoot.it/..."></div>
+        <div class="lfield"><label for="l-video">Video</label>
+          <input type="url" id="l-video" data-k="video" placeholder="https://..."></div>
+        <div class="lfield"><label for="l-arac">Araç</label>
+          <input type="url" id="l-arac" data-k="arac" placeholder="Tinkercad, Quick Draw vb. adresi"></div>
+        <div class="lfield"><label for="l-ek">Ek bağlantı</label>
+          <input type="url" id="l-ek" data-k="ek" placeholder="https://..."></div>
+        <div class="lactions">
+          <button class="btn primary" id="lsave" type="button">Kaydet</button>
+          <button class="btn" id="lexport" type="button">Dışa aktar</button>
+          <span id="lmsg" class="lmsg"></span>
+        </div>
+        <textarea id="lout" class="lout" hidden readonly rows="4"></textarea>
+      </section>
+
+      <div id="tncontent"></div>
+    </div>
   </section>
 </main>
 {FOOT}
-<script id="tdata" type="application/json">{json.dumps(payload)}</script>"""
-    return page("Öğretmen bölümü", body, script='<script>initVault();</script>')
+<script id="tdata" type="application/json">{json.dumps(payload)}</script>
+<script id="fdata" type="application/json">{json.dumps(meta, ensure_ascii=False)}</script>"""
+    return page("Öğretmen paneli", body, script='<script>initPanel();</script>')
 
 # ------------------------------------------------------------------ URET
 
