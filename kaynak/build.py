@@ -327,7 +327,7 @@ def flow_steps(skey, d):
         steps.append({"k": "arac", "t": f"{tname} görevini aç" if tname and tname != "—"
                       else "Bilgisayar görevini aç",
                       "s": "Önce sen göster, sonra öğrenciler yapsın"
-                           + (f" · açılmazsa {d['backup_link'][0]}" if d.get("backup_link") else ""),
+                           + (f" · açılmazsa {' ya da '.join(t for t, _ in backup_links(d))}" if backup_links(d) else ""),
                       "href": d.get("tool_url"), "blank": True, "need": "arac"})
     steps.append({"k": "kahoot", "t": "Kahoot'u başlat",
                   "s": f"{d['kahoot']['count']} soru · öğrenciler PIN ve takma adla katılır",
@@ -382,11 +382,16 @@ def student_corner(skey, d):
 
   """
 
+def backup_links(d):
+    bl = d.get("backup_link")
+    if not bl:
+        return []
+    return [bl] if isinstance(bl, tuple) else list(bl)
+
 def backup_html(d):
     txt = esc(d["backup"])
-    bl = d.get("backup_link")
-    if bl:
-        txt = txt.replace(esc(bl[0]), f'<a href="{esc(bl[1])}">{esc(bl[0])}</a>', 1)
+    for t, h in backup_links(d):
+        txt = txt.replace(esc(t), f'<a href="{esc(h)}">{esc(t)}</a>', 1)
     return txt
 
 def build_session(skey):
@@ -757,6 +762,41 @@ def build_makine():
         "gösterir, sonra makine yeni resimleri tahmin eder ve puan çıkar. Büyük resimli, iri düğmeli bir sınıf etkinliği.")
         + "\n" + MAKINE_CSS, script='<script src="js/makine.js"></script>')
 
+CIZIM_CSS = """<style>
+.czcall{font-size:clamp(22px,3vw,30px);font-weight:800;margin:6px 0 12px}
+.czwrap{position:relative;max-width:640px;margin:0 auto 14px}
+#czcv{display:block;width:100%;aspect-ratio:640/440;background:#fff;border:3px dashed var(--ac);border-radius:16px;touch-action:none;cursor:crosshair}
+.czhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--mut);font-size:19px;pointer-events:none}
+.mbtns button:disabled{opacity:.4;cursor:default}
+.czraf{margin-top:20px;text-align:left;display:grid;gap:8px}
+.czrow{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.czrow b{display:block;font-size:15px;margin-bottom:4px}
+.czrow b i{font-style:normal;color:var(--mut);font-weight:600}
+.czth{display:flex;flex-wrap:wrap;gap:6px;min-height:44px}
+.czth canvas{background:#fff;border:1px solid var(--line);border-radius:6px;width:64px;height:44px}
+.czbar{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;max-width:460px;margin:6px auto;text-align:left;font-size:17px}
+.czbar .mbar{margin:0}
+.czbar b{text-align:right}
+.czalt{margin-top:18px}
+.czalt button{font-size:16px;min-width:0;padding:10px 16px}
+</style>"""
+
+def build_cizim():
+    c = COURSES["dijital"]
+    body = f"""{header(0, [(c['title'], 'dijital.html'), ("Oturum 11", 'dijital-11.html'), ("Çizimi Tahmin Et", None)])}
+<main class="wrap mo" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+  <span class="cgrade">{esc(c['grade'])} · Oturum 11 · Çizim oyunu</span>
+  <h1>Çizimi Tahmin Et</h1>
+  <p class="lead">Bu makine hiçbir çizimi tanımıyor. Önce ona güneş, ev ve balık çizerek öğret. Sonra yeni bir çizim yap, bakalım ne olduğunu bilecek mi?</p>
+  <div class="mstage" id="cz"></div>
+</main>
+{FOOT}"""
+    return page("Çizimi Tahmin Et", body, extra_head=search_meta(
+        "Çocuklar için çizim tanıma oyunu: öğrenci makineye güneş, ev ve balık çizimleri öğretir, "
+        "sonra yeni bir çizim yapar ve makine ne olduğunu tahmin eder. Büyük çizim alanı, iri düğmeler, "
+        "akıllı tahtada parmakla çizilebilen bir sınıf etkinliği.")
+        + "\n" + MAKINE_CSS + "\n" + CIZIM_CSS, script='<script src="js/cizim.js"></script>')
+
 # ------------------------------------------------------------------ URET
 
 def main():
@@ -772,6 +812,7 @@ def main():
     files["ogretmen.html"] = build_teacher()
     files["defter.html"] = build_defter()
     files["makineye-ogret.html"] = build_makine()
+    files["cizimi-tahmin.html"] = build_cizim()
     for name, content in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(content)

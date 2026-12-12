@@ -20,6 +20,7 @@ ogrenci-<ders>-<no>.html öğrenci adım adım sayfası
 ogretmen.html           öğretmen notları (şifreli)
 defter.html             tüm oturumların sınıf defteri metinleri
 makineye-ogret.html     Dijital Dünya 11 için yedek sınıf oyunu
+cizimi-tahmin.html      Dijital Dünya 11 çizim tahmin oyunu (internet gerekmez)
 assets/                 logo, videolar, sesler
 css/ js/                stil ve betikler
 ```

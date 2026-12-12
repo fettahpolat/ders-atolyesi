@@ -1052,13 +1052,12 @@ SESSIONS["dijital-11"] = {
     "aim": "Yapay zekânın sihir olmadığını, örneklere bakarak öğrendiğini ve "
            "yanılabileceğini açıklamak.",
     "tool": "AI for Oceans (code.org)",
-    "backup": "Site açılmazsa AutoDraw açılır (belediye ağında açılıyor): çocuklar bir şey "
-              "çizer, makinenin tahminine bakar. Hiç internet yoksa bu sitedeki Makineye Öğret "
-              "oyunu oynanır; aynı fikri anlatır.",
-    "backup_link": ("Makineye Öğret", "makineye-ogret.html"),
+    "backup": "Site açılmazsa bu sitedeki Çizimi Tahmin Et ya da Makineye Öğret oyunu oynanır; "
+              "ikisi de aynı fikri anlatır ve internet gerektirmez.",
+    "backup_link": [("Çizimi Tahmin Et", "cizimi-tahmin.html"), ("Makineye Öğret", "makineye-ogret.html")],
     "tool_open": "AI for Oceans'ı aç",
     "tool_name": "AI for Oceans",
-    "student_links": [("AutoDraw (çizimini tanıyan site)", "https://www.autodraw.com/"),
+    "student_links": [("Çizimi Tahmin Et (çizim oyunu)", "cizimi-tahmin.html"),
                       ("Makineye Öğret (yedek oyun)", "makineye-ogret.html")],
     "notebook": {
         "kazanim": "Yapay zekânın örneklerden öğrendiğini açıklar. Tahmin yaptığını "
@@ -1105,8 +1104,8 @@ SESSIONS["dijital-11"] = {
                    "Bir doğru tahmini kâğıda yazdım.",
                    "Bir yanlış tahmini kâğıda yazdım."],
          "extra": "Erken bitirdiysen: makineye önce az, sonra çok örnek öğret; "
-                  "hangisinde daha çok doğru bildiğini tek cümleyle yaz. Sonra "
-                  "AutoDraw'da hızlıca bir hayvan çiz; makine çizimini tanıdı mı, kâğıdına yaz."},
+                  "hangisinde daha çok doğru bildiğini tek cümleyle yaz. Sonra Çizimi Tahmin Et "
+                  "oyununda makineye öğrettiğin bir şeyi çiz; doğru bildi mi, kâğıdına yaz."},
         {"kind": "gunluk",
          "question": "Makine neden bazen yanlış tahmin etti?",
          "closing": "Üç kelime: örnek görür, ortak şeyi yakalar, yine de yanılır."},
