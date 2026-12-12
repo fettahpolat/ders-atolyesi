@@ -323,8 +323,10 @@ def flow_steps(skey, d):
                       "s": "Sessiz, altyazılı — altyazıları sesli okut",
                       "href": f"tahta-{skey}.html#{vi + 1}", "blank": False})
     if skey in STUDENT and STUDENT[skey].get("video"):
-        steps.append({"k": "tvideo", "t": "Tinkercad videosunu göster",
-                      "s": "43 saniye, sesli ve altyazılı — önce bunu izlet",
+        vt, vs = STUDENT[skey].get("video_step", ("Tinkercad videosunu göster",
+                                                    "43 saniye, sesli ve altyazılı — önce bunu izlet"))
+        steps.append({"k": "tvideo", "t": vt,
+                      "s": vs,
                       "href": f"ogrenci-{skey}.html#1", "blank": False})
     if skey in STUDENT:
         steps.append({"k": "ogrenci", "t": "Öğrenci adım adım sayfasını aç",
@@ -467,6 +469,13 @@ def slide_label(s):
 
 # ------------------------------------------------------------------ OGRENCI ADIM ADIM
 
+def ses_attr(skey, i):
+    """Hazir ses dosyasi varsa onu calar; yoksa tarayici kendi Turkce sesiyle okur."""
+    f = f"assets/ses/{skey}-{i:02d}.mp3"
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", f)):
+        return f'data-a="{f}"'
+    return 'data-tts="1"'
+
 def build_student(skey):
     st = STUDENT[skey]
     d = SESSIONS[skey]
@@ -478,7 +487,7 @@ def build_student(skey):
   <span class="sno">Başlamadan</span>
   <h2>{esc(st['title'])}</h2>
   <p class="slead">{esc(st['intro'])}</p>
-  <button class="say" type="button" data-a="assets/ses/{skey}-00.mp3">
+  <button class="say" type="button" {ses_attr(skey, 0)}>
     <span class="sayi">▶</span> Dinle</button>
   {vid}
 </section>"""]
@@ -487,7 +496,7 @@ def build_student(skey):
   <span class="sno">Adım {i} / {len(st['steps'])}</span>
   <h2>{esc(s['t'])}</h2>
   <p class="slead">{esc(s['d'])}</p>
-  <button class="say" type="button" data-a="assets/ses/{skey}-{i:02d}.mp3">
+  <button class="say" type="button" {ses_attr(skey, i)}>
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart">{s['svg']}</div>
   <p class="sstuck"><b>Takılırsan:</b> {esc(s['stuck'])}</p>

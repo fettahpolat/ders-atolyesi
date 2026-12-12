@@ -1121,3 +1121,112 @@ SESSIONS["dijital-12"] = {
     "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                    "gönüllü bir öğrenci sesli okur."),
 }
+
+
+# ---------------------------------------------------------------- OTURUM 12 DERS AKIŞI (oturum 11 düzeni)
+
+SESSIONS["dijital-12"]["kahoot"]["url"] = "https://create.kahoot.it/creator/e9d2cbc4-7815-4319-a4d6-3fac2febc7bb"
+SESSIONS["dijital-12"]["backup_link"] = [("Yapay Zekâ Avı", "yz-avi.html")]
+SESSIONS["dijital-12"]["backup"] = ("Öneri Makinesi açılmazsa bu sitedeki Yapay Zekâ Avı oynanır; o da aynı fikri anlatır. "
+                                    "Bilgisayarlar çalışmazsa iki oyun öğretmen ekranından sınıfça oynanır, "
+                                    "kartlar parmak kaldırarak cevaplanır.")
+
+
+def _ekran(ic, etiket=""):
+    """Öğrenci adım çizimleri için basit tarayıcı penceresi."""
+    alt = (f'<text x="320" y="326" text-anchor="middle" font-size="20" fill="#7d746a">{etiket}</text>'
+           if etiket else "")
+    return ('<svg viewBox="0 0 640 340" role="img" aria-label="' + (etiket or "ekran") + '">'
+            '<rect x="70" y="20" width="500" height="280" rx="14" fill="none" stroke="#111" stroke-width="6"/>'
+            '<line x1="70" y1="58" x2="570" y2="58" stroke="#111" stroke-width="4"/>'
+            '<circle cx="94" cy="39" r="6" fill="#111"/><circle cx="114" cy="39" r="6" fill="#111"/>'
+            '<circle cx="134" cy="39" r="6" fill="#111"/>' + ic + alt + '</svg>')
+
+
+def _kart(x, y, emoji, secili=False, w=96, h=70):
+    renk = "#0e7490" if secili else "#111"
+    k = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{"#e0f7fa" if secili else "none"}" stroke="{renk}" stroke-width="4"/>'
+    k += f'<text x="{x + w / 2}" y="{y + h / 2 + 12}" text-anchor="middle" font-size="32">{emoji}</text>'
+    if secili:
+        k += f'<text x="{x + w - 8}" y="{y + 18}" text-anchor="end" font-size="15" font-weight="700" fill="#0e7490">izledin</text>'
+    return k
+
+
+_izgara = "".join(_kart(110 + (i % 4) * 108, 80 + (i // 4) * 80,
+                        ["🍪", "🥋", "🐶", "🚀", "🐼", "👩‍🚀", "🐬", "🚴"][i]) for i in range(8))
+_secimli = "".join(_kart(110 + (i % 4) * 108, 80 + (i // 4) * 80,
+                         ["🍪", "🥋", "🐶", "🚀", "🐼", "👩‍🚀", "🐬", "🚴"][i], secili=i in (0, 2, 4, 6))
+                   for i in range(8))
+_oktik = ('<path d="M 520 270 L 470 220" stroke="#16a34a" stroke-width="7"/>'
+          '<path d="M 476 236 l -10 -20 l 20 6 z" fill="#16a34a"/>')
+
+STUDENT["dijital-12"] = {
+    "title": "Öneri Makinesi",
+    "intro": "Bir video sitesinin seni nasıl tanıdığını kendin göreceksin. Önce videoları seçeceksin, "
+             "sonra makinenin sana ne önerdiğine bakacaksın. Takılırsan parmak kaldır.",
+    "steps": [
+        {"t": "Öneri Makinesi'ni aç",
+         "d": "Oturum sayfasındaki Öğrenci köşesinden “Öneri Makinesi'ni aç” düğmesine bas. Ekranda video kartları göreceksin.",
+         "stuck": "Sayfa açılmazsa öğretmenine söyle; o tahtadan açar, sınıfça oynarız.",
+         "svg": _ekran(_izgara, "Öneri Makinesi")},
+        {"t": "İzlemek istediğin 5 videoyu seç",
+         "d": "Hangi videoyu gerçekten izlemek isterdin? Ona tıkla. Tıkladığın kartta “izledin” yazar. 5 tane seçince makine düşünmeye başlar.",
+         "stuck": "Yanlış karta tıkladıysan sorun değil, devam et. Sonunda “Baştan başla” var.",
+         "svg": _ekran(_secimli, "5 video seç")},
+        {"t": "Makinenin önerilerine bak",
+         "d": "“Makinenin önerileri” bölümünde senin için seçtiği 3 video çıkar. Hangi türden videolar geldi? Seçtiklerine benziyor mu?",
+         "stuck": "Öneriler çıkmadıysa 5 video seçtiğinden emin ol.",
+         "svg": _ekran("".join(_kart(150 + i * 120, 110, e, w=100, h=80) for i, e in enumerate(["🐱", "🐧", "🦜"]))
+                       + '<text x="320" y="240" text-anchor="middle" font-size="24" font-weight="700" fill="#111">Senin için seçtikleri</text>',
+                       "3 öneri")},
+        {"t": "“Neden?” yazısını oku",
+         "d": "Mavi kutuda makinenin nasıl tahmin ettiği yazıyor: kaç tane hangi türden video seçtiğini sayıyor. Seni sadece tıkladıklarından tanıyor.",
+         "stuck": "Okuyamadıysan arkadaşınla birlikte sesli oku.",
+         "svg": _ekran('<rect x="110" y="90" width="420" height="110" rx="12" fill="#e0f7fa" stroke="#0e7490" stroke-width="4"/>'
+                       '<text x="320" y="135" text-anchor="middle" font-size="22" fill="#111">5 videonun 3 tanesinde</text>'
+                       '<text x="320" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#111">hayvan videosu seçtin.</text>',
+                       "makine sayıyor")},
+        {"t": "Çubuklara bak",
+         "d": "Altta “Makinenin senin hakkında öğrendikleri” çubukları var. En uzun çubuk, makinenin senin en çok sevdiğini düşündüğü tür.",
+         "stuck": "Çubuklar görünmüyorsa sayfayı aşağı kaydır.",
+         "svg": _ekran("".join(f'<text x="130" y="{105 + i * 48}" font-size="20" fill="#111">{t}</text>'
+                               f'<rect x="230" y="{86 + i * 48}" width="{w}" height="24" rx="6" fill="#0e7490"/>'
+                               for i, (t, w) in enumerate([("Hayvan", 260), ("Spor", 90), ("Uzay", 40), ("Mutfak", 0)])),
+                       "en uzun çubuk = tahmin")},
+        {"t": "Bir öneriye tıkla, ne değişti?",
+         "d": "Önerilerden birine tıkla, izlemiş ol. Makine hemen yeni öneriler getirir. İki kez daha dene. Öneriler hep aynı türden mi geliyor?",
+         "stuck": "Ekranda bir not çıkarsa oku: makine başka türleri hiç göstermiyor.",
+         "svg": _ekran("".join(_kart(150 + i * 120, 110, e, w=100, h=80, secili=i == 0) for i, e in enumerate(["🐱", "🐧", "🦜"]))
+                       + _oktik.replace("520 270 L 470 220", "220 270 L 200 200").replace("476 236", "206 216"),
+                       "tıkla, öneriler değişsin")},
+        {"t": "Baştan başla, bu kez farklı seç",
+         "d": "“Baştan başla” düğmesine bas. Bu sefer bilerek başka türden videolar seç. Öneriler de değişti mi? Arkadaşının önerileriyle karşılaştır.",
+         "stuck": "Düğmeyi bulamazsan sayfanın en altına bak.",
+         "svg": _ekran('<rect x="220" y="130" width="200" height="64" rx="12" fill="none" stroke="#111" stroke-width="6"/>'
+                       '<text x="320" y="171" text-anchor="middle" font-size="24" font-weight="700" fill="#111">Baştan başla</text>',
+                       "yeniden dene")},
+        {"t": "Yapay Zekâ Avı'nı oyna",
+         "d": "Öğrenci köşesinden “Yapay Zekâ Avı” oyununu aç. Her kartta bir şey var: içinde yapay zekâ var mı, yok mu? Öğreniyor ve tahmin ediyorsa vardır.",
+         "stuck": "Emin olamadığın kartta kendine sor: bu şey benden öğreniyor mu?",
+         "svg": _ekran('<rect x="200" y="80" width="240" height="120" rx="12" fill="none" stroke="#111" stroke-width="5"/>'
+                       '<text x="320" y="150" text-anchor="middle" font-size="44">⌨️</text>'
+                       '<rect x="160" y="216" width="150" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'
+                       '<text x="235" y="248" text-anchor="middle" font-size="18" font-weight="700" fill="#111">Yapay zekâ var</text>'
+                       '<rect x="330" y="216" width="150" height="50" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>'
+                       '<text x="405" y="248" text-anchor="middle" font-size="18" font-weight="700" fill="#111">Yapay zekâ yok</text>',
+                       "Yapay Zekâ Avı")},
+        {"t": "Evindeki görünmez asistanları yaz",
+         "d": "Kâğıdına evinde olan 3 görünmez asistanı yaz. Her birinin yanına ne yaptığını tek cümleyle ekle. Örnek: Telefon yüzümü tanıyıp açılıyor.",
+         "stuck": "Aklına gelmiyorsa telefonu, televizyonu ve haritayı düşün.",
+         "svg": ('<svg viewBox="0 0 640 340" role="img" aria-label="Kâğıda yazılan liste">'
+                 '<rect x="190" y="30" width="260" height="280" fill="none" stroke="#111" stroke-width="6"/>'
+                 + "".join(f'<text x="215" y="{100 + i * 70}" font-size="26" font-weight="700" fill="#111">{i + 1}.</text>'
+                           f'<line x1="250" y1="{102 + i * 70}" x2="425" y2="{102 + i * 70}" stroke="#cfc6b8" stroke-width="4"/>'
+                           for i in range(3))
+                 + '</svg>')},
+    ],
+}
+STUDENT["dijital-12"]["video"] = "assets/dijital-12-oneri.mp4"
+STUDENT["dijital-12"]["video_note"] = ("41 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.")
+STUDENT["dijital-12"]["video_step"] = ("Öneri Makinesi videosunu göster",
+                                       "41 saniye, sessiz ve altyazılı — önce bunu izlet")

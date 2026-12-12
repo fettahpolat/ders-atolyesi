@@ -368,6 +368,7 @@ function initSteps() {
 
   function stopAudio() {
     audio.pause();
+    if (window.speechSynthesis) speechSynthesis.cancel();
     document.querySelectorAll('.say.on').forEach(function (b) {
       b.classList.remove('on'); b.querySelector('.sayi').textContent = '▶';
     });
@@ -405,13 +406,28 @@ function initSteps() {
     var wasOn = b.classList.contains('on');
     stopAudio();
     if (wasOn) return;
-    audio.src = b.dataset.a;
-    audio.play().then(function () {
-      b.classList.add('on'); b.querySelector('.sayi').textContent = '❚❚';
-    }, function () {
+    function acik() { b.classList.add('on'); b.querySelector('.sayi').textContent = '❚❚'; }
+    function olmadi() {
       b.querySelector('.sayi').textContent = '▶';
       b.lastChild.textContent = ' Ses açılmadı';
-    });
+    }
+    function oku() {
+      /* Hazir ses dosyasi yoksa tarayicinin kendi Turkce sesi okur. */
+      if (!window.speechSynthesis) { olmadi(); return; }
+      var kart = b.closest('.sstep'), parca = [];
+      ['h2', '.slead', '.sstuck'].forEach(function (q) {
+        var el = kart && kart.querySelector(q); if (el) parca.push(el.textContent);
+      });
+      var u = new SpeechSynthesisUtterance(parca.join('. '));
+      u.lang = 'tr-TR'; u.rate = 0.95;
+      var tr = speechSynthesis.getVoices().filter(function (v) { return /^tr/i.test(v.lang); })[0];
+      if (tr) u.voice = tr;
+      u.onend = stopAudio; u.onerror = stopAudio;
+      speechSynthesis.speak(u); acik();
+    }
+    if (b.dataset.tts || !b.dataset.a) { oku(); return; }
+    audio.src = b.dataset.a;
+    audio.play().then(acik, oku);
   });
   audio.addEventListener('ended', stopAudio);
 
