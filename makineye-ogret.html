@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makineye Öğret · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css">
+<meta name="claude:search" content="Çocuklar için makine öğrenmesi oyunu: öğrenci makineye meyve ve meyve olmayan resim örnekleri gösterir, sonra makine yeni resimleri tahmin eder ve puan çıkar. Büyük resimli, iri düğmeli bir sınıf etkinliği.">
+<style>
+.mo{max-width:760px;margin:0 auto}
+.mo h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,42px);margin:6px 0 8px;letter-spacing:-.5px}
+.mo .lead{font-size:19px;color:var(--ink2);margin:0 0 22px}
+.mstage{background:var(--card);border:2px solid var(--ac);border-radius:18px;padding:26px;text-align:center}
+.mstep{font-size:14px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ac)}
+.memo{font-size:min(26vh,150px);line-height:1.1;margin:8px 0 2px}
+.mname{font-size:24px;font-weight:700;margin-bottom:18px}
+.mq{font-size:20px;margin:0 0 16px}
+.mbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mbtns button{font:inherit;font-size:21px;font-weight:700;padding:14px 26px;border-radius:14px;border:2px solid var(--ink);background:#fff;cursor:pointer;min-width:190px}
+.mbtns button.yes{background:#dcfce7;border-color:#16a34a}
+.mbtns button.no{background:#fee2e2;border-color:#dc2626}
+.mbtns button.go{background:var(--ink);color:#fff}
+.mguess{display:inline-block;font-size:24px;font-weight:800;padding:10px 20px;border-radius:12px;background:var(--acs);margin:0 0 16px}
+.mbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:18px 0 0}
+.mbar span{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;text-align:left}
+.mcol{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:62px}
+.mcol b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.mcol div{font-size:30px;letter-spacing:4px}
+.mscore{font-size:min(14vh,84px);font-weight:800;color:var(--ac);line-height:1;margin:6px 0}
+.mtip{font-size:18px;color:var(--ink2);margin:14px auto 20px;max-width:560px}
+</style>
+</head>
+<body class="" data-tk="l+MgUjog">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo-mark.png" alt="Küçükçekmece Belediyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <nav class="crumbs"><a href="dijital.html">Dijital Dünya 101</a><i>/</i><a href="dijital-11.html">Oturum 11</a><i>/</i><span>Makineye Öğret</span></nav>
+  <div class="tctl">
+    <span class="tbadge" hidden>Öğretmen modu</span>
+    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+    <form id="tform" class="tpop" hidden autocomplete="off">
+      <label for="pin">Öğretmen şifresi</label>
+      <div class="trow">
+        <input type="password" id="pin" placeholder="Şifre">
+        <button class="btn primary" type="submit">Aç</button>
+      </div>
+      <p id="gerr" class="gerr" hidden>Şifre yanlış.</p>
+    </form>
+  </div>
+</header>
+<main class="wrap mo" style="--ac:#0e7490;--acs:#cffafe">
+  <span class="cgrade">4. sınıf · Oturum 11 · Yedek oyun</span>
+  <h1>Makineye Öğret</h1>
+  <p class="lead">Bu makine meyveleri tanımıyor. Ona örnek göstererek sen öğreteceksin. Sonra yeni resimlerde ne kadar doğru tahmin ettiğine bakacağız.</p>
+  <div class="mstage" id="ms"></div>
+</main>
+<footer class="foot">
+  <img class="flogo" src="assets/logo.png" alt="Küçükçekmece Belediyesi">
+  <span class="fname">Kemal Çebi</span>
+  <span class="ftitle">Küçükçekmece Belediye Başkanı</span>
+  <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi</span>
+</footer>
+<script src="js/site.js"></script>
+<script>initTeacherBar();</script>
+<script src="js/makine.js"></script>
+</body>
+</html>

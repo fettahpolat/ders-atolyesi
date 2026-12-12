@@ -18,6 +18,8 @@ dijital.html            Dijital Dünya 101 müfredatı
 tahta-<ders>-<no>.html  tahta sunumu (akıllı tahta, tam ekran)
 ogrenci-<ders>-<no>.html öğrenci adım adım sayfası
 ogretmen.html           öğretmen notları (şifreli)
+defter.html             tüm oturumların sınıf defteri metinleri
+makineye-ogret.html     Dijital Dünya 11 için yedek sınıf oyunu
 assets/                 logo, videolar, sesler
 css/ js/                stil ve betikler
 ```

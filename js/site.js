@@ -4,9 +4,17 @@
 document.addEventListener('click', function (e) {
   var b = e.target.closest('.cbtn');
   if (!b) return;
-  var el = document.getElementById(b.dataset.t);
-  if (!el) return;
-  var txt = el.textContent.trim();
+  var txt;
+  if (b.dataset.both) {
+    var ids = b.dataset.both.split('|');
+    var a1 = document.getElementById(ids[0]), a2 = document.getElementById(ids[1]);
+    if (!a1 || !a2) return;
+    txt = 'Kazanım: ' + a1.textContent.trim() + '\nEtkinlik: ' + a2.textContent.trim();
+  } else {
+    var el = document.getElementById(b.dataset.t);
+    if (!el) return;
+    txt = el.textContent.trim();
+  }
   var done = function () {
     var old = b.textContent;
     b.textContent = 'Kopyalandı';
@@ -45,6 +53,7 @@ function initBoard() {
       if (vv && vv !== v && !vv.paused) vv.pause();
     });
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+    document.dispatchEvent(new CustomEvent('slide', { detail: i }));
   }
   var start = parseInt((location.hash || '').slice(1), 10);
   show(isNaN(start) ? 0 : start - 1);
@@ -62,19 +71,22 @@ function initBoard() {
 
   document.addEventListener('keydown', function (e) {
     if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'Escape') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
     else if (e.key === 'Home') show(0);
     else if (e.key === 'End') show(slides.length - 1);
     else if (e.key === 'f' || e.key === 'F') document.getElementById('fs').click();
   });
+  initTools();
   /* dokunmatik tahta: sag/sol yariya dokunma */
   window.addEventListener('hashchange', function () {
     var n = parseInt((location.hash || '').slice(1), 10);
     if (!isNaN(n) && n - 1 !== i) show(n - 1);
   });
   document.querySelector('.stage').addEventListener('click', function (e) {
-    if (e.target.closest('a,button')) return;
+    if (e.target.closest('a,button,video,.pentools')) return;
+    if (document.body.classList.contains('drawing')) return;
     show(e.clientX > window.innerWidth / 2 ? i + 1 : i - 1);
   });
 }
@@ -336,9 +348,11 @@ function initSteps() {
     if (ep) ep.disabled = (i === 0);
     if (en) en.disabled = (i === cards.length - 1);
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+    document.dispatchEvent(new CustomEvent('slide', { detail: i }));
   }
   var start = parseInt((location.hash || '').slice(1), 10);
   show(isNaN(start) ? 0 : start - 1);
+  initTools();
 
   function bind(id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; }
   bind('enext', function () { show(i + 1); });
@@ -495,4 +509,179 @@ function initPanel() {
 
   document.addEventListener('tmode', render);
   render();
+}
+
+/* ---------- tahta araclari: sure sayaci, kura, kalem ---------- */
+function initTools() {
+  var board = document.querySelector('.board'), nav = document.querySelector('.bnav');
+  var stage = document.querySelector('.stage');
+  if (!board || !nav || !stage || board.dataset.tools) return;
+  board.dataset.tools = '1';
+
+  function mk(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function tbtn(ico, title) {
+    var b = mk('button', 'tool', ico); b.type = 'button'; b.title = title; b.setAttribute('aria-label', title);
+    nav.insertBefore(b, document.getElementById('fs')); return b;
+  }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* --- ses --- */
+  var actx = null;
+  function beep(n) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      for (var k = 0; k < n; k++) {
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + k * 0.45;
+        o.frequency.value = 880; o.connect(g); g.connect(actx.destination);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35); o.start(t); o.stop(t + 0.4);
+      }
+    } catch (e) {}
+  }
+
+  /* --- sure sayaci --- */
+  var tp = mk('div', 'tpanel', '' +
+    '<div class="thead"><b>Süre</b><span><button type="button" class="tbig" title="Büyüt">⤢</button>' +
+    '<button type="button" class="tx" title="Kapat">✕</button></span></div>' +
+    '<div class="tdig">05:00</div>' +
+    '<div class="tpre"><button type="button" data-m="1">1 dk</button><button type="button" data-m="2">2 dk</button>' +
+    '<button type="button" data-m="3">3 dk</button><button type="button" data-m="5">5 dk</button>' +
+    '<button type="button" data-m="10">10 dk</button></div>' +
+    '<div class="tctl2"><button type="button" class="tgo">Başlat</button>' +
+    '<button type="button" class="tadd">+1 dk</button><button type="button" class="treset">Sıfırla</button></div>');
+  tp.hidden = true; board.appendChild(tp);
+  var dig = tp.querySelector('.tdig'), go = tp.querySelector('.tgo');
+  var total = 300, left = 300, timer = null, endAt = 0;
+  function fmt(s) { s = Math.max(0, Math.ceil(s)); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2); }
+  function paintT() {
+    dig.textContent = fmt(left);
+    tp.classList.toggle('last', left > 0 && left <= 10);
+    tp.classList.toggle('over', left <= 0);
+    go.textContent = timer ? 'Durdur' : (left <= 0 ? 'Yeniden' : 'Başlat');
+    tb.classList.toggle('run', !!timer);
+    tb.querySelector('i') && (tb.querySelector('i').textContent = timer ? fmt(left) : '');
+  }
+  function stopT() { if (timer) { clearInterval(timer); timer = null; } }
+  function setT(m) { stopT(); total = left = m * 60; paintT(); }
+  function startT() {
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (e) {}
+    if (left <= 0) left = total;
+    endAt = Date.now() + left * 1000;
+    timer = setInterval(function () {
+      left = (endAt - Date.now()) / 1000;
+      if (left <= 0) { left = 0; stopT(); beep(3); }
+      paintT();
+    }, 250);
+    paintT();
+  }
+  var tb = tbtn('⏱ Süre<i></i>', 'Süre sayacı');
+  tb.onclick = function () { tp.hidden = !tp.hidden; };
+  tp.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.m) { setT(+b.dataset.m); store('ts-m', b.dataset.m); }
+    else if (b.classList.contains('tgo')) { timer ? (stopT(), paintT()) : startT(); }
+    else if (b.classList.contains('tadd')) { left += 60; total = Math.max(total, left); if (timer) endAt += 60000; paintT(); }
+    else if (b.classList.contains('treset')) { stopT(); left = total; paintT(); }
+    else if (b.classList.contains('tbig')) { tp.classList.toggle('big'); }
+    else if (b.classList.contains('tx')) { tp.hidden = true; tp.classList.remove('big'); }
+  });
+  var savedM = parseInt(store('ts-m'), 10); setT(isNaN(savedM) ? 5 : savedM);
+
+  /* --- kura --- */
+  var kp = mk('div', 'kpanel', '' +
+    '<div class="kbox"><div class="thead"><b>Kura</b><button type="button" class="tx" title="Kapat">✕</button></div>' +
+    '<label class="kn">Sınıf mevcudu <input type="number" min="2" max="60" inputmode="numeric"></label>' +
+    '<div class="knum">?</div>' +
+    '<div class="tctl2"><button type="button" class="kdraw">Çek</button><button type="button" class="kreset">Baştan başla</button></div>' +
+    '<p class="kdone"></p></div>');
+  kp.hidden = true; board.appendChild(kp);
+  var kin = kp.querySelector('input'), knum = kp.querySelector('.knum'), kdone = kp.querySelector('.kdone');
+  kin.value = store('kura-n') || 20;
+  function drawn() { try { return JSON.parse(sessionStorage.getItem('kura-d') || '[]'); } catch (e) { return []; } }
+  function setDrawn(a) { try { sessionStorage.setItem('kura-d', JSON.stringify(a)); } catch (e) {} }
+  function paintK() {
+    var d = drawn();
+    kdone.textContent = d.length ? 'Çekilenler: ' + d.join(', ') : 'Her numara bir kez çıkar. Bitince baştan başlar.';
+  }
+  var kb = tbtn('Kura', 'Kura çek');
+  kb.onclick = function () { kp.hidden = !kp.hidden; paintK(); };
+  kin.onchange = function () {
+    var n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)); kin.value = n; store('kura-n', n);
+    setDrawn([]); knum.textContent = '?'; paintK();
+  };
+  var spinning = false;
+  kp.addEventListener('click', function (e) {
+    if (e.target === kp) { kp.hidden = true; return; }
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('tx')) { kp.hidden = true; return; }
+    if (b.classList.contains('kreset')) { setDrawn([]); knum.textContent = '?'; paintK(); return; }
+    if (b.classList.contains('kdraw') && !spinning) {
+      var n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)), d = drawn(), pool = [];
+      for (var k = 1; k <= n; k++) if (d.indexOf(k) < 0) pool.push(k);
+      if (!pool.length) { d = []; for (k = 1; k <= n; k++) pool.push(k); }
+      var pick = pool[Math.floor(Math.random() * pool.length)], c = 0;
+      spinning = true; knum.classList.add('spin');
+      var iv = setInterval(function () {
+        knum.textContent = 1 + Math.floor(Math.random() * n);
+        if (++c > 12) {
+          clearInterval(iv); knum.textContent = pick; knum.classList.remove('spin');
+          d.push(pick); setDrawn(d); paintK(); spinning = false;
+        }
+      }, 60);
+    }
+  });
+
+  /* --- kalem --- */
+  var cv = mk('canvas', 'pencv'), ctx = cv.getContext('2d');
+  var pt = mk('div', 'pentools', '' +
+    '<button type="button" data-c="#16130f" class="on" title="Siyah"><span style="background:#16130f"></span></button>' +
+    '<button type="button" data-c="#dc2626" title="Kırmızı"><span style="background:#dc2626"></span></button>' +
+    '<button type="button" data-c="#2563eb" title="Mavi"><span style="background:#2563eb"></span></button>' +
+    '<button type="button" data-c="#16a34a" title="Yeşil"><span style="background:#16a34a"></span></button>' +
+    '<button type="button" class="pclr">Temizle</button><button type="button" class="pend">Kalemi kapat</button>');
+  cv.hidden = pt.hidden = true; stage.appendChild(cv); stage.appendChild(pt);
+  var color = '#16130f', down = false, lx = 0, ly = 0;
+  function fit() {
+    var r = stage.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineCap = ctx.lineJoin = 'round';
+  }
+  function clearPen() { ctx.clearRect(0, 0, cv.width, cv.height); }
+  function penOn(on) {
+    document.body.classList.toggle('drawing', on);
+    cv.hidden = pt.hidden = !on; pb.classList.toggle('run', on);
+    if (on) fit();
+  }
+  var pb = tbtn('✎ Kalem', 'Kalemle çiz');
+  pb.onclick = function () { penOn(cv.hidden); };
+  function xy(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  cv.addEventListener('pointerdown', function (e) {
+    down = true; var p = xy(e); lx = p[0]; ly = p[1];
+    try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(lx, ly, 2.5, 0, 7); ctx.fill();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!down) return; var p = xy(e);
+    ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(p[0], p[1]); ctx.stroke();
+    lx = p[0]; ly = p[1];
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { cv.addEventListener(ev, function () { down = false; }); });
+  cv.addEventListener('click', function (e) { e.stopPropagation(); });
+  pt.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.c) { color = b.dataset.c; pt.querySelectorAll('[data-c]').forEach(function (x) { x.classList.toggle('on', x === b); }); }
+    else if (b.classList.contains('pclr')) clearPen();
+    else if (b.classList.contains('pend')) { clearPen(); penOn(false); }
+  });
+  document.addEventListener('slide', clearPen);
+  window.addEventListener('resize', function () { if (!cv.hidden) fit(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!kp.hidden) kp.hidden = true;
+    else if (tp.classList.contains('big')) tp.classList.remove('big');
+    else if (!cv.hidden) { clearPen(); penOn(false); }
+  });
 }

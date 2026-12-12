@@ -7,6 +7,9 @@ OUT = "out"
 
 def esc(s): return html.escape(str(s), quote=False)
 
+def search_meta(text):
+    return f'<meta name="claude:search" content="{html.escape(text)}">'
+
 def slug(s):
     s = s.lower()
     for a, b in zip("çğıöşü", "cgiosu"): s = s.replace(a, b)
@@ -78,6 +81,40 @@ FOOT = foot(0)
 
 # ------------------------------------------------------------------ ANA SAYFA
 
+def this_week(key):
+    """Dersin materyali hazir olan en son oturumu (Bu hafta kisayolu)."""
+    c = COURSES[key]
+    last = None
+    for _, ss in c["modules"]:
+        for no, title, tool, st in ss:
+            if st == "hazir" and f"{key}-{no}" in SESSIONS:
+                last = f"{key}-{no}"
+    return last
+
+def week_cards():
+    out = []
+    for key, c in COURSES.items():
+        skey = this_week(key)
+        if not skey:
+            continue
+        d = SESSIONS[skey]
+        out.append(f"""      <div class="wcard" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+        <span class="cgrade">{esc(c['grade'])} · {esc(c['title'])} · Oturum {d['no']}</span>
+        <h3>{esc(d['title'])}</h3>
+        <p>{esc(d['aim'])}</p>
+        <div class="wbtns"><a class="btn primary" href="tahta-{skey}.html">Tahta sunumu</a>
+        <a class="btn" href="{skey}.html">Oturum sayfası</a></div>
+      </div>""")
+    if not out:
+        return ""
+    return """  <section class="week">
+    <h2>Bu hafta</h2>
+    <div class="wgrid">
+""" + "\n".join(out) + """
+    </div>
+  </section>
+"""
+
 def build_index():
     cards = []
     for key, c in COURSES.items():
@@ -97,21 +134,35 @@ def build_index():
     <p>Haftalık oturumların tahta sunumu, sınıf defteri metinleri ve bilgisayar
     görevleri burada toplanıyor. Derste akıllı tahtada bu sayfalar açılır.</p>
   </section>
-  <section class="cards">{''.join(cards)}</section>
+{week_cards()}  <section class="cards">{''.join(cards)}</section>
   <section class="howto">
     <h3>Nasıl kullanılır</h3>
     <ol>
       <li>Dersi seç, haftanın oturumuna gir.</li>
       <li><b>Tahta sunumunu aç</b> düğmesine bas, tam ekran yap.</li>
       <li>Oklarla ilerle. Her sayfa tek fikir, arka sıradan okunacak boyutta.</li>
-      <li>Kazanım ve etkinlik metnini oturum sayfasından kopyala, sınıf defterine yaz.</li>
+      <li>Kazanım ve etkinlik metnini oturum sayfasından kopyala, sınıf defterine yaz.
+        Biriken oturumlar için <a href="defter.html">toplu sınıf defteri sayfası</a> var.</li>
+      <li>Tahtada üst çubuktaki Süre, Kura ve Kalem düğmeleriyle geri sayım başlatır, rastgele numara çeker, sunumun üstüne çizersin.</li>
     </ol>
   </section>
 </main>
 {FOOT}"""
-    return page("Ana sayfa", body)
+    return page("Ana sayfa", body, extra_head=search_meta(
+        "Haftalık ders oturumlarının toplandığı okul sitesi: akıllı tahta sunumları, sınıf defteri "
+        "metinleri ve öğrenci görevleri. Öğretmen bu haftanın oturumunu tek dokunuşla açar, tahtada "
+        "süre sayacı, kura ve kalem kullanır. Sade, açık renkli bir ders portalı."))
 
 # ------------------------------------------------------------------ DERS SAYFASI
+
+def week_banner(key):
+    skey = this_week(key)
+    if not skey:
+        return ""
+    d = SESSIONS[skey]
+    return f"""<div class="wbanner"><span><b>Bu hafta:</b> Oturum {d['no']} · {esc(d['title'])}</span>
+    <span class="wbtns"><a class="btn primary" href="tahta-{skey}.html">Tahta sunumu</a> <a class="btn" href="{skey}.html">Oturum sayfası</a></span></div>
+  """
 
 def build_course(key):
     c = COURSES[key]
@@ -145,7 +196,7 @@ def build_course(key):
     <p>{esc(c['intro'])}</p>
   </section>
   {extra}
-  {''.join(mods)}
+  {week_banner(key)}{''.join(mods)}
 </main>
 {FOOT}"""
     return page(c["title"], body)
@@ -272,9 +323,11 @@ def flow_steps(skey, d):
                       "href": f"ogrenci-{skey}.html", "blank": False})
     gorevler = [s for s in d["slides"] if s["kind"] == "gorev"]
     if gorevler:
-        steps.append({"k": "arac", "t": f"{d['tool']} görevini aç" if d.get("tool") and d["tool"] != "—"
+        tname = d.get("tool_name") or d.get("tool") or ""
+        steps.append({"k": "arac", "t": f"{tname} görevini aç" if tname and tname != "—"
                       else "Bilgisayar görevini aç",
-                      "s": "Önce sen göster, sonra öğrenciler yapsın",
+                      "s": "Önce sen göster, sonra öğrenciler yapsın"
+                           + (f" · açılmazsa {d['backup_link'][0]}" if d.get("backup_link") else ""),
                       "href": d.get("tool_url"), "blank": True, "need": "arac"})
     steps.append({"k": "kahoot", "t": "Kahoot'u başlat",
                   "s": f"{d['kahoot']['count']} soru · öğrenciler PIN ve takma adla katılır",
@@ -306,6 +359,36 @@ def flow_html(skey, d):
   </div>
 </section>"""
 
+def student_corner(skey, d):
+    links = []
+    if skey in STUDENT:
+        links.append(("Adım adım öğrenci sayfası", f"ogrenci-{skey}.html", False))
+    if d.get("tool_url"):
+        short = re.sub(r"\s*\(.*?\)", "", d.get("tool") or "Araç").strip()
+        links.append((d.get("tool_open") or f"{short}'i aç", d["tool_url"], True))
+    for label, href in d.get("student_links", []):
+        links.append((label, href, False))
+    if not links:
+        return ""
+    btns = " ".join(
+        f'<a class="btn{" primary" if i == 0 else ""}" href="{esc(h)}"'
+        + (' target="_blank" rel="noopener"' if ext else "") + f">{esc(t)}</a>"
+        for i, (t, h, ext) in enumerate(links))
+    return f"""<section class="panel spanel">
+    <h3>Öğrenci köşesi</h3>
+    <div class="sbtns">{btns}</div>
+    <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
+  </section>
+
+  """
+
+def backup_html(d):
+    txt = esc(d["backup"])
+    bl = d.get("backup_link")
+    if bl:
+        txt = txt.replace(esc(bl[0]), f'<a href="{esc(bl[1])}">{esc(bl[0])}</a>', 1)
+    return txt
+
 def build_session(skey):
     d = SESSIONS[skey]
     c = COURSES[d["course"]]
@@ -327,7 +410,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  <section class="panel" id="defter">
+  {student_corner(skey, d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -339,6 +422,7 @@ def build_session(skey):
       <div class="cbox"><p id="et">{esc(d['notebook']['etkinlik'])}</p>
       <button class="cbtn" data-t="et">Kopyala</button></div>
     </div>
+    <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
   </section>
 
   <section class="panel">
@@ -349,7 +433,7 @@ def build_session(skey):
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
     <p><b>Araç:</b> {esc(d['tool'])}</p>
-    <p><b>Çalışmazsa:</b> {esc(d['backup'])}</p>
+    <p><b>Çalışmazsa:</b> {backup_html(d)}</p>
   </section>
 
 </main>
@@ -580,7 +664,7 @@ def build_teacher():
         <div class="lfield"><label for="l-video">Video</label>
           <input type="url" id="l-video" data-k="video" placeholder="https://..."></div>
         <div class="lfield"><label for="l-arac">Araç</label>
-          <input type="url" id="l-arac" data-k="arac" placeholder="Tinkercad, Quick Draw vb. adresi"></div>
+          <input type="url" id="l-arac" data-k="arac" placeholder="Tinkercad, AI for Oceans vb. adresi"></div>
         <div class="lfield"><label for="l-ek">Ek bağlantı</label>
           <input type="url" id="l-ek" data-k="ek" placeholder="https://..."></div>
         <div class="lactions">
@@ -600,6 +684,79 @@ def build_teacher():
 <script id="fdata" type="application/json">{json.dumps(meta, ensure_ascii=False)}</script>"""
     return page("Öğretmen paneli", body, script='<script>initPanel();</script>')
 
+# ------------------------------------------------------------------ TOPLU DEFTER
+
+def build_defter():
+    rows = []
+    for key, c in COURSES.items():
+        for _, ss in c["modules"]:
+            for no, title, tool, st in ss:
+                skey = f"{key}-{no}"
+                if skey not in SESSIONS:
+                    continue
+                d = SESSIONS[skey]
+                k = skey.replace("-", "")
+                rows.append(f"""  <section class="panel" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+    <div class="dhead"><h3><span class="cgrade">{esc(c['grade'])} · {esc(c['title'])} · Oturum {d['no']}</span><br>{esc(d['title'])}</h3><a href="{skey}.html">Oturum sayfası</a></div>
+    <div class="copyrow"><label>Kazanım</label>
+      <div class="cbox"><p id="kz-{k}">{esc(d['notebook']['kazanim'])}</p><button class="cbtn" data-t="kz-{k}">Kopyala</button></div></div>
+    <div class="copyrow"><label>Etkinlik</label>
+      <div class="cbox"><p id="et-{k}">{esc(d['notebook']['etkinlik'])}</p><button class="cbtn" data-t="et-{k}">Kopyala</button></div></div>
+    <div class="bothrow"><button class="cbtn both" data-both="kz-{k}|et-{k}">İkisini birden kopyala</button></div>
+  </section>""")
+    body = f"""{header(0, [("Sınıf defteri", None)])}
+<main class="wrap dlist">
+  <section class="chead">
+    <h1>Sınıf defteri</h1>
+    <p>Materyali hazır oturumların kazanım ve etkinlik metinleri bir arada. Biriken defteri tek oturuşta doldurmak için her satırı kopyala, ya da ikisini birden al.</p>
+  </section>
+{chr(10).join(rows)}
+</main>
+{FOOT}"""
+    return page("Sınıf defteri", body, extra_head=search_meta(
+        "Oturumların kazanım ve etkinlik metinlerinin bir arada durduğu sınıf defteri sayfası. "
+        "Öğretmen her metni tek tuşla kopyalar ya da ikisini birden alır. Sade kartlar halinde bir kopyalama listesi."))
+
+MAKINE_CSS = """<style>
+.mo{max-width:760px;margin:0 auto}
+.mo h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,42px);margin:6px 0 8px;letter-spacing:-.5px}
+.mo .lead{font-size:19px;color:var(--ink2);margin:0 0 22px}
+.mstage{background:var(--card);border:2px solid var(--ac);border-radius:18px;padding:26px;text-align:center}
+.mstep{font-size:14px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ac)}
+.memo{font-size:min(26vh,150px);line-height:1.1;margin:8px 0 2px}
+.mname{font-size:24px;font-weight:700;margin-bottom:18px}
+.mq{font-size:20px;margin:0 0 16px}
+.mbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mbtns button{font:inherit;font-size:21px;font-weight:700;padding:14px 26px;border-radius:14px;border:2px solid var(--ink);background:#fff;cursor:pointer;min-width:190px}
+.mbtns button.yes{background:#dcfce7;border-color:#16a34a}
+.mbtns button.no{background:#fee2e2;border-color:#dc2626}
+.mbtns button.go{background:var(--ink);color:#fff}
+.mguess{display:inline-block;font-size:24px;font-weight:800;padding:10px 20px;border-radius:12px;background:var(--acs);margin:0 0 16px}
+.mbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:18px 0 0}
+.mbar span{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;text-align:left}
+.mcol{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:62px}
+.mcol b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.mcol div{font-size:30px;letter-spacing:4px}
+.mscore{font-size:min(14vh,84px);font-weight:800;color:var(--ac);line-height:1;margin:6px 0}
+.mtip{font-size:18px;color:var(--ink2);margin:14px auto 20px;max-width:560px}
+</style>"""
+
+def build_makine():
+    c = COURSES["dijital"]
+    body = f"""{header(0, [(c['title'], 'dijital.html'), ("Oturum 11", 'dijital-11.html'), ("Makineye Öğret", None)])}
+<main class="wrap mo" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+  <span class="cgrade">{esc(c['grade'])} · Oturum 11 · Yedek oyun</span>
+  <h1>Makineye Öğret</h1>
+  <p class="lead">Bu makine meyveleri tanımıyor. Ona örnek göstererek sen öğreteceksin. Sonra yeni resimlerde ne kadar doğru tahmin ettiğine bakacağız.</p>
+  <div class="mstage" id="ms"></div>
+</main>
+{FOOT}"""
+    return page("Makineye Öğret", body, extra_head=search_meta(
+        "Çocuklar için makine öğrenmesi oyunu: öğrenci makineye meyve ve meyve olmayan resim örnekleri "
+        "gösterir, sonra makine yeni resimleri tahmin eder ve puan çıkar. Büyük resimli, iri düğmeli bir sınıf etkinliği.")
+        + "\n" + MAKINE_CSS, script='<script src="js/makine.js"></script>')
+
 # ------------------------------------------------------------------ URET
 
 def main():
@@ -613,6 +770,8 @@ def main():
         if skey in STUDENT:
             files[f"ogrenci-{skey}.html"] = build_student(skey)
     files["ogretmen.html"] = build_teacher()
+    files["defter.html"] = build_defter()
+    files["makineye-ogret.html"] = build_makine()
     for name, content in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(content)

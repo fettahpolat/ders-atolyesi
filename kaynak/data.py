@@ -101,7 +101,7 @@ COURSES = {
                 (10, "Güvenli İnternet Uygulamaları", "Google Interland", "hazir"),
             ]),
             ("Yapay Zekâ ile Tanışıyorum", [
-                (11, "Yapay Zekâ Nedir?", "Quick, Draw!", "hazir"),
+                (11, "Yapay Zekâ Nedir?", "AI for Oceans", "hazir"),
                 (12, "Yapay Zekâ Günlük Hayatımızda Nerede?", "—", "sirada"),
                 (13, "Yapay Zekâ ile Resim Üretme", "Görsel üretim aracı", "sirada"),
                 (14, "Yapay Zekâ ile Hikâye Oluşturma", "Metin aracı", "sirada"),
@@ -1051,14 +1051,18 @@ SESSIONS["dijital-11"] = {
     "title": "Yapay Zekâ Nedir?",
     "aim": "Yapay zekânın sihir olmadığını, örneklere bakarak öğrendiğini ve "
            "yanılabileceğini açıklamak.",
-    "tool": "Quick, Draw!",
-    "backup": "Site açılmazsa öğretmen kendi ekranında oynatır; öğrenciler kâğıda "
-              "“tanıması kolay” ve “tanıması zor” diye iki sütun yazar.",
+    "tool": "AI for Oceans (code.org)",
+    "backup": "Site açılmazsa bu sitedeki Makineye Öğret oyunu oynanır; aynı fikri "
+              "anlatır ve internetten ayrı bir site gerektirmez.",
+    "backup_link": ("Makineye Öğret", "makineye-ogret.html"),
+    "tool_open": "AI for Oceans'ı aç",
+    "tool_name": "AI for Oceans",
+    "student_links": [("Makineye Öğret (yedek oyun)", "makineye-ogret.html")],
     "notebook": {
         "kazanim": "Yapay zekânın örneklerden öğrendiğini açıklar. Tahmin yaptığını "
                    "ve yanılabileceğini fark eder.",
-        "etkinlik": "Quick, Draw! ile çizimler yapıldı; makinenin doğru ve yanlış "
-                    "tahminleri not edildi.",
+        "etkinlik": "AI for Oceans ile makineye balık ve çöp örnekleri öğretildi; "
+                    "makinenin doğru ve yanlış tahminleri not edildi.",
     },
     "slides": [
         {"kind": "acilis", "title": "Telefonun yüzünü nasıl tanıyor?",
@@ -1085,23 +1089,23 @@ SESSIONS["dijital-11"] = {
          "examples": ["Hiç görmediği bir hayvanı yanlış adlandırır.",
                       "Acele çizilmiş bir resmi tanıyamaz."],
          "ask": "Hiç görmediği bir şeyi nasıl tanısın?", "svg": SVG["tahmin_hata"]},
-        {"kind": "gorev", "no": 1, "title": "Quick, Draw! ile Dene",
-         "steps": ["Öğretmeninle birlikte Quick, Draw! sayfasını aç.",
-                   "Çizmeye başla düğmesine bas.",
-                   "İstenen nesneyi hızlıca karala.",
-                   "Makinenin tahminini izle.",
+        {"kind": "gorev", "no": 1, "title": "AI for Oceans ile Makineye Öğret",
+         "steps": ["Öğretmeninin açtığı AI for Oceans sayfasına gir, dili Türkçe yap.",
+                   "Her resimde “Balık” ya da “Balık değil” düğmesine bas.",
+                   "En az 20 örnek öğret, sonra “Devam”a bas.",
+                   "Makinenin denizi temizlemesini izle.",
                    "Kâğıdına bir doğru ve bir yanlış tahmin yaz."],
          "svg": None,
          "note": "Hesap açılmaz. Gerçek adını hiçbir yere yazma."},
         {"kind": "kontrol",
          "items": ["Yapay zekânın örneklerden öğrendiğini anlattım.",
-                   "Quick, Draw!'da en az üç çizim yaptım.",
+                   "Makineye en az 20 örnek öğrettim.",
                    "Bir doğru tahmini kâğıda yazdım.",
                    "Bir yanlış tahmini kâğıda yazdım."],
-         "extra": "Erken bitirdiysen: makinenin tanımakta zorlandığı üç nesne bul, "
-                  "yanına neden zorlandığını tek cümleyle yaz."},
+         "extra": "Erken bitirdiysen: makineye önce az, sonra çok örnek öğret; "
+                  "hangisinde daha çok doğru bildiğini tek cümleyle yaz."},
         {"kind": "gunluk",
-         "question": "Yapay zekâ senin çizimini neden bazen tanıyamadı?",
+         "question": "Makine neden bazen yanlış tahmin etti?",
          "closing": "Üç kelime: örnek görür, ortak şeyi yakalar, yine de yanılır."},
     ],
     "teacher": [
@@ -1147,19 +1151,19 @@ SESSIONS["dijital-11"] = {
                  "Kâğıdınıza bir doğru, bir yanlış tahmin yazın."],
          "write": ["Doğru tahmin: ...", "Yanlış tahmin: ..."],
          "draw": ["Tahtayı ikiye böl: DOĞRU / YANLIŞ. Örnekler geldikçe yaz."],
-         "expect": ["Site açılmazsa kendi ekranından oynat, sınıfça tahmin ettirin.",
-                    "Çizimi bitmeyene: “Hızlı karala, makine zaten hızlı bakıyor.”"]},
+         "expect": ["Site açılmazsa sitedeki Makineye Öğret oyununu aç, sınıfça oynatın.",
+                    "Hızlı basıp geçene: “Her resme bak, makine senden öğreniyor.”"]},
         {"say": ["Listeye bakalım, dört madde.",
                  "Erken bitirenlere ek görev var."],
          "write": ["Kontrol listesi: 4 madde"],
          "draw": ["Dört kare çiz, yanlarına kısa çizgi."],
          "expect": ["“Hepsi tamam” diyene kâğıdındaki yanlış tahmini okut."]},
-        {"say": ["Son soru: makine senin çizimini neden bazen tanıyamadı?",
+        {"say": ["Son soru: makine neden bazen yanlış tahmin etti?",
                  "Defterinize bugünün cümlesini yazın.",
                  "Kapanışta Kahoot oynayacağız."],
          "write": ["Yapay zekâ ... öğrenir, ama ... yanılır."],
          "draw": ["Üç kelimeyi alt alta yaz: ÖRNEK → ORTAK ŞEY → TAHMİN."],
-         "expect": ["“Kötü çizdim.” → Belki; ama makine senin çizdiğin gibisini hiç görmemiş olabilir.",
+         "expect": ["“Yanlış öğrettim.” → Olabilir; makine de senin verdiğin örneklerden yanlış öğrenir.",
                     "“Aptal.” → Aptal değil, az örnek görmüş."]},
     ],
     "mistakes": [
@@ -1168,10 +1172,10 @@ SESSIONS["dijital-11"] = {
         "Makinenin yanılmasının arıza sanılması; az örnek görmüş olabileceği açıklanmalı.",
     ],
     "stuck": [
-        "Quick, Draw! hesap istemiyor, ama çizimler Google'ın herkese açık araştırma veri kümesine ekleniyor. Öğrencilere ad, okul adı gibi bir şey çizdirme ya da yazdırma.",
+        "AI for Oceans hesap istemiyor; öğrenciler giriş yapmadan oynar. Hesap açtırma, ad yazdırma.",
         "Adresin okul ağında açıldığını derse girmeden kendin doğrula.",
         "Site yavaşsa tek ekrandan sınıfça oynatılır.",
-        "Fare ile çizmek zor gelebilir; hızlı karalama yeterli, güzel çizim istenmiyor.",
+        "Açılmazsa bu sitedeki Makineye Öğret oyununa geç; aynı fikri meyve resimleriyle anlatır.",
         "Öğrenciler gerçek ad ya da kişisel bilgi yazmaz.",
     ],
     "kahoot": {
@@ -1231,7 +1235,7 @@ SESSIONS["dijital-11"]["kahoot"]["url"] = "https://create.kahoot.it/creator/ce14
 SESSIONS["tasarim-10"]["tool_url"] = "https://www.tinkercad.com"
 SESSIONS["tasarim-11"]["tool_url"] = "https://www.tinkercad.com"
 SESSIONS["dijital-10"]["tool_url"] = "https://beinternetawesome.withgoogle.com/tr_all/interland"
-SESSIONS["dijital-11"]["tool_url"] = "https://quickdraw.withgoogle.com"
+SESSIONS["dijital-11"]["tool_url"] = "https://studio.code.org/s/oceans"
 
 SESSIONS["tasarim-11"]["video"] = "assets/tasarim-11-video.mp4"
 SESSIONS["tasarim-11"]["video_note"] = ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
