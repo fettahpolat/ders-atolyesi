@@ -1,5 +1,7 @@
 -- =====================================================================
 -- Ders Atölyesi · Veritabanı şeması ve yetki kuralları (Aşama 1)
+-- NOT: 05_yetkiler.sql çalıştırıldıktan sonra bu dosyayı yeniden ÇALIŞTIRMA;
+--      buradaki rol kurallarının yerini 05'teki yetki kuralları aldı. Bkz. docs/MIMARI.md
 -- Supabase > SQL Editor içinde bir kez çalıştırılır. Tekrar çalıştırmak
 -- güvenlidir: var olan tablo ve kurallar korunur ya da yenilenir.
 -- =====================================================================

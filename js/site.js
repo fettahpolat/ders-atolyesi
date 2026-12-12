@@ -97,7 +97,22 @@ function initBoard() {
    Ogretmen modu artik sifreyle degil, Supabase hesabiyla acilir.
    Kim hangi notu gorebilir kuralini veritabani uygular. */
 var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: null };
-var DA_AKTIF = ['ogretmen', 'zumre_baskani', 'koordinator'];
+
+/* Yetki: kisinin hesabi aktif mi ve bu yetkisi var mi (ekrani cizmek icin;
+   asil denetimi veritabani kurallari yapar). Yetki kodlari: docs/MIMARI.md */
+function daYetki(p, k) { return !!(p && p.durum === 'aktif' && (p.yetkiler || []).indexOf(k) >= 0); }
+function daHerhangi(p, liste) { return liste.some(function (k) { return daYetki(p, k); }); }
+/* Gelistirici onizlemesi: yalnizca "gelistirici" yetkisi olan, yalnizca bu sekmede.
+   sessionStorage 'da_onizleme' = {ad, unvan, durum, yetkiler}. Veritabanina hicbir sey yazilmaz. */
+function daOnizProfil(gercek) {
+  if (!daYetki(gercek, 'gelistirici')) return null;
+  try {
+    var o = JSON.parse(sessionStorage.getItem('da_onizleme') || 'null');
+    if (!o || !Array.isArray(o.yetkiler)) return null;
+    return Object.assign({}, gercek, { unvan: o.unvan || null, durum: o.durum || 'aktif', yetkiler: o.yetkiler, _oniz: o.ad || 'Önizleme' });
+  } catch (e) { return null; }
+}
+function daOnizBitir() { try { sessionStorage.removeItem('da_onizleme'); } catch (e) {} }
 
 function daAcik() { return !!(window.DA_AYAR && DA_AYAR.url && DA_AYAR.key); }
 function daKok() {
@@ -136,7 +151,7 @@ function daBen() {
   });
 }
 function daGizlendi() { try { return sessionStorage.getItem('dagiz') === '1'; } catch (e) { return false; } }
-function daOgretmenMi() { return !!(DA.profil && (DA_AKTIF.indexOf(DA.profil.rol) >= 0 || DA.profil.yonetici)); }
+function daOgretmenMi() { return daHerhangi(DA.profil, ['ders_sec', 'katalog_duzenle', 'zumre_gor', 'tum_gor']); }
 
 function tOn() { return DA.t; }
 
@@ -196,7 +211,7 @@ function daHaftamCiz() {
   var hafta = document.querySelector('section.week'), kutu = document.querySelector('.whaftam');
   if (!hafta && !kutu) return;
   var P = DA.profil;
-  if (!P || (P.rol !== 'ogretmen' && P.rol !== 'zumre_baskani')) return;
+  if (!daYetki(P, 'sinif_yonet')) return;
   var sb, kok = daKok();
   daSupa().then(function (s) {
     sb = s;

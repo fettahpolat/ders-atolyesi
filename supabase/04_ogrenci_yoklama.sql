@@ -1,5 +1,7 @@
 -- =====================================================================
 -- Ders Atölyesi · 04: Şube, öğrenci, yoklama ve kazanım
+-- NOT: 05_yetkiler.sql çalıştırıldıktan sonra bu dosyayı yeniden ÇALIŞTIRMA;
+--      buradaki rol kurallarının yerini 05'teki yetki kuralları aldı. Bkz. docs/MIMARI.md
 -- 01_sema.sql'den sonra çalıştırılır. Tekrar çalıştırılabilir.
 --
 -- KVKK: Öğrencilerin adı soyadı veritabanına yazılmaz. Her öğrenci bir

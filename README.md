@@ -1,5 +1,7 @@
 # Ders Atölyesi
 
+> Sistemin mimarisi, yetkiler, veritabanı ve yayın adımları: **[docs/MIMARI.md](docs/MIMARI.md)**
+
 Küçükçekmece Belediyesi Çocuk Üniversitesi ders materyalleri.
 
 - **Tasarım Odaklı Düşünme** (5. sınıf) — 34 oturum
@@ -17,7 +19,7 @@ dijital.html            Dijital Dünya 101 müfredatı
 <ders>-<no>.html        oturum sayfası
 tahta-<ders>-<no>.html  tahta sunumu (akıllı tahta, tam ekran)
 ogrenci-<ders>-<no>.html öğrenci adım adım sayfası
-ogretmen.html           öğretmen notları (şifreli)
+ogretmen.html           öğretmen notları (girişli öğretmenler)
 defter.html             tüm oturumların sınıf defteri metinleri
 makineye-ogret.html     Dijital Dünya 11 için yedek sınıf oyunu
 cizimi-tahmin.html      Dijital Dünya 11 çizim tahmin oyunu (internet gerekmez)

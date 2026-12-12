@@ -7,15 +7,14 @@ var YOK_AD = { var: 'Var', yok: 'Yok', gec: 'Geç', izinli: 'İzinli' };
 var KATILIM_AD = { 1: 'Az', 2: 'Orta', 3: 'İyi' };
 var SEVIYE_AD = { 1: 'Henüz değil', 2: 'Kısmen', 3: 'Biliyor' };
 
-function daOnizleme() { try { return sessionStorage.getItem('da_onizleme') || ''; } catch (e) { return ''; } }
 function bugun() {
   var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0, 10);
 }
 function trTarih(s) { var p = String(s).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : s; }
 function yuzde(a, b) { return b ? Math.round(100 * a / b) : null; }
-function onizBanner(rol) {
-  return '<section class="pkart oniz"><b>Önizleme:</b> ' + hx(ROL_AD[rol] || rol) +
+function onizBanner(ad) {
+  return '<section class="pkart oniz"><b>Önizleme:</b> ' + hx(ad) +
     ' gözüyle görüyorsun. Düğmeler kapalı, hiçbir şey kaydedilmez. ' +
     '<button class="btn" type="button" data-oniz-cik>Kendi görünümüme dön</button></section>';
 }
@@ -44,11 +43,10 @@ function initSinif() {
 
   daSupa().then(function (s) { sb = s; return daBen(); }).then(function (r) {
     if (!r.ben) { location.replace('giris.html?geri=sinif.html'); return; }
-    P = r.profil;
-    if (!P) { yuk.textContent = 'Profilin bulunamadı.'; return; }
-    oniz = P.yonetici ? daOnizleme() : '';
-    var rol = oniz || P.rol;
-    if (rol !== 'ogretmen' && rol !== 'zumre_baskani') {
+    if (!r.profil) { yuk.textContent = 'Profilin bulunamadı.'; return; }
+    P = daOnizProfil(r.profil) || r.profil;
+    oniz = P._oniz || '';
+    if (!daHerhangi(P, ['sinif_yonet', 'yoklama_al', 'kazanim_gir'])) {
       kok.innerHTML = (oniz ? onizBanner(oniz) : '') + '<section class="pkart"><h2>Sınıflarım</h2><p class="note">Bu sayfa ders veren öğretmenler içindir.</p><a class="btn" href="panel.html">Panele dön</a></section>';
       yuk.hidden = true; kok.hidden = false; return;
     }
@@ -110,7 +108,7 @@ function initSinif() {
     }).join('');
     h.push('<section class="pkart"><h2>Şubelerim</h2>' +
       (satir ? '<table class="ptab">' + satir + '</table>' : '<p class="pbos">Henüz şube açmadın.</p>') +
-      (acik.length
+      (!daYetki(P, 'sinif_yonet') ? '' : acik.length
         ? '<div class="ad-duzen" style="margin-top:12px"><select id="yeni-ders" aria-label="Ders">' + acik.map(function (d) {
             return '<option value="' + d.id + '">' + hx(d.ad) + ' (' + hx(d.sinif) + ')</option>'; }).join('') +
           '</select><input type="text" id="yeni-sube" maxlength="40" placeholder="Şube adı, örnek: 4-A Salı 10.00">' +
@@ -120,7 +118,10 @@ function initSinif() {
 
     var s = sube();
     if (s) {
-      var sek = [['ogr', 'Öğrenciler'], ['yok', 'Yoklama'], ['kaz', 'Konu kazanımı']].map(function (t) {
+      var sekL = [['ogr', 'Öğrenciler', ''], ['yok', 'Yoklama', 'yoklama_al'], ['kaz', 'Konu kazanımı', 'kazanim_gir']]
+        .filter(function (t) { return !t[2] || daYetki(P, t[2]); });
+      if (!sekL.some(function (t) { return t[0] === S.sekme; })) S.sekme = 'ogr';
+      var sek = sekL.map(function (t) {
         return '<button type="button" data-a="sekme" data-s="' + t[0] + '"' + (S.sekme === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>';
       }).join('');
       h.push('<section class="pkart"><h2>' + hx(s.ad) + ' <small class="pbos">· ' + hx(ders(s.ders_id).ad) + '</small></h2>' +
@@ -172,6 +173,9 @@ function initSinif() {
           ? '<button class="btn" data-a="ogr-cikar" data-id="' + o.id + '" type="button">Listeden çıkar</button>'
           : '<button class="btn" data-a="ogr-geri" data-id="' + o.id + '" type="button">Geri al</button>') + '</td></tr>';
     }).join('');
+    if (!daYetki(P, 'sinif_yonet')) return liste.length
+      ? '<p class="note">' + liste.filter(function (o) { return o.aktif; }).map(function (o) { return hx(o.etiket); }).join(', ') + '</p>'
+      : '<p class="pbos">Bu şubede öğrenci yok.</p>';
     return '<div class="ekle-kutu"><b>Öğrenci ekle</b>' +
       '<label><input type="radio" name="kip" value="kod" checked> Otomatik kod (önerilen): <input type="number" id="ogr-sayi" min="1" max="40" value="1" style="width:70px"> öğrenci</label>' +
       '<label><input type="radio" name="kip" value="bas"> Baş harfler: <input type="text" id="ogr-bas" maxlength="8" placeholder="A.Y." style="width:110px"></label>' +
@@ -331,7 +335,7 @@ function initSinif() {
 function initRapor() {
   var kok = document.getElementById('rp'), yuk = document.getElementById('rp-yuk');
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
-  var sb, P, V = {}, F = { ogretmen: '', ders: '', sube: '' }, oniz = '', rol;
+  var sb, P, V = {}, F = { ogretmen: '', ders: '', sube: '' }, oniz = '', genis = false;
 
   function sec(q) { return q.then(function (r) { if (r.error) throw r.error; return r.data || []; }); }
   function parca(ids, fn) { // uzun listeleri parça parça getir
@@ -342,11 +346,11 @@ function initRapor() {
 
   daSupa().then(function (s) { sb = s; return daBen(); }).then(function (r) {
     if (!r.ben) { location.replace('giris.html?geri=rapor.html'); return; }
-    P = r.profil;
-    if (!P) { yuk.textContent = 'Profilin bulunamadı.'; return; }
-    oniz = P.yonetici ? daOnizleme() : '';
-    rol = oniz || P.rol;
-    if (['ogretmen', 'zumre_baskani', 'koordinator'].indexOf(rol) < 0 && !(P.yonetici && !oniz)) {
+    if (!r.profil) { yuk.textContent = 'Profilin bulunamadı.'; return; }
+    P = daOnizProfil(r.profil) || r.profil;
+    oniz = P._oniz || '';
+    genis = daHerhangi(P, ['zumre_gor', 'tum_gor']);
+    if (!daHerhangi(P, ['rapor_kendi', 'zumre_gor', 'tum_gor'])) {
       kok.innerHTML = (oniz ? onizBanner(oniz) : '') + '<section class="pkart"><h2>Raporlar</h2><p class="note">Bu sayfayı onaylı öğretmenler görür.</p><a class="btn" href="panel.html">Panele dön</a></section>';
       yuk.hidden = true; kok.hidden = false; return;
     }
@@ -362,9 +366,10 @@ function initRapor() {
     ]).then(function (a) {
       V.dersler = a[0]; V.oturumlar = a[1]; V.kisiler = a[3];
       var subeler = a[2];
-      // Önizlemede o rolün göreceği kadarını bırak
-      if (oniz === 'ogretmen') subeler = subeler.filter(function (s) { return s.ogretmen_id === P.id; });
-      else if (oniz === 'zumre_baskani') subeler = subeler.filter(function (s) { var d = ders(s.ders_id); return d.zumre_id === P.zumre_id; });
+      // Önizlemede o yetkilerin göreceği kadarını bırak (veritabanı kuralıyla aynı mantık)
+      if (oniz && !daYetki(P, 'tum_gor')) subeler = subeler.filter(function (s) {
+        return s.ogretmen_id === P.id || (daYetki(P, 'zumre_gor') && ders(s.ders_id).zumre_id === P.zumre_id);
+      });
       V.subeler = subeler;
       var sIds = subeler.map(function (s) { return s.id; });
       return Promise.all([
@@ -466,7 +471,6 @@ function initRapor() {
 
   function ciz() {
     var h = [], subeler = gorunurSube(), R = hesapla(subeler);
-    var genis = rol !== 'ogretmen'; // zümre başkanı, koordinatör, yönetici başka öğretmenleri de görür
     if (oniz) h.push(onizBanner(oniz));
     var ogrt = [], dersSet = [];
     V.subeler.forEach(function (s) {
@@ -482,7 +486,7 @@ function initRapor() {
         return '<option value="' + s.id + '"' + (F.sube === s.id ? ' selected' : '') + '>' + hx(s.ad) + (genis ? ' · ' + hx(kisiAd(s.ogretmen_id)) : '') + '</option>'; }).join('') + '</select>';
 
     h.push('<section class="pkart"><div class="pbas"><h1>Raporlar</h1><span style="flex:1"></span>' +
-      (rol === 'ogretmen' || rol === 'zumre_baskani' ? '<a class="btn" href="sinif.html">Sınıflarım</a> ' : '') + '<a class="btn" href="panel.html">Panel</a></div>' +
+      (daYetki(P, 'sinif_yonet') ? '<a class="btn" href="sinif.html">Sınıflarım</a> ' : '') + '<a class="btn" href="panel.html">Panel</a></div>' +
       '<p class="note">' + (genis ? 'Görebildiğin bütün şubelerin katılım ve kazanım bilgisi.' : 'Kendi şubelerinin katılım ve kazanım bilgisi.') + '</p>' +
       (V.subeler.length ? '<div class="ad-duzen">' + filtre + '</div>' : '') + '</section>');
 
