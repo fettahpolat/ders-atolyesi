@@ -367,7 +367,7 @@ def student_corner(skey, d):
         short = re.sub(r"\s*\(.*?\)", "", d.get("tool") or "Araç").strip()
         links.append((d.get("tool_open") or f"{short}'i aç", d["tool_url"], True))
     for label, href in d.get("student_links", []):
-        links.append((label, href, False))
+        links.append((label, href, href.startswith("http")))
     if not links:
         return ""
     btns = " ".join(
