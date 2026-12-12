@@ -4,6 +4,23 @@ import data
 from data import SITE, COURSES, STATUS, SESSIONS, STUDENT
 
 OUT = "out"
+# Ogretmen notlarinin SQL dosyasi buraya yazilir (herkese acik depoya girmez).
+OUT_GIZLI = os.environ.get("DA_GIZLI", "/mnt/project-files/ders-atolyesi-gizli")
+
+# Ogretmen notlari ayri, gizli dosyadan gelir; yoksa notsuz derlenir.
+try:
+    from ogretmen_verisi import NOTLAR
+except ImportError:
+    NOTLAR = {}
+for _k, _e in NOTLAR.items():
+    if _k in SESSIONS:
+        for _f in ("teacher", "mistakes", "stuck"):
+            if _f in _e:
+                SESSIONS[_k][_f] = _e[_f]
+        if "kahoot" in _e:
+            SESSIONS[_k].setdefault("kahoot", {}).update(_e["kahoot"])
+
+SUPA = bool(SITE.get("supabase_url") and SITE.get("supabase_key"))
 
 def esc(s): return html.escape(str(s), quote=False)
 
@@ -19,7 +36,6 @@ def slug(s):
 
 def page(title, body, css_depth=0, extra_head="", cls="", script=""):
     p = "../" * css_depth
-    token = xor_pack("OK", SITE["teacher_pin"])
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -29,8 +45,9 @@ def page(title, body, css_depth=0, extra_head="", cls="", script=""):
 <link rel="stylesheet" href="{p}css/site.css">
 {extra_head}
 </head>
-<body class="{cls}" data-tk="{token}">
+<body class="{cls}">
 {body}
+<script src="{p}js/ayarlar.js"></script>
 <script src="{p}js/site.js"></script>
 <script>initTeacherBar();</script>
 {script}
@@ -53,16 +70,8 @@ def header(depth=0, crumbs=None):
   </a>
   {trail}
   <div class="tctl">
-    <span class="tbadge" hidden>Öğretmen modu</span>
+    <a class="tbadge" href="{p}panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
-    <form id="tform" class="tpop" hidden autocomplete="off">
-      <label for="pin">Öğretmen şifresi</label>
-      <div class="trow">
-        <input type="password" id="pin" placeholder="Şifre">
-        <button class="btn primary" type="submit">Aç</button>
-      </div>
-      <p id="gerr" class="gerr" hidden>Şifre yanlış.</p>
-    </form>
   </div>
 </header>"""
 
@@ -593,8 +602,7 @@ def teacher_note_html(skey):
 </div>"""
 
 def build_teacher():
-    pin = SITE["teacher_pin"]
-    payload = {k: xor_pack(teacher_note_html(k), pin) for k in SESSIONS}
+    payload = {}  # notlar artik sayfada degil, veritabanindan gelir
 
     meta = {}
     for k, d in SESSIONS.items():
@@ -627,7 +635,8 @@ def build_teacher():
   <section id="gate" class="gate">
     <h1>Öğretmen paneli</h1>
     <p>Dersin akışını, bağlantılarını ve öğretmen notunu buradan düzenlersin.
-    Yukarıdaki <b>Öğretmen</b> düğmesinden şifreyi gir.</p>
+    Yukarıdaki <b>Öğretmen</b> düğmesinden kendi hesabınla giriş yap.</p>
+    <p><a class="btn primary" href="giris.html?geri=ogretmen.html">Giriş yap</a></p>
   </section>
 
   <section id="vault" hidden>
@@ -685,7 +694,6 @@ def build_teacher():
   </section>
 </main>
 {FOOT}
-<script id="tdata" type="application/json">{json.dumps(payload)}</script>
 <script id="fdata" type="application/json">{json.dumps(meta, ensure_ascii=False)}</script>"""
     return page("Öğretmen paneli", body, script='<script>initPanel();</script>')
 
@@ -797,6 +805,159 @@ def build_cizim():
         "akıllı tahtada parmakla çizilebilen bir sınıf etkinliği.")
         + "\n" + MAKINE_CSS + "\n" + CIZIM_CSS, script='<script src="js/cizim.js"></script>')
 
+
+# ------------------------------------------------------------------ GIRIS VE PANEL
+
+def build_giris():
+    body = f"""{header(0, [("Öğretmen girişi", None)])}
+<main class="wrap hesap">
+  <section class="hkart" id="h-kapali" hidden>
+    <h1>Öğretmen girişi</h1>
+    <p>Öğretmen girişi henüz kurulmadı.</p>
+  </section>
+  <section class="hkart" id="h-kutu" hidden>
+    <div class="hsekme" role="tablist">
+      <button type="button" data-s="giris" class="on">Giriş yap</button>
+      <button type="button" data-s="kayit">Hesap aç</button>
+    </div>
+    <form id="f-giris" class="hform">
+      <h1>Giriş yap</h1>
+      <label>E-posta<input type="email" name="eposta" required autocomplete="username"></label>
+      <label>Şifre<input type="password" name="sifre" required autocomplete="current-password"></label>
+      <button class="btn primary" type="submit">Giriş yap</button>
+      <button class="hlink" type="button" data-s="unuttum">Şifremi unuttum</button>
+    </form>
+    <form id="f-kayit" class="hform" hidden>
+      <h1>Hesap aç</h1>
+      <p class="note">Hesabın açıldıktan sonra zümre başkanı onaylayınca derslerini seçebilirsin.</p>
+      <label>Ad soyad<input type="text" name="ad" required autocomplete="name"></label>
+      <label>E-posta<input type="email" name="eposta" required autocomplete="username"></label>
+      <label>Şifre <small>(en az 8 karakter)</small><input type="password" name="sifre" minlength="8" required autocomplete="new-password"></label>
+      <button class="btn primary" type="submit">Hesap aç</button>
+    </form>
+    <form id="f-unuttum" class="hform" hidden>
+      <h1>Şifremi unuttum</h1>
+      <p class="note">E-postana şifre yenileme bağlantısı gönderilir.</p>
+      <label>E-posta<input type="email" name="eposta" required autocomplete="username"></label>
+      <button class="btn primary" type="submit">Bağlantı gönder</button>
+      <button class="hlink" type="button" data-s="giris">Girişe dön</button>
+    </form>
+    <form id="f-yeni" class="hform" hidden>
+      <h1>Yeni şifre</h1>
+      <label>Yeni şifre <small>(en az 8 karakter)</small><input type="password" name="sifre" minlength="8" required autocomplete="new-password"></label>
+      <button class="btn primary" type="submit">Şifreyi kaydet</button>
+    </form>
+    <p id="h-msg" class="hmsg" hidden></p>
+  </section>
+</main>
+{FOOT}"""
+    return page("Öğretmen girişi", body, extra_head=HESAP_CSS,
+                script='<script src="js/hesap.js"></script><script>initGiris();</script>')
+
+def build_panel():
+    body = f"""{header(0, [("Panel", None)])}
+<main class="wrap hesap">
+  <p id="pn-yuk" class="note">Yükleniyor…</p>
+  <div id="pn" hidden></div>
+</main>
+{FOOT}"""
+    return page("Panel", body, extra_head=HESAP_CSS,
+                script='<script src="js/hesap.js"></script><script>initHesapPanel();</script>')
+
+HESAP_CSS = """<style>
+.hesap{max-width:980px}
+.hkart,.pkart{background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:16px;padding:20px 22px;margin:18px 0}
+.hkart{max-width:460px;margin:30px auto}
+.hsekme{display:flex;gap:6px;margin-bottom:14px}
+.hsekme button{flex:1;padding:10px;border:1px solid var(--line,#ddd);background:none;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.hsekme button.on{background:#004891;color:#fff;border-color:#004891}
+.hform{display:grid;gap:12px}
+.hform h1{font-size:24px;margin:0}
+.hform label{display:grid;gap:5px;font-weight:600}
+.hform input,.pkart select,.pkart input[type=text]{font:inherit;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:10px}
+.hlink{background:none;border:0;color:#004891;font:inherit;text-decoration:underline;cursor:pointer;justify-self:start;padding:0}
+.hmsg{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#e8f0fa}
+.hmsg.hata{background:#fdecea;color:#b42318}
+.pbas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.pbas h1{margin:0;font-size:26px}
+.rozet{display:inline-block;padding:3px 10px;border-radius:99px;background:#e8f0fa;color:#004891;font-weight:700;font-size:13px}
+.rozet.ok{background:#e6f5ee;color:#0f7b4f}.rozet.bek{background:#fff4e0;color:#a15c00}.rozet.red{background:#fdecea;color:#b42318}
+.pkart h2{margin:0 0 4px;font-size:19px}
+.pkart .note{margin:0 0 12px}
+.ptab{width:100%;border-collapse:collapse;font-size:15px}
+.ptab th{text-align:left;font-size:13px;color:var(--mut,#667);padding:6px 8px;border-bottom:2px solid var(--line,#ddd)}
+.ptab td{padding:8px;border-bottom:1px solid var(--line,#eee);vertical-align:middle}
+.ptab td.act{white-space:nowrap;text-align:right}
+.ptab .btn{padding:6px 12px;font-size:14px}
+.psay{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
+.psay div{flex:1;min-width:140px;background:#f6f8fb;border-radius:12px;padding:12px 14px}
+.psay b{display:block;font-size:26px;color:#004891}
+.pbos{color:var(--mut,#667);font-style:italic}
+.dsec{display:flex;flex-wrap:wrap;gap:10px}
+.dsec .dk{flex:1;min-width:220px;border:1px solid var(--line,#ddd);border-left:6px solid var(--ac,#004891);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.dsec .dk b{font-size:16px}
+.ad-duzen{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>"""
+
+def build_ayarlar():
+    return ("/* build.py uretir. Yalnizca herkese acik Supabase adresi ve anahtari. */\n"
+            "window.DA_AYAR = " + json.dumps({"url": SITE.get("supabase_url", ""),
+                                              "key": SITE.get("supabase_key", "")}) + ";\n")
+
+# ------------------------------------------------------------------ SUPABASE SQL
+
+def sql_lit(text):
+    text = str(text)
+    n = 0
+    while True:
+        tag = f"$d{n}$"
+        if tag not in text:
+            return f"{tag}{text}{tag}"
+        n += 1
+
+def public_session(d):
+    return {k: v for k, v in d.items() if k not in ("teacher", "mistakes", "stuck")} | {
+        "kahoot": {k: v for k, v in d.get("kahoot", {}).items() if k not in ("notes", "questions")}}
+
+def build_katalog_sql():
+    out = ["-- Ders Atölyesi · ders kataloğu (build.py üretir; tekrar çalıştırmak güvenlidir)",
+           "begin;"]
+    for sira, (key, c) in enumerate(COURSES.items(), 1):
+        out.append(f"""insert into public.dersler (kod, zumre_id, ad, sinif, renk, renk_acik, tanitim, sira)
+select {sql_lit(key)}, z.id, {sql_lit(c['title'])}, {sql_lit(c['grade'])}, {sql_lit(c['accent'])}, {sql_lit(c['accent_soft'])}, {sql_lit(c.get('intro',''))}, {sira}
+from public.zumreler z where z.ad = 'Bilişim'
+on conflict (kod) do update set ad = excluded.ad, sinif = excluded.sinif, renk = excluded.renk,
+  renk_acik = excluded.renk_acik, tanitim = excluded.tanitim, sira = excluded.sira;""")
+        for msira, (mad, ss) in enumerate(c["modules"], 1):
+            out.append(f"""insert into public.moduller (ders_id, sira, ad)
+select d.id, {msira}, {sql_lit(mad)} from public.dersler d where d.kod = {sql_lit(key)}
+on conflict (ders_id, sira) do update set ad = excluded.ad;""")
+            for no, title, tool, st in ss:
+                skey = f"{key}-{no}"
+                icerik = (sql_lit(json.dumps(public_session(SESSIONS[skey]), ensure_ascii=False)) + "::jsonb"
+                          if skey in SESSIONS else "null::jsonb")
+                out.append(f"""insert into public.oturumlar (kod, ders_id, modul_id, no, baslik, arac, durum, icerik)
+select {sql_lit(skey)}, d.id, m.id, {int(no)}, {sql_lit(title)}, {sql_lit(tool)}, {sql_lit(st)}, {icerik}
+from public.dersler d join public.moduller m on m.ders_id = d.id and m.sira = {msira} where d.kod = {sql_lit(key)}
+on conflict (kod) do update set modul_id = excluded.modul_id, no = excluded.no, baslik = excluded.baslik,
+  arac = excluded.arac, durum = excluded.durum, icerik = excluded.icerik, guncelleme = now();""")
+    out.append("commit;")
+    return "\n".join(out) + "\n"
+
+def build_notlar_sql():
+    out = ["-- Ders Atölyesi · öğretmen notları (GİZLİ: herkese açık depoya konmaz)", "begin;"]
+    for skey, d in SESSIONS.items():
+        if "teacher" not in d:
+            continue
+        ic = {k: d[k] for k in ("teacher", "mistakes", "stuck") if k in d}
+        ic["kahoot"] = {k: v for k, v in d.get("kahoot", {}).items() if k in ("notes", "questions")}
+        out.append(f"""insert into public.ogretmen_notlari (oturum_id, html, icerik)
+select o.id, {sql_lit(teacher_note_html(skey))}, {sql_lit(json.dumps(ic, ensure_ascii=False))}::jsonb
+from public.oturumlar o where o.kod = {sql_lit(skey)}
+on conflict (oturum_id) do update set html = excluded.html, icerik = excluded.icerik, guncelleme = now();""")
+    out.append("commit;")
+    return "\n".join(out) + "\n"
+
 # ------------------------------------------------------------------ URET
 
 def main():
@@ -813,9 +974,18 @@ def main():
     files["defter.html"] = build_defter()
     files["makineye-ogret.html"] = build_makine()
     files["cizimi-tahmin.html"] = build_cizim()
+    files["giris.html"] = build_giris()
+    files["panel.html"] = build_panel()
+    files["js/ayarlar.js"] = build_ayarlar()
+    files["supabase/02_katalog.sql"] = build_katalog_sql()
     for name, content in files.items():
+        os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
             f.write(content)
+    if NOTLAR and os.path.isdir(OUT_GIZLI):
+        with open(os.path.join(OUT_GIZLI, "03_ogretmen_notlari.sql"), "w", encoding="utf-8") as f:
+            f.write(build_notlar_sql())
+        print(f"Gizli not dosyasi: {OUT_GIZLI}/03_ogretmen_notlari.sql")
     print(f"{len(files)} sayfa uretildi:")
     for n in sorted(files):
         print(f"  {n:28s} {len(files[n]):>7,} byte")

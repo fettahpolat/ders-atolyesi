@@ -49,7 +49,7 @@
 .czalt button{font-size:16px;min-width:0;padding:10px 16px}
 </style>
 </head>
-<body class="" data-tk="l+MgUjog">
+<body class="">
 <header class="top">
   <a class="brand" href="index.html">
     <img class="hlogo" src="assets/logo-mark.png" alt="Küçükçekmece Belediyesi">
@@ -57,16 +57,8 @@
   </a>
   <nav class="crumbs"><a href="dijital.html">Dijital Dünya 101</a><i>/</i><a href="dijital-11.html">Oturum 11</a><i>/</i><span>Çizimi Tahmin Et</span></nav>
   <div class="tctl">
-    <span class="tbadge" hidden>Öğretmen modu</span>
+    <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
-    <form id="tform" class="tpop" hidden autocomplete="off">
-      <label for="pin">Öğretmen şifresi</label>
-      <div class="trow">
-        <input type="password" id="pin" placeholder="Şifre">
-        <button class="btn primary" type="submit">Aç</button>
-      </div>
-      <p id="gerr" class="gerr" hidden>Şifre yanlış.</p>
-    </form>
   </div>
 </header>
 <main class="wrap mo" style="--ac:#0e7490;--acs:#cffafe">
@@ -81,6 +73,7 @@
   <span class="ftitle">Küçükçekmece Belediye Başkanı</span>
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi</span>
 </footer>
+<script src="js/ayarlar.js"></script>
 <script src="js/site.js"></script>
 <script>initTeacherBar();</script>
 <script src="js/cizim.js"></script>

@@ -92,56 +92,95 @@ function initBoard() {
 }
 
 /* ---------- ogretmen bolumu ---------- */
-function unpack(b64, pin) {
-  var bin = atob(b64), k = new TextEncoder().encode(pin), out = new Uint8Array(bin.length);
-  for (var j = 0; j < bin.length; j++) out[j] = bin.charCodeAt(j) ^ k[j % k.length];
-  var txt = new TextDecoder('utf-8').decode(out);
-  return txt.slice(0, 4) === 'TDO1' ? txt.slice(4) : null;
-}
 
-/* ---------- ogretmen modu (tum sayfalarda) ---------- */
-function normPin(p) {
-  p = String(p || '').trim().toLowerCase();
-  return p.normalize ? p.normalize('NFC') : p;
+/* ---------- hesap ve ogretmen modu (tum sayfalarda) ----------
+   Ogretmen modu artik sifreyle degil, Supabase hesabiyla acilir.
+   Kim hangi notu gorebilir kuralini veritabani uygular. */
+var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: null };
+var DA_AKTIF = ['ogretmen', 'zumre_baskani', 'koordinator'];
+
+function daAcik() { return !!(window.DA_AYAR && DA_AYAR.url && DA_AYAR.key); }
+function daKok() {
+  var sc = document.querySelector('script[src$="js/site.js"]');
+  return sc ? sc.src.replace(/js\/site\.js.*$/, '') : '';
 }
-function tkOk(pin) {
-  var tk = document.body.dataset.tk;
-  if (!tk || !pin) return false;
-  try { return unpack(tk, normPin(pin)) === 'OK'; } catch (e) { return false; }
+function daSupa() {
+  if (DA._sbp) return DA._sbp;
+  DA._sbp = new Promise(function (ok, no) {
+    if (!daAcik()) { no(new Error('kapali')); return; }
+    function kur() {
+      DA._sb = window.supabase.createClient(DA_AYAR.url, DA_AYAR.key, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      ok(DA._sb);
+    }
+    if (window.supabase && window.supabase.createClient) { kur(); return; }
+    var el = document.createElement('script');
+    el.src = daKok() + 'js/supabase.js';
+    el.onload = kur;
+    el.onerror = function () { no(new Error('Supabase kütüphanesi yüklenemedi')); };
+    document.head.appendChild(el);
+  });
+  return DA._sbp;
 }
-function tPin() { try { return localStorage.getItem('dp') || ''; } catch (e) { return ''; } }
-function tOn() { return tkOk(tPin()); }
+/* Oturumdaki kullaniciyi ve profilini getirir: {ben, profil} ya da {ben:null} */
+function daBen() {
+  return daSupa().then(function (sb) {
+    return sb.auth.getSession().then(function (r) {
+      var u = r.data && r.data.session ? r.data.session.user : null;
+      if (!u) return { ben: null, profil: null };
+      return sb.from('profiller').select('*').eq('id', u.id).maybeSingle().then(function (p) {
+        return { ben: u, profil: p.data || null };
+      });
+    });
+  });
+}
+function daGizlendi() { try { return sessionStorage.getItem('dagiz') === '1'; } catch (e) { return false; } }
+function daOgretmenMi() { return !!(DA.profil && (DA_AKTIF.indexOf(DA.profil.rol) >= 0 || DA.profil.yonetici)); }
+
+function tOn() { return DA.t; }
 
 function paintTeacher() {
   var on = tOn();
   document.body.classList.toggle('tmode', on);
   var btn = document.getElementById('tbtn'), bdg = document.querySelector('.tbadge');
-  if (btn) { btn.textContent = on ? 'Öğrenci görünümü' : 'Öğretmen'; btn.classList.toggle('on', on); }
+  if (btn) {
+    btn.textContent = on ? 'Öğrenci görünümü' : (DA.ben ? (daOgretmenMi() ? 'Öğretmen görünümü' : 'Panel') : 'Öğretmen');
+    btn.classList.toggle('on', on);
+  }
   if (bdg) bdg.hidden = !on;
   document.querySelectorAll('.tonly').forEach(function (el) { el.hidden = !on; });
   document.dispatchEvent(new CustomEvent('tmode', { detail: on }));
 }
 
 function initTeacherBar() {
-  var btn = document.getElementById('tbtn'), form = document.getElementById('tform');
+  var btn = document.getElementById('tbtn');
   paintTeacher();
-  if (!btn || !form) return;
-  btn.onclick = function () {
-    if (tOn()) { try { localStorage.removeItem('dp'); } catch (e) {} paintTeacher(); form.hidden = true; }
-    else { form.hidden = !form.hidden; if (!form.hidden) document.getElementById('pin').focus(); }
+  if (btn) btn.onclick = function () {
+    if (!daAcik()) { location.href = daKok() + 'giris.html'; return; }
+    if (!DA.ben) { location.href = daKok() + 'giris.html?geri=' + encodeURIComponent(location.pathname.split('/').pop() + location.search); return; }
+    if (!daOgretmenMi()) { location.href = daKok() + 'panel.html'; return; }
+    try { DA.t ? sessionStorage.setItem('dagiz', '1') : sessionStorage.removeItem('dagiz'); } catch (e) {}
+    DA.t = !DA.t; paintTeacher();
   };
-  form.onsubmit = function (e) {
-    e.preventDefault();
-    var inp = document.getElementById('pin'), err = document.getElementById('gerr');
-    var pin = inp.value.trim();
-    if (tkOk(pin)) {
-      try { localStorage.setItem('dp', pin); } catch (e2) {}
-      err.hidden = true; inp.value = ''; form.hidden = true; paintTeacher();
-    } else { err.hidden = false; inp.value = ''; inp.focus(); }
-  };
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !form.hidden) form.hidden = true;
-  });
+  if (!daAcik()) return;
+  daBen().then(function (r) {
+    DA.ben = r.ben; DA.profil = r.profil; DA.hazir = true;
+    DA.t = daOgretmenMi() && !daGizlendi();
+    paintTeacher();
+    document.dispatchEvent(new CustomEvent('dahazir'));
+  }, function () { DA.hazir = true; paintTeacher(); });
+}
+
+/* Ogretmen notunu veritabanindan getirir. Yetki yoksa bos doner. */
+function notGetir(kod) {
+  return daSupa().then(function (sb) {
+    return sb.from('oturumlar').select('id, ogretmen_notlari(html)').eq('kod', kod).maybeSingle();
+  }).then(function (r) {
+    var n = r.data && r.data.ogretmen_notlari;
+    if (Array.isArray(n)) n = n[0];
+    return n && n.html ? n.html : '';
+  }, function () { return ''; });
 }
 
 /* ---------- oturum baglantilari (Kahoot, video) ---------- */
@@ -222,24 +261,21 @@ function initLinks() {
 function initVault() {
   var raw = document.getElementById('tdata');
   if (!raw) return;
-  var packs = JSON.parse(raw.textContent);
   var gate = document.getElementById('gate'), vault = document.getElementById('vault');
   var box = document.getElementById('tncontent');
   var want = new URLSearchParams(location.search).get('o');
 
-  function show(key, pin) {
-    var h = unpack(packs[key], normPin(pin));
-    box.innerHTML = h || '<p class="gerr">Bu oturum açılamadı.</p>';
+  function show(key) {
+    notGetir(key).then(function (h) {
+      box.innerHTML = h || '<p class="gerr">Bu oturumun notunu görme yetkin yok ya da not henüz eklenmedi.</p>';
+    });
   }
   function render() {
-    var pin = tPin();
-    if (!tkOk(pin)) { gate.hidden = false; vault.hidden = true; return; }
+    if (!tOn()) { gate.hidden = false; vault.hidden = true; return; }
     gate.hidden = true; vault.hidden = false;
-    var keys = Object.keys(packs);
-    var pick = (want && packs[want]) ? want : (keys.length === 1 ? keys[0] : null);
-    if (pick) show(pick, pin);
+    if (want) show(want);
     vault.querySelectorAll('[data-o]').forEach(function (a) {
-      a.onclick = function (e) { e.preventDefault(); show(a.dataset.o, pin); };
+      a.onclick = function (e) { e.preventDefault(); show(a.dataset.o); };
     });
   }
   document.addEventListener('tmode', render);
@@ -393,9 +429,9 @@ function initSteps() {
 
 /* ---------- ogretmen paneli ---------- */
 function initPanel() {
-  var raw = document.getElementById('tdata'), fraw = document.getElementById('fdata');
-  if (!raw || !fraw) return;
-  var packs = JSON.parse(raw.textContent), meta = JSON.parse(fraw.textContent);
+  var fraw = document.getElementById('fdata');
+  if (!fraw) return;
+  var meta = JSON.parse(fraw.textContent);
   var gate = document.getElementById('gate'), vault = document.getElementById('vault');
   var work = document.getElementById('pwork'), box = document.getElementById('tncontent');
   var secili = new URLSearchParams(location.search).get('o');
@@ -436,13 +472,17 @@ function initPanel() {
       var def = m['def'][i.dataset.k];
       if (def) i.placeholder = 'Şu an: ' + def;
     });
-    box.innerHTML = packs[s] ? (unpack(packs[s], tPin()) || '') : '';
+    box.innerHTML = '<p class="note">Öğretmen notu yükleniyor…</p>';
+    notGetir(s).then(function (h) {
+      if (secili !== s) return;
+      box.innerHTML = h || '<p class="note">Bu oturumun öğretmen notunu görme yetkin yok ya da not henüz eklenmedi.</p>';
+    });
     history.replaceState(null, '', '?o=' + s);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function render() {
-    if (!tkOk(tPin())) { gate.hidden = false; vault.hidden = true; return; }
+    if (!tOn()) { gate.hidden = false; vault.hidden = true; return; }
     gate.hidden = true; vault.hidden = false;
     if (secili && meta[secili]) sec(secili);
   }

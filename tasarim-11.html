@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="css/site.css">
 
 </head>
-<body class="" data-tk="l+MgUjog">
+<body class="">
 <header class="top">
   <a class="brand" href="index.html">
     <img class="hlogo" src="assets/logo-mark.png" alt="Küçükçekmece Belediyesi">
@@ -15,16 +15,8 @@
   </a>
   <nav class="crumbs"><a href="tasarim.html">Tasarım Odaklı Düşünme</a><i>/</i><span>Oturum 11</span></nav>
   <div class="tctl">
-    <span class="tbadge" hidden>Öğretmen modu</span>
+    <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
-    <form id="tform" class="tpop" hidden autocomplete="off">
-      <label for="pin">Öğretmen şifresi</label>
-      <div class="trow">
-        <input type="password" id="pin" placeholder="Şifre">
-        <button class="btn primary" type="submit">Aç</button>
-      </div>
-      <p id="gerr" class="gerr" hidden>Şifre yanlış.</p>
-    </form>
   </div>
 </header>
 <main class="wrap" style="--ac:#b45309;--acs:#fef3c7">
@@ -123,6 +115,7 @@
   <span class="ftitle">Küçükçekmece Belediye Başkanı</span>
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi</span>
 </footer>
+<script src="js/ayarlar.js"></script>
 <script src="js/site.js"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>

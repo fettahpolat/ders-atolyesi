@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css">
+<style>
+.hesap{max-width:980px}
+.hkart,.pkart{background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:16px;padding:20px 22px;margin:18px 0}
+.hkart{max-width:460px;margin:30px auto}
+.hsekme{display:flex;gap:6px;margin-bottom:14px}
+.hsekme button{flex:1;padding:10px;border:1px solid var(--line,#ddd);background:none;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.hsekme button.on{background:#004891;color:#fff;border-color:#004891}
+.hform{display:grid;gap:12px}
+.hform h1{font-size:24px;margin:0}
+.hform label{display:grid;gap:5px;font-weight:600}
+.hform input,.pkart select,.pkart input[type=text]{font:inherit;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:10px}
+.hlink{background:none;border:0;color:#004891;font:inherit;text-decoration:underline;cursor:pointer;justify-self:start;padding:0}
+.hmsg{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#e8f0fa}
+.hmsg.hata{background:#fdecea;color:#b42318}
+.pbas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.pbas h1{margin:0;font-size:26px}
+.rozet{display:inline-block;padding:3px 10px;border-radius:99px;background:#e8f0fa;color:#004891;font-weight:700;font-size:13px}
+.rozet.ok{background:#e6f5ee;color:#0f7b4f}.rozet.bek{background:#fff4e0;color:#a15c00}.rozet.red{background:#fdecea;color:#b42318}
+.pkart h2{margin:0 0 4px;font-size:19px}
+.pkart .note{margin:0 0 12px}
+.ptab{width:100%;border-collapse:collapse;font-size:15px}
+.ptab th{text-align:left;font-size:13px;color:var(--mut,#667);padding:6px 8px;border-bottom:2px solid var(--line,#ddd)}
+.ptab td{padding:8px;border-bottom:1px solid var(--line,#eee);vertical-align:middle}
+.ptab td.act{white-space:nowrap;text-align:right}
+.ptab .btn{padding:6px 12px;font-size:14px}
+.psay{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
+.psay div{flex:1;min-width:140px;background:#f6f8fb;border-radius:12px;padding:12px 14px}
+.psay b{display:block;font-size:26px;color:#004891}
+.pbos{color:var(--mut,#667);font-style:italic}
+.dsec{display:flex;flex-wrap:wrap;gap:10px}
+.dsec .dk{flex:1;min-width:220px;border:1px solid var(--line,#ddd);border-left:6px solid var(--ac,#004891);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.dsec .dk b{font-size:16px}
+.ad-duzen{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo-mark.png" alt="Küçükçekmece Belediyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <nav class="crumbs"><span>Panel</span></nav>
+  <div class="tctl">
+    <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
+    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+  </div>
+</header>
+<main class="wrap hesap">
+  <p id="pn-yuk" class="note">Yükleniyor…</p>
+  <div id="pn" hidden></div>
+</main>
+<footer class="foot">
+  <img class="flogo" src="assets/logo.png" alt="Küçükçekmece Belediyesi">
+  <span class="fname">Kemal Çebi</span>
+  <span class="ftitle">Küçükçekmece Belediye Başkanı</span>
+  <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi</span>
+</footer>
+<script src="js/ayarlar.js"></script>
+<script src="js/site.js"></script>
+<script>initTeacherBar();</script>
+<script src="js/hesap.js"></script><script>initHesapPanel();</script>
+</body>
+</html>
