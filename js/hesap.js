@@ -74,7 +74,7 @@ function initGiris() {
         if (r.error) { yaz(hataMetni(r.error), true); return; }
         f.reset();
         if (r.data && r.data.session) { location.replace('panel.html'); return; }
-        yaz('Hesabın açıldı. E-postana gelen doğrulama bağlantısına tıkla. Sonra zümre başkanı hesabını onaylayınca derslerini seçebilirsin.');
+        yaz('Hesabın açıldı. Onaylanınca derslerini seçebilirsin.');
       });
     };
     document.getElementById('f-unuttum').onsubmit = function (e) {
@@ -147,7 +147,7 @@ function initHesapPanel() {
   function ciz() {
     var h = [];
     h.push('<section class="pkart"><div class="pbas"><h1>Merhaba, ' + hx(P.ad_soyad || ben.email) + '</h1>' +
-      rozet(P.rol) + (P.yonetici ? ' <span class="rozet">Yönetici</span>' : '') +
+      (P.rol === 'zumre_baskani' ? rozet('ogretmen') + ' ' : '') + rozet(P.rol) + (P.yonetici ? ' <span class="rozet">Yönetici</span>' : '') +
       (P.zumre_id ? ' <span class="rozet">' + hx(zumreAd(P.zumre_id)) + ' zümresi</span>' : '') +
       '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button></div>' +
       '<div class="ad-duzen" style="margin-top:12px"><input type="text" id="ad-yeni" value="' + hx(P.ad_soyad) +
@@ -157,9 +157,9 @@ function initHesapPanel() {
       '</section>');
 
     if (P.rol === 'beklemede') {
-      h.push('<section class="pkart"><h2>Hesabın onay bekliyor</h2><p class="note">Zümre başkanı hesabını onaylayınca derslerini seçebileceksin. Onaylandıktan sonra bu sayfayı yenile.</p></section>');
+      h.push('<section class="pkart"><h2>Hesabın onay bekliyor</h2><p class="note">Hesabın onaylanınca derslerini seçebileceksin. Onaylandıktan sonra bu sayfayı yenile.</p></section>');
     } else if (P.rol === 'pasif') {
-      h.push('<section class="pkart"><h2>Hesabın pasif</h2><p class="note">Bu hesapla şu an işlem yapılamıyor. Zümre başkanınla görüş.</p></section>');
+      h.push('<section class="pkart"><h2>Hesabın pasif</h2><p class="note">Bu hesapla şu an işlem yapılamıyor.</p></section>');
     }
     if (P.rol === 'zumre_baskani' || P.yonetici) h.push(bolumBekleyen());
     if (P.rol === 'ogretmen' || P.rol === 'zumre_baskani') h.push(bolumDerslerim());
@@ -191,7 +191,7 @@ function initHesapPanel() {
       return '<div class="dk" style="--ac:' + hx(d.renk) + '"><b>' + hx(d.ad) + '</b><small>' + hx(d.sinif) +
         '</small><button class="btn primary" data-a="sec" data-id="' + d.id + '" type="button">Bu dersi vereceğim</button></div>';
     }).join('');
-    return '<section class="pkart"><h2>Derslerim</h2><p class="note">Seçtiğin ders zümre başkanı onaylayınca açılır; o dersin öğretmen notlarını görürsün.</p>' +
+    return '<section class="pkart"><h2>Derslerim</h2><p class="note">Seçtiğin ders onaylanınca açılır; o dersin öğretmen notlarını görürsün.</p>' +
       (satir ? '<table class="ptab"><tr><th>Ders</th><th>Durum</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Henüz ders seçmedin.</p>') +
       '</section><section class="pkart"><h2>Ders seç</h2><p class="note">Zümrendeki dersler. Vereceğin dersi seç.</p>' +
       (kart ? '<div class="dsec">' + kart + '</div>' : '<p class="pbos">Seçilecek başka ders yok.</p>') + '</section>';
@@ -318,8 +318,8 @@ function initHesapPanel() {
       return;
     }
     b.disabled = true;
-    if (a === 'sec') sonra(sec(sb.from('ogretmen_ders').insert({ ogretmen_id: P.id, ders_id: id }).select()));
-    else if (a === 'secim-geri') sonra(sec(sb.from('ogretmen_ders').delete().eq('id', id).select()));
+    if (a === 'sec') sonra(sec(sb.from('ogretmen_ders').insert({ ogretmen_id: P.id, ders_id: id }).select('id')));
+    else if (a === 'secim-geri') sonra(sec(sb.from('ogretmen_ders').delete().eq('id', id).select('id')));
     else if (a === 'rol') sonra(rpc('rol_ver', { hedef: id, yeni_rol: b.dataset.rol }));
     else if (a === 'onayla') {
       var tr = b.closest('tr'), r1 = tr.querySelector('select[data-f="rol"]'), z1 = tr.querySelector('select[data-f="zumre"]');

@@ -232,7 +232,11 @@ grant usage on schema public to anon, authenticated;
 grant select on public.dersler, public.moduller, public.oturumlar, public.zumreler, public.donemler to anon, authenticated;
 grant insert, update, delete on public.dersler, public.moduller, public.oturumlar, public.donemler, public.zumreler to authenticated;
 grant select, insert, update, delete on public.ogretmen_notlari to authenticated;
-grant select, insert, delete on public.ogretmen_ders to authenticated;
+-- Ders seçimi: kararı kimin verdiği (karar_veren) öğretmenlere gösterilmez;
+-- böylece zümre başkanının kim olduğu veriden de anlaşılmaz.
+revoke select on public.ogretmen_ders from authenticated;
+grant select (id, ogretmen_id, ders_id, donem_id, durum, karar_tarihi, olusturma) on public.ogretmen_ders to authenticated;
+grant insert, delete on public.ogretmen_ders to authenticated;
 grant select on public.profiller, public.islem_kaydi to authenticated;
 
 -- Profil: kişi yalnızca kendi adını değiştirebilir; rol ve zümre işlevlerle değişir.
@@ -281,7 +285,8 @@ create policy donem_yaz on public.donemler for all to authenticated
   with check (public.yonetici_mi() or public.benim_rolum() = 'zumre_baskani');
 
 -- Profiller: kendini görürsün; zümre başkanı zümresini ve onay bekleyenleri,
--- koordinatör ve yönetici herkesi görür.
+-- koordinatör ve yönetici herkesi görür. Öğretmen başka kimsenin profilini
+-- (rolünü) göremez; zümre başkanı öğretmenlere sıradan öğretmen gibi görünür.
 create policy profil_oku on public.profiller for select to authenticated using (
   id = auth.uid() or public.yonetici_mi() or public.koordinator_mu()
   or (public.benim_rolum() = 'zumre_baskani' and (zumre_id = public.benim_zumrem() or rol = 'beklemede')));

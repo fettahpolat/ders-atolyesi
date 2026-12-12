@@ -890,7 +890,7 @@ def build_giris():
     </form>
     <form id="f-kayit" class="hform" hidden>
       <h1>Hesap aç</h1>
-      <p class="note">Hesabın açıldıktan sonra zümre başkanı onaylayınca derslerini seçebilirsin.</p>
+      <p class="note">Hesabın açıldıktan ve onaylandıktan sonra derslerini seçebilirsin.</p>
       <label>Ad soyad<input type="text" name="ad" required autocomplete="name"></label>
       <label>E-posta<input type="email" name="eposta" required autocomplete="username"></label>
       <label>Şifre <small>(en az 8 karakter)</small><input type="password" name="sifre" minlength="8" required autocomplete="new-password"></label>
