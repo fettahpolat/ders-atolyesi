@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import os, re, html, base64, json, shutil, unicodedata
+import os, re, hashlib, html, base64, json, shutil, unicodedata
 import data
 from data import SITE, COURSES, STATUS, SESSIONS, STUDENT
 
@@ -978,6 +978,23 @@ def main():
     files["panel.html"] = build_panel()
     files["js/ayarlar.js"] = build_ayarlar()
     files["supabase/02_katalog.sql"] = build_katalog_sql()
+    # tarayici onbellegi eski dosyayi vermesin: css/js adreslerine surum ekle
+    kok = os.path.dirname(os.path.abspath(__file__)) + "/.."
+    def surum(yol):
+        if yol in files:
+            veri = files[yol].encode("utf-8")
+        else:
+            with open(os.path.join(kok, yol), "rb") as f:
+                veri = f.read()
+        return hashlib.sha1(veri).hexdigest()[:8]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/makine.js", "js/cizim.js"]
+    for name in list(files):
+        if not name.endswith(".html"):
+            continue
+        c = files[name]
+        for v in varliklar:
+            c = re.sub(r'((?:href|src)="(?:\.\./)*' + re.escape(v) + r')"', lambda m: m.group(1) + "?v=" + surum(v) + '"', c)
+        files[name] = c
     for name, content in files.items():
         os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
