@@ -20,8 +20,8 @@ SITE = {
     "logo_alt": "Küçükçekmece Belediyesi",
     # Supabase baglantisi (ikisi de herkese acik bilgilerdir; gizli anahtar
     # buraya ASLA yazilmaz). Bos ise ogretmen girisi kapali kalir.
-    "supabase_url": "",
-    "supabase_key": "",
+    "supabase_url": "https://ncinqbhxxrqsgsebanjm.supabase.co",
+    "supabase_key": "sb_publishable_RYYc7dV-zTGxr6vnq7ZbZQ_yeRcpAA7",
 }
 
 # ---------------------------------------------------------------- DERSLER
