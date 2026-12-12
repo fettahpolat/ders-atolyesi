@@ -115,7 +115,7 @@ def week_cards():
         <a class="btn" href="{skey}.html">Oturum sayfası</a></div>
       </div>""")
     if not out:
-        return ""
+        return '  <section class="week" hidden></section>\n'
     return """  <section class="week">
     <h2>Bu hafta</h2>
     <div class="wgrid">
@@ -205,7 +205,7 @@ def build_course(key):
     <p>{esc(c['intro'])}</p>
   </section>
   {extra}
-  {week_banner(key)}{''.join(mods)}
+  {week_banner(key)}<div class="whaftam" data-ders="{key}" hidden></div>{''.join(mods)}
 </main>
 {FOOT}"""
     return page(c["title"], body)
@@ -982,6 +982,7 @@ HESAP_CSS = """<style>
 .pkart input[type=date],.pkart input[type=number],.pkart textarea{font:inherit;padding:9px 11px;border:1px solid var(--line,#ccc);border-radius:10px}
 .pkart.oniz{background:#fff4e0;border-color:#e0a84a;position:sticky;top:8px;z-index:5}
 .pkart.gelistirici{border-style:dashed}
+.ilerleme{margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:#f0f6fd}
 .kvkk{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#f6f8fb;font-size:14px}
 .ptab tr.on td{background:#f0f6fd}
 .ptab tr.pasif td{opacity:.6}
@@ -1005,7 +1006,8 @@ HESAP_CSS = """<style>
 def build_ayarlar():
     return ("/* build.py uretir. Yalnizca herkese acik Supabase adresi ve anahtari. */\n"
             "window.DA_AYAR = " + json.dumps({"url": SITE.get("supabase_url", ""),
-                                              "key": SITE.get("supabase_key", "")}) + ";\n")
+                                              "key": SITE.get("supabase_key", "")}) + ";\n"
+            "window.DA_HAZIR = " + json.dumps(sorted(SESSIONS.keys())) + ";\n")
 
 # ------------------------------------------------------------------ SUPABASE SQL
 

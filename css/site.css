@@ -482,6 +482,7 @@ body:not(.tmode) .flow{display:none}
 
 /* ---------- bu hafta ---------- */
 .week{margin-bottom:44px}
+.whaftam{margin:0 0 30px}
 .week h2{font-family:var(--serif);font-size:22px;margin:0 0 14px}
 .wgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .wcard{background:var(--card);border:2px solid var(--ac);border-radius:16px;padding:20px 22px}

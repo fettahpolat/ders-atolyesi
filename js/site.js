@@ -172,6 +172,74 @@ function initTeacherBar() {
   }, function () { DA.hazir = true; paintTeacher(); });
 }
 
+/* ---------- ogretmenin kendi haftasi ----------
+   Her sube icin ogretmen "su an hangi oturumdayim" bilgisini kendisi ayarlar.
+   Plan: baslangic tarihinden itibaren haftada bir oturum. */
+function daPlanNo(bas, toplam) {
+  if (!bas) return null;
+  var g = Math.floor((Date.now() - new Date(bas + 'T00:00:00').getTime()) / 864e5 / 7) + 1;
+  g = Math.max(1, g);
+  return toplam ? Math.min(toplam, g) : g;
+}
+function daGecikme(plan, simdi) {
+  if (plan == null || simdi == null) return '';
+  var f = plan - simdi;
+  return f > 0 ? f + ' hafta geride' : f < 0 ? (-f) + ' hafta önde' : 'planla aynı';
+}
+function daHx(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+/* Ana sayfada ve ders sayfasinda "Bu hafta" kismini ogretmenin kendi subelerine gore cizer */
+function daHaftamCiz() {
+  var hafta = document.querySelector('section.week'), kutu = document.querySelector('.whaftam');
+  if (!hafta && !kutu) return;
+  var P = DA.profil;
+  if (!P || (P.rol !== 'ogretmen' && P.rol !== 'zumre_baskani')) return;
+  var sb, kok = daKok();
+  daSupa().then(function (s) {
+    sb = s;
+    return sb.from('subeler').select('id, ad, ders_id, guncel_oturum_id, baslangic').eq('ogretmen_id', P.id).order('ad');
+  }).then(function (r) {
+    var sub = r.data || [];
+    if (!sub.length) return;
+    var dIds = sub.map(function (x) { return x.ders_id; });
+    return Promise.all([
+      sb.from('dersler').select('id, kod, ad, sinif, renk, renk_acik').in('id', dIds),
+      sb.from('oturumlar').select('id, ders_id, kod, no, baslik').in('ders_id', dIds).order('no')
+    ]).then(function (a) {
+      var D = a[0].data || [], O = a[1].data || [], hazir = window.DA_HAZIR || [];
+      var kart = sub.map(function (s) {
+        var d = D.find(function (x) { return x.id === s.ders_id; });
+        if (!d) return '';
+        if (kutu && kutu.dataset.ders !== d.kod) return '';
+        var dersO = O.filter(function (o) { return o.ders_id === d.id; });
+        var o = dersO.find(function (x) { return x.id === s.guncel_oturum_id; });
+        var plan = daPlanNo(s.baslangic, dersO.length), gec = o ? daGecikme(plan, o.no) : '';
+        var btn = o && hazir.indexOf(o.kod) >= 0
+          ? '<a class="btn primary" href="' + kok + 'tahta-' + daHx(o.kod) + '.html">Tahta sunumu</a> <a class="btn" href="' + kok + daHx(o.kod) + '.html">Oturum sayfası</a>'
+          : '<a class="btn" href="' + kok + daHx(d.kod) + '.html">Ders sayfası</a>';
+        return '<div class="wcard" style="--ac:' + daHx(d.renk) + ';--acs:' + daHx(d.renk_acik) + '"><span class="cgrade">' + daHx(s.ad) + ' · ' + daHx(d.ad) +
+          (o ? ' · Oturum ' + o.no : '') + '</span><h3>' + (o ? daHx(o.baslik) : 'Oturum seçilmedi') + '</h3><p>' +
+          (gec && gec !== 'planla aynı' ? '<b>' + gec + '.</b> ' : '') + (o && hazir.indexOf(o.kod) < 0 ? 'Bu oturumun materyali henüz hazır değil. ' : '') +
+          '<a href="' + kok + 'sinif.html">Haftanı değiştir</a></p><div class="wbtns">' + btn + '</div></div>';
+      }).join('');
+      if (!kart) return;
+      if (hafta) {
+        hafta.innerHTML = '<h2>Senin haftan</h2><div class="wgrid">' + kart + '</div>' +
+          '<p class="note" style="margin-top:8px">Şubelerinin şu anki oturumu. Bir hafta geciktiysen Sınıflarım sayfasından geri alabilirsin.</p>';
+        hafta.hidden = false;
+      } else {
+        kutu.innerHTML = '<div class="wgrid">' + kart + '</div>';
+        kutu.hidden = false;
+        var eski = document.querySelector('.wbanner'); if (eski) eski.hidden = true;
+      }
+    });
+  }).catch(function () {});
+}
+document.addEventListener('dahazir', daHaftamCiz);
+
 /* Ogretmen notunu veritabanindan getirir. Yetki yoksa bos doner. */
 function notGetir(kod) {
   return daSupa().then(function (sb) {

@@ -23,6 +23,11 @@ create table if not exists public.subeler (
   unique (ogretmen_id, ders_id, ad)
 );
 
+-- Öğretmenin kendi ilerlemesi: şube şu an hangi oturumda, ders hangi tarihte başladı.
+-- Plan: başlangıçtan itibaren haftada bir oturum. Gecikme = plandaki oturum - şu anki oturum.
+alter table public.subeler add column if not exists guncel_oturum_id uuid references public.oturumlar(id) on delete set null;
+alter table public.subeler add column if not exists baslangic date;
+
 create table if not exists public.ogrenciler (
   id          uuid primary key default gen_random_uuid(),
   sube_id     uuid not null references public.subeler(id) on delete cascade,
@@ -98,6 +103,14 @@ language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.oturumlar o where o.id = ot and o.ders_id = public.sube_dersi(s))
 $$;
 
+-- Oturum bu derse mi ait? (şubenin "şu an" oturumu yalnızca kendi dersinden seçilir)
+create or replace function public.oturum_dersin_mi(ot uuid, d uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select ot is null or exists (select 1 from public.oturumlar o where o.id = ot and o.ders_id = d)
+$$;
+revoke execute on function public.oturum_dersin_mi(uuid, uuid) from public, anon;
+grant execute on function public.oturum_dersin_mi(uuid, uuid) to authenticated;
+
 revoke execute on function public.sube_dersi(uuid), public.ogrenci_subesi(uuid), public.yoklama_subesi(uuid),
   public.sube_yazar_mi(uuid), public.sube_okur_mu(uuid), public.oturum_subenin_mi(uuid, uuid) from public, anon;
 grant execute on function public.sube_dersi(uuid), public.ogrenci_subesi(uuid), public.yoklama_subesi(uuid),
@@ -122,10 +135,10 @@ end $$;
 -- Şubeler: öğretmen yalnızca onaylı verdiği derse şube açar.
 create policy sube_oku on public.subeler for select to authenticated using (public.sube_okur_mu(id));
 create policy sube_ekle on public.subeler for insert to authenticated with check (
-  ogretmen_id = auth.uid() and public.dersi_veriyor_mu(ders_id));
+  ogretmen_id = auth.uid() and public.dersi_veriyor_mu(ders_id) and public.oturum_dersin_mi(guncel_oturum_id, ders_id));
 create policy sube_duzenle on public.subeler for update to authenticated
   using (public.sube_yazar_mi(id))
-  with check (ogretmen_id = auth.uid() and public.dersi_veriyor_mu(ders_id));
+  with check (ogretmen_id = auth.uid() and public.dersi_veriyor_mu(ders_id) and public.oturum_dersin_mi(guncel_oturum_id, ders_id));
 create policy sube_sil on public.subeler for delete to authenticated using (public.sube_yazar_mi(id));
 
 -- Öğrenciler

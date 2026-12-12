@@ -134,10 +134,16 @@ function initHesapPanel() {
       sec(sb.from('profiller').select('id, ad_soyad, eposta, rol, yonetici, zumre_id, olusturma').order('ad_soyad')),
       (zb || ko) ? sec(sb.from('islem_kaydi').select('id, kim, ne, hedef, ayrinti, zaman').order('id', { ascending: false }).limit(15)) : Promise.resolve([]),
       sec(sb.from('geri_bildirim').select('id, gonderen, konu, aciklama, sayfa, durum, yanit, olusturma, guncelleme').order('olusturma', { ascending: false }))
-        .catch(function () { return []; }) // tablo yoksa panel yine açılsın
+        .catch(function () { return []; }), // tablo yoksa panel yine açılsın
+      sec(sb.from('subeler').select('id, ad, ders_id, guncel_oturum_id, baslangic').eq('ogretmen_id', GERCEK.id).order('ad')).catch(function () { return []; })
     ];
     return Promise.all(isler).then(function (a) {
-      V = { zumreler: a[0], dersler: a[1], secimler: a[2], kisiler: a[3], kayit: a[4], oneriler: a[5] };
+      V = { zumreler: a[0], dersler: a[1], secimler: a[2], kisiler: a[3], kayit: a[4], oneriler: a[5], subeler: a[6], oturumlar: [] };
+      var dIds = V.subeler.map(function (x) { return x.ders_id; });
+      if (!dIds.length) return;
+      return sec(sb.from('oturumlar').select('id, ders_id, kod, no, baslik').in('ders_id', dIds).order('no'))
+        .then(function (o) { V.oturumlar = o; }, function () {});
+    }).then(function () {
       if (ONIZ) onizSuz();
       ciz();
     });
@@ -219,7 +225,19 @@ function initHesapPanel() {
     var ders_ = P.rol === 'ogretmen' || P.rol === 'zumre_baskani';
     var rapor = ders_ || P.rol === 'koordinator' || P.yonetici;
     if (!ders_ && !rapor) return '';
-    return '<section class="pkart"><h2>Sınıflar ve raporlar</h2><p class="note">' +
+    var hazir = window.DA_HAZIR || [];
+    var hafta = ders_ ? V.subeler.map(function (s) {
+      var k = V.oturumlar.filter(function (o) { return o.ders_id === s.ders_id; });
+      var go = k.find(function (o) { return o.id === s.guncel_oturum_id; });
+      var gec = go ? daGecikme(daPlanNo(s.baslangic, k.length), go.no) : '';
+      return '<tr><td><b>' + hx(s.ad) + '</b><br><small>' + hx(ders(s.ders_id).ad) + '</small></td><td>' +
+        (go ? 'Oturum ' + go.no + ': ' + hx(go.baslik) : '<span class="pbos">oturum seçilmedi</span>') +
+        (gec && gec !== 'planla aynı' ? '<br><small>' + gec + '</small>' : '') + '</td><td class="act">' +
+        (go && hazir.indexOf(go.kod) >= 0 ? '<a class="btn primary" href="tahta-' + hx(go.kod) + '.html">Tahta</a>' : '') + '</td></tr>';
+    }).join('') : '';
+    return '<section class="pkart"><h2>Sınıflar ve raporlar</h2>' +
+      (hafta ? '<h3 style="margin:6px 0">Bu haftam</h3><table class="ptab">' + hafta + '</table><p class="note" style="margin-top:8px">Bir hafta geciktiysen Sınıflarım sayfasından oturumunu geri alabilirsin.</p>' : '') +
+      '<p class="note">' +
       (ders_ ? 'Şube aç, öğrenci listeni kur, yoklama al ve konu kazanımlarını işaretle.' : 'Öğretmenlerin şubelerindeki katılım ve kazanım raporları.') +
       '</p><div class="ad-duzen">' + (ders_ ? '<a class="btn primary" href="sinif.html">Sınıflarım</a>' : '') +
       (rapor ? '<a class="btn' + (ders_ ? '' : ' primary') + '" href="rapor.html">Raporlar</a>' : '') + '</div></section>';
@@ -352,7 +370,7 @@ function initHesapPanel() {
         '<div class="psay"><div><b>' + ogr.length + '</b>öğretmen</div><div><b>' + drs.length + '</b>ders</div><div><b>' + esl.length + '</b>onaylı ders ataması</div></div>' +
         (satir ? '<table class="ptab"><tr><th>Ders</th><th>Veren öğretmenler</th></tr>' + satir + '</table>' : '');
     }).join('');
-    return '<section class="pkart"><h2>Genel bakış</h2><p class="note">Raporlar, yoklama, öğrenci başarısı ve dijital portfolyo sonraki aşamalarda bu ekrana eklenecek.</p>' + h + '</section>';
+    return '<section class="pkart"><h2>Genel bakış</h2><p class="note">Yoklama, katılım ve kazanım raporları için <a href="rapor.html">Raporlar</a> sayfasına bak. Dijital portfolyo sonraki aşamada eklenecek.</p>' + h + '</section>';
   }
 
   /* ---------- Yönetici: tüm roller */
