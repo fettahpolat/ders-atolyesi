@@ -1,0 +1,68 @@
+{
+ "zaman": "2026-12-12T12:42:05+00:00",
+ "toplam": 6,
+ "sorunlu": 0,
+ "hepsi": [
+  {
+   "url": "https://beinternetawesome.withgoogle.com/tr_all/interland",
+   "oturumlar": [
+    "dijital-10"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-12T12:42:05+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/16380060-e955-4495-a7a8-1df3036bcdb8",
+   "oturumlar": [
+    "tasarim-11"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-12T12:42:05+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/ce14950e-aa4d-46d3-a866-72eeec62ac7e",
+   "oturumlar": [
+    "dijital-11"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-12T12:42:05+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/e9d2cbc4-7815-4319-a4d6-3fac2febc7bb",
+   "oturumlar": [
+    "dijital-12"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-12T12:42:05+00:00"
+  },
+  {
+   "url": "https://studio.code.org/s/oceans",
+   "oturumlar": [
+    "dijital-11"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-12T12:42:05+00:00"
+  },
+  {
+   "url": "https://www.tinkercad.com",
+   "oturumlar": [
+    "tasarim-10",
+    "tasarim-11"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-12T12:42:05+00:00"
+  }
+ ]
+}
