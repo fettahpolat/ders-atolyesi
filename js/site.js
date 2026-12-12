@@ -101,7 +101,7 @@ var DA_AKTIF = ['ogretmen', 'zumre_baskani', 'koordinator'];
 
 function daAcik() { return !!(window.DA_AYAR && DA_AYAR.url && DA_AYAR.key); }
 function daKok() {
-  var sc = document.querySelector('script[src$="js/site.js"]');
+  var sc = document.querySelector('script[src*="js/site.js"]');
   return sc ? sc.src.replace(/js\/site\.js.*$/, '') : '';
 }
 function daSupa() {
