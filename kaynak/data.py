@@ -109,7 +109,7 @@ COURSES = {
             ]),
             ("Yapay Zekâ ile Tanışıyorum", [
                 (11, "Yapay Zekâ Nedir?", "AI for Oceans", "hazir"),
-                (12, "Yapay Zekâ Günlük Hayatımızda Nerede?", "—", "sirada"),
+                (12, "Yapay Zekâ Günlük Hayatımızda Nerede?", "Öneri Makinesi", "hazir"),
                 (13, "Yapay Zekâ ile Resim Üretme", "Görsel üretim aracı", "sirada"),
                 (14, "Yapay Zekâ ile Hikâye Oluşturma", "Metin aracı", "sirada"),
                 (15, "Yapay Zekâya Doğru Soru Sormak (Prompt)", "Metin aracı", "sirada"),
@@ -977,3 +977,147 @@ STUDENT["tasarim-11"] = {
 STUDENT["tasarim-11"]["video"] = "assets/tasarim-11-tinkercad.mp4"
 STUDENT["tasarim-11"]["video_note"] = ("43 saniye, Türkçe sesli ve altyazılı. Ses bilgisayar "
                                        "üretimi. Önce bunu izletip sonra adımlara geç.")
+
+
+# ---------------------------------------------------------------- OTURUM 12 SVG
+
+SVG["gorunmez_ev"] = """<svg viewBox="0 0 470 220" role="img" aria-label="Ev, içinde gizli yapay zekâ yardımcıları">
+  <path d="M 60 100 L 235 25 L 410 100" fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="85" y="100" width="300" height="105" fill="none" stroke="#111" stroke-width="8"/>
+  <rect x="112" y="128" width="40" height="62" rx="6" fill="none" stroke="#111" stroke-width="5"/>
+  <circle cx="132" cy="150" r="9" fill="none" stroke="#0e7490" stroke-width="4"/>
+  <rect x="190" y="128" width="88" height="56" fill="none" stroke="#111" stroke-width="5"/>
+  <path d="M 225 143 l 20 13 l -20 13 z" fill="#0e7490"/>
+  <rect x="318" y="140" width="40" height="50" rx="18" fill="none" stroke="#111" stroke-width="5"/>
+  <path d="M 366 150 q 12 15 0 30 M 376 143 q 20 22 0 44" fill="none" stroke="#0e7490" stroke-width="4"/>
+  <text x="132" y="122" text-anchor="middle" font-size="17" fill="#0e7490">yüz</text>
+  <text x="234" y="122" text-anchor="middle" font-size="17" fill="#0e7490">öneri</text>
+  <text x="338" y="133" text-anchor="middle" font-size="17" fill="#0e7490">ses</text>
+  <text x="235" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#111">?</text>
+</svg>"""
+
+SVG["oneri_sistemi"] = """<svg viewBox="0 0 470 210" role="img" aria-label="İzlenen üç kedi videosundan sonra kedi videosu önerisi">
+  <g fill="none" stroke="#111" stroke-width="5">
+    <rect x="20" y="40" width="78" height="50"/><rect x="20" y="100" width="78" height="50"/><rect x="108" y="70" width="78" height="50"/>
+  </g>
+  <g font-size="30" text-anchor="middle"><text x="59" y="76">🐱</text><text x="59" y="136">🐱</text><text x="147" y="106">🐱</text></g>
+  <text x="103" y="185" text-anchor="middle" font-size="18" fill="#111">izlediklerin</text>
+  <path d="M 200 95 l 36 0" stroke="#111" stroke-width="7"/><path d="M 236 85 l 14 10 l -14 10 z" fill="#111"/>
+  <rect x="262" y="48" width="96" height="94" fill="none" stroke="#111" stroke-width="8"/>
+  <text x="310" y="90" text-anchor="middle" font-size="17" font-weight="700" fill="#111">YAPAY</text>
+  <text x="310" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#111">ZEKÂ</text>
+  <path d="M 370 95 l 24 0" stroke="#111" stroke-width="7"/><path d="M 394 85 l 14 10 l -14 10 z" fill="#111"/>
+  <rect x="414" y="68" width="48" height="54" fill="none" stroke="#16a34a" stroke-width="6"/>
+  <text x="438" y="106" text-anchor="middle" font-size="28">🐱</text>
+  <text x="430" y="160" text-anchor="middle" font-size="18" fill="#16a34a">sıradaki</text>
+</svg>"""
+
+SVG["yuz_tanima"] = """<svg viewBox="0 0 460 215" role="img" aria-label="Yüzdeki noktalar ölçülür, kilit açılır">
+  <ellipse cx="120" cy="105" rx="72" ry="88" fill="none" stroke="#111" stroke-width="7"/>
+  <g fill="#0e7490"><circle cx="92" cy="85" r="7"/><circle cx="148" cy="85" r="7"/><circle cx="120" cy="115" r="7"/>
+    <circle cx="96" cy="148" r="7"/><circle cx="144" cy="148" r="7"/></g>
+  <g stroke="#0e7490" stroke-width="3" stroke-dasharray="6 5"><line x1="92" y1="85" x2="148" y2="85"/>
+    <line x1="92" y1="85" x2="120" y2="115"/><line x1="148" y1="85" x2="120" y2="115"/>
+    <line x1="120" y1="115" x2="96" y2="148"/><line x1="120" y1="115" x2="144" y2="148"/></g>
+  <text x="120" y="210" text-anchor="middle" font-size="18" fill="#111">noktalar arası ölçülür</text>
+  <path d="M 222 105 l 40 0" stroke="#111" stroke-width="7"/><path d="M 262 95 l 14 10 l -14 10 z" fill="#111"/>
+  <rect x="300" y="35" width="110" height="160" rx="16" fill="none" stroke="#111" stroke-width="7"/>
+  <rect x="330" y="108" width="50" height="40" rx="6" fill="none" stroke="#16a34a" stroke-width="6"/>
+  <path d="M 340 108 v -16 a 15 15 0 0 1 30 0" fill="none" stroke="#16a34a" stroke-width="6"/>
+  <text x="355" y="180" text-anchor="middle" font-size="18" fill="#16a34a">açıldı</text>
+</svg>"""
+
+SVG["sesli_asistan"] = """<svg viewBox="0 0 470 200" role="img" aria-label="Soru sesle sorulur, asistan cevap verir">
+  <circle cx="60" cy="80" r="30" fill="none" stroke="#111" stroke-width="6"/>
+  <path d="M 20 175 q 40 -60 80 0" fill="none" stroke="#111" stroke-width="6"/>
+  <path d="M 112 40 h 140 a 12 12 0 0 1 12 12 v 40 a 12 12 0 0 1 -12 12 h -110 l -22 18 v -18 h -8 a 12 12 0 0 1 -12 -12 v -40 a 12 12 0 0 1 12 -12 z"
+        fill="none" stroke="#111" stroke-width="5"/>
+  <text x="188" y="80" text-anchor="middle" font-size="19" fill="#111">Hava nasıl?</text>
+  <rect x="330" y="85" width="56" height="82" rx="24" fill="none" stroke="#111" stroke-width="7"/>
+  <path d="M 398 105 q 14 21 0 42 M 412 96 q 26 30 0 60" fill="none" stroke="#0e7490" stroke-width="5"/>
+  <path d="M 290 30 h 150 a 10 10 0 0 1 10 10 v 22 a 10 10 0 0 1 -10 10 h -150 a 10 10 0 0 1 -10 -10 v -22 a 10 10 0 0 1 10 -10 z"
+        fill="none" stroke="#16a34a" stroke-width="5"/>
+  <text x="365" y="58" text-anchor="middle" font-size="18" fill="#16a34a">Yarın güneşli.</text>
+</svg>"""
+
+# ---------------------------------------------------------------- DIJITAL 12
+
+SESSIONS["dijital-12"] = {
+    "course": "dijital", "no": 12,
+    "title": "Yapay Zekâ Günlük Hayatımızda Nerede?",
+    "aim": "Evde, okulda ve sokakta fark etmeden kullandığımız yapay zekâ destekli "
+           "teknolojileri bulmak ve ne işe yaradıklarını örnekle açıklamak.",
+    "tool": "Öneri Makinesi (bu sitede)",
+    "tool_name": "Öneri Makinesi",
+    "tool_open": "Öneri Makinesi'ni aç",
+    "tool_url": "oneri-makinesi.html",
+    "backup": "İki oyun da bu sitede, ek bir siteye gerek yok. Bilgisayarlar çalışmazsa "
+              "öğretmen ekranından sınıfça oynanır; Yapay Zekâ Avı kartları parmak kaldırarak cevaplanır.",
+    "student_links": [("Yapay Zekâ Avı (kart oyunu)", "yz-avi.html")],
+    "notebook": {
+        "kazanim": "Günlük hayatta kullandığı yapay zekâ destekli teknolojileri fark eder. "
+                   "Öneri sistemi, yüz tanıma ve sesli asistanın ne yaptığını örnekle açıklar.",
+        "etkinlik": "Öneri Makinesi oyunuyla video önerilerinin nasıl oluştuğu denendi, Yapay Zekâ "
+                    "Avı'nda kartlar ayrıldı, evdeki görünmez asistanlar listelendi.",
+    },
+    "slides": [
+        {"kind": "acilis", "title": "Bu sabah kaç yapay zekâyla karşılaştın?",
+         "lead": "Telefon yüzünü tanıdı, harita yolu gösterdi, YouTube sıradaki videoyu seçti. Hiçbirini görmedin.",
+         "question": "Yapay zekâ sadece robotlarda mı yaşar?",
+         "link": "Geçen hafta yapay zekânın örneklerden öğrendiğini gördük; bu hafta onu evimizde ve cebimizde arıyoruz.",
+         "svg": SVG["gorunmez_ev"]},
+        {"kind": "kavram", "no": 1, "name": "Görünmez Asistan",
+         "definition": "Arka planda sessizce çalışan, bizim fark etmediğimiz yapay zekâdır.",
+         "examples": ["Fotoğrafları yüzlere göre kendiliğinden ayıran galeri.",
+                      "Telefonda yazarken sıradaki kelimeyi öneren klavye."],
+         "ask": "Bir yardımcı görünmüyorsa onu nasıl fark ederiz?", "svg": SVG["gorunmez_ev"]},
+        {"kind": "kavram", "no": 2, "name": "Öneri Sistemi",
+         "definition": "İzlediklerine bakıp beğeneceğin şeyi tahmin eden yapay zekâdır.",
+         "examples": ["YouTube'da sıradaki video.", "Müzik uygulamasının senin için seçtiği şarkılar."],
+         "ask": "Üç kedi videosu izlersen dördüncü öneri ne olur?", "svg": SVG["oneri_sistemi"]},
+        {"kind": "kavram", "no": 3, "name": "Yüz Tanıma",
+         "definition": "Yüzündeki noktaları ölçüp seni başkalarından ayıran yapay zekâdır.",
+         "examples": ["Telefonun kilidini yüzünle açması.",
+                      "Fotoğraf uygulamasının aynı kişinin resimlerini bir araya toplaması."],
+         "ask": "Gözlük takınca telefon seni yine tanır mı?", "svg": SVG["yuz_tanima"]},
+        {"kind": "kavram", "no": 4, "name": "Sesli Asistan",
+         "definition": "Söylediğini anlayıp cevap veren yapay zekâdır.",
+         "examples": ["“Yarın hava nasıl?” diye sormak.", "Arabada “Eve yol tarifi” demek."],
+         "ask": "Sesli asistan seni her zaman doğru anlar mı?", "svg": SVG["sesli_asistan"]},
+        {"kind": "video", "title": "Ela'nın Görünmez Asistanları",
+         "note": "İzlerken sayın: Ela bir günde kaç yapay zekâyla karşılaştı?",
+         "ask": "Hangisini daha önce hiç fark etmemiştin?"},
+        {"kind": "gorev", "no": 1, "title": "Öneri Makinesi",
+         "steps": ["Öğretmeninin açtığı Öneri Makinesi sayfasına gir.",
+                   "İzlemek istediğin 5 videoya tıkla.",
+                   "Makinenin sana önerdiği videolara bak.",
+                   "Neden bunu önerdiğini oku, kâğıdına tek cümleyle yaz.",
+                   "“Baştan başla”ya bas, bu kez bambaşka videolar seç."],
+         "svg": None,
+         "note": "Gerçek video açılmaz, sadece kapaklar var. Hesap açılmaz, ad yazılmaz."},
+        {"kind": "gorev", "no": 2, "title": "Yapay Zekâ Avı",
+         "steps": ["Yapay Zekâ Avı sayfasını aç.",
+                   "Her kartta “Yapay zekâ var” ya da “Yapay zekâ yok” düğmesine bas.",
+                   "Yanıldığın kartın açıklamasını oku.",
+                   "Kâğıdına evinde kullandığın 3 görünmez asistanı yaz.",
+                   "Her birinin yanına neyi öğrendiğini yaz: sesimi, yüzümü, izlediklerimi..."],
+         "svg": None,
+         "note": "İpucu: Öğreniyor ve tahmin ediyorsa yapay zekâ vardır. Listeyi kâğıda yazıyoruz."},
+        {"kind": "kontrol",
+         "items": ["Günlük hayattan üç yapay zekâ örneği söyleyebiliyorum.",
+                   "Öneri Makinesi'nin neden o videoyu önerdiğini yazdım.",
+                   "Yapay Zekâ Avı'nı bitirdim.",
+                   "Evimdeki 3 görünmez asistanı kâğıda yazdım."],
+         "extra": "Erken bitirdiysen: sıra arkadaşının Öneri Makinesi'nde seçtiklerine bak. "
+                  "Makineden önce sen tahmin et: ona ne önerilecek? Sonra karşılaştırın."},
+        {"kind": "gunluk",
+         "question": "YouTube senin hangi videoları seveceğini nasıl biliyor?",
+         "closing": "Son söz: yapay zekâ önerir, kararı biz veririz."},
+    ],
+    "kahoot": {
+        "title": "Oturum 12 - Yapay Zekâ Günlük Hayatımızda", "count": 20,
+    },
+    "video": "assets/dijital-12-video.mp4",
+    "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                   "gönüllü bir öğrenci sesli okur."),
+}

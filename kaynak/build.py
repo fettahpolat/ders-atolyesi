@@ -806,6 +806,58 @@ def build_cizim():
         + "\n" + MAKINE_CSS + "\n" + CIZIM_CSS, script='<script src="js/cizim.js"></script>')
 
 
+OYUN12_CSS = """<style>
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 4px}
+.ov{font:inherit;text-align:left;background:#fff;border:2px solid var(--line2);border-radius:14px;padding:0;cursor:pointer;overflow:hidden;position:relative}
+.ov .ok{display:block;font-size:46px;line-height:1;text-align:center;padding:18px 0 12px;background:var(--paper)}
+.ov .ot{display:block;font-size:15px;font-weight:700;padding:8px 10px 10px;line-height:1.25;color:var(--ink)}
+.ov.izl{border-color:var(--ac);background:var(--acs)}
+.ov.izl::after{content:"izledin";position:absolute;top:6px;right:6px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.ov.oner{border-color:#16a34a;border-width:3px}
+.ov:disabled{cursor:default;opacity:.55}
+.ovcount{font-size:20px;font-weight:700;margin:4px 0 0}
+.ovwhy{background:var(--acs);border-radius:14px;padding:14px 16px;font-size:19px;margin:14px 0 6px;text-align:left}
+.ovbars{max-width:460px;margin:14px auto 0;text-align:left}
+.ovbar{display:grid;grid-template-columns:120px 1fr 28px;gap:10px;align-items:center;font-size:17px;margin:6px 0}
+.ovbar .mbar{margin:0}
+.ovbar b{text-align:right}
+.ovnote{font-size:18px;color:#b45309;font-weight:700;margin:12px 0 0}
+.avfb{border-radius:14px;padding:14px 16px;font-size:19px;margin:6px auto 16px;max-width:560px;text-align:left}
+.avfb.d{background:#dcfce7}
+.avfb.y{background:#fee2e2}
+.avlist{text-align:left;max-width:560px;margin:16px auto 0;font-size:18px}
+.avlist li{margin:4px 0}
+.avpaper{border:2px dashed var(--ac);border-radius:14px;padding:12px 16px;max-width:560px;margin:18px auto 0;text-align:left;font-size:18px}
+</style>"""
+
+def build_oyun12(dosya, ad, etiket, lead, stage, js, meta):
+    c = COURSES["dijital"]
+    body = f"""{header(0, [(c['title'], 'dijital.html'), ("Oturum 12", 'dijital-12.html'), (ad, None)])}
+<main class="wrap mo" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+  <span class="cgrade">{esc(c['grade'])} · Oturum 12 · {esc(etiket)}</span>
+  <h1>{esc(ad)}</h1>
+  <p class="lead">{esc(lead)}</p>
+  <div class="mstage" id="{stage}"></div>
+</main>
+{FOOT}"""
+    return page(ad, body, extra_head=search_meta(meta) + "\n" + MAKINE_CSS + "\n" + OYUN12_CSS,
+                script=f'<script src="js/{js}"></script>')
+
+def build_oneri():
+    return build_oyun12("oneri-makinesi.html", "Öneri Makinesi", "Bilgisayar görevi",
+        "Bu makine sana video önerecek. Önce izlemek istediğin 5 videoya tıkla. "
+        "Makine seçtiklerine bakıp seni tanımaya çalışacak.", "om", "oneri.js",
+        "Çocuklar için öneri sistemi oyunu: öğrenci video kapaklarından beğendiklerini seçer, "
+        "makine seçimlere bakıp yeni videolar önerir ve nedenini açıklar. İri kartlı, renkli bir sınıf etkinliği.")
+
+def build_avi():
+    return build_oyun12("yz-avi.html", "Yapay Zekâ Avı", "Kart oyunu",
+        "Her kartta günlük hayattan bir şey var. İçinde yapay zekâ var mı, yok mu? "
+        "İpucu: öğreniyor ve tahmin ediyorsa yapay zekâ vardır.", "av", "avi.js",
+        "Çocuklar için kart oyunu: öğrenci günlük hayattaki aletlerde yapay zekâ olup olmadığını seçer, "
+        "her kartın açıklamasını okur, sonunda puanını görür. İri düğmeli bir sınıf etkinliği.")
+
+
 # ------------------------------------------------------------------ GIRIS VE PANEL
 
 def build_giris():
@@ -974,6 +1026,8 @@ def main():
     files["defter.html"] = build_defter()
     files["makineye-ogret.html"] = build_makine()
     files["cizimi-tahmin.html"] = build_cizim()
+    files["oneri-makinesi.html"] = build_oneri()
+    files["yz-avi.html"] = build_avi()
     files["giris.html"] = build_giris()
     files["panel.html"] = build_panel()
     files["js/ayarlar.js"] = build_ayarlar()
@@ -987,7 +1041,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/makine.js", "js/cizim.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
