@@ -151,13 +151,17 @@ function initHesapPanel() {
       (P.zumre_id ? ' <span class="rozet">' + hx(zumreAd(P.zumre_id)) + ' zümresi</span>' : '') +
       '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button></div>' +
       '<div class="ad-duzen" style="margin-top:12px"><input type="text" id="ad-yeni" value="' + hx(P.ad_soyad) +
-      '" placeholder="Ad soyad"><button class="btn" data-a="ad" type="button">Adımı kaydet</button></div></section>');
+      '" placeholder="Ad soyad"><button class="btn" data-a="ad" type="button">Adımı kaydet</button></div>' +
+      ((P.rol === 'zumre_baskani' || P.yonetici) && bekleyenler().length
+        ? '<p class="note" style="margin-top:12px"><a href="#bekleyenler"><b>' + bekleyenler().length + ' kişi</b> hesap onayını bekliyor.</a></p>' : '') +
+      '</section>');
 
     if (P.rol === 'beklemede') {
       h.push('<section class="pkart"><h2>Hesabın onay bekliyor</h2><p class="note">Zümre başkanı hesabını onaylayınca derslerini seçebileceksin. Onaylandıktan sonra bu sayfayı yenile.</p></section>');
     } else if (P.rol === 'pasif') {
       h.push('<section class="pkart"><h2>Hesabın pasif</h2><p class="note">Bu hesapla şu an işlem yapılamıyor. Zümre başkanınla görüş.</p></section>');
     }
+    if (P.rol === 'zumre_baskani' || P.yonetici) h.push(bolumBekleyen());
     if (P.rol === 'ogretmen' || P.rol === 'zumre_baskani') h.push(bolumDerslerim());
     if (P.rol === 'zumre_baskani' || P.yonetici) h.push(bolumZumre());
     if (P.rol === 'koordinator' || P.yonetici) h.push(bolumGenel());
@@ -193,15 +197,32 @@ function initHesapPanel() {
       (kart ? '<div class="dsec">' + kart + '</div>' : '<p class="pbos">Seçilecek başka ders yok.</p>') + '</section>';
   }
 
-  /* ---------- Zümre başkanı */
-  function bolumZumre() {
-    var bekleyen = V.kisiler.filter(function (k) { return k.rol === 'beklemede'; });
-    var hb = bekleyen.map(function (k) {
-      return '<tr><td><b>' + kisiAd(k) + '</b><br><small>' + hx(k.eposta) + '</small></td><td class="act">' +
-        '<button class="btn primary" data-a="rol" data-id="' + k.id + '" data-rol="ogretmen" type="button">Öğretmen olarak onayla</button> ' +
+  /* ---------- Onay bekleyen hesaplar (zümre başkanı ve yönetici) */
+  function bekleyenler() { return V.kisiler.filter(function (k) { return k.rol === 'beklemede'; }); }
+  function bolumBekleyen() {
+    var liste = bekleyenler();
+    var satir = liste.map(function (k) {
+      var tarih = k.olusturma ? new Date(k.olusturma).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+      var sec = '';
+      if (P.yonetici) {
+        sec = '<select data-f="rol" aria-label="Rol"><option value="ogretmen">Öğretmen</option><option value="zumre_baskani">Zümre başkanı</option><option value="koordinator">Koordinatör</option></select> ' +
+          '<select data-f="zumre" aria-label="Zümre">' + V.zumreler.map(function (z) {
+            return '<option value="' + z.id + '"' + (z.id === P.zumre_id ? ' selected' : '') + '>' + hx(z.ad) + '</option>';
+          }).join('') + '</select> ';
+      }
+      return '<tr><td><b>' + kisiAd(k) + '</b><br><small>' + hx(k.eposta) + '</small></td><td><small>' + hx(tarih) + '</small></td><td class="act">' + sec +
+        (P.yonetici
+          ? '<button class="btn primary" data-a="onayla" data-id="' + k.id + '" type="button">Onayla</button> '
+          : '<button class="btn primary" data-a="rol" data-id="' + k.id + '" data-rol="ogretmen" type="button">Öğretmen olarak onayla</button> ') +
         '<button class="btn" data-a="rol" data-id="' + k.id + '" data-rol="pasif" type="button">Reddet</button></td></tr>';
     }).join('');
+    return '<section class="pkart" id="bekleyenler"><h2>Onay bekleyen hesaplar' + (liste.length ? ' (' + liste.length + ')' : '') + '</h2>' +
+      '<p class="note">Siteden hesap açan öğretmenler buraya düşer. Onaylamadığın kişi hiçbir öğretmen verisini göremez. Tanımadığın bir adı onaylama; reddettiğin hesabı sonra tekrar aktif yapabilirsin.</p>' +
+      (satir ? '<table class="ptab"><tr><th>Kişi</th><th>Kayıt tarihi</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Bekleyen hesap yok.</p>') + '</section>';
+  }
 
+  /* ---------- Zümre başkanı */
+  function bolumZumre() {
     var sb2 = V.secimler.filter(function (s) {
       var d = ders(s.ders_id); return s.durum === 'beklemede' && (P.yonetici || d.zumre_id === P.zumre_id);
     }).map(function (s) {
@@ -227,9 +248,7 @@ function initHesapPanel() {
         '</td><td>' + dersleri + '</td><td class="act">' + islem + '</td></tr>';
     }).join('');
 
-    return '<section class="pkart"><h2>Onay bekleyen hesaplar</h2><p class="note">Siteden hesap açan öğretmenler burada görünür. Onaylamadığın kişi hiçbir veriyi göremez.</p>' +
-      (hb ? '<table class="ptab">' + hb + '</table>' : '<p class="pbos">Bekleyen hesap yok.</p>') + '</section>' +
-      '<section class="pkart"><h2>Ders seçimi onayları</h2>' +
+    return '<section class="pkart"><h2>Ders seçimi onayları</h2>' +
       (sb2 ? '<table class="ptab"><tr><th>Öğretmen</th><th>Ders</th><th></th></tr>' + sb2 + '</table>' : '<p class="pbos">Bekleyen ders seçimi yok.</p>') + '</section>' +
       '<section class="pkart"><h2>Zümre öğretmenleri</h2>' +
       (ho ? '<table class="ptab"><tr><th>Öğretmen</th><th>Rol</th><th>Verdiği dersler</th><th></th></tr>' + ho + '</table>' : '<p class="pbos">Henüz öğretmen yok.</p>') + '</section>';
@@ -302,6 +321,10 @@ function initHesapPanel() {
     if (a === 'sec') sonra(sec(sb.from('ogretmen_ders').insert({ ogretmen_id: P.id, ders_id: id }).select()));
     else if (a === 'secim-geri') sonra(sec(sb.from('ogretmen_ders').delete().eq('id', id).select()));
     else if (a === 'rol') sonra(rpc('rol_ver', { hedef: id, yeni_rol: b.dataset.rol }));
+    else if (a === 'onayla') {
+      var tr = b.closest('tr'), r1 = tr.querySelector('select[data-f="rol"]'), z1 = tr.querySelector('select[data-f="zumre"]');
+      sonra(rpc('rol_ver', { hedef: id, yeni_rol: r1 ? r1.value : 'ogretmen', yeni_zumre: z1 && z1.value ? z1.value : null }));
+    }
     else if (a === 'karar') sonra(rpc('ders_secimi_karar', { secim: id, onay: b.dataset.onay === '1' }));
   });
   kok.addEventListener('change', function (e) {
