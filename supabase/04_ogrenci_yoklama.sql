@@ -133,7 +133,11 @@ do $$ declare r record; begin
 end $$;
 
 -- Şubeler: öğretmen yalnızca onaylı verdiği derse şube açar.
-create policy sube_oku on public.subeler for select to authenticated using (public.sube_okur_mu(id));
+-- Okuma kuralı satırın kendi sütunlarına bakar (yeni açılan şube kaydedilirken de görülebilsin diye).
+create policy sube_oku on public.subeler for select to authenticated using (
+  (ogretmen_id = auth.uid() and coalesce(public.benim_rolum() in ('ogretmen','zumre_baskani'), false))
+  or public.koordinator_mu() or public.yonetici_mi()
+  or public.zumre_baskani_mi(public.ders_zumresi(ders_id)));
 create policy sube_ekle on public.subeler for insert to authenticated with check (
   ogretmen_id = auth.uid() and public.dersi_veriyor_mu(ders_id) and public.oturum_dersin_mi(guncel_oturum_id, ders_id));
 create policy sube_duzenle on public.subeler for update to authenticated

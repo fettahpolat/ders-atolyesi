@@ -436,14 +436,14 @@ function initHesapPanel() {
       var konu = document.getElementById('gb-konu').value.trim();
       if (konu.length < 2) { alert('Konuyu yaz.'); b.disabled = false; return; }
       sonra(sec(sb.from('geri_bildirim').insert({
-        konu: konu, aciklama: document.getElementById('gb-aciklama').value.trim() || null,
-        sayfa: document.getElementById('gb-sayfa').value.trim() || null
+        konu: konu, aciklama: document.getElementById('gb-aciklama').value.trim(),
+        sayfa: document.getElementById('gb-sayfa').value.trim()
       }).select('id')).then(function () { alert('İsteğin gönderildi. Durumunu bu bölümden takip edebilirsin.'); }));
     }
     else if (a === 'gb-yanitla') {
       sonra(rpc('geri_bildirim_yanitla', {
         gb: id, yeni_durum: kok.querySelector('select[data-gb-durum="' + id + '"]').value,
-        yeni_yanit: kok.querySelector('input[data-gb-yanit="' + id + '"]').value.trim() || null
+        yeni_yanit: kok.querySelector('input[data-gb-yanit="' + id + '"]').value.trim()
       }));
     }
   });
