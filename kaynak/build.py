@@ -925,6 +925,27 @@ def build_panel():
     return page("Panel", body, extra_head=HESAP_CSS,
                 script='<script src="js/hesap.js"></script><script>initHesapPanel();</script>')
 
+def build_sinif():
+    body = f"""{header(0, [("Panel", "panel.html"), ("Sınıflarım", None)])}
+<main class="wrap hesap">
+  <p id="sn-yuk" class="note">Yükleniyor…</p>
+  <div id="sn" hidden></div>
+  <p id="sn-msg" class="kaydedildi" hidden>Kaydedildi</p>
+</main>
+{FOOT}"""
+    return page("Sınıflarım", body, extra_head=HESAP_CSS,
+                script='<script src="js/hesap.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
+
+def build_rapor():
+    body = f"""{header(0, [("Panel", "panel.html"), ("Raporlar", None)])}
+<main class="wrap hesap">
+  <p id="rp-yuk" class="note">Yükleniyor…</p>
+  <div id="rp" hidden></div>
+</main>
+{FOOT}"""
+    return page("Raporlar", body, extra_head=HESAP_CSS,
+                script='<script src="js/hesap.js"></script><script src="js/sinif.js"></script><script>initRapor();</script>')
+
 HESAP_CSS = """<style>
 .hesap{max-width:980px}
 .hkart,.pkart{background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:16px;padding:20px 22px;margin:18px 0}
@@ -958,6 +979,27 @@ HESAP_CSS = """<style>
 .dsec .dk{flex:1;min-width:220px;border:1px solid var(--line,#ddd);border-left:6px solid var(--ac,#004891);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
 .dsec .dk b{font-size:16px}
 .ad-duzen{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pkart input[type=date],.pkart input[type=number],.pkart textarea{font:inherit;padding:9px 11px;border:1px solid var(--line,#ccc);border-radius:10px}
+.pkart.oniz{background:#fff4e0;border-color:#e0a84a;position:sticky;top:8px;z-index:5}
+.pkart.gelistirici{border-style:dashed}
+.kvkk{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#f6f8fb;font-size:14px}
+.ptab tr.on td{background:#f0f6fd}
+.ptab tr.pasif td{opacity:.6}
+.ptab td.dusuk{color:#a15c00;font-weight:700}
+.yr{display:inline-flex;align-items:center;gap:4px;margin-right:10px;white-space:nowrap;font-size:14px}
+.ekle-kutu{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 14px;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:12px}
+.gbform{display:grid;gap:8px;max-width:640px}
+.gbyanit{margin-top:6px;padding:6px 10px;border-radius:8px;background:#e6f5ee;font-size:14px}
+.gbacik{margin-top:6px;font-size:14px;white-space:pre-wrap}
+.grafik{width:100%;max-width:680px;height:auto;display:block}
+.grafik .sv{font-size:11px;font-weight:700;fill:#333}.grafik .sl{font-size:10px;fill:#667}
+.yatay{display:grid;gap:8px}
+.ysat{display:grid;grid-template-columns:minmax(140px,1.4fr) 2fr auto;gap:10px;align-items:center;font-size:14px}
+.ybar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#eee}
+.ysay{white-space:nowrap;color:var(--mut,#667)}
+.lj{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 10px;vertical-align:middle}
+.kaydedildi{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f7b4f;color:#fff;padding:8px 18px;border-radius:99px;font-weight:700}
+@media(max-width:640px){.ysat{grid-template-columns:1fr}.ptab{font-size:14px}}
 </style>"""
 
 def build_ayarlar():
@@ -1039,6 +1081,8 @@ def main():
     files["yz-avi.html"] = build_avi()
     files["giris.html"] = build_giris()
     files["panel.html"] = build_panel()
+    files["sinif.html"] = build_sinif()
+    files["rapor.html"] = build_rapor()
     files["js/ayarlar.js"] = build_ayarlar()
     files["supabase/02_katalog.sql"] = build_katalog_sql()
     # tarayici onbellegi eski dosyayi vermesin: css/js adreslerine surum ekle
@@ -1050,7 +1094,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/sinif.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
