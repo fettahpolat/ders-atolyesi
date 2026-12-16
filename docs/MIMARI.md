@@ -439,6 +439,16 @@ yoksa Öğrenciler.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-16** · **Bilgi Evleri Dersleri · 1. Seviye Robotik ve Kodlamaya Giriş**
+  (`kaynak/robotik_data.py`, `robotik.html`, `robotik-1..34.html`, `tahta-robotik-1..34.html`,
+  `ogrenci-robotik-1..34.html`, `blok-sozlugu.html`, `assets/robotik/*.sb3`):
+  Ana sayfa kurum gruplarına ayrıldı (Çocuk Üniversitesi Dersleri ve Bilgi Evleri Dersleri).
+  4–5. sınıflar için 34 haftalık sarmal müfredat (1. dönem Scratch 3.0, 2. dönem Tinkercad 3D & Arduino,
+  haftada 3×40 dk) eklendi. Oturum, tahta ve öğrenci sayfalarına dış CDN'e bağlı olmayan
+  görsel renkli Scratch 3.0 blok bileşeni, Arduino C++ kod kutusu (Bloklar ↔ Metin sekmesi +
+  tek tıkla kopyala), sarmal bağlantı haritası, 120 dk (3×40 dk) akış, Yıldızlı Meydan Okuma,
+  Hata Avı (Debug Dedektifi) ve indirilebilir `.sb3` örnek dosyaları eklendi. `katalog.json`
+  ve `supabase/02_katalog.sql` 3. ders (8 modül, 34 oturum) ile güncellendi.
 - **2026-12-12** · Öğretmen sunumları (`08_sunumlar.sql`): Sınıflarım >
   Sunumlar'dan PDF yükleme, `sunum.html` ile tahtada tam ekran gösterim
   (pdf.js sitenin içinde), paylaşma, panelde depolama doluluğu. PowerPoint

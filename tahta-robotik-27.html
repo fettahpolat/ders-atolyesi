@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 27 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-27.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 27 · Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek</span>
+    <span class="blinks tonly" data-sk="robotik-27" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek</h2>
+  <p class="lead">Birden fazla dijital çıkış pinini sıralı ve zamanlamalı olarak kontrol etmek; gerçekçi Kavşak Trafik Lambası ve Karaşimşek ışık şeridi devresini kurup kodlamak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Sıralı Akış ve Zamanlama: Trafik Lamba"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 27</text><text x="74" y="150" text-anchor="middle" font-size="52">🚦</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Sıralı Akış ve Zamanlama: Trafik Lamba</text><text x="132" y="164" font-size="17" fill="#413a32">Çoklu çıkış pini (Pin 8, 9, 10, 11) · Durum sıralaması (</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">LED'ler trafik lambası dışında günlük hayatta nerelerde sıralı/kodlu olarak kullanılıyor?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Çoklu Pin Yönetimi</h2>
+  <p class="lead">Her LED kendi bağımsız dijital pinine ve kendi 220Ω direncine bağlanır; tüm eksiler ortak GND rayında birleşir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Çoklu Pin Yönetimi"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🚦</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Çoklu Pin Yönetimi</text><text x="132" y="164" font-size="17" fill="#413a32">Her LED kendi bağımsız dijital pinine ve kendi 220Ω dire</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Pin 8 = Kırmızı · Pin 9 = Sarı · Pin 10 = Yeşil.</li><li>Bir LED'i yakarken diğerlerini LOW (sönük) yapmayı unutma!</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> 3 LED için tek bir direnç kullansaydık ne gibi bir sorun oluşabilirdi?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Zamanlama ve Sıra</h2>
+  <p class="lead">Algoritmadaki sıralama (4. hafta!) gerçek dünyada trafik güvenliği demektir: Aynı anda hem kırmızı hem yeşil yanarsa kaza olur!</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Zamanlama ve Sıra"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🚦</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Zamanlama ve Sıra</text><text x="132" y="164" font-size="17" fill="#413a32">Algoritmadaki sıralama (4. hafta!) gerçek dünyada trafik</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Süreleri kolay değiştirmek için 'bekleme' adında bir değişken kullanabilirsin.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Sarı ışık olmasaydı ve kırmızıdan doğrudan yeşile geçseydi trafikte ne olurdu?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Tinkercad Bloklar ↔ Arduino C++</h2>
+  <div class="kod-grid two"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Trafik Lambası]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8 <span class="sb-val">Kırmızı</span>=YÜKSEK · Pin 9=ALÇAK · Pin 10=ALÇAK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">4</span> saniye bekle   [delay<span class="sb-val">4000</span>]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8=ALÇAK · Pin 9 <span class="sb-val">Sarı</span>=YÜKSEK · Pin 10=ALÇAK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1.5</span> saniye bekle [delay<span class="sb-val">1500</span>]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8=ALÇAK · Pin 9=ALÇAK · Pin 10 <span class="sb-val">Yeşil</span>=YÜKSEK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">4</span> saniye bekle   [delay<span class="sb-val">4000</span>]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8=ALÇAK · Pin 9 <span class="sb-val">Sarı</span>=YÜKSEK · Pin 10=ALÇAK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1.5</span> saniye bekle [delay<span class="sb-val">1500</span>]</div><div class="sb-blk sb-end">son</div></div><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-sl">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ard-sl">// Oturum 27 - Trafik Lambasi (Pin 8: Kirmizi, Pin 9: Sari, Pin 10: Yesil)
+const int KIRMIZI = 8;
+const int SARI    = 9;
+const int YESIL   = 10;
+
+void setup() {
+  pinMode(KIRMIZI, OUTPUT);
+  pinMode(SARI, OUTPUT);
+  pinMode(YESIL, OUTPUT);
+}
+
+void loop() {
+  // 1) Kirmizi: DUR (4 saniye)
+  digitalWrite(KIRMIZI, HIGH);
+  digitalWrite(SARI, LOW);
+  digitalWrite(YESIL, LOW);
+  delay(4000);
+
+  // 2) Sari: HAZIRLAN (1.5 saniye)
+  digitalWrite(KIRMIZI, LOW);
+  digitalWrite(SARI, HIGH);
+  digitalWrite(YESIL, LOW);
+  delay(1500);
+
+  // 3) Yesil: GEC (4 saniye)
+  digitalWrite(KIRMIZI, LOW);
+  digitalWrite(SARI, LOW);
+  digitalWrite(YESIL, HIGH);
+  delay(4000);
+
+  // 4) Sari: YAVASLA (1.5 saniye)
+  digitalWrite(KIRMIZI, LOW);
+  digitalWrite(SARI, HIGH);
+  digitalWrite(YESIL, LOW);
+  delay(1500);
+}</pre>
+</div></div>
+  <p class="note">Dikkat! Eski dokümanlarda Pin 1 kullanılıyordu ama Arduino UNO'da Pin 0 ve 1 bilgisayarla haberleştiği (RX/TX) için Pin 8, 9, 10 kullanmak gerçek mühendislik doğrusudur!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>3 LED'li devreyi kur: Breadboard'a Kırmızı (Pin 8), Sarı (Pin 9) ve Yeşil (Pin 10) LED'leri tak; her birinin katoduna ayrı 220Ω direnç koyup ortak GND rayına bağla.</li><li>Trafik lambası döngüsünü kodla: Bloklar + Metin görünümünde Kırmızı (4 sn) → Sarı (1.5 sn) → Yeşil (4 sn) → Sarı (1.5 sn) sırasını oluştur.</li><li>Simülasyonu başlat ve sırayı izle: Yeşilden sonra doğrudan kırmızıya atlamıyor, araya sarı giriyor mu kontrol et.</li><li>Bonus Görev: Karaşimşek: Pin 11'e 4. bir LED ekle ve 200 ms aralıklarla 8→9→10→11→10→9 sırasıyla akan ışık şeridi oluştur.</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Kırmızı LED yanık kalıyor ve hiç sönmüyorsa, Sarı ışık adımında Pin 8'i ALÇAK (LOW) yapmayı unutmuşsundur!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>3 LED'li devreyi kur</li><li><span class="box"></span>Trafik lambası döngüsünü kodla</li><li><span class="box"></span>Simülasyonu başlat ve sırayı izle</li><li><span class="box"></span>Bonus Görev: Karaşimşek</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Gerçek kavşaklardaki gibi 'Yaya Kırmızı (Pin 11)' ve 'Yaya Yeşil (Pin 12)' LED'lerini de ekle: Araçlara kırmızı yanarken yayalara yeşil yansın!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Arduino'da Pin 0 ve 1 yerine neden 8, 9, 10 pinlerini tercih ettik?</p>
+  <p class="note">Sonraki hafta köprüsü: 28. haftada bu Trafik Lambası devresini AÇIP içine bir Yaya Butonu ve 'eğer/değilse' karar yapısı ekleyerek 'Akıllı Yaya Geçidi'ne dönüştüreceğiz!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 24 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-24.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 24 · Temel Elektronik: Pil, Direnç, LED ve Basit Devre</span>
+    <span class="blinks tonly" data-sk="robotik-24" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 6</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Temel Elektronik: Pil, Direnç, LED ve Basit Devre</h2>
+  <p class="lead">Elektrik devresinin temel çalışma mantığını (kapalı/açık devre, artı-eksi kutup, direnç koruma görevi) kavrayarak Tinkercad Circuits ortamında butonlu el feneri devresi kurmak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Temel Elektronik: Pil, Direnç, LED ve "><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 24</text><text x="74" y="150" text-anchor="middle" font-size="52">💡</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Temel Elektronik: Pil, Direnç, LED ve </text><text x="132" y="164" font-size="17" fill="#413a32">Elektrik akımı &amp; Kapalı/Açık devre · Pil (+ / −) · LED (</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">LED'i neden doğrudan 9V pile bağlamadan araya direnç koyarız?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>LED ve Direnç Kardeşliği</h2>
+  <p class="lead">LED sadece tek yönden (+ anot → − katot) elektrik geçirir ve fazla akımdan korunmak için mutlaka direnç ister.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="LED ve Direnç Kardeşliği"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">💡</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">LED ve Direnç Kardeşliği</text><text x="132" y="164" font-size="17" fill="#413a32">LED sadece tek yönden (+ anot → − katot) elektrik geçiri</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Anot (+): Uzun/kıvrık bacak → Kırmızı kablo.</li><li>Katot (−): Kısa/düz bacak → Siyah kablo (GND).</li><li>Direnç (220Ω–330Ω): LED'in patlamasını önleyen koruyucu kalkan!</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> LED'i ters bağlarsak patlar mı yoksa sadece yanmaz mı?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Açık ve Kapalı Devre</h2>
+  <p class="lead">Elektriğin pilden çıkıp LED'den geçerek tekrar pile dönmesi için kesintisiz bir yol (kapalı devre) gerekir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Açık ve Kapalı Devre"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">💡</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Açık ve Kapalı Devre</text><text x="132" y="164" font-size="17" fill="#413a32">Elektriğin pilden çıkıp LED&#x27;den geçerek tekrar pile dönm</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Butona basınca köprü kapanır → LED yanar!</li><li>Bırakınca yol açılır → LED söner.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Evimizdeki lamba anahtarı devreyi nasıl kontrol eder?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Tinkercad Circuits'i aç: Tinkercad ana sayfasında 'Oluştur → Devre (Circuit)' seç. Sağdaki bileşen kutusundan Pil (9V veya 3V), LED, Direnç ve Basma Düğmesi (Buton) sürükle.</li><li>Önce direncin önemini keşfet: Direnci seçip sağ üstteki değer kutusunu '220 Ω (Ohm)' yap. (kΩ değil, düz Ω seçmeye dikkat!)</li><li>Butonlu El Feneri devresini kur: Pil (+) → Buton bir bacağı → Buton çapraz bacağı → 220Ω Direnç → LED Anot (+) → LED Katot (−) → Pil (−) yolunu tamamla.</li><li>Simülasyonu Başlat ve test et: Sağ üstten 'Simülasyonu Başlat'a bas ve butona basılı tut. LED parlak ve uyarısız yanıyor mu?</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: LED hiç yanmıyorsa 3 şeyi kontrol et: (1) LED ters bağlı mı? (2) Direnç 220 kΩ yerine 220 Ω mı? (3) Kablolar butonun çapraz uçlarına mı bağlı?</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Tinkercad Circuits'i aç</li><li><span class="box"></span>Önce direncin önemini keşfet</li><li><span class="box"></span>Butonlu El Feneri devresini kur</li><li><span class="box"></span>Simülasyonu Başlat ve test et</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Devrene ikinci bir LED ve kendi 220Ω direncini paralel olarak ekleyip tek butonla 2 farklı renkte LED'i aynı anda yak!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Kablo renklerini (+ kırmızı, − siyah) standart kullanmak karmaşık devrelerde ne işe yarar?</p>
+  <p class="note">Sonraki hafta köprüsü: 25. haftada bugün kurduğumuz tek LED devresini kabloları karıştırmadan düzenli kurmak için Breadboard (deney tahtası) ile çoklu LED dijital pano yapacağız!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

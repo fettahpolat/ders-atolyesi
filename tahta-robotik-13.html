@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 13 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-13.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 13 · Çift Kişilik (Multiplayer) Oyun ve Akıllı Rakip</span>
+    <span class="blinks tonly" data-sk="robotik-13" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Çift Kişilik (Multiplayer) Oyun ve Akıllı Rakip</h2>
+  <p class="lead">Aynı klavyede iki bağımsız kontrol şeması (W-A-S-D ve Ok Tuşları), iki ayrı puan değişkeni ve üç durumlu kazanma mantığı (1. Oyuncu / 2. Oyuncu / Berabere) ile çift kişilik oyun programlamak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Çift Kişilik (Multiplayer) Oyun ve Akı"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 13</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Çift Kişilik (Multiplayer) Oyun ve Akı</text><text x="132" y="164" font-size="17" fill="#413a32">Çift klavye kontrolü (W-A-S-D vs Ok Tuşları) · İki bağım</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Tek kişilik oyunlarla çift kişilik oyunların tasarımında en büyük fark nedir?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Bağımsız Kontrol ve Paralellik</h2>
+  <p class="lead">İki farklı kukla aynı anda kendi yeşil bayrak döngüsünü çalıştırarak birbirini beklemeden hareket eder.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Bağımsız Kontrol ve Paralellik"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Bağımsız Kontrol ve Paralellik</text><text x="132" y="164" font-size="17" fill="#413a32">İki farklı kukla aynı anda kendi yeşil bayrak döngüsünü </text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>1. Kukla: W (yukarı), S (aşağı), A (sola), D (sağa).</li><li>2. Kukla: Yukarı, Aşağı, Sol, Sağ ok tuşları.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> İki oyuncunun hızları farklı olsa oyun adil olur muydu?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Üç Durumlu Karar Zinciri</h2>
+  <p class="lead">İki sayıyı karşılaştırırken 3 ihtimal vardır: Büyük, Küçük veya Eşit (Berabere)!</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Üç Durumlu Karar Zinciri"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Üç Durumlu Karar Zinciri</text><text x="132" y="164" font-size="17" fill="#413a32">İki sayıyı karşılaştırırken 3 ihtimal vardır: Büyük, Küç</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Eğer Puan1 &gt; Puan2 ise → 1. Oyuncu Kazandı!</li><li>Değilse: Eğer Puan2 &gt; Puan1 ise → 2. Oyuncu Kazandı! Değilse → Berabere!</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Sadece 'Puan1 &gt; Puan2' yazıp değilse '2. Oyuncu Kazandı' deseydik beraberlikte ne olurdu?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Kod Blokları</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [1. Oyuncu - WASD]</div><div class="sb-blk sb-motion">x: <span class="sb-val">-160</span> y: <span class="sb-val">0</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">w</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">6</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">s</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">-6</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">a</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">-6</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">d</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">6</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events"><span class="sb-val">sure_bitti</span> haberi gelince  [Hakem / Kazanan Kontrolü]</div><div class="sb-blk sb-control">eğer <span class="sb-bool"><span class="sb-val">Puan1</span> </span> <span class="sb-val">Puan2</span>&gt; ise</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">1. OYUNCU KAZANDI!</span> diye <span class="sb-val">4</span> saniye konuş</div><div class="sb-blk sb-control">değilse</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Puan2</span> </span> <span class="sb-val">Puan1</span>&gt; ise</div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">2. OYUNCU KAZANDI!</span> diye <span class="sb-val">4</span> saniye konuş</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">BERABERE! RÖVANŞ ZAMANI!</span> diye <span class="sb-val">4</span> saniye konuş</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div>
+  <p class="note">Önemli kontrol: Yıldız kuklası 1. Oyuncuya değerse Puan1 +1, 2. Oyuncuya değerse Puan2 +1 yapar ve hemen 'rastgele konuma git' bloğuyla yeni yere ışınlanır!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>İki farklı renkte oyuncu kuklası ekle: Oyuncu1 (Mavi) ve Oyuncu2 (Turuncu) kuklalarını ekle; başlangıçta biri sola (-160, 0), diğeri sağa (+160, 0) yerleşsin.</li><li>WASD ve Ok Tuşlarını kodla: Oyuncu1'e W-A-S-D, Oyuncu2'ye Ok Tuşları hareket kodunu yaz. İkisinin de hızı 6 olsun.</li><li>Rastgele ışınlanan Yıldız ve 45 sn Süre ekle: Yıldız: Oyuncu1'e değince Puan1 +1 + rastgele konuma git; Oyuncu2'ye değince Puan2 +1 + rastgele konuma git. 10. haftadaki 45 sn sayacı ekle.</li><li>3 durumlu kazanan hakemini yaz: 'sure_bitti' haberi gelince iç içe 'eğer / değilse' ile Kazanan 1, Kazanan 2 ve Berabere mesajlarını ekle.</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Yıldız bir oyuncuya değdiğinde puan 1 yerine 5-6 birden artıyorsa, puanı artırdıktan hemen sonra 'rastgele konuma git' bloğunu koymayı unutmuşsundur!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>İki farklı renkte oyuncu kuklası ekle</li><li><span class="box"></span>WASD ve Ok Tuşlarını kodla</li><li><span class="box"></span>Rastgele ışınlanan Yıldız ve 45 sn Süre ekle</li><li><span class="box"></span>3 durumlu kazanan hakemini yaz</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Sahneye 3 saniyede bir kaybolup çıkan 'Süper Elmas' (+3 puan) ve dokunan oyuncuyu 2 saniye donduran 'Buz Küpü' ekle!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Beraberlik durumunu kodlamasaydık oyunda hangi adaletsizlik olurdu?</p>
+  <p class="note">Sonraki hafta köprüsü: Artık tüm Scratch araç kutusu tamam! 14–17. haftalarda kendi özgün 1. Dönem Bitirme Oyununu planlayıp kodlayacak ve Oyun Fuarı'nda sunacaksın!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

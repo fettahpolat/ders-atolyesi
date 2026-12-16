@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 11 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-11.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 11 · Can Sistemi ve İkizler (Klonlama): Elma Toplama</span>
+    <span class="blinks tonly" data-sk="robotik-11" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Can Sistemi ve İkizler (Klonlama): Elma Toplama</h2>
+  <p class="lead">Klonlama (ikiz oluşturma), 'eğer ... ise / değilse' ikili karar yapısı ve 'Can' (hak) değişkeniyle yukarıdan düşen iyi/zararlı nesneleri yakalama oyunu geliştirmek.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Can Sistemi ve İkizler (Klonlama): Elm"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 11</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Can Sistemi ve İkizler (Klonlama): Elm</text><text x="132" y="164" font-size="17" fill="#413a32">İkiz Oluşturma (&#x27;kendimin ikizini yarat&#x27;, &#x27;ikiz olarak b</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Gerçek dünyada yerçekimi nesneleri aşağı çeker; Scratch'te yerçekimini hangi eksen ve işlemle taklit ettik?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>İkiz Oluşturma (Klonlama)</h2>
+  <p class="lead">Tek bir kukladan çalışma anında onlarca kopya üretmek ve işi bitince silmektir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="İkiz Oluşturma (Klonlama)"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">İkiz Oluşturma (Klonlama)</text><text x="132" y="164" font-size="17" fill="#413a32">Tek bir kukladan çalışma anında onlarca kopya üretmek ve</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Ana kukla 'gizle' olur, her 1 sn'de 'kendimin ikizini yarat' der.</li><li>İkiz doğunca 'göster' olur, yukarıdan rastgele X'te düşer, işi bitince 'bu ikizi sil' çalışır.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> İkizleri işi bitince silmezsek ekranda ne olur?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Can (Hak) Sistemi ve Eğer/Değilse</h2>
+  <p class="lead">Oyuncuya 3 hata hakkı veririz; can 0 olunca kaybetme ekranı açılır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Can (Hak) Sistemi ve Eğer/Değilse"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Can (Hak) Sistemi ve Eğer/Değilse</text><text x="132" y="164" font-size="17" fill="#413a32">Oyuncuya 3 hata hakkı veririz; can 0 olunca kaybetme ekr</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Başta Can = 3 · Çürük elmaya değince Can'ı -1 değiştir.</li><li>Eğer Can = 0 ise 'oyun_bitti' haberini sal.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir oyunda hiç kaybetme ihtimali olmasa o oyun heyecanlı olur muydu?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Kod Blokları</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Elma Kuklası - Ana]</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">3</span> yap</div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">kendimin</span> ikizini yarat</div><div class="sb-blk sb-control sb-i1">(<span class="sb-val">0.8</span> ile <span class="sb-val">1.5</span> arasında rastgele sayı seç) saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">ikiz olarak başladığımda  [Düşen Elma]</div><div class="sb-blk sb-motion">x: (<span class="sb-val">-210</span> ile <span class="sb-val">210</span> arasında rastgele sayı seç) y: <span class="sb-val">170</span> konumuna git</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-control">&lt;<span class="sb-val">y konumu</span> <span class="sb-bool"> <span class="sb-val">-165</span></span> olana kadar tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">-6</span> değiştir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Sepet</span> değiyor mu?</span> ise</div><div class="sb-blk sb-variables sb-i2"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Chomp</span> sesini başlat</div><div class="sb-blk sb-control sb-i2">bu ikizi sil</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-control">eğer <span class="sb-bool"><span class="sb-val">Can</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-blk sb-events sb-i1"><span class="sb-val">oyun_bitti</span> haberini sal</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">tümünü</span> durdur</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">bu ikizi sil</div></div></div>
+  <p class="note">Dikkat! Düşen elma sepete değmeden yere (y &lt; -165) ulaşırsa döngü biter, Can -1 düşer ve 'bu ikizi sil' belleği tertemiz tutar!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Bahçe dekoru, Sepet ve Elma ekle: 'Blue Sky' dekorunu, 'Bowl' (Sepet) ve 'Apple' (Elma) kuklalarını ekle.</li><li>Puan ve Can değişkenlerini kur: Değişkenlerden 'Puan' ve 'Can' oluştur. Yeşil bayrakta Puan=0, Can=3 yap.</li><li>İkiz düşüş kodunu yaz: 'ikiz olarak başladığımda' bloğuyla elmayı rastgele X (-210..210), y:170'te göster ve 'y konumu &lt; -165 olana kadar' y'yi -6 değiştir.</li><li>Zararlı nesne (Taş / Çürük Elma) ekle: Elma kuklasını kopyala, rengini kahverengi/gri yap; sepete değerse Can -1 olsun, yere düşerse bir şey olmasın.</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Ekranda yüzlerce elma birikip donuyorsa, ikiz kodunun en altına 'bu ikizi sil' bloğunu koymayı unutmuşsundur!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Bahçe dekoru, Sepet ve Elma ekle</li><li><span class="box"></span>Puan ve Can değişkenlerini kur</li><li><span class="box"></span>İkiz düşüş kodunu yaz</li><li><span class="box"></span>Zararlı nesne (Taş / Çürük Elma) ekle</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Puan 10'u geçtiğinde elmaların düşme hızı (-6'dan -9'a) artsın ve ara sıra düşen 1 'Kalp' ikizi yakalanınca Can +1 versin!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Klonlama (ikiz oluşturma) yerine 30 ayrı kukla ekleseydik kodda hata düzeltmek neden çok zorlaşırdı?</p>
+  <p class="note">Sonraki hafta köprüsü: 12. haftada bugün öğrendiğimiz klonlama ve can sistemini, kendi Özel Bloklarımızla (Fonksiyonlar) temizleyip 3 Seviyeli bir Uzay Kalkanı oyununa dönüştüreceğiz!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

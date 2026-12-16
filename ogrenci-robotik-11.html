@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenci · Oturum 11 · Can Sistemi ve İkizler (Klonlama): Elma Toplama · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-11.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 11 · Can Sistemi ve İkizler (Klonlama): Elma Toplama</span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="sstep on" data-i="0">
+  <span class="sno">Başlamadan</span>
+  <h2>Oturum 11 · Can Sistemi ve İkizler (Klonlama): Elma Toplama</h2>
+  <p class="slead">Klonlama (ikiz oluşturma), 'eğer ... ise / değilse' ikili karar yapısı ve 'Can' (hak) değişkeniyle yukarıdan düşen iyi/zararlı nesneleri yakalama oyunu geliştirmek. Geçen haftadan bağlantı: 10. haftanın Puan &amp; Süre değişkenleri + 9. haftanın rastgele sayı operatörü + 8. haftanın klavye/fare kontrolü bu oyunda yeni 'Can' ve 'İkizler' ile genişler!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+</section><section class="sstep" data-i="1">
+  <span class="sno">Adım 1 / 6</span>
+  <h2>Bahçe dekoru, Sepet ve Elma ekle</h2>
+  <p class="slead">'Blue Sky' dekorunu, 'Bowl' (Sepet) ve 'Apple' (Elma) kuklalarını ekle.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Bahçe dekoru, Sepet ve Elma ekle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Bahçe dekoru, Sepet ve Elma ekle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">&#x27;Blue Sky&#x27; dekorunu, &#x27;Bowl&#x27; (Sepet) ve &#x27;Apple&#x27; (Elma) kukl</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Sepeti y:-140 hizasına koy ve 8. haftadaki gibi sağ-sol ok tuşlarıyla (+8 / -8 x) hareket ettir.</p>
+</section><section class="sstep" data-i="2">
+  <span class="sno">Adım 2 / 6</span>
+  <h2>Puan ve Can değişkenlerini kur</h2>
+  <p class="slead">Değişkenlerden 'Puan' ve 'Can' oluştur. Yeşil bayrakta Puan=0, Can=3 yap.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Puan ve Can değişkenlerini kur"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Puan ve Can değişkenlerini kur</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Değişkenlerden &#x27;Puan&#x27; ve &#x27;Can&#x27; oluştur. Yeşil bayrakta Pua</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Ana elma kuklasını gizle ki sahnede donmuş bir elma kalmasın.</p>
+</section><section class="sstep" data-i="3">
+  <span class="sno">Adım 3 / 6</span>
+  <h2>İkiz düşüş kodunu yaz</h2>
+  <p class="slead">'ikiz olarak başladığımda' bloğuyla elmayı rastgele X (-210..210), y:170'te göster ve 'y konumu &lt; -165 olana kadar' y'yi -6 değiştir.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="İkiz düşüş kodunu yaz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">İkiz düşüş kodunu yaz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">&#x27;ikiz olarak başladığımda&#x27; bloğuyla elmayı rastgele X (-21</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Sepete değince Puan +1 + ses + 'bu ikizi sil' ekle!</p>
+</section><section class="sstep" data-i="4">
+  <span class="sno">Adım 4 / 6</span>
+  <h2>Zararlı nesne (Taş / Çürük Elma) ekle</h2>
+  <p class="slead">Elma kuklasını kopyala, rengini kahverengi/gri yap; sepete değerse Can -1 olsun, yere düşerse bir şey olmasın.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Zararlı nesne (Taş / Çürük Elma) ekle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Zararlı nesne (Taş / Çürük Elma) ekle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Elma kuklasını kopyala, rengini kahverengi/gri yap; sepete</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Can = 0 olunca 'oyun_bitti' haberiyle dekoru değiştir.</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 6</span>
+  <h2>Kodları İncele ve Karşılaştır</h2>
+  <p class="slead">Dikkat! Düşen elma sepete değmeden yere (y &lt; -165) ulaşırsa döngü biter, Can -1 düşer ve 'bu ikizi sil' belleği tertemiz tutar!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Elma Kuklası - Ana]</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">3</span> yap</div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">kendimin</span> ikizini yarat</div><div class="sb-blk sb-control sb-i1">(<span class="sb-val">0.8</span> ile <span class="sb-val">1.5</span> arasında rastgele sayı seç) saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">ikiz olarak başladığımda  [Düşen Elma]</div><div class="sb-blk sb-motion">x: (<span class="sb-val">-210</span> ile <span class="sb-val">210</span> arasında rastgele sayı seç) y: <span class="sb-val">170</span> konumuna git</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-control">&lt;<span class="sb-val">y konumu</span> <span class="sb-bool"> <span class="sb-val">-165</span></span> olana kadar tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">-6</span> değiştir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Sepet</span> değiyor mu?</span> ise</div><div class="sb-blk sb-variables sb-i2"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Chomp</span> sesini başlat</div><div class="sb-blk sb-control sb-i2">bu ikizi sil</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-control">eğer <span class="sb-bool"><span class="sb-val">Can</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-blk sb-events sb-i1"><span class="sb-val">oyun_bitti</span> haberini sal</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">tümünü</span> durdur</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">bu ikizi sil</div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: Ekranda yüzlerce elma birikip donuyorsa, ikiz kodunun en altına 'bu ikizi sil' bloğunu koymayı unutmuşsundur!</p>
+</section><section class="sstep" data-i="6">
+  <span class="sno">Adım 6 / 6</span>
+  <h2>Yıldızlı Meydan Okuma</h2>
+  <p class="slead">Puan 10'u geçtiğinde elmaların düşme hızı (-6'dan -9'a) artsın ve ara sıra düşen 1 'Kalp' ikizi yakalanınca Can +1 versin!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Puan 10&#x27;u geçtiğinde elmaların düşme hızı (-6&#x27;dan -9&#x27;a) </text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initSteps();</script>
+</body>
+</html>

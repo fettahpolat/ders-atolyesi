@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 18 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-18.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 18 · 2 Boyutlu Tasarım ve 2D'den 3D'ye Köprü</span>
+    <span class="blinks tonly" data-sk="robotik-18" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 6</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>2 Boyutlu Tasarım ve 2D'den 3D'ye Köprü</h2>
+  <p class="lead">İki boyutlu (En × Boy) çizim kavramını üç boyutlu (En × Boy × Yükseklik) tasarımla karşılaştırmak; geometrik şekillerle kendi 2D robot/anahtarlık teknik taslağını oluşturmak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="2 Boyutlu Tasarım ve 2D&#x27;den 3D&#x27;ye Köpr"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 18</text><text x="74" y="150" text-anchor="middle" font-size="52">🧊</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">2 Boyutlu Tasarım ve 2D&#x27;den 3D&#x27;ye Köpr</text><text x="132" y="164" font-size="17" fill="#413a32">2D (X–Y: En × Boy) vs 3D (X–Y–Z: En × Boy × Yükseklik) ·</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Gördüğümüz ve dokunduğumuz her şey 3 boyutlu mudur? Gölge kaç boyutludur?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>2D ve 3D Arasındaki Fark</h2>
+  <p class="lead">2D şekillerin sadece eni ve boyu vardır (ekrandaki resim); 3D cisimlerin ayrıca yüksekliği/derinliği (Z ekseni) vardır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="2D ve 3D Arasındaki Fark"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🧊</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">2D ve 3D Arasındaki Fark</text><text x="132" y="164" font-size="17" fill="#413a32">2D şekillerin sadece eni ve boyu vardır (ekrandaki resim</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Kare (2D) → Küp (3D) · Daire (2D) → Silindir veya Küre (3D).</li><li>Elimize alıp her yanından bakabildiğimiz her şey 3 boyutludur.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir kitabın kapağına çizilen ev 2D midir, 3D midir?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Şekilleri Parçalara Ayırma</h2>
+  <p class="lead">Karmaşık bir robot veya araba aslında küçük kutu, silindir ve kürelerin birleşimidir (Algoritmadaki ayrıştırma!).</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Şekilleri Parçalara Ayırma"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🧊</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Şekilleri Parçalara Ayırma</text><text x="132" y="164" font-size="17" fill="#413a32">Karmaşık bir robot veya araba aslında küçük kutu, silind</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Robot kafası = Küp + 2 Küre göz + 1 Silindir anten.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Oturduğun sandalye kaç farklı temel 3D şekilden oluşur?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Paint programını aç: Başlat menüsünden Paint'i aç ve üstteki Şekiller (Dikdörtgen, Oval, Üçgen) araçlarını incele.</li><li>Geometrik robotunu çiz: Sadece temel şekilleri kullanarak kendi 2D robotunun önden görünümünü çiz ve renklendir.</li><li>Anahtarlık taslağı oluştur: Yeni bir sayfada dikdörtgen taban + sol tarafta halka deliği + adının baş harfleri olan bir anahtarlık taslağı çiz.</li><li>Klasörüne kaydet: Ctrl+S ile 'Kodlama_Atolyem/3D_ve_Arduino/robot_2d_taslak.png' olarak kaydet.</li></ol>
+    
+  </div>
+  <p class="note">Çizim İpucu: Kova (doldur) aracını kullandığında tüm ekran boyanıyorsa, şeklin kenarında minik bir açıklık kalmıştır — Ctrl+Z ile geri alıp çizgiyi kapat!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Paint programını aç</li><li><span class="box"></span>Geometrik robotunu çiz</li><li><span class="box"></span>Anahtarlık taslağı oluştur</li><li><span class="box"></span>Klasörüne kaydet</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Çizdiğin robotun bir de 'üstten görünüm' (kuş bakışı) taslağını yanına çiz!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Bir 2D çizim bilgisayar yardımıyla nasıl 3 boyutlu nesneye dönüştürülür?</p>
+  <p class="note">Sonraki hafta köprüsü: 19. haftada bugün 2 boyutlu çizdiğimiz şekilleri Tinkercad 3D çalışma düzlemine taşıyıp gerçek hacimli 3 boyutlu modellere dönüştüreceğiz!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

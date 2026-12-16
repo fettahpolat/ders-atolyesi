@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch 3.0 &amp; Arduino Blok Sözlüğü · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/cocuk-universitesi-mark.png" alt="Çocuk Üniversitesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik ve Kodlamaya Giriş</a><i>/</i><span>Blok Sözlüğü</span></nav>
+  <div class="tctl">
+    <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
+    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+  </div>
+</header>
+<main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
+  <section class="chead">
+    <span class="cgrade">Bilgi Evleri · Öğrenci Başvuru Rehberi</span>
+    <h1>Scratch 3.0 &amp; Arduino Blok Sözlüğü</h1>
+    <p>Kod yazarken hangi rengin ne işe yaradığını unuttuğunda buraya bak! Altta 1. dönem Scratch bloklarının 2. dönem Arduino C++ karşılıklarını da bulabilirsin.</p>
+  </section>
+
+  <div class="bfilter" id="bfilter"><button type="button" class="on" data-cat="all">Tümü (9 Kategori)</button><button type="button" data-cat="events">Olaylar</button><button type="button" data-cat="motion">Hareket</button><button type="button" data-cat="looks">Görünüm</button><button type="button" data-cat="sound">Ses</button><button type="button" data-cat="control">Kontrol</button><button type="button" data-cat="sensing">Algılama</button><button type="button" data-cat="operators">Operatörler</button><button type="button" data-cat="variables">Değişkenler</button><button type="button" data-cat="myblocks">Bloklarım</button></div>
+  <section class="bdict-grid" id="bdict"><article class="bdict-card" data-cat="events" style="--bc:#FFBF00">
+  <h3>Olaylar (Sarı)</h3>
+  <p>Kodun NE ZAMAN başlayacağını belirleyen şapka bloklarıdır.</p>
+  <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-events">bu kuklaya tıklandığında</div><div class="sb-blk sb-events"><span class="sb-val">seviye_2</span> haberini sal</div></div>
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> Oturum 5, 7, 12</p>
+</article><article class="bdict-card" data-cat="motion" style="--bc:#4C97FF">
+  <h3>Hareket (Mavi)</h3>
+  <p>Kuklayı X–Y koordinatlarında taşır, döndürür ve kenardan sektirir.</p>
+  <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-motion">x: <span class="sb-val">-180</span> y: <span class="sb-val">-120</span> konumuna git</div><div class="sb-blk sb-motion"><span class="sb-val">1</span> saniyede x: <span class="sb-val">0</span> y: <span class="sb-val">100</span> konumuna git</div><div class="sb-blk sb-motion">kenara geldiyse sektir</div></div>
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> Oturum 5, 6, 8, 9</p>
+</article><article class="bdict-card" data-cat="looks" style="--bc:#9966FF">
+  <h3>Görünüm (Mor)</h3>
+  <p>Konuşma balonları, kılık (kostüm) değişimi, dekor ve göster/gizle blokları.</p>
+  <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-looks"><span class="sb-val">Merhaba!</span> diye <span class="sb-val">2</span> saniye konuş</div><div class="sb-blk sb-looks">sonraki kılık</div><div class="sb-blk sb-looks"><span class="sb-val">Space</span> dekoruna geç</div></div>
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> Oturum 5, 6, 7</p>
+</article><article class="bdict-card" data-cat="sound" style="--bc:#CF63CF">
+  <h3>Ses (Pembe)</h3>
+  <p>Kuklalara ve oyun olaylarına müzik veya efekt sesi ekler.</p>
+  <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-sound"><span class="sb-val">Pop</span> sesini başlat</div><div class="sb-blk sb-sound"><span class="sb-val">Meow</span> sesini bitene kadar çal</div></div>
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> Oturum 5, 6, 9, 16</p>
+</article><article class="bdict-card" data-cat="control" style="--bc:#FFAB19">
+  <h3>Kontrol (Turuncu)</h3>
+  <p>Döngüler, bekleme, 'eğer/değilse' kararları ve ikiz (klon) blokları.</p>
+  <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Puan</span> = <span class="sb-val">10</span></span> ise</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">kendimin</span> ikizini yarat</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div>
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> Oturum 6, 8, 11</p>
+</article><article class="bdict-card" data-cat="sensing" style="--bc:#5CB1D6">
+  <h3>Algılama (Açık Mavi)</h3>
+  <p>Kuklanın çevresini, tuşları, fareyi ve renkleri hissetmesini sağlar.</p>
+  <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-sensing"><span class="sb-bool"><span class="sb-val">sağ ok</span> tuşuna basıldı mı?</span></div><div class="sb-blk sb-sensing"><span class="sb-bool"><span class="sb-val">Raket</span> değiyor mu?</span></div><div class="sb-blk sb-sensing"><span class="sb-val">farenin x'i</span></div></div>
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> Oturum 8, 9, 13</p>
+</article><article class="bdict-card" data-cat="operators" style="--bc:#59C059">
+  <h3>Operatörler (Yeşil)</h3>
+  <p>Toplama, karşılaştırma (&lt;, &gt;, =), rastgele sayı ve mantık (ve/veya).</p>
+  <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-operators">(<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç)</div><div class="sb-blk sb-operators"><span class="sb-bool"><span class="sb-val">Puan1</span> </span> <span class="sb-val">Puan2</span>&gt;</div></div>
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> Oturum 9, 10, 13</p>
+</article><article class="bdict-card" data-cat="variables" style="--bc:#FF8C1A">
+  <h3>Değişkenler (Koyu Turuncu)</h3>
+  <p>Puan, Can, Süre, Hız ve Mesafe gibi değişen bilgileri bellekte saklar.</p>
+  <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div></div>
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> Oturum 10, 11, 12, 30</p>
+</article><article class="bdict-card" data-cat="myblocks" style="--bc:#FF6680">
+  <h3>Bloklarım (Kırmızı-Pembe)</h3>
+  <p>Tekrar eden kodları tek bir özel blok (fonksiyon) altında toplar.</p>
+  <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-myblocks">tanımla [HasarAl]</div><div class="sb-blk sb-myblocks">HasarAl</div></div>
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> Oturum 12, 15, 30</p>
+</article></section>
+
+  <section class="panel">
+    <h3>1. Dönem Scratch 3.0 ↔ 2. Dönem Arduino C++ Köprü Tablosu</h3>
+    <p class="note">1. dönemde öğrendiğin tüm blok mantığı 2. dönemde Tinkercad Arduino kodlarına birebir dönüşür:</p>
+    <div style="overflow-x:auto"><table class="brtable">
+      <thead><tr><th>Scratch 3.0 Bloğu</th><th>Arduino C++ Karşılığı</th><th>Ne İşe Yarar?</th></tr></thead>
+      <tbody><tr><td><b>⚑ Yeşil bayrak (hazırlık)</b></td><td><code>void setup() { pinMode(8, OUTPUT); }</code></td><td>Başlangıçta 1 kez çalışır (pin ayarı / sıfırlama).</td></tr><tr><td><b>sürekli tekrarla</b></td><td><code>void loop() { ... }</code></td><td>Elektrik kesilene kadar durmadan tekrarlar.</td></tr><tr><td><b>(1) saniye bekle</b></td><td><code>delay(1000);</code></td><td>1 saniye = 1000 milisaniye bekler.</td></tr><tr><td><b>eğer &lt;şart&gt; ise / değilse</b></td><td><code>if (sart) { ... } else { ... }</code></td><td>Koşula göre iki farklı yoldan birini seçer.</td></tr><tr><td><b>(Puan) = 0</b></td><td><code>long mesafe = 0;</code></td><td>Bellekte sayısal veri (değişken) tutar.</td></tr><tr><td><b>tuşa basıldı mı? / değiyor mu?</b></td><td><code>digitalRead(5) == 1</code></td><td>Buton veya sensörden giriş (INPUT) okur.</td></tr><tr><td><b>Görünüm / Ses ver</b></td><td><code>digitalWrite(8, HIGH); / tone(4, 1000);</code></td><td>LED, Buzzer veya Motor çıkışı (OUTPUT) verir.</td></tr><tr><td><b>Bloklarım: HasarAl</b></td><td><code>long mesafeOkuCm() { ... }</code></td><td>Tekrar eden kodu fonksiyon olarak tanımlar.</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <p><a class="btn primary" href="robotik.html">&larr; 34 Haftalık Müfredata Dön</a></p>
+</main>
+<footer class="foot">
+  <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
+  
+  
+  <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
+</footer>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>
+document.querySelectorAll('#bfilter button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var c=b.dataset.cat;
+    document.querySelectorAll('#bfilter button').forEach(function(x){x.classList.toggle('on',x===b);});
+    document.querySelectorAll('#bdict .bdict-card').forEach(function(k){k.hidden=(c!=='all' && k.dataset.cat!==c);});
+  });
+});
+</script>
+</body>
+</html>

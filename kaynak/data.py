@@ -11,7 +11,7 @@ yalnizca Supabase girisiyle, veritabanindan okunur.
 SITE = {
     "title": "Ders Atölyesi",
     "owner": "Fettah Polat",      # sitede gorunmuyor, ic kayit
-    "subtitle": "Küçükçekmece Belediyesi · Çocuk Üniversitesi",
+    "subtitle": "Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri",
     "logo": "assets/cocuk-universitesi.png",
     "logo_mark": "assets/cocuk-universitesi-mark.png",
     "logo_color": "#004891",
@@ -26,6 +26,7 @@ SITE = {
 
 COURSES = {
     "tasarim": {
+        "group": "Çocuk Üniversitesi Dersleri",
         "title": "Tasarım Odaklı Düşünme",
         "grade": "5. sınıf",
         "accent": "#b45309",
@@ -83,6 +84,7 @@ COURSES = {
         ],
     },
     "dijital": {
+        "group": "Çocuk Üniversitesi Dersleri",
         "title": "Dijital Dünya 101",
         "grade": "4. sınıf",
         "accent": "#0e7490",
@@ -1228,3 +1230,8 @@ STUDENT["dijital-12"]["video"] = "assets/dijital-12-oneri.mp4"
 STUDENT["dijital-12"]["video_note"] = ("41 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.")
 STUDENT["dijital-12"]["video_step"] = ("Öneri Makinesi videosunu göster",
                                        "41 saniye, sessiz ve altyazılı — önce bunu izlet")
+
+# ---------------------------------------------------------------- BILGI EVLERI · ROBOTIK KODLAMA (34 HAFTA)
+from robotik_data import register_robotik
+register_robotik(COURSES, SESSIONS, STUDENT)
+

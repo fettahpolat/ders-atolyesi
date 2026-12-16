@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 15 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-15.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 15 · 1. Dönem Proje Kodlama I: Temel Mekanik ve Değişkenler</span>
+    <span class="blinks tonly" data-sk="robotik-15" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 6</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>1. Dönem Proje Kodlama I: Temel Mekanik ve Değişkenler</h2>
+  <p class="lead">Tasarlanan bitirme projesinin ana hareket mekaniğini, başlangıç sıfırlamasını, çarpışma koşullarını ve puan/can/süre değişkenlerini kodlamak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="1. Dönem Proje Kodlama I: Temel Mekani"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 15</text><text x="74" y="150" text-anchor="middle" font-size="52">🏆</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">1. Dönem Proje Kodlama I: Temel Mekani</text><text x="132" y="164" font-size="17" fill="#413a32">Bağımsız yazılım geliştirme · Eski haftalardan blok şabl</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Kodlarken önceki hangi haftanın bloğu işine en çok yaradı?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Önce Çekirdek Oyun (MVP)</h2>
+  <p class="lead">Bütün süslemeleri eklemeden önce oyunun temel oynanışının hatasız çalışmasını sağlamaktır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Önce Çekirdek Oyun (MVP)"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🏆</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Önce Çekirdek Oyun (MVP)</text><text x="132" y="164" font-size="17" fill="#413a32">Bütün süslemeleri eklemeden önce oyunun temel oynanışını</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>1. Karakter hareket ediyor mu? 2. Hedef puan veriyor mu? 3. Kazanma/kaybetme çalışıyor mu?</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Ses eklemeden önce karakter hareketini test etmek neden daha akıllıcadır?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Aşamalı Test Kuralı</h2>
+  <p class="lead">30 blok ekleyip tek seferde denemek yerine her yeni özellikten sonra yeşil bayrağa basıp dene!</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Aşamalı Test Kuralı"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🏆</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Aşamalı Test Kuralı</text><text x="132" y="164" font-size="17" fill="#413a32">30 blok ekleyip tek seferde denemek yerine her yeni özel</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Hata çıkarsa son eklediğin 3–4 bloğa bakmak yeterlidir.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir hata çıktığında nerenin bozuk olduğunu en hızlı nasıl bulursun?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>v1 taslağını aç: 'donem1_projem_v1.sb3' dosyanı aç ve tasarım kâğıdını masana koy.</li><li>Başlangıç ve hareketi kodla: Yeşil bayrakta başlangıç ekranı gelsin, Başla düğmesine basınca 'oyun_basla' haberiyle karakterin kontrolü açılsın.</li><li>Değişkenleri ve kuralları ekle: Puan, Can veya Süre değişkenlerini oluştur; başlangıç değerlerini ata ve çarpışma koşullarını bağla.</li><li>Test et ve v2 kaydet: Oyunu baştan sona 2 kez oyna; çalışıyorsa 'donem1_projem_v2.sb3' adıyla kaydet.</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Kuklan sahne dışına çıkıp kayboluyorsa 'kenara geldiyse sektir' veya X/Y sınır koşulu ekle!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>v1 taslağını aç</li><li><span class="box"></span>Başlangıç ve hareketi kodla</li><li><span class="box"></span>Değişkenleri ve kuralları ekle</li><li><span class="box"></span>Test et ve v2 kaydet</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Tekrar eden bir kod grubun varsa (ör. HasarAl veya OyunuSifirla) 12. haftadaki gibi pembe Özel Blok oluştur!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Sürüm numarası (v1, v2, v3) tutmak yazılımcıları hangi kazalardan korur?</p>
+  <p class="note">Sonraki hafta köprüsü: 16. haftada bugün çalışan ana oyun iskeletine seviye, ses, efekt ve başlangıç/bitiş ekranlarını ekleyip 'Debug Dedektifi' akran testi yapacağız!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

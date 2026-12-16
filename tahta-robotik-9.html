@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 9 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-9.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 9 · Operatörler ve Açı Fiziği: Top Sektirme Oyunu</span>
+    <span class="blinks tonly" data-sk="robotik-9" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Operatörler ve Açı Fiziği: Top Sektirme Oyunu</h2>
+  <p class="lead">Matematiksel ve rastgele sayı operatörlerini, yön/açı kontrolünü ve fare koordinat takibini kullanarak klasik Pong (Top Sektirme) oyununu programlamak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Operatörler ve Açı Fiziği: Top Sektirm"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 9</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Operatörler ve Açı Fiziği: Top Sektirm</text><text x="132" y="164" font-size="17" fill="#413a32">Yeşil Operatörler (&#x27;160 ile 200 arasında rastgele sayı s</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Oyun tasarımında matematik (açılar, koordinatlar, rastgele sayılar) neden vazgeçilmezdir?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Rastgele Sayı Operatörü</h2>
+  <p class="lead">Bilgisayarın verdiğimiz iki sayı arasından her seferinde sürpriz bir sayı seçmesini sağlar.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Rastgele Sayı Operatörü"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Rastgele Sayı Operatörü</text><text x="132" y="164" font-size="17" fill="#413a32">Bilgisayarın verdiğimiz iki sayı arasından her seferinde</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>'160 ile 200 arasında rastgele sayı seç' → top her sektiğinde farklı yöne gider!</li><li>Şans ve heyecan katan tüm oyunların sırrıdır.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Top her seferinde tam 180° geri dönseydi oyun nasıl olurdu?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Fare Takibi</h2>
+  <p class="lead">Raket kuklasının sadece yatayda (X) fareyi takip etmesi, dikeyde (Y) sabit kalmasıdır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Fare Takibi"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Fare Takibi</text><text x="132" y="164" font-size="17" fill="#413a32">Raket kuklasının sadece yatayda (X) fareyi takip etmesi,</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>'x konumunu (farenin x'i) yap' → Y hep -145 kalır.</li><li>İstersen 8. haftadaki sağ-sol ok tuşlarıyla da kontrol edebilirsin.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Raket 'fare imlecine git' deseydik ne sorun çıkardı?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Kod Blokları</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Raket Kuklası]</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-145</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1">x konumunu <span class="sb-val">farenin x'i</span> yap</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Top Kuklası]</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">120</span> konumuna git</div><div class="sb-blk sb-motion"><span class="sb-val">45</span> yönüne yönel</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">10</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Raket</span> değiyor mu?</span> ise</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Pop</span> sesini başlat</div><div class="sb-blk sb-motion sb-i2">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i2"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">KırmızıÇizgi</span> değiyor mu?</span> ise</div><div class="sb-blk sb-events sb-i2"><span class="sb-val">oyun_bitti</span> haberini sal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">tümünü</span> durdur</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div>
+  <p class="note">Kaydetmeyi unutma: 10. haftada sıfırdan başlamayacağız; tam olarak bu 'hafta09_top_sektirme.sb3' dosyasını açıp Puan ve Süre ekleyeceğiz!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Sahne ve 3 kuklayı ekle: 'Neon Tunnel' dekorunu seç. 'Ball' (Top), 'Paddle' (Raket) ve 'Line' (alt kenara kırmızı çizgi, y:-170) kuklalarını ekle.</li><li>Raketi fareye bağla: Paddle kuklasında yeşil bayrak → 'x:0 y:-145 konumuna git' → 'sürekli tekrarla' içinde 'x konumunu farenin x'i yap'.</li><li>Topun hareketi ve sekmesini yaz: Ball kuklasında '45 yönüne yönel' + sürekli '10 adım git' + 'kenara geldiyse sektir'. Rakete değerse rastgele 160–200° dön ve 15 adım uzaklaş.</li><li>Kırmızı çizgi ve bitişi ekle: Top 'Line' kuklasına değerse 'oyun_bitti' haberini sal ve 'tümünü durdur'.</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Top raketin üstünde titreyip sıkışıyorsa, dönüş bloğunun hemen altına '15 adım git' ve '0.1 sn bekle' ekle.</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Sahne ve 3 kuklayı ekle</li><li><span class="box"></span>Raketi fareye bağla</li><li><span class="box"></span>Topun hareketi ve sekmesini yaz</li><li><span class="box"></span>Kırmızı çizgi ve bitişi ekle</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Top rakete her çarptığında 'renk etkisini 25 değiştir' bloğuyla topun rengini değiştir ve oyun alanına üstten çarptığında seken 1 tane bonus kutu ekle!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Raket hızını veya top boyutunu değiştirirsek oyunun zorluğu nasıl değişir?</p>
+  <p class="note">Sonraki hafta köprüsü: 10. haftada bugün yaptığımız Top Sektirme oyununu AÇIP içine Değişkenler (Puan + 30 sn Geri Sayım + Hız Artışı) ekleyerek 'Zamana Karşı Yarış'a yükselteceğiz!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

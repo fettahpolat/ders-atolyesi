@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenci · Oturum 28 · Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-28.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 28 · Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık</span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="sstep on" data-i="0">
+  <span class="sno">Başlamadan</span>
+  <h2>Oturum 28 · Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık</h2>
+  <p class="slead">Arduino'da dijital giriş (INPUT / digitalRead) kavramını ve 'eğer / değilse' (if/else) karar yapısını öğrenerek butonla kontrol edilen LED ve Akıllı Yaya Geçidi yapmak. Geçen haftadan bağlantı: 27. haftanın Trafik Lambası devresi + 24. haftanın Buton elemanı + 1. Dönem 11. haftanın 'eğer...ise / değilse' karar yapısı birleşiyor!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+</section><section class="sstep" data-i="1">
+  <span class="sno">Adım 1 / 6</span>
+  <h2>Butonu 10kΩ dirençle bağla</h2>
+  <p class="slead">Breadboard'a bir Basma Düğmesi koy. Sol alt bacağını 5V'a bağla; sağ alt bacağından hem Pin 5'e kablo çek hem de 10kΩ (kiloohm!) dirençle GND'ye bağla.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Butonu 10kΩ dirençle bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Butonu 10kΩ dirençle bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Breadboard&#x27;a bir Basma Düğmesi koy. Sol alt bacağını 5V&#x27;a </text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> LED direnci 220 Ω, buton direnci 10 kΩ olmalı — karıştırma!</p>
+</section><section class="sstep" data-i="2">
+  <span class="sno">Adım 2 / 6</span>
+  <h2>LED'leri bağla</h2>
+  <p class="slead">27. haftadaki gibi Pin 8 (Kırmızı), Pin 9 (Sarı), Pin 10 (Yeşil) LED'lerini 220Ω dirençlerle bağla.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="LED&#x27;leri bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">LED&#x27;leri bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">27. haftadaki gibi Pin 8 (Kırmızı), Pin 9 (Sarı), Pin 10 (</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> 27. haftadaki devreni çoğaltıp üzerine sadece butonu ekleyebilirsin!</p>
+</section><section class="sstep" data-i="3">
+  <span class="sno">Adım 3 / 6</span>
+  <h2>if / else kararını kodla</h2>
+  <p class="slead">Bloklar + Metin ile 'eğer 5 dijital pini oku = 1 ise' içine Sarı → Kırmızı geçişini, 'değilse' içine Yeşil=YÜKSEK bloğunu koy.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="if / else kararını kodla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">if / else kararını kodla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Bloklar + Metin ile &#x27;eğer 5 dijital pini oku = 1 ise&#x27; için</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Seri Monitöre '5 dijital pinini oku' yazdırıp canlı izle.</p>
+</section><section class="sstep" data-i="4">
+  <span class="sno">Adım 4 / 6</span>
+  <h2>Simülasyonu test et</h2>
+  <p class="slead">Normalde yeşil yanmalı; butona tıkladığında sarı, ardından 4 saniye kırmızı yanıp tekrar yeşile dönmeli!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Simülasyonu test et"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Simülasyonu test et</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Normalde yeşil yanmalı; butona tıkladığında sarı, ardından</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Yaya geçidini başarıyla otomatize ettin!</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 6</span>
+  <h2>Kodları İncele ve Karşılaştır</h2>
+  <p class="slead">Harika bir mühendislik alışkanlığı: Devren çalışmıyorsa alt taraftaki 'Seri Monitör'ü aç! Butona basınca 0'dan 1'e dönüyorsa bağlantın sağlamdır.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Yaya Geçidi]</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">5</span> dijital pinini oku = <span class="sb-val">1</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Pin 10 <span class="sb-val">Yeşil</span>=ALÇAK · Pin 9 <span class="sb-val">Sarı</span>=YÜKSEK</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">1.5</span> saniye bekle</div><div class="sb-blk sb-arduino_block sb-i2">Pin 9 <span class="sb-val">Sarı</span>=ALÇAK · Pin 8 <span class="sb-val">Kırmızı</span>=YÜKSEK  [Yaya Geçsin!]</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">4</span> saniye bekle</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı</span>=ALÇAK</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Pin 10 <span class="sb-val">Yeşil</span>=YÜKSEK  [Araçlar Devam]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><div style="margin-top:10px"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="stard-5">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="stard-5">// Oturum 28 - Dijital Giris ve if/else: Yaya Butonlu Trafik Lambasi
+const int BUTON   = 5;
+const int KIRMIZI = 8;
+const int SARI    = 9;
+const int YESIL   = 10;
+
+void setup() {
+  pinMode(BUTON, INPUT);
+  pinMode(KIRMIZI, OUTPUT);
+  pinMode(SARI, OUTPUT);
+  pinMode(YESIL, OUTPUT);
+  Serial.begin(9600);   // Seri Monitoru baslat
+}
+
+void loop() {
+  int durum = digitalRead(BUTON);
+  Serial.println(durum); // Basiliysa 1, degilse 0 yazar
+
+  if (durum == 1) {
+    // Yaya butona basti!
+    digitalWrite(YESIL, LOW);
+    digitalWrite(SARI, HIGH);
+    delay(1500);
+    digitalWrite(SARI, LOW);
+    digitalWrite(KIRMIZI, HIGH);
+    delay(4000);
+    digitalWrite(KIRMIZI, LOW);
+  } else {
+    // Normal akis: Araclara yesil
+    digitalWrite(YESIL, HIGH);
+  }
+  delay(20);
+}</pre>
+</div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: Butona basmadan bile Seri Monitör hep 1 veya karışık 0-1 gösteriyorsa 10kΩ direncin GND hattına doğru takıldığını kontrol et!</p>
+</section><section class="sstep" data-i="6">
+  <span class="sno">Adım 6 / 6</span>
+  <h2>Yıldızlı Meydan Okuma</h2>
+  <p class="slead">Yaya geçerken görme engelli yayalar için Pin 4'e bir Piezo Buzzer bağla ve Kırmızı yanarken kısa bip sesleriyle geçiş uyarısı ver!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Yaya geçerken görme engelli yayalar için Pin 4&#x27;e bir Pie</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initSteps();</script>
+</body>
+</html>

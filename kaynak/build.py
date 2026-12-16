@@ -91,14 +91,14 @@ FOOT = foot(0)
 # ------------------------------------------------------------------ ANA SAYFA
 
 def this_week(key):
-    """Dersin materyali hazir olan en son oturumu (Bu hafta kisayolu)."""
+    """Dersin materyali hazir olan aktif oturumu (Bu hafta kisayolu)."""
     c = COURSES[key]
-    last = None
-    for _, ss in c["modules"]:
-        for no, title, tool, st in ss:
-            if st == "hazir" and f"{key}-{no}" in SESSIONS:
-                last = f"{key}-{no}"
-    return last
+    hazir = [f"{key}-{no}" for _, ss in c["modules"]
+             for no, _, _, st in ss if st == "hazir" and f"{key}-{no}" in SESSIONS]
+    if not hazir:
+        return None
+    has_taught = any(st == "anlatildi" for _, ss in c["modules"] for _, _, _, st in ss)
+    return hazir[-1] if has_taught else hazir[0]
 
 def week_cards():
     out = []
@@ -125,42 +125,56 @@ def week_cards():
 """
 
 def build_index():
-    cards = []
+    groups = {}
+    group_order = []
     for key, c in COURSES.items():
+        g = c.get("group") or "Dersler"
+        if g not in groups:
+            groups[g] = []
+            group_order.append(g)
         total = sum(len(s) for _, s in c["modules"])
         ready = sum(1 for _, ss in c["modules"] for s in ss if s[3] == "hazir")
         taught = sum(1 for _, ss in c["modules"] for s in ss if s[3] in ("hazir", "anlatildi"))
-        cards.append(f"""<a class="ccard" href="{key}.html" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+        groups[g].append(f"""<a class="ccard" href="{key}.html" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <span class="cgrade">{esc(c['grade'])}</span>
   <h2>{esc(c['title'])}</h2>
   <p>{esc(c['intro'])}</p>
-  <span class="cmeta">{total} oturum · {taught} işlendi · {ready} materyal hazır</span>
+  <span class="cmeta">{total} oturum · {ready} materyal hazır</span>
 </a>""")
+    sections = []
+    for g in group_order:
+        count = len(groups[g])
+        extra_btn = ""
+        if "Bilgi Evleri" in g:
+            extra_btn = '<a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a>'
+        sections.append(f"""  <section class="cgroup">
+    <div class="cghead"><h2>{esc(g)}</h2><span>{count} ders</span>{extra_btn}</div>
+    <div class="cards">{''.join(groups[g])}</div>
+  </section>""")
     body = f"""{header(0)}
 <main class="wrap">
   <section class="hero">
     <h1>Ders Atölyesi</h1>
-    <p>Haftalık oturumların tahta sunumu, sınıf defteri metinleri ve bilgisayar
-    görevleri burada toplanıyor. Derste akıllı tahtada bu sayfalar açılır.</p>
+    <p>Haftalık oturumların tahta sunumu, sınıf defteri metinleri, görsel kod blokları
+    ve bilgisayar görevleri burada toplanıyor. Çocuklar ve öğretmenler tüm derslere tek yerden ulaşır.</p>
   </section>
-{week_cards()}  <section class="cards">{''.join(cards)}</section>
+{week_cards()}{chr(10).join(sections)}
   <section class="howto">
     <h3>Nasıl kullanılır</h3>
     <ol>
-      <li>Dersi seç, haftanın oturumuna gir.</li>
+      <li>Kurum ve dersi seç, haftanın oturumuna gir.</li>
       <li><b>Tahta sunumunu aç</b> düğmesine bas, tam ekran yap.</li>
       <li>Oklarla ilerle. Her sayfa tek fikir, arka sıradan okunacak boyutta.</li>
+      <li>Çocuklar oturum sayfasındaki <b>Renkli Kod Blokları</b>, <b>Arduino Kodu</b> ve <b>Adım Adım Öğrenci Sayfası</b> ile kendi bilgisayarlarından takip eder.</li>
       <li>Kazanım ve etkinlik metnini oturum sayfasından kopyala, sınıf defterine yaz.
         Biriken oturumlar için <a href="defter.html">toplu sınıf defteri sayfası</a> var.</li>
-      <li>Tahtada üst çubuktaki Süre, Kura ve Kalem düğmeleriyle geri sayım başlatır, rastgele numara çeker, sunumun üstüne çizersin.</li>
     </ol>
   </section>
 </main>
 {FOOT}"""
     return page("Ana sayfa", body, extra_head=search_meta(
-        "Haftalık ders oturumlarının toplandığı okul sitesi: akıllı tahta sunumları, sınıf defteri "
-        "metinleri ve öğrenci görevleri. Öğretmen bu haftanın oturumunu tek dokunuşla açar, tahtada "
-        "süre sayacı, kura ve kalem kullanır. Sade, açık renkli bir ders portalı."))
+        "Haftalık ders oturumlarının toplandığı okul ve bilgi evi sitesi: akıllı tahta sunumları, sınıf defteri "
+        "metinleri, Scratch 3.0 kod blokları, Arduino kodları ve öğrenci görevleri."))
 
 # ------------------------------------------------------------------ DERS SAYFASI
 
@@ -197,6 +211,10 @@ def build_course(key):
     if any(s[3] == "eksik" for _, ss in c["modules"] for s in ss):
         extra = """<p class="warn">Bu dersin yıllık planının tamamı elimde yok.
         Eksik oturumların başlıklarını verirsen listeyi tamamlarım.</p>"""
+    elinks = ""
+    if c.get("extra_links"):
+        btns = " ".join(f'<a class="btn primary" href="{esc(h)}">{esc(t)}</a>' for t, h in c["extra_links"])
+        elinks = f'<div class="cextra">{btns}</div>'
     body = f"""{header(0, [(c['title'], None)])}
 <main class="wrap" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <section class="chead">
@@ -204,7 +222,7 @@ def build_course(key):
     <h1>{esc(c['title'])}</h1>
     <p>{esc(c['intro'])}</p>
   </section>
-  {extra}
+  {elinks}{extra}
   {week_banner(key)}<div class="whaftam" data-ders="{key}" hidden></div>{''.join(mods)}
 </main>
 {FOOT}"""
@@ -265,6 +283,22 @@ def slide_html(s):
   {note}
   <p class="hand"><b>Parmak kaldır:</b> {esc(s['ask'])}</p>
 </div>"""
+    if s["kind"] == "kod":
+        has_b = bool(s.get("blocks"))
+        has_a = bool(s.get("arduino_code"))
+        two = " two" if (has_b and has_a) else ""
+        parts = []
+        if has_b:
+            parts.append(render_blocks(s["blocks"]))
+        if has_a:
+            parts.append(render_arduino(s["arduino_code"], "ard-sl"))
+        note = f'<p class="note">{esc(s["note"])}</p>' if s.get("note") else ""
+        return f"""<div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>{esc(s['title'])}</h2>
+  <div class="kod-grid{two}">{''.join(parts)}</div>
+  {note}
+</div>"""
     if s["kind"] == "gunluk":
         return f"""<div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>
@@ -272,6 +306,30 @@ def slide_html(s):
   <p class="note">{esc(s['closing'])}</p>
 </div>"""
     return ""
+
+def _fmt_block_text(text):
+    """Scratch blok metnindeki (deger) ve <kosul> parcalarini kapsul olarak bicimler."""
+    t = esc(text)
+    t = re.sub(r"&lt;([^&]+?)&gt;", r'<span class="sb-bool">\1</span>', t)
+    t = re.sub(r"\(([^()]{1,42})\)", r'<span class="sb-val">\1</span>', t)
+    return t
+
+def render_blocks(blocks):
+    if not blocks:
+        return ""
+    rows = []
+    for cat, txt, ind in blocks:
+        icls = f" sb-i{min(ind, 3)}" if ind > 0 else ""
+        rows.append(f'<div class="sb-blk sb-{esc(cat)}{icls}">{_fmt_block_text(txt)}</div>')
+    return f'<div class="sb-stack" aria-label="Görsel kod blokları">{"".join(rows)}</div>'
+
+def render_arduino(code, cid="ardcode"):
+    if not code:
+        return ""
+    return f"""<div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="{esc(cid)}">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="{esc(cid)}">{esc(code.strip())}</pre>
+</div>"""
 
 def build_board(skey):
     d = SESSIONS[skey]
@@ -373,18 +431,20 @@ def flow_html(skey, d):
 def student_corner(skey, d):
     links = []
     if skey in STUDENT:
-        links.append(("Adım adım öğrenci sayfası", f"ogrenci-{skey}.html", False))
+        links.append(("Adım adım öğrenci sayfası", f"ogrenci-{skey}.html", False, False))
     if d.get("tool_url"):
         short = re.sub(r"\s*\(.*?\)", "", d.get("tool") or "Araç").strip()
-        links.append((d.get("tool_open") or f"{short}'i aç", d["tool_url"], True))
+        links.append((d.get("tool_open") or f"{short}'i aç", d["tool_url"], True, False))
     for label, href in d.get("student_links", []):
-        links.append((label, href, href.startswith("http")))
+        dl = href.endswith(".sb3")
+        links.append((label, href, href.startswith("http"), dl))
     if not links:
         return ""
     btns = " ".join(
         f'<a class="btn{" primary" if i == 0 else ""}" href="{esc(h)}"'
-        + (' target="_blank" rel="noopener"' if ext else "") + f">{esc(t)}</a>"
-        for i, (t, h, ext) in enumerate(links))
+        + (' target="_blank" rel="noopener"' if ext else "")
+        + (' download' if dl else "") + f">{esc(t)}</a>"
+        for i, (t, h, ext, dl) in enumerate(links))
     return f"""<section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
     <div class="sbtns">{btns}</div>
@@ -392,6 +452,86 @@ def student_corner(skey, d):
   </section>
 
   """
+
+def spiral_html(d):
+    sp = d.get("spiral")
+    if not sp:
+        return ""
+    std = f'<p class="std-tag"><b>Müfredat Referansı:</b> {esc(d["standards"])}</p>' if d.get("standards") else ""
+    return f"""<section class="panel">
+    <h3>Sarmal bağlantı haritası</h3>
+    <div class="spiral-grid">
+      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>{esc(sp['prev'])}</p></div>
+      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>{esc(sp['new'])}</p></div>
+      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>{esc(sp['next'])}</p></div>
+    </div>
+    {std}
+  </section>
+"""
+
+def code_panel_html(skey, d):
+    has_b = bool(d.get("blocks"))
+    has_a = bool(d.get("arduino_code"))
+    if not has_b and not has_a and not d.get("code_note"):
+        return ""
+    cid = f"ard-{skey.replace('-', '')}"
+    tabs = ""
+    if has_b and has_a:
+        tabs = """<div class="ctabs" role="tablist">
+      <button type="button" class="on" data-cv="both">Yan Yana (Blok + Metin)</button>
+      <button type="button" data-cv="blk">Sadece Bloklar</button>
+      <button type="button" data-cv="ard">Sadece Arduino C++</button>
+    </div>"""
+        inner = f'<div class="cv-wrap" data-mode="both"><div class="cv-blk">{render_blocks(d["blocks"])}</div><div class="cv-ard" style="margin-top:12px">{render_arduino(d["arduino_code"], cid)}</div></div>'
+    elif has_b:
+        inner = render_blocks(d["blocks"])
+    elif has_a:
+        inner = render_arduino(d["arduino_code"], cid)
+    else:
+        inner = ""
+    note = f'<p class="code-note">{esc(d["code_note"])}</p>' if d.get("code_note") else ""
+    sb3 = ""
+    if d.get("sb3_file"):
+        sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="{esc(d["sb3_file"])}" download>Örnek Scratch 3.0 (.sb3) dosyasını indir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğünü aç</a></p>'
+    title = "Örnek Kod Blokları ve Arduino C++ Karşılığı" if (has_b and has_a) else ("Örnek Scratch 3.0 Kod Blokları" if has_b else "Atölye Kod Notu")
+    return f"""<section class="panel" id="kodlar">
+    <h3>{title}</h3>
+    {tabs}{inner}{note}{sb3}
+  </section>
+"""
+
+def flow120_html(d):
+    fl = d.get("flow_120")
+    if not fl:
+        return ""
+    cards = "".join(f'<div class="f120-card"><b>{esc(st)}</b><p>{esc(ds)}</p></div>' for st, ds in fl)
+    return f"""<section class="panel">
+    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
+    <div class="flow120">{cards}</div>
+  </section>
+"""
+
+def extra_boxes_html(d):
+    out = ""
+    if d.get("challenge") or d.get("debug_tip"):
+        ch = f'<div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>{esc(d["challenge"])}</p></div>' if d.get("challenge") else ""
+        db = f'<div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>{esc(d["debug_tip"])}</p></div>' if d.get("debug_tip") else ""
+        out += f'<div class="ext-grid">{ch}{db}</div>'
+    if d.get("discussion"):
+        qs = "".join(f"<li>{esc(q)}</li>" for q in d["discussion"])
+        out += f'<section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list">{qs}</ul></section>'
+    return out
+
+def session_nav_html(d):
+    course = d["course"]
+    no = d["no"]
+    prev_k = f"{course}-{no - 1}"
+    next_k = f"{course}-{no + 1}"
+    pbtn = f'<a href="{prev_k}.html">&larr; Oturum {no - 1}: {esc(SESSIONS[prev_k]["title"])}</a>' if prev_k in SESSIONS else '<span></span>'
+    nbtn = f'<a href="{next_k}.html">Oturum {no + 1}: {esc(SESSIONS[next_k]["title"])} &rarr;</a>' if next_k in SESSIONS else '<span></span>'
+    if prev_k not in SESSIONS and next_k not in SESSIONS:
+        return ""
+    return f'<nav class="snav" aria-label="Oturumlar arası geçiş">{pbtn}{nbtn}</nav>'
 
 def backup_links(d):
     bl = d.get("backup_link")
@@ -404,6 +544,18 @@ def backup_html(d):
     for t, h in backup_links(d):
         txt = txt.replace(esc(t), f'<a href="{esc(h)}">{esc(t)}</a>', 1)
     return txt
+
+CODE_TABS_JS = """<script>
+document.querySelectorAll('.ctabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var p=b.closest('.panel'), w=p.querySelector('.cv-wrap'), m=b.dataset.cv;
+    p.querySelectorAll('.ctabs button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var blk=w.querySelector('.cv-blk'), ard=w.querySelector('.cv-ard');
+    if(blk) blk.hidden=(m==='ard');
+    if(ard) ard.hidden=(m==='blk');
+  });
+});
+</script>"""
 
 def build_session(skey):
     d = SESSIONS[skey]
@@ -426,7 +578,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{spiral_html(d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -452,15 +604,18 @@ def build_session(skey):
     <p><b>Çalışmazsa:</b> {backup_html(d)}</p>
   </section>
 
+  {session_nav_html(d)}
 </main>
 {FOOT}"""
+    extra_js = CODE_TABS_JS if (d.get("blocks") and d.get("arduino_code")) else ""
     return page(f"Oturum {d['no']} · {d['title']}", body,
-                script='<script>initLinks();initFlow();</script>')
+                script='<script>initLinks();initFlow();</script>' + extra_js)
 
 def slide_label(s):
     k = s["kind"]
     if k == "acilis": return "Açılış: " + s["title"]
     if k == "kavram": return f"Kavram {s['no']}: {s['name']}"
+    if k == "kod": return "Kod İnceleme: " + s["title"]
     if k == "gorev": return f"Görev {s['no']}: {s['title']}"
     if k == "video": return "Video: " + s["title"]
     if k == "kontrol": return "Kontrol listesi"
@@ -492,13 +647,20 @@ def build_student(skey):
   {vid}
 </section>"""]
     for i, s in enumerate(st["steps"], 1):
+        if s.get("blocks") or s.get("arduino_code"):
+            art_html = '<div class="sart-code">' + render_blocks(s.get("blocks")) + (
+                '<div style="margin-top:10px">' + render_arduino(s.get("arduino_code"), f"stard-{i}") + '</div>'
+                if s.get("arduino_code") else ""
+            ) + '</div>'
+        else:
+            art_html = f'<div class="sart">{s["svg"]}</div>'
         cards.append(f"""<section class="sstep" data-i="{i}">
   <span class="sno">Adım {i} / {len(st['steps'])}</span>
   <h2>{esc(s['t'])}</h2>
   <p class="slead">{esc(s['d'])}</p>
   <button class="say" type="button" {ses_attr(skey, i)}>
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart">{s['svg']}</div>
+  {art_html}
   <p class="sstuck"><b>Takılırsan:</b> {esc(s['stuck'])}</p>
 </section>""")
     n = len(st["steps"]) + 1
@@ -1138,6 +1300,85 @@ on conflict (oturum_id) do update set html = excluded.html, icerik = excluded.ic
     out.append("commit;")
     return "\n".join(out) + "\n"
 
+# ------------------------------------------------------------------ BLOK SOZLUGU
+
+def build_blok_sozlugu():
+    c = COURSES["robotik"]
+    cats = [
+        ("events", "Olaylar (Sarı)", "#FFBF00", "Kodun NE ZAMAN başlayacağını belirleyen şapka bloklarıdır.",
+         [("events", "⚑ yeşil bayrak tıklandığında", 0), ("events", "bu kuklaya tıklandığında", 0), ("events", "(seviye_2) haberini sal", 0)], "Oturum 5, 7, 12"),
+        ("motion", "Hareket (Mavi)", "#4C97FF", "Kuklayı X–Y koordinatlarında taşır, döndürür ve kenardan sektirir.",
+         [("motion", "x: (-180) y: (-120) konumuna git", 0), ("motion", "(1) saniyede x: (0) y: (100) konumuna git", 0), ("motion", "kenara geldiyse sektir", 0)], "Oturum 5, 6, 8, 9"),
+        ("looks", "Görünüm (Mor)", "#9966FF", "Konuşma balonları, kılık (kostüm) değişimi, dekor ve göster/gizle blokları.",
+         [("looks", "(Merhaba!) diye (2) saniye konuş", 0), ("looks", "sonraki kılık", 0), ("looks", "(Space) dekoruna geç", 0)], "Oturum 5, 6, 7"),
+        ("sound", "Ses (Pembe)", "#CF63CF", "Kuklalara ve oyun olaylarına müzik veya efekt sesi ekler.",
+         [("sound", "(Pop) sesini başlat", 0), ("sound", "(Meow) sesini bitene kadar çal", 0)], "Oturum 5, 6, 9, 16"),
+        ("control", "Kontrol (Turuncu)", "#FFAB19", "Döngüler, bekleme, 'eğer/değilse' kararları ve ikiz (klon) blokları.",
+         [("control", "sürekli tekrarla", 0), ("control", "eğer <(Puan) = (10)> ise", 1), ("control", "(kendimin) ikizini yarat", 2), ("end", "son", 1), ("end", "son", 0)], "Oturum 6, 8, 11"),
+        ("sensing", "Algılama (Açık Mavi)", "#5CB1D6", "Kuklanın çevresini, tuşları, fareyi ve renkleri hissetmesini sağlar.",
+         [("sensing", "<(sağ ok) tuşuna basıldı mı?>", 0), ("sensing", "<(Raket) değiyor mu?>", 0), ("sensing", "(farenin x'i)", 0)], "Oturum 8, 9, 13"),
+        ("operators", "Operatörler (Yeşil)", "#59C059", "Toplama, karşılaştırma (<, >, =), rastgele sayı ve mantık (ve/veya).",
+         [("operators", "((160) ile (200) arasında rastgele sayı seç)", 0), ("operators", "<(Puan1) > (Puan2)>", 0)], "Oturum 9, 10, 13"),
+        ("variables", "Değişkenler (Koyu Turuncu)", "#FF8C1A", "Puan, Can, Süre, Hız ve Mesafe gibi değişen bilgileri bellekte saklar.",
+         [("variables", "(Puan) değişkenini (0) yap", 0), ("variables", "(Puan) değişkenini (1) kadar değiştir", 0)], "Oturum 10, 11, 12, 30"),
+        ("myblocks", "Bloklarım (Kırmızı-Pembe)", "#FF6680", "Tekrar eden kodları tek bir özel blok (fonksiyon) altında toplar.",
+         [("myblocks", "tanımla [HasarAl]", 0), ("myblocks", "HasarAl", 0)], "Oturum 12, 15, 30"),
+    ]
+    fbtns = '<button type="button" class="on" data-cat="all">Tümü (9 Kategori)</button>' + "".join(
+        f'<button type="button" data-cat="{cid}">{esc(name.split(" (")[0])}</button>' for cid, name, _, _, _, _ in cats)
+    cards = []
+    for cid, name, col, desc, blks, weeks in cats:
+        cards.append(f"""<article class="bdict-card" data-cat="{cid}" style="--bc:{col}">
+  <h3>{esc(name)}</h3>
+  <p>{esc(desc)}</p>
+  {render_blocks(blks)}
+  <p class="note" style="margin-top:10px"><b>Kullanılan haftalar:</b> {esc(weeks)}</p>
+</article>""")
+    bridge = [
+        ("⚑ Yeşil bayrak (hazırlık)", "void setup() { pinMode(8, OUTPUT); }", "Başlangıçta 1 kez çalışır (pin ayarı / sıfırlama)."),
+        ("sürekli tekrarla", "void loop() { ... }", "Elektrik kesilene kadar durmadan tekrarlar."),
+        ("(1) saniye bekle", "delay(1000);", "1 saniye = 1000 milisaniye bekler."),
+        ("eğer <şart> ise / değilse", "if (sart) { ... } else { ... }", "Koşula göre iki farklı yoldan birini seçer."),
+        ("(Puan) = 0", "long mesafe = 0;", "Bellekte sayısal veri (değişken) tutar."),
+        ("tuşa basıldı mı? / değiyor mu?", "digitalRead(5) == 1", "Buton veya sensörden giriş (INPUT) okur."),
+        ("Görünüm / Ses ver", "digitalWrite(8, HIGH); / tone(4, 1000);", "LED, Buzzer veya Motor çıkışı (OUTPUT) verir."),
+        ("Bloklarım: HasarAl", "long mesafeOkuCm() { ... }", "Tekrar eden kodu fonksiyon olarak tanımlar."),
+    ]
+    brows = "".join(f"<tr><td><b>{esc(a)}</b></td><td><code>{esc(b)}</code></td><td>{esc(d)}</td></tr>" for a, b, d in bridge)
+    body = f"""{header(0, [(c['title'], 'robotik.html'), ("Blok Sözlüğü", None)])}
+<main class="wrap" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+  <section class="chead">
+    <span class="cgrade">Bilgi Evleri · Öğrenci Başvuru Rehberi</span>
+    <h1>Scratch 3.0 &amp; Arduino Blok Sözlüğü</h1>
+    <p>Kod yazarken hangi rengin ne işe yaradığını unuttuğunda buraya bak! Altta 1. dönem Scratch bloklarının 2. dönem Arduino C++ karşılıklarını da bulabilirsin.</p>
+  </section>
+
+  <div class="bfilter" id="bfilter">{fbtns}</div>
+  <section class="bdict-grid" id="bdict">{''.join(cards)}</section>
+
+  <section class="panel">
+    <h3>1. Dönem Scratch 3.0 ↔ 2. Dönem Arduino C++ Köprü Tablosu</h3>
+    <p class="note">1. dönemde öğrendiğin tüm blok mantığı 2. dönemde Tinkercad Arduino kodlarına birebir dönüşür:</p>
+    <div style="overflow-x:auto"><table class="brtable">
+      <thead><tr><th>Scratch 3.0 Bloğu</th><th>Arduino C++ Karşılığı</th><th>Ne İşe Yarar?</th></tr></thead>
+      <tbody>{brows}</tbody>
+    </table></div>
+  </section>
+
+  <p><a class="btn primary" href="robotik.html">&larr; 34 Haftalık Müfredata Dön</a></p>
+</main>
+{FOOT}"""
+    fjs = """<script>
+document.querySelectorAll('#bfilter button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var c=b.dataset.cat;
+    document.querySelectorAll('#bfilter button').forEach(function(x){x.classList.toggle('on',x===b);});
+    document.querySelectorAll('#bdict .bdict-card').forEach(function(k){k.hidden=(c!=='all' && k.dataset.cat!==c);});
+  });
+});
+</script>"""
+    return page("Scratch 3.0 & Arduino Blok Sözlüğü", body, script=fjs)
+
 # ------------------------------------------------------------------ URET
 
 def main():
@@ -1152,6 +1393,7 @@ def main():
             files[f"ogrenci-{skey}.html"] = build_student(skey)
     files["ogretmen.html"] = build_teacher()
     files["defter.html"] = build_defter()
+    files["blok-sozlugu.html"] = build_blok_sozlugu()
     files["makineye-ogret.html"] = build_makine()
     files["cizimi-tahmin.html"] = build_cizim()
     files["oneri-makinesi.html"] = build_oneri()

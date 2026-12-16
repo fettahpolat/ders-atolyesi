@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenci · Oturum 27 · Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-27.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 27 · Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek</span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="sstep on" data-i="0">
+  <span class="sno">Başlamadan</span>
+  <h2>Oturum 27 · Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek</h2>
+  <p class="slead">Birden fazla dijital çıkış pinini sıralı ve zamanlamalı olarak kontrol etmek; gerçekçi Kavşak Trafik Lambası ve Karaşimşek ışık şeridi devresini kurup kodlamak. Geçen haftadan bağlantı: 26. haftadaki tek LED Blink devresini 3 ve 4 pine genişletir + 22. haftada 3D tasarladığımız Trafik Lambası kasasına artık gerçek beyin ve kod takar!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+</section><section class="sstep" data-i="1">
+  <span class="sno">Adım 1 / 6</span>
+  <h2>3 LED'li devreyi kur</h2>
+  <p class="slead">Breadboard'a Kırmızı (Pin 8), Sarı (Pin 9) ve Yeşil (Pin 10) LED'leri tak; her birinin katoduna ayrı 220Ω direnç koyup ortak GND rayına bağla.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="3 LED&#x27;li devreyi kur"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">3 LED&#x27;li devreyi kur</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Breadboard&#x27;a Kırmızı (Pin 8), Sarı (Pin 9) ve Yeşil (Pin 1</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Kablo renklerini LED renkleriyle aynı (kırmızı, sarı, yeşil) seçersen takip etmesi çok kolay olur!</p>
+</section><section class="sstep" data-i="2">
+  <span class="sno">Adım 2 / 6</span>
+  <h2>Trafik lambası döngüsünü kodla</h2>
+  <p class="slead">Bloklar + Metin görünümünde Kırmızı (4 sn) → Sarı (1.5 sn) → Yeşil (4 sn) → Sarı (1.5 sn) sırasını oluştur.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Trafik lambası döngüsünü kodla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Trafik lambası döngüsünü kodla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Bloklar + Metin görünümünde Kırmızı (4 sn) → Sarı (1.5 sn)</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Her adımda diğer iki LED'in ALÇAK (LOW) olduğundan emin ol.</p>
+</section><section class="sstep" data-i="3">
+  <span class="sno">Adım 3 / 6</span>
+  <h2>Simülasyonu başlat ve sırayı izle</h2>
+  <p class="slead">Yeşilden sonra doğrudan kırmızıya atlamıyor, araya sarı giriyor mu kontrol et.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Simülasyonu başlat ve sırayı izle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Simülasyonu başlat ve sırayı izle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Yeşilden sonra doğrudan kırmızıya atlamıyor, araya sarı gi</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Çalışıyorsa bu projeyi 'Trafik_Lambasi' adıyla sakla — 28. haftada üstüne yaya butonu ekleyeceğiz!</p>
+</section><section class="sstep" data-i="4">
+  <span class="sno">Adım 4 / 6</span>
+  <h2>Bonus Görev: Karaşimşek</h2>
+  <p class="slead">Pin 11'e 4. bir LED ekle ve 200 ms aralıklarla 8→9→10→11→10→9 sırasıyla akan ışık şeridi oluştur.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Bonus Görev: Karaşimşek"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Bonus Görev: Karaşimşek</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Pin 11&#x27;e 4. bir LED ekle ve 200 ms aralıklarla 8→9→10→11→1</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Hızı 100 ms yaparsan daha hızlı akar!</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 6</span>
+  <h2>Kodları İncele ve Karşılaştır</h2>
+  <p class="slead">Dikkat! Eski dokümanlarda Pin 1 kullanılıyordu ama Arduino UNO'da Pin 0 ve 1 bilgisayarla haberleştiği (RX/TX) için Pin 8, 9, 10 kullanmak gerçek mühendislik doğrusudur!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Trafik Lambası]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8 <span class="sb-val">Kırmızı</span>=YÜKSEK · Pin 9=ALÇAK · Pin 10=ALÇAK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">4</span> saniye bekle   [delay<span class="sb-val">4000</span>]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8=ALÇAK · Pin 9 <span class="sb-val">Sarı</span>=YÜKSEK · Pin 10=ALÇAK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1.5</span> saniye bekle [delay<span class="sb-val">1500</span>]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8=ALÇAK · Pin 9=ALÇAK · Pin 10 <span class="sb-val">Yeşil</span>=YÜKSEK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">4</span> saniye bekle   [delay<span class="sb-val">4000</span>]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8=ALÇAK · Pin 9 <span class="sb-val">Sarı</span>=YÜKSEK · Pin 10=ALÇAK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1.5</span> saniye bekle [delay<span class="sb-val">1500</span>]</div><div class="sb-blk sb-end">son</div></div><div style="margin-top:10px"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="stard-5">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="stard-5">// Oturum 27 - Trafik Lambasi (Pin 8: Kirmizi, Pin 9: Sari, Pin 10: Yesil)
+const int KIRMIZI = 8;
+const int SARI    = 9;
+const int YESIL   = 10;
+
+void setup() {
+  pinMode(KIRMIZI, OUTPUT);
+  pinMode(SARI, OUTPUT);
+  pinMode(YESIL, OUTPUT);
+}
+
+void loop() {
+  // 1) Kirmizi: DUR (4 saniye)
+  digitalWrite(KIRMIZI, HIGH);
+  digitalWrite(SARI, LOW);
+  digitalWrite(YESIL, LOW);
+  delay(4000);
+
+  // 2) Sari: HAZIRLAN (1.5 saniye)
+  digitalWrite(KIRMIZI, LOW);
+  digitalWrite(SARI, HIGH);
+  digitalWrite(YESIL, LOW);
+  delay(1500);
+
+  // 3) Yesil: GEC (4 saniye)
+  digitalWrite(KIRMIZI, LOW);
+  digitalWrite(SARI, LOW);
+  digitalWrite(YESIL, HIGH);
+  delay(4000);
+
+  // 4) Sari: YAVASLA (1.5 saniye)
+  digitalWrite(KIRMIZI, LOW);
+  digitalWrite(SARI, HIGH);
+  digitalWrite(YESIL, LOW);
+  delay(1500);
+}</pre>
+</div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: Kırmızı LED yanık kalıyor ve hiç sönmüyorsa, Sarı ışık adımında Pin 8'i ALÇAK (LOW) yapmayı unutmuşsundur!</p>
+</section><section class="sstep" data-i="6">
+  <span class="sno">Adım 6 / 6</span>
+  <h2>Yıldızlı Meydan Okuma</h2>
+  <p class="slead">Gerçek kavşaklardaki gibi 'Yaya Kırmızı (Pin 11)' ve 'Yaya Yeşil (Pin 12)' LED'lerini de ekle: Araçlara kırmızı yanarken yayalara yeşil yansın!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Gerçek kavşaklardaki gibi &#x27;Yaya Kırmızı (Pin 11)&#x27; ve &#x27;Ya</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initSteps();</script>
+</body>
+</html>

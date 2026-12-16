@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 10 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-10.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 10 · Değişkenler (Puan ve Süre): Zamana Karşı Yarış</span>
+    <span class="blinks tonly" data-sk="robotik-10" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Değişkenler (Puan ve Süre): Zamana Karşı Yarış</h2>
+  <p class="lead">Değişken kavramını (bellekte veri saklama ve güncelleme) öğrenerek 9. haftada yapılan Top Sektirme oyununa Puan, 30 Saniyelik Geri Sayım ve Dinamik Hız mekaniği eklemek.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Değişkenler (Puan ve Süre): Zamana Kar"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 10</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Değişkenler (Puan ve Süre): Zamana Kar</text><text x="132" y="164" font-size="17" fill="#413a32">Turuncu Değişkenler (&#x27;Bir Değişken Oluştur&#x27;) · Başlangıç</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Bir oyunda zaman sınırı olması oyuncunun heyecanını nasıl değiştirir?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Değişken (Hafıza Kutusu)</h2>
+  <p class="lead">Program çalışırken değeri değişebilen verileri (puan, süre, can, hız) saklayan etiketli bellek kutusudur.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Değişken (Hafıza Kutusu)"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Değişken (Hafıza Kutusu)</text><text x="132" y="164" font-size="17" fill="#413a32">Program çalışırken değeri değişebilen verileri (puan, sü</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Oyun başında MUTLAKA başlangıç değeri ver: Puan = 0, Süre = 30.</li><li>Olay oldukça değiştir: Rakete değince Puan'ı 1 kadar değiştir.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Oyun başında 'Puan'ı 0 yap' koymazsak ikinci oyunda ne olur?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Dinamik Zorluk (Hız Değişkeni)</h2>
+  <p class="lead">Sabit '10 adım git' yerine '(Hız) adım git' yazarsak oyun ilerledikçe heyecan kendiliğinden artar!</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Dinamik Zorluk (Hız Değişkeni)"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Dinamik Zorluk (Hız Değişkeni)</text><text x="132" y="164" font-size="17" fill="#413a32">Sabit &#x27;10 adım git&#x27; yerine &#x27;(Hız) adım git&#x27; yazarsak oyu</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Başta Hız = 8, her sektirmede Hız'ı 0.5 değiştir.</li><li>Aynı değişkeni gelecekte Arduino motor hızında da kullanacağız!</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Hız sınırsız artarsa oyun oynanabilir kalır mı? Üst sınır koyabilir miyiz?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Kod Blokları</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Zamanlayıcı - Sahne/Top]</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Süre</span> değişkenini <span class="sb-val">30</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">8</span> yap</div><div class="sb-blk sb-control">(<span class="sb-val">Süre</span> = <span class="sb-val">0</span>) olana kadar tekrarla</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Süre</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events"><span class="sb-val">sure_bitti_kazandin</span> haberini sal</div><div class="sb-blk sb-control"><span class="sb-val">tümünü</span> durdur</div><div class="sb-blk sb-control">eğer <span class="sb-bool"><span class="sb-val">Raket</span> değiyor mu?</span> ise  [Top İçine Ekle]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">0.5</span> kadar değiştir</div><div class="sb-blk sb-sound sb-i1"><span class="sb-val">Pop</span> sesini başlat</div><div class="sb-blk sb-motion sb-i1">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end">son</div></div></div>
+  <p class="note">9. haftadaki '10 adım git' bloğunun içine turuncu '(Hız)' değişkenini sürükleyip bırak! İşte gerçek bir oyun motoru böyle güncellenir.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>9. haftanın dosyasını aç: Dosya → Bilgisayarından yükle diyerek 'hafta09_top_sektirme.sb3' projeni aç.</li><li>3 değişken oluştur: Turuncu Değişkenler bölümünden 'Puan', 'Süre' ve 'Hız' değişkenlerini oluştur. 'Hız'ın yanındaki tiki kaldırıp gizleyebilirsin.</li><li>Geri sayım sayacını yaz: Yeni bir yeşil bayrak bloğu ekle: Süre=30, Puan=0, Hız=8 yap. 'Süre = 0 olana kadar tekrarla' içine '1 sn bekle' ve 'Süre'yi -1 değiştir' koy.</li><li>Puan ve hız artışını bağla: Topun 'Raket değiyor mu?' bloğunun içine Puan +1 ve Hız +0.5 ekle; '10 adım git' yerine '(Hız) adım git' yap. Farklı kaydet: 'hafta10_zamana_karsi.sb3'.</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Süre 0'ın altına (-1, -2...) düşüyorsa 'sürekli tekrarla' yerine 'Süre = 0 olana kadar tekrarla' bloğunu kullan!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>9. haftanın dosyasını aç</li><li><span class="box"></span>3 değişken oluştur</li><li><span class="box"></span>Geri sayım sayacını yaz</li><li><span class="box"></span>Puan ve hız artışını bağla</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Bir de 'En Yüksek Puan' değişkeni ekle! Süre bittiğinde 'eğer Puan &gt; En Yüksek Puan ise En Yüksek Puan'ı Puan yap' kodunu yaz!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Günlük hayatta bilgisayarların değişken (hafıza) olarak tuttuğu başka hangi sayılar vardır (saat, sıcaklık, adım sayacı)?</p>
+  <p class="note">Sonraki hafta köprüsü: 11. haftada bugün öğrendiğimiz Puan ve Süre değişkenlerinin yanına 'Can' (hak) değişkenini ve 'İkiz Oluşturma' (klonlama) bloklarını ekleyip Elma Toplama oyunu yapacağız!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

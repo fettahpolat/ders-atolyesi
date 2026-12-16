@@ -2,27 +2,34 @@
 
 > Sistemin mimarisi, yetkiler, veritabanı ve yayın adımları: **[docs/MIMARI.md](docs/MIMARI.md)**
 
-Küçükçekmece Belediyesi Çocuk Üniversitesi ders materyalleri.
+Küçükçekmece Belediyesi Çocuk Üniversitesi ve Bilgi Evleri ders materyalleri.
 
+### Çocuk Üniversitesi Dersleri
 - **Tasarım Odaklı Düşünme** (5. sınıf) — 34 oturum
 - **Dijital Dünya 101** (4. sınıf) — 34 oturum
 
-Her oturumda tahta sunumu, sınıf defteri metinleri, bilgisayar görevi ve
+### Bilgi Evleri Dersleri
+- **1. Seviye Robotik ve Kodlamaya Giriş** (4. ve 5. sınıf) — 34 oturum (1. dönem Scratch 3.0, 2. dönem Tinkercad 3D & Arduino, haftada 3×40 dk)
+
+Her oturumda tahta sunumu, sınıf defteri metinleri, bilgisayar görevi, görsel kod blokları / Arduino C++ kodları ve
 öğretmen notu bulunur. Site statiktir, sunucu gerektirmez.
 
 ## Yapı
 
 ```
-index.html              ana sayfa
+index.html              ana sayfa (Çocuk Üniversitesi & Bilgi Evleri grupları)
 tasarim.html            Tasarım Odaklı Düşünme müfredatı
 dijital.html            Dijital Dünya 101 müfredatı
-<ders>-<no>.html        oturum sayfası
+robotik.html            1. Seviye Robotik ve Kodlamaya Giriş müfredatı (34 hafta)
+blok-sozlugu.html       Scratch 3.0 & Arduino Blok Sözlüğü (etkileşimli filtreli)
+<ders>-<no>.html        oturum sayfası (sarmal yol haritası, renkli bloklar, Arduino kod, 3×40 dk plan)
 tahta-<ders>-<no>.html  tahta sunumu (akıllı tahta, tam ekran)
 ogrenci-<ders>-<no>.html öğrenci adım adım sayfası
 ogretmen.html           öğretmen notları (girişli öğretmenler)
 defter.html             tüm oturumların sınıf defteri metinleri
 makineye-ogret.html     Dijital Dünya 11 için yedek sınıf oyunu
 cizimi-tahmin.html      Dijital Dünya 11 çizim tahmin oyunu (internet gerekmez)
+assets/robotik/         indirilebilir örnek Scratch 3.0 (.sb3) proje dosyaları
 assets/                 logo, videolar, sesler
 css/ js/                stil ve betikler
 ```

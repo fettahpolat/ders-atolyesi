@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenci · Oturum 12 · Özel Bloklar (Fonksiyonlar) ve Çok Seviyeli Oyun · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-12.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 12 · Özel Bloklar (Fonksiyonlar) ve Çok Seviyeli Oyun</span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="sstep on" data-i="0">
+  <span class="sno">Başlamadan</span>
+  <h2>Oturum 12 · Özel Bloklar (Fonksiyonlar) ve Çok Seviyeli Oyun</h2>
+  <p class="slead">Tekrar eden kod gruplarını 'Bloklarım' (özel blok/fonksiyon) altında toplayarak temiz ve okunabilir kod yazmak; 3 seviyeli (Level 1–2–3) bir oyun mimarisi kurmak. Geçen haftadan bağlantı: 7. hafta haber salma + 8. hafta yön tuşları + 10. hafta puan/hız değişkeni + 11. hafta ikiz oluşturma ve can sistemi — hepsi bu hafta Özel Bloklarla birleşiyor!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+</section><section class="sstep" data-i="1">
+  <span class="sno">Adım 1 / 6</span>
+  <h2>3 farklı uzay dekoru ekle</h2>
+  <p class="slead">'Stars' (Seviye 1), 'Nebula' (Seviye 2) ve 'Galaxy' (Seviye 3) dekorlarını sahneye ekle.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="3 farklı uzay dekoru ekle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">3 farklı uzay dekoru ekle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">&#x27;Stars&#x27; (Seviye 1), &#x27;Nebula&#x27; (Seviye 2) ve &#x27;Galaxy&#x27; (Seviy</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Dekor adlarını Seviye1, Seviye2, Seviye3 yaparsan kodlaması daha kolay olur.</p>
+</section><section class="sstep" data-i="2">
+  <span class="sno">Adım 2 / 6</span>
+  <h2>Kendi özel bloğunu oluştur</h2>
+  <p class="slead">Pembe 'Bloklarım' → 'Bir Blok Oluştur' → adını 'HasarAl' koy. Altına ses, yanıp sönme ve 'Can -1' bloklarını diz.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Kendi özel bloğunu oluştur"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Kendi özel bloğunu oluştur</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Pembe &#x27;Bloklarım&#x27; → &#x27;Bir Blok Oluştur&#x27; → adını &#x27;HasarAl&#x27; k</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Artık 'HasarAl' bloğunu her yerde tek parça gibi kullanabilirsin!</p>
+</section><section class="sstep" data-i="3">
+  <span class="sno">Adım 3 / 6</span>
+  <h2>'SeviyeKontrol' bloğunu yaz</h2>
+  <p class="slead">'Seviye' değişkeni ekle (başta 1). Puan 5 olunca Seviye=2, Hız artar, Nebula dekoruna geçer; Puan 12 olunca Seviye=3 olur.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="&#x27;SeviyeKontrol&#x27; bloğunu yaz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">&#x27;SeviyeKontrol&#x27; bloğunu yaz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">&#x27;Seviye&#x27; değişkeni ekle (başta 1). Puan 5 olunca Seviye=2,</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> 've' yeşil operatörüyle seviye geçişinin sadece 1 kez tetiklenmesini sağla.</p>
+</section><section class="sstep" data-i="4">
+  <span class="sno">Adım 4 / 6</span>
+  <h2>İkiz göktaşları ve enerji yıldızları ekle</h2>
+  <p class="slead">11. haftadaki ikiz mantığıyla göktaşları (-Hız) ile düşsün; enerji yıldızları +1 Puan versin.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="İkiz göktaşları ve enerji yıldızları ekl"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">İkiz göktaşları ve enerji yıldızları ekl</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">11. haftadaki ikiz mantığıyla göktaşları (-Hız) ile düşsün</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Puan 20'ye ulaşınca 'Galaksiyi Kurtardın!' final ekranını aç.</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 6</span>
+  <h2>Kodları İncele ve Karşılaştır</h2>
+  <p class="slead">Özel blok sayesinde ana 'sürekli tekrarla' döngün sadece 4 satır ve kitap gibi okunaklı! İşte büyük yazılımcılar kodu böyle düzenler.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-myblocks">tanımla [HasarAl]</div><div class="sb-blk sb-sound"><span class="sb-val">Laser2</span> sesini başlat</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-control"><span class="sb-val">3</span> defa tekrarla</div><div class="sb-blk sb-looks sb-i1">hayalet etkisini <span class="sb-val">60</span> yap</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-looks sb-i1">görsel etkileri temizle</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-myblocks">tanımla [SeviyeKontrol]</div><div class="sb-blk sb-control">eğer &lt;<span class="sb-bool"><span class="sb-val">Puan</span> = <span class="sb-val">5</span></span> ve <span class="sb-bool"><span class="sb-val">Seviye</span> = <span class="sb-val">1</span></span>&gt; ise</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Seviye</span> değişkenini <span class="sb-val">2</span> yap</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">10</span> yap</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">Nebula</span> dekoruna geç</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">SEVİYE 2 BAŞLADI!</span> diye <span class="sb-val">1.5</span> saniye konuş</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Uzay Gemisi]</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Göktaşı</span> değiyor mu?</span> ise</div><div class="sb-blk sb-myblocks sb-i2">HasarAl</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-myblocks sb-i1">SeviyeKontrol</div><div class="sb-blk sb-end">son</div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: Seviye 2 yazısı ekranda sürekli tekrar çıkıyorsa 'Puan = 5' koşulunun yanına 've Seviye = 1' şartını eklemeyi unutmuşsundur!</p>
+</section><section class="sstep" data-i="6">
+  <span class="sno">Adım 6 / 6</span>
+  <h2>Yıldızlı Meydan Okuma</h2>
+  <p class="slead">Gemine Boşluk (Space) tuşuyla ateşlenen bir kalkan/lazer ikizi ekle; lazer göktaşına değince her iki ikiz de silinsin ve +1 puan gelsin!</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Gemine Boşluk (Space) tuşuyla ateşlenen bir kalkan/lazer</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initSteps();</script>
+</body>
+</html>

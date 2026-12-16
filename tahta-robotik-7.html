@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 7 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-7.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 7 · Etkileşimli Hikâye: Haber Salma ve Sahne Geçişleri</span>
+    <span class="blinks tonly" data-sk="robotik-7" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Etkileşimli Hikâye: Haber Salma ve Sahne Geçişleri</h2>
+  <p class="lead">Kuklalar arası senkronizasyonu 'haber salma' (broadcast) bloklarıyla kurmak; tıklama olayları, çoklu dekor geçişleri ve 3. haftada arşivlenen görsellerle etkileşimli hikâye üretmek.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Etkileşimli Hikâye: Haber Salma ve Sah"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 7</text><text x="74" y="150" text-anchor="middle" font-size="52">🐱</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Etkileşimli Hikâye: Haber Salma ve Sah</text><text x="132" y="164" font-size="17" fill="#413a32">Olay odaklı programlama (&#x27;bu kuklaya tıklandığında&#x27;) · &#x27;</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">İnteraktif hikâye ile televizyonda izlediğimiz çizgi film arasındaki en büyük fark nedir?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Haber Salma (Broadcast)</h2>
+  <p class="lead">Bir kuklanın veya dekorun diğer bütün kuklalara gizli telsiz mesajı göndermesidir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Haber Salma (Broadcast)"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🐱</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Haber Salma (Broadcast)</text><text x="132" y="164" font-size="17" fill="#413a32">Bir kuklanın veya dekorun diğer bütün kuklalara gizli te</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Düğmeye basılınca 'uzay_sahnesi' haberini sal.</li><li>Roket ve dekor 'uzay_sahnesi haberi gelince' kendi kodunu çalıştırır.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Haber salma olmadan iki kuklanın sırayla konuşmasını ayarlamak neden zordur?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Sahne ve Görünürlük Yönetimi</h2>
+  <p class="lead">Her sahnede hangi kuklanın görüneceğini 'göster' ve 'gizle' bloklarıyla yönetiriz.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Sahne ve Görünürlük Yönetimi"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🐱</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Sahne ve Görünürlük Yönetimi</text><text x="132" y="164" font-size="17" fill="#413a32">Her sahnede hangi kuklanın görüneceğini &#x27;göster&#x27; ve &#x27;giz</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Yeşil bayrakta: 'Sahne 1 dekoruna geç' ve ilk sahne kuklalarını 'göster'.</li><li>2. sahne haberi gelince gereksiz kuklaları 'gizle'.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Gizlediğin bir kuklayı yeşil bayrakta tekrar 'göster' demezsen ne olur?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Kod Blokları</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Fırlat Düğmesi]</div><div class="sb-blk sb-looks"><span class="sb-val">Başlangıç</span> dekoruna geç</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-events">bu kuklaya tıklandığında  [Fırlat Düğmesi]</div><div class="sb-blk sb-events"><span class="sb-val">uzay_sahnesi</span> haberini sal</div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-events"><span class="sb-val">uzay_sahnesi</span> haberi gelince  [Roket Kuklası]</div><div class="sb-blk sb-looks"><span class="sb-val">Space</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-130</span> konumuna git</div><div class="sb-blk sb-control"><span class="sb-val">20</span> defa tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">10</span> değiştir</div><div class="sb-blk sb-looks sb-i1">sonraki kılık</div><div class="sb-blk sb-end">son</div></div></div>
+  <p class="note">Sarmal bağlantı: Roketin kalkışında 5. haftanın başlangıç koordinatını, 6. haftanın sonlu döngüsü ('20 defa tekrarla') ve 'sonraki kılık' animasyonunu yeniden kullandık!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>İki dekor hazırla: Sahne'ye tıkla → Dekorlar sekmesinden 1. sahne (ör. 'City' veya 3. haftada indirdiğin görsel) ve 2. sahne ('Space') ekle.</li><li>Karakter ve fırlat düğmesi ekle: Astronot, Roket ve 'Button2' (üzerine 'FIRLAT' yaz) kuklalarını ekle.</li><li>Haber salma köprüsünü kur: Button2'ye tıklanınca 'uzay_sahnesi' haberini sal ve düğmeyi gizle. Rokete 'uzay_sahnesi haberi gelince' dekoru değiştir ve 20 defa y'yi +10 değiştir.</li><li>Başlangıç sıfırlamasını unutma!: Yeşil bayrak tıklandığında 1. dekora geç ve tüm 1. sahne kuklalarına 'göster' bloğunu koy.</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Yeşil bayrağa 2. kez bastığında 'FIRLAT' düğmesi kayıp mı? Çünkü gizledin ama yeşil bayrakta 'göster' bloğunu eklemeyi unuttun!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>İki dekor hazırla</li><li><span class="box"></span>Karakter ve fırlat düğmesi ekle</li><li><span class="box"></span>Haber salma köprüsünü kur</li><li><span class="box"></span>Başlangıç sıfırlamasını unutma!</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Hikâyene 3. bir sahne ('Gezegen') ekle ve roket yukarı ulaştığında yeni bir haber ('gezegen_inis') salarak 3. sahneye geçsin!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Oyunlarda 'Oyun Bitti' veya '2. Bölüm' ekranı hangi blokla açılır?</p>
+  <p class="note">Sonraki hafta köprüsü: 8. haftada kuklaların kontrolünü tamamen oyuncunun klavyesine vereceğiz ve 'Seviye 2' geçişini bugün öğrendiğimiz haber salma bloğuyla yapacağız!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

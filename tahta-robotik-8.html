@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 8 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-8.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 8 · Klavye Kontrolü ve Koşullar: İlk Labirent Oyunum</span>
+    <span class="blinks tonly" data-sk="robotik-8" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Klavye Kontrolü ve Koşullar: İlk Labirent Oyunum</h2>
+  <p class="lead">Koşul blokları ('eğer ... ise') ve algılama bloklarıyla klavyeden yönetilen, duvar çarpışmasını kontrol eden ve hedefe ulaşınca seviye atlayan ilk oyununu programlamak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Klavye Kontrolü ve Koşullar: İlk Labir"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 8</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Klavye Kontrolü ve Koşullar: İlk Labir</text><text x="132" y="164" font-size="17" fill="#413a32">Koşullu ifade (&#x27;eğer ... ise&#x27;) · Algılama (&#x27;sağ ok tuşun</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Oyun oynamak mı daha eğlenceli yoksa kendi kurallarını koyduğun oyunu yapmak mı?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Koşul (Eğer ... ise)</h2>
+  <p class="lead">Bilgisayarın karar vermesini sağlar: Şart doğruysa içindeki bloklar çalışır, değilse atlanır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Koşul (Eğer ... ise)"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Koşul (Eğer ... ise)</text><text x="132" y="164" font-size="17" fill="#413a32">Bilgisayarın karar vermesini sağlar: Şart doğruysa içind</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Eğer sağ ok tuşuna basıldıysa → x konumunu 5 değiştir.</li><li>Eğer mavi renge değiyorsa → başlangıç noktasına git!</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Koşul bloğunu 'sürekli tekrarla' dışına koyarsak neden çalışmaz?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Algılama ve Çarpışma</h2>
+  <p class="lead">Kuklanın çevresini hissetmesini sağlayan açık mavi bloklardır (robot sensörlerinin yazılım ikizi!).</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Algılama ve Çarpışma"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Algılama ve Çarpışma</text><text x="132" y="164" font-size="17" fill="#413a32">Kuklanın çevresini hissetmesini sağlayan açık mavi blokl</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>'rengine değiyor mu?' ile duvarı algılarız.</li><li>'Yıldız değiyor mu?' ile hedefe ulaştığımızı anlarız.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> 2. dönemdeki robotların duvarı algılaması ile bu bloğun benzerliği nedir?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Kod Blokları</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-val">Labirent1</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">-200</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sağ ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sol ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">yukarı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">aşağı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">[#1d4ed8] rengine değiyor mu?</span> ise</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Boing</span> sesini başlat</div><div class="sb-blk sb-motion sb-i2">x: <span class="sb-val">-200</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Yıldız</span> değiyor mu?</span> ise</div><div class="sb-blk sb-events sb-i2"><span class="sb-val">kazandin</span> haberini sal</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div>
+  <p class="note">Harika bir mühendislik ipucu: Algılama bloğundaki renk seçiciden (damlalık) sahnedeki duvar rengini birebir tıkla ki ton farkı olmasın!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Labirent dekorunu çiz: Dekorlar → Çizim bölümünde tek bir koyu renkle (ör. mavi) geniş koridorlu basit bir labirent çiz. 2. dekor olarak 'Kazandın!' ekranı ekle.</li><li>4 yönlü klavye hareketini kodla: Sürekli tekrarla içine 4 adet 'eğer ... tuşuna basıldı mı?' bloğu koy; sağ (+5 x), sol (-5 x), yukarı (+5 y), aşağı (-5 y).</li><li>Duvar çarpışmasını ekle: Aynı sürekli tekrarla içine 'eğer [duvar rengi] rengine değiyor mu?' bloğunu ekle; değince başlangıç koordinatına geri dön.</li><li>Ödül ve kazanma haberini bağla: Yıldız kuklası ekle. Yıldıza değince 'kazandin' haberini sal; haber gelince 'Kazandın!' dekoruna geç ve alkış sesi çal.</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Kukla sadece bir yöne gidiyor ama diğer ok tuşları çalışmıyorsa 'eğer' bloklarını yanlışlıkla iç içe koymuş olabilirsin — hepsi aynı hizada alt alta olmalı!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Labirent dekorunu çiz</li><li><span class="box"></span>4 yönlü klavye hareketini kodla</li><li><span class="box"></span>Duvar çarpışmasını ekle</li><li><span class="box"></span>Ödül ve kazanma haberini bağla</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> 6. haftada öğrendiğin döngüyle labirentin ortasında yukarı-aşağı devriye gezen kırmızı bir lazer/düşman kuklası ekle; ona değince de başa dön!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Duvar algılama bloğu bir robotun önündeki engeli görmesine nasıl benziyor?</p>
+  <p class="note">Sonraki hafta köprüsü: 9. haftada bugün öğrendiğimiz 'eğer ... değiyor mu?' algılamasını ve sahne kontrolünü matematiksel operatörlerle birleştirip Top Sektirme (Pong) oyununu yapacağız!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

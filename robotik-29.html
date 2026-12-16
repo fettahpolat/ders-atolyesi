@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oturum 29 · Hareket Sensörü (PIR) ve Buzzer: Akıllı Güvenlik Alarmı · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/cocuk-universitesi-mark.png" alt="Çocuk Üniversitesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik ve Kodlamaya Giriş</a><i>/</i><span>Oturum 29</span></nav>
+  <div class="tctl">
+    <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
+    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+  </div>
+</header>
+<main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
+  <section class="shead">
+    <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri · Oturum 29</span>
+    <h1>Hareket Sensörü (PIR) ve Buzzer: Akıllı Güvenlik Alarmı</h1>
+    <p class="aim">PIR hareket sensörünün çalışma mantığını kavramak; 28. haftadaki dijital giriş ve if/else karar yapısını kullanarak hareket algılayınca LED + Buzzer ile uyaran Akıllı Güvenlik Alarmı yapmak.</p>
+    <div class="actions">
+      <a class="btn primary" href="tahta-robotik-29.html">Tahta sunumunu aç</a>
+      <a class="btn tonly" href="ogretmen.html?o=robotik-29" hidden>Öğretmen notu</a>
+      <span class="slinks tonly" hidden></span>
+    </div>
+  </section>
+
+  <section class="panel flow" data-sk="robotik-29">
+  <h3>Ders akışı</h3>
+  <p class="note">Sırayla ilerle. Her adımı bitirince sağdaki tiki işaretle; sıradaki adım öne çıkar.</p>
+  <ol class="flist"><li class="fstep" data-k="tahta" data-need="">
+  <span class="fno">1</span>
+  <span class="ftxt"><b>Tahta sunumunu aç</b><i>Akıllı tahtada tam ekran, oklarla ilerle</i></span>
+  <a class="fgo" href="tahta-robotik-29.html" data-href="tahta-robotik-29.html">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="ogrenci" data-need="">
+  <span class="fno">2</span>
+  <span class="ftxt"><b>Öğrenci adım adım sayfasını aç</b><i>Öğrenciler kendi bilgisayarından takip eder, sesli dinleyebilir</i></span>
+  <a class="fgo" href="ogrenci-robotik-29.html" data-href="ogrenci-robotik-29.html">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="arac" data-need="arac">
+  <span class="fno">3</span>
+  <span class="ftxt"><b>Tinkercad Circuits (Blok + Metin) görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
+  <a class="fgo" href="https://www.tinkercad.com/" target="_blank" rel="noopener" data-href="https://www.tinkercad.com/">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="kahoot" data-need="kahoot">
+  <span class="fno">4</span>
+  <span class="ftxt"><b>Kahoot'u başlat</b><i>10 soru · öğrenciler PIN ve takma adla katılır</i></span>
+  <a class="fgo" href="" data-href="">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="defter" data-need="">
+  <span class="fno">5</span>
+  <span class="ftxt"><b>Sınıf defterine yaz</b><i>Kazanım ve etkinlik metnini kopyala</i></span>
+  <a class="fgo" href="#defter" data-href="#defter">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li></ol>
+  <div class="factions">
+    <a class="btn fedit" href="ogretmen.html?o=robotik-29">Öğretmen panelinde düzenle</a>
+    <button class="btn freset" type="button">Akışı sıfırla</button>
+  </div>
+</section>
+
+  <section class="panel spanel">
+    <h3>Öğrenci köşesi</h3>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-29.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://www.tinkercad.com/" target="_blank" rel="noopener">Tinkercad'i aç</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
+    <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
+  </section>
+
+  <section class="panel">
+    <h3>Sarmal bağlantı haritası</h3>
+    <div class="spiral-grid">
+      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>28. haftadaki 'digitalRead(5) == 1' ve 'if / else' karar yapısını birebir korur — sadece el butonunun yerine otomatik PIR Hareket Sensörü ve Buzzer ekler!</p></div>
+      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>Sensör (Robotun duyu organı) · PIR Hareket Sensörü (Sinyal, Güç 5V, Toprak GND) · Piezo Buzzer ses üretimi (tone / noTone) · Otomasyon kavramı.</p></div>
+      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>30. haftada 'hareket var/yok (0 veya 1)' ötesine geçip Ultrasonik Mesafe Sensörü ile santimetre cinsinden SAYISAL mesafe ölçen Akıllı Park Sensörü yapacağız!</p></div>
+    </div>
+    <p class="std-tag"><b>Müfredat Referansı:</b> MEGEP Sensör Ve Transduser · MEGEP Mikrodenetleyici Uygulamaları</p>
+  </section>
+<section class="panel" id="kodlar">
+    <h3>Örnek Kod Blokları ve Arduino C++ Karşılığı</h3>
+    <div class="ctabs" role="tablist">
+      <button type="button" class="on" data-cv="both">Yan Yana (Blok + Metin)</button>
+      <button type="button" data-cv="blk">Sadece Bloklar</button>
+      <button type="button" data-cv="ard">Sadece Arduino C++</button>
+    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Alarm]</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">5</span> dijital pinini oku = <span class="sb-val">1</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı LED</span>=YÜKSEK · Buzzer <span class="sb-val">Pin 4</span> 1000 Hz Çal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">0.25</span> saniye bekle</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı LED</span>=ALÇAK · Buzzer <span class="sb-val">Pin 4</span> 600 Hz Çal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">0.25</span> saniye bekle</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı LED</span>=ALÇAK · Buzzer <span class="sb-val">Pin 4</span> Sustur</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-robotik29">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ard-robotik29">// Oturum 29 - PIR Hareket Sensoru + Buzzer: Akilli Guvenlik Alarmi
+const int PIR_PIN    = 5;
+const int LED_PIN    = 8;
+const int BUZZER_PIN = 4;
+
+void setup() {
+  pinMode(PIR_PIN, INPUT);
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int hareket = digitalRead(PIR_PIN);
+  Serial.println(hareket);
+
+  if (hareket == 1) {
+    // Hareket algilandi -&gt; Siren + Yanip sonen kirmizi LED
+    digitalWrite(LED_PIN, HIGH);
+    tone(BUZZER_PIN, 1000);
+    delay(250);
+    digitalWrite(LED_PIN, LOW);
+    tone(BUZZER_PIN, 600);
+    delay(250);
+  } else {
+    // Guvenli -&gt; LED sonuk, buzzer sessiz
+    digitalWrite(LED_PIN, LOW);
+    noTone(BUZZER_PIN);
+  }
+}</pre>
+</div></div></div><p class="code-note">Fark ettin mi? 28. haftadaki buton kodundan tek farkı: Artık butona elinle basmana gerek yok, PIR sensörü hareketi algılayıp kendisi '1' gönderiyor!</p>
+  </section>
+<section class="panel">
+    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
+    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk) · Sensörler = Robotun Duyuları</b><p>İnsanın 5 duyusu ↔ Robot sensörleri eşleştirmesi (Göz = Kamera/Mesafe, Kulak = Mikrofon, Ten/Isı = PIR Hareket Sensörü). PIR sensörü insan vücudunun kızılötesi sıcaklığını algılar!</p></div><div class="f120-card"><b>2. Ders (40 dk) · Devre &amp; Kod: Akıllı Alarm</b><p>PIR sensörünün 3 bacağı (Sinyal → Pin 5, Güç → 5V, Toprak → GND), Kırmızı LED (Pin 8) ve Piezo Buzzer (Pin 4). Hareket algılanınca LED yanıp söner + Buzzer iki tonlu siren (800 Hz / 1200 Hz) çalar!</p></div><div class="f120-card"><b>3. Ders (40 dk) · Simülasyonda Hareket Testi</b><p>Tinkercad simülasyonunda PIR sensörüne tıklayıp çıkan mavi topu sensörün görüş alanı içinde oynatarak alarmı tetikleme ve test etme.</p></div></div>
+  </section>
+<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Devrene bir Yeşil LED (Pin 9) ekle: Hareket yokken Yeşil LED 'Güvenli' anlamında yansın, hareket olunca Yeşil sönüp Kırmızı + Siren devreye girsin!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Hata Avı: Hareket dursa bile buzzer susmuyorsa 'else' (değilse) bölümüne 'noTone(4);' (hoparlörü kapat) bloğunu eklemeyi unutmuşsundur!</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Hareket sensörleri günlük hayatta enerji tasarrufu için nerelerde kullanılır?</li><li>Sadece 0 ve 1 (var/yok) veren bir sensörle bir nesnenin kaç santimetre uzakta olduğunu ölçebilir miyiz?</li></ul></section><section class="panel" id="defter">
+    <h3>Sınıf defteri</h3>
+    <div class="copyrow">
+      <label>Kazanım</label>
+      <div class="cbox"><p id="kz">PIR hareket sensörünün dijital sinyal mantığını ve Piezo Buzzer ses çıkışını if/else karar yapısıyla birleştirerek güvenlik alarmı tasarlar.</p>
+      <button class="cbtn" data-t="kz">Kopyala</button></div>
+    </div>
+    <div class="copyrow">
+      <label>Etkinlik</label>
+      <div class="cbox"><p id="et">28. haftadaki dijital giriş mantığı PIR sensörüne uyarlandı; LED ve iki tonlu buzzer sirenli Akıllı Güvenlik Alarmı simülasyonu yapıldı.</p>
+      <button class="cbtn" data-t="et">Kopyala</button></div>
+    </div>
+    <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
+  </section>
+
+  <section class="panel">
+    <h3>Tahta sunumu sayfaları</h3>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Hareket Sensörü (PIR) ve Buzzer: Akıllı Güvenlik Alarmı</li><li><span class="sn">2</span>Kavram 1: PIR Hareket Sensörü</li><li><span class="sn">3</span>Kavram 2: Piezo Buzzer (Ses Çıkışı)</li><li><span class="sn">4</span>Kod İnceleme: Tinkercad Bloklar ↔ Arduino C++</li><li><span class="sn">5</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">6</span>Kontrol listesi</li><li><span class="sn">7</span>Tasarım günlüğü</li></ol>
+  </section>
+
+  <section class="panel">
+    <h3>Bilgisayar görevi</h3>
+    <p><b>Araç:</b> Tinkercad Circuits (Blok + Metin)</p>
+    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devrenin blok ve Arduino C++ kodları incelenir; bağlantı şeması ve pin haritası kâğıt üzerinde planlanır.</p>
+  </section>
+
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-28.html">&larr; Oturum 28: Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık</a><a href="robotik-30.html">Oturum 30: Ultrasonik Mesafe Sensörü: Akıllı Park Asistanı &rarr;</a></nav>
+</main>
+<footer class="foot">
+  <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
+  
+  
+  <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
+</footer>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initLinks();initFlow();</script><script>
+document.querySelectorAll('.ctabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var p=b.closest('.panel'), w=p.querySelector('.cv-wrap'), m=b.dataset.cv;
+    p.querySelectorAll('.ctabs button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var blk=w.querySelector('.cv-blk'), ard=w.querySelector('.cv-ard');
+    if(blk) blk.hidden=(m==='ard');
+    if(ard) ard.hidden=(m==='blk');
+  });
+});
+</script>
+</body>
+</html>

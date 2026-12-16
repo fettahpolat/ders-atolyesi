@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 29 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-29.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 29 · Hareket Sensörü (PIR) ve Buzzer: Akıllı Güvenlik Alarmı</span>
+    <span class="blinks tonly" data-sk="robotik-29" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Hareket Sensörü (PIR) ve Buzzer: Akıllı Güvenlik Alarmı</h2>
+  <p class="lead">PIR hareket sensörünün çalışma mantığını kavramak; 28. haftadaki dijital giriş ve if/else karar yapısını kullanarak hareket algılayınca LED + Buzzer ile uyaran Akıllı Güvenlik Alarmı yapmak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Hareket Sensörü (PIR) ve Buzzer: Akıll"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 29</text><text x="74" y="150" text-anchor="middle" font-size="52">🤖</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Hareket Sensörü (PIR) ve Buzzer: Akıll</text><text x="132" y="164" font-size="17" fill="#413a32">Sensör (Robotun duyu organı) · PIR Hareket Sensörü (Siny</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Hareket sensörleri günlük hayatta enerji tasarrufu için nerelerde kullanılır?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>PIR Hareket Sensörü</h2>
+  <p class="lead">Görüş alanındaki canlı hareketini kızılötesi ısı değişiminden algılayıp Arduino'ya 1 (HIGH) sinyali gönderen dijital sensördür.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="PIR Hareket Sensörü"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🤖</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">PIR Hareket Sensörü</text><text x="132" y="164" font-size="17" fill="#413a32">Görüş alanındaki canlı hareketini kızılötesi ısı değişim</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>3 bacak: Sinyal (Pin 5), Güç (+5V), Toprak (GND).</li><li>Hareket varsa 1, yoksa 0 verir — kod mantığı 28. haftadaki butonla aynı!</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Apartman merdiven ışıkları gece hareketimizi nasıl anlıyor?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Piezo Buzzer (Ses Çıkışı)</h2>
+  <p class="lead">Elektrik titreşimiyle farklı frekanslarda (Hz) ses ve melodi üreten çıkış bileşenidir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Piezo Buzzer (Ses Çıkışı)"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🤖</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Piezo Buzzer (Ses Çıkışı)</text><text x="132" y="164" font-size="17" fill="#413a32">Elektrik titreşimiyle farklı frekanslarda (Hz) ses ve me</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>'tone(4, 1000)' → 4. pindeki buzzer'dan 1000 Hz bip sesi çıkarır.</li><li>'noTone(4)' → sesi susturur.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Siren sesini gerçekçi yapmak için hangi iki frekansı peş peşe çalabiliriz?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Tinkercad Bloklar ↔ Arduino C++</h2>
+  <div class="kod-grid two"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Alarm]</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">5</span> dijital pinini oku = <span class="sb-val">1</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı LED</span>=YÜKSEK · Buzzer <span class="sb-val">Pin 4</span> 1000 Hz Çal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">0.25</span> saniye bekle</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı LED</span>=ALÇAK · Buzzer <span class="sb-val">Pin 4</span> 600 Hz Çal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">0.25</span> saniye bekle</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı LED</span>=ALÇAK · Buzzer <span class="sb-val">Pin 4</span> Sustur</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-sl">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ard-sl">// Oturum 29 - PIR Hareket Sensoru + Buzzer: Akilli Guvenlik Alarmi
+const int PIR_PIN    = 5;
+const int LED_PIN    = 8;
+const int BUZZER_PIN = 4;
+
+void setup() {
+  pinMode(PIR_PIN, INPUT);
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int hareket = digitalRead(PIR_PIN);
+  Serial.println(hareket);
+
+  if (hareket == 1) {
+    // Hareket algilandi -&gt; Siren + Yanip sonen kirmizi LED
+    digitalWrite(LED_PIN, HIGH);
+    tone(BUZZER_PIN, 1000);
+    delay(250);
+    digitalWrite(LED_PIN, LOW);
+    tone(BUZZER_PIN, 600);
+    delay(250);
+  } else {
+    // Guvenli -&gt; LED sonuk, buzzer sessiz
+    digitalWrite(LED_PIN, LOW);
+    noTone(BUZZER_PIN);
+  }
+}</pre>
+</div></div>
+  <p class="note">Fark ettin mi? 28. haftadaki buton kodundan tek farkı: Artık butona elinle basmana gerek yok, PIR sensörü hareketi algılayıp kendisi '1' gönderiyor!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>PIR sensörünü doğru bağla: Bileşenlerden 'PIR Sensörü' ekle. Bacaklarının üzerine fareyle gelip adlarını oku: Sinyal → Pin 5, Güç → 5V, Toprak → GND.</li><li>Kırmızı LED ve Piezo Buzzer ekle: Pin 8'e 220Ω dirençli Kırmızı LED; Pin 4'e Piezo Buzzer'ın (+) bacağını, (−) bacağını GND'ye bağla.</li><li>Sirenli if/else kodunu yaz: Bloklar + Metin ile '5 dijital pini oku = 1 ise' içine LED yan/sön + iki farklı tonda hoparlör çal bloklarını koy; 'değilse' içinde ikisini de kapat.</li><li>Simülasyonda hırsız testi yap: Simülasyonu Başlat → PIR sensörünün üstüne tıkla → Mavi noktayı yeşil koninin içinde hareket ettir!</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Hareket dursa bile buzzer susmuyorsa 'else' (değilse) bölümüne 'noTone(4);' (hoparlörü kapat) bloğunu eklemeyi unutmuşsundur!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>PIR sensörünü doğru bağla</li><li><span class="box"></span>Kırmızı LED ve Piezo Buzzer ekle</li><li><span class="box"></span>Sirenli if/else kodunu yaz</li><li><span class="box"></span>Simülasyonda hırsız testi yap</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Devrene bir Yeşil LED (Pin 9) ekle: Hareket yokken Yeşil LED 'Güvenli' anlamında yansın, hareket olunca Yeşil sönüp Kırmızı + Siren devreye girsin!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Sadece 0 ve 1 (var/yok) veren bir sensörle bir nesnenin kaç santimetre uzakta olduğunu ölçebilir miyiz?</p>
+  <p class="note">Sonraki hafta köprüsü: 30. haftada 'hareket var/yok (0 veya 1)' ötesine geçip Ultrasonik Mesafe Sensörü ile santimetre cinsinden SAYISAL mesafe ölçen Akıllı Park Sensörü yapacağız!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

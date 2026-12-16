@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 26 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-26.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 26 · Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü</span>
+    <span class="blinks tonly" data-sk="robotik-26" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü</h2>
+  <p class="lead">Arduino UNO mikrodenetleyicisinin temel pinlerini tanımak; 1. dönemde öğrenilen Scratch bloklarını Tinkercad 'Bloklar + Metin' görünümünde Arduino C++ komutlarıyla eşleştirerek ilk kodlu LED (Blink / SOS) devresini çalıştırmak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Arduino UNO ve Scratch&#x27;ten Arduino&#x27;ya "><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 26</text><text x="74" y="150" text-anchor="middle" font-size="52">🚦</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Arduino UNO ve Scratch&#x27;ten Arduino&#x27;ya </text><text x="132" y="164" font-size="17" fill="#413a32">Mikrodenetleyici (Arduino UNO) · Dijital Pinler (2–13; P</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Ledi pil ile yakmak yerine neden Arduino ile kodlayarak yakıyoruz?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Arduino UNO: Robotun Beyni</h2>
+  <p class="lead">Tıpkı bilgisayarın işlemcisi gibi, içine yüklediğimiz kodlara göre pinlere elektrik (5V = HIGH) verip kesen (0V = LOW) küçük bir beyindir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Arduino UNO: Robotun Beyni"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🚦</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Arduino UNO: Robotun Beyni</text><text x="132" y="164" font-size="17" fill="#413a32">Tıpkı bilgisayarın işlemcisi gibi, içine yüklediğimiz ko</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Dijital Pin 2–13: Çıkış (LED/Motor yak) veya Giriş (Buton/Sensör oku).</li><li>GND: Toprak / Eksi (−) hattı · Pin 0–1: Bilgisayarla haberleşir, boş bırak!</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir LED'i pil yerine Arduino ile yakmak bize hangi süper gücü verir?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Scratch'ten Arduino C++'a Köprü</h2>
+  <p class="lead">1. dönemde öğrendiğin tüm mantık burada aynen geçerli; sadece kelimeler İngilizce metne dönüşüyor!</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Scratch&#x27;ten Arduino C++&#x27;a Köprü"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🚦</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Scratch&#x27;ten Arduino C++&#x27;a Köprü</text><text x="132" y="164" font-size="17" fill="#413a32">1. dönemde öğrendiğin tüm mantık burada aynen geçerli; s</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Yeşil bayrak (1 kez hazırlık) → void setup() { pinMode(8, OUTPUT); }</li><li>Sürekli tekrarla → void loop() { ... }</li><li>1 saniye bekle → delay(1000);</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> delay(500) komutu kaç saniye bekler?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Tinkercad Bloklar ↔ Arduino C++</h2>
+  <div class="kod-grid two"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">Arduino Başladığında  →  void setup()</div><div class="sb-blk sb-arduino_block sb-i1">Pin <span class="sb-val">8</span>'i ÇIKIŞ <span class="sb-val">OUTPUT</span> yap</div><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop()</div><div class="sb-blk sb-arduino_block sb-i1"><span class="sb-val">8</span> pinini YÜKSEK <span class="sb-val">HIGH</span> yap   [LED Yanar]</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle   [delay<span class="sb-val">1000</span>]</div><div class="sb-blk sb-arduino_block sb-i1"><span class="sb-val">8</span> pinini ALÇAK <span class="sb-val">LOW</span> yap    [LED Söner]</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle   [delay<span class="sb-val">1000</span>]</div><div class="sb-blk sb-end">son</div></div><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-sl">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ard-sl">// Oturum 26 - Ilk Arduino Devrem: Yanip Sonen LED (Blink)
+// Pin 0 ve 1 seri haberlesme (RX/TX) icin ayrildigindan Pin 8 kullaniyoruz!
+
+void setup() {
+  pinMode(8, OUTPUT);   // 8 numarali pini CIKIS olarak ayarla
+}
+
+void loop() {
+  digitalWrite(8, HIGH); // LED'e 5V gonder -&gt; YAN
+  delay(1000);           // 1000 ms (1 saniye) bekle
+  digitalWrite(8, LOW);  // Elektrigi kes -&gt; SON
+  delay(1000);           // 1000 ms (1 saniye) bekle
+}</pre>
+</div></div>
+  <p class="note">Tinkercad'de Kod düğmesine bastığında 'Bloklar + Metin' seçeneğini aç! Soldan blok dizdikçe sağda gerçek C++ mühendis kodunun kendiliğinden yazıldığını göreceksin!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Arduino UNO ve Breadboard'u yerleştir: Yeni Devre aç; Arduino UNO R3, Küçük Breadboard, 1 Kırmızı LED ve 1 adet 220Ω direnç ekle.</li><li>LED'i Pin 8'e bağla: LED'i Breadboard'a tak. Katot (−) bacağını 220Ω dirençle (−) rayına, Anot (+) bacağını kablo ile Arduino'nun 8 numaralı pinine bağla.</li><li>Bloklar + Metin kodunu kur: Sağ üstten 'Kod'a tıkla ve görünümü 'Bloklar + Metin' yap. '8 pinini YÜKSEK yap → 1 sn bekle → 8 pinini ALÇAK yap → 1 sn bekle' bloklarını yerleştir.</li><li>SOS Mors Sinyali dene!: 3 kısa yanıp sönme (200 ms), 3 uzun yanıp sönme (600 ms) ve tekrar 3 kısa yanıp sönme ile uluslararası SOS yardım sinyali oluştur!</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: LED hep yanık kalıyorsa 'ALÇAK (LOW)' yaptıktan sonra alttaki '1 saniye bekle' bloğunu unutmuşsundur — bilgisayar o kadar hızlı ki beklemezse sönmeyi gözümüz göremez!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Arduino UNO ve Breadboard'u yerleştir</li><li><span class="box"></span>LED'i Pin 8'e bağla</li><li><span class="box"></span>Bloklar + Metin kodunu kur</li><li><span class="box"></span>SOS Mors Sinyali dene!</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Pin 9'a ikinci bir mavi LED bağla ve polis çakarı gibi biri yanarken diğeri sönsün (150 ms hızla)!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">1 saniyenin 1000 milisaniye olması bilgisayarların ne kadar hızlı çalıştığını nasıl gösterir?</p>
+  <p class="note">Sonraki hafta köprüsü: 27. haftada bugün tek pini (Pin 8) yakıp söndürdüğümüz kodu 3 ve 4 pine çıkararak Gerçekçi Trafik Lambası ve Karaşimşek yapacağız!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 25 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-25.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 25 · Breadboard Kullanımı ve LED'li Dijital Pano</span>
+    <span class="blinks tonly" data-sk="robotik-25" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 6</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Breadboard Kullanımı ve LED'li Dijital Pano</h2>
+  <p class="lead">Breadboard (deney tahtası) iç iletken yollarını kavrayarak lehim yapmadan çoklu LED bağlantıları kurmak ve ışıklı harf/dijital pano oluşturmak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Breadboard Kullanımı ve LED&#x27;li Dijital"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 25</text><text x="74" y="150" text-anchor="middle" font-size="52">💡</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Breadboard Kullanımı ve LED&#x27;li Dijital</text><text x="132" y="164" font-size="17" fill="#413a32">Breadboard iç yapısı (Yatay +/- güç rayları vs Dikey 5&#x27;l</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Breadboard olmasaydı yeni bir devre denerken her seferinde ne yapmak zorunda kalırdık?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Breadboard İç Yolları</h2>
+  <p class="lead">Breadboard, kabloları lehimlemeden takıp çıkarabildiğimiz akıllı deney tahtasıdır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Breadboard İç Yolları"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">💡</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Breadboard İç Yolları</text><text x="132" y="164" font-size="17" fill="#413a32">Breadboard, kabloları lehimlemeden takıp çıkarabildiğimi</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Üst ve alttaki uzun kırmızı (+)/siyah (−) şeritler YATAY bağlıdır.</li><li>Ortadaki a-b-c-d-e delikleri 5'li DİKEY sütunlar hâlinde bağlıdır.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir LED'in iki bacağını aynı dikey sütuna takarsak ne olur?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Ortak Toprak (GND) Hattı</h2>
+  <p class="lead">Bütün LED'lerin eksi (−) bacaklarını siyah (−) güç rayında toplarsak kablo karmaşası biter!</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Ortak Toprak (GND) Hattı"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">💡</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Ortak Toprak (GND) Hattı</text><text x="132" y="164" font-size="17" fill="#413a32">Bütün LED&#x27;lerin eksi (−) bacaklarını siyah (−) güç rayın</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Bu düzeni 26. haftadan 34. haftaya kadar tüm Arduino devrelerinde kullanacağız.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> 5 LED için 5 ayrı eksi kablo çekmek yerine ortak ray kullanmak ne kazandırır?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Breadboard ve Pil ekle: Yeni Devre aç; 'Deneysel Devre Küçük (Breadboard Small)' ve 3V–4.5V (3×AA) pil kutusu ekle.</li><li>Delik bağlantılarını gözlemle: Fare imlecini Breadboard deliklerinin üzerinde gezdir; yeşil dairelerle hangi deliklerin birbirine içeriden bağlı olduğunu gör.</li><li>5 LED'li sıra veya harf panosu kur: 5 adet LED yerleştir (her birinin katot bacağını 220Ω dirençle ortak (−) rayına, anot bacağını (+) rayına bağla).</li><li>Simülasyonu Başlat ve denetle: Simülasyonu başlat; 5 LED de yanıyor mu? Yanmayan varsa aynı sütun hatasını ve direnç birimini (Ω) kontrol et.</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Bir LED yanmıyorsa Tinkercad'de fareyle bacakların oturduğu sütuna bak — direnç ile LED bacağı aynı dikey sütunda buluşmalıdır!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Breadboard ve Pil ekle</li><li><span class="box"></span>Delik bağlantılarını gözlemle</li><li><span class="box"></span>5 LED'li sıra veya harf panosu kur</li><li><span class="box"></span>Simülasyonu Başlat ve denetle</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Breadboard üzerinde 7 LED kullanarak kendi adının ilk harfini (ör. A, F, E, M, T...) oluşturan ışıklı bir tabela tasarla!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Günlük hayatta LED dijital panoları nerelerde (otobüs tabelası, eczane, skorboard) görüyoruz?</p>
+  <p class="note">Sonraki hafta köprüsü: 26. haftada bugün Breadboard üzerine dizdiğimiz LED'lerin enerjisini pilden alıp Arduino UNO'nun pinlerine bağlayacağız ve ilk robotik kodumuzu yazacağız!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

@@ -505,3 +505,115 @@ body:not(.tmode) .flow{display:none}
 .dlist .dhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .dlist .dhead h3{margin:0}
 .dlist .dhead a{font-size:14px;color:var(--mut)}
+
+/* ---------- kurum/bolum gruplari (ana sayfa) ---------- */
+.cgroup{margin-bottom:44px}
+.cghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.cghead h2{font-family:var(--serif);font-size:24px;margin:0;letter-spacing:-.3px}
+.cghead span{font-size:13.5px;color:var(--mut);font-weight:600}
+.cgroup .cards{margin-bottom:0}
+.cextra{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+
+/* ---------- sarmal yol haritasi ---------- */
+.spiral-grid{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+.sp-card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ac);
+  border-radius:12px;padding:14px 16px}
+.sp-card.prev{border-top-color:#64748b}
+.sp-card.now{border-top-color:var(--ac);background:var(--acs)}
+.sp-card.next{border-top-color:#16a34a}
+.sp-card b{display:block;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--ink);margin-bottom:6px}
+.sp-card p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.std-tag{margin:14px 0 0;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:760px){.spiral-grid{grid-template-columns:1fr}}
+
+/* ---------- 120 dk (3x40) akis ---------- */
+.flow120{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+.f120-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.f120-card b{display:block;font-size:14px;color:var(--ac);margin-bottom:6px}
+.f120-card p{margin:0;font-size:14.5px;line-height:1.48;color:var(--ink2)}
+@media(max-width:760px){.flow120{grid-template-columns:1fr}}
+
+/* ---------- gorsel Scratch 3.0 bloklari ---------- */
+.sb-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  padding:16px 18px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.sb-blk{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;
+  padding:7px 14px;border-radius:8px;font-size:14.5px;font-weight:700;color:#fff;
+  box-shadow:0 2px 0 rgba(0,0,0,.18);line-height:1.3;position:relative;max-width:100%}
+.sb-events{background:#FFBF00;color:#1e293b;border-radius:18px 18px 8px 8px;border:1px solid #CC9900;margin-top:6px}
+.sb-events:first-child{margin-top:0}
+.sb-motion{background:#4C97FF;border:1px solid #3373CC}
+.sb-looks{background:#9966FF;border:1px solid #774DCB}
+.sb-sound{background:#CF63CF;border:1px solid #BD42BD}
+.sb-control{background:#FFAB19;color:#1e293b;border:1px solid #CF8B17}
+.sb-sensing{background:#5CB1D6;border:1px solid #2E8EB8}
+.sb-operators{background:#59C059;border:1px solid #389438}
+.sb-variables{background:#FF8C1A;border:1px solid #DB6E00}
+.sb-myblocks{background:#FF6680;border:1px solid #FF3355;border-radius:16px 16px 8px 8px;margin-top:6px}
+.sb-arduino_block{background:#0284c7;border:1px solid #0369a1}
+.sb-end{background:#fde68a;color:#78350f;border:1px dashed #d97706;font-size:12px;padding:3px 10px;
+  box-shadow:none;opacity:.88}
+.sb-val{display:inline-block;background:#ffffff;color:#0f172a;padding:1px 8px;border-radius:999px;
+  font-weight:700;font-size:13.5px;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.sb-bool{display:inline-block;background:rgba(15,23,42,.22);color:#fff;padding:1px 9px;border-radius:4px;
+  font-weight:700;font-size:13.5px;border:1px solid rgba(255,255,255,.35)}
+.sb-control .sb-bool{background:#fff;color:#0f172a;border-color:#d97706}
+.sb-i1{margin-left:24px}.sb-i2{margin-left:48px}.sb-i3{margin-left:72px}
+
+/* ---------- Arduino C++ kod kutusu ve Blok/Metin sekmeleri ---------- */
+.ctabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.ctabs button{font:inherit;font-size:14.5px;font-weight:700;padding:8px 16px;border-radius:10px;
+  border:1px solid var(--line2);background:#fff;cursor:pointer;color:var(--ink2)}
+.ctabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ard-box{background:#0f172a;color:#e2e8f0;border-radius:12px;overflow:hidden;border:1px solid #334155}
+.ard-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;
+  background:#1e293b;border-bottom:1px solid #334155;font-size:13px;color:#94a3b8;font-weight:700}
+.ard-head .cbtn{background:#334155;color:#fff;border-color:#475569;padding:5px 12px;font-size:13px}
+.ard-head .cbtn.done{background:#16a34a;border-color:#22c55e;color:#fff}
+.ard-pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14px;line-height:1.55;tab-size:2;white-space:pre}
+.code-note{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:var(--acs);
+  border-left:4px solid var(--ac);font-size:15px;color:var(--ink)}
+
+/* ---------- meydan okuma, debug, tartisma, oturum gezinme ---------- */
+.ext-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:20px}
+@media(max-width:720px){.ext-grid{grid-template-columns:1fr}}
+.challenge-box{background:#fffbeb;border:1px solid #fcd34d;border-left:5px solid #d97706;
+  border-radius:12px;padding:16px 18px}
+.challenge-box h4,.debug-box h4{margin:0 0 8px;font-family:var(--serif);font-size:17.5px}
+.challenge-box p,.debug-box p{margin:0;font-size:15px;color:var(--ink2)}
+.debug-box{background:#f0fdf4;border:1px solid #86efac;border-left:5px solid #16a34a;
+  border-radius:12px;padding:16px 18px}
+.disc-list{margin:0;padding-left:20px;color:var(--ink2)}
+.disc-list li{margin-bottom:6px}
+.snav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;
+  padding-top:20px;border-top:1px solid var(--line)}
+.snav a{text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px;
+  border:1px solid var(--line2);background:#fff;font-size:15px}
+.snav a:hover{border-color:var(--ac);background:var(--acs)}
+
+/* ---------- tahta & ogrenci kod slaydi ---------- */
+.sl-kod .kod-grid{display:grid;gap:18px;grid-template-columns:1fr;min-height:0;overflow:auto;max-height:66vh}
+.sl-kod .kod-grid.two{grid-template-columns:1fr 1fr;align-items:start}
+.sl-kod .sb-blk{font-size:min(2vw,2.5vh);padding:6px 12px}
+.sl-kod .ard-pre{font-size:min(1.55vw,2vh);padding:12px 14px}
+.sstep .sart-code{max-height:46vh;overflow:auto;width:min(760px,100%);text-align:left}
+@media(max-width:900px){.sl-kod .kod-grid.two{grid-template-columns:1fr}}
+
+/* ---------- blok sozlugu ---------- */
+.bfilter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.bfilter button{font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line2);background:#fff;cursor:pointer;color:var(--ink2)}
+.bfilter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bdict-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-bottom:34px}
+.bdict-card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--bc,#2563eb);
+  border-radius:14px;padding:18px 20px}
+.bdict-card h3{margin:0 0 6px;font-family:var(--serif);font-size:19px}
+.bdict-card p{margin:0 0 12px;font-size:14.5px;color:var(--ink2)}
+.bdict-card .sb-stack{padding:10px 12px}
+.brtable{width:100%;border-collapse:collapse;font-size:15px}
+.brtable th{text-align:left;padding:10px;background:var(--paper);border-bottom:2px solid var(--line2);font-size:13.5px}
+.brtable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.brtable code{background:#0f172a;color:#e2e8f0;padding:3px 7px;border-radius:6px;font-size:13.5px;display:inline-block}
+

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 28 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#2563eb;--acs:#dbeafe">
+  <div class="bbar">
+    <a class="bx" href="robotik-28.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 28 · Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık</span>
+    <span class="blinks tonly" data-sk="robotik-28" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık</h2>
+  <p class="lead">Arduino'da dijital giriş (INPUT / digitalRead) kavramını ve 'eğer / değilse' (if/else) karar yapısını öğrenerek butonla kontrol edilen LED ve Akıllı Yaya Geçidi yapmak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Dijital Giriş ve Karar Yapısı (if/else"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 28</text><text x="74" y="150" text-anchor="middle" font-size="52">🚦</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Dijital Giriş ve Karar Yapısı (if/else</text><text x="132" y="164" font-size="17" fill="#413a32">Giriş (INPUT) vs Çıkış (OUTPUT) · digitalRead(pin) (0 = </text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Giriş (INPUT) ve Çıkış (OUTPUT) kavramlarını insan vücudundaki hangi organlara benzetebiliriz?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Giriş (INPUT) ve digitalRead</h2>
+  <p class="lead">Arduino sadece emir vermez, dış dünyayı dinleyip karar verir!</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Giriş (INPUT) ve digitalRead"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🚦</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Giriş (INPUT) ve digitalRead</text><text x="132" y="164" font-size="17" fill="#413a32">Arduino sadece emir vermez, dış dünyayı dinleyip karar v</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Buton basılı değil → digitalRead(5) = 0 (LOW).</li><li>Buton basılı → digitalRead(5) = 1 (HIGH).</li><li>10kΩ Pull-Down direnç, buton boşta iken değerin net 0 kalmasını sağlar.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> 10kΩ direnç koymazsak boşta duran pin neden rastgele 0 ve 1 okur?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>if / else = Eğer / Değilse</h2>
+  <p class="lead">Scratch'teki turuncu 'eğer ... ise / değilse' bloğunun C++ hâlidir!</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="if / else = Eğer / Değilse"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🚦</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">if / else = Eğer / Değilse</text><text x="132" y="164" font-size="17" fill="#413a32">Scratch&#x27;teki turuncu &#x27;eğer ... ise / değilse&#x27; bloğunun C</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>if (digitalRead(5) == 1) { digitalWrite(8, HIGH); }</li><li>else { digitalWrite(8, LOW); }</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bu yapı 1. dönemdeki hangi Scratch bloğuyla birebir aynıdır?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Tinkercad Bloklar ↔ Arduino C++</h2>
+  <div class="kod-grid two"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Yaya Geçidi]</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">5</span> dijital pinini oku = <span class="sb-val">1</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Pin 10 <span class="sb-val">Yeşil</span>=ALÇAK · Pin 9 <span class="sb-val">Sarı</span>=YÜKSEK</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">1.5</span> saniye bekle</div><div class="sb-blk sb-arduino_block sb-i2">Pin 9 <span class="sb-val">Sarı</span>=ALÇAK · Pin 8 <span class="sb-val">Kırmızı</span>=YÜKSEK  [Yaya Geçsin!]</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">4</span> saniye bekle</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı</span>=ALÇAK</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Pin 10 <span class="sb-val">Yeşil</span>=YÜKSEK  [Araçlar Devam]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-sl">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ard-sl">// Oturum 28 - Dijital Giris ve if/else: Yaya Butonlu Trafik Lambasi
+const int BUTON   = 5;
+const int KIRMIZI = 8;
+const int SARI    = 9;
+const int YESIL   = 10;
+
+void setup() {
+  pinMode(BUTON, INPUT);
+  pinMode(KIRMIZI, OUTPUT);
+  pinMode(SARI, OUTPUT);
+  pinMode(YESIL, OUTPUT);
+  Serial.begin(9600);   // Seri Monitoru baslat
+}
+
+void loop() {
+  int durum = digitalRead(BUTON);
+  Serial.println(durum); // Basiliysa 1, degilse 0 yazar
+
+  if (durum == 1) {
+    // Yaya butona basti!
+    digitalWrite(YESIL, LOW);
+    digitalWrite(SARI, HIGH);
+    delay(1500);
+    digitalWrite(SARI, LOW);
+    digitalWrite(KIRMIZI, HIGH);
+    delay(4000);
+    digitalWrite(KIRMIZI, LOW);
+  } else {
+    // Normal akis: Araclara yesil
+    digitalWrite(YESIL, HIGH);
+  }
+  delay(20);
+}</pre>
+</div></div>
+  <p class="note">Harika bir mühendislik alışkanlığı: Devren çalışmıyorsa alt taraftaki 'Seri Monitör'ü aç! Butona basınca 0'dan 1'e dönüyorsa bağlantın sağlamdır.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Adım Adım Uygulama</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Butonu 10kΩ dirençle bağla: Breadboard'a bir Basma Düğmesi koy. Sol alt bacağını 5V'a bağla; sağ alt bacağından hem Pin 5'e kablo çek hem de 10kΩ (kiloohm!) dirençle GND'ye bağla.</li><li>LED'leri bağla: 27. haftadaki gibi Pin 8 (Kırmızı), Pin 9 (Sarı), Pin 10 (Yeşil) LED'lerini 220Ω dirençlerle bağla.</li><li>if / else kararını kodla: Bloklar + Metin ile 'eğer 5 dijital pini oku = 1 ise' içine Sarı → Kırmızı geçişini, 'değilse' içine Yeşil=YÜKSEK bloğunu koy.</li><li>Simülasyonu test et: Normalde yeşil yanmalı; butona tıkladığında sarı, ardından 4 saniye kırmızı yanıp tekrar yeşile dönmeli!</li></ol>
+    
+  </div>
+  <p class="note">Hata Avı: Butona basmadan bile Seri Monitör hep 1 veya karışık 0-1 gösteriyorsa 10kΩ direncin GND hattına doğru takıldığını kontrol et!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Butonu 10kΩ dirençle bağla</li><li><span class="box"></span>LED'leri bağla</li><li><span class="box"></span>if / else kararını kodla</li><li><span class="box"></span>Simülasyonu test et</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Yaya geçerken görme engelli yayalar için Pin 4'e bir Piezo Buzzer bağla ve Kırmızı yanarken kısa bip sesleriyle geçiş uyarısı ver!</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Seri Monitör bir devre tasarlarken hata ayıklamaya (debug) nasıl yardımcı olur?</p>
+  <p class="note">Sonraki hafta köprüsü: 29. haftada bugün elimizle bastığımız butonun yerine PIR Hareket Sensörü takacağız — yani devremiz artık insan hareketini KENDİSİ algılayacak!</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oturum 28 · Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=73436cc0">
+
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/cocuk-universitesi-mark.png" alt="Çocuk Üniversitesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik ve Kodlamaya Giriş</a><i>/</i><span>Oturum 28</span></nav>
+  <div class="tctl">
+    <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
+    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+  </div>
+</header>
+<main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
+  <section class="shead">
+    <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri · Oturum 28</span>
+    <h1>Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık</h1>
+    <p class="aim">Arduino'da dijital giriş (INPUT / digitalRead) kavramını ve 'eğer / değilse' (if/else) karar yapısını öğrenerek butonla kontrol edilen LED ve Akıllı Yaya Geçidi yapmak.</p>
+    <div class="actions">
+      <a class="btn primary" href="tahta-robotik-28.html">Tahta sunumunu aç</a>
+      <a class="btn tonly" href="ogretmen.html?o=robotik-28" hidden>Öğretmen notu</a>
+      <span class="slinks tonly" hidden></span>
+    </div>
+  </section>
+
+  <section class="panel flow" data-sk="robotik-28">
+  <h3>Ders akışı</h3>
+  <p class="note">Sırayla ilerle. Her adımı bitirince sağdaki tiki işaretle; sıradaki adım öne çıkar.</p>
+  <ol class="flist"><li class="fstep" data-k="tahta" data-need="">
+  <span class="fno">1</span>
+  <span class="ftxt"><b>Tahta sunumunu aç</b><i>Akıllı tahtada tam ekran, oklarla ilerle</i></span>
+  <a class="fgo" href="tahta-robotik-28.html" data-href="tahta-robotik-28.html">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="ogrenci" data-need="">
+  <span class="fno">2</span>
+  <span class="ftxt"><b>Öğrenci adım adım sayfasını aç</b><i>Öğrenciler kendi bilgisayarından takip eder, sesli dinleyebilir</i></span>
+  <a class="fgo" href="ogrenci-robotik-28.html" data-href="ogrenci-robotik-28.html">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="arac" data-need="arac">
+  <span class="fno">3</span>
+  <span class="ftxt"><b>Tinkercad Circuits (Blok + Metin) görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
+  <a class="fgo" href="https://www.tinkercad.com/" target="_blank" rel="noopener" data-href="https://www.tinkercad.com/">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="kahoot" data-need="kahoot">
+  <span class="fno">4</span>
+  <span class="ftxt"><b>Kahoot'u başlat</b><i>10 soru · öğrenciler PIN ve takma adla katılır</i></span>
+  <a class="fgo" href="" data-href="">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="defter" data-need="">
+  <span class="fno">5</span>
+  <span class="ftxt"><b>Sınıf defterine yaz</b><i>Kazanım ve etkinlik metnini kopyala</i></span>
+  <a class="fgo" href="#defter" data-href="#defter">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li></ol>
+  <div class="factions">
+    <a class="btn fedit" href="ogretmen.html?o=robotik-28">Öğretmen panelinde düzenle</a>
+    <button class="btn freset" type="button">Akışı sıfırla</button>
+  </div>
+</section>
+
+  <section class="panel spanel">
+    <h3>Öğrenci köşesi</h3>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-28.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://www.tinkercad.com/" target="_blank" rel="noopener">Tinkercad'i aç</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
+    <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
+  </section>
+
+  <section class="panel">
+    <h3>Sarmal bağlantı haritası</h3>
+    <div class="spiral-grid">
+      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>27. haftanın Trafik Lambası devresi + 24. haftanın Buton elemanı + 1. Dönem 11. haftanın 'eğer...ise / değilse' karar yapısı birleşiyor!</p></div>
+      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>Giriş (INPUT) vs Çıkış (OUTPUT) · digitalRead(pin) (0 = Basılmadı, 1 = Basıldı) · 10kΩ Pull-Down direnç · if / else karar yapısı · Seri Monitör'de canlı veri izleme.</p></div>
+      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>29. haftada bugün elimizle bastığımız butonun yerine PIR Hareket Sensörü takacağız — yani devremiz artık insan hareketini KENDİSİ algılayacak!</p></div>
+    </div>
+    <p class="std-tag"><b>Müfredat Referansı:</b> MEGEP Kontrol Deyimleri · MEGEP Mikrodenetleyici Programlama · Ankara Üni Tinkercad Buton</p>
+  </section>
+<section class="panel" id="kodlar">
+    <h3>Örnek Kod Blokları ve Arduino C++ Karşılığı</h3>
+    <div class="ctabs" role="tablist">
+      <button type="button" class="on" data-cv="both">Yan Yana (Blok + Metin)</button>
+      <button type="button" data-cv="blk">Sadece Bloklar</button>
+      <button type="button" data-cv="ard">Sadece Arduino C++</button>
+    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Yaya Geçidi]</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">5</span> dijital pinini oku = <span class="sb-val">1</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Pin 10 <span class="sb-val">Yeşil</span>=ALÇAK · Pin 9 <span class="sb-val">Sarı</span>=YÜKSEK</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">1.5</span> saniye bekle</div><div class="sb-blk sb-arduino_block sb-i2">Pin 9 <span class="sb-val">Sarı</span>=ALÇAK · Pin 8 <span class="sb-val">Kırmızı</span>=YÜKSEK  [Yaya Geçsin!]</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">4</span> saniye bekle</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı</span>=ALÇAK</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Pin 10 <span class="sb-val">Yeşil</span>=YÜKSEK  [Araçlar Devam]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-robotik28">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ard-robotik28">// Oturum 28 - Dijital Giris ve if/else: Yaya Butonlu Trafik Lambasi
+const int BUTON   = 5;
+const int KIRMIZI = 8;
+const int SARI    = 9;
+const int YESIL   = 10;
+
+void setup() {
+  pinMode(BUTON, INPUT);
+  pinMode(KIRMIZI, OUTPUT);
+  pinMode(SARI, OUTPUT);
+  pinMode(YESIL, OUTPUT);
+  Serial.begin(9600);   // Seri Monitoru baslat
+}
+
+void loop() {
+  int durum = digitalRead(BUTON);
+  Serial.println(durum); // Basiliysa 1, degilse 0 yazar
+
+  if (durum == 1) {
+    // Yaya butona basti!
+    digitalWrite(YESIL, LOW);
+    digitalWrite(SARI, HIGH);
+    delay(1500);
+    digitalWrite(SARI, LOW);
+    digitalWrite(KIRMIZI, HIGH);
+    delay(4000);
+    digitalWrite(KIRMIZI, LOW);
+  } else {
+    // Normal akis: Araclara yesil
+    digitalWrite(YESIL, HIGH);
+  }
+  delay(20);
+}</pre>
+</div></div></div><p class="code-note">Harika bir mühendislik alışkanlığı: Devren çalışmıyorsa alt taraftaki 'Seri Monitör'ü aç! Butona basınca 0'dan 1'e dönüyorsa bağlantın sağlamdır.</p>
+  </section>
+<section class="panel">
+    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
+    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk) · Keşfet &amp; Bağla</b><p>Çıkış (Arduino dışarı emir verir: LED) vs Giriş (Arduino dışarıyı dinler: Buton!). 1. dönemdeki Scratch 'tuşa basıldı mı?' bloğunun Arduino ikizi: 'digitalRead(5) == 1'.</p></div><div class="f120-card"><b>2. Ders (40 dk) · Görev 1: Butonla LED &amp; Seri Monitör</b><p>Pin 5'e buton (10kΩ pull-down dirençle GND'ye, diğer ucu 5V'a!) ve Pin 8'e LED bağla. Seri Monitör'de 0 ve 1 değerlerini canlı gör; basılınca LED yansın, bırakınca sönsün.</p></div><div class="f120-card"><b>3. Ders (40 dk) · Görev 2: Akıllı Yaya Geçidi (27. Hafta Bağı!)</b><p>Normalde araçlara Yeşil (Pin 10) yanar; yaya butona (Pin 5) basınca önce Sarı (Pin 9, 1 sn), sonra Araç Kırmızı (Pin 8, 4 sn) yanıp yayaya güvenli geçiş verir!</p></div></div>
+  </section>
+<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Yaya geçerken görme engelli yayalar için Pin 4'e bir Piezo Buzzer bağla ve Kırmızı yanarken kısa bip sesleriyle geçiş uyarısı ver!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Hata Avı: Butona basmadan bile Seri Monitör hep 1 veya karışık 0-1 gösteriyorsa 10kΩ direncin GND hattına doğru takıldığını kontrol et!</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Giriş (INPUT) ve Çıkış (OUTPUT) kavramlarını insan vücudundaki hangi organlara benzetebiliriz?</li><li>Seri Monitör bir devre tasarlarken hata ayıklamaya (debug) nasıl yardımcı olur?</li></ul></section><section class="panel" id="defter">
+    <h3>Sınıf defteri</h3>
+    <div class="copyrow">
+      <label>Kazanım</label>
+      <div class="cbox"><p id="kz">Arduino'da dijital giriş (INPUT) okur, pull-down direnç bağlantısı kurar ve if/else karar yapısıyla buton kontrollü akıllı yaya geçidi geliştirir.</p>
+      <button class="cbtn" data-t="kz">Kopyala</button></div>
+    </div>
+    <div class="copyrow">
+      <label>Etkinlik</label>
+      <div class="cbox"><p id="et">27. haftanın trafik lambasına 10kΩ dirençli yaya butonu eklendi; Seri Monitör ile veri okundu ve if/else ile Akıllı Yaya Geçidi kodlandı.</p>
+      <button class="cbtn" data-t="et">Kopyala</button></div>
+    </div>
+    <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
+  </section>
+
+  <section class="panel">
+    <h3>Tahta sunumu sayfaları</h3>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık</li><li><span class="sn">2</span>Kavram 1: Giriş (INPUT) ve digitalRead</li><li><span class="sn">3</span>Kavram 2: if / else = Eğer / Değilse</li><li><span class="sn">4</span>Kod İnceleme: Tinkercad Bloklar ↔ Arduino C++</li><li><span class="sn">5</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">6</span>Kontrol listesi</li><li><span class="sn">7</span>Tasarım günlüğü</li></ol>
+  </section>
+
+  <section class="panel">
+    <h3>Bilgisayar görevi</h3>
+    <p><b>Araç:</b> Tinkercad Circuits (Blok + Metin)</p>
+    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devrenin blok ve Arduino C++ kodları incelenir; bağlantı şeması ve pin haritası kâğıt üzerinde planlanır.</p>
+  </section>
+
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-27.html">&larr; Oturum 27: Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek</a><a href="robotik-29.html">Oturum 29: Hareket Sensörü (PIR) ve Buzzer: Akıllı Güvenlik Alarmı &rarr;</a></nav>
+</main>
+<footer class="foot">
+  <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
+  
+  
+  <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
+</footer>
+<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/site.js?v=4589d1ea"></script>
+<script>initTeacherBar();</script>
+<script>initLinks();initFlow();</script><script>
+document.querySelectorAll('.ctabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var p=b.closest('.panel'), w=p.querySelector('.cv-wrap'), m=b.dataset.cv;
+    p.querySelectorAll('.ctabs button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var blk=w.querySelector('.cv-blk'), ard=w.querySelector('.cv-ard');
+    if(blk) blk.hidden=(m==='ard');
+    if(ard) ard.hidden=(m==='blk');
+  });
+});
+</script>
+</body>
+</html>
