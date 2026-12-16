@@ -111,14 +111,21 @@ function initSinif() {
   }).catch(function (e) { yuk.textContent = hataMetni(e); });
 
   function yukle() {
-    var subQ = sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id, sinif_kodu').eq('ogretmen_id', P.id).order('olusturma'))
-      .then(function (r) { V.subeKodVar = true; return r; })
+    var subQ = sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id, sinif_kodu, tinkercad_sinif_kodu').eq('ogretmen_id', P.id).order('olusturma'))
+      .then(function (r) { V.subeKodVar = true; V.tkSubeVar = true; return r; })
       .catch(function () {
-        V.subeKodVar = false;
-        return sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id').eq('ogretmen_id', P.id).order('olusturma'));
+        V.tkSubeVar = false;
+        return sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id, sinif_kodu').eq('ogretmen_id', P.id).order('olusturma'))
+          .then(function (r) { V.subeKodVar = true; return r; })
+          .catch(function () {
+            V.subeKodVar = false;
+            return sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id').eq('ogretmen_id', P.id).order('olusturma'));
+          });
       });
+    var dersQ = sec(sb.from('dersler').select('id, kod, ad, sinif, renk, aktif, arsiv').order('sira'))
+      .catch(function () { return sec(sb.from('dersler').select('id, kod, ad, sinif, renk, aktif').order('sira')); });
     return Promise.all([
-      sec(sb.from('dersler').select('id, kod, ad, sinif, renk').order('sira')),
+      dersQ,
       sec(sb.from('ogretmen_ders').select('ders_id, durum').eq('ogretmen_id', P.id).eq('durum', 'onaylandi')),
       subQ,
       sec(sb.from('kurumlar').select('id, ad, aktif').order('ad')).catch(function () { return []; }),
@@ -152,6 +159,15 @@ function initSinif() {
       ]);
     }).then(function (a) {
       V.oturumlar = a[0]; V.ogrenciler = a[1]; V.yoklamalar = a[2]; V.sunumlar = a[3]; V.projeler = a[4];
+      V.hesaplar = {}; V.hesapVar = false;
+      var oIds = V.ogrenciler.map(function (o) { return o.id; });
+      if (!oIds.length) return;
+      return sec(sb.from('ogrenci_hesaplari').select('ogrenci_id, scratch_kullanici, scratch_sifre, tinkercad_sinif_kodu, tinkercad_takma_ad, tinkercad_eposta, tinkercad_sifre').in('ogrenci_id', oIds))
+        .then(function (hr) {
+          V.hesapVar = true;
+          hr.forEach(function (h) { V.hesaplar[h.ogrenci_id] = h; });
+        }, function () { V.hesapVar = false; });
+    }).then(function () {
       if (S.sube && !V.subeler.some(function (s) { return s.id === S.sube; })) S.sube = null;
       if (!S.sube && V.subeler.length) S.sube = V.subeler[0].id;
       if (!S.sekme) S.sekme = ilkSekme();
@@ -215,32 +231,33 @@ function initSinif() {
       '<a class="btn" href="rapor.html">Raporlar</a> <a class="btn" href="panel.html">Panel</a></div>' +
       '<p class="kvkk"><b>Veli KVKK Onaylı Öğrenci Kaydı:</b> Ad-soyad, doğum tarihi/yaş, veli telefon numarası, ön bilgi ve yarışma geçmişi yalnızca yetkili öğretmen ve yöneticilere görünür. Öğrenci giriş ekranında (<code>portfolyo.html</code>) veli telefonu ve doğum tarihi kesinlikle paylaşılmaz.</p></section>');
 
-    var acik = V.dersler.filter(function (d) { return V.benimDers.indexOf(d.id) >= 0; });
+    var acik = V.dersler.filter(function (d) { return V.benimDers.indexOf(d.id) >= 0 && !d.arsiv && d.aktif !== false; });
     var satir = V.subeler.map(function (s) {
       var n = V.ogrenciler.filter(function (o) { return o.sube_id === s.id && o.aktif; }).length;
       var gun = V.yoklamalar.filter(function (y) { return y.sube_id === s.id; }).length;
       var go = V.oturumlar.find(function (o) { return o.id === s.guncel_oturum_id; });
+      var dObj = ders(s.ders_id), arsRoz = (dObj.arsiv || dObj.aktif === false) ? ' <span class="rozet bek">Arşivde</span>' : '';
       return '<tr' + (s.id === S.sube ? ' class="on"' : '') + '><td><b>' + hx(s.ad) + '</b>' +
-        (cokKurumlu() ? '<br><small>' + hx(kurumAd(s.kurum_id)) + '</small>' : '') + '</td><td>' + hx(ders(s.ders_id).ad) +
-        ' <small>' + hx(ders(s.ders_id).sinif) + '</small></td><td>' + (go ? 'Oturum ' + go.no : '<span class="pbos">oturum seçilmedi</span>') +
+        (cokKurumlu() ? '<br><small>' + hx(kurumAd(s.kurum_id)) + '</small>' : '') + '</td><td>' + hx(dObj.ad) + arsRoz +
+        ' <small>' + hx(dObj.sinif) + '</small></td><td>' + (go ? 'Oturum ' + go.no : '<span class="pbos">oturum seçilmedi</span>') +
         '</td><td>' + n + ' öğrenci</td><td>' + gun + ' ders</td><td class="act">' +
         '<button class="btn' + (s.id === S.sube ? ' primary' : '') + '" data-a="ac" data-id="' + s.id + '" type="button">Aç</button></td></tr>';
     }).join('');
     var secKur = S.yeniKurum || (V.benimKurum.length ? V.benimKurum[0] : '');
-    var secDers = S.yeniDers || (acik.length ? acik[0].id : '');
+    var secDers = (S.yeniDers && acik.some(function (d) { return d.id === S.yeniDers; })) ? S.yeniDers : (acik.length ? acik[0].id : '');
     h.push('<section class="pkart"><h2>Şubelerim' + (V.subeler.length ? ' <small class="pbos">(' + V.subeler.length + ' şube)</small>' : '') + '</h2>' +
       (satir ? '<table class="ptab">' + satir + '</table>' : '<p class="pbos">Henüz şube açmadın.</p>') +
       (!daYetki(P, 'sinif_yonet') ? '' : !V.benimKurum.length
-        ? '<p class="note">Şube açabilmen için zümre başkanının seni ders verdiğin kuruma eklemesi gerekiyor.</p>'
+        ? '<p class="note">Şube açabilmen için zümre başkanının seni ders verdiğin bilgi evine eklemesi gerekiyor.</p>'
         : acik.length
         ? '<div class="ad-duzen" style="margin-top:12px">' + (V.benimKurum.length > 1
-            ? '<select id="yeni-kurum" aria-label="Kurum">' + V.benimKurum.map(function (k) {
+            ? '<select id="yeni-kurum" aria-label="Bilgi Evi">' + V.benimKurum.map(function (k) {
                 return '<option value="' + k + '"' + (k === secKur ? ' selected' : '') + '>' + hx(kurumAd(k) || '?') + '</option>'; }).join('') + '</select>' : '') +
           '<select id="yeni-ders" aria-label="Ders">' + acik.map(function (d) {
             return '<option value="' + d.id + '"' + (d.id === secDers ? ' selected' : '') + '>' + hx(d.ad) + ' (' + hx(d.sinif) + ')</option>'; }).join('') +
           '</select><input type="text" id="yeni-sube" maxlength="40" placeholder="Yeni şube adı, örnek: 4-B Çarşamba 14.00">' +
           '<button class="btn primary" data-a="sube-ekle" type="button">+ Şube aç</button></div>'
-        : '<p class="note">Şube açmak için önce panelden ders seç; ders onaylanınca burada şube açabilirsin.</p>') +
+        : '<p class="note">Şube açmak için önce panelden aktif bir ders seç; ders onaylanınca burada şube açabilirsin.</p>') +
       '</section>');
 
     var s = sube();
@@ -261,19 +278,28 @@ function initSinif() {
     yuk.hidden = true; kok.hidden = false;
   }
 
-  /* ---------- Şubenin haftası (öğretmenin kendi ilerlemesi) + Sınıf Kodu */
+  /* ---------- Şubenin haftası (öğretmenin kendi ilerlemesi) + Sınıf Kodu + Tinkercad Sınıf Kodu */
   function bolumIlerleme(s) {
     var k = konular(), go = k.find(function (o) { return o.id === s.guncel_oturum_id; });
     var plan = daPlanNo(s.baslangic, k.length), gec = go ? daGecikme(plan, go.no) : '';
     var hazir = window.DA_HAZIR || [];
     var bilgi = !s.baslangic ? 'Başlangıç tarihini girersen plana göre ne kadar geride ya da önde olduğun hesaplanır.'
       : 'Plana göre bu hafta Oturum ' + plan + ' olmalıydı' + (gec ? ': <b>' + gec + '</b>.' : '.');
+    var tkTemiz = (s.tinkercad_sinif_kodu || '').replace(/[^A-Za-z0-9]/g, '');
     var kodKutu = s.sinif_kodu
       ? '<div class="ad-duzen" style="margin-top:10px;padding-top:10px;border-top:1px solid #d5e3f3">' +
         '<b>Öğrenci Sınıf Kodu:</b> <span class="kod-kutu">' + hx(s.sinif_kodu) + '</span>' +
         '<button class="btn" type="button" data-kopya="' + hx(s.sinif_kodu) + '">Kodu Kopyala</button>' +
         (daYetki(P, 'sinif_yonet') ? '<button class="btn" type="button" data-a="kod-yenile">Kodu Değiştir</button>' : '') +
-        '<a class="btn" href="portfolyo.html" target="_blank" rel="noopener">Öğrenci Girişi ↗</a></div>'
+        '<a class="btn" href="portfolyo.html" target="_blank" rel="noopener">Öğrenci Girişi ↗</a></div>' +
+        (V.tkSubeVar && daYetki(P, 'sinif_yonet')
+          ? '<div class="ad-duzen" style="margin-top:8px">' +
+            '<label style="display:inline-flex;align-items:center;gap:6px"><b>🧱 Tinkercad Sınıf Kodu:</b> ' +
+            '<input type="text" id="ilr-tk-kod" maxlength="32" style="width:170px;text-transform:uppercase;font-weight:700;letter-spacing:.06em" placeholder="Örn. ABCD-1234-EFGH" value="' + hx(s.tinkercad_sinif_kodu || '') + '"></label>' +
+            '<button class="btn" type="button" data-a="tk-kod-kaydet">Tinkercad Kodunu Kaydet</button>' +
+            (tkTemiz ? '<a class="btn" href="https://www.tinkercad.com/joinclass/' + encodeURIComponent(tkTemiz) + '" target="_blank" rel="noopener">Tinkercad Sınıfı ↗</a>' : '') +
+            '<small class="pbos">Buraya yazdığın kod bu şubedeki tüm öğrencilerin paneline otomatik yansır.</small></div>'
+          : '')
       : '';
     return '<div class="ilerleme"><div class="ad-duzen"><b>Bu hafta:</b> ' +
       '<button class="btn" type="button" data-a="ilerle" data-y="-1" title="Bir oturum geri"' + (!go || go.no <= (k[0] || {}).no ? ' disabled' : '') + '>◀ Geri</button>' +
@@ -431,12 +457,24 @@ function initSinif() {
     var satir = liste.map(function (o) {
       var yas = yasHesapla(o.dogum_tarihi);
       var telClean = (o.veli_telefon || '').replace(/[^0-9+]/g, '');
+      var hs = (V.hesaplar || {})[o.id] || {};
       var acik = S.duzenOgr === o.id;
       var duzenSatir = '';
       if (acik) {
         var dcip = ONCEKI_SECENEK.map(function (c) {
           return '<button type="button" class="chip-btn" data-chip="' + hx(c) + '" data-hedef="d-onceki-' + o.id + '">+ ' + hx(c) + '</button>';
         }).join('');
+        var hesapDuzen = V.hesapVar
+          ? '<div style="margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1">' +
+            '<b style="font-size:13.5px;color:#0f172a">🔑 Öğrenci Scratch &amp; Tinkercad Giriş Bilgileri</b>' +
+            '<div class="ogr-grid" style="margin-top:8px">' +
+              '<label>Scratch Kullanıcı Adı<input type="text" data-sc-k="' + o.id + '" maxlength="80" value="' + hx(hs.scratch_kullanici || '') + '" placeholder="Örn. ahmet_kodcu"></label>' +
+              '<label>Scratch Şifresi<input type="text" data-sc-s="' + o.id + '" maxlength="120" value="' + hx(hs.scratch_sifre || '') + '" placeholder="Unuttuğunda bakması için"></label>' +
+              '<label>Tinkercad Takma Adı (Nickname)<input type="text" data-tk-t="' + o.id + '" maxlength="80" value="' + hx(hs.tinkercad_takma_ad || '') + '" placeholder="Örn. ahmet4b"></label>' +
+              '<label>Tinkercad E-posta (varsa)<input type="text" data-tk-e="' + o.id + '" maxlength="120" value="' + hx(hs.tinkercad_eposta || '') + '" placeholder="İsteğe bağlı"></label>' +
+              '<label>Tinkercad Şifre (varsa)<input type="text" data-tk-s="' + o.id + '" maxlength="120" value="' + hx(hs.tinkercad_sifre || '') + '" placeholder="İsteğe bağlı"></label>' +
+            '</div></div>'
+          : '';
         duzenSatir = '<tr class="duzen-satir"><td colspan="6"><div class="ogr-form-kutu" style="margin:4px 0">' +
           '<div class="ogr-grid">' +
             '<label>Ad Soyad<input type="text" data-adsoyad="' + o.id + '" maxlength="80" value="' + hx(o.ad_soyad || o.gorunen_ad || '') + '" placeholder="Ad Soyad"></label>' +
@@ -451,6 +489,7 @@ function initSinif() {
               '<span class="chip-row">' + dcip + '</span></label>' +
             '<label>Katıldığı Yarışmalar<input type="text" data-yarisma="' + o.id + '" maxlength="500" value="' + hx(o.yarismalar || '') + '"></label>' +
           '</div>' +
+          hesapDuzen +
           '<div class="ad-duzen" style="margin-top:10px">' +
             '<button class="btn primary" data-a="ogr-kaydet" data-id="' + o.id + '" type="button">Bilgileri Kaydet</button>' +
             '<button class="btn" data-a="ogr-duzen-kapat" type="button">Vazgeç</button>' +
@@ -459,6 +498,10 @@ function initSinif() {
       var bilgiHtml = '';
       if (o.onceki_bilgiler) bilgiHtml += '<div class="ogr-meta"><b>Ön bilgi:</b> ' + hx(o.onceki_bilgiler) + '</div>';
       if (o.yarismalar) bilgiHtml += '<div class="ogr-meta"><b>🏆 Yarışmalar:</b> ' + hx(o.yarismalar) + '</div>';
+      var hesapRoz = [];
+      if (hs.scratch_kullanici) hesapRoz.push('<span class="rozet" title="Scratch: ' + hx(hs.scratch_kullanici) + '">🧩 ' + hx(hs.scratch_kullanici) + '</span>');
+      if (hs.tinkercad_takma_ad || hs.tinkercad_eposta) hesapRoz.push('<span class="rozet ok" title="Tinkercad kayıtlı">🧱 ' + hx(hs.tinkercad_takma_ad || hs.tinkercad_eposta) + '</span>');
+      if (hesapRoz.length) bilgiHtml += '<div class="ogr-meta" style="margin-top:4px">' + hesapRoz.join(' ') + '</div>';
       return '<tr' + (o.aktif ? '' : ' class="pasif"') + '>' +
         '<td><b>' + hx(ogrTamAd(o)) + '</b> <small style="color:var(--mut,#667)">(' + hx(o.etiket) + ')</small>' +
           (o.aktif ? '' : ' <span class="rozet red">Çıktı</span>') + '</td>' +
@@ -821,6 +864,11 @@ function initSinif() {
         if (r.error) throw r.error;
         mesaj = 'Yeni sınıf kodu: ' + r.data;
       });
+    } else if (a === 'tk-kod-kaydet') {
+      var tkEl = document.getElementById('ilr-tk-kod');
+      var tkVal = tkEl ? tkEl.value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 32) : '';
+      is = sec(sb.from('subeler').update({ tinkercad_sinif_kodu: tkVal || null }).eq('id', S.sube).select('id'));
+      mesaj = tkVal ? 'Tinkercad sınıf kodu kaydedildi (' + tkVal + ') ✓' : 'Tinkercad sınıf kodu temizlendi.';
     } else if (a === 'pr-indir') {
       var pr = (V.projeler || []).find(function (x) { return x.id === id; });
       sb.from('ogrenci_proje_dosya').select('icerik_b64').eq('proje_id', id).maybeSingle().then(function (r) {
@@ -953,7 +1001,25 @@ function initSinif() {
         if (onEl) upd.onceki_bilgiler = onEl.value.trim() || null;
         if (yrEl) upd.yarismalar = yrEl.value.trim() || null;
       }
-      is = sec(sb.from('ogrenciler').update(upd).eq('id', id).select('id')).then(function () { S.duzenOgr = null; });
+      var scK = kok.querySelector('input[data-sc-k="' + id + '"]');
+      var scS = kok.querySelector('input[data-sc-s="' + id + '"]');
+      var tkT = kok.querySelector('input[data-tk-t="' + id + '"]');
+      var tkE = kok.querySelector('input[data-tk-e="' + id + '"]');
+      var tkS = kok.querySelector('input[data-tk-s="' + id + '"]');
+      is = sec(sb.from('ogrenciler').update(upd).eq('id', id).select('id')).then(function () {
+        if (V.hesapVar && (scK || scS || tkT || tkE || tkS)) {
+          var hPayload = {
+            ogrenci_id: id,
+            scratch_kullanici: scK ? (scK.value.trim() || null) : null,
+            scratch_sifre: scS ? (scS.value.trim() || null) : null,
+            tinkercad_takma_ad: tkT ? (tkT.value.trim() || null) : null,
+            tinkercad_eposta: tkE ? (tkE.value.trim() || null) : null,
+            tinkercad_sifre: tkS ? (tkS.value.trim() || null) : null,
+            guncelleme: new Date().toISOString()
+          };
+          return sec(sb.from('ogrenci_hesaplari').upsert(hPayload, { onConflict: 'ogrenci_id' }).select('ogrenci_id'));
+        }
+      }).then(function () { S.duzenOgr = null; });
       mesaj = 'Öğrenci bilgileri güncellendi ✓';
     } else if (a === 'ogr-cikar' || a === 'ogr-geri') {
       is = sec(sb.from('ogrenciler').update({ aktif: a === 'ogr-geri' }).eq('id', id).select('id'));

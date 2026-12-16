@@ -133,10 +133,29 @@
       secOzet: null,
       twYuklu: false,
       twTam: false,
+      gosterSc: false,
+      gosterTk: false,
       hata: '',
       mesaj: '',
       modal: null
     };
+
+    function kopyalaYazi(metin, etiket, cb) {
+      if (!metin) return;
+      function ok() {
+        S.mesaj = (etiket || 'Bilgi') + ' kopyalandı ✓ (Yapıştırmak için Ctrl+V kullanabilirsin)';
+        S.hata = '';
+        if (cb) cb(); else ciz();
+      }
+      function yedek() {
+        var t = document.createElement('textarea'); t.value = metin; t.setAttribute('readonly', '');
+        t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); ok(); } catch (x) { if (cb) cb(); }
+        document.body.removeChild(t);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(metin).then(ok, yedek);
+      else yedek();
+    }
 
     try { S.token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
 
@@ -434,11 +453,104 @@
       '</div></div>';
     }
 
+    function sekmeHesaplar(P) {
+      var h = P.hesap || {};
+      var scK = h.scratch_kullanici || '';
+      var scS = h.scratch_sifre || '';
+      var subeTk = (P.sube && P.sube.tinkercad_sinif_kodu) || '';
+      var tkKod = h.tinkercad_sinif_kodu || subeTk || '';
+      var tkKendiKod = h.tinkercad_kendi_kodu || '';
+      var tkTakma = h.tinkercad_takma_ad || '';
+      var tkEp = h.tinkercad_eposta || '';
+      var tkS = h.tinkercad_sifre || '';
+      var tkTemiz = tkKod.replace(/[^A-Za-z0-9]/g, '');
+
+      var scMask = scS ? (S.gosterSc ? hx(scS) : '••••••••') : '<span class="pbos">Kayıtlı değil</span>';
+      var tkMask = tkS ? (S.gosterTk ? hx(tkS) : '••••••••') : '<span class="pbos">Kayıtlı değil</span>';
+
+      return '<section class="pkart">' +
+        '<h2>🔑 Scratch &amp; Tinkercad Giriş Bilgilerim</h2>' +
+        '<p class="note">Scratch ve Tinkercad kullanıcı adı, takma ad ve şifrelerini buraya kaydet; unuttuğunda tek tıkla bakıp kopyalayabilir, doğrudan giriş ekranına gidebilirsin.</p>' +
+        (S.hata ? '<p class="hmsg hata">' + hx(S.hata) + '</p>' : '') +
+        (S.mesaj ? '<p class="hmsg">' + hx(S.mesaj) + '</p>' : '') +
+
+        '<div class="hesap-grid">' +
+          '<article class="hesap-kart sc">' +
+            '<div class="hesap-bas"><h3>🧩 Scratch 3.0 Hesabım</h3>' +
+              (scK ? '<span class="rozet ok">Kayıtlı ✓</span>' : '<span class="rozet bek">Henüz kayıtlı değil</span>') + '</div>' +
+            '<div class="hesap-satir"><span>Kullanıcı Adı:</span><b>' + (scK ? hx(scK) : '<span class="pbos">Aşağıdan ekle</span>') + '</b>' +
+              (scK ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(scK) + '" data-etiket="Scratch kullanıcı adın">📋 Kopyala</button>' : '') + '</div>' +
+            '<div class="hesap-satir"><span>Şifre:</span><b class="sifre-kod">' + scMask + '</b>' +
+              (scS ? '<button class="btn" type="button" data-a="sc-goster">' + (S.gosterSc ? '🙈 Gizle' : '👁 Göster') + '</button> ' +
+                     '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(scS) + '" data-etiket="Scratch şifren">📋 Kopyala</button>' : '') + '</div>' +
+            '<div class="hesap-act">' +
+              '<button class="btn primary" type="button" data-a="sekme" data-s="atolye">🚀 Tek Tıkla Sitede Scratch Aç (Şifresiz)</button>' +
+              '<button class="btn" type="button" data-a="sc-hizli">🌐 Tek Tıkla scratch.mit.edu Girişi ↗</button>' +
+            '</div>' +
+            '<p class="note" style="margin:6px 0 0">scratch.mit.edu düğmesine basınca kullanıcı adın otomatik kopyalanır ve giriş sayfası açılır — sadece yapıştırıp şifreni kopyalaman yeter!</p>' +
+          '</article>' +
+
+          '<article class="hesap-kart tk">' +
+            '<div class="hesap-bas"><h3>🧱 Tinkercad Hesabım</h3>' +
+              ((tkKod || tkEp) ? '<span class="rozet ok">Hazır ✓</span>' : '<span class="rozet bek">Henüz kayıtlı değil</span>') + '</div>' +
+            '<div class="hesap-satir"><span>Sınıf Kodu:</span><b>' + (tkKod ? '<code>' + hx(tkKod) + '</code>' : '<span class="pbos">Kayıtlı değil</span>') + '</b>' +
+              (subeTk && !tkKendiKod ? '<small class="rozet" title="Öğretmenin şubeye tanımladı">Şubeden otomatik ✓</small>' : '') +
+              (tkKod ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkKod) + '" data-etiket="Tinkercad sınıf kodu">📋 Kopyala</button>' : '') + '</div>' +
+            '<div class="hesap-satir"><span>Takma Ad (Nickname):</span><b>' + (tkTakma ? hx(tkTakma) : '<span class="pbos">Aşağıdan ekle</span>') + '</b>' +
+              (tkTakma ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkTakma) + '" data-etiket="Tinkercad takma adın">📋 Kopyala</button>' : '') + '</div>' +
+            (tkEp || tkS
+              ? '<div class="hesap-satir"><span>E-posta:</span><b>' + (tkEp ? hx(tkEp) : '<span class="pbos">—</span>') + '</b>' +
+                  (tkEp ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkEp) + '" data-etiket="Tinkercad e-postan">📋 Kopyala</button>' : '') + '</div>' +
+                '<div class="hesap-satir"><span>Şifre:</span><b class="sifre-kod">' + tkMask + '</b>' +
+                  (tkS ? '<button class="btn" type="button" data-a="tk-goster">' + (S.gosterTk ? '🙈 Gizle' : '👁 Göster') + '</button> ' +
+                         '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkS) + '" data-etiket="Tinkercad şifren">📋 Kopyala</button>' : '') + '</div>'
+              : '') +
+            '<div class="hesap-act">' +
+              '<button class="btn primary" type="button" data-a="tk-hizli">' +
+                (tkTemiz ? '🚀 Tek Tıkla Tinkercad Sınıfıma Gir ↗' : '🚀 Tinkercad Girişini Aç ↗') +
+              '</button>' +
+            '</div>' +
+            '<p class="note" style="margin:6px 0 0">' + (tkTemiz
+              ? 'Bastığında takma adın otomatik kopyalanır ve doğrudan sınıfının <code>tinkercad.com/joinclass</code> ekranı açılır — Ctrl+V yapıp tek tıkla gir!'
+              : 'Öğretmenin verdiği Tinkercad Sınıf Kodunu ve Takma Adını aşağıya kaydedince tek tıkla doğrudan sınıfına girebilirsin.') + '</p>' +
+          '</article>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="pkart">' +
+        '<h2>✏️ Giriş Bilgilerimi Kaydet / Güncelle</h2>' +
+        '<form id="og-hesap-form" class="ogr-form-kutu" style="margin:8px 0 0">' +
+          '<b style="font-size:14.5px;color:#0f172a">🧩 Scratch (scratch.mit.edu)</b>' +
+          '<div class="ogr-grid" style="margin-top:8px">' +
+            '<label>Scratch Kullanıcı Adı<input type="text" id="hs-sc-k" maxlength="80" value="' + hx(scK) + '" placeholder="Örn. mert_kodcu4b"></label>' +
+            '<label>Scratch Şifresi<input type="text" id="hs-sc-s" maxlength="120" value="' + hx(scS) + '" placeholder="Unuttuğunda buradan bakabilirsin"></label>' +
+          '</div>' +
+          '<b style="display:block;margin-top:14px;font-size:14.5px;color:#0f172a">🧱 Tinkercad (3D Tasarım &amp; Devreler)</b>' +
+          '<div class="ogr-grid" style="margin-top:8px">' +
+            '<label>Tinkercad Sınıf Kodu' + (subeTk ? ' <small class="pbos">(boş bırakırsan şubenin kodu ' + hx(subeTk) + ' kullanılır)</small>' : '') +
+              '<input type="text" id="hs-tk-kod" maxlength="40" value="' + hx(tkKendiKod) + '" placeholder="' + hx(subeTk || 'Örn. ABCD-1234-EFGH') + '"></label>' +
+            '<label>Tinkercad Takma Adı (Nickname)<input type="text" id="hs-tk-takma" maxlength="80" value="' + hx(tkTakma) + '" placeholder="Örn. mert4b"></label>' +
+          '</div>' +
+          '<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13.5px;color:#004891;font-weight:600">E-posta ile Tinkercad hesabı kullanıyorsan (isteğe bağlı)</summary>' +
+            '<div class="ogr-grid" style="margin-top:8px">' +
+              '<label>Tinkercad E-posta<input type="email" id="hs-tk-ep" maxlength="120" value="' + hx(tkEp) + '" placeholder="ornek@mail.com"></label>' +
+              '<label>Tinkercad Şifresi<input type="text" id="hs-tk-s" maxlength="120" value="' + hx(tkS) + '" placeholder="İsteğe bağlı"></label>' +
+            '</div>' +
+          '</details>' +
+          '<div class="ad-duzen" style="margin-top:14px">' +
+            '<button class="btn primary" id="hs-kaydet-btn" type="submit">💾 Giriş Bilgilerimi Kaydet</button>' +
+          '</div>' +
+        '</form>' +
+        '<p class="kvkk" style="margin-top:12px"><b>Güvenlik Notu:</b> Kaydettiğin bilgileri yalnızca senin PIN kodunla açılan kendi profilin ve öğretmenin görebilir. Tarayıcı güvenliği gereği başka sitelere otomatik şifre yazılamaz; bu yüzden “Tek Tıkla Gir” düğmesi bilgini anında kopyalayıp doğrudan sınıf giriş sayfasını açar.</p>' +
+      '</section>';
+    }
+
     function profilHtml() {
       var P = S.profil;
-      var yk = P.yoklama || {}, kz = P.kazanim || {}, pr = P.projeler || [];
+      var yk = P.yoklama || {}, kz = P.kazanim || {}, pr = P.projeler || [], hs = P.hesap || {};
       var rozetSayi = pr.filter(function (x) { return !!x.rozet; }).length;
       var yuzY = yk.yuzde, yuzK = kz.yuzde;
+      var tkVar = !!((hs.tinkercad_sinif_kodu || (P.sube && P.sube.tinkercad_sinif_kodu) || hs.tinkercad_eposta));
 
       var ogrEk = [];
       if (P.ogrenci.onceki_bilgiler) ogrEk.push('<span class="pr-stat">🎯 Ön bilgi: ' + hx(P.ogrenci.onceki_bilgiler) + '</span>');
@@ -453,6 +565,7 @@
           (ogrEk.length ? '<div class="pr-meta" style="margin-top:8px">' + ogrEk.join('') + '</div>' : '') + '</div>' +
           '<span style="flex:1"></span>' +
           (P.sube.guncel_kod ? '<a class="btn primary" href="' + hx(P.sube.guncel_kod) + '.html">Bu Haftanın Dersi (Oturum ' + P.sube.guncel_no + ')</a>' : '') +
+          (tkVar ? '<button class="btn" type="button" data-a="tk-hizli">🧱 Tinkercad’e Gir ↗</button>' : '') +
           '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>' +
         '</div>' +
         '<div class="psay" style="margin-top:14px">' +
@@ -469,11 +582,11 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', '📚 Ders & Konu Takibim'], ['atolye', '🧩 Scratch 3.0 Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')']].map(function (t) {
+        [['dersler', '📚 Ders & Konu Takibim'], ['atolye', '🧩 Scratch 3.0 Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)']].map(function (t) {
           return '<button type="button" class="' + (S.sekme === t[0] ? 'on' : '') + '" data-a="sekme" data-s="' + t[0] + '">' + t[1] + '</button>';
         }).join('') + '</div>';
 
-      var icerik = S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : sekmeDersler(P);
+      var icerik = S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : sekmeDersler(P);
       return baslik + sekmeler + icerik + modalHtml();
     }
 
@@ -579,6 +692,34 @@
           S.hata = hataMetni(er);
           ciz();
         });
+      } else if (f.id === 'og-hesap-form') {
+        e.preventDefault();
+        S.hata = ''; S.mesaj = '';
+        var btnH = document.getElementById('hs-kaydet-btn');
+        if (btnH) { btnH.disabled = true; btnH.textContent = 'Kaydediliyor…'; }
+        var scK = (document.getElementById('hs-sc-k') || {}).value || '';
+        var scS = (document.getElementById('hs-sc-s') || {}).value || '';
+        var tkK = (document.getElementById('hs-tk-kod') || {}).value || '';
+        var tkT = (document.getElementById('hs-tk-takma') || {}).value || '';
+        var tkE = (document.getElementById('hs-tk-ep') || {}).value || '';
+        var tkS = (document.getElementById('hs-tk-s') || {}).value || '';
+        sb.rpc('ogr_hesap_kaydet', {
+          p_token: S.token,
+          p_scratch_kullanici: scK.trim() || null,
+          p_scratch_sifre: scS.trim() || null,
+          p_tinkercad_sinif_kodu: tkK.trim() || null,
+          p_tinkercad_takma_ad: tkT.trim() || null,
+          p_tinkercad_eposta: tkE.trim() || null,
+          p_tinkercad_sifre: tkS.trim() || null
+        }).then(function (r) {
+          if (r.error) throw r.error;
+          if (S.profil) S.profil.hesap = r.data || {};
+          S.mesaj = 'Scratch ve Tinkercad giriş bilgilerin kaydedildi ✓';
+          ciz();
+        }).catch(function (er) {
+          S.hata = hataMetni(er);
+          ciz();
+        });
       }
     });
 
@@ -610,10 +751,45 @@
         S.twTam = !S.twTam;
         var w = document.getElementById('tw-wrap');
         if (w) w.classList.toggle('full', S.twTam);
+      } else if (a === 'sc-goster') {
+        S.gosterSc = !S.gosterSc; ciz();
+      } else if (a === 'tk-goster') {
+        S.gosterTk = !S.gosterTk; ciz();
+      } else if (a === 'kopya-metin') {
+        kopyalaYazi(b.dataset.val || '', b.dataset.etiket || 'Bilgi');
+      } else if (a === 'sc-hizli') {
+        var hs1 = (S.profil && S.profil.hesap) || {};
+        window.open('https://scratch.mit.edu/login/', '_blank', 'noopener');
+        if (hs1.scratch_kullanici) {
+          kopyalaYazi(hs1.scratch_kullanici, 'Scratch kullanıcı adın (' + hs1.scratch_kullanici + ')');
+        } else {
+          S.mesaj = 'scratch.mit.edu açıldı! İstersen aşağıdan kullanıcı adını ve şifreni kaydedebilirsin.';
+          S.sekme = 'hesaplar'; ciz();
+        }
+      } else if (a === 'tk-hizli') {
+        var hs2 = (S.profil && S.profil.hesap) || {};
+        var subeKod = (S.profil && S.profil.sube && S.profil.sube.tinkercad_sinif_kodu) || '';
+        var tkKod = (hs2.tinkercad_sinif_kodu || subeKod || '').replace(/[^A-Za-z0-9]/g, '');
+        if (tkKod) {
+          window.open('https://www.tinkercad.com/joinclass/' + encodeURIComponent(tkKod), '_blank', 'noopener');
+          if (hs2.tinkercad_takma_ad) {
+            kopyalaYazi(hs2.tinkercad_takma_ad, 'Tinkercad takma adın (' + hs2.tinkercad_takma_ad + ')');
+          } else {
+            S.mesaj = 'Tinkercad sınıfın açıldı! Takma adını (nickname) aşağıya kaydedersen bir dahaki sefere otomatik kopyalanır.';
+            S.sekme = 'hesaplar'; ciz();
+          }
+        } else if (hs2.tinkercad_eposta) {
+          window.open('https://www.tinkercad.com/login', '_blank', 'noopener');
+          kopyalaYazi(hs2.tinkercad_eposta, 'Tinkercad e-postan');
+        } else {
+          window.open('https://www.tinkercad.com/joinclass', '_blank', 'noopener');
+          S.mesaj = 'Tinkercad açıldı! Sınıf kodunu ve takma adını kaydedersen tek tıkla doğrudan sınıfına girebilirsin.';
+          S.sekme = 'hesaplar'; ciz();
+        }
       } else if (a === 'cikis') {
         var tok = S.token;
         oturumuTemizle();
-        S.dogrulanmis = null; S.secOgrId = ''; S.hata = ''; S.mesaj = '';
+        S.dogrulanmis = null; S.secOgrId = ''; S.hata = ''; S.mesaj = ''; S.gosterSc = false; S.gosterTk = false;
         if (tok) sb.rpc('ogr_cikis', { p_token: tok }).catch(function () {});
         kurumlarıGetir().then(ciz);
       } else if (a === 'pr-indir') {

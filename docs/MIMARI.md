@@ -216,14 +216,15 @@ kurum_gor ve kurum_yonet eklendi).
 | `zumreler` | Bilişim vb. |
 | `profiller` | auth.users ile 1-1; ad_soyad, eposta, durum, unvan, yetkiler, zumre_id |
 | `yetkiler`, `unvanlar` | Yetki kataloğu ve unvan şablonları |
-| `donemler`, `dersler`, `moduller`, `oturumlar` | Ders kataloğu |
+| `donemler`, `dersler`, `moduller`, `oturumlar` | Ders kataloğu (`dersler.arsiv`, `arsiv_tarihi`, `arsiv_notu` ile arşive alma — 12) |
 | `ogretmen_notlari` | Oturum başına öğretmen notu (yalnızca dersi verenler okur) |
 | `ogretmen_ders` | Öğretmenin ders seçimi; durum beklemede/onaylandi/reddedildi |
-| `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası; `kurum_id` (07); `sinif_kodu` (09) |
-| `kurumlar` | ad (benzersiz), aktif |
+| `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası; `kurum_id` (07); `sinif_kodu` (09); çoklu şube benzersizliği `(ogretmen_id, ders_id, kurum_id, ad)` (11); `tinkercad_sinif_kodu` (12) |
+| `kurumlar` | Bilgi evi / kurum: `ad` (benzersiz), `aktif`; şubesiz ise `kurum_sil` ile kalıcı silinebilir (12) |
 | `kurum_uyeleri` | kurum × kişi × görev (`ogretmen` / `yonetici`) |
 | `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
 | `ogrenciler` | Veli KVKK onaylı öğrenci kaydı: kısa kod (`etiket`: Ö01), `ad_soyad`, `gorunen_ad`, `dogum_tarihi`, `veli_telefon`, `onceki_bilgiler`, `yarismalar` ve 4 haneli `pin` (09–10; `anon` erişemez) |
+| `ogrenci_hesaplari` | Öğrencinin kayıtlı Scratch (kullanıcı adı, şifre) ve Tinkercad (sınıf kodu, takma ad, e-posta, şifre) bilgileri; `anon` doğrudan okuyamaz, yalnızca öğrenci token RPC'leri (`ogr_profil`, `ogr_hesap_kaydet`) ve şube öğretmeni erişir (12) |
 | `ogrenci_oturumlari` | Öğrenci giriş token'ları (14 gün geçerli, yalnızca SECURITY DEFINER RPC'lerle erişilir) (09) |
 | `ogrenci_giris_yoklama` | Öğrenci profilini açtığında otomatik oluşan günlük giriş kaydı; öğretmen `sinif.html`'de onaylar (09) |
 | `ogrenci_projeleri`, `ogrenci_proje_dosya` | Öğrencinin yüklediği `.sb3` / `.stl` / Tinkercad portfolyo projeleri (≤4 MB), otomatik `.sb3` özeti, öğretmen puanı/notu/rozeti (09) |
@@ -473,6 +474,12 @@ yoksa Öğrenciler.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-16** · **Yönetim Genişletmeleri ve Öğrenci Scratch/Tinkercad Hesap Kasası**
+  (`supabase/12_yonetim_ve_hesap_kasasi.sql`, `js/hesap.js`, `js/sinif.js`, `js/ogrenci.js`, `css/site.css`):
+  - **Bilgi Evi ekleme/çıkartma:** `panel.html` Yönetim sekmesindeki Bilgi Evleri bölümüne bağlı şubesi olmayan kurumları kalıcı çıkarma (`kurum_sil`) eklendi.
+  - **Öğretmen ekleme/çıkartma:** Yöneticinin oturumu kapanmadan izole istemciyle yeni öğretmen oluşturup anında aktifleştiren + bilgi evi ve ders atayan (`ogretmen_kurum_ve_ders_ata`) hızlı ekleme formu, kopyalanabilir öğretmen kayıt linki ve öğretmeni tüm bilgi evlerinden çıkarıp pasife alan (`ogretmen_cikar`) düğmesi eklendi.
+  - **Müfredat arşivi:** `dersler.arsiv`, `arsiv_tarihi`, `arsiv_notu` + `ders_arsivle` RPC ve `panel.html` “Müfredatlar ve Arşiv” kartı eklendi. Arşivlenen müfredat yeni ders seçimi ve yeni şube açmada gizlenir, eski şubeler ve portfolyolar korunur.
+  - **Öğrenci Scratch & Tinkercad Hesap Kasası + Tek Tıkla Giriş:** `ogrenci_hesaplari` tablosu, `subeler.tinkercad_sinif_kodu` şube-geneli kod aktarımı, `ogr_hesap_kaydet` RPC ve `portfolyo.html` → **🔑 Hesaplarım** sekmesi eklendi. Öğrenciler bilgilerini kaydedip 👁 Göster / 📋 Kopyala ile görebilir; tek tıkla sitede şifresiz Scratch 3.0'ı açabilir, kullanıcı adını kopyalayarak `scratch.mit.edu/login/`'e geçebilir veya takma adını otomatik kopyalayarak doğrudan `tinkercad.com/joinclass/<KOD>` sınıf ekranına girebilir. Öğretmenler de `sinif.html` üzerinden şubenin Tinkercad Sınıf Kodunu ve öğrenci hesap bilgilerini görüntüleyip düzenleyebilir.
 - **2026-12-16** · **Bilgi Evleri Dersleri · 1. Seviye Robotik ve Kodlamaya Giriş**
   (`kaynak/robotik_data.py`, `robotik.html`, `robotik-1..34.html`, `tahta-robotik-1..34.html`,
   `ogrenci-robotik-1..34.html`, `blok-sozlugu.html`, `assets/robotik/*.sb3`):

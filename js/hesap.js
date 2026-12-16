@@ -136,9 +136,11 @@ function initHesapPanel() {
   }).catch(function (e) { yuk.textContent = hataMetni(e); });
 
   function yukle() {
+    var dersQ = sec(sb.from('dersler').select('id, kod, ad, sinif, renk, zumre_id, aktif, arsiv, arsiv_tarihi, arsiv_notu').order('sira'))
+      .catch(function () { return sec(sb.from('dersler').select('id, kod, ad, sinif, renk, zumre_id, aktif').order('sira')); });
     var isler = [
       sec(sb.from('zumreler').select('id, ad').order('ad')),
-      sec(sb.from('dersler').select('id, kod, ad, sinif, renk, zumre_id, aktif').order('sira')),
+      dersQ,
       sec(sb.from('ogretmen_ders').select('id, ogretmen_id, ders_id, durum, olusturma, karar_tarihi').order('olusturma')),
       sec(sb.from('profiller').select('id, ad_soyad, eposta, durum, unvan, yetkiler, zumre_id, olusturma').order('ad_soyad')),
       daYetki(GERCEK, 'kayit_gor') ? sec(sb.from('islem_kaydi').select('id, kim, ne, hedef, ayrinti, zaman').order('id', { ascending: false }).limit(20)) : Promise.resolve([]),
@@ -363,7 +365,7 @@ function initHesapPanel() {
     var ogr = grupKodlari('ogretmen').filter(function (k) { return k !== 'oneri_gonder'; });
     if (YH(ogr)) s.push({ id: 'ogretmen', ad: GRUP_AD.ogretmen, html: [bolumKisayol(), bolumDerslerim()] });
     if (YH(grupKodlari('yonetim'))) s.push({ id: 'yonetim', ad: yonetimAdi(), html: [
-      bolumBekleyen(), bolumSecimOnay(), bolumKurumum(), bolumZumre(), bolumGenel(), bolumKurumlar(), bolumKisiler(), bolumUnvanlar(), bolumKayit()] });
+      bolumBekleyen(), bolumSecimOnay(), bolumKurumum(), bolumKurumlar(), bolumZumre(), bolumMufredatArsiv(), bolumGenel(), bolumKisiler(), bolumUnvanlar(), bolumKayit()] });
     if (YH(grupKodlari('gelistirici'))) s.push({ id: 'gelistirici', ad: GRUP_AD.gelistirici, html: [
       bolumGelistirici(), bolumOneriYonetim(), bolumSistem()] });
     if (Y('oneri_gonder') && !Y('oneri_yonet')) {
@@ -451,20 +453,23 @@ function initHesapPanel() {
       (rapor ? '<a class="btn' + (sinif ? '' : ' primary') + '" href="rapor.html">Raporlarım</a>' : '') + '</div></section>';
   }
 
+  function dersArsivMi(d) { return !!(d && (d.arsiv || d.aktif === false)); }
+
   function bolumDerslerim() {
     if (!Y('ders_sec')) return '';
     var benim = V.secimler.filter(function (s) { return s.ogretmen_id === P.id; });
     var satir = benim.map(function (s) {
       var d = ders(s.ders_id);
+      var ars = dersArsivMi(d);
       var linkler = s.durum === 'onaylandi'
         ? '<a class="btn" href="' + hx(d.kod) + '.html">Derse git</a> <a class="btn" href="ogretmen.html">Öğretmen notları</a>'
         : (s.durum === 'beklemede' ? '<button class="btn" data-a="secim-geri" data-id="' + s.id + '" type="button">Vazgeç</button>' : '');
-      return '<tr><td><b>' + hx(d.ad) + '</b><br><small>' + hx(d.sinif) + '</small></td><td>' +
+      return '<tr' + (ars ? ' class="pasif"' : '') + '><td><b>' + hx(d.ad) + '</b> ' + (ars ? rozet('Arşivde', 'bek') : '') + '<br><small>' + hx(d.sinif) + '</small></td><td>' +
         rozet(DURUM_AD[s.durum], DURUM_SINIF[s.durum]) + '</td><td class="act">' + linkler + '</td></tr>';
     }).join('');
     var secilmis = benim.map(function (s) { return s.ders_id; });
     var acik = V.dersler.filter(function (d) {
-      return d.aktif && (d.zumre_id === P.zumre_id || Y('yetki_yonet')) && secilmis.indexOf(d.id) < 0;
+      return !dersArsivMi(d) && (d.zumre_id === P.zumre_id || Y('yetki_yonet')) && secilmis.indexOf(d.id) < 0;
     });
     var kart = acik.map(function (d) {
       return '<div class="dk" style="--ac:' + hx(d.renk) + '"><b>' + hx(d.ad) + '</b><small>' + hx(d.sinif) +
@@ -472,8 +477,8 @@ function initHesapPanel() {
     }).join('');
     return '<section class="pkart"><h2>Derslerim</h2><p class="note">Seçtiğin ders onaylanınca açılır; o dersin öğretmen notlarını görürsün.</p>' +
       (satir ? '<table class="ptab"><tr><th>Ders</th><th>Durum</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Henüz ders seçmedin.</p>') +
-      '</section><section class="pkart"><h2>Ders seç</h2><p class="note">Zümrendeki dersler. Vereceğin dersi seç.</p>' +
-      (kart ? '<div class="dsec">' + kart + '</div>' : '<p class="pbos">Seçilecek başka ders yok.</p>') + '</section>';
+      '</section><section class="pkart"><h2>Ders seç</h2><p class="note">Zümrendeki aktif müfredatlar. Vereceğin dersi seç.</p>' +
+      (kart ? '<div class="dsec">' + kart + '</div>' : '<p class="pbos">Seçilecek başka aktif ders yok.</p>') + '</section>';
   }
 
   /* Öneri / istek (öneri gönderen herkes; önerileri yöneten kişi görmez) */
@@ -541,12 +546,13 @@ function initHesapPanel() {
     }).join('');
   }
 
-  /* Kurum yönetimi: kurum aç, adını değiştir, öğretmen ve yönetici ekle/çıkar */
+  /* Bilgi Evleri / Kurum yönetimi: bilgi evi ekle, çıkar/sil, adını değiştir, öğretmen ve yönetici ekle/çıkar */
   function bolumKurumlar() {
     if (!Y('kurum_yonet')) return '';
     var aktifler = V.kisiler.filter(function (k) { return k.durum === 'aktif'; });
     var kutu = V.kurumlar.map(function (kr) {
       var uy = V.kuye.filter(function (u) { return u.kurum_id === kr.id; });
+      var subeSay = U.subeler.filter(function (s) { return s.kurum_id === kr.id; }).length;
       var satir = uy.map(function (u) {
         return '<tr><td>' + kisiAd(kisi(u.kisi_id)) + '</td><td>' + (u.gorev === 'yonetici' ? rozet('Kurum yöneticisi') : 'Öğretmen') +
           '</td><td class="act"><button class="btn" type="button" data-a="kurum-uye" data-kurum="' + kr.id + '" data-id="' + u.kisi_id +
@@ -554,21 +560,21 @@ function initHesapPanel() {
       }).join('');
       var ogrSay = uy.filter(function (u) { return u.gorev === 'ogretmen'; }).length;
       return '<details class="kisiyetki" data-kurum="' + kr.id + '"><summary><b>' + hx(kr.ad) + '</b> ' + (kr.aktif ? '' : rozet('Pasif', 'red')) +
-        ' <small class="pbos">' + ogrSay + ' öğretmen</small></summary>' +
+        ' <small class="pbos">' + ogrSay + ' öğretmen' + (subeSay ? ' · ' + subeSay + ' şube' : '') + '</small></summary>' +
         '<div class="ad-duzen"><label>Ad <input type="text" data-kr="ad" maxlength="80" value="' + hx(kr.ad) + '"></label>' +
         '<label><input type="checkbox" data-kr="aktif"' + (kr.aktif ? ' checked' : '') + '> Aktif</label>' +
-        '<button class="btn" type="button" data-a="kurum-kaydet" data-id="' + kr.id + '">Kaydet</button></div>' +
-        (satir ? '<table class="ptab"><tr><th>Kişi</th><th>Görev</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Bu kurumda kimse yok.</p>') +
+        '<button class="btn primary" type="button" data-a="kurum-kaydet" data-id="' + kr.id + '">Kaydet</button>' +
+        '<button class="btn" type="button" data-a="kurum-sil" data-id="' + kr.id + '" data-ad="' + hx(kr.ad) + '" title="Bağlı şube yoksa kalıcı siler">🗑 Bilgi Evini Çıkar</button></div>' +
+        (satir ? '<table class="ptab"><tr><th>Kişi</th><th>Görev</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Bu bilgi evinde henüz öğretmen yok.</p>') +
         '<div class="ad-duzen"><select data-kr="kisi" aria-label="Kişi">' + aktifler.map(function (k) {
           return '<option value="' + k.id + '">' + kisiAd(k) + '</option>'; }).join('') + '</select>' +
         '<select data-kr="gorev" aria-label="Görev"><option value="ogretmen">Öğretmen olarak</option><option value="yonetici">Kurum yöneticisi olarak</option></select>' +
-        '<button class="btn primary" type="button" data-a="kurum-uye-ekle" data-kurum="' + kr.id + '">Kuruma ekle</button></div></details>';
+        '<button class="btn primary" type="button" data-a="kurum-uye-ekle" data-kurum="' + kr.id + '">Bilgi Evine Ekle</button></div></details>';
     }).join('');
-    return '<section class="pkart"><h2>Kurumlar</h2><p class="note">Bir öğretmen birden çok kurumda ders verebilir; her şube bir kuruma bağlıdır. ' +
-      'Kurum yöneticisi yalnızca kendi kurumunun şubelerini, öğretmen adlarını ve raporlarını görür, hiçbir şeyi değiştiremez. ' +
-      'Kurum yöneticisi olacak kişiye Kişiler bölümünden “Kurum yöneticisi” unvanını da ver.</p>' + kutu +
-      '<div class="ad-duzen" style="margin-top:12px"><input type="text" id="kurum-yeni" maxlength="80" placeholder="Yeni kurum adı, örnek: Halkalı Çocuk Üniversitesi">' +
-      '<button class="btn primary" type="button" data-a="kurum-kaydet" data-id="">Kurum ekle</button></div></section>';
+    return '<section class="pkart" id="bilgi-evleri"><h2>🏫 Bilgi Evleri / Kurumlar (' + V.kurumlar.length + ')</h2><p class="note">Yeni bilgi evi ekleyebilir, mevcut bilgi evini pasife alabilir veya bağlı şubesi olmayan bilgi evini kalıcı olarak çıkarabilirsin. ' +
+      'Bir öğretmen birden çok bilgi evinde ders verebilir; her şube bir bilgi evine bağlıdır.</p>' + kutu +
+      '<div class="ad-duzen" style="margin-top:12px"><input type="text" id="kurum-yeni" maxlength="80" placeholder="Yeni bilgi evi adı, örnek: Halkalı Bilgi Evi">' +
+      '<button class="btn primary" type="button" data-a="kurum-kaydet" data-id="">+ Bilgi Evi Ekle</button></div></section>';
   }
 
   function bolumBekleyen() {
@@ -607,19 +613,90 @@ function initHesapPanel() {
       var dersleri = V.secimler.filter(function (s) { return s.ogretmen_id === k.id && s.durum === 'onaylandi'; })
         .map(function (s) { return hx(ders(s.ders_id).ad); }).join(', ') || '<span class="pbos">ders yok</span>';
       var kl = kurumlarim('ogretmen', k.id).map(function (x) { return hx(kurum(x).ad); });
-      if (kl.length) dersleri += '<br><small>' + kl.join(', ') + '</small>';
+      if (kl.length) dersleri += '<br><small>🏫 ' + kl.join(', ') + '</small>';
       var islem = '';
       if (Y('uye_onayla') && k.id !== P.id && (tam || !ustYetkili(k))) {
         islem = k.durum === 'pasif'
           ? '<button class="btn" data-a="durum" data-id="' + k.id + '" data-durum="aktif" type="button">Tekrar aktif yap</button>'
-          : '<button class="btn" data-a="durum" data-id="' + k.id + '" data-durum="pasif" type="button">Pasif yap</button>';
+          : '<button class="btn" data-a="durum" data-id="' + k.id + '" data-durum="pasif" type="button">Pasif yap</button> ' +
+            '<button class="btn" data-a="ogretmen-cikar" data-id="' + k.id + '" data-ad="' + hx(k.ad_soyad || k.eposta) + '" type="button" title="Tüm bilgi evlerinden çıkarıp hesabı pasife alır">Çıkar</button>';
       }
-      return '<tr><td><b>' + kisiAd(k) + '</b><br><small>' + hx(k.eposta) + '</small></td><td>' +
+      return '<tr' + (k.durum === 'pasif' ? ' class="pasif"' : '') + '><td><b>' + kisiAd(k) + '</b><br><small>' + hx(k.eposta) + '</small></td><td>' +
         (k.durum === 'aktif' ? rozet(unvanAd(k.unvan) || '—') : durumRozet(k.durum)) + '</td><td>' + dersleri + '</td><td class="act">' + islem + '</td></tr>';
     }).join('');
-    return '<section class="pkart"><h2>' + (tam ? 'Öğretmenler' : 'Zümre öğretmenleri') + '</h2>' +
+
+    var ekleKutu = '';
+    if (Y('uye_onayla') || tam) {
+      var aktifDers = V.dersler.filter(function (d) { return !dersArsivMi(d) && (tam || d.zumre_id === P.zumre_id); });
+      var dersOpt = aktifDers.length
+        ? '<label>İlk Ders (isteğe bağlı)<select id="yo-ders"><option value="">Seçilmedi</option>' +
+          aktifDers.map(function (d) { return '<option value="' + d.id + '">' + hx(d.ad) + ' (' + hx(d.sinif) + ')</option>'; }).join('') + '</select></label>'
+        : '';
+      var kurOpt = V.kurumlar.filter(function (k) { return k.aktif; });
+      var kurumAlani = kurOpt.length
+        ? '<label>Bilgi Evi<select id="yo-kurum"><option value="">Seçilmedi</option>' +
+          kurOpt.map(function (k) { return '<option value="' + k.id + '">' + hx(k.ad) + '</option>'; }).join('') + '</select></label>'
+        : '';
+      var unvanAlani = tam ? '<label>Unvan' + unvanSec('ogretmen', 'id="yo-unvan"') + '</label>' : '';
+      var kayitLink = location.origin + location.pathname.replace(/[^/]*$/, '') + 'giris.html';
+      ekleKutu = '<div class="ogr-form-kutu" style="margin-bottom:14px">' +
+        '<div class="pbas" style="margin-bottom:8px"><b>➕ Yeni Öğretmen Ekle</b><span style="flex:1"></span>' +
+        '<button class="btn" type="button" data-a="davet-kopya" data-url="' + hx(kayitLink) + '">📋 Öğretmen Kayıt Linkini Kopyala</button></div>' +
+        '<p class="note" style="margin:0 0 10px">Öğretmeni doğrudan buradan ekleyip anında aktif edebilir, bilgi evini ve dersini atayabilirsin (kendi oturumun kapanmaz).</p>' +
+        '<div class="ogr-grid">' +
+          '<label>Ad Soyad *<input type="text" id="yo-ad" maxlength="80" placeholder="Örn. Ayşe Demir"></label>' +
+          '<label>E-posta *<input type="email" id="yo-eposta" maxlength="120" placeholder="ornek@okul.edu.tr"></label>' +
+          '<label>Geçici Şifre * (en az 6 karakter)<input type="text" id="yo-sifre" maxlength="64" placeholder="Örn. Bilgievi2026"></label>' +
+        '</div>' +
+        '<div class="ogr-grid" style="margin-top:10px">' + kurumAlani + dersOpt + unvanAlani + '</div>' +
+        '<div class="ad-duzen" style="margin-top:10px">' +
+          '<button class="btn primary" type="button" data-a="ogretmen-ekle">+ Öğretmeni Ekle ve Aktif Et</button>' +
+          '<span id="yo-durum" class="note" style="margin:0"></span>' +
+        '</div></div>';
+    }
+
+    return '<section class="pkart" id="ogretmenler"><h2>👩‍🏫 ' + (tam ? 'Öğretmenler' : 'Zümre öğretmenleri') + ' (' + liste.length + ')</h2>' +
       (Y('zumre_gor') ? '<p class="note">Şubelerin katılım ve kazanım raporları için <a href="rapor.html">Raporlar</a>.</p>' : '') +
-      (satir ? '<table class="ptab"><tr><th>Kişi</th><th>Unvan</th><th>Verdiği dersler</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Henüz öğretmen yok.</p>') + '</section>';
+      ekleKutu +
+      (satir ? '<table class="ptab"><tr><th>Kişi</th><th>Unvan / Durum</th><th>Verdiği dersler ve bilgi evi</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Henüz öğretmen yok.</p>') + '</section>';
+  }
+
+  /* Müfredatlar ve Arşiv: aktif müfredatı arşive alma veya arşivden geri çıkarma */
+  function bolumMufredatArsiv() {
+    if (!YH(['katalog_duzenle', 'yetki_yonet'])) return '';
+    var aktifler = V.dersler.filter(function (d) { return !dersArsivMi(d); });
+    var arsivler = V.dersler.filter(function (d) { return dersArsivMi(d); });
+
+    function satirYap(d, arsivde) {
+      var ogSay = V.secimler.filter(function (s) { return s.ders_id === d.id && s.durum === 'onaylandi'; }).length;
+      var subSay = U.subeler.filter(function (s) { return s.ders_id === d.id; }).length;
+      var meta = ogSay + ' öğretmen' + (subSay ? ' · ' + subSay + ' şube' : '');
+      var arsBilgi = arsivde
+        ? '<br><small class="pbos">' + (d.arsiv_tarihi ? 'Arşiv: ' + tarih(d.arsiv_tarihi) : 'Arşivde') + (d.arsiv_notu ? ' · ' + hx(d.arsiv_notu) : '') + '</small>'
+        : '';
+      return '<tr' + (arsivde ? ' class="pasif"' : '') + '><td><b>' + hx(d.ad) + '</b> ' +
+        (arsivde ? rozet('Arşivde', 'bek') : rozet('Aktif', 'ok')) +
+        '<br><small>' + hx(d.sinif) + ' · <code>' + hx(d.kod) + '</code></small>' + arsBilgi + '</td>' +
+        '<td><small>' + meta + '</small></td>' +
+        '<td class="act">' +
+          '<a class="btn" href="' + hx(d.kod) + '.html">Müfredatı Aç</a> ' +
+          (arsivde
+            ? '<button class="btn primary" type="button" data-a="ders-arsiv" data-id="' + d.id + '" data-arsiv="0" data-ad="' + hx(d.ad) + '">♻ Arşivden Çıkar</button>'
+            : '<button class="btn" type="button" data-a="ders-arsiv" data-id="' + d.id + '" data-arsiv="1" data-ad="' + hx(d.ad) + '">📦 Arşive Al</button>') +
+        '</td></tr>';
+    }
+
+    var aktifSatir = aktifler.map(function (d) { return satirYap(d, false); }).join('');
+    var arsivSatir = arsivler.map(function (d) { return satirYap(d, true); }).join('');
+
+    return '<section class="pkart" id="mufredat-arsiv"><h2>📚 Müfredatlar ve Arşiv</h2>' +
+      '<p class="note">Var olan bir müfredatı arşive aldığında yeni ders seçimi ve yeni şube açma ekranlarında gizlenir; ' +
+      '<b>eski şubeler, yoklama kayıtları, kazanımlar ve öğrenci portfolyoları silinmez, eksiksiz korunur.</b> İstediğin zaman arşivden geri çıkarabilirsin.</p>' +
+      '<h3 style="margin:12px 0 6px">Aktif Müfredatlar (' + aktifler.length + ')</h3>' +
+      (aktifSatir ? '<table class="ptab"><tr><th>Müfredat</th><th>Kullanım</th><th></th></tr>' + aktifSatir + '</table>' : '<p class="pbos">Aktif müfredat yok.</p>') +
+      '<h3 style="margin:16px 0 6px">Arşivdeki Müfredatlar (' + arsivler.length + ')</h3>' +
+      (arsivSatir ? '<table class="ptab"><tr><th>Müfredat</th><th>Kullanım</th><th></th></tr>' + arsivSatir + '</table>' : '<p class="pbos">Henüz arşive alınmış müfredat yok.</p>') +
+      '</section>';
   }
 
   function bolumGenel() {
@@ -681,14 +758,19 @@ function initHesapPanel() {
   function bolumKayit() {
     if (!Y('kayit_gor') || !V.kayit.length) return '';
     var NE = { hesap_durumu: 'Hesap durumu değişti', yetki_ver: 'Yetki değişti', unvan_kaydet: 'Unvan şablonu kaydedildi',
-      ders_secimi_karar: 'Ders seçimi karara bağlandı', ilk_yonetici: 'Sistem kuruldu', rol_ver: 'Rol değişti (eski sistem)', yonetici_yap: 'Yöneticilik değişti (eski sistem)' };
+      ders_secimi_karar: 'Ders seçimi karara bağlandı', ilk_yonetici: 'Sistem kuruldu', rol_ver: 'Rol değişti (eski sistem)', yonetici_yap: 'Yöneticilik değişti (eski sistem)',
+      kurum_kaydet: 'Bilgi evi kaydedildi', kurum_sil: 'Bilgi evi çıkarıldı', kuruma_ekle: 'Bilgi evine eklendi', kurumdan_cikar: 'Bilgi evinden çıkarıldı',
+      ogretmen_ekle: 'Yeni öğretmen eklendi', ogretmen_cikar: 'Öğretmen çıkarıldı',
+      ders_arsivle: 'Müfredat arşive alındı', ders_arsiv_cikar: 'Müfredat arşivden çıkarıldı' };
     var adlar = function (l) { return (l || []).map(function (c) { return hx(yetki(c).ad); }).join(', '); };
     var satir = V.kayit.map(function (r) {
       var kim = r.kim ? kisiAd(kisi(r.kim)) : 'Kurulum', a = r.ayrinti || {}, ayr = '';
       if (r.ne === 'hesap_durumu') ayr = kisiAd(kisi(r.hedef)) + ': ' + hx(HESAP_AD[a.eski] || a.eski) + ' → ' + hx(HESAP_AD[a.yeni] || a.yeni) + (a.unvan ? ' (' + hx(unvanAd(a.unvan)) + ')' : '');
       else if (r.ne === 'yetki_ver') ayr = kisiAd(kisi(r.hedef)) + ': ' + hx(unvanAd(a.yeni_unvan) || '—') +
         ((a.eklenen || []).length ? ' · eklendi: ' + adlar(a.eklenen) : '') + ((a.cikan || []).length ? ' · çıkarıldı: ' + adlar(a.cikan) : '');
-      else if (r.ne === 'unvan_kaydet') ayr = hx(a.ad || r.hedef);
+      else if (r.ne === 'unvan_kaydet' || r.ne === 'kurum_kaydet' || r.ne === 'kurum_sil') ayr = hx(a.ad || r.hedef);
+      else if (r.ne === 'ogretmen_ekle' || r.ne === 'ogretmen_cikar') ayr = hx(a.ad || a.eposta || r.hedef);
+      else if (r.ne === 'ders_arsivle' || r.ne === 'ders_arsiv_cikar') ayr = hx(a.ad || a.kod || r.hedef) + (a.not ? ' · ' + hx(a.not) : '');
       else if (r.ne === 'ders_secimi_karar') ayr = kisiAd(kisi(a.ogretmen)) + ' · ' + hx(ders(a.ders).ad) + ' · ' + (a.onay ? 'onaylandı' : 'reddedildi');
       return '<tr><td><small>' + new Date(r.zaman).toLocaleString('tr-TR') + '</small></td><td>' + kim + '</td><td>' + hx(NE[r.ne] || r.ne) + '</td><td>' + ayr + '</td></tr>';
     }).join('');
@@ -774,10 +856,64 @@ function initHesapPanel() {
       sonra(sec(sb.from('profiller').update({ ad_soyad: v }).eq('id', P.id).select()));
       return;
     }
+    if (a === 'davet-kopya') {
+      var uUrl = b.dataset.url || (location.origin + location.pathname.replace(/[^/]*$/, '') + 'giris.html');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(uUrl).then(function () {
+          var eski = b.textContent; b.textContent = 'Link Kopyalandı ✓';
+          setTimeout(function () { b.textContent = eski; }, 1800);
+        }, function () { prompt('Öğretmen kayıt bağlantısı:', uUrl); });
+      } else { prompt('Öğretmen kayıt bağlantısı:', uUrl); }
+      return;
+    }
     b.disabled = true;
     if (a === 'sec') sonra(sec(sb.from('ogretmen_ders').insert({ ogretmen_id: P.id, ders_id: id }).select('id')));
     else if (a === 'secim-geri') sonra(sec(sb.from('ogretmen_ders').delete().eq('id', id).select('id')));
     else if (a === 'durum') sonra(rpc('hesap_durumu', { hedef: id, yeni_durum: b.dataset.durum }));
+    else if (a === 'ogretmen-cikar') {
+      var oad = b.dataset.ad || 'Bu öğretmen';
+      if (!confirm('“' + oad + '” tüm bilgi evlerinden çıkarılıp hesabı pasife alınsın mı?\n\nEski şube, yoklama ve öğrenci kayıtları korunur.')) { b.disabled = false; return; }
+      sonra(rpc('ogretmen_cikar', { p_kisi: id }).catch(function (err) {
+        if (String(err && err.message || '').indexOf('ogretmen_cikar') >= 0) {
+          return rpc('hesap_durumu', { hedef: id, yeni_durum: 'pasif' });
+        }
+        throw err;
+      }));
+    }
+    else if (a === 'ogretmen-ekle') {
+      var yAd = (document.getElementById('yo-ad').value || '').trim();
+      var yEp = (document.getElementById('yo-eposta').value || '').trim().toLowerCase();
+      var ySf = (document.getElementById('yo-sifre').value || '').trim();
+      var yKrEl = document.getElementById('yo-kurum'), yKr = yKrEl ? yKrEl.value : '';
+      var yDrEl = document.getElementById('yo-ders'), yDr = yDrEl ? yDrEl.value : '';
+      var yUnEl = document.getElementById('yo-unvan'), yUn = yUnEl ? yUnEl.value : 'ogretmen';
+      var yDur = document.getElementById('yo-durum');
+      if (yAd.length < 2) { alert('Öğretmenin adını ve soyadını yaz.'); b.disabled = false; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(yEp)) { alert('Geçerli bir e-posta adresi yaz.'); b.disabled = false; return; }
+      if (ySf.length < 6) { alert('Geçici şifre en az 6 karakter olmalıdır.'); b.disabled = false; return; }
+      if (yDur) yDur.textContent = 'Öğretmen hesabı oluşturuluyor…';
+      var tmpSb = window.supabase.createClient(DA_AYAR.url, DA_AYAR.key, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'da_tmp_reg_' + Date.now() }
+      });
+      sonra(tmpSb.auth.signUp({ email: yEp, password: ySf, options: { data: { ad_soyad: yAd } } }).then(function (res) {
+        if (res.error) throw res.error;
+        var uid = res.data && res.data.user ? res.data.user.id : null;
+        if (!uid) throw new Error('Hesap oluşturulamadı; e-posta zaten kayıtlı olabilir.');
+        return new Promise(function (ok) { setTimeout(ok, 450); }).then(function () {
+          return rpc('ogretmen_kurum_ve_ders_ata', {
+            p_kisi: uid, p_ad_soyad: yAd, p_kurum: yKr || null, p_ders: yDr || null, p_unvan: yUn || 'ogretmen', p_zumre: P.zumre_id || null
+          }).catch(function (err) {
+            if (String(err && err.message || '').indexOf('ogretmen_kurum_ve_ders_ata') >= 0) {
+              return rpc('hesap_durumu', { hedef: uid, yeni_durum: 'aktif', p_unvan: yUn || 'ogretmen', p_zumre: P.zumre_id || null })
+                .then(function () { if (yKr) return rpc('kurum_uyelik', { p_kurum: yKr, p_kisi: uid, p_gorev: 'ogretmen', p_ekle: true }); });
+            }
+            throw err;
+          });
+        });
+      }).then(function () {
+        alert('Öğretmen eklendi ve aktif edildi ✓\n\nAd Soyad: ' + yAd + '\nE-posta: ' + yEp + '\nGeçici Şifre: ' + ySf + '\n\nBu bilgileri öğretmene iletebilirsin (ilk girişte şifresini değiştirebilir).');
+      }));
+    }
     else if (a === 'onayla') {
       var tr = b.closest('tr'), u1 = tr.querySelector('select[data-f="unvan"]'), z1 = tr.querySelector('select[data-f="zumre"]');
       var k1 = tr.querySelector('select[data-f="kurum"]');
@@ -787,8 +923,24 @@ function initHesapPanel() {
     else if (a === 'kurum-kaydet') {
       var dk = b.closest('details');
       var kad = dk ? dk.querySelector('[data-kr="ad"]').value : document.getElementById('kurum-yeni').value;
-      if (!kad.trim()) { alert('Kurum adını yaz.'); b.disabled = false; return; }
+      if (!kad.trim()) { alert('Bilgi evi / kurum adını yaz.'); b.disabled = false; return; }
       sonra(rpc('kurum_kaydet', { p_id: id || null, p_ad: kad, p_aktif: dk ? dk.querySelector('[data-kr="aktif"]').checked : true }));
+    }
+    else if (a === 'kurum-sil') {
+      var kAd = b.dataset.ad || 'Bu bilgi evi';
+      if (!confirm('“' + kAd + '” bilgi evini kalıcı olarak çıkarmak istiyor musun?\n\nNot: Bağlı şubesi varsa veri güvenliği için silmeye izin verilmez; o durumda Aktif kutusunu kaldırıp pasife alabilirsin.')) { b.disabled = false; return; }
+      sonra(rpc('kurum_sil', { p_id: id }));
+    }
+    else if (a === 'ders-arsiv') {
+      var arsivAl = b.dataset.arsiv === '1', dAd = b.dataset.ad || 'Bu müfredat';
+      var not = null;
+      if (arsivAl) {
+        not = prompt('“' + dAd + '” müfredatını arşive alıyorsun.\nİsteğe bağlı arşiv notu yaz (ör. 2025-2026 dönemi tamamlandı):', '');
+        if (not === null) { b.disabled = false; return; }
+      } else {
+        if (!confirm('“' + dAd + '” müfredatını arşivden çıkarıp tekrar aktif etmek istiyor musun?')) { b.disabled = false; return; }
+      }
+      sonra(rpc('ders_arsivle', { p_ders_id: id, p_arsiv: arsivAl, p_not: not || null }));
     }
     else if (a === 'kurum-uye') sonra(rpc('kurum_uyelik', { p_kurum: b.dataset.kurum, p_kisi: id, p_gorev: b.dataset.gorev, p_ekle: b.dataset.ekle === '1' }));
     else if (a === 'kurum-uye-ekle') {

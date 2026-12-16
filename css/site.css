@@ -834,6 +834,20 @@ body:not(.tmode) .flow{display:none}
 .sg-kukla{border-left:4px solid #0f7b4f}
 .excel-kutu{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:14px 16px;margin-bottom:14px}
 .excel-oniz{background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px}
+.ogr-form-kutu input[type=email],.ogr-form-kutu select{
+  font:inherit;font-size:14.5px;font-weight:400;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);width:100%}
+.hesap-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:12px}
+.hesap-kart{background:#fff;border:1.5px solid var(--line);border-top:5px solid #2563eb;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+.hesap-kart.sc{border-top-color:#f59e0b;background:linear-gradient(180deg,#fffbeb 0%,#fff 40%)}
+.hesap-kart.tk{border-top-color:#0f7b4f;background:linear-gradient(180deg,#f0fdf4 0%,#fff 40%)}
+.hesap-bas{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hesap-bas h3{margin:0;font-family:var(--serif);font-size:18px;color:var(--ink)}
+.hesap-satir{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:14px}
+.hesap-satir span{color:var(--mut,#64748b);font-size:13px;min-width:110px}
+.hesap-satir b{flex:1;min-width:100px;word-break:break-word;color:var(--ink)}
+.hesap-satir .btn{font-size:12.5px;padding:4px 9px}
+.sifre-kod{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+.hesap-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 
 
 
