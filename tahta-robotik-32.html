@@ -11,7 +11,7 @@
 <div class="board" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-32.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 32 · Yıl Sonu Robotik Projesi: Problem, Devre ve 3D Planlama</span>
+    <span class="btitle">Oturum 32 · Micro:bit Kullanımı</span>
     <span class="blinks tonly" data-sk="robotik-32" hidden></span>
     <span class="bnav">
       <span id="cnt">1 / 6</span>
@@ -20,44 +20,40 @@
     </span>
   </div>
   <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
-  <h2>Yıl Sonu Robotik Projesi: Problem, Devre ve 3D Planlama</h2>
-  <p class="lead">2. dönem boyunca öğrenilen 3D tasarım, temel elektronik, sensör ve motor becerilerini gerçek bir günlük yaşam sorununa çözüm üreten bütünleşik bir robotik projede planlamak.</p>
-  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Yıl Sonu Robotik Projesi: Problem, Dev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 32</text><text x="74" y="150" text-anchor="middle" font-size="52">🚀</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Yıl Sonu Robotik Projesi: Problem, Dev</text><text x="132" y="164" font-size="17" fill="#413a32">Bütünleşik Sistem Tasarımı (Mekanik 3D Gövde + Elektroni</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-  <p class="qbig">Başlangıçta (setup) ve Süresiz (loop) blokları arasındaki fark tüm kodlama ortamlarında neden aynıdır?</p>
+  <h2>Micro:bit Kullanımı</h2>
+  <p class="lead">Farklı bir mikrodenetleyici kartı olan BBC Micro:bit'i tanımak; 5×5 LED matris ekranı ve A/B butonlarını blok kodlarla programlamak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Micro:bit Kullanımı"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 32</text><text x="74" y="150" text-anchor="middle" font-size="52">📟</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Micro:bit Kullanımı</text><text x="132" y="164" font-size="17" fill="#413a32">Farklı bir mikrodenetleyici kartı olan BBC Micro:bit&#x27;i tanım</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Başlangıçta ve süresiz blokları arasındaki fark nedir?</p>
 </div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
   <span class="kno">Kavram 1</span>
-  <h2>Robotik Sistemin 3 Ayağı</h2>
-  <p class="lead">Gerçek bir robotik ürün 3 parçadan oluşur ve üçünü de bu yıl öğrendin!</p>
+  <h2>BBC Micro:bit Kartı</h2>
+  <p class="lead">Üzerinde 25 adet LED'den oluşan 5×5 ekran, A ve B butonları, sıcaklık, pusula ve ivme sensörü bulunan cep bilgisayarıdır.</p>
   <div class="krow">
-    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Robotik Sistemin 3 Ayağı"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🚀</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Robotik Sistemin 3 Ayağı</text><text x="132" y="164" font-size="17" fill="#413a32">Gerçek bir robotik ürün 3 parçadan oluşur ve üçünü de bu</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-    <ul class="ex"><li>1. Mekanik (3D Gövde — Modül 5)</li><li>2. Elektronik (Devre, Sensör, Motor — Modül 6–7)</li><li>3. Yazılım (Algoritma, Koşul, Değişken — 1. ve 2. Dönem)</li></ul>
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="BBC Micro:bit Kartı"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">📟</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">BBC Micro:bit Kartı</text><text x="132" y="164" font-size="17" fill="#413a32">Üzerinde 25 adet LED&#x27;den oluşan 5×5 ekran, A ve B butonları,</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>5×5 LED matrisi standart İngilizce ASCII karakter tablosunu kullandığı için Ü, İ, Ç, Ş, Ğ yerine U, I, C, S, G yazılır!</li></ul>
   </div>
-  <p class="hand"><b>Parmak kaldır:</b> Bu 3 ayaktan biri eksik olursa projemiz neden yarım kalır?</p>
-</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
-  <span class="kno">Kavram 2</span>
-  <h2>Farklı Kartlar, Aynı Mantık</h2>
-  <p class="lead">Arduino UNO, Micro:bit veya Raspberry Pi — donanım değişse de algoritma ve kodlama mantığı hep aynıdır!</p>
-  <div class="krow">
-    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Farklı Kartlar, Aynı Mantık"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🚀</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Farklı Kartlar, Aynı Mantık</text><text x="132" y="164" font-size="17" fill="#413a32">Arduino UNO, Micro:bit veya Raspberry Pi — donanım değiş</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-    <ul class="ex"><li>Scratch 'yeşil bayrak / sürekli' = Arduino 'setup / loop' = Micro:bit 'başlangıçta / süresiz'.</li></ul>
-  </div>
-  <p class="hand"><b>Parmak kaldır:</b> Micro:bit ekranı İngilizce karakter seti kullandığı için neden Ü, İ, Ç harflerini doğrudan göstermez?</p>
+  <p class="hand"><b>Parmak kaldır:</b> Başlangıçta ve süresiz blokları arasındaki fark nedir? Micro:bit neden 'Ü, İ, Ç' harflerini göstermedi?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Bloklar ↔ Arduino / Micro:bit Kodu</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">başlangıçta <span class="sb-val">on start</span></div><div class="sb-blk sb-looks sb-i1">simge göster [♥ Kalp]</div><div class="sb-blk sb-looks sb-i1">dize göster <span class="sb-val">MERHABA</span></div><div class="sb-blk sb-events">süresiz <span class="sb-val">forever</span></div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">A düğmesine basıldı mı?</span> ise</div><div class="sb-blk sb-looks sb-i2">simge göster [☺ Gülen Yüz]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">B düğmesine basıldı mı?</span> ise</div><div class="sb-blk sb-looks sb-i2">simge göster [★ Yıldız]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div>
+  <p class="note">Micro:bit'in 'başlangıçta' bloğu = Arduino void setup(), 'süresiz' bloğu = void loop()! Bütün mikrodenetleyiciler aynı mantıkla çalışır.</p>
 </div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Adım Adım Uygulama</h2>
   <div class="krow one">
-    <ol class="steps"><li>Proje temanı seç: Günlük hayattan çözmek istediğin bir problem belirle (Akıllı Çöp Kutusu, Akıllı Ev, Akıllı Otopark, Akıllı Yaya Geçidi vb.).</li><li>Giriş – İşlem – Çıkış tablosunu doldur: Kâğıdına hangi sensörü hangi pine, hangi LED/Buzzer/Motoru hangi pine bağlayacağını pin numaralarıyla yaz.</li><li>3D dış gövde taslağını oluştur: Tinkercad 3D'de projenin sensör ve LED yuvaları olan sade bir kasa modelini başlat.</li><li>Micro:bit bonus keşfini yap: Tinkercad Circuits'te 1 Micro:bit ekleyip 'başlangıçta' bloğuyla ekranda gülen yüz göstererek Arduino ile benzerliğini gözlemle.</li></ol>
+    <ol class="steps"><li>Tinkercad Circuits veya MakeCode'da Micro:bit aç: Bileşenlerden BBC Micro:bit'i sahneye ekle ve Kod penceresini aç.</li><li>LED ekrana simge ve kayan yazı yazdır: Başlangıçta kalp simgesi ve kendi adını (İngilizce karakterlerle) kaydır.</li><li>A ve B butonlarıyla etkileşim ekle: A'ya basınca gülen yüz, B'ye basınca yıldız veya zar sayısı (1–6 rastgele) göster!</li></ol>
     
   </div>
-  <p class="note">Planlama İpucu: Aynı pin numarasını iki farklı elemana yazmadığından emin olmak için her elemanın yanına kullandığı pin numarasını not et!</p>
+  <p class="note">Türkçe harfler ekranda boşluk çıkıyorsa Ü→U, İ→I, Ş→S, Ç→C, Ö→O, Ğ→G harflerini kullan.</p>
 </div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>Proje temanı seç</li><li><span class="box"></span>Giriş – İşlem – Çıkış tablosunu doldur</li><li><span class="box"></span>3D dış gövde taslağını oluştur</li><li><span class="box"></span>Micro:bit bonus keşfini yap</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
-  <p class="note"><b>Erken bitirene:</b> Projene ikinci bir güvenlik veya enerji tasarrufu kuralı ekle (ör. Akıllı Çöp Kutusu 5 saniye sonra kapağı otomatik kapatsın!).</p>
+  <ul class="check"><li><span class="box"></span>Tinkercad Circuits veya MakeCode'da Micro:bit aç</li><li><span class="box"></span>LED ekrana simge ve kayan yazı yazdır</li><li><span class="box"></span>A ve B butonlarıyla etkileşim ekle</li><li><span class="box"></span>Çalışmamı test edip kaydettim.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Micro:bit sallandığında (on shake) 1 ile 6 arasında rastgele sayı gösteren Dijital Zar yap!</p>
 </div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>
-  <p class="qbig">Gelecek yıl 2. Seviyede bu devreleri gerçek kart ve kablolarla kurarken en çok hangi projeyi yapmak istersin?</p>
-  <p class="note">Sonraki hafta köprüsü: 33. haftada bugün planladığın devreyi kurup kodlayacak, Seri Monitör ile hata ayıklayıp çalışır simülasyon prototipine dönüştüreceksin!</p>
+  <p class="qbig">Micro:bit neden 'Ü, İ, Ç' harflerini göstermedi?</p>
+  <p class="note">Çalışmanı portfolyona kaydetmeyi unutma!</p>
 </div></section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -71,7 +67,7 @@
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initBoard();initLinks();</script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Öğrenci · Oturum 7 · Etkileşimli Hikâye: Haber Salma ve Sahne Geçişleri · Ders Atölyesi</title>
+<title>Öğrenci · Oturum 7 · İlk Animasyonum · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -11,67 +11,59 @@
 <div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-7.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 7 · Etkileşimli Hikâye: Haber Salma ve Sahne Geçişleri</span>
+    <span class="btitle">Oturum 7 · İlk Animasyonum</span>
     <span class="bnav">
-      <span id="cnt">1 / 7</span>
+      <span id="cnt">1 / 6</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="sstep on" data-i="0">
   <span class="sno">Başlamadan</span>
-  <h2>Oturum 7 · Etkileşimli Hikâye: Haber Salma ve Sahne Geçişleri</h2>
-  <p class="slead">Kuklalar arası senkronizasyonu 'haber salma' (broadcast) bloklarıyla kurmak; tıklama olayları, çoklu dekor geçişleri ve 3. haftada arşivlenen görsellerle etkileşimli hikâye üretmek. Geçen haftadan bağlantı: 3. haftada 'Gorseller' klasörüne indirdiğimiz .png/.jpg dosyalarını + 5. haftanın koordinat/süzülme + 6. haftanın kılık animasyonu ve döngülerini birleştirir!</p>
+  <h2>Oturum 7 · İlk Animasyonum</h2>
+  <p class="slead">Scratch 3.0'da döngü blokları, kenardan sekme, dönüş stili ve çoklu kuklalarla 'Canlı Akvaryum' animasyonunu oluşturmak.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 6</span>
-  <h2>İki dekor hazırla</h2>
-  <p class="slead">Sahne'ye tıkla → Dekorlar sekmesinden 1. sahne (ör. 'City' veya 3. haftada indirdiğin görsel) ve 2. sahne ('Space') ekle.</p>
+  <span class="sno">Adım 1 / 5</span>
+  <h2>Akvaryum dekorunu ve kuklaları yükle</h2>
+  <p class="slead">Canlı Akvaryum dekoru ile Turuncu Balık, Mavi Balık ve Yengeç kuklalarını ekle.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="İki dekor hazırla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">İki dekor hazırla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Sahne&#x27;ye tıkla → Dekorlar sekmesinden 1. sahne (ör. &#x27;City&#x27;</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> 3. haftadaki görseli eklemek için 'Dekor Yükle' simgesine tıkla.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Akvaryum dekorunu ve kuklaları yükle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Akvaryum dekorunu ve kuklaları yükle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Canlı Akvaryum dekoru ile Turuncu Balık, Mavi Balık ve Yen</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Kedi kuklasını çöp kutusundan silebilirsin.</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 6</span>
-  <h2>Karakter ve fırlat düğmesi ekle</h2>
-  <p class="slead">Astronot, Roket ve 'Button2' (üzerine 'FIRLAT' yaz) kuklalarını ekle.</p>
+  <span class="sno">Adım 2 / 5</span>
+  <h2>Her kuklaya ayrı hareket döngüsü yaz</h2>
+  <p class="slead">Balıkları farklı hız ve açılarla yüzdür, yengeci kum tabanında yürüt.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Karakter ve fırlat düğmesi ekle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Karakter ve fırlat düğmesi ekle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Astronot, Roket ve &#x27;Button2&#x27; (üzerine &#x27;FIRLAT&#x27; yaz) kuklal</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Düğmenin üstüne yazı yazmak için Kostümler sekmesinden 'T' (Metin) aracını seç.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Her kuklaya ayrı hareket döngüsü yaz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Her kuklaya ayrı hareket döngüsü yaz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Balıkları farklı hız ve açılarla yüzdür, yengeci kum taban</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Her kuklanın kendi kod alanı vardır; önce sağ alttan kuklayı seç!</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 6</span>
-  <h2>Haber salma köprüsünü kur</h2>
-  <p class="slead">Button2'ye tıklanınca 'uzay_sahnesi' haberini sal ve düğmeyi gizle. Rokete 'uzay_sahnesi haberi gelince' dekoru değiştir ve 20 defa y'yi +10 değiştir.</p>
+  <span class="sno">Adım 3 / 5</span>
+  <h2>Animasyonu test et ve portfolyona kaydet</h2>
+  <p class="slead">Projeyi .sb3 olarak indirip Öğrenci Portfolyona yükle.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Haber salma köprüsünü kur"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Haber salma köprüsünü kur</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Button2&#x27;ye tıklanınca &#x27;uzay_sahnesi&#x27; haberini sal ve düğme</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Haber adını yazarken Türkçe karakterde tutarlı ol (ör. uzay_sahnesi).</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Animasyonu test et ve portfolyona kaydet"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Animasyonu test et ve portfolyona kaydet</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Projeyi .sb3 olarak indirip Öğrenci Portfolyona yükle.</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Balıklardan biri ters dönüyorsa 'dönüş stilini sol-sağ yap' bloğunu ekle.</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 6</span>
-  <h2>Başlangıç sıfırlamasını unutma!</h2>
-  <p class="slead">Yeşil bayrak tıklandığında 1. dekora geç ve tüm 1. sahne kuklalarına 'göster' bloğunu koy.</p>
-  <button class="say" type="button" data-tts="1">
-    <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Başlangıç sıfırlamasını unutma!"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Başlangıç sıfırlamasını unutma!</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Yeşil bayrak tıklandığında 1. dekora geç ve tüm 1. sahne k</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Test et: Hikâye bitince yeşil bayrağa tekrar bas, her şey en başa dönüyor mu?</p>
-</section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 6</span>
+  <span class="sno">Adım 4 / 5</span>
   <h2>Kodları İncele ve Karşılaştır</h2>
-  <p class="slead">Sarmal bağlantı: Roketin kalkışında 5. haftanın başlangıç koordinatını, 6. haftanın sonlu döngüsü ('20 defa tekrarla') ve 'sonraki kılık' animasyonunu yeniden kullandık!</p>
+  <p class="slead">Dönüş stilini 'sol-sağ' yapmazsan balık kenardan döndüğünde sırt üstü (ters) yüzer!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Fırlat Düğmesi]</div><div class="sb-blk sb-looks"><span class="sb-val">Başlangıç</span> dekoruna geç</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-events">bu kuklaya tıklandığında  [Fırlat Düğmesi]</div><div class="sb-blk sb-events"><span class="sb-val">uzay_sahnesi</span> haberini sal</div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-events"><span class="sb-val">uzay_sahnesi</span> haberi gelince  [Roket Kuklası]</div><div class="sb-blk sb-looks"><span class="sb-val">Space</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-130</span> konumuna git</div><div class="sb-blk sb-control"><span class="sb-val">20</span> defa tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">10</span> değiştir</div><div class="sb-blk sb-looks sb-i1">sonraki kılık</div><div class="sb-blk sb-end">son</div></div></div>
-  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: Yeşil bayrağa 2. kez bastığında 'FIRLAT' düğmesi kayıp mı? Çünkü gizledin ama yeşil bayrakta 'göster' bloğunu eklemeyi unuttun!</p>
-</section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 6</span>
+  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">-150</span> y: <span class="sb-val">50</span> konumuna git</div><div class="sb-blk sb-motion">dönüş stilini <span class="sb-val">sol-sağ</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">5</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-end">son</div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Balık yerinde titriyorsa 'konumuna git' bloğunu yanlışlıkla 'sürekli tekrarla' içine koymuşsundur.</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 5</span>
   <h2>Yıldızlı Meydan Okuma</h2>
-  <p class="slead">Hikâyene 3. bir sahne ('Gezegen') ekle ve roket yukarı ulaştığında yeni bir haber ('gezegen_inis') salarak 3. sahneye geçsin!</p>
+  <p class="slead">Akvaryuma yukarı doğru yavaşça yükselen bir baloncuk kuklası ve su altı sesi ekle!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Hikâyene 3. bir sahne (&#x27;Gezegen&#x27;) ekle ve roket yukarı u</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Akvaryuma yukarı doğru yavaşça yükselen bir baloncuk kuklası</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
@@ -86,7 +78,7 @@
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initSteps();</script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Öğrenci · Oturum 9 · Operatörler ve Açı Fiziği: Top Sektirme Oyunu · Ders Atölyesi</title>
+<title>Öğrenci · Oturum 9 · Top Sektirme Oyunu · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -11,67 +11,59 @@
 <div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-9.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 9 · Operatörler ve Açı Fiziği: Top Sektirme Oyunu</span>
+    <span class="btitle">Oturum 9 · Top Sektirme Oyunu</span>
     <span class="bnav">
-      <span id="cnt">1 / 7</span>
+      <span id="cnt">1 / 6</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="sstep on" data-i="0">
   <span class="sno">Başlamadan</span>
-  <h2>Oturum 9 · Operatörler ve Açı Fiziği: Top Sektirme Oyunu</h2>
-  <p class="slead">Matematiksel ve rastgele sayı operatörlerini, yön/açı kontrolünü ve fare koordinat takibini kullanarak klasik Pong (Top Sektirme) oyununu programlamak. Geçen haftadan bağlantı: 6. haftanın 'kenara geldiyse sektir' döngüsü + 8. haftanın 'eğer ... değiyor mu?' çarpışma algılaması + 7. haftanın 'Oyun Bitti' haber salması birleşir!</p>
+  <h2>Oturum 9 · Top Sektirme Oyunu</h2>
+  <p class="slead">Matematiksel ve rastgele sayı operatörlerini, açı kontrolünü ve fare koordinat takibini kullanarak Top Sektirme (Pong) oyununu kodlamak.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 6</span>
-  <h2>Sahne ve 3 kuklayı ekle</h2>
-  <p class="slead">'Neon Tunnel' dekorunu seç. 'Ball' (Top), 'Paddle' (Raket) ve 'Line' (alt kenara kırmızı çizgi, y:-170) kuklalarını ekle.</p>
+  <span class="sno">Adım 1 / 5</span>
+  <h2>Neon Saha, Raket ve Topu yükle</h2>
+  <p class="slead">Yukarıdaki 3 varlığı indirip Scratch'e yükle.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Sahne ve 3 kuklayı ekle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Sahne ve 3 kuklayı ekle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">&#x27;Neon Tunnel&#x27; dekorunu seç. &#x27;Ball&#x27; (Top), &#x27;Paddle&#x27; (Raket)</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Line kuklasını sahnenin en altına yerleştir.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Neon Saha, Raket ve Topu yükle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Neon Saha, Raket ve Topu yükle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Yukarıdaki 3 varlığı indirip Scratch&#x27;e yükle.</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Raket y=-135 konumunda sabit durmalı.</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 6</span>
+  <span class="sno">Adım 2 / 5</span>
   <h2>Raketi fareye bağla</h2>
-  <p class="slead">Paddle kuklasında yeşil bayrak → 'x:0 y:-145 konumuna git' → 'sürekli tekrarla' içinde 'x konumunu farenin x'i yap'.</p>
+  <p class="slead">Raket kuklasında sürekli olarak 'x konumunu farenin x'i yap' bloğunu çalıştır.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Raketi fareye bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Raketi fareye bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Paddle kuklasında yeşil bayrak → &#x27;x:0 y:-145 konumuna git&#x27;</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Raket sadece sağa-sola kaymalı, yukarı çıkmamalı.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Raketi fareye bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Raketi fareye bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Raket kuklasında sürekli olarak &#x27;x konumunu farenin x&#x27;i ya</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Böylece raket sadece sağa-sola kayar.</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 6</span>
-  <h2>Topun hareketi ve sekmesini yaz</h2>
-  <p class="slead">Ball kuklasında '45 yönüne yönel' + sürekli '10 adım git' + 'kenara geldiyse sektir'. Rakete değerse rastgele 160–200° dön ve 15 adım uzaklaş.</p>
+  <span class="sno">Adım 3 / 5</span>
+  <h2>Top sekme ve bitiş kodunu yaz</h2>
+  <p class="slead">Top rakete değince rastgele açıyla dönüp uzaklaşsın; kırmızı çizgiye değince dursun.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Topun hareketi ve sekmesini yaz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Topun hareketi ve sekmesini yaz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Ball kuklasında &#x27;45 yönüne yönel&#x27; + sürekli &#x27;10 adım git&#x27; </text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> 15 adım uzaklaşma bloğu topun raketin içine sıkışmasını önler.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Top sekme ve bitiş kodunu yaz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Top sekme ve bitiş kodunu yaz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Top rakete değince rastgele açıyla dönüp uzaklaşsın; kırmı</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Dosyayı kaydet ve portfolyona yükle!</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 6</span>
-  <h2>Kırmızı çizgi ve bitişi ekle</h2>
-  <p class="slead">Top 'Line' kuklasına değerse 'oyun_bitti' haberini sal ve 'tümünü durdur'.</p>
-  <button class="say" type="button" data-tts="1">
-    <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Kırmızı çizgi ve bitişi ekle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Kırmızı çizgi ve bitişi ekle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Top &#x27;Line&#x27; kuklasına değerse &#x27;oyun_bitti&#x27; haberini sal ve </text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Kaydet: 'Scratch_Projelerim/hafta09_top_sektirme.sb3'.</p>
-</section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 6</span>
+  <span class="sno">Adım 4 / 5</span>
   <h2>Kodları İncele ve Karşılaştır</h2>
-  <p class="slead">Kaydetmeyi unutma: 10. haftada sıfırdan başlamayacağız; tam olarak bu 'hafta09_top_sektirme.sb3' dosyasını açıp Puan ve Süre ekleyeceğiz!</p>
+  <p class="slead">Bu dosyayı mutlaka kaydet! Gelecek hafta (Oturum 10) aynı oyunun üstüne Süre ve Puan ekleyeceğiz.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Raket Kuklası]</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-145</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1">x konumunu <span class="sb-val">farenin x'i</span> yap</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Top Kuklası]</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">120</span> konumuna git</div><div class="sb-blk sb-motion"><span class="sb-val">45</span> yönüne yönel</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">10</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Raket</span> değiyor mu?</span> ise</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Pop</span> sesini başlat</div><div class="sb-blk sb-motion sb-i2">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i2"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">KırmızıÇizgi</span> değiyor mu?</span> ise</div><div class="sb-blk sb-events sb-i2"><span class="sb-val">oyun_bitti</span> haberini sal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">tümünü</span> durdur</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div>
-  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: Top raketin üstünde titreyip sıkışıyorsa, dönüş bloğunun hemen altına '15 adım git' ve '0.1 sn bekle' ekle.</p>
-</section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 6</span>
+  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Top]</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">120</span> konumuna git</div><div class="sb-blk sb-motion"><span class="sb-val">45</span> yönüne yönel</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">9</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Neon Raket</span> değiyor mu?</span> ise</div><div class="sb-blk sb-motion sb-i2">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i2"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Top raketin içinde takılıp titriyorsa döndükten hemen sonra '15 adım git' bloğunu ekle.</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 5</span>
   <h2>Yıldızlı Meydan Okuma</h2>
-  <p class="slead">Top rakete her çarptığında 'renk etkisini 25 değiştir' bloğuyla topun rengini değiştir ve oyun alanına üstten çarptığında seken 1 tane bonus kutu ekle!</p>
+  <p class="slead">Top rakete her çarptığında renk değiştirsin ve güzel bir ses efekti çalsın!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Top rakete her çarptığında &#x27;renk etkisini 25 değiştir&#x27; b</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Top rakete her çarptığında renk değiştirsin ve güzel bir ses</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
@@ -86,7 +78,7 @@
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initSteps();</script>

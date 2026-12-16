@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oturum 31 · DC Motor ve Servo Motor: Akıllı Otopark Bariyeri · Ders Atölyesi</title>
+<title>Oturum 31 · DC Motor ve Servo Motor Kullanımı · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -23,8 +23,8 @@
 <main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
   <section class="shead">
     <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri · Oturum 31</span>
-    <h1>DC Motor ve Servo Motor: Akıllı Otopark Bariyeri</h1>
-    <p class="aim">Eyleyici (motor) çeşitlerinden Servo Motor (hassas açı) ve DC Motor (sürekli dönüş) farkını kavramak; 30. haftanın mesafe sensörünü Servo Motorla birleştirerek Otomatik Otopark Bariyeri yapmak.</p>
+    <h1>DC Motor ve Servo Motor Kullanımı</h1>
+    <p class="aim">DC motorun dönüş yönü ve hızını (PWM `analogWrite`), Servo motorun ise 0°–180° açı konumunu Arduino ile programlamak.</p>
     <div class="actions">
       <a class="btn primary" href="tahta-robotik-31.html">Tahta sunumunu aç</a>
       <a class="btn tonly" href="ogretmen.html?o=robotik-31" hidden>Öğretmen notu</a>
@@ -47,7 +47,7 @@
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="arac" data-need="arac">
   <span class="fno">3</span>
-  <span class="ftxt"><b>Tinkercad Circuits (Blok + Metin) görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
+  <span class="ftxt"><b>Tinkercad Circuits (Arduino) görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
   <a class="fgo" href="https://www.tinkercad.com/" target="_blank" rel="noopener" data-href="https://www.tinkercad.com/">Aç</a>
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="kahoot" data-need="kahoot">
@@ -73,86 +73,45 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel">
-    <h3>Sarmal bağlantı haritası</h3>
-    <div class="spiral-grid">
-      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>30. haftadaki HC-SR04 Mesafe Sensörü + Yeşil/Kırmızı LED devresine bugün Servo Motor ekleyerek gerçek hareketli bir robotik mekanizma kurar!</p></div>
-      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>Eyleyici (Actuator) kavramı · Servo Motor (0°–90°–180° hassas açı, #include &lt;Servo.h&gt;) · DC Motor (sürekli dönüş &amp; PWM hız) · Sensör → Beyin → Motor tam robotik döngüsü!</p></div>
-      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>Artık bir robotun 3 ana parçasına da (Sensör + Mikrodenetleyici + Motor) hâkimsin! 32–34. haftalarda 2. Dönem Bütünleşik Robotik Bitirme Projeni tasarlayıp sergileyeceksin!</p></div>
-    </div>
-    <p class="std-tag"><b>Müfredat Referansı:</b> MEGEP Motorlar · MEGEP Mikrodenetleyici Uygulamaları · 1. Seviye Hareket &amp; Motor Modülü</p>
-  </section>
-<section class="panel" id="kodlar">
+  <section class="panel" id="kodlar">
     <h3>Örnek Kod Blokları ve Arduino C++ Karşılığı</h3>
     <div class="ctabs" role="tablist">
       <button type="button" class="on" data-cv="both">Yan Yana (Blok + Metin)</button>
       <button type="button" data-cv="blk">Sadece Bloklar</button>
       <button type="button" data-cv="ard">Sadece Arduino C++</button>
-    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Bariyer]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">mesafe</span> değişkenini [Trig:6 Echo:7 sensöründen cm oku] yap</div><div class="sb-blk sb-control sb-i1">eğer &lt;<span class="sb-val">mesafe</span> <span class="sb-bool"> <span class="sb-val">30</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Yeşil LED<span class="sb-val">8</span>=YÜKSEK · Kırmızı LED<span class="sb-val">10</span>=ALÇAK</div><div class="sb-blk sb-arduino_block sb-i2"><span class="sb-val">3</span> pinindeki servoyu <span class="sb-val">90</span> dereceye döndür  [BARİYER AÇIK]</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">3</span> saniye bekle</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Yeşil LED<span class="sb-val">8</span>=ALÇAK · Kırmızı LED<span class="sb-val">10</span>=YÜKSEK</div><div class="sb-blk sb-arduino_block sb-i2"><span class="sb-val">3</span> pinindeki servoyu <span class="sb-val">0</span> dereceye döndür   [BARİYER KAPALI]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
+    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">void setup()  [DC: Pin 5-6, Servo: Pin 7]</div><div class="sb-blk sb-control">void loop()  [sürekli tekrarla]</div><div class="sb-blk sb-motion sb-i1">DC Motor ileri <span class="sb-val">5 HIGH, 6 LOW</span> → 3 sn</div><div class="sb-blk sb-motion sb-i1">DC Motor geri <span class="sb-val">5 LOW, 6 HIGH</span> → 3 sn</div><div class="sb-blk sb-motion sb-i1">Servo açısını <span class="sb-val">0°</span> → <span class="sb-val">90°</span> → <span class="sb-val">180°</span> yap</div><div class="sb-blk sb-motion sb-i1">PWM hız kontrolü: analogWrite<span class="sb-val">5, 100</span> / <span class="sb-val">6, 200</span></div><div class="sb-blk sb-end">son</div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-robotik31">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="ard-robotik31">// Oturum 31 - Mesafe Sensorlu Akilli Otopark Bariyeri (Servo Motor)
+  <pre class="ard-pre" id="ard-robotik31">// DC Motor (Pin 5-6) ve Servo Motor (Pin 7) Kontrolü
 #include &lt;Servo.h&gt;
-
-const int TRIG_PIN    = 6;
-const int ECHO_PIN    = 7;
-const int YESIL_LED   = 8;
-const int KIRMIZI_LED = 10;
-const int SERVO_PIN   = 3;
-
-Servo bariyer;
-
-long mesafeOkuCm() {
-  digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(2);
-  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);
-  digitalWrite(TRIG_PIN, LOW);
-  long sure = pulseIn(ECHO_PIN, HIGH, 30000);
-  return (sure == 0) ? 400 : (sure / 58);
-}
+Servo servo_7;
 
 void setup() {
-  pinMode(TRIG_PIN, OUTPUT);
-  pinMode(ECHO_PIN, INPUT);
-  pinMode(YESIL_LED, OUTPUT);
-  pinMode(KIRMIZI_LED, OUTPUT);
-  bariyer.attach(SERVO_PIN);
-  bariyer.write(0);   // Baslangicta bariyer kapali (0 derece)
-  Serial.begin(9600);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+  servo_7.attach(7, 500, 2500);
 }
 
 void loop() {
-  long mesafe = mesafeOkuCm();
-  Serial.println(mesafe);
-
-  if (mesafe &lt; 30) {
-    // Arac geldi -&gt; Yesil yak, bariyeri 90 derece ac!
-    digitalWrite(YESIL_LED, HIGH);
-    digitalWrite(KIRMIZI_LED, LOW);
-    bariyer.write(90);
-    delay(3000);
-  } else {
-    // Yol bos -&gt; Kirmizi yak, bariyeri kapat!
-    digitalWrite(YESIL_LED, LOW);
-    digitalWrite(KIRMIZI_LED, HIGH);
-    bariyer.write(0);
-    delay(200);
-  }
+  digitalWrite(5, HIGH); digitalWrite(6, LOW);  delay(3000);
+  digitalWrite(5, LOW);  digitalWrite(6, HIGH); delay(3000);
+  servo_7.write(0);   delay(2000);
+  servo_7.write(90);  delay(2000);
+  servo_7.write(180); delay(2000);
+  analogWrite(5, 100); analogWrite(6, 0);   delay(3000);
+  analogWrite(5, 0);   analogWrite(6, 200); delay(3000);
 }</pre>
-</div></div></div><p class="code-note">Önemli mühendislik notu: Gerçek (fiziksel) DC motorlar fazla akım çektiği için Arduino pinine doğrudan değil motor sürücüyle bağlanır; Tinkercad simülasyonunda küçük mikro servo Pin 3'ten güvenle sürülür.</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-31&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
+</div></div></div><p class="code-note">DC motor sürekli döner (tekerlek/vantilatör), Servo motor tam istediğin açıya (0°–180°) gider (bariyer/robot kol)!</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-31&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
   </section>
-<section class="panel">
-    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk) · Servo mu, DC Motor mu?</b><p>Günlük hayattan karşılaştırma: Vantilatör ve araba tekerleği sürekli döner (DC Motor); otopark bariyeri, robot kolu ve uçak kanadı belirli bir açıya döner (Servo Motor: 0°–180°)!</p></div><div class="f120-card"><b>2. Ders (40 dk) · Proje: Akıllı Otopark Bariyeri</b><p>30. haftadaki HC-SR04 (Pin 6–7) + Kırmızı/Yeşil LED + Mikro Servo Motor (Sinyal→Pin 3, Güç→5V, Toprak→GND). Araç 30 cm'den yaklaşınca Yeşil LED yanar, Servo 90° açılır (3 sn bekler); araç uzaklaşınca Kırmızı yanar, Servo 0° kapanır!</p></div><div class="f120-card"><b>3. Ders (40 dk) · DC Motor Hız Gözlemi (PWM)</b><p>İkinci mini deney: DC motoru simülasyonda 9V/5V ve PWM değeriyle (yavaş / hızlı) döndürüp Servo ile farkını not etme.</p></div></div>
-  </section>
-<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Bariyer açılırken Pin 4'teki Buzzer'dan kısa bir 'hoş geldiniz' bip sesi çalsın ve Seri Monitör'e 'Bariyer Acildi - Geciniz' yazsın!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Hata Avı: Servo kolu hiç dönmüyorsa Sinyal kablosunun Pin 3'e (kodda yazdığın pin numarasıyla birebir aynı pine!) takılı olduğunu ve Güç/Toprak kablolarının 5V/GND'de olduğunu kontrol et!</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Robot kolları, akıllı kapılar ve otopark bariyerleri neden DC motor yerine Servo motor kullanır?</li><li>Araç tam bariyerin altındayken bariyerin kapanmaması için koda nasıl bir güvenlik kuralı eklerdin?</li></ul></section><section class="panel" id="defter">
+<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>28. haftadaki butonu ekleyip butona basınca Servo bariyer 90° açılsın, bırakınca 0° kapansın!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Servo hiç kıpırdamıyorsa güç (kırmızı) ve toprak (kahverengi/siyah) kablolarının 5V/GND bağlantısını kontrol et.</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>DC motor ve Servo motor günlük hayatta hangi cihazlarda kullanılır?</li></ul></section><section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
-      <div class="cbox"><p id="kz">Servo motor ve DC motorun kullanım farklarını ayırt eder; ultrasonik mesafe sensörü ve servo motoru birleştirerek Otomatik Otopark Bariyeri geliştirir.</p>
+      <div class="cbox"><p id="kz">DC motorun yön ve PWM hız kontrolünü, Servo motorun ise 0°–180° açı kontrolünü Arduino ile programlar.</p>
       <button class="cbtn" data-t="kz">Kopyala</button></div>
     </div>
     <div class="copyrow">
       <label>Etkinlik</label>
-      <div class="cbox"><p id="et">Algıla–Düşün–Hareket Et robotik döngüsü kavrandı; HC-SR04, LED ve Mikro Servo ile mesafe kontrollü Otomatik Otopark Bariyeri kodlandı.</p>
+      <div class="cbox"><p id="et">Tinkercad Circuits üzerinde DC motor ve mikro servo motor birlikte bağlanarak yön, hız ve açı kodları simüle edildi.</p>
       <button class="cbtn" data-t="et">Kopyala</button></div>
     </div>
     <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
@@ -160,16 +119,16 @@ void loop() {
 
   <section class="panel">
     <h3>Tahta sunumu sayfaları</h3>
-    <ol class="slidelist"><li><span class="sn">1</span>Açılış: DC Motor ve Servo Motor: Akıllı Otopark Bariyeri</li><li><span class="sn">2</span>Kavram 1: Tam Robotik Döngüsü: Algıla → Düşün → Hareket Et</li><li><span class="sn">3</span>Kavram 2: Servo Motor vs DC Motor</li><li><span class="sn">4</span>Kod İnceleme: Tinkercad Bloklar ↔ Arduino C++</li><li><span class="sn">5</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">6</span>Kontrol listesi</li><li><span class="sn">7</span>Tasarım günlüğü</li></ol>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: DC Motor ve Servo Motor Kullanımı</li><li><span class="sn">2</span>Kavram 1: DC Motor vs Servo Motor</li><li><span class="sn">3</span>Kod İnceleme: Bloklar ↔ Arduino / Micro:bit Kodu</li><li><span class="sn">4</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">5</span>Kontrol listesi</li><li><span class="sn">6</span>Tasarım günlüğü</li></ol>
   </section>
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
-    <p><b>Araç:</b> Tinkercad Circuits (Blok + Metin)</p>
-    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devrenin blok ve Arduino C++ kodları incelenir; bağlantı şeması ve pin haritası kâğıt üzerinde planlanır.</p>
+    <p><b>Araç:</b> Tinkercad Circuits (Arduino)</p>
+    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devre şeması, blok ve Arduino C++ kodları incelenir; bağlantılar deftere çizilir.</p>
   </section>
 
-  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-30.html">&larr; Oturum 30: Ultrasonik Mesafe Sensörü: Akıllı Park Asistanı</a><a href="robotik-32.html">Oturum 32: Yıl Sonu Robotik Projesi: Problem, Devre ve 3D Planlama &rarr;</a></nav>
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-30.html">&larr; Oturum 30: Mesafe Sensörü Kullanımı</a><a href="robotik-32.html">Oturum 32: Micro:bit Kullanımı &rarr;</a></nav>
 </main>
 <footer class="foot">
   <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
@@ -177,7 +136,7 @@ void loop() {
   
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script><script>

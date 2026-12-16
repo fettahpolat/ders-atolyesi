@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Öğrenci · Oturum 29 · Hareket Sensörü (PIR) ve Buzzer: Akıllı Güvenlik Alarmı · Ders Atölyesi</title>
+<title>Öğrenci · Oturum 29 · Hareket Sensörü Kullanımı · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -11,99 +11,81 @@
 <div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-29.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 29 · Hareket Sensörü (PIR) ve Buzzer: Akıllı Güvenlik Alarmı</span>
+    <span class="btitle">Oturum 29 · Hareket Sensörü Kullanımı</span>
     <span class="bnav">
-      <span id="cnt">1 / 7</span>
+      <span id="cnt">1 / 6</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="sstep on" data-i="0">
   <span class="sno">Başlamadan</span>
-  <h2>Oturum 29 · Hareket Sensörü (PIR) ve Buzzer: Akıllı Güvenlik Alarmı</h2>
-  <p class="slead">PIR hareket sensörünün çalışma mantığını kavramak; 28. haftadaki dijital giriş ve if/else karar yapısını kullanarak hareket algılayınca LED + Buzzer ile uyaran Akıllı Güvenlik Alarmı yapmak. Geçen haftadan bağlantı: 28. haftadaki 'digitalRead(5) == 1' ve 'if / else' karar yapısını birebir korur — sadece el butonunun yerine otomatik PIR Hareket Sensörü ve Buzzer ekler!</p>
+  <h2>Oturum 29 · Hareket Sensörü Kullanımı</h2>
+  <p class="slead">PIR hareket sensörünün çalışma mantığını kavramak ve hareket algılandığında LED ile Buzzer'ı çalıştıran akıllı alarm devresi kurmak.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 6</span>
-  <h2>PIR sensörünü doğru bağla</h2>
-  <p class="slead">Bileşenlerden 'PIR Sensörü' ekle. Bacaklarının üzerine fareyle gelip adlarını oku: Sinyal → Pin 5, Güç → 5V, Toprak → GND.</p>
+  <span class="sno">Adım 1 / 5</span>
+  <h2>PIR sensör, LED ve Buzzer devresini kur</h2>
+  <p class="slead">PIR Sinyal'i Pin 5'e, LED'i Pin 3'e, Buzzer'ı Pin 4'e bağla.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="PIR sensörünü doğru bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">PIR sensörünü doğru bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Bileşenlerden &#x27;PIR Sensörü&#x27; ekle. Bacaklarının üzerine far</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Güç ve Toprak bacaklarını ters bağlamamaya çok dikkat et!</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="PIR sensör, LED ve Buzzer devresini kur"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">PIR sensör, LED ve Buzzer devresini kur</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">PIR Sinyal&#x27;i Pin 5&#x27;e, LED&#x27;i Pin 3&#x27;e, Buzzer&#x27;ı Pin 4&#x27;e bağl</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> PIR Güç (+) 5V'a, Toprak (-) GND'ye gitmeli.</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 6</span>
-  <h2>Kırmızı LED ve Piezo Buzzer ekle</h2>
-  <p class="slead">Pin 8'e 220Ω dirençli Kırmızı LED; Pin 4'e Piezo Buzzer'ın (+) bacağını, (−) bacağını GND'ye bağla.</p>
+  <span class="sno">Adım 2 / 5</span>
+  <h2>Alarm kodunu yaz</h2>
+  <p class="slead">Hareket algılanınca LED ve Buzzer 200 ms arayla yanıp sönerek uyarı versin.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Kırmızı LED ve Piezo Buzzer ekle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Kırmızı LED ve Piezo Buzzer ekle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Pin 8&#x27;e 220Ω dirençli Kırmızı LED; Pin 4&#x27;e Piezo Buzzer&#x27;ın</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Buzzer'ın sesi çok yüksek gelirse bilgisayarının sesini kısabilirsin.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Alarm kodunu yaz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Alarm kodunu yaz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Hareket algılanınca LED ve Buzzer 200 ms arayla yanıp söne</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Hareket yoksa alarm susmalı.</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 6</span>
-  <h2>Sirenli if/else kodunu yaz</h2>
-  <p class="slead">Bloklar + Metin ile '5 dijital pini oku = 1 ise' içine LED yan/sön + iki farklı tonda hoparlör çal bloklarını koy; 'değilse' içinde ikisini de kapat.</p>
+  <span class="sno">Adım 3 / 5</span>
+  <h2>Simülasyonda hareket simüle et</h2>
+  <p class="slead">Simülasyon çalışırken PIR sensörüne tıkla ve çıkan yeşil noktayı hareket ettir!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Sirenli if/else kodunu yaz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Sirenli if/else kodunu yaz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Bloklar + Metin ile &#x27;5 dijital pini oku = 1 ise&#x27; içine LED</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Eski devredeki 'else' kısmında LED'i kapatmayı unutma!</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Simülasyonda hareket simüle et"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Simülasyonda hareket simüle et</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Simülasyon çalışırken PIR sensörüne tıkla ve çıkan yeşil n</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Alarm çalıyorsa projen tamam!</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 6</span>
-  <h2>Simülasyonda hırsız testi yap</h2>
-  <p class="slead">Simülasyonu Başlat → PIR sensörünün üstüne tıkla → Mavi noktayı yeşil koninin içinde hareket ettir!</p>
-  <button class="say" type="button" data-tts="1">
-    <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Simülasyonda hırsız testi yap"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Simülasyonda hırsız testi yap</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Simülasyonu Başlat → PIR sensörünün üstüne tıkla → Mavi no</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Hareket durunca birkaç saniye sonra alarmın susmasını gözlemle.</p>
-</section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 6</span>
+  <span class="sno">Adım 4 / 5</span>
   <h2>Kodları İncele ve Karşılaştır</h2>
-  <p class="slead">Fark ettin mi? 28. haftadaki buton kodundan tek farkı: Artık butona elinle basmana gerek yok, PIR sensörü hareketi algılayıp kendisi '1' gönderiyor!</p>
+  <p class="slead">PIR sensörü tıpkı buton gibi dijital 1 (hareket var) veya 0 (hareket yok) sinyali gönderir — aynı if/else kalıbı çalışır!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Alarm]</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">5</span> dijital pinini oku = <span class="sb-val">1</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı LED</span>=YÜKSEK · Buzzer <span class="sb-val">Pin 4</span> 1000 Hz Çal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">0.25</span> saniye bekle</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı LED</span>=ALÇAK · Buzzer <span class="sb-val">Pin 4</span> 600 Hz Çal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">0.25</span> saniye bekle</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Pin 8 <span class="sb-val">Kırmızı LED</span>=ALÇAK · Buzzer <span class="sb-val">Pin 4</span> Sustur</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><div style="margin-top:10px"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="stard-5">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="stard-5">// Oturum 29 - PIR Hareket Sensoru + Buzzer: Akilli Guvenlik Alarmi
-const int PIR_PIN    = 5;
-const int LED_PIN    = 8;
-const int BUZZER_PIN = 4;
-
+  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">void setup()  [PIR: 5 INPUT, LED: 3, Buzzer: 4 OUTPUT]</div><div class="sb-blk sb-control">void loop()  [sürekli tekrarla]</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">5</span> dijital pini oku = 1</span> ise</div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">3</span> LED ve <span class="sb-val">4</span> Buzzer → HIGH <span class="sb-val">200 ms</span></div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">3</span> LED ve <span class="sb-val">4</span> Buzzer → LOW <span class="sb-val">200 ms</span></div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">4</span> Buzzer → LOW</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><div style="margin-top:10px"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="stard-4">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="stard-4">// Hareket Sensörü (PIR: Pin 5, LED: Pin 3, Buzzer: Pin 4)
 void setup() {
-  pinMode(PIR_PIN, INPUT);
-  pinMode(LED_PIN, OUTPUT);
-  pinMode(BUZZER_PIN, OUTPUT);
-  Serial.begin(9600);
+  pinMode(5, INPUT);
+  pinMode(3, OUTPUT);
+  pinMode(4, OUTPUT);
 }
 
 void loop() {
-  int hareket = digitalRead(PIR_PIN);
-  Serial.println(hareket);
-
-  if (hareket == 1) {
-    // Hareket algilandi -&gt; Siren + Yanip sonen kirmizi LED
-    digitalWrite(LED_PIN, HIGH);
-    tone(BUZZER_PIN, 1000);
-    delay(250);
-    digitalWrite(LED_PIN, LOW);
-    tone(BUZZER_PIN, 600);
-    delay(250);
+  if (digitalRead(5) == 1) {
+    digitalWrite(3, HIGH);
+    digitalWrite(4, HIGH);
+    delay(200);
+    digitalWrite(3, LOW);
+    digitalWrite(4, LOW);
+    delay(200);
   } else {
-    // Guvenli -&gt; LED sonuk, buzzer sessiz
-    digitalWrite(LED_PIN, LOW);
-    noTone(BUZZER_PIN);
+    digitalWrite(3, LOW);
+    digitalWrite(4, LOW);
   }
 }</pre>
 </div></div></div>
-  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: Hareket dursa bile buzzer susmuyorsa 'else' (değilse) bölümüne 'noTone(4);' (hoparlörü kapat) bloğunu eklemeyi unutmuşsundur!</p>
-</section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 6</span>
+  <p class="sstuck"><b>Takılırsan:</b> Buzzer hiç susmuyorsa 'else' bloğunun içinde hem LED'i hem Buzzer'ı LOW yaptığından emin ol.</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 5</span>
   <h2>Yıldızlı Meydan Okuma</h2>
-  <p class="slead">Devrene bir Yeşil LED (Pin 9) ekle: Hareket yokken Yeşil LED 'Güvenli' anlamında yansın, hareket olunca Yeşil sönüp Kırmızı + Siren devreye girsin!</p>
+  <p class="slead">Alarm çalarken kırmızı LED yansın, hareket yokken güvenli olduğunu gösteren yeşil LED yansın!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Devrene bir Yeşil LED (Pin 9) ekle: Hareket yokken Yeşil</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Alarm çalarken kırmızı LED yansın, hareket yokken güvenli ol</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
@@ -118,7 +100,7 @@ void loop() {
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initSteps();</script>

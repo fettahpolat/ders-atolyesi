@@ -11,53 +11,44 @@
 <div class="board" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-20.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 20 · Ölçeklendirme, Döndürme ve Katı–Delik Birleştirme</span>
+    <span class="btitle">Oturum 20 · Tinkercad 3D Katı ve Delik Şekilleri Birleştirme</span>
     <span class="blinks tonly" data-sk="robotik-20" hidden></span>
     <span class="bnav">
-      <span id="cnt">1 / 6</span>
+      <span id="cnt">1 / 5</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
-  <h2>Ölçeklendirme, Döndürme ve Katı–Delik Birleştirme</h2>
-  <p class="lead">3D şekillere hassas en-boy-yükseklik ölçüsü girmek, 3 eksende döndürmek, Katı (Solid) ve Delik (Hole) şekilleri Gruplandırma (Ctrl+G) ile birleştirerek özgün İsimli Anahtarlık tasarlamak.</p>
-  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Ölçeklendirme, Döndürme ve Katı–Delik "><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 20</text><text x="74" y="150" text-anchor="middle" font-size="52">🧊</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Ölçeklendirme, Döndürme ve Katı–Delik </text><text x="132" y="164" font-size="17" fill="#413a32">Milimetrik ölçülendirme · 3 eksende açısal döndürme · Ka</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-  <p class="qbig">Bir parçayı sıfırdan çizmek mi yoksa katı ve delik şekilleri birleştirmek mi daha hızlıdır?</p>
+  <h2>Tinkercad 3D Katı ve Delik Şekilleri Birleştirme</h2>
+  <p class="lead">Katı ve delik (boşluk) şekilleri birleştirerek oyuklu, pencereli ve delikli 3D modeller (kalemlik, anahtarlık, kupa) tasarlamak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Tinkercad 3D Katı ve Delik Şekilleri Bir"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 20</text><text x="74" y="150" text-anchor="middle" font-size="52">🧊</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Tinkercad 3D Katı ve Delik Şekilleri Bir</text><text x="132" y="164" font-size="17" fill="#413a32">Katı ve delik (boşluk) şekilleri birleştirerek oyuklu, pence</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Şekli çizerek mi oluşturmak istersiniz yoksa katı ve deliği birleştirerek mi?</p>
 </div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
   <span class="kno">Kavram 1</span>
-  <h2>Katı (Solid) + Delik (Hole) = Oyma</h2>
-  <p class="lead">Herhangi bir 3D şekli 'Delik' yapıp bir katının içine koyar ve Gruplandırırsan, o şekil katıyı oyar!</p>
+  <h2>Katı + Delik = Çıkarma İşlemi</h2>
+  <p class="lead">Bir şekli 'Delik' (şeffaf çizgili) yapıp başka bir katı şekille grupladığımızda o bölge kesilip oyulur.</p>
   <div class="krow">
-    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Katı (Solid) + Delik (Hole) = Oyma"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🧊</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Katı (Solid) + Delik (Hole) = Oyma</text><text x="132" y="164" font-size="17" fill="#413a32">Herhangi bir 3D şekli &#x27;Delik&#x27; yapıp bir katının içine ko</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-    <ul class="ex"><li>Anahtarlık halkası için delik silindir koy ve Ctrl+G yap.</li><li>İçi boş bardak, pencere ve sensör yuvası hep bu yöntemle açılır.</li></ul>
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Katı + Delik = Çıkarma İşlemi"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🧊</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Katı + Delik = Çıkarma İşlemi</text><text x="132" y="164" font-size="17" fill="#413a32">Bir şekli &#x27;Delik&#x27; (şeffaf çizgili) yapıp başka bir katı şeki</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Örnek: Büyük silindir (Katı) + İçine küçük silindir (Delik) → Kalemlik veya kupa!</li></ul>
   </div>
-  <p class="hand"><b>Parmak kaldır:</b> Delik şekli yerleştirdin ama henüz boşluk açılmadıysa hangi adımı unuttun?</p>
-</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
-  <span class="kno">Kavram 2</span>
-  <h2>Hassas Ölçü ve Gruplandırma</h2>
-  <p class="lead">Beyaz köşe karelerine tıklayıp sayıyı klavyeden yazarak tam milimetre ölçüsü verebilirsin.</p>
-  <div class="krow">
-    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Hassas Ölçü ve Gruplandırma"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🧊</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Hassas Ölçü ve Gruplandırma</text><text x="132" y="164" font-size="17" fill="#413a32">Beyaz köşe karelerine tıklayıp sayıyı klavyeden yazarak </text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-    <ul class="ex"><li>Ctrl+G: Seçili parçaları tek bir bütün yap.</li><li>Ctrl+Shift+G: Grubu çöz, parçaları tekrar düzenle!</li></ul>
-  </div>
-  <p class="hand"><b>Parmak kaldır:</b> Gruplama yapmadan önce parçaların yüksekliğini kontrol etmek neden önemlidir?</p>
-</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <p class="hand"><b>Parmak kaldır:</b> Şekli çizerek mi oluşturmak istersiniz yoksa katı ve deliği birleştirerek mi?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Adım Adım Uygulama</h2>
   <div class="krow one">
-    <ol class="steps"><li>Anahtarlık tabanını ölçülendir: Kutu ekle, köşe beyaz karesine tıkla ve ölçüleri 60 mm (en), 25 mm (boy), 4 mm (yükseklik) yap.</li><li>Halka deliğini aç: Çizgili 'Silindir (Delik)' ekle, çapını 6×6 mm, yüksekliğini 10 mm yap ve tabanın sol ucuna yerleştir.</li><li>Yazını yerleştir: 'Metin (Text)' şeklini sürükle, adını veya baş harflerini yaz; yüksekliğini 6 mm yapıp tabanın üstüne (z=0'dan başlayarak) oturt.</li><li>Gruplandır ve incele: Fareyle tüm şekilleri kapsayacak şekilde seç ve sağ üstten 'Gruplandır (Ctrl+G)' düğmesine bas.</li></ol>
+    <ol class="steps"><li>Gövdeyi oluştur: 60 mm çapında, 75 mm yüksekliğinde katı bir silindir yerleştir.</li><li>İçini delik silindirle oy: 52 mm çapında bir delik silindiri yerden 5 mm yukarı kaldırıp tam ortaya koy.</li><li>İkisini seç ve Gruplandır (Ctrl+G): İki şekli birden seçip Gruplandır'a bas — kalemliğin içi oyuldu!</li></ol>
     
   </div>
-  <p class="note">Hata Avı: Gruplandırınca tüm renkler tek renge döndüyse sağdaki 'Katı' rengine tıkla ve 'Çok Renkli (Multicolor)' kutucuğunu işaretle!</p>
-</div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
+  <p class="note">Delik görünmüyorsa iki şeklin ikisini de aynı anda seçip Ctrl+G yapıp yapmadığını kontrol et.</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>Anahtarlık tabanını ölçülendir</li><li><span class="box"></span>Halka deliğini aç</li><li><span class="box"></span>Yazını yerleştir</li><li><span class="box"></span>Gruplandır ve incele</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
-  <p class="note"><b>Erken bitirene:</b> Kendi odan için içi oyuk (delik silindirli) ve üzerinde yıldız kabartması olan bir '3B Kalemlik' tasarla!</p>
-</div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
+  <ul class="check"><li><span class="box"></span>Gövdeyi oluştur</li><li><span class="box"></span>İçini delik silindirle oy</li><li><span class="box"></span>İkisini seç ve Gruplandır (Ctrl+G)</li><li><span class="box"></span>Çalışmamı test edip kaydettim.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Kalemliğinin yanına kendi baş harflerini kabartma veya oyma olarak ekle!</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>
-  <p class="qbig">Anahtarlık deliğini kenara çok yakın açarsak 3D yazıcıdan çıktığında ne olur?</p>
-  <p class="note">Sonraki hafta köprüsü: 21. haftada bugün öğrendiğimiz Katı–Delik ve Gruplandırma araçlarının yanına Hizalama (L), Aynalama (M) ve Scribble ekleyerek 4 tekerlekli simetrik Robot Gövdesi tasarlayacağız!</p>
+  <p class="qbig">Şekli çizerek mi oluşturmak istersiniz yoksa katı ve deliği birleştirerek mi?</p>
+  <p class="note">Çalışmanı portfolyona kaydetmeyi unutma!</p>
 </div></section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -71,7 +62,7 @@
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initBoard();initLinks();</script>

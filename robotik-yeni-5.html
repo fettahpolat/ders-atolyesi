@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔒 Taslak Oturum 5 · Katmanlar, Çoklu Kostüm ve İkizlerle Animasyon: Tren Yolculuğu · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=a797277a">
+
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/cocuk-universitesi-mark.png" alt="Çocuk Üniversitesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Yeni Müfredat Taslağı</a><i>/</i><span>Taslak Oturum 5</span></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
+    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+  </div>
+</header>
+<main class="wrap" style="--ac:#7c3aed;--acs:#f3e8ff">
+  <section id="ygate" class="gate">
+    <span class="cgrade" style="background:#f3e8ff;color:#6d28d9">🔒 Sadece Öğretmenler · Geliştirme Taslağı</span>
+    <h1>Yeni 1. Seviye Müfredatı (Taslak V2)</h1>
+    <p>Bu sayfa <b>3 yıllık dikey yol haritasına</b> (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) göre geliştirilmekte olan yeni müfredat taslağıdır. Öğrencilere gizlidir; görüntülemek için öğretmen hesabınla giriş yap.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-5.html">Öğretmen Girişi Yap</a> <a class="btn" href="robotik.html">Aktif Resmî Müfredata Dön</a></p>
+  </section>
+  <div id="yicerik" hidden>
+    <section class="shead">
+      <span class="cgrade">🔒 Sadece Öğretmen · Taslak Oturum 5 · 1. Dönem</span>
+      <h1>Katmanlar, Çoklu Kostüm ve İkizlerle Animasyon: Tren Yolculuğu</h1>
+      <p class="aim">Ön/arka katman yönetimi, haber salma ('nesneOlustur'), boş kostüm korumalı ikiz üretimi ve 3 farklı derinlik/hız bölgesiyle paralaks tren manzarası oluşturmak.</p>
+      <div class="actions">
+        <a class="btn" href="robotik-yeni.html">&larr; Tüm Taslak Liste</a>
+        <a class="btn" href="robotik-5.html">Aktif Oturum 5 ile Karşılaştır</a>
+      </div>
+    </section>
+
+    <section class="spiral">
+      <h3>3 Yıllık Dikey Bağlantı ve Referans Kaynak</h3>
+      <div class="sp-grid" style="grid-template-columns:1fr 1fr">
+        <div class="sp-item"><b>2. Seviye / 3. Yıl Dikey Köprüsü</b><span>Hız–mesafe orantısı (uzaktaki yavaş `-1.5`, orta `-3`, yakındaki hızlı `-6`) ve kukla kopyalayıp parametre uyarlama alışkanlığı.</span></div>
+        <div class="sp-item"><b>Referans Kaynak &amp; Araç</b><span>Referans PDF: TrenYolculugu.pdf (3 Uzaklık Bölgesi · Paralaks) · <b>Scratch 3.0</b></span></div>
+      </div>
+      <p class="code-note">Referans TrenYolculugu.pdf tekniği: Boş 'kostüm 1' kontrolü, ikizlerin kendi içinde çoğalıp ekranı dondurmasını önleyen harika bir yazılım mühendisliği desenidir!</p>
+    </section>
+
+    <section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin dosyayı seç!</p>
+    <div class="agrid"><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik-yeni/h05_tren_yolculugu/manzara.png" alt="Çöl Manzarası" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Çöl Manzarası</h4>
+        <p>Dekor Yükle ile sahne arka planına ekle.</p>
+        <a class="btn" href="assets/robotik-yeni/h05_tren_yolculugu/manzara.png" download="manzara.png">⬇ Dekor İndir (.png)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik-yeni/h05_tren_yolculugu/tren.png" alt="Tren Penceresi (Ön Katman)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Tren Penceresi (Ön Katman)</h4>
+        <p>Kukla Yükle ile ekle; 'ön katmanına git' bloğuyla hep en önde durur!</p>
+        <a class="btn" href="assets/robotik-yeni/h05_tren_yolculugu/tren.png" download="tren.png">⬇ Kukla İndir (.png)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik-yeni/h05_tren_yolculugu/kaktus_1.png" alt="Kaktüs 1 (Kostüm)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Kaktüs 1 (Kostüm)</h4>
+        <p>Boş 'Karakter 1' kuklasının Kostümler sekmesine 'Kostüm Yükle' ile ekle.</p>
+        <a class="btn" href="assets/robotik-yeni/h05_tren_yolculugu/kaktus_1.png" download="kaktus_1.png">⬇ Kukla İndir (.png)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik-yeni/h05_tren_yolculugu/kaktus_2.png" alt="Kaktüs 2 (Kostüm)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Kaktüs 2 (Kostüm)</h4>
+        <p>Karakter 1 kostümü olarak ekle.</p>
+        <a class="btn" href="assets/robotik-yeni/h05_tren_yolculugu/kaktus_2.png" download="kaktus_2.png">⬇ Kukla İndir (.png)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik-yeni/h05_tren_yolculugu/kaya_1.png" alt="Kaya 1 (Kostüm)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Kaya 1 (Kostüm)</h4>
+        <p>Karakter 1 kostümü olarak ekle.</p>
+        <a class="btn" href="assets/robotik-yeni/h05_tren_yolculugu/kaya_1.png" download="kaya_1.png">⬇ Kukla İndir (.png)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik-yeni/h05_tren_yolculugu/cali_1.png" alt="Çalı 1 (Kostüm)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Çalı 1 (Kostüm)</h4>
+        <p>Karakter 1 kostümü olarak ekle (diğer 2-3 varyantları da .sb3 içinde hazır).</p>
+        <a class="btn" href="assets/robotik-yeni/h05_tren_yolculugu/cali_1.png" download="cali_1.png">⬇ Kukla İndir (.png)</a>
+      </div>
+    </article></div>
+  </section>
+<section class="panel">
+      <h3>Adım Adım Kukla Bazlı Kodlama Akışı (Referans Öğretmen PDF’inden)</h3>
+      <div class="sglist"><article class="sgcard">
+      <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · Sahneyi, Treni ve Çok Kostümlü 'Karakter 1'i Kur</h4><span class="sgtarget">Sahne + Tren + Karakter 1</span></div></div>
+      <p class="sgdesc">Kedi kuklasını sil. 'Manzara.png' dekorunu ve 'Tren.png' kuklasını yükle. 'Çizim' ile boş kostümlü 'Karakter 1' oluşturup içine Kaktüs/Kaya/Çalı kostümlerini ekle (kostüm 1 boş kalır!).</p>
+      
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Tren Kuklası (Ön Katman + Bölge Seçici Haber Salıcı)</h4><span class="sgtarget">Kukla: Tren</span></div></div>
+      <p class="sgdesc">Tren hep ön katmanda durur; 0.5–1.3 sn arayla 1–3 arası rastgele 'karakterAlan' seçip 'nesneOlustur' haberini salar:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-val">ön</span> katmanına git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">(<span class="sb-val">0.5</span> ile <span class="sb-val">1.3</span> arasında rastgele sayı seç) saniye bekle</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">karakterAlan</span> değişkenini (<span class="sb-val">1</span> ile <span class="sb-val">3</span> arasında rastgele sayı seç) yap</div><div class="sb-blk sb-events sb-i1"><span class="sb-val">nesneOlustur</span> haberini sal</div><div class="sb-blk sb-end">son</div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">3</span><div><h4>3. Adım · Karakter 1 (Yakın Bölge: Hız -6) ve Kopyaları (Orta -3, Uzak -1.5)</h4><span class="sgtarget">Kukla: Karakter 1 → Kopyala: Karakter 2 &amp; 3</span></div></div>
+      <p class="sgdesc">Yalnızca boş 'kostüm 1' ikiz üretir! Karakter 1 bitince sağ tıkla 2 kopya al: Karakter 2 (alan=2, boyut 40–60, y -50..-12, hız -3) ve Karakter 3 (alan=3, boyut 30–50, y 6..56, hız -1.5):</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x konumunu <span class="sb-val">240</span> yap</div><div class="sb-blk sb-looks"><span class="sb-val">kostüm 1</span> kılığına geç</div><div class="sb-blk sb-events"><span class="sb-val">nesneOlustur</span> haberi gelince</div><div class="sb-blk sb-control">eğer &lt;<span class="sb-bool"><span class="sb-val">kılık [sayı]</span> = <span class="sb-val">1</span></span> ve <span class="sb-bool"><span class="sb-val">karakterAlan</span> = <span class="sb-val">1</span></span>&gt; ise</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">kendimin</span> ikizini yarat</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">ikiz olarak başladığımda</div><div class="sb-blk sb-looks">(<span class="sb-val">2</span> ile <span class="sb-val">10</span> arasında rastgele sayı seç) kılığına geç</div><div class="sb-blk sb-looks">boyutu (<span class="sb-val">70</span> ile <span class="sb-val">100</span> arasında rastgele sayı seç) yap</div><div class="sb-blk sb-motion">y konumunu (<span class="sb-val">-130</span> ile <span class="sb-val">-80</span> arasında rastgele sayı seç) yap</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-control">&lt;<span class="sb-val">x konumu</span> <span class="sb-bool"> <span class="sb-val">-238</span></span> olana kadar tekrarla</div><div class="sb-blk sb-motion sb-i1">x konumunu <span class="sb-val">-6</span> değiştir</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">bu ikizi sil</div></div>
+    </article></div>
+      <div class="sgfoot"><div class="sgbtns"> <a class="btn primary" href="assets/robotik-yeni/h05_tren_yolculugu/trenyolculugu.sb3" download>Referans .sb3 Dosyasını İndir</a></div></div>
+    </section><section class="panel">
+    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
+    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Paralaks (derinlik) gözlemi: Araba/tren camından yakın ağaçlar hızlı, uzak dağlar neden yavaş geçer? Varlıkları yükleme.</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>Tren haber salıcısı + Karakter 1 ikiz akışını kodlama ve test etme.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Karakter 1'i kopyalayıp Karakter 2 ve 3'ün boyut/Y/hız parametrelerini uyarlama.</p></div></div>
+  </section>
+
+
+    <section class="panel">
+      <h3>Taslak Sınıf Defteri Metni</h3>
+      <div class="copyrow"><label>Kazanım</label><div class="cbox"><p id="ykz">Katman sırası, haber salma, çoklu kostüm ve boş-kostüm korumalı ikizlerle 3 derinlikli paralaks animasyonu kodlar.</p><button class="cbtn" data-t="ykz">Kopyala</button></div></div>
+      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">Referans 'Tren Yolculuğu' projesiyle 3 uzaklık bölgeli paralaks çöl animasyonu geliştirildi.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div>
+    </section>
+
+    <nav class="snav"><a href="robotik-yeni-4.html">&larr; Taslak Oturum 4</a><a href="robotik-yeni-6.html">Taslak Oturum 6 &rarr;</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
+  
+  
+  <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
+</footer>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
+<script src="js/site.js?v=591e4457"></script>
+<script>initTeacherBar();</script>
+<script>
+(function(){
+  function ac(){
+    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
+    if (g) g.hidden = ok;
+    if (ic) ic.hidden = !ok;
+  }
+  if (window.DA && DA.hazir) ac();
+  document.addEventListener('dahazir', ac);
+})();
+</script>
+</body>
+</html>

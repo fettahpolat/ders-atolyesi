@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oturum 27 · Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek · Ders Atölyesi</title>
+<title>Oturum 27 · Arduino ile Trafik Lambası ve Karaşimşek Uygulaması · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -23,8 +23,8 @@
 <main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
   <section class="shead">
     <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri · Oturum 27</span>
-    <h1>Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek</h1>
-    <p class="aim">Birden fazla dijital çıkış pinini sıralı ve zamanlamalı olarak kontrol etmek; gerçekçi Kavşak Trafik Lambası ve Karaşimşek ışık şeridi devresini kurup kodlamak.</p>
+    <h1>Arduino ile Trafik Lambası ve Karaşimşek Uygulaması</h1>
+    <p class="aim">Arduino UNO dijital çıkış pinlerini (pinMode OUTPUT, digitalWrite, delay) kullanarak Trafik Lambası ve Karaşimşek (sıralı LED) projelerini kodlamak.</p>
     <div class="actions">
       <a class="btn primary" href="tahta-robotik-27.html">Tahta sunumunu aç</a>
       <a class="btn tonly" href="ogretmen.html?o=robotik-27" hidden>Öğretmen notu</a>
@@ -47,7 +47,7 @@
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="arac" data-need="arac">
   <span class="fno">3</span>
-  <span class="ftxt"><b>Tinkercad Circuits (Blok + Metin) görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
+  <span class="ftxt"><b>Tinkercad Circuits (Arduino) görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
   <a class="fgo" href="https://www.tinkercad.com/" target="_blank" rel="noopener" data-href="https://www.tinkercad.com/">Aç</a>
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="kahoot" data-need="kahoot">
@@ -73,75 +73,45 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel">
-    <h3>Sarmal bağlantı haritası</h3>
-    <div class="spiral-grid">
-      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>26. haftadaki tek LED Blink devresini 3 ve 4 pine genişletir + 22. haftada 3D tasarladığımız Trafik Lambası kasasına artık gerçek beyin ve kod takar!</p></div>
-      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>Çoklu çıkış pini (Pin 8, 9, 10, 11) · Durum sıralaması (Kırmızı → Sarı → Yeşil → Sarı) · 4 LED'li gidip gelen tarama (Karaşimşek) · Tekrar ve değişkenle hız kontrolü.</p></div>
-      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>28. haftada bu Trafik Lambası devresini AÇIP içine bir Yaya Butonu ve 'eğer/değilse' karar yapısı ekleyerek 'Akıllı Yaya Geçidi'ne dönüştüreceğiz!</p></div>
-    </div>
-    <p class="std-tag"><b>Müfredat Referansı:</b> MEGEP Mikrodenetleyici Uygulamaları · 1. Seviye Arduino Çıkış Modülü</p>
-  </section>
-<section class="panel" id="kodlar">
+  <section class="panel" id="kodlar">
     <h3>Örnek Kod Blokları ve Arduino C++ Karşılığı</h3>
     <div class="ctabs" role="tablist">
       <button type="button" class="on" data-cv="both">Yan Yana (Blok + Metin)</button>
       <button type="button" data-cv="blk">Sadece Bloklar</button>
       <button type="button" data-cv="ard">Sadece Arduino C++</button>
-    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Trafik Lambası]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8 <span class="sb-val">Kırmızı</span>=YÜKSEK · Pin 9=ALÇAK · Pin 10=ALÇAK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">4</span> saniye bekle   [delay<span class="sb-val">4000</span>]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8=ALÇAK · Pin 9 <span class="sb-val">Sarı</span>=YÜKSEK · Pin 10=ALÇAK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1.5</span> saniye bekle [delay<span class="sb-val">1500</span>]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8=ALÇAK · Pin 9=ALÇAK · Pin 10 <span class="sb-val">Yeşil</span>=YÜKSEK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">4</span> saniye bekle   [delay<span class="sb-val">4000</span>]</div><div class="sb-blk sb-arduino_block sb-i1">Pin 8=ALÇAK · Pin 9 <span class="sb-val">Sarı</span>=YÜKSEK · Pin 10=ALÇAK</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1.5</span> saniye bekle [delay<span class="sb-val">1500</span>]</div><div class="sb-blk sb-end">son</div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
+    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">void setup()  [Pin 3, 4, 5, 6 → OUTPUT]</div><div class="sb-blk sb-control">void loop()  [sürekli tekrarla]</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">3</span> pinini YÜKSEK <span class="sb-val">HIGH</span> yap</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.2</span> saniye bekle  [delay<span class="sb-val">200</span>]</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">3</span> pinini ALÇAK <span class="sb-val">LOW</span> yap</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">4</span> pinini YÜKSEK → bekle → ALÇAK yap</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">5</span> ve <span class="sb-val">6</span> pinleri sırayla yakıp söndür</div><div class="sb-blk sb-end">son</div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-robotik27">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="ard-robotik27">// Oturum 27 - Trafik Lambasi (Pin 8: Kirmizi, Pin 9: Sari, Pin 10: Yesil)
-const int KIRMIZI = 8;
-const int SARI    = 9;
-const int YESIL   = 10;
-
+  <pre class="ard-pre" id="ard-robotik27">// Karaşimşek (Pin 3-6)
 void setup() {
-  pinMode(KIRMIZI, OUTPUT);
-  pinMode(SARI, OUTPUT);
-  pinMode(YESIL, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(4, OUTPUT);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+}
+void loop() {
+  for (int p = 3; p &lt;= 6; p++) {
+    digitalWrite(p, HIGH);
+    delay(200);
+    digitalWrite(p, LOW);
+    delay(200);
+  }
 }
 
-void loop() {
-  // 1) Kirmizi: DUR (4 saniye)
-  digitalWrite(KIRMIZI, HIGH);
-  digitalWrite(SARI, LOW);
-  digitalWrite(YESIL, LOW);
-  delay(4000);
-
-  // 2) Sari: HAZIRLAN (1.5 saniye)
-  digitalWrite(KIRMIZI, LOW);
-  digitalWrite(SARI, HIGH);
-  digitalWrite(YESIL, LOW);
-  delay(1500);
-
-  // 3) Yesil: GEC (4 saniye)
-  digitalWrite(KIRMIZI, LOW);
-  digitalWrite(SARI, LOW);
-  digitalWrite(YESIL, HIGH);
-  delay(4000);
-
-  // 4) Sari: YAVASLA (1.5 saniye)
-  digitalWrite(KIRMIZI, LOW);
-  digitalWrite(SARI, HIGH);
-  digitalWrite(YESIL, LOW);
-  delay(1500);
-}</pre>
-</div></div></div><p class="code-note">Dikkat! Eski dokümanlarda Pin 1 kullanılıyordu ama Arduino UNO'da Pin 0 ve 1 bilgisayarla haberleştiği (RX/TX) için Pin 8, 9, 10 kullanmak gerçek mühendislik doğrusudur!</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-27&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
+// Trafik Lambası (Kırmızı: 1, Sarı: 2, Yeşil: 3)
+// void setup() { pinMode(1, OUTPUT); pinMode(2, OUTPUT); pinMode(3, OUTPUT); }
+// void loop()  { digitalWrite(1,HIGH); delay(10000); ... }</pre>
+</div></div></div><p class="code-note">Scratch'teki 'yeşil bayrak' = Arduino'da void setup(), 'sürekli tekrarla' = void loop(), '1 sn bekle' = delay(1000)!</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-27&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
   </section>
-<section class="panel">
-    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk) · Keşfet &amp; Bağla</b><p>Gerçek trafik lambası hangi sırayla yanar? (Kırmızı → Kırmızı+Sarı / Sarı → Yeşil → Sarı → Kırmızı!). Eski müfredattaki Pin 1 hatasını düzeltip temiz Pin 8-9-10 düzenini kurma.</p></div><div class="f120-card"><b>2. Ders (40 dk) · Görev 1: Kavşak Trafik Lambası</b><p>Pin 8 = Kırmızı, Pin 9 = Sarı, Pin 10 = Yeşil LED (her birine ayrı 220Ω direnç!). Bloklar + Metin ile 4 sn Kırmızı, 1.5 sn Sarı, 4 sn Yeşil, 1.5 sn Sarı döngüsü.</p></div><div class="f120-card"><b>3. Ders (40 dk) · Görev 2: Karaşimşek (4 LED)</b><p>Pin 11'e 4. LED ekle! 150 ms hızla soldan sağa (8→9→10→11) ve sağdan sola (10→9) akan Karaşimşek animasyonu. Devreyi kaydet (haftaya buton ekleyeceğiz!).</p></div></div>
-  </section>
-<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Gerçek kavşaklardaki gibi 'Yaya Kırmızı (Pin 11)' ve 'Yaya Yeşil (Pin 12)' LED'lerini de ekle: Araçlara kırmızı yanarken yayalara yeşil yansın!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Hata Avı: Kırmızı LED yanık kalıyor ve hiç sönmüyorsa, Sarı ışık adımında Pin 8'i ALÇAK (LOW) yapmayı unutmuşsundur!</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>LED'ler trafik lambası dışında günlük hayatta nerelerde sıralı/kodlu olarak kullanılıyor?</li><li>Arduino'da Pin 0 ve 1 yerine neden 8, 9, 10 pinlerini tercih ettik?</li></ul></section><section class="panel" id="defter">
+<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Karaşimşek ışıklarının soldan sağa gidip sonra sağdan sola geri dönmesini sağla!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>LED'ler hiç yanmıyorsa Arduino GND pinini breadboard'un eksi (-) hattına bağlamayı unutmuş olabilirsin.</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>LED'leri başka hangi alanlarda kullanıyoruz?</li><li>LED'i niçin pil ile değil de Arduino ile çalıştırıyoruz?</li></ul></section><section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
-      <div class="cbox"><p id="kz">Arduino üzerinde çoklu dijital çıkış pinlerini sıralı ve zamanlamalı olarak kodlar; Trafik Lambası ve Karaşimşek simülasyonlarını geliştirir.</p>
+      <div class="cbox"><p id="kz">Arduino UNO dijital çıkış pinlerini blok ve C++ metin koduyla programlayarak Karaşimşek ve Trafik Lambası uygular.</p>
       <button class="cbtn" data-t="kz">Kopyala</button></div>
     </div>
     <div class="copyrow">
       <label>Etkinlik</label>
-      <div class="cbox"><p id="et">Pin 8–9–10 ile 4 aşamalı Kavşak Trafik Lambası ve 4 LED'li Karaşimşek devresi Tinkercad Bloklar + Metin ile kodlanıp çalıştırıldı.</p>
+      <div class="cbox"><p id="et">Tinkercad Circuits üzerinde Arduino UNO ile Karaşimşek ve Trafik Lambası devreleri kurulup kodlandı.</p>
       <button class="cbtn" data-t="et">Kopyala</button></div>
     </div>
     <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
@@ -149,16 +119,16 @@ void loop() {
 
   <section class="panel">
     <h3>Tahta sunumu sayfaları</h3>
-    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek</li><li><span class="sn">2</span>Kavram 1: Çoklu Pin Yönetimi</li><li><span class="sn">3</span>Kavram 2: Zamanlama ve Sıra</li><li><span class="sn">4</span>Kod İnceleme: Tinkercad Bloklar ↔ Arduino C++</li><li><span class="sn">5</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">6</span>Kontrol listesi</li><li><span class="sn">7</span>Tasarım günlüğü</li></ol>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Arduino ile Trafik Lambası ve Karaşimşek Uygulaması</li><li><span class="sn">2</span>Kavram 1: Arduino UNO ve Dijital Çıkış (HIGH / LOW)</li><li><span class="sn">3</span>Kod İnceleme: Bloklar ↔ Arduino / Micro:bit Kodu</li><li><span class="sn">4</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">5</span>Kontrol listesi</li><li><span class="sn">6</span>Tasarım günlüğü</li></ol>
   </section>
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
-    <p><b>Araç:</b> Tinkercad Circuits (Blok + Metin)</p>
-    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devrenin blok ve Arduino C++ kodları incelenir; bağlantı şeması ve pin haritası kâğıt üzerinde planlanır.</p>
+    <p><b>Araç:</b> Tinkercad Circuits (Arduino)</p>
+    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devre şeması, blok ve Arduino C++ kodları incelenir; bağlantılar deftere çizilir.</p>
   </section>
 
-  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-26.html">&larr; Oturum 26: Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü</a><a href="robotik-28.html">Oturum 28: Dijital Giriş ve Karar Yapısı (if/else): Yaya Butonlu Işık &rarr;</a></nav>
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-26.html">&larr; Oturum 26: Breadboard Kullanımı – LED'ler ile Dijital Pano</a><a href="robotik-28.html">Oturum 28: Buton ile LED Yakma &rarr;</a></nav>
 </main>
 <footer class="foot">
   <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
@@ -166,7 +136,7 @@ void loop() {
   
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script><script>

@@ -317,6 +317,7 @@ yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 | `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim, Sınıf Kodu, PIN/Giriş Kartları, Yoklama (otomatik giriş onayıyla), Portfolyo İnceleme ve Sınıf Defteri |
 | `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme ve öğrenci bazlı yüzdelik karne (katılım %, konu hakimiyeti %, portfolyo) |
 | `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
+| `robotik-yeni.html`, `robotik-yeni-1..32.html` | yalnızca girişli öğretmen (`#ygate` + `tonly`) | 3 yıllık dikey uyumlu (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) ve referans öğretmen PDF'li yeni müfredat taslağı (öğrencilere gizli; katalog.json'a girmez) |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
 | `index.html` | herkes | Girişli öğretmene "Senin haftan" kutusu, üst çubukta aktif öğrenci portfolyo rozeti |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |

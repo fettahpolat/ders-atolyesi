@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oturum 24 · Temel Elektronik: Pil, Direnç, LED ve Basit Devre · Ders Atölyesi</title>
+<title>Oturum 24 · 3D İçe/Dışa Aktarma ve 3D Yazıcı Prototip Çıktısı · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -23,8 +23,8 @@
 <main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
   <section class="shead">
     <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri · Oturum 24</span>
-    <h1>Temel Elektronik: Pil, Direnç, LED ve Basit Devre</h1>
-    <p class="aim">Elektrik devresinin temel çalışma mantığını (kapalı/açık devre, artı-eksi kutup, direnç koruma görevi) kavrayarak Tinkercad Circuits ortamında butonlu el feneri devresi kurmak.</p>
+    <h1>3D İçe/Dışa Aktarma ve 3D Yazıcı Prototip Çıktısı</h1>
+    <p class="aim">Dışarıdan 3D model (.STL/.OBJ) içe aktarmak, kendi prototipini .STL olarak dışa aktarmak ve 3D yazıcı dilimleme (slicing) mantığını kavramak.</p>
     <div class="actions">
       <a class="btn primary" href="tahta-robotik-24.html">Tahta sunumunu aç</a>
       <a class="btn tonly" href="ogretmen.html?o=robotik-24" hidden>Öğretmen notu</a>
@@ -47,7 +47,7 @@
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="arac" data-need="arac">
   <span class="fno">3</span>
-  <span class="ftxt"><b>Tinkercad Circuits görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
+  <span class="ftxt"><b>Tinkercad 3D + Dilimleyici görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
   <a class="fgo" href="https://www.tinkercad.com/" target="_blank" rel="noopener" data-href="https://www.tinkercad.com/">Aç</a>
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="kahoot" data-need="kahoot">
@@ -73,33 +73,16 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel">
-    <h3>Sarmal bağlantı haritası</h3>
-    <div class="spiral-grid">
-      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>19–23. haftalarda ustalaştığımız Tinkercad hesabını bu kez 'Devreler (Circuits)' sekmesinde kullanır!</p></div>
-      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>Elektrik akımı &amp; Kapalı/Açık devre · Pil (+ / −) · LED (Anot = Uzun/Kıvrık bacak +, Katot = Kısa bacak −) · Direnç (220Ω koruyucu) · Buton · Simülasyonu Başlat.</p></div>
-      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>25. haftada bugün kurduğumuz tek LED devresini kabloları karıştırmadan düzenli kurmak için Breadboard (deney tahtası) ile çoklu LED dijital pano yapacağız!</p></div>
-    </div>
-    <p class="std-tag"><b>Müfredat Referansı:</b> MEGEP Elektriğin Temel Esasları · MEGEP Elektrik Devreleri · Ankara Üni Tinkercad Circuits</p>
-  </section>
-<section class="panel" id="kodlar">
-    <h3>Atölye Kod Notu</h3>
-    <p class="code-note">Tinkercad Circuits'in en büyük süper gücü: Gerçek laboratuvarda LED yakmadan önce burada sınırsız deney yapıp güvenle hata görebiliriz!</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-24&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
-  </section>
-<section class="panel">
-    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk) · Keşfet &amp; Bağla</b><p>Su borusu benzetmesi: Pil = Su pompası (Voltaj), Kablo = Boru, Akım = Akan su, Direnç = Boruyu daraltan musluk (LED patlamasın diye suyu yavaşlatır!).</p></div><div class="f120-card"><b>2. Ders (40 dk) · Simülasyon Deneyi</b><p>Tinkercad Circuits'te 2 deney: (1) 9V pili LED'e dirençsiz bağlarsak ne olur? (PATLAR! Simülasyonda güvenli hata!) (2) 220Ω–330Ω direnç + Buton ekleyerek 'El Feneri' devresini güvenle yak!</p></div><div class="f120-card"><b>3. Ders (40 dk) · Geliştir &amp; Paylaş</b><p>Farklı direnç değerleri (100Ω, 220Ω, 1kΩ, 10kΩ) deneyerek LED parlaklığının nasıl değiştiğini gözlemleme ve tabloya yazma.</p></div></div>
-  </section>
-<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Devrene ikinci bir LED ve kendi 220Ω direncini paralel olarak ekleyip tek butonla 2 farklı renkte LED'i aynı anda yak!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Hata Avı: LED hiç yanmıyorsa 3 şeyi kontrol et: (1) LED ters bağlı mı? (2) Direnç 220 kΩ yerine 220 Ω mı? (3) Kablolar butonun çapraz uçlarına mı bağlı?</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>LED'i neden doğrudan 9V pile bağlamadan araya direnç koyarız?</li><li>Kablo renklerini (+ kırmızı, − siyah) standart kullanmak karmaşık devrelerde ne işe yarar?</li></ul></section><section class="panel" id="defter">
+  <div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Kendi tasarladığın 3D anahtarlığın .STL dosyasını portfolyona kaydet!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Modelin bir kısmı havada duruyorsa 3D yazıcı havaya plastik basamaz — mutlaka tabana değdir.</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Tinkercad uygulamasına dilimleme eklentisi özelliğini ister miydiniz?</li></ul></section><section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
-      <div class="cbox"><p id="kz">Basit elektrik devresinde pil, direnç, LED ve butonun görevlerini açıklar; Tinkercad Circuits üzerinde güvenli butonlu devre simülasyonu kurar.</p>
+      <div class="cbox"><p id="kz">3D tasarımları .STL formatında içe/dışa aktarır ve 3D yazıcı dilimleme (katman) sürecini açıklar.</p>
       <button class="cbtn" data-t="kz">Kopyala</button></div>
     </div>
     <div class="copyrow">
       <label>Etkinlik</label>
-      <div class="cbox"><p id="et">Su borusu analojisiyle voltaj-akım-direnç kavrandı, Tinkercad Circuits'te 220Ω dirençli ve butonlu el feneri devresi kurulup direnç-parlaklık deneyi yapıldı.</p>
+      <div class="cbox"><p id="et">Öğrenci 3D prototipleri .STL olarak dışa aktarıldı, portfolyoya kaydedildi ve dilimleme önizlemesi incelendi.</p>
       <button class="cbtn" data-t="et">Kopyala</button></div>
     </div>
     <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
@@ -107,16 +90,16 @@
 
   <section class="panel">
     <h3>Tahta sunumu sayfaları</h3>
-    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Temel Elektronik: Pil, Direnç, LED ve Basit Devre</li><li><span class="sn">2</span>Kavram 1: LED ve Direnç Kardeşliği</li><li><span class="sn">3</span>Kavram 2: Açık ve Kapalı Devre</li><li><span class="sn">4</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">5</span>Kontrol listesi</li><li><span class="sn">6</span>Tasarım günlüğü</li></ol>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: 3D İçe/Dışa Aktarma ve 3D Yazıcı Prototip Çıktısı</li><li><span class="sn">2</span>Kavram 1: STL Dosyası ve Dilimleme (Slicing)</li><li><span class="sn">3</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">4</span>Kontrol listesi</li><li><span class="sn">5</span>Tasarım günlüğü</li></ol>
   </section>
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
-    <p><b>Araç:</b> Tinkercad Circuits</p>
-    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devrenin blok ve Arduino C++ kodları incelenir; bağlantı şeması ve pin haritası kâğıt üzerinde planlanır.</p>
+    <p><b>Araç:</b> Tinkercad 3D + Dilimleyici</p>
+    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devre şeması, blok ve Arduino C++ kodları incelenir; bağlantılar deftere çizilir.</p>
   </section>
 
-  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-23.html">&larr; Oturum 23: 3D Dosya Aktarma (.STL) ve 3D Yazıcı Dilimleme Mantığı</a><a href="robotik-25.html">Oturum 25: Breadboard Kullanımı ve LED'li Dijital Pano &rarr;</a></nav>
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-23.html">&larr; Oturum 23: Hizalama, Aynalama ve Seyir Araçlarının Kullanımı</a><a href="robotik-25.html">Oturum 25: Temel Elektroniğe Giriş ve Tinkercad ile Basit Elektrik Devreleri &rarr;</a></nav>
 </main>
 <footer class="foot">
   <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
@@ -124,7 +107,7 @@
   
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>

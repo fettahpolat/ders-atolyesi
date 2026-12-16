@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oturum 26 · Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü · Ders Atölyesi</title>
+<title>Oturum 26 · Breadboard Kullanımı – LED'ler ile Dijital Pano · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -23,8 +23,8 @@
 <main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
   <section class="shead">
     <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri · Oturum 26</span>
-    <h1>Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü</h1>
-    <p class="aim">Arduino UNO mikrodenetleyicisinin temel pinlerini tanımak; 1. dönemde öğrenilen Scratch bloklarını Tinkercad 'Bloklar + Metin' görünümünde Arduino C++ komutlarıyla eşleştirerek ilk kodlu LED (Blink / SOS) devresini çalıştırmak.</p>
+    <h1>Breadboard Kullanımı – LED'ler ile Dijital Pano</h1>
+    <p class="aim">Breadboard (deney tahtası) iç bağlantı yollarını kavramak, lehim yapmadan çoklu LED devresi ve ışıklı dijital pano kurmak.</p>
     <div class="actions">
       <a class="btn primary" href="tahta-robotik-26.html">Tahta sunumunu aç</a>
       <a class="btn tonly" href="ogretmen.html?o=robotik-26" hidden>Öğretmen notu</a>
@@ -47,7 +47,7 @@
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="arac" data-need="arac">
   <span class="fno">3</span>
-  <span class="ftxt"><b>Tinkercad Circuits (Blok + Metin) görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
+  <span class="ftxt"><b>Tinkercad Circuits görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
   <a class="fgo" href="https://www.tinkercad.com/" target="_blank" rel="noopener" data-href="https://www.tinkercad.com/">Aç</a>
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="kahoot" data-need="kahoot">
@@ -73,52 +73,16 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel">
-    <h3>Sarmal bağlantı haritası</h3>
-    <div class="spiral-grid">
-      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>1. Dönem Scratch blokları ('sürekli tekrarla', '1 sn bekle') + 25. hafta Breadboard &amp; LED bağlantısı bu hafta ilk kez birleşiyor!</p></div>
-      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>Mikrodenetleyici (Arduino UNO) · Dijital Pinler (2–13; Pin 0–1 neden boş bırakılır!) · GND · Bloklar + Metin görünümü · setup() vs loop() · digitalWrite(HIGH/LOW) · delay(ms).</p></div>
-      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>27. haftada bugün tek pini (Pin 8) yakıp söndürdüğümüz kodu 3 ve 4 pine çıkararak Gerçekçi Trafik Lambası ve Karaşimşek yapacağız!</p></div>
-    </div>
-    <p class="std-tag"><b>Müfredat Referansı:</b> MEGEP Mikrodenetleyici · MEGEP Mikrodenetleyici Programlama · Ankara Üni Tinkercad Arduino</p>
-  </section>
-<section class="panel" id="kodlar">
-    <h3>Örnek Kod Blokları ve Arduino C++ Karşılığı</h3>
-    <div class="ctabs" role="tablist">
-      <button type="button" class="on" data-cv="both">Yan Yana (Blok + Metin)</button>
-      <button type="button" data-cv="blk">Sadece Bloklar</button>
-      <button type="button" data-cv="ard">Sadece Arduino C++</button>
-    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">Arduino Başladığında  →  void setup()</div><div class="sb-blk sb-arduino_block sb-i1">Pin <span class="sb-val">8</span>'i ÇIKIŞ <span class="sb-val">OUTPUT</span> yap</div><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop()</div><div class="sb-blk sb-arduino_block sb-i1"><span class="sb-val">8</span> pinini YÜKSEK <span class="sb-val">HIGH</span> yap   [LED Yanar]</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle   [delay<span class="sb-val">1000</span>]</div><div class="sb-blk sb-arduino_block sb-i1"><span class="sb-val">8</span> pinini ALÇAK <span class="sb-val">LOW</span> yap    [LED Söner]</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle   [delay<span class="sb-val">1000</span>]</div><div class="sb-blk sb-end">son</div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-robotik26">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="ard-robotik26">// Oturum 26 - Ilk Arduino Devrem: Yanip Sonen LED (Blink)
-// Pin 0 ve 1 seri haberlesme (RX/TX) icin ayrildigindan Pin 8 kullaniyoruz!
-
-void setup() {
-  pinMode(8, OUTPUT);   // 8 numarali pini CIKIS olarak ayarla
-}
-
-void loop() {
-  digitalWrite(8, HIGH); // LED'e 5V gonder -&gt; YAN
-  delay(1000);           // 1000 ms (1 saniye) bekle
-  digitalWrite(8, LOW);  // Elektrigi kes -&gt; SON
-  delay(1000);           // 1000 ms (1 saniye) bekle
-}</pre>
-</div></div></div><p class="code-note">Tinkercad'de Kod düğmesine bastığında 'Bloklar + Metin' seçeneğini aç! Soldan blok dizdikçe sağda gerçek C++ mühendis kodunun kendiliğinden yazıldığını göreceksin!</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-26&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
-  </section>
-<section class="panel">
-    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk) · Scratch ↔ Arduino Sözlüğü</b><p>Tahtada büyük keşif tablosu: Scratch 'sürekli tekrarla' = Arduino 'void loop()' · Scratch '1 saniye bekle' = Arduino 'delay(1000)' (1 sn = 1000 milisaniye!). Pin 0 ve 1 haberleşme (RX/TX) pinidir, devre için Pin 2–13 kullanılır!</p></div><div class="f120-card"><b>2. Ders (40 dk) · İlk Kodlu Devre: Blink &amp; SOS</b><p>Arduino UNO + Breadboard + 220Ω Direnç + LED'i Pin 8 ve GND'ye bağla. 'Kod → Bloklar + Metin' sekmesini aç! Önce 1 saniye yan-sön (Blink), ardından '··· −−− ···' Mors Kodu SOS sinyali!</p></div><div class="f120-card"><b>3. Ders (40 dk) · Blok Değiştir, Metni İzle</b><p>Bloktaki süreyi 1 sn'den 0.2 sn'ye çekince sağdaki C++ kodunun 'delay(200);' olarak anında değişmesini gözlemleme!</p></div></div>
-  </section>
-<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Pin 9'a ikinci bir mavi LED bağla ve polis çakarı gibi biri yanarken diğeri sönsün (150 ms hızla)!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Hata Avı: LED hep yanık kalıyorsa 'ALÇAK (LOW)' yaptıktan sonra alttaki '1 saniye bekle' bloğunu unutmuşsundur — bilgisayar o kadar hızlı ki beklemezse sönmeyi gözümüz göremez!</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Ledi pil ile yakmak yerine neden Arduino ile kodlayarak yakıyoruz?</li><li>1 saniyenin 1000 milisaniye olması bilgisayarların ne kadar hızlı çalıştığını nasıl gösterir?</li></ul></section><section class="panel" id="defter">
+  <div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Panona bir sürgülü anahtar (slide switch) ekleyerek tabelayı açıp kapatılabilir yap!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>LED'in iki bacağı aynı dikey 5'li sütundaysa kısa devre olur ve yanmaz — yan sütuna kaydır.</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Işıklı dijital panoları günlük hayatta nerelerde görürüz?</li></ul></section><section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
-      <div class="cbox"><p id="kz">Arduino UNO mikrodenetleyicisinin temel pin yapısını tanır; Tinkercad Bloklar + Metin ortamında dijital çıkış (HIGH/LOW) ve gecikme (delay) kullanarak LED kontrol eder.</p>
+      <div class="cbox"><p id="kz">Breadboard yatay güç rayları ile dikey bağlantı sütunlarını doğru kullanarak çoklu LED dijital pano devresi kurar.</p>
       <button class="cbtn" data-t="kz">Kopyala</button></div>
     </div>
     <div class="copyrow">
       <label>Etkinlik</label>
-      <div class="cbox"><p id="et">Scratch–Arduino kod sözlüğü oluşturuldu, Pin 8 ve 220Ω dirençle ilk Blink ve SOS Mors sinyali devresi simülasyonda çalıştırıldı.</p>
+      <div class="cbox"><p id="et">Breadboard iç yapısı keşfedildi; çoklu LED ve dirençlerle ışıklı dijital pano simülasyonu yapıldı.</p>
       <button class="cbtn" data-t="et">Kopyala</button></div>
     </div>
     <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
@@ -126,16 +90,16 @@ void loop() {
 
   <section class="panel">
     <h3>Tahta sunumu sayfaları</h3>
-    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü</li><li><span class="sn">2</span>Kavram 1: Arduino UNO: Robotun Beyni</li><li><span class="sn">3</span>Kavram 2: Scratch'ten Arduino C++'a Köprü</li><li><span class="sn">4</span>Kod İnceleme: Tinkercad Bloklar ↔ Arduino C++</li><li><span class="sn">5</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">6</span>Kontrol listesi</li><li><span class="sn">7</span>Tasarım günlüğü</li></ol>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Breadboard Kullanımı – LED'ler ile Dijital Pano</li><li><span class="sn">2</span>Kavram 1: Breadboard İç Bağlantı Haritası</li><li><span class="sn">3</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">4</span>Kontrol listesi</li><li><span class="sn">5</span>Tasarım günlüğü</li></ol>
   </section>
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
-    <p><b>Araç:</b> Tinkercad Circuits (Blok + Metin)</p>
-    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devrenin blok ve Arduino C++ kodları incelenir; bağlantı şeması ve pin haritası kâğıt üzerinde planlanır.</p>
+    <p><b>Araç:</b> Tinkercad Circuits</p>
+    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devre şeması, blok ve Arduino C++ kodları incelenir; bağlantılar deftere çizilir.</p>
   </section>
 
-  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-25.html">&larr; Oturum 25: Breadboard Kullanımı ve LED'li Dijital Pano</a><a href="robotik-27.html">Oturum 27: Sıralı Akış ve Zamanlama: Trafik Lambası &amp; Karaşimşek &rarr;</a></nav>
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-25.html">&larr; Oturum 25: Temel Elektroniğe Giriş ve Tinkercad ile Basit Elektrik Devreleri</a><a href="robotik-27.html">Oturum 27: Arduino ile Trafik Lambası ve Karaşimşek Uygulaması &rarr;</a></nav>
 </main>
 <footer class="foot">
   <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
@@ -143,19 +107,9 @@ void loop() {
   
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
-<script>initLinks();initFlow();</script><script>
-document.querySelectorAll('.ctabs button').forEach(function(b){
-  b.addEventListener('click',function(){
-    var p=b.closest('.panel'), w=p.querySelector('.cv-wrap'), m=b.dataset.cv;
-    p.querySelectorAll('.ctabs button').forEach(function(x){x.classList.toggle('on',x===b);});
-    var blk=w.querySelector('.cv-blk'), ard=w.querySelector('.cv-ard');
-    if(blk) blk.hidden=(m==='ard');
-    if(ard) ard.hidden=(m==='blk');
-  });
-});
-</script>
+<script>initLinks();initFlow();</script>
 </body>
 </html>

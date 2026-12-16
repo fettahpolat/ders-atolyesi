@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Öğrenci · Oturum 31 · DC Motor ve Servo Motor: Akıllı Otopark Bariyeri · Ders Atölyesi</title>
+<title>Öğrenci · Oturum 31 · DC Motor ve Servo Motor Kullanımı · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -11,116 +11,80 @@
 <div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-31.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 31 · DC Motor ve Servo Motor: Akıllı Otopark Bariyeri</span>
+    <span class="btitle">Oturum 31 · DC Motor ve Servo Motor Kullanımı</span>
     <span class="bnav">
-      <span id="cnt">1 / 7</span>
+      <span id="cnt">1 / 6</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="sstep on" data-i="0">
   <span class="sno">Başlamadan</span>
-  <h2>Oturum 31 · DC Motor ve Servo Motor: Akıllı Otopark Bariyeri</h2>
-  <p class="slead">Eyleyici (motor) çeşitlerinden Servo Motor (hassas açı) ve DC Motor (sürekli dönüş) farkını kavramak; 30. haftanın mesafe sensörünü Servo Motorla birleştirerek Otomatik Otopark Bariyeri yapmak. Geçen haftadan bağlantı: 30. haftadaki HC-SR04 Mesafe Sensörü + Yeşil/Kırmızı LED devresine bugün Servo Motor ekleyerek gerçek hareketli bir robotik mekanizma kurar!</p>
+  <h2>Oturum 31 · DC Motor ve Servo Motor Kullanımı</h2>
+  <p class="slead">DC motorun dönüş yönü ve hızını (PWM `analogWrite`), Servo motorun ise 0°–180° açı konumunu Arduino ile programlamak.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 6</span>
-  <h2>30. hafta devreni çoğalt</h2>
-  <p class="slead">30. haftadaki HC-SR04 + LED devreni aç (çoğalt) ve bileşenlerden 'Mikro Servo' ekle.</p>
+  <span class="sno">Adım 1 / 5</span>
+  <h2>DC Motor ve Servo Motoru bağla</h2>
+  <p class="slead">Servo sinyalini Pin 7'ye (+5V ve GND), DC motor kontrol hatlarını Pin 5 ve 6'ya bağla.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="30. hafta devreni çoğalt"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">30. hafta devreni çoğalt</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">30. haftadaki HC-SR04 + LED devreni aç (çoğalt) ve bileşen</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Mikro Servonun bacaklarına bak: Toprak→GND, Güç→5V, Sinyal→Pin 3.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="DC Motor ve Servo Motoru bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">DC Motor ve Servo Motoru bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Servo sinyalini Pin 7&#x27;ye (+5V ve GND), DC motor kontrol ha</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Pin 5 ve 6 (~) PWM destekli pinlerdir!</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 6</span>
-  <h2>Servo bloğunu ekle</h2>
-  <p class="slead">Bloklar + Metin görünümünde Çıkış kategorisinden '(3) pinindeki servoyu (90) dereceye döndür' bloğunu bul.</p>
+  <span class="sno">Adım 2 / 5</span>
+  <h2>Yön, açı ve PWM hız kodunu yaz</h2>
+  <p class="slead">Servo.h kütüphanesiyle 0°, 90°, 180° açılarını ve DC motor yön/hız değişimini kodla.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Servo bloğunu ekle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Servo bloğunu ekle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Bloklar + Metin görünümünde Çıkış kategorisinden &#x27;(3) pini</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Sağda '#include &lt;Servo.h&gt;' satırının otomatik eklendiğini gör!</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Yön, açı ve PWM hız kodunu yaz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Yön, açı ve PWM hız kodunu yaz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Servo.h kütüphanesiyle 0°, 90°, 180° açılarını ve DC motor</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Simülasyonu Başlat ve motor hareketlerini gözlemle.</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 6</span>
-  <h2>Bariyer karar kodunu kur</h2>
-  <p class="slead">Mesafe &lt; 30 ise Yeşil LED yak + Servo 90° + 3 sn bekle; değilse Kırmızı LED yak + Servo 0°.</p>
+  <span class="sno">Adım 3 / 5</span>
+  <h2>Kendi açını dene</h2>
+  <p class="slead">Servo açısını 45° ve 135° yaparak kolun durduğu açıyı izle.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Bariyer karar kodunu kur"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Bariyer karar kodunu kur</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Mesafe &lt; 30 ise Yeşil LED yak + Servo 90° + 3 sn bekle; de</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> 3 sn bekleme, aracın bariyerin altından güvenle geçmesi içindir!</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Kendi açını dene"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Kendi açını dene</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Servo açısını 45° ve 135° yaparak kolun durduğu açıyı izle</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Tinkercad devreni portfolyona kaydet!</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 6</span>
-  <h2>Simülasyonu dene</h2>
-  <p class="slead">Simülasyonu Başlat → HC-SR04'te aracı 20 cm'ye yaklaştır: Bariyer kolunun 90° kalktığını ve yeşil ışığın yandığını izle!</p>
-  <button class="say" type="button" data-tts="1">
-    <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Simülasyonu dene"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Simülasyonu dene</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Simülasyonu Başlat → HC-SR04&#x27;te aracı 20 cm&#x27;ye yaklaştır: </text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Aracı 60 cm'ye çekince kolun 0° kapandığını doğrula.</p>
-</section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 6</span>
+  <span class="sno">Adım 4 / 5</span>
   <h2>Kodları İncele ve Karşılaştır</h2>
-  <p class="slead">Önemli mühendislik notu: Gerçek (fiziksel) DC motorlar fazla akım çektiği için Arduino pinine doğrudan değil motor sürücüyle bağlanır; Tinkercad simülasyonunda küçük mikro servo Pin 3'ten güvenle sürülür.</p>
+  <p class="slead">DC motor sürekli döner (tekerlek/vantilatör), Servo motor tam istediğin açıya (0°–180°) gider (bariyer/robot kol)!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Bariyer]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">mesafe</span> değişkenini [Trig:6 Echo:7 sensöründen cm oku] yap</div><div class="sb-blk sb-control sb-i1">eğer &lt;<span class="sb-val">mesafe</span> <span class="sb-bool"> <span class="sb-val">30</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Yeşil LED<span class="sb-val">8</span>=YÜKSEK · Kırmızı LED<span class="sb-val">10</span>=ALÇAK</div><div class="sb-blk sb-arduino_block sb-i2"><span class="sb-val">3</span> pinindeki servoyu <span class="sb-val">90</span> dereceye döndür  [BARİYER AÇIK]</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">3</span> saniye bekle</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Yeşil LED<span class="sb-val">8</span>=ALÇAK · Kırmızı LED<span class="sb-val">10</span>=YÜKSEK</div><div class="sb-blk sb-arduino_block sb-i2"><span class="sb-val">3</span> pinindeki servoyu <span class="sb-val">0</span> dereceye döndür   [BARİYER KAPALI]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><div style="margin-top:10px"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="stard-5">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="stard-5">// Oturum 31 - Mesafe Sensorlu Akilli Otopark Bariyeri (Servo Motor)
+  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">void setup()  [DC: Pin 5-6, Servo: Pin 7]</div><div class="sb-blk sb-control">void loop()  [sürekli tekrarla]</div><div class="sb-blk sb-motion sb-i1">DC Motor ileri <span class="sb-val">5 HIGH, 6 LOW</span> → 3 sn</div><div class="sb-blk sb-motion sb-i1">DC Motor geri <span class="sb-val">5 LOW, 6 HIGH</span> → 3 sn</div><div class="sb-blk sb-motion sb-i1">Servo açısını <span class="sb-val">0°</span> → <span class="sb-val">90°</span> → <span class="sb-val">180°</span> yap</div><div class="sb-blk sb-motion sb-i1">PWM hız kontrolü: analogWrite<span class="sb-val">5, 100</span> / <span class="sb-val">6, 200</span></div><div class="sb-blk sb-end">son</div></div><div style="margin-top:10px"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="stard-4">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="stard-4">// DC Motor (Pin 5-6) ve Servo Motor (Pin 7) Kontrolü
 #include &lt;Servo.h&gt;
-
-const int TRIG_PIN    = 6;
-const int ECHO_PIN    = 7;
-const int YESIL_LED   = 8;
-const int KIRMIZI_LED = 10;
-const int SERVO_PIN   = 3;
-
-Servo bariyer;
-
-long mesafeOkuCm() {
-  digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(2);
-  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);
-  digitalWrite(TRIG_PIN, LOW);
-  long sure = pulseIn(ECHO_PIN, HIGH, 30000);
-  return (sure == 0) ? 400 : (sure / 58);
-}
+Servo servo_7;
 
 void setup() {
-  pinMode(TRIG_PIN, OUTPUT);
-  pinMode(ECHO_PIN, INPUT);
-  pinMode(YESIL_LED, OUTPUT);
-  pinMode(KIRMIZI_LED, OUTPUT);
-  bariyer.attach(SERVO_PIN);
-  bariyer.write(0);   // Baslangicta bariyer kapali (0 derece)
-  Serial.begin(9600);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+  servo_7.attach(7, 500, 2500);
 }
 
 void loop() {
-  long mesafe = mesafeOkuCm();
-  Serial.println(mesafe);
-
-  if (mesafe &lt; 30) {
-    // Arac geldi -&gt; Yesil yak, bariyeri 90 derece ac!
-    digitalWrite(YESIL_LED, HIGH);
-    digitalWrite(KIRMIZI_LED, LOW);
-    bariyer.write(90);
-    delay(3000);
-  } else {
-    // Yol bos -&gt; Kirmizi yak, bariyeri kapat!
-    digitalWrite(YESIL_LED, LOW);
-    digitalWrite(KIRMIZI_LED, HIGH);
-    bariyer.write(0);
-    delay(200);
-  }
+  digitalWrite(5, HIGH); digitalWrite(6, LOW);  delay(3000);
+  digitalWrite(5, LOW);  digitalWrite(6, HIGH); delay(3000);
+  servo_7.write(0);   delay(2000);
+  servo_7.write(90);  delay(2000);
+  servo_7.write(180); delay(2000);
+  analogWrite(5, 100); analogWrite(6, 0);   delay(3000);
+  analogWrite(5, 0);   analogWrite(6, 200); delay(3000);
 }</pre>
 </div></div></div>
-  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: Servo kolu hiç dönmüyorsa Sinyal kablosunun Pin 3'e (kodda yazdığın pin numarasıyla birebir aynı pine!) takılı olduğunu ve Güç/Toprak kablolarının 5V/GND'de olduğunu kontrol et!</p>
-</section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 6</span>
+  <p class="sstuck"><b>Takılırsan:</b> Servo hiç kıpırdamıyorsa güç (kırmızı) ve toprak (kahverengi/siyah) kablolarının 5V/GND bağlantısını kontrol et.</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 5</span>
   <h2>Yıldızlı Meydan Okuma</h2>
-  <p class="slead">Bariyer açılırken Pin 4'teki Buzzer'dan kısa bir 'hoş geldiniz' bip sesi çalsın ve Seri Monitör'e 'Bariyer Acildi - Geciniz' yazsın!</p>
+  <p class="slead">28. haftadaki butonu ekleyip butona basınca Servo bariyer 90° açılsın, bırakınca 0° kapansın!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Bariyer açılırken Pin 4&#x27;teki Buzzer&#x27;dan kısa bir &#x27;hoş ge</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">28. haftadaki butonu ekleyip butona basınca Servo bariyer 90</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
@@ -135,7 +99,7 @@ void loop() {
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initSteps();</script>

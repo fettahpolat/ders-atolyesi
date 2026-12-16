@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oturum 25 · Breadboard Kullanımı ve LED'li Dijital Pano · Ders Atölyesi</title>
+<title>Oturum 25 · Temel Elektroniğe Giriş ve Tinkercad ile Basit Elektrik Devreleri · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -23,8 +23,8 @@
 <main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
   <section class="shead">
     <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri · Oturum 25</span>
-    <h1>Breadboard Kullanımı ve LED'li Dijital Pano</h1>
-    <p class="aim">Breadboard (deney tahtası) iç iletken yollarını kavrayarak lehim yapmadan çoklu LED bağlantıları kurmak ve ışıklı harf/dijital pano oluşturmak.</p>
+    <h1>Temel Elektroniğe Giriş ve Tinkercad ile Basit Elektrik Devreleri</h1>
+    <p class="aim">Temel devre elemanlarını (pil, direnç, LED, buton) tanımak ve Tinkercad Circuits üzerinde ilk kapalı elektrik devresini simüle etmek.</p>
     <div class="actions">
       <a class="btn primary" href="tahta-robotik-25.html">Tahta sunumunu aç</a>
       <a class="btn tonly" href="ogretmen.html?o=robotik-25" hidden>Öğretmen notu</a>
@@ -73,33 +73,16 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel">
-    <h3>Sarmal bağlantı haritası</h3>
-    <div class="spiral-grid">
-      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>24. haftada öğrendiğimiz Pil + Direnç + LED devresini tek tek havada bağlamak yerine düzenli Breadboard üzerine taşır!</p></div>
-      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>Breadboard iç yapısı (Yatay +/- güç rayları vs Dikey 5'li sütunlar ve orta hendek) · Ortak GND (Eksi) hattı · Paralel çoklu LED dizilimi.</p></div>
-      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>26. haftada bugün Breadboard üzerine dizdiğimiz LED'lerin enerjisini pilden alıp Arduino UNO'nun pinlerine bağlayacağız ve ilk robotik kodumuzu yazacağız!</p></div>
-    </div>
-    <p class="std-tag"><b>Müfredat Referansı:</b> MEGEP Elektrik Devreleri · 1. Seviye Temel Elektronik Modülü</p>
-  </section>
-<section class="panel" id="kodlar">
-    <h3>Atölye Kod Notu</h3>
-    <p class="code-note">Altın Breadboard Kuralı: LED'in iki bacağını ASLA aynı dikey sütuna takma — yan yana 2 farklı sütuna tak ki elektrik içinden geçsin!</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-25&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
-  </section>
-<section class="panel">
-    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk) · Breadboard'un Gizli Haritası</b><p>Breadboard üzerindeki deliklerin altındaki gizli metal rayları keşfetme (Tinkercad'de bir deliğe fareyle gelince yeşil yanan bağlı delikler!). Orta oluk (vadi) elektriği ayırır.</p></div><div class="f120-card"><b>2. Ders (40 dk) · Uygulama: Işıklı Dijital Pano</b><p>Küçük Breadboard üzerine 5 LED'i yan yana (her biri kendi 220Ω direnciyle) bağlayıp ortak (-) eksi rayından güç verme. Ardından LED'lerle kendi adının baş harfini veya ok işaretini ışıklı pano yapma!</p></div><div class="f120-card"><b>3. Ders (40 dk) · Hata Avı</b><p>'Neden 3. LED yanmıyor?' sınıf dedektifliği: Aynı sütuna iki bacağı birden takma (kısa devre!) hatasını bulup düzeltme.</p></div></div>
-  </section>
-<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Breadboard üzerinde 7 LED kullanarak kendi adının ilk harfini (ör. A, F, E, M, T...) oluşturan ışıklı bir tabela tasarla!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Hata Avı: Bir LED yanmıyorsa Tinkercad'de fareyle bacakların oturduğu sütuna bak — direnç ile LED bacağı aynı dikey sütunda buluşmalıdır!</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Breadboard olmasaydı yeni bir devre denerken her seferinde ne yapmak zorunda kalırdık?</li><li>Günlük hayatta LED dijital panoları nerelerde (otobüs tabelası, eczane, skorboard) görüyoruz?</li></ul></section><section class="panel" id="defter">
+  <div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Aynı pile paralel bağlı 2 farklı renkte LED ekleyip ikisinin de aynı parlaklıkta yanmasını sağla!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>LED yanmıyorsa artı (+) ve eksi (-) bacaklarını ters bağlamış olabilirsin.</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Günlük hayatta pili nerelerde kullanırız?</li></ul></section><section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
-      <div class="cbox"><p id="kz">Breadboard'un yatay güç raylarını ve dikey bağlantı sütunlarını doğru kullanarak çoklu LED devresi ve ışıklı pano kurar.</p>
+      <div class="cbox"><p id="kz">Pil, direnç, LED ve buton elemanlarının görevlerini açıklar; Tinkercad Circuits'te basit elektrik devresi kurar.</p>
       <button class="cbtn" data-t="kz">Kopyala</button></div>
     </div>
     <div class="copyrow">
       <label>Etkinlik</label>
-      <div class="cbox"><p id="et">Breadboard iç bağlantı haritası incelendi; ortak GND hattıyla 5'li LED sıralaması ve harf şeklinde ışıklı dijital pano simülasyonu tamamlandı.</p>
+      <div class="cbox"><p id="et">Tinkercad Circuits ortamında pil, direnç, buton ve LED ile ilk elektrik devresi simüle edildi.</p>
       <button class="cbtn" data-t="et">Kopyala</button></div>
     </div>
     <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
@@ -107,16 +90,16 @@
 
   <section class="panel">
     <h3>Tahta sunumu sayfaları</h3>
-    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Breadboard Kullanımı ve LED'li Dijital Pano</li><li><span class="sn">2</span>Kavram 1: Breadboard İç Yolları</li><li><span class="sn">3</span>Kavram 2: Ortak Toprak (GND) Hattı</li><li><span class="sn">4</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">5</span>Kontrol listesi</li><li><span class="sn">6</span>Tasarım günlüğü</li></ol>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Temel Elektroniğe Giriş ve Tinkercad ile Basit Elektrik Devreleri</li><li><span class="sn">2</span>Kavram 1: Kapalı Devre ve Direnç Koruması</li><li><span class="sn">3</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">4</span>Kontrol listesi</li><li><span class="sn">5</span>Tasarım günlüğü</li></ol>
   </section>
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
     <p><b>Araç:</b> Tinkercad Circuits</p>
-    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devrenin blok ve Arduino C++ kodları incelenir; bağlantı şeması ve pin haritası kâğıt üzerinde planlanır.</p>
+    <p><b>Çalışmazsa:</b> İnternet kesilirse öğretmen ekranından devre şeması, blok ve Arduino C++ kodları incelenir; bağlantılar deftere çizilir.</p>
   </section>
 
-  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-24.html">&larr; Oturum 24: Temel Elektronik: Pil, Direnç, LED ve Basit Devre</a><a href="robotik-26.html">Oturum 26: Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü &rarr;</a></nav>
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-24.html">&larr; Oturum 24: 3D İçe/Dışa Aktarma ve 3D Yazıcı Prototip Çıktısı</a><a href="robotik-26.html">Oturum 26: Breadboard Kullanımı – LED'ler ile Dijital Pano &rarr;</a></nav>
 </main>
 <footer class="foot">
   <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
@@ -124,7 +107,7 @@
   
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>

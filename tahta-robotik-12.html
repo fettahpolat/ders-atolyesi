@@ -11,58 +11,49 @@
 <div class="board" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-12.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 12 · Özel Bloklar (Fonksiyonlar) ve Çok Seviyeli Oyun</span>
+    <span class="btitle">Oturum 12 · Kaç Hakkım Kaldı?</span>
     <span class="blinks tonly" data-sk="robotik-12" hidden></span>
     <span class="bnav">
-      <span id="cnt">1 / 7</span>
+      <span id="cnt">1 / 6</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
-  <h2>Özel Bloklar (Fonksiyonlar) ve Çok Seviyeli Oyun</h2>
-  <p class="lead">Tekrar eden kod gruplarını 'Bloklarım' (özel blok/fonksiyon) altında toplayarak temiz ve okunabilir kod yazmak; 3 seviyeli (Level 1–2–3) bir oyun mimarisi kurmak.</p>
-  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Özel Bloklar (Fonksiyonlar) ve Çok Sev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 12</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Özel Bloklar (Fonksiyonlar) ve Çok Sev</text><text x="132" y="164" font-size="17" fill="#413a32">Pembe &#x27;Bloklarım&#x27; (Bir Blok Oluştur: OyunuSifirla, Hasar</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-  <p class="qbig">Özel blok (fonksiyon) kullanmak uzun bir kodda hata aramayı nasıl kolaylaştırır?</p>
+  <h2>Kaç Hakkım Kaldı?</h2>
+  <p class="lead">Elma toplama oyununa 'Kalan Can' değişkeni, zararlı nesne (Çürük Elma) ve Can=0 olduğunda oyunu bitirme kuralını eklemek.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Kaç Hakkım Kaldı?"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 12</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Kaç Hakkım Kaldı?</text><text x="132" y="164" font-size="17" fill="#413a32">Elma toplama oyununa &#x27;Kalan Can&#x27; değişkeni, zararlı nesne (Ç</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">Evinizde kumbaranız var mı?</p>
 </div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
   <span class="kno">Kavram 1</span>
-  <h2>Özel Blok (Fonksiyon / Metot)</h2>
-  <p class="lead">Birden çok komutu tek bir isim altında toplayan kendi ürettiğimiz özel kod bloğudur.</p>
+  <h2>Can (Hak) Yönetimi</h2>
+  <p class="lead">Oyuncuya başta 3 hak (Can = 3) veririz; hatalarda Can 1 azalır ve Can &lt; 1 olunca oyun biter.</p>
   <div class="krow">
-    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Özel Blok (Fonksiyon / Metot)"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Özel Blok (Fonksiyon / Metot)</text><text x="132" y="164" font-size="17" fill="#413a32">Birden çok komutu tek bir isim altında toplayan kendi ür</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-    <ul class="ex"><li>'HasarAl' bloğu: Ses çal + 3 kez renk yanıp sön + Can'ı -1 değiştir.</li><li>Bir şeyi değiştirmek istediğinde tek yerden değiştirirsin!</li></ul>
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Can (Hak) Yönetimi"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Can (Hak) Yönetimi</text><text x="132" y="164" font-size="17" fill="#413a32">Oyuncuya başta 3 hak (Can = 3) veririz; hatalarda Can 1 azal</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>Sadece 'Can = 0' yerine 'Can &lt; 1' yazmak, aynı anda 2 darbe alınsa bile oyunun kesin bitmesini sağlar!</li></ul>
   </div>
-  <p class="hand"><b>Parmak kaldır:</b> Özel bloklar kodumuzu hem nasıl kısaltır hem de hata bulmayı nasıl kolaylaştırır?</p>
-</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
-  <span class="kno">Kavram 2</span>
-  <h2>Seviye (Level) Mimarisi</h2>
-  <p class="lead">Oyuncunun başarısına göre dekorun, hızın ve kuralların aşamalı olarak zorlaşmasıdır.</p>
-  <div class="krow">
-    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Seviye (Level) Mimarisi"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Seviye (Level) Mimarisi</text><text x="132" y="164" font-size="17" fill="#413a32">Oyuncunun başarısına göre dekorun, hızın ve kuralların a</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-    <ul class="ex"><li>Seviye 1 (Puan 0–4): Yavaş göktaşları · Seviye 2 (Puan 5–11): Orta hız · Seviye 3 (Puan 12+): Hızlı + Büyük Final!</li></ul>
-  </div>
-  <p class="hand"><b>Parmak kaldır:</b> Seviye geçişi oyuncuya neden daha fazla motivasyon verir?</p>
-</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <p class="hand"><b>Parmak kaldır:</b> Evinizde kumbaranız var mı? Tasarruf etmenin faydaları nelerdir?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kod">
   <span class="kno">Kod İnceleme</span>
-  <h2>Kod Blokları</h2>
-  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-myblocks">tanımla [HasarAl]</div><div class="sb-blk sb-sound"><span class="sb-val">Laser2</span> sesini başlat</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-control"><span class="sb-val">3</span> defa tekrarla</div><div class="sb-blk sb-looks sb-i1">hayalet etkisini <span class="sb-val">60</span> yap</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-looks sb-i1">görsel etkileri temizle</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-myblocks">tanımla [SeviyeKontrol]</div><div class="sb-blk sb-control">eğer &lt;<span class="sb-bool"><span class="sb-val">Puan</span> = <span class="sb-val">5</span></span> ve <span class="sb-bool"><span class="sb-val">Seviye</span> = <span class="sb-val">1</span></span>&gt; ise</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Seviye</span> değişkenini <span class="sb-val">2</span> yap</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">10</span> yap</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">Nebula</span> dekoruna geç</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">SEVİYE 2 BAŞLADI!</span> diye <span class="sb-val">1.5</span> saniye konuş</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Uzay Gemisi]</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Göktaşı</span> değiyor mu?</span> ise</div><div class="sb-blk sb-myblocks sb-i2">HasarAl</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-myblocks sb-i1">SeviyeKontrol</div><div class="sb-blk sb-end">son</div></div></div>
-  <p class="note">Özel blok sayesinde ana 'sürekli tekrarla' döngün sadece 4 satır ve kitap gibi okunaklı! İşte büyük yazılımcılar kodu böyle düzenler.</p>
-</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <h2>Scratch 3.0 Kod Blokları</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Sepet]</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">3</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer &lt;<span class="sb-val">Can</span> <span class="sb-bool"> <span class="sb-val">1</span></span> ise</div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">Canın Bitti! Oyun Sona Erdi.</span> diye <span class="sb-val">2</span> saniye konuş</div><div class="sb-blk sb-control sb-i2">durdur <span class="sb-val">tümü</span></div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">ikiz olarak başladığımda  [Çürük Elma]</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-motion">x: (<span class="sb-val">-200</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) y: <span class="sb-val">170</span> konumuna git</div><div class="sb-blk sb-control">&lt;<span class="sb-val">y konumu</span> <span class="sb-bool"> <span class="sb-val">-165</span></span> olana kadar tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">-7</span> değiştir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Hasat Sepeti</span> değiyor mu?</span> ise</div><div class="sb-blk sb-variables sb-i2"><span class="sb-val">Can</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-control sb-i2">bu ikizi sil</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">bu ikizi sil</div></div></div>
+  <p class="note">11. haftadaki elma oyununun devamı! Artık hem yere düşen kırmızı elma hem sepete giren çürük elma Can'ı 1 azaltıyor.</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Adım Adım Uygulama</h2>
   <div class="krow one">
-    <ol class="steps"><li>3 farklı uzay dekoru ekle: 'Stars' (Seviye 1), 'Nebula' (Seviye 2) ve 'Galaxy' (Seviye 3) dekorlarını sahneye ekle.</li><li>Kendi özel bloğunu oluştur: Pembe 'Bloklarım' → 'Bir Blok Oluştur' → adını 'HasarAl' koy. Altına ses, yanıp sönme ve 'Can -1' bloklarını diz.</li><li>'SeviyeKontrol' bloğunu yaz: 'Seviye' değişkeni ekle (başta 1). Puan 5 olunca Seviye=2, Hız artar, Nebula dekoruna geçer; Puan 12 olunca Seviye=3 olur.</li><li>İkiz göktaşları ve enerji yıldızları ekle: 11. haftadaki ikiz mantığıyla göktaşları (-Hız) ile düşsün; enerji yıldızları +1 Puan versin.</li></ol>
+    <ol class="steps"><li>11. haftadaki oyununu aç ve Can değişkeni ekle: Yeşil bayrakta Can değişkenini 3 yap.</li><li>Yere düşen elmadan Can -1 düş: Kırmızı elma yere (y &lt; -165) ulaştığında silinmeden önce Can'ı -1 değiştir.</li><li>Çürük Elma kuklasını ekle: Çürük elma her 3 saniyede bir düşsün; sepete değerse Can -1 düşsün.</li></ol>
     
   </div>
-  <p class="note">Hata Avı: Seviye 2 yazısı ekranda sürekli tekrar çıkıyorsa 'Puan = 5' koşulunun yanına 've Seviye = 1' şartını eklemeyi unutmuşsundur!</p>
-</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <p class="note">Oyun açılır açılmaz bitiyorsa Can'ı 3 yapan bloğu 'sürekli tekrarla' döngüsünün üstüne koy.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>3 farklı uzay dekoru ekle</li><li><span class="box"></span>Kendi özel bloğunu oluştur</li><li><span class="box"></span>'SeviyeKontrol' bloğunu yaz</li><li><span class="box"></span>İkiz göktaşları ve enerji yıldızları ekle</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
-  <p class="note"><b>Erken bitirene:</b> Gemine Boşluk (Space) tuşuyla ateşlenen bir kalkan/lazer ikizi ekle; lazer göktaşına değince her iki ikiz de silinsin ve +1 puan gelsin!</p>
-</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <ul class="check"><li><span class="box"></span>11. haftadaki oyununu aç ve Can değişkeni ekle</li><li><span class="box"></span>Yere düşen elmadan Can -1 düş</li><li><span class="box"></span>Çürük Elma kuklasını ekle</li><li><span class="box"></span>Çalışmamı test edip kaydettim.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Puan 10'un katlarına ulaştığında oyuncuya +1 ekstra Can hediye et!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>
-  <p class="qbig">Bir oyunda zorluğun aniden çok zor olması yerine kademeli artması neden önemlidir?</p>
-  <p class="note">Sonraki hafta köprüsü: 13. haftada artık tek oyunculu oyunları aşıp aynı klavyede arkadaşınla yarışacağın Çift Kişilik (Multiplayer) oyunu bu modüler yapıyla kuracağız!</p>
+  <p class="qbig">Tasarruf etmenin faydaları nelerdir?</p>
+  <p class="note">Çalışmanı portfolyona kaydetmeyi unutma!</p>
 </div></section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -76,7 +67,7 @@
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initBoard();initLinks();</script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oturum 8 · Klavye Kontrolü ve Koşullar: İlk Labirent Oyunum · Ders Atölyesi</title>
+<title>Oturum 8 · İlk Oyunumu Yapıyorum · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -23,8 +23,8 @@
 <main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
   <section class="shead">
     <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri · Oturum 8</span>
-    <h1>Klavye Kontrolü ve Koşullar: İlk Labirent Oyunum</h1>
-    <p class="aim">Koşul blokları ('eğer ... ise') ve algılama bloklarıyla klavyeden yönetilen, duvar çarpışmasını kontrol eden ve hedefe ulaşınca seviye atlayan ilk oyununu programlamak.</p>
+    <h1>İlk Oyunumu Yapıyorum</h1>
+    <p class="aim">Klavyedeki ok tuşlarıyla yönetilen, duvar rengine çarpınca başa dönen ve hedefe ulaşınca kazanılan ilk Labirent oyununu programlamak.</p>
     <div class="actions">
       <a class="btn primary" href="tahta-robotik-8.html">Tahta sunumunu aç</a>
       <a class="btn tonly" href="ogretmen.html?o=robotik-8" hidden>Öğretmen notu</a>
@@ -73,20 +73,11 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel">
-    <h3>Sarmal bağlantı haritası</h3>
-    <div class="spiral-grid">
-      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>5. haftanın X–Y konum değişimi, 6. haftanın 'sürekli tekrarla' döngüsü ve 7. haftanın 'haber salma' (Seviye 2 / Kazandın geçişi) bu oyunda birleşiyor!</p></div>
-      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>Koşullu ifade ('eğer ... ise') · Algılama ('sağ ok tuşuna basıldı mı?', '... rengine değiyor mu?', '... değiyor mu?') · X/Y konumunu artırma-azaltma · Çarpışma kontrolü.</p></div>
-      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>9. haftada bugün öğrendiğimiz 'eğer ... değiyor mu?' algılamasını ve sahne kontrolünü matematiksel operatörlerle birleştirip Top Sektirme (Pong) oyununu yapacağız!</p></div>
-    </div>
-    <p class="std-tag"><b>Müfredat Referansı:</b> MEB TYMM BTY.6.6.2 · MEGEP Kontrol Deyimleri · Harvard Creative Computing Unit 4 (Games)</p>
-  </section>
-<section class="panel" id="varliklar">
+  <section class="panel" id="varliklar">
     <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
     <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
     2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
-    3) İndirdiğin <code>.svg</code> dosyasını seç!</p>
+    3) İndirdiğin dosyayı seç!</p>
     <div class="agrid"><article class="acard ac-dekor">
       <div class="athumb"><img src="assets/robotik/varliklar/hafta08/dekor_labirent.svg" alt="Labirent Haritası (Dekor 1)" loading="lazy"></div>
       <div class="ainfo">
@@ -147,23 +138,19 @@
   </section>
 <section class="panel" id="kodlar">
     <h3>Dersin Ana Kod Özeti ve Mühendislik Notu</h3>
-    <p class="code-note">Harika bir mühendislik ipucu: Algılama bloğundaki renk seçiciden (damlalık) sahnedeki duvar rengini birebir tıkla ki ton farkı olmasın!</p>
-    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-val">Labirent1</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">-200</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sağ ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sol ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">yukarı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">aşağı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">[#1d4ed8] rengine değiyor mu?</span> ise</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Boing</span> sesini başlat</div><div class="sb-blk sb-motion sb-i2">x: <span class="sb-val">-200</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Yıldız</span> değiyor mu?</span> ise</div><div class="sb-blk sb-events sb-i2"><span class="sb-val">kazandin</span> haberini sal</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div></details>
+    <p class="code-note">Renk algılama bloğunda renk kutusuna tıkla ve alttaki DAMLALIK ile sahnedeki duvar rengini birebir seç!</p>
+    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">-190</span> y: <span class="sb-val">-130</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sağ ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">4</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">[Lacivert Duvar] rengine değiyor mu?</span> ise</div><div class="sb-blk sb-motion sb-i2">x: <span class="sb-val">-190</span> y: <span class="sb-val">-130</span> konumuna git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Hedef Yıldız</span> değiyor mu?</span> ise</div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">dekor_kazandin</span> dekoruna geç</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div></details>
   </section>
-<section class="panel">
-    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk) · Keşfet &amp; Bağla</b><p>Gerçek hayattan 'Eğer ... ise' kararları (Eğer yağmur yağıyorsa şemsiye aç). Neden klavye hareketini 'sürekli tekrarla + eğer tuşa basıldıysa' ile yapmak daha akıcıdır?</p></div><div class="f120-card"><b>2. Ders (40 dk) · Kodla &amp; İnşa Et</b><p>Dekorda tek renk duvarlı (ör. koyu mavi) sade bir labirent çizimi. Kâşif kuklası 4 ok tuşuyla hareket eder; mavi duvara değerse başa ışınlanır, altın yıldıza değerse 'kazandin' haberi salınır!</p></div><div class="f120-card"><b>3. Ders (40 dk) · Geliştir &amp; Paylaş</b><p>6. haftanın döngüsüyle labirent içine gidip gelen 1 hareketli engel ekleme! Arkadaşının labirentini oyna ve duvar geçiş hatası (bug) var mı test et.</p></div></div>
-  </section>
-<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>6. haftada öğrendiğin döngüyle labirentin ortasında yukarı-aşağı devriye gezen kırmızı bir lazer/düşman kuklası ekle; ona değince de başa dön!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Hata Avı: Kukla sadece bir yöne gidiyor ama diğer ok tuşları çalışmıyorsa 'eğer' bloklarını yanlışlıkla iç içe koymuş olabilirsin — hepsi aynı hizada alt alta olmalı!</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Oyun oynamak mı daha eğlenceli yoksa kendi kurallarını koyduğun oyunu yapmak mı?</li><li>Duvar algılama bloğu bir robotun önündeki engeli görmesine nasıl benziyor?</li></ul></section><section class="panel" id="defter">
+<div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Labirentin ortasına sürekli ileri-geri hareket eden bir engel kuklası ekle!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Duvarın içinden geçiyorsa damlalıkla duvar rengini yeniden seç.</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Oyun oynamak mı yoksa oyun yapmak mı?</li></ul></section><section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
-      <div class="cbox"><p id="kz">Koşul ('eğer...ise') ve algılama bloklarını döngü içinde kullanarak klavye kontrollü, duvar çarpışmalı ve kazanma ekranlı labirent oyunu geliştirir.</p>
+      <div class="cbox"><p id="kz">Klavye algılama, koşul blokları ve renk çarpışma kontrolüyle ok tuşlarıyla oynanan labirent oyunu geliştirir.</p>
       <button class="cbtn" data-t="kz">Kopyala</button></div>
     </div>
     <div class="copyrow">
       <label>Etkinlik</label>
-      <div class="cbox"><p id="et">5–7. haftaların koordinat, döngü ve haber salma bilgileri birleştirilerek 'İlk Labirent Oyunum' kodlandı ve akran testiyle hataları ayıklandı.</p>
+      <div class="cbox"><p id="et">Labirent dekoru ve oyuncu/hedef kuklaları eklenerek ilk etkileşimli oyun kodlandı.</p>
       <button class="cbtn" data-t="et">Kopyala</button></div>
     </div>
     <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
@@ -171,16 +158,16 @@
 
   <section class="panel">
     <h3>Tahta sunumu sayfaları</h3>
-    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Klavye Kontrolü ve Koşullar: İlk Labirent Oyunum</li><li><span class="sn">2</span>Kavram 1: Koşul (Eğer ... ise)</li><li><span class="sn">3</span>Kavram 2: Algılama ve Çarpışma</li><li><span class="sn">4</span>Kod İnceleme: Kod Blokları</li><li><span class="sn">5</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">6</span>Kontrol listesi</li><li><span class="sn">7</span>Tasarım günlüğü</li></ol>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: İlk Oyunumu Yapıyorum</li><li><span class="sn">2</span>Kavram 1: Koşul (Eğer ... ise) ve Algılama</li><li><span class="sn">3</span>Kod İnceleme: Scratch 3.0 Kod Blokları</li><li><span class="sn">4</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">5</span>Kontrol listesi</li><li><span class="sn">6</span>Tasarım günlüğü</li></ol>
   </section>
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
     <p><b>Araç:</b> Scratch 3.0</p>
-    <p><b>Çalışmazsa:</b> İnternet yavaşlarsa masaüstündeki Scratch 3 Desktop çevrimdışı sürümü kullanılır; örnek bloklar bu sayfadaki görsel blok kutusundan ve Blok Sözlüğü'nden takip edilir.</p>
+    <p><b>Çalışmazsa:</b> İnternet yavaşlarsa masaüstündeki Scratch 3 Desktop veya Paint kullanılır; kod blokları bu sayfadan takip edilir.</p>
   </section>
 
-  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-7.html">&larr; Oturum 7: Etkileşimli Hikâye: Haber Salma ve Sahne Geçişleri</a><a href="robotik-9.html">Oturum 9: Operatörler ve Açı Fiziği: Top Sektirme Oyunu &rarr;</a></nav>
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="robotik-7.html">&larr; Oturum 7: İlk Animasyonum</a><a href="robotik-9.html">Oturum 9: Top Sektirme Oyunu &rarr;</a></nav>
 </main>
 <footer class="foot">
   <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
@@ -188,7 +175,7 @@
   
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>

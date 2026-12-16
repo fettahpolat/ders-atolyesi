@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Öğrenci · Oturum 26 · Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü · Ders Atölyesi</title>
+<title>Öğrenci · Oturum 26 · Breadboard Kullanımı – LED'ler ile Dijital Pano · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -11,82 +11,51 @@
 <div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-26.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 26 · Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü</span>
+    <span class="btitle">Oturum 26 · Breadboard Kullanımı – LED'ler ile Dijital Pano</span>
     <span class="bnav">
-      <span id="cnt">1 / 7</span>
+      <span id="cnt">1 / 5</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="sstep on" data-i="0">
   <span class="sno">Başlamadan</span>
-  <h2>Oturum 26 · Arduino UNO ve Scratch'ten Arduino'ya Kod Köprüsü</h2>
-  <p class="slead">Arduino UNO mikrodenetleyicisinin temel pinlerini tanımak; 1. dönemde öğrenilen Scratch bloklarını Tinkercad 'Bloklar + Metin' görünümünde Arduino C++ komutlarıyla eşleştirerek ilk kodlu LED (Blink / SOS) devresini çalıştırmak. Geçen haftadan bağlantı: 1. Dönem Scratch blokları ('sürekli tekrarla', '1 sn bekle') + 25. hafta Breadboard &amp; LED bağlantısı bu hafta ilk kez birleşiyor!</p>
+  <h2>Oturum 26 · Breadboard Kullanımı – LED'ler ile Dijital Pano</h2>
+  <p class="slead">Breadboard (deney tahtası) iç bağlantı yollarını kavramak, lehim yapmadan çoklu LED devresi ve ışıklı dijital pano kurmak.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 6</span>
-  <h2>Arduino UNO ve Breadboard'u yerleştir</h2>
-  <p class="slead">Yeni Devre aç; Arduino UNO R3, Küçük Breadboard, 1 Kırmızı LED ve 1 adet 220Ω direnç ekle.</p>
+  <span class="sno">Adım 1 / 4</span>
+  <h2>Breadboard güç hatlarını bağla</h2>
+  <p class="slead">Pil veya güç kaynağından breadboard'un (+) kırmızı ve (-) siyah raylarına kablo çek.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Arduino UNO ve Breadboard&#x27;u yerleştir"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Arduino UNO ve Breadboard&#x27;u yerleştir</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Yeni Devre aç; Arduino UNO R3, Küçük Breadboard, 1 Kırmızı</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Arduino'nun GND pininden Breadboard'un siyah (−) rayına siyah bir kablo çek.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Breadboard güç hatlarını bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Breadboard güç hatlarını bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Pil veya güç kaynağından breadboard&#x27;un (+) kırmızı ve (-) </text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Fareyi bir deliğin üstüne getirince yeşil yanan delikler birbirine bağlıdır!</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 6</span>
-  <h2>LED'i Pin 8'e bağla</h2>
-  <p class="slead">LED'i Breadboard'a tak. Katot (−) bacağını 220Ω dirençle (−) rayına, Anot (+) bacağını kablo ile Arduino'nun 8 numaralı pinine bağla.</p>
+  <span class="sno">Adım 2 / 4</span>
+  <h2>Çoklu LED'leri breadboard'a diz</h2>
+  <p class="slead">En az 4 LED'i ayrı sütunlara yerleştir, her birinin önüne 330Ω direnç bağla.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="LED&#x27;i Pin 8&#x27;e bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">LED&#x27;i Pin 8&#x27;e bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">LED&#x27;i Breadboard&#x27;a tak. Katot (−) bacağını 220Ω dirençle (</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Pin 0 ve 1'i kullanmıyoruz — her zaman 2 ile 13 arasını seç!</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Çoklu LED&#x27;leri breadboard&#x27;a diz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Çoklu LED&#x27;leri breadboard&#x27;a diz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">En az 4 LED&#x27;i ayrı sütunlara yerleştir, her birinin önüne </text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Bütün LED'lerin kısa (-) bacaklarını siyah GND rayına bağla.</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 6</span>
-  <h2>Bloklar + Metin kodunu kur</h2>
-  <p class="slead">Sağ üstten 'Kod'a tıkla ve görünümü 'Bloklar + Metin' yap. '8 pinini YÜKSEK yap → 1 sn bekle → 8 pinini ALÇAK yap → 1 sn bekle' bloklarını yerleştir.</p>
+  <span class="sno">Adım 3 / 4</span>
+  <h2>Işıklı Dijital Pano oluştur</h2>
+  <p class="slead">LED'leri adının baş harfini veya bir sembolü oluşturacak şekilde dizip simülasyonu başlat!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Bloklar + Metin kodunu kur"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Bloklar + Metin kodunu kur</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Sağ üstten &#x27;Kod&#x27;a tıkla ve görünümü &#x27;Bloklar + Metin&#x27; yap.</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Sağ paneldeki digitalWrite ve delay satırlarını oku ve eşleştir.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Işıklı Dijital Pano oluştur"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Işıklı Dijital Pano oluştur</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">LED&#x27;leri adının baş harfini veya bir sembolü oluşturacak ş</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Yanmayan LED varsa sütun hizasını kontrol et.</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 6</span>
-  <h2>SOS Mors Sinyali dene!</h2>
-  <p class="slead">3 kısa yanıp sönme (200 ms), 3 uzun yanıp sönme (600 ms) ve tekrar 3 kısa yanıp sönme ile uluslararası SOS yardım sinyali oluştur!</p>
-  <button class="say" type="button" data-tts="1">
-    <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="SOS Mors Sinyali dene!"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">SOS Mors Sinyali dene!</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">3 kısa yanıp sönme (200 ms), 3 uzun yanıp sönme (600 ms) v</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Simülasyonu Başlat'a basıp LED'in ritmini izle.</p>
-</section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 6</span>
-  <h2>Kodları İncele ve Karşılaştır</h2>
-  <p class="slead">Tinkercad'de Kod düğmesine bastığında 'Bloklar + Metin' seçeneğini aç! Soldan blok dizdikçe sağda gerçek C++ mühendis kodunun kendiliğinden yazıldığını göreceksin!</p>
-  <button class="say" type="button" data-tts="1">
-    <span class="sayi">▶</span> Dinle</button>
-  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">Arduino Başladığında  →  void setup()</div><div class="sb-blk sb-arduino_block sb-i1">Pin <span class="sb-val">8</span>'i ÇIKIŞ <span class="sb-val">OUTPUT</span> yap</div><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop()</div><div class="sb-blk sb-arduino_block sb-i1"><span class="sb-val">8</span> pinini YÜKSEK <span class="sb-val">HIGH</span> yap   [LED Yanar]</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle   [delay<span class="sb-val">1000</span>]</div><div class="sb-blk sb-arduino_block sb-i1"><span class="sb-val">8</span> pinini ALÇAK <span class="sb-val">LOW</span> yap    [LED Söner]</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle   [delay<span class="sb-val">1000</span>]</div><div class="sb-blk sb-end">son</div></div><div style="margin-top:10px"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="stard-5">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="stard-5">// Oturum 26 - Ilk Arduino Devrem: Yanip Sonen LED (Blink)
-// Pin 0 ve 1 seri haberlesme (RX/TX) icin ayrildigindan Pin 8 kullaniyoruz!
-
-void setup() {
-  pinMode(8, OUTPUT);   // 8 numarali pini CIKIS olarak ayarla
-}
-
-void loop() {
-  digitalWrite(8, HIGH); // LED'e 5V gonder -&gt; YAN
-  delay(1000);           // 1000 ms (1 saniye) bekle
-  digitalWrite(8, LOW);  // Elektrigi kes -&gt; SON
-  delay(1000);           // 1000 ms (1 saniye) bekle
-}</pre>
-</div></div></div>
-  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: LED hep yanık kalıyorsa 'ALÇAK (LOW)' yaptıktan sonra alttaki '1 saniye bekle' bloğunu unutmuşsundur — bilgisayar o kadar hızlı ki beklemezse sönmeyi gözümüz göremez!</p>
-</section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 6</span>
+  <span class="sno">Adım 4 / 4</span>
   <h2>Yıldızlı Meydan Okuma</h2>
-  <p class="slead">Pin 9'a ikinci bir mavi LED bağla ve polis çakarı gibi biri yanarken diğeri sönsün (150 ms hızla)!</p>
+  <p class="slead">Panona bir sürgülü anahtar (slide switch) ekleyerek tabelayı açıp kapatılabilir yap!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Pin 9&#x27;a ikinci bir mavi LED bağla ve polis çakarı gibi b</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Panona bir sürgülü anahtar (slide switch) ekleyerek tabelayı</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
@@ -101,7 +70,7 @@ void loop() {
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initSteps();</script>

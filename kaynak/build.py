@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, re, hashlib, html, base64, json, shutil, unicodedata
 import data
+import robotik_yeni_data as ryd
 from data import SITE, COURSES, STATUS, SESSIONS, STUDENT
 
 OUT = "out"
@@ -146,6 +147,7 @@ def build_index():
     for g in group_order:
         count = len(groups[g])
         extra_btn = ""
+        draft_card = ""
         if "Bilgi Evleri" in g:
             extra_btn = (
                 '<span class="cgbtns">'
@@ -153,9 +155,15 @@ def build_index():
                 '<a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a>'
                 '</span>'
             )
+            draft_card = """<a class="ccard tonly" href="robotik-yeni.html" hidden style="--ac:#7c3aed;--acs:#f3e8ff;border-style:dashed">
+  <span class="cgrade">🔒 Sadece Öğretmenler · Taslak V2</span>
+  <h2>Yeni 1. Seviye Müfredatı (3 Yıllık Uyumlu)</h2>
+  <p>2. Seviye (mBot2/Arduino) ve 3. Yıl (Robotik Mühendisliği) geçişine göre referans öğretmen PDF’leriyle yeniden kurgulanan 32 haftalık taslak.</p>
+  <span class="cmeta">32 oturum · Geliştirme aşaması (Öğrenciler görmez)</span>
+</a>"""
         sections.append(f"""  <section class="cgroup">
     <div class="cghead"><h2>{esc(g)}</h2><span>{count} ders</span>{extra_btn}</div>
-    <div class="cards">{''.join(groups[g])}</div>
+    <div class="cards">{''.join(groups[g])}{draft_card}</div>
   </section>""")
     body = f"""{header(0)}
 <main class="wrap">
@@ -221,6 +229,10 @@ def build_course(key):
     if c.get("extra_links"):
         btns = " ".join(f'<a class="btn primary" href="{esc(h)}">{esc(t)}</a>' for t, h in c["extra_links"])
         elinks = f'<div class="cextra">{btns}</div>'
+    tdraft = ""
+    if c.get("teacher_draft_link"):
+        dt, dh = c["teacher_draft_link"]
+        tdraft = f'<div class="wbanner tonly" hidden style="border-style:dashed;background:#f5f3ff;border-color:#c4b5fd"><span><b>Öğretmen Geliştirme Alanı:</b> Yeni 3 yıllık uyumlu taslak müfredat (öğrencilere gizli).</span><a class="btn primary" href="{esc(dh)}" style="background:#7c3aed;border-color:#7c3aed">{esc(dt)}</a></div>'
     body = f"""{header(0, [(c['title'], None)])}
 <main class="wrap" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <section class="chead">
@@ -228,7 +240,7 @@ def build_course(key):
     <h1>{esc(c['title'])}</h1>
     <p>{esc(c['intro'])}</p>
   </section>
-  {elinks}{extra}
+  {elinks}{tdraft}{extra}
   {week_banner(key)}<div class="whaftam" data-ders="{key}" hidden></div>{''.join(mods)}
 </main>
 {FOOT}"""
@@ -484,20 +496,21 @@ def assets_pack_html(skey, d):
         tur = a["tur"]
         cls = "dekor" if tur == "Dekor" else "kukla"
         fname = os.path.basename(a["dosya"])
+        ext = os.path.splitext(fname)[1].lower() or ".svg"
         cards.append(f"""<article class="acard ac-{cls}">
       <div class="athumb"><img src="{esc(a['dosya'])}" alt="{esc(a['ad'])}" loading="lazy"></div>
       <div class="ainfo">
         <span class="apill {cls}">{esc(tur)}</span>
         <h4>{esc(a['ad'])}</h4>
         <p>{esc(a['ipucu'])}</p>
-        <a class="btn" href="{esc(a['dosya'])}" download="{esc(fname)}">⬇ {esc(tur)} İndir (.svg)</a>
+        <a class="btn" href="{esc(a['dosya'])}" download="{esc(fname)}">⬇ {esc(tur)} İndir ({esc(ext)})</a>
       </div>
     </article>""")
     return f"""<section class="panel" id="varliklar">
     <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
     <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
     2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
-    3) İndirdiğin <code>.svg</code> dosyasını seç!</p>
+    3) İndirdiğin dosyayı seç!</p>
     <div class="agrid">{''.join(cards)}</div>
   </section>
 """
@@ -1459,6 +1472,160 @@ document.querySelectorAll('#bfilter button').forEach(function(b){
 </script>"""
     return page("Scratch 3.0 & Arduino Blok Sözlüğü", body, script=fjs)
 
+# ------------------------------------------------------------------ OGRETMEN-OZEL YENI TASLAK MUFREDAT (V2)
+
+TEACHER_GATE_JS = """<script>
+(function(){
+  function ac(){
+    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
+    if (g) g.hidden = ok;
+    if (ic) ic.hidden = !ok;
+  }
+  if (window.DA && DA.hazir) ac();
+  document.addEventListener('dahazir', ac);
+})();
+</script>"""
+
+def _teacher_gate_box(sayfa):
+    return f"""  <section id="ygate" class="gate">
+    <span class="cgrade" style="background:#f3e8ff;color:#6d28d9">🔒 Sadece Öğretmenler · Geliştirme Taslağı</span>
+    <h1>Yeni 1. Seviye Müfredatı (Taslak V2)</h1>
+    <p>Bu sayfa <b>3 yıllık dikey yol haritasına</b> (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) göre geliştirilmekte olan yeni müfredat taslağıdır. Öğrencilere gizlidir; görüntülemek için öğretmen hesabınla giriş yap.</p>
+    <p><a class="btn primary" href="giris.html?geri={esc(sayfa)}">Öğretmen Girişi Yap</a> <a class="btn" href="robotik.html">Aktif Resmî Müfredata Dön</a></p>
+  </section>"""
+
+def build_robotik_yeni():
+    by_no = {w["no"]: w for w in ryd.YENI_WEEKS}
+    rm_cards = "".join(
+        f'<div class="sp-item"><b>{esc(y)} · {esc(sure)}</b><span>{esc(acik)}</span></div>'
+        for y, sure, acik in ryd.ROADMAP_3Y
+    )
+    gap_cards = "".join(
+        f'<div class="f120-card"><b>{esc(b)}</b><p>{esc(a)}</p></div>'
+        for b, a in ryd.CRITICAL_GAPS_FIXED
+    )
+    mods = []
+    for mi, (mname, nos) in enumerate(ryd.YENI_MODULES, 1):
+        rows = []
+        for n in nos:
+            w = by_no[n]
+            badge = '<span class="pill ok">Referans PDF + .sb3</span>' if w.get("sb3_file") else '<span class="pill hazir">Taslak</span>'
+            rows.append(f"""<tr class="st-hazir">
+  <td class="num">{n}</td>
+  <td class="tt"><a href="robotik-yeni-{n}.html">{esc(w['title'])}</a><br><small style="color:var(--mut,#667)">{esc(w['ref'])}</small></td>
+  <td class="tool">{esc(w['tool'])}</td>
+  <td>{badge}</td>
+</tr>""")
+        mods.append(f"""<section class="module">
+  <h2><span class="mi">Modül {mi}</span>{esc(mname)}</h2>
+  <table class="slist"><tbody>{''.join(rows)}</tbody></table>
+</section>""")
+
+    body = f"""{header(0, [("1. Seviye Robotik (Aktif)", "robotik.html"), ("🔒 Yeni Müfredat Taslağı V2", None)])}
+<main class="wrap" style="--ac:#7c3aed;--acs:#f3e8ff">
+{_teacher_gate_box("robotik-yeni.html")}
+  <div id="yicerik" hidden>
+    <section class="chead">
+      <span class="cgrade">🔒 Yalnızca Öğretmenler · Geliştirme Taslağı (V2 · 32 Hafta)</span>
+      <h1>1. Seviye Robotik ve Kodlamaya Giriş — Yeni Müfredat Taslağı</h1>
+      <p>Öğrencilerin <b>2. Seviye Robotik Kodlama (mBot2 + Gerçek Arduino)</b> ve <b>3. Seviye Robotik Mühendisliği (Ar-Ge &amp; Mühendislik Defteri)</b> yıllarına eksiksiz hazırlanması için referans öğretmen dokümanlarıyla sıfırdan kurgulanan sarmal taslak.</p>
+    </section>
+    <div class="cextra">
+      <a class="btn" href="robotik.html">&larr; Aktif Resmî Müfredata (Öğrenci Görünümü) Dön</a>
+      <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+    </div>
+
+    <section class="spiral">
+      <h3>3 Yıllık Dikey Yol Haritası (Bilgi Evleri Robotik Ekosistemi)</h3>
+      <div class="sp-grid">{rm_cards}</div>
+    </section>
+
+    <section class="panel">
+      <h3>Eski Müfredata Göre Sıfırdan Eklenen 4 Kritik Mühendislik Köprüsü</h3>
+      <div class="flow120" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">{gap_cards}</div>
+    </section>
+
+    {''.join(mods)}
+  </div>
+</main>
+{FOOT}"""
+    return page("🔒 Yeni Müfredat Taslağı (Öğretmen)", body, script=TEACHER_GATE_JS)
+
+def build_robotik_yeni_session(w):
+    no = w["no"]
+    sayfa = f"robotik-yeni-{no}.html"
+    assets_h = assets_pack_html(f"robotik-yeni-{no}", w)
+    guides_h = ""
+    if w.get("sprite_guides"):
+        items = []
+        for idx, g in enumerate(w["sprite_guides"], 1):
+            blk = render_blocks(g["blocks"]) if g.get("blocks") else ""
+            items.append(f"""<article class="sgcard">
+      <div class="sghead"><span class="sgno">{idx}</span><div><h4>{esc(g['adim'])}</h4><span class="sgtarget">{esc(g['hedef'])}</span></div></div>
+      <p class="sgdesc">{esc(g['aciklama'])}</p>
+      {blk}
+    </article>""")
+        sb3_btn = f' <a class="btn primary" href="{esc(w["sb3_file"])}" download>Referans .sb3 Dosyasını İndir</a>' if w.get("sb3_file") else ""
+        guides_h = f"""<section class="panel">
+      <h3>Adım Adım Kukla Bazlı Kodlama Akışı (Referans Öğretmen PDF’inden)</h3>
+      <div class="sglist">{''.join(items)}</div>
+      {f'<div class="sgfoot"><div class="sgbtns">{sb3_btn}</div></div>' if sb3_btn else ''}
+    </section>"""
+
+    code_h = ""
+    if (w.get("blocks") or w.get("arduino_code")) and not w.get("sprite_guides"):
+        cid = f"yard{no}"
+        inner = ""
+        if w.get("blocks"): inner += render_blocks(w["blocks"])
+        if w.get("arduino_code"): inner += '<div style="margin-top:12px">' + render_arduino(w["arduino_code"], cid) + '</div>'
+        sb3_b = f'<p style="margin-top:12px"><a class="btn primary" href="{esc(w["sb3_file"])}" download>Örnek .sb3 Dosyasını İndir</a></p>' if w.get("sb3_file") else ""
+        code_h = f'<section class="panel"><h3>Örnek Kodlar</h3>{inner}{sb3_b}</section>'
+    elif w.get("sb3_file") and not w.get("sprite_guides"):
+        code_h = f'<section class="panel"><h3>Referans Proje Dosyası</h3><p><a class="btn primary" href="{esc(w["sb3_file"])}" download>Referans .sb3 Dosyasını İndir</a></p></section>'
+
+    note_h = f'<p class="code-note">{esc(w["code_note"])}</p>' if w.get("code_note") else ""
+    flow_h = flow120_html(w)
+    pbtn = f'<a href="robotik-yeni-{no-1}.html">&larr; Taslak Oturum {no-1}</a>' if no > 1 else '<span></span>'
+    nbtn = f'<a href="robotik-yeni-{no+1}.html">Taslak Oturum {no+1} &rarr;</a>' if no < len(ryd.YENI_WEEKS) else '<span></span>'
+
+    body = f"""{header(0, [("🔒 Yeni Müfredat Taslağı", "robotik-yeni.html"), (f"Taslak Oturum {no}", None)])}
+<main class="wrap" style="--ac:#7c3aed;--acs:#f3e8ff">
+{_teacher_gate_box(sayfa)}
+  <div id="yicerik" hidden>
+    <section class="shead">
+      <span class="cgrade">🔒 Sadece Öğretmen · Taslak Oturum {no} · {w['term']}. Dönem</span>
+      <h1>{esc(w['title'])}</h1>
+      <p class="aim">{esc(w['aim'])}</p>
+      <div class="actions">
+        <a class="btn" href="robotik-yeni.html">&larr; Tüm Taslak Liste</a>
+        <a class="btn" href="robotik-{no}.html">Aktif Oturum {no} ile Karşılaştır</a>
+      </div>
+    </section>
+
+    <section class="spiral">
+      <h3>3 Yıllık Dikey Bağlantı ve Referans Kaynak</h3>
+      <div class="sp-grid" style="grid-template-columns:1fr 1fr">
+        <div class="sp-item"><b>2. Seviye / 3. Yıl Dikey Köprüsü</b><span>{esc(w['y2_y3'])}</span></div>
+        <div class="sp-item"><b>Referans Kaynak &amp; Araç</b><span>{esc(w['ref'])} · <b>{esc(w['tool'])}</b></span></div>
+      </div>
+      {note_h}
+    </section>
+
+    {assets_h}{guides_h}{code_h}{flow_h}
+
+    <section class="panel">
+      <h3>Taslak Sınıf Defteri Metni</h3>
+      <div class="copyrow"><label>Kazanım</label><div class="cbox"><p id="ykz">{esc(w['notebook']['kazanim'])}</p><button class="cbtn" data-t="ykz">Kopyala</button></div></div>
+      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">{esc(w['notebook']['etkinlik'])}</p><button class="cbtn" data-t="yet">Kopyala</button></div></div>
+    </section>
+
+    <nav class="snav">{pbtn}{nbtn}</nav>
+  </div>
+</main>
+{FOOT}"""
+    return page(f"🔒 Taslak Oturum {no} · {w['title']}", body, script=TEACHER_GATE_JS)
+
 # ------------------------------------------------------------------ URET
 
 def main():
@@ -1471,6 +1638,9 @@ def main():
         files[f"tahta-{skey}.html"] = build_board(skey)
         if skey in STUDENT:
             files[f"ogrenci-{skey}.html"] = build_student(skey)
+    files["robotik-yeni.html"] = build_robotik_yeni()
+    for yw in ryd.YENI_WEEKS:
+        files[f"robotik-yeni-{yw['no']}.html"] = build_robotik_yeni_session(yw)
     files["ogretmen.html"] = build_teacher()
     files["defter.html"] = build_defter()
     files["blok-sozlugu.html"] = build_blok_sozlugu()

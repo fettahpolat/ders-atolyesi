@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Öğrenci · Oturum 30 · Ultrasonik Mesafe Sensörü: Akıllı Park Asistanı · Ders Atölyesi</title>
+<title>Öğrenci · Oturum 30 · Mesafe Sensörü Kullanımı · Ders Atölyesi</title>
 <link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
@@ -11,125 +11,99 @@
 <div class="board student" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-30.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 30 · Ultrasonik Mesafe Sensörü: Akıllı Park Asistanı</span>
+    <span class="btitle">Oturum 30 · Mesafe Sensörü Kullanımı</span>
     <span class="bnav">
-      <span id="cnt">1 / 7</span>
+      <span id="cnt">1 / 6</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="sstep on" data-i="0">
   <span class="sno">Başlamadan</span>
-  <h2>Oturum 30 · Ultrasonik Mesafe Sensörü: Akıllı Park Asistanı</h2>
-  <p class="slead">HC-SR04 ultrasonik mesafe sensörüyle ses dalgası yankısı üzerinden santimetre cinsinden mesafe ölçmek; değişken ve çoklu koşul (if / else if / else) ile kademeli Araç Park Sensörü geliştirmek. Geçen haftadan bağlantı: 29. haftanın LED + Buzzer uyarısı + 1. Dönem 10. haftanın Değişken ('mesafe') kavramı + 9. haftanın karşılaştırma operatörleri (&lt; 15, &lt; 30, &lt; 50) birleşiyor!</p>
+  <h2>Oturum 30 · Mesafe Sensörü Kullanımı</h2>
+  <p class="slead">Ultrasonik mesafe sensörünün (HC-SR04) ses dalgasıyla mesafe ölçme mantığını kavrayıp 5 LED + Buzzer'lı kademeli park sensörü yapmak.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 6</span>
-  <h2>HC-SR04 sensörünü bağla</h2>
-  <p class="slead">Bileşenlerde 'Tümü'nü seçip 4 bacaklı 'Ultrasonik Mesafe Sensörü (HC-SR04)' ekle. VCC→5V, GND→GND, TRIG→Pin 6, ECHO→Pin 7.</p>
+  <span class="sno">Adım 1 / 5</span>
+  <h2>HC-SR04 ve 5 çıkış elemanını bağla</h2>
+  <p class="slead">Trig→6, Echo→7, LED'ler→8-11, Buzzer→12 pinlerine bağla.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="HC-SR04 sensörünü bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">HC-SR04 sensörünü bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Bileşenlerde &#x27;Tümü&#x27;nü seçip 4 bacaklı &#x27;Ultrasonik Mesafe S</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> 3 bacaklı PING yerine 4 bacaklı HC-SR04 seçmeye dikkat et!</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="HC-SR04 ve 5 çıkış elemanını bağla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">HC-SR04 ve 5 çıkış elemanını bağla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Trig→6, Echo→7, LED&#x27;ler→8-11, Buzzer→12 pinlerine bağla.</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> VCC 5V'a, GND eksiye bağlanır.</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 6</span>
-  <h2>3 LED ve Buzzer ekle</h2>
-  <p class="slead">Pin 8 Yeşil, Pin 9 Sarı, Pin 10 Kırmızı LED (220Ω dirençli) ve Pin 4 Piezo Buzzer bağla.</p>
+  <span class="sno">Adım 2 / 5</span>
+  <h2>Kademeli park sensörü kodunu yaz</h2>
+  <p class="slead">Mesafe azaldıkça daha fazla LED yansın ve Buzzer daha sık ötsün.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="3 LED ve Buzzer ekle"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">3 LED ve Buzzer ekle</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Pin 8 Yeşil, Pin 9 Sarı, Pin 10 Kırmızı LED (220Ω dirençli</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Tüm eksi uçları Breadboard'un siyah (−) rayında topla.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Kademeli park sensörü kodunu yaz"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Kademeli park sensörü kodunu yaz</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Mesafe azaldıkça daha fazla LED yansın ve Buzzer daha sık </text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Seri Monitörü açarak ölçülen cm değerini canlı izle!</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 6</span>
-  <h2>'mesafe' değişkeni ve kademeleri kodla</h2>
-  <p class="slead">'mesafe' değişkenini oluştur, sensörden cm oku ve Seri Monitör'e yazdır. Ardından &lt;15, &lt;30, &lt;50 cm kademelerini ekle.</p>
+  <span class="sno">Adım 3 / 5</span>
+  <h2>Engeli yaklaştırıp uzaklaştır</h2>
+  <p class="slead">Simülasyonda sensöre tıklayıp mavi engel noktasını 5 cm ile 60 cm arasında sürükle.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="&#x27;mesafe&#x27; değişkeni ve kademeleri kodla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">&#x27;mesafe&#x27; değişkeni ve kademeleri kodla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">&#x27;mesafe&#x27; değişkenini oluştur, sensörden cm oku ve Seri Mon</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Her adımın başında eski LED'leri kapat ki sadece doğru kademe yansın.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Engeli yaklaştırıp uzaklaştır"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Engeli yaklaştırıp uzaklaştır</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Simülasyonda sensöre tıklayıp mavi engel noktasını 5 cm il</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Her mesafe bandında LED sayısının değiştiğini doğrula.</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 6</span>
-  <h2>Simülasyonda mesafeyi kaydır</h2>
-  <p class="slead">Simülasyonu Başlat → HC-SR04'e tıkla → Yeşil topu 10 cm, 25 cm, 45 cm ve 80 cm'ye çekip park sensörünü dene!</p>
-  <button class="say" type="button" data-tts="1">
-    <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Simülasyonda mesafeyi kaydır"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#ccfbf1"/><rect x="52" y="50" width="536" height="22" fill="#ccfbf1"/><circle cx="86" cy="45" r="7" fill="#0f766e"/><circle cx="108" cy="45" r="7" fill="#0f766e" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#0f766e" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#0f766e">ADIM 4</text><text x="320" y="142" text-anchor="middle" font-size="54">⚡</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Simülasyonda mesafeyi kaydır</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Simülasyonu Başlat → HC-SR04&#x27;e tıkla → Yeşil topu 10 cm, 2</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Seri Monitör'deki sayı ile ekrandaki cm değerinin uyuştuğunu gör.</p>
-</section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 6</span>
+  <span class="sno">Adım 4 / 5</span>
   <h2>Kodları İncele ve Karşılaştır</h2>
-  <p class="slead">12. haftada Scratch'te kendi Özel Bloğunu (Fonksiyon) yapmıştın — bak yukarıdaki 'long mesafeOkuCm()' de Arduino'daki Özel Bloğumuzdur!</p>
+  <p class="slead">Ultrasonik sensör yarasalar gibi insan kulağının duymadığı ses dalgası yollar; geri dönüş süresini ölçüp santimetreye (cm) çevirir!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Park Asistanı]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">mesafe</span> değişkenini [Trig:6 Echo:7 sensöründen cm oku] yap</div><div class="sb-blk sb-arduino_block sb-i1">Seri Monitöre <span class="sb-val">mesafe</span> yaz</div><div class="sb-blk sb-control sb-i1">eğer &lt;<span class="sb-val">mesafe</span> <span class="sb-bool"> <span class="sb-val">15</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Kırmızı<span class="sb-val">10</span>=YÜKSEK · Buzzer Hızlı Bip <span class="sb-val">100 ms</span></div><div class="sb-blk sb-control sb-i1">değilse eğer &lt;<span class="sb-val">mesafe</span> <span class="sb-bool"> <span class="sb-val">30</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Sarı<span class="sb-val">9</span>=YÜKSEK · Buzzer Orta Bip <span class="sb-val">300 ms</span></div><div class="sb-blk sb-control sb-i1">değilse eğer &lt;<span class="sb-val">mesafe</span> <span class="sb-bool"> <span class="sb-val">50</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Yeşil<span class="sb-val">8</span>=YÜKSEK · Buzzer Yavaş Bip <span class="sb-val">600 ms</span></div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Tüm LED'ler=ALÇAK · Buzzer Sustur</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><div style="margin-top:10px"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="stard-5">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="stard-5">// Oturum 30 - HC-SR04 Ultrasonik Mesafe Sensoru: Akilli Park Asistani
-const int TRIG_PIN   = 6;
-const int ECHO_PIN   = 7;
-const int YESIL_LED  = 8;
-const int SARI_LED   = 9;
-const int KIRMIZI_LED = 10;
-const int BUZZER_PIN = 4;
-
-long mesafeOkuCm() {
-  digitalWrite(TRIG_PIN, LOW);
-  delayMicroseconds(2);
-  digitalWrite(TRIG_PIN, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(TRIG_PIN, LOW);
-  long sure = pulseIn(ECHO_PIN, HIGH, 30000);
-  if (sure == 0) return 400; // Menzil disi
-  return sure / 58;          // sureyi cm'ye cevir
-}
+  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">void setup()  [Trig: 6, Echo: 7, LED/Buzzer: 8–12]</div><div class="sb-blk sb-control">void loop()  [sürekli tekrarla]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">uzaklik</span> = HC-SR04 mesafe oku <span class="sb-val">cm</span></div><div class="sb-blk sb-control sb-i1">eğer &lt;<span class="sb-val">uzaklik</span> <span class="sb-bool"> <span class="sb-val">10</span></span> ise → Tüm LED'ler + Sürekli Bip</div><div class="sb-blk sb-control sb-i1">değilse eğer &lt;<span class="sb-val">uzaklik</span> <span class="sb-bool"> <span class="sb-val">20</span></span> ise → 3 LED + Hızlı Bip</div><div class="sb-blk sb-control sb-i1">değilse eğer &lt;<span class="sb-val">uzaklik</span> <span class="sb-bool"> <span class="sb-val">30</span></span> ise → 2 LED + Orta Bip</div><div class="sb-blk sb-control sb-i1">değilse eğer &lt;<span class="sb-val">uzaklik</span> <span class="sb-bool"> <span class="sb-val">40</span></span> ise → 1 LED + Yavaş Bip</div><div class="sb-blk sb-end">son</div></div><div style="margin-top:10px"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="stard-4">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="stard-4">// Ultrasonik Mesafe Sensörü ile Park Sensörü (Trig: 6, Echo: 7, LED/Buzzer: 8-12)
+int trigPin = 6;
+int echoPin = 7;
+long sure;
+long uzaklik;
 
 void setup() {
-  pinMode(TRIG_PIN, OUTPUT);
-  pinMode(ECHO_PIN, INPUT);
-  pinMode(YESIL_LED, OUTPUT);
-  pinMode(SARI_LED, OUTPUT);
-  pinMode(KIRMIZI_LED, OUTPUT);
-  pinMode(BUZZER_PIN, OUTPUT);
+  for (int p = 8; p &lt;= 12; p++) pinMode(p, OUTPUT);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
   Serial.begin(9600);
 }
 
 void loop() {
-  long mesafe = mesafeOkuCm();
-  Serial.print("Mesafe: ");
-  Serial.print(mesafe);
-  Serial.println(" cm");
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(5);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  sure = pulseIn(echoPin, HIGH);
+  uzaklik = sure / 29.1 / 2;
+  Serial.println(uzaklik);
 
-  digitalWrite(YESIL_LED, LOW);
-  digitalWrite(SARI_LED, LOW);
-  digitalWrite(KIRMIZI_LED, LOW);
-
-  if (mesafe &lt; 15) {
-    digitalWrite(KIRMIZI_LED, HIGH);
-    tone(BUZZER_PIN, 1400); delay(100);
-    noTone(BUZZER_PIN);     delay(100);
-  } else if (mesafe &lt; 30) {
-    digitalWrite(SARI_LED, HIGH);
-    tone(BUZZER_PIN, 1000); delay(150);
-    noTone(BUZZER_PIN);     delay(250);
-  } else if (mesafe &lt; 50) {
-    digitalWrite(YESIL_LED, HIGH);
-    tone(BUZZER_PIN, 700);  delay(150);
-    noTone(BUZZER_PIN);     delay(500);
+  if (uzaklik &lt; 10) {
+    digitalWrite(8, 1); digitalWrite(9, 1); digitalWrite(10, 1); digitalWrite(11, 1); digitalWrite(12, 1);
+  } else if (uzaklik &lt; 20) {
+    digitalWrite(8, 1); digitalWrite(9, 1); digitalWrite(10, 1); digitalWrite(11, 0); digitalWrite(12, 1);
+    delay(100); digitalWrite(12, 0); delay(100);
+  } else if (uzaklik &lt; 30) {
+    digitalWrite(8, 1); digitalWrite(9, 1); digitalWrite(10, 0); digitalWrite(11, 0); digitalWrite(12, 1);
+    delay(300); digitalWrite(12, 0); delay(300);
+  } else if (uzaklik &lt; 40) {
+    digitalWrite(8, 1); digitalWrite(9, 0); digitalWrite(10, 0); digitalWrite(11, 0); digitalWrite(12, 1);
+    delay(600); digitalWrite(12, 0); delay(600);
   } else {
-    noTone(BUZZER_PIN);
-    delay(150);
+    for (int p = 8; p &lt;= 12; p++) digitalWrite(p, 0);
   }
 }</pre>
 </div></div></div>
-  <p class="sstuck"><b>Takılırsan:</b> Hata Avı: Seri Monitör hep 0 cm gösteriyorsa Trig (Pin 6) ve Echo (Pin 7) kabloları ters bağlanmış olabilir!</p>
-</section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 6</span>
+  <p class="sstuck"><b>Takılırsan:</b> Mesafe hep 0 görünüyorsa Trig ve Echo pin numaralarının kodla birebir eşleştiğini kontrol et.</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 5</span>
   <h2>Yıldızlı Meydan Okuma</h2>
-  <p class="slead">Mesafe 8 cm'nin altına düşerse Buzzer kesintisiz (durmadan) çalsın ve 3 LED'in hepsi birden tehlike uyarısı olarak yanıp sönsün!</p>
+  <p class="slead">Mesafe 10 cm'den küçük olduğunda Seri Monitöre 'DİKKAT! DUR!' uyarısı yazdır!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Mesafe 8 cm&#x27;nin altına düşerse Buzzer kesintisiz (durmad</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Mesafe 10 cm&#x27;den küçük olduğunda Seri Monitöre &#x27;DİKKAT! DUR!</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
@@ -144,7 +118,7 @@ void loop() {
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initSteps();</script>

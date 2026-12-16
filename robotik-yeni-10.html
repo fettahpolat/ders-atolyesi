@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔒 Taslak Oturum 10 · Kod Yeniden Kullanımı ve Çift Kişilik Yarış: Toz Avcıları (Bölüm 2) · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=a797277a">
+
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/cocuk-universitesi-mark.png" alt="Çocuk Üniversitesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Yeni Müfredat Taslağı</a><i>/</i><span>Taslak Oturum 10</span></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
+    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+  </div>
+</header>
+<main class="wrap" style="--ac:#7c3aed;--acs:#f3e8ff">
+  <section id="ygate" class="gate">
+    <span class="cgrade" style="background:#f3e8ff;color:#6d28d9">🔒 Sadece Öğretmenler · Geliştirme Taslağı</span>
+    <h1>Yeni 1. Seviye Müfredatı (Taslak V2)</h1>
+    <p>Bu sayfa <b>3 yıllık dikey yol haritasına</b> (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) göre geliştirilmekte olan yeni müfredat taslağıdır. Öğrencilere gizlidir; görüntülemek için öğretmen hesabınla giriş yap.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-10.html">Öğretmen Girişi Yap</a> <a class="btn" href="robotik.html">Aktif Resmî Müfredata Dön</a></p>
+  </section>
+  <div id="yicerik" hidden>
+    <section class="shead">
+      <span class="cgrade">🔒 Sadece Öğretmen · Taslak Oturum 10 · 1. Dönem</span>
+      <h1>Kod Yeniden Kullanımı ve Çift Kişilik Yarış: Toz Avcıları (Bölüm 2)</h1>
+      <p class="aim">9. haftadaki tek kişilik 'Toz Avcıları' projesini kopyalama ve güncelleme (refactoring) yoluyla 21 toz / ilk 11 toplayan kazanır kuralına sahip 2 kişilik oyuna yükseltmek.</p>
+      <div class="actions">
+        <a class="btn" href="robotik-yeni.html">&larr; Tüm Taslak Liste</a>
+        <a class="btn" href="robotik-10.html">Aktif Oturum 10 ile Karşılaştır</a>
+      </div>
+    </section>
+
+    <section class="spiral">
+      <h3>3 Yıllık Dikey Bağlantı ve Referans Kaynak</h3>
+      <div class="sp-grid" style="grid-template-columns:1fr 1fr">
+        <div class="sp-item"><b>2. Seviye / 3. Yıl Dikey Köprüsü</b><span>Mevcut çalışan bir yazılımı bozmadan v2'ye yükseltme (iterative engineering) — 3. Yıl Ar-Ge geliştirme döngüsünün özü!</span></div>
+        <div class="sp-item"><b>Referans Kaynak &amp; Araç</b><span>Referans PDF: TozAvcilariCokOyunculu.pdf (Sarmal Geliştirme · 1P → 2P) · <b>Scratch 3.0</b></span></div>
+      </div>
+      <p class="code-note">Matematiksel oyun tasarımı incisi: Toplam toz sayısının çift (20) yerine tek (21) seçilmesi, ilk 11'e ulaşanın kesin galip olmasını garantiler!</p>
+    </section>
+
+    <section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin dosyayı seç!</p>
+    <div class="agrid"><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik-yeni/h10_toz_avcilari_2p/supurge2.png" alt="2. Oyuncu Süpürgesi (W Tuşu)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>2. Oyuncu Süpürgesi (W Tuşu)</h4>
+        <p>Supurge kuklasını sağ tıkla kopyala (Supurge2), eski kostümü silip bunu yükle!</p>
+        <a class="btn" href="assets/robotik-yeni/h10_toz_avcilari_2p/supurge2.png" download="supurge2.png">⬇ Kukla İndir (.png)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik-yeni/h10_toz_avcilari_2p/oyuncu1kazandi.png" alt="1. Oyuncu Kazandı Dekoru" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>1. Oyuncu Kazandı Dekoru</h4>
+        <p>Dekor Yükle ile ekle (Oyuncu1Kazandi).</p>
+        <a class="btn" href="assets/robotik-yeni/h10_toz_avcilari_2p/oyuncu1kazandi.png" download="oyuncu1kazandi.png">⬇ Dekor İndir (.png)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik-yeni/h10_toz_avcilari_2p/oyuncu2kazandi.png" alt="2. Oyuncu Kazandı Dekoru" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>2. Oyuncu Kazandı Dekoru</h4>
+        <p>Dekor Yükle ile ekle (Oyuncu2Kazandi).</p>
+        <a class="btn" href="assets/robotik-yeni/h10_toz_avcilari_2p/oyuncu2kazandi.png" download="oyuncu2kazandi.png">⬇ Dekor İndir (.png)</a>
+      </div>
+    </article></div>
+  </section>
+<section class="panel">
+      <h3>Adım Adım Kukla Bazlı Kodlama Akışı (Referans Öğretmen PDF’inden)</h3>
+      <div class="sglist"><article class="sgcard">
+      <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · Supurge'yi Kopyala → Supurge2 (W Tuşu · Saat Yönü Tersi)</h4><span class="sgtarget">Kukla: Supurge &amp; Supurge2</span></div></div>
+      <p class="sgdesc">Supurge (-200, -140, yön 45°), Supurge2 (+200, -140, yön -45°). İkisi de 11 toza ulaşana kadar yarışır; süre kısıtlaması kaldırılır!</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak  [Supurge2]</div><div class="sb-blk sb-motion">x: <span class="sb-val">200</span> y: <span class="sb-val">-140</span> konumuna git · <span class="sb-val">-45</span> yönüne yönel · göster</div><div class="sb-blk sb-events"><span class="sb-val">tozlarYerlestirildi</span> haberi gelince</div><div class="sb-blk sb-control"><span class="sb-bool"><span class="sb-val">toplananTozSayisi2</span> = <span class="sb-val">11</span></span> olana kadar tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">w</span> tuşuna basıldı mı?</span> ise → <span class="sb-val">5</span> adım git · değilse → ↺ <span class="sb-val">8</span> derece dön</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events"><span class="sb-val">oyunBitti</span> haberini sal</div><div class="sb-blk sb-events"><span class="sb-val">oyunBitti</span> haberi gelince → gizle</div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Toz (21 Adet) ve Sahne Kazanan Kontrolü</h4><span class="sgtarget">Kukla: Toz + Sahne</span></div></div>
+      <p class="sgdesc">`tozYerlestir(21)` çağır (tek rakam olduğu için beraberlik olmaz!). Sahne `oyunBitti` haberinde hangi puan 11 ise o dekoru açar:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak  [Toz]</div><div class="sb-blk sb-variables"><span class="sb-val">toplananTozSayisi</span> = 0 · <span class="sb-val">toplananTozSayisi2</span> = 0</div><div class="sb-blk sb-myblocks">tozYerlestir <span class="sb-val">21</span></div><div class="sb-blk sb-events"><span class="sb-val">tozlarYerlestirildi</span> haberini sal</div><div class="sb-blk sb-events"><span class="sb-val">oyunBitti</span> haberi gelince  [Sahne]</div><div class="sb-blk sb-control">eğer <span class="sb-bool"><span class="sb-val">toplananTozSayisi</span> = <span class="sb-val">11</span></span> ise</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">Oyuncu1Kazandi</span> dekoruna geç</div><div class="sb-blk sb-control">değilse</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">Oyuncu2Kazandi</span> dekoruna geç</div><div class="sb-blk sb-end">son</div></div>
+    </article></div>
+      <div class="sgfoot"><div class="sgbtns"> <a class="btn primary" href="assets/robotik-yeni/h10_toz_avcilari_2p/toz_avcilari_cok_oyunculu.sb3" download>Referans .sb3 Dosyasını İndir</a></div></div>
+    </section><section class="panel">
+    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
+    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Bölüm 1 projesini açma, kukla kopyalama ve Supurge2 (W tuşu) uyarlaması.</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>Toz kuklasında `tozYerlestir(21)` + adil paralel ikiz bloğu kopyalama.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Sahne kazanan dekorları ve eşli 2 kişilik sınıf turnuvası!</p></div></div>
+  </section>
+
+
+    <section class="panel">
+      <h3>Taslak Sınıf Defteri Metni</h3>
+      <div class="copyrow"><label>Kazanım</label><div class="cbox"><p id="ykz">Mevcut tek oyunculu projeyi kod yeniden kullanımı ve paralel kontrolle çok oyunculu sürüme yükseltir.</p><button class="cbtn" data-t="ykz">Kopyala</button></div></div>
+      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">Toz Avcıları (Bölüm 1) projesi 21 tozlu, W / Yukarı Ok kontrollü 2 kişilik oyuna dönüştürüldü.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div>
+    </section>
+
+    <nav class="snav"><a href="robotik-yeni-9.html">&larr; Taslak Oturum 9</a><a href="robotik-yeni-11.html">Taslak Oturum 11 &rarr;</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
+  
+  
+  <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
+</footer>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
+<script src="js/site.js?v=591e4457"></script>
+<script>initTeacherBar();</script>
+<script>
+(function(){
+  function ac(){
+    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
+    if (g) g.hidden = ok;
+    if (ic) ic.hidden = !ok;
+  }
+  if (window.DA && DA.hazir) ac();
+  document.addEventListener('dahazir', ac);
+})();
+</script>
+</body>
+</html>

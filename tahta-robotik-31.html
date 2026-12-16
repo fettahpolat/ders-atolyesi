@@ -11,107 +11,70 @@
 <div class="board" style="--ac:#2563eb;--acs:#dbeafe">
   <div class="bbar">
     <a class="bx" href="robotik-31.html">&larr; Oturum sayfası</a>
-    <span class="btitle">Oturum 31 · DC Motor ve Servo Motor: Akıllı Otopark Bariyeri</span>
+    <span class="btitle">Oturum 31 · DC Motor ve Servo Motor Kullanımı</span>
     <span class="blinks tonly" data-sk="robotik-31" hidden></span>
     <span class="bnav">
-      <span id="cnt">1 / 7</span>
+      <span id="cnt">1 / 6</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
-  <h2>DC Motor ve Servo Motor: Akıllı Otopark Bariyeri</h2>
-  <p class="lead">Eyleyici (motor) çeşitlerinden Servo Motor (hassas açı) ve DC Motor (sürekli dönüş) farkını kavramak; 30. haftanın mesafe sensörünü Servo Motorla birleştirerek Otomatik Otopark Bariyeri yapmak.</p>
-  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="DC Motor ve Servo Motor: Akıllı Otopar"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 31</text><text x="74" y="150" text-anchor="middle" font-size="52">🤖</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">DC Motor ve Servo Motor: Akıllı Otopar</text><text x="132" y="164" font-size="17" fill="#413a32">Eyleyici (Actuator) kavramı · Servo Motor (0°–90°–180° h</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-  <p class="qbig">Robot kolları, akıllı kapılar ve otopark bariyerleri neden DC motor yerine Servo motor kullanır?</p>
+  <h2>DC Motor ve Servo Motor Kullanımı</h2>
+  <p class="lead">DC motorun dönüş yönü ve hızını (PWM `analogWrite`), Servo motorun ise 0°–180° açı konumunu Arduino ile programlamak.</p>
+  <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="DC Motor ve Servo Motor Kullanımı"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">2. DÖNEM · OTURUM 31</text><text x="74" y="150" text-anchor="middle" font-size="52">⚙️</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">DC Motor ve Servo Motor Kullanımı</text><text x="132" y="164" font-size="17" fill="#413a32">DC motorun dönüş yönü ve hızını (PWM `analogWrite`), Servo m</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="qbig">DC motor ve Servo motor günlük hayatta hangi cihazlarda kullanılır?</p>
 </div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
   <span class="kno">Kavram 1</span>
-  <h2>Tam Robotik Döngüsü: Algıla → Düşün → Hareket Et</h2>
-  <p class="lead">Bir makineyi 'robot' yapan şey, sensörle çevreyi algılayıp kodla karar vermesi ve motorla tepki üretmesidir!</p>
+  <h2>DC Motor vs Servo Motor</h2>
+  <p class="lead">DC motor hız ve yön (ileri/geri) kontrolü yapar; Servo motor hassas açı kontrolü yapar.</p>
   <div class="krow">
-    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Tam Robotik Döngüsü: Algıla → Düşün → "><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">🤖</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Tam Robotik Döngüsü: Algıla → Düşün → </text><text x="132" y="164" font-size="17" fill="#413a32">Bir makineyi &#x27;robot&#x27; yapan şey, sensörle çevreyi algılay</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-    <ul class="ex"><li>Algıla: HC-SR04 (mesafe &lt; 30 cm)</li><li>Düşün: Arduino if (mesafe &lt; 30)</li><li>Hareket Et: Servo 90° açılır!</li></ul>
+    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="DC Motor vs Servo Motor"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 1</text><text x="74" y="150" text-anchor="middle" font-size="52">⚙️</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">DC Motor vs Servo Motor</text><text x="132" y="164" font-size="17" fill="#413a32">DC motor hız ve yön (ileri/geri) kontrolü yapar; Servo motor</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+    <ul class="ex"><li>analogWrite(pin, 0..255) ile PWM hız ayarı yapılır (0 dur, 128 orta, 255 tam hız).</li></ul>
   </div>
-  <p class="hand"><b>Parmak kaldır:</b> Sensörsüz, sadece dönen bir pervane robot sayılır mı?</p>
-</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
-  <span class="kno">Kavram 2</span>
-  <h2>Servo Motor vs DC Motor</h2>
-  <p class="lead">Servo motor tam istediğimiz dereceye (0°, 90°, 180°) gider ve orada sabit durur; DC motor sürekli 360° döner.</p>
-  <div class="krow">
-    <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Servo Motor vs DC Motor"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#0f766e" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#ccfbf1"/><rect x="18" y="46" width="524" height="20" fill="#ccfbf1"/><text x="44" y="49" font-size="18" font-weight="700" fill="#0f766e">KAVRAM 2</text><text x="74" y="150" text-anchor="middle" font-size="52">🤖</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Servo Motor vs DC Motor</text><text x="132" y="164" font-size="17" fill="#413a32">Servo motor tam istediğimiz dereceye (0°, 90°, 180°) gid</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#0f766e">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
-    <ul class="ex"><li>Servo 3 kablo: Kahverengi/Siyah = GND, Kırmızı = 5V, Turuncu/Sarı = Sinyal (Pin 3).</li><li>Kodda '#include &lt;Servo.h&gt;' kütüphanesi ve 'bariyer.write(90);' kullanılır.</li></ul>
-  </div>
-  <p class="hand"><b>Parmak kaldır:</b> Akıllı çöp kutusunun kapağı için DC motor mu yoksa Servo motor mu seçmelisin?</p>
-</div></section><section class="slide" data-i="3"><div class="sl sl-kod">
+  <p class="hand"><b>Parmak kaldır:</b> Otomatik otopark bariyerinde DC motor mu yoksa Servo motor mu kullanırsın?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kod">
   <span class="kno">Kod İnceleme</span>
-  <h2>Tinkercad Bloklar ↔ Arduino C++</h2>
-  <div class="kod-grid two"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-control">Sürekli Tekrarla  →  void loop() [Akıllı Bariyer]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">mesafe</span> değişkenini [Trig:6 Echo:7 sensöründen cm oku] yap</div><div class="sb-blk sb-control sb-i1">eğer &lt;<span class="sb-val">mesafe</span> <span class="sb-bool"> <span class="sb-val">30</span></span> ise</div><div class="sb-blk sb-arduino_block sb-i2">Yeşil LED<span class="sb-val">8</span>=YÜKSEK · Kırmızı LED<span class="sb-val">10</span>=ALÇAK</div><div class="sb-blk sb-arduino_block sb-i2"><span class="sb-val">3</span> pinindeki servoyu <span class="sb-val">90</span> dereceye döndür  [BARİYER AÇIK]</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">3</span> saniye bekle</div><div class="sb-blk sb-control sb-i1">değilse</div><div class="sb-blk sb-arduino_block sb-i2">Yeşil LED<span class="sb-val">8</span>=ALÇAK · Kırmızı LED<span class="sb-val">10</span>=YÜKSEK</div><div class="sb-blk sb-arduino_block sb-i2"><span class="sb-val">3</span> pinindeki servoyu <span class="sb-val">0</span> dereceye döndür   [BARİYER KAPALI]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><div class="ard-box">
+  <h2>Bloklar ↔ Arduino / Micro:bit Kodu</h2>
+  <div class="kod-grid two"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">void setup()  [DC: Pin 5-6, Servo: Pin 7]</div><div class="sb-blk sb-control">void loop()  [sürekli tekrarla]</div><div class="sb-blk sb-motion sb-i1">DC Motor ileri <span class="sb-val">5 HIGH, 6 LOW</span> → 3 sn</div><div class="sb-blk sb-motion sb-i1">DC Motor geri <span class="sb-val">5 LOW, 6 HIGH</span> → 3 sn</div><div class="sb-blk sb-motion sb-i1">Servo açısını <span class="sb-val">0°</span> → <span class="sb-val">90°</span> → <span class="sb-val">180°</span> yap</div><div class="sb-blk sb-motion sb-i1">PWM hız kontrolü: analogWrite<span class="sb-val">5, 100</span> / <span class="sb-val">6, 200</span></div><div class="sb-blk sb-end">son</div></div><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-sl">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="ard-sl">// Oturum 31 - Mesafe Sensorlu Akilli Otopark Bariyeri (Servo Motor)
+  <pre class="ard-pre" id="ard-sl">// DC Motor (Pin 5-6) ve Servo Motor (Pin 7) Kontrolü
 #include &lt;Servo.h&gt;
-
-const int TRIG_PIN    = 6;
-const int ECHO_PIN    = 7;
-const int YESIL_LED   = 8;
-const int KIRMIZI_LED = 10;
-const int SERVO_PIN   = 3;
-
-Servo bariyer;
-
-long mesafeOkuCm() {
-  digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(2);
-  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);
-  digitalWrite(TRIG_PIN, LOW);
-  long sure = pulseIn(ECHO_PIN, HIGH, 30000);
-  return (sure == 0) ? 400 : (sure / 58);
-}
+Servo servo_7;
 
 void setup() {
-  pinMode(TRIG_PIN, OUTPUT);
-  pinMode(ECHO_PIN, INPUT);
-  pinMode(YESIL_LED, OUTPUT);
-  pinMode(KIRMIZI_LED, OUTPUT);
-  bariyer.attach(SERVO_PIN);
-  bariyer.write(0);   // Baslangicta bariyer kapali (0 derece)
-  Serial.begin(9600);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+  servo_7.attach(7, 500, 2500);
 }
 
 void loop() {
-  long mesafe = mesafeOkuCm();
-  Serial.println(mesafe);
-
-  if (mesafe &lt; 30) {
-    // Arac geldi -&gt; Yesil yak, bariyeri 90 derece ac!
-    digitalWrite(YESIL_LED, HIGH);
-    digitalWrite(KIRMIZI_LED, LOW);
-    bariyer.write(90);
-    delay(3000);
-  } else {
-    // Yol bos -&gt; Kirmizi yak, bariyeri kapat!
-    digitalWrite(YESIL_LED, LOW);
-    digitalWrite(KIRMIZI_LED, HIGH);
-    bariyer.write(0);
-    delay(200);
-  }
+  digitalWrite(5, HIGH); digitalWrite(6, LOW);  delay(3000);
+  digitalWrite(5, LOW);  digitalWrite(6, HIGH); delay(3000);
+  servo_7.write(0);   delay(2000);
+  servo_7.write(90);  delay(2000);
+  servo_7.write(180); delay(2000);
+  analogWrite(5, 100); analogWrite(6, 0);   delay(3000);
+  analogWrite(5, 0);   analogWrite(6, 200); delay(3000);
 }</pre>
 </div></div>
-  <p class="note">Önemli mühendislik notu: Gerçek (fiziksel) DC motorlar fazla akım çektiği için Arduino pinine doğrudan değil motor sürücüyle bağlanır; Tinkercad simülasyonunda küçük mikro servo Pin 3'ten güvenle sürülür.</p>
-</div></section><section class="slide" data-i="4"><div class="sl sl-gorev">
+  <p class="note">DC motor sürekli döner (tekerlek/vantilatör), Servo motor tam istediğin açıya (0°–180°) gider (bariyer/robot kol)!</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Adım Adım Uygulama</h2>
   <div class="krow one">
-    <ol class="steps"><li>30. hafta devreni çoğalt: 30. haftadaki HC-SR04 + LED devreni aç (çoğalt) ve bileşenlerden 'Mikro Servo' ekle.</li><li>Servo bloğunu ekle: Bloklar + Metin görünümünde Çıkış kategorisinden '(3) pinindeki servoyu (90) dereceye döndür' bloğunu bul.</li><li>Bariyer karar kodunu kur: Mesafe &lt; 30 ise Yeşil LED yak + Servo 90° + 3 sn bekle; değilse Kırmızı LED yak + Servo 0°.</li><li>Simülasyonu dene: Simülasyonu Başlat → HC-SR04'te aracı 20 cm'ye yaklaştır: Bariyer kolunun 90° kalktığını ve yeşil ışığın yandığını izle!</li></ol>
+    <ol class="steps"><li>DC Motor ve Servo Motoru bağla: Servo sinyalini Pin 7'ye (+5V ve GND), DC motor kontrol hatlarını Pin 5 ve 6'ya bağla.</li><li>Yön, açı ve PWM hız kodunu yaz: Servo.h kütüphanesiyle 0°, 90°, 180° açılarını ve DC motor yön/hız değişimini kodla.</li><li>Kendi açını dene: Servo açısını 45° ve 135° yaparak kolun durduğu açıyı izle.</li></ol>
     
   </div>
-  <p class="note">Hata Avı: Servo kolu hiç dönmüyorsa Sinyal kablosunun Pin 3'e (kodda yazdığın pin numarasıyla birebir aynı pine!) takılı olduğunu ve Güç/Toprak kablolarının 5V/GND'de olduğunu kontrol et!</p>
-</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <p class="note">Servo hiç kıpırdamıyorsa güç (kırmızı) ve toprak (kahverengi/siyah) kablolarının 5V/GND bağlantısını kontrol et.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>30. hafta devreni çoğalt</li><li><span class="box"></span>Servo bloğunu ekle</li><li><span class="box"></span>Bariyer karar kodunu kur</li><li><span class="box"></span>Simülasyonu dene</li><li><span class="box"></span>Kodumu/modelimi çalıştırıp hata kontrolü yaptım.</li></ul>
-  <p class="note"><b>Erken bitirene:</b> Bariyer açılırken Pin 4'teki Buzzer'dan kısa bir 'hoş geldiniz' bip sesi çalsın ve Seri Monitör'e 'Bariyer Acildi - Geciniz' yazsın!</p>
-</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <ul class="check"><li><span class="box"></span>DC Motor ve Servo Motoru bağla</li><li><span class="box"></span>Yön, açı ve PWM hız kodunu yaz</li><li><span class="box"></span>Kendi açını dene</li><li><span class="box"></span>Çalışmamı test edip kaydettim.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> 28. haftadaki butonu ekleyip butona basınca Servo bariyer 90° açılsın, bırakınca 0° kapansın!</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>
-  <p class="qbig">Araç tam bariyerin altındayken bariyerin kapanmaması için koda nasıl bir güvenlik kuralı eklerdin?</p>
-  <p class="note">Sonraki hafta köprüsü: Artık bir robotun 3 ana parçasına da (Sensör + Mikrodenetleyici + Motor) hâkimsin! 32–34. haftalarda 2. Dönem Bütünleşik Robotik Bitirme Projeni tasarlayıp sergileyeceksin!</p>
+  <p class="qbig">DC motor ve Servo motor günlük hayatta hangi cihazlarda kullanılır?</p>
+  <p class="note">Çalışmanı portfolyona kaydetmeyi unutma!</p>
 </div></section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -125,7 +88,7 @@ void loop() {
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=3771c904"></script>
+<script src="js/ayarlar.js?v=c3c8f283"></script>
 <script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initBoard();initLinks();</script>
