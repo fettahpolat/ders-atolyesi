@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="bg10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg10)"/>
+  <!-- Ust skor bandi -->
+  <rect x="0" y="0" width="480" height="42" fill="#312e81"/>
+  <text x="240" y="26" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#fde047">ZAMANA KARŞI TURBO ARENA</text>
+  <!-- Hiz cizgileri -->
+  <circle cx="240" cy="190" r="78" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="10 8" opacity="0.45"/>
+  <circle cx="240" cy="190" r="44" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.4"/>
+  <!-- Alt kirmizi tehlike bandi -->
+  <rect x="0" y="340" width="480" height="20" fill="#EF4444"/>
+</svg>

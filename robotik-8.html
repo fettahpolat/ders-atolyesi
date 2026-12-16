@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 8 · Klavye Kontrolü ve Koşullar: İlk Labirent Oyunum · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=73436cc0">
+<link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
 <body class="">
@@ -15,6 +15,7 @@
   </a>
   <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik ve Kodlamaya Giriş</a><i>/</i><span>Oturum 8</span></nav>
   <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
     <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
@@ -68,7 +69,7 @@
 
   <section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-8.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="assets/robotik/hafta08_ilk_labirent.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-8.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="portfolyo.html?oturum=robotik-8&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta08_ilk_labirent.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
@@ -81,9 +82,73 @@
     </div>
     <p class="std-tag"><b>Müfredat Referansı:</b> MEB TYMM BTY.6.6.2 · MEGEP Kontrol Deyimleri · Harvard Creative Computing Unit 4 (Games)</p>
   </section>
+<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin <code>.svg</code> dosyasını seç!</p>
+    <div class="agrid"><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta08/dekor_labirent.svg" alt="Labirent Haritası (Dekor 1)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Labirent Haritası (Dekor 1)</h4>
+        <p>Duvarlar tek net lacivert (#1E3A8A) renktir — renk damlalığı ile kolayca seç!</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta08/dekor_labirent.svg" download="dekor_labirent.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta08/dekor_kazandin.svg" alt="Tebrikler Kazandın! (Dekor 2)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Tebrikler Kazandın! (Dekor 2)</h4>
+        <p>Hedefe ulaşınca bu zafer dekoruna geçeceğiz.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta08/dekor_kazandin.svg" download="dekor_kazandin.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta08/kukla_oyuncu.svg" alt="Labirent Oyuncusu" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Labirent Oyuncusu</h4>
+        <p>Boyutu 60 yap ki koridorlardan rahatça geçsin. Başlangıç: x: -190, y: -130.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta08/kukla_oyuncu.svg" download="kukla_oyuncu.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta08/kukla_hedef_yildiz.svg" alt="Hedef Yıldız" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Hedef Yıldız</h4>
+        <p>Boyutu 65 yap ve sağ üstteki HEDEF kutusuna (x: 190, y: 130) koy.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta08/kukla_hedef_yildiz.svg" download="kukla_hedef_yildiz.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article></div>
+  </section>
+<section class="panel" id="adim-kod">
+    <h3>Adım Adım Kukla Kukla Kodlama Rehberi</h3>
+    <p class="note">Önce dekorları ve kuklaları sırayla yükle, sonra her kuklanın kendi kod bloğunu seçili kuklanın içine yerleştir.</p>
+    <div class="sglist"><article class="sgcard">
+      <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · Labirent + Kazandın Dekorlarını ve Kuklaları Yükle</h4><span class="sgtarget">Sahne + 2 Kukla</span></div></div>
+      <p class="sgdesc">'Labirent Haritası' ve 'Tebrikler Kazandın!' dekorlarını sahneye ekle. 'Labirent Oyuncusu'nu (boyut 60) ve 'Hedef Yıldız'ı (boyut 65) kukla olarak yükle.</p>
+      
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Hedef Yıldızı Konumlandır</h4><span class="sgtarget">Kukla: Hedef Yıldız</span></div></div>
+      <p class="sgdesc">Yıldız sağ üstteki hedef kutusunda sabit dursun ve hafifçe dönerek parlasın:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-motion">x: <span class="sb-val">190</span> y: <span class="sb-val">130</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1">↻ <span class="sb-val">3</span> derece dön</div><div class="sb-blk sb-end">son</div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">3</span><div><h4>3. Adım · Oyuncuya Ok Tuşları, Duvar ve Bitiş Kodunu Yaz</h4><span class="sgtarget">Kukla: Labirent Oyuncusu</span></div></div>
+      <p class="sgdesc">Önemli: 'rengine değiyor mu?' bloğundaki renk kutusuna tıkla, altındaki DAMLALIK simgesiyle sahnedeki lacivert duvarı seç!</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-val">dekor_labirent</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">-190</span> y: <span class="sb-val">-130</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sağ ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">4</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sol ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">-4</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">yukarı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">4</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">aşağı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">-4</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">[Lacivert Duvar] rengine değiyor mu?</span> ise</div><div class="sb-blk sb-motion sb-i2">x: <span class="sb-val">-190</span> y: <span class="sb-val">-130</span> konumuna git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Hedef Yıldız</span> değiyor mu?</span> ise</div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">dekor_kazandin</span> dekoruna geç</div><div class="sb-blk sb-control sb-i2">durdur <span class="sb-val">tümü</span></div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div>
+    </article></div>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir veya <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum=robotik-8&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta08_ilk_labirent.sb3" download>Hazır Örnek (.sb3) İndir</a>
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
 <section class="panel" id="kodlar">
-    <h3>Örnek Scratch 3.0 Kod Blokları</h3>
-    <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-val">Labirent1</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">-200</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sağ ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sol ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">yukarı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">aşağı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">[#1d4ed8] rengine değiyor mu?</span> ise</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Boing</span> sesini başlat</div><div class="sb-blk sb-motion sb-i2">x: <span class="sb-val">-200</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Yıldız</span> değiyor mu?</span> ise</div><div class="sb-blk sb-events sb-i2"><span class="sb-val">kazandin</span> haberini sal</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><p class="code-note">Harika bir mühendislik ipucu: Algılama bloğundaki renk seçiciden (damlalık) sahnedeki duvar rengini birebir tıkla ki ton farkı olmasın!</p><p style="margin-top:12px"><a class="btn primary" href="assets/robotik/hafta08_ilk_labirent.sb3" download>Örnek Scratch 3.0 (.sb3) dosyasını indir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğünü aç</a></p>
+    <h3>Dersin Ana Kod Özeti ve Mühendislik Notu</h3>
+    <p class="code-note">Harika bir mühendislik ipucu: Algılama bloğundaki renk seçiciden (damlalık) sahnedeki duvar rengini birebir tıkla ki ton farkı olmasın!</p>
+    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-val">Labirent1</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">-200</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sağ ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">sol ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">x konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">yukarı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">aşağı ok</span> tuşuna basıldı mı?</span> ise</div><div class="sb-blk sb-motion sb-i2">y konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">[#1d4ed8] rengine değiyor mu?</span> ise</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Boing</span> sesini başlat</div><div class="sb-blk sb-motion sb-i2">x: <span class="sb-val">-200</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Yıldız</span> değiyor mu?</span> ise</div><div class="sb-blk sb-events sb-i2"><span class="sb-val">kazandin</span> haberini sal</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div></details>
   </section>
 <section class="panel">
     <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
@@ -124,7 +189,7 @@
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
 <script src="js/ayarlar.js?v=3771c904"></script>
-<script src="js/site.js?v=4589d1ea"></script>
+<script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>
 </body>

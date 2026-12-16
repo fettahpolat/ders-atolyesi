@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="120" viewBox="0 0 80 120">
+  <!-- Alev -->
+  <polygon points="30,90 40,118 50,90" fill="#f97316"/>
+  <polygon points="34,90 40,108 46,90" fill="#fde047"/>
+  <!-- Kanatlar -->
+  <polygon points="22,64 8,88 24,84" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+  <polygon points="58,64 72,88 56,84" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+  <!-- Govde -->
+  <path d="M40,8 C56,24 60,52 56,88 L24,88 C20,52 24,24 40,8 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+  <!-- Burun -->
+  <path d="M40,8 C48,16 53,24 55,32 L25,32 C27,24 32,16 40,8 Z" fill="#ef4444"/>
+  <!-- Pencere -->
+  <circle cx="40" cy="54" r="11" fill="#38bdf8" stroke="#1e3a8a" stroke-width="3"/>
+  <circle cx="37" cy="51" r="3" fill="#ffffff" opacity="0.8"/>
+  <!-- Alt nozul -->
+  <rect x="29" y="88" width="22" height="7" rx="2" fill="#475569"/>
+</svg>

@@ -5,6 +5,7 @@ Bu dosya data.py tarafindan yuklenir ve COURSES, SESSIONS, STUDENT sozluklerine
 kodlarini, tahta sunumu slaytlarini ve ogrenci adim-adim rehberlerini ekler.
 """
 import html as _html
+from robotik_varliklar import WEEK_ASSETS, WEEK_GUIDES
 
 MODULES = [
     ("1. Dönem · Dijital Başlangıç ve Bilgisayarla Düşünme", [1, 2, 3, 4]),
@@ -2601,6 +2602,7 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
         "accent_soft": "#dbeafe",
         "intro": "4. ve 5. sınıflar için 34 haftalık bağlantılı (sarmal) atölye: 1. dönem bilgisayarla düşünme ve Scratch 3.0 ile oyun geliştirme, 2. dönem Tinkercad 3D tasarım, temel elektronik ve Arduino akıllı devreleri. Haftada 3×40 dakika.",
         "extra_links": [
+            ("Öğrenci Girişi · Sitede Scratch 3.0 & Portfolyom", "portfolyo.html"),
             ("Blok Sözlüğü ve Scratch ↔ Arduino Köprüsü", "blok-sozlugu.html"),
         ],
         "modules": mods,
@@ -2666,6 +2668,10 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
         slinks = [("Blok Sözlüğü & Rehber", "blok-sozlugu.html")]
         if w.get("sb3_file"):
             slinks.insert(0, ("Örnek .sb3 Dosyasını İndir", w["sb3_file"]))
+        if "Scratch" in w["tool"]:
+            slinks.insert(0, ("Sitede Scratch 3.0 Aç & Portfolyoma Kaydet", f"portfolyo.html?oturum={skey}&sekme=atolye"))
+        elif "Tinkercad" in w["tool"]:
+            slinks.insert(0, ("Projemi Portfolyoma Kaydet", f"portfolyo.html?oturum={skey}&sekme=atolye"))
 
         backup_txt = (
             "İnternet yavaşlarsa masaüstündeki Scratch 3 Desktop çevrimdışı sürümü kullanılır; "
@@ -2688,6 +2694,8 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
             "backup": backup_txt,
             "student_links": slinks,
             "sb3_file": w.get("sb3_file"),
+            "assets": WEEK_ASSETS.get(no),
+            "sprite_guides": WEEK_GUIDES.get(no),
             "spiral": {
                 "prev": w["spiral_prev"],
                 "new": w["spiral_new"],

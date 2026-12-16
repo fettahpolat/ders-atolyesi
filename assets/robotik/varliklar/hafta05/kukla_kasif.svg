@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <!-- Anten -->
+  <line x1="48" y1="8" x2="48" y2="20" stroke="#004891" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="48" cy="7" r="5" fill="#ff9f1c"/>
+  <!-- Govde -->
+  <rect x="24" y="54" width="48" height="30" rx="10" fill="#2b6cb0" stroke="#1a365d" stroke-width="2.5"/>
+  <circle cx="48" cy="69" r="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+  <polygon points="48,63 51,69 48,75 45,69" fill="#d94f30"/>
+  <!-- Kollar -->
+  <rect x="12" y="58" width="12" height="18" rx="6" fill="#63b3ed" stroke="#1a365d" stroke-width="2"/>
+  <rect x="72" y="58" width="12" height="18" rx="6" fill="#63b3ed" stroke="#1a365d" stroke-width="2"/>
+  <!-- Kafa -->
+  <rect x="20" y="18" width="56" height="38" rx="14" fill="#63b3ed" stroke="#1a365d" stroke-width="2.5"/>
+  <!-- Vizor -->
+  <rect x="28" y="27" width="40" height="18" rx="8" fill="#1a202c"/>
+  <circle cx="40" cy="36" r="4.5" fill="#38bdf8"/>
+  <circle cx="56" cy="36" r="4.5" fill="#38bdf8"/>
+  <circle cx="41.5" cy="34.5" r="1.5" fill="#ffffff"/>
+  <circle cx="57.5" cy="34.5" r="1.5" fill="#ffffff"/>
+  <!-- Gulumseme -->
+  <path d="M41,49 Q48,54 55,49" fill="none" stroke="#1a365d" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Ayaklar -->
+  <rect x="30" y="84" width="12" height="8" rx="4" fill="#1a365d"/>
+  <rect x="54" y="84" width="12" height="8" rx="4" fill="#1a365d"/>
+</svg>

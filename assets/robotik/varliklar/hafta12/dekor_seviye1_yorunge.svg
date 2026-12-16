@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <rect width="480" height="360" fill="#020617"/>
+  <g fill="#ffffff">
+    <circle cx="40" cy="40" r="1.8"/><circle cx="130" cy="70" r="1.5"/><circle cx="220" cy="30" r="2.2"/>
+    <circle cx="340" cy="55" r="1.5"/><circle cx="430" cy="45" r="2"/><circle cx="90" cy="170" r="1.6"/>
+    <circle cx="390" cy="150" r="2"/><circle cx="280" cy="120" r="1.5"/>
+  </g>
+  <!-- Dunya ufku -->
+  <ellipse cx="240" cy="390" rx="310" ry="110" fill="#1d4ed8"/>
+  <ellipse cx="240" cy="390" rx="315" ry="116" fill="none" stroke="#38bdf8" stroke-width="6" opacity="0.5"/>
+  <text x="20" y="28" font-family="sans-serif" font-size="13" font-weight="bold" fill="#38bdf8">SEVİYE 1 · DÜNYA YÖRÜNGESİ</text>
+</svg>

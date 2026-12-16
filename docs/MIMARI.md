@@ -212,11 +212,14 @@ kurum_gor ve kurum_yonet eklendi).
 | `donemler`, `dersler`, `moduller`, `oturumlar` | Ders kataloğu |
 | `ogretmen_notlari` | Oturum başına öğretmen notu (yalnızca dersi verenler okur) |
 | `ogretmen_ders` | Öğretmenin ders seçimi; durum beklemede/onaylandi/reddedildi |
-| `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası; `kurum_id` (07) |
+| `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası; `kurum_id` (07); `sinif_kodu` (09) |
 | `kurumlar` | ad (benzersiz), aktif |
 | `kurum_uyeleri` | kurum × kişi × görev (`ogretmen` / `yonetici`) |
 | `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
-| `ogrenciler` | KVKK: yalnızca kod (Ö01) ya da baş harf; ad soyad yok |
+| `ogrenciler` | KVKK: kısa kod (`etiket`: Ö01), isteğe bağlı Ad + Soyad Baş Harfi (`gorunen_ad`: Ahmet Y.) ve 4 haneli `pin` (09; anon erişemez) |
+| `ogrenci_oturumlari` | Öğrenci giriş token'ları (14 gün geçerli, yalnızca SECURITY DEFINER RPC'lerle erişilir) (09) |
+| `ogrenci_giris_yoklama` | Öğrenci profilini açtığında otomatik oluşan günlük giriş kaydı; öğretmen `sinif.html`'de onaylar (09) |
+| `ogrenci_projeleri`, `ogrenci_proje_dosya` | Öğrencinin yüklediği `.sb3` / `.stl` / Tinkercad portfolyo projeleri (≤4 MB), otomatik `.sb3` özeti, öğretmen puanı/notu/rozeti (09) |
 | `yoklamalar`, `yoklama_kayit` | Gün bazında yoklama ve katılım (1-3); `islendi`: o gün oturum işlendi |
 | `kazanimlar` | Öğrenci × oturum seviyesi (1-3) |
 | `geri_bildirim` | Öneri/istek; durum yeni/inceleniyor/yapildi; yanıt |
@@ -231,6 +234,7 @@ kurum_gor ve kurum_yonet eklendi).
 07: `kurumda_mi(k, gorev)`, `kurumu_gorur_mu(k)`; `subeyi_gorur_mu`
 kurum yöneticisini de kapsar.
 08: `sunumu_gorur_mu(ogretmen, ders, paylas)`, `sunum_dosyasini_gorur_mu(yol)`.
+09: `sinif_kodu_uret()`, `ogr_token_bul(p_token)`.
 
 ### 5.2 RPC
 
@@ -260,6 +264,16 @@ kurum yöneticisini de kapsar.
 
 08 ile gelen: `sunum_alani()` → `{bayt, adet, sinir}` (gelistirici ya da tam).
 
+09 ile gelenler (KVKK korumalı öğrenci portfolyosu ve öğretmen değerlendirme):
+
+- Öğrenci RPC'leri (`anon, authenticated`): `ogr_kurumlar()`,
+  `ogr_sube_dogrula(p_sinif_kodu, p_kurum_id)` (sınıf kodu olmadan liste dönmez, PIN dönmez),
+  `ogr_giris(p_ogrenci_id, p_pin)` (token üretir + günlük giriş kaydı ekler),
+  `ogr_cikis(p_token)`, `ogr_profil(p_token)` (katılım %, konu hakimiyeti %, projeler),
+  `ogr_proje_kaydet(...)`, `ogr_proje_indir(p_token, p_proje_id)`, `ogr_proje_sil(p_token, p_proje_id)`.
+- Öğretmen RPC'leri (`authenticated`): `sube_sinif_kodu_guncelle(p_sube_id, p_yeni_kod)`,
+  `ogretmen_proje_degerlendir(p_proje_id, p_seviye, p_not, p_rozet)` (projeye not/rozet verir ve ilgili oturum kazanımını otomatik eşitler).
+
 ### 5.3 RLS özeti
 
 - Katalog: herkes okur, yazma `katalog_duzenle` ya da tam yetki.
@@ -276,6 +290,10 @@ kurum yöneticisini de kapsar.
 - Storage "sunumlar": yükleme yalnız kendi klasörüne (`<uid>/<uuid>.pdf`),
   okuma kendi klasörü ya da görebildiği sunumun dosyası, silme kendi
   klasörü. Kova gizli, yalnız `application/pdf`, 50 MB.
+- Öğrenci portfolyo & giriş yoklaması (09): `anon` doğrudan hiçbir tabloyu
+  okuyamaz/yazamaz; tüm öğrenci erişimi `SECURITY DEFINER` RPC'lerle sınıf
+  kodu + PIN + token doğrulamasıyla yapılır. Öğretmenler kendi şubelerini
+  `subeyi_gorur_mu` / `subede_yetkim` üzerinden görür ve değerlendirir.
 - Öneri: gönderen kendininkini görür; `oneri_yonet` hepsini görür.
 - İşlem kaydı: `kayit_gor`.
 - Ders: `INSERT ... RETURNING` SELECT kuralını da denetler; SELECT kuralları
@@ -283,10 +301,10 @@ kurum yöneticisini de kapsar.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08`. 05–08
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09`. 05–09
 tekrar çalıştırılabilir. 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`09_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`10_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -296,10 +314,11 @@ yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 |---|---|---|
 | `giris.html` | herkes | Giriş ve kayıt; yeni kayıt "beklemede" olur |
 | `panel.html` | girişli | Yetkilere göre sekmeler (aşağıda) |
-| `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim; sekmeler yetkiye göre (6.3) |
-| `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme |
+| `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim, Sınıf Kodu, PIN/Giriş Kartları, Yoklama (otomatik giriş onayıyla), Portfolyo İnceleme ve Sınıf Defteri |
+| `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme ve öğrenci bazlı yüzdelik karne (katılım %, konu hakimiyeti %, portfolyo) |
+| `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
-| `index.html` | herkes | Girişli öğretmene "Senin haftan" kutusu |
+| `index.html` | herkes | Girişli öğretmene "Senin haftan" kutusu, üst çubukta aktif öğrenci portfolyo rozeti |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
 
 ### 6.1 Panel sekmeleri (`js/hesap.js`)

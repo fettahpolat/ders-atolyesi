@@ -1,0 +1,647 @@
+/* Ders Atölyesi · Öğrenci Profili, Gömülü Scratch 3.0 Atölyesi ve Portfolyo
+   KVKK uyumlu giriş: Kurum > Sınıf Kodu > Ad + Soyad Baş Harfi > 4 Haneli PIN.
+   Tüm veritabanı erişimi güvenli SECURITY DEFINER RPC'ler üzerinden yapılır. */
+
+(function () {
+  var TOKEN_KEY = 'da_ogr_token';
+  var OZET_KEY = 'da_ogr_ozet';
+  var MAX_BOYUT = 4 * 1024 * 1024; // 4 MB
+  var SEVIYE_AD = { 1: 'Henüz değil', 2: 'Kısmen', 3: 'Biliyor' };
+  var YOK_AD = { var: 'Var', yok: 'Yok', gec: 'Geç', izinli: 'İzinli' };
+
+  function trTarih(s) {
+    if (!s) return '';
+    var p = String(s).slice(0, 10).split('-');
+    return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : s;
+  }
+  function boyutYaz(b) {
+    if (!b) return '';
+    return b < 1024 ? b + ' B' : b < 1048576 ? Math.round(b / 1024) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+  }
+  function b64denBlob(b64, mime) {
+    var bin = atob(b64), len = bin.length, arr = new Uint8Array(len);
+    for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime || 'application/octet-stream' });
+  }
+  function bufB64(buf) {
+    var bytes = new Uint8Array(buf), chunks = [], step = 8192;
+    for (var i = 0; i < bytes.length; i += step) {
+      chunks.push(String.fromCharCode.apply(null, bytes.subarray(i, i + step)));
+    }
+    return btoa(chunks.join(''));
+  }
+
+  /* Saf JS .sb3 (ZIP) inceleyici: harici kütüphane olmadan project.json okur */
+  function daSb3Incele(arrayBuffer) {
+    var u8 = new Uint8Array(arrayBuffer), dv = new DataView(arrayBuffer), n = u8.length;
+    var eocd = -1;
+    for (var i = Math.max(0, n - 65558); i <= n - 22; i++) {
+      if (dv.getUint32(i, true) === 0x06054b50) eocd = i;
+    }
+    if (eocd < 0) return Promise.resolve(null);
+    var cdCount = dv.getUint16(eocd + 10, true);
+    var cdOff = dv.getUint32(eocd + 16, true);
+    var pos = cdOff, hedef = null, td = new TextDecoder('utf-8');
+    for (var k = 0; k < cdCount && pos + 46 <= n; k++) {
+      if (dv.getUint32(pos, true) !== 0x02014b50) break;
+      var comp = dv.getUint16(pos + 10, true);
+      var csize = dv.getUint32(pos + 20, true);
+      var nlen = dv.getUint16(pos + 28, true);
+      var elen = dv.getUint16(pos + 30, true);
+      var clen = dv.getUint16(pos + 32, true);
+      var loff = dv.getUint32(pos + 42, true);
+      var name = td.decode(u8.subarray(pos + 46, pos + 46 + nlen));
+      if (name === 'project.json') { hedef = { comp: comp, csize: csize, loff: loff }; break; }
+      pos += 46 + nlen + elen + clen;
+    }
+    if (!hedef || hedef.loff + 30 > n) return Promise.resolve(null);
+    var ln = dv.getUint16(hedef.loff + 26, true), le = dv.getUint16(hedef.loff + 28, true);
+    var start = hedef.loff + 30 + ln + le;
+    var slice = u8.subarray(start, start + hedef.csize);
+    var jsonP;
+    if (hedef.comp === 0) {
+      jsonP = Promise.resolve(td.decode(slice));
+    } else if (hedef.comp === 8 && typeof DecompressionStream !== 'undefined') {
+      var ds = new DecompressionStream('deflate-raw');
+      var w = ds.writable.getWriter();
+      w.write(slice); w.close();
+      jsonP = new Response(ds.readable).text();
+    } else {
+      return Promise.resolve(null);
+    }
+    return jsonP.then(function (txt) {
+      var j = JSON.parse(txt), targets = j.targets || [];
+      var kukla = 0, dekor = 0, blok = 0, deg = 0, kiyafet = 0, adlar = [], degAd = [];
+      targets.forEach(function (t) {
+        if (t.isStage) {
+          dekor = (t.costumes || []).length;
+        } else {
+          kukla++;
+          adlar.push(t.name || 'Kukla');
+          kiyafet += (t.costumes || []).length;
+        }
+        if (t.blocks) blok += Object.keys(t.blocks).length;
+        if (t.variables) {
+          Object.keys(t.variables).forEach(function (vid) {
+            deg++;
+            var vn = t.variables[vid] && t.variables[vid][0];
+            if (vn && degAd.indexOf(vn) < 0) degAd.push(vn);
+          });
+        }
+      });
+      return {
+        kukla: kukla,
+        dekor: dekor,
+        blok: blok,
+        degisken: deg,
+        kiyafet: kiyafet,
+        adlar: adlar.slice(0, 12),
+        degisken_adlari: degAd.slice(0, 12)
+      };
+    }).catch(function () { return null; });
+  }
+  window.daSb3Incele = daSb3Incele;
+  window.daB64Indir = function (b64, dosyaAdi) {
+    var blob = b64denBlob(b64, 'application/x.scratch.sb3');
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = dosyaAdi || 'proje.sb3';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+  };
+
+  function initOgrenci() {
+    var kok = document.getElementById('og'), yuk = document.getElementById('og-yuk');
+    if (!kok || !yuk) return;
+    if (!daAcik()) { yuk.textContent = 'Öğrenci portfolyo sistemi henüz yapılandırılmadı.'; return; }
+
+    var qs = new URLSearchParams(location.search);
+    var sb;
+    var S = {
+      token: '',
+      profil: null,
+      kurumlar: [],
+      secKurum: '',
+      sinifKodu: '',
+      dogrulanmis: null,
+      secOgrId: '',
+      sekme: qs.get('sekme') || 'dersler',
+      oturumKod: qs.get('oturum') || '',
+      projeTur: 'sb3',
+      secDosya: null,
+      secB64: '',
+      secOzet: null,
+      twYuklu: false,
+      twTam: false,
+      hata: '',
+      mesaj: '',
+      modal: null
+    };
+
+    try { S.token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+
+    function oturumuTemizle() {
+      S.token = ''; S.profil = null;
+      try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(OZET_KEY); } catch (e) {}
+      if (typeof paintStudentBar === 'function') paintStudentBar();
+    }
+    function oturumuKaydet(token, profil) {
+      S.token = token; S.profil = profil;
+      try {
+        localStorage.setItem(TOKEN_KEY, token);
+        localStorage.setItem(OZET_KEY, JSON.stringify({
+          ad: profil.ogrenci.gorunen_ad,
+          sube: profil.sube.ad,
+          ders: profil.ders.kod
+        }));
+      } catch (e) {}
+      if (typeof paintStudentBar === 'function') paintStudentBar();
+    }
+
+    function profilGetir() {
+      return sb.rpc('ogr_profil', { p_token: S.token }).then(function (r) {
+        if (r.error) throw r.error;
+        oturumuKaydet(S.token, r.data);
+        if (!S.oturumKod && r.data.sube && r.data.sube.guncel_kod) {
+          S.oturumKod = r.data.sube.guncel_kod;
+        }
+        ciz();
+      });
+    }
+
+    function kurumlarıGetir() {
+      return sb.rpc('ogr_kurumlar').then(function (r) {
+        S.kurumlar = (r.data || []);
+      }).catch(function () { S.kurumlar = []; });
+    }
+
+    daSupa().then(function (s) {
+      sb = s;
+      if (S.token) {
+        return profilGetir().catch(function () {
+          oturumuTemizle();
+          return kurumlarıGetir().then(ciz);
+        });
+      }
+      return kurumlarıGetir().then(ciz);
+    }).catch(function (e) {
+      yuk.textContent = hataMetni(e);
+    });
+
+    /* ---------- GİRİŞ EKRANI */
+    function girisHtml() {
+      var kSec = S.kurumlar.length
+        ? '<label>1. Bilgi Evini / Kurumunu seç (isteğe bağlı)<select id="og-kurum"><option value="">Tüm kurumlar</option>' +
+          S.kurumlar.map(function (k) {
+            return '<option value="' + k.id + '"' + (S.secKurum === k.id ? ' selected' : '') + '>' + hx(k.ad) + '</option>';
+          }).join('') + '</select></label>'
+        : '';
+
+      var adim2 = '';
+      if (S.dogrulanmis) {
+        var sbInfo = S.dogrulanmis.sube;
+        var ogrList = S.dogrulanmis.ogrenciler || [];
+        var secOgr = ogrList.find(function (x) { return x.id === S.secOgrId; });
+        adim2 = '<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">' +
+          '<div class="ilerleme" style="margin-top:0"><b>' + hx(sbInfo.kurum_ad ? sbInfo.kurum_ad + ' · ' : '') +
+          hx(sbInfo.ad) + '</b><br><small>' + hx(sbInfo.ders_ad) + ' (' + hx(sbInfo.sinif_kodu) + ')</small></div>' +
+          (ogrList.length
+            ? '<div class="og-step"><b>2. Listeden kendi adını seç:</b><div class="og-list">' +
+              ogrList.map(function (o) {
+                return '<button type="button" class="og-pick' + (S.secOgrId === o.id ? ' on' : '') + '" data-a="ogr-sec" data-id="' + o.id + '">' +
+                  '<span>' + hx(o.gorunen_ad) + '</span><small>' + hx(o.etiket) + '</small></button>';
+              }).join('') + '</div></div>'
+            : '<p class="pbos">Bu şubede henüz öğrenci eklenmemiş. Öğretmenine haber ver.</p>');
+
+        if (secOgr) {
+          adim2 += '<form id="og-pin-form" class="og-step" style="margin-top:16px">' +
+            '<label>3. <b>' + hx(secOgr.gorunen_ad) + '</b> için 4 haneli PIN kodunu gir:' +
+            '<input id="og-pin" class="og-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" autocomplete="off" required></label>' +
+            '<button class="btn primary" type="submit">Profilimi Aç &amp; Derse Katıl</button></form>';
+        }
+      }
+
+      return '<section class="pkart og-login">' +
+        '<span class="rozet">Öğrenci Girişi · KVKK Korumalı</span>' +
+        '<h1 style="margin:8px 0 4px;font-size:25px">Öğrenci Profili ve Portfolyo</h1>' +
+        '<p class="note">Bilgi evini ve öğretmeninin tahtaya yazdığı <b>Sınıf Kodunu</b> gir, listeden adını seç ve 4 haneli PIN kodunla kendi ders profilini aç.</p>' +
+        (S.hata ? '<p class="hmsg hata">' + hx(S.hata) + '</p>' : '') +
+        '<form id="og-kod-form" class="hform" style="margin-top:14px">' +
+          kSec +
+          '<label>' + (S.kurumlar.length ? '2.' : '1.') + ' Öğretmeninin verdiği Sınıf Kodu' +
+            '<input id="og-kod" class="og-code" type="text" maxlength="10" placeholder="Örn. HBE4A1" value="' + hx(S.sinifKodu) + '" required></label>' +
+          '<button class="btn primary" type="submit">Sınıf Listesini Aç</button>' +
+        '</form>' +
+        adim2 +
+        '<p class="kvkk" style="margin-top:16px"><b>Gizlilik:</b> Sınıf kodunu bilmeden hiç kimse öğrenci listesini göremez. ' +
+        'PIN kodunu unutursan öğretmeninden “Sınıflarım” ekranından bakmasını isteyebilirsin.</p>' +
+        '</section>';
+    }
+
+    /* ---------- PROFİL EKRANI */
+    function barCls(y) { return y === null ? '' : y < 50 ? ' low' : y < 75 ? ' mid' : ''; }
+
+    function sekmeDersler(P) {
+      var konular = (P.kazanim && P.kazanim.konular) || [];
+      var rows = konular.map(function (k) {
+        var sv = k.seviye;
+        var pill = sv === 3 ? '<span class="rozet ok">Biliyor ✓</span>'
+          : sv === 2 ? '<span class="rozet bek">Kısmen</span>'
+          : sv === 1 ? '<span class="rozet red">Tekrar Gerekli</span>'
+          : '<span class="pbos">—</span>';
+        var prj = k.proje_sayisi > 0 ? ' <span class="rozet" style="margin-left:4px">' + k.proje_sayisi + ' proje ✓</span>' : '';
+        var aktif = P.sube.guncel_kod === k.kod;
+        return '<tr' + (aktif ? ' class="on"' : '') + '><td><b>' + k.no + '</b></td>' +
+          '<td><b>' + hx(k.baslik) + '</b>' + (aktif ? ' <span class="rozet">Bu hafta</span>' : '') + prj +
+          '<br><small style="color:var(--mut,#667)">' + hx(k.arac || '') + '</small></td>' +
+          '<td>' + pill + '</td>' +
+          '<td class="act">' +
+            '<a class="btn" href="' + hx(k.kod) + '.html">Dersi Aç</a> ' +
+            '<button class="btn primary" type="button" data-a="oturum-atolye" data-kod="' + hx(k.kod) + '">Atölyede Yap</button>' +
+          '</td></tr>';
+      }).join('');
+
+      var sonYok = (P.yoklama && P.yoklama.son_kayitlar) || [];
+      var yokRows = sonYok.map(function (y) {
+        var rcls = y.durum === 'var' ? 'ok' : (y.durum === 'gec' || y.durum === 'izinli') ? 'bek' : 'red';
+        return '<tr><td>' + trTarih(y.tarih) + '</td><td><span class="rozet ' + rcls + '">' + hx(YOK_AD[y.durum] || y.durum) + '</span></td>' +
+          '<td>' + (y.oturum_no ? 'Oturum ' + y.oturum_no + ': ' + hx(y.oturum_baslik || '') : '—') + '</td></tr>';
+      }).join('');
+
+      return '<section class="pkart">' +
+        '<h2>' + hx(P.ders.ad) + ' · Konu ve Kazanım Takibim</h2>' +
+        '<p class="note">Her hafta dersi buradan açıp kodlarını ve dekorlarını indirebilir, bitirdiğin projeyi Atölye sekmesinden portfolyona kaydedebilirsin.</p>' +
+        (rows ? '<div style="overflow-x:auto"><table class="ptab"><tr><th>#</th><th>Oturum</th><th>Durumum</th><th></th></tr>' + rows + '</table></div>'
+          : '<p class="pbos">Bu ders için oturum listesi henüz yüklenmemiş.</p>') +
+        '</section>' +
+        '<section class="pkart">' +
+        '<h2>Son Yoklama Kayıtlarım</h2>' +
+        (yokRows ? '<table class="ptab"><tr><th>Tarih</th><th>Durum</th><th>İşlenen Konu</th></tr>' + yokRows + '</table>'
+          : '<p class="pbos">Öğretmenin ilk yoklamayı kaydettiğinde burada görünecek. Bugünkü profil girişin öğretmenine iletildi ✓</p>') +
+        '</section>';
+    }
+
+    function sekmeAtolye(P) {
+      var konular = (P.kazanim && P.kazanim.konular) || [];
+      var secOturum = konular.find(function (k) { return k.kod === S.oturumKod; }) || konular[0] || null;
+      var otSec = '<select id="pr-oturum" aria-label="Oturum seç"><option value="">Genel / Serbest Proje</option>' +
+        konular.map(function (k) {
+          return '<option value="' + hx(k.kod) + '"' + (S.oturumKod === k.kod ? ' selected' : '') + '>Oturum ' + k.no + ': ' + hx(k.baslik) + '</option>';
+        }).join('') + '</select>';
+
+      var dersBtn = secOturum
+        ? '<a class="btn" href="' + hx(secOturum.kod) + '.html#varliklar" target="_blank" rel="noopener">Dekor/Kukla &amp; Kod Rehberini Aç ↗</a>'
+        : '';
+
+      var ozetHtml = '';
+      if (S.secDosya) {
+        ozetHtml = '<div class="ilerleme" style="margin:10px 0 0;text-align:left">' +
+          '<b>Seçilen dosya:</b> ' + hx(S.secDosya.name) + ' (' + boyutYaz(S.secDosya.size) + ')' +
+          (S.secOzet
+            ? '<div class="pr-meta" style="margin-top:6px">' +
+              '<span class="pr-stat">🐱 ' + S.secOzet.kukla + ' kukla</span>' +
+              '<span class="pr-stat">🖼️ ' + S.secOzet.dekor + ' dekor</span>' +
+              '<span class="pr-stat">🧩 ' + S.secOzet.blok + ' kod bloğu</span>' +
+              '<span class="pr-stat">🔢 ' + S.secOzet.degisken + ' değişken</span></div>'
+            : '') +
+          '</div>';
+      }
+
+      return '<section class="pkart">' +
+        '<div class="tw-head">' +
+          '<div><h2 style="margin:0">Sitede Scratch 3.0 Atölyesi</h2>' +
+          '<p class="note" style="margin:2px 0 0">Hesap açmadan doğrudan burada kodlayabilirsin (TurboWarp Scratch 3.0 · Türkçe). Bitirince <b>Dosya → Bilgisayarına Kaydet</b> (.sb3) yap ve aşağıdan portfolyona yükle!</p></div>' +
+          '<div class="ad-duzen">' + dersBtn +
+            '<button class="btn" type="button" data-a="tw-tam">⛶ Tam Ekran</button>' +
+            '<a class="btn" href="https://turbowarp.org/editor?locale=tr" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>' +
+          '</div>' +
+        '</div>' +
+        '<div id="tw-wrap" class="tw-wrap' + (S.twTam ? ' full' : '') + '">' +
+          '<div class="tw-fullbar"><b>Scratch 3.0 Atölyesi · ' + hx(P.ogrenci.gorunen_ad) + '</b>' +
+            '<button class="btn" type="button" data-a="tw-tam">Tam Ekrandan Çık (ESC)</button></div>' +
+          '<iframe class="tw-frame" src="https://turbowarp.org/editor?locale=tr" title="Scratch 3.0 Editörü" allow="clipboard-read; clipboard-write; fullscreen; microphone; camera"></iframe>' +
+        '</div>' +
+        '<p class="note" style="margin-top:8px">Okul interneti yavaşsa masaüstündeki <b>Scratch 3 Desktop</b> programında çalışıp ürettiğin <code>.sb3</code> dosyasını da aşağıya yükleyebilirsin.</p>' +
+        '</section>' +
+
+        '<section class="pkart" id="yukle-kutu">' +
+        '<h2>Projemi Portfolyoma Kaydet</h2>' +
+        '<p class="note">Scratch <code>.sb3</code> dosyanı, 3D tasarım <code>.stl</code> dosyanı veya Tinkercad proje bağlantını seçip kaydet; öğretmenin projelerini inceleyip rozet ve not verebilsin!</p>' +
+        (S.hata ? '<p class="hmsg hata">' + hx(S.hata) + '</p>' : '') +
+        (S.mesaj ? '<p class="hmsg">' + hx(S.mesaj) + '</p>' : '') +
+        '<form id="og-yukle-form" class="hform" style="max-width:680px">' +
+          '<div class="ad-duzen">' +
+            '<label style="flex:1;min-width:220px">Hangi haftanın projesi?' + otSec + '</label>' +
+            '<label style="flex:1;min-width:200px">Proje türü' +
+              '<select id="pr-tur">' +
+                '<option value="sb3"' + (S.projeTur === 'sb3' ? ' selected' : '') + '>Scratch 3.0 (.sb3)</option>' +
+                '<option value="stl"' + (S.projeTur === 'stl' ? ' selected' : '') + '>Tinkercad 3D (.stl)</option>' +
+                '<option value="tinkercad"' + (S.projeTur === 'tinkercad' ? ' selected' : '') + '>Tinkercad / Web Bağlantısı</option>' +
+              '</select></label>' +
+          '</div>' +
+          '<label>Proje başlığı<input id="pr-baslik" type="text" maxlength="120" placeholder="Örn. Hazine Kâşifi Oyunum" value="' +
+            hx(secOturum ? ('Oturum ' + secOturum.no + ' · ' + secOturum.baslik) : '') + '" required></label>' +
+          (S.projeTur === 'tinkercad'
+            ? '<label>Proje bağlantısı (URL)<input id="pr-link" type="url" maxlength="400" placeholder="https://www.tinkercad.com/things/..." required></label>'
+            : '<label class="dropz" id="pr-drop">' +
+                '<input id="pr-dosya" type="file" accept=".sb3,.sb2,.stl">' +
+                '<b>📁 Dosya seçmek için tıkla veya buraya sürükle-bırak</b><br>' +
+                '<small>Desteklenen: .sb3 (Scratch 3.0) veya .stl (3D model) · En çok 4 MB</small>' +
+                ozetHtml +
+              '</label>') +
+          '<div class="ad-duzen"><button class="btn primary" id="pr-gonder" type="submit">Portfolyoma Kaydet</button></div>' +
+        '</form>' +
+        '</section>';
+    }
+
+    function sekmeProjeler(P) {
+      var liste = P.projeler || [];
+      if (!liste.length) {
+        return '<section class="pkart"><h2>Portfolyo Galerim</h2>' +
+          '<p class="pbos">Henüz kayıtlı projen yok. “Scratch 3.0 Atölyesi” sekmesinden ilk projeni yapıp kaydedebilirsin!</p>' +
+          '<button class="btn primary" type="button" data-a="sekme" data-s="atolye">Scratch 3.0 Atölyesine Git</button></section>';
+      }
+      var kartlar = liste.map(function (p) {
+        var oz = p.ozet || {};
+        var sv = p.seviye === 3 ? '<span class="rozet ok">Biliyor ✓</span>'
+          : p.seviye === 2 ? '<span class="rozet bek">Kısmen</span>'
+          : p.seviye === 1 ? '<span class="rozet red">Geliştirilmeli</span>' : '';
+        var roz = p.rozet ? '<span class="rozet" style="background:#fef3c7;color:#92400e">★ ' + hx(p.rozet) + '</span>' : '';
+        var stats = '';
+        if (oz.blok || oz.kukla) {
+          stats = '<div class="pr-meta">' +
+            '<span class="pr-stat">🐱 ' + (oz.kukla || 0) + ' kukla</span>' +
+            '<span class="pr-stat">🖼️ ' + (oz.dekor || 0) + ' dekor</span>' +
+            '<span class="pr-stat">🧩 ' + (oz.blok || 0) + ' blok</span>' +
+            (oz.degisken ? '<span class="pr-stat">🔢 ' + oz.degisken + ' değişken</span>' : '') +
+            '</div>';
+        }
+        return '<article class="pr-card">' +
+          '<div class="pr-meta">' +
+            (p.oturum_no ? '<span class="rozet">Oturum ' + p.oturum_no + '</span>' : '<span class="rozet">Serbest</span>') +
+            '<span class="pr-stat">' + hx((p.tur || 'sb3').toUpperCase()) + (p.boyut ? ' · ' + boyutYaz(p.boyut) : '') + '</span>' +
+            sv + roz +
+          '</div>' +
+          '<h3>' + hx(p.baslik) + '</h3>' +
+          '<small style="color:var(--mut,#667)">' + trTarih(p.olusturma) + (p.dosya_adi ? ' · ' + hx(p.dosya_adi) : '') + '</small>' +
+          stats +
+          (p.ogretmen_notu ? '<div class="pr-not"><b>Öğretmen notu:</b> ' + hx(p.ogretmen_notu) + '</div>' : '') +
+          '<div class="pr-act">' +
+            (p.tur === 'tinkercad' && p.link
+              ? '<a class="btn primary" href="' + hx(p.link) + '" target="_blank" rel="noopener">Projeyi Aç ↗</a>'
+              : '<button class="btn primary" type="button" data-a="pr-incele" data-id="' + p.id + '">İncele / Çalıştır</button>' +
+                '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ İndir</button>') +
+            '<button class="btn" type="button" data-a="pr-sil" data-id="' + p.id + '">Sil</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      return '<section class="pkart">' +
+        '<div class="pbas"><h2>Portfolyo Galerim (' + liste.length + ' proje)</h2><span style="flex:1"></span>' +
+        '<button class="btn primary" type="button" data-a="sekme" data-s="atolye">+ Yeni Proje Yükle</button></div>' +
+        (S.mesaj ? '<p class="hmsg">' + hx(S.mesaj) + '</p>' : '') +
+        '<div class="pr-grid">' + kartlar + '</div>' +
+        '</section>';
+    }
+
+    function modalHtml() {
+      if (!S.modal) return '';
+      var m = S.modal, oz = m.ozet || {};
+      var kuklalar = (oz.adlar || []).length
+        ? '<p><b>Kuklalar:</b> ' + oz.adlar.map(function (x) { return '<span class="pr-stat">' + hx(x) + '</span>'; }).join(' ') + '</p>'
+        : '';
+      var degler = (oz.degisken_adlari || []).length
+        ? '<p><b>Değişkenler:</b> ' + oz.degisken_adlari.map(function (x) { return '<span class="pr-stat">' + hx(x) + '</span>'; }).join(' ') + '</p>'
+        : '';
+      return '<div class="sb3-modal" id="sb3-modal"><div class="sb3-box">' +
+        '<div class="pbas"><h2 style="margin:0">' + hx(m.baslik) + '</h2><span style="flex:1"></span>' +
+        '<button class="btn" type="button" data-a="modal-kapat">Kapat ✕</button></div>' +
+        '<p class="note">' + hx(m.dosya_adi || '') + (m.boyut ? ' · ' + boyutYaz(m.boyut) : '') + '</p>' +
+        '<div class="psay">' +
+          '<div><b>' + (oz.kukla || 0) + '</b>kukla</div>' +
+          '<div><b>' + (oz.dekor || 0) + '</b>dekor</div>' +
+          '<div><b>' + (oz.blok || 0) + '</b>kod bloğu</div>' +
+          '<div><b>' + (oz.degisken || 0) + '</b>değişken</div>' +
+        '</div>' +
+        kuklalar + degler +
+        '<div class="ilerleme" style="margin-top:14px"><b>Projeyi canlı oynatmak veya geliştirmek için:</b><br>' +
+        '1) Aşağıdaki <b>Dosyayı İndir (.sb3)</b> düğmesine bas.<br>' +
+        '2) “Scratch 3.0 Atölyesi” sekmesindeki editörde <b>Dosya → Bilgisayarından Yükle</b> seçerek indirilen dosyayı aç ve yeşil bayrağa bas!</div>' +
+        '<div class="ad-duzen" style="margin-top:14px">' +
+          '<button class="btn primary" type="button" data-a="pr-indir" data-id="' + m.id + '">⬇ Dosyayı İndir (.sb3)</button>' +
+          '<button class="btn" type="button" data-a="modal-atolye">Scratch Editörüne Git</button>' +
+        '</div>' +
+      '</div></div>';
+    }
+
+    function profilHtml() {
+      var P = S.profil;
+      var yk = P.yoklama || {}, kz = P.kazanim || {}, pr = P.projeler || [];
+      var rozetSayi = pr.filter(function (x) { return !!x.rozet; }).length;
+      var yuzY = yk.yuzde, yuzK = kz.yuzde;
+
+      var baslik = '<section class="pkart">' +
+        '<div class="pbas">' +
+          '<div><span class="rozet ok">Derste Giriş Yapıldı ✓</span>' +
+          '<h1 style="margin:6px 0 2px">' + hx(P.ogrenci.gorunen_ad) + ' <small style="font-size:15px;color:var(--mut,#667)">(' + hx(P.ogrenci.etiket) + ')</small></h1>' +
+          '<p class="note" style="margin:0">' + hx(P.sube.kurum_ad ? P.sube.kurum_ad + ' · ' : '') + hx(P.sube.ad) + ' · ' + hx(P.ders.ad) + '</p></div>' +
+          '<span style="flex:1"></span>' +
+          (P.sube.guncel_kod ? '<a class="btn primary" href="' + hx(P.sube.guncel_kod) + '.html">Bu Haftanın Dersi (Oturum ' + P.sube.guncel_no + ')</a>' : '') +
+          '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>' +
+        '</div>' +
+        '<div class="psay" style="margin-top:14px">' +
+          '<div><b>' + (yuzY === null ? '—' : yuzY + '%') + '</b>Derse Katılım' +
+            (yk.toplam ? ' <small>(' + yk.katildigi + '/' + yk.toplam + ' ders)</small>' : ' <small>(henüz yoklama yok)</small>') +
+            (yuzY !== null ? '<div class="og-bar' + barCls(yuzY) + '"><span style="width:' + yuzY + '%"></span></div>' : '') +
+          '</div>' +
+          '<div><b>' + (yuzK === null ? '—' : yuzK + '%') + '</b>Konu Hakimiyeti' +
+            (kz.degerlendirilen ? ' <small>(' + kz.biliyor + ' biliyor · ' + kz.kismen + ' kısmen)</small>' : ' <small>(değerlendirme bekleniyor)</small>') +
+            (yuzK !== null ? '<div class="og-bar' + barCls(yuzK) + '"><span style="width:' + yuzK + '%"></span></div>' : '') +
+          '</div>' +
+          '<div><b>' + pr.length + '</b>Portfolyo Projesi <small>' + (rozetSayi ? '★ ' + rozetSayi + ' rozet' : 'ilk projeni ekle!') + '</small></div>' +
+        '</div>' +
+      '</section>';
+
+      var sekmeler = '<div class="psekme">' +
+        [['dersler', '📚 Ders & Konu Takibim'], ['atolye', '🧩 Scratch 3.0 Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')']].map(function (t) {
+          return '<button type="button" class="' + (S.sekme === t[0] ? 'on' : '') + '" data-a="sekme" data-s="' + t[0] + '">' + t[1] + '</button>';
+        }).join('') + '</div>';
+
+      var icerik = S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : sekmeDersler(P);
+      return baslik + sekmeler + icerik + modalHtml();
+    }
+
+    function ciz() {
+      kok.innerHTML = S.profil ? profilHtml() : girisHtml();
+      yuk.hidden = true; kok.hidden = false;
+      baglaDrop();
+    }
+
+    function dosyaHazirla(file) {
+      if (!file) return;
+      if (file.size > MAX_BOYUT) {
+        S.hata = 'Dosya boyutu 4 MB sınırını aşıyor (' + boyutYaz(file.size) + ').';
+        ciz(); return;
+      }
+      S.hata = ''; S.secDosya = file; S.secB64 = ''; S.secOzet = null;
+      var ext = (file.name.split('.').pop() || '').toLowerCase();
+      if (ext === 'stl') S.projeTur = 'stl';
+      else if (ext === 'sb3' || ext === 'sb2') S.projeTur = 'sb3';
+
+      file.arrayBuffer().then(function (buf) {
+        S.secB64 = bufB64(buf);
+        if (ext === 'sb3') return daSb3Incele(buf);
+        return null;
+      }).then(function (oz) {
+        S.secOzet = oz;
+        ciz();
+        var bi = document.getElementById('pr-baslik');
+        if (bi && !bi.value.trim()) bi.value = file.name.replace(/\.(sb3|sb2|stl)$/i, '').slice(0, 120);
+      });
+    }
+
+    function baglaDrop() {
+      var dz = document.getElementById('pr-drop'), fi = document.getElementById('pr-dosya');
+      if (!dz || !fi) return;
+      fi.addEventListener('change', function () { if (fi.files && fi.files[0]) dosyaHazirla(fi.files[0]); });
+      dz.addEventListener('dragover', function (e) { e.preventDefault(); dz.classList.add('over'); });
+      dz.addEventListener('dragleave', function () { dz.classList.remove('over'); });
+      dz.addEventListener('drop', function (e) {
+        e.preventDefault(); dz.classList.remove('over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) dosyaHazirla(e.dataTransfer.files[0]);
+      });
+    }
+
+    /* ---------- OLAYLAR */
+    kok.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (f.id === 'og-kod-form') {
+        e.preventDefault();
+        S.hata = '';
+        var kod = (document.getElementById('og-kod').value || '').trim().toUpperCase();
+        var kel = document.getElementById('og-kurum');
+        S.secKurum = kel ? kel.value : '';
+        S.sinifKodu = kod;
+        sb.rpc('ogr_sube_dogrula', { p_sinif_kodu: kod, p_kurum_id: S.secKurum || null }).then(function (r) {
+          if (r.error) throw r.error;
+          S.dogrulanmis = r.data; S.secOgrId = '';
+          ciz();
+        }).catch(function (er) { S.hata = hataMetni(er); S.dogrulanmis = null; ciz(); });
+      } else if (f.id === 'og-pin-form') {
+        e.preventDefault();
+        S.hata = '';
+        var pin = (document.getElementById('og-pin').value || '').trim();
+        sb.rpc('ogr_giris', { p_ogrenci_id: S.secOgrId, p_pin: pin }).then(function (r) {
+          if (r.error) throw r.error;
+          oturumuKaydet(r.data.token, r.data.profil);
+          if (!S.oturumKod && r.data.profil.sube && r.data.profil.sube.guncel_kod) {
+            S.oturumKod = r.data.profil.sube.guncel_kod;
+          }
+          ciz();
+        }).catch(function (er) { S.hata = hataMetni(er); ciz(); });
+      } else if (f.id === 'og-yukle-form') {
+        e.preventDefault();
+        S.hata = ''; S.mesaj = '';
+        var baslik = (document.getElementById('pr-baslik').value || '').trim();
+        var ot = (document.getElementById('pr-oturum').value || '').trim();
+        var tur = (document.getElementById('pr-tur').value || 'sb3');
+        var linkEl = document.getElementById('pr-link');
+        var link = linkEl ? linkEl.value.trim() : null;
+        if (tur !== 'tinkercad' && !S.secB64) {
+          S.hata = 'Lütfen önce bilgisayarına kaydettiğin .sb3 veya .stl dosyasını seç.';
+          ciz(); return;
+        }
+        var btn = document.getElementById('pr-gonder');
+        if (btn) { btn.disabled = true; btn.textContent = 'Kaydediliyor…'; }
+        sb.rpc('ogr_proje_kaydet', {
+          p_token: S.token,
+          p_oturum_kod: ot || null,
+          p_baslik: baslik,
+          p_dosya_adi: S.secDosya ? S.secDosya.name : null,
+          p_tur: tur,
+          p_boyut: S.secDosya ? S.secDosya.size : 0,
+          p_ozet: S.secOzet || {},
+          p_icerik_b64: tur === 'tinkercad' ? null : S.secB64,
+          p_link: link || null
+        }).then(function (r) {
+          if (r.error) throw r.error;
+          S.secDosya = null; S.secB64 = ''; S.secOzet = null;
+          S.mesaj = 'Harika! Projen portfolyona kaydedildi ✓';
+          S.sekme = 'projeler';
+          return profilGetir();
+        }).catch(function (er) {
+          S.hata = hataMetni(er);
+          ciz();
+        });
+      }
+    });
+
+    kok.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.id === 'pr-tur') {
+        S.projeTur = t.value;
+        S.secDosya = null; S.secB64 = ''; S.secOzet = null;
+        ciz();
+      } else if (t.id === 'pr-oturum') {
+        S.oturumKod = t.value;
+        ciz();
+      }
+    });
+
+    kok.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-a]');
+      if (!b) return;
+      var a = b.dataset.a;
+      if (a === 'ogr-sec') {
+        S.secOgrId = b.dataset.id; S.hata = ''; ciz();
+        var pi = document.getElementById('og-pin'); if (pi) pi.focus();
+      } else if (a === 'sekme') {
+        S.sekme = b.dataset.s; S.hata = ''; S.mesaj = ''; ciz();
+      } else if (a === 'oturum-atolye') {
+        S.oturumKod = b.dataset.kod; S.sekme = 'atolye'; S.hata = ''; S.mesaj = ''; ciz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (a === 'tw-tam') {
+        S.twTam = !S.twTam;
+        var w = document.getElementById('tw-wrap');
+        if (w) w.classList.toggle('full', S.twTam);
+      } else if (a === 'cikis') {
+        var tok = S.token;
+        oturumuTemizle();
+        S.dogrulanmis = null; S.secOgrId = ''; S.hata = ''; S.mesaj = '';
+        if (tok) sb.rpc('ogr_cikis', { p_token: tok }).catch(function () {});
+        kurumlarıGetir().then(ciz);
+      } else if (a === 'pr-indir') {
+        b.disabled = true;
+        sb.rpc('ogr_proje_indir', { p_token: S.token, p_proje_id: b.dataset.id }).then(function (r) {
+          b.disabled = false;
+          if (r.error) throw r.error;
+          if (!r.data || !r.data.icerik_b64) { alert('Bu projede indirilebilir dosya yok.'); return; }
+          window.daB64Indir(r.data.icerik_b64, r.data.dosya_adi || (r.data.baslik + '.sb3'));
+        }).catch(function (er) { b.disabled = false; alert(hataMetni(er)); });
+      } else if (a === 'pr-incele') {
+        var p = (S.profil.projeler || []).find(function (x) { return x.id === b.dataset.id; });
+        if (p) { S.modal = p; ciz(); }
+      } else if (a === 'modal-kapat') {
+        S.modal = null; ciz();
+      } else if (a === 'modal-atolye') {
+        S.modal = null; S.sekme = 'atolye'; ciz();
+      } else if (a === 'pr-sil') {
+        if (!confirm('Bu projeyi portfolyondan silmek istiyor musun?')) return;
+        sb.rpc('ogr_proje_sil', { p_token: S.token, p_proje_id: b.dataset.id }).then(function (r) {
+          if (r.error) throw r.error;
+          S.mesaj = 'Proje silindi.';
+          return profilGetir();
+        }).catch(function (er) { alert(hataMetni(er)); });
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (S.twTam) { S.twTam = false; var w = document.getElementById('tw-wrap'); if (w) w.classList.remove('full'); }
+        if (S.modal) { S.modal = null; ciz(); }
+      }
+    });
+  }
+
+  window.initOgrenci = initOgrenci;
+})();

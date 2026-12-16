@@ -168,9 +168,25 @@ function paintTeacher() {
   document.dispatchEvent(new CustomEvent('tmode', { detail: on }));
 }
 
+function paintStudentBar() {
+  var ob = document.getElementById('obtn');
+  if (!ob) return;
+  try {
+    var o = JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null');
+    if (o && o.ad && localStorage.getItem('da_ogr_token')) {
+      ob.textContent = o.ad + ' · Portfolyom';
+      ob.classList.add('on');
+      return;
+    }
+  } catch (e) {}
+  ob.textContent = 'Öğrenci';
+  ob.classList.remove('on');
+}
+
 function initTeacherBar() {
   var btn = document.getElementById('tbtn');
   paintTeacher();
+  paintStudentBar();
   if (btn) btn.onclick = function () {
     if (!daAcik()) { location.href = daKok() + 'giris.html'; return; }
     if (!DA.ben) { location.href = daKok() + 'giris.html?geri=' + encodeURIComponent(location.pathname.split('/').pop() + location.search); return; }

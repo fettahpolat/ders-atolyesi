@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky7)"/>
+  <!-- Bulutlar -->
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="95" cy="70" rx="38" ry="18"/><ellipse cx="120" cy="64" rx="28" ry="16"/>
+    <ellipse cx="370" cy="85" rx="44" ry="20"/><ellipse cx="400" cy="78" rx="30" ry="15"/>
+  </g>
+  <!-- Uzak daglar -->
+  <polygon points="0,280 90,210 190,280" fill="#94a3b8"/>
+  <polygon points="300,280 410,195 480,260 480,280" fill="#64748b"/>
+  <!-- Cimen zemin -->
+  <rect x="0" y="275" width="480" height="85" fill="#4ade80"/>
+  <!-- Firlatma rampasi -->
+  <rect x="160" y="295" width="160" height="24" rx="4" fill="#475569"/>
+  <rect x="190" y="285" width="100" height="14" rx="3" fill="#334155"/>
+  <!-- Kule -->
+  <rect x="150" y="135" width="18" height="162" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <line x1="150" y1="165" x2="168" y2="185" stroke="#475569" stroke-width="2"/>
+  <line x1="150" y1="205" x2="168" y2="225" stroke="#475569" stroke-width="2"/>
+  <line x1="150" y1="245" x2="168" y2="265" stroke="#475569" stroke-width="2"/>
+  <rect x="168" y="175" width="38" height="8" fill="#ef4444"/>
+</svg>

@@ -21,15 +21,16 @@ index.html              ana sayfa (Çocuk Üniversitesi & Bilgi Evleri grupları
 tasarim.html            Tasarım Odaklı Düşünme müfredatı
 dijital.html            Dijital Dünya 101 müfredatı
 robotik.html            1. Seviye Robotik ve Kodlamaya Giriş müfredatı (34 hafta)
+portfolyo.html          öğrenci profili, gömülü Scratch 3.0 atölyesi ve portfolyo (KVKK: Sınıf Kodu + PIN)
 blok-sozlugu.html       Scratch 3.0 & Arduino Blok Sözlüğü (etkileşimli filtreli)
-<ders>-<no>.html        oturum sayfası (sarmal yol haritası, renkli bloklar, Arduino kod, 3×40 dk plan)
+<ders>-<no>.html        oturum sayfası (dekor/kukla paketi, adım adım kod rehberi, Arduino kod, 3×40 dk plan)
 tahta-<ders>-<no>.html  tahta sunumu (akıllı tahta, tam ekran)
 ogrenci-<ders>-<no>.html öğrenci adım adım sayfası
 ogretmen.html           öğretmen notları (girişli öğretmenler)
 defter.html             tüm oturumların sınıf defteri metinleri
 makineye-ogret.html     Dijital Dünya 11 için yedek sınıf oyunu
 cizimi-tahmin.html      Dijital Dünya 11 çizim tahmin oyunu (internet gerekmez)
-assets/robotik/         indirilebilir örnek Scratch 3.0 (.sb3) proje dosyaları
+assets/robotik/         örnek Scratch 3.0 (.sb3) projeleri ve varliklar/hafta05..13 indirilebilir dekor/kukla paketleri
 assets/                 logo, videolar, sesler
 css/ js/                stil ve betikler
 ```

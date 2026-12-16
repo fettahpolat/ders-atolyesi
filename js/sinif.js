@@ -51,11 +51,26 @@ document.addEventListener('click', function (e) {
   }
 });
 
+var ROZETLER = ['Yıldız Kodlayıcı', 'Yaratıcı Tasarım', 'Hata Avcısı', 'Süper Paylaşım', 'Takım Kaptanı'];
+function ogrAd(o) { return o ? (o.gorunen_ad ? o.gorunen_ad + ' (' + o.etiket + ')' : o.etiket) : '?'; }
+function saatYaz(iso) {
+  if (!iso) return '';
+  try { return new Date(iso).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+}
+function indirB64(b64, ad) {
+  var bin = atob(b64), len = bin.length, arr = new Uint8Array(len);
+  for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+  var url = URL.createObjectURL(new Blob([arr], { type: 'application/octet-stream' }));
+  var a = document.createElement('a'); a.href = url; a.download = ad || 'proje.sb3';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+}
+
 /* ====================================================== SINIFLARIM */
 function initSinif() {
   var kok = document.getElementById('sn'), yuk = document.getElementById('sn-yuk');
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
-  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {} };
+  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {}, giris: {}, pinKart: false, prOgr: '', prOt: '' };
   var oniz = '';
 
   function sec(q) { return q.then(function (r) { if (r.error) throw r.error; return r.data || []; }); }
@@ -74,10 +89,14 @@ function initSinif() {
   }).catch(function (e) { yuk.textContent = hataMetni(e); });
 
   function yukle() {
+    var subQ = sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id, sinif_kodu').eq('ogretmen_id', P.id).order('olusturma'))
+      .catch(function () {
+        return sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id').eq('ogretmen_id', P.id).order('olusturma'));
+      });
     return Promise.all([
       sec(sb.from('dersler').select('id, kod, ad, sinif, renk').order('sira')),
       sec(sb.from('ogretmen_ders').select('ders_id, durum').eq('ogretmen_id', P.id).eq('durum', 'onaylandi')),
-      sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id').eq('ogretmen_id', P.id).order('olusturma')),
+      subQ,
       sec(sb.from('kurumlar').select('id, ad, aktif').order('ad')).catch(function () { return []; }),
       sec(sb.from('kurum_uyeleri').select('kurum_id').eq('kisi_id', P.id).eq('gorev', 'ogretmen')).catch(function () { return []; })
     ]).then(function (a) {
@@ -86,15 +105,24 @@ function initSinif() {
       var dIds = V.benimDers.slice();
       V.subeler.forEach(function (s) { if (dIds.indexOf(s.ders_id) < 0) dIds.push(s.ders_id); });
       var sIds = V.subeler.map(function (s) { return s.id; });
+      var ogrQ = sIds.length
+        ? sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, pin, aktif, olusturma').in('sube_id', sIds).order('etiket'))
+            .catch(function () { return sec(sb.from('ogrenciler').select('id, sube_id, etiket, aktif, olusturma').in('sube_id', sIds).order('etiket')); })
+        : [];
+      var prjQ = sIds.length
+        ? sec(sb.from('ogrenci_projeleri').select('id, ogrenci_id, sube_id, oturum_id, baslik, dosya_adi, tur, boyut, ozet, link, seviye, ogretmen_notu, rozet, olusturma')
+            .in('sube_id', sIds).order('olusturma', { ascending: false })).catch(function () { return []; })
+        : [];
       return Promise.all([
         dIds.length ? sec(sb.from('oturumlar').select('id, ders_id, kod, no, baslik').in('ders_id', dIds).order('no')) : [],
-        sIds.length ? sec(sb.from('ogrenciler').select('id, sube_id, etiket, aktif, olusturma').in('sube_id', sIds).order('etiket')) : [],
+        ogrQ,
         sIds.length ? sec(sb.from('yoklamalar').select('id, sube_id, tarih, oturum_id, islendi').in('sube_id', sIds).order('tarih', { ascending: false })) : [],
         dIds.length ? sec(sb.from('sunumlar').select('id, ogretmen_id, ders_id, oturum_id, baslik, yol, boyut, sayfa, paylas, olusturma')
-          .in('ders_id', dIds).order('olusturma', { ascending: false })).catch(function () { return []; }) : []
+          .in('ders_id', dIds).order('olusturma', { ascending: false })).catch(function () { return []; }) : [],
+        prjQ
       ]);
     }).then(function (a) {
-      V.oturumlar = a[0]; V.ogrenciler = a[1]; V.yoklamalar = a[2]; V.sunumlar = a[3];
+      V.oturumlar = a[0]; V.ogrenciler = a[1]; V.yoklamalar = a[2]; V.sunumlar = a[3]; V.projeler = a[4];
       if (S.sube && !V.subeler.some(function (s) { return s.id === S.sube; })) S.sube = null;
       if (!S.sube && V.subeler.length) S.sube = V.subeler[0].id;
       if (!S.sekme) S.sekme = ilkSekme();
@@ -103,11 +131,21 @@ function initSinif() {
   }
   /* Sekmeler: ilk sekme "Ders bitti" (yetkisi olana) */
   function sekmeListesi() {
+    var prSay = (V.projeler || []).filter(function (p) { return p.sube_id === S.sube; }).length;
     return [['bitti', 'Ders bitti', ['yoklama_al', 'kazanim_gir']], ['ogr', 'Öğrenciler', null],
-      ['yok', 'Yoklama', ['yoklama_al']], ['kaz', 'Konu kazanımı', ['kazanim_gir']], ['sunum', 'Sunumlar', ['sinif_yonet']], ['defter', 'Sınıf defteri', null]]
+      ['yok', 'Yoklama', ['yoklama_al']], ['kaz', 'Konu kazanımı', ['kazanim_gir']],
+      ['portfolyo', 'Portfolyolar' + (prSay ? ' (' + prSay + ')' : ''), null],
+      ['sunum', 'Sunumlar', ['sinif_yonet']], ['defter', 'Sınıf defteri', null]]
       .filter(function (t) { return !t[2] || daHerhangi(P, t[2]); });
   }
   function ilkSekme() { return sekmeListesi()[0][0]; }
+  function girisYoklamaGetir() {
+    S.giris = {};
+    if (!S.sube || !S.tarih) return Promise.resolve();
+    return sec(sb.from('ogrenci_giris_yoklama').select('ogrenci_id, giris_zamani, onaylandi').eq('sube_id', S.sube).eq('tarih', S.tarih))
+      .then(function (r) { r.forEach(function (g) { S.giris[g.ogrenci_id] = g; }); })
+      .catch(function () { S.giris = {}; });
+  }
   function sekmeGetir() {
     return S.sekme === 'yok' ? yoklamaGetir() : S.sekme === 'kaz' ? kazanimGetir()
       : S.sekme === 'bitti' ? bittiGetir() : S.sekme === 'defter' ? defterGetir() : Promise.resolve();
@@ -186,20 +224,27 @@ function initSinif() {
         (cokKurumlu() && kurumAd(s.kurum_id) ? ' · ' + hx(kurumAd(s.kurum_id)) : '') + '</small></h2>' +
         bolumIlerleme(s) + '<div class="hsekme">' + sek + '</div>' +
         (S.sekme === 'ogr' ? bolumOgr() : S.sekme === 'yok' ? bolumYok() : S.sekme === 'kaz' ? bolumKaz()
-          : S.sekme === 'bitti' ? bolumBitti() : S.sekme === 'sunum' ? bolumSunum() : bolumDefter()) + '</section>');
+          : S.sekme === 'bitti' ? bolumBitti() : S.sekme === 'portfolyo' ? bolumPortfolyo() : S.sekme === 'sunum' ? bolumSunum() : bolumDefter()) + '</section>');
     }
     kok.innerHTML = h.join('');
     if (oniz) onizKilit(kok);
     yuk.hidden = true; kok.hidden = false;
   }
 
-  /* ---------- Şubenin haftası (öğretmenin kendi ilerlemesi) */
+  /* ---------- Şubenin haftası (öğretmenin kendi ilerlemesi) + Sınıf Kodu */
   function bolumIlerleme(s) {
     var k = konular(), go = k.find(function (o) { return o.id === s.guncel_oturum_id; });
     var plan = daPlanNo(s.baslangic, k.length), gec = go ? daGecikme(plan, go.no) : '';
     var hazir = window.DA_HAZIR || [];
     var bilgi = !s.baslangic ? 'Başlangıç tarihini girersen plana göre ne kadar geride ya da önde olduğun hesaplanır.'
       : 'Plana göre bu hafta Oturum ' + plan + ' olmalıydı' + (gec ? ': <b>' + gec + '</b>.' : '.');
+    var kodKutu = s.sinif_kodu
+      ? '<div class="ad-duzen" style="margin-top:10px;padding-top:10px;border-top:1px solid #d5e3f3">' +
+        '<b>Öğrenci Sınıf Kodu:</b> <span class="kod-kutu">' + hx(s.sinif_kodu) + '</span>' +
+        '<button class="btn" type="button" data-kopya="' + hx(s.sinif_kodu) + '">Kodu Kopyala</button>' +
+        (daYetki(P, 'sinif_yonet') ? '<button class="btn" type="button" data-a="kod-yenile">Kodu Değiştir</button>' : '') +
+        '<a class="btn" href="portfolyo.html" target="_blank" rel="noopener">Öğrenci Girişi ↗</a></div>'
+      : '';
     return '<div class="ilerleme"><div class="ad-duzen"><b>Bu hafta:</b> ' +
       '<button class="btn" type="button" data-a="ilerle" data-y="-1" title="Bir oturum geri"' + (!go || go.no <= (k[0] || {}).no ? ' disabled' : '') + '>◀ Geri</button>' +
       '<select id="ilr-oturum" aria-label="Şu anki oturum"><option value="">Oturum seç</option>' + k.map(function (o) {
@@ -213,7 +258,7 @@ function initSinif() {
       }).join('') : '') + '</div>' +
       '<div class="ad-duzen" style="margin-top:8px"><label>Derse başlama tarihi <input type="date" id="ilr-bas" value="' + hx(s.baslangic || '') + '"></label>' +
       '<button class="btn" type="button" data-a="ilerleme-kaydet">Kaydet</button></div><p class="note" style="margin:8px 0 0">' + bilgi +
-      ' Ana sayfadaki “Bu hafta” kısmı sana bu oturumu açar.</p></div>';
+      ' Ana sayfadaki “Bu hafta” kısmı sana bu oturumu açar.</p>' + kodKutu + '</div>';
   }
 
   /* ---------- Sunumlar (öğretmenin kendi PDF'i, tahtada açılır) */
@@ -263,24 +308,48 @@ function initSinif() {
     return out;
   }
   function bolumOgr() {
-    var liste = subeOgr();
+    var s = sube(), liste = subeOgr(), pinVar = liste.some(function (o) { return 'pin' in o; }) || (s && 'sinif_kodu' in s);
     var satir = liste.map(function (o) {
-      return '<tr' + (o.aktif ? '' : ' class="pasif"') + '><td><input type="text" value="' + hx(o.etiket) + '" maxlength="8" data-etiket="' + o.id +
-        '" aria-label="Öğrenci kodu" style="width:110px"></td><td>' + (o.aktif ? '' : '<span class="rozet red">Listeden çıktı</span>') +
-        '</td><td class="act"><button class="btn" data-a="ogr-kaydet" data-id="' + o.id + '" type="button">Kodu kaydet</button> ' +
+      return '<tr' + (o.aktif ? '' : ' class="pasif"') + '>' +
+        '<td><input type="text" value="' + hx(o.etiket) + '" maxlength="8" data-etiket="' + o.id + '" aria-label="Öğrenci kodu" style="width:86px"></td>' +
+        (pinVar
+          ? '<td><input type="text" value="' + hx(o.gorunen_ad || '') + '" maxlength="24" data-gad="' + o.id + '" placeholder="Örn. Ahmet Y." aria-label="Görünen ad" style="width:155px"></td>' +
+            '<td><input type="text" value="' + hx(o.pin || '') + '" maxlength="4" pattern="[0-9]{4}" data-pin="' + o.id + '" aria-label="4 haneli PIN" style="width:78px;text-align:center;font-weight:700;letter-spacing:.12em"></td>'
+          : '') +
+        '<td>' + (o.aktif ? '' : '<span class="rozet red">Listeden çıktı</span>') + '</td>' +
+        '<td class="act"><button class="btn" data-a="ogr-kaydet" data-id="' + o.id + '" type="button">Kaydet</button> ' +
         (o.aktif
-          ? '<button class="btn" data-a="ogr-cikar" data-id="' + o.id + '" type="button">Listeden çıkar</button>'
+          ? '<button class="btn" data-a="ogr-cikar" data-id="' + o.id + '" type="button">Çıkar</button>'
           : '<button class="btn" data-a="ogr-geri" data-id="' + o.id + '" type="button">Geri al</button>') + '</td></tr>';
     }).join('');
     if (!daYetki(P, 'sinif_yonet')) return liste.length
-      ? '<p class="note">' + liste.filter(function (o) { return o.aktif; }).map(function (o) { return hx(o.etiket); }).join(', ') + '</p>'
+      ? '<p class="note">' + liste.filter(function (o) { return o.aktif; }).map(function (o) { return hx(ogrAd(o)); }).join(', ') + '</p>'
       : '<p class="pbos">Bu şubede öğrenci yok.</p>';
+
+    var kartHtml = '';
+    if (S.pinKart && pinVar && s) {
+      var aktifler = liste.filter(function (o) { return o.aktif; });
+      kartHtml = '<div class="ilerleme" style="margin-bottom:14px">' +
+        '<div class="pbas"><b>Öğrenci Giriş Kartları (' + hx(s.ad) + ')</b><span style="flex:1"></span>' +
+        '<button class="btn primary no-print" type="button" onclick="window.print()">⎙ Kartları Yazdır</button> ' +
+        '<button class="btn no-print" type="button" data-a="pin-kartlar">Kapat</button></div>' +
+        '<p class="note no-print" style="margin:4px 0 0">Bu kartları kesip öğrencilere dağıtabilirsin. Giriş adresi: <b>portfolyo.html</b></p>' +
+        '<div class="pin-kartlar">' + aktifler.map(function (o) {
+          return '<div class="pin-kart"><small>' + hx(s.ad) + '</small><b>' + hx(o.gorunen_ad || o.etiket) + '</b>' +
+            '<small>Sınıf Kodu: <b>' + hx(s.sinif_kodu || '—') + '</b></small><br>PIN: <code>' + hx(o.pin || '----') + '</code></div>';
+        }).join('') + '</div></div>';
+    }
+
     return '<div class="ekle-kutu"><b>Öğrenci ekle</b>' +
-      '<label><input type="radio" name="kip" value="kod" checked> Otomatik kod (önerilen): <input type="number" id="ogr-sayi" min="1" max="40" value="1" style="width:70px"> öğrenci</label>' +
-      '<label><input type="radio" name="kip" value="bas"> Baş harfler: <input type="text" id="ogr-bas" maxlength="8" placeholder="A.Y." style="width:110px"></label>' +
-      '<button class="btn primary" data-a="ogr-ekle" type="button">Ekle</button></div>' +
-      (satir ? '<table class="ptab"><tr><th>Kod</th><th></th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Bu şubede öğrenci yok.</p>') +
-      '<p class="note">Listeden çıkan öğrencinin eski yoklama ve kazanım bilgisi raporlarda kalır.</p>';
+      (pinVar ? '<label><input type="radio" name="kip" value="ad" checked> Ad + Baş Harf (KVKK): <input type="text" id="ogr-gad" maxlength="24" placeholder="Örn. Ahmet Y." style="width:155px"></label>' : '') +
+      '<label><input type="radio" name="kip" value="kod"' + (pinVar ? '' : ' checked') + '> Toplu kod: <input type="number" id="ogr-sayi" min="1" max="40" value="1" style="width:66px"> öğrenci</label>' +
+      '<label><input type="radio" name="kip" value="bas"> Baş harfler: <input type="text" id="ogr-bas" maxlength="8" placeholder="A.Y." style="width:92px"></label>' +
+      '<button class="btn primary" data-a="ogr-ekle" type="button">Ekle</button>' +
+      (pinVar && liste.length ? '<button class="btn" data-a="pin-kartlar" type="button">🪪 Giriş Kartları</button>' : '') + '</div>' +
+      kartHtml +
+      (satir ? '<div style="overflow-x:auto"><table class="ptab"><tr><th>Kod</th>' + (pinVar ? '<th>Görünen Ad (KVKK)</th><th>4 Haneli PIN</th>' : '') + '<th></th><th></th></tr>' + satir + '</table></div>'
+        : '<p class="pbos">Bu şubede öğrenci yok.</p>') +
+      '<p class="note">KVKK için tam soyad yazma; yalnızca “Ahmet Y.” gibi ad + soyad baş harfi kullan. Her öğrencinin 4 haneli PIN kodu otomatik üretilir, istediğin gibi değiştirebilirsin.</p>';
   }
 
   /* ---------- Yoklama */
@@ -288,31 +357,40 @@ function initSinif() {
     var y = V.yoklamalar.find(function (x) { return x.sube_id === S.sube && x.tarih === S.tarih; });
     S.yoklama = y || null; S.kayit = {};
     if (y) S.konu = y.oturum_id || '';
-    if (!y) return Promise.resolve();
-    return sec(sb.from('yoklama_kayit').select('ogrenci_id, durum, katilim').eq('yoklama_id', y.id)).then(function (r) {
-      r.forEach(function (k) { S.kayit[k.ogrenci_id] = k; });
-    });
+    return Promise.all([
+      y ? sec(sb.from('yoklama_kayit').select('ogrenci_id, durum, katilim').eq('yoklama_id', y.id)).then(function (r) {
+        r.forEach(function (k) { S.kayit[k.ogrenci_id] = k; });
+      }) : null,
+      girisYoklamaGetir()
+    ]);
+  }
+  function girisRozet(oid) {
+    var g = (S.giris || {})[oid];
+    return g ? ' <span class="rozet ok" title="Öğrenci profilinden giriş yaptı">Girdi ✓ ' + saatYaz(g.giris_zamani) + '</span>' : '';
   }
   function bolumYok() {
-    var ogr = subeOgr(true);
+    var ogr = subeOgr(true), girisSay = Object.keys(S.giris || {}).length;
     var satir = ogr.map(function (o) {
-      var k = S.kayit[o.id] || { durum: S.yoklama ? '' : 'var', katilim: null };
+      var k = S.kayit[o.id] || { durum: S.yoklama ? '' : ((S.giris || {})[o.id] ? 'var' : 'var'), katilim: null };
       var rd = ['var', 'yok', 'gec', 'izinli'].map(function (d) {
         return '<label class="yr"><input type="radio" name="y-' + o.id + '" value="' + d + '"' + (k.durum === d ? ' checked' : '') + '> ' + YOK_AD[d] + '</label>';
       }).join('');
       var kt = '<select data-katilim="' + o.id + '" aria-label="Derse katılım"><option value="">Katılım: —</option>' + [1, 2, 3].map(function (n) {
         return '<option value="' + n + '"' + (k.katilim === n ? ' selected' : '') + '>Katılım: ' + KATILIM_AD[n] + '</option>';
       }).join('') + '</select>';
-      return '<tr><td><b>' + hx(o.etiket) + '</b></td><td>' + rd + '</td><td>' + kt + '</td></tr>';
+      return '<tr><td><b>' + hx(ogrAd(o)) + '</b>' + girisRozet(o.id) + '</td><td>' + rd + '</td><td>' + kt + '</td></tr>';
     }).join('');
     var gecmis = V.yoklamalar.filter(function (y) { return y.sube_id === S.sube; }).slice(0, 12).map(function (y) {
       return '<button class="btn' + (y.tarih === S.tarih ? ' primary' : '') + '" data-a="tarih" data-t="' + y.tarih + '" type="button">' + trTarih(y.tarih) + '</button>';
     }).join(' ');
     return '<div class="ad-duzen"><label>Tarih <input type="date" id="y-tarih" value="' + S.tarih + '"></label> ' + konuSec(S.konu, 'Konu (isteğe bağlı)') + '</div>' +
+      (girisSay ? '<p class="note" style="margin-top:8px"><span class="rozet ok">' + girisSay + ' öğrenci</span> bu tarihte profilinden giriş yaptı. Onaylamak için yoklamayı kaydet.</p>' : '') +
       (gecmis ? '<p class="note" style="margin-top:10px">Önceki yoklamalar: ' + gecmis + '</p>' : '') +
       (S.yoklama ? '<p class="note">Bu tarihin yoklaması kayıtlı. Değiştirip tekrar kaydedebilirsin.</p>' : '') +
       (satir ? '<table class="ptab"><tr><th>Öğrenci</th><th>Durum</th><th>Derse katılım</th></tr>' + satir + '</table>' +
-        '<div class="ad-duzen" style="margin-top:12px"><button class="btn" data-a="herkes-var" type="button">Herkesi “Var” yap</button>' +
+        '<div class="ad-duzen" style="margin-top:12px">' +
+        (girisSay ? '<button class="btn" data-a="giris-var" type="button">Giriş yapanları “Var”, diğerlerini “Yok” yap</button>' : '') +
+        '<button class="btn" data-a="herkes-var" type="button">Herkesi “Var” yap</button>' +
         '<button class="btn primary" data-a="yok-kaydet" type="button">Yoklamayı kaydet</button></div>'
         : '<p class="pbos">Önce “Öğrenciler” sekmesinden öğrenci ekle.</p>');
   }
@@ -331,7 +409,7 @@ function initSinif() {
     var ogr = subeOgr(true);
     var satir = S.konu ? ogr.map(function (o) {
       var sv = (S.kaz || {})[o.id];
-      return '<tr><td><b>' + hx(o.etiket) + '</b></td><td>' + [0, 1, 2, 3].map(function (n) {
+      return '<tr><td><b>' + hx(ogrAd(o)) + '</b></td><td>' + [0, 1, 2, 3].map(function (n) {
         return '<label class="yr"><input type="radio" name="k-' + o.id + '" value="' + n + '"' + ((sv || 0) === n ? ' checked' : '') + '> ' +
           (n ? SEVIYE_AD[n] : 'Bakılmadı') + '</label>';
       }).join('') + '</td></tr>';
@@ -343,6 +421,66 @@ function initSinif() {
         : '<p class="pbos">Bu şubede öğrenci yok.</p>');
   }
 
+  /* ---------- Portfolyolar (öğrenci projelerini incele, indir, rozet & kazanım ver) */
+  function bolumPortfolyo() {
+    var ogr = subeOgr(), k = konular(), kzYetki = daYetki(P, 'kazanim_gir');
+    var oMap = {}; ogr.forEach(function (o) { oMap[o.id] = o; });
+    var kMap = {}; k.forEach(function (o) { kMap[o.id] = o; });
+    var tum = (V.projeler || []).filter(function (p) { return p.sube_id === S.sube; });
+    var liste = tum.filter(function (p) {
+      return (!S.prOgr || p.ogrenci_id === S.prOgr) && (!S.prOt || p.oturum_id === S.prOt);
+    });
+    var filtre = '<div class="ad-duzen" style="margin-bottom:12px">' +
+      '<select id="pr-ogr" aria-label="Öğrenciye göre süz"><option value="">Bütün öğrenciler</option>' + ogr.map(function (o) {
+        return '<option value="' + o.id + '"' + (S.prOgr === o.id ? ' selected' : '') + '>' + hx(ogrAd(o)) + '</option>';
+      }).join('') + '</select>' +
+      '<select id="pr-ot" aria-label="Oturuma göre süz"><option value="">Bütün oturumlar</option>' + k.map(function (o) {
+        return '<option value="' + o.id + '"' + (S.prOt === o.id ? ' selected' : '') + '>Oturum ' + o.no + ': ' + hx(o.baslik) + '</option>';
+      }).join('') + '</select></div>';
+
+    if (!tum.length) {
+      return '<p class="pbos">Bu şubede henüz yüklenmiş öğrenci projesi yok. Öğrenciler Sınıf Kodu ve PIN ile <b>portfolyo.html</b> adresinden giriş yapıp Scratch <code>.sb3</code> projelerini yükledikçe burada görünür.</p>';
+    }
+    var kartlar = liste.map(function (p) {
+      var o = oMap[p.ogrenci_id], ot = kMap[p.oturum_id], oz = p.ozet || {};
+      var stats = (oz.blok || oz.kukla)
+        ? '<div class="pr-meta"><span class="pr-stat">🐱 ' + (oz.kukla || 0) + ' kukla</span>' +
+          '<span class="pr-stat">🖼️ ' + (oz.dekor || 0) + ' dekor</span>' +
+          '<span class="pr-stat">🧩 ' + (oz.blok || 0) + ' blok</span>' +
+          (oz.degisken ? '<span class="pr-stat">🔢 ' + oz.degisken + ' değişken</span>' : '') + '</div>'
+        : '';
+      var degForm = kzYetki
+        ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:grid;gap:6px">' +
+          '<div class="ad-duzen">' +
+            '<select data-pr-sv="' + p.id + '" aria-label="Kazanım seviyesi" style="flex:1">' +
+              '<option value="">Kazanım: Seçilmedi</option>' + [3, 2, 1].map(function (n) {
+                return '<option value="' + n + '"' + (p.seviye === n ? ' selected' : '') + '>' + n + ' · ' + SEVIYE_AD[n] + '</option>';
+              }).join('') + '</select>' +
+            '<select data-pr-rz="' + p.id + '" aria-label="Rozet" style="flex:1"><option value="">Rozet yok</option>' +
+              ROZETLER.map(function (rz) {
+                return '<option value="' + hx(rz) + '"' + (p.rozet === rz ? ' selected' : '') + '>★ ' + hx(rz) + '</option>';
+              }).join('') + '</select>' +
+          '</div>' +
+          '<input type="text" data-pr-not="' + p.id + '" maxlength="500" placeholder="Öğrenciye geri bildirim yaz..." value="' + hx(p.ogretmen_notu || '') + '">' +
+          '<div class="ad-duzen"><button class="btn primary" type="button" data-a="pr-degerlendir" data-id="' + p.id + '">Değerlendir &amp; Kazanımı Kaydet</button>' +
+          (p.tur === 'tinkercad' && p.link
+            ? '<a class="btn" href="' + hx(p.link) + '" target="_blank" rel="noopener">Tinkercad Aç ↗</a>'
+            : '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ İndir (' + hx((p.tur || 'sb3').toUpperCase()) + ')</button>') +
+          '</div></div>'
+        : '';
+      return '<article class="pr-card">' +
+        '<div class="pr-meta"><span class="rozet">' + hx(ogrAd(o)) + '</span>' +
+        (ot ? '<span class="pr-stat">Oturum ' + ot.no + '</span>' : '<span class="pr-stat">Serbest</span>') +
+        (p.seviye === 3 ? '<span class="rozet ok">Biliyor ✓</span>' : p.seviye === 2 ? '<span class="rozet bek">Kısmen</span>' : p.seviye === 1 ? '<span class="rozet red">Henüz değil</span>' : '') +
+        (p.rozet ? '<span class="rozet" style="background:#fef3c7;color:#92400e">★ ' + hx(p.rozet) + '</span>' : '') + '</div>' +
+        '<h3>' + hx(p.baslik) + '</h3>' +
+        '<small style="color:var(--mut,#667)">' + trTarih(String(p.olusturma || '').slice(0, 10)) + (p.dosya_adi ? ' · ' + hx(p.dosya_adi) : '') + '</small>' +
+        stats + degForm + '</article>';
+    }).join('');
+    return '<p class="note">Öğrencilerin portfolyolarına yüklediği Scratch (.sb3) ve Tinkercad projelerini burada inceleyebilir, indirebilir ve tek tıkla <b>Kazanım (1–3) + Rozet + Geri Bildirim</b> verebilirsin. Değerlendirdiğin oturum öğrencinin karnesine otomatik işlenir.</p>' +
+      filtre + (kartlar ? '<div class="pr-grid">' + kartlar + '</div>' : '<p class="pbos">Bu filtreye uyan proje yok.</p>');
+  }
+
   /* ---------- Ders bitti: yoklama + kazanım + "işlendi" tek ekranda */
   function bittiGetir() {
     var s = sube(), y = V.yoklamalar.find(function (x) { return x.sube_id === S.sube && x.tarih === S.tarih; });
@@ -352,7 +490,8 @@ function initSinif() {
       y ? sec(sb.from('yoklama_kayit').select('ogrenci_id, durum, katilim').eq('yoklama_id', y.id))
         .then(function (r) { r.forEach(function (k) { S.kayit[k.ogrenci_id] = k; }); }) : null,
       kazanimGetir(),
-      defterMetni(S.konu ? [S.konu] : [])
+      defterMetni(S.konu ? [S.konu] : []),
+      girisYoklamaGetir()
     ]);
   }
   function formuOku() { // konu değişince girilen yoklama kaybolmasın
@@ -371,18 +510,19 @@ function initSinif() {
       '<div class="ad-duzen"><button class="btn" type="button" data-kopya="' + hx(hepsi) + '">Tarih, konu, kazanım ve etkinliği birlikte kopyala</button></div></div>';
   }
   function bolumBitti() {
-    var s = sube(), ogr = subeOgr(true), k = konular();
+    var s = sube(), ogr = subeOgr(true), k = konular(), girisSay = Object.keys(S.giris || {}).length;
     var yy = daYetki(P, 'yoklama_al'), kz = daYetki(P, 'kazanim_gir'), sy = daYetki(P, 'sinif_yonet');
     var o = k.find(function (x) { return x.id === S.konu; }), go = k.find(function (x) { return x.id === s.guncel_oturum_id; });
     var sonraki = o ? k.find(function (x) { return x.no > o.no; }) : null;
     var islenmis = S.yoklama && S.yoklama.islendi && S.yoklama.oturum_id === S.konu;
     var bas = '<p class="note">Ders bitince bu ekranı doldur: yoklama, kim konuyu öğrendi ve dersin işlendiği tek kayıtta. ' +
       'Kaydedince şube bir sonraki oturuma geçer ve sınıf defteri metni hazır olur.</p>' +
+      (girisSay ? '<p class="note"><span class="rozet ok">' + girisSay + ' öğrenci</span> bugün profilinden derse giriş yaptı ✓</p>' : '') +
       '<div class="ad-duzen"><label>Tarih <input type="date" id="b-tarih" value="' + S.tarih + '"></label> ' + konuSec(S.konu, 'Hangi oturumu işledin?') + '</div>';
     if (!ogr.length) return bas + '<p class="pbos" style="margin-top:10px">Önce “Öğrenciler” sekmesinden öğrenci ekle.</p>';
     var satir = ogr.map(function (x) {
       var kk = S.kayit[x.id] || { durum: S.yoklama ? '' : 'var', katilim: null }, sv = (S.kaz || {})[x.id] || 0;
-      return '<tr><td><b>' + hx(x.etiket) + '</b></td>' +
+      return '<tr><td><b>' + hx(ogrAd(x)) + '</b>' + girisRozet(x.id) + '</td>' +
         (yy ? '<td>' + ['var', 'yok', 'gec', 'izinli'].map(function (d) {
           return '<label class="yr"><input type="radio" name="y-' + x.id + '" value="' + d + '"' + (kk.durum === d ? ' checked' : '') + '> ' + YOK_AD[d] + '</label>';
         }).join('') + '</td><td><select data-katilim="' + x.id + '" aria-label="Derse katılım"><option value="">—</option>' + [1, 2, 3].map(function (n) {
@@ -402,7 +542,9 @@ function initSinif() {
     }
     return bas + '<table class="ptab" style="margin-top:12px"><tr><th>Öğrenci</th>' + (yy ? '<th>Yoklama</th><th>Katılım</th>' : '') +
       (kz && o ? '<th>Konuyu biliyor mu?</th>' : '') + '</tr>' + satir + '</table>' +
-      (yy ? '<div class="ad-duzen" style="margin-top:10px"><button class="btn" data-a="herkes-var" type="button">Herkesi “Var” yap</button></div>' : '') +
+      (yy ? '<div class="ad-duzen" style="margin-top:10px">' +
+        (girisSay ? '<button class="btn" data-a="giris-var" type="button">Giriş yapanları “Var”, diğerlerini “Yok” yap</button>' : '') +
+        '<button class="btn" data-a="herkes-var" type="button">Herkesi “Var” yap</button></div>' : '') +
       isl + '<div class="ad-duzen" style="margin-top:12px"><button class="btn primary" data-a="bitti-kaydet" type="button">Dersi bitir ve kaydet</button></div>' +
       (o ? '<h3 class="dfbas">Sınıf defterine yazacağın</h3>' + defterKutu(o, S.tarih) : '');
   }
@@ -461,6 +603,8 @@ function initSinif() {
     var t = e.target;
     if (t.id === 'y-tarih' && t.value) { S.tarih = t.value; S.konu = ''; yoklamaGetir().then(ciz).catch(hata); }
     else if (t.id === 'b-tarih' && t.value) { S.tarih = t.value; bittiGetir().then(ciz).catch(hata); }
+    else if (t.id === 'pr-ogr') { S.prOgr = t.value; ciz(); }
+    else if (t.id === 'pr-ot') { S.prOt = t.value; ciz(); }
     else if (t.dataset.k === 'konu') {
       if (S.sekme === 'bitti') formuOku();
       S.konu = t.value;
@@ -472,14 +616,54 @@ function initSinif() {
     var b = e.target.closest('button[data-a]');
     if (!b) return;
     var a = b.dataset.a, id = b.dataset.id;
-    if (a === 'ac') { S.sube = id; S.sekme = ilkSekme(); sekmeGetir().then(ciz).catch(hata); return; }
+    if (a === 'ac') { S.sube = id; S.sekme = ilkSekme(); S.prOgr = ''; S.prOt = ''; S.pinKart = false; sekmeGetir().then(ciz).catch(hata); return; }
     if (a === 'sekme') { S.sekme = b.dataset.s; sekmeGetir().then(ciz).catch(hata); return; }
     if (a === 'tarih') { S.tarih = b.dataset.t; yoklamaGetir().then(ciz).catch(hata); return; }
+    if (a === 'pin-kartlar') { S.pinKart = !S.pinKart; ciz(); return; }
     if (oniz) return;
     if (a === 'herkes-var') { kok.querySelectorAll('input[type=radio][value=var]').forEach(function (r) { r.checked = true; }); return; }
+    if (a === 'giris-var') {
+      subeOgr(true).forEach(function (o) {
+        var val = (S.giris || {})[o.id] ? 'var' : 'yok';
+        var r = kok.querySelector('input[name="y-' + o.id + '"][value="' + val + '"]');
+        if (r) r.checked = true;
+      });
+      return;
+    }
     b.disabled = true;
     var is, mesaj = 'Kaydedildi';
-    if (a === 'ilerle' || a === 'ilerleme-kaydet') {
+    if (a === 'kod-yenile') {
+      var s = sube();
+      var yeni = prompt('Yeni sınıf kodu (4–10 harf/rakam, boş bırakırsan otomatik üretilir):', (s && s.sinif_kodu) || '');
+      if (yeni === null) { b.disabled = false; return; }
+      is = sb.rpc('sube_sinif_kodu_guncelle', { p_sube_id: S.sube, p_yeni_kod: yeni.trim() || null }).then(function (r) {
+        if (r.error) throw r.error;
+        mesaj = 'Yeni sınıf kodu: ' + r.data;
+      });
+    } else if (a === 'pr-indir') {
+      var pr = (V.projeler || []).find(function (x) { return x.id === id; });
+      sb.from('ogrenci_proje_dosya').select('icerik_b64').eq('proje_id', id).maybeSingle().then(function (r) {
+        b.disabled = false;
+        if (r.error) throw r.error;
+        if (!r.data || !r.data.icerik_b64) { alert('Bu projede indirilebilir dosya yok.'); return; }
+        indirB64(r.data.icerik_b64, (pr && (pr.dosya_adi || (pr.baslik + '.sb3'))) || 'proje.sb3');
+      }).catch(function (er) { b.disabled = false; hata(er); });
+      return;
+    } else if (a === 'pr-degerlendir') {
+      var svEl = kok.querySelector('select[data-pr-sv="' + id + '"]');
+      var rzEl = kok.querySelector('select[data-pr-rz="' + id + '"]');
+      var ntEl = kok.querySelector('input[data-pr-not="' + id + '"]');
+      var svVal = svEl && svEl.value ? parseInt(svEl.value, 10) : null;
+      is = sb.rpc('ogretmen_proje_degerlendir', {
+        p_proje_id: id,
+        p_seviye: svVal,
+        p_not: ntEl ? ntEl.value.trim() : null,
+        p_rozet: rzEl ? (rzEl.value || null) : null
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        mesaj = 'Değerlendirme ve kazanım kaydedildi ✓';
+      });
+    } else if (a === 'ilerle' || a === 'ilerleme-kaydet') {
       var k = konular(), sv = document.getElementById('ilr-oturum').value, ix = -1;
       k.forEach(function (o, i) { if (o.id === sv) ix = i; });
       if (a === 'ilerle') ix = ix < 0 ? 0 : Math.max(0, Math.min(k.length - 1, ix + parseInt(b.dataset.y, 10)));
@@ -497,7 +681,11 @@ function initSinif() {
         .then(function (r) { if (r[0]) S.sube = r[0].id; });
     } else if (a === 'ogr-ekle') {
       var kip = (kok.querySelector('input[name=kip]:checked') || {}).value, rows;
-      if (kip === 'bas') {
+      if (kip === 'ad') {
+        var gad = (document.getElementById('ogr-gad').value || '').trim();
+        if (gad.length < 2 || gad.length > 24) { alert('Görünen ad 2–24 karakter olmalı (ör. Ahmet Y.).'); b.disabled = false; return; }
+        rows = [{ sube_id: S.sube, etiket: sonrakiKodlar(1)[0], gorunen_ad: gad }];
+      } else if (kip === 'bas') {
         var e2 = document.getElementById('ogr-bas').value.trim().toLocaleUpperCase('tr-TR');
         if (!ETIKET_RE.test(e2)) { alert('Baş harfleri en çok 8 karakterle yaz, örnek: A.Y.'); b.disabled = false; return; }
         rows = [{ sube_id: S.sube, etiket: e2 }];
@@ -508,8 +696,21 @@ function initSinif() {
       is = sec(sb.from('ogrenciler').insert(rows).select('id'));
     } else if (a === 'ogr-kaydet') {
       var inp = kok.querySelector('input[data-etiket="' + id + '"]'), v = inp.value.trim().toLocaleUpperCase('tr-TR');
-      if (!ETIKET_RE.test(v)) { alert('Kod en çok 8 karakter olmalı: büyük harf, rakam, nokta. Ad soyad yazma.'); b.disabled = false; return; }
-      is = sec(sb.from('ogrenciler').update({ etiket: v }).eq('id', id).select('id'));
+      if (!ETIKET_RE.test(v)) { alert('Kod en çok 8 karakter olmalı: büyük harf, rakam, nokta.'); b.disabled = false; return; }
+      var upd = { etiket: v };
+      var gadEl = kok.querySelector('input[data-gad="' + id + '"]');
+      var pinEl = kok.querySelector('input[data-pin="' + id + '"]');
+      if (gadEl) {
+        var gv = gadEl.value.trim();
+        if (gv && (gv.length < 2 || gv.length > 24)) { alert('Görünen ad 2–24 karakter olmalı (ör. Ahmet Y.).'); b.disabled = false; return; }
+        upd.gorunen_ad = gv || null;
+      }
+      if (pinEl) {
+        var pv = pinEl.value.trim();
+        if (!/^[0-9]{4}$/.test(pv)) { alert('PIN kodu tam 4 rakamdan oluşmalıdır (ör. 4821).'); b.disabled = false; return; }
+        upd.pin = pv;
+      }
+      is = sec(sb.from('ogrenciler').update(upd).eq('id', id).select('id'));
     } else if (a === 'ogr-cikar' || a === 'ogr-geri') {
       is = sec(sb.from('ogrenciler').update({ aktif: a === 'ogr-geri' }).eq('id', id).select('id'));
     } else if (a === 'yok-kaydet') {
@@ -636,11 +837,17 @@ function initRapor() {
       var sIds = subeler.map(function (s) { return s.id; });
       return Promise.all([
         adlar,
-        parca(sIds, function (p) { return sec(sb.from('ogrenciler').select('id, sube_id, etiket, aktif').in('sube_id', p)); }),
-        parca(sIds, function (p) { return sec(sb.from('yoklamalar').select('id, sube_id, tarih').in('sube_id', p)); })
+        parca(sIds, function (p) {
+          return sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, aktif').in('sube_id', p))
+            .catch(function () { return sec(sb.from('ogrenciler').select('id, sube_id, etiket, aktif').in('sube_id', p)); });
+        }),
+        parca(sIds, function (p) { return sec(sb.from('yoklamalar').select('id, sube_id, tarih').in('sube_id', p)); }),
+        parca(sIds, function (p) {
+          return sec(sb.from('ogrenci_projeleri').select('id, ogrenci_id, sube_id, oturum_id, rozet').in('sube_id', p)).catch(function () { return []; });
+        })
       ]);
     }).then(function (a) {
-      V.ogrenciler = a[1]; V.yoklamalar = a[2];
+      V.ogrenciler = a[1]; V.yoklamalar = a[2]; V.projeler = a[3] || [];
       var yIds = V.yoklamalar.map(function (y) { return y.id; }), oIds = V.ogrenciler.map(function (o) { return o.id; });
       return Promise.all([
         parca(yIds, function (p) { return sec(sb.from('yoklama_kayit').select('yoklama_id, ogrenci_id, durum, katilim').in('yoklama_id', p)); }),
@@ -661,12 +868,12 @@ function initRapor() {
   }
 
   function hesapla(subeler) {
-    var sIds = {}, oSube = {}, ySube = {}, R = { ogr: 0, gun: 0, var: 0, isaret: 0, katT: 0, katN: 0, bil: 0, deg: 0, tarih: {}, konu: {}, ogrenci: {} };
+    var sIds = {}, oSube = {}, ySube = {}, R = { ogr: 0, gun: 0, var: 0, isaret: 0, katT: 0, katN: 0, bil: 0, deg: 0, prj: 0, tarih: {}, konu: {}, ogrenci: {} };
     subeler.forEach(function (s) { sIds[s.id] = 1; });
     V.ogrenciler.forEach(function (o) {
       if (!sIds[o.sube_id]) return;
       oSube[o.id] = o.sube_id; if (o.aktif) R.ogr++;
-      R.ogrenci[o.id] = { o: o, var: 0, isaret: 0, katT: 0, katN: 0, bil: 0, deg: 0 };
+      R.ogrenci[o.id] = { o: o, var: 0, isaret: 0, katT: 0, katN: 0, bil: 0, kis: 0, hen: 0, deg: 0, prj: 0, rozet: 0, konular: [] };
     });
     V.yoklamalar.forEach(function (y) { if (sIds[y.sube_id]) { ySube[y.id] = y; R.gun++; } });
     V.kayit.forEach(function (k) {
@@ -682,6 +889,14 @@ function initRapor() {
       var c = R.konu[k.oturum_id] || (R.konu[k.oturum_id] = { 1: 0, 2: 0, 3: 0 });
       c[k.seviye]++; g.deg++; R.deg++;
       if (k.seviye === 3) { g.bil++; R.bil++; }
+      else if (k.seviye === 2) { g.kis++; }
+      else { g.hen++; }
+      g.konular.push({ oturum_id: k.oturum_id, seviye: k.seviye });
+    });
+    (V.projeler || []).forEach(function (p) {
+      var g = R.ogrenci[p.ogrenci_id]; if (!g) return;
+      g.prj++; R.prj++;
+      if (p.rozet) g.rozet++;
     });
     return R;
   }
@@ -757,7 +972,7 @@ function initRapor() {
     h.push('<section class="pkart"><div class="pbas"><h1>Raporlar</h1><span style="flex:1"></span>' +
       (daYetki(P, 'sinif_yonet') ? '<a class="btn" href="sinif.html">Sınıflarım</a> ' : '') + '<a class="btn" href="panel.html">Panel</a></div>' +
       (F.kurum ? '<p class="note"><b>' + hx(kurumAd(F.kurum)) + '</b></p>' : '') +
-      '<p class="note">' + (genis ? 'Görebildiğin bütün şubelerin katılım ve kazanım bilgisi.' : 'Kendi şubelerinin katılım ve kazanım bilgisi.') + '</p>' +
+      '<p class="note">' + (genis ? 'Görebildiğin bütün şubelerin katılım, kazanım ve portfolyo karnesi.' : 'Kendi şubelerinin katılım, kazanım ve portfolyo karnesi.') + '</p>' +
       (V.subeler.length ? '<div class="ad-duzen">' + filtre + '</div>' : '') + '</section>');
 
     if (!V.subeler.length) {
@@ -766,7 +981,8 @@ function initRapor() {
       var kp = yuzde(R.var, R.isaret), bp = yuzde(R.bil, R.deg);
       h.push('<section class="pkart"><div class="psay">' +
         '<div><b>' + subeler.length + '</b>şube</div><div><b>' + R.ogr + '</b>öğrenci</div><div><b>' + R.gun + '</b>ders günü</div>' +
-        '<div><b>' + (kp === null ? '—' : kp + '%') + '</b>katılım</div><div><b>' + (bp === null ? '—' : bp + '%') + '</b>“biliyor” oranı</div></div></section>');
+        '<div><b>' + (kp === null ? '—' : kp + '%') + '</b>katılım</div><div><b>' + (bp === null ? '—' : bp + '%') + '</b>“biliyor” oranı</div>' +
+        '<div><b>' + R.prj + '</b>portfolyo projesi</div></div></section>');
       h.push(bolumHafta(subeler, genis));
       h.push('<section class="pkart"><h2>Derslere katılım</h2>' + cubukTarih(R) + '</section>');
       h.push('<section class="pkart"><h2>Konulara göre kazanım</h2>' + cubukKonu(R, subeler) + '</section>');
@@ -776,21 +992,38 @@ function initRapor() {
           var r = hesapla([s]), k = yuzde(r.var, r.isaret), b = yuzde(r.bil, r.deg);
           return '<tr><td><b>' + hx(s.ad) + '</b>' + subeEk(s) + '</td><td>' + hx(ders(s.ders_id).ad) + '</td>' + (genis ? '<td>' + hx(kisiAd(s.ogretmen_id)) + '</td>' : '') +
             '<td>' + r.ogr + '</td><td>' + r.gun + '</td><td' + (k !== null && k < 70 ? ' class="dusuk"' : '') + '>' + (k === null ? '—' : k + '%') +
-            '</td><td>' + (b === null ? '—' : b + '%') + '</td></tr>';
+            '</td><td>' + (b === null ? '—' : b + '%') + '</td><td>' + r.prj + '</td></tr>';
         }).join('');
         h.push('<section class="pkart"><h2>Şubeler</h2><table class="ptab"><tr><th>Şube</th><th>Ders</th>' + (genis ? '<th>Öğretmen</th>' : '') +
-          '<th>Öğrenci</th><th>Ders günü</th><th>Katılım</th><th>Biliyor</th></tr>' + ss + '</table></section>');
-      } else {
-        var os = Object.keys(R.ogrenci).map(function (id) { return R.ogrenci[id]; }).sort(function (a, b) { return a.o.etiket.localeCompare(b.o.etiket, 'tr'); }).map(function (g) {
-          var k = yuzde(g.var, g.isaret);
-          return '<tr' + (g.o.aktif ? '' : ' class="pasif"') + '><td><b>' + hx(g.o.etiket) + '</b></td><td' + (k !== null && k < 70 ? ' class="dusuk"' : '') + '>' +
-            (k === null ? '—' : k + '% <small>(' + g.var + '/' + g.isaret + ')</small>') + '</td><td>' +
-            (g.katN ? KATILIM_AD[Math.round(g.katT / g.katN)] : '—') + '</td><td>' + (g.deg ? g.bil + '/' + g.deg + ' konu' : '—') + '</td></tr>';
-        }).join('');
-        h.push('<section class="pkart"><h2>Öğrenciler</h2>' + (os
-          ? '<table class="ptab"><tr><th>Öğrenci</th><th>Gelme oranı</th><th>Derse katılım</th><th>Biliyor</th></tr>' + os + '</table><p class="note">Gelme oranı 70%’in altındaki öğrenciler turuncu.</p>'
-          : '<p class="pbos">Bu şubede öğrenci yok.</p>') + '</section>');
+          '<th>Öğrenci</th><th>Ders günü</th><th>Katılım</th><th>Biliyor</th><th>Proje</th></tr>' + ss + '</table></section>');
       }
+
+      var oMap = {}; V.oturumlar.forEach(function (o) { oMap[o.id] = o; });
+      var sMap = {}; subeler.forEach(function (s) { sMap[s.id] = s; });
+      var os = Object.keys(R.ogrenci).map(function (id) { return R.ogrenci[id]; }).sort(function (a, b) {
+        return (a.o.gorunen_ad || a.o.etiket).localeCompare((b.o.gorunen_ad || b.o.etiket), 'tr');
+      }).map(function (g) {
+        var k = yuzde(g.var, g.isaret);
+        var hak = g.deg ? Math.round(100 * (g.bil + g.kis * 0.5) / g.deg) : null;
+        var detay = g.konular.length
+          ? '<details style="margin-top:4px"><summary style="cursor:pointer;font-size:12.5px;color:#004891">Konu detayı (' + g.deg + ')</summary><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">' +
+            g.konular.slice().sort(function (a, b) { return ((oMap[a.oturum_id] || {}).no || 0) - ((oMap[b.oturum_id] || {}).no || 0); }).map(function (x) {
+              var ot = oMap[x.oturum_id];
+              var rc = x.seviye === 3 ? 'ok' : x.seviye === 2 ? 'bek' : 'red';
+              return '<span class="rozet ' + rc + '" style="font-size:11.5px">O' + (ot ? ot.no : '?') + ': ' + SEVIYE_AD[x.seviye] + '</span>';
+            }).join('') + '</div></details>'
+          : '';
+        return '<tr' + (g.o.aktif ? '' : ' class="pasif"') + '>' +
+          '<td><b>' + hx(ogrAd(g.o)) + '</b>' + (subeler.length > 1 && sMap[g.o.sube_id] ? '<br><small>' + hx(sMap[g.o.sube_id].ad) + '</small>' : '') + detay + '</td>' +
+          '<td' + (k !== null && k < 70 ? ' class="dusuk"' : '') + '>' + (k === null ? '—' : '<b>' + k + '%</b> <small>(' + g.var + '/' + g.isaret + ')</small>') + '</td>' +
+          '<td>' + (hak === null ? '—' : '<b>' + hak + '%</b> <small>(' + g.bil + ' biliyor · ' + g.kis + ' kısmen)</small>') + '</td>' +
+          '<td>' + (g.katN ? KATILIM_AD[Math.round(g.katT / g.katN)] : '—') + '</td>' +
+          '<td>' + (g.prj ? '<b>' + g.prj + '</b> proje' + (g.rozet ? ' <small>★' + g.rozet + '</small>' : '') : '—') + '</td></tr>';
+      }).join('');
+      h.push('<section class="pkart"><h2>Öğrenci Bazlı Karne (Katılım % · Konu Hakimiyeti % · Portfolyo)</h2>' + (os
+        ? '<div style="overflow-x:auto"><table class="ptab"><tr><th>Öğrenci</th><th>Derse Katılım %</th><th>Konu Hakimiyeti %</th><th>Katılım Düzeyi</th><th>Portfolyo</th></tr>' + os + '</table></div>' +
+          '<p class="note">Gelme oranı %70’in altındaki öğrenciler turuncu işaretlenir. Her öğrencinin altındaki “Konu detayı”ndan hangi oturumları bildiğini tek tek görebilirsin.</p>'
+        : '<p class="pbos">Bu seçimde öğrenci yok.</p>') + '</section>');
     }
     kok.innerHTML = h.join('');
     if (oniz) onizKilit(kok);

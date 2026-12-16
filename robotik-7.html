@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 7 · Etkileşimli Hikâye: Haber Salma ve Sahne Geçişleri · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=73436cc0">
+<link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
 <body class="">
@@ -15,6 +15,7 @@
   </a>
   <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik ve Kodlamaya Giriş</a><i>/</i><span>Oturum 7</span></nav>
   <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
     <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
@@ -68,7 +69,7 @@
 
   <section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-7.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="assets/robotik/hafta07_etkilesimli_hikaye.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-7.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="portfolyo.html?oturum=robotik-7&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta07_etkilesimli_hikaye.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
@@ -81,9 +82,73 @@
     </div>
     <p class="std-tag"><b>Müfredat Referansı:</b> MEB TYMM BTY.6.6.2 · Harvard Creative Computing Unit 3 (Stories) · MIT Scratch Story Cards</p>
   </section>
+<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin <code>.svg</code> dosyasını seç!</p>
+    <div class="agrid"><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta07/dekor_rampa.svg" alt="Fırlatma Rampası (Dekor 1)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Fırlatma Rampası (Dekor 1)</h4>
+        <p>İlk sahne dekoru. Dekor adını 'Rampa' yap.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta07/dekor_rampa.svg" download="dekor_rampa.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta07/dekor_uzay.svg" alt="Derin Uzay (Dekor 2)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Derin Uzay (Dekor 2)</h4>
+        <p>İkinci sahne dekoru. Dekor adını 'Uzay' yap.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta07/dekor_uzay.svg" download="dekor_uzay.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta07/kukla_roket.svg" alt="Uzay Roketi" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Uzay Roketi</h4>
+        <p>Boyutu 85 yap ve rampanın ortasına (x: 0, y: -90) koy.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta07/kukla_roket.svg" download="kukla_roket.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta07/kukla_firlat_butonu.svg" alt="FIRLAT! Butonu" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>FIRLAT! Butonu</h4>
+        <p>Sağ alt köşeye (x: 155, y: -130) yerleştir. Tıklanınca haber salacak!</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta07/kukla_firlat_butonu.svg" download="kukla_firlat_butonu.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article></div>
+  </section>
+<section class="panel" id="adim-kod">
+    <h3>Adım Adım Kukla Kukla Kodlama Rehberi</h3>
+    <p class="note">Önce dekorları ve kuklaları sırayla yükle, sonra her kuklanın kendi kod bloğunu seçili kuklanın içine yerleştir.</p>
+    <div class="sglist"><article class="sgcard">
+      <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · İki Dekoru ve İki Kuklayı Yükle</h4><span class="sgtarget">Sahne (Rampa + Uzay)</span></div></div>
+      <p class="sgdesc">Önce 'Rampa' ve 'Uzay' dekorlarının ikisini de Sahne'ye yükle (adlarını Rampa ve Uzay yap). Sonra 'Uzay Roketi' ve 'FIRLAT! Butonu' kuklalarını ekle.</p>
+      
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · FIRLAT! Butonunu Kodla (Haber Salıcı)</h4><span class="sgtarget">Kukla: FIRLAT! Butonu</span></div></div>
+      <p class="sgdesc">Butona tıklandığında geri sayım yapar, gizlenir ve tüm sahneye 'firlat' haberini salar:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-looks"><span class="sb-val">Rampa</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">155</span> y: <span class="sb-val">-130</span> konumuna git</div><div class="sb-blk sb-events">bu kuklaya tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-val">3... 2... 1... ATEŞ!</span> diye <span class="sb-val">2</span> saniye konuş</div><div class="sb-blk sb-events"><span class="sb-val">firlat</span> haberini sal</div><div class="sb-blk sb-looks">gizle</div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">3</span><div><h4>3. Adım · Uzay Roketini Kodla (Haber Alıcı)</h4><span class="sgtarget">Kukla: Uzay Roketi</span></div></div>
+      <p class="sgdesc">Roket yeşil bayrakta rampada bekler; 'firlat' haberi gelince 20 defa yukarı çıkıp Uzay dekoruna geçer:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-90</span> konumuna git</div><div class="sb-blk sb-events"><span class="sb-val">firlat</span> haberi gelince</div><div class="sb-blk sb-control"><span class="sb-val">20</span> defa tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">14</span> değiştir</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.08</span> saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-looks"><span class="sb-val">Uzay</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-40</span> konumuna git</div><div class="sb-blk sb-looks"><span class="sb-val">Yörüngeye ulaştık!</span> diye <span class="sb-val">3</span> saniye konuş</div></div>
+    </article></div>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir veya <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum=robotik-7&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta07_etkilesimli_hikaye.sb3" download>Hazır Örnek (.sb3) İndir</a>
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
 <section class="panel" id="kodlar">
-    <h3>Örnek Scratch 3.0 Kod Blokları</h3>
-    <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Fırlat Düğmesi]</div><div class="sb-blk sb-looks"><span class="sb-val">Başlangıç</span> dekoruna geç</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-events">bu kuklaya tıklandığında  [Fırlat Düğmesi]</div><div class="sb-blk sb-events"><span class="sb-val">uzay_sahnesi</span> haberini sal</div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-events"><span class="sb-val">uzay_sahnesi</span> haberi gelince  [Roket Kuklası]</div><div class="sb-blk sb-looks"><span class="sb-val">Space</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-130</span> konumuna git</div><div class="sb-blk sb-control"><span class="sb-val">20</span> defa tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">10</span> değiştir</div><div class="sb-blk sb-looks sb-i1">sonraki kılık</div><div class="sb-blk sb-end">son</div></div><p class="code-note">Sarmal bağlantı: Roketin kalkışında 5. haftanın başlangıç koordinatını, 6. haftanın sonlu döngüsü ('20 defa tekrarla') ve 'sonraki kılık' animasyonunu yeniden kullandık!</p><p style="margin-top:12px"><a class="btn primary" href="assets/robotik/hafta07_etkilesimli_hikaye.sb3" download>Örnek Scratch 3.0 (.sb3) dosyasını indir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğünü aç</a></p>
+    <h3>Dersin Ana Kod Özeti ve Mühendislik Notu</h3>
+    <p class="code-note">Sarmal bağlantı: Roketin kalkışında 5. haftanın başlangıç koordinatını, 6. haftanın sonlu döngüsü ('20 defa tekrarla') ve 'sonraki kılık' animasyonunu yeniden kullandık!</p>
+    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Fırlat Düğmesi]</div><div class="sb-blk sb-looks"><span class="sb-val">Başlangıç</span> dekoruna geç</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-events">bu kuklaya tıklandığında  [Fırlat Düğmesi]</div><div class="sb-blk sb-events"><span class="sb-val">uzay_sahnesi</span> haberini sal</div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-events"><span class="sb-val">uzay_sahnesi</span> haberi gelince  [Roket Kuklası]</div><div class="sb-blk sb-looks"><span class="sb-val">Space</span> dekoruna geç</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-130</span> konumuna git</div><div class="sb-blk sb-control"><span class="sb-val">20</span> defa tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">10</span> değiştir</div><div class="sb-blk sb-looks sb-i1">sonraki kılık</div><div class="sb-blk sb-end">son</div></div></div></details>
   </section>
 <section class="panel">
     <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
@@ -124,7 +189,7 @@
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
 <script src="js/ayarlar.js?v=3771c904"></script>
-<script src="js/site.js?v=4589d1ea"></script>
+<script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>
 </body>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="64" viewBox="0 0 108 64">
+  <!-- Sepet govdesi -->
+  <polygon points="10,16 98,16 86,58 22,58" fill="#d97706" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Orgu cizgileri -->
+  <line x1="15" y1="30" x2="93" y2="30" stroke="#92400e" stroke-width="2.5"/>
+  <line x1="19" y1="44" x2="89" y2="44" stroke="#92400e" stroke-width="2.5"/>
+  <line x1="36" y1="16" x2="40" y2="58" stroke="#92400e" stroke-width="2.5"/>
+  <line x1="54" y1="16" x2="54" y2="58" stroke="#92400e" stroke-width="2.5"/>
+  <line x1="72" y1="16" x2="68" y2="58" stroke="#92400e" stroke-width="2.5"/>
+  <!-- Ust kenar -->
+  <rect x="6" y="10" width="96" height="10" rx="5" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+</svg>

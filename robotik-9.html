@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 9 · Operatörler ve Açı Fiziği: Top Sektirme Oyunu · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=73436cc0">
+<link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
 <body class="">
@@ -15,6 +15,7 @@
   </a>
   <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik ve Kodlamaya Giriş</a><i>/</i><span>Oturum 9</span></nav>
   <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
     <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
@@ -68,7 +69,7 @@
 
   <section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-9.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="assets/robotik/hafta09_top_sektirme.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-9.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="portfolyo.html?oturum=robotik-9&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta09_top_sektirme.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
@@ -81,9 +82,65 @@
     </div>
     <p class="std-tag"><b>Müfredat Referansı:</b> MEB TYMM BTY.6.6.2 · MEGEP Programlama Mantığı (Operatörler) · MIT Scratch Pong Game Cards</p>
   </section>
+<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin <code>.svg</code> dosyasını seç!</p>
+    <div class="agrid"><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta09/dekor_neon_saha.svg" alt="Neon Pong Sahası" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Neon Pong Sahası</h4>
+        <p>Alt kenarda kırmızı tehlike çizgisi (#EF4444) hazır! Top kırmızıya değerse oyun biter.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta09/dekor_neon_saha.svg" download="dekor_neon_saha.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta09/kukla_raket.svg" alt="Neon Raket" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Neon Raket</h4>
+        <p>Alt tarafa (y: -135) koy. Fare X koordinatını takip edecek.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta09/kukla_raket.svg" download="kukla_raket.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta09/kukla_top.svg" alt="Enerji Topu" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Enerji Topu</h4>
+        <p>Boyutu 85 yap. Başlangıçta yukarıdan (x: 0, y: 120) 45° açıyla düşecek.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta09/kukla_top.svg" download="kukla_top.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article></div>
+  </section>
+<section class="panel" id="adim-kod">
+    <h3>Adım Adım Kukla Kukla Kodlama Rehberi</h3>
+    <p class="note">Önce dekorları ve kuklaları sırayla yükle, sonra her kuklanın kendi kod bloğunu seçili kuklanın içine yerleştir.</p>
+    <div class="sglist"><article class="sgcard">
+      <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · Neon Saha, Raket ve Topu Yükle</h4><span class="sgtarget">Sahne + 2 Kukla</span></div></div>
+      <p class="sgdesc">'Neon Pong Sahası' dekorunu yükle. Ardından 'Neon Raket' ve 'Enerji Topu' kuklalarını ekle.</p>
+      
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Neon Raketi Fareye Bağla</h4><span class="sgtarget">Kukla: Neon Raket</span></div></div>
+      <p class="sgdesc">Raket yalnızca yatayda (X) fareyi takip eder, yüksekliği hep y: -135 kalır:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">y konumunu <span class="sb-val">-135</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1">x konumunu <span class="sb-val">farenin x'i</span> yap</div><div class="sb-blk sb-end">son</div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">3</span><div><h4>3. Adım · Enerji Topunun Sekme Fiziğini Yaz</h4><span class="sgtarget">Kukla: Enerji Topu</span></div></div>
+      <p class="sgdesc">Top rakete değince 160°–200° rastgele açıyla dönüp geri fırlar; alttaki kırmızı çizgiye değerse oyun biter:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">120</span> konumuna git</div><div class="sb-blk sb-motion"><span class="sb-val">45</span> yönüne yönel</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">9</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Neon Raket</span> değiyor mu?</span> ise</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Pop</span> sesini başlat</div><div class="sb-blk sb-motion sb-i2">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i2"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">[Kırmızı Çizgi] rengine değiyor mu?</span> ise</div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">Oyun Bitti!</span> diye <span class="sb-val">2</span> saniye konuş</div><div class="sb-blk sb-control sb-i2">durdur <span class="sb-val">tümü</span></div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div>
+    </article></div>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir veya <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum=robotik-9&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta09_top_sektirme.sb3" download>Hazır Örnek (.sb3) İndir</a>
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
 <section class="panel" id="kodlar">
-    <h3>Örnek Scratch 3.0 Kod Blokları</h3>
-    <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Raket Kuklası]</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-145</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1">x konumunu <span class="sb-val">farenin x'i</span> yap</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Top Kuklası]</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">120</span> konumuna git</div><div class="sb-blk sb-motion"><span class="sb-val">45</span> yönüne yönel</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">10</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Raket</span> değiyor mu?</span> ise</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Pop</span> sesini başlat</div><div class="sb-blk sb-motion sb-i2">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i2"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">KırmızıÇizgi</span> değiyor mu?</span> ise</div><div class="sb-blk sb-events sb-i2"><span class="sb-val">oyun_bitti</span> haberini sal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">tümünü</span> durdur</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><p class="code-note">Kaydetmeyi unutma: 10. haftada sıfırdan başlamayacağız; tam olarak bu 'hafta09_top_sektirme.sb3' dosyasını açıp Puan ve Süre ekleyeceğiz!</p><p style="margin-top:12px"><a class="btn primary" href="assets/robotik/hafta09_top_sektirme.sb3" download>Örnek Scratch 3.0 (.sb3) dosyasını indir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğünü aç</a></p>
+    <h3>Dersin Ana Kod Özeti ve Mühendislik Notu</h3>
+    <p class="code-note">Kaydetmeyi unutma: 10. haftada sıfırdan başlamayacağız; tam olarak bu 'hafta09_top_sektirme.sb3' dosyasını açıp Puan ve Süre ekleyeceğiz!</p>
+    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Raket Kuklası]</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-145</span> konumuna git</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1">x konumunu <span class="sb-val">farenin x'i</span> yap</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Top Kuklası]</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">120</span> konumuna git</div><div class="sb-blk sb-motion"><span class="sb-val">45</span> yönüne yönel</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">10</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Raket</span> değiyor mu?</span> ise</div><div class="sb-blk sb-sound sb-i2"><span class="sb-val">Pop</span> sesini başlat</div><div class="sb-blk sb-motion sb-i2">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i2"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">KırmızıÇizgi</span> değiyor mu?</span> ise</div><div class="sb-blk sb-events sb-i2"><span class="sb-val">oyun_bitti</span> haberini sal</div><div class="sb-blk sb-control sb-i2"><span class="sb-val">tümünü</span> durdur</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div></div></details>
   </section>
 <section class="panel">
     <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
@@ -124,7 +181,7 @@
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
 <script src="js/ayarlar.js?v=3771c904"></script>
-<script src="js/site.js?v=4589d1ea"></script>
+<script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>
 </body>

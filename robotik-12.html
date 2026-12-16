@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 12 · Özel Bloklar (Fonksiyonlar) ve Çok Seviyeli Oyun · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=73436cc0">
+<link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
 <body class="">
@@ -15,6 +15,7 @@
   </a>
   <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik ve Kodlamaya Giriş</a><i>/</i><span>Oturum 12</span></nav>
   <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
     <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
@@ -68,7 +69,7 @@
 
   <section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-12.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="assets/robotik/hafta12_uzay_kalkani.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-12.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="portfolyo.html?oturum=robotik-12&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta12_uzay_kalkani.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
@@ -81,9 +82,77 @@
     </div>
     <p class="std-tag"><b>Müfredat Referansı:</b> MEB TYMM BTY.6.6.2 · MEGEP Metotlar (Alt Programlar) · Harvard Creative Computing Unit 5</p>
   </section>
+<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin <code>.svg</code> dosyasını seç!</p>
+    <div class="agrid"><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta12/dekor_seviye1_yorunge.svg" alt="Seviye 1 · Dünya Yörüngesi" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Seviye 1 · Dünya Yörüngesi</h4>
+        <p>Dekor adını 'Seviye1' yap. Oyun bu dekorla başlar.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta12/dekor_seviye1_yorunge.svg" download="dekor_seviye1_yorunge.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta12/dekor_seviye2_nebula.svg" alt="Seviye 2 · Kozmik Nebula" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Seviye 2 · Kozmik Nebula</h4>
+        <p>Dekor adını 'Seviye2' yap. Puan 5 olunca otomatik geçer!</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta12/dekor_seviye2_nebula.svg" download="dekor_seviye2_nebula.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta12/kukla_uzay_gemisi.svg" alt="Uzay Gemisi (Kalkanlı)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Uzay Gemisi (Kalkanlı)</h4>
+        <p>Boyutu 75 yap. HasarAl ve SeviyeKontrol özel bloklarını bu kuklaya yazacağız.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta12/kukla_uzay_gemisi.svg" download="kukla_uzay_gemisi.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta12/kukla_meteor.svg" alt="Göktaşı (Meteor)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Göktaşı (Meteor)</h4>
+        <p>Boyutu 70 yap. İkiz olarak yukarıdan '-Hız' kadar düşecek.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta12/kukla_meteor.svg" download="kukla_meteor.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article></div>
+  </section>
+<section class="panel" id="adim-kod">
+    <h3>Adım Adım Kukla Kukla Kodlama Rehberi</h3>
+    <p class="note">Önce dekorları ve kuklaları sırayla yükle, sonra her kuklanın kendi kod bloğunu seçili kuklanın içine yerleştir.</p>
+    <div class="sglist"><article class="sgcard">
+      <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · 2 Seviye Dekorunu, Uzay Gemisi ve Göktaşını Yükle</h4><span class="sgtarget">Sahne + 2 Kukla</span></div></div>
+      <p class="sgdesc">Seviye1 (Dünya Yörüngesi) ve Seviye2 (Kozmik Nebula) dekorlarını yükle. Uzay Gemisi ve Göktaşı kuklalarını ekle. Değişkenler: Puan, Can, Seviye, Hız.</p>
+      
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Uzay Gemisinde Özel Blokları Tanımla</h4><span class="sgtarget">Kukla: Uzay Gemisi (Bloklarım)</span></div></div>
+      <p class="sgdesc">Pembe 'Bloklarım' kategorisinden 'HasarAl' ve 'SeviyeKontrol' özel bloklarını oluştur:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-myblocks">tanımla [HasarAl]</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-control"><span class="sb-val">3</span> defa tekrarla</div><div class="sb-blk sb-looks sb-i1">hayalet etkisini <span class="sb-val">60</span> yap</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-looks sb-i1">görsel etkileri temizle</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-myblocks">tanımla [SeviyeKontrol]</div><div class="sb-blk sb-control">eğer &lt;<span class="sb-bool"><span class="sb-val">Puan</span> = <span class="sb-val">5</span></span> ve <span class="sb-bool"><span class="sb-val">Seviye</span> = <span class="sb-val">1</span></span>&gt; ise</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Seviye</span> değişkenini <span class="sb-val">2</span> yap</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">10</span> yap</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">dekor_seviye2_nebula</span> dekoruna geç</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">SEVİYE 2 BAŞLADI!</span> diye <span class="sb-val">1.5</span> saniye konuş</div><div class="sb-blk sb-end">son</div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">3</span><div><h4>3. Adım · Uzay Gemisinin Ana Döngüsünü Yaz</h4><span class="sgtarget">Kukla: Uzay Gemisi (Ana Kod)</span></div></div>
+      <p class="sgdesc">Özel bloklar sayesinde ana döngü çok temiz ve okunaklı kalır:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-val">dekor_seviye1_yorunge</span> dekoruna geç</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">3</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Seviye</span> değişkenini <span class="sb-val">1</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">6</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1">x konumunu <span class="sb-val">farenin x'i</span> yap</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Göktaşı</span> değiyor mu?</span> ise</div><div class="sb-blk sb-myblocks sb-i2">HasarAl</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-myblocks sb-i1">SeviyeKontrol</div><div class="sb-blk sb-end">son</div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">4</span><div><h4>4. Adım · Göktaşlarını İkizle Yağdır (+1 Puan Kurtulunca)</h4><span class="sgtarget">Kukla: Göktaşı</span></div></div>
+      <p class="sgdesc">Her göktaşı gemiye çarpmadan alt kenara ulaşırsa oyuncuya +1 Puan kazandırır:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">kendimin</span> ikizini yarat</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">ikiz olarak başladığımda</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-motion">x: (<span class="sb-val">-200</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) y: <span class="sb-val">170</span> konumuna git</div><div class="sb-blk sb-control">&lt;<span class="sb-val">y konumu</span> <span class="sb-bool"> <span class="sb-val">-165</span></span> olana kadar tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu (<span class="sb-val">0</span> - <span class="sb-val">Hız</span>) değiştir</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-control">bu ikizi sil</div></div>
+    </article></div>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir veya <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum=robotik-12&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta12_uzay_kalkani.sb3" download>Hazır Örnek (.sb3) İndir</a>
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
 <section class="panel" id="kodlar">
-    <h3>Örnek Scratch 3.0 Kod Blokları</h3>
-    <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-myblocks">tanımla [HasarAl]</div><div class="sb-blk sb-sound"><span class="sb-val">Laser2</span> sesini başlat</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-control"><span class="sb-val">3</span> defa tekrarla</div><div class="sb-blk sb-looks sb-i1">hayalet etkisini <span class="sb-val">60</span> yap</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-looks sb-i1">görsel etkileri temizle</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-myblocks">tanımla [SeviyeKontrol]</div><div class="sb-blk sb-control">eğer &lt;<span class="sb-bool"><span class="sb-val">Puan</span> = <span class="sb-val">5</span></span> ve <span class="sb-bool"><span class="sb-val">Seviye</span> = <span class="sb-val">1</span></span>&gt; ise</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Seviye</span> değişkenini <span class="sb-val">2</span> yap</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">10</span> yap</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">Nebula</span> dekoruna geç</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">SEVİYE 2 BAŞLADI!</span> diye <span class="sb-val">1.5</span> saniye konuş</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Uzay Gemisi]</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Göktaşı</span> değiyor mu?</span> ise</div><div class="sb-blk sb-myblocks sb-i2">HasarAl</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-myblocks sb-i1">SeviyeKontrol</div><div class="sb-blk sb-end">son</div></div><p class="code-note">Özel blok sayesinde ana 'sürekli tekrarla' döngün sadece 4 satır ve kitap gibi okunaklı! İşte büyük yazılımcılar kodu böyle düzenler.</p><p style="margin-top:12px"><a class="btn primary" href="assets/robotik/hafta12_uzay_kalkani.sb3" download>Örnek Scratch 3.0 (.sb3) dosyasını indir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğünü aç</a></p>
+    <h3>Dersin Ana Kod Özeti ve Mühendislik Notu</h3>
+    <p class="code-note">Özel blok sayesinde ana 'sürekli tekrarla' döngün sadece 4 satır ve kitap gibi okunaklı! İşte büyük yazılımcılar kodu böyle düzenler.</p>
+    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-myblocks">tanımla [HasarAl]</div><div class="sb-blk sb-sound"><span class="sb-val">Laser2</span> sesini başlat</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-control"><span class="sb-val">3</span> defa tekrarla</div><div class="sb-blk sb-looks sb-i1">hayalet etkisini <span class="sb-val">60</span> yap</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-looks sb-i1">görsel etkileri temizle</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-myblocks">tanımla [SeviyeKontrol]</div><div class="sb-blk sb-control">eğer &lt;<span class="sb-bool"><span class="sb-val">Puan</span> = <span class="sb-val">5</span></span> ve <span class="sb-bool"><span class="sb-val">Seviye</span> = <span class="sb-val">1</span></span>&gt; ise</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Seviye</span> değişkenini <span class="sb-val">2</span> yap</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">10</span> yap</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">Nebula</span> dekoruna geç</div><div class="sb-blk sb-looks sb-i1"><span class="sb-val">SEVİYE 2 BAŞLADI!</span> diye <span class="sb-val">1.5</span> saniye konuş</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Uzay Gemisi]</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Göktaşı</span> değiyor mu?</span> ise</div><div class="sb-blk sb-myblocks sb-i2">HasarAl</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-myblocks sb-i1">SeviyeKontrol</div><div class="sb-blk sb-end">son</div></div></div></details>
   </section>
 <section class="panel">
     <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
@@ -124,7 +193,7 @@
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
 <script src="js/ayarlar.js?v=3771c904"></script>
-<script src="js/site.js?v=4589d1ea"></script>
+<script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>
 </body>

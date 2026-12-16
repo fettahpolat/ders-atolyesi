@@ -617,3 +617,88 @@ body:not(.tmode) .flow{display:none}
 .brtable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 .brtable code{background:#0f172a;color:#e2e8f0;padding:3px 7px;border-radius:6px;font-size:13.5px;display:inline-block}
 
+/* ---------- ust cubuk ogrenci dugmesi ---------- */
+.olink{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;
+  padding:6px 12px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;white-space:nowrap}
+.olink:hover{background:#dbeafe;border-color:#93c5fd}
+.olink.on{background:#0f7b4f;border-color:#0f7b4f;color:#fff}
+.olink.on:hover{background:#0b5e3c}
+.cgbtns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+
+/* ---------- indirilebilir dekor ve kukla paketi ---------- */
+.agrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ac-dekor{border-top:4px solid #2563eb}
+.ac-kukla{border-top:4px solid #d97706}
+.athumb{height:132px;background:repeating-conic-gradient(#f1f5f9 0% 25%,#ffffff 0% 50%) 50%/16px 16px;
+  display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:1px solid var(--line)}
+.athumb img{max-width:100%;max-height:112px;object-fit:contain;border-radius:6px;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.ainfo{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ainfo h4{margin:0;font-size:15.5px;font-family:var(--serif)}
+.ainfo p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.45;flex:1}
+.ainfo .btn{margin-top:6px;font-size:13.5px;padding:7px 11px;text-align:center}
+.apill{align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+.apill.dekor{background:#dbeafe;color:#1e40af}
+.apill.kukla{background:#fef3c7;color:#92400e}
+
+/* ---------- adim adim kukla bazli kodlama rehberi ---------- */
+.sglist{display:grid;gap:14px;margin-top:12px}
+.sgcard{background:#fbfbfa;border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.sghead{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.sgno{width:30px;height:30px;border-radius:50%;background:var(--ac,#2563eb);color:#fff;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:15px}
+.sghead h4{margin:0;font-size:16.5px;font-family:var(--serif)}
+.sgtarget{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--ac,#2563eb);
+  background:var(--acs,#dbeafe);padding:2px 9px;border-radius:999px}
+.sgdesc{margin:0 0 10px;font-size:14.5px;color:var(--ink2)}
+.sgfoot{margin-top:16px;padding:14px 16px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;font-size:14.5px}
+.sgbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.k-ozet{margin-top:10px}
+.k-ozet summary{cursor:pointer;font-weight:700;color:var(--ac,#2563eb);font-size:14.5px}
+
+/* ---------- ogrenci portfolyosu ve gomulu Scratch 3.0 ---------- */
+.portf{max-width:1120px}
+.og-login{max-width:540px;margin:24px auto}
+.og-step{display:grid;gap:10px;margin-top:14px}
+.og-code{text-transform:uppercase;letter-spacing:.14em;font-size:20px!important;font-weight:800;text-align:center}
+.og-pin{letter-spacing:.28em;font-size:22px!important;font-weight:800;text-align:center}
+.og-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-top:6px}
+.og-pick{padding:11px 12px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;font:inherit;
+  font-weight:700;cursor:pointer;text-align:left;transition:all .12s;display:flex;flex-direction:column;gap:2px}
+.og-pick:hover{border-color:#2563eb;background:#eff6ff}
+.og-pick.on{border-color:#2563eb;background:#2563eb;color:#fff}
+.og-pick small{font-size:12px;opacity:.75;font-weight:500}
+.og-bar{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:6px}
+.og-bar span{display:block;height:100%;border-radius:999px;background:#0f7b4f}
+.og-bar.mid span{background:#c9822b}
+.og-bar.low span{background:#b42318}
+.tw-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tw-wrap{position:relative;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#0f172a}
+.tw-frame{width:100%;height:640px;border:0;display:block;background:#fff}
+.tw-wrap.full{position:fixed;inset:0;z-index:999;border-radius:0;display:flex;flex-direction:column;background:#0f172a}
+.tw-wrap.full .tw-frame{flex:1;height:100%}
+.tw-fullbar{display:none;padding:8px 14px;background:#0f172a;color:#fff;align-items:center;justify-content:space-between}
+.tw-wrap.full .tw-fullbar{display:flex}
+.dropz{border:2px dashed #93c5fd;border-radius:14px;padding:18px;background:#f8fbff;text-align:center;cursor:pointer;transition:all .15s}
+.dropz.over{background:#dbeafe;border-color:#2563eb}
+.dropz input[type=file]{display:none}
+.pr-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:12px}
+.pr-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pr-card h3{margin:0;font-size:16.5px;font-family:var(--serif)}
+.pr-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
+.pr-stat{background:#f1f5f9;color:#334155;padding:3px 8px;border-radius:8px;font-weight:600}
+.pr-not{background:#f0fdf4;border-left:4px solid #0f7b4f;padding:8px 10px;border-radius:8px;font-size:13.5px}
+.pr-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.pr-act .btn{font-size:13px;padding:6px 10px}
+.sb3-modal{position:fixed;inset:0;background:rgba(15,23,42,.62);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.sb3-box{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.kod-kutu{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-weight:800;letter-spacing:.12em;color:#1e40af;font-size:16px}
+.pin-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-top:12px}
+.pin-kart{border:1.5px dashed #94a3b8;border-radius:10px;padding:10px 12px;text-align:center;background:#fff}
+.pin-kart b{display:block;font-size:16px;margin-bottom:2px}
+.pin-kart code{display:inline-block;margin-top:4px;font-size:18px;font-weight:800;letter-spacing:.2em;background:#eff6ff;color:#1e40af;padding:2px 8px;border-radius:6px}
+@media print{
+  .no-print{display:none!important}
+}
+
+

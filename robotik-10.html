@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 10 · Değişkenler (Puan ve Süre): Zamana Karşı Yarış · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=73436cc0">
+<link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
 <body class="">
@@ -15,6 +15,7 @@
   </a>
   <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik ve Kodlamaya Giriş</a><i>/</i><span>Oturum 10</span></nav>
   <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
     <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
@@ -68,7 +69,7 @@
 
   <section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-10.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="assets/robotik/hafta10_zamana_karsi.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-10.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="portfolyo.html?oturum=robotik-10&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta10_zamana_karsi.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
@@ -81,9 +82,73 @@
     </div>
     <p class="std-tag"><b>Müfredat Referansı:</b> MEB TYMM BTY.6.6.2 · MEGEP Programlamaya Giriş (Değişkenler) · Harvard Creative Computing Unit 4</p>
   </section>
+<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin <code>.svg</code> dosyasını seç!</p>
+    <div class="agrid"><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta10/dekor_arena_zaman.svg" alt="Zamana Karşı Turbo Arena" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Zamana Karşı Turbo Arena</h4>
+        <p>9. haftadaki oyununu açıp dekoru bu yeni arena ile güncelleyebilirsin.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta10/dekor_arena_zaman.svg" download="dekor_arena_zaman.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta10/dekor_sure_bitti.svg" alt="Süre Bitti Ekranı" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Süre Bitti Ekranı</h4>
+        <p>30 saniye dolunca bu dekora geçip skoru göstereceğiz.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta10/dekor_sure_bitti.svg" download="dekor_sure_bitti.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta10/kukla_turbo_raket.svg" alt="Turbo Raket" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Turbo Raket</h4>
+        <p>Raket kostümünü bu turbo raketle değiştirebilirsin.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta10/kukla_turbo_raket.svg" download="kukla_turbo_raket.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta10/kukla_enerji_topu.svg" alt="Plazma Topu" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Plazma Topu</h4>
+        <p>Hız değişkeniyle her vuruşta daha hızlı sekecek!</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta10/kukla_enerji_topu.svg" download="kukla_enerji_topu.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article></div>
+  </section>
+<section class="panel" id="adim-kod">
+    <h3>Adım Adım Kukla Kukla Kodlama Rehberi</h3>
+    <p class="note">Önce dekorları ve kuklaları sırayla yükle, sonra her kuklanın kendi kod bloğunu seçili kuklanın içine yerleştir.</p>
+    <div class="sglist"><article class="sgcard">
+      <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · 3 Değişken Oluştur ve Turbo Dekorları Ekle</h4><span class="sgtarget">Değişkenler + Dekorlar</span></div></div>
+      <p class="sgdesc">9. haftadaki oyununu aç (veya yeni proje başlatıp Turbo Arena + Süre Bitti dekorları ile Turbo Raket + Plazma Topu kuklalarını yükle). Turuncu Değişkenler kategorisinden 'Puan', 'Süre' ve 'Hız' değişkenlerini oluştur.</p>
+      
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · 30 Saniyelik Geri Sayım Sayacını Sahneye Yaz</h4><span class="sgtarget">Sahne (Dekor Kodları)</span></div></div>
+      <p class="sgdesc">Sahneye tıkla ve yeşil bayrakta Puan=0, Süre=30, Hız=8 yaparak 30'dan geriye saydır:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-val">dekor_arena_zaman</span> dekoruna geç</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Süre</span> değişkenini <span class="sb-val">30</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">8</span> yap</div><div class="sb-blk sb-control"><span class="sb-val">30</span> defa tekrarla</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Süre</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-looks"><span class="sb-val">dekor_sure_bitti</span> dekoruna geç</div><div class="sb-blk sb-control">durdur <span class="sb-val">tümü</span></div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">3</span><div><h4>3. Adım · Plazma Topuna Puan ve Hız Artışı Ekle</h4><span class="sgtarget">Kukla: Plazma Topu</span></div></div>
+      <p class="sgdesc">9. haftadaki '9 adım git' yerine turuncu '(Hız)' değişkenini koy! Rakete her değdiğinde Puan +1 ve Hız +0.5 artsın:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">110</span> konumuna git</div><div class="sb-blk sb-motion"><span class="sb-val">45</span> yönüne yönel</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">Hız</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Turbo Raket</span> değiyor mu?</span> ise</div><div class="sb-blk sb-variables sb-i2"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-variables sb-i2"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">0.5</span> kadar değiştir</div><div class="sb-blk sb-motion sb-i2">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i2"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div>
+    </article></div>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir veya <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum=robotik-10&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta10_zamana_karsi.sb3" download>Hazır Örnek (.sb3) İndir</a>
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
 <section class="panel" id="kodlar">
-    <h3>Örnek Scratch 3.0 Kod Blokları</h3>
-    <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Zamanlayıcı - Sahne/Top]</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Süre</span> değişkenini <span class="sb-val">30</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">8</span> yap</div><div class="sb-blk sb-control">(<span class="sb-val">Süre</span> = <span class="sb-val">0</span>) olana kadar tekrarla</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Süre</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events"><span class="sb-val">sure_bitti_kazandin</span> haberini sal</div><div class="sb-blk sb-control"><span class="sb-val">tümünü</span> durdur</div><div class="sb-blk sb-control">eğer <span class="sb-bool"><span class="sb-val">Raket</span> değiyor mu?</span> ise  [Top İçine Ekle]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">0.5</span> kadar değiştir</div><div class="sb-blk sb-sound sb-i1"><span class="sb-val">Pop</span> sesini başlat</div><div class="sb-blk sb-motion sb-i1">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end">son</div></div><p class="code-note">9. haftadaki '10 adım git' bloğunun içine turuncu '(Hız)' değişkenini sürükleyip bırak! İşte gerçek bir oyun motoru böyle güncellenir.</p><p style="margin-top:12px"><a class="btn primary" href="assets/robotik/hafta10_zamana_karsi.sb3" download>Örnek Scratch 3.0 (.sb3) dosyasını indir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğünü aç</a></p>
+    <h3>Dersin Ana Kod Özeti ve Mühendislik Notu</h3>
+    <p class="code-note">9. haftadaki '10 adım git' bloğunun içine turuncu '(Hız)' değişkenini sürükleyip bırak! İşte gerçek bir oyun motoru böyle güncellenir.</p>
+    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Zamanlayıcı - Sahne/Top]</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Süre</span> değişkenini <span class="sb-val">30</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">8</span> yap</div><div class="sb-blk sb-control">(<span class="sb-val">Süre</span> = <span class="sb-val">0</span>) olana kadar tekrarla</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Süre</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-events"><span class="sb-val">sure_bitti_kazandin</span> haberini sal</div><div class="sb-blk sb-control"><span class="sb-val">tümünü</span> durdur</div><div class="sb-blk sb-control">eğer <span class="sb-bool"><span class="sb-val">Raket</span> değiyor mu?</span> ise  [Top İçine Ekle]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">Hız</span> değişkenini <span class="sb-val">0.5</span> kadar değiştir</div><div class="sb-blk sb-sound sb-i1"><span class="sb-val">Pop</span> sesini başlat</div><div class="sb-blk sb-motion sb-i1">↻ (<span class="sb-val">160</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) derece dön</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">15</span> adım git</div><div class="sb-blk sb-end">son</div></div></div></details>
   </section>
 <section class="panel">
     <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
@@ -124,7 +189,7 @@
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
 <script src="js/ayarlar.js?v=3771c904"></script>
-<script src="js/site.js?v=4589d1ea"></script>
+<script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>
 </body>

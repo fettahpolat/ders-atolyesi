@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <rect width="480" height="360" fill="#f8fafc"/>
+  <!-- Baslangic ve Bitis bolgeleri -->
+  <rect x="18" y="280" width="64" height="62" rx="8" fill="#dcfce7"/>
+  <text x="50" y="334" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#166534">BAŞLA</text>
+  <rect x="398" y="18" width="64" height="62" rx="8" fill="#fef3c7"/>
+  <text x="430" y="72" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#92400e">HEDEF</text>
+  <!-- Labirent Duvarlari (Tek net renk #1E3A8A - Scratch renk damlaligi icin ideal) -->
+  <g fill="#1E3A8A">
+    <!-- Dis cerceve -->
+    <rect x="0" y="0" width="480" height="14"/>
+    <rect x="0" y="346" width="480" height="14"/>
+    <rect x="0" y="0" width="14" height="360"/>
+    <rect x="466" y="0" width="14" height="360"/>
+    <!-- Ic koridor duvarlari (genis gecitler ~66px) -->
+    <rect x="92" y="92" width="16" height="254"/>
+    <rect x="184" y="14" width="16" height="248"/>
+    <rect x="276" y="96" width="16" height="250"/>
+    <rect x="368" y="14" width="16" height="248"/>
+    <!-- Yatay engeller -->
+    <rect x="184" y="160" width="60" height="16"/>
+    <rect x="292" y="220" width="52" height="16"/>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <rect width="480" height="360" fill="#fef9e7"/>
+  <!-- Izgara cizgileri (her 60px = 60 birim) -->
+  <g stroke="#e8dcc0" stroke-width="1">
+    <line x1="40" y1="0" x2="40" y2="360"/><line x1="140" y1="0" x2="140" y2="360"/>
+    <line x1="340" y1="0" x2="340" y2="360"/><line x1="440" y1="0" x2="440" y2="360"/>
+    <line x1="0" y1="80" x2="480" y2="80"/><line x1="0" y1="280" x2="480" y2="280"/>
+  </g>
+  <!-- Dekoratif ada & deniz kenari -->
+  <path d="M0,315 Q120,295 240,320 T480,310 L480,360 L0,360 Z" fill="#cde8f6" opacity="0.65"/>
+  <path d="M35,55 Q90,25 160,50 Q120,85 50,80 Z" fill="#d9edd2" opacity="0.7"/>
+  <!-- Kesikli hazine rotasi -->
+  <path d="M60,300 Q150,230 240,180 T400,60" fill="none" stroke="#c9822b" stroke-width="3" stroke-dasharray="8 6"/>
+  <!-- X ve Y eksenleri -->
+  <line x1="12" y1="180" x2="468" y2="180" stroke="#004891" stroke-width="2.5"/>
+  <polygon points="468,180 458,174 458,186" fill="#004891"/>
+  <line x1="240" y1="348" x2="240" y2="12" stroke="#d94f30" stroke-width="2.5"/>
+  <polygon points="240,12 234,22 246,22" fill="#d94f30"/>
+  <!-- Merkez (0,0) -->
+  <circle cx="240" cy="180" r="5" fill="#1b2638"/>
+  <rect x="247" y="185" width="44" height="18" rx="4" fill="#ffffff" stroke="#c8bfa8"/>
+  <text x="269" y="198" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1b2638">(0, 0)</text>
+  <!-- Etiketler -->
+  <text x="456" y="169" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="bold" fill="#004891">X (+240)</text>
+  <text x="16" y="169" font-family="sans-serif" font-size="12" font-weight="bold" fill="#004891">X (-240)</text>
+  <text x="250" y="25" font-family="sans-serif" font-size="12" font-weight="bold" fill="#d94f30">Y (+180)</text>
+  <text x="250" y="346" font-family="sans-serif" font-size="12" font-weight="bold" fill="#d94f30">Y (-180)</text>
+  <text x="140" y="195" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#5e6b7c">-100</text>
+  <text x="340" y="195" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#5e6b7c">+100</text>
+  <text x="224" y="84" text-anchor="end" font-family="sans-serif" font-size="10" fill="#5e6b7c">+100</text>
+  <text x="224" y="284" text-anchor="end" font-family="sans-serif" font-size="10" fill="#5e6b7c">-100</text>
+</svg>

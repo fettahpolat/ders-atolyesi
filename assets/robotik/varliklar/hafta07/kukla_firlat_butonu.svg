@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="56" viewBox="0 0 130 56">
+  <rect x="4" y="8" width="122" height="44" rx="22" fill="#991b1b"/>
+  <rect x="4" y="4" width="122" height="44" rx="22" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+  <rect x="16" y="9" width="98" height="10" rx="5" fill="#ffffff" opacity="0.25"/>
+  <text x="65" y="33" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ffffff">FIRLAT!</text>
+</svg>

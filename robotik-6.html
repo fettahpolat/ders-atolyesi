@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 6 · Döngüler ve İlk Animasyonum: Canlı Akvaryum · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=73436cc0">
+<link rel="stylesheet" href="css/site.css?v=a797277a">
 
 </head>
 <body class="">
@@ -15,6 +15,7 @@
   </a>
   <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik ve Kodlamaya Giriş</a><i>/</i><span>Oturum 6</span></nav>
   <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
     <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
@@ -68,7 +69,7 @@
 
   <section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-6.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="assets/robotik/hafta06_canli_akvaryum.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-6.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="portfolyo.html?oturum=robotik-6&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta06_canli_akvaryum.sb3" download>Örnek .sb3 Dosyasını İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
@@ -81,9 +82,77 @@
     </div>
     <p class="std-tag"><b>Müfredat Referansı:</b> MEB TYMM BTY.6.6.1 – BTY.6.6.2 · Harvard Creative Computing Unit 2 (Animations) · MIT Scratch Animate Cards</p>
   </section>
+<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin <code>.svg</code> dosyasını seç!</p>
+    <div class="agrid"><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta06/dekor_akvaryum.svg" alt="Canlı Akvaryum" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Canlı Akvaryum</h4>
+        <p>Dekor Yükle ile akvaryum arka planını sahneye koy.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta06/dekor_akvaryum.svg" download="dekor_akvaryum.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta06/kukla_balik_turuncu.svg" alt="Turuncu Palyaço Balığı" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Turuncu Palyaço Balığı</h4>
+        <p>Boyutu 70 yap. Dönüş stilini 'sol-sağ' ayarlayacağız ki ters dönmesin!</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta06/kukla_balik_turuncu.svg" download="kukla_balik_turuncu.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta06/kukla_balik_mavi.svg" alt="Mavi Balık" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Mavi Balık</h4>
+        <p>Boyutu 65 yap. Farklı hızda yüzerek akvaryuma derinlik katar.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta06/kukla_balik_mavi.svg" download="kukla_balik_mavi.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/varliklar/hafta06/kukla_yengec.svg" alt="Yengeç" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Yengeç</h4>
+        <p>Boyutu 60 yap ve akvaryumun kum tabanına (y: -135) yerleştir.</p>
+        <a class="btn" href="assets/robotik/varliklar/hafta06/kukla_yengec.svg" download="kukla_yengec.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article></div>
+  </section>
+<section class="panel" id="adim-kod">
+    <h3>Adım Adım Kukla Kukla Kodlama Rehberi</h3>
+    <p class="note">Önce dekorları ve kuklaları sırayla yükle, sonra her kuklanın kendi kod bloğunu seçili kuklanın içine yerleştir.</p>
+    <div class="sglist"><article class="sgcard">
+      <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · Akvaryum Dekorunu ve 3 Kuklayı Yükle</h4><span class="sgtarget">Sahne + 3 Kukla</span></div></div>
+      <p class="sgdesc">Canlı Akvaryum dekorunu sahneye yükle. Sonra Turuncu Balık, Mavi Balık ve Yengeç kuklalarını indirip tek tek Scratch'e yükle.</p>
+      
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Turuncu Balığı Sürekli Yüzdür</h4><span class="sgtarget">Kukla: Turuncu Balık</span></div></div>
+      <p class="sgdesc">Başlangıç konumu ve dönüş stilini döngünün ÜSTÜNE koy. Döngünün içinde sürekli ilerleyip kenardan sekecek:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">-150</span> y: <span class="sb-val">50</span> konumuna git</div><div class="sb-blk sb-motion">dönüş stilini <span class="sb-val">sol-sağ</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">5</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.05</span> saniye bekle</div><div class="sb-blk sb-end">son</div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">3</span><div><h4>3. Adım · Mavi Balığa Farklı Hız ve Açı Ver</h4><span class="sgtarget">Kukla: Mavi Balık</span></div></div>
+      <p class="sgdesc">Mavi Balık kuklasını seç. Açıyı 75° yaparak hafif çapraz ve daha hızlı yüzmesini sağla:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">120</span> y: <span class="sb-val">-30</span> konumuna git</div><div class="sb-blk sb-motion"><span class="sb-val">75</span> yönüne yönel</div><div class="sb-blk sb-motion">dönüş stilini <span class="sb-val">sol-sağ</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">7</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-end">son</div></div>
+    </article><article class="sgcard">
+      <div class="sghead"><span class="sgno">4</span><div><h4>4. Adım · Yengeci Kumda Yürüt</h4><span class="sgtarget">Kukla: Yengeç</span></div></div>
+      <p class="sgdesc">Yengeç akvaryumun en altında (y: -135) sağa-sola yürüsün:</p>
+      <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">-100</span> y: <span class="sb-val">-135</span> konumuna git</div><div class="sb-blk sb-motion">dönüş stilini <span class="sb-val">sol-sağ</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">3</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-end">son</div></div>
+    </article></div>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir veya <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum=robotik-6&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/hafta06_canli_akvaryum.sb3" download>Hazır Örnek (.sb3) İndir</a>
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
 <section class="panel" id="kodlar">
-    <h3>Örnek Scratch 3.0 Kod Blokları</h3>
-    <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">-150</span> y: <span class="sb-val">40</span> konumuna git</div><div class="sb-blk sb-motion">dönüş stilini <span class="sb-val">sol-sağ</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">5</span> adım git</div><div class="sb-blk sb-looks sb-i1">sonraki kılık</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.15</span> saniye bekle</div><div class="sb-blk sb-end">son</div></div><p class="code-note">5. haftadan miras: 'x: -150 y: 40 konumuna git' bloğunu döngünün DIŞINA (üstüne) koyduk! Döngünün içine koysaydık balık hiç ilerleyemezdi!</p><p style="margin-top:12px"><a class="btn primary" href="assets/robotik/hafta06_canli_akvaryum.sb3" download>Örnek Scratch 3.0 (.sb3) dosyasını indir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğünü aç</a></p>
+    <h3>Dersin Ana Kod Özeti ve Mühendislik Notu</h3>
+    <p class="code-note">5. haftadan miras: 'x: -150 y: 40 konumuna git' bloğunu döngünün DIŞINA (üstüne) koyduk! Döngünün içine koysaydık balık hiç ilerleyemezdi!</p>
+    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">-150</span> y: <span class="sb-val">40</span> konumuna git</div><div class="sb-blk sb-motion">dönüş stilini <span class="sb-val">sol-sağ</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">5</span> adım git</div><div class="sb-blk sb-looks sb-i1">sonraki kılık</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">0.15</span> saniye bekle</div><div class="sb-blk sb-end">son</div></div></div></details>
   </section>
 <section class="panel">
     <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
@@ -124,7 +193,7 @@
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
 <script src="js/ayarlar.js?v=3771c904"></script>
-<script src="js/site.js?v=4589d1ea"></script>
+<script src="js/site.js?v=591e4457"></script>
 <script>initTeacherBar();</script>
 <script>initLinks();initFlow();</script>
 </body>

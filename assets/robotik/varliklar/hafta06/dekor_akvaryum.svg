@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="65%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#075985"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sea)"/>
+  <!-- Isik huzmeleri -->
+  <polygon points="70,0 130,0 180,320 90,320" fill="#ffffff" opacity="0.09"/>
+  <polygon points="240,0 300,0 350,320 260,320" fill="#ffffff" opacity="0.08"/>
+  <!-- Kum taban -->
+  <path d="M0,305 Q120,285 250,308 T480,295 L480,360 L0,360 Z" fill="#f3d59b"/>
+  <path d="M0,325 Q160,312 320,332 T480,320 L480,360 L0,360 Z" fill="#e5be76"/>
+  <!-- Yosunlar -->
+  <path d="M45,320 Q30,270 50,230 Q68,190 48,150" fill="none" stroke="#16a34a" stroke-width="11" stroke-linecap="round"/>
+  <path d="M72,325 Q90,285 70,245 Q55,215 78,180" fill="none" stroke="#22c55e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M415,315 Q395,265 420,220 Q440,185 412,145" fill="none" stroke="#15803d" stroke-width="11" stroke-linecap="round"/>
+  <path d="M442,320 Q458,280 438,240" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>
+  <!-- Kayalar -->
+  <ellipse cx="140" cy="322" rx="34" ry="15" fill="#64748b"/>
+  <ellipse cx="360" cy="318" rx="28" ry="13" fill="#475569"/>
+  <!-- Baloncuklar -->
+  <g fill="#e0f2fe" fill-opacity="0.45" stroke="#ffffff" stroke-width="1.5">
+    <circle cx="95" cy="210" r="7"/><circle cx="105" cy="175" r="5"/><circle cx="90" cy="140" r="9"/>
+    <circle cx="385" cy="195" r="8"/><circle cx="372" cy="155" r="5"/><circle cx="390" cy="110" r="10"/>
+  </g>
+</svg>

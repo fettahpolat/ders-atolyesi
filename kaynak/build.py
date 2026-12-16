@@ -70,6 +70,7 @@ def header(depth=0, crumbs=None):
   </a>
   {trail}
   <div class="tctl">
+    <a id="obtn" class="olink" href="{p}portfolyo.html">Öğrenci</a>
     <a class="tbadge" href="{p}panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
@@ -146,7 +147,12 @@ def build_index():
         count = len(groups[g])
         extra_btn = ""
         if "Bilgi Evleri" in g:
-            extra_btn = '<a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a>'
+            extra_btn = (
+                '<span class="cgbtns">'
+                '<a class="btn primary" href="portfolyo.html" style="font-size:14px;padding:7px 14px">Öğrenci Girişi &amp; Portfolyo</a> '
+                '<a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a>'
+                '</span>'
+            )
         sections.append(f"""  <section class="cgroup">
     <div class="cghead"><h2>{esc(g)}</h2><span>{count} ders</span>{extra_btn}</div>
     <div class="cards">{''.join(groups[g])}</div>
@@ -469,11 +475,73 @@ def spiral_html(d):
   </section>
 """
 
+def assets_pack_html(skey, d):
+    assets = d.get("assets")
+    if not assets:
+        return ""
+    cards = []
+    for a in assets:
+        tur = a["tur"]
+        cls = "dekor" if tur == "Dekor" else "kukla"
+        fname = os.path.basename(a["dosya"])
+        cards.append(f"""<article class="acard ac-{cls}">
+      <div class="athumb"><img src="{esc(a['dosya'])}" alt="{esc(a['ad'])}" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill {cls}">{esc(tur)}</span>
+        <h4>{esc(a['ad'])}</h4>
+        <p>{esc(a['ipucu'])}</p>
+        <a class="btn" href="{esc(a['dosya'])}" download="{esc(fname)}">⬇ {esc(tur)} İndir (.svg)</a>
+      </div>
+    </article>""")
+    return f"""<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin <code>.svg</code> dosyasını seç!</p>
+    <div class="agrid">{''.join(cards)}</div>
+  </section>
+"""
+
+def sprite_guides_html(skey, d):
+    guides = d.get("sprite_guides")
+    if not guides:
+        return ""
+    items = []
+    for idx, g in enumerate(guides, 1):
+        blk = render_blocks(g["blocks"]) if g.get("blocks") else ""
+        items.append(f"""<article class="sgcard">
+      <div class="sghead"><span class="sgno">{idx}</span><div><h4>{esc(g['adim'])}</h4><span class="sgtarget">{esc(g['hedef'])}</span></div></div>
+      <p class="sgdesc">{esc(g['aciklama'])}</p>
+      {blk}
+    </article>""")
+    sb3_btn = f' <a class="btn" href="{esc(d["sb3_file"])}" download>Hazır Örnek (.sb3) İndir</a>' if d.get("sb3_file") else ""
+    return f"""<section class="panel" id="adim-kod">
+    <h3>Adım Adım Kukla Kukla Kodlama Rehberi</h3>
+    <p class="note">Önce dekorları ve kuklaları sırayla yükle, sonra her kuklanın kendi kod bloğunu seçili kuklanın içine yerleştir.</p>
+    <div class="sglist">{''.join(items)}</div>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir veya <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a>{sb3_btn}
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
+"""
+
 def code_panel_html(skey, d):
     has_b = bool(d.get("blocks"))
     has_a = bool(d.get("arduino_code"))
     if not has_b and not has_a and not d.get("code_note"):
         return ""
+    if d.get("sprite_guides") and has_b and not has_a:
+        note = f'<p class="code-note">{esc(d["code_note"])}</p>' if d.get("code_note") else ""
+        return f"""<section class="panel" id="kodlar">
+    <h3>Dersin Ana Kod Özeti ve Mühendislik Notu</h3>
+    {note}
+    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px">{render_blocks(d["blocks"])}</div></details>
+  </section>
+"""
     cid = f"ard-{skey.replace('-', '')}"
     tabs = ""
     if has_b and has_a:
@@ -492,7 +560,9 @@ def code_panel_html(skey, d):
     note = f'<p class="code-note">{esc(d["code_note"])}</p>' if d.get("code_note") else ""
     sb3 = ""
     if d.get("sb3_file"):
-        sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="{esc(d["sb3_file"])}" download>Örnek Scratch 3.0 (.sb3) dosyasını indir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğünü aç</a></p>'
+        sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="{esc(d["sb3_file"])}" download>Örnek (.sb3) İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>'
+    elif d.get("course") == "robotik" and ("Scratch" in (d.get("tool") or "") or "Tinkercad" in (d.get("tool") or "")):
+        sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>'
     title = "Örnek Kod Blokları ve Arduino C++ Karşılığı" if (has_b and has_a) else ("Örnek Scratch 3.0 Kod Blokları" if has_b else "Atölye Kod Notu")
     return f"""<section class="panel" id="kodlar">
     <h3>{title}</h3>
@@ -578,7 +648,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{spiral_html(d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -1136,6 +1206,16 @@ def build_rapor():
     return page("Raporlar", body, extra_head=HESAP_CSS,
                 script='<script src="js/hesap.js"></script><script src="js/sinif.js"></script><script>initRapor();</script>')
 
+def build_portfolyo():
+    body = f"""{header(0, [("Öğrenci Portfolyosu", None)])}
+<main class="wrap hesap portf">
+  <p id="og-yuk" class="note">Yükleniyor…</p>
+  <div id="og" hidden></div>
+</main>
+{FOOT}"""
+    return page("Öğrenci Profili & Scratch Portfolyosu", body, extra_head=HESAP_CSS,
+                script='<script src="js/hesap.js"></script><script src="js/ogrenci.js"></script><script>initOgrenci();</script>')
+
 HESAP_CSS = """<style>
 .hesap{max-width:980px}
 .hkart,.pkart{background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:16px;padding:20px 22px;margin:18px 0}
@@ -1402,6 +1482,7 @@ def main():
     files["panel.html"] = build_panel()
     files["sinif.html"] = build_sinif()
     files["rapor.html"] = build_rapor()
+    files["portfolyo.html"] = build_portfolyo()
     files["sunum.html"] = build_sunum()
     files["js/ayarlar.js"] = build_ayarlar()
     files["supabase/02_katalog.sql"] = build_katalog_sql()
@@ -1415,7 +1496,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/sinif.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/sinif.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
