@@ -701,4 +701,20 @@ body:not(.tmode) .flow{display:none}
   .no-print{display:none!important}
 }
 
+/* ---------- ogrenci tam kayit formu ve duzenleme karti ---------- */
+.ogr-form-kutu{background:#f8fbff;border:1px solid #d5e3f3;border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.ogr-form-kutu label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.ogr-form-kutu input[type=text],.ogr-form-kutu input[type=date],.ogr-form-kutu input[type=tel],.ogr-form-kutu input[type=number]{
+  font:inherit;font-size:14.5px;font-weight:400;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);width:100%}
+.ogr-form-kutu input:focus{outline:2px solid #93c5fd;border-color:#2563eb}
+.ogr-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.ogr-grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:12px}
+.chip-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chip-btn{font:inherit;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid #bfdbfe;
+  background:#eff6ff;color:#1e40af;cursor:pointer;transition:all .12s}
+.chip-btn:hover{background:#2563eb;color:#fff;border-color:#2563eb}
+.ogr-meta{font-size:13px;color:var(--ink2);line-height:1.45;margin:2px 0}
+.ogr-meta b{color:var(--ink)}
+.duzen-satir td{background:#f1f5f9;padding:8px 10px!important}
+
 

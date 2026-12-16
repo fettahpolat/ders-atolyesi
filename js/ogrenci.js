@@ -206,7 +206,7 @@
           '<div class="ilerleme" style="margin-top:0"><b>' + hx(sbInfo.kurum_ad ? sbInfo.kurum_ad + ' · ' : '') +
           hx(sbInfo.ad) + '</b><br><small>' + hx(sbInfo.ders_ad) + ' (' + hx(sbInfo.sinif_kodu) + ')</small></div>' +
           (ogrList.length
-            ? '<div class="og-step"><b>2. Listeden kendi adını seç:</b><div class="og-list">' +
+            ? '<div class="og-step"><b>2. Listeden adını soyadını seç:</b><div class="og-list">' +
               ogrList.map(function (o) {
                 return '<button type="button" class="og-pick' + (S.secOgrId === o.id ? ' on' : '') + '" data-a="ogr-sec" data-id="' + o.id + '">' +
                   '<span>' + hx(o.gorunen_ad) + '</span><small>' + hx(o.etiket) + '</small></button>';
@@ -224,7 +224,7 @@
       return '<section class="pkart og-login">' +
         '<span class="rozet">Öğrenci Girişi · KVKK Korumalı</span>' +
         '<h1 style="margin:8px 0 4px;font-size:25px">Öğrenci Profili ve Portfolyo</h1>' +
-        '<p class="note">Bilgi evini ve öğretmeninin tahtaya yazdığı <b>Sınıf Kodunu</b> gir, listeden adını seç ve 4 haneli PIN kodunla kendi ders profilini aç.</p>' +
+        '<p class="note">Bilgi evini ve öğretmeninin tahtaya yazdığı <b>Sınıf Kodunu</b> gir, listeden adını soyadını seç ve 4 haneli PIN kodunla kendi ders profilini aç.</p>' +
         (S.hata ? '<p class="hmsg hata">' + hx(S.hata) + '</p>' : '') +
         '<form id="og-kod-form" class="hform" style="margin-top:14px">' +
           kSec +
@@ -440,11 +440,17 @@
       var rozetSayi = pr.filter(function (x) { return !!x.rozet; }).length;
       var yuzY = yk.yuzde, yuzK = kz.yuzde;
 
+      var ogrEk = [];
+      if (P.ogrenci.onceki_bilgiler) ogrEk.push('<span class="pr-stat">🎯 Ön bilgi: ' + hx(P.ogrenci.onceki_bilgiler) + '</span>');
+      if (P.ogrenci.yarismalar) ogrEk.push('<span class="pr-stat" style="background:#fef3c7;color:#92400e">🏆 Yarışmalarım: ' + hx(P.ogrenci.yarismalar) + '</span>');
+
       var baslik = '<section class="pkart">' +
         '<div class="pbas">' +
           '<div><span class="rozet ok">Derste Giriş Yapıldı ✓</span>' +
+          (P.ogrenci.yas != null ? ' <span class="rozet">' + P.ogrenci.yas + ' yaş</span>' : '') +
           '<h1 style="margin:6px 0 2px">' + hx(P.ogrenci.gorunen_ad) + ' <small style="font-size:15px;color:var(--mut,#667)">(' + hx(P.ogrenci.etiket) + ')</small></h1>' +
-          '<p class="note" style="margin:0">' + hx(P.sube.kurum_ad ? P.sube.kurum_ad + ' · ' : '') + hx(P.sube.ad) + ' · ' + hx(P.ders.ad) + '</p></div>' +
+          '<p class="note" style="margin:0">' + hx(P.sube.kurum_ad ? P.sube.kurum_ad + ' · ' : '') + hx(P.sube.ad) + ' · ' + hx(P.ders.ad) + '</p>' +
+          (ogrEk.length ? '<div class="pr-meta" style="margin-top:8px">' + ogrEk.join('') + '</div>' : '') + '</div>' +
           '<span style="flex:1"></span>' +
           (P.sube.guncel_kod ? '<a class="btn primary" href="' + hx(P.sube.guncel_kod) + '.html">Bu Haftanın Dersi (Oturum ' + P.sube.guncel_no + ')</a>' : '') +
           '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>' +

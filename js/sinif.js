@@ -52,7 +52,23 @@ document.addEventListener('click', function (e) {
 });
 
 var ROZETLER = ['Yıldız Kodlayıcı', 'Yaratıcı Tasarım', 'Hata Avcısı', 'Süper Paylaşım', 'Takım Kaptanı'];
-function ogrAd(o) { return o ? (o.gorunen_ad ? o.gorunen_ad + ' (' + o.etiket + ')' : o.etiket) : '?'; }
+var ONCEKI_SECENEK = ['İlk kez katılıyor', 'Scratch', 'Code.org', 'Tinkercad 3D', 'Arduino', 'mBot2', 'Micro:bit', 'Python'];
+function ogrTamAd(o) { return o ? (o.ad_soyad || o.gorunen_ad || o.etiket) : '?'; }
+function ogrAd(o) {
+  if (!o) return '?';
+  var ad = o.ad_soyad || o.gorunen_ad;
+  return ad ? ad + ' (' + o.etiket + ')' : o.etiket;
+}
+function yasHesapla(d) {
+  if (!d) return null;
+  var p = String(d).slice(0, 10).split('-');
+  if (p.length !== 3) return null;
+  var y = +p[0], m = +p[1] - 1, g = +p[2];
+  if (!y || isNaN(m) || isNaN(g)) return null;
+  var bug = new Date(), yas = bug.getFullYear() - y;
+  if (bug.getMonth() < m || (bug.getMonth() === m && bug.getDate() < g)) yas--;
+  return yas >= 0 && yas < 100 ? yas : null;
+}
 function saatYaz(iso) {
   if (!iso) return '';
   try { return new Date(iso).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
@@ -70,7 +86,7 @@ function indirB64(b64, ad) {
 function initSinif() {
   var kok = document.getElementById('sn'), yuk = document.getElementById('sn-yuk');
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
-  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {}, giris: {}, pinKart: false, prOgr: '', prOt: '' };
+  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {}, giris: {}, pinKart: false, duzenOgr: null, prOgr: '', prOt: '' };
   var oniz = '';
 
   function sec(q) { return q.then(function (r) { if (r.error) throw r.error; return r.data || []; }); }
@@ -106,8 +122,13 @@ function initSinif() {
       V.subeler.forEach(function (s) { if (dIds.indexOf(s.ders_id) < 0) dIds.push(s.ders_id); });
       var sIds = V.subeler.map(function (s) { return s.id; });
       var ogrQ = sIds.length
-        ? sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, pin, aktif, olusturma').in('sube_id', sIds).order('etiket'))
-            .catch(function () { return sec(sb.from('ogrenciler').select('id, sube_id, etiket, aktif, olusturma').in('sube_id', sIds).order('etiket')); })
+        ? sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, ad_soyad, dogum_tarihi, veli_telefon, onceki_bilgiler, yarismalar, pin, aktif, olusturma').in('sube_id', sIds).order('etiket'))
+            .then(function (r) { V.ogrDetayVar = true; return r; })
+            .catch(function () {
+              V.ogrDetayVar = false;
+              return sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, pin, aktif, olusturma').in('sube_id', sIds).order('etiket'))
+                .catch(function () { return sec(sb.from('ogrenciler').select('id, sube_id, etiket, aktif, olusturma').in('sube_id', sIds).order('etiket')); });
+            })
         : [];
       var prjQ = sIds.length
         ? sec(sb.from('ogrenci_projeleri').select('id, ogrenci_id, sube_id, oturum_id, baslik, dosya_adi, tur, boyut, ozet, link, seviye, ogretmen_notu, rozet, olusturma')
@@ -184,8 +205,7 @@ function initSinif() {
     if (oniz) h.push(onizBanner(oniz));
     h.push('<section class="pkart"><div class="pbas"><h1>Sınıflarım</h1><span style="flex:1"></span>' +
       '<a class="btn" href="rapor.html">Raporlar</a> <a class="btn" href="panel.html">Panel</a></div>' +
-      '<p class="kvkk"><b>Öğrenci bilgisi:</b> Öğrencinin adını soyadını yazma. Sistem her öğrenciye bir kod verir (Ö01, Ö02…). ' +
-      'İstersen baş harf (A.Y.) kullanabilirsin. Kodun kime ait olduğunu kendi defterinde tut.</p></section>');
+      '<p class="kvkk"><b>Veli KVKK Onaylı Öğrenci Kaydı:</b> Ad-soyad, doğum tarihi/yaş, veli telefon numarası, ön bilgi ve yarışma geçmişi yalnızca yetkili öğretmen ve yöneticilere görünür. Öğrenci giriş ekranında (<code>portfolyo.html</code>) veli telefonu ve doğum tarihi kesinlikle paylaşılmaz.</p></section>');
 
     var acik = V.dersler.filter(function (d) { return V.benimDers.indexOf(d.id) >= 0; });
     var satir = V.subeler.map(function (s) {
@@ -308,20 +328,10 @@ function initSinif() {
     return out;
   }
   function bolumOgr() {
-    var s = sube(), liste = subeOgr(), pinVar = liste.some(function (o) { return 'pin' in o; }) || (s && 'sinif_kodu' in s);
-    var satir = liste.map(function (o) {
-      return '<tr' + (o.aktif ? '' : ' class="pasif"') + '>' +
-        '<td><input type="text" value="' + hx(o.etiket) + '" maxlength="8" data-etiket="' + o.id + '" aria-label="Öğrenci kodu" style="width:86px"></td>' +
-        (pinVar
-          ? '<td><input type="text" value="' + hx(o.gorunen_ad || '') + '" maxlength="24" data-gad="' + o.id + '" placeholder="Örn. Ahmet Y." aria-label="Görünen ad" style="width:155px"></td>' +
-            '<td><input type="text" value="' + hx(o.pin || '') + '" maxlength="4" pattern="[0-9]{4}" data-pin="' + o.id + '" aria-label="4 haneli PIN" style="width:78px;text-align:center;font-weight:700;letter-spacing:.12em"></td>'
-          : '') +
-        '<td>' + (o.aktif ? '' : '<span class="rozet red">Listeden çıktı</span>') + '</td>' +
-        '<td class="act"><button class="btn" data-a="ogr-kaydet" data-id="' + o.id + '" type="button">Kaydet</button> ' +
-        (o.aktif
-          ? '<button class="btn" data-a="ogr-cikar" data-id="' + o.id + '" type="button">Çıkar</button>'
-          : '<button class="btn" data-a="ogr-geri" data-id="' + o.id + '" type="button">Geri al</button>') + '</td></tr>';
-    }).join('');
+    var s = sube(), liste = subeOgr();
+    var pinVar = liste.some(function (o) { return 'pin' in o; }) || (s && 'sinif_kodu' in s);
+    var detayVar = V.ogrDetayVar !== false;
+
     if (!daYetki(P, 'sinif_yonet')) return liste.length
       ? '<p class="note">' + liste.filter(function (o) { return o.aktif; }).map(function (o) { return hx(ogrAd(o)); }).join(', ') + '</p>'
       : '<p class="pbos">Bu şubede öğrenci yok.</p>';
@@ -335,21 +345,90 @@ function initSinif() {
         '<button class="btn no-print" type="button" data-a="pin-kartlar">Kapat</button></div>' +
         '<p class="note no-print" style="margin:4px 0 0">Bu kartları kesip öğrencilere dağıtabilirsin. Giriş adresi: <b>portfolyo.html</b></p>' +
         '<div class="pin-kartlar">' + aktifler.map(function (o) {
-          return '<div class="pin-kart"><small>' + hx(s.ad) + '</small><b>' + hx(o.gorunen_ad || o.etiket) + '</b>' +
+          return '<div class="pin-kart"><small>' + hx(s.ad) + '</small><b>' + hx(ogrTamAd(o)) + '</b>' +
             '<small>Sınıf Kodu: <b>' + hx(s.sinif_kodu || '—') + '</b></small><br>PIN: <code>' + hx(o.pin || '----') + '</code></div>';
         }).join('') + '</div></div>';
     }
 
-    return '<div class="ekle-kutu"><b>Öğrenci ekle</b>' +
-      (pinVar ? '<label><input type="radio" name="kip" value="ad" checked> Ad + Baş Harf (KVKK): <input type="text" id="ogr-gad" maxlength="24" placeholder="Örn. Ahmet Y." style="width:155px"></label>' : '') +
-      '<label><input type="radio" name="kip" value="kod"' + (pinVar ? '' : ' checked') + '> Toplu kod: <input type="number" id="ogr-sayi" min="1" max="40" value="1" style="width:66px"> öğrenci</label>' +
-      '<label><input type="radio" name="kip" value="bas"> Baş harfler: <input type="text" id="ogr-bas" maxlength="8" placeholder="A.Y." style="width:92px"></label>' +
-      '<button class="btn primary" data-a="ogr-ekle" type="button">Ekle</button>' +
-      (pinVar && liste.length ? '<button class="btn" data-a="pin-kartlar" type="button">🪪 Giriş Kartları</button>' : '') + '</div>' +
-      kartHtml +
-      (satir ? '<div style="overflow-x:auto"><table class="ptab"><tr><th>Kod</th>' + (pinVar ? '<th>Görünen Ad (KVKK)</th><th>4 Haneli PIN</th>' : '') + '<th></th><th></th></tr>' + satir + '</table></div>'
-        : '<p class="pbos">Bu şubede öğrenci yok.</p>') +
-      '<p class="note">KVKK için tam soyad yazma; yalnızca “Ahmet Y.” gibi ad + soyad baş harfi kullan. Her öğrencinin 4 haneli PIN kodu otomatik üretilir, istediğin gibi değiştirebilirsin.</p>';
+    var cipHtml = ONCEKI_SECENEK.map(function (c) {
+      return '<button type="button" class="chip-btn" data-chip="' + hx(c) + '" data-hedef="ogr-onceki">+ ' + hx(c) + '</button>';
+    }).join('');
+
+    var ekleForm = detayVar
+      ? '<div class="ogr-form-kutu">' +
+        '<div class="pbas" style="margin-bottom:10px"><b>Yeni Öğrenci Ekle</b><span style="flex:1"></span>' +
+        (pinVar && liste.length ? '<button class="btn" data-a="pin-kartlar" type="button">🪪 Giriş Kartları</button>' : '') + '</div>' +
+        '<div class="ogr-grid">' +
+          '<label>Ad Soyad *<input type="text" id="ogr-adsoyad" maxlength="80" placeholder="Örn. Ahmet Yılmaz"></label>' +
+          '<label>Tam Doğum Tarihi <span id="ogr-yas-oniz" class="rozet" style="margin-left:6px;display:none"></span>' +
+            '<input type="date" id="ogr-dogum" max="' + bugun() + '"></label>' +
+          '<label>Veli Telefon Numarası<input type="tel" id="ogr-tel" maxlength="25" placeholder="Örn. 0532 123 45 67"></label>' +
+        '</div>' +
+        '<div class="ogr-grid2">' +
+          '<label>Daha Önce Neler Öğrenmiş?<input type="text" id="ogr-onceki" maxlength="500" placeholder="Örn. Scratch başlangıç, Code.org, Tinkercad">' +
+            '<span class="chip-row">' + cipHtml + '</span></label>' +
+          '<label>Katıldığı Yarışmalar<input type="text" id="ogr-yarisma" maxlength="500" placeholder="Örn. Bilge Kunduz 2026, TEKNOFEST ön eleme"></label>' +
+        '</div>' +
+        '<div class="ad-duzen" style="margin-top:10px">' +
+          '<button class="btn primary" data-a="ogr-ekle-tam" type="button">+ Öğrenciyi Kaydet</button>' +
+          '<details style="display:inline-block"><summary style="cursor:pointer;font-size:13.5px;color:#004891;padding:6px 8px">Toplu hızlı kod ekle (Ö01, Ö02…)</summary>' +
+            '<div class="ad-duzen" style="margin-top:6px"><input type="number" id="ogr-sayi" min="1" max="40" value="5" style="width:72px"> öğrenci ' +
+            '<button class="btn" data-a="ogr-ekle-toplu" type="button">Kodları Oluştur</button></div>' +
+          '</details>' +
+        '</div></div>'
+      : '<div class="ekle-kutu"><b>Öğrenci ekle</b>' +
+        '<label><input type="radio" name="kip" value="kod" checked> Toplu kod: <input type="number" id="ogr-sayi" min="1" max="40" value="1" style="width:66px"> öğrenci</label>' +
+        '<label><input type="radio" name="kip" value="bas"> Baş harfler: <input type="text" id="ogr-bas" maxlength="8" placeholder="A.Y." style="width:92px"></label>' +
+        '<button class="btn primary" data-a="ogr-ekle" type="button">Ekle</button></div>';
+
+    var satir = liste.map(function (o) {
+      var yas = yasHesapla(o.dogum_tarihi);
+      var telClean = (o.veli_telefon || '').replace(/[^0-9+]/g, '');
+      var acik = S.duzenOgr === o.id;
+      var duzenSatir = '';
+      if (acik) {
+        var dcip = ONCEKI_SECENEK.map(function (c) {
+          return '<button type="button" class="chip-btn" data-chip="' + hx(c) + '" data-hedef="d-onceki-' + o.id + '">+ ' + hx(c) + '</button>';
+        }).join('');
+        duzenSatir = '<tr class="duzen-satir"><td colspan="6"><div class="ogr-form-kutu" style="margin:4px 0">' +
+          '<div class="ogr-grid">' +
+            '<label>Ad Soyad<input type="text" data-adsoyad="' + o.id + '" maxlength="80" value="' + hx(o.ad_soyad || o.gorunen_ad || '') + '" placeholder="Ad Soyad"></label>' +
+            '<label>Kod<input type="text" data-etiket="' + o.id + '" maxlength="8" value="' + hx(o.etiket) + '"></label>' +
+            (pinVar ? '<label>4 Haneli PIN<input type="text" data-pin="' + o.id + '" maxlength="4" pattern="[0-9]{4}" value="' + hx(o.pin || '') + '"></label>' : '') +
+            '<label>Tam Doğum Tarihi' + (yas !== null ? ' <small>(' + yas + ' yaş)</small>' : '') +
+              '<input type="date" data-dogum="' + o.id + '" max="' + bugun() + '" value="' + hx(o.dogum_tarihi || '') + '"></label>' +
+            '<label>Veli Telefon Numarası<input type="tel" data-tel="' + o.id + '" maxlength="25" value="' + hx(o.veli_telefon || '') + '" placeholder="05XX XXX XX XX"></label>' +
+          '</div>' +
+          '<div class="ogr-grid2">' +
+            '<label>Daha Önce Neler Öğrenmiş?<input type="text" id="d-onceki-' + o.id + '" data-onceki="' + o.id + '" maxlength="500" value="' + hx(o.onceki_bilgiler || '') + '">' +
+              '<span class="chip-row">' + dcip + '</span></label>' +
+            '<label>Katıldığı Yarışmalar<input type="text" data-yarisma="' + o.id + '" maxlength="500" value="' + hx(o.yarismalar || '') + '"></label>' +
+          '</div>' +
+          '<div class="ad-duzen" style="margin-top:10px">' +
+            '<button class="btn primary" data-a="ogr-kaydet" data-id="' + o.id + '" type="button">Bilgileri Kaydet</button>' +
+            '<button class="btn" data-a="ogr-duzen-kapat" type="button">Vazgeç</button>' +
+          '</div></div></td></tr>';
+      }
+      var bilgiHtml = '';
+      if (o.onceki_bilgiler) bilgiHtml += '<div class="ogr-meta"><b>Ön bilgi:</b> ' + hx(o.onceki_bilgiler) + '</div>';
+      if (o.yarismalar) bilgiHtml += '<div class="ogr-meta"><b>🏆 Yarışmalar:</b> ' + hx(o.yarismalar) + '</div>';
+      return '<tr' + (o.aktif ? '' : ' class="pasif"') + '>' +
+        '<td><b>' + hx(ogrTamAd(o)) + '</b> <small style="color:var(--mut,#667)">(' + hx(o.etiket) + ')</small>' +
+          (o.aktif ? '' : ' <span class="rozet red">Çıktı</span>') + '</td>' +
+        '<td>' + (o.dogum_tarihi ? trTarih(o.dogum_tarihi) + (yas !== null ? '<br><span class="rozet">' + yas + ' yaş</span>' : '') : '<span class="pbos">—</span>') + '</td>' +
+        '<td>' + (o.veli_telefon ? '<a href="tel:' + hx(telClean) + '" style="white-space:nowrap;font-weight:600;text-decoration:none;color:#004891">📞 ' + hx(o.veli_telefon) + '</a>' : '<span class="pbos">—</span>') + '</td>' +
+        '<td>' + (bilgiHtml || '<span class="pbos">—</span>') + '</td>' +
+        (pinVar ? '<td><code style="font-size:15px;font-weight:800;letter-spacing:.12em">' + hx(o.pin || '—') + '</code></td>' : '<td>—</td>') +
+        '<td class="act"><button class="btn' + (acik ? ' primary' : '') + '" data-a="ogr-duzen" data-id="' + o.id + '" type="button">' + (acik ? 'Kapat' : 'Düzenle') + '</button> ' +
+        (o.aktif
+          ? '<button class="btn" data-a="ogr-cikar" data-id="' + o.id + '" type="button">Çıkar</button>'
+          : '<button class="btn" data-a="ogr-geri" data-id="' + o.id + '" type="button">Geri al</button>') + '</td></tr>' + duzenSatir;
+    }).join('');
+
+    return ekleForm + kartHtml +
+      (satir ? '<div style="overflow-x:auto"><table class="ptab"><tr><th>Öğrenci</th><th>Doğum Tarihi / Yaş</th><th>Veli Telefon</th><th>Ön Bilgi &amp; Yarışmalar</th><th>PIN</th><th></th></tr>' + satir + '</table></div>'
+        : '<p class="pbos">Bu şubede henüz öğrenci yok. Yukarıdaki formdan ilk öğrenciyi ekleyebilirsin.</p>') +
+      '<p class="note">Her öğrencinin 4 haneli giriş PIN’i otomatik üretilir; “Düzenle” düğmesiyle tüm bilgilerini ve PIN’ini istediğin zaman güncelleyebilirsin.</p>';
   }
 
   /* ---------- Yoklama */
@@ -603,6 +682,10 @@ function initSinif() {
     var t = e.target;
     if (t.id === 'y-tarih' && t.value) { S.tarih = t.value; S.konu = ''; yoklamaGetir().then(ciz).catch(hata); }
     else if (t.id === 'b-tarih' && t.value) { S.tarih = t.value; bittiGetir().then(ciz).catch(hata); }
+    else if (t.id === 'ogr-dogum') {
+      var yo = document.getElementById('ogr-yas-oniz'), y = yasHesapla(t.value);
+      if (yo) { yo.textContent = y !== null ? y + ' yaş' : ''; yo.style.display = y !== null ? 'inline-block' : 'none'; }
+    }
     else if (t.id === 'pr-ogr') { S.prOgr = t.value; ciz(); }
     else if (t.id === 'pr-ot') { S.prOt = t.value; ciz(); }
     else if (t.dataset.k === 'konu') {
@@ -613,13 +696,26 @@ function initSinif() {
     }
   });
   kok.addEventListener('click', function (e) {
+    var chip = e.target.closest('button[data-chip]');
+    if (chip) {
+      var hedef = document.getElementById(chip.dataset.hedef);
+      if (hedef) {
+        var val = chip.dataset.chip, cur = hedef.value.trim();
+        var parcalar = cur ? cur.split(',').map(function (x) { return x.trim(); }).filter(Boolean) : [];
+        if (parcalar.indexOf(val) < 0) parcalar.push(val);
+        hedef.value = parcalar.join(', ');
+      }
+      return;
+    }
     var b = e.target.closest('button[data-a]');
     if (!b) return;
     var a = b.dataset.a, id = b.dataset.id;
-    if (a === 'ac') { S.sube = id; S.sekme = ilkSekme(); S.prOgr = ''; S.prOt = ''; S.pinKart = false; sekmeGetir().then(ciz).catch(hata); return; }
-    if (a === 'sekme') { S.sekme = b.dataset.s; sekmeGetir().then(ciz).catch(hata); return; }
+    if (a === 'ac') { S.sube = id; S.sekme = ilkSekme(); S.prOgr = ''; S.prOt = ''; S.pinKart = false; S.duzenOgr = null; sekmeGetir().then(ciz).catch(hata); return; }
+    if (a === 'sekme') { S.sekme = b.dataset.s; S.duzenOgr = null; sekmeGetir().then(ciz).catch(hata); return; }
     if (a === 'tarih') { S.tarih = b.dataset.t; yoklamaGetir().then(ciz).catch(hata); return; }
     if (a === 'pin-kartlar') { S.pinKart = !S.pinKart; ciz(); return; }
+    if (a === 'ogr-duzen') { S.duzenOgr = S.duzenOgr === id ? null : id; ciz(); return; }
+    if (a === 'ogr-duzen-kapat') { S.duzenOgr = null; ciz(); return; }
     if (oniz) return;
     if (a === 'herkes-var') { kok.querySelectorAll('input[type=radio][value=var]').forEach(function (r) { r.checked = true; }); return; }
     if (a === 'giris-var') {
@@ -679,13 +775,29 @@ function initSinif() {
       var ilk = V.oturumlar.filter(function (o) { return o.ders_id === dId; })[0];
       is = sec(sb.from('subeler').insert({ ders_id: dId, ad: ad, ogretmen_id: P.id, kurum_id: kId, guncel_oturum_id: ilk ? ilk.id : null, baslangic: bugun() }).select('id'))
         .then(function (r) { if (r[0]) S.sube = r[0].id; });
-    } else if (a === 'ogr-ekle') {
-      var kip = (kok.querySelector('input[name=kip]:checked') || {}).value, rows;
-      if (kip === 'ad') {
-        var gad = (document.getElementById('ogr-gad').value || '').trim();
-        if (gad.length < 2 || gad.length > 24) { alert('Görünen ad 2–24 karakter olmalı (ör. Ahmet Y.).'); b.disabled = false; return; }
-        rows = [{ sube_id: S.sube, etiket: sonrakiKodlar(1)[0], gorunen_ad: gad }];
-      } else if (kip === 'bas') {
+    } else if (a === 'ogr-ekle-tam') {
+      var adSoy = (document.getElementById('ogr-adsoyad').value || '').trim();
+      var dogum = (document.getElementById('ogr-dogum').value || '').trim();
+      var tel = (document.getElementById('ogr-tel').value || '').trim();
+      var onceki = (document.getElementById('ogr-onceki').value || '').trim();
+      var yarisma = (document.getElementById('ogr-yarisma').value || '').trim();
+      if (adSoy.length < 2 || adSoy.length > 80) { alert('Öğrencinin adını ve soyadını yaz (en az 2 karakter).'); b.disabled = false; return; }
+      if (tel && (tel.length < 7 || tel.length > 25)) { alert('Veli telefon numarası 7–25 karakter olmalıdır.'); b.disabled = false; return; }
+      var yeniOgr = {
+        sube_id: S.sube,
+        etiket: sonrakiKodlar(1)[0],
+        ad_soyad: adSoy,
+        gorunen_ad: adSoy.slice(0, 24),
+        dogum_tarihi: dogum || null,
+        veli_telefon: tel || null,
+        onceki_bilgiler: onceki || null,
+        yarismalar: yarisma || null
+      };
+      is = sec(sb.from('ogrenciler').insert([yeniOgr]).select('id'));
+      mesaj = adSoy + ' eklendi ✓';
+    } else if (a === 'ogr-ekle-toplu' || a === 'ogr-ekle') {
+      var kip = a === 'ogr-ekle-toplu' ? 'kod' : (kok.querySelector('input[name=kip]:checked') || {}).value, rows;
+      if (kip === 'bas') {
         var e2 = document.getElementById('ogr-bas').value.trim().toLocaleUpperCase('tr-TR');
         if (!ETIKET_RE.test(e2)) { alert('Baş harfleri en çok 8 karakterle yaz, örnek: A.Y.'); b.disabled = false; return; }
         rows = [{ sube_id: S.sube, etiket: e2 }];
@@ -698,19 +810,35 @@ function initSinif() {
       var inp = kok.querySelector('input[data-etiket="' + id + '"]'), v = inp.value.trim().toLocaleUpperCase('tr-TR');
       if (!ETIKET_RE.test(v)) { alert('Kod en çok 8 karakter olmalı: büyük harf, rakam, nokta.'); b.disabled = false; return; }
       var upd = { etiket: v };
-      var gadEl = kok.querySelector('input[data-gad="' + id + '"]');
+      var adEl = kok.querySelector('input[data-adsoyad="' + id + '"]');
       var pinEl = kok.querySelector('input[data-pin="' + id + '"]');
-      if (gadEl) {
-        var gv = gadEl.value.trim();
-        if (gv && (gv.length < 2 || gv.length > 24)) { alert('Görünen ad 2–24 karakter olmalı (ör. Ahmet Y.).'); b.disabled = false; return; }
-        upd.gorunen_ad = gv || null;
+      var dgEl = kok.querySelector('input[data-dogum="' + id + '"]');
+      var tlEl = kok.querySelector('input[data-tel="' + id + '"]');
+      var onEl = kok.querySelector('input[data-onceki="' + id + '"]');
+      var yrEl = kok.querySelector('input[data-yarisma="' + id + '"]');
+      if (adEl) {
+        var av = adEl.value.trim();
+        if (av && (av.length < 2 || av.length > 80)) { alert('Ad Soyad 2–80 karakter olmalıdır.'); b.disabled = false; return; }
+        if (V.ogrDetayVar !== false) upd.ad_soyad = av || null;
+        upd.gorunen_ad = av ? av.slice(0, 24) : null;
       }
       if (pinEl) {
         var pv = pinEl.value.trim();
         if (!/^[0-9]{4}$/.test(pv)) { alert('PIN kodu tam 4 rakamdan oluşmalıdır (ör. 4821).'); b.disabled = false; return; }
         upd.pin = pv;
       }
-      is = sec(sb.from('ogrenciler').update(upd).eq('id', id).select('id'));
+      if (V.ogrDetayVar !== false) {
+        if (dgEl) upd.dogum_tarihi = dgEl.value.trim() || null;
+        if (tlEl) {
+          var tv = tlEl.value.trim();
+          if (tv && (tv.length < 7 || tv.length > 25)) { alert('Veli telefon numarası 7–25 karakter olmalıdır.'); b.disabled = false; return; }
+          upd.veli_telefon = tv || null;
+        }
+        if (onEl) upd.onceki_bilgiler = onEl.value.trim() || null;
+        if (yrEl) upd.yarismalar = yrEl.value.trim() || null;
+      }
+      is = sec(sb.from('ogrenciler').update(upd).eq('id', id).select('id')).then(function () { S.duzenOgr = null; });
+      mesaj = 'Öğrenci bilgileri güncellendi ✓';
     } else if (a === 'ogr-cikar' || a === 'ogr-geri') {
       is = sec(sb.from('ogrenciler').update({ aktif: a === 'ogr-geri' }).eq('id', id).select('id'));
     } else if (a === 'yok-kaydet') {
@@ -838,8 +966,11 @@ function initRapor() {
       return Promise.all([
         adlar,
         parca(sIds, function (p) {
-          return sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, aktif').in('sube_id', p))
-            .catch(function () { return sec(sb.from('ogrenciler').select('id, sube_id, etiket, aktif').in('sube_id', p)); });
+          return sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, ad_soyad, dogum_tarihi, veli_telefon, onceki_bilgiler, yarismalar, aktif').in('sube_id', p))
+            .catch(function () {
+              return sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, aktif').in('sube_id', p))
+                .catch(function () { return sec(sb.from('ogrenciler').select('id, sube_id, etiket, aktif').in('sube_id', p)); });
+            });
         }),
         parca(sIds, function (p) { return sec(sb.from('yoklamalar').select('id, sube_id, tarih').in('sube_id', p)); }),
         parca(sIds, function (p) {
@@ -1001,10 +1132,18 @@ function initRapor() {
       var oMap = {}; V.oturumlar.forEach(function (o) { oMap[o.id] = o; });
       var sMap = {}; subeler.forEach(function (s) { sMap[s.id] = s; });
       var os = Object.keys(R.ogrenci).map(function (id) { return R.ogrenci[id]; }).sort(function (a, b) {
-        return (a.o.gorunen_ad || a.o.etiket).localeCompare((b.o.gorunen_ad || b.o.etiket), 'tr');
+        return ogrTamAd(a.o).localeCompare(ogrTamAd(b.o), 'tr');
       }).map(function (g) {
         var k = yuzde(g.var, g.isaret);
         var hak = g.deg ? Math.round(100 * (g.bil + g.kis * 0.5) / g.deg) : null;
+        var yas = yasHesapla(g.o.dogum_tarihi);
+        var telClean = (g.o.veli_telefon || '').replace(/[^0-9+]/g, '');
+        var profilEk = [];
+        if (yas !== null) profilEk.push(yas + ' yaş');
+        if (g.o.veli_telefon) profilEk.push('<a href="tel:' + hx(telClean) + '" style="color:#004891;text-decoration:none">📞 ' + hx(g.o.veli_telefon) + '</a>');
+        var metaEk = '';
+        if (g.o.onceki_bilgiler) metaEk += '<div class="ogr-meta"><b>Ön bilgi:</b> ' + hx(g.o.onceki_bilgiler) + '</div>';
+        if (g.o.yarismalar) metaEk += '<div class="ogr-meta"><b>🏆 Yarışma:</b> ' + hx(g.o.yarismalar) + '</div>';
         var detay = g.konular.length
           ? '<details style="margin-top:4px"><summary style="cursor:pointer;font-size:12.5px;color:#004891">Konu detayı (' + g.deg + ')</summary><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">' +
             g.konular.slice().sort(function (a, b) { return ((oMap[a.oturum_id] || {}).no || 0) - ((oMap[b.oturum_id] || {}).no || 0); }).map(function (x) {
@@ -1014,7 +1153,9 @@ function initRapor() {
             }).join('') + '</div></details>'
           : '';
         return '<tr' + (g.o.aktif ? '' : ' class="pasif"') + '>' +
-          '<td><b>' + hx(ogrAd(g.o)) + '</b>' + (subeler.length > 1 && sMap[g.o.sube_id] ? '<br><small>' + hx(sMap[g.o.sube_id].ad) + '</small>' : '') + detay + '</td>' +
+          '<td><b>' + hx(ogrAd(g.o)) + '</b>' + (subeler.length > 1 && sMap[g.o.sube_id] ? ' <small>· ' + hx(sMap[g.o.sube_id].ad) + '</small>' : '') +
+          (profilEk.length ? '<div style="font-size:12.5px;color:var(--mut,#667);margin-top:2px">' + profilEk.join(' · ') + '</div>' : '') +
+          metaEk + detay + '</td>' +
           '<td' + (k !== null && k < 70 ? ' class="dusuk"' : '') + '>' + (k === null ? '—' : '<b>' + k + '%</b> <small>(' + g.var + '/' + g.isaret + ')</small>') + '</td>' +
           '<td>' + (hak === null ? '—' : '<b>' + hak + '%</b> <small>(' + g.bil + ' biliyor · ' + g.kis + ' kısmen)</small>') + '</td>' +
           '<td>' + (g.katN ? KATILIM_AD[Math.round(g.katT / g.katN)] : '—') + '</td>' +

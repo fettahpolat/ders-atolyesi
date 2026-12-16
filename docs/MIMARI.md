@@ -216,7 +216,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `kurumlar` | ad (benzersiz), aktif |
 | `kurum_uyeleri` | kurum × kişi × görev (`ogretmen` / `yonetici`) |
 | `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
-| `ogrenciler` | KVKK: kısa kod (`etiket`: Ö01), isteğe bağlı Ad + Soyad Baş Harfi (`gorunen_ad`: Ahmet Y.) ve 4 haneli `pin` (09; anon erişemez) |
+| `ogrenciler` | Veli KVKK onaylı öğrenci kaydı: kısa kod (`etiket`: Ö01), `ad_soyad`, `gorunen_ad`, `dogum_tarihi`, `veli_telefon`, `onceki_bilgiler`, `yarismalar` ve 4 haneli `pin` (09–10; `anon` erişemez) |
 | `ogrenci_oturumlari` | Öğrenci giriş token'ları (14 gün geçerli, yalnızca SECURITY DEFINER RPC'lerle erişilir) (09) |
 | `ogrenci_giris_yoklama` | Öğrenci profilini açtığında otomatik oluşan günlük giriş kaydı; öğretmen `sinif.html`'de onaylar (09) |
 | `ogrenci_projeleri`, `ogrenci_proje_dosya` | Öğrencinin yüklediği `.sb3` / `.stl` / Tinkercad portfolyo projeleri (≤4 MB), otomatik `.sb3` özeti, öğretmen puanı/notu/rozeti (09) |
@@ -274,6 +274,12 @@ kurum yöneticisini de kapsar.
 - Öğretmen RPC'leri (`authenticated`): `sube_sinif_kodu_guncelle(p_sube_id, p_yeni_kod)`,
   `ogretmen_proje_degerlendir(p_proje_id, p_seviye, p_not, p_rozet)` (projeye not/rozet verir ve ilgili oturum kazanımını otomatik eşitler).
 
+10 ile gelenler (`supabase/10_ogrenci_bilgi.sql` — veli KVKK onaylı tam öğrenci kartı):
+
+- `ogrenciler` sütunları: `ad_soyad`, `dogum_tarihi`, `veli_telefon`, `onceki_bilgiler`, `yarismalar`.
+- `ogr_sube_dogrula`: sınıf kodunu giren öğrenciye seçici listede `ad_soyad` gösterir; `veli_telefon`, `dogum_tarihi`, `onceki_bilgiler`, `yarismalar` ve `pin` alanlarını `anon` istemciye **asla** dönmez.
+- `ogr_profil`: PIN ile oturum açan öğrencinin kendi profilinde `ad_soyad`, hesaplanan `yas`, `onceki_bilgiler` ve `yarismalar` alanlarını döner; `veli_telefon` yalnızca girişli öğretmenlerin `sinif.html` ve `rapor.html` ekranlarında görünür.
+
 ### 5.3 RLS özeti
 
 - Katalog: herkes okur, yazma `katalog_duzenle` ya da tam yetki.
@@ -290,10 +296,11 @@ kurum yöneticisini de kapsar.
 - Storage "sunumlar": yükleme yalnız kendi klasörüne (`<uid>/<uuid>.pdf`),
   okuma kendi klasörü ya da görebildiği sunumun dosyası, silme kendi
   klasörü. Kova gizli, yalnız `application/pdf`, 50 MB.
-- Öğrenci portfolyo & giriş yoklaması (09): `anon` doğrudan hiçbir tabloyu
-  okuyamaz/yazamaz; tüm öğrenci erişimi `SECURITY DEFINER` RPC'lerle sınıf
-  kodu + PIN + token doğrulamasıyla yapılır. Öğretmenler kendi şubelerini
-  `subeyi_gorur_mu` / `subede_yetkim` üzerinden görür ve değerlendirir.
+- Öğrenci portfolyo, tam öğrenci kartı & giriş yoklaması (09–10): `anon`
+  doğrudan hiçbir tabloyu okuyamaz/yazamaz; tüm öğrenci erişimi
+  `SECURITY DEFINER` RPC'lerle sınıf kodu + PIN + token doğrulamasıyla
+  yapılır. `veli_telefon` ve `dogum_tarihi` yalnızca `authenticated`
+  öğretmen/yönetici RLS'i (`subeyi_gorur_mu` / `subede_yetkim`) ile okunur.
 - Öneri: gönderen kendininkini görür; `oneri_yonet` hepsini görür.
 - İşlem kaydı: `kayit_gor`.
 - Ders: `INSERT ... RETURNING` SELECT kuralını da denetler; SELECT kuralları
@@ -301,10 +308,10 @@ kurum yöneticisini de kapsar.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09`. 05–09
-tekrar çalıştırılabilir. 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10`.
+05–10 tekrar çalıştırılabilir. 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`10_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`11_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
