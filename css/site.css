@@ -535,31 +535,107 @@ body:not(.tmode) .flow{display:none}
 .f120-card p{margin:0;font-size:14.5px;line-height:1.48;color:var(--ink2)}
 @media(max-width:760px){.flow120{grid-template-columns:1fr}}
 
-/* ---------- gorsel Scratch 3.0 bloklari ---------- */
-.sb-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px;
-  padding:16px 18px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+/* ---------- gercek Scratch 3.0 bloklari (sapka, yapboz girintisi, C-blok, altigen kosul) ---------- */
+.sb-stack{display:flex;flex-direction:column;align-items:flex-start;gap:0;
+  padding:20px 20px 18px;background:#f8fafc;
+  background-image:radial-gradient(#cbd5e1 1px,transparent 1px);background-size:18px 18px;
+  border:1px solid var(--line);border-radius:14px;overflow-x:auto;
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+
+/* Kategori renk degiskenleri (Resmi Scratch 3.0 paleti) */
+.sb-events{--sb-bg:#FFBF00;--sb-bd:#CC9900;--sb-dk:rgba(0,0,0,.14)}
+.sb-motion{--sb-bg:#4C97FF;--sb-bd:#3373CC;--sb-dk:rgba(0,0,0,.15)}
+.sb-looks{--sb-bg:#9966FF;--sb-bd:#774DCB;--sb-dk:rgba(0,0,0,.16)}
+.sb-sound{--sb-bg:#CF63CF;--sb-bd:#BD42BD;--sb-dk:rgba(0,0,0,.15)}
+.sb-control{--sb-bg:#FFAB19;--sb-bd:#CF8B17;--sb-dk:rgba(0,0,0,.14)}
+.sb-sensing{--sb-bg:#5CB1D6;--sb-bd:#2E8EB8;--sb-dk:rgba(0,0,0,.15)}
+.sb-operators{--sb-bg:#59C059;--sb-bd:#389438;--sb-dk:rgba(0,0,0,.15)}
+.sb-variables{--sb-bg:#FF8C1A;--sb-bd:#DB6E00;--sb-dk:rgba(0,0,0,.15)}
+.sb-myblocks{--sb-bg:#FF6680;--sb-bd:#FF3355;--sb-dk:rgba(0,0,0,.15)}
+.sb-arduino_block{--sb-bg:#0284c7;--sb-bd:#0369a1;--sb-dk:rgba(0,0,0,.16)}
+
+/* Standart yigin blogu */
 .sb-blk{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;
-  padding:7px 14px;border-radius:8px;font-size:14.5px;font-weight:700;color:#fff;
-  box-shadow:0 2px 0 rgba(0,0,0,.18);line-height:1.3;position:relative;max-width:100%}
-.sb-events{background:#FFBF00;color:#1e293b;border-radius:18px 18px 8px 8px;border:1px solid #CC9900;margin-top:6px}
-.sb-events:first-child{margin-top:0}
-.sb-motion{background:#4C97FF;border:1px solid #3373CC}
-.sb-looks{background:#9966FF;border:1px solid #774DCB}
-.sb-sound{background:#CF63CF;border:1px solid #BD42BD}
-.sb-control{background:#FFAB19;color:#1e293b;border:1px solid #CF8B17}
-.sb-sensing{background:#5CB1D6;border:1px solid #2E8EB8}
-.sb-operators{background:#59C059;border:1px solid #389438}
-.sb-variables{background:#FF8C1A;border:1px solid #DB6E00}
-.sb-myblocks{background:#FF6680;border:1px solid #FF3355;border-radius:16px 16px 8px 8px;margin-top:6px}
-.sb-arduino_block{background:#0284c7;border:1px solid #0369a1}
-.sb-end{background:#fde68a;color:#78350f;border:1px dashed #d97706;font-size:12px;padding:3px 10px;
-  box-shadow:none;opacity:.88}
-.sb-val{display:inline-block;background:#ffffff;color:#0f172a;padding:1px 8px;border-radius:999px;
-  font-weight:700;font-size:13.5px;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
-.sb-bool{display:inline-block;background:rgba(15,23,42,.22);color:#fff;padding:1px 9px;border-radius:4px;
-  font-weight:700;font-size:13.5px;border:1px solid rgba(255,255,255,.35)}
-.sb-control .sb-bool{background:#fff;color:#0f172a;border-color:#d97706}
-.sb-i1{margin-left:24px}.sb-i2{margin-left:48px}.sb-i3{margin-left:72px}
+  padding:7px 13px 8px;min-height:36px;border-radius:5px;
+  font-size:13.8px;font-weight:700;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.12);
+  background:var(--sb-bg,#4C97FF);border:1.5px solid var(--sb-bd,#3373CC);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);line-height:1.25;
+  position:relative;margin-top:-1.5px;z-index:1;max-width:100%}
+.sb-blk:first-child{margin-top:0}
+
+/* Alt yapboz cikintisi (cap bloklar haric) */
+.sb-blk:not(.sb-cap)::after,.sb-c-head::after,.sb-c-mid::after,.sb-c:not(.sb-cap)>.sb-c-foot::after{
+  content:"";position:absolute;left:16px;bottom:-5.5px;width:24px;height:6px;
+  background:var(--sb-bg,#4C97FF);border:1.5px solid var(--sb-bd,#3373CC);border-top:0;
+  border-radius:0 0 5px 5px;z-index:4;pointer-events:none}
+.sb-c-head::after,.sb-c-mid::after{left:28px}
+
+/* Sapka blogu (Hat block: yesil bayrak, haber gelince, ikiz, tanimla) */
+.sb-hat{margin-top:14px!important;border-top-left-radius:16px;border-top-right-radius:10px;padding-top:9px}
+.sb-hat:first-child{margin-top:10px!important}
+.sb-hat.sb-newscript{margin-top:22px!important}
+.sb-hat::before{content:"";position:absolute;left:-1.5px;top:-11px;width:116px;max-width:72%;height:14px;
+  background:var(--sb-bg,#FFBF00);border:1.5px solid var(--sb-bd,#CC9900);border-bottom:0;
+  border-radius:58px 58px 0 0 / 15px 15px 0 0;z-index:0;pointer-events:none}
+
+/* C-blok (surekli tekrarla, eger ise, defa tekrarla, degilse) */
+.sb-c{display:flex;flex-direction:column;align-items:flex-start;position:relative;margin-top:-1.5px;max-width:100%}
+.sb-c:first-child{margin-top:0}
+.sb-c-head,.sb-c-mid{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;
+  padding:7px 14px 8px;min-height:36px;min-width:170px;
+  font-size:13.8px;font-weight:700;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.12);
+  background:var(--sb-bg,#FFAB19);border:1.5px solid var(--sb-bd,#CF8B17);
+  border-radius:5px 5px 5px 0;position:relative;z-index:2;max-width:100%}
+.sb-c-mid{border-radius:0 5px 5px 0;margin-top:-1.5px;min-height:30px;padding:4px 14px 5px}
+.sb-c-body{display:flex;flex-direction:column;align-items:flex-start;
+  padding:4px 0 4px 4px;margin-top:-1.5px;margin-bottom:-1.5px;min-height:26px;
+  border-left:15px solid var(--sb-bg,#FFAB19);
+  box-shadow:inset 1.5px 0 0 var(--sb-bd,#CF8B17),-1.5px 0 0 var(--sb-bd,#CF8B17);
+  position:relative;z-index:1;max-width:calc(100% - 15px)}
+.sb-c-slot{height:18px;width:90px}
+.sb-c-foot{display:flex;align-items:center;justify-content:flex-end;
+  min-width:128px;height:22px;padding:0 10px;
+  background:var(--sb-bg,#FFAB19);border:1.5px solid var(--sb-bd,#CF8B17);
+  border-radius:0 5px 6px 6px;position:relative;z-index:2;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.sb-loop-ico{font-size:14px;font-weight:900;color:rgba(255,255,255,.92);line-height:1}
+
+/* Cap blok alt kenari (duz, yapboz cikintisi yok) */
+.sb-cap{border-bottom-left-radius:8px;border-bottom-right-radius:8px}
+.sb-c.sb-cap>.sb-c-foot{border-bottom-left-radius:8px;border-bottom-right-radius:8px}
+
+/* Beyaz sayi/metin kapsulu */
+.sb-val{display:inline-flex;align-items:center;background:#ffffff;color:#1e293b;text-shadow:none;
+  padding:1px 9px;min-height:22px;border-radius:999px;font-weight:700;font-size:13px;
+  border:1px solid rgba(0,0,0,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+
+/* Acilir menu kapsulu */
+.sb-drop{display:inline-flex;align-items:center;gap:4px;background:var(--sb-dk,rgba(0,0,0,.16));
+  color:#fff;padding:1px 8px;min-height:22px;border-radius:999px;font-weight:700;font-size:12.8px;
+  border:1px solid rgba(255,255,255,.28)}
+.sb-drop em{font-style:normal;font-size:11px;opacity:.88}
+
+/* Raporlayici ovaller (Degisken, Operator, Hareket/Gorunum) */
+.sb-rep{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;padding:2px 9px;min-height:24px;
+  border-radius:999px;font-weight:700;font-size:12.8px;color:#fff;border:1px solid rgba(0,0,0,.18)}
+.sb-rep-var{background:#FF8C1A;border-color:#DB6E00}
+.sb-rep-op{background:#59C059;border-color:#389438}
+.sb-rep-mot{background:#4C97FF;border-color:#3373CC}
+.sb-rep-looks{background:#9966FF;border-color:#774DCB}
+.sb-rep-sens{background:#5CB1D6;border-color:#2E8EB8}
+
+/* Altigen Boolean Kosul (<...>) */
+.sb-bool{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;
+  padding:2px 13px;min-height:26px;font-weight:700;font-size:12.8px;color:#fff;
+  clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%)}
+.sb-b-sens{background:#5CB1D6}
+.sb-b-op{background:#59C059}
+
+/* Renk damlaligi kutusu */
+.sb-swatch{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.94);color:#0f172a;text-shadow:none;
+  padding:1px 7px 1px 4px;border-radius:999px;font-size:12px;font-weight:700}
+.sb-swatch i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.3)}
+.sb-tag{display:inline-block;background:rgba(0,0,0,.22);color:#fff;padding:1px 7px;border-radius:6px;font-size:11.5px;margin-left:4px}
 
 /* ---------- Arduino C++ kod kutusu ve Blok/Metin sekmeleri ---------- */
 .ctabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
@@ -716,5 +792,48 @@ body:not(.tmode) .flow{display:none}
 .ogr-meta{font-size:13px;color:var(--ink2);line-height:1.45;margin:2px 0}
 .ogr-meta b{color:var(--ink)}
 .duzen-satir td{background:#f1f5f9;padding:8px 10px!important}
+
+/* ---------- oyun senaryosu, dekor/degisken/kukla adim kartlari ve neden kutusu ---------- */
+.sc-box{background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);border:1.5px solid #bfdbfe;border-radius:16px;padding:18px 20px;margin:14px 0 18px}
+.sc-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sc-head h4{margin:6px 0 0;font-family:var(--serif);font-size:20px;color:var(--ink)}
+.sc-story{margin:0 0 14px;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.sc-rules{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.sc-rule{background:#fff;border:1px solid var(--line);border-top:4px solid #2563eb;border-radius:12px;padding:11px 13px}
+.sc-rule.ok{border-top-color:#0f7b4f;background:#f0fdf4}
+.sc-rule.bad{border-top-color:#dc2626;background:#fef2f2}
+.sc-rule b{display:block;font-size:13.5px;margin-bottom:4px}
+.sc-rule p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+.sc-bonus{margin-top:14px;padding-top:12px;border-top:1px dashed #bfdbfe}
+.sc-bonus h4{margin:0 0 8px;font-size:14.5px;color:#1e40af}
+.sc-bonus-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#eff6ff;border:1px solid #dbeafe;border-radius:10px;padding:9px 12px;margin-top:6px}
+.sc-bonus-row b{font-size:14px;color:var(--ink)}
+.sc-bonus-row p{margin:2px 0 0;font-size:13px;color:var(--ink2)}
+.dk-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:10px}
+.dk-card{background:#fff;border:1px solid var(--line);border-left:4px solid #2563eb;border-radius:12px;padding:12px 14px}
+.dk-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dk-top code{background:#1e293b;color:#f8fafc;padding:2px 8px;border-radius:6px;font-size:13.5px;font-weight:700}
+.dk-card p{margin:0 0 6px;font-size:13.8px;line-height:1.45;color:var(--ink2)}
+.dk-card small{display:block;font-size:12.8px;color:#475569;margin-top:4px}
+.vr-tab{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-top:8px;font-size:14px}
+.vr-tab th{text-align:left;padding:8px 11px;background:#fff7ed;color:#9a3412;border-bottom:1px solid #fed7aa;font-size:13px}
+.vr-tab td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+.vr-tab code{background:#ffedd5;color:#9a3412;padding:2px 7px;border-radius:6px;font-weight:700}
+.sp-specs{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
+.sp-specs span{background:#eff6ff;border:1px solid #dbeafe;color:#1e3a8a;font-size:12.8px;padding:4px 10px;border-radius:999px}
+.sg-script{margin-top:10px}
+.sg-stitle{font-size:13.5px;font-weight:700;color:#334155;margin:0 0 6px;padding-left:2px}
+.sg-why{margin-top:12px;background:#fefce8;border:1px solid #fde047;border-left:4px solid #ca8a04;border-radius:11px;padding:11px 14px}
+.sg-why h5{margin:0 0 6px;font-size:14px;color:#854d0e}
+.sg-why ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.sg-why li{font-size:13.8px;line-height:1.48;color:#422006}
+.sg-empty{background:#f1f5f9;border:1px dashed #94a3b8;color:#334155;border-radius:10px;padding:10px 13px;font-size:14px}
+.sg-dekor{border-left:4px solid #2563eb}
+.sg-sahne_kod{border-left:4px solid #7c3aed}
+.sg-degisken{border-left:4px solid #ea580c}
+.sg-kukla{border-left:4px solid #0f7b4f}
+.excel-kutu{background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.excel-oniz{background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:12px 14px}
+
 
 

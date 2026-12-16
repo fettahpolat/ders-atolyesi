@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahta · Oturum 11 · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="boardpage">
@@ -21,7 +21,7 @@
   </div>
   <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
   <h2>Puanları Toplayalım</h2>
-  <p class="lead">Yukarıdan yerçekimi etkisiyle düşen elmaları sepet/kâse ile yakalayarak puan kazanma mekaniğini ve ikiz oluşturmayı kodlamak.</p>
+  <p class="lead">Mavi gökyüzünün altında iki elma (Apple ve Apple2) farklı hızlarda yukarıdan aşağıya düşüyor! Alttaki büyük Meyve Kâsesini (Fruit Salad) sağ ve sol ok tuşlarıyla kaydırarak 30 saniye dolmadan ve tek bir elmayı bile yere düşürmeden 20 elma yakalamaya çalışıyoruz!</p>
   <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Puanları Toplayalım"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 11</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Puanları Toplayalım</text><text x="132" y="164" font-size="17" fill="#413a32">Yukarıdan yerçekimi etkisiyle düşen elmaları sepet/kâse ile </text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="qbig">Yerçekimi nedir?</p>
 </div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
@@ -35,20 +35,20 @@
   <p class="hand"><b>Parmak kaldır:</b> Yerçekimi nedir?</p>
 </div></section><section class="slide" data-i="2"><div class="sl sl-kod">
   <span class="kno">Kod İnceleme</span>
-  <h2>Scratch 3.0 Kod Blokları</h2>
-  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Elma]</div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">kendimin</span> ikizini yarat</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1.2</span> saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">ikiz olarak başladığımda</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-motion">x: (<span class="sb-val">-200</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) y: <span class="sb-val">170</span> konumuna git</div><div class="sb-blk sb-control">&lt;<span class="sb-val">y konumu</span> <span class="sb-bool"> <span class="sb-val">-165</span></span> olana kadar tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">-6</span> değiştir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Hasat Sepeti</span> değiyor mu?</span> ise</div><div class="sb-blk sb-variables sb-i2"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-control sb-i2">bu ikizi sil</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">bu ikizi sil</div></div></div>
+  <h2>Örnek Kod: Elma Toplama Oyunu — Puan ve Süreli (11. Hafta)</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-136</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sağ ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">10</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sol ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">-10</span> değiştir</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div>
   <p class="note">İkiz (klon) kullanarak tek bir Elma kuklasından sahneye onlarca elma yağdırabiliriz — işimiz bitince 'bu ikizi sil' kullan!</p>
 </div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Adım Adım Uygulama</h2>
   <div class="krow one">
-    <ol class="steps"><li>Elma Bahçesi, Sepet ve Kırmızı Elmayı yükle: Yukarıdaki dekor ve kuklaları indirip Scratch'e aktar.</li><li>Sepet hareketini kodla: Sağ/sol ok tuşlarıyla sepetin X konumunu +9 / -9 değiştir.</li><li>Elma ikizlerini yağdır: Ana elmayı gizle, ikizler yukarıdan düşüp sepete değince +1 Puan versin.</li></ol>
+    <ol class="steps"><li>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma (Sahne · 3 Dekor (oyun, kazan, kaybet))</li><li>Dekor (Sahne) Blok Kodu — Başlangıç ve 30 Saniye Sayaç (Sahne (Dekorlar → Kod))</li><li>Değişkenleri Oluşturma (2 Değişken) (Turuncu Değişkenler Kategorisi)</li><li>1. Kukla · Meyve Kâsesi (Fruit Salad) Ekle ve Kodla (Kukla: Fruit Salad (Kâse))</li><li>2. ve 3. Kuklalar · Kırmızı Elmalar (Apple &amp; Apple2) (Kuklalar: Apple (Hız -5) ve Apple2 (Hız -3))</li></ol>
     
   </div>
   <p class="note">Elmalar alt kenarda birikiyorsa döngünün en sonuna 'bu ikizi sil' bloğunu koymayı unutmuşsundur.</p>
 </div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>Elma Bahçesi, Sepet ve Kırmızı Elmayı yükle</li><li><span class="box"></span>Sepet hareketini kodla</li><li><span class="box"></span>Elma ikizlerini yağdır</li><li><span class="box"></span>Çalışmamı test edip kaydettim.</li></ul>
+  <ul class="check"><li><span class="box"></span>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma</li><li><span class="box"></span>Dekor (Sahne) Blok Kodu — Başlangıç ve 30 Saniye Sayaç</li><li><span class="box"></span>Değişkenleri Oluşturma (2 Değişken)</li><li><span class="box"></span>1. Kukla · Meyve Kâsesi (Fruit Salad) Ekle ve Kodla</li><li><span class="box"></span>2. ve 3. Kuklalar · Kırmızı Elmalar (Apple &amp; Apple2)</li><li><span class="box"></span>Çalışmamı test edip portfolyoma kaydettim.</li></ul>
   <p class="note"><b>Erken bitirene:</b> Nadir düşen ve +3 puan veren bir 'Altın Elma' kuklası ekle!</p>
 </div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>

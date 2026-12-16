@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahta · Oturum 14 · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="boardpage">
@@ -14,14 +14,14 @@
     <span class="btitle">Oturum 14 · Proje Çalışması I</span>
     <span class="blinks tonly" data-sk="robotik-14" hidden></span>
     <span class="bnav">
-      <span id="cnt">1 / 5</span>
+      <span id="cnt">1 / 6</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
   <h2>Proje Çalışması I</h2>
-  <p class="lead">Dönem boyunca öğrenilen Scratch bloklarını kullanarak kendi özgün oyununun sahnesini, kuklalarını ve değişkenlerini tasarlamak.</p>
+  <p class="lead">1. Dönem özgün proje çalışman için öğretmen arşivinden iki harika hareketli-dekorlu oyun şablonu! Ana rehberimizde 3 karelik akan asfalt yol çizgisi üzerinde yarış arabamızla (Kukla1) yukarıdan inen 3 farklı hızdaki muzu (Bananas) toplayıp 100 puana ulaşmaya çalışıyoruz — kenardaki Ayı (Bear1) ise bize tezahürat yapıyor! Ayrıca bonus olarak Kelebek Balon Toplama ve Benzinli/Bombalı Süper Araba Yarışı da indirebilirsin!</p>
   <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Proje Çalışması I"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 14</text><text x="74" y="150" text-anchor="middle" font-size="52">🏆</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Proje Çalışması I</text><text x="132" y="164" font-size="17" fill="#413a32">Dönem boyunca öğrenilen Scratch bloklarını kullanarak kendi </text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="qbig">Nasıl bir oyun hayal ediyorsun?</p>
 </div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
@@ -33,19 +33,24 @@
     <ul class="ex"><li>En az 2 dekor, 2 kukla, Puan/Can/Süre değişkenleri, kazanma &amp; kaybetme senaryosu.</li></ul>
   </div>
   <p class="hand"><b>Parmak kaldır:</b> Nasıl bir oyun hayal ediyorsun? Eğitici bir oyun nasıl olmalıdır?</p>
-</div></section><section class="slide" data-i="2"><div class="sl sl-gorev">
+</div></section><section class="slide" data-i="2"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Örnek Kod: Akan Yollu Araba Yarışı &amp; Kelebek Balon Toplama (14. Hafta · Proje Şablonları)</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-136</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sağ ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">5</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sol ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">-5</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">yukarı ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">y konumunu <span class="sb-val">5</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">aşağı ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">y konumunu <span class="sb-val">-5</span> değiştir</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div>
+  <p class="note">İyi bir oyunda 5 temel parça bulunur: Başlangıç sıfırlama, Hareket, Puan/Can/Süre değişkenleri, Kazanma ve Kaybetme ekranları!</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Adım Adım Uygulama</h2>
   <div class="krow one">
-    <ol class="steps"><li>Oyun fikrini ve kurallarını belirle: Oyunun adını, nasıl kazanılacağını ve nasıl kaybedileceğini defterine yaz.</li><li>Sahne ve kuklalarını oluştur: Kendi dekorlarını ve kuklalarını çiz veya yükle; anlaşılır isimler ver.</li><li>Değişkenlerini kur ve v1 kaydet: Puan, Kalan Can ve Süre değişkenlerini oluşturup temel hareketi kodla ve portfolyona kaydet.</li></ol>
+    <ol class="steps"><li>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma (5 Dekor!) (Sahne · 3 Akan Yol Dekoru + 2 Bitiş Dekoru)</li><li>Dekor (Sahne) Blok Kodu — Akan Yol Animasyonu ve Hakem! (Sahne (Dekorlar → Kod))</li><li>Değişkenleri Oluşturma (2 Değişken) (Turuncu Değişkenler Kategorisi)</li><li>1. Kukla · Yarış Arabası (Kukla1) ve 2. Kukla · Seyirci Ayı (Bear1) (Kuklalar: Kukla1 (Araba) &amp; Bear1 (Seyirci))</li><li>3. Kukla Grubu · Yolda Kayan Muzlar (Bananas, Bananas2, Bananas3) (Kuklalar: Bananas (-2), Bananas2 (-5), Bananas3 (-7))</li></ol>
     
   </div>
   <p class="note">Her 5 blok ekledikten sonra yeşil bayrağa basıp dene — hata çıkarsa bulmak çok kolay olur.</p>
-</div></section><section class="slide" data-i="3"><div class="sl sl-kontrol">
+</div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>Oyun fikrini ve kurallarını belirle</li><li><span class="box"></span>Sahne ve kuklalarını oluştur</li><li><span class="box"></span>Değişkenlerini kur ve v1 kaydet</li><li><span class="box"></span>Çalışmamı test edip kaydettim.</li></ul>
+  <ul class="check"><li><span class="box"></span>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma (5 Dekor!)</li><li><span class="box"></span>Dekor (Sahne) Blok Kodu — Akan Yol Animasyonu ve Hakem!</li><li><span class="box"></span>Değişkenleri Oluşturma (2 Değişken)</li><li><span class="box"></span>1. Kukla · Yarış Arabası (Kukla1) ve 2. Kukla · Seyirci Ayı (Bear1)</li><li><span class="box"></span>3. Kukla Grubu · Yolda Kayan Muzlar (Bananas, Bananas2, Bananas3)</li><li><span class="box"></span>Çalışmamı test edip portfolyoma kaydettim.</li></ul>
   <p class="note"><b>Erken bitirene:</b> Oyunun için 'Başla' düğmeli özel bir açılış ekranı tasarla!</p>
-</div></section><section class="slide" data-i="4"><div class="sl sl-gunluk">
+</div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>
   <p class="qbig">Eğitici bir oyun nasıl olmalıdır?</p>
   <p class="note">Çalışmanı portfolyona kaydetmeyi unutma!</p>

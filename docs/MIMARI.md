@@ -38,6 +38,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | Yol | Ne |
 |---|---|
 | `kaynak/data.py` | Site ayarları, dersler, oturum içerikleri |
+| `kaynak/robotik_data.py`, `kaynak/robotik_ornekler_data.py` | Bilgi Evleri 1. Seviye aktif 32 oturum ve `SCRATCH ÖRNEKLERİ HAFTA` arşivinden adım adım senaryolu + gerekçeli Scratch rehberleri (`assets/robotik/ornekler/`) |
+| `kaynak/robotik_yeni_data.py` | Yalnızca girişli öğretmenlere açık 3 yıllık dikey uyumlu Yeni Müfredat Taslağı V2 (`robotik-yeni*.html`) |
 | `kaynak/build.py` | HTML üreticisi; sayfa iskeletleri ve panel CSS'i burada |
 | `kaynak/ogretmen_verisi.py` | Öğretmen notları (depoda **yok**, gitignore) |
 | `*.html` (kök) | `build.py` çıktısı; elle düzenlenmez |
@@ -45,7 +47,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ayarlar.js` | Supabase URL ve herkese açık anahtar (build üretir) |
 | `js/site.js` | Ortak: Supabase bağlantısı, oturum, yetki yardımcıları, "Bu haftam" |
 | `js/hesap.js` | Giriş/kayıt ekranı ve panel (sekmeler, onaylar, yetki atama) |
-| `js/sinif.js` | Sınıflarım (şube, öğrenci, yoklama, kazanım, sunumlar) ve Raporlar |
+| `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
+| `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
+| `js/ogrenci.js` | Öğrenci portfolyosu (`portfolyo.html`), gömülü TurboWarp Scratch 3.0 editörü, `.sb3` inceleme |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
 | `js/supabase.js` | Supabase istemci kütüphanesi (dış kaynak, küçültülmüş) |
@@ -57,6 +61,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/06_otomasyon.sql` | `yoklamalar.islendi`, `sistem` tablosu, `ders_bitti` ve `katalog_esitle` RPC'leri |
 | `supabase/07_kurumlar.sql` | Kurumlar, kurum üyeleri, `subeler.kurum_id`, kurum yöneticisi kapsamı |
 | `supabase/08_sunumlar.sql` | `sunumlar` tablosu, "sunumlar" Storage kovası ve dosya kuralları |
+| `supabase/09_ogrenci_portfolyo.sql` | Öğrenci Sınıf Kodu + PIN portfolyo tabloları ve `SECURITY DEFINER` RPC'leri |
+| `supabase/10_ogrenci_bilgi.sql` | Veli KVKK onaylı tam öğrenci kartı alanları (`ad_soyad`, `dogum_tarihi`, `veli_telefon`, `onceki_bilgiler`, `yarismalar`) |
+| `supabase/11_sube_ve_excel.sql` | Çoklu şube açma düzeltmesi (`sinif_kodu_uret()` execute izni + kurum bazlı benzersiz şube indeksi) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -308,10 +315,10 @@ kurum yöneticisini de kapsar.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10`.
-05–10 tekrar çalıştırılabilir. 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11`.
+05–11 tekrar çalıştırılabilir. 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`11_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`12_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 

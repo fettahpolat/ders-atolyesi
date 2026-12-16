@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 11 · Puanları Toplayalım · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-11.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 11 · Puanları Toplayalım</span>
     <span class="bnav">
-      <span id="cnt">1 / 6</span>
+      <span id="cnt">1 / 9</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -21,44 +21,68 @@
   <div class="stage"><section class="sstep on" data-i="0">
   <span class="sno">Başlamadan</span>
   <h2>Oturum 11 · Puanları Toplayalım</h2>
-  <p class="slead">Yukarıdan yerçekimi etkisiyle düşen elmaları sepet/kâse ile yakalayarak puan kazanma mekaniğini ve ikiz oluşturmayı kodlamak.</p>
+  <p class="slead">Mavi gökyüzünün altında iki elma (Apple ve Apple2) farklı hızlarda yukarıdan aşağıya düşüyor! Alttaki büyük Meyve Kâsesini (Fruit Salad) sağ ve sol ok tuşlarıyla kaydırarak 30 saniye dolmadan ve tek bir elmayı bile yere düşürmeden 20 elma yakalamaya çalışıyoruz!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 5</span>
-  <h2>Elma Bahçesi, Sepet ve Kırmızı Elmayı yükle</h2>
-  <p class="slead">Yukarıdaki dekor ve kuklaları indirip Scratch'e aktar.</p>
+  <span class="sno">Adım 1 / 8</span>
+  <h2>Oyunun Senaryosu: Elma Toplama Oyunu — Puan ve Süreli (11. Hafta)</h2>
+  <p class="slead">Mavi gökyüzünün altında iki elma (Apple ve Apple2) farklı hızlarda yukarıdan aşağıya düşüyor! Alttaki büyük Meyve Kâsesini (Fruit Salad) sağ ve sol ok tuşlarıyla kaydırarak 30 saniye dolmadan ve tek bir elmayı bile yere düşürmeden 20 elma yakalamaya çalışıyoruz! Kontroller: Sağ Ok (+10 X) ve Sol Ok (-10 X) tuşlarıyla Meyve Kâsesini (Fruit Salad) hareket ettir. Kazanma: 30 saniye içinde elmaları yakalayıp PUAN = 20 olunca 'kazan' (KAZANDINIZ) dekoruna geçersin! Kaybetme: Elmalardan biri kahverengi toprağa değerse veya SÜRE = 0 olursa 'kaybet' (KAYBETTİNİZ) dekoruna geçer ve oyun biter!</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Elma Bahçesi, Sepet ve Kırmızı Elmayı yü"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Elma Bahçesi, Sepet ve Kırmızı Elmayı yü</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Yukarıdaki dekor ve kuklaları indirip Scratch&#x27;e aktar.</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Puan değişkenini oluştur.</p>
+  <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Elma Toplama Oyunu — Puan ve Süreli (1"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">OYUN SENARYOSU</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Elma Toplama Oyunu — Puan ve Süreli (1</text><text x="132" y="164" font-size="17" fill="#413a32">Sağ Ok (+10 X) ve Sol Ok (-10 X) tuşlarıyla Meyve Kâsesini</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Önce hikâyeyi ve kuralları anla; sonra sırayla Dekor → Sahne Kodu → Değişken → Kukla adımlarını uygula!</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 5</span>
-  <h2>Sepet hareketini kodla</h2>
-  <p class="slead">Sağ/sol ok tuşlarıyla sepetin X konumunu +9 / -9 değiştir.</p>
+  <span class="sno">Adım 2 / 8</span>
+  <h2>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma</h2>
+  <p class="slead">Önce 3 dekorumuzu hazırlayıp isimlendirelim ve bitiş ekranlarının yazılarını ekleyelim: Dekor 'oyun': Yazı yok — alttaki kahverengi toprak şeridi (#663B00) elmanın yere düştüğünü algılayacak. · Dekor 'kazan': Metin (T) aracıyla büyük harflerle 'KAZANDINIZ' yaz. · Dekor 'kaybet': Metin (T) aracıyla kırmızı renkle 'KAYBETTİNİZ' yaz.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Sepet hareketini kodla"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 2</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Sepet hareketini kodla</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Sağ/sol ok tuşlarıyla sepetin X konumunu +9 / -9 değiştir.</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Yeşil bayrakta Puan=0 yap.</p>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Dekor Ekleme, Dekor İsmi Verme ve Dekor "><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 1</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Dekor Ekleme, Dekor İsmi Verme ve Dekor </text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Sahne · 3 Dekor (oyun, kazan, kaybet)</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Dekor isimlerini harfi harfine doğru yaz (ör. oyun, kazan, kaybet) — kod blokları bu isimleri arayacak!</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 5</span>
-  <h2>Elma ikizlerini yağdır</h2>
-  <p class="slead">Ana elmayı gizle, ikizler yukarıdan düşüp sepete değince +1 Puan versin.</p>
+  <span class="sno">Adım 3 / 8</span>
+  <h2>Dekor (Sahne) Blok Kodu — Başlangıç ve 30 Saniye Sayaç — Sahne Betik 1 · Sıfırlama</h2>
+  <p class="slead">Sağ alttan Sahne'ye tıkla; oyun başlangıcını ve 30 saniyelik geri sayım sayacını yaz (önce PUAN ve SÜRE değişkenlerini oluştur):</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Elma ikizlerini yağdır"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Elma ikizlerini yağdır</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Ana elmayı gizle, ikizler yukarıdan düşüp sepete değince +</text></svg></div>
-  <p class="sstuck"><b>Takılırsan:</b> Test et ve portfolyona kaydet!</p>
+  <div class="sart-code"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks"><span class="sb-drop">oyun <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-variables"><span class="sb-drop">PUAN <em>▾</em></span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-drop">SÜRE <em>▾</em></span> değişkenini <span class="sb-val">30</span> yap</div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Neden? PUAN = 0 ve SÜRE = 30: Her yeni elde skor sıfırlanır ve 30 saniye başlar. | (1) saniye bekle → SÜRE -1: Süre her saniye geriye sayar; 0'a ulaştığında 'kaybet' dekoruna geçip tüm kuklaları durdurur.</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 5</span>
-  <h2>Kodları İncele ve Karşılaştır</h2>
-  <p class="slead">İkiz (klon) kullanarak tek bir Elma kuklasından sahneye onlarca elma yağdırabiliriz — işimiz bitince 'bu ikizi sil' kullan!</p>
+  <span class="sno">Adım 4 / 8</span>
+  <h2>Dekor (Sahne) Blok Kodu — Başlangıç ve 30 Saniye Sayaç — Sahne Betik 2 · 30 Saniyelik Sayaç</h2>
+  <p class="slead">Sağ alttan Sahne'ye tıkla; oyun başlangıcını ve 30 saniyelik geri sayım sayacını yaz (önce PUAN ve SÜRE değişkenlerini oluştur):</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
-  <div class="sart-code"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Elma]</div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">kendimin</span> ikizini yarat</div><div class="sb-blk sb-control sb-i1"><span class="sb-val">1.2</span> saniye bekle</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">ikiz olarak başladığımda</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-motion">x: (<span class="sb-val">-200</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) y: <span class="sb-val">170</span> konumuna git</div><div class="sb-blk sb-control">&lt;<span class="sb-val">y konumu</span> <span class="sb-bool"> <span class="sb-val">-165</span></span> olana kadar tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">-6</span> değiştir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Hasat Sepeti</span> değiyor mu?</span> ise</div><div class="sb-blk sb-variables sb-i2"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-control sb-i2">bu ikizi sil</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">bu ikizi sil</div></div></div>
-  <p class="sstuck"><b>Takılırsan:</b> Elmalar alt kenarda birikiyorsa döngünün en sonuna 'bu ikizi sil' bloğunu koymayı unutmuşsundur.</p>
+  <div class="sart-code"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-variables"><span class="sb-drop">SÜRE <em>▾</em></span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">SÜRE</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks"><span class="sb-drop">kaybet <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-control sb-cap">durdur <span class="sb-drop">tümü <em>▾</em></span></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Neden? PUAN = 0 ve SÜRE = 30: Her yeni elde skor sıfırlanır ve 30 saniye başlar. | (1) saniye bekle → SÜRE -1: Süre her saniye geriye sayar; 0'a ulaştığında 'kaybet' dekoruna geçip tüm kuklaları durdurur.</p>
 </section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 5</span>
+  <span class="sno">Adım 5 / 8</span>
+  <h2>Değişkenleri Oluşturma (2 Değişken)</h2>
+  <p class="slead">'Tüm kuklalar için' şu 2 değişkeni oluştur: PUAN (başlangıç: 0): Kâseye giren her elma +1 puan kazandırır. 20 olunca kazanırsın! · SÜRE (başlangıç: 30): 30 saniyeden 0'a geri sayar.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 300" role="img" aria-label="Değişkenleri Oluşturma (2 Değişken)"><rect x="52" y="18" width="536" height="264" rx="18" fill="#ffffff" stroke="#16130f" stroke-width="5"/><rect x="52" y="18" width="536" height="54" rx="18" fill="#dbeafe"/><rect x="52" y="50" width="536" height="22" fill="#dbeafe"/><circle cx="86" cy="45" r="7" fill="#2563eb"/><circle cx="108" cy="45" r="7" fill="#2563eb" opacity=".55"/><circle cx="130" cy="45" r="7" fill="#2563eb" opacity=".28"/><text x="156" y="52" font-size="18" font-weight="700" fill="#2563eb">ADIM 3</text><text x="320" y="142" text-anchor="middle" font-size="54">💻</text><text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">Değişkenleri Oluşturma (2 Değişken)</text><text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">Turuncu Değişkenler Kategorisi</text></svg></div>
+  <p class="sstuck"><b>Takılırsan:</b> Turuncu Değişkenler kategorisinden 'Bir Değişken Oluştur → Tüm kuklalar için' seç!</p>
+</section><section class="sstep" data-i="6">
+  <span class="sno">Adım 6 / 8</span>
+  <h2>1. Kukla · Meyve Kâsesi (Fruit Salad) Ekle ve Kodla — Kâse Hareket Kodu</h2>
+  <p class="slead">Kedi kuklasını sil, Fruit Salad kuklasını ekle. Büyüklüğünü elmaları rahatça yakalayacak şekilde 180–215 arası ayarla ve ok tuşlarıyla sağa-sola kaydır:</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart-code"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-136</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sağ ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">10</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sol ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">-10</span> değiştir</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Neden? x: 0 y: -136: Kâse hep kahverengi toprağın hemen üstünde durur ki elma toprağa değmeden önce kâseye girebilsin! | x konumunu +10 / -10 değiştir: Kâse yalnızca sağa ve sola hızlıca kayar.</p>
+</section><section class="sstep" data-i="7">
+  <span class="sno">Adım 7 / 8</span>
+  <h2>2. ve 3. Kuklalar · Kırmızı Elmalar (Apple &amp; Apple2) — Apple (Hızlı Elma · y: -5) — Apple2 için sadece -5 yerine -3 yaz!</h2>
+  <p class="slead">Önce 1. Elmayı (Apple) ekleyip kodunu yaz. Not: Örnekte kâsenin mavi kenar rengine (#65CBEB) ya da doğrudan 'Fruit Salad değiyor mu?' bloğuna göre yakalama yapabilirsin! Kodu test ettikten sonra Apple'a sağ tıkla → 'kopyasını çıkart' ile Apple2 oluştur ve tek fark olarak 'y konumunu (-3) değiştir' yap:</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart-code"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-rep sb-rep-op"><span class="sb-val">-200</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç</span> y: <span class="sb-val">180</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-motion">y konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-swatch" title="Kahverengi Zemin"><i style="background:#663b00"></i>Kahverengi Zemin</span> rengine değiyor mu?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks"><span class="sb-drop">kaybet <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-control sb-cap">durdur <span class="sb-drop">tümü <em>▾</em></span></div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">Fruit Salad <em>▾</em></span> değiyor mu?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x: <span class="sb-rep sb-rep-op"><span class="sb-val">-200</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç</span> y: <span class="sb-val">180</span> konumuna git</div><div class="sb-blk sb-variables"><span class="sb-drop">PUAN <em>▾</em></span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">PUAN</span> = <span class="sb-val">20</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks"><span class="sb-drop">kazan <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-control sb-cap">durdur <span class="sb-drop">tümü <em>▾</em></span></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Neden? x: (-200 ile 200 arası rastgele) y: 180: Elma her seferinde ekranın en tepesinden (y: 180) ama farklı bir yatay noktadan doğar. | y konumunu (-5) değiştir: Y değeri küçüldükçe kukla aşağı iner — yerçekimi etkisi böyle kodlanır! | Kâseye değince hemen y: 180'e ışınla: Elma kâsede beklerse tek elmadan 10 puan sayar! Hemen yukarı ışınlayarak yeni elma gibi tekrar düşmesini sağlarız.</p>
+</section><section class="sstep" data-i="8">
+  <span class="sno">Adım 8 / 8</span>
   <h2>Yıldızlı Meydan Okuma</h2>
   <p class="slead">Nadir düşen ve +3 puan veren bir 'Altın Elma' kuklası ekle!</p>
   <button class="say" type="button" data-tts="1">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 30 · Mesafe Sensörü Kullanımı · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="">
@@ -73,13 +73,22 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel" id="kodlar">
+  <section class="panel">
+    <h3>Sarmal bağlantı haritası</h3>
+    <div class="spiral-grid">
+      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>28–29. haftadaki sensör + LED/Buzzer alarm mantığını sayısal mesafe karşılaştırmasıyla birleştiriyoruz.</p></div>
+      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>HC-SR04 Ultrasonik Mesafe Sensörü (Trig/Echo), Seri Monitör (Serial.println) ve kademeli araba park sensörü.</p></div>
+      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>Haftaya ışık ve ses çıktılarının ötesine geçip mekanik hareket üreten DC ve Servo motorları kontrol edeceğiz!</p></div>
+    </div>
+    
+  </section>
+<section class="panel" id="kodlar">
     <h3>Örnek Kod Blokları ve Arduino C++ Karşılığı</h3>
     <div class="ctabs" role="tablist">
       <button type="button" class="on" data-cv="both">Yan Yana (Blok + Metin)</button>
       <button type="button" data-cv="blk">Sadece Bloklar</button>
       <button type="button" data-cv="ard">Sadece Arduino C++</button>
-    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">void setup()  [Trig: 6, Echo: 7, LED/Buzzer: 8–12]</div><div class="sb-blk sb-control">void loop()  [sürekli tekrarla]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">uzaklik</span> = HC-SR04 mesafe oku <span class="sb-val">cm</span></div><div class="sb-blk sb-control sb-i1">eğer &lt;<span class="sb-val">uzaklik</span> <span class="sb-bool"> <span class="sb-val">10</span></span> ise → Tüm LED'ler + Sürekli Bip</div><div class="sb-blk sb-control sb-i1">değilse eğer &lt;<span class="sb-val">uzaklik</span> <span class="sb-bool"> <span class="sb-val">20</span></span> ise → 3 LED + Hızlı Bip</div><div class="sb-blk sb-control sb-i1">değilse eğer &lt;<span class="sb-val">uzaklik</span> <span class="sb-bool"> <span class="sb-val">30</span></span> ise → 2 LED + Orta Bip</div><div class="sb-blk sb-control sb-i1">değilse eğer &lt;<span class="sb-val">uzaklik</span> <span class="sb-bool"> <span class="sb-val">40</span></span> ise → 1 LED + Yavaş Bip</div><div class="sb-blk sb-end">son</div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
+    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">void setup<span class="sb-drop"> <em>▾</em></span>  <span class="sb-tag">Trig: 6, Echo: 7, LED/Buzzer: 8–12</span></div><div class="sb-c sb-control sb-loop"><div class="sb-c-head">void loop<span class="sb-drop"> <em>▾</em></span>  <span class="sb-tag">sürekli tekrarla</span></div><div class="sb-c-body"><div class="sb-blk sb-variables"><span class="sb-drop">uzaklik <em>▾</em></span> = HC-SR04 mesafe oku <span class="sb-drop">cm <em>▾</em></span></div><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-op"><span class="sb-drop">uzaklik <em>▾</em></span> &lt; <span class="sb-val">10</span></span> ise → Tüm LED'ler + Sürekli Bip</div><div class="sb-blk sb-control">değilse eğer <span class="sb-bool sb-b-op"><span class="sb-drop">uzaklik <em>▾</em></span> &lt; <span class="sb-val">20</span></span> ise → 3 LED + Hızlı Bip</div><div class="sb-blk sb-control">değilse eğer <span class="sb-bool sb-b-op"><span class="sb-drop">uzaklik <em>▾</em></span> &lt; <span class="sb-val">30</span></span> ise → 2 LED + Orta Bip</div><div class="sb-blk sb-control">değilse eğer <span class="sb-bool sb-b-op"><span class="sb-drop">uzaklik <em>▾</em></span> &lt; <span class="sb-val">40</span></span> ise → 1 LED + Yavaş Bip</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-robotik30">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ard-robotik30">// Ultrasonik Mesafe Sensörü ile Park Sensörü (Trig: 6, Echo: 7, LED/Buzzer: 8-12)
 int trigPin = 6;

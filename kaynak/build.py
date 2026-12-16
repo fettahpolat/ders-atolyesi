@@ -325,21 +325,204 @@ def slide_html(s):
 </div>"""
     return ""
 
-def _fmt_block_text(text):
-    """Scratch blok metnindeki (deger) ve <kosul> parcalarini kapsul olarak bicimler."""
-    t = esc(text)
-    t = re.sub(r"&lt;([^&]+?)&gt;", r'<span class="sb-bool">\1</span>', t)
-    t = re.sub(r"\(([^()]{1,42})\)", r'<span class="sb-val">\1</span>', t)
-    return t
+_SB_SWATCHES = {
+    "siyah": "#111827", "lacivert": "#1e3a8a", "kırmızı": "#ef4444", "kirmizi": "#ef4444",
+    "kahverengi": "#663b00", "yeşil": "#16a34a", "yesil": "#16a34a", "mavi": "#2563eb",
+    "sarı": "#eab308", "sari": "#eab308", "turuncu": "#f97316", "mor": "#9333ea",
+    "pembe": "#ec4899", "turkuaz": "#06b6d4", "beyaz": "#ffffff",
+}
+_SB_VAR_NAMES = {
+    "puan", "kalan can", "kalan süre", "süre", "hız", "mavi", "yeşil", "can",
+    "toplanan balon", "toplanan elma", "düşen elma", "kalan benzin", "zar", "zar2", "atış",
+    "atisYapiliyor", "atisyapiliyor", "tozadedi", "bolge", "bölge", "skor", "seviye",
+    "puan1", "puan2", "sayac", "sayaç", "değişkenim", "mesafe", "sicaklik", "sıcaklık",
+}
+_SB_SENSING_REPORTERS = {"y konumu", "x konumu", "farenin x'i", "farenin y'si", "zamanlayıcı", "kostüm numarası", "dekor adı"}
+
+def _sb_swatch_color(label):
+    low = label.lower()
+    for k, col in _SB_SWATCHES.items():
+        if k in low:
+            return col
+    return "#334155"
+
+def _fmt_inline_tokens(raw, parent_cat=""):
+    """Ham Scratch blok metnini gercek Scratch 3.0 kapsul, altigen kosul, degisken, operator ve renk kutularina cevirir."""
+    out = []
+    i = 0
+    n = len(raw)
+    while i < n:
+        ch = raw[i]
+        # 1) Renk kutusu: [Siyah Duvar], [Kahverengi Zemin] (ama sadece [Kukla] etiketleri degil)
+        if ch == "[":
+            end = raw.find("]", i + 1)
+            if end > i + 1:
+                inner = raw[i + 1:end]
+                low = inner.lower()
+                if any(k in low for k in _SB_SWATCHES) and ("rengi" in raw[end:end + 12].lower() or "duvar" in low or "zemin" in low or "çıkış" in low or "çizgi" in low):
+                    col = _sb_swatch_color(inner)
+                    out.append(f'<span class="sb-swatch" title="{esc(inner)}"><i style="background:{col}"></i>{esc(inner)}</span>')
+                else:
+                    out.append(f'<span class="sb-tag">{esc(inner)}</span>')
+                i = end + 1
+                continue
+        # 2) Altigen boolean kosul: <...> (icinde < veya > olabilir; eslesen kapanisi bul)
+        if ch == "<":
+            # Scratch ifadelerinde '<' kosul acilisi: sagda en az 3 karakter + eslesen '>' (operator '<' bosluklu ' < ' olur)
+            is_op_lt = (i > 0 and raw[i - 1] == " " and i + 1 < n and raw[i + 1] == " ")
+            if not is_op_lt:
+                # Parantez derinligine dikkat ederek kapanan '>' bul
+                pdepth = 0
+                j = i + 1
+                found = -1
+                while j < n:
+                    c2 = raw[j]
+                    if c2 == "(":
+                        pdepth += 1
+                    elif c2 == ")":
+                        pdepth = max(0, pdepth - 1)
+                    elif c2 == ">" and pdepth == 0:
+                        # ' > ' operatoru degilse kapat
+                        if not (j > i + 1 and raw[j - 1] == " " and j + 1 < n and raw[j + 1] == " "):
+                            found = j
+                            break
+                    j += 1
+                if found > i + 1:
+                    inner = raw[i + 1:found]
+                    ilow = inner.lower()
+                    bcls = "sb-b-op" if (any(op in inner for op in (" = ", " < ", " > ", " ve ", " veya ")) or "değil" in ilow) else "sb-b-sens"
+                    out.append(f'<span class="sb-bool {bcls}">{_fmt_inline_tokens(inner, "bool")}</span>')
+                    i = found + 1
+                    continue
+        # 3) Yuvarlak girdi / raporlayici / acilir menu: (...)
+        if ch == "(":
+            pdepth = 1
+            j = i + 1
+            while j < n and pdepth > 0:
+                if raw[j] == "(":
+                    pdepth += 1
+                elif raw[j] == ")":
+                    pdepth -= 1
+                j += 1
+            if pdepth == 0:
+                inner = raw[i + 1:j - 1]
+                ilow = inner.strip().lower()
+                if "(" in inner or "rastgele sayı" in ilow or " + " in inner or " - " in inner or " * " in inner or " / " in inner:
+                    out.append(f'<span class="sb-rep sb-rep-op">{_fmt_inline_tokens(inner, "op")}</span>')
+                elif ilow in _SB_SENSING_REPORTERS:
+                    rcls = "sb-rep-mot" if "konumu" in ilow else ("sb-rep-looks" if "kostüm" in ilow or "dekor" in ilow else "sb-rep-sens")
+                    out.append(f'<span class="sb-rep {rcls}">{esc(inner)}</span>')
+                elif ilow in _SB_VAR_NAMES and parent_cat != "variables":
+                    out.append(f'<span class="sb-rep sb-rep-var">{esc(inner)}</span>')
+                elif re.match(r"^-?\d+(?:[.,]\d+)?$", inner.strip()) or len(inner) > 18 or "!" in inner or "?" in inner or ":" in inner:
+                    out.append(f'<span class="sb-val">{esc(inner)}</span>')
+                else:
+                    # Acilir menu secenegi (sol-sag, oyun, sag ok, tumu, Shark, Puan...)
+                    out.append(f'<span class="sb-drop">{esc(inner)} <em>▾</em></span>')
+                i = j
+                continue
+        out.append(esc(ch))
+        i += 1
+    return "".join(out)
+
+def _fmt_block_text(text, cat=""):
+    """Scratch blok metnindeki (deger), <kosul> ve [renk] parcalarini bicimler."""
+    return _fmt_inline_tokens(text, cat)
+
+def _sb_is_hat(cat, txt):
+    low = txt.strip().lower()
+    if cat in ("events", "myblocks"):
+        return True
+    if low.startswith(("⚑", "ikiz olarak", "tanımla", "void setup", "void loop", "başladığında")):
+        return True
+    return False
+
+def _sb_is_c_open(cat, txt):
+    low = txt.strip().lower()
+    if cat == "end" or low in ("son", "değilse"):
+        return False
+    if any(k in low for k in ("sürekli tekrarla", "defa tekrarla", "olana kadar tekrarla")):
+        return True
+    if low.startswith("eğer ") and low.endswith("ise"):
+        return True
+    return False
+
+def _sb_is_loop(txt):
+    low = txt.strip().lower()
+    return any(k in low for k in ("sürekli tekrarla", "defa tekrarla", "olana kadar tekrarla"))
+
+def _sb_is_cap(cat, txt):
+    low = txt.strip().lower()
+    return low.startswith(("sürekli tekrarla", "durdur (", "bu ikizi sil"))
 
 def render_blocks(blocks):
     if not blocks:
         return ""
-    rows = []
+    # Duz (cat, txt, ind) listesini gercek ic ice Scratch 3.0 C-blok agacina cevir
+    root = []
+    # Stack elemanlari: (node_dict, indent_level, active_branch_list)
+    stack = []
+
+    def cur_list():
+        return stack[-1][2] if stack else root
+
     for cat, txt, ind in blocks:
-        icls = f" sb-i{min(ind, 3)}" if ind > 0 else ""
-        rows.append(f'<div class="sb-blk sb-{esc(cat)}{icls}">{_fmt_block_text(txt)}</div>')
-    return f'<div class="sb-stack" aria-label="Görsel kod blokları">{"".join(rows)}</div>'
+        low = txt.strip().lower()
+        # Kapanis ("end" / "son")
+        if cat == "end" or low == "son":
+            while stack and stack[-1][1] >= ind:
+                stack.pop()
+            continue
+        # "değilse" (if-else orta agzi)
+        if low == "değilse" and stack:
+            while len(stack) > 1 and stack[-1][1] > ind:
+                stack.pop()
+            if stack and stack[-1][0]["type"] == "c":
+                stack[-1][0]["else_body"] = []
+                stack[-1] = (stack[-1][0], stack[-1][1], stack[-1][0]["else_body"])
+                continue
+        # Girinti geri cekildiyse acik C-bloklari otomatik kapat
+        while stack and ind <= stack[-1][1]:
+            stack.pop()
+
+        if _sb_is_c_open(cat, txt):
+            node = {"type": "c", "cat": cat, "txt": txt, "body": [], "else_body": None}
+            cur_list().append(node)
+            stack.append((node, ind, node["body"]))
+        else:
+            node = {"type": "blk", "cat": cat, "txt": txt}
+            cur_list().append(node)
+
+    def emit(nodes):
+        parts = []
+        for idx, nd in enumerate(nodes):
+            cat = esc(nd["cat"])
+            txt = nd["txt"]
+            if nd["type"] == "c":
+                loop_cls = " sb-loop" if _sb_is_loop(txt) else ""
+                cap_cls = " sb-cap" if _sb_is_cap(nd["cat"], txt) else ""
+                inner_html = emit(nd["body"]) or '<div class="sb-c-slot"></div>'
+                else_html = ""
+                if nd["else_body"] is not None:
+                    e_inner = emit(nd["else_body"]) or '<div class="sb-c-slot"></div>'
+                    else_html = f'<div class="sb-c-mid">değilse</div><div class="sb-c-body">{e_inner}</div>'
+                arrow = '<span class="sb-loop-ico" aria-hidden="true">↺</span>' if _sb_is_loop(txt) else ""
+                parts.append(
+                    f'<div class="sb-c sb-{cat}{loop_cls}{cap_cls}">'
+                    f'<div class="sb-c-head">{_fmt_block_text(txt, nd["cat"])}</div>'
+                    f'<div class="sb-c-body">{inner_html}</div>'
+                    f'{else_html}'
+                    f'<div class="sb-c-foot">{arrow}</div>'
+                    f'</div>'
+                )
+            else:
+                hat = _sb_is_hat(nd["cat"], txt)
+                cap = _sb_is_cap(nd["cat"], txt)
+                cls = f'sb-blk sb-{cat}' + (' sb-hat' if hat else '') + (' sb-cap' if cap else '') + (' sb-newscript' if hat and idx > 0 else '')
+                parts.append(f'<div class="{cls}">{_fmt_block_text(txt, nd["cat"])}</div>')
+        return "".join(parts)
+
+    return f'<div class="sb-stack" aria-label="Scratch 3.0 kod blokları">{emit(root)}</div>'
 
 def render_arduino(code, cid="ardcode"):
     if not code:
@@ -454,7 +637,7 @@ def student_corner(skey, d):
         short = re.sub(r"\s*\(.*?\)", "", d.get("tool") or "Araç").strip()
         links.append((d.get("tool_open") or f"{short}'i aç", d["tool_url"], True, False))
     for label, href in d.get("student_links", []):
-        dl = href.endswith(".sb3")
+        dl = href.endswith((".sb3", ".sb2"))
         links.append((label, href, href.startswith("http"), dl))
     if not links:
         return ""
@@ -508,32 +691,102 @@ def assets_pack_html(skey, d):
     </article>""")
     return f"""<section class="panel" id="varliklar">
     <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
-    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları tek tek bilgisayarına indir.
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları Scratch kütüphanesinden seçebilir ya da tek tıkla bilgisayarına indirip yükleyebilirsin.
     2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
     3) İndirdiğin dosyayı seç!</p>
     <div class="agrid">{''.join(cards)}</div>
   </section>
 """
 
+def _why_html(nedenler):
+    if not nedenler:
+        return ""
+    lis = "".join(f'<li><b>{esc(k)}:</b> {esc(v)}</li>' for k, v in nedenler)
+    return f'<div class="sg-why"><h5>💡 Neden Bu Komutları Ekledik?</h5><ul>{lis}</ul></div>'
+
+def _scenario_html(sc, sb_file):
+    if not sc:
+        return ""
+    ext = os.path.splitext(sb_file or "")[1].lower() or ".sb2"
+    dl_btn = f'<a class="btn" href="{esc(sb_file)}" download>⬇ Hazır Örnek Projeyi İndir ({esc(ext)})</a>' if sb_file else ""
+    bonus_html = ""
+    if sc.get("bonus"):
+        brows = "".join(
+            f'<div class="sc-bonus-row"><div><b>{esc(bt)}</b><p>{esc(bd)}</p></div>'
+            f'<a class="btn" href="{esc(bh)}" download>⬇ İndir ({esc(os.path.splitext(bh)[1].lower())})</a></div>'
+            for bt, bh, bd in sc["bonus"]
+        )
+        bonus_html = f'<div class="sc-bonus"><h4>🎁 Ek / İleri Örnek Projeler (Aynı Hafta Arşivi)</h4>{brows}</div>'
+    return f"""<div class="sc-box">
+      <div class="sc-head">
+        <div><span class="apill dekor">Oyunun Kodlama Senaryosu</span><h4>{esc(sc['ad'])}</h4></div>
+        {dl_btn}
+      </div>
+      <p class="sc-story">{esc(sc['hikaye'])}</p>
+      <div class="sc-rules">
+        <div class="sc-rule"><b>🎮 Nasıl Oynanır?</b><p>{esc(sc['kontroller'])}</p></div>
+        <div class="sc-rule ok"><b>🏆 Kazanma Kuralı</b><p>{esc(sc['kazanma'])}</p></div>
+        <div class="sc-rule bad"><b>💥 Kaybetme / Bitiş</b><p>{esc(sc['kaybetme'])}</p></div>
+      </div>
+      {bonus_html}
+    </div>"""
+
 def sprite_guides_html(skey, d):
     guides = d.get("sprite_guides")
     if not guides:
         return ""
+    sc_html = _scenario_html(d.get("game_scenario"), d.get("sb3_file"))
     items = []
     for idx, g in enumerate(guides, 1):
-        blk = render_blocks(g["blocks"]) if g.get("blocks") else ""
-        items.append(f"""<article class="sgcard">
+        kind = g.get("kind", "genel")
+        extra = ""
+        if g.get("yok_mesaji"):
+            extra += f'<div class="sg-empty">ℹ️ {esc(g["yok_mesaji"])}</div>'
+        if g.get("dekorlar"):
+            dks = "".join(
+                f'<div class="dk-card"><div class="dk-top"><span class="apill dekor">Dekor Adı</span><code>{esc(dk["ad"])}</code></div>'
+                f'<p><b>Nasıl eklenir?</b> {esc(dk["kaynak"])}</p>'
+                f'<p><b>Üzerine ne yazılır?</b> {esc(dk["yazi"])}</p>'
+                f'<small>💡 {esc(dk["not"])}</small></div>'
+                for dk in g["dekorlar"]
+            )
+            extra += f'<div class="dk-grid">{dks}</div>'
+        if g.get("degiskenler"):
+            vrs = "".join(
+                f'<tr><td><code>{esc(v["ad"])}</code></td><td><b>{esc(v["baslangic"])}</b></td><td>{esc(v["gorev"])}</td></tr>'
+                for v in g["degiskenler"]
+            )
+            extra += f'<div style="overflow-x:auto"><table class="vr-tab"><tr><th>Değişken Adı</th><th>Başlangıç</th><th>Oyundaki Görevi</th></tr>{vrs}</table></div>'
+        if g.get("ayarlar"):
+            ay = g["ayarlar"]
+            chips = [
+                f'<span><b>Kaynak:</b> {esc(ay["kaynak"])}</span>',
+                f'<span><b>Boyut:</b> %{esc(ay["boyut"])}</span>',
+                f'<span><b>Konum:</b> {esc(ay["konum"])}</span>',
+                f'<span><b>Yön:</b> {esc(ay["yon"])}</span>',
+                f'<span><b>Dönüş:</b> {esc(ay["donus"])}</span>',
+            ]
+            extra += f'<div class="sp-specs">{"".join(chips)}</div>'
+        if g.get("scripts"):
+            for stitle, sblocks in g["scripts"]:
+                extra += f'<div class="sg-script"><div class="sg-stitle">{esc(stitle)}</div>{render_blocks(sblocks)}</div>'
+        elif g.get("blocks"):
+            extra += render_blocks(g["blocks"])
+        extra += _why_html(g.get("nedenler"))
+        desc = f'<p class="sgdesc">{esc(g["aciklama"])}</p>' if g.get("aciklama") else ""
+        items.append(f"""<article class="sgcard sg-{esc(kind)}">
       <div class="sghead"><span class="sgno">{idx}</span><div><h4>{esc(g['adim'])}</h4><span class="sgtarget">{esc(g['hedef'])}</span></div></div>
-      <p class="sgdesc">{esc(g['aciklama'])}</p>
-      {blk}
+      {desc}{extra}
     </article>""")
-    sb3_btn = f' <a class="btn" href="{esc(d["sb3_file"])}" download>Hazır Örnek (.sb3) İndir</a>' if d.get("sb3_file") else ""
+    sb_ext = os.path.splitext(d.get("sb3_file") or "")[1].lower() or ".sb3"
+    sb3_btn = f' <a class="btn" href="{esc(d["sb3_file"])}" download>Hazır Örnek ({esc(sb_ext)}) İndir</a>' if d.get("sb3_file") else ""
     return f"""<section class="panel" id="adim-kod">
-    <h3>Adım Adım Kukla Kukla Kodlama Rehberi</h3>
-    <p class="note">Önce dekorları ve kuklaları sırayla yükle, sonra her kuklanın kendi kod bloğunu seçili kuklanın içine yerleştir.</p>
+    <h3>Oyunun Senaryosu ve Adım Adım Scratch 3.0 Kodlama Rehberi</h3>
+    <p class="note">Önce senaryoyu oku; ardından sırayla <b>Dekorlar → Sahne Kodu → Değişkenler → Kuklalar</b> adımlarını Scratch’te uygula. Her bloğun altında neden eklendiğini bulabilirsin!</p>
+    {sc_html}
     <div class="sglist">{''.join(items)}</div>
     <div class="sgfoot">
-      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir veya <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir (hazır <code>.sb2</code> örnekleri de Scratch 3.0 / TurboWarp içinde doğrudan açılır!) ve <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
       <div class="sgbtns">
         <a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a>{sb3_btn}
         <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
@@ -1179,7 +1432,7 @@ def build_sinif():
 </main>
 {FOOT}"""
     return page("Sınıflarım", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/excel.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
 
 def build_sunum():
     """Ogretmenin yukledigi PDF'i tahta sunumu olarak gosterir (js/sunum.js)."""
@@ -1666,7 +1919,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/sinif.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>🔒 Taslak Oturum 25 · Seri Monitör (Serial Port) ve Analog Giriş: Potansiyometre &amp; Işık Sensörü (LDR) · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="">
@@ -47,7 +47,7 @@
       <p class="code-note">Eski 1. seviye müfredatta hiç olmayan bu hafta, öğrencinin 2. yılda Seri Port ve Analog 0–1023 kavramlarında zorlanmasını tamamen ortadan kaldırır!</p>
     </section>
 
-    <section class="panel"><h3>Örnek Kodlar</h3><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">void setup()  [Serial.begin<span class="sb-val">9600</span>, Pin 9: OUTPUT]</div><div class="sb-blk sb-control">void loop()  [sürekli tekrarla]</div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">okunan</span> = analogRead<span class="sb-val">A0</span>  [0..1023]</div><div class="sb-blk sb-looks sb-i1">Seri Monitöre yazdır <span class="sb-val">okunan</span></div><div class="sb-blk sb-variables sb-i1"><span class="sb-val">parlaklik</span> = map<span class="sb-val">okunan, 0, 1023, 0, 255</span></div><div class="sb-blk sb-motion sb-i1">analogWrite<span class="sb-val">9, parlaklik</span>  [PWM Dimmer]</div><div class="sb-blk sb-end">son</div></div><div style="margin-top:12px"><div class="ard-box">
+    <section class="panel"><h3>Örnek Kodlar</h3><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">void setup<span class="sb-drop"> <em>▾</em></span>  <span class="sb-tag">Serial.begin(9600), Pin 9: OUTPUT</span></div><div class="sb-c sb-control sb-loop"><div class="sb-c-head">void loop<span class="sb-drop"> <em>▾</em></span>  <span class="sb-tag">sürekli tekrarla</span></div><div class="sb-c-body"><div class="sb-blk sb-variables"><span class="sb-drop">okunan <em>▾</em></span> = analogRead<span class="sb-drop">A0 <em>▾</em></span>  <span class="sb-tag">0..1023</span></div><div class="sb-blk sb-looks">Seri Monitöre yazdır <span class="sb-drop">okunan <em>▾</em></span></div><div class="sb-blk sb-variables"><span class="sb-drop">parlaklik <em>▾</em></span> = map<span class="sb-val">okunan, 0, 1023, 0, 255</span></div><div class="sb-blk sb-motion">analogWrite<span class="sb-drop">9, parlaklik <em>▾</em></span>  <span class="sb-tag">PWM Dimmer</span></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div><div style="margin-top:12px"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="yard25">Kodu kopyala</button></div>
   <pre class="ard-pre" id="yard25">// Hafta 25 (2. Yıla Kritik Köprü): Seri Monitör + Potansiyometre / LDR (Analog 0-1023)
 int sensorPin = A0;

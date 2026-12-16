@@ -82,11 +82,17 @@ function indirB64(b64, ad) {
   setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
 }
 
+function yeniSinifKodu() {
+  var alf = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', k = '';
+  for (var i = 0; i < 6; i++) k += alf[Math.floor(Math.random() * alf.length)];
+  return k;
+}
+
 /* ====================================================== SINIFLARIM */
 function initSinif() {
   var kok = document.getElementById('sn'), yuk = document.getElementById('sn-yuk');
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
-  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {}, giris: {}, pinKart: false, duzenOgr: null, prOgr: '', prOt: '' };
+  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {}, giris: {}, pinKart: false, duzenOgr: null, prOgr: '', prOt: '', excelOniz: null, excelHata: '', yeniKurum: '', yeniDers: '' };
   var oniz = '';
 
   function sec(q) { return q.then(function (r) { if (r.error) throw r.error; return r.data || []; }); }
@@ -106,7 +112,9 @@ function initSinif() {
 
   function yukle() {
     var subQ = sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id, sinif_kodu').eq('ogretmen_id', P.id).order('olusturma'))
+      .then(function (r) { V.subeKodVar = true; return r; })
       .catch(function () {
+        V.subeKodVar = false;
         return sec(sb.from('subeler').select('id, ders_id, ad, olusturma, guncel_oturum_id, baslangic, kurum_id').eq('ogretmen_id', P.id).order('olusturma'));
       });
     return Promise.all([
@@ -218,18 +226,20 @@ function initSinif() {
         '</td><td>' + n + ' öğrenci</td><td>' + gun + ' ders</td><td class="act">' +
         '<button class="btn' + (s.id === S.sube ? ' primary' : '') + '" data-a="ac" data-id="' + s.id + '" type="button">Aç</button></td></tr>';
     }).join('');
-    h.push('<section class="pkart"><h2>Şubelerim</h2>' +
+    var secKur = S.yeniKurum || (V.benimKurum.length ? V.benimKurum[0] : '');
+    var secDers = S.yeniDers || (acik.length ? acik[0].id : '');
+    h.push('<section class="pkart"><h2>Şubelerim' + (V.subeler.length ? ' <small class="pbos">(' + V.subeler.length + ' şube)</small>' : '') + '</h2>' +
       (satir ? '<table class="ptab">' + satir + '</table>' : '<p class="pbos">Henüz şube açmadın.</p>') +
       (!daYetki(P, 'sinif_yonet') ? '' : !V.benimKurum.length
         ? '<p class="note">Şube açabilmen için zümre başkanının seni ders verdiğin kuruma eklemesi gerekiyor.</p>'
         : acik.length
         ? '<div class="ad-duzen" style="margin-top:12px">' + (V.benimKurum.length > 1
-            ? '<select id="yeni-kurum" aria-label="Kurum"><option value="">Kurum seç</option>' + V.benimKurum.map(function (k) {
-                return '<option value="' + k + '">' + hx(kurumAd(k) || '?') + '</option>'; }).join('') + '</select>' : '') +
+            ? '<select id="yeni-kurum" aria-label="Kurum">' + V.benimKurum.map(function (k) {
+                return '<option value="' + k + '"' + (k === secKur ? ' selected' : '') + '>' + hx(kurumAd(k) || '?') + '</option>'; }).join('') + '</select>' : '') +
           '<select id="yeni-ders" aria-label="Ders">' + acik.map(function (d) {
-            return '<option value="' + d.id + '">' + hx(d.ad) + ' (' + hx(d.sinif) + ')</option>'; }).join('') +
-          '</select><input type="text" id="yeni-sube" maxlength="40" placeholder="Şube adı, örnek: 4-A Salı 10.00">' +
-          '<button class="btn primary" data-a="sube-ekle" type="button">Şube aç</button></div>'
+            return '<option value="' + d.id + '"' + (d.id === secDers ? ' selected' : '') + '>' + hx(d.ad) + ' (' + hx(d.sinif) + ')</option>'; }).join('') +
+          '</select><input type="text" id="yeni-sube" maxlength="40" placeholder="Yeni şube adı, örnek: 4-B Çarşamba 14.00">' +
+          '<button class="btn primary" data-a="sube-ekle" type="button">+ Şube aç</button></div>'
         : '<p class="note">Şube açmak için önce panelden ders seç; ders onaylanınca burada şube açabilirsin.</p>') +
       '</section>');
 
@@ -354,9 +364,46 @@ function initSinif() {
       return '<button type="button" class="chip-btn" data-chip="' + hx(c) + '" data-hedef="ogr-onceki">+ ' + hx(c) + '</button>';
     }).join('');
 
-    var ekleForm = detayVar
+    var excelOnizHtml = '';
+    if (S.excelHata) {
+      excelOnizHtml = '<p class="hmsg hata" style="margin-top:10px">' + hx(S.excelHata) + '</p>';
+    } else if (S.excelOniz && S.excelOniz.length) {
+      var secSay = S.excelOniz.filter(function (x) { return x.secili; }).length;
+      excelOnizHtml = '<div class="excel-oniz" style="margin-top:12px">' +
+        '<div class="pbas"><b>Excel Önizleme (' + S.excelOniz.length + ' satır · ' + secSay + ' seçili)</b><span style="flex:1"></span>' +
+        '<button class="btn primary" data-a="excel-aktar" type="button"' + (secSay ? '' : ' disabled') + '>✓ Seçili ' + secSay + ' Öğrenciyi Şubeye Aktar</button> ' +
+        '<button class="btn" data-a="excel-iptal" type="button">İptal</button></div>' +
+        '<div style="overflow-x:auto"><table class="ptab" style="margin-top:8px"><tr><th></th><th>Ad Soyad</th><th>Doğum Tarihi / Yaş</th><th>Veli Telefon</th><th>Ön Bilgi &amp; Yarışmalar</th><th>Durum</th></tr>' +
+        S.excelOniz.map(function (r, idx) {
+          var ys = yasHesapla(r.dogum_tarihi);
+          var ek = [];
+          if (r.onceki_bilgiler) ek.push('Ön bilgi: ' + hx(r.onceki_bilgiler));
+          if (r.yarismalar) ek.push('🏆 ' + hx(r.yarismalar));
+          var dur = r.uyarilar.length
+            ? '<span class="rozet ' + (r.zatenVar ? 'bek' : 'red') + '">' + hx(r.uyarilar.join(' · ')) + '</span>'
+            : '<span class="rozet ok">Hazır ✓</span>';
+          return '<tr' + (r.secili ? '' : ' class="pasif"') + '><td><input type="checkbox" data-ex-sec="' + idx + '"' + (r.secili ? ' checked' : '') + '></td>' +
+            '<td><b>' + hx(r.ad_soyad) + '</b></td>' +
+            '<td>' + (r.dogum_tarihi ? trTarih(r.dogum_tarihi) + (ys !== null ? ' <small>(' + ys + ' yaş)</small>' : '') : '—') + '</td>' +
+            '<td>' + (r.veli_telefon ? hx(r.veli_telefon) : '—') + '</td>' +
+            '<td>' + (ek.length ? '<small>' + ek.join('<br>') + '</small>' : '—') + '</td>' +
+            '<td>' + dur + '</td></tr>';
+        }).join('') + '</table></div></div>';
+    }
+
+    var excelKutu = '<div class="excel-kutu">' +
+      '<div class="pbas"><div><b>📊 Excel ile Toplu Öğrenci Aktarımı</b>' +
+      '<p class="note" style="margin:2px 0 0">Şablonu indirip Excel’de doldurun, ardından buraya yükleyin — ad-soyad, doğum tarihi/yaş, veli telefonu, ön bilgi ve yarışmalar tek tıkla eklenir (4 haneli PIN ve Ö01.. kodları otomatik üretilir).</p></div></div>' +
+      '<div class="ad-duzen" style="margin-top:10px">' +
+        '<button class="btn" data-a="excel-sablon" type="button">📥 Excel Şablonu İndir (.xlsx)</button>' +
+        '<label class="btn primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">📤 Excel / CSV Yükle' +
+          '<input type="file" id="ogr-excel-dosya" accept=".xlsx,.csv,.tsv,.txt" style="display:none"></label>' +
+        (liste.length ? '<button class="btn" data-a="excel-disa" type="button">⬇ Mevcut Listeyi Excel İndir (.xlsx)</button>' : '') +
+      '</div>' + excelOnizHtml + '</div>';
+
+    var ekleForm = excelKutu + (detayVar
       ? '<div class="ogr-form-kutu">' +
-        '<div class="pbas" style="margin-bottom:10px"><b>Yeni Öğrenci Ekle</b><span style="flex:1"></span>' +
+        '<div class="pbas" style="margin-bottom:10px"><b>Tek Öğrenci Ekle</b><span style="flex:1"></span>' +
         (pinVar && liste.length ? '<button class="btn" data-a="pin-kartlar" type="button">🪪 Giriş Kartları</button>' : '') + '</div>' +
         '<div class="ogr-grid">' +
           '<label>Ad Soyad *<input type="text" id="ogr-adsoyad" maxlength="80" placeholder="Örn. Ahmet Yılmaz"></label>' +
@@ -379,7 +426,7 @@ function initSinif() {
       : '<div class="ekle-kutu"><b>Öğrenci ekle</b>' +
         '<label><input type="radio" name="kip" value="kod" checked> Toplu kod: <input type="number" id="ogr-sayi" min="1" max="40" value="1" style="width:66px"> öğrenci</label>' +
         '<label><input type="radio" name="kip" value="bas"> Baş harfler: <input type="text" id="ogr-bas" maxlength="8" placeholder="A.Y." style="width:92px"></label>' +
-        '<button class="btn primary" data-a="ogr-ekle" type="button">Ekle</button></div>';
+        '<button class="btn primary" data-a="ogr-ekle" type="button">Ekle</button></div>');
 
     var satir = liste.map(function (o) {
       var yas = yasHesapla(o.dogum_tarihi);
@@ -686,6 +733,22 @@ function initSinif() {
       var yo = document.getElementById('ogr-yas-oniz'), y = yasHesapla(t.value);
       if (yo) { yo.textContent = y !== null ? y + ' yaş' : ''; yo.style.display = y !== null ? 'inline-block' : 'none'; }
     }
+    else if (t.id === 'ogr-excel-dosya' && t.files && t.files[0]) {
+      var dosya = t.files[0];
+      S.excelHata = ''; S.excelOniz = null;
+      if (typeof window.daExcelOku !== 'function') { S.excelHata = 'Excel modülü yüklenemedi; sayfayı yenileyin.'; ciz(); return; }
+      window.daExcelOku(dosya).then(function (rows) {
+        var sonuc = window.daExcelOgrenciCoz(rows, subeOgr());
+        if (sonuc.uyari) { S.excelHata = sonuc.uyari; }
+        else if (!sonuc.kayitlar.length) { S.excelHata = 'Excel dosyasında eklenecek öğrenci satırı bulunamadı.'; }
+        else { S.excelOniz = sonuc.kayitlar; }
+        ciz();
+      }).catch(function (er) { S.excelHata = hataMetni(er); ciz(); });
+    }
+    else if (t.hasAttribute('data-ex-sec')) {
+      var ei = parseInt(t.getAttribute('data-ex-sec'), 10);
+      if (S.excelOniz && S.excelOniz[ei]) { S.excelOniz[ei].secili = t.checked; ciz(); }
+    }
     else if (t.id === 'pr-ogr') { S.prOgr = t.value; ciz(); }
     else if (t.id === 'pr-ot') { S.prOt = t.value; ciz(); }
     else if (t.dataset.k === 'konu') {
@@ -710,12 +773,34 @@ function initSinif() {
     var b = e.target.closest('button[data-a]');
     if (!b) return;
     var a = b.dataset.a, id = b.dataset.id;
-    if (a === 'ac') { S.sube = id; S.sekme = ilkSekme(); S.prOgr = ''; S.prOt = ''; S.pinKart = false; S.duzenOgr = null; sekmeGetir().then(ciz).catch(hata); return; }
-    if (a === 'sekme') { S.sekme = b.dataset.s; S.duzenOgr = null; sekmeGetir().then(ciz).catch(hata); return; }
+    if (a === 'ac') { S.sube = id; S.sekme = ilkSekme(); S.prOgr = ''; S.prOt = ''; S.pinKart = false; S.duzenOgr = null; S.excelOniz = null; S.excelHata = ''; sekmeGetir().then(ciz).catch(hata); return; }
+    if (a === 'sekme') { S.sekme = b.dataset.s; S.duzenOgr = null; S.excelOniz = null; S.excelHata = ''; sekmeGetir().then(ciz).catch(hata); return; }
     if (a === 'tarih') { S.tarih = b.dataset.t; yoklamaGetir().then(ciz).catch(hata); return; }
     if (a === 'pin-kartlar') { S.pinKart = !S.pinKart; ciz(); return; }
     if (a === 'ogr-duzen') { S.duzenOgr = S.duzenOgr === id ? null : id; ciz(); return; }
     if (a === 'ogr-duzen-kapat') { S.duzenOgr = null; ciz(); return; }
+    if (a === 'excel-sablon') {
+      var sbCur = sube();
+      if (typeof window.daOgrenciSablonIndir === 'function') window.daOgrenciSablonIndir(sbCur ? sbCur.ad : 'sinif');
+      return;
+    }
+    if (a === 'excel-disa') {
+      var sbOut = sube(), lst = subeOgr();
+      if (typeof window.daExcelIndir !== 'function') return;
+      var temizAd = (sbOut ? sbOut.ad : 'sinif').replace(/[^a-zA-Z0-9çğıöşüÇĞİÖŞÜ _-]+/g, '').trim().replace(/\s+/g, '_');
+      var rowsOut = [['Kod', 'Ad Soyad', 'Doğum Tarihi', 'Yaş', 'Veli Telefon', 'Daha Önce Neler Öğrenmiş?', 'Katıldığı Yarışmalar', '4 Haneli PIN', 'Sınıf Kodu', 'Durum']];
+      lst.forEach(function (o) {
+        var ys = yasHesapla(o.dogum_tarihi);
+        rowsOut.push([
+          o.etiket || '', ogrTamAd(o), o.dogum_tarihi ? trTarih(o.dogum_tarihi) : '', ys !== null ? String(ys) : '',
+          o.veli_telefon || '', o.onceki_bilgiler || '', o.yarismalar || '', o.pin || '',
+          (sbOut && sbOut.sinif_kodu) || '', o.aktif ? 'Aktif' : 'Çıktı'
+        ]);
+      });
+      window.daExcelIndir('ogrenci_listesi_' + temizAd + '.xlsx', [{ name: 'Ogrenciler', widths: [10, 24, 14, 8, 18, 30, 30, 12, 12, 10], rows: rowsOut }]);
+      return;
+    }
+    if (a === 'excel-iptal') { S.excelOniz = null; S.excelHata = ''; ciz(); return; }
     if (oniz) return;
     if (a === 'herkes-var') { kok.querySelectorAll('input[type=radio][value=var]').forEach(function (r) { r.checked = true; }); return; }
     if (a === 'giris-var') {
@@ -772,9 +857,40 @@ function initSinif() {
       var dId = document.getElementById('yeni-ders').value, ks = document.getElementById('yeni-kurum');
       var kId = ks ? ks.value : V.benimKurum[0];
       if (!kId) { alert('Şubenin hangi kurumda olduğunu seç.'); b.disabled = false; return; }
+      S.yeniKurum = kId; S.yeniDers = dId;
       var ilk = V.oturumlar.filter(function (o) { return o.ders_id === dId; })[0];
-      is = sec(sb.from('subeler').insert({ ders_id: dId, ad: ad, ogretmen_id: P.id, kurum_id: kId, guncel_oturum_id: ilk ? ilk.id : null, baslangic: bugun() }).select('id'))
+      var payload = { ders_id: dId, ad: ad, ogretmen_id: P.id, kurum_id: kId, guncel_oturum_id: ilk ? ilk.id : null, baslangic: bugun() };
+      if (V.subeKodVar) payload.sinif_kodu = yeniSinifKodu();
+      is = sec(sb.from('subeler').insert(payload).select('id'))
+        .catch(function (err) {
+          // 09 çalıştırılmadıysa sinif_kodu sütunu olmadan tekrar dene
+          if (payload.sinif_kodu && String(err && err.message || '').indexOf('sinif_kodu') >= 0) {
+            delete payload.sinif_kodu;
+            return sec(sb.from('subeler').insert(payload).select('id'));
+          }
+          throw err;
+        })
         .then(function (r) { if (r[0]) S.sube = r[0].id; });
+      mesaj = ad + ' şubesi açıldı ✓';
+    } else if (a === 'excel-aktar') {
+      var secilenler = (S.excelOniz || []).filter(function (x) { return x.secili && x.ad_soyad.length >= 2; });
+      if (!secilenler.length) { alert('Aktarılacak en az bir öğrenci seç.'); b.disabled = false; return; }
+      var kodlar = sonrakiKodlar(secilenler.length);
+      var ekSatirlar = secilenler.map(function (r, idx) {
+        var obj = { sube_id: S.sube, etiket: kodlar[idx], gorunen_ad: r.ad_soyad.slice(0, 24) };
+        if (V.ogrDetayVar !== false) {
+          obj.ad_soyad = r.ad_soyad;
+          obj.dogum_tarihi = r.dogum_tarihi || null;
+          obj.veli_telefon = r.veli_telefon || null;
+          obj.onceki_bilgiler = r.onceki_bilgiler || null;
+          obj.yarismalar = r.yarismalar || null;
+        }
+        return obj;
+      });
+      is = sec(sb.from('ogrenciler').insert(ekSatirlar).select('id')).then(function () {
+        S.excelOniz = null; S.excelHata = '';
+      });
+      mesaj = ekSatirlar.length + ' öğrenci Excel’den eklendi ✓';
     } else if (a === 'ogr-ekle-tam') {
       var adSoy = (document.getElementById('ogr-adsoyad').value || '').trim();
       var dogum = (document.getElementById('ogr-dogum').value || '').trim();

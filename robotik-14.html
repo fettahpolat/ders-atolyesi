@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 14 · Proje Çalışması I · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="">
@@ -69,13 +69,134 @@
 
   <section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-14.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="portfolyo.html?oturum=robotik-14&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-14.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch 3.0'ı aç</a> <a class="btn" href="portfolyo.html?oturum=robotik-14&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/ornekler/projeler/hafta14_araba_yarisi.sb2" download>Hazır Örnek (.sb2) İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü &amp; Rehber</a></div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel" id="kodlar">
-    <h3>Atölye Kod Notu</h3>
-    <p class="code-note">İyi bir oyunda 5 temel parça bulunur: Başlangıç sıfırlama, Hareket, Puan/Can/Süre değişkenleri, Kazanma ve Kaybetme ekranları!</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-14&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
+  <section class="panel">
+    <h3>Sarmal bağlantı haritası</h3>
+    <div class="spiral-grid">
+      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>6–13. haftalardaki 4 ok kontrolü, Puan, Kalan Can, Sahne hakemi ve farklı hızda düşen kuklaları proje şablonunda birleştiriyoruz.</p></div>
+      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>3 kareli akan asfalt yol dekor animasyonu (yol_çizgisi-1/2/3), koordinat sınırı (y &lt; -175, x: -90..90) ve özgün oyun tasarımı.</p></div>
+      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>Haftaya projemize kazanma/kaybetme ince ayarları, kırılabilir nesneler ('durdur bu diziyi') ve akran testi ekleyeceğiz.</p></div>
+    </div>
+    
+  </section>
+<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları Scratch kütüphanesinden seçebilir ya da tek tıkla bilgisayarına indirip yükleyebilirsin.
+    2) Scratch’te sağ alttaki <b>Dekor Yükle</b> (sahne resmi) veya <b>Kukla Yükle</b> (kedi simgesi) düğmesine bas.
+    3) İndirdiğin dosyayı seç!</p>
+    <div class="agrid"><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/ornekler/h14b/dekor_yol1.svg" alt="Akan Yol — Kare 1 (yol_çizgisi-1)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Akan Yol — Kare 1 (yol_çizgisi-1)</h4>
+        <p>3 yol karesini peş peşe hızlıca değiştirerek asfaltın akıyormuş gibi görünmesini sağlayacağız!</p>
+        <a class="btn" href="assets/robotik/ornekler/h14b/dekor_yol1.svg" download="dekor_yol1.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/ornekler/h14b/dekor_yol2.svg" alt="Akan Yol — Kare 2 (yol_çizgisi-2)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Akan Yol — Kare 2 (yol_çizgisi-2)</h4>
+        <p>Orta çizgisi biraz aşağı kaymış 2. yol karesi.</p>
+        <a class="btn" href="assets/robotik/ornekler/h14b/dekor_yol2.svg" download="dekor_yol2.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/ornekler/h14b/dekor_yol3.svg" alt="Akan Yol — Kare 3 (yol_çizgisi-3)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Akan Yol — Kare 3 (yol_çizgisi-3)</h4>
+        <p>Orta çizgisi daha da kaymış 3. yol karesi.</p>
+        <a class="btn" href="assets/robotik/ornekler/h14b/dekor_yol3.svg" download="dekor_yol3.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/ornekler/h14b/dekor_kazandiniz.svg" alt="Kazanma Ekranı (KAZANDINIZ)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Kazanma Ekranı (KAZANDINIZ)</h4>
+        <p>100 puana ulaşınca açılacak zafer dekoru.</p>
+        <a class="btn" href="assets/robotik/ornekler/h14b/dekor_kazandiniz.svg" download="dekor_kazandiniz.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-dekor">
+      <div class="athumb"><img src="assets/robotik/ornekler/h14b/dekor_oyun_bitti.svg" alt="Bitiş Ekranı (OYUN BITTI)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill dekor">Dekor</span>
+        <h4>Bitiş Ekranı (OYUN BITTI)</h4>
+        <p>Kalan Can = 0 olunca açılacak oyun bitti dekoru.</p>
+        <a class="btn" href="assets/robotik/ornekler/h14b/dekor_oyun_bitti.svg" download="dekor_oyun_bitti.svg">⬇ Dekor İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/ornekler/h14b/kukla_araba.png" alt="Yarış Arabası (Kukla1)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Yarış Arabası (Kukla1)</h4>
+        <p>Üstten görünüşlü kırmızı-mavi yarış arabası (indirip yükle veya kendin çiz), boyut 40.</p>
+        <a class="btn" href="assets/robotik/ornekler/h14b/kukla_araba.png" download="kukla_araba.png">⬇ Kukla İndir (.png)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/ornekler/h14b/kukla_muz.svg" alt="Muz (Bananas 1–3)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Muz (Bananas 1–3)</h4>
+        <p>Kukla Seç → Bananas, boyut 50 (3 farklı hız: -2, -5, -7).</p>
+        <a class="btn" href="assets/robotik/ornekler/h14b/kukla_muz.svg" download="kukla_muz.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article><article class="acard ac-kukla">
+      <div class="athumb"><img src="assets/robotik/ornekler/h14b/kukla_ayi.svg" alt="Seyirci Ayı (Bear1)" loading="lazy"></div>
+      <div class="ainfo">
+        <span class="apill kukla">Kukla</span>
+        <h4>Seyirci Ayı (Bear1)</h4>
+        <p>Kukla Seç → Bear, boyut 55, sağ kenarda (x: 195, y: -90) tezahürat yapar!</p>
+        <a class="btn" href="assets/robotik/ornekler/h14b/kukla_ayi.svg" download="kukla_ayi.svg">⬇ Kukla İndir (.svg)</a>
+      </div>
+    </article></div>
+  </section>
+<section class="panel" id="adim-kod">
+    <h3>Oyunun Senaryosu ve Adım Adım Scratch 3.0 Kodlama Rehberi</h3>
+    <p class="note">Önce senaryoyu oku; ardından sırayla <b>Dekorlar → Sahne Kodu → Değişkenler → Kuklalar</b> adımlarını Scratch’te uygula. Her bloğun altında neden eklendiğini bulabilirsin!</p>
+    <div class="sc-box">
+      <div class="sc-head">
+        <div><span class="apill dekor">Oyunun Kodlama Senaryosu</span><h4>Akan Yollu Araba Yarışı &amp; Kelebek Balon Toplama (14. Hafta · Proje Şablonları)</h4></div>
+        <a class="btn" href="assets/robotik/ornekler/projeler/hafta14_araba_yarisi.sb2" download>⬇ Hazır Örnek Projeyi İndir (.sb2)</a>
+      </div>
+      <p class="sc-story">1. Dönem özgün proje çalışman için öğretmen arşivinden iki harika hareketli-dekorlu oyun şablonu! Ana rehberimizde 3 karelik akan asfalt yol çizgisi üzerinde yarış arabamızla (Kukla1) yukarıdan inen 3 farklı hızdaki muzu (Bananas) toplayıp 100 puana ulaşmaya çalışıyoruz — kenardaki Ayı (Bear1) ise bize tezahürat yapıyor! Ayrıca bonus olarak Kelebek Balon Toplama ve Benzinli/Bombalı Süper Araba Yarışı da indirebilirsin!</p>
+      <div class="sc-rules">
+        <div class="sc-rule"><b>🎮 Nasıl Oynanır?</b><p>4 Ok Tuşu (Yukarı, Aşağı, Sağ, Sol) ile arabayı şeritler arasında sür (±5 adım).</p></div>
+        <div class="sc-rule ok"><b>🏆 Kazanma Kuralı</b><p>Muzları toplayıp Puan = 100 olunca 'KAZANDINIZ' dekoruna geçer ve yarışı kazanırsın!</p></div>
+        <div class="sc-rule bad"><b>💥 Kaybetme / Bitiş</b><p>Yolun altına (y &lt; -180) kaçırdığın her muz Kalan Can'ı -1 azaltır. Kalan Can = 0 olunca 'OYUN BITTI' dekoru açılır!</p></div>
+      </div>
+      <div class="sc-bonus"><h4>🎁 Ek / İleri Örnek Projeler (Aynı Hafta Arşivi)</h4><div class="sc-bonus-row"><div><b>Kelebek Balon Toplama (13. HAFTA KelebekBalonToplama.sb2)</b><p>2 kareli akan gökyüzü dekoru + Kelebek (4 ok tuşu) + sağdan uçan 4 Balon (+1) + Yarasa (-1 Can)!</p></div><a class="btn" href="assets/robotik/ornekler/projeler/hafta14_kelebek_balon.sb2" download>⬇ İndir (.sb2)</a></div><div class="sc-bonus-row"><div><b>Süper Araba Yarışı — Benzin, Bomba, Zil ve Kalp Dahil! (d14_ArabaYarışıHerşeyDahil.sb2)</b><p>4 değişkenli (Kalan Can, Puan, Süre, Kalan Benzin) ileri seviye proje örneği: Benzin biterse kaybedersin!</p></div><a class="btn" href="assets/robotik/ornekler/projeler/hafta14_araba_hersey_dahil.sb2" download>⬇ İndir (.sb2)</a></div></div>
+    </div>
+    <div class="sglist"><article class="sgcard sg-dekor">
+      <div class="sghead"><span class="sgno">1</span><div><h4>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma (5 Dekor!)</h4><span class="sgtarget">Sahne · 3 Akan Yol Dekoru + 2 Bitiş Dekoru</span></div></div>
+      <p class="sgdesc">Bu oyunun en havalı tekniği: 3 farklı yol çizgisi dekorunu 0.01 saniye arayla peş peşe göstererek araba hızla gidiyormuş gibi akan yol illüzyonu oluşturmak! Yukarıdaki 5 dekoru indirip yükle ve adlarını birebir ayarla:</p><div class="dk-grid"><div class="dk-card"><div class="dk-top"><span class="apill dekor">Dekor Adı</span><code>yol_çizgisi-1, yol_çizgisi-2, yol_çizgisi-3</code></div><p><b>Nasıl eklenir?</b> Yukarıdaki 3 yol SVG'sini indirip Sahne &gt; Dekor Yükle ile ekle (ya da bir asfalt yol çizip 2 kez kopyala, her kopyada ortadaki beyaz şerit çizgilerini biraz aşağı kaydır!).</p><p><b>Üzerine ne yazılır?</b> Üzerine yazı yazmıyoruz — sadece şerit çizgileri hareket edecek.</p><small>💡 İsimler tam olarak: yol_çizgisi-1, yol_çizgisi-2, yol_çizgisi-3 olmalı.</small></div><div class="dk-card"><div class="dk-top"><span class="apill dekor">Dekor Adı</span><code>KAZANDINIZ</code></div><p><b>Nasıl eklenir?</b> Yukarıdaki 'KAZANDINIZ' dekorunu yükle (veya yeni dekor açıp boya).</p><p><b>Üzerine ne yazılır?</b> Metin (T) aracıyla büyük harflerle 'KAZANDINIZ' yaz.</p><small>💡 Puan = 100 olunca açılacak.</small></div><div class="dk-card"><div class="dk-top"><span class="apill dekor">Dekor Adı</span><code>OYUN BITTI</code></div><p><b>Nasıl eklenir?</b> Yukarıdaki 'OYUN BITTI' dekorunu yükle (veya yeni dekor açıp boya).</p><p><b>Üzerine ne yazılır?</b> Metin (T) aracıyla büyük harflerle 'OYUN BITTI' yaz.</p><small>💡 Kalan Can = 0 olunca açılacak.</small></div></div>
+    </article><article class="sgcard sg-sahne_kod">
+      <div class="sghead"><span class="sgno">2</span><div><h4>Dekor (Sahne) Blok Kodu — Akan Yol Animasyonu ve Hakem!</h4><span class="sgtarget">Sahne (Dekorlar → Kod)</span></div></div>
+      <p class="sgdesc">Sahne'ye tıkla! 1. Betik 3 yol dekorunu hızla döndürerek yolu akıtır, 2. Betik ise oyun hakemi gibi Puan ve Kalan Can'ı denetler:</p><div class="sg-script"><div class="sg-stitle">Sahne Betik 1 · Akan Yol Animasyonu</div><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-looks"><span class="sb-drop">yol_çizgisi-3 <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-control"><span class="sb-val">0.05</span> saniye bekle</div><div class="sb-blk sb-looks"><span class="sb-drop">yol_çizgisi-2 <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-control"><span class="sb-val">0.05</span> saniye bekle</div><div class="sb-blk sb-looks"><span class="sb-drop">yol_çizgisi-1 <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-control"><span class="sb-val">0.05</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="sg-script"><div class="sg-stitle">Sahne Betik 2 · Kazanma / Kaybetme Hakemi</div><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-variables"><span class="sb-drop">Kalan Can <em>▾</em></span> değişkenini <span class="sb-val">3</span> yap</div><div class="sb-blk sb-variables"><span class="sb-drop">Puan <em>▾</em></span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">Kalan Can</span> &lt; <span class="sb-val">1</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks"><span class="sb-drop">OYUN BITTI <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-control sb-cap">durdur <span class="sb-drop">tümü <em>▾</em></span></div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">Puan</span> = <span class="sb-val">100</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks"><span class="sb-drop">KAZANDINIZ <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-control sb-cap">durdur <span class="sb-drop">tümü <em>▾</em></span></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="sg-why"><h5>💡 Neden Bu Komutları Ekledik?</h5><ul><li><b>yol_çizgisi-3 → 2 → 1 sırası:</b> Çizgiler yukarıdan aşağı doğru kaydığı için araba ileri doğru hızla gidiyormuş gibi hissederiz! (Sırayı 1→2→3 yaparsan araba geri geri gider!)</li><li><b>durdur (tümü) (Hakem betiğinde!):</b> Kazanma veya kaybetme gerçekleşince 'durdur (tümü)' aynı zamanda 1. Betikteki yol animasyonunu da durdurur ki bitiş ekranı ekranda sabit kalsın!</li></ul></div>
+    </article><article class="sgcard sg-degisken">
+      <div class="sghead"><span class="sgno">3</span><div><h4>Değişkenleri Oluşturma (2 Değişken)</h4><span class="sgtarget">Turuncu Değişkenler Kategorisi</span></div></div>
+      <p class="sgdesc">'Tüm kuklalar için' şu 2 değişkeni aç (süper sürüm yapmak istersen 'Süre' ve 'Kalan Benzin' de ekleyebilirsin!):</p><div style="overflow-x:auto"><table class="vr-tab"><tr><th>Değişken Adı</th><th>Başlangıç</th><th>Oyundaki Görevi</th></tr><tr><td><code>Puan</code></td><td><b>0</b></td><td>Arabayla toplanan her muz +1 puan verir. Hedef: 100 puan!</td></tr><tr><td><code>Kalan Can</code></td><td><b>3</b></td><td>Yolun sonundan kaçan her muz -1 can götürür. 0 olunca oyun biter.</td></tr></table></div>
+    </article><article class="sgcard sg-kukla">
+      <div class="sghead"><span class="sgno">4</span><div><h4>1. Kukla · Yarış Arabası (Kukla1) ve 2. Kukla · Seyirci Ayı (Bear1)</h4><span class="sgtarget">Kuklalar: Kukla1 (Araba) &amp; Bear1 (Seyirci)</span></div></div>
+      <p class="sgdesc">Arabayı yolun ortasına koyup 4 ok tuşuyla kontrol et; Ayıyı yolun sağındaki çimenliğe (x: 195, y: -90) koy ki seni alkışlasın:</p><div class="sp-specs"><span><b>Kaynak:</b> Yarış Arabası indir/yükle (boyut 40) + Bear (boyut 55)</span><span><b>Boyut:</b> %Araba: 40 · Ayı: 55</span><span><b>Konum:</b> Araba: (0, -136) · Ayı: (195, -90)</span><span><b>Yön:</b> 90</span><span><b>Dönüş:</b> normal</span></div><div class="sg-script"><div class="sg-stitle">Kukla1 (Yarış Arabası) Kodu</div><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-136</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sağ ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">5</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sol ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">-5</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">yukarı ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">y konumunu <span class="sb-val">5</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">aşağı ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">y konumunu <span class="sb-val">-5</span> değiştir</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="sg-script"><div class="sg-stitle">Bear1 (Kenardaki Seyirci Ayı) Kodu</div><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">195</span> y: <span class="sb-val">-90</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-looks">sonraki kostüm</div><div class="sb-blk sb-control"><span class="sb-val">0.5</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="sg-why"><h5>💡 Neden Bu Komutları Ekledik?</h5><ul><li><b>Araba hem X hem Y kontrolü:</b> Oyuncu sadece sağa-sola değil, hızlı gelen muzu erkenden yakalamak için ileri-geri de manevra yapabilir!</li><li><b>Bear1 (0.5 sn bekle + sonraki kostüm):</b> Oyunun atmosferini canlı tutan sevimli bir arka plan seyircisi!</li></ul></div>
+    </article><article class="sgcard sg-kukla">
+      <div class="sghead"><span class="sgno">5</span><div><h4>3. Kukla Grubu · Yolda Kayan Muzlar (Bananas, Bananas2, Bananas3)</h4><span class="sgtarget">Kuklalar: Bananas (-2), Bananas2 (-5), Bananas3 (-7)</span></div></div>
+      <p class="sgdesc">Çok önemli bir ayrıntı! Muzlar çimenlikte değil SADECE ASFALT YOLUN ÜSTÜNDE doğsun diye X aralığını -200..200 yerine **-90 ile 90 arası** veriyoruz! Kodu yazıp 2 kez çoğalt ve hızlarını -2, -5, -7 yap:</p><div class="sp-specs"><span><b>Kaynak:</b> Kukla Seç → Bananas (kodu yaz, 2 kez çoğalt)</span><span><b>Boyut:</b> %50</span><span><b>Konum:</b> x: (-90..90 arası yol içi), y: 180</span><span><b>Yön:</b> 90</span><span><b>Dönüş:</b> normal</span></div><div class="sg-script"><div class="sg-stitle">Muz Kodu (Bananas: -2 · Bananas2: -5 · Bananas3: -7)</div><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-rep sb-rep-op"><span class="sb-val">-90</span> ile <span class="sb-val">90</span> arasında rastgele sayı seç</span> y: <span class="sb-val">180</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-motion">y konumunu <span class="sb-val">-5</span> değiştir</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-mot">y konumu</span> &lt; <span class="sb-val">-175</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x: <span class="sb-rep sb-rep-op"><span class="sb-val">-90</span> ile <span class="sb-val">90</span> arasında rastgele sayı seç</span> y: <span class="sb-val">180</span> konumuna git</div><div class="sb-blk sb-variables"><span class="sb-drop">Kalan Can <em>▾</em></span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">Kukla1 <em>▾</em></span> değiyor mu?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x: <span class="sb-rep sb-rep-op"><span class="sb-val">-90</span> ile <span class="sb-val">90</span> arasında rastgele sayı seç</span> y: <span class="sb-val">180</span> konumuna git</div><div class="sb-blk sb-variables"><span class="sb-drop">Puan <em>▾</em></span> değişkenini <span class="sb-val">1</span> kadar değiştir</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="sg-why"><h5>💡 Neden Bu Komutları Ekledik?</h5><ul><li><b>(-90) ile (90) arasında rastgele sayı seç:</b> Asfalt yol tam ekranın ortasındadır (-90'dan +90'a). Bu sınır sayesinde muzlar asla yolun dışındaki çimenlere düşmez!</li><li><b>(y konumu) &lt; (-175) kontrolü:</b> Bu sefer renk algılama yerine koordinat kontrolü kullanıyoruz! Dekor sürekli değiştiği için koordinat kontrolü çok daha kararlı çalışır.</li></ul></div>
+    </article></div>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir (hazır <code>.sb2</code> örnekleri de Scratch 3.0 / TurboWarp içinde doğrudan açılır!) ve <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum=robotik-14&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="assets/robotik/ornekler/projeler/hafta14_araba_yarisi.sb2" download>Hazır Örnek (.sb2) İndir</a>
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
+<section class="panel" id="kodlar">
+    <h3>Dersin Ana Kod Özeti ve Mühendislik Notu</h3>
+    <p class="code-note">İyi bir oyunda 5 temel parça bulunur: Başlangıç sıfırlama, Hareket, Puan/Can/Süre değişkenleri, Kazanma ve Kaybetme ekranları!</p>
+    <details class="k-ozet"><summary>Tüm temel blok özetini tek yerde göster</summary><div style="margin-top:10px"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-136</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sağ ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">5</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sol ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">-5</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">yukarı ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">y konumunu <span class="sb-val">5</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">aşağı ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">y konumunu <span class="sb-val">-5</span> değiştir</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div></details>
   </section>
 <div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Oyunun için 'Başla' düğmeli özel bir açılış ekranı tasarla!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Her 5 blok ekledikten sonra yeşil bayrağa basıp dene — hata çıkarsa bulmak çok kolay olur.</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Nasıl bir oyun hayal ediyorsun?</li><li>Yaptığın oyunların beğenilmesi seni mutlu eder mi?</li><li>Eğitici bir oyun nasıl olmalıdır?</li></ul></section><section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
@@ -94,7 +215,7 @@
 
   <section class="panel">
     <h3>Tahta sunumu sayfaları</h3>
-    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Proje Çalışması I</li><li><span class="sn">2</span>Kavram 1: Özgün Oyun Planlama</li><li><span class="sn">3</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">4</span>Kontrol listesi</li><li><span class="sn">5</span>Tasarım günlüğü</li></ol>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Proje Çalışması I</li><li><span class="sn">2</span>Kavram 1: Özgün Oyun Planlama</li><li><span class="sn">3</span>Kod İnceleme: Örnek Kod: Akan Yollu Araba Yarışı &amp; Kelebek Balon Toplama (14. Hafta · Proje Şablonları)</li><li><span class="sn">4</span>Görev 1: Adım Adım Uygulama</li><li><span class="sn">5</span>Kontrol listesi</li><li><span class="sn">6</span>Tasarım günlüğü</li></ol>
   </section>
 
   <section class="panel">

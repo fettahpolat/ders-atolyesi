@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahta · Oturum 7 · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="boardpage">
@@ -21,7 +21,7 @@
   </div>
   <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
   <h2>İlk Animasyonum</h2>
-  <p class="lead">Scratch 3.0'da döngü blokları, kenardan sekme, dönüş stili ve çoklu kuklalarla 'Canlı Akvaryum' animasyonunu oluşturmak.</p>
+  <p class="lead">Masmavi bir su altı akvaryumunda 5 küçük balık, 1 büyük köpekbalığı (Shark) ve kum tabanında zıplayan bir kurbağa (Frog) yaşıyor! Balıklar ve köpekbalığı çapraz açılarla yüzüp kenarlardan sekerken, köpekbalığına değen küçük balıklar korkup gizleniyor (yenmiş gibi kayboluyor)!</p>
   <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="İlk Animasyonum"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 7</text><text x="74" y="150" text-anchor="middle" font-size="52">🐱</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">İlk Animasyonum</text><text x="132" y="164" font-size="17" fill="#413a32">Scratch 3.0&#x27;da döngü blokları, kenardan sekme, dönüş stili v</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="qbig">Çizgi filmler nasıl yapılır?</p>
 </div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
@@ -35,20 +35,20 @@
   <p class="hand"><b>Parmak kaldır:</b> Çizgi filmler nasıl yapılır?</p>
 </div></section><section class="slide" data-i="2"><div class="sl sl-kod">
   <span class="kno">Kod İnceleme</span>
-  <h2>Scratch 3.0 Kod Blokları</h2>
-  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">-150</span> y: <span class="sb-val">50</span> konumuna git</div><div class="sb-blk sb-motion">dönüş stilini <span class="sb-val">sol-sağ</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-motion sb-i1"><span class="sb-val">5</span> adım git</div><div class="sb-blk sb-motion sb-i1">kenara geldiyse sektir</div><div class="sb-blk sb-end">son</div></div></div>
+  <h2>Örnek Kod: Canlı Akvaryum ve Köpekbalığı (3. Hafta · Animasyon)</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-looks">boyutu <span class="sb-val">50</span> % yap</div><div class="sb-blk sb-motion">dönüş stilini <span class="sb-drop">sol-sağ <em>▾</em></span> yap</div><div class="sb-blk sb-motion"><span class="sb-val">104</span> yönüne yönel</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-val">10</span> adım git</div><div class="sb-blk sb-looks">sonraki kostüm</div><div class="sb-blk sb-control"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-motion">kenara geldiyse sektir</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">Shark <em>▾</em></span> değiyor mu?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">gizle</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div>
   <p class="note">Dönüş stilini 'sol-sağ' yapmazsan balık kenardan döndüğünde sırt üstü (ters) yüzer!</p>
 </div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Adım Adım Uygulama</h2>
   <div class="krow one">
-    <ol class="steps"><li>Akvaryum dekorunu ve kuklaları yükle: Canlı Akvaryum dekoru ile Turuncu Balık, Mavi Balık ve Yengeç kuklalarını ekle.</li><li>Her kuklaya ayrı hareket döngüsü yaz: Balıkları farklı hız ve açılarla yüzdür, yengeci kum tabanında yürüt.</li><li>Animasyonu test et ve portfolyona kaydet: Projeyi .sb3 olarak indirip Öğrenci Portfolyona yükle.</li></ol>
+    <ol class="steps"><li>Dekor Ekleme ve Dekor İsmi Verme (Sahne · 1 Dekor)</li><li>Dekor (Sahne) Blok Kodu (Sahne · Kod Yok)</li><li>Değişken Oluşturma (Değişken Yok)</li><li>1. Kukla · Küçük Balık (Fish) Ekle, Kodla ve 5 Tane Çoğalt! (Kukla: Fish (sonra 4 kez kopyasını çıkart → 5 Balık))</li><li>2. Kukla · Köpekbalığı (Shark) Ekle ve Kodla (Kukla: Shark)</li><li>3. Kukla · Kurbağa (Frog) Ekle ve Kodla (Kukla: Frog)</li></ol>
     
   </div>
   <p class="note">Balık yerinde titriyorsa 'konumuna git' bloğunu yanlışlıkla 'sürekli tekrarla' içine koymuşsundur.</p>
 </div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>Akvaryum dekorunu ve kuklaları yükle</li><li><span class="box"></span>Her kuklaya ayrı hareket döngüsü yaz</li><li><span class="box"></span>Animasyonu test et ve portfolyona kaydet</li><li><span class="box"></span>Çalışmamı test edip kaydettim.</li></ul>
+  <ul class="check"><li><span class="box"></span>Dekor Ekleme ve Dekor İsmi Verme</li><li><span class="box"></span>Dekor (Sahne) Blok Kodu</li><li><span class="box"></span>Değişken Oluşturma</li><li><span class="box"></span>1. Kukla · Küçük Balık (Fish) Ekle, Kodla ve 5 Tane Çoğalt!</li><li><span class="box"></span>2. Kukla · Köpekbalığı (Shark) Ekle ve Kodla</li><li><span class="box"></span>Çalışmamı test edip portfolyoma kaydettim.</li></ul>
   <p class="note"><b>Erken bitirene:</b> Akvaryuma yukarı doğru yavaşça yükselen bir baloncuk kuklası ve su altı sesi ekle!</p>
 </div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>

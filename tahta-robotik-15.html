@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahta · Oturum 15 · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="boardpage">
@@ -14,14 +14,14 @@
     <span class="btitle">Oturum 15 · Proje Çalışması II</span>
     <span class="blinks tonly" data-sk="robotik-15" hidden></span>
     <span class="bnav">
-      <span id="cnt">1 / 5</span>
+      <span id="cnt">1 / 6</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
   </div>
   <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
   <h2>Proje Çalışması II</h2>
-  <p class="lead">Özgün oyunun kazanma/kaybetme senaryolarını, puan-can-süre hesaplamalarını ve ses/görsel efektlerini tamamlayıp hata ayıklamak.</p>
+  <p class="lead">Atari salonlarının efsane oyunu Arkanoid'i Scratch'te yapıyoruz! Ekranın üstünde 3 sıra hâlinde 18 adet kırılabilir buton (tuğla) dizili (6×3 = 18). Alt tarafta ok tuşlarıyla yönettiğimiz Raket (Button2) ile Futbol Topunu (Ball-Soccer) yukarı sektirerek 30 saniyede 18 butonun tamamını kırmaya çalışıyoruz! Top yere her düştüğünde 1 canımız gidiyor.</p>
   <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Proje Çalışması II"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 15</text><text x="74" y="150" text-anchor="middle" font-size="52">🏆</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Proje Çalışması II</text><text x="132" y="164" font-size="17" fill="#413a32">Özgün oyunun kazanma/kaybetme senaryolarını, puan-can-süre h</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="qbig">Nasıl bir oyun hayal ediyorsun?</p>
 </div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
@@ -33,19 +33,24 @@
     <ul class="ex"><li>Kazanma çalışıyor mu? Kaybetme çalışıyor mu? Hiç takılan kukla var mı?</li></ul>
   </div>
   <p class="hand"><b>Parmak kaldır:</b> Bir oyunda hata bulduğumuzda onu nasıl düzeltiriz?</p>
-</div></section><section class="slide" data-i="2"><div class="sl sl-gorev">
+</div></section><section class="slide" data-i="2"><div class="sl sl-kod">
+  <span class="kno">Kod İnceleme</span>
+  <h2>Örnek Kod: Topla Buton Kırma Oyunu — Klasik Arkanoid / Tuğla Kırma (15. Hafta)</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-145</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sağ ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">10</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sol ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">-10</span> değiştir</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div>
+  <p class="note">Yeşil bayrağa art arda 2 kez bastığında oyun sorunsuz sıfırlanıyor mu? Bunu mutlaka test et!</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Adım Adım Uygulama</h2>
   <div class="krow one">
-    <ol class="steps"><li>Kazanma ve kaybetme kodlarını bitir: Hedef puana ulaşınca Kazandın, Can=0 veya Süre=0 olunca Kaybettin ekranına geç.</li><li>Akran testi yap: Sıra arkadaşınla yer değiştirip birbirinizin oyununu oynayın ve 1 geliştirme önerisi verin.</li><li>Final .sb3 dosyanı portfolyona kaydet: Bitmiş oyununu portfolyona yükle; haftaya sunuma hazır olsun!</li></ol>
+    <ol class="steps"><li>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma (Sahne · 3 Dekor (oyun, kazan, kaybet))</li><li>Dekor (Sahne) Blok Kodu — 3 Değişken ve 30 Saniye Sayaç (Sahne (Dekorlar → Kod))</li><li>Değişkenleri Oluşturma (3 Değişken) (Turuncu Değişkenler Kategorisi)</li><li>1. ve 2. Kuklalar · Raket (Button2) ve Gizli Hedef (Dove1) (Kuklalar: Button2 (Raket) &amp; Dove1 (Gizli Hedef))</li><li>3. Kukla · Futbol Topu (Ball-Soccer) (Kukla: Ball-Soccer (Top))</li><li>4. Kukla Grubu · Kırılabilir Tuğla (Button3 → 18 Adet Çoğalt!) (Kuklalar: Button3..Button20 (3 Sıra × 6 Sütun = 18 Tuğla))</li></ol>
     
   </div>
   <p class="note">Kuklan oyun bittiğinde ekranda kalıyorsa bitiş haberinde 'gizle' bloğunu kullan.</p>
-</div></section><section class="slide" data-i="3"><div class="sl sl-kontrol">
+</div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>Kazanma ve kaybetme kodlarını bitir</li><li><span class="box"></span>Akran testi yap</li><li><span class="box"></span>Final .sb3 dosyanı portfolyona kaydet</li><li><span class="box"></span>Çalışmamı test edip kaydettim.</li></ul>
+  <ul class="check"><li><span class="box"></span>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma</li><li><span class="box"></span>Dekor (Sahne) Blok Kodu — 3 Değişken ve 30 Saniye Sayaç</li><li><span class="box"></span>Değişkenleri Oluşturma (3 Değişken)</li><li><span class="box"></span>1. ve 2. Kuklalar · Raket (Button2) ve Gizli Hedef (Dove1)</li><li><span class="box"></span>3. Kukla · Futbol Topu (Ball-Soccer)</li><li><span class="box"></span>Çalışmamı test edip portfolyoma kaydettim.</li></ul>
   <p class="note"><b>Erken bitirene:</b> Oyuna 2. seviye veya hızlanan zorluk mekaniği ekle!</p>
-</div></section><section class="slide" data-i="4"><div class="sl sl-gunluk">
+</div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>
   <p class="qbig">Eğitici bir oyun nasıl olmalıdır?</p>
   <p class="note">Çalışmanı portfolyona kaydetmeyi unutma!</p>

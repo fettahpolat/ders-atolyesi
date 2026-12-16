@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 32 · Micro:bit Kullanımı · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="">
@@ -73,9 +73,18 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel" id="kodlar">
+  <section class="panel">
+    <h3>Sarmal bağlantı haritası</h3>
+    <div class="spiral-grid">
+      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>1. dönemdeki blok kodlama ve 25–31. haftalardaki Arduino sensör/çıktı mantığını yeni bir karta uyarlıyoruz.</p></div>
+      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>BBC Micro:bit (MakeCode): 5×5 LED matrisi, A/B butonları, dâhili sıcaklık/ivme sensörleri ve yıl sonu portfolyo değerlendirmesi.</p></div>
+      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>Tebrikler! 2. Seviye Robotik Kodlama (gerçek mBot2 + fiziksel Arduino UNO) atölyesine hazırsın!</p></div>
+    </div>
+    
+  </section>
+<section class="panel" id="kodlar">
     <h3>Örnek Scratch 3.0 Kod Blokları</h3>
-    <div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">başlangıçta <span class="sb-val">on start</span></div><div class="sb-blk sb-looks sb-i1">simge göster [♥ Kalp]</div><div class="sb-blk sb-looks sb-i1">dize göster <span class="sb-val">MERHABA</span></div><div class="sb-blk sb-events">süresiz <span class="sb-val">forever</span></div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">A düğmesine basıldı mı?</span> ise</div><div class="sb-blk sb-looks sb-i2">simge göster [☺ Gülen Yüz]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool">B düğmesine basıldı mı?</span> ise</div><div class="sb-blk sb-looks sb-i2">simge göster [★ Yıldız]</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div></div><p class="code-note">Micro:bit'in 'başlangıçta' bloğu = Arduino void setup(), 'süresiz' bloğu = void loop()! Bütün mikrodenetleyiciler aynı mantıkla çalışır.</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-32&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
+    <div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">başlangıçta <span class="sb-drop">on start <em>▾</em></span></div><div class="sb-blk sb-looks">simge göster <span class="sb-tag">♥ Kalp</span></div><div class="sb-blk sb-looks">dize göster <span class="sb-drop">MERHABA <em>▾</em></span></div><div class="sb-blk sb-events sb-hat sb-newscript">süresiz <span class="sb-drop">forever <em>▾</em></span></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens">A düğmesine basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">simge göster <span class="sb-tag">☺ Gülen Yüz</span></div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens">B düğmesine basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">simge göster <span class="sb-tag">★ Yıldız</span></div></div><div class="sb-c-foot"></div></div></div><p class="code-note">Micro:bit'in 'başlangıçta' bloğu = Arduino void setup(), 'süresiz' bloğu = void loop()! Bütün mikrodenetleyiciler aynı mantıkla çalışır.</p><p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum=robotik-32&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>
   </section>
 <div class="ext-grid"><div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>Micro:bit sallandığında (on shake) 1 ile 6 arasında rastgele sayı gösteren Dijital Zar yap!</p></div><div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>Türkçe harfler ekranda boşluk çıkıyorsa Ü→U, İ→I, Ş→S, Ç→C, Ö→O, Ğ→G harflerini kullan.</p></div></div><section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list"><li>Başlangıçta ve süresiz blokları arasındaki fark nedir?</li><li>Micro:bit neden 'Ü, İ, Ç' harflerini göstermedi?</li></ul></section><section class="panel" id="defter">
     <h3>Sınıf defteri</h3>

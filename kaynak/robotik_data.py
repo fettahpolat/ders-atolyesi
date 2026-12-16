@@ -7,6 +7,7 @@ dosyasındadır ve sitede yalnızca giriş yapmış öğretmenlere görünür.
 """
 import html as _html
 from robotik_varliklar import WEEK_ASSETS, WEEK_GUIDES
+from robotik_ornekler_data import ORNEK_OTURUMLAR
 
 MODULES = [
     ("1. Dönem · Temel Bilgisayar Okuryazarlığı ve Algoritma", [1, 2, 3, 4, 5]),
@@ -1051,6 +1052,106 @@ WEEKS = [
 ]
 
 
+SPIRAL_MAP = {
+    1:  {"prev": "İlk dersimiz! Bilgisayarla güvenli tanışma ve temel kurallar.",
+         "new": "Donanım-yazılım ayrımı, güvenli açma-kapama ve doğru oturuş alışkanlığı.",
+         "next": "Haftaya bu donanımlar içinden Fare ve Klavyeyi ustalıkla kullanıp kendi klasörümüzü açacağız."},
+    2:  {"prev": "1. haftada tanıdığımız fare ve klavye giriş birimlerini pratiğe döküyoruz.",
+         "new": "Sağ/sol tık, çift tık, yeni klasör oluşturma, yeniden adlandırma ve simge değiştirme.",
+         "next": "Haftaya fareye gerek kalmadan tek saniyede işlem yapan Klavye Kısayollarını öğreneceğiz."},
+    3:  {"prev": "2. haftadaki klavye ve klasör yönetimi becerisini hızlandırıyoruz.",
+         "new": "Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+S, Alt+Tab kısayolları ve özel tuşlar.",
+         "next": "Haftaya internetten güvenli görsel indirip bu kısayollarla kendi klasörümüze arşivleyeceğiz."},
+    4:  {"prev": "2–3. haftadaki klasör düzeni ve kısayolları dosya yönetiminde kullanıyoruz.",
+         "new": "Dosya uzantıları (.png, .jpg, .sb3, .pdf) ve görsel indirip arşivleme.",
+         "next": "Haftaya bilgisayara adım adım komut verme mantığını (Algoritma) kuracağız."},
+    5:  {"prev": "1–4. haftadaki temel bilgisayar hâkimiyeti üzerine düşünme becerisi ekliyoruz.",
+         "new": "Algoritma kurma, sıralı adım dizisi, en kısa yol ve Code.org blok bulmacaları.",
+         "next": "Haftaya bu algoritmik adımları gerçek programlama ortamı Scratch 3.0'a taşıyoruz!"},
+    6:  {"prev": "5. haftada Code.org ile kurduğumuz sıralı blok ve döngü mantığını Scratch 3.0'a aktarıyoruz.",
+         "new": "Scratch arayüzü, dekor ekleme, 3 kukla (Kedi, Ayı, Güvercin), sürekli tekrarla, kostüm değişimi ve paralel ses.",
+         "next": "Haftaya bu döngü ve kostüm animasyonunun içine ilk karar yapımızı ('eğer ... değiyor mu?') ekleyeceğiz."},
+    7:  {"prev": "6. haftanın sürekli döngü, kostüm değiştirme, kenardan sekme ve sol-sağ dönüş bloklarını kullanıyoruz.",
+         "new": "İlk karar yapısı (eğer <Shark değiyor mu?> ise → gizle), yeşil bayrakta göster sıfırlaması, çapraz açı (104°/118°) ve kukla çoğaltma.",
+         "next": "Haftaya 'eğer ... ise' karar yapısını klavye ok tuşları ve renk algılama ile birleştirip ilk oyunumuzu yapacağız!"},
+    8:  {"prev": "7. haftanın 'eğer değiyor mu?' karar bloğunu ve çoklu kukla çoğaltmayı Labirent oyununa taşıyoruz.",
+         "new": "4 ok tuşu kontrolü (x/y değiştir), damlalıkla renk algılama (Siyah duvar / Kırmızı çıkış), 3 dekor (oyun/kazanma/kaybetme) ve süzülen devriye şövalyeleri.",
+         "next": "Haftaya bu ok tuşu, 3 dekor ve renk algılama iskeletinin üzerine ilk değişkenimizi ('puan') ekleyeceğiz!"},
+    9:  {"prev": "8. haftadaki sağ/sol ok tuşu, 3 dekor (oyun/kazan/kaybet) ve zemin renk algılamasını yeniden kullanıyoruz.",
+         "new": "İlk değişkenimiz ('puan' = 0 → +1 → 10'da kazan!) ve tavanda gizli gezen yön hedefi (Arrow1) ile rastgele sekme açısı.",
+         "next": "Haftaya 8. haftanın Labirentine ve 9. haftanın değişken bilgisine 'Kalan Süre' geri sayım sayacı ve ilk Sahne kodumuzu ekleyeceğiz!"},
+    10: {"prev": "8. haftadaki Labirent oyunumuzu (4 ok, duvar/çıkış, devriye) ve 9. haftadaki Değişken kavramını birleştiriyoruz.",
+         "new": "İlk Sahne (Dekor) blok kodu (fon müziği), paralel 2. yeşil bayrakta 'Kalan Süre' geri sayımı (15 → 0) ve -1 azaltma.",
+         "next": "Haftaya 9. haftanın PUAN'ı ile 10. haftanın SÜRE'sini tek oyunda birleştirip yerçekimiyle düşen elmaları toplayacağız!"},
+    11: {"prev": "9. haftanın PUAN değişkenini, 10. haftanın Sahne SÜRE geri sayımını ve sağ/sol ok + zemin algılamayı birleştiriyoruz.",
+         "new": "Yerçekimi simülasyonu (rastgele X, y: 180'den doğup y konumunu -5 / -3 değiştirme) ve farklı hızlarda düşen çoklu kuklalar.",
+         "next": "Haftaya bu Elma Toplama oyununa tek hatada kaybetmek yerine 'Kalan Can = 3' hak sistemi ve ödül/tuzak kalpler ekleyeceğiz!"},
+    12: {"prev": "11. haftadaki Elma Toplama oyununun birebir devamı: PUAN + SÜRE + rastgele düşen elmalar.",
+         "new": "3. değişkenimiz 'Kalan Can = 3', '< 1' güvenlik kontrolü, 4 kademeli elma hızı ve ödül (+1 Can Kalp) / tuzak (-1 Can Mor Kalp).",
+         "next": "Haftaya 8. haftanın Labirentini, 10. haftanın Süresini ve 11. haftanın Puanını İKİ KİŞİLİK (Multiplayer) yarışa dönüştüreceğiz!"},
+    13: {"prev": "8. haftanın Labirenti + 10. haftanın Sahne Kalan Süresi & müziği + 11. haftanın Puan sayacı (artık Mavi ve Yeşil 2 takım!).",
+         "new": "Aynı klavyede iki bağımsız oyuncu (W-A-S-D ve Ok Tuşları), hata yapınca rakibe puan yazma ve adil oyun dengesi.",
+         "next": "Haftaya 6–13'te öğrendiğimiz tüm bloklarla hareketli/akan dekorlu kendi özgün oyun projemize başlayacağız!"},
+    14: {"prev": "6–13. haftalardaki 4 ok kontrolü, Puan, Kalan Can, Sahne hakemi ve farklı hızda düşen kuklaları proje şablonunda birleştiriyoruz.",
+         "new": "3 kareli akan asfalt yol dekor animasyonu (yol_çizgisi-1/2/3), koordinat sınırı (y < -175, x: -90..90) ve özgün oyun tasarımı.",
+         "next": "Haftaya projemize kazanma/kaybetme ince ayarları, kırılabilir nesneler ('durdur bu diziyi') ve akran testi ekleyeceğiz."},
+    15: {"prev": "9. haftanın Top Sektirmesi + 10. haftanın Kalan Süresi + 12. haftanın Kalan Canı + 14. haftadaki proje altyapısı.",
+         "new": "18 kırılabilir tuğla dizilimi, 'durdur (bu diziyi)' ile tekil kukla kilitleme, akran hata ayıklama (debug) ve final kayıt.",
+         "next": "Haftaya bitirdiğimiz özgün Scratch 3.0 oyunlarını akıllı tahtada sınıfımıza sunacağız!"},
+    16: {"prev": "1–15. haftalarda portfolyomuzda biriken Scratch oyunlarımız ve 14–15. haftada bitirdiğimiz özgün proje.",
+         "new": "2 dakikalık teknik oyun sunumu (amaç, değişkenler, canlı oynanış) ve yapıcı akran geri bildirimi.",
+         "next": "2. Döneme geçiyoruz! Haftaya 3D tasarımın temeli olan 2 boyutlu (2D) geometrik çizimle başlayacağız."},
+    17: {"prev": "1. dönemdeki fare hâkimiyeti (2. hafta) ve dosya kaydetme (4. hafta) becerilerini tasarım dünyasına taşıyoruz.",
+         "new": "Paint ile 2D (en × boy) şekil çizimi, boya kovası ve 2D ↔ 3D (yükseklik/derinlik) farkı.",
+         "next": "Haftaya 2D şekilleri gerçek 3 boyutlu nesnelere dönüştüreceğimiz Tinkercad 3D ortamına giriyoruz!"},
+    18: {"prev": "17. haftada kavradığımız 2D-3D farkını Tinkercad çalışma düzleminde üç eksene taşıyoruz.",
+         "new": "Tinkercad giriş, mm/cm ızgarası, ViewCube kamera açıları ve temel katı 3D şekiller (Kutu, Silindir, Çatı).",
+         "next": "Haftaya yerleştirdiğimiz 3D şekilleri milimetre hassasiyetiyle boyutlandırıp 3 eksende döndüreceğiz."},
+    19: {"prev": "18. haftada çalışma düzlemine koyduğumuz temel 3D şekilleri artık ölçülü mühendislik parçalarına çeviriyoruz.",
+         "new": "Milimetre (mm) cinsinden en-boy-yükseklik girme, 3 eksende açısal döndürme ve 'D' tuşuyla zemine oturtma.",
+         "next": "Haftaya bu ölçülü şekillerin içini 'Delik' araçlarıyla oyup fonksiyonel kalemlik/anahtarlık üreteceğiz!"},
+    20: {"prev": "19. haftanın mm boyutlandırma ve yerden yükseklik ayarını (taban payı 5 mm) delik oyma işleminde kullanıyoruz.",
+         "new": "Katı + Delik (Boolean çıkarma) ve Ctrl+G ile gruplandırarak içi oyuk 3D kalemlik/kupa tasarımı.",
+         "next": "Haftaya hazır geometrik şekillerin ötesine geçip serbest el çizimini (Scribble) 3D modele dönüştüreceğiz."},
+    21: {"prev": "17. haftadaki 2D çizim fikrini ve 20. haftadaki gruplama becerisini organik 3D eskizlerle birleştiriyoruz.",
+         "new": "Scribble serbest çizim aracı, ekstrüzyon ve döndürme eskizi ile özgün rozet/maskot tasarımı.",
+         "next": "Haftaya tüm 3D parçalarımızı profesyonel biçimde hizalayıp (L) aynalamayı (M) ve kopyalamayı (Ctrl+D) öğreneceğiz."},
+    22: {"prev": "19–21. haftalarda ürettiğimiz parçaları göz kararı değil tam simetri ve hizalamayla birleştiriyoruz.",
+         "new": "Hizala (L), Aynala/Çevir (M), akıllı çoğaltma (Ctrl+D) ve cetvel aracıyla simetrik 3D montaj.",
+         "next": "Haftaya tüm Tinkercad 3D araçlarını bir araya getirip 3D yazıcıya hazır özgün final modelimizi tasarlayacağız!"},
+    23: {"prev": "18–22. haftalardaki tüm 3D becerileri (ölçü, delik, Scribble, hizalama, aynalama) tek projede topluyoruz.",
+         "new": "Üretilebilir özgün 3D tasarım, çıkıntı/destek kontrolü ve .STL dışa aktarma + portfolyo kaydı.",
+         "next": "Haftaya 3D yazıcıların bu .STL dosyalarını nasıl katman katman gerçeğe dönüştürdüğünü inceleyeceğiz."},
+    24: {"prev": "23. haftada ürettiğimiz .STL 3D model dosyasının baskı sürecini uçtan uca inceliyoruz.",
+         "new": "3D yazıcı parçaları (nozul, tabla, filament PLA), dilimleme (slicing), katman yüksekliği ve dolgu oranı.",
+         "next": "Haftaya fiziksel robotiğin kalbine geçiyoruz: Temel Elektronik ve Tinkercad Circuits simülasyonu!"},
+    25: {"prev": "18. haftada açtığımız aynı Tinkercad hesabında bu kez '3B Tasarım' yerine 'Devreler (Circuits)' bölümüne geçiyoruz.",
+         "new": "Elektrik akımı, açık/kapalı devre, LED anot (+)/katot (-), pil, direnç ve breadboard (devre tahtası) mantığı.",
+         "next": "Haftaya elle açıp kapattığımız LED'leri programlanabilir beyin olan Arduino UNO'ya bağlayacağız!"},
+    26: {"prev": "25. haftadaki LED + direnç + breadboard devremizi artık pil yerine Arduino UNO pinleriyle kontrol ediyoruz.",
+         "new": "Arduino UNO kartı (dijital pinler, GND, 5V), ilk 'LED Yak-Söndür (Blink)' blok kodu ve metin karşılığı.",
+         "next": "Haftaya tek LED yerine birden çok LED'i sırayla yakarak Karaşimşek ve Trafik Lambası yapacağız!"},
+    27: {"prev": "26. haftadaki tek LED yak-söndür kodunu çoklu pin kontrolü ve zamanlamayla genişletiyoruz.",
+         "new": "4 LED'li Karaşimşek ve 3 LED'li (Kırmızı-Sarı-Yeşil) Trafik Lambası devresi + Arduino for döngüsü.",
+         "next": "Haftaya devrenin sadece çıktı vermesini değil, dışarıdan 'Buton' girdisi okumasını öğreneceğiz!"},
+    28: {"prev": "1. dönemdeki 'eğer tuşuna basıldı mı?' (Scratch) koşulunu şimdi gerçek elektronik 'Buton' ile birleştiriyoruz!",
+         "new": "Dijital giriş (INPUT / digitalRead), pull-down dirençli buton devresi ve 'eğer buton = 1 ise LED yak' koşulu.",
+         "next": "Haftaya insan parmağıyla basılan buton yerine hareketi kendiliğinden algılayan PIR sensörüne geçeceğiz!"},
+    29: {"prev": "28. haftadaki dijital giriş ('digitalRead == 1') kodunu birebir koruyup buton yerine akıllı sensör takıyoruz!",
+         "new": "PIR Hareket Sensörü, Buzzer (sesli uyarı) ve otomatik akıllı alarm/koridor lambası sistemi.",
+         "next": "Haftaya sadece var/yok (0-1) yerine santimetre cinsinden mesafe ölçen Ultrasonik Sensöre geçeceğiz!"},
+    30: {"prev": "28–29. haftadaki sensör + LED/Buzzer alarm mantığını sayısal mesafe karşılaştırmasıyla birleştiriyoruz.",
+         "new": "HC-SR04 Ultrasonik Mesafe Sensörü (Trig/Echo), Seri Monitör (Serial.println) ve kademeli araba park sensörü.",
+         "next": "Haftaya ışık ve ses çıktılarının ötesine geçip mekanik hareket üreten DC ve Servo motorları kontrol edeceğiz!"},
+    31: {"prev": "27–30. haftadaki pin çıkışı ve zamanlama kodlarını artık hareket eden robot aktüatörlerine bağlıyoruz.",
+         "new": "DC Motor yön/hız kontrolü (analogWrite PWM) ve Servo Motor (0°–90°–180° açısal kontrol) — 2. Seviye robotlara doğrudan köprü!",
+         "next": "Son haftamızda başka bir popüler mikrodenetleyici olan BBC Micro:bit ile çoklu platform deneyimi kazanacağız!"},
+    32: {"prev": "1. dönemdeki blok kodlama ve 25–31. haftalardaki Arduino sensör/çıktı mantığını yeni bir karta uyarlıyoruz.",
+         "new": "BBC Micro:bit (MakeCode): 5×5 LED matrisi, A/B butonları, dâhili sıcaklık/ivme sensörleri ve yıl sonu portfolyo değerlendirmesi.",
+         "next": "Tebrikler! 2. Seviye Robotik Kodlama (gerçek mBot2 + fiziksel Arduino UNO) atölyesine hazırsın!"},
+}
+
+
 def register_robotik(COURSES, SESSIONS, STUDENT):
     by_no = {w["no"]: w for w in WEEKS}
     mods = []
@@ -1080,10 +1181,28 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
         soft = "#dbeafe" if term == 1 else "#ccfbf1"
         icon = _icon_for(no)
 
+        orn = ORNEK_OTURUMLAR.get(no)
+        sb3_file = orn["sb3_file"] if orn else w.get("sb3_file")
+        assets = orn["assets"] if orn else w.get("assets")
+        sprite_guides = orn["guides"] if orn else w.get("sprite_guides")
+        game_scenario = orn["scenario"] if orn else None
+
+        # Tahta sunumu ve ozet kod blogu: gercek ornek varsa ilk kukla/sahne kodunu kullan
+        blocks = w.get("blocks")
+        if orn:
+            first_blk = None
+            for g in sprite_guides:
+                if g.get("scripts"):
+                    first_blk = g["scripts"][0][1]
+                    if g.get("kind") == "kukla":
+                        break
+            if first_blk:
+                blocks = first_blk
+
         slides = [{
             "kind": "acilis",
             "title": w["title"],
-            "lead": w["aim"],
+            "lead": game_scenario["hikaye"] if game_scenario else w["aim"],
             "question": w["discussion"][0] if w.get("discussion") else "Bugün ne üreteceğiz?",
             "svg": _svg_card(f"{term}. DÖNEM · OTURUM {no}", w["title"], w["aim"], accent, soft, icon),
         }]
@@ -1097,25 +1216,29 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
                 "ask": cask,
                 "svg": _svg_card(f"KAVRAM {ci}", cname, cdef, accent, soft, icon),
             })
-        if w.get("blocks") or w.get("arduino_code"):
+        if blocks or w.get("arduino_code"):
             slides.append({
                 "kind": "kod",
-                "title": "Scratch 3.0 Kod Blokları" if term == 1 else "Bloklar ↔ Arduino / Micro:bit Kodu",
-                "blocks": w.get("blocks"),
+                "title": (f"Örnek Kod: {game_scenario['ad']}" if game_scenario else "Scratch 3.0 Kod Blokları") if term == 1 else "Bloklar ↔ Arduino / Micro:bit Kodu",
+                "blocks": blocks,
                 "arduino_code": w.get("arduino_code"),
                 "note": w.get("code_note") or "",
             })
+        gorev_adimlari = (
+            [f"{g['adim']} ({g['hedef']})" for g in sprite_guides]
+            if orn else [f"{t}: {d}" for t, d, _ in w["steps"]]
+        )
         slides.append({
             "kind": "gorev",
             "no": 1,
             "title": "Adım Adım Uygulama",
-            "steps": [f"{t}: {d}" for t, d, _ in w["steps"]],
+            "steps": gorev_adimlari,
             "svg": None,
             "note": w["debug_tip"],
         })
         slides.append({
             "kind": "kontrol",
-            "items": [t for t, _, _ in w["steps"]] + ["Çalışmamı test edip kaydettim."],
+            "items": ([g["adim"] for g in sprite_guides[:5]] if orn else [t for t, _, _ in w["steps"]]) + ["Çalışmamı test edip portfolyoma kaydettim."],
             "extra": w["challenge"],
         })
         slides.append({
@@ -1129,8 +1252,9 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
             slinks.insert(0, ("Sitede Scratch 3.0 Aç & Portfolyoma Kaydet", f"portfolyo.html?oturum={skey}&sekme=atolye"))
         elif "Tinkercad" in w["tool"] or "Micro:bit" in w["tool"]:
             slinks.insert(0, ("Projemi Portfolyoma Kaydet", f"portfolyo.html?oturum={skey}&sekme=atolye"))
-        if w.get("sb3_file"):
-            slinks.append(("Örnek .sb3 Dosyasını İndir", w["sb3_file"]))
+        if sb3_file:
+            sb_ext = ".sb2" if sb3_file.endswith(".sb2") else ".sb3"
+            slinks.append((f"Hazır Örnek ({sb_ext}) İndir", sb3_file))
         slinks.append(("Blok Sözlüğü & Rehber", "blok-sozlugu.html"))
 
         backup_txt = (
@@ -1151,10 +1275,12 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
             "tool_open": "Scratch 3.0'ı aç" if "Scratch" in w["tool"] else ("Tinkercad'i aç" if "Tinkercad" in w["tool"] else ("MakeCode'u aç" if "Micro:bit" in w["tool"] else f"{w['tool']} aç")),
             "backup": backup_txt,
             "student_links": slinks,
-            "sb3_file": w.get("sb3_file"),
-            "assets": w.get("assets"),
-            "sprite_guides": w.get("sprite_guides"),
-            "blocks": w.get("blocks"),
+            "spiral": SPIRAL_MAP.get(no),
+            "sb3_file": sb3_file,
+            "assets": assets,
+            "game_scenario": game_scenario,
+            "sprite_guides": sprite_guides,
+            "blocks": blocks,
             "arduino_code": w.get("arduino_code"),
             "code_note": w.get("code_note"),
             "challenge": w["challenge"],
@@ -1166,21 +1292,72 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
         }
 
         st_steps = []
-        for idx, (st_t, st_d, st_stuck) in enumerate(w["steps"], 1):
-            st_steps.append({"t": st_t, "d": st_d, "stuck": st_stuck, "svg": _svg_step(idx, st_t, st_d, term)})
-        if w.get("blocks") or w.get("arduino_code"):
+        if orn:
+            sc = game_scenario
             st_steps.append({
-                "t": "Kodları İncele ve Karşılaştır",
-                "d": w.get("code_note") or "Renkli kod bloklarını kendi ekranındaki bloklarla satır satır karşılaştır.",
-                "stuck": w["debug_tip"],
-                "blocks": w.get("blocks"),
-                "arduino_code": w.get("arduino_code"),
-                "svg": "",
+                "t": f"Oyunun Senaryosu: {sc['ad']}",
+                "d": f"{sc['hikaye']} Kontroller: {sc['kontroller']} Kazanma: {sc['kazanma']} Kaybetme: {sc['kaybetme']}",
+                "stuck": "Önce hikâyeyi ve kuralları anla; sonra sırayla Dekor → Sahne Kodu → Değişken → Kukla adımlarını uygula!",
+                "svg": _svg_card("OYUN SENARYOSU", sc["ad"][:38], sc["kontroller"][:58], accent, soft, "🎮"),
             })
+            for gidx, g in enumerate(sprite_guides, 1):
+                if g.get("kind") == "dekor":
+                    dk_ozet = " · ".join(f"Dekor '{dk['ad']}': {dk['yazi']}" for dk in g.get("dekorlar", []))
+                    st_steps.append({
+                        "t": g["adim"],
+                        "d": f"{g.get('aciklama', '')} {dk_ozet}".strip(),
+                        "stuck": "Dekor isimlerini harfi harfine doğru yaz (ör. oyun, kazan, kaybet) — kod blokları bu isimleri arayacak!",
+                        "svg": _svg_step(gidx, g["adim"], g["hedef"], term),
+                    })
+                elif g.get("kind") == "degisken":
+                    if g.get("degiskenler"):
+                        vr_ozet = " · ".join(f"{v['ad']} (başlangıç: {v['baslangic']}): {v['gorev']}" for v in g["degiskenler"])
+                        st_steps.append({
+                            "t": g["adim"],
+                            "d": f"{g.get('aciklama', '')} {vr_ozet}".strip(),
+                            "stuck": "Turuncu Değişkenler kategorisinden 'Bir Değişken Oluştur → Tüm kuklalar için' seç!",
+                            "svg": _svg_step(gidx, g["adim"], g["hedef"], term),
+                        })
+                    else:
+                        st_steps.append({
+                            "t": g["adim"],
+                            "d": g.get("yok_mesaji", "Bu oyunda değişken yok."),
+                            "stuck": "Değişken oluşturmadan doğrudan sonraki adıma geçebilirsin.",
+                            "svg": _svg_step(gidx, g["adim"], "Değişken Yok", term),
+                        })
+                elif g.get("scripts"):
+                    why_txt = " | ".join(f"{k}: {v}" for k, v in (g.get("nedenler") or [])[:3])
+                    for stitle, sblocks in g["scripts"]:
+                        st_steps.append({
+                            "t": f"{g['adim']} — {stitle}",
+                            "d": g.get("aciklama") or f"{g['hedef']} için aşağıdaki blokları sırayla birleştir.",
+                            "stuck": f"Neden? {why_txt}" if why_txt else w["debug_tip"],
+                            "blocks": sblocks,
+                            "svg": "",
+                        })
+                else:
+                    st_steps.append({
+                        "t": g["adim"],
+                        "d": g.get("yok_mesaji") or g.get("aciklama") or "",
+                        "stuck": w["debug_tip"],
+                        "svg": _svg_step(gidx, g["adim"], g["hedef"], term),
+                    })
+        else:
+            for idx, (st_t, st_d, st_stuck) in enumerate(w["steps"], 1):
+                st_steps.append({"t": st_t, "d": st_d, "stuck": st_stuck, "svg": _svg_step(idx, st_t, st_d, term)})
+            if blocks or w.get("arduino_code"):
+                st_steps.append({
+                    "t": "Kodları İncele ve Karşılaştır",
+                    "d": w.get("code_note") or "Renkli kod bloklarını kendi ekranındaki bloklarla satır satır karşılaştır.",
+                    "stuck": w["debug_tip"],
+                    "blocks": blocks,
+                    "arduino_code": w.get("arduino_code"),
+                    "svg": "",
+                })
         st_steps.append({
             "t": "Yıldızlı Meydan Okuma",
             "d": w["challenge"],
             "stuck": "Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!",
             "svg": _svg_card("★ MEYDAN OKUMA", "Erken Bitirene Görev", w["challenge"], "#b45309", "#fef3c7", "⭐"),
         })
-        STUDENT[skey] = {"title": f"Oturum {no} · {w['title']}", "intro": w["aim"], "steps": st_steps}
+        STUDENT[skey] = {"title": f"Oturum {no} · {w['title']}", "intro": game_scenario["hikaye"] if game_scenario else w["aim"], "steps": st_steps}

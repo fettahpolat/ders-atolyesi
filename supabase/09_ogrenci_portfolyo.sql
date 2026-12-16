@@ -702,6 +702,7 @@ grant execute on function
 to anon, authenticated;
 
 grant execute on function
+  public.sinif_kodu_uret(),
   public.sube_sinif_kodu_guncelle(uuid, text),
   public.ogretmen_proje_degerlendir(uuid, smallint, text, text)
 to authenticated;

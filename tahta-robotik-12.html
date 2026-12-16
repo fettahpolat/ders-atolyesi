@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahta · Oturum 12 · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="boardpage">
@@ -21,7 +21,7 @@
   </div>
   <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
   <h2>Kaç Hakkım Kaldı?</h2>
-  <p class="lead">Elma toplama oyununa 'Kalan Can' değişkeni, zararlı nesne (Çürük Elma) ve Can=0 olduğunda oyunu bitirme kuralını eklemek.</p>
+  <p class="lead">11. haftadaki elma toplama oyunumuzda tek bir elma bile yere düşünce hemen kaybediyorduk — artık oyuncuya 3 hak (Kalan Can = 3) ve 40 saniye veriyoruz! Gökten 4 farklı hızda elma (Apple, Apple2, Apple3, Apple4) yağarken iki sürpriz kalp de iniyor: Kırmızı Kalp (Heart) yakalanırsa +1 Can verir, Tuzak Kalp (Heart2) yakalanırsa -1 Can götürür!</p>
   <div class="art"><svg viewBox="0 0 560 250" role="img" aria-label="Kaç Hakkım Kaldı?"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#2563eb" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#dbeafe"/><rect x="18" y="46" width="524" height="20" fill="#dbeafe"/><text x="44" y="49" font-size="18" font-weight="700" fill="#2563eb">1. DÖNEM · OTURUM 12</text><text x="74" y="150" text-anchor="middle" font-size="52">🎮</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Kaç Hakkım Kaldı?</text><text x="132" y="164" font-size="17" fill="#413a32">Elma toplama oyununa &#x27;Kalan Can&#x27; değişkeni, zararlı nesne (Ç</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#2563eb">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="qbig">Evinizde kumbaranız var mı?</p>
 </div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
@@ -35,20 +35,20 @@
   <p class="hand"><b>Parmak kaldır:</b> Evinizde kumbaranız var mı? Tasarruf etmenin faydaları nelerdir?</p>
 </div></section><section class="slide" data-i="2"><div class="sl sl-kod">
   <span class="kno">Kod İnceleme</span>
-  <h2>Scratch 3.0 Kod Blokları</h2>
-  <div class="kod-grid"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">⚑ yeşil bayrak tıklandığında  [Sepet]</div><div class="sb-blk sb-variables"><span class="sb-val">Puan</span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables"><span class="sb-val">Can</span> değişkenini <span class="sb-val">3</span> yap</div><div class="sb-blk sb-control">sürekli tekrarla</div><div class="sb-blk sb-control sb-i1">eğer &lt;<span class="sb-val">Can</span> <span class="sb-bool"> <span class="sb-val">1</span></span> ise</div><div class="sb-blk sb-looks sb-i2"><span class="sb-val">Canın Bitti! Oyun Sona Erdi.</span> diye <span class="sb-val">2</span> saniye konuş</div><div class="sb-blk sb-control sb-i2">durdur <span class="sb-val">tümü</span></div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">ikiz olarak başladığımda  [Çürük Elma]</div><div class="sb-blk sb-looks">göster</div><div class="sb-blk sb-motion">x: (<span class="sb-val">-200</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç) y: <span class="sb-val">170</span> konumuna git</div><div class="sb-blk sb-control">&lt;<span class="sb-val">y konumu</span> <span class="sb-bool"> <span class="sb-val">-165</span></span> olana kadar tekrarla</div><div class="sb-blk sb-motion sb-i1">y konumunu <span class="sb-val">-7</span> değiştir</div><div class="sb-blk sb-control sb-i1">eğer <span class="sb-bool"><span class="sb-val">Hasat Sepeti</span> değiyor mu?</span> ise</div><div class="sb-blk sb-variables sb-i2"><span class="sb-val">Can</span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div><div class="sb-blk sb-control sb-i2">bu ikizi sil</div><div class="sb-blk sb-end sb-i1">son</div><div class="sb-blk sb-end">son</div><div class="sb-blk sb-control">bu ikizi sil</div></div></div>
+  <h2>Örnek Kod: Kalan Canlı ve Süreli Elma Toplama (12. Hafta)</h2>
+  <div class="kod-grid"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-motion">x: <span class="sb-val">0</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sağ ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">20</span> değiştir</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">sol ok <em>▾</em></span> tuşuna basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">x konumunu <span class="sb-val">-20</span> değiştir</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div>
   <p class="note">11. haftadaki elma oyununun devamı! Artık hem yere düşen kırmızı elma hem sepete giren çürük elma Can'ı 1 azaltıyor.</p>
 </div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Adım Adım Uygulama</h2>
   <div class="krow one">
-    <ol class="steps"><li>11. haftadaki oyununu aç ve Can değişkeni ekle: Yeşil bayrakta Can değişkenini 3 yap.</li><li>Yere düşen elmadan Can -1 düş: Kırmızı elma yere (y &lt; -165) ulaştığında silinmeden önce Can'ı -1 değiştir.</li><li>Çürük Elma kuklasını ekle: Çürük elma her 3 saniyede bir düşsün; sepete değerse Can -1 düşsün.</li></ol>
+    <ol class="steps"><li>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma (Sahne · 3 Dekor (oyun, kazan, kaybet))</li><li>Dekor (Sahne) Blok Kodu — Can, Puan ve 40 Saniye Sayaç (Sahne (Dekorlar → Kod))</li><li>Değişkenleri Oluşturma (3 Değişken) (Turuncu Değişkenler Kategorisi)</li><li>1. Kukla · Kâse (Bowl) Ekle ve Kodla (Kukla: Bowl)</li><li>2. Kukla Grubu · 4 Farklı Hızda Elma (Apple, Apple2, Apple3, Apple4) (Kuklalar: Apple (-2), Apple2 (-3), Apple3 (-4), Apple4 (-5))</li><li>3. ve 4. Kuklalar · Can Kalbi (Heart · +1 Can) ve Tuzak Kalp (Heart2 · -1 Can) (Kuklalar: Heart (Kırmızı) &amp; Heart2 (Mor/Tuzak))</li></ol>
     
   </div>
   <p class="note">Oyun açılır açılmaz bitiyorsa Can'ı 3 yapan bloğu 'sürekli tekrarla' döngüsünün üstüne koy.</p>
 </div></section><section class="slide" data-i="4"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>11. haftadaki oyununu aç ve Can değişkeni ekle</li><li><span class="box"></span>Yere düşen elmadan Can -1 düş</li><li><span class="box"></span>Çürük Elma kuklasını ekle</li><li><span class="box"></span>Çalışmamı test edip kaydettim.</li></ul>
+  <ul class="check"><li><span class="box"></span>Dekor Ekleme, Dekor İsmi Verme ve Dekor Üzerine Yazma</li><li><span class="box"></span>Dekor (Sahne) Blok Kodu — Can, Puan ve 40 Saniye Sayaç</li><li><span class="box"></span>Değişkenleri Oluşturma (3 Değişken)</li><li><span class="box"></span>1. Kukla · Kâse (Bowl) Ekle ve Kodla</li><li><span class="box"></span>2. Kukla Grubu · 4 Farklı Hızda Elma (Apple, Apple2, Apple3, Apple4)</li><li><span class="box"></span>Çalışmamı test edip portfolyoma kaydettim.</li></ul>
   <p class="note"><b>Erken bitirene:</b> Puan 10'un katlarına ulaştığında oyuncuya +1 ekstra Can hediye et!</p>
 </div></section><section class="slide" data-i="5"><div class="sl sl-gunluk">
   <span class="kno">Tasarım Günlüğü</span>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 31 · DC Motor ve Servo Motor Kullanımı · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=d440d209">
+<link rel="stylesheet" href="css/site.css?v=988a9644">
 
 </head>
 <body class="">
@@ -73,13 +73,22 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel" id="kodlar">
+  <section class="panel">
+    <h3>Sarmal bağlantı haritası</h3>
+    <div class="spiral-grid">
+      <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>27–30. haftadaki pin çıkışı ve zamanlama kodlarını artık hareket eden robot aktüatörlerine bağlıyoruz.</p></div>
+      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>DC Motor yön/hız kontrolü (analogWrite PWM) ve Servo Motor (0°–90°–180° açısal kontrol) — 2. Seviye robotlara doğrudan köprü!</p></div>
+      <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>Son haftamızda başka bir popüler mikrodenetleyici olan BBC Micro:bit ile çoklu platform deneyimi kazanacağız!</p></div>
+    </div>
+    
+  </section>
+<section class="panel" id="kodlar">
     <h3>Örnek Kod Blokları ve Arduino C++ Karşılığı</h3>
     <div class="ctabs" role="tablist">
       <button type="button" class="on" data-cv="both">Yan Yana (Blok + Metin)</button>
       <button type="button" data-cv="blk">Sadece Bloklar</button>
       <button type="button" data-cv="ard">Sadece Arduino C++</button>
-    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Görsel kod blokları"><div class="sb-blk sb-events">void setup()  [DC: Pin 5-6, Servo: Pin 7]</div><div class="sb-blk sb-control">void loop()  [sürekli tekrarla]</div><div class="sb-blk sb-motion sb-i1">DC Motor ileri <span class="sb-val">5 HIGH, 6 LOW</span> → 3 sn</div><div class="sb-blk sb-motion sb-i1">DC Motor geri <span class="sb-val">5 LOW, 6 HIGH</span> → 3 sn</div><div class="sb-blk sb-motion sb-i1">Servo açısını <span class="sb-val">0°</span> → <span class="sb-val">90°</span> → <span class="sb-val">180°</span> yap</div><div class="sb-blk sb-motion sb-i1">PWM hız kontrolü: analogWrite<span class="sb-val">5, 100</span> / <span class="sb-val">6, 200</span></div><div class="sb-blk sb-end">son</div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
+    </div><div class="cv-wrap" data-mode="both"><div class="cv-blk"><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">void setup<span class="sb-drop"> <em>▾</em></span>  <span class="sb-tag">DC: Pin 5-6, Servo: Pin 7</span></div><div class="sb-c sb-control sb-loop"><div class="sb-c-head">void loop<span class="sb-drop"> <em>▾</em></span>  <span class="sb-tag">sürekli tekrarla</span></div><div class="sb-c-body"><div class="sb-blk sb-motion">DC Motor ileri <span class="sb-drop">5 HIGH, 6 LOW <em>▾</em></span> → 3 sn</div><div class="sb-blk sb-motion">DC Motor geri <span class="sb-drop">5 LOW, 6 HIGH <em>▾</em></span> → 3 sn</div><div class="sb-blk sb-motion">Servo açısını <span class="sb-drop">0° <em>▾</em></span> → <span class="sb-drop">90° <em>▾</em></span> → <span class="sb-drop">180° <em>▾</em></span> yap</div><div class="sb-blk sb-motion">PWM hız kontrolü: analogWrite<span class="sb-drop">5, 100 <em>▾</em></span> / <span class="sb-drop">6, 200 <em>▾</em></span></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="cv-ard" style="margin-top:12px"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · Tinkercad Circuits</span><button class="cbtn" type="button" data-t="ard-robotik31">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ard-robotik31">// DC Motor (Pin 5-6) ve Servo Motor (Pin 7) Kontrolü
 #include &lt;Servo.h&gt;
