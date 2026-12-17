@@ -1029,3 +1029,26 @@ body.yanli>main,body.yanli>.wrap{flex:1 0 auto;width:100%}
   .yanli .top .brand .hlogo{height:30px}
   .yanli .tctl{flex:none}
 }
+
+/* Sınıflarım: şube seçici + tek "İşlemler" menüsü (js/sinif.js) */
+.sb-kart{padding:14px 18px}
+.sb-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sb-sec{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink2)}
+.sb-sec select{min-width:260px;max-width:460px;padding:8px 10px;border:1px solid var(--line2);border-radius:6px;font:inherit;font-weight:700;color:var(--ink);background:#fff}
+.sb-ozet{color:var(--mut);font-size:14px}
+.sb-bosluk{flex:1}
+.sb-menu-kap{position:relative}
+.sb-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:250px;background:#fff;border:1px solid var(--line2);border-radius:8px;box-shadow:0 12px 30px rgba(15,27,45,.16);padding:6px}
+.sb-menu[hidden]{display:none}
+.sb-menu b{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);padding:8px 10px 3px}
+.sb-menu button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:6px;font:inherit;color:var(--ink);cursor:pointer}
+.sb-menu button:hover,.sb-menu button:focus{background:var(--paper);outline:none}
+.sb-menu button.on{background:#e8f0fa;color:var(--marka);font-weight:700}
+.sb-bas{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sb-bas h2{margin:0}
+.kayitli{background:#ecf7ef;border:1px solid #b7e1c3;color:#14532d;border-radius:6px;padding:8px 12px;margin:10px 0 4px;font-size:14.5px}
+.sb-onceki .btn{padding:4px 10px;font-size:13px}
+@media (max-width:700px){
+  .sb-sec{width:100%}.sb-sec select{flex:1;min-width:0;max-width:none}
+  .sb-menu{left:auto;right:0;min-width:230px}
+}

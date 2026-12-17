@@ -558,7 +558,30 @@ de çalışır (yalnızca gezinme).
 
 ### 6.3 Sınıflarım sekmeleri (`js/sinif.js`)
 
-Şube açılınca ilk sekme **Ders bitti** (yoklama_al ya da kazanim_gir varsa),
+**Şube seçici ve İşlemler menüsü** (2026-12-17): eski Şubelerim tablosu ve
+sekme çubuğu kalktı. Üstte tek satır: **Şube** açılır menüsü (kuruma göre
+`optgroup`, seçenekte şube · ders · gün · yeni mesaj sayısı), kısa özet
+(gün, bu haftaki oturum, öğrenci sayısı, son ders tarihi), sağda o haftanın
+Tahta sunumu / Sunumum bağlantıları ve **İşlemler ▾** düğmesi. Menü üç
+grup: Ders (Ders bitti, Yoklama, Konu kazanımı, Sunumlar, Sınıf defteri),
+Öğrenciler (Öğrenciler, Mesajlar, Portfolyolar), Şube (Takvim planı,
+**Şube ayarları ve ilerleme** = eski ilerleme kutusu: oturum, başlama
+tarihi, ders günü, sınıf kodu, Tinkercad kodu; **Yeni şube aç**). Menü
+dışarı tıklayınca ya da Esc ile kapanır. Seçili bölümün adı içerik kartının
+başlığıdır. Şubesi olmayan öğretmene doğrudan yeni şube formu çıkar.
+`sekme` adları değişmedi (URL `?sube=&sekme=` çalışır); yeni olanlar
+`ayar` ve `yeni`.
+
+**Açılış tarihi**: sayfa ilk açılınca bugün ders günü olan şube seçilir
+(yoksa ilki). Şube açılınca tarih `sonDersTarihi`: bugün ders günüyse
+bugün, değilse son ders günü (perşembe açılan çarşamba şubesi → dünkü
+tarih, kaydı yüklü gelir). Eskiden tarih hep bugündü; ertesi gün açılan
+şubede boş form çıktığı için kayıtlı yoklama "silinmiş" sanıldı.
+Ders bitti'de tarih satırının altında yeşil "dd.mm.yyyy dersi kayıtlı:
+Oturum N · x/y geldi · işlendi" kutusu ya da "bu tarih için kayıt yok"
+(+ ders günü uyarısı) ve **Kayıtlı dersler** tarih düğmeleri durur.
+
+Şube açılınca ilk bölüm **Ders bitti** (yoklama_al ya da kazanim_gir varsa),
 yoksa Öğrenciler.
 
 - **Ders bitti**: tarih + oturum (varsayılan şubenin şu anki oturumu; o
@@ -786,8 +809,6 @@ yoksa Öğrenciler.
 - Devam et'te dosyayı indirip elle yükleme yerine TurboWarp'ta doğrudan
   açma: kısa ömürlü tek kullanımlık kod + Edge Function ile `project_url`
   denenebilir (doğrulanmadı).
-- Perşembe RK1 şubesinin ders günü boş (başlangıç tarihinden çarşamba sayılıyor);
-  panelde Perşembe seçilmeli.
 - Takvime toplu olay girişi (ör. il genelinde kar tatili için tek tıkla
   bütün kurumlar) ve dönem tarihlerinin panelden değiştirilmesi.
 
@@ -804,6 +825,14 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-17** · **Şube açılır menüsü, tek İşlemler düğmesi, kayıtlı ders
+  görünür** (`js/sinif.js`, `css/site.css`): Şubelerim tablosu yerine şube
+  seçici, bütün şube işlemleri İşlemler menüsünde; şube son ders günüyle
+  açılır, kayıtlı ders yeşil kutuyla ve tarih düğmeleriyle görünür (6.3).
+  Çarşamba RK1'in 16.12 yoklaması veritabanında yerindeydi (Oturum 12,
+  14 öğrenci, işlendi); ekran bugünün tarihiyle açıldığı için boş
+  görünüyordu. Perşembe RK1 ders günü artık 4 (perşembe).
 
 - **2026-12-17** · **Kurumsal tema, sabit sol menü, geniş içerik**
   (`css/site.css`, `js/site.js`, `kaynak/build.py`, `js/hesap.js`,
