@@ -592,7 +592,8 @@ yoksa Öğrenciler.
 
 ## 8. Açık işler
 
-- 13'ün canlı veritabanında çalıştırılması (Fettah'ın onayı bekleniyor).
+- Perşembe RK1 şubesinin ders günü boş (başlangıç tarihinden çarşamba sayılıyor);
+  panelde Perşembe seçilmeli.
 - Takvime toplu olay girişi (ör. il genelinde kar tatili için tek tıkla
   bütün kurumlar) ve dönem tarihlerinin panelden değiştirilmesi.
 
@@ -621,6 +622,8 @@ yoksa Öğrenciler.
   Koordinatör, Şef panelleri; modül açma/kapama, panel ve yetki tanımlama,
   zümrede yetki dağıtma. Öğrenci Scratch düğmesi profil sayfasını yeni
   sekmede açar. 12 canlıda çalıştırıldı ve iki kural sıkılaştırıldı (5.2).
+  13 de 2026-12-17'de canlıda çalıştırıldı; yetkisiz kullanıcıyla şube
+  taşıma, yetki dağıtma, modül değiştirme ve takvime yazma reddedildi.
 
 - **2026-12-16** · **Yönetim Genişletmeleri ve Öğrenci Scratch/Tinkercad Hesap Kasası**
   (`supabase/12_yonetim_ve_hesap_kasasi.sql`, `js/hesap.js`, `js/sinif.js`, `js/ogrenci.js`, `css/site.css`):
