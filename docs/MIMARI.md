@@ -66,6 +66,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/11_sube_ve_excel.sql` | Çoklu şube açma düzeltmesi (`sinif_kodu_uret()` execute izni + kurum bazlı benzersiz şube indeksi) |
 | `supabase/12_yonetim_ve_hesap_kasasi.sql` | Kurum silme, öğretmen ekle/çıkar, müfredat arşivi, öğrenci Scratch/Tinkercad hesap kasası |
 | `supabase/13_takvim_ve_paneller.sql` | Kurum türü, şube ders günü ve `sube_yonet`; akademik takvim (`takvim_olaylari`, `takvim_durumu`); paneller, modüller, yetki tanımlama ve `yetki_dagit`; Şef unvanı |
+| `supabase/14_mesajlasma_ve_kurum_kilidi.sql` | **Yazıldı, canlıya uygulanmadı (Fettah'ın onayını bekliyor).** Öğrenci girişinde kurum kilidi (`ogr_giris` kurumu da denetler); öğrenci–öğretmen mesajlaşması (`mesajlar`, `mesaj_dosya`, `mesaj` modülü) ve RPC'leri |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -305,7 +306,8 @@ kurum yöneticisini de kapsar.
 
 - Öğrenci RPC'leri (`anon, authenticated`): `ogr_kurumlar()`,
   `ogr_sube_dogrula(p_sinif_kodu, p_kurum_id)` (sınıf kodu olmadan liste dönmez, PIN dönmez),
-  `ogr_giris(p_ogrenci_id, p_pin)` (token üretir + günlük giriş kaydı ekler),
+  `ogr_giris(p_ogrenci_id, p_pin)` (token üretir + günlük giriş kaydı ekler; 14 ile
+  `ogr_giris(p_ogrenci_id, p_pin, p_kurum_id)` olur ve kurum şubenin kurumu değilse reddeder),
   `ogr_cikis(p_token)`, `ogr_profil(p_token)` (katılım %, konu hakimiyeti %, projeler),
   `ogr_proje_kaydet(...)`, `ogr_proje_indir(p_token, p_proje_id)`, `ogr_proje_sil(p_token, p_proje_id)`.
 - Öğretmen RPC'leri (`authenticated`): `sube_sinif_kodu_guncelle(p_sube_id, p_yeni_kod)`,
@@ -316,6 +318,17 @@ kurum yöneticisini de kapsar.
 - `ogrenciler` sütunları: `ad_soyad`, `dogum_tarihi`, `veli_telefon`, `onceki_bilgiler`, `yarismalar`.
 - `ogr_sube_dogrula`: sınıf kodunu giren öğrenciye seçici listede `ad_soyad` gösterir; `veli_telefon`, `dogum_tarihi`, `onceki_bilgiler`, `yarismalar` ve `pin` alanlarını `anon` istemciye **asla** dönmez.
 - `ogr_profil`: PIN ile oturum açan öğrencinin kendi profilinde `ad_soyad`, hesaplanan `yas`, `onceki_bilgiler` ve `yarismalar` alanlarını döner; `veli_telefon` yalnızca girişli öğretmenlerin `sinif.html` ve `rapor.html` ekranlarında görünür.
+
+14 ile gelenler (onay bekliyor; ayrıntı 6.7):
+
+- `ogr_sube_dogrula`: aktif kurum varken kurum seçilmeden liste dönmez.
+- `ogr_giris(p_ogrenci_id, p_pin, p_kurum_id)`: eski iki parametreli sürüm silinip yerine konur.
+- Öğrenci (`anon, authenticated`, token ile): `ogr_mesajlar(p_token)`,
+  `ogr_mesaj_okunmamis(p_token)`, `ogr_mesaj_gonder(p_token, p_metin, p_dosya_b64, p_dosya_ad)`,
+  `ogr_mesaj_dosya(p_token, p_mesaj_id)`.
+- Öğretmen (`authenticated`, yalnız şubenin kendi öğretmeni): `ogt_mesaj_ozet()`,
+  `ogt_mesajlar(p_ogrenci_id)`, `ogt_mesaj_gonder(p_ogrenci_id, p_metin, p_dosya_b64, p_dosya_ad)`,
+  `ogt_mesaj_dosya(p_mesaj_id)`.
 
 13 ile gelenler:
 
@@ -370,10 +383,11 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14`.
+14 yazıldı ama canlıda **henüz çalıştırılmadı** (onay bekliyor); site 14 olmadan da çalışır (6.7).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`14_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`15_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -425,6 +439,7 @@ kurum olayı girilir.
 | `index.html` | herkes (müfredat girişliye) | Giriş yapmayana yalnız giriş kapısı; öğretmen/personel her şeyi, öğrenci yalnız kendi kurumunun derslerini görür (6.0). Girişli öğretmene "Senin haftan" kutusu, üst çubukta öğrenci portfolyo rozeti |
 | `tasarim.html`, `dijital.html`, `robotik.html` … | girişli | Ders sayfası: müfredat kapının arkasında; öğrenci yalnız kendi kurumundaki dersi açar (6.0) |
 | `scratch.html?oturum=` | öğretmen (ders_sec, katalog_duzenle, zumre_gor ya da tum_gor) | Öğretmenin öğrenciden bağımsız Scratch 3.0 sayfası: gömülü TurboWarp editörü, tam ekran, kendi scratch.mit.edu profilini yeni sekmede açma (`js/site.js` `initScratchOgretmen`) |
+| `portfolyo.html` › Öğretmenime Yaz | öğrenci | Kendi öğretmeniyle mesajlaşma ve dosya gönderme (6.7) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
 
 ### 6.0 Müfredat kapısı (`js/site.js` `daMufredatKapisi`, `kaynak/build.py`)
@@ -633,6 +648,53 @@ yoksa Öğrenciler.
   tutulmaz. Düğme profili yeni sekmede açar ve adı kopyalar. Veritabanı
   değişikliği yoktur.
 
+### 6.7 Öğrenci–öğretmen mesajlaşması ve kurum kilidi (14, `js/ogrenci.js`, `js/sinif.js`)
+
+- **Kim kiminle**: öğrenci yalnızca kendi şubesinin öğretmeniyle yazışır.
+  Öğrenciler birbirine yazamaz. Zümre başkanı, koordinatör ve kurum
+  yöneticisi mesajları göremez (KVKK). Tablolara doğrudan erişim yoktur;
+  her şey `SECURITY DEFINER` RPC'lerle olur.
+- **Öğrenci**: portfolyoda **💬 Öğretmenime Yaz** sekmesi. Metin (en çok
+  2000 karakter) ve isteğe bağlı tek dosya. Dosya türleri: pdf, png, jpg,
+  jpeg, gif, webp, sb3, sb2, stl, txt, docx, pptx, xlsx; dosya başı 3 MB.
+  Sınır: 10 dakikada 20 mesaj, günde 10 dosya. Okunmamış öğretmen mesajı
+  sekme rozetinde görünür.
+- **Öğretmen**: Sınıflarım'da şube satırında 💬 N rozeti ve **Mesajlar**
+  sekmesi. Solda öğrenci listesi (okunmamışlar), sağda konuşma; telefonda
+  tek sütun, "← Liste" ile döner. Dosyalar indirilir.
+- **Canlı değil**: ekran 20 saniyede bir yenilenir (Realtime kullanılmadı).
+- Dosyalar şimdilik veritabanında base64 (`mesaj_dosya`); depolama alanı
+  kullanılmaz. Boyut 5.5 kotası içinde izlenmeli.
+- `mesaj` modülü panelden kapatılırsa sekmeler gizlenir, gönderim durur.
+- **Kurum kilidi**: girişte kurum seçimi zorunlu. Liste yalnız seçilen
+  kurumdaki sınıf koduyla gelir; kurum değişince liste sıfırlanır. 14 ile
+  `ogr_giris` de şubenin kurumunu denetler, yani sınıf kodu doğru olsa bile
+  yanlış kurumla giriş sunucuda da reddedilir.
+- **Geriye uyum**: 14 uygulanmadan site yayınlanabilir. `ogr_giris` üç
+  parametreyle bulunamazsa (PGRST202) iki parametreyle denenir; mesaj
+  RPC'leri yoksa öğrenci "Mesajlaşma çok yakında açılacak." görür,
+  öğretmende Mesajlar sekmesi çıkmaz.
+
+### 6.8 Mobil görünüm (`css/site.css`)
+
+- 640px altında: üst çubuk sarılır, ekmek kırıntısı tek satırda yatay
+  kayar, giriş kutuları 16px (iOS yakınlaştırmasın), panel sekmeleri
+  yatay kayar, kartların iç boşluğu azalır, gömülü editör 72vh,
+  `html, body` yatay taşmayı keser; resim, video ve iframe genişliği
+  ekranı aşmaz.
+
+### 6.9 Robotik adım adım akış (`kaynak/build.py` `sprite_guides_html`)
+
+- Kukla/sahne rehberleri üç adımda sıralanır: **1. Kuklaları ekle ve
+  hareket ettir** (değişken yok, ilk başarı), **2. Sahneyi ve dekorları
+  kur** (dekor geçişi, duvar rengi, kazanma/kaybetme), **3. Değişkenleri
+  ekle** (puan, süre, can). Değişkeni olmayan derste 3. adım yoktur.
+- Blok adımı: değişken bloğu ya da `(DEĞİŞKEN)` geçen blok → 3; dekor
+  geçişi, renk denetimi → 2; geri kalan → 1. Kartın kendi adımından sonraki
+  bloklar soluk ve kesik çizgili gösterilir, üstünde "N. adımda" yazar.
+  Bir betikte anlamlı blok kalmıyorsa betiğin tamamı o adıma kayar.
+- Öğrenci robotik sayfaları ve `robotik-yeni` taslağı değişmedi.
+
 ### 6.4 Sunum (PDF → tahta)
 
 - **Neden PDF**: tarayıcı PowerPoint (.pptx) dosyasını kendisi gösteremez.
@@ -681,6 +743,11 @@ yoksa Öğrenciler.
 
 ## 8. Açık işler
 
+- **SQL 14'ün canlıya uygulanması Fettah'ın onayını bekliyor** (6.7).
+- Mesajlar için öğretmen dışı denetim (ör. zümre başkanının şikâyet
+  üzerine bakması) ve eski mesaj/dosya temizliği (ör. dönem sonu)
+  kararlaştırılmadı. Veritabanı boyutu izlenmeli.
+
 - Devam et'te dosyayı indirip elle yükleme yerine TurboWarp'ta doğrudan
   açma: kısa ömürlü tek kullanımlık kod + Edge Function ile `project_url`
   denenebilir (doğrulanmadı).
@@ -702,6 +769,14 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-17** · **Mesajlaşma, kurum kilidi, mobil, robotik adımları**
+  (`supabase/14_mesajlasma_ve_kurum_kilidi.sql` onay bekliyor, `js/ogrenci.js`,
+  `js/sinif.js`, `css/site.css`, `kaynak/build.py`): öğrenci kendi
+  öğretmenine yazar ve dosya gönderir, öğretmen Sınıflarım > Mesajlar'dan
+  yanıtlar; girişte kurum zorunlu, yanlış kurumla girilemez; telefon
+  düzeni; robotik kukla rehberi kuklalar → sahne → değişkenler adımlarıyla
+  (6.7, 6.8, 6.9).
 
 - **2026-12-17** · **Müfredat kapısı, rol seçimi, sol menü** (`js/site.js`,
   `js/hesap.js`, `js/sinif.js`, `js/ogrenci.js`, `kaynak/build.py`,

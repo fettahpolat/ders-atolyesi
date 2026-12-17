@@ -92,7 +92,7 @@ function yeniSinifKodu() {
 function initSinif() {
   var kok = document.getElementById('sn'), yuk = document.getElementById('sn-yuk');
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
-  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {}, giris: {}, pinKart: false, duzenOgr: null, prOgr: '', prOt: '', excelOniz: null, excelHata: '', yeniKurum: '', yeniDers: '' };
+  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {}, giris: {}, pinKart: false, duzenOgr: null, prOgr: '', prOt: '', excelOniz: null, excelHata: '', yeniKurum: '', yeniDers: '', msjOgr: '', msjListe: [], msjTaslak: '', msjDosya: null, msjB64: '', msjHata: '', msjGonder: false };
   var oniz = '';
 
   function sec(q) { return q.then(function (r) { if (r.error) throw r.error; return r.data || []; }); }
@@ -185,6 +185,8 @@ function initSinif() {
     }).then(function () {
       if (S.sube && !V.subeler.some(function (s) { return s.id === S.sube; })) S.sube = null;
       if (!S.sube && V.subeler.length) S.sube = V.subeler[0].id;
+      return mesajOzetGetir();
+    }).then(function () {
       if (!S.sekme) S.sekme = ilkSekme();
       return sekmeGetir();
     }).then(ciz);
@@ -195,11 +197,13 @@ function initSinif() {
     return [['bitti', 'Ders bitti', ['yoklama_al', 'kazanim_gir']], ['ogr', 'Öğrenciler', null],
       ['yok', 'Yoklama', ['yoklama_al']], ['kaz', 'Konu kazanımı', ['kazanim_gir']],
       ['portfolyo', 'Portfolyolar' + (prSay ? ' (' + prSay + ')' : ''), null],
-      ['sunum', 'Sunumlar', ['sinif_yonet']], ['defter', 'Sınıf defteri', null], ['takvim', 'Takvim planı', null]]
+      ['sunum', 'Sunumlar', ['sinif_yonet']], ['defter', 'Sınıf defteri', null], ['takvim', 'Takvim planı', null],
+      ['mesaj', 'Mesajlar' + (msjOkunmamis(S.sube) ? ' <span class="msj-say">' + msjOkunmamis(S.sube) + '</span>' : ''), null]]
       .filter(function (t) { return !t[2] || daHerhangi(P, t[2]); })
       .filter(function (t) {
         var m = { portfolyo: 'portfolyo', sunum: 'sunumlar', takvim: 'takvim' }[t[0]];
         if (t[0] === 'takvim' && V.olaylar == null) return false;
+        if (t[0] === 'mesaj') return V.msjOzet != null && daModulAcik(V.moduller, 'mesaj');
         return !m || daModulAcik(V.moduller, m);
       });
   }
@@ -213,7 +217,8 @@ function initSinif() {
   }
   function sekmeGetir() {
     return S.sekme === 'yok' ? yoklamaGetir() : S.sekme === 'kaz' ? kazanimGetir()
-      : S.sekme === 'bitti' ? bittiGetir() : S.sekme === 'defter' ? defterGetir() : Promise.resolve();
+      : S.sekme === 'bitti' ? bittiGetir() : S.sekme === 'defter' ? defterGetir()
+      : S.sekme === 'mesaj' ? mesajOzetGetir().then(function () { return S.msjOgr ? mesajGetir() : null; }) : Promise.resolve();
   }
   /* Oturumların defter metni (kazanım + etkinlik); oturum içeriğinden okunur, önbellekte tutulur */
   function defterMetni(ids) {
@@ -258,7 +263,9 @@ function initSinif() {
       var go = V.oturumlar.find(function (o) { return o.id === s.guncel_oturum_id; });
       var dObj = ders(s.ders_id), arsRoz = (dObj.arsiv || dObj.aktif === false) ? ' <span class="rozet bek">Arşivde</span>' : '';
       var gunAd = DA_GUN[s.ders_gunu || (s.baslangic ? (new Date(s.baslangic + 'T00:00:00').getDay() || 7) : 0)] || '';
+      var okn = msjOkunmamis(s.id);
       return '<tr' + (s.id === S.sube ? ' class="on"' : '') + '><td><b>' + hx(s.ad) + '</b>' +
+        (okn ? ' <span class="msj-say" title="Okunmamış öğrenci mesajı">💬 ' + okn + '</span>' : '') +
         (gunAd ? '<br><small>' + gunAd + '</small>' : '') + '</td><td>' + hx(dObj.ad) + arsRoz +
         ' <small>' + hx(dObj.sinif) + '</small></td><td>' + (go ? 'Oturum ' + go.no : '<span class="pbos">oturum seçilmedi</span>') +
         '</td><td>' + n + ' öğrenci</td><td>' + gun + ' ders</td><td class="act">' +
@@ -304,7 +311,7 @@ function initSinif() {
         bolumIlerleme(s) + '<div class="hsekme">' + sek + '</div>' +
         (S.sekme === 'ogr' ? bolumOgr() : S.sekme === 'yok' ? bolumYok() : S.sekme === 'kaz' ? bolumKaz()
           : S.sekme === 'bitti' ? bolumBitti() : S.sekme === 'portfolyo' ? bolumPortfolyo() : S.sekme === 'sunum' ? bolumSunum()
-          : S.sekme === 'takvim' ? bolumTakvim() : bolumDefter()) + '</section>');
+          : S.sekme === 'takvim' ? bolumTakvim() : S.sekme === 'mesaj' ? bolumMesaj() : bolumDefter()) + '</section>');
     }
     kok.innerHTML = h.join('');
     if (oniz) onizKilit(kok);
@@ -390,6 +397,70 @@ function initSinif() {
     return (V.sunumlar || []).filter(function (x) { return x.oturum_id === oid; })
       .sort(function (a, b) { return (b.ogretmen_id === P.id) - (a.ogretmen_id === P.id); });
   }
+  /* ---------- Mesajlar: öğrenci ↔ şubenin öğretmeni (yalnız kendi şubeleri) */
+  function mesajOzetGetir() {
+    return sb.rpc('ogt_mesaj_ozet').then(function (r) {
+      V.msjOzet = r.error ? null : (r.data || []);
+    }, function () { V.msjOzet = null; });
+  }
+  function msjOkunmamis(subeId) {
+    return (V.msjOzet || []).filter(function (x) { return !subeId || x.sube_id === subeId; })
+      .reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0);
+  }
+  function mesajGetir() {
+    return sb.rpc('ogt_mesajlar', { p_ogrenci_id: S.msjOgr }).then(function (r) {
+      if (r.error) throw r.error;
+      S.msjListe = r.data || [];
+      (V.msjOzet || []).forEach(function (x) { if (x.ogrenci_id === S.msjOgr) x.okunmamis = 0; });
+    });
+  }
+  function msjZaman(z) {
+    try { return new Date(z).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+  }
+  function msjListeHtml() {
+    if (!S.msjListe.length) return '<p class="pbos" style="text-align:center;margin:30px 0">Bu öğrenciyle henüz mesaj yok.</p>';
+    return S.msjListe.map(function (m) {
+      var ben = m.yon === 'ogt';
+      return '<div class="msj-b ' + (ben ? 'ben' : 'o') + '">' +
+        (m.metin ? '<div class="msj-t">' + hx(m.metin).replace(/\n/g, '<br>') + '</div>' : '') +
+        (m.dosya_ad ? '<button type="button" class="msj-dosya" data-a="msj-indir" data-id="' + m.id + '">📎 ' + hx(m.dosya_ad) + '</button>' : '') +
+        '<small class="msj-z">' + msjZaman(m.zaman) + (ben && m.okundu ? ' · görüldü ✓' : '') + '</small></div>';
+    }).join('');
+  }
+  function bolumMesaj() {
+    var liste = (V.msjOzet || []).filter(function (x) { return x.sube_id === S.sube; });
+    var sol = liste.length ? liste.map(function (x) {
+      return '<button type="button" class="msj-kisi' + (x.ogrenci_id === S.msjOgr ? ' on' : '') + '" data-a="msj-ac" data-id="' + x.ogrenci_id + '">' +
+        '<b>' + hx(x.ad) + '</b>' + (x.okunmamis ? ' <span class="msj-say">' + x.okunmamis + '</span>' : '') +
+        '<small>' + (x.son_metin ? (x.son_yon === 'ogt' ? 'Sen: ' : '') + hx(String(x.son_metin).slice(0, 60)) : 'Mesaj yok') + '</small></button>';
+    }).join('') : '<p class="pbos">Bu şubede öğrenci yok.</p>';
+    var o = liste.find(function (x) { return x.ogrenci_id === S.msjOgr; });
+    var sag = !o ? '<p class="pbos" style="margin:30px 10px;text-align:center">Soldan bir öğrenci seç.</p>' :
+      '<div class="pbas"><b>' + hx(o.ad) + '</b> <small class="pbos">' + hx(o.etiket) + '</small><span style="flex:1"></span>' +
+        '<button class="btn" type="button" data-a="msj-yenile">↻</button>' +
+        '<button class="btn msj-geri" type="button" data-a="msj-kapat">← Liste</button></div>' +
+      (S.msjHata ? '<p class="hmsg hata">' + hx(S.msjHata) + '</p>' : '') +
+      '<div class="msj-liste" id="msj-liste">' + msjListeHtml() + '</div>' +
+      '<form id="msj-form" class="msj-form">' +
+        '<textarea id="msj-metin" maxlength="2000" rows="2" placeholder="Yanıtını yaz…">' + hx(S.msjTaslak) + '</textarea>' +
+        '<div class="msj-alt"><label class="btn msj-ekle">📎 Dosya<input id="msj-dosya" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.sb3,.sb2,.stl,.txt,.docx,.pptx,.xlsx" hidden></label>' +
+        (S.msjDosya ? '<span class="msj-ek">📎 ' + hx(S.msjDosya.name) + ' <button type="button" class="btn" data-a="msj-dosya-kaldir">✕</button></span>' : '') +
+        '<span style="flex:1"></span><button class="btn primary" type="submit"' + (S.msjGonder ? ' disabled' : '') + '>' + (S.msjGonder ? 'Gönderiliyor…' : 'Gönder ➤') + '</button></div>' +
+      '</form>';
+    return '<p class="note">Öğrenciler portfolyo sayfasındaki <b>💬 Öğretmenime Yaz</b> sekmesinden yalnızca sana yazar. Dosyalar en çok 3 MB; sayfa açıkken mesajlar 20 saniyede bir yenilenir.</p>' +
+      '<div class="msj-ogt' + (o ? ' sohbet-acik' : '') + '"><div class="msj-sol">' + sol + '</div><div class="msj-sag">' + sag + '</div></div>';
+  }
+  function msjAltaKaydir() { var el = document.getElementById('msj-liste'); if (el) el.scrollTop = el.scrollHeight; }
+  setInterval(function () {
+    if (document.hidden || S.sekme !== 'mesaj' || !sb) return;
+    var once = msjOkunmamis();
+    mesajOzetGetir().then(function () { return S.msjOgr ? mesajGetir() : null; }).then(function () {
+      var el = document.getElementById('msj-liste');
+      if (el) { var altta = el.scrollHeight - el.scrollTop - el.clientHeight < 60; el.innerHTML = msjListeHtml(); if (altta) el.scrollTop = el.scrollHeight; }
+      if (msjOkunmamis() !== once) { var ta = document.getElementById('msj-metin'); if (ta) S.msjTaslak = ta.value; ciz(); msjAltaKaydir(); }
+    }).catch(function () {});
+  }, 20000);
+
   function bolumSunum() {
     var s = sube(), k = konular();
     var no = {}; k.forEach(function (o) { no[o.id] = o.no; });
@@ -836,8 +907,34 @@ function initSinif() {
 
   /* ---------- Olaylar */
   function bilgi(b, t) { b.textContent = t; setTimeout(function () { b.disabled = false; }, 400); }
+  kok.addEventListener('input', function (e) { if (e.target.id === 'msj-metin') S.msjTaslak = e.target.value; });
+  kok.addEventListener('submit', function (e) {
+    if (e.target.id !== 'msj-form') return;
+    e.preventDefault();
+    var metin = (document.getElementById('msj-metin').value || '').trim();
+    if (!metin && !S.msjB64) return;
+    S.msjGonder = true; S.msjHata = ''; S.msjTaslak = metin; ciz();
+    sb.rpc('ogt_mesaj_gonder', { p_ogrenci_id: S.msjOgr, p_metin: metin || null, p_dosya_b64: S.msjB64 || null,
+      p_dosya_ad: S.msjDosya ? S.msjDosya.name : null }).then(function (r) {
+      if (r.error) throw r.error;
+      S.msjListe.push(r.data); S.msjTaslak = ''; S.msjDosya = null; S.msjB64 = ''; S.msjGonder = false;
+      return mesajOzetGetir();
+    }).then(function () { ciz(); msjAltaKaydir(); var ta = document.getElementById('msj-metin'); if (ta) ta.focus(); })
+      .catch(function (er) { S.msjGonder = false; S.msjHata = hataMetni(er); ciz(); });
+  });
   kok.addEventListener('change', function (e) {
     var t = e.target;
+    if (t.id === 'msj-dosya' && t.files && t.files[0]) {
+      var mf = t.files[0], uz = (mf.name.split('.').pop() || '').toLowerCase();
+      if (['pdf','png','jpg','jpeg','gif','webp','sb3','sb2','stl','txt','docx','pptx','xlsx'].indexOf(uz) < 0) { S.msjHata = 'Bu dosya türü gönderilemez.'; ciz(); return; }
+      if (mf.size > 3 * 1024 * 1024) { S.msjHata = 'Dosya 3 MB sınırını aşıyor.'; ciz(); return; }
+      mf.arrayBuffer().then(function (buf) {
+        var by = new Uint8Array(buf), parca = [];
+        for (var i = 0; i < by.length; i += 8192) parca.push(String.fromCharCode.apply(null, by.subarray(i, i + 8192)));
+        S.msjDosya = mf; S.msjB64 = btoa(parca.join('')); S.msjHata = ''; ciz();
+      });
+      return;
+    }
     if (t.id === 'y-tarih' && t.value) { S.tarih = t.value; S.konu = ''; yoklamaGetir().then(ciz).catch(hata); }
     else if (t.id === 'b-tarih' && t.value) { S.tarih = t.value; bittiGetir().then(ciz).catch(hata); }
     else if (t.id === 'ogr-dogum') {
@@ -885,7 +982,19 @@ function initSinif() {
     if (!b) return;
     var a = b.dataset.a, id = b.dataset.id;
     if (a === 'ac') { S.sube = id; S.sekme = ilkSekme(); S.prOgr = ''; S.prOt = ''; S.pinKart = false; S.duzenOgr = null; S.excelOniz = null; S.excelHata = ''; sekmeGetir().then(ciz).catch(hata); return; }
-    if (a === 'sekme') { S.sekme = b.dataset.s; S.duzenOgr = null; S.excelOniz = null; S.excelHata = ''; sekmeGetir().then(ciz).catch(hata); return; }
+    if (a === 'sekme') { S.sekme = b.dataset.s; S.duzenOgr = null; S.excelOniz = null; S.excelHata = ''; sekmeGetir().then(ciz).then(msjAltaKaydir).catch(hata); return; }
+    if (a === 'msj-ac') { S.msjOgr = id; S.msjListe = []; S.msjHata = ''; S.msjTaslak = ''; S.msjDosya = null; S.msjB64 = ''; mesajGetir().then(ciz).then(msjAltaKaydir).catch(hata); return; }
+    if (a === 'msj-kapat') { S.msjOgr = ''; ciz(); return; }
+    if (a === 'msj-yenile') { mesajGetir().then(ciz).then(msjAltaKaydir).catch(hata); return; }
+    if (a === 'msj-dosya-kaldir') { S.msjDosya = null; S.msjB64 = ''; ciz(); return; }
+    if (a === 'msj-indir') {
+      b.disabled = true;
+      sb.rpc('ogt_mesaj_dosya', { p_mesaj_id: id }).then(function (r) {
+        b.disabled = false; if (r.error) throw r.error;
+        indirB64(r.data.b64, r.data.ad);
+      }).catch(function (er) { b.disabled = false; hata(er); });
+      return;
+    }
     if (a === 'tarih') { S.tarih = b.dataset.t; yoklamaGetir().then(ciz).catch(hata); return; }
     if (a === 'pin-kartlar') { S.pinKart = !S.pinKart; ciz(); return; }
     if (a === 'ogr-duzen') { S.duzenOgr = S.duzenOgr === id ? null : id; ciz(); return; }

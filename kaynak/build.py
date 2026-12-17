@@ -478,7 +478,9 @@ def _sb_is_cap(cat, txt):
     low = txt.strip().lower()
     return low.startswith(("sürekli tekrarla", "durdur (", "bu ikizi sil"))
 
-def render_blocks(blocks):
+def render_blocks(blocks, asama=None, kart_asama=1):
+    """asama(cat, txt) -> blogun eklenecegi ders adimi (1, 2, 3). Kartin adimindan
+    sonraki adima ait bloklar soluk ve "N. adımda" etiketiyle cizilir."""
     if not blocks:
         return ""
     # Duz (cat, txt, ind) listesini gercek ic ice Scratch 3.0 C-blok agacina cevir
@@ -516,23 +518,76 @@ def render_blocks(blocks):
             node = {"type": "blk", "cat": cat, "txt": txt}
             cur_list().append(node)
 
-    def emit(nodes):
+    # Adim isaretleme: kartin adimindan sonraki bloklar "sonra" olur
+    def isaretle(nodes, ust=0):
+        for nd in nodes:
+            a = max(ust, asama(nd["cat"], nd["txt"]) if asama else 1)
+            nd["sonra"] = a if a > kart_asama else 0
+            if nd["type"] == "c":
+                isaretle(nd["body"], a if a > kart_asama else 0)
+                if nd["else_body"] is not None:
+                    isaretle(nd["else_body"], a if a > kart_asama else 0)
+
+    def anlamli(nd):
+        if nd.get("sonra"):
+            return False
+        low = nd["txt"].strip().lower()
+        if nd["type"] == "blk":
+            return not (_sb_is_hat(nd["cat"], nd["txt"]) or (nd["cat"] == "control" and "bekle" in low))
+        return any(anlamli(c) for c in nd["body"] + (nd["else_body"] or []))
+
+    def en_buyuk(nodes):
+        m = 0
+        for nd in nodes:
+            m = max(m, nd.get("sonra", 0))
+            if nd["type"] == "c":
+                m = max(m, en_buyuk(nd["body"] + (nd["else_body"] or [])))
+        return m
+
+    def hepsini(nodes, a):
+        for nd in nodes:
+            nd["sonra"] = a
+            if nd["type"] == "c":
+                hepsini(nd["body"] + (nd["else_body"] or []), a)
+
+    if asama:
+        isaretle(root)
+        # Bir betik (sapka blogundan bir sonrakine) sonraki adimlar cikarilinca bos kaliyorsa tamami sonraya
+        betikler, cur = [], []
+        for nd in root:
+            if nd["type"] == "blk" and _sb_is_hat(nd["cat"], nd["txt"]) and cur:
+                betikler.append(cur); cur = []
+            cur.append(nd)
+        if cur:
+            betikler.append(cur)
+        for b in betikler:
+            m = en_buyuk(b)
+            if m and not any(anlamli(nd) for nd in b):
+                hepsini(b, m)
+
+    def sonra_html(nd):
+        return f'<span class="sb-sonra-et">{nd["sonra"]}. adımda</span>' if nd.get("sonra") else ""
+
+    def emit(nodes, ust_sonra=0):
         parts = []
         for idx, nd in enumerate(nodes):
             cat = esc(nd["cat"])
             txt = nd["txt"]
+            sn = nd.get("sonra", 0)
+            scls = " sb-sonra" if (sn and sn != ust_sonra) else ""
+            set_ = sonra_html(nd) if (sn and sn != ust_sonra) else ""
             if nd["type"] == "c":
                 loop_cls = " sb-loop" if _sb_is_loop(txt) else ""
                 cap_cls = " sb-cap" if _sb_is_cap(nd["cat"], txt) else ""
-                inner_html = emit(nd["body"]) or '<div class="sb-c-slot"></div>'
+                inner_html = emit(nd["body"], sn) or '<div class="sb-c-slot"></div>'
                 else_html = ""
                 if nd["else_body"] is not None:
-                    e_inner = emit(nd["else_body"]) or '<div class="sb-c-slot"></div>'
+                    e_inner = emit(nd["else_body"], sn) or '<div class="sb-c-slot"></div>'
                     else_html = f'<div class="sb-c-mid">değilse</div><div class="sb-c-body">{e_inner}</div>'
                 arrow = '<span class="sb-loop-ico" aria-hidden="true">↺</span>' if _sb_is_loop(txt) else ""
                 parts.append(
-                    f'<div class="sb-c sb-{cat}{loop_cls}{cap_cls}">'
-                    f'<div class="sb-c-head">{_fmt_block_text(txt, nd["cat"])}</div>'
+                    f'<div class="sb-c sb-{cat}{loop_cls}{cap_cls}{scls}">'
+                    f'<div class="sb-c-head">{_fmt_block_text(txt, nd["cat"])}{set_}</div>'
                     f'<div class="sb-c-body">{inner_html}</div>'
                     f'{else_html}'
                     f'<div class="sb-c-foot">{arrow}</div>'
@@ -541,8 +596,8 @@ def render_blocks(blocks):
             else:
                 hat = _sb_is_hat(nd["cat"], txt)
                 cap = _sb_is_cap(nd["cat"], txt)
-                cls = f'sb-blk sb-{cat}' + (' sb-hat' if hat else '') + (' sb-cap' if cap else '') + (' sb-newscript' if hat and idx > 0 else '')
-                parts.append(f'<div class="{cls}">{_fmt_block_text(txt, nd["cat"])}</div>')
+                cls = f'sb-blk sb-{cat}' + (' sb-hat' if hat else '') + (' sb-cap' if cap else '') + (' sb-newscript' if hat and idx > 0 else '') + scls
+                parts.append(f'<div class="{cls}">{_fmt_block_text(txt, nd["cat"])}{set_}</div>')
         return "".join(parts)
 
     return f'<div class="sb-stack" aria-label="Scratch 3.0 kod blokları">{emit(root)}</div>'
@@ -759,8 +814,44 @@ def sprite_guides_html(skey, d):
     if not guides:
         return ""
     sc_html = _scenario_html(d.get("game_scenario"), d.get("sb3_file"))
+    # Adim adim ders akisi: 1) kuklalar hareket etsin 2) dekor + sahne 3) degiskenler
+    degiskenler = [v["ad"] for g in guides for v in (g.get("degiskenler") or [])]
+    def asama(cat, txt):
+        if cat == "variables" or any(f"({v})" in txt for v in degiskenler):
+            return 3 if degiskenler else 2
+        low = txt.lower()
+        if "dekoruna geç" in low or "rengine değiyor mu" in low or "sonraki dekor" in low:
+            return 2
+        return 1
+    KART_ASAMA = {"kukla": 1, "dekor": 2, "sahne_kod": 2, "degisken": 3}
+    def kart_asamasi(g):
+        return KART_ASAMA.get(g.get("kind"), 1) if g.get("kind") != "degisken" or degiskenler else 0
+    def g_bloklar(g):
+        out = []
+        for _, b in (g.get("scripts") or []):
+            out += b
+        return out + (g.get("blocks") or [])
+    sirali = sorted([g for g in guides if kart_asamasi(g)], key=kart_asamasi)
+    ASAMA_METIN = {
+        1: ("Kuklaları ekle ve hareket ettir",
+            "Önce kuklanı sahneye koy ve tuşlarla oynat. Soluk ve kesik çizgili bloklar sonraki adımların işi; şimdilik onları atla. ▶ Yeşil bayrağa basıp dene!"),
+        2: ("Sahneyi ve dekorları kur",
+            "Dekorları ekle ve adlarını ver. Sonra kuklalarda <b>“2. adımda”</b> yazan blokları ekle: duvara değince kaybet, çıkışa varınca kazan. ▶ Tekrar dene!"),
+        3: ("Değişkenleri ekle (puan, süre, can)",
+            "Oyunun çalışıyor! Şimdi değişkenleri oluştur ve <b>“3. adımda”</b> yazan blokları yerlerine ekle. ▶ Son kez dene ve kaydet!"),
+    }
     items = []
-    for idx, g in enumerate(guides, 1):
+    son_asama = 0
+    for idx, g in enumerate(sirali, 1):
+        ka = kart_asamasi(g)
+        if ka != son_asama:
+            son_asama = ka
+            baslik, metin = ASAMA_METIN[ka]
+            yerler = [x["adim"] for x in sirali if kart_asamasi(x) < ka
+                      and any(asama(c, t) == ka for c, t, _ in g_bloklar(x))]
+            yer = (f'<p class="sg-asama-yer">Bu adımda eklenecek bloklar: {", ".join(esc(y) for y in yerler)}</p>' if yerler else "")
+            items.append(f'<div class="sg-asama a{ka}"><span class="sg-asama-no">{ka}. ADIM</span>'
+                         f'<b>{baslik}</b><p>{metin}</p>{yer}</div>')
         kind = g.get("kind", "genel")
         extra = ""
         if g.get("yok_mesaji"):
@@ -792,9 +883,9 @@ def sprite_guides_html(skey, d):
             extra += f'<div class="sp-specs">{"".join(chips)}</div>'
         if g.get("scripts"):
             for stitle, sblocks in g["scripts"]:
-                extra += f'<div class="sg-script"><div class="sg-stitle">{esc(stitle)}</div>{render_blocks(sblocks)}</div>'
+                extra += f'<div class="sg-script"><div class="sg-stitle">{esc(stitle)}</div>{render_blocks(sblocks, asama, ka)}</div>'
         elif g.get("blocks"):
-            extra += render_blocks(g["blocks"])
+            extra += render_blocks(g["blocks"], asama, ka)
         extra += _why_html(g.get("nedenler"))
         desc = f'<p class="sgdesc">{esc(g["aciklama"])}</p>' if g.get("aciklama") else ""
         items.append(f"""<article class="sgcard sg-{esc(kind)}">
@@ -805,7 +896,7 @@ def sprite_guides_html(skey, d):
     sb3_btn = f' <a class="btn" href="{esc(d["sb3_file"])}" download>Hazır Örnek ({esc(sb_ext)}) İndir</a>' if d.get("sb3_file") else ""
     return f"""<section class="panel" id="adim-kod">
     <h3>Oyunun Senaryosu ve Adım Adım Scratch 3.0 Kodlama Rehberi</h3>
-    <p class="note">Önce senaryoyu oku; ardından sırayla <b>Dekorlar → Sahne Kodu → Değişkenler → Kuklalar</b> adımlarını Scratch’te uygula. Her bloğun altında neden eklendiğini bulabilirsin!</p>
+    <p class="note">Önce senaryoyu oku. Sonra oyunu <b>adım adım</b> büyüt: <b>1)</b> kuklaları ekle ve hareket ettir, <b>2)</b> sahneyi ve dekorları kur{", <b>3)</b> değişkenleri ekle" if degiskenler else ""}. Her adımın sonunda yeşil bayrağa basıp dene. Her bloğun altında neden eklendiğini bulabilirsin!</p>
     {sc_html}
     <div class="sglist">{''.join(items)}</div>
     <div class="sgfoot">
