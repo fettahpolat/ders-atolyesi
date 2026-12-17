@@ -1642,18 +1642,18 @@ HESAP_CSS = """<style>
 .hkart,.pkart{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:10px;padding:20px 24px;margin:16px 0;box-shadow:0 1px 2px rgba(15,27,45,.04)}
 .hkart{max-width:460px;margin:30px auto}
 .hsekme{display:flex;gap:6px;margin-bottom:14px}
-.hsekme button{flex:1;padding:10px;border:1px solid var(--line,#ddd);background:none;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
-.hsekme button.on{background:#004891;color:#fff;border-color:#004891}
+.hsekme button{flex:1;padding:9px;border:1px solid var(--line,#ddd);background:#fff;border-radius:6px;font:inherit;font-weight:700;cursor:pointer}
+.hsekme button.on{background:#0b4f8c;color:#fff;border-color:#0b4f8c}
 .hform{display:grid;gap:12px}
 .hform h1{font-size:24px;margin:0}
 .hform label{display:grid;gap:5px;font-weight:600}
-.hform input,.pkart select,.pkart input[type=text]{font:inherit;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:10px}
-.hlink{background:none;border:0;color:#004891;font:inherit;text-decoration:underline;cursor:pointer;justify-self:start;padding:0}
+.hform input,.pkart select,.pkart input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--line2,#cbd5e1);border-radius:6px;background:#fff}
+.hlink{background:none;border:0;color:#0b4f8c;font:inherit;text-decoration:underline;cursor:pointer;justify-self:start;padding:0}
 .hmsg{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#e8f0fa}
 .hmsg.hata{background:#fdecea;color:#b42318}
 .pbas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .pbas h1{margin:0;font-size:26px}
-.rozet{display:inline-block;padding:3px 10px;border-radius:99px;background:#e8f0fa;color:#004891;font-weight:700;font-size:13px}
+.rozet{display:inline-block;padding:3px 10px;border-radius:99px;background:#e8f0fa;color:#0b4f8c;font-weight:700;font-size:13px}
 .rozet.ok{background:#e6f5ee;color:#0f7b4f}.rozet.bek{background:#fff4e0;color:#a15c00}.rozet.red{background:#fdecea;color:#b42318}
 .pkart h2{margin:0 0 4px;font-size:19px}
 .pkart .note{margin:0 0 12px}
@@ -1664,10 +1664,10 @@ HESAP_CSS = """<style>
 .ptab .btn{padding:6px 12px;font-size:14px}
 .psay{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
 .psay div{flex:1;min-width:140px;background:#f6f8fb;border-radius:12px;padding:12px 14px}
-.psay b{display:block;font-size:26px;color:#004891}
+.psay b{display:block;font-size:26px;color:#0b4f8c}
 .pbos{color:var(--mut,#667);font-style:italic}
 .dsec{display:flex;flex-wrap:wrap;gap:10px}
-.dsec .dk{flex:1;min-width:220px;border:1px solid var(--line,#ddd);border-left:6px solid var(--ac,#004891);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.dsec .dk{flex:1;min-width:220px;border:1px solid var(--line,#ddd);border-left:6px solid var(--ac,#0b4f8c);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
 .dsec .dk b{font-size:16px}
 .ad-duzen{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pkart input[type=date],.pkart input[type=number],.pkart textarea{font:inherit;padding:9px 11px;border:1px solid var(--line,#ccc);border-radius:10px}
@@ -1707,8 +1707,8 @@ HESAP_CSS = """<style>
 .pbolum[hidden],.pkatlar[hidden]{display:none}
 .rolsec .rol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 .rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
-.rol-kart:hover{border-color:#004891;background:#f3f7fc}
-.rol-kart b{font-size:17px;color:#004891}.rol-kart small{color:#5b6b80}
+.rol-kart:hover{border-color:#0b4f8c;background:#f3f7fc}
+.rol-kart b{font-size:17px;color:#0b4f8c}.rol-kart small{color:#5b6b80}
 @media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px}.prol{border-right:0;padding-right:0}.pkatlar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.pkat{flex-wrap:nowrap}.psekme{top:58px}}
 .kisiyetki{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 14px;margin:8px 0}
 .kisiyetki summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -1717,7 +1717,7 @@ HESAP_CSS = """<style>
 .kisiyetki select,.kisiyetki input[type=text]{font:inherit;padding:7px 9px;border:1px solid var(--line,#ccc);border-radius:9px}
 .ykutu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0 12px}
 .ykutu fieldset{border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 12px;margin:0}
-.ykutu legend{font-weight:700;font-size:14px;color:#004891;padding:0 4px}
+.ykutu legend{font-weight:700;font-size:14px;color:#0b4f8c;padding:0 4px}
 .ykutu label{display:flex;gap:6px;align-items:center;font-size:14px;padding:3px 0}
 .grafik{width:100%;max-width:680px;height:auto;display:block}
 .grafik .sv{font-size:11px;font-weight:700;fill:#333}.grafik .sl{font-size:10px;fill:#667}
@@ -1729,7 +1729,7 @@ HESAP_CSS = """<style>
 .hsekme{flex-wrap:wrap}.hsekme button{min-width:110px}
 .uyarikutu{border-left:6px solid #c9822b}.uyarikutu.bos{border-left-color:#0f7b4f;padding:12px 18px;font-size:15px}
 .uyari{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:6px}
-.uyari li{padding:8px 12px;border-radius:10px;font-size:15px;background:#eef4fb;border-left:4px solid #004891}
+.uyari li{padding:8px 12px;border-radius:10px;font-size:15px;background:#eef4fb;border-left:4px solid #0b4f8c}
 .uyari li.kirmizi{background:#fdecea;border-left-color:#b42318}.uyari li.turuncu{background:#fff4e0;border-left-color:#c9822b}
 .uyari .git{margin-left:6px;font-weight:700;white-space:nowrap}
 .islendi{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;padding:10px 12px;border-radius:10px;background:#e6f5ee;font-size:15px;cursor:pointer}

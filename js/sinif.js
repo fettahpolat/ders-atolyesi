@@ -615,7 +615,7 @@ function initSinif() {
         '</div>' +
         '<div class="ad-duzen" style="margin-top:10px">' +
           '<button class="btn primary" data-a="ogr-ekle-tam" type="button">+ Öğrenciyi Kaydet</button>' +
-          '<details style="display:inline-block"><summary style="cursor:pointer;font-size:13.5px;color:#004891;padding:6px 8px">Toplu hızlı kod ekle (Ö01, Ö02…)</summary>' +
+          '<details style="display:inline-block"><summary style="cursor:pointer;font-size:13.5px;color:#0b4f8c;padding:6px 8px">Toplu hızlı kod ekle (Ö01, Ö02…)</summary>' +
             '<div class="ad-duzen" style="margin-top:6px"><input type="number" id="ogr-sayi" min="1" max="40" value="5" style="width:72px"> öğrenci ' +
             '<button class="btn" data-a="ogr-ekle-toplu" type="button">Kodları Oluştur</button></div>' +
           '</details>' +
@@ -677,7 +677,7 @@ function initSinif() {
         '<td><b>' + hx(ogrTamAd(o)) + '</b> <small style="color:var(--mut,#667)">(' + hx(o.etiket) + ')</small>' +
           (o.aktif ? '' : ' <span class="rozet red">Çıktı</span>') + '</td>' +
         '<td>' + (o.dogum_tarihi ? trTarih(o.dogum_tarihi) + (yas !== null ? '<br><span class="rozet">' + yas + ' yaş</span>' : '') : '<span class="pbos">—</span>') + '</td>' +
-        '<td>' + (o.veli_telefon ? '<a href="tel:' + hx(telClean) + '" style="white-space:nowrap;font-weight:600;text-decoration:none;color:#004891">📞 ' + hx(o.veli_telefon) + '</a>' : '<span class="pbos">—</span>') + '</td>' +
+        '<td>' + (o.veli_telefon ? '<a href="tel:' + hx(telClean) + '" style="white-space:nowrap;font-weight:600;text-decoration:none;color:#0b4f8c">📞 ' + hx(o.veli_telefon) + '</a>' : '<span class="pbos">—</span>') + '</td>' +
         '<td>' + (bilgiHtml || '<span class="pbos">—</span>') + '</td>' +
         (pinVar ? '<td><code style="font-size:15px;font-weight:800;letter-spacing:.12em">' + hx(o.pin || '—') + '</code></td>' : '<td>—</td>') +
         '<td class="act"><button class="btn' + (acik ? ' primary' : '') + '" data-a="ogr-duzen" data-id="' + o.id + '" type="button">' + (acik ? 'Kapat' : 'Düzenle') + '</button> ' +
@@ -1454,7 +1454,7 @@ function initRapor() {
     var bar = t.map(function (d, i) {
       var v = R.tarih[d], p = yuzde(v.var, v.isaret) || 0, h = Math.round((H - 50) * p / 100);
       var x = pad + i * ((W - pad) / t.length) + 4, y = H - 26 - h;
-      return '<g><rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="4" fill="' + (p < 70 ? '#c9822b' : '#004891') + '"><title>' +
+      return '<g><rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="4" fill="' + (p < 70 ? '#c9822b' : '#0b4f8c') + '"><title>' +
         trTarih(d) + ': ' + v.var + '/' + v.isaret + ' geldi</title></rect>' +
         '<text x="' + (x + bw / 2) + '" y="' + (y - 5) + '" text-anchor="middle" class="sv">' + p + '%</text>' +
         '<text x="' + (x + bw / 2) + '" y="' + (H - 9) + '" text-anchor="middle" class="sl">' + trTarih(d).slice(0, 5) + '</text></g>';
@@ -1558,12 +1558,12 @@ function initRapor() {
         var telClean = (g.o.veli_telefon || '').replace(/[^0-9+]/g, '');
         var profilEk = [];
         if (yas !== null) profilEk.push(yas + ' yaş');
-        if (g.o.veli_telefon) profilEk.push('<a href="tel:' + hx(telClean) + '" style="color:#004891;text-decoration:none">📞 ' + hx(g.o.veli_telefon) + '</a>');
+        if (g.o.veli_telefon) profilEk.push('<a href="tel:' + hx(telClean) + '" style="color:#0b4f8c;text-decoration:none">📞 ' + hx(g.o.veli_telefon) + '</a>');
         var metaEk = '';
         if (g.o.onceki_bilgiler) metaEk += '<div class="ogr-meta"><b>Ön bilgi:</b> ' + hx(g.o.onceki_bilgiler) + '</div>';
         if (g.o.yarismalar) metaEk += '<div class="ogr-meta"><b>🏆 Yarışma:</b> ' + hx(g.o.yarismalar) + '</div>';
         var detay = g.konular.length
-          ? '<details style="margin-top:4px"><summary style="cursor:pointer;font-size:12.5px;color:#004891">Konu detayı (' + g.deg + ')</summary><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">' +
+          ? '<details style="margin-top:4px"><summary style="cursor:pointer;font-size:12.5px;color:#0b4f8c">Konu detayı (' + g.deg + ')</summary><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">' +
             g.konular.slice().sort(function (a, b) { return ((oMap[a.oturum_id] || {}).no || 0) - ((oMap[b.oturum_id] || {}).no || 0); }).map(function (x) {
               var ot = oMap[x.oturum_id];
               var rc = x.seviye === 3 ? 'ok' : x.seviye === 2 ? 'bek' : 'red';

@@ -690,7 +690,7 @@
               '<input type="text" id="hs-tk-kod" maxlength="40" value="' + hx(tkKendiKod) + '" placeholder="' + hx(subeTk || 'Örn. ABCD-1234-EFGH') + '"></label>' +
             '<label>Tinkercad Takma Adı (Nickname)<input type="text" id="hs-tk-takma" maxlength="80" value="' + hx(tkTakma) + '" placeholder="Örn. mert4b"></label>' +
           '</div>' +
-          '<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13.5px;color:#004891;font-weight:600">E-posta ile Tinkercad hesabı kullanıyorsan (isteğe bağlı)</summary>' +
+          '<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13.5px;color:#0b4f8c;font-weight:600">E-posta ile Tinkercad hesabı kullanıyorsan (isteğe bağlı)</summary>' +
             '<div class="ogr-grid" style="margin-top:8px">' +
               '<label>Tinkercad E-posta<input type="email" id="hs-tk-ep" maxlength="120" value="' + hx(tkEp) + '" placeholder="ornek@mail.com"></label>' +
               '<label>Tinkercad Şifresi<input type="text" id="hs-tk-s" maxlength="120" value="' + hx(tkS) + '" placeholder="İsteğe bağlı"></label>' +
