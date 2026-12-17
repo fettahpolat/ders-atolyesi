@@ -178,7 +178,8 @@
         localStorage.setItem(OZET_KEY, JSON.stringify({
           ad: profil.ogrenci.gorunen_ad,
           sube: profil.sube.ad,
-          ders: profil.ders.kod
+          ders: profil.ders.kod,
+          kurum: (profil.sube && profil.sube.kurum_ad) || ''
         }));
       } catch (e) {}
       if (typeof paintStudentBar === 'function') paintStudentBar();

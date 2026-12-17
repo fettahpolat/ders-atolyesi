@@ -422,11 +422,56 @@ kurum olayı girilir.
 | `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
 | `robotik-yeni.html`, `robotik-yeni-1..32.html` | yalnızca girişli öğretmen (`#ygate` + `tonly`) | 3 yıllık dikey uyumlu (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) ve referans öğretmen PDF'li yeni müfredat taslağı (öğrencilere gizli; katalog.json'a girmez) |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
-| `index.html` | herkes | Girişli öğretmene "Senin haftan" kutusu, üst çubukta aktif öğrenci portfolyo rozeti |
+| `index.html` | herkes (müfredat girişliye) | Giriş yapmayana yalnız giriş kapısı; öğretmen/personel her şeyi, öğrenci yalnız kendi kurumunun derslerini görür (6.0). Girişli öğretmene "Senin haftan" kutusu, üst çubukta öğrenci portfolyo rozeti |
+| `tasarim.html`, `dijital.html`, `robotik.html` … | girişli | Ders sayfası: müfredat kapının arkasında; öğrenci yalnız kendi kurumundaki dersi açar (6.0) |
 | `scratch.html?oturum=` | öğretmen (ders_sec, katalog_duzenle, zumre_gor ya da tum_gor) | Öğretmenin öğrenciden bağımsız Scratch 3.0 sayfası: gömülü TurboWarp editörü, tam ekran, kendi scratch.mit.edu profilini yeni sekmede açma (`js/site.js` `initScratchOgretmen`) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
 
+### 6.0 Müfredat kapısı (`js/site.js` `daMufredatKapisi`, `kaynak/build.py`)
+
+- Ana sayfada ve ders sayfalarında müfredat `#ana-icerik` içindedir ve
+  başta gizlidir. Önce `#ana-kapi` görünür: öğrenci ve öğretmen giriş düğmeleri.
+- **Personel** (girişli, hesabı aktif): kapı kalkar, her şey görünür.
+- **Öğrenci** (`da_ogr_token` + `da_ogr_ozet`): kurum, öğrencinin dersinden
+  bulunur (`DA_DERS_KURUM`, `js/ayarlar.js`; build.py data.py'deki grup
+  adından üretir: "Bilgi Ev…" → bilgi_evi, "Çocuk Üniversitesi…" →
+  cocuk_universitesi). Ana sayfada yalnız kendi kurumunun grubu, kendi
+  dersinin hafta kartı ve "Merhaba … / Portfolyoma git" kapısı görünür;
+  "nasıl kullanılır" (`.tonly-ana`) gizlenir. Başka kurumun ders sayfasında
+  "Bu ders senin kurumunda yok" yazar. `da_ogr_ozet.kurum` = şubenin kurum adı.
+- Hesabı beklemede olan personele "Hesabın henüz onaylanmadı" yazar.
+- **Sınır**: site durağandır; oturum sayfaları (`tasarim-10.html` gibi)
+  doğrudan bağlantıyla yine açılır. Kapı yalnız göstermeyi düzenler, gizli
+  veri burada değildir (öğretmen notları ayrı, veritabanında yetkiyle).
+
 ### 6.1 Panel sekmeleri (`js/hesap.js`)
+
+**Rol seçimi (Dec 17)**: görünen her panel bir roldür. Birden çok rolü olan
+kişi girişten sonra `panel.html?rolsec=1` adresinde "Hangi rolle devam etmek
+istersin?" kartlarını görür; seçim `localStorage.da_rol` = `{kisi, kod, ad}`
+(yalnız o kişi için; `daRolOku/daRolYaz/daRolSil`, `js/site.js`). Her girişte
+ve Çıkış yap'ta silinir. Tek rolü olan seçmez; girişten gelen `geri` adresi
+varsa oraya döner. Seçili rolde panel yalnız o rolün sayfasını çizer; sol
+menüdeki **Rolüm** kutusu rol değiştirir (uyarı kutusundaki başka panel
+bağlantısı da). Başlıkta "Şu an: … rolü" rozeti. `daRolProfil`:
+**ogretmen** rolünde yetkiler `DA_OGRETMEN_YETKI` ile öğretmen yetkilerine
+indirilir (site sayfaları, Sınıflarım ve Raporlar da öyle görür); diğer
+rollerde yetkiler aynı kalır, çünkü zümre bölümleri panel listesinde olmayan
+yetkileri de kullanır. Bu yalnız ekrandır; asıl izni veritabanı denetler.
+Önizleme (6.2) açıkken rol uygulanmaz.
+
+**Sol, kategorili menü**: panel `.pduzen` = solda `.pmenu` (Rolüm + kategori
+başlıkları altında bölüm düğmeleri, `data-bolum`), sağda `.picerik` (bir
+anda bir bölüm; üçten çok bölümde "📋 Hepsi"). Seçim `sessionStorage
+da_pbolum_<panel>`. Düğme adı bölümün ilk `<h2>`'sidir. `PANEL_BOLUM`
+öğeleri `['Kategori', html]`: Öğretmen: Bu hafta / Kurumlar ve şubeler /
+Dersler; Zümre: Onaylar / Öğretmenler / Kurumlar ve şubeler / Müfredat /
+Kişiler ve yetkiler / Sistem; Kurum: Kurumum / Takvim; Koordinatör: Takvim /
+Genel bakış / Kayıtlar; Şef: Özet; Geliştirici: Önizleme / Modüller /
+Öneriler / Sistem; modül bağlantıları "Bağlantılar", öneri formu "Öneri ve
+istek", eski düzen "Bölümler". Dar ekranda menü üste gelir. Uyarı kutusu
+menünün üstünde kalır.
+
 
 **13'ten sonra** sekmeler `paneller` tablosundan gelir: panel açıksa ve
 kişinin panelin yetkilerinden biri varsa görünür. Yerleşik paneller ve
@@ -657,6 +702,12 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-17** · **Müfredat kapısı, rol seçimi, sol menü** (`js/site.js`,
+  `js/hesap.js`, `js/sinif.js`, `js/ogrenci.js`, `kaynak/build.py`,
+  `css/site.css`): giriş yapmayana müfredat gizli, öğrenci yalnız kendi
+  kurumunun derslerini görür; birden çok rolü olan girişte rol seçer ve
+  roller arası geçer; panel solda kategorili menü (6.0, 6.1).
 
 - **2026-12-17** · **Scratch projesini kaydet / devam et** (`js/ogrenci.js`,
   `css/site.css`): Atölye'de 💾 Projemi Kaydet, galeride ▶ Devam et (aynı

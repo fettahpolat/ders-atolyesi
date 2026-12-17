@@ -110,7 +110,7 @@ def week_cards():
         if not skey:
             continue
         d = SESSIONS[skey]
-        out.append(f"""      <div class="wcard" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+        out.append(f"""      <div class="wcard" data-ders="{key}" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
         <span class="cgrade">{esc(c['grade'])} · {esc(c['title'])} · Oturum {d['no']}</span>
         <h3>{esc(d['title'])}</h3>
         <p>{esc(d['aim'])}</p>
@@ -130,15 +130,17 @@ def week_cards():
 def build_index():
     groups = {}
     group_order = []
+    gkurum = {}
     for key, c in COURSES.items():
         g = c.get("group") or "Dersler"
         if g not in groups:
             groups[g] = []
             group_order.append(g)
+            gkurum[g] = kurum_of(key)
         total = sum(len(s) for _, s in c["modules"])
         ready = sum(1 for _, ss in c["modules"] for s in ss if s[3] == "hazir")
         taught = sum(1 for _, ss in c["modules"] for s in ss if s[3] in ("hazir", "anlatildi"))
-        groups[g].append(f"""<a class="ccard" href="{key}.html" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+        groups[g].append(f"""<a class="ccard" data-ders="{key}" href="{key}.html" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <span class="cgrade">{esc(c['grade'])}</span>
   <h2>{esc(c['title'])}</h2>
   <p>{esc(c['intro'])}</p>
@@ -162,7 +164,7 @@ def build_index():
   <p>2. Seviye (mBot2/Arduino) ve 3. Yıl (Robotik Mühendisliği) geçişine göre referans öğretmen PDF’leriyle yeniden kurgulanan 32 haftalık taslak.</p>
   <span class="cmeta">32 oturum · Geliştirme aşaması (Öğrenciler görmez)</span>
 </a>"""
-        sections.append(f"""  <section class="cgroup">
+        sections.append(f"""  <section class="cgroup" data-kurum="{gkurum[g]}">
     <div class="cghead"><h2>{esc(g)}</h2><span>{count} ders</span>{extra_btn}</div>
     <div class="cards">{''.join(groups[g])}{draft_card}</div>
   </section>""")
@@ -173,8 +175,17 @@ def build_index():
     <p>Haftalık oturumların tahta sunumu, sınıf defteri metinleri, görsel kod blokları
     ve bilgisayar görevleri burada toplanıyor. Çocuklar ve öğretmenler tüm derslere tek yerden ulaşır.</p>
   </section>
+  <section class="pkart akapi" id="ana-kapi">
+    <h2 id="ana-kapi-b">Derslere girmek için giriş yap</h2>
+    <p class="note" id="ana-kapi-m">Öğrenciysen sınıf kodun ve PIN'inle, öğretmensen e-postanla giriş yap. Giriş yapınca kendi kurumunun derslerini görürsün.</p>
+    <div class="ad-duzen" id="ana-kapi-d">
+      <a class="btn primary" href="portfolyo.html">🎒 Öğrenci girişi</a>
+      <a class="btn" href="giris.html?geri=index.html">👩‍🏫 Öğretmen girişi</a>
+    </div>
+  </section>
+  <div id="ana-icerik" hidden>
 {week_cards()}{chr(10).join(sections)}
-  <section class="howto">
+  <section class="howto tonly-ana">
     <h3>Nasıl kullanılır</h3>
     <ol>
       <li>Kurum ve dersi seç, haftanın oturumuna gir.</li>
@@ -185,9 +196,10 @@ def build_index():
         Biriken oturumlar için <a href="defter.html">toplu sınıf defteri sayfası</a> var.</li>
     </ol>
   </section>
+  </div>
 </main>
 {FOOT}"""
-    return page("Ana sayfa", body, extra_head=search_meta(
+    return page("Ana sayfa", body, script="<script>daMufredatKapisi('ana');</script>", extra_head=search_meta(
         "Haftalık ders oturumlarının toplandığı okul ve bilgi evi sitesi: akıllı tahta sunumları, sınıf defteri "
         "metinleri, Scratch 3.0 kod blokları, Arduino kodları ve öğrenci görevleri."))
 
@@ -241,11 +253,21 @@ def build_course(key):
     <h1>{esc(c['title'])}</h1>
     <p>{esc(c['intro'])}</p>
   </section>
+  <section class="pkart akapi" id="ana-kapi">
+    <h2 id="ana-kapi-b">Bu dersin müfredatını görmek için giriş yap</h2>
+    <p class="note" id="ana-kapi-m">Öğrenciysen sınıf kodun ve PIN'inle, öğretmensen e-postanla giriş yap.</p>
+    <div class="ad-duzen" id="ana-kapi-d">
+      <a class="btn primary" href="portfolyo.html">🎒 Öğrenci girişi</a>
+      <a class="btn" href="giris.html?geri={key}.html">👩‍🏫 Öğretmen girişi</a>
+    </div>
+  </section>
+  <div id="ana-icerik" data-ders="{key}" data-kurum="{kurum_of(key)}" hidden>
   {elinks}{tdraft}{extra}
   {week_banner(key)}<div class="whaftam" data-ders="{key}" hidden></div>{''.join(mods)}
+  </div>
 </main>
 {FOOT}"""
-    return page(c["title"], body)
+    return page(c["title"], body, script=f"<script>daMufredatKapisi('ders');</script>")
 
 # ------------------------------------------------------------------ SLAYTLAR
 
@@ -1576,6 +1598,24 @@ HESAP_CSS = """<style>
 .psekme button{flex:1;min-width:150px;padding:11px 14px;border:1px solid var(--line,#ddd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:#004891}
 .psekme button.on{background:#004891;color:#fff;border-color:#004891}
 .psayfa[hidden]{display:none}
+/* sol, kategorili panel menüsü */
+.pduzen{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+.pmenu{position:sticky;top:12px;background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:12px;max-height:calc(100vh - 24px);overflow:auto}
+.prol{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e6ebf2}
+.prol span{font-size:12px;color:#5b6b80;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.prol select{padding:8px;border-radius:9px;border:1px solid #c9d4e3;font:inherit;background:#f6f9fc}
+.pkatlar>button,.pkat button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:8px;font:inherit;font-size:14px;color:#1d2b3a;cursor:pointer}
+.pkatlar>button:hover,.pkat button:hover{background:#eef3f9}
+.pkatlar button.on{background:#004891;color:#fff}
+.pkat{margin-top:8px}
+.pkat>b{display:block;font-size:12px;color:#5b6b80;text-transform:uppercase;letter-spacing:.04em;padding:4px 10px}
+.picerik{min-width:0}
+.pbolum[hidden],.pkatlar[hidden]{display:none}
+.rolsec .rol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
+.rol-kart:hover{border-color:#004891;background:#f3f7fc}
+.rol-kart b{font-size:17px;color:#004891}.rol-kart small{color:#5b6b80}
+@media (max-width:820px){.pduzen{grid-template-columns:1fr}.pmenu{position:static;max-height:none}}
 .kisiyetki{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 14px;margin:8px 0}
 .kisiyetki summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kisiyetki[open]{background:#fafcff}
@@ -1612,11 +1652,21 @@ HESAP_CSS = """<style>
 @media(max-width:640px){.ysat{grid-template-columns:1fr}.ptab{font-size:14px}}
 </style>"""
 
+def kurum_of(key):
+    """Dersin hangi kurum türüne ait olduğu (grup adından). Ana sayfa ve ders listesi kapısı bunu kullanır."""
+    g = (COURSES[key].get("group") or "")
+    if "Bilgi Ev" in g:
+        return "bilgi_evi"
+    if "Çocuk Üniversitesi" in g:
+        return "cocuk_universitesi"
+    return "diger"
+
 def build_ayarlar():
     return ("/* build.py uretir. Yalnizca herkese acik Supabase adresi ve anahtari. */\n"
             "window.DA_AYAR = " + json.dumps({"url": SITE.get("supabase_url", ""),
                                               "key": SITE.get("supabase_key", "")}) + ";\n"
-            "window.DA_HAZIR = " + json.dumps(sorted(SESSIONS.keys())) + ";\n")
+            "window.DA_HAZIR = " + json.dumps(sorted(SESSIONS.keys())) + ";\n"
+            "window.DA_DERS_KURUM = " + json.dumps({k: kurum_of(k) for k in COURSES}, ensure_ascii=False) + ";\n")
 
 # ------------------------------------------------------------------ SUPABASE SQL
 

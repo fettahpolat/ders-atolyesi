@@ -114,6 +114,27 @@ function daOnizProfil(gercek) {
 }
 function daOnizBitir() { try { sessionStorage.removeItem('da_onizleme'); } catch (e) {} }
 
+/* Rol: birden çok paneli olan kişi (ör. hem öğretmen hem zümre başkanı) girişte rolünü seçer.
+   localStorage 'da_rol' = {kisi, kod, ad}; yalnız bu kişi için geçerli. Bu yalnızca ekranı değiştirir:
+   "ogretmen" rolünde yetkiler öğretmen yetkilerine indirilir, diğer rollerde aynı kalır.
+   Asıl izinleri her zaman veritabanı kuralları denetler. */
+var DA_OGRETMEN_YETKI = ['ders_sec', 'sinif_yonet', 'yoklama_al', 'kazanim_gir', 'rapor_kendi', 'oneri_gonder'];
+function daRolOku(p) {
+  try {
+    var r = JSON.parse(localStorage.getItem('da_rol') || 'null');
+    return r && p && r.kisi === p.id && r.kod ? r : null;
+  } catch (e) { return null; }
+}
+function daRolYaz(p, kod, ad) { try { localStorage.setItem('da_rol', JSON.stringify({ kisi: p.id, kod: kod, ad: ad || kod })); } catch (e) {} }
+function daRolSil() { try { localStorage.removeItem('da_rol'); } catch (e) {} }
+function daRolProfil(p) {
+  var r = daRolOku(p);
+  if (!r || !p) return p;
+  var k = { _rol: r.kod, _rolAd: r.ad };
+  if (r.kod === 'ogretmen') k.yetkiler = (p.yetkiler || []).filter(function (x) { return DA_OGRETMEN_YETKI.indexOf(x) >= 0; });
+  return Object.assign({}, p, k);
+}
+
 function daAcik() { return !!(window.DA_AYAR && DA_AYAR.url && DA_AYAR.key); }
 function daKok() {
   var sc = document.querySelector('script[src*="js/site.js"]');
@@ -224,6 +245,56 @@ function initScratchOgretmen() {
   }, 200);
 }
 
+/* Müfredat kapısı (index ve ders sayfaları): giriş yapmayana müfredat gösterilmez.
+   Öğretmen/personel hepsini görür. Öğrenci yalnız kendi kurumunun derslerini görür
+   (kurum, öğrencinin dersinden bulunur: DA_DERS_KURUM, data.py'deki grup adından üretilir).
+   Not: site durağan olduğu için oturum sayfaları doğrudan bağlantıyla yine açılır; kapı yalnız göstermeyi düzenler. */
+function daMufredatKapisi(tur) {
+  var kapi = document.getElementById('ana-kapi'), ic = document.getElementById('ana-icerik');
+  if (!kapi || !ic) return;
+  var bas = document.getElementById('ana-kapi-b'), msj = document.getElementById('ana-kapi-m'), dz = document.getElementById('ana-kapi-d');
+  function ac() { kapi.hidden = true; ic.hidden = false; }
+  if (!daAcik()) { ac(); return; }
+  function ogrenci() {
+    try {
+      var o = JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null');
+      return o && o.ders && localStorage.getItem('da_ogr_token') ? o : null;
+    } catch (e) { return null; }
+  }
+  function ogrenciGoster(o) {
+    var km = window.DA_DERS_KURUM || {}, kurum = km[o.ders] || '';
+    if (tur === 'ana') {
+      ic.querySelectorAll('.cgroup').forEach(function (g) {
+        var benim = g.dataset.kurum === kurum && kurum !== 'diger';
+        g.hidden = !benim && !g.querySelector('[data-ders="' + o.ders + '"]');
+        if (!benim) g.querySelectorAll('[data-ders]').forEach(function (c) { c.hidden = c.dataset.ders !== o.ders; });
+      });
+      ic.querySelectorAll('.wcard[data-ders]').forEach(function (c) { c.hidden = c.dataset.ders !== o.ders; });
+      ic.querySelectorAll('.tonly-ana').forEach(function (x) { x.hidden = true; });
+      bas.textContent = 'Merhaba ' + (o.ad || '') + '!';
+      msj.textContent = (o.kurum ? o.kurum + ' öğrencisisin. ' : '') + 'Aşağıda kendi kurumunun dersleri var.';
+      dz.innerHTML = '<a class="btn primary" href="portfolyo.html">🎒 Portfolyoma git</a>';
+      kapi.hidden = false; ic.hidden = false;
+      return;
+    }
+    if (ic.dataset.ders === o.ders || (kurum && kurum !== 'diger' && ic.dataset.kurum === kurum)) { ac(); return; }
+    bas.textContent = 'Bu ders senin kurumunda yok';
+    msj.textContent = 'Kendi derslerini ana sayfada ya da portfolyonda bulabilirsin.';
+    dz.innerHTML = '<a class="btn primary" href="index.html">Ana sayfa</a> <a class="btn" href="portfolyo.html">🎒 Portfolyom</a>';
+  }
+  function bak() {
+    if (DA.ben && DA.profil && DA.profil.durum === 'aktif') { ac(); return; }
+    var o = ogrenci();
+    if (o) { ogrenciGoster(o); return; }
+    if (DA.ben) msj.textContent = 'Hesabın henüz onaylanmadı. Zümre başkanın onaylayınca müfredatı görürsün.';
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    if (DA.hazir) { clearInterval(t); bak(); }
+    else if (n > 60) { clearInterval(t); var o = ogrenci(); if (o) ogrenciGoster(o); }
+  }, 200);
+}
+
 function paintStudentBar() {
   var ob = document.getElementById('obtn');
   if (!ob) return;
@@ -252,7 +323,7 @@ function initTeacherBar() {
   };
   if (!daAcik()) return;
   daBen().then(function (r) {
-    DA.ben = r.ben; DA.profil = r.profil; DA.hazir = true;
+    DA.ben = r.ben; DA.gercek = r.profil; DA.profil = daRolProfil(r.profil); DA.hazir = true;
     DA.t = daOgretmenMi() && !daGizlendi();
     paintTeacher();
     document.dispatchEvent(new CustomEvent('dahazir'));

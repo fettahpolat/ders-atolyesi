@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğretmen girişi · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=e0df4df0">
+<link rel="stylesheet" href="css/site.css?v=8a9c837a">
 <style>
 .hesap{max-width:980px}
 .hkart,.pkart{background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:16px;padding:20px 22px;margin:18px 0}
@@ -58,6 +58,24 @@
 .psekme button{flex:1;min-width:150px;padding:11px 14px;border:1px solid var(--line,#ddd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:#004891}
 .psekme button.on{background:#004891;color:#fff;border-color:#004891}
 .psayfa[hidden]{display:none}
+/* sol, kategorili panel menüsü */
+.pduzen{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+.pmenu{position:sticky;top:12px;background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:12px;max-height:calc(100vh - 24px);overflow:auto}
+.prol{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e6ebf2}
+.prol span{font-size:12px;color:#5b6b80;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.prol select{padding:8px;border-radius:9px;border:1px solid #c9d4e3;font:inherit;background:#f6f9fc}
+.pkatlar>button,.pkat button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:8px;font:inherit;font-size:14px;color:#1d2b3a;cursor:pointer}
+.pkatlar>button:hover,.pkat button:hover{background:#eef3f9}
+.pkatlar button.on{background:#004891;color:#fff}
+.pkat{margin-top:8px}
+.pkat>b{display:block;font-size:12px;color:#5b6b80;text-transform:uppercase;letter-spacing:.04em;padding:4px 10px}
+.picerik{min-width:0}
+.pbolum[hidden],.pkatlar[hidden]{display:none}
+.rolsec .rol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
+.rol-kart:hover{border-color:#004891;background:#f3f7fc}
+.rol-kart b{font-size:17px;color:#004891}.rol-kart small{color:#5b6b80}
+@media (max-width:820px){.pduzen{grid-template-columns:1fr}.pmenu{position:static;max-height:none}}
 .kisiyetki{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 14px;margin:8px 0}
 .kisiyetki summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kisiyetki[open]{background:#fafcff}
@@ -154,9 +172,9 @@
   
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
-<script src="js/ayarlar.js?v=c3c8f283"></script>
-<script src="js/site.js?v=5eda7e5e"></script>
+<script src="js/ayarlar.js?v=26aa2aeb"></script>
+<script src="js/site.js?v=cd51b473"></script>
 <script>initTeacherBar();</script>
-<script src="js/hesap.js?v=30a0f577"></script><script>initGiris();</script>
+<script src="js/hesap.js?v=5313cce0"></script><script>initGiris();</script>
 </body>
 </html>

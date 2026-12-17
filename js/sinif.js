@@ -101,7 +101,7 @@ function initSinif() {
   daSupa().then(function (s) { sb = s; return daBen(); }).then(function (r) {
     if (!r.ben) { location.replace('giris.html?geri=sinif.html'); return; }
     if (!r.profil) { yuk.textContent = 'Profilin bulunamadı.'; return; }
-    P = daOnizProfil(r.profil) || r.profil;
+    P = daOnizProfil(r.profil) || daRolProfil(r.profil);
     oniz = P._oniz || '';
     if (!daHerhangi(P, ['sinif_yonet', 'yoklama_al', 'kazanim_gir'])) {
       kok.innerHTML = (oniz ? onizBanner(oniz) : '') + '<section class="pkart"><h2>Sınıflarım</h2><p class="note">Bu sayfa ders veren öğretmenler içindir.</p><a class="btn" href="panel.html">Panele dön</a></section>';
@@ -1190,7 +1190,7 @@ function initRapor() {
     if (!r.ben) { location.replace('giris.html?geri=rapor.html'); return; }
     if (!r.profil) { yuk.textContent = 'Profilin bulunamadı.'; return; }
     GERCEK = r.profil;
-    P = daOnizProfil(r.profil) || r.profil;
+    P = daOnizProfil(r.profil) || daRolProfil(r.profil);
     oniz = P._oniz || '';
     genis = daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor']);
     if (!daHerhangi(P, ['rapor_kendi', 'zumre_gor', 'tum_gor', 'kurum_gor'])) {

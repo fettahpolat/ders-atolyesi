@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ana sayfa · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=e0df4df0">
+<link rel="stylesheet" href="css/site.css?v=8a9c837a">
 <meta name="claude:search" content="Haftalık ders oturumlarının toplandığı okul ve bilgi evi sitesi: akıllı tahta sunumları, sınıf defteri metinleri, Scratch 3.0 kod blokları, Arduino kodları ve öğrenci görevleri.">
 </head>
 <body class="">
@@ -27,24 +27,33 @@
     <p>Haftalık oturumların tahta sunumu, sınıf defteri metinleri, görsel kod blokları
     ve bilgisayar görevleri burada toplanıyor. Çocuklar ve öğretmenler tüm derslere tek yerden ulaşır.</p>
   </section>
+  <section class="pkart akapi" id="ana-kapi">
+    <h2 id="ana-kapi-b">Derslere girmek için giriş yap</h2>
+    <p class="note" id="ana-kapi-m">Öğrenciysen sınıf kodun ve PIN'inle, öğretmensen e-postanla giriş yap. Giriş yapınca kendi kurumunun derslerini görürsün.</p>
+    <div class="ad-duzen" id="ana-kapi-d">
+      <a class="btn primary" href="portfolyo.html">🎒 Öğrenci girişi</a>
+      <a class="btn" href="giris.html?geri=index.html">👩‍🏫 Öğretmen girişi</a>
+    </div>
+  </section>
+  <div id="ana-icerik" hidden>
   <section class="week">
     <h2>Bu hafta</h2>
     <div class="wgrid">
-      <div class="wcard" style="--ac:#b45309;--acs:#fef3c7">
+      <div class="wcard" data-ders="tasarim" style="--ac:#b45309;--acs:#fef3c7">
         <span class="cgrade">5. sınıf · Tasarım Odaklı Düşünme · Oturum 11</span>
         <h3>Maket ve Prototip Nedir? Düşük Sadakatli Modeller</h3>
         <p>Fikri anlatmak için kusursuz değil, hızlı ve kaba bir model yapmanın yeterli olduğunu kavramak.</p>
         <div class="wbtns"><a class="btn primary" href="tahta-tasarim-11.html">Tahta sunumu</a>
         <a class="btn" href="tasarim-11.html">Oturum sayfası</a></div>
       </div>
-      <div class="wcard" style="--ac:#0e7490;--acs:#cffafe">
+      <div class="wcard" data-ders="dijital" style="--ac:#0e7490;--acs:#cffafe">
         <span class="cgrade">4. sınıf · Dijital Dünya 101 · Oturum 12</span>
         <h3>Yapay Zekâ Günlük Hayatımızda Nerede?</h3>
         <p>Evde, okulda ve sokakta fark etmeden kullandığımız yapay zekâ destekli teknolojileri bulmak ve ne işe yaradıklarını örnekle açıklamak.</p>
         <div class="wbtns"><a class="btn primary" href="tahta-dijital-12.html">Tahta sunumu</a>
         <a class="btn" href="dijital-12.html">Oturum sayfası</a></div>
       </div>
-      <div class="wcard" style="--ac:#2563eb;--acs:#dbeafe">
+      <div class="wcard" data-ders="robotik" style="--ac:#2563eb;--acs:#dbeafe">
         <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş · Oturum 1</span>
         <h3>Bilgisayarı Tanıma</h3>
         <p>Bilgisayarı etkili ve verimli şekilde kullanmak, doğru açma/kapama kurallarını bilmek, donanım ve yazılım kavramlarını ayırt etmek.</p>
@@ -53,23 +62,23 @@
       </div>
     </div>
   </section>
-  <section class="cgroup">
+  <section class="cgroup" data-kurum="cocuk_universitesi">
     <div class="cghead"><h2>Çocuk Üniversitesi Dersleri</h2><span>2 ders</span></div>
-    <div class="cards"><a class="ccard" href="tasarim.html" style="--ac:#b45309;--acs:#fef3c7">
+    <div class="cards"><a class="ccard" data-ders="tasarim" href="tasarim.html" style="--ac:#b45309;--acs:#fef3c7">
   <span class="cgrade">5. sınıf</span>
   <h2>Tasarım Odaklı Düşünme</h2>
   <p>Öğrenci çevresindeki problemleri fark eder, fikir üretir, eskizler ve basit prototiplerle çözüm geliştirir. Haftada bir ders, 30+30 dakika.</p>
   <span class="cmeta">34 oturum · 2 materyal hazır</span>
-</a><a class="ccard" href="dijital.html" style="--ac:#0e7490;--acs:#cffafe">
+</a><a class="ccard" data-ders="dijital" href="dijital.html" style="--ac:#0e7490;--acs:#cffafe">
   <span class="cgrade">4. sınıf</span>
   <h2>Dijital Dünya 101</h2>
   <p>Öğrenci dijital teknolojileri güvenli, etik ve üretken biçimde kullanmayı öğrenir; siber güvenlik, yapay zekâ okuryazarlığı ve dijital vatandaşlık kazanır. 34 hafta, haftada 60 dakika.</p>
   <span class="cmeta">34 oturum · 3 materyal hazır</span>
 </a></div>
   </section>
-  <section class="cgroup">
+  <section class="cgroup" data-kurum="bilgi_evi">
     <div class="cghead"><h2>Bilgi Evleri Dersleri</h2><span>1 ders</span><span class="cgbtns"><a class="btn primary" href="portfolyo.html" style="font-size:14px;padding:7px 14px">Öğrenci Girişi &amp; Portfolyo</a> <a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a></span></div>
-    <div class="cards"><a class="ccard" href="robotik.html" style="--ac:#2563eb;--acs:#dbeafe">
+    <div class="cards"><a class="ccard" data-ders="robotik" href="robotik.html" style="--ac:#2563eb;--acs:#dbeafe">
   <span class="cgrade">4. ve 5. sınıf · Bilgi Evleri</span>
   <h2>1. Seviye Robotik ve Kodlamaya Giriş</h2>
   <p>Bilgi Evleri 1. Seviye resmî 32 oturumluk atölye: 1. dönem temel bilgisayar, algoritma ve Scratch 3.0 oyunları; 2. dönem Paint, Tinkercad 3D tasarım, temel elektronik, Arduino ve Micro:bit.</p>
@@ -81,7 +90,7 @@
   <span class="cmeta">32 oturum · Geliştirme aşaması (Öğrenciler görmez)</span>
 </a></div>
   </section>
-  <section class="howto">
+  <section class="howto tonly-ana">
     <h3>Nasıl kullanılır</h3>
     <ol>
       <li>Kurum ve dersi seç, haftanın oturumuna gir.</li>
@@ -92,6 +101,7 @@
         Biriken oturumlar için <a href="defter.html">toplu sınıf defteri sayfası</a> var.</li>
     </ol>
   </section>
+  </div>
 </main>
 <footer class="foot">
   <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
@@ -99,9 +109,9 @@
   
   <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
 </footer>
-<script src="js/ayarlar.js?v=c3c8f283"></script>
-<script src="js/site.js?v=5eda7e5e"></script>
+<script src="js/ayarlar.js?v=26aa2aeb"></script>
+<script src="js/site.js?v=cd51b473"></script>
 <script>initTeacherBar();</script>
-
+<script>daMufredatKapisi('ana');</script>
 </body>
 </html>

@@ -61,7 +61,9 @@ function initGiris() {
       sb.auth.signInWithPassword({ email: f.eposta.value.trim(), password: f.sifre.value })
         .then(function (r) {
           if (r.error) { yaz(hataMetni(r.error), true); return; }
-          location.replace(geri);
+          /* Her girişte rol yeniden seçilir: birden çok paneli olan kişi panelde "Hangi rolle?" ekranını görür */
+          daRolSil();
+          location.replace('panel.html?rolsec=1' + (geri !== 'panel.html' ? '&geri=' + encodeURIComponent(geri) : ''));
         });
     };
     document.getElementById('f-kayit').onsubmit = function (e) {
@@ -109,6 +111,12 @@ function initHesapPanel() {
   var kok = document.getElementById('pn'), yuk = document.getElementById('pn-yuk');
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
   var sb, ben, P, GERCEK, V = {}, U = {}, ONIZ = false, SEKME = '';
+  /* Rol: kişinin görebildiği paneller (ROLLER) ve şu an seçili olan (ROL). BOLUM: her panelde açık olan bölüm. */
+  var ROLLER = [], ROL = '', BOLUM = {};
+  var QS = new URLSearchParams(location.search);
+  var ROLSEC = QS.get('rolsec') === '1';
+  var GERI = QS.get('geri') || '';
+  if (!/^[a-z0-9\-]+\.html(\?[a-z0-9=&\-]*)?$/i.test(GERI) || GERI === 'panel.html') GERI = '';
 
   function hata(e) { alert(hataMetni(e)); }
   function rpc(ad, arg) {
@@ -167,7 +175,9 @@ function initHesapPanel() {
       return sec(sb.from('oturumlar').select('id, ders_id, kod, no, baslik').in('ders_id', dIds).order('no'))
         .then(function (o) { V.oturumlar = o; }, function () {});
     }).then(function () {
-      if (ONIZ) onizSuz();
+      if (ONIZ) onizSuz(); else rolKur();
+      /* Girişten gelen ve seçecek rolü olmayan kişi doğrudan istediği sayfaya döner */
+      if (!ONIZ && ROLSEC && GERI && ROLLER.length <= 1 && GERCEK.durum === 'aktif') { location.replace(GERI); return new Promise(function () {}); }
       return Promise.all([uyariVerisi(), baglantiRaporu(), katalogEsitle(), sunumAlani()]);
     }).then(adlariGetir).then(ciz);
   }
@@ -374,16 +384,58 @@ function initHesapPanel() {
     if (u && u.yetkiler.some(function (c) { return yetki(c).grup === 'yonetim'; })) return u.ad;
     return GRUP_AD.yonetim;
   }
+  /* ---------- Roller: görünen her panel bir roldür. Öğretmen rolünde yalnız öğretmen yetkileri kullanılır
+     (daRolProfil); diğer rollerde yetkiler aynı kalır, panelde yalnız o rolün sayfası açılır. */
+  function rolKur() {
+    P = GERCEK;
+    ROLLER = (V.paneller || []).filter(function (p) { return p.aktif && YH(p.yetkiler); })
+      .map(function (p) { return { id: p.kod, ad: p.kod === 'zumre' ? yonetimAdi() : p.ad, aciklama: p.aciklama || '' }; });
+    var r = daRolOku(GERCEK);
+    ROL = r && ROLLER.some(function (x) { return x.id === r.kod; }) ? r.kod : '';
+    if (ROLLER.length === 1) ROL = ROLLER[0].id;
+    if (!ROL) daRolSil();
+    P = ROL ? daRolProfil(GERCEK) : GERCEK;
+  }
+  function rolAd(id) { var r = ROLLER.find(function (x) { return x.id === id; }); return r ? r.ad : id; }
+  function rolSecimHtml() {
+    return '<section class="pkart rolsec"><h2>Hangi rolle devam etmek istersin?</h2>' +
+      '<p class="note">Birden çok görevin var. Seçtiğin rolün paneli açılır; istediğin an sol menüdeki <b>Rolüm</b> kutusundan değiştirebilirsin.</p>' +
+      '<div class="rol-grid">' + ROLLER.map(function (x) {
+        return '<button type="button" class="rol-kart" data-rol="' + hx(x.id) + '"><b>' + hx(x.ad) + '</b>' +
+          (x.aciklama ? '<small>' + hx(x.aciklama) + '</small>' : '') + '</button>';
+      }).join('') + '</div></section>';
+  }
+  function rolSec(kod) {
+    daRolYaz(GERCEK, kod, rolAd(kod));
+    if (GERI) { location.replace(GERI); return; }
+    try { history.replaceState(null, '', 'panel.html#' + kod); } catch (x) {}
+    location.reload();
+  }
+  /* Bölüm: PANEL_BOLUM öğeleri ['Kategori', html] ya da yalnız html olabilir */
+  function bolumBaslik(html, yedek) {
+    var m = /<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(html || '');
+    var t = m ? m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
+    return t || yedek;
+  }
+  function bolumListe(liste) {
+    return liste.map(function (x) { return Array.isArray(x) ? { kat: x[0], html: x[1] } : { kat: 'Bölümler', html: x }; })
+      .filter(function (x) { return x.html; });
+  }
+
   /* Eski bağlantılar (#yonetim) yeni panel adına (#zumre) yönlenir */
   function yonetimSekmesi() { return V.paneller ? 'zumre' : 'yonetim'; }
   var PANEL_BOLUM = {
-    ogretmen:    function () { return [bolumKisayol(), bolumKurumlarim(), bolumDerslerim()]; },
-    zumre:       function () { return [bolumBekleyen(), bolumSecimOnay(), bolumZumre(), bolumSubeAtama(), bolumKurumlar(), bolumMufredatArsiv(),
-                                       bolumYetkiDagit(), bolumKisiler(), bolumUnvanlar(), bolumModuller(), bolumKayit()]; },
-    kurum:       function () { return [bolumKurumum(), Y('takvim_yonet') ? '' : bolumTakvimYonet()]; },
-    koordinator: function () { return [bolumTakvimYonet(), bolumGenel(), panelGorur('zumre') ? '' : bolumKayit()]; },
-    sef:         function () { return [bolumSefOzet()]; },
-    gelistirici: function () { return [bolumGelistirici(), bolumModuller(), bolumOneriYonetim(), bolumSistem()]; }
+    ogretmen:    function () { return [['Bu hafta', bolumKisayol()], ['Kurumlar ve şubeler', bolumKurumlarim()], ['Dersler', bolumDerslerim()]]; },
+    zumre:       function () { return [['Onaylar', bolumBekleyen()], ['Onaylar', bolumSecimOnay()],
+                                       ['Öğretmenler', bolumZumre()],
+                                       ['Kurumlar ve şubeler', bolumSubeAtama()], ['Kurumlar ve şubeler', bolumKurumlar()],
+                                       ['Müfredat', bolumMufredatArsiv()],
+                                       ['Kişiler ve yetkiler', bolumYetkiDagit()], ['Kişiler ve yetkiler', bolumKisiler()], ['Kişiler ve yetkiler', bolumUnvanlar()],
+                                       ['Sistem', bolumModuller()], ['Sistem', bolumKayit()]]; },
+    kurum:       function () { return [['Kurumum', bolumKurumum()], ['Takvim', Y('takvim_yonet') && ROL !== 'kurum' ? '' : bolumTakvimYonet()]]; },
+    koordinator: function () { return [['Takvim', bolumTakvimYonet()], ['Genel bakış', bolumGenel()], ['Kayıtlar', panelGorur('zumre') && !ROL ? '' : bolumKayit()]]; },
+    sef:         function () { return [['Özet', bolumSefOzet()]]; },
+    gelistirici: function () { return [['Önizleme', bolumGelistirici()], ['Modüller', bolumModuller()], ['Öneriler', bolumOneriYonetim()], ['Sistem', bolumSistem()]]; }
   };
   function panelGorur(kod) { var p = (V.paneller || []).find(function (x) { return x.kod === kod; }); return !!(p && p.aktif && YH(p.yetkiler)); }
   function sekmeler() {
@@ -394,27 +446,29 @@ function initHesapPanel() {
     var s = [];
     V.paneller.forEach(function (p) {
       if (!p.aktif || !YH(p.yetkiler)) return;
-      var html = (PANEL_BOLUM[p.kod] ? PANEL_BOLUM[p.kod]() : []).concat([bolumModulBaglanti(p.kod)]).filter(function (x) { return x; });
-      if (!html.length) html = ['<section class="pkart"><p class="pbos">' + hx(p.ad) + ' panelinde şu an gösterilecek bir şey yok.' + (p.aciklama ? ' ' + hx(p.aciklama) : '') + '</p></section>'];
+      /* Rol seçiliyse yalnız o rolün sayfası çizilir (diğer bölümlerin verisi gereksiz yere hazırlanmaz) */
+      if (ROL && p.kod !== ROL) return;
+      var html = bolumListe((PANEL_BOLUM[p.kod] ? PANEL_BOLUM[p.kod]() : []).concat([['Bağlantılar', bolumModulBaglanti(p.kod)]]));
+      if (!html.length) html = [{ kat: 'Bölümler', html: '<section class="pkart"><p class="pbos">' + hx(p.ad) + ' panelinde şu an gösterilecek bir şey yok.' + (p.aciklama ? ' ' + hx(p.aciklama) : '') + '</p></section>' }];
       s.push({ id: p.kod, ad: p.kod === 'zumre' ? yonetimAdi() : p.ad, html: html });
     });
     if (Y('oneri_gonder') && !Y('oneri_yonet') && daModulAcik(V.moduller, 'oneri')) {
-      if (s.length) s[0].html.push(bolumOneri());
-      else s.push({ id: 'genel', ad: 'Panel', html: [bolumOneri()] });
+      if (s.length) s[0].html.push({ kat: 'Öneri ve istek', html: bolumOneri() });
+      else s.push({ id: 'genel', ad: 'Panel', html: [{ kat: 'Öneri ve istek', html: bolumOneri() }] });
     }
     return s;
   }
   function eskiSekmeler() {
     var s = [];
     var ogr = grupKodlari('ogretmen').filter(function (k) { return k !== 'oneri_gonder'; });
-    if (YH(ogr)) s.push({ id: 'ogretmen', ad: GRUP_AD.ogretmen, html: [bolumKisayol(), bolumDerslerim()] });
-    if (YH(grupKodlari('yonetim'))) s.push({ id: 'yonetim', ad: yonetimAdi(), html: [
-      bolumBekleyen(), bolumSecimOnay(), bolumKurumum(), bolumKurumlar(), bolumZumre(), bolumMufredatArsiv(), bolumGenel(), bolumKisiler(), bolumUnvanlar(), bolumKayit()] });
-    if (YH(grupKodlari('gelistirici'))) s.push({ id: 'gelistirici', ad: GRUP_AD.gelistirici, html: [
-      bolumGelistirici(), bolumOneriYonetim(), bolumSistem()] });
+    if (YH(ogr)) s.push({ id: 'ogretmen', ad: GRUP_AD.ogretmen, html: bolumListe([bolumKisayol(), bolumDerslerim()]) });
+    if (YH(grupKodlari('yonetim'))) s.push({ id: 'yonetim', ad: yonetimAdi(), html: bolumListe([
+      bolumBekleyen(), bolumSecimOnay(), bolumKurumum(), bolumKurumlar(), bolumZumre(), bolumMufredatArsiv(), bolumGenel(), bolumKisiler(), bolumUnvanlar(), bolumKayit()]) });
+    if (YH(grupKodlari('gelistirici'))) s.push({ id: 'gelistirici', ad: GRUP_AD.gelistirici, html: bolumListe([
+      bolumGelistirici(), bolumOneriYonetim(), bolumSistem()]) });
     if (Y('oneri_gonder') && !Y('oneri_yonet')) {
-      if (s.length) s[0].html.push(bolumOneri());
-      else s.push({ id: 'genel', ad: 'Panel', html: [bolumOneri()] });
+      if (s.length) s[0].html.push({ kat: 'Öneri ve istek', html: bolumOneri() });
+      else s.push({ id: 'genel', ad: 'Panel', html: [{ kat: 'Öneri ve istek', html: bolumOneri() }] });
     }
     return s;
   }
@@ -428,13 +482,17 @@ function initHesapPanel() {
       (P.durum !== 'aktif' ? durumRozet(P.durum) : (P.unvan ? rozet(unvanAd(P.unvan)) : '')) +
       (Y('yetki_yonet') ? ' ' + rozet('Tam yetkili') : '') +
       (P.zumre_id && P.durum === 'aktif' ? ' ' + rozet(zumreAd(P.zumre_id) + ' zümresi') : '') +
+      (ROL && ROLLER.length > 1 ? ' ' + rozet('Şu an: ' + rolAd(ROL) + ' rolü', 'ok') : '') +
       '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button></div>' +
       '<div class="ad-duzen" style="margin-top:12px"><input type="text" id="ad-yeni" value="' + hx(P.ad_soyad) +
       '" placeholder="Ad soyad"><button class="btn" data-a="ad" type="button">Adımı kaydet</button></div>' +
       '</section>');
-    h.push(bolumUyari());
+    var rolEkrani = !ONIZ && P.durum === 'aktif' && ROLLER.length > 1 && (!ROL || ROLSEC);
+    if (!rolEkrani) h.push(bolumUyari());
 
-    if (P.durum === 'beklemede') {
+    if (rolEkrani) {
+      h.push(rolSecimHtml());
+    } else if (P.durum === 'beklemede') {
       h.push('<section class="pkart"><h2>Hesabın onay bekliyor</h2><p class="note">Hesabın onaylanınca derslerini seçebileceksin. Onaylandıktan sonra bu sayfayı yenile.</p></section>');
     } else if (P.durum === 'pasif') {
       h.push('<section class="pkart"><h2>Hesabın pasif</h2><p class="note">Bu hesapla şu an işlem yapılamıyor.</p></section>');
@@ -442,15 +500,10 @@ function initHesapPanel() {
       var s = sekmeler();
       var istenen = (location.hash || '').replace('#', '');
       if (istenen === 'yonetim' && V.paneller) istenen = 'zumre';
-      SEKME = s.some(function (x) { return x.id === istenen; }) ? istenen : (s[0] ? s[0].id : '');
-      if (s.length > 1) h.push('<nav class="psekme" role="tablist">' + s.map(function (x) {
-        return '<button type="button" role="tab" data-sekme="' + x.id + '" aria-selected="' + (x.id === SEKME) + '"' +
-          (x.id === SEKME ? ' class="on"' : '') + '>' + hx(x.ad) + ' paneli</button>';
-      }).join('') + '</nav>');
-      s.forEach(function (x) {
-        h.push('<div class="psayfa" data-sayfa="' + x.id + '"' + (x.id === SEKME ? '' : ' hidden') + '>' + x.html.join('') + '</div>');
-      });
-      if (!s.length) h.push('<section class="pkart"><p class="pbos">Hesabına henüz bir yetki verilmedi.</p></section>');
+      SEKME = ROL && s.some(function (x) { return x.id === ROL; }) ? ROL
+        : s.some(function (x) { return x.id === istenen; }) ? istenen : (s[0] ? s[0].id : '');
+      if (s.length) h.push(panelDuzen(s));
+      else h.push('<section class="pkart"><p class="pbos">Hesabına henüz bir yetki verilmedi.</p></section>');
     }
 
     var acik = Array.prototype.map.call(kok.querySelectorAll('details[open][data-kurum], details[open][data-kisi]'), function (d) {
@@ -459,16 +512,71 @@ function initHesapPanel() {
     kok.innerHTML = h.join('');
     acik.forEach(function (q) { var d = kok.querySelector('details' + q); if (d) d.open = true; });
     if (ONIZ) kok.querySelectorAll('button, input, select, textarea').forEach(function (el) {
-      if (!el.hasAttribute('data-oniz') && !el.hasAttribute('data-sekme')) el.disabled = true;
+      if (!el.hasAttribute('data-oniz') && !el.hasAttribute('data-sekme') && !el.hasAttribute('data-bolum') && !el.hasAttribute('data-rolsec')) el.disabled = true;
     });
     yuk.hidden = true; kok.hidden = false;
   }
-  function sekmeAc(id) {
-    SEKME = id;
-    kok.querySelectorAll('[data-sayfa]').forEach(function (d) { d.hidden = d.dataset.sayfa !== id; });
-    kok.querySelectorAll('nav [data-sekme]').forEach(function (b) {
-      var on = b.dataset.sekme === id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on);
+  /* Sol menü: üstte rol seçimi (birden çok sayfa varsa), altında kategorilere ayrılmış bölümler.
+     Bir anda bir bölüm görünür; "Hepsi" tümünü alt alta açar. */
+  function panelDuzen(s) {
+    var menu = [], icerik = [];
+    if (s.length > 1) {
+      menu.push('<label class="prol"><span>Rolüm</span><select data-rolsec aria-label="Rol değiştir">' + s.map(function (x) {
+        return '<option value="' + hx(x.id) + '"' + (x.id === SEKME ? ' selected' : '') + '>' + hx(x.ad) + '</option>';
+      }).join('') + '</select></label>');
+    } else if (ROLLER.length > 1 && !ONIZ) {
+      menu.push('<label class="prol"><span>Rolüm</span><select data-rolsec aria-label="Rol değiştir">' + ROLLER.map(function (x) {
+        return '<option value="' + hx(x.id) + '"' + (x.id === SEKME ? ' selected' : '') + '>' + hx(x.ad) + '</option>';
+      }).join('') + '</select></label>');
+    } else if (s[0]) {
+      menu.push('<div class="prol"><span>Panel</span><b>' + hx(s[0].ad) + '</b></div>');
+    }
+    s.forEach(function (x) {
+      var kats = [], gruplar = {};
+      x.html.forEach(function (b, i) {
+        var id = x.id + '-' + i;
+        if (!gruplar[b.kat]) { gruplar[b.kat] = []; kats.push(b.kat); }
+        gruplar[b.kat].push({ id: id, ad: bolumBaslik(b.html, b.kat) });
+        icerik.push('<div class="pbolum" data-sayfa-b="' + x.id + '" data-bid="' + id + '">' + b.html + '</div>');
+      });
+      var sec = BOLUM[x.id];
+      try { if (!sec) sec = sessionStorage.getItem('da_pbolum_' + x.id) || ''; } catch (e) {}
+      if (sec !== 'hepsi' && !x.html.some(function (b, i) { return x.id + '-' + i === sec; })) sec = x.id + '-0';
+      BOLUM[x.id] = sec;
+      menu.push('<nav class="pkatlar" data-sayfa-m="' + x.id + '"' + (x.id === SEKME ? '' : ' hidden') + '>' +
+        (x.html.length > 2 ? '<button type="button" data-bolum="hepsi" data-sayfa="' + x.id + '"' + (sec === 'hepsi' ? ' class="on"' : '') + '>📋 Hepsi</button>' : '') +
+        kats.map(function (k) {
+          return '<div class="pkat"><b>' + hx(k) + '</b>' + gruplar[k].map(function (g) {
+            return '<button type="button" data-bolum="' + g.id + '" data-sayfa="' + x.id + '"' + (sec === g.id ? ' class="on"' : '') + '>' + hx(g.ad) + '</button>';
+          }).join('') + '</div>';
+        }).join('') + '</nav>');
     });
+    var html = '<div class="pduzen"><aside class="pmenu">' + menu.join('') + '</aside><div class="picerik">' + icerik.join('') + '</div></div>';
+    setTimeout(bolumGoster, 0);
+    return html;
+  }
+  function bolumGoster() {
+    var sec = BOLUM[SEKME] || 'hepsi';
+    kok.querySelectorAll('.pbolum').forEach(function (d) {
+      d.hidden = d.dataset.sayfaB !== SEKME || (sec !== 'hepsi' && d.dataset.bid !== sec);
+    });
+    kok.querySelectorAll('.pkatlar').forEach(function (n) { n.hidden = n.dataset.sayfaM !== SEKME; });
+    kok.querySelectorAll('[data-bolum]').forEach(function (b) { b.classList.toggle('on', b.dataset.sayfa === SEKME && b.dataset.bolum === sec); });
+  }
+  function bolumAc(sayfa, id) {
+    BOLUM[sayfa] = id;
+    try { sessionStorage.setItem('da_pbolum_' + sayfa, id); } catch (e) {}
+    bolumGoster();
+    var c = kok.querySelector('.picerik');
+    if (c && c.getBoundingClientRect && c.getBoundingClientRect().top < 0) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function sekmeAc(id) {
+    /* Rol modunda başka bir panele gidiş (uyarı kutusundaki bağlantılar) rol değiştirir */
+    if (ROL && id !== ROL && ROLLER.some(function (x) { return x.id === id; })) { rolSec(id); return; }
+    if (!kok.querySelector('[data-sayfa-m="' + id + '"]')) return;
+    SEKME = id;
+    var rs = kok.querySelector('select[data-rolsec]'); if (rs) rs.value = id;
+    bolumGoster();
     try { history.replaceState(null, '', '#' + id); } catch (x) { location.hash = id; }
   }
 
@@ -1104,6 +1212,10 @@ function initHesapPanel() {
   kok.addEventListener('click', function (e) {
     var t = e.target.closest('[data-sekme]');
     if (t) { e.preventDefault(); sekmeAc(t.dataset.sekme); return; }
+    var bo = e.target.closest('button[data-bolum]');
+    if (bo) { bolumAc(bo.dataset.sayfa, bo.dataset.bolum); return; }
+    var ro = e.target.closest('button[data-rol]');
+    if (ro && !ONIZ) { rolSec(ro.dataset.rol); return; }
     var o = e.target.closest('button[data-oniz]');
     if (o && daYetki(GERCEK, 'gelistirici')) {
       var k = o.dataset.oniz, deger = null;
@@ -1115,7 +1227,7 @@ function initHesapPanel() {
     var b = e.target.closest('button[data-a]');
     if (!b || ONIZ) return;
     var a = b.dataset.a, id = b.dataset.id;
-    if (a === 'cikis') { daOnizBitir(); sb.auth.signOut().then(function () { location.replace('giris.html'); }); return; }
+    if (a === 'cikis') { daOnizBitir(); daRolSil(); sb.auth.signOut().then(function () { location.replace('giris.html'); }); return; }
     if (a === 'ad') {
       var v = document.getElementById('ad-yeni').value.trim();
       sonra(sec(sb.from('profiller').update({ ad_soyad: v }).eq('id', P.id).select()));
@@ -1313,6 +1425,11 @@ function initHesapPanel() {
   });
   /* Unvan seçilince o unvanın hazır yetkilerini işaretle (kaydetmeden önce değiştirilebilir) */
   kok.addEventListener('change', function (e) {
+    if (e.target.matches && e.target.matches('select[data-rolsec]')) {
+      var v = e.target.value;
+      if (!ONIZ && ROLLER.some(function (x) { return x.id === v; })) rolSec(v); else sekmeAc(v);
+      return;
+    }
     var t = e.target;
     if (ONIZ || t.dataset.k !== 'unvan') return;
     var u = unvan(t.value), d = t.closest('details');

@@ -861,3 +861,10 @@ body:not(.tmode) .flow{display:none}
 .devam-bant ol{margin:6px 0 8px 18px;padding:0}
 .devam-bant li{margin:2px 0}
 .tw-fullbar .btn.primary{margin-right:6px}
+
+/* Müfredat kapısı (giriş yapmayana müfredat gösterilmez; öğrenci kendi kurumunu görür) */
+.akapi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:0 0 28px}
+.akapi h2{font-family:var(--serif);font-size:24px;margin:0 0 6px}
+.akapi .note{color:var(--ink2);margin:0 0 14px}
+.akapi .ad-duzen{display:flex;flex-wrap:wrap;gap:10px}
+.akapi[hidden],#ana-icerik[hidden],.cgroup[hidden],.ccard[hidden],.wcard[hidden],.tonly-ana[hidden]{display:none!important}
