@@ -727,6 +727,31 @@ yoksa Öğrenciler.
   kutusu doluluğu gösterir. Dolarsa eski sunumlar silinir ya da plan
   yükseltmesi Fettah'ın kararıdır.
 
+### 6.10 Kurumsal tema ve sabit sol menü
+
+- **Tema** (`css/site.css` `:root` + sondaki "Kurumsal tema" bloğu):
+  lacivert ana renk (`--marka:#0b4f8c`, menü zemini `--yan:#0f2a47`),
+  açık gri sayfa, beyaz kartlar, 6–10 px köşe, tek yazı ailesi (Segoe UI /
+  sistem). Süslü emoji ve serif başlıklar arayüz çerçevesinden çıkarıldı.
+  Yeni renk gerekiyorsa değişkenden al, sabit renk yazma.
+- **İçerik genişliği**: `.wrap` ve `.hesap` en fazla 1280 px (eskiden dar ve
+  iki yanı boştu).
+- **Sabit sol menü** (`js/site.js` → `daYanCiz`): `header.top` olan ve
+  `body.boardpage` olmayan her sayfada `<aside id="da-yan">` çizilir,
+  `body.yanli` eklenir. Kimin menüsü olduğu `daYanKim()` ile bulunur
+  (öğretmen oturumu > öğrenci jetonu > ziyaretçi; oturum gelmeden önce
+  `localStorage.da_yan_ogt` ile titreme önlenir). Ders bağlantıları
+  derlemenin her sayfaya koyduğu gizli `<nav id="da-dersler">`den okunur
+  (`kaynak/build.py` `header()`), öğrenciye yalnız kendi dersi.
+  Okunmamış mesaj sayısı `daYanSayGetir` ile (öğretmen `ogt_mesaj_ozet`,
+  öğrenci `ogr_mesaj_okunmamis`). Çıkış menünün altındadır.
+  Telefonda (≤900 px) menü gizlenir, üst çubuktaki ☰ ile kayarak açılır.
+- **Kural**: sayfanın genel gezinmesi yalnız sol menüde; sayfaya özel
+  düğmeler üst çubukta ya da içeriğin üstünde/sağında durur. Panelin
+  bölüm düğmeleri (Tümü, Sınıflarım, Mesajlar…) artık içeriğin üstünde
+  yatay çubuktur (`.pmenu`, `kaynak/build.py`).
+- Tahta sayfaları (`tahta-*`, `ogrenci-*`, `sunum.html`) menüsüz kalır.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -779,6 +804,12 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-17** · **Kurumsal tema, sabit sol menü, geniş içerik**
+  (`css/site.css`, `js/site.js`, `kaynak/build.py`, `js/hesap.js`,
+  `js/sinif.js`): lacivert kurumsal renkler, 1280 px içerik, her sayfada
+  sabit sol menü (telefonda ☰), panel bölüm düğmeleri üstte; telefonda üst
+  çubuk taşması ve alt bilginin yukarıda kalması düzeltildi (6.10).
 
 - **2026-12-17** · **Mesajlar görünür oldu** (`js/hesap.js`, `js/sinif.js`,
   `js/ogrenci.js`, `css/site.css`): panelde Öğretmen rolüne
