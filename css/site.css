@@ -1,10 +1,11 @@
 /* Ders Atolyesi */
 :root{
-  --paper:#fbfaf7; --ink:#16130f; --ink2:#413a32; --mut:#7d746a;
-  --line:#e4ded3; --line2:#cfc6b8; --card:#ffffff;
-  --ac:#b45309; --acs:#fef3c7;
-  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --paper:#f4f6f9; --ink:#0f1b2d; --ink2:#334155; --mut:#64748b;
+  --line:#e2e8f0; --line2:#cbd5e1; --card:#ffffff;
+  --ac:#0b4f8c; --acs:#e8f0f9;
+  --marka:#0b4f8c; --marka2:#083b69; --yan:#0f2a47;
+  --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:var(--sans);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -948,3 +949,72 @@ img,video,iframe{max-width:100%}
 /* Öğrenci başlığındaki "Öğretmenime Yaz" düğmesi */
 .btn.msj-bas{border-color:#2563eb;color:#1d4ed8;font-weight:600}
 .btn.msj-bas .msj-say{margin-left:4px}
+
+/* =================================================================
+   Kurumsal tema + sabit sol menü (js/site.js daYanCiz)
+   ================================================================= */
+body{font-size:16px;line-height:1.55}
+h1,h2,h3{letter-spacing:-.01em}
+.top{background:#fff;padding:0 24px;height:58px;gap:14px;backdrop-filter:none;box-shadow:0 1px 0 var(--line)}
+.bname{font-family:var(--sans);font-weight:700;font-size:17px}
+.crumbs{font-size:14px}
+.tlink,.olink,.tbadge{border-radius:6px!important}
+.wrap{max-width:1280px;padding:28px 32px 64px}
+.hero h1,.chead h1,.shead h1{font-weight:700;letter-spacing:-.02em}
+.hero h1{font-size:clamp(28px,3.2vw,36px)}
+.chead h1,.shead h1{font-size:clamp(26px,3vw,32px)}
+.hero p,.chead p{font-size:16.5px}
+.btn{border-radius:6px;font-size:14.5px;padding:8px 14px;background:#fff;border:1px solid var(--line2);color:var(--ink);font-weight:600}
+.btn:hover{border-color:var(--marka);color:var(--marka)}
+.btn.primary{background:var(--marka);border-color:var(--marka);color:#fff}
+.btn.primary:hover{background:var(--marka2);border-color:var(--marka2);color:#fff;opacity:1}
+.ccard{border-radius:10px;padding:22px 22px 18px;box-shadow:0 1px 2px rgba(15,27,45,.05)}
+.ccard:before{height:3px}
+.ccard:hover{transform:none;border-color:var(--line2);box-shadow:0 6px 18px -10px rgba(15,27,45,.25)}
+.ccard h2{font-size:21px;font-weight:700}
+.cgrade{border-radius:4px;letter-spacing:.4px;font-size:11.5px}
+.foot{background:#fff;padding:18px 24px;font-size:13px}
+.foot .flogo{max-height:44px}
+
+/* Sabit sol menü */
+body.yanli{padding-left:248px}
+.yan{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:40;background:var(--yan);color:#d6e0ec;
+  display:flex;flex-direction:column;border-right:1px solid #0a1f36;font-size:14.5px}
+.yan-marka{display:flex;align-items:center;gap:10px;padding:16px 18px;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.08);min-height:58px}
+.yan-marka img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.yan-marka span{display:flex;flex-direction:column;line-height:1.2}
+.yan-marka b{font-size:15.5px}
+.yan-marka small{font-size:11.5px;color:#9fb3c8}
+.yan-nav{flex:1;overflow-y:auto;padding:10px 10px 16px}
+.yan-grup{margin-top:10px}
+.yan-grup>b{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#7f97b2;padding:8px 10px 4px}
+.yan-oge{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:6px;color:#d6e0ec;text-decoration:none;
+  background:none;border:0;font:inherit;text-align:left;cursor:pointer;line-height:1.3}
+.yan-oge:hover{background:rgba(255,255,255,.07);color:#fff}
+.yan-oge.on{background:#1c4b7d;color:#fff;box-shadow:inset 3px 0 0 #5aa2ec}
+.yan-oge span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yan-ik{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.yan-say{font-style:normal;background:#dc2626;color:#fff;border-radius:9px;font-size:11.5px;font-weight:700;padding:1px 7px;line-height:16px}
+.yan-say[hidden]{display:none}
+.yan-alt{border-top:1px solid rgba(255,255,255,.08);padding:10px}
+.yan-kim{display:flex;align-items:center;gap:10px;padding:6px 10px 8px;color:#fff}
+.yan-kim span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.yan-kim b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yan-kim small{font-size:11.5px;color:#9fb3c8}
+.yan-ac{display:none;background:none;border:1px solid var(--line2);border-radius:6px;width:38px;height:38px;padding:0;cursor:pointer;color:var(--ink);flex:none}
+.yan-ac svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block;margin:auto}
+.yan-ort{display:none}
+.yanli .top{position:sticky;top:0}
+@media (min-width:901px){.yanli .top .brand{display:none}}
+@media (max-width:900px){
+  body.yanli{padding-left:0}
+  .yan{transform:translateX(-100%);transition:transform .2s ease;box-shadow:none;width:272px}
+  body.yan-acik .yan{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}
+  body.yan-acik .yan-ort{display:block;position:fixed;inset:0;background:rgba(15,27,45,.45);z-index:39}
+  .yan-ac{display:block}
+  .top{padding:0 12px;gap:10px}
+  .yanli .top .bname{display:none}
+  .wrap{padding:18px 14px 48px}
+}
+@media print{.yan,.yan-ac,.yan-ort{display:none!important}body.yanli{padding-left:0}}
+.yanli .olink{display:none!important}

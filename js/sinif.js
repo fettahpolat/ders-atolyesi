@@ -198,6 +198,9 @@ function initSinif() {
       if (!S.sekme) S.sekme = ilkSekme();
       return sekmeGetir();
     }).then(ciz).then(function () {
+      if (URLP.get('sekme') === 'mesaj' && !URLP.get('sube') && !urlKaydirildi) {
+        urlKaydirildi = true; var mk = document.getElementById('msj-kutu'); if (mk && mk.scrollIntoView) mk.scrollIntoView({ block: 'start' });
+      }
       if (URLP.get('sekme') === 'mesaj' && S.sekme === 'mesaj' && !urlKaydirildi) {
         urlKaydirildi = true; msjAltaKaydir();
         var el = document.getElementById(S.msjOgr ? 'msj-form' : 'msj-kutu'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
@@ -208,7 +211,7 @@ function initSinif() {
   function sekmeListesi() {
     var prSay = (V.projeler || []).filter(function (p) { return p.sube_id === S.sube; }).length;
     return [['bitti', 'Ders bitti', ['yoklama_al', 'kazanim_gir']], ['ogr', 'Öğrenciler', null],
-      ['mesaj', '💬 Mesajlar' + (msjOkunmamis(S.sube) ? ' <span class="msj-say">' + msjOkunmamis(S.sube) + '</span>' : ''), null],
+      ['mesaj', 'Mesajlar' + (msjOkunmamis(S.sube) ? ' <span class="msj-say">' + msjOkunmamis(S.sube) + '</span>' : ''), null],
       ['yok', 'Yoklama', ['yoklama_al']], ['kaz', 'Konu kazanımı', ['kazanim_gir']],
       ['portfolyo', 'Portfolyolar' + (prSay ? ' (' + prSay + ')' : ''), null],
       ['sunum', 'Sunumlar', ['sinif_yonet']], ['defter', 'Sınıf defteri', null], ['takvim', 'Takvim planı', null]]
@@ -266,7 +269,7 @@ function initSinif() {
     var h = [];
     if (oniz) h.push(onizBanner(oniz));
     h.push('<section class="pkart"><div class="pbas"><h1>Sınıflarım</h1><span style="flex:1"></span>' +
-      '<a class="btn" href="rapor.html">Raporlar</a> <a class="btn" href="panel.html">Panel</a></div>' +
+      '</div>' +
       '<p class="kvkk"><b>Veli KVKK Onaylı Öğrenci Kaydı:</b> Ad-soyad, doğum tarihi/yaş, veli telefon numarası, ön bilgi ve yarışma geçmişi yalnızca yetkili öğretmen ve yöneticilere görünür. Öğrenci giriş ekranında (<code>portfolyo.html</code>) veli telefonu ve doğum tarihi kesinlikle paylaşılmaz.</p></section>');
 
     h.push(bolumMesajKutusu());
@@ -474,9 +477,9 @@ function initSinif() {
         '<br><small>' + hx(x.sube_ad || '') + '</small></td><td><small>' + (x.son_yon === 'ogt' ? 'Sen: ' : '') + hx(String(x.son_metin || '').slice(0, 70)) +
         '</small></td><td class="act"><button class="btn' + (x.okunmamis ? ' primary' : '') + '" type="button" data-a="msj-git" data-sube="' + x.sube_id + '" data-id="' + x.ogrenci_id + '">Aç</button></td></tr>';
     }).join('');
-    return '<section class="pkart" id="msj-kutu"><h2>💬 Öğrenci mesajları' + (top ? ' <span class="msj-say">' + top + ' yeni</span>' : '') + '</h2>' +
-      (satir ? '<table class="ptab">' + satir + '</table>' + (yazan.length > 8 ? '<p class="note">Diğer yazışmalar şubenin 💬 Mesajlar sekmesinde.</p>' : '')
-        : '<p class="pbos">Henüz mesaj yok. Öğrenciler portfolyo sayfasında <b>💬 Öğretmenime Yaz</b> düğmesiyle sana yazar. Sen de bir şubeyi açıp <b>💬 Mesajlar</b> sekmesinden öğrencine ilk mesajı yazabilirsin.</p>') +
+    return '<section class="pkart" id="msj-kutu"><h2>Öğrenci mesajları' + (top ? ' <span class="msj-say">' + top + ' yeni</span>' : '') + '</h2>' +
+      (satir ? '<table class="ptab">' + satir + '</table>' + (yazan.length > 8 ? '<p class="note">Diğer yazışmalar şubenin Mesajlar sekmesinde.</p>' : '')
+        : '<p class="pbos">Henüz mesaj yok. Öğrenciler portfolyo sayfasında <b>💬 Öğretmenime Yaz</b> düğmesiyle sana yazar. Sen de bir şubeyi açıp <b>Mesajlar</b> sekmesinden öğrencine ilk mesajı yazabilirsin.</p>') +
       '</section>';
   }
   function msjAltaKaydir() { var el = document.getElementById('msj-liste'); if (el) el.scrollTop = el.scrollHeight; }

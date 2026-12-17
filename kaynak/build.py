@@ -70,6 +70,7 @@ def header(depth=0, crumbs=None):
     <span class="bname">{esc(SITE['title'])}</span>
   </a>
   {trail}
+  <nav id="da-dersler" hidden>{''.join(f'<a href="{p}{k}.html" data-ders="{k}">{esc(c["title"])}</a>' for k, c in COURSES.items())}</nav>
   <div class="tctl">
     <a id="obtn" class="olink" href="{p}portfolyo.html">Öğrenci</a>
     <a class="tlink tsc tonly" href="{p}scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch 3.0 editörünü açar">🧩 Scratch 3.0</a>
@@ -179,8 +180,8 @@ def build_index():
     <h2 id="ana-kapi-b">Derslere girmek için giriş yap</h2>
     <p class="note" id="ana-kapi-m">Öğrenciysen sınıf kodun ve PIN'inle, öğretmensen e-postanla giriş yap. Giriş yapınca kendi kurumunun derslerini görürsün.</p>
     <div class="ad-duzen" id="ana-kapi-d">
-      <a class="btn primary" href="portfolyo.html">🎒 Öğrenci girişi</a>
-      <a class="btn" href="giris.html?geri=index.html">👩‍🏫 Öğretmen girişi</a>
+      <a class="btn primary" href="portfolyo.html">Öğrenci girişi</a>
+      <a class="btn" href="giris.html?geri=index.html">Öğretmen girişi</a>
     </div>
   </section>
   <div id="ana-icerik" hidden>
@@ -257,8 +258,8 @@ def build_course(key):
     <h2 id="ana-kapi-b">Bu dersin müfredatını görmek için giriş yap</h2>
     <p class="note" id="ana-kapi-m">Öğrenciysen sınıf kodun ve PIN'inle, öğretmensen e-postanla giriş yap.</p>
     <div class="ad-duzen" id="ana-kapi-d">
-      <a class="btn primary" href="portfolyo.html">🎒 Öğrenci girişi</a>
-      <a class="btn" href="giris.html?geri={key}.html">👩‍🏫 Öğretmen girişi</a>
+      <a class="btn primary" href="portfolyo.html">Öğrenci girişi</a>
+      <a class="btn" href="giris.html?geri={key}.html">Öğretmen girişi</a>
     </div>
   </section>
   <div id="ana-icerik" data-ders="{key}" data-kurum="{kurum_of(key)}" hidden>
@@ -1637,8 +1638,8 @@ def build_scratch():
                 script='<script>initScratchOgretmen();</script>')
 
 HESAP_CSS = """<style>
-.hesap{max-width:980px}
-.hkart,.pkart{background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:16px;padding:20px 22px;margin:18px 0}
+.hesap{max-width:1280px}
+.hkart,.pkart{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:10px;padding:20px 24px;margin:16px 0;box-shadow:0 1px 2px rgba(15,27,45,.04)}
 .hkart{max-width:460px;margin:30px auto}
 .hsekme{display:flex;gap:6px;margin-bottom:14px}
 .hsekme button{flex:1;padding:10px;border:1px solid var(--line,#ddd);background:none;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
@@ -1685,28 +1686,30 @@ HESAP_CSS = """<style>
 .gbform{display:grid;gap:8px;max-width:640px}
 .gbyanit{margin-top:6px;padding:6px 10px;border-radius:8px;background:#e6f5ee;font-size:14px}
 .gbacik{margin-top:6px;font-size:14px;white-space:pre-wrap}
-.psekme{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:sticky;top:0;z-index:4;background:var(--bg,#fff);padding:6px 0}
-.psekme button{flex:1;min-width:150px;padding:11px 14px;border:1px solid var(--line,#ddd);background:#fff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;color:#004891}
-.psekme button.on{background:#004891;color:#fff;border-color:#004891}
+.psekme{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:sticky;top:58px;z-index:4;background:var(--paper,#f4f6f9);padding:6px 0}
+.psekme button{flex:1;min-width:150px;padding:9px 12px;border:1px solid var(--line,#ddd);background:#fff;border-radius:6px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;color:#0b4f8c}
+.psekme button.on{background:#0b4f8c;color:#fff;border-color:#0b4f8c}
 .psayfa[hidden]{display:none}
-/* sol, kategorili panel menüsü */
-.pduzen{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
-.pmenu{position:sticky;top:12px;background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:12px;max-height:calc(100vh - 24px);overflow:auto}
-.prol{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e6ebf2}
-.prol span{font-size:12px;color:#5b6b80;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.prol select{padding:8px;border-radius:9px;border:1px solid #c9d4e3;font:inherit;background:#f6f9fc}
-.pkatlar>button,.pkat button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:8px;font:inherit;font-size:14px;color:#1d2b3a;cursor:pointer}
+/* panelin kendi bölüm menüsü: üstte yatay çubuk (sol menü her sayfada aynı kalır) */
+.pduzen{display:block}
+.pmenu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:8px 12px;margin:16px 0 0}
+.prol{display:flex;align-items:center;gap:8px;padding-right:16px;border-right:1px solid var(--line,#e2e8f0)}
+.prol span{font-size:11.5px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.prol select{padding:6px 8px;border-radius:6px;border:1px solid #cbd5e1;font:inherit;font-size:14px;background:#fff}
+.prol b{font-size:14px}
+.pkatlar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;flex:1;min-width:0}
+.pkat{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.pkat>b{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.05em;padding:0 4px 0 0;font-weight:700}
+.pkatlar>button,.pkat button{background:none;border:1px solid transparent;padding:5px 10px;border-radius:6px;font:inherit;font-size:14px;color:#1e293b;cursor:pointer;white-space:nowrap}
 .pkatlar>button:hover,.pkat button:hover{background:#eef3f9}
-.pkatlar button.on{background:#004891;color:#fff}
-.pkat{margin-top:8px}
-.pkat>b{display:block;font-size:12px;color:#5b6b80;text-transform:uppercase;letter-spacing:.04em;padding:4px 10px}
+.pkatlar button.on{background:#0b4f8c;color:#fff}
 .picerik{min-width:0}
 .pbolum[hidden],.pkatlar[hidden]{display:none}
 .rolsec .rol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 .rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
 .rol-kart:hover{border-color:#004891;background:#f3f7fc}
 .rol-kart b{font-size:17px;color:#004891}.rol-kart small{color:#5b6b80}
-@media (max-width:820px){.pduzen{grid-template-columns:1fr}.pmenu{position:static;max-height:none}}
+@media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px}.prol{border-right:0;padding-right:0}.pkatlar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.pkat{flex-wrap:nowrap}.psekme{top:58px}}
 .kisiyetki{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 14px;margin:8px 0}
 .kisiyetki summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kisiyetki[open]{background:#fafcff}

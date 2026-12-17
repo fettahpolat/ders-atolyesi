@@ -278,11 +278,11 @@ function initHesapPanel() {
         '<br><small>' + hx(x.sube_ad || '') + '</small></td><td><small>' + (x.son_yon === 'ogt' ? 'Sen: ' : '') + hx(String(x.son_metin || '').slice(0, 70)) +
         '</small></td><td class="act"><a class="btn' + (x.okunmamis ? ' primary' : '') + '" href="' + git(x) + '">Aç</a></td></tr>';
     }).join('');
-    return '<section class="pkart"><h2>💬 Öğrenci mesajları' + (top ? ' <span class="msj-say">' + top + ' yeni</span>' : '') + '</h2>' +
+    return '<section class="pkart"><h2>Öğrenci mesajları' + (top ? ' <span class="msj-say">' + top + ' yeni</span>' : '') + '</h2>' +
       (satir ? '<table class="ptab">' + satir + '</table>'
         : '<p class="pbos">Henüz mesaj yok.</p>') +
       '<p class="note">Öğrenciler portfolyo sayfasındaki <b>💬 Öğretmenime Yaz</b> düğmesiyle yalnızca kendi öğretmenine yazar, dosya da gönderebilir. ' +
-      'Sen de Sınıflarım’da bir şubeyi açıp <b>💬 Mesajlar</b> sekmesinden öğrencine yazabilirsin.</p>' +
+      'Sen de Sınıflarım’da bir şubeyi açıp <b>Mesajlar</b> sekmesinden öğrencine yazabilirsin.</p>' +
       '<div class="ad-duzen"><a class="btn" href="sinif.html?sekme=mesaj&sube=' + encodeURIComponent((yazan[0] || V.subeler[0]).sube_id || V.subeler[0].id) + '">Tüm yazışmalar</a></div></section>';
   }
   function mb(b) { return (b / 1048576).toFixed(0) + ' MB'; }
@@ -437,7 +437,8 @@ function initHesapPanel() {
   /* Bölüm: PANEL_BOLUM öğeleri ['Kategori', html] ya da yalnız html olabilir */
   function bolumBaslik(html, yedek) {
     var m = /<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(html || '');
-    var t = m ? m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
+    var t = m ? m[1].replace(/<span class="msj-say"[^>]*>([^<]*)<\/span>/g, ' ($1)').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
+    try { t = t.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').replace(/\s+/g, ' ').trim(); } catch (e) {}
     return t || yedek;
   }
   function bolumListe(liste) {
@@ -567,7 +568,7 @@ function initHesapPanel() {
       if (sec !== 'hepsi' && !x.html.some(function (b, i) { return x.id + '-' + i === sec; })) sec = x.id + '-0';
       BOLUM[x.id] = sec;
       menu.push('<nav class="pkatlar" data-sayfa-m="' + x.id + '"' + (x.id === SEKME ? '' : ' hidden') + '>' +
-        (x.html.length > 2 ? '<button type="button" data-bolum="hepsi" data-sayfa="' + x.id + '"' + (sec === 'hepsi' ? ' class="on"' : '') + '>📋 Hepsi</button>' : '') +
+        (x.html.length > 2 ? '<button type="button" data-bolum="hepsi" data-sayfa="' + x.id + '"' + (sec === 'hepsi' ? ' class="on"' : '') + '>Tümü</button>' : '') +
         kats.map(function (k) {
           return '<div class="pkat"><b>' + hx(k) + '</b>' + gruplar[k].map(function (g) {
             return '<button type="button" data-bolum="' + g.id + '" data-sayfa="' + x.id + '"' + (sec === g.id ? ' class="on"' : '') + '>' + hx(g.ad) + '</button>';
@@ -833,7 +834,7 @@ function initHesapPanel() {
         '</div></div>';
     }
 
-    return '<section class="pkart" id="ogretmenler"><h2>👩‍🏫 ' + (tam ? 'Öğretmenler' : 'Zümre öğretmenleri') + ' (' + liste.length + ')</h2>' +
+    return '<section class="pkart" id="ogretmenler"><h2>' + (tam ? 'Öğretmenler' : 'Zümre öğretmenleri') + ' (' + liste.length + ')</h2>' +
       (Y('zumre_gor') ? '<p class="note">Şubelerin katılım ve kazanım raporları için <a href="rapor.html">Raporlar</a>.</p>' : '') +
       ekleKutu +
       (satir ? '<table class="ptab"><tr><th>Kişi</th><th>Unvan / Durum</th><th>Verdiği dersler ve bilgi evi</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Henüz öğretmen yok.</p>') + '</section>';
