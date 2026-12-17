@@ -178,7 +178,7 @@ function initHesapPanel() {
       if (ONIZ) onizSuz(); else rolKur();
       /* Girişten gelen ve seçecek rolü olmayan kişi doğrudan istediği sayfaya döner */
       if (!ONIZ && ROLSEC && GERI && ROLLER.length <= 1 && GERCEK.durum === 'aktif') { location.replace(GERI); return new Promise(function () {}); }
-      return Promise.all([uyariVerisi(), baglantiRaporu(), katalogEsitle(), sunumAlani()]);
+      return Promise.all([uyariVerisi(), baglantiRaporu(), katalogEsitle(), sunumAlani(), mesajOzeti()]);
     }).then(adlariGetir).then(ciz);
   }
 
@@ -261,6 +261,29 @@ function initHesapPanel() {
     V.alan = null;
     if (ONIZ || !daHerhangi(GERCEK, ['gelistirici', 'yetki_yonet'])) return Promise.resolve();
     return rpc('sunum_alani', {}).then(function (d) { V.alan = d; }, function () { V.alan = null; });
+  }
+  /* 14: öğrenci mesajlarının özeti (kendi şubeleri); işlev yoksa ya da önizlemedeyse bölüm çıkmaz */
+  function mesajOzeti() {
+    V.msjOzet = null;
+    if (ONIZ || !V.subeler.length || !daModulAcik(V.moduller, 'mesaj')) return Promise.resolve();
+    return sb.rpc('ogt_mesaj_ozet').then(function (r) { V.msjOzet = r.error ? null : (r.data || []); }, function () { V.msjOzet = null; });
+  }
+  function bolumMesajlar() {
+    if (V.msjOzet == null) return '';
+    var yazan = V.msjOzet.filter(function (x) { return x.son_zaman; });
+    var top = V.msjOzet.reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0);
+    var git = function (x) { return 'sinif.html?sube=' + encodeURIComponent(x.sube_id) + '&sekme=mesaj&ogr=' + encodeURIComponent(x.ogrenci_id); };
+    var satir = yazan.slice(0, 10).map(function (x) {
+      return '<tr><td><b>' + hx(x.ad) + '</b>' + (x.okunmamis ? ' <span class="msj-say">' + x.okunmamis + ' yeni</span>' : '') +
+        '<br><small>' + hx(x.sube_ad || '') + '</small></td><td><small>' + (x.son_yon === 'ogt' ? 'Sen: ' : '') + hx(String(x.son_metin || '').slice(0, 70)) +
+        '</small></td><td class="act"><a class="btn' + (x.okunmamis ? ' primary' : '') + '" href="' + git(x) + '">Aç</a></td></tr>';
+    }).join('');
+    return '<section class="pkart"><h2>💬 Öğrenci mesajları' + (top ? ' <span class="msj-say">' + top + ' yeni</span>' : '') + '</h2>' +
+      (satir ? '<table class="ptab">' + satir + '</table>'
+        : '<p class="pbos">Henüz mesaj yok.</p>') +
+      '<p class="note">Öğrenciler portfolyo sayfasındaki <b>💬 Öğretmenime Yaz</b> düğmesiyle yalnızca kendi öğretmenine yazar, dosya da gönderebilir. ' +
+      'Sen de Sınıflarım’da bir şubeyi açıp <b>💬 Mesajlar</b> sekmesinden öğrencine yazabilirsin.</p>' +
+      '<div class="ad-duzen"><a class="btn" href="sinif.html?sekme=mesaj&sube=' + encodeURIComponent((yazan[0] || V.subeler[0]).sube_id || V.subeler[0].id) + '">Tüm yazışmalar</a></div></section>';
   }
   function mb(b) { return (b / 1048576).toFixed(0) + ' MB'; }
 
@@ -425,7 +448,7 @@ function initHesapPanel() {
   /* Eski bağlantılar (#yonetim) yeni panel adına (#zumre) yönlenir */
   function yonetimSekmesi() { return V.paneller ? 'zumre' : 'yonetim'; }
   var PANEL_BOLUM = {
-    ogretmen:    function () { return [['Bu hafta', bolumKisayol()], ['Kurumlar ve şubeler', bolumKurumlarim()], ['Dersler', bolumDerslerim()]]; },
+    ogretmen:    function () { return [['Bu hafta', bolumKisayol()], ['Mesajlar', bolumMesajlar()], ['Kurumlar ve şubeler', bolumKurumlarim()], ['Dersler', bolumDerslerim()]]; },
     zumre:       function () { return [['Onaylar', bolumBekleyen()], ['Onaylar', bolumSecimOnay()],
                                        ['Öğretmenler', bolumZumre()],
                                        ['Kurumlar ve şubeler', bolumSubeAtama()], ['Kurumlar ve şubeler', bolumKurumlar()],

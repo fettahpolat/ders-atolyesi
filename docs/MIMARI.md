@@ -648,12 +648,21 @@ yoksa Öğrenciler.
   tutulmaz. Düğme profili yeni sekmede açar ve adı kopyalar. Veritabanı
   değişikliği yoktur.
 
-### 6.7 Öğrenci–öğretmen mesajlaşması ve kurum kilidi (14, `js/ogrenci.js`, `js/sinif.js`)
+### 6.7 Öğrenci–öğretmen mesajlaşması ve kurum kilidi (14, `js/ogrenci.js`, `js/sinif.js`, `js/hesap.js`)
 
 - **Kim kiminle**: öğrenci yalnızca kendi şubesinin öğretmeniyle yazışır.
   Öğrenciler birbirine yazamaz. Zümre başkanı, koordinatör ve kurum
   yöneticisi mesajları göremez (KVKK). Tablolara doğrudan erişim yoktur;
   her şey `SECURITY DEFINER` RPC'lerle olur.
+- **Nereden açılır (bulunurluk)**: öğrencide profil başlığında
+  **💬 Öğretmenime Yaz** düğmesi ve ikinci sekme; öğretmende panelin
+  Öğretmen rolünde soldaki **💬 Öğrenci mesajları** bölümü (son 10
+  yazışma, okunmamış sayısı, "Aç"), Sınıflarım'ın en üstündeki aynı adlı
+  kutu (şube açmadan tüm şubeler) ve şubenin ikinci sekmesi
+  **💬 Mesajlar**. Panelin "Aç" bağlantısı
+  `sinif.html?sube=ID&sekme=mesaj&ogr=OGRID`; `sinif.js` bu parametreleri
+  yalnız ilk yüklemede okur, konuşmayı açar ve forma kaydırır. Önizlemede
+  (rol önizlemesi) panel bölümü çıkmaz, çünkü özet gerçek kişinindir.
 - **Öğrenci**: portfolyoda **💬 Öğretmenime Yaz** sekmesi. Metin (en çok
   2000 karakter) ve isteğe bağlı tek dosya. Dosya türleri: pdf, png, jpg,
   jpeg, gif, webp, sb3, sb2, stl, txt, docx, pptx, xlsx; dosya başı 3 MB.
@@ -770,6 +779,12 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-17** · **Mesajlar görünür oldu** (`js/hesap.js`, `js/sinif.js`,
+  `js/ogrenci.js`, `css/site.css`): panelde Öğretmen rolüne
+  "💬 Öğrenci mesajları" bölümü, Sınıflarım'ın üstüne tüm şubelerin mesaj
+  kutusu, URL ile konuşma açma, öğrenci başlığına "Öğretmenime Yaz"
+  düğmesi; mesaj sekmeleri ikinci sıraya alındı (6.7).
 
 - **2026-12-17** · **Mesajlaşma, kurum kilidi, mobil, robotik adımları**
   (`supabase/14_mesajlasma_ve_kurum_kilidi.sql` canlıda, `js/ogrenci.js`,

@@ -945,3 +945,6 @@ img,video,iframe{max-width:100%}
 .sb-sonra .sb-sonra{opacity:1;outline:0}
 .sb-sonra-et{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;background:#fff;color:#334155;border-radius:999px;padding:1px 8px;letter-spacing:.3px;opacity:1}
 @media print{.sb-sonra{opacity:1;outline:0}.sb-sonra-et{border:1px solid #333}}
+/* Öğrenci başlığındaki "Öğretmenime Yaz" düğmesi */
+.btn.msj-bas{border-color:#2563eb;color:#1d4ed8;font-weight:600}
+.btn.msj-bas .msj-say{margin-left:4px}

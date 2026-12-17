@@ -263,8 +263,12 @@
       if (altta) el.scrollTop = el.scrollHeight;
     }
     function msjRozet() {
-      var t = document.getElementById('msj-sekme-say');
-      if (t) { t.textContent = S.msj.okunmamis ? S.msj.okunmamis : ''; t.hidden = !S.msj.okunmamis; }
+      Array.prototype.forEach.call(document.querySelectorAll('.msj-rozet'), function (t) {
+        t.textContent = S.msj.okunmamis ? S.msj.okunmamis : ''; t.hidden = !S.msj.okunmamis;
+      });
+    }
+    function msjRozetHtml() {
+      return ' <span class="msj-say msj-rozet"' + (S.msj.okunmamis ? '>' + S.msj.okunmamis : ' hidden>') + '</span>';
     }
     function mesajlariGetir(sessiz) {
       if (!S.token) return Promise.resolve();
@@ -720,6 +724,7 @@
           (ogrEk.length ? '<div class="pr-meta" style="margin-top:8px">' + ogrEk.join('') + '</div>' : '') + '</div>' +
           '<span style="flex:1"></span>' +
           (P.sube.guncel_kod ? '<a class="btn primary" href="' + hx(P.sube.guncel_kod) + '.html">Bu Haftanın Dersi (Oturum ' + P.sube.guncel_no + ')</a>' : '') +
+          (daModulAcik(S.moduller, 'mesaj') ? '<button class="btn msj-bas" type="button" data-a="sekme" data-s="mesaj" data-kaydir="1">💬 Öğretmenime Yaz' + msjRozetHtml() + '</button>' : '') +
           (tkVar ? '<button class="btn" type="button" data-a="tk-hizli">🧱 Tinkercad’e Gir ↗</button>' : '') +
           '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>' +
         '</div>' +
@@ -737,7 +742,7 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', '📚 Ders & Konu Takibim'], ['atolye', '🧩 Scratch 3.0 Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)'], ['mesaj', '💬 Öğretmenime Yaz <span class="msj-say" id="msj-sekme-say"' + (S.msj.okunmamis ? '>' + S.msj.okunmamis : ' hidden>') + '</span>']].filter(function (t) {
+        [['dersler', '📚 Ders & Konu Takibim'], ['mesaj', '💬 Öğretmenime Yaz' + msjRozetHtml()], ['atolye', '🧩 Scratch 3.0 Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)']].filter(function (t) {
           if (t[0] === 'mesaj') return daModulAcik(S.moduller, 'mesaj');
           if (t[0] === 'hesaplar') return daModulAcik(S.moduller, 'ogrenci_hesap');
           if (t[0] === 'projeler') return daModulAcik(S.moduller, 'portfolyo');
@@ -932,6 +937,7 @@
         S.sekme = b.dataset.s; S.hata = ''; S.mesaj = '';
         if (S.sekme === 'mesaj') { S.msj.yuklendi = false; S.msj.hata = ''; }
         ciz();
+        if (b.dataset.kaydir) { var ps = document.querySelector('.psekme'); if (ps && ps.scrollIntoView) ps.scrollIntoView({ block: 'start' }); }
       } else if (a === 'msj-yenile') {
         mesajlariGetir(false);
       } else if (a === 'msj-dosya-kaldir') {
