@@ -544,6 +544,35 @@ yoksa Öğrenciler.
   sonra kendi profilinde kalır. Başka bir siteden scratch.mit.edu'ya
   otomatik giriş tarayıcı güvenliği gereği **mümkün değildir**.
 - `ogrenci_hesap` modülü kapatılırsa sekme gizlenir ve kayıt durur.
+- Atölye sekmesinin üstünde de aynı bilgiler bir şerit olarak durur
+  (kullanıcı adı ve şifre için Göster/Kopyala, scratch.mit.edu düğmesi),
+  böylece öğrenci sekme değiştirmeden şifresine bakar. Modül kapalıysa
+  şerit görünmez.
+
+### 6.5.1 Kaydet ve Devam et (`js/ogrenci.js`)
+
+- **Sınır**: TurboWarp ve scratch.mit.edu başka sitedir. Sitemiz onların
+  içine düğme koyamaz, iframe'deki projeyi okuyamaz (tarayıcı güvenliği).
+  Bu yüzden kayıt `.sb3` dosyası üzerinden yapılır.
+- **💾 Projemi Kaydet**: editörün yanında ve tam ekran çubuğunda. Tam
+  ekrandan çıkar, "Projemi Portfolyoma Kaydet" kutusuna kayar ve dosya
+  seçiciyi açar. Öğrenci önce editörde Dosya → Bilgisayarına Kaydet yapar,
+  inen dosyayı seçer. "Yeni Sekmede Aç" ile çalışan öğrenci de bu sekmeye
+  dönüp aynı düğmeye basar.
+- **▶ Devam et**: galerideki her `.sb3` kartında ve İncele penceresinde.
+  `ogr_proje_indir` ile dosyayı indirir, Atölye sekmesini açar, projenin
+  haftasını seçer ve sarı bir yönerge bandı gösterir (Dosya →
+  Bilgisayarından Yükle). Bant açıkken kayıt `ogr_proje_kaydet`'e
+  `p_proje_id` ile gider: **aynı projenin üstüne yazılır**, öğretmen notu
+  ve rozeti kalır, eski dosya hâli silinir. "Vazgeç" yeni proje olarak
+  kaydeder.
+- **Scratch sitesi bağlantısı**: "Web bağlantısı" türünde
+  `https://scratch.mit.edu/projects/<no>` kaydedilirse kartta
+  **▶ Devam et ↗** projeyi `.../projects/<no>/editor` adresinde açar
+  (`scratchEditorLink`). Veritabanı değişikliği yoktur.
+- TurboWarp'ın adresle proje açma özelliği (`project_url`) kullanılmadı:
+  dosyanın başka siteye açık bir adresten verilmesi gerekir ve buradan
+  doğrulanamadı. İleride Edge Function ile denenebilir (8. Açık işler).
 
 ### 6.6 Öğretmen Scratch 3.0 (`scratch.html`, `js/site.js`)
 
@@ -607,6 +636,9 @@ yoksa Öğrenciler.
 
 ## 8. Açık işler
 
+- Devam et'te dosyayı indirip elle yükleme yerine TurboWarp'ta doğrudan
+  açma: kısa ömürlü tek kullanımlık kod + Edge Function ile `project_url`
+  denenebilir (doğrulanmadı).
 - Perşembe RK1 şubesinin ders günü boş (başlangıç tarihinden çarşamba sayılıyor);
   panelde Perşembe seçilmeli.
 - Takvime toplu olay girişi (ör. il genelinde kar tatili için tek tıkla
@@ -625,6 +657,11 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-17** · **Scratch projesini kaydet / devam et** (`js/ogrenci.js`,
+  `css/site.css`): Atölye'de 💾 Projemi Kaydet, galeride ▶ Devam et (aynı
+  projenin üstüne kayıt), Scratch sitesi bağlantısıyla editörde devam,
+  Atölye'de kullanıcı adı ve şifre şeridi (6.5, 6.5.1).
 
 - **2026-12-17** · **Öğretmen Scratch 3.0 sayfası** (`kaynak/build.py`,
   `js/site.js`, `css/site.css`): öğretmen modunda başlıkta Scratch 3.0

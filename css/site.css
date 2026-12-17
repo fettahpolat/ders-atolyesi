@@ -853,3 +853,11 @@ body:not(.tmode) .flow{display:none}
 
 .tlink.tsc{font-size:14px;padding:5px 12px;color:#4c1d95;border-color:#c4b5fd;background:#f5f3ff}
 .tlink.tsc:hover{color:#2e1065;border-color:#7c3aed}
+/* Atölye: Scratch hesap şeridi ve "Devam et" bandı */
+.sc-serit{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin:0 0 12px;border-radius:12px;background:#f5f3ff;border:1px solid #ddd6fe;font-size:14px}
+.sc-serit .btn{font-size:12.5px;padding:4px 9px}
+.sc-serit .sifre-kod{font-family:ui-monospace,Menlo,monospace}
+.devam-bant{padding:12px 14px;margin:0 0 12px;border-radius:12px;background:#fffbeb;border:1px solid #fcd34d;font-size:14px}
+.devam-bant ol{margin:6px 0 8px 18px;padding:0}
+.devam-bant li{margin:2px 0}
+.tw-fullbar .btn.primary{margin-right:6px}
