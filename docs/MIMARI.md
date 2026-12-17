@@ -66,7 +66,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/11_sube_ve_excel.sql` | Çoklu şube açma düzeltmesi (`sinif_kodu_uret()` execute izni + kurum bazlı benzersiz şube indeksi) |
 | `supabase/12_yonetim_ve_hesap_kasasi.sql` | Kurum silme, öğretmen ekle/çıkar, müfredat arşivi, öğrenci Scratch/Tinkercad hesap kasası |
 | `supabase/13_takvim_ve_paneller.sql` | Kurum türü, şube ders günü ve `sube_yonet`; akademik takvim (`takvim_olaylari`, `takvim_durumu`); paneller, modüller, yetki tanımlama ve `yetki_dagit`; Şef unvanı |
-| `supabase/14_mesajlasma_ve_kurum_kilidi.sql` | **Yazıldı, canlıya uygulanmadı (Fettah'ın onayını bekliyor).** Öğrenci girişinde kurum kilidi (`ogr_giris` kurumu da denetler); öğrenci–öğretmen mesajlaşması (`mesajlar`, `mesaj_dosya`, `mesaj` modülü) ve RPC'leri |
+| `supabase/14_mesajlasma_ve_kurum_kilidi.sql` | Canlıda (2026-12-17, Fettah'ın onayıyla). Öğrenci girişinde kurum kilidi (`ogr_giris` kurumu da denetler); öğrenci–öğretmen mesajlaşması (`mesajlar`, `mesaj_dosya`, `mesaj` modülü) ve RPC'leri |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -319,7 +319,7 @@ kurum yöneticisini de kapsar.
 - `ogr_sube_dogrula`: sınıf kodunu giren öğrenciye seçici listede `ad_soyad` gösterir; `veli_telefon`, `dogum_tarihi`, `onceki_bilgiler`, `yarismalar` ve `pin` alanlarını `anon` istemciye **asla** dönmez.
 - `ogr_profil`: PIN ile oturum açan öğrencinin kendi profilinde `ad_soyad`, hesaplanan `yas`, `onceki_bilgiler` ve `yarismalar` alanlarını döner; `veli_telefon` yalnızca girişli öğretmenlerin `sinif.html` ve `rapor.html` ekranlarında görünür.
 
-14 ile gelenler (onay bekliyor; ayrıntı 6.7):
+14 ile gelenler (canlıda; ayrıntı 6.7):
 
 - `ogr_sube_dogrula`: aktif kurum varken kurum seçilmeden liste dönmez.
 - `ogr_giris(p_ogrenci_id, p_pin, p_kurum_id)`: eski iki parametreli sürüm silinip yerine konur.
@@ -384,7 +384,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 ### 5.4 SQL çalıştırma sırası
 
 Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14`.
-14 yazıldı ama canlıda **henüz çalıştırılmadı** (onay bekliyor); site 14 olmadan da çalışır (6.7).
+14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
 dosyayla (`15_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
@@ -670,7 +670,7 @@ yoksa Öğrenciler.
   kurumdaki sınıf koduyla gelir; kurum değişince liste sıfırlanır. 14 ile
   `ogr_giris` de şubenin kurumunu denetler, yani sınıf kodu doğru olsa bile
   yanlış kurumla giriş sunucuda da reddedilir.
-- **Geriye uyum**: 14 uygulanmadan site yayınlanabilir. `ogr_giris` üç
+- **Geriye uyum** (14 öncesi için kaldı): `ogr_giris` üç
   parametreyle bulunamazsa (PGRST202) iki parametreyle denenir; mesaj
   RPC'leri yoksa öğrenci "Mesajlaşma çok yakında açılacak." görür,
   öğretmende Mesajlar sekmesi çıkmaz.
@@ -743,7 +743,8 @@ yoksa Öğrenciler.
 
 ## 8. Açık işler
 
-- **SQL 14'ün canlıya uygulanması Fettah'ın onayını bekliyor** (6.7).
+- Oturum sayfaları (`robotik-10.html` gibi) doğrudan bağlantıyla girişsiz
+  açılıyor; kapı yalnız ana sayfa ve ders listelerinde (6.0).
 - Mesajlar için öğretmen dışı denetim (ör. zümre başkanının şikâyet
   üzerine bakması) ve eski mesaj/dosya temizliği (ör. dönem sonu)
   kararlaştırılmadı. Veritabanı boyutu izlenmeli.
@@ -771,7 +772,7 @@ yoksa Öğrenciler.
 ## 9. Değişiklik günlüğü
 
 - **2026-12-17** · **Mesajlaşma, kurum kilidi, mobil, robotik adımları**
-  (`supabase/14_mesajlasma_ve_kurum_kilidi.sql` onay bekliyor, `js/ogrenci.js`,
+  (`supabase/14_mesajlasma_ve_kurum_kilidi.sql` canlıda, `js/ogrenci.js`,
   `js/sinif.js`, `css/site.css`, `kaynak/build.py`): öğrenci kendi
   öğretmenine yazar ve dosya gönderir, öğretmen Sınıflarım > Mesajlar'dan
   yanıtlar; girişte kurum zorunlu, yanlış kurumla girilemez; telefon
