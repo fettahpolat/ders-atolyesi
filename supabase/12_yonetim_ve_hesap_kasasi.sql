@@ -97,6 +97,23 @@ begin
   if o.id is null then
     raise exception 'Öğretmen profili henüz oluşmadı; birkaç saniye sonra tekrar deneyin.';
   end if;
+  -- Tam yetkili olmayan (uye_onayla) yalnızca bekleyen kişiyi ya da kendi zümresindeki
+  -- üst yetkisi olmayan öğretmeni düzenleyebilir; kendi profilini bu yolla değiştiremez.
+  if not tam then
+    if p_kisi = auth.uid() then
+      raise exception 'Kendi hesabını bu yolla değiştiremezsin';
+    end if;
+    if public.ust_yetkili_mi(p_kisi) then
+      raise exception 'Bu kişiyi yalnızca tam yetkili düzenleyebilir';
+    end if;
+    if o.durum <> 'beklemede' and o.zumre_id is distinct from public.benim_zumrem() then
+      raise exception 'Bu öğretmen senin zümrende değil';
+    end if;
+    if p_kurum is not null and not (public.yetkim('kurum_yonet') or public.kurumda_mi(p_kurum, 'yonetici')
+        or public.kurumda_mi(p_kurum, 'ogretmen')) then
+      raise exception 'Bu kuruma öğretmen ekleme yetkin yok';
+    end if;
+  end if;
 
   v_unvan := case when tam then coalesce(nullif(p_unvan, ''), 'ogretmen') else 'ogretmen' end;
   select * into u from public.unvanlar where kod = v_unvan;
@@ -184,7 +201,8 @@ grant select, insert, update, delete on public.ogrenci_hesaplari to authenticate
 
 drop policy if exists ogr_hesap_oku on public.ogrenci_hesaplari;
 create policy ogr_hesap_oku on public.ogrenci_hesaplari for select to authenticated
-  using (public.subeyi_gorur_mu(public.ogrenci_subesi(ogrenci_id)));
+  -- Şifreler açık metin durduğu için yalnızca şubenin kendi öğretmeni okur (zümre/kurum görmez).
+  using (public.subede_yetkim('sinif_yonet', public.ogrenci_subesi(ogrenci_id)));
 
 drop policy if exists ogr_hesap_yaz on public.ogrenci_hesaplari;
 create policy ogr_hesap_yaz on public.ogrenci_hesaplari for all to authenticated

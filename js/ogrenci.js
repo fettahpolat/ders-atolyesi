@@ -196,6 +196,8 @@
 
     daSupa().then(function (s) {
       sb = s;
+      return daModuller(sb).then(function (m) { S.moduller = m; });
+    }).then(function () {
       if (S.token) {
         return profilGetir().catch(function () {
           oturumuTemizle();
@@ -485,9 +487,9 @@
                      '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(scS) + '" data-etiket="Scratch şifren">📋 Kopyala</button>' : '') + '</div>' +
             '<div class="hesap-act">' +
               '<button class="btn primary" type="button" data-a="sekme" data-s="atolye">🚀 Tek Tıkla Sitede Scratch Aç (Şifresiz)</button>' +
-              '<button class="btn" type="button" data-a="sc-hizli">🌐 Tek Tıkla scratch.mit.edu Girişi ↗</button>' +
+              '<button class="btn" type="button" data-a="sc-hizli">🌐 scratch.mit.edu profilimi aç ↗</button>' +
             '</div>' +
-            '<p class="note" style="margin:6px 0 0">scratch.mit.edu düğmesine basınca kullanıcı adın otomatik kopyalanır ve giriş sayfası açılır — sadece yapıştırıp şifreni kopyalaman yeter!</p>' +
+            '<p class="note" style="margin:6px 0 0">Düğmeye basınca yeni sekmede kendi Scratch profilin açılır ve kullanıcı adın kopyalanır. Giriş yapmamışsan sağ üstteki <b>Giriş Yap</b>a bas, kullanıcı adını yapıştır (Ctrl+V), şifreni buradan bakıp yaz. Scratch, başka bir sitenin seni kendiliğinden içeri almasına izin vermez; bu yüzden şifreyi bir kez senin yazman gerekir.</p>' +
           '</article>' +
 
           '<article class="hesap-kart tk">' +
@@ -541,7 +543,7 @@
             '<button class="btn primary" id="hs-kaydet-btn" type="submit">💾 Giriş Bilgilerimi Kaydet</button>' +
           '</div>' +
         '</form>' +
-        '<p class="kvkk" style="margin-top:12px"><b>Güvenlik Notu:</b> Kaydettiğin bilgileri yalnızca senin PIN kodunla açılan kendi profilin ve öğretmenin görebilir. Tarayıcı güvenliği gereği başka sitelere otomatik şifre yazılamaz; bu yüzden “Tek Tıkla Gir” düğmesi bilgini anında kopyalayıp doğrudan sınıf giriş sayfasını açar.</p>' +
+        '<p class="kvkk" style="margin-top:12px"><b>Güvenlik Notu:</b> Kaydettiğin bilgileri yalnızca senin PIN kodunla açılan kendi profilin ve kendi öğretmenin görebilir. Buraya yalnızca Scratch ve Tinkercad şifreni yaz; e-postanın ya da başka bir hesabın şifresini yazma. PIN kodunu kimseyle paylaşma. Tarayıcı güvenliği gereği başka sitelere otomatik şifre yazılamaz; bu yüzden düğmeler bilgini kopyalayıp doğru sayfayı yeni sekmede açar.</p>' +
       '</section>';
     }
 
@@ -582,10 +584,15 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', '📚 Ders & Konu Takibim'], ['atolye', '🧩 Scratch 3.0 Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)']].map(function (t) {
+        [['dersler', '📚 Ders & Konu Takibim'], ['atolye', '🧩 Scratch 3.0 Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)']].filter(function (t) {
+          if (t[0] === 'hesaplar') return daModulAcik(S.moduller, 'ogrenci_hesap');
+          if (t[0] === 'projeler') return daModulAcik(S.moduller, 'portfolyo');
+          return true;
+        }).map(function (t) {
           return '<button type="button" class="' + (S.sekme === t[0] ? 'on' : '') + '" data-a="sekme" data-s="' + t[0] + '">' + t[1] + '</button>';
         }).join('') + '</div>';
 
+      if ((S.sekme === 'hesaplar' && !daModulAcik(S.moduller, 'ogrenci_hesap')) || (S.sekme === 'projeler' && !daModulAcik(S.moduller, 'portfolyo'))) S.sekme = 'dersler';
       var icerik = S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : sekmeDersler(P);
       return baslik + sekmeler + icerik + modalHtml();
     }
@@ -759,7 +766,9 @@
         kopyalaYazi(b.dataset.val || '', b.dataset.etiket || 'Bilgi');
       } else if (a === 'sc-hizli') {
         var hs1 = (S.profil && S.profil.hesap) || {};
-        window.open('https://scratch.mit.edu/login/', '_blank', 'noopener');
+        var scAd = (hs1.scratch_kullanici || '').trim();
+        /* Profil sayfası açılır: giriş yapılmamışsa sağ üstteki "Giriş Yap" ile girilir, sonra yine kendi profilinde kalır. */
+        window.open(scAd ? 'https://scratch.mit.edu/users/' + encodeURIComponent(scAd) + '/' : 'https://scratch.mit.edu/', '_blank', 'noopener');
         if (hs1.scratch_kullanici) {
           kopyalaYazi(hs1.scratch_kullanici, 'Scratch kullanıcı adın (' + hs1.scratch_kullanici + ')');
         } else {

@@ -217,6 +217,58 @@ function daGecikme(plan, simdi) {
   var f = plan - simdi;
   return f > 0 ? f + ' hafta geride' : f < 0 ? (-f) + ' hafta önde' : 'planla aynı';
 }
+/* ---------- akademik takvim cekirdegi ----------
+   Veritabanindaki takvim_durumu(subeler) her sube icin haftalik ders tarihlerini,
+   tatil / yagis / zorunlu hal haftalarini ve plana gore oturumu hesaplar (docs/MIMARI.md §5.5).
+   Takvim modulu kapaliysa ya da 13. SQL yoksa {} doner; sayfa eski hesaba (daPlanNo) duser. */
+var KURUM_TUR = { bilgi_evi: 'Bilgi Evi', cocuk_universitesi: 'Çocuk Üniversitesi', okul: 'Okul', diger: 'Diğer' };
+var DA_GUN = ['', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+function daModuller(sb) {
+  if (DA._mod) return DA._mod;
+  DA._mod = sb.from('sistem_modulleri').select('kod, ad, aciklama, panel, yetki, aktif, baglanti, sira').order('sira')
+    .then(function (r) { return r.error ? [] : (r.data || []); }, function () { return []; });
+  return DA._mod;
+}
+function daModulAcik(liste, kod) {
+  var m = (liste || []).find(function (x) { return x.kod === kod; });
+  return !m || m.aktif !== false;
+}
+function daTakvim(sb, ids) {
+  if (!ids || !ids.length) return Promise.resolve({});
+  return daModuller(sb).then(function (M) {
+    if (!daModulAcik(M, 'takvim')) return {};
+    return sb.rpc('takvim_durumu', { p_subeler: ids }).then(function (r) { return r.error ? {} : (r.data || {}); }, function () { return {}; });
+  });
+}
+function daTarihKisa(t) {
+  if (!t) return '';
+  var a = String(t).split('-'), ay = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  return (+a[2]) + ' ' + ay[(+a[1]) - 1];
+}
+/* Plan numarasi: takvim varsa oradan, yoksa eski haftalik sayim */
+function daPlanTakvim(T, s, toplam) {
+  var t = T && T[s.id];
+  if (t && !t.baslangic_yok) return t.plan_no || null;
+  return daPlanNo(s.baslangic, toplam);
+}
+/* Bir sube icin kisa durum cumlesi (HTML) */
+function daTakvimMetin(t, guncelNo) {
+  if (!t) return '';
+  if (t.baslangic_yok) return 'Derse başlama tarihi girilmedi; plan hesaplanamıyor.';
+  var p = [];
+  if (t.bu_hafta && t.bu_hafta.durum === 'tatil') p.push('Bu hafta ders yok: <b>' + daHx(t.bu_hafta.neden) + '</b>.');
+  else if (t.plan_no) p.push('Takvime göre bu hafta <b>Oturum ' + t.plan_no + '</b>.');
+  var gecmis = (t.kayip_liste || []).filter(function (k) { return k.gecti; });
+  if (gecmis.length) p.push(gecmis.length + ' hafta tatil nedeniyle kaydı (' + gecmis.slice(-3).map(function (k) { return daHx(k.neden) + ', ' + daTarihKisa(k.tarih); }).join('; ') + ').');
+  if (guncelNo != null && t.plan_no) {
+    var f = t.plan_no - guncelNo;
+    p.push(f > 0 ? 'Şu an Oturum ' + guncelNo + ': <b>' + f + ' oturum geride</b>.' : f < 0 ? 'Şu an Oturum ' + guncelNo + ': ' + (-f) + ' oturum önde.' : 'Plana uygun.');
+  }
+  if (t.kayitsiz) p.push(t.kayitsiz + ' ders haftasında yoklama yok.');
+  if (t.yetmiyor) p.push('<b>Dönem sonuna kadar ' + t.yetmiyor + ' oturum sığmıyor.</b>');
+  else if (t.tahmini_bitis) p.push('Son oturum ' + daTarihKisa(t.tahmini_bitis) + '.');
+  return p.join(' ');
+}
 function daHx(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -238,22 +290,24 @@ function daHaftamCiz() {
     var dIds = sub.map(function (x) { return x.ders_id; });
     return Promise.all([
       sb.from('dersler').select('id, kod, ad, sinif, renk, renk_acik').in('id', dIds),
-      sb.from('oturumlar').select('id, ders_id, kod, no, baslik').in('ders_id', dIds).order('no')
+      sb.from('oturumlar').select('id, ders_id, kod, no, baslik').in('ders_id', dIds).order('no'),
+      daTakvim(sb, sub.map(function (x) { return x.id; }))
     ]).then(function (a) {
-      var D = a[0].data || [], O = a[1].data || [], hazir = window.DA_HAZIR || [];
+      var D = a[0].data || [], O = a[1].data || [], T = a[2] || {}, hazir = window.DA_HAZIR || [];
       var kart = sub.map(function (s) {
         var d = D.find(function (x) { return x.id === s.ders_id; });
         if (!d) return '';
         if (kutu && kutu.dataset.ders !== d.kod) return '';
         var dersO = O.filter(function (o) { return o.ders_id === d.id; });
         var o = dersO.find(function (x) { return x.id === s.guncel_oturum_id; });
-        var plan = daPlanNo(s.baslangic, dersO.length), gec = o ? daGecikme(plan, o.no) : '';
+        var plan = daPlanTakvim(T, s, dersO.length), gec = o ? daGecikme(plan, o.no) : '';
+        var tt = T[s.id], tatil = tt && tt.bu_hafta && tt.bu_hafta.durum === 'tatil' ? 'Bu hafta ders yok: ' + daHx(tt.bu_hafta.neden) + '. ' : '';
         var btn = o && hazir.indexOf(o.kod) >= 0
           ? '<a class="btn primary" href="' + kok + 'tahta-' + daHx(o.kod) + '.html">Tahta sunumu</a> <a class="btn" href="' + kok + daHx(o.kod) + '.html">Oturum sayfası</a>'
           : '<a class="btn" href="' + kok + daHx(d.kod) + '.html">Ders sayfası</a>';
         return '<div class="wcard" style="--ac:' + daHx(d.renk) + ';--acs:' + daHx(d.renk_acik) + '"><span class="cgrade">' + daHx(s.ad) + ' · ' + daHx(d.ad) +
           (o ? ' · Oturum ' + o.no : '') + '</span><h3>' + (o ? daHx(o.baslik) : 'Oturum seçilmedi') + '</h3><p>' +
-          (gec && gec !== 'planla aynı' ? '<b>' + gec + '.</b> ' : '') + (o && hazir.indexOf(o.kod) < 0 ? 'Bu oturumun materyali henüz hazır değil. ' : '') +
+          tatil + (gec && gec !== 'planla aynı' ? '<b>' + gec.replace('hafta', 'oturum') + '.</b> ' : '') + (o && hazir.indexOf(o.kod) < 0 ? 'Bu oturumun materyali henüz hazır değil. ' : '') +
           '<a href="' + kok + 'sinif.html">Haftanı değiştir</a></p><div class="wbtns">' + btn + '</div></div>';
       }).join('');
       if (!kart) return;

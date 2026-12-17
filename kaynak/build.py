@@ -1521,6 +1521,9 @@ HESAP_CSS = """<style>
 .ilerleme{margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:#f0f6fd}
 .kvkk{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#f6f8fb;font-size:14px}
 .ptab tr.on td{background:#f0f6fd}
+.ptab tr.grup td{background:#f6f8fb;border-bottom:2px solid var(--line,#ddd);padding-top:12px}
+.pmodul{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.ykutu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin:8px 0}
 .ptab tr.pasif td{opacity:.6}
 .ptab td.dusuk{color:#a15c00;font-weight:700}
 .yr{display:inline-flex;align-items:center;gap:4px;margin-right:10px;white-space:nowrap;font-size:14px}

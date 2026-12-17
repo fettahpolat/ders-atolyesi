@@ -64,6 +64,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/09_ogrenci_portfolyo.sql` | Öğrenci Sınıf Kodu + PIN portfolyo tabloları ve `SECURITY DEFINER` RPC'leri |
 | `supabase/10_ogrenci_bilgi.sql` | Veli KVKK onaylı tam öğrenci kartı alanları (`ad_soyad`, `dogum_tarihi`, `veli_telefon`, `onceki_bilgiler`, `yarismalar`) |
 | `supabase/11_sube_ve_excel.sql` | Çoklu şube açma düzeltmesi (`sinif_kodu_uret()` execute izni + kurum bazlı benzersiz şube indeksi) |
+| `supabase/12_yonetim_ve_hesap_kasasi.sql` | Kurum silme, öğretmen ekle/çıkar, müfredat arşivi, öğrenci Scratch/Tinkercad hesap kasası |
+| `supabase/13_takvim_ve_paneller.sql` | Kurum türü, şube ders günü ve `sube_yonet`; akademik takvim (`takvim_olaylari`, `takvim_durumu`); paneller, modüller, yetki tanımlama ve `yetki_dagit`; Şef unvanı |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -159,6 +161,14 @@ Rol sistemi yoktur; her kişinin profilinde üç alan vardır:
 | `kurum_yonet` | Yönetim | Kurum açmak/yeniden adlandırmak/kapatmak; kişileri kuruma öğretmen ya da yönetici olarak eklemek |
 | `oneri_yonet` | Yazılım geliştirici | Gelen önerileri görmek ve yanıtlamak |
 | `gelistirici` | Yazılım geliştirici | Önizleme ve sistem bilgisi |
+| `ozet_gor` | Şef | Bütün kurumların tek tablo özeti (13) |
+| `yetki_dagit` | Zümre başkanı | Kendi zümresindeki kişilere **kendi sahip olduğu** yetkileri verip almak (13) |
+| `sube_yonet` | Zümre başkanı | Zümresindeki şubelerin kurumunu, öğretmenini, ders gününü, başlangıcını değiştirmek (13) |
+| `takvim_yonet` | Koordinatör | Akademik takvime genel ya da kurum olayı eklemek/silmek (13) |
+| `modul_yonet` | Yazılım geliştirici | Modül açıp kapamak, panel ve yeni yetki tanımlamak (13) |
+
+13'ten sonra panelden yeni yetki tanımlanabilir (`yetkiler.yerlesik = false`);
+yerleşik yetkiler silinemez.
 
 ### 4.2 Hazır unvanlar (`unvanlar` tablosu, panelden değiştirilebilir)
 
@@ -169,6 +179,12 @@ Rol sistemi yoktur; her kişinin profilinde üç alan vardır:
 | Koordinatör | tum_gor, kayit_gor, oneri_gonder |
 | Yazılım geliştirici | oneri_yonet, gelistirici |
 | Kurum yöneticisi | kurum_gor |
+| Şef (13) | tum_gor, ozet_gor, kayit_gor |
+
+13 ile Zümre başkanı şablonuna sube_yonet, takvim_yonet, yetki_dagit,
+kurum_yonet, modul_yonet; Koordinatör'e takvim_yonet, ozet_gor; Yazılım
+geliştirici'ye modul_yonet, yetki_dagit eklendi. yetki_yonet sahiplerine
+5 yeni yetkinin hepsi verildi.
 
 Tam yetkili kişi (yetki_yonet) panelden yeni unvan ekleyebilir.
 Fettah: unvan Zümre başkanı, durum aktif, 17 yetkinin hepsi (07 ile
@@ -193,6 +209,16 @@ kurum_gor ve kurum_yonet eklendi).
   görevine ekler.
 - İlk çalıştırmada "Çocuk Üniversitesi" kurumu açılır; mevcut şubeler ve
   öğretmenler ona bağlanır. Adı panelden değiştirilebilir.
+- **Kurum türü** (13): `kurumlar.tur` = `bilgi_evi` · `cocuk_universitesi` ·
+  `okul` · `diger`; panelde Kurumlar bölümünden `kurum_tur_ayarla` ile.
+  İlk çalıştırmada ada göre doldurulur.
+- **Şube atama** (13): `sube_yonet(p_sube, p_kurum, p_ogretmen, p_ad,
+  p_ders_gunu, p_baslangic)`. Tam yetkili ve kurum_yonet her şubeyi,
+  sube_yonet yalnızca kendi zümresinin derslerindeki şubeleri değiştirir.
+  Yeni öğretmen aktif olmalı; o kurumun öğretmen üyesi ve dersin onaylı
+  öğretmeni değilse kendiliğinden eklenir.
+- Öğretmen paneli **Kurumlarım ve şubelerim**: çalıştığı her kurum ve o
+  kurumdaki kendi şubeleri (gün, oturum, takvim durumu).
 
 ### 4.3 Kurallar
 
@@ -233,6 +259,9 @@ kurum_gor ve kurum_yonet eklendi).
 | `geri_bildirim` | Öneri/istek; durum yeni/inceleniyor/yapildi; yanıt |
 | `islem_kaydi` | Yönetim işlemleri günlüğü |
 | `sistem` | Anahtar/değer (ör. `katalog_surumu`); herkes okur, yalnız RPC yazar |
+| `takvim_olaylari` | Akademik takvim olayı (13): tarih aralığı, tür (resmi_tatil, ara_tatil, yariyil, hava, zorunlu, etkinlik, diger), `ders_yok`, kapsam: genel (kurum ve şube boş), `kurum_id` ya da `sube_id` |
+| `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
+| `sistem_modulleri` | Modüller (13): ad, panel, gereken yetki, aktif, isteğe bağlı `https://` bağlantı, yerleşik. Kapalı modül sayfalarda gizlenir; `ogrenci_hesap` kapalıysa `ogrenci_hesaplari` yazımı tetikleyiciyle durur |
 
 ### 5.1 Yardımcı fonksiyonlar (security definer)
 
@@ -288,6 +317,26 @@ kurum yöneticisini de kapsar.
 - `ogr_sube_dogrula`: sınıf kodunu giren öğrenciye seçici listede `ad_soyad` gösterir; `veli_telefon`, `dogum_tarihi`, `onceki_bilgiler`, `yarismalar` ve `pin` alanlarını `anon` istemciye **asla** dönmez.
 - `ogr_profil`: PIN ile oturum açan öğrencinin kendi profilinde `ad_soyad`, hesaplanan `yas`, `onceki_bilgiler` ve `yarismalar` alanlarını döner; `veli_telefon` yalnızca girişli öğretmenlerin `sinif.html` ve `rapor.html` ekranlarında görünür.
 
+13 ile gelenler:
+
+- `kurum_tur_ayarla(p_id, p_tur)`, `sube_yonet(...)` (4.4).
+- `takvim_durumu(p_subeler uuid[], p_tarih date)`: **security invoker**;
+  şube kimliğine göre JSON döner (5.5).
+- `takvim_yazabilir(kurum, sube)`: RLS yardımcısı.
+- `panel_kaydet`, `panel_sil` (yerleşik silinmez), `modul_kaydet`,
+  `modul_sil`, `yetki_tanimla(p_kod, p_ad, p_aciklama, p_grup)`, `yetki_sil`
+  (kişilerden, unvanlardan, panellerden de çıkarır): tam yetkili ya da
+  modul_yonet. `modul_acik(kod)` anon dahil herkese.
+- `yetki_dagit(p_kisi, p_yetkiler, p_unvan)`: tam ya da yetki_dagit. Kendine
+  uygulanamaz. Tam yetkili değilse: hedef tam yetkili olamaz, kendi
+  zümresinde ya da beklemede olmalı, değişen her yetki kendi yetkilerinde
+  olmalı ve `yetki_yonet`, `yetki_dagit`, `modul_yonet` değişemez; içinde
+  yetki_yonet olan unvanı veremez. İşlem kaydına eklenen/çıkan yazılır.
+
+12 ile gelen sıkılaştırma: `ogretmen_kurum_ve_ders_ata` tam yetkili
+olmayana kendini, üst yetkiliyi ve başka zümreyi yasaklar; öğrenci hesap
+bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
+
 ### 5.3 RLS özeti
 
 - Katalog: herkes okur, yazma `katalog_duzenle` ya da tam yetki.
@@ -313,15 +362,54 @@ kurum yöneticisini de kapsar.
 - İşlem kaydı: `kayit_gor`.
 - Ders: `INSERT ... RETURNING` SELECT kuralını da denetler; SELECT kuralları
   satırın kendi sütunlarına bakmalı.
+- Takvim (13): aktif herkes genel olayları ve görebildiği şubenin olaylarını
+  okur. Yazma `takvim_yazabilir`: genel olay takvim_yonet/tam; kurum olayı
+  ayrıca o kurumun yöneticisi (kurum_gor + yönetici üyeliği); şube olayı o
+  şubenin öğretmeni (sinif_yonet).
+- Paneller ve modüller (13): herkes (anon dahil) okur; yazma yalnız RPC.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11`.
-05–11 tekrar çalıştırılabilir. 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13`.
+05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`12_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`14_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
+
+### 5.5 Akademik takvim çekirdeği (13)
+
+Amaç: müfredatın bu hafta hangi oturumda olması gerektiğini takvime göre
+bulmak ve geride kalmanın nedenini yazmak.
+
+1. Dönem: `donemler` 2026-2027 (14 Eylül 2026 – 25 Haziran 2027, MEB).
+2. Şubenin ders tarihleri: derse başlama tarihinden itibaren haftada bir,
+   `ders_gunu` (1 = pazartesi … 7 = pazar) varsa o gün, yoksa başlangıç
+   gününde; dönem sonuna kadar.
+3. Her ders tarihi için `ders_yok` olan bir olay varsa (genel, şubenin
+   kurumu ya da şubenin kendisi) o hafta **tatil**: oturum numarası
+   ilerlemez, `kayip_liste`ye nedeniyle girer.
+4. Kalan haftalar sırayla Oturum 1, 2, 3… alır. Bugünkü haftaya kadar
+   olanların sonuncusu `plan_no`.
+5. Geçmiş ders haftasında o hafta (pazartesi–pazar) yoklama varsa
+   `islendi`, yoksa `kayitsiz`.
+6. Dönüş: `{gun, plan_no, guncel_no, fark (pozitif = geride), toplam,
+   kayip, kayip_liste, kayitsiz, bu_hafta, tahmini_bitis, yetmiyor,
+   donem_sonu, haftalar[{tarih, no, durum, neden, tur}]}`; başlangıç
+   yoksa `{baslangic_yok}`.
+
+Ekranda `daTakvim` (site.js) bunu çağırır; modül kapalıysa ya da 13 yoksa
+`{}` döner ve sayfa eski haftalık sayıma (`daPlanNo`) düşer.
+`daTakvimMetin` cümleyi kurar: "Bu hafta ders yok: Kar tatili", "2 hafta
+tatil nedeniyle kaydı", "1 oturum geride", "dönem sonuna 2 oturum
+sığmıyor". Kullanıldığı yerler: Sınıflarım > İlerleme ve **Takvim planı**
+sekmesi, Raporlar, panel uyarıları, Kurumlarım, Şube atama, Şef özeti,
+ana sayfa "Bu haftam".
+
+İlk çalıştırmada 2026-2027 MEB tatilleri (29 Ekim, 1. ve 2. ara tatil,
+yarıyıl, 1 Ocak, bayramlar, 23 Nisan, 1 ve 19 Mayıs) **bütün kurumlar için**
+eklenir. Ara tatilde ders veren kurum varsa o olay silinir ya da yerine
+kurum olayı girilir.
 
 ## 6. Sayfalar ve paneller
 
@@ -339,8 +427,30 @@ yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 
 ### 6.1 Panel sekmeleri (`js/hesap.js`)
 
-Sekme, kişinin o gruptan en az bir yetkisi varsa görünür. Adres sonuna
-`#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açılır.
+**13'ten sonra** sekmeler `paneller` tablosundan gelir: panel açıksa ve
+kişinin panelin yetkilerinden biri varsa görünür. Yerleşik paneller ve
+bölümleri (`PANEL_BOLUM`):
+
+- **Öğretmen** (`#ogretmen`): Kısayollar, Kurumlarım ve şubelerim, Derslerim.
+- **Zümre başkanı** (`#zumre`, adı kişinin unvanı): onaylar, Zümre
+  öğretmenleri, Şubeler-kurumları-öğretmenleri (sube_yonet), Bilgi
+  Evleri/Kurumlar (tür seçimiyle), Müfredat arşivi, Zümremde yetki ver/al
+  (yetki_dagit, tam yetkili olmayana), Kişiler ve Unvanlar (yetki_yonet),
+  Modüller-Paneller-Yetki tanımları (modul_yonet / tam), Son işlemler.
+- **Kurum yöneticisi** (`#kurum`): Kurumum, kurum takvimi.
+- **Koordinatör** (`#koordinator`): Akademik takvim yönetimi, Genel bakış.
+- **Şef** (`#sef`): Kurumların özeti (öğretmen, şube, öğrenci, geride
+  kalan şube, bu hafta ders olmayan şube).
+- **Yazılım geliştirici** (`#gelistirici`): Önizleme, Modüller, Öneriler,
+  Sistem.
+- Panelden tanımlanan yeni panellerde, o panele bağlanmış ve bağlantısı
+  olan modüller düğme olarak görünür. `#yonetim` adresi `#zumre`ye gider.
+- Bir bölüm iki panelde çizilebilir (Modüller); düğmeler alanları `id` ile
+  değil kendi kutusunda (`closest`) arar.
+
+13 yoksa (tablo okunamazsa) aşağıdaki eski üç sekme düzeni kullanılır.
+Eski düzende sekme, kişinin o gruptan en az bir yetkisi varsa görünür.
+Adres sonuna `#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açılır.
 
 - **Öğretmen paneli**: Sınıflarım + Bu haftam (sinif_yonet / rapor_kendi),
   Derslerim + Ders seç (ders_sec).
@@ -411,6 +521,28 @@ yoksa Öğrenciler.
   "Sunumum" / "Paylaşılan sunum" düğmesi çıkar.
 - Birden çok kurumda ders veren öğretmen için şube listesinde ve başlıkta
   kurum adı yazar; şube açarken kurum seçilir.
+- 13: Şubelerim tablosu kuruma göre gruplanır (kurum adı ve türü, şubesi
+  olmayan kurum da görünür). İlerleme bölümünde ders günü seçilir ve plan
+  takvime göre yazılır. **Takvim planı** sekmesi: haftalar (tarih, Oturum N
+  ya da ders yok nedeni, işlendi/kayıtsız/bu hafta/planlı/tatil) ve şubeye
+  özel iptal ekleme (öğretmen hastalığı, yağış). Takvim, portfolyo ve
+  sunum sekmeleri modül kapalıysa gizlenir.
+
+### 6.5 Öğrenci Scratch bilgileri (`js/ogrenci.js`, 12–13)
+
+- Öğrenci Hesaplarım sekmesinde Scratch kullanıcı adını ve şifresini
+  kaydeder; Göster/Kopyala ile bakar.
+- **Kim görür**: yalnızca öğrencinin kendisi (sınıf kodu + PIN oturumu) ve
+  şubenin kendi öğretmeni. Zümre başkanı, koordinatör, kurum yöneticisi
+  göremez. Şifre veritabanında **düz metin** durur (öğrenci bakıp
+  hatırlayabilsin diye); bu yüzden PIN 4 hanelidir uyarısı ve gerçek
+  e-posta şifresi girilmemesi öğrenciye söylenir.
+- "scratch.mit.edu profilimi aç": kullanıcı adını panoya kopyalar ve yeni
+  sekmede `https://scratch.mit.edu/users/<ad>/` açar. Giriş yapılmamışsa
+  öğrenci sağ üstteki Giriş Yap'a basar, adı yapıştırır, şifreyi yazar;
+  sonra kendi profilinde kalır. Başka bir siteden scratch.mit.edu'ya
+  otomatik giriş tarayıcı güvenliği gereği **mümkün değildir**.
+- `ogrenci_hesap` modülü kapatılırsa sekme gizlenir ve kayıt durur.
 
 ### 6.4 Sunum (PDF → tahta)
 
@@ -460,6 +592,10 @@ yoksa Öğrenciler.
 
 ## 8. Açık işler
 
+- 13'ün canlı veritabanında çalıştırılması (Fettah'ın onayı bekleniyor).
+- Takvime toplu olay girişi (ör. il genelinde kar tatili için tek tıkla
+  bütün kurumlar) ve dönem tarihlerinin panelden değiştirilmesi.
+
 - Dijital portfolyo (öğrenci ürünleri) modülü.
 - Koordinatör için yazdırılabilir dönem raporu (PDF).
 - Katalog düzenleme ekranı (şimdilik SQL ile).
@@ -473,6 +609,18 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-17** · **Kurumlar, akademik takvim, paneller ve modüller**
+  (`supabase/13_takvim_ve_paneller.sql`, `js/site.js`, `js/hesap.js`,
+  `js/sinif.js`, `js/ogrenci.js`, `kaynak/build.py`):
+  kurum türü (Bilgi Evi / Çocuk Üniversitesi), şube ders günü, zümre
+  başkanının şubenin kurumunu ve öğretmenini değiştirmesi, öğretmen
+  panelinde Kurumlarım ve şubelerim; akademik takvim ve takvim çekirdeği
+  (5.5), Sınıflarım'da Takvim planı sekmesi, raporlar ve uyarılar takvime
+  göre; panellerin `paneller` tablosundan gelmesi, Kurum yöneticisi,
+  Koordinatör, Şef panelleri; modül açma/kapama, panel ve yetki tanımlama,
+  zümrede yetki dağıtma. Öğrenci Scratch düğmesi profil sayfasını yeni
+  sekmede açar. 12 canlıda çalıştırıldı ve iki kural sıkılaştırıldı (5.2).
 
 - **2026-12-16** · **Yönetim Genişletmeleri ve Öğrenci Scratch/Tinkercad Hesap Kasası**
   (`supabase/12_yonetim_ve_hesap_kasasi.sql`, `js/hesap.js`, `js/sinif.js`, `js/ogrenci.js`, `css/site.css`):
