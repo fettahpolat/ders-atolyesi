@@ -165,7 +165,63 @@ function paintTeacher() {
   }
   if (bdg) bdg.hidden = !on;
   document.querySelectorAll('.tonly').forEach(function (el) { el.hidden = !on; });
+  daScratchBaglantilari(on);
   document.dispatchEvent(new CustomEvent('tmode', { detail: on }));
+}
+
+/* Ders sayfalarindaki "Sitede Scratch 3.0 Ac" dugmeleri ogrenci portfolyosuna gider (ogrenci girisi ister).
+   Ogretmen modunda ayni dugmeler ogretmenin kendi Scratch sayfasini (scratch.html) acar. */
+function daScratchBaglantilari(on) {
+  document.querySelectorAll('a[href*="portfolyo.html"][href*="sekme=atolye"], a[data-ogr-href]').forEach(function (a) {
+    if (!a.dataset.ogrHref) a.dataset.ogrHref = a.getAttribute('href');
+    var m = a.dataset.ogrHref.match(/[?&]oturum=([^&]+)/);
+    a.setAttribute('href', on ? daKok() + 'scratch.html' + (m ? '?oturum=' + m[1] : '') : a.dataset.ogrHref);
+  });
+}
+
+/* scratch.html: ogretmen ogrenciden bagimsiz Scratch 3.0 (TurboWarp) acar.
+   Yalnizca ogretmen hesabiyla; kendi Scratch kullanici adi yalnizca bu tarayicida (localStorage) tutulur, sifre tutulmaz. */
+function initScratchOgretmen() {
+  var kapi = document.getElementById('sc-kapi'), km = document.getElementById('sc-kapi-m'), kb = document.getElementById('sc-kapi-b');
+  var ic = document.getElementById('sc-ic');
+  if (!kapi || !ic) return;
+  function kapali(metin) { km.textContent = metin; kb.hidden = false; }
+  function ac() {
+    kapi.hidden = true; ic.hidden = false;
+    var fr = document.getElementById('sc-frame');
+    if (fr && !fr.getAttribute('src')) fr.setAttribute('src', 'https://turbowarp.org/editor?locale=tr');
+    var m = location.search.match(/[?&]oturum=([a-z0-9-]+)/);
+    var geri = document.getElementById('sc-geri');
+    if (m && geri) { geri.href = m[1] + '.html'; geri.hidden = false; }
+    var w = document.getElementById('sc-wrap');
+    function tam() { w.classList.toggle('full'); }
+    document.getElementById('sc-tam').onclick = tam;
+    document.getElementById('sc-tam2').onclick = tam;
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') w.classList.remove('full'); });
+    var giris = document.getElementById('sc-ad'), msg = document.getElementById('sc-msg');
+    try { giris.value = localStorage.getItem('da_ogretmen_scratch') || ''; } catch (e) {}
+    document.getElementById('sc-ac').onclick = function () {
+      var ad = giris.value.trim().replace(/^@/, '');
+      if (ad && !/^[A-Za-z0-9_-]{1,40}$/.test(ad)) { msg.textContent = 'Scratch kullanıcı adında yalnızca harf, rakam, - ve _ olur.'; return; }
+      try { ad ? localStorage.setItem('da_ogretmen_scratch', ad) : localStorage.removeItem('da_ogretmen_scratch'); } catch (e) {}
+      window.open(ad ? 'https://scratch.mit.edu/users/' + encodeURIComponent(ad) + '/' : 'https://scratch.mit.edu/', '_blank', 'noopener');
+      if (ad && navigator.clipboard) {
+        navigator.clipboard.writeText(ad).then(function () { msg.textContent = 'Scratch yeni sekmede açıldı, kullanıcı adın (' + ad + ') kopyalandı.'; },
+          function () { msg.textContent = 'Scratch yeni sekmede açıldı.'; });
+      } else { msg.textContent = 'Scratch yeni sekmede açıldı.'; }
+    };
+  }
+  if (!daAcik()) { kapali('Giriş sistemi bu kopyada kapalı.'); return; }
+  function bak() {
+    if (!DA.ben) { kapali('Bu sayfa öğretmenler içindir. Öğretmen hesabınla giriş yap; öğrenci girişi gerekmez.'); return; }
+    if (!daOgretmenMi()) { kapali('Hesabın henüz öğretmen olarak onaylanmamış. Zümre başkanın onaylayınca bu sayfa açılır.'); kb.hidden = true; return; }
+    ac();
+  }
+  var n = 0, t = setInterval(function () {
+    n++;
+    if (DA.hazir) { clearInterval(t); bak(); }
+    else if (n > 60) { clearInterval(t); kapali('Bağlantı kurulamadı. Sayfayı yenile ya da giriş yap.'); }
+  }, 200);
 }
 
 function paintStudentBar() {

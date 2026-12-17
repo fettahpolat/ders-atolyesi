@@ -423,6 +423,7 @@ kurum olayı girilir.
 | `robotik-yeni.html`, `robotik-yeni-1..32.html` | yalnızca girişli öğretmen (`#ygate` + `tonly`) | 3 yıllık dikey uyumlu (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) ve referans öğretmen PDF'li yeni müfredat taslağı (öğrencilere gizli; katalog.json'a girmez) |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
 | `index.html` | herkes | Girişli öğretmene "Senin haftan" kutusu, üst çubukta aktif öğrenci portfolyo rozeti |
+| `scratch.html?oturum=` | öğretmen (ders_sec, katalog_duzenle, zumre_gor ya da tum_gor) | Öğretmenin öğrenciden bağımsız Scratch 3.0 sayfası: gömülü TurboWarp editörü, tam ekran, kendi scratch.mit.edu profilini yeni sekmede açma (`js/site.js` `initScratchOgretmen`) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
 
 ### 6.1 Panel sekmeleri (`js/hesap.js`)
@@ -544,6 +545,20 @@ yoksa Öğrenciler.
   otomatik giriş tarayıcı güvenliği gereği **mümkün değildir**.
 - `ogrenci_hesap` modülü kapatılırsa sekme gizlenir ve kayıt durur.
 
+### 6.6 Öğretmen Scratch 3.0 (`scratch.html`, `js/site.js`)
+
+- Öğretmen modu açıkken başlıkta **🧩 Scratch 3.0** düğmesi görünür (`.tonly`);
+  `scratch.html` açılır. Öğrenci girişi gerekmez, öğretmen hesabı yeter;
+  hesabı olmayan ya da onaylanmamış kişiye giriş kutusu gösterilir ve editör
+  yüklenmez.
+- Ders sayfalarındaki "Sitede Scratch 3.0 Aç" düğmeleri (portfolyoya,
+  `sekme=atolye`) öğretmen modunda `scratch.html?oturum=<ders>` olur
+  (`daScratchBaglantilari`); öğrenci görünümüne dönünce eski adres geri gelir.
+- Öğretmenin kendi scratch.mit.edu kullanıcı adı yalnızca o tarayıcıda
+  (`localStorage` `da_ogretmen_scratch`) tutulur; şifre hiçbir yerde
+  tutulmaz. Düğme profili yeni sekmede açar ve adı kopyalar. Veritabanı
+  değişikliği yoktur.
+
 ### 6.4 Sunum (PDF → tahta)
 
 - **Neden PDF**: tarayıcı PowerPoint (.pptx) dosyasını kendisi gösteremez.
@@ -610,6 +625,10 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-17** · **Öğretmen Scratch 3.0 sayfası** (`kaynak/build.py`,
+  `js/site.js`, `css/site.css`): öğretmen modunda başlıkta Scratch 3.0
+  düğmesi, öğrenciden bağımsız `scratch.html` (6.6).
 
 - **2026-12-17** · **Kurumlar, akademik takvim, paneller ve modüller**
   (`supabase/13_takvim_ve_paneller.sql`, `js/site.js`, `js/hesap.js`,

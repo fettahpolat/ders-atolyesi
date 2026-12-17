@@ -72,6 +72,7 @@ def header(depth=0, crumbs=None):
   {trail}
   <div class="tctl">
     <a id="obtn" class="olink" href="{p}portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="{p}scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch 3.0 editörünü açar">🧩 Scratch 3.0</a>
     <a class="tbadge" href="{p}panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
@@ -1482,6 +1483,46 @@ def build_portfolyo():
     return page("Öğrenci Profili & Scratch Portfolyosu", body, extra_head=HESAP_CSS,
                 script='<script src="js/hesap.js"></script><script src="js/ogrenci.js"></script><script>initOgrenci();</script>')
 
+def build_scratch():
+    """Ogretmenin ogrenciden bagimsiz Scratch 3.0 atolyesi (js/site.js initScratchOgretmen)."""
+    body = f"""{header(0, [("Panel", "panel.html"), ("Scratch 3.0", None)])}
+<main class="wrap hesap">
+  <section id="sc-kapi" class="pkart">
+    <h1 style="margin:0 0 6px">Öğretmen Scratch 3.0 Atölyesi</h1>
+    <p id="sc-kapi-m" class="note">Yükleniyor…</p>
+    <p id="sc-kapi-b" hidden><a class="btn primary" href="giris.html?geri=scratch.html">Öğretmen Girişi Yap</a></p>
+  </section>
+  <div id="sc-ic" hidden>
+    <section class="pkart">
+      <div class="tw-head">
+        <div><h2 style="margin:0">Scratch 3.0 · Öğretmen</h2>
+          <p class="note" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Projeni <b>Dosya → Bilgisayarına Kaydet</b> ile <code>.sb3</code> olarak sakla.</p></div>
+        <div class="ad-duzen">
+          <a id="sc-geri" class="btn" href="#" hidden>&larr; Oturuma dön</a>
+          <button class="btn" type="button" id="sc-tam">⛶ Tam Ekran</button>
+          <a class="btn" href="https://turbowarp.org/editor?locale=tr" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+        </div>
+      </div>
+      <div id="sc-wrap" class="tw-wrap">
+        <div class="tw-fullbar"><b>Scratch 3.0 · Öğretmen</b><button class="btn" type="button" id="sc-tam2">Tam Ekrandan Çık (ESC)</button></div>
+        <iframe id="sc-frame" class="tw-frame" title="Scratch 3.0 Editörü" allow="clipboard-read; clipboard-write; fullscreen; microphone; camera"></iframe>
+      </div>
+    </section>
+    <section class="pkart">
+      <h2 style="margin:0 0 6px">Kendi scratch.mit.edu hesabım</h2>
+      <p class="note">Kullanıcı adını yaz, düğmeye bas: Scratch yeni sekmede profilinle açılır, kullanıcı adın kopyalanır. Scratch başka bir siteden otomatik girişe izin vermez; açılan sayfada <b>Giriş Yap</b> deyip yapıştırman yeterli. Şifren burada saklanmaz; yalnızca kullanıcı adın bu bilgisayarda hatırlanır.</p>
+      <div class="ad-duzen" style="align-items:center">
+        <input type="text" id="sc-ad" maxlength="40" placeholder="Scratch kullanıcı adın" aria-label="Scratch kullanıcı adın" style="min-width:220px">
+        <button class="btn primary" type="button" id="sc-ac">🌐 scratch.mit.edu hesabımı aç ↗</button>
+      </div>
+      <p id="sc-msg" class="note" role="status"></p>
+    </section>
+  </div>
+</main>
+{FOOT}"""
+    return page("Öğretmen Scratch 3.0", body, extra_head=HESAP_CSS,
+                script='<script>initScratchOgretmen();</script>')
+
 HESAP_CSS = """<style>
 .hesap{max-width:980px}
 .hkart,.pkart{background:var(--paper,#fff);border:1px solid var(--line,#ddd);border-radius:16px;padding:20px 22px;margin:18px 0}
@@ -1910,6 +1951,7 @@ def main():
     files["rapor.html"] = build_rapor()
     files["portfolyo.html"] = build_portfolyo()
     files["sunum.html"] = build_sunum()
+    files["scratch.html"] = build_scratch()
     files["js/ayarlar.js"] = build_ayarlar()
     files["supabase/02_katalog.sql"] = build_katalog_sql()
     files["katalog.json"] = build_katalog_json()

@@ -851,3 +851,5 @@ body:not(.tmode) .flow{display:none}
 
 
 
+.tlink.tsc{font-size:14px;padding:5px 12px;color:#4c1d95;border-color:#c4b5fd;background:#f5f3ff}
+.tlink.tsc:hover{color:#2e1065;border-color:#7c3aed}
