@@ -1379,3 +1379,10 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .dp-sk{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--ac,var(--marka));border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none}
 .dp-sk:hover{border-color:var(--marka);box-shadow:0 2px 8px rgba(15,27,45,.08)}
 .dp-sk b{font-size:17px}.dp-sk span{font-size:14px;color:var(--mut)}
+
+/* Öğretmenin öğrenci görünümü (MIMARI 6.13): üstte salt okunur şeridi */
+.gor-serit{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  background:#fef3c7;color:#78350f;border-bottom:1px solid #f59e0b;padding:8px 16px;font-size:14px}
+.gor-serit button{background:#fff;border:1px solid #d97706;color:#78350f;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer}
+.salt-okunur form{opacity:.75}
+.salt-okunur .gor-not{opacity:1;font-weight:600;color:#78350f}

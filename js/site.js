@@ -98,6 +98,55 @@ function initBoard() {
    Kim hangi notu gorebilir kuralini veritabani uygular. */
 var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: null };
 
+/* ---------- Öğretmenin öğrenci görünümü (17, docs/MIMARI.md 6.13) ----------
+   Öğretmen Sınıflarım'da "Profilini aç" deyince yeni sekmede portfolyo.html?gorunum=<öğrenci> açılır.
+   Yalnız bu sekmede: sessionStorage 'da_gorunum' = {id, ad, ders, kurum, sube}. Öğrencinin PIN'i ya da
+   token'ı kullanılmaz; veri öğretmenin kendi oturumuyla salt okunur ogt_ogrenci_* RPC'lerinden gelir
+   (yalnız şubenin kendi öğretmeni). Bu sekmede site öğrenci gibi görünür, hiçbir şey yazılmaz.
+   Personel sayfası açılınca görünüm kendiliğinden biter. */
+var DA_GOR_ANAHTAR = 'da_gorunum';
+var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum)\.html$/;
+function daGorunum() {
+  try { var g = JSON.parse(sessionStorage.getItem(DA_GOR_ANAHTAR) || 'null'); return g && g.id ? g : null; } catch (e) { return null; }
+}
+function daGorunumYaz(g) { try { g ? sessionStorage.setItem(DA_GOR_ANAHTAR, JSON.stringify(g)) : sessionStorage.removeItem(DA_GOR_ANAHTAR); } catch (e) {} }
+function daGorunumBitir() { daGorunumYaz(null); }
+/* Görünüm yalnız öğretmen oturumu varken geçerlidir (oturum yoksa ya da henüz bilinmiyorsa son girişe bakılır). */
+function daGorunumAktif() {
+  if (!daGorunum()) return false;
+  if (DA.hazir) return !!DA.ben;
+  try { return localStorage.getItem('da_yan_ogt') === '1'; } catch (e) { return false; }
+}
+function daGorunumKapat() {
+  daGorunumBitir();
+  try { window.close(); } catch (e) {}
+  /* Sekme bir bağlantıyla açılmadıysa tarayıcı kapatmaz: öğretmen Sınıflarım'a döner. */
+  setTimeout(function () { location.href = daKok() + 'sinif.html'; }, 150);
+}
+function daGorunumSerit() {
+  var el = document.getElementById('da-gor-serit'), g = daGorunum();
+  if (!g || !daGorunumAktif() || document.body.classList.contains('boardpage')) { if (el) el.parentNode.removeChild(el); document.body.classList.remove('gorunum'); return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = 'da-gor-serit'; el.className = 'gor-serit'; el.setAttribute('role', 'status');
+    var top = document.querySelector('header.top');
+    if (top && top.parentNode) top.parentNode.insertBefore(el, top.nextSibling); else document.body.insertBefore(el, document.body.firstChild);
+    el.addEventListener('click', function (e) { if (e.target.closest('[data-gor-kapat]')) daGorunumKapat(); });
+  }
+  el.innerHTML = '<span>👁 <b>' + daHx(g.ad || 'Öğrenci') + '</b> öğrencisinin görünümü · salt okunur, hiçbir şey kaydedilmez</span>' +
+    '<button type="button" class="btn" data-gor-kapat="1">Görünümü kapat ✕</button>';
+  document.body.classList.add('gorunum');
+}
+(function () {
+  try {
+    var sayfa = location.pathname.split('/').pop() || 'index.html';
+    var m = location.search.match(/[?&]gorunum=([0-9a-f-]{36})(?:&|$)/i);
+    if (m && sayfa === 'portfolyo.html') {
+      var g = daGorunum();
+      if (!g || g.id !== m[1].toLowerCase()) daGorunumYaz({ id: m[1].toLowerCase() });
+    } else if (DA_PERSONEL_SAYFA.test(sayfa)) daGorunumBitir();
+  } catch (e) {}
+})();
+
 /* Yetki: kisinin hesabi aktif mi ve bu yetkisi var mi (ekrani cizmek icin;
    asil denetimi veritabani kurallari yapar). Yetki kodlari: docs/MIMARI.md */
 function daYetki(p, k) { return !!(p && p.durum === 'aktif' && (p.yetkiler || []).indexOf(k) >= 0); }
@@ -171,7 +220,11 @@ function daBen() {
     });
   });
 }
-function daGizlendi() { try { return sessionStorage.getItem('dagiz') === '1'; } catch (e) { return false; } }
+/* Girişli personel mi (oturum henüz okunmadıysa son girişe bakar; yalnız ekran için). */
+function daPersonelGibi() {
+  if (DA.hazir) return !!DA.ben;
+  try { return localStorage.getItem('da_yan_ogt') === '1'; } catch (e) { return false; }
+}
 function daOgretmenMi() { return daHerhangi(DA.profil, ['ders_sec', 'katalog_duzenle', 'zumre_gor', 'tum_gor']); }
 
 function tOn() { return DA.t; }
@@ -180,11 +233,14 @@ function paintTeacher() {
   var on = tOn();
   document.body.classList.toggle('tmode', on);
   var btn = document.getElementById('tbtn'), bdg = document.querySelector('.tbadge');
+  /* Girişli kişide üst sağda "öğretmen/öğrenci modu" yazısı ya da düğmesi yok (Dec 18). Öğrencinin
+     gözünden bakmak için Sınıflarım'da öğrencinin "Profilini aç" düğmesi var (6.13).
+     Ziyaretçide bu düğme öğretmen girişine götürür. */
   if (btn) {
-    btn.textContent = on ? 'Öğrenci görünümü' : (DA.ben ? (daOgretmenMi() ? 'Öğretmen görünümü' : 'Panel') : 'Öğretmen');
-    btn.classList.toggle('on', on);
+    btn.textContent = 'Öğretmen';
+    btn.hidden = daPersonelGibi();
   }
-  if (bdg) bdg.hidden = !on;
+  if (bdg) bdg.hidden = true;
   document.querySelectorAll('.tonly').forEach(function (el) { el.hidden = !on; });
   daScratchBaglantilari(on);
   document.dispatchEvent(new CustomEvent('tmode', { detail: on }));
@@ -283,6 +339,8 @@ function daMufredatKapisi(tur) {
     dz.innerHTML = '<a class="btn primary" href="index.html">Ana sayfa</a> <a class="btn" href="portfolyo.html">Portfolyom</a>';
   }
   function bak() {
+    var gor = daGorunumAktif() ? daGorunum() : null;
+    if (gor && gor.ders) { ogrenciGoster(gor); return; }
     if (DA.ben && DA.profil && DA.profil.durum === 'aktif') { ac(); return; }
     var o = ogrenci();
     if (o) { ogrenciGoster(o); return; }
@@ -299,6 +357,13 @@ function paintStudentBar() {
   if (DA.hazir && document.getElementById('da-yan')) { daYanCiz(); daYanSayGetir(); }
   var ob = document.getElementById('obtn');
   if (!ob) return;
+  var g = daGorunumAktif() ? daGorunum() : null;
+  if (g) {
+    ob.hidden = false; ob.textContent = (g.ad || 'Öğrenci') + ' · Portfolyom'; ob.classList.add('on');
+    ob.setAttribute('href', daKok() + 'portfolyo.html');
+    return;
+  }
+  ob.hidden = daPersonelGibi();
   try {
     var o = JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null');
     if (o && o.ad && localStorage.getItem('da_ogr_token')) {
@@ -338,6 +403,7 @@ function daYanUygun() {
   return !!document.querySelector('header.top') && !document.body.classList.contains('boardpage');
 }
 function daYanKim() {
+  if (daGorunumAktif()) return 'ogrenci';
   if (DA.ben) return 'ogretmen';
   try { if (localStorage.getItem('da_ogr_token')) return 'ogrenci'; } catch (e) {}
   try { if (!DA.hazir && localStorage.getItem('da_yan_ogt') === '1') return 'ogretmen'; } catch (e) {}
@@ -349,7 +415,8 @@ function daYanCiz() {
   var dersler = Array.prototype.map.call(document.querySelectorAll('#da-dersler a'), function (a) {
     return { href: a.getAttribute('href'), ad: a.textContent, kod: a.dataset.ders };
   });
-  var ozet = null; try { ozet = JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null'); } catch (e) {}
+  var gor = daGorunumAktif() ? daGorunum() : null;
+  var ozet = gor; if (!gor) { try { ozet = JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null'); } catch (e) {} }
   function ogeler(liste) {
     return liste.map(function (x) {
       var aktif = x.esle ? x.esle.test(sayfa + location.search + location.hash) : sayfa === x.href.split(/[?#]/)[0];
@@ -384,7 +451,8 @@ function daYanCiz() {
   var foto = kim === 'ogretmen' && DA.gercek && /^data:image\/(jpeg|png|webp);base64,/.test(DA.gercek.foto || '') ? '<img class="yan-foto" src="' + DA.gercek.foto + '" alt="">' : daIkon('kisi');
   var alt = kim === 'ziyaretci' ? '' : '<div class="yan-alt">' + (kim === 'ogretmen' ? '<a class="yan-kim" href="' + kok + 'profil.html" title="Profilim">' : '<div class="yan-kim">') + foto + '<span><b>' + daHx(kimAd) + '</b><small>' +
     (kim === 'ogretmen' ? (DA.profil && DA.profil._rolAd ? daHx(DA.profil._rolAd) : 'Öğretmen') : (ozet && ozet.kurum ? daHx(ozet.kurum) : 'Öğrenci')) +
-    '</small></span>' + (kim === 'ogretmen' ? '</a>' : '</div>') + '<button type="button" class="yan-oge yan-cik" data-yan-cikis="' + kim + '">' + daIkon('cikis') + '<span>Çıkış yap</span></button></div>';
+    '</small></span>' + (kim === 'ogretmen' ? '</a>' : '</div>') + (gor ? '<button type="button" class="yan-oge yan-cik" data-yan-cikis="gorunum">' + daIkon('cikis') + '<span>Görünümü kapat</span></button></div>'
+      : '<button type="button" class="yan-oge yan-cik" data-yan-cikis="' + kim + '">' + daIkon('cikis') + '<span>Çıkış yap</span></button></div>');
   var logo = document.querySelector('header.top .brand');
   var yan = document.getElementById('da-yan');
   if (!yan) {
@@ -415,7 +483,7 @@ function daYanSay(n) {
 }
 function daYanSayGetir() {
   var kim = daYanKim();
-  if (!daAcik() || kim === 'ziyaretci') return;
+  if (!daAcik() || kim === 'ziyaretci' || daGorunumAktif()) return;
   daSupa().then(function (sb) {
     if (kim === 'ogretmen') {
       return sb.rpc('ogt_mesaj_ozet').then(function (r) {
@@ -437,7 +505,7 @@ function daYanSayGetir() {
 var DA_ZIL = { ozet: null, n: 0, baslik: '' };
 function daZilKur() {
   var kim = daYanKim(), z = document.getElementById('da-zil');
-  if (!daYanUygun() || kim === 'ziyaretci') { if (z) z.parentNode.removeChild(z); return null; }
+  if (!daYanUygun() || kim === 'ziyaretci' || daGorunumAktif()) { if (z) z.parentNode.removeChild(z); return null; }
   if (z) { z.dataset.kim = kim; return z; }
   var yer = document.querySelector('header.top .tctl') || document.querySelector('header.top');
   if (!yer) return null;
@@ -492,6 +560,7 @@ function daZilZamanla() {
   DA_ZIL.zaman = setInterval(function () { if (!document.hidden) daYanSayGetir(); }, 30000);
 }
 function daYanCikis(kim) {
+  if (kim === 'gorunum') { daGorunumKapat(); return; }
   if (kim === 'ogrenci') {
     var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); } catch (e) {}
     var git = function () { location.href = daKok() + 'portfolyo.html'; };
@@ -500,6 +569,7 @@ function daYanCikis(kim) {
     return;
   }
   try { localStorage.removeItem('da_yan_ogt'); localStorage.removeItem('da_yan_ders'); } catch (e) {}
+  daGorunumBitir();
   if (typeof daOnizBitir === 'function') daOnizBitir();
   if (typeof daRolSil === 'function') daRolSil();
   daSupa().then(function (sb) { return sb.auth.signOut(); }).then(function () { location.href = daKok() + 'giris.html'; }, function () { location.href = daKok() + 'giris.html'; });
@@ -510,22 +580,22 @@ function initTeacherBar() {
   var btn = document.getElementById('tbtn');
   paintTeacher();
   paintStudentBar();
+  daGorunumSerit();
   if (btn) btn.onclick = function () {
     if (!daAcik()) { location.href = daKok() + 'giris.html'; return; }
     if (!DA.ben) { location.href = daKok() + 'giris.html?geri=' + encodeURIComponent(location.pathname.split('/').pop() + location.search); return; }
-    if (!daOgretmenMi()) { location.href = daKok() + 'panel.html'; return; }
-    try { DA.t ? sessionStorage.setItem('dagiz', '1') : sessionStorage.removeItem('dagiz'); } catch (e) {}
-    DA.t = !DA.t; paintTeacher();
+    location.href = daKok() + 'panel.html';
   };
   if (!daAcik()) return;
   daBen().then(function (r) {
     DA.ben = r.ben; DA.gercek = r.profil; DA.profil = daRolProfil(r.profil); DA.hazir = true;
-    DA.t = daOgretmenMi() && !daGizlendi();
+    if (!DA.ben) daGorunumBitir();
+    DA.t = daOgretmenMi() && !daGorunumAktif();
     try { if (DA.ben) localStorage.setItem('da_yan_ogt', '1'); else { localStorage.removeItem('da_yan_ogt'); localStorage.removeItem('da_yan_ders'); } } catch (e) {}
     daYanCiz(); daYanSayGetir(); daZilZamanla();
-    paintTeacher();
+    paintTeacher(); paintStudentBar(); daGorunumSerit();
     document.dispatchEvent(new CustomEvent('dahazir'));
-  }, function () { DA.hazir = true; daYanCiz(); paintTeacher(); });
+  }, function () { DA.hazir = true; daGorunumBitir(); daYanCiz(); paintTeacher(); paintStudentBar(); daGorunumSerit(); });
 }
 
 /* ---------- ogretmenin kendi haftasi ----------

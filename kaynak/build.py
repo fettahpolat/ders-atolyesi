@@ -74,7 +74,6 @@ def header(depth=0, crumbs=None):
   <div class="tctl">
     <a id="obtn" class="olink" href="{p}portfolyo.html">Öğrenci</a>
     <a class="tlink tsc tonly" href="{p}scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
-    <a class="tbadge" href="{p}panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
 </header>"""

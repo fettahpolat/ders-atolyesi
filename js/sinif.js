@@ -753,6 +753,7 @@ function initSinif() {
         '<td>' + (bilgiHtml || '<span class="pbos">—</span>') + '</td>' +
         (pinVar ? '<td><code style="font-size:15px;font-weight:800;letter-spacing:.12em">' + hx(o.pin || '—') + '</code></td>' : '<td>—</td>') +
         '<td class="act"><button class="btn' + (acik ? ' primary' : '') + '" data-a="ogr-duzen" data-id="' + o.id + '" type="button">' + (acik ? 'Kapat' : 'Düzenle') + '</button> ' +
+        (o.aktif ? '<a class="btn" href="portfolyo.html?gorunum=' + encodeURIComponent(o.id) + '" target="_blank" rel="noopener" title="Öğrencinin gördüğü siteyi yeni sekmede, salt okunur aç">👁 Profilini aç</a> ' : '') +
         (o.aktif
           ? '<button class="btn" data-a="ogr-cikar" data-id="' + o.id + '" type="button">Çıkar</button>'
           : '<button class="btn" data-a="ogr-geri" data-id="' + o.id + '" type="button">Geri al</button>') + '</td></tr>' + duzenSatir;
