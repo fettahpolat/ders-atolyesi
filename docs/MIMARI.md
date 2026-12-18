@@ -83,7 +83,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/15_profil.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `profiller.telefon` ve `profiller.foto` (kırpılmış JPEG/PNG/WEBP veri adresi, en çok 200 KB); kişi profilinde yalnız `ad_soyad`, `telefon`, `foto` sütunlarını güncelleyebilir (sütun izni) |
 | `supabase/16_tanitim.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `tanitim_yonet` yetkisi; `tanitim_bolumleri` (6 sabit bölüm, açık/kapalı, sıra, başlık, metin, ayar) ve `tanitim_ogeleri` (görsel, başarı, duyuru); herkese açık `tanitim` dosya kovası (görsel/video, dosya başı 50 MB). Okuma herkese (yalnız açıklar), yazma `tanitim_yoneticisi()` |
 | `supabase/17_kurum_subeleri.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Kurum şubeleri: `subeler.ogretmen_id` ve `ders_id` boş olabilir (atanmamış şube); `sube_kur` yetkisi; `kurumda_sube_kurar_mi`, `subeyi_kurar_mi`; RPC `kurum_sube_verisi`, `kurum_sube_kaydet`, `sube_ata`, `kurum_sube_sil`; kurum yetkilisine şube ve öğrenci okuma/yazma kuralları. Veri taşımaz, mevcut şubeler aynen kalır |
-| `supabase/19_ogretmen_sube_al.sql` | **Canlıda değil, Fettah'ın onayını bekliyor.** Öğretmen kendine şube alır: `ogretmen_sube_secenekleri()` (öğretmen üyesi olduğu kurumlar ve boş şubeleri), `ogretmen_sube_al(p_sube, p_ders)` (boş şube + onaylı ders; yoklaması başka derse ait şubede reddeder), `ogretmen_sube_birak(p_sube)` (yalnız yoklamasız kendi şubesi); `sube_sinif_kodu_guncelle` kurum yetkilisine de açılır. Tablo ya da veri değişmez (4.5) |
+| `supabase/19_ogretmen_sube_al.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmen kendine şube alır: `ogretmen_sube_secenekleri()` (öğretmen üyesi olduğu kurumlar ve boş şubeleri), `ogretmen_sube_al(p_sube, p_ders)` (boş şube + onaylı ders; yoklaması başka derse ait şubede reddeder), `ogretmen_sube_birak(p_sube)` (yalnız yoklamasız kendi şubesi); `sube_sinif_kodu_guncelle` kurum yetkilisine de açılır. Tablo ya da veri değişmez (4.5) |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -409,7 +409,7 @@ kurum yöneticisini de kapsar.
 - `sube_ata(p_sube, p_ogretmen, p_ders, p_baslangic, p_ders_gunu)`.
 - `kurum_sube_sil(p_sube)`: yalnız boş şube.
 
-19 ile gelenler (4.5, canlıda değil):
+19 ile gelenler (4.5, canlıda):
 
 - `ogretmen_sube_secenekleri()`: öğretmen üyesi olunan aktif kurumlar ve
   boş şubeleri (id, ad, ders günü, öğrenci sayısı).
@@ -470,7 +470,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 ### 5.4 SQL çalıştırma sırası
 
 Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19`.
-19 canlıda değil (onay bekliyor). Yerel Postgres'te denendi: kurum yöneticisi sınıf kodunu değiştirir; öğretmen yalnız üyesi olduğu kurumun boş şubelerini görür; onaysız dersle alamaz; aldığı şubeyi ve öğrencilerini görür, ikinci kez alamaz; başka öğretmen aynı şubeyi alamaz, bırakamaz, kodunu değiştiremez; kurumda olmayan öğretmen hiçbir şey görmez; bırakınca şube boşa düşer; yoklamalı şube bırakılamaz; anon çağıramaz.
+19 canlıda (2026-12-18, Fettah'ın onayıyla; 8 şube ve 2 yoklama aynen duruyor; anon çağıramaz; Fettah'ta 2 kurum görünüyor). Önce yerel Postgres'te denendi: kurum yöneticisi sınıf kodunu değiştirir; öğretmen yalnız üyesi olduğu kurumun boş şubelerini görür; onaysız dersle alamaz; aldığı şubeyi ve öğrencilerini görür, ikinci kez alamaz; başka öğretmen aynı şubeyi alamaz, bırakamaz, kodunu değiştiremez; kurumda olmayan öğretmen hiçbir şey görmez; bırakınca şube boşa düşer; yoklamalı şube bırakılamaz; anon çağıramaz.
 18 canlıda (2026-12-18); kontrol: kendi öğretmeni profil, mesaj ve proje dosyasını okur; başka öğretmen üçünde de reddedilir, anon çağıramaz; giriş yoklaması ve mesajın okundu bilgisi değişmez; işlem kaydına düşer (geri alındı).
 17 canlıda (2026-12-18, Fettah'ın onayıyla; 8 mevcut şube ve yoklamalar aynen duruyor). Önce yerel Postgres'te denendi: kurum yöneticisi kendi kurumunda şube açar, başka kurumda açamaz; öğrenci ekler; kurumda olmayan öğretmeni atayamaz; atanan öğretmen şubeyi ve öğrencilerini görür, başkası göremez; yoklamalı şubenin dersi değişmez; dolu şube silinmez; anon çağıramaz; atanmamış şubeye öğrenci girişi yok. Tekrar çalıştırılabilir.
 16 canlıda (2026-12-18); kontrol: anon yalnız açık bölümleri okur, öğretmen bölüm güncelleyemez (0 satır), zümre başkanı bölüm açar ve öğe ekler, işlem kaydına düşer (geri alındı).
@@ -1156,7 +1156,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - **2026-12-18** · **Şubeler yalnız şube ve öğrenci; öğretmen şubeyi
   Derslerim'den kendine alır** (`js/subeler.js`, `js/plan.js`,
   `js/sinif.js`, `css/site.css`, `supabase/19_ogretmen_sube_al.sql`
-  canlıda değil): Şubeler sayfasından ders/öğretmen atama kalktı; öğrenci
+  canlıda): Şubeler sayfasından ders/öğretmen atama kalktı; öğrenci
   ekleme, düzenleme, PIN, Excel, giriş kartları ve sınıf kodu geldi.
   Derslerim'de öğretmen kurumunu, onaylı dersini ve boş şubeyi seçip
   kendine alır, yoklamasız şubeyi bırakabilir (4.5, 6.11).
