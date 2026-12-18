@@ -57,6 +57,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/blockly/` | Blockly 12.5.1 (Apache-2.0, `LICENSE`, `KAYNAK.txt`); blok düzenleyici. Sitenin içinde, dış servise bağlı değil |
 | `css/blok.css` | Blok Atölyesi stili (elle) |
 | `js/plan.js` | Ders planı sayfası (`dersplan.html`): sol menüdeki "Derslerim"den açılır; akademik takvime göre bu hafta, anlatma günü, gelecek hafta ve şubenin dönem takvimi (6.11) |
+| `js/tanitim.js` | Tanıtım anasayfası: girişsiz ziyaretçiye `index.html`de açık bölümleri çizer (`daTanitimAnasayfa`); zümre panelinde "Tanıtım sayfası" yönetimi (`daTanitimYonet`) (6.12) |
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
@@ -76,6 +77,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/13_takvim_ve_paneller.sql` | Kurum türü, şube ders günü ve `sube_yonet`; akademik takvim (`takvim_olaylari`, `takvim_durumu`); paneller, modüller, yetki tanımlama ve `yetki_dagit`; Şef unvanı |
 | `supabase/14_mesajlasma_ve_kurum_kilidi.sql` | Canlıda (2026-12-17, Fettah'ın onayıyla). Öğrenci girişinde kurum kilidi (`ogr_giris` kurumu da denetler); öğrenci–öğretmen mesajlaşması (`mesajlar`, `mesaj_dosya`, `mesaj` modülü) ve RPC'leri |
 | `supabase/15_profil.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `profiller.telefon` ve `profiller.foto` (kırpılmış JPEG/PNG/WEBP veri adresi, en çok 200 KB); kişi profilinde yalnız `ad_soyad`, `telefon`, `foto` sütunlarını güncelleyebilir (sütun izni) |
+| `supabase/16_tanitim.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `tanitim_yonet` yetkisi; `tanitim_bolumleri` (6 sabit bölüm, açık/kapalı, sıra, başlık, metin, ayar) ve `tanitim_ogeleri` (görsel, başarı, duyuru); herkese açık `tanitim` dosya kovası (görsel/video, dosya başı 50 MB). Okuma herkese (yalnız açıklar), yazma `tanitim_yoneticisi()` |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -176,6 +178,7 @@ Rol sistemi yoktur; her kişinin profilinde üç alan vardır:
 | `yetki_dagit` | Zümre başkanı | Kendi zümresindeki kişilere **kendi sahip olduğu** yetkileri verip almak (13) |
 | `sube_yonet` | Zümre başkanı | Zümresindeki şubelerin kurumunu, öğretmenini, ders gününü, başlangıcını değiştirmek (13) |
 | `takvim_yonet` | Koordinatör | Akademik takvime genel ya da kurum olayı eklemek/silmek (13) |
+| `tanitim_yonet` | Zümre başkanı | Girişsiz ziyaretçinin gördüğü tanıtım anasayfasını yönetmek: bölüm aç/kapa, sıra, video, görsel, başarı, duyuru (16) |
 | `modul_yonet` | Yazılım geliştirici | Modül açıp kapamak, panel ve yeni yetki tanımlamak (13) |
 
 13'ten sonra panelden yeni yetki tanımlanabilir (`yetkiler.yerlesik = false`);
@@ -394,7 +397,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16`.
+16 canlıda (2026-12-18); kontrol: anon yalnız açık bölümleri okur, öğretmen bölüm güncelleyemez (0 satır), zümre başkanı bölüm açar ve öğe ekler, işlem kaydına düşer (geri alındı).
 15 canlıda (2026-12-18); kontrol: authenticated rolü yalnız ad_soyad/telefon/foto güncelleyebilir, yetkiler/unvan/durum reddedilir.
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
@@ -451,7 +455,7 @@ kurum olayı girilir.
 | `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
 | `robotik-yeni.html`, `robotik-yeni-1..32.html` | yalnızca girişli öğretmen (`#ygate` + `tonly`) | 3 yıllık dikey uyumlu (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) ve referans öğretmen PDF'li yeni müfredat taslağı (öğrencilere gizli; katalog.json'a girmez) |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
-| `index.html` | herkes (müfredat girişliye) | Giriş yapmayana yalnız giriş kapısı; öğretmen/personel her şeyi, öğrenci yalnız kendi kurumunun derslerini görür (6.0). Girişli öğretmene "Senin haftan" kutusu, üst çubukta öğrenci portfolyo rozeti |
+| `index.html` | herkes (müfredat girişliye) | Giriş yapmayana tanıtım sayfası (6.12; tablo okunamazsa yalnız giriş kapısı); öğretmen/personel her şeyi, öğrenci yalnız kendi kurumunun derslerini görür (6.0). Girişli öğretmene "Senin haftan" kutusu, üst çubukta öğrenci portfolyo rozeti |
 | `tasarim.html`, `dijital.html`, `robotik.html` … | girişli | Ders sayfası: müfredat kapının arkasında; öğrenci yalnız kendi kurumundaki dersi açar (6.0) |
 | `scratch.html?oturum=` | öğretmen (ders_sec, katalog_duzenle, zumre_gor ya da tum_gor) | Öğretmenin öğrenciden bağımsız Scratch 3.0 sayfası: gömülü TurboWarp editörü, tam ekran, kendi scratch.mit.edu profilini yeni sekmede açma (`js/site.js` `initScratchOgretmen`) |
 | `portfolyo.html` › Öğretmenime Yaz | öğrenci | Kendi öğretmeniyle mesajlaşma ve dosya gönderme (6.7) |
@@ -926,7 +930,7 @@ yoksa Öğrenciler.
   yalnız hiç dersi yoksa ya da `katalog_duzenle`/`zumre_gor`/`tum_gor`
   yetkisi varsa "Tüm dersler" adıyla görünür. **Giriş yapılmamışken** sol
   menüde yalnız "Giriş yap" vardır (öğrenci girişi bağlantısı `giris.html`
-  içinde).
+  içinde); anasayfa ona tanıtım sayfasını gösterir (6.12).
   Okunmamış mesaj sayısı `daYanSayGetir` ile (öğretmen `ogt_mesaj_ozet`,
   öğrenci `ogr_mesaj_okunmamis`); aynı sayı üst çubuktaki zilde (6.7). Çıkış menünün altındadır.
   Telefonda (≤900 px) menü gizlenir, üst çubuktaki ☰ ile kayarak açılır.
@@ -935,6 +939,31 @@ yoksa Öğrenciler.
   bölüm düğmeleri (Tümü, Sınıflarım, Mesajlar…) artık içeriğin üstünde
   yatay çubuktur (`.pmenu`, `kaynak/build.py`).
 - Tahta sayfaları (`tahta-*`, `ogrenci-*`, `sunum.html`) menüsüz kalır.
+
+### 6.12 Tanıtım anasayfası (16, `js/tanitim.js`)
+
+- **Ziyaretçi** (giriş yok, öğrenci jetonu yok): `index.html` sabit
+  karşılama ve giriş kutusunu gizler, `#ana-tanitim` içine açık bölümleri
+  `sira` sırasıyla çizer: *Karşılama* (başlık, yazı, öğrenci/öğretmen girişi
+  düğmeleri), *Tanıtım videosu* (YouTube `youtube-nocookie` gömme ya da
+  `tanitim` kovasındaki MP4/WEBM), *Görseller* (galeri), *Başarılar*
+  (tarih, görsel, bağlantı), *Verilen dersler* (derlemenin sayfaya koyduğu
+  `window.DA_TANITIM_DERSLER`, `ayar.gizli` listesindekiler hariç; ders
+  sayfasına bağlantı yok), *Duyurular*. Tablo yoksa, okunamazsa ya da açık
+  bölüm yoksa eski karşılama ve giriş kutusu kalır.
+- **Önizleme**: girişliyken `index.html?tanitim=1` ziyaretçi görünümünü gösterir.
+- **Yönetim**: zümre paneli › "Tanıtım sayfası" (`hesap.js` `bolumTanitim`
+  yer tutucu koyar, `ciz()` sonunda `daTanitimYonet` doldurur; olayları
+  kendi `data-tn-*` öznitelikleriyle dinler). Bölüm aç/kapa anahtarı,
+  ↑↓ sıra, Düzenle (başlık, metin; videoda kaynak seçimi ve dosya yükleme;
+  derslerde gösterilecek dersler), öğe ekle / gizle / sırala / sil.
+  Görsel tarayıcıda en çok 1600 px JPEG'e küçültülür; dosya adı rastgele
+  uuid. Öğe silinince görseli de kovadan silinir.
+- **İzin**: okuma herkese (yalnız açıklar; yönetici hepsini görür). Yazma
+  ve dosya yükleme/silme `tanitim_yoneticisi()` = aktif ve
+  (`tanitim_yonet` ya da tam yetkili). Bölüm `ayar`ı yalnız `kaynak`, `yol`,
+  `url`, `gizli` anahtarlarını alır, tetikleyici denetler. Her değişiklik
+  işlem kaydına düşer.
 
 ### 6.11 Ders planı: Derslerim → `dersplan.html` (`js/plan.js`)
 
@@ -1009,6 +1038,12 @@ Yeni tablo yok; 13'teki `takvim_durumu` (5.5) ile `subeler`, `oturumlar`,
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-18** · **Tanıtım anasayfası ve zümre panelinden yönetimi**
+  (`supabase/16_tanitim.sql` canlıda, `js/tanitim.js`, `js/hesap.js`,
+  `kaynak/build.py`, `css/site.css`): girişsiz ziyaretçi anasayfada
+  karşılama, tanıtım videosu, görseller, başarılar, verilen dersler ve
+  duyuruları görür; zümre başkanı her bölümü panelden açıp kapatır,
+  sıralar, içerik ve dosya ekler (6.12). Yeni yetki `tanitim_yonet`.
 - **2026-12-18** · **Sol menüde Derslerim, ders planı sayfası, ziyaretçiye
   yalnız Giriş yap** (`js/site.js`, `js/plan.js`, `kaynak/build.py`,
   `css/site.css`): öğretmen menüsünde kendi şubeleri; tıklayınca

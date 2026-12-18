@@ -456,6 +456,7 @@ function initHesapPanel() {
                                        ['Müfredat', bolumMufredatArsiv()],
                                        ['Kişiler ve yetkiler', bolumYetkiDagit()], ['Kişiler ve yetkiler', bolumKisiler()], ['Kişiler ve yetkiler', bolumUnvanlar()],
                                        ['Takvim', bolumTakvimYonet()],
+                                       ['Tanıtım sayfası', bolumTanitim()],
                                        ['Sistem', bolumModuller()], ['Sistem', bolumKayit()]]; },
     kurum:       function () { return [['Kurumum', bolumKurumum()], ['Takvim', Y('takvim_yonet') && ROL !== 'kurum' ? '' : bolumTakvimYonet()]]; },
     koordinator: function () { return [['Takvim', bolumTakvimYonet()], ['Genel bakış', bolumGenel()], ['Kayıtlar', panelGorur('zumre') && !ROL ? '' : bolumKayit()]]; },
@@ -540,6 +541,7 @@ function initHesapPanel() {
           !el.hasAttribute('data-tk-gun') && !el.hasAttribute('data-tk-ay') && !el.hasAttribute('data-tk-git') && !el.hasAttribute('data-tk-kapat') && !el.hasAttribute('data-tk-kapsam') &&
           !el.hasAttribute('data-kurum-sec') && !el.hasAttribute('data-kurum-duzenle')) el.disabled = true;
     });
+    if (!ONIZ && window.daTanitimYonet) kok.querySelectorAll('[data-tn-kok]').forEach(function (el) { daTanitimYonet(el, sb); });
     yuk.hidden = true; kok.hidden = false;
   }
   /* Sol menü: üstte rol seçimi (birden çok sayfa varsa), altında kategorilere ayrılmış bölümler.
@@ -1241,6 +1243,12 @@ function initHesapPanel() {
       '<div class="tk-pbas"><h3>' + hx(tkUzun(t)) + '</h3><button type="button" class="btn" data-tk-kapat aria-label="Kapat">Kapat</button></div>' +
       durum + (kartlar || '<p class="pbos">Bu gün için takvimde olay yok.</p>') + ekle +
       (!yt.kapsamlar.length ? '<p class="note">Takvimi yalnız koordinatör, zümre başkanı ya da kurum yöneticisi değiştirir.</p>' : '') + '</div>';
+  }
+  /* Tanıtım anasayfası yönetimi (16, js/tanitim.js): içerik ciz() sonunda daTanitimYonet ile dolar */
+  function bolumTanitim() {
+    if (!Y('tanitim_yonet') && !Y('yetki_yonet')) return '';
+    if (ONIZ) return '<section class="pkart"><h2>Tanıtım sayfası</h2><p class="pbos">Önizlemede tanıtım yönetimi gösterilmez.</p></section>';
+    return '<section class="pkart tn-yonet" data-tn-kok><h2>Tanıtım sayfası</h2><p class="note">Yükleniyor…</p></section>';
   }
   function bolumTakvimYonet() {
     var yt = tkYetki();

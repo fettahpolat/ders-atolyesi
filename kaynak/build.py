@@ -171,6 +171,7 @@ def build_index():
   </section>""")
     body = f"""{header(0)}
 <main class="wrap">
+  <div id="ana-tanitim" class="tn-sayfa" hidden></div>
   <section class="hero">
     <h1>Ders Atölyesi</h1>
     <p>Haftalık oturumların tahta sunumu, sınıf defteri metinleri, görsel kod blokları
@@ -200,7 +201,13 @@ def build_index():
   </div>
 </main>
 {FOOT}"""
-    return page("Ana sayfa", body, script="<script>daMufredatKapisi('ana');</script>", extra_head=search_meta(
+    tn_dersler = []
+    for key, c in COURSES.items():
+        tn_dersler.append({"kod": key, "ad": c["title"], "sinif": c.get("grade", ""), "grup": c.get("group") or "Dersler",
+                           "tanitim": c.get("intro", ""), "renk": c["accent"], "acik": c["accent_soft"],
+                           "oturum": sum(len(s) for _, s in c["modules"])})
+    tn_json = json.dumps(tn_dersler, ensure_ascii=False).replace("</", "<\\/")
+    return page("Ana sayfa", body, script=f"<script>window.DA_TANITIM_DERSLER={tn_json};</script><script src=\"js/tanitim.js\"></script><script>daMufredatKapisi('ana');daTanitimAnasayfa();</script>", extra_head=search_meta(
         "Haftalık ders oturumlarının toplandığı okul ve bilgi evi sitesi: akıllı tahta sunumları, sınıf defteri "
         "metinleri, Scratch 3.0 kod blokları, Arduino kodları ve öğrenci görevleri."))
 
@@ -1554,7 +1561,7 @@ def build_panel():
 </main>
 {FOOT}"""
     return page("Panel", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script>initHesapPanel();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/tanitim.js"></script><script>initHesapPanel();</script>')
 
 def build_profil():
     """Profilim: kisi bilgileri, sifre, kirpilabilir fotograf (js/profil.js)."""
@@ -2228,7 +2235,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/profil.js", "js/plan.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
