@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders planı · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=e79eef07">
+<style>
+.hesap{max-width:1280px}
+.hkart,.pkart{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:10px;padding:20px 24px;margin:16px 0;box-shadow:0 1px 2px rgba(15,27,45,.04)}
+.hkart{max-width:460px;margin:30px auto}
+.hsekme{display:flex;gap:6px;margin-bottom:14px}
+.hsekme button{flex:1;padding:9px;border:1px solid var(--line,#ddd);background:#fff;border-radius:6px;font:inherit;font-weight:700;cursor:pointer}
+.hsekme button.on{background:#0b4f8c;color:#fff;border-color:#0b4f8c}
+.hform{display:grid;gap:12px}
+.hform h1{font-size:24px;margin:0}
+.hform label{display:grid;gap:5px;font-weight:600}
+.hform input,.pkart select,.pkart input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--line2,#cbd5e1);border-radius:6px;background:#fff}
+.hlink{background:none;border:0;color:#0b4f8c;font:inherit;text-decoration:underline;cursor:pointer;justify-self:start;padding:0}
+.hmsg{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#e8f0fa}
+.hmsg.hata{background:#fdecea;color:#b42318}
+.pbas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.pbas h1{margin:0;font-size:26px}
+.rozet{display:inline-block;padding:3px 10px;border-radius:99px;background:#e8f0fa;color:#0b4f8c;font-weight:700;font-size:13px}
+.rozet.ok{background:#e6f5ee;color:#0f7b4f}.rozet.bek{background:#fff4e0;color:#a15c00}.rozet.red{background:#fdecea;color:#b42318}
+.pkart h2{margin:0 0 4px;font-size:19px}
+.pkart .note{margin:0 0 12px}
+.ptab{width:100%;border-collapse:collapse;font-size:15px}
+.ptab th{text-align:left;font-size:13px;color:var(--mut,#667);padding:6px 8px;border-bottom:2px solid var(--line,#ddd)}
+.ptab td{padding:8px;border-bottom:1px solid var(--line,#eee);vertical-align:middle}
+.ptab td.act{white-space:nowrap;text-align:right}
+.ptab .btn{padding:6px 12px;font-size:14px}
+.psay{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px}
+.psay div{flex:1;min-width:140px;background:#f6f8fb;border-radius:12px;padding:12px 14px}
+.psay b{display:block;font-size:26px;color:#0b4f8c}
+.pbos{color:var(--mut,#667);font-style:italic}
+.dsec{display:flex;flex-wrap:wrap;gap:10px}
+.dsec .dk{flex:1;min-width:220px;border:1px solid var(--line,#ddd);border-left:6px solid var(--ac,#0b4f8c);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.dsec .dk b{font-size:16px}
+.ad-duzen{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pkart input[type=date],.pkart input[type=number],.pkart textarea{font:inherit;padding:9px 11px;border:1px solid var(--line,#ccc);border-radius:10px}
+.pkart.oniz{background:#fff4e0;border-color:#e0a84a;position:sticky;top:8px;z-index:5}
+.pkart.gelistirici{border-style:dashed}
+.ilerleme{margin:8px 0 14px;padding:12px 14px;border-radius:12px;background:#f0f6fd}
+.kvkk{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#f6f8fb;font-size:14px}
+.ptab tr.on td{background:#f0f6fd}
+.ptab tr.grup td{background:#f6f8fb;border-bottom:2px solid var(--line,#ddd);padding-top:12px}
+.pmodul{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.ykutu{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin:8px 0}
+.ptab tr.pasif td{opacity:.6}
+.ptab td.dusuk{color:#a15c00;font-weight:700}
+.yr{display:inline-flex;align-items:center;gap:4px;margin-right:10px;white-space:nowrap;font-size:14px}
+.ekle-kutu{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 14px;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:12px}
+.gbform{display:grid;gap:8px;max-width:640px}
+.gbyanit{margin-top:6px;padding:6px 10px;border-radius:8px;background:#e6f5ee;font-size:14px}
+.gbacik{margin-top:6px;font-size:14px;white-space:pre-wrap}
+.psekme{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:sticky;top:58px;z-index:4;background:var(--paper,#f4f6f9);padding:6px 0}
+.psekme button{flex:1;min-width:150px;padding:9px 12px;border:1px solid var(--line,#ddd);background:#fff;border-radius:6px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;color:#0b4f8c}
+.psekme button.on{background:#0b4f8c;color:#fff;border-color:#0b4f8c}
+.psayfa[hidden]{display:none}
+/* panelin kendi bölüm menüsü: üstte yatay çubuk (sol menü her sayfada aynı kalır) */
+.pduzen{display:block}
+.pmenu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:8px 12px;margin:16px 0 0}
+.prol{display:flex;align-items:center;gap:8px;padding-right:16px;border-right:1px solid var(--line,#e2e8f0)}
+.prol span{font-size:11.5px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.prol select{padding:6px 8px;border-radius:6px;border:1px solid #cbd5e1;font:inherit;font-size:14px;background:#fff}
+.prol b{font-size:14px}
+.pkatlar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;flex:1;min-width:0}
+.pkat{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.pkat>b{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.05em;padding:0 4px 0 0;font-weight:700}
+.pkatlar>button,.pkat button{background:none;border:1px solid transparent;padding:5px 10px;border-radius:6px;font:inherit;font-size:14px;color:#1e293b;cursor:pointer;white-space:nowrap}
+.pkatlar>button:hover,.pkat button:hover{background:#eef3f9}
+.pkatlar button.on{background:#0b4f8c;color:#fff}
+.picerik{min-width:0}
+.pbolum[hidden],.pkatlar[hidden]{display:none}
+.rolsec .rol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
+.rol-kart:hover{border-color:#0b4f8c;background:#f3f7fc}
+.rol-kart b{font-size:17px;color:#0b4f8c}.rol-kart small{color:#5b6b80}
+@media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px}.prol{border-right:0;padding-right:0}.pkatlar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.pkat{flex-wrap:nowrap}.psekme{top:58px}}
+.kisiyetki{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 14px;margin:8px 0}
+.kisiyetki summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kisiyetki[open]{background:#fafcff}
+.kisiyetki .ad-duzen{margin:10px 0}
+.kisiyetki select,.kisiyetki input[type=text]{font:inherit;padding:7px 9px;border:1px solid var(--line,#ccc);border-radius:9px}
+.ykutu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0 12px}
+.ykutu fieldset{border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 12px;margin:0}
+.ykutu legend{font-weight:700;font-size:14px;color:#0b4f8c;padding:0 4px}
+.ykutu label{display:flex;gap:6px;align-items:center;font-size:14px;padding:3px 0}
+.grafik{width:100%;max-width:680px;height:auto;display:block}
+.grafik .sv{font-size:11px;font-weight:700;fill:#333}.grafik .sl{font-size:10px;fill:#667}
+.yatay{display:grid;gap:8px}
+.ysat{display:grid;grid-template-columns:minmax(140px,1.4fr) 2fr auto;gap:10px;align-items:center;font-size:14px}
+.ybar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#eee}
+.ysay{white-space:nowrap;color:var(--mut,#667)}
+.lj{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 10px;vertical-align:middle}
+.hsekme{flex-wrap:wrap}.hsekme button{min-width:110px}
+.uyarikutu{border-left:6px solid #c9822b}.uyarikutu.bos{border-left-color:#0f7b4f;padding:12px 18px;font-size:15px}
+.uyari{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:6px}
+.uyari li{padding:8px 12px;border-radius:10px;font-size:15px;background:#eef4fb;border-left:4px solid #0b4f8c}
+.uyari li.kirmizi{background:#fdecea;border-left-color:#b42318}.uyari li.turuncu{background:#fff4e0;border-left-color:#c9822b}
+.uyari .git{margin-left:6px;font-weight:700;white-space:nowrap}
+.islendi{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;padding:10px 12px;border-radius:10px;background:#e6f5ee;font-size:15px;cursor:pointer}
+.islendi input{width:20px;height:20px;margin-top:2px;flex:none}
+.dfbas{margin:20px 0 6px;font-size:16px}
+.dfkutu{display:grid;gap:8px}
+.dfsat{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line,#e2e2e2);border-radius:10px;background:#fbfbfa}
+.dfsat p{margin:0;font-size:15px}.dfsat .btn{padding:5px 10px;font-size:13px}
+.dfgun{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:12px}
+.dfgun .dfust{margin-bottom:8px}
+.dfgun.eksik{background:#fff4e0;border-color:#e0a84a;font-size:15px}
+@media(max-width:640px){.dfsat{grid-template-columns:1fr}}
+.kaydedildi{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f7b4f;color:#fff;padding:8px 18px;border-radius:99px;font-weight:700}
+@media(max-width:640px){.ysat{grid-template-columns:1fr}.ptab{font-size:14px}}
+</style>
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/cocuk-universitesi-mark.png" alt="Çocuk Üniversitesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <nav class="crumbs"><a href="dersplan.html">Derslerim</a><i>/</i><span>Ders planı</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a class="tbadge" href="panel.html" hidden>Öğretmen modu</a>
+    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+  </div>
+</header>
+<main class="wrap hesap">
+  <p id="dp-yuk" class="note">Yükleniyor…</p>
+  <div id="dp" hidden></div>
+</main>
+<footer class="foot">
+  <img class="flogo" src="assets/cocuk-universitesi.png" alt="Çocuk Üniversitesi">
+  
+  
+  <span class="fsub">Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri</span>
+</footer>
+<script src="js/ayarlar.js?v=5c9f1c84"></script>
+<script src="js/site.js?v=0bc6bed6"></script>
+<script>initTeacherBar();</script>
+<script src="js/plan.js?v=7507ecf6"></script><script>initDersPlan();</script>
+</body>
+</html>

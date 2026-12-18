@@ -56,6 +56,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/blok-varlik.js` | Blok Atölyesi'nin kendi çizdiğimiz kukla ve dekor kütüphanesi (SVG veri adresleri; Scratch'in görsellerinden alınmadı) |
 | `js/blockly/` | Blockly 12.5.1 (Apache-2.0, `LICENSE`, `KAYNAK.txt`); blok düzenleyici. Sitenin içinde, dış servise bağlı değil |
 | `css/blok.css` | Blok Atölyesi stili (elle) |
+| `js/plan.js` | Ders planı sayfası (`dersplan.html`): sol menüdeki "Derslerim"den açılır; akademik takvime göre bu hafta, anlatma günü, gelecek hafta ve şubenin dönem takvimi (6.11) |
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
@@ -442,6 +443,7 @@ kurum olayı girilir.
 |---|---|---|
 | `giris.html` | herkes | Giriş ve kayıt; yeni kayıt "beklemede" olur |
 | `profil.html` | girişli | Profilim: ad soyad, telefon, salt okunur e-posta/unvan/durum; fotoğraf yükleme ve daire içinde kırpma (sürükle, yakınlaştır, döndür); mevcut şifre doğrulanarak şifre değiştirme. Sol menüde "Hesap › Profilim" ve alttaki ad/fotoğraf kutusu buraya gider (`js/profil.js`) |
+| `dersplan.html` | öğretmen | Ders planı: `?sube=ID` şubenin bu haftası, ders günü ve tarihi, gelecek haftanın konusu, dönem takvimi tablosu ve tatiller; `?ders=KOD` şubesi açılmamış dersin oturum listesi; parametresiz şube seçimi (`js/plan.js`, 6.11) |
 | `panel.html` | girişli | Yetkilere göre sekmeler (aşağıda) |
 | `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim, Sınıf Kodu, PIN/Giriş Kartları, Yoklama (otomatik giriş onayıyla), Portfolyo İnceleme ve Sınıf Defteri |
 | `mesajlar.html?sube=&ogr=` | sinif_yonet / yoklama_al / kazanim_gir | Yalnız öğrenci mesajlaşması: şube seç, öğrenci seç, yazış (6.7, `js/mesaj.js`) |
@@ -916,6 +918,15 @@ yoksa Öğrenciler.
   `localStorage.da_yan_ogt` ile titreme önlenir). Ders bağlantıları
   derlemenin her sayfaya koyduğu gizli `<nav id="da-dersler">`den okunur
   (`kaynak/build.py` `header()`), öğrenciye yalnız kendi dersi.
+  **2026-12-18'den beri:** öğretmenin menüsünde "Derslerim" grubu kendi
+  şubelerini (ad altında küçük yazıyla şube · gün · kurum) ve şubesi
+  açılmamış onaylı derslerini listeler; tıklayınca `dersplan.html` (6.11).
+  Liste `daYanDersGetir` ile çekilir, `localStorage.da_yan_ders`'te tutulur
+  (titreme olmasın), çıkışta silinir. Herkese açık ders listesi öğretmende
+  yalnız hiç dersi yoksa ya da `katalog_duzenle`/`zumre_gor`/`tum_gor`
+  yetkisi varsa "Tüm dersler" adıyla görünür. **Giriş yapılmamışken** sol
+  menüde yalnız "Giriş yap" vardır (öğrenci girişi bağlantısı `giris.html`
+  içinde).
   Okunmamış mesaj sayısı `daYanSayGetir` ile (öğretmen `ogt_mesaj_ozet`,
   öğrenci `ogr_mesaj_okunmamis`); aynı sayı üst çubuktaki zilde (6.7). Çıkış menünün altındadır.
   Telefonda (≤900 px) menü gizlenir, üst çubuktaki ☰ ile kayarak açılır.
@@ -924,6 +935,23 @@ yoksa Öğrenciler.
   bölüm düğmeleri (Tümü, Sınıflarım, Mesajlar…) artık içeriğin üstünde
   yatay çubuktur (`.pmenu`, `kaynak/build.py`).
 - Tahta sayfaları (`tahta-*`, `ogrenci-*`, `sunum.html`) menüsüz kalır.
+
+### 6.11 Ders planı: Derslerim → `dersplan.html` (`js/plan.js`)
+
+Yeni tablo yok; 13'teki `takvim_durumu` (5.5) ile `subeler`, `oturumlar`,
+`donemler`, `takvim_olaylari` kişinin kendi RLS kurallarıyla okunur.
+- **Üst kart**: ders, şube, kurum, ders günü, başlama tarihi, dönem;
+  "Ders bitti / yoklama" (`sinif.html?sube=…&sekme=bitti`), ders sayfası,
+  yazdır. Başlama tarihi yoksa Sınıflarım › Ayarlar'a yönlendirir.
+- **Üç kart**: *Bu hafta* (dönemin kaçıncı haftası, oturum no ve konu,
+  işlendi/bugün/yoklama girilmedi; materyal hazırsa tahta ve oturum
+  düğmeleri), *Dersi anlatacağın gün* (gün adı ve tam tarih; bu hafta
+  tatilse sonraki ders günü), *Gelecek hafta* (oturum ve konu; tatilse
+  nedeni ve ondan sonraki ders).
+- **Dersin akademik takvimi**: ay ayırıcılı tablo (dönem haftası, ders
+  tarihi, oturum, konu, durum); bu hafta vurgulu, geçmiş soluk, tatil
+  sarı. Dönem haftası = dönem başlangıcının pazartesisinden sayılır.
+- **Takvimdeki tatil ve etkinlikler**: genel, kurum ve şube olayları.
 
 ## 7. Test yöntemi
 
@@ -981,6 +1009,12 @@ yoksa Öğrenciler.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-18** · **Sol menüde Derslerim, ders planı sayfası, ziyaretçiye
+  yalnız Giriş yap** (`js/site.js`, `js/plan.js`, `kaynak/build.py`,
+  `css/site.css`): öğretmen menüsünde kendi şubeleri; tıklayınca
+  `dersplan.html` bu haftanın konusu, anlatma günü ve tarihi, gelecek hafta
+  ve dönem takvimi (6.11). Girişsiz ziyaretçinin menüsünde yalnız
+  "Giriş yap"; `giris.html`ye öğrenci girişi bağlantısı. SQL değişikliği yok.
 - **2026-12-18** · **Tahta kurasında isimle çekiliş** (`js/site.js`,
   `js/sinif.js`, `css/site.css`): kura sınıf mevcudunu şubeden alıyor ve
   numara yerine bugün yoklamada var olan ya da sisteme giriş yapan
