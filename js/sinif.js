@@ -347,11 +347,11 @@ function initSinif() {
   document.addEventListener('click', function (e) { if (!e.target.closest('.sb-menu-kap')) menuKapat(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menuKapat(); });
   function yeniSubeFormu(acik) {
-    // Şubeleri kurum yetkilisi Şubeler sayfasında açar ve öğretmene atar (17_kurum_subeleri.sql)
+    // Şubeleri kurum yetkilisi Şubeler sayfasında açar (17); öğretmen Derslerim'de kendine alır (19_ogretmen_sube_al.sql)
     if (daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']))
-      return '<p class="note">Şubeler artık kurum bazında açılır: kurumu seç, şubeyi aç, öğrenci listesini ekle, sonra dersi ve öğretmeni ata.</p>' +
-        '<a class="btn primary" href="subeler.html">Şubeler sayfasına git</a>';
-    return '<p class="note">Şubeleri kurum yetkilisi açar ve sana atar. Atanan şubeler burada görünür.</p>';
+      return '<p class="note">Şubeler kurum bazında açılır: Şubeler sayfasında kurumu seç, şubeyi aç, öğrenci listesini ekle. Öğretmen Derslerim sayfasında dersini ve şubesini seçip kendine alır.</p>' +
+        '<a class="btn primary" href="subeler.html">Şubeler sayfasına git</a> <a class="btn" href="dersplan.html">Derslerim</a>';
+    return '<p class="note">Şubeleri kurum yetkilisi açar. Sen Derslerim sayfasında kurumunu, dersini ve şubeni seçip kendine alırsın; aldığın şubeler burada görünür.</p><p><a class="btn" href="dersplan.html">Derslerim\'e git</a></p>';
     /* eski kendi kendine şube açma formu (kullanılmıyor) */
     if (!daYetki(P, 'sinif_yonet')) return '<p class="note">Şube açma yetkin yok.</p>';
     if (!V.benimKurum.length) return '<p class="note">Şube açabilmen için zümre başkanının seni ders verdiğin bilgi evine eklemesi gerekiyor.</p>';

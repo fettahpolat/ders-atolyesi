@@ -1386,3 +1386,8 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .gor-serit button{background:#fff;border:1px solid #d97706;color:#78350f;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer}
 .salt-okunur form{opacity:.75}
 .salt-okunur .gor-not{opacity:1;font-weight:600;color:#78350f}
+.dp-al-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}
+.dp-al-satir label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--ink-2,var(--ink));min-width:220px;flex:1}
+.dp-al-satir select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.dp-birak{margin-top:14px}
+.dp-birak summary{cursor:pointer;font-weight:600}

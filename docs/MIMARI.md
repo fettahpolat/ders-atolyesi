@@ -49,7 +49,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/site.js` | Ortak: Supabase bağlantısı, oturum, yetki yardımcıları, "Bu haftam" |
 | `js/hesap.js` | Giriş/kayıt ekranı ve panel (sekmeler, onaylar, yetki atama) |
 | `js/mesaj.js` | Öğrenci mesajları sayfası (`mesajlar.html`): şube → öğrenci → sohbet (6.7) |
-| `js/subeler.js` | Şubeler sayfası (`subeler.html`): kurum seç, şube aç, öğrenci listesi ekle, ders + öğretmen ata (4.5) |
+| `js/subeler.js` | Şubeler sayfası (`subeler.html`): kurum seç; şube aç, adını/gününü değiştir, sil; öğrenci ekle (tek tek, liste, Excel, toplu kod), düzenle (kod, PIN, doğum, veli tel, notlar), çıkar/geri al, Excel'e indir, giriş kartları, sınıf kodu. Ders/öğretmen atamaz (4.5) |
 | `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
 | `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
 | `js/ogrenci.js` | Öğrenci portfolyosu (`portfolyo.html`), gömülü Scratch atölyesi (`blok.html`) ile portfolyo kaydı ve Devam et, `.sb3` inceleme |
@@ -58,7 +58,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/blok-varlik.js` | Blok Atölyesi'nin kendi çizdiğimiz kukla ve dekor kütüphanesi (SVG veri adresleri; Scratch'in görsellerinden alınmadı) |
 | `js/blockly/` | Blockly 12.5.1 (Apache-2.0, `LICENSE`, `KAYNAK.txt`); blok düzenleyici. Sitenin içinde, dış servise bağlı değil |
 | `css/blok.css` | Blok Atölyesi stili (elle) |
-| `js/plan.js` | Ders planı sayfası (`dersplan.html`): sol menüdeki "Derslerim"den açılır; akademik takvime göre bu hafta, anlatma günü, gelecek hafta ve şubenin dönem takvimi (6.11) |
+| `js/plan.js` | Ders planı sayfası (`dersplan.html`): sol menüdeki "Derslerim"den açılır; akademik takvime göre bu hafta, anlatma günü, gelecek hafta ve şubenin dönem takvimi; öğretmen burada kurumunu, dersini ve boş şubeyi seçip kendine alır (6.11, 4.5) |
 | `js/tanitim.js` | Tanıtım anasayfası: girişsiz ziyaretçiye `index.html`de açık bölümleri çizer (`daTanitimAnasayfa`); zümre panelinde "Tanıtım sayfası" yönetimi (`daTanitimYonet`) (6.12) |
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
@@ -83,6 +83,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/15_profil.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `profiller.telefon` ve `profiller.foto` (kırpılmış JPEG/PNG/WEBP veri adresi, en çok 200 KB); kişi profilinde yalnız `ad_soyad`, `telefon`, `foto` sütunlarını güncelleyebilir (sütun izni) |
 | `supabase/16_tanitim.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `tanitim_yonet` yetkisi; `tanitim_bolumleri` (6 sabit bölüm, açık/kapalı, sıra, başlık, metin, ayar) ve `tanitim_ogeleri` (görsel, başarı, duyuru); herkese açık `tanitim` dosya kovası (görsel/video, dosya başı 50 MB). Okuma herkese (yalnız açıklar), yazma `tanitim_yoneticisi()` |
 | `supabase/17_kurum_subeleri.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Kurum şubeleri: `subeler.ogretmen_id` ve `ders_id` boş olabilir (atanmamış şube); `sube_kur` yetkisi; `kurumda_sube_kurar_mi`, `subeyi_kurar_mi`; RPC `kurum_sube_verisi`, `kurum_sube_kaydet`, `sube_ata`, `kurum_sube_sil`; kurum yetkilisine şube ve öğrenci okuma/yazma kuralları. Veri taşımaz, mevcut şubeler aynen kalır |
+| `supabase/19_ogretmen_sube_al.sql` | **Canlıda değil, Fettah'ın onayını bekliyor.** Öğretmen kendine şube alır: `ogretmen_sube_secenekleri()` (öğretmen üyesi olduğu kurumlar ve boş şubeleri), `ogretmen_sube_al(p_sube, p_ders)` (boş şube + onaylı ders; yoklaması başka derse ait şubede reddeder), `ogretmen_sube_birak(p_sube)` (yalnız yoklamasız kendi şubesi); `sube_sinif_kodu_guncelle` kurum yetkilisine de açılır. Tablo ya da veri değişmez (4.5) |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -243,28 +244,37 @@ kurum_gor ve kurum_yonet eklendi).
 - Öğretmen paneli **Kurumlarım ve şubelerim**: çalıştığı her kurum ve o
   kurumdaki kendi şubeleri (gün, oturum, takvim durumu).
 
-### 4.5 Kurum şubeleri ve atama (17, `subeler.html`)
+### 4.5 Kurum şubeleri ve atama (17, 19, `subeler.html`, `dersplan.html`)
 
-- **Akış**: Sol menü › Kurum › **Şubeler** → kurum seç → **+ Şube aç** (ad,
-  isteğe bağlı ders günü) → öğrenci listesi (her satıra bir ad ya da
-  Excel'den yapıştırılan sütunlar ya da `.xlsx/.csv` dosyası, önizlemeden
-  seçerek) → **Ders ve öğretmen** ata (başlangıç tarihi isteğe bağlı).
+- **Kurum yetkilisi** (Sol menü › Kurum › **Şubeler**): kurum seç → **+ Şube
+  aç** (ad, isteğe bağlı ders günü), adını/gününü değiştir, boşsa sil →
+  şubeyi aç → öğrenci işleri: tek tek ekleme (ad soyad, doğum, veli tel,
+  daha önce öğrendikleri, yarışmalar), liste/Excel'den yapıştırma veya
+  `.xlsx/.csv` (önizlemeden seçerek), toplu öğrenci kodu, düzenleme (kod,
+  PIN, ad, doğum, tel, notlar), çıkar/geri al, listeyi Excel'e indirme,
+  PIN giriş kartları, sınıf kodunu değiştirme. Bu sayfa ders ve öğretmen
+  **atamaz**; tabloda "Ders ve öğretmen" yalnız gösterilir. Scratch/Tinkercad
+  hesap bilgileri bu sayfada yoktur (yalnız şubenin öğretmeni, Sınıflarım).
+- **Öğretmen** (Sol menü › **Derslerim**, `dersplan.html?kurum=ID`):
+  "Kendine şube al" bölümünde onaylı dersini ve kurumun **boş** şubesini
+  seçer → `ogretmen_sube_al` (19). Koşullar: aktif + sinif_yonet, kurumun
+  öğretmen üyesi, ders onaylı ve arşivde değil, şubede öğretmen yok, şubede
+  başka derse ait yoklama yok. Şube öğretmene geçer, ders ve güncel oturum
+  (ilk oturum) yazılır, başlangıç boşsa bugün olur. "Bir şubeyi bırak":
+  yalnız yoklaması olmayan kendi şubesi boşa düşer. 19 canlı değilse bu
+  bölüm görünmez, sayfa eskisi gibi çalışır.
 - **Model**: bir şube = bir kurumun bir sınıfı + bir ders + bir öğretmen.
-  Ders/öğretmen atanana kadar şube "atanmamış"tır (`ogretmen_id`,
-  `ders_id` boş): öğretmen sayfalarında, raporda ve uyarılarda görünmez,
-  öğrenci girişi yoktur (`ogr_sube_dogrula` derse bağlı). Aynı sınıfa ikinci
-  bir ders/öğretmen gerekirse şimdilik ayrı şube açılır.
-- **Kim**: `kurumda_sube_kurar_mi(k)` = tam yetkili, kurum_yonet, sube_yonet
-  ya da (sube_kur + o kurumun yönetici üyesi). sube_yonet'li zümre başkanı
-  yalnız kendi zümresinin dersini atar; yalnız sube_kur'u olan kurum
-  yöneticisi yalnız o kurumun öğretmen üyelerini atar.
-- **Kurallar**: yoklama alınmış şubenin dersi değişmez (öğretmeni değişir);
-  şube yalnız öğrencisi ve ders kaydı yoksa silinir; öğrenci "Çıkar": ders
-  kaydı yoksa silinir, varsa pasife alınır (geçmiş kaybolmaz). Atamada
-  öğretmen dersin onaylı öğretmeni ve kurumun öğretmen üyesi değilse eklenir,
-  ders değişince güncel oturum dersin ilk oturumu olur.
-- Sınıflarım'daki "Yeni şube aç" artık Şubeler sayfasına yönlendirir;
-  öğretmen kendi kendine şube açmaz.
+  Öğretmen alana kadar şube "atanmamış"tır (`ogretmen_id`, `ders_id` boş):
+  öğretmen sayfalarında, raporda ve uyarılarda görünmez, öğrenci girişi
+  yoktur (`ogr_sube_dogrula` derse bağlı). Aynı sınıfa ikinci bir
+  ders/öğretmen gerekirse şimdilik ayrı şube açılır.
+- **Kim** (Şubeler): `kurumda_sube_kurar_mi(k)` = tam yetkili, kurum_yonet,
+  sube_yonet ya da (sube_kur + o kurumun yönetici üyesi).
+- **Kurallar**: şube yalnız öğrencisi ve ders kaydı yoksa silinir; öğrenci
+  "Çıkar": ders kaydı yoksa silinir, varsa pasife alınır (geçmiş kaybolmaz).
+  17'deki `sube_ata` RPC'si duruyor ama sayfalar artık kullanmıyor.
+- Sınıflarım'daki "Yeni şube aç" kurum yetkilisini Şubeler'e, öğretmeni
+  Derslerim'e yönlendirir; öğretmen kendi kendine şube açmaz.
 
 ### 4.3 Kurallar
 
@@ -398,6 +408,14 @@ kurum yöneticisini de kapsar.
   atanmamış şube açar, doluysa ad/gün değiştirir.
 - `sube_ata(p_sube, p_ogretmen, p_ders, p_baslangic, p_ders_gunu)`.
 - `kurum_sube_sil(p_sube)`: yalnız boş şube.
+
+19 ile gelenler (4.5, canlıda değil):
+
+- `ogretmen_sube_secenekleri()`: öğretmen üyesi olunan aktif kurumlar ve
+  boş şubeleri (id, ad, ders günü, öğrenci sayısı).
+- `ogretmen_sube_al(p_sube, p_ders)`, `ogretmen_sube_birak(p_sube)`.
+- `sube_sinif_kodu_guncelle(p_sube_id, p_yeni_kod)`: şubenin öğretmeni ya da
+  o kurumun şube yetkilisi (`subeyi_kurar_mi`).
 - `takvim_durumu(p_subeler uuid[], p_tarih date)`: **security invoker**;
   şube kimliğine göre JSON döner (5.5).
 - `takvim_yazabilir(kurum, sube)`: RLS yardımcısı.
@@ -451,7 +469,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19`.
+19 canlıda değil (onay bekliyor). Yerel Postgres'te denendi: kurum yöneticisi sınıf kodunu değiştirir; öğretmen yalnız üyesi olduğu kurumun boş şubelerini görür; onaysız dersle alamaz; aldığı şubeyi ve öğrencilerini görür, ikinci kez alamaz; başka öğretmen aynı şubeyi alamaz, bırakamaz, kodunu değiştiremez; kurumda olmayan öğretmen hiçbir şey görmez; bırakınca şube boşa düşer; yoklamalı şube bırakılamaz; anon çağıramaz.
 18 canlıda (2026-12-18); kontrol: kendi öğretmeni profil, mesaj ve proje dosyasını okur; başka öğretmen üçünde de reddedilir, anon çağıramaz; giriş yoklaması ve mesajın okundu bilgisi değişmez; işlem kaydına düşer (geri alındı).
 17 canlıda (2026-12-18, Fettah'ın onayıyla; 8 mevcut şube ve yoklamalar aynen duruyor). Önce yerel Postgres'te denendi: kurum yöneticisi kendi kurumunda şube açar, başka kurumda açamaz; öğrenci ekler; kurumda olmayan öğretmeni atayamaz; atanan öğretmen şubeyi ve öğrencilerini görür, başkası göremez; yoklamalı şubenin dersi değişmez; dolu şube silinmez; anon çağıramaz; atanmamış şubeye öğrenci girişi yok. Tekrar çalıştırılabilir.
 16 canlıda (2026-12-18); kontrol: anon yalnız açık bölümleri okur, öğretmen bölüm güncelleyemez (0 satır), zümre başkanı bölüm açar ve öğe ekler, işlem kaydına düşer (geri alındı).
@@ -459,7 +478,7 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`19_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`20_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -506,7 +525,7 @@ kurum olayı girilir.
 | `dersplan.html` | öğretmen | Ders planı: `?sube=ID` şubenin bu haftası, ders günü ve tarihi, gelecek haftanın konusu, dönem takvimi tablosu ve tatiller; `?ders=KOD` şubesi açılmamış dersin oturum listesi; parametresiz şube seçimi (`js/plan.js`, 6.11) |
 | `panel.html` | girişli | Yetkilere göre sekmeler (aşağıda) |
 | `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim, Sınıf Kodu, PIN/Giriş Kartları, Yoklama (otomatik giriş onayıyla), Portfolyo İnceleme ve Sınıf Defteri |
-| `subeler.html?kurum=&sube=` | sube_kur / sube_yonet / kurum_yonet / tam | Kurum şubeleri: şube aç, öğrenci listesi ekle, ders + öğretmen ata (4.5, `js/subeler.js`) |
+| `subeler.html?kurum=&sube=` | sube_kur / sube_yonet / kurum_yonet / tam | Kurum şubeleri: şube aç/düzenle/sil ve öğrencinin bütün işleri; ders/öğretmen ataması yok (4.5, `js/subeler.js`) |
 | `mesajlar.html?sube=&ogr=` | sinif_yonet / yoklama_al / kazanim_gir | Yalnız öğrenci mesajlaşması: şube seç, öğrenci seç, yazış (6.7, `js/mesaj.js`) |
 | `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme ve öğrenci bazlı yüzdelik karne (katılım %, konu hakimiyeti %, portfolyo) |
 | `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
@@ -1027,8 +1046,10 @@ yoksa Öğrenciler.
 ### 6.11 Ders planı: Derslerim → `dersplan.html` (`js/plan.js`)
 
 **Seçim** (parametresiz, menüdeki Derslerim): 1. adım kurum kartları (şube
-sayısı, dersler) ve şubesi açılmamış onaylı dersler; 2. adım `?kurum=ID`
-o kurumdaki ders/şube kartları. Tek kurum varsa doğrudan 2. adım. Ders
+sayısı, dersler, boş şube sayısı; öğretmen üyesi olunan ama şubesi olmayan
+kurumlar da) ve şubesi olmayan onaylı dersler; 2. adım `?kurum=ID` o
+kurumdaki ders/şube kartları ve **Kendine şube al** / **Bir şubeyi bırak**
+(19, 4.5). Tek kurum varsa doğrudan 2. adım. Ders
 planında "‹ Derslerim" o kuruma döner.
 
 Yeni tablo yok; 13'teki `takvim_durumu` (5.5) ile `subeler`, `oturumlar`,
@@ -1132,6 +1153,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-18** · **Şubeler yalnız şube ve öğrenci; öğretmen şubeyi
+  Derslerim'den kendine alır** (`js/subeler.js`, `js/plan.js`,
+  `js/sinif.js`, `css/site.css`, `supabase/19_ogretmen_sube_al.sql`
+  canlıda değil): Şubeler sayfasından ders/öğretmen atama kalktı; öğrenci
+  ekleme, düzenleme, PIN, Excel, giriş kartları ve sınıf kodu geldi.
+  Derslerim'de öğretmen kurumunu, onaylı dersini ve boş şubeyi seçip
+  kendine alır, yoklamasız şubeyi bırakabilir (4.5, 6.11).
 - **2026-12-18** · **Şubeler kuruma bağlı; şube aç, öğrenci ekle, ders ve
   öğretmen ata** (`supabase/17_kurum_subeleri.sql`, `js/subeler.js`,
   `subeler.html`, `kaynak/build.py`, `js/site.js`, `js/sinif.js`,
