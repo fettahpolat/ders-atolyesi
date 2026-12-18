@@ -1570,3 +1570,4 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .kl-skor{font-size:15px;color:var(--ink2)}
 .kl-dokun{display:none}
 @media(max-width:760px){.kl-tus{width:24px;height:30px;font-size:11px}.kl-tus.bosluk{width:160px}.kl-sira{gap:3px}.kl-s1,.kl-s2,.kl-s3{margin-left:0}.kl-metin{font-size:19px}.kl-dokun{display:block}}
+.sl .art svg,.sstep .sart svg{overflow:visible}
