@@ -47,6 +47,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ayarlar.js` | Supabase URL ve herkese açık anahtar (build üretir) |
 | `js/site.js` | Ortak: Supabase bağlantısı, oturum, yetki yardımcıları, "Bu haftam" |
 | `js/hesap.js` | Giriş/kayıt ekranı ve panel (sekmeler, onaylar, yetki atama) |
+| `js/mesaj.js` | Öğrenci mesajları sayfası (`mesajlar.html`): şube → öğrenci → sohbet (6.7) |
 | `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
 | `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
 | `js/ogrenci.js` | Öğrenci portfolyosu (`portfolyo.html`), gömülü TurboWarp Scratch 3.0 editörü, `.sb3` inceleme |
@@ -438,6 +439,7 @@ kurum olayı girilir.
 | `profil.html` | girişli | Profilim: ad soyad, telefon, salt okunur e-posta/unvan/durum; fotoğraf yükleme ve daire içinde kırpma (sürükle, yakınlaştır, döndür); mevcut şifre doğrulanarak şifre değiştirme. Sol menüde "Hesap › Profilim" ve alttaki ad/fotoğraf kutusu buraya gider (`js/profil.js`) |
 | `panel.html` | girişli | Yetkilere göre sekmeler (aşağıda) |
 | `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim, Sınıf Kodu, PIN/Giriş Kartları, Yoklama (otomatik giriş onayıyla), Portfolyo İnceleme ve Sınıf Defteri |
+| `mesajlar.html?sube=&ogr=` | sinif_yonet / yoklama_al / kazanim_gir | Yalnız öğrenci mesajlaşması: şube seç, öğrenci seç, yazış (6.7, `js/mesaj.js`) |
 | `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme ve öğrenci bazlı yüzdelik karne (katılım %, konu hakimiyeti %, portfolyo) |
 | `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
 | `robotik-yeni.html`, `robotik-yeni-1..32.html` | yalnızca girişli öğretmen (`#ygate` + `tonly`) | 3 yıllık dikey uyumlu (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) ve referans öğretmen PDF'li yeni müfredat taslağı (öğrencilere gizli; katalog.json'a girmez) |
@@ -717,24 +719,44 @@ yoksa Öğrenciler.
   Öğrenciler birbirine yazamaz. Zümre başkanı, koordinatör ve kurum
   yöneticisi mesajları göremez (KVKK). Tablolara doğrudan erişim yoktur;
   her şey `SECURITY DEFINER` RPC'lerle olur.
-- **Nereden açılır (bulunurluk)**: öğrencide profil başlığında
-  **💬 Öğretmenime Yaz** düğmesi ve ikinci sekme; öğretmende panelin
-  Öğretmen rolünde soldaki **💬 Öğrenci mesajları** bölümü (son 10
-  yazışma, okunmamış sayısı, "Aç"), Sınıflarım'ın en üstündeki aynı adlı
-  kutu (şube açmadan tüm şubeler) ve şubenin ikinci sekmesi
-  **💬 Mesajlar**. Panelin "Aç" bağlantısı
-  `sinif.html?sube=ID&sekme=mesaj&ogr=OGRID`; `sinif.js` bu parametreleri
-  yalnız ilk yüklemede okur, konuşmayı açar ve forma kaydırır. Önizlemede
-  (rol önizlemesi) panel bölümü çıkmaz, çünkü özet gerçek kişinindir.
+- **Nereden açılır (bulunurluk)** (2026-12-18): öğretmende sol menüde
+  **Öğrenci mesajları** → ayrı sayfa `mesajlar.html` (yoklama, kazanım vb.
+  yok; yalnız mesajlaşma). Üst çubukta sağda **zil** (okunmamış sayısı),
+  panelin Öğretmen rolündeki "Öğrenci mesajları" bölümü (son 10 yazışma,
+  "Aç" → `mesajlar.html?sube=ID&ogr=OGRID`). Öğrencide profil başlığında
+  **💬 Öğretmenime Yaz** ve sol menüde "Öğretmenime yaz". Eski
+  `sinif.html?sekme=mesaj&sube=&ogr=` bağlantıları `mesajlar.html`'e
+  yönlenir; Sınıflarım İşlemler > Mesajlar da o şubeyle bu sayfayı açar.
+  Sınıflarım'ın üstündeki mesaj kutusu kaldırıldı (zil onun yerini aldı).
+  Önizlemede (rol önizlemesi) mesaj sayfası bilgi notu gösterir, çünkü
+  özet gerçek kişinindir.
+- **Mesajlar sayfası** (`js/mesaj.js`): üstte **Şube** açılır menüsü
+  (birden çok kurumda kuruma göre gruplu, seçenekte "N yeni"), solda arama
+  kutusu ve öğrenci listesi (baş harf rozeti, son mesaj, saat, okunmamış
+  sayısı; okunmamışlar en üstte, sonra son yazışma), sağda sohbet: gün
+  ayraçlı balonlar, kendi mesajında "✓ Gönderildi / ✓✓ Görüldü", dosya
+  indirme, altta yazma kutusu (Enter gönderir, Shift+Enter alt satır, 📎
+  dosya, gönder düğmesi). Seçim adrese yazılır (`?sube=&ogr=`), yenilemede
+  aynı yazışma açılır. Ekran bir kez kurulur, parçalar ayrı güncellenir
+  (yazılan metin yenilemede kaybolmaz). Telefonda tek sütun, "←" ile
+  listeye döner. Veri yalnız 14'ün RPC'leri; yeni SQL yok.
+- **Zil** (`js/site.js` `daZilKur/daZilSay/daZilTikla`): `header.top
+  .tctl` içine JS ile eklenir (build değişmedi). Öğretmen: tek yazışmada
+  yeni mesaj varsa tıklayınca doğrudan o yazışma açılır; birden çoksa kısa
+  liste (en çok 8, "Tüm mesajlar"); yoksa mesajlar sayfası. Öğrenci:
+  `portfolyo.html?sekme=mesaj`. Hiç öğrencisi olmayan hesapta zil çıkmaz.
+  Okunmamış sayısı sekme başlığına da yazılır: "(3) …".
 - **Öğrenci**: portfolyoda **💬 Öğretmenime Yaz** sekmesi. Metin (en çok
   2000 karakter) ve isteğe bağlı tek dosya. Dosya türleri: pdf, png, jpg,
   jpeg, gif, webp, sb3, sb2, stl, txt, docx, pptx, xlsx; dosya başı 3 MB.
   Sınır: 10 dakikada 20 mesaj, günde 10 dosya. Okunmamış öğretmen mesajı
   sekme rozetinde görünür.
-- **Öğretmen**: Sınıflarım'da şube satırında 💬 N rozeti ve **Mesajlar**
-  sekmesi. Solda öğrenci listesi (okunmamışlar), sağda konuşma; telefonda
+- **Öğretmen** (eski, 2026-12-18'e kadar): Sınıflarım'da **Mesajlar**
+  sekmesi (kod `js/sinif.js`'te duruyor ama artık açılmıyor). Solda öğrenci listesi (okunmamışlar), sağda konuşma; telefonda
   tek sütun, "← Liste" ile döner. Dosyalar indirilir.
-- **Canlı değil**: ekran 20 saniyede bir yenilenir (Realtime kullanılmadı).
+- **Canlı değil**: Realtime kullanılmadı. Mesajlar sayfası 10 saniyede,
+  zil her sayfada 30 saniyede bir (sekme görünürken) yeniler; öğrencinin
+  portfolyo sohbeti 20 saniyede bir.
 - Dosyalar şimdilik veritabanında base64 (`mesaj_dosya`); depolama alanı
   kullanılmaz. Boyut 5.5 kotası içinde izlenmeli.
 - `mesaj` modülü panelden kapatılırsa sekmeler gizlenir, gönderim durur.
@@ -817,7 +839,7 @@ yoksa Öğrenciler.
   derlemenin her sayfaya koyduğu gizli `<nav id="da-dersler">`den okunur
   (`kaynak/build.py` `header()`), öğrenciye yalnız kendi dersi.
   Okunmamış mesaj sayısı `daYanSayGetir` ile (öğretmen `ogt_mesaj_ozet`,
-  öğrenci `ogr_mesaj_okunmamis`). Çıkış menünün altındadır.
+  öğrenci `ogr_mesaj_okunmamis`); aynı sayı üst çubuktaki zilde (6.7). Çıkış menünün altındadır.
   Telefonda (≤900 px) menü gizlenir, üst çubuktaki ☰ ile kayarak açılır.
 - **Kural**: sayfanın genel gezinmesi yalnız sol menüde; sayfaya özel
   düğmeler üst çubukta ya da içeriğin üstünde/sağında durur. Panelin
@@ -875,6 +897,14 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-18** · **Öğrenci mesajları ayrı sohbet sayfası ve zil**
+  (`mesajlar.html`, `js/mesaj.js`, `js/site.js`, `js/sinif.js`,
+  `js/hesap.js`, `kaynak/build.py`, `css/site.css`): sol menüdeki Öğrenci
+  mesajları artık Sınıflarım'ı (yoklama vb.) açmıyor; yalnız şube ve
+  öğrenci seçilip yazışılan sohbet ekranı. Üst çubukta sağda okunmamış
+  sayılı zil, tıklayınca mesaja gider. Eski bağlantılar yönlenir,
+  Sınıflarım'daki mesaj kutusu kalktı (6.7). Veritabanı değişmedi.
 
 - **2026-12-18** · **Kurum düzenleme, takvim görünümü, Profilim**
   (`js/hesap.js`, `js/profil.js`, `js/site.js`, `css/site.css`,

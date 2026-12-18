@@ -272,7 +272,7 @@ function initHesapPanel() {
     if (V.msjOzet == null) return '';
     var yazan = V.msjOzet.filter(function (x) { return x.son_zaman; });
     var top = V.msjOzet.reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0);
-    var git = function (x) { return 'sinif.html?sube=' + encodeURIComponent(x.sube_id) + '&sekme=mesaj&ogr=' + encodeURIComponent(x.ogrenci_id); };
+    var git = function (x) { return 'mesajlar.html?sube=' + encodeURIComponent(x.sube_id) + '&ogr=' + encodeURIComponent(x.ogrenci_id); };
     var satir = yazan.slice(0, 10).map(function (x) {
       return '<tr><td><b>' + hx(x.ad) + '</b>' + (x.okunmamis ? ' <span class="msj-say">' + x.okunmamis + ' yeni</span>' : '') +
         '<br><small>' + hx(x.sube_ad || '') + '</small></td><td><small>' + (x.son_yon === 'ogt' ? 'Sen: ' : '') + hx(String(x.son_metin || '').slice(0, 70)) +
@@ -282,8 +282,8 @@ function initHesapPanel() {
       (satir ? '<table class="ptab">' + satir + '</table>'
         : '<p class="pbos">Henüz mesaj yok.</p>') +
       '<p class="note">Öğrenciler portfolyo sayfasındaki <b>💬 Öğretmenime Yaz</b> düğmesiyle yalnızca kendi öğretmenine yazar, dosya da gönderebilir. ' +
-      'Sen de Sınıflarım’da bir şubeyi açıp <b>Mesajlar</b> sekmesinden öğrencine yazabilirsin.</p>' +
-      '<div class="ad-duzen"><a class="btn" href="sinif.html?sekme=mesaj&sube=' + encodeURIComponent((yazan[0] || V.subeler[0]).sube_id || V.subeler[0].id) + '">Tüm yazışmalar</a></div></section>';
+      'Sen de soldaki <b>Öğrenci mesajları</b> sayfasından şube ve öğrenci seçip yazabilirsin.</p>' +
+      '<div class="ad-duzen"><a class="btn" href="mesajlar.html">Tüm yazışmalar</a></div></section>';
   }
   function mb(b) { return (b / 1048576).toFixed(0) + ' MB'; }
 

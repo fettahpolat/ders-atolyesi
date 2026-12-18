@@ -97,6 +97,11 @@ function initSinif() {
   /* Panelden gelen bağlantı: sinif.html?sube=ID&sekme=mesaj&ogr=OGRID (yalnız ilk yüklemede) */
   var URLP = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
   var ilkTarihVerildi = false, urlUygulandi = false, urlKaydirildi = false;
+  // Mesajlaşma artık ayrı sayfada (mesajlar.html); eski sinif.html?sekme=mesaj bağlantıları oraya gider
+  if (URLP.get('sekme') === 'mesaj') {
+    location.replace('mesajlar.html' + (URLP.get('sube') ? '?sube=' + encodeURIComponent(URLP.get('sube')) + (URLP.get('ogr') ? '&ogr=' + encodeURIComponent(URLP.get('ogr')) : '') : ''));
+    return;
+  }
 
   function sec(q) { return q.then(function (r) { if (r.error) throw r.error; return r.data || []; }); }
   function hata(e) { alert(hataMetni(e)); }
@@ -363,7 +368,6 @@ function initSinif() {
       '</div>' +
       '<p class="kvkk"><b>Veli KVKK Onaylı Öğrenci Kaydı:</b> Ad-soyad, doğum tarihi/yaş, veli telefon numarası, ön bilgi ve yarışma geçmişi yalnızca yetkili öğretmen ve yöneticilere görünür. Öğrenci giriş ekranında (<code>portfolyo.html</code>) veli telefonu ve doğum tarihi kesinlikle paylaşılmaz.</p></section>');
 
-    h.push(bolumMesajKutusu());
     var acik = V.dersler.filter(function (d) { return V.benimDers.indexOf(d.id) >= 0 && !d.arsiv && d.aktif !== false; });
     var s = sube();
     // Şube seçici: açılır menü (kuruma göre gruplu) + tek "İşlemler" düğmesi
@@ -1159,6 +1163,7 @@ function initSinif() {
       return;
     }
     if (a === 'ac') { subeyiAc(id); sekmeGetir().then(ciz).catch(hata); return; }
+    if (a === 'sekme' && b.dataset.s === 'mesaj') { location.href = 'mesajlar.html?sube=' + encodeURIComponent(S.sube || ''); return; }
     if (a === 'sekme') { S.sekme = b.dataset.s; S.duzenOgr = null; S.excelOniz = null; S.excelHata = ''; sekmeGetir().then(ciz).then(msjAltaKaydir).catch(hata); return; }
     if (a === 'msj-git') {
       S.sube = b.dataset.sube; S.sekme = 'mesaj'; S.msjOgr = id; S.msjListe = []; S.msjHata = ''; S.msjTaslak = ''; S.msjDosya = null; S.msjB64 = '';

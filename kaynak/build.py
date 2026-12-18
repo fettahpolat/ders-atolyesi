@@ -1577,6 +1577,17 @@ def build_sinif():
     return page("Sınıflarım", body, extra_head=HESAP_CSS,
                 script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/excel.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
 
+def build_mesajlar():
+    """Ogretmen icin yalniz mesajlasma ekrani (js/mesaj.js): sube sec, ogrenci sec, yazis."""
+    body = f"""{header(0, [("Panel", "panel.html"), ("Öğrenci mesajları", None)])}
+<main class="wrap hesap">
+  <p id="ms-yuk" class="note">Yükleniyor…</p>
+  <div id="ms" hidden></div>
+</main>
+{FOOT}"""
+    return page("Öğrenci mesajları", body, extra_head=HESAP_CSS,
+                script='<script src="js/hesap.js"></script><script src="js/mesaj.js"></script><script>initMesajlar();</script>')
+
 def build_sunum():
     """Ogretmenin yukledigi PDF'i tahta sunumu olarak gosterir (js/sunum.js)."""
     body = """<div class="board" style="--ac:#2f6fdf;--acs:#e6eefc">
@@ -2121,6 +2132,7 @@ def main():
     files["panel.html"] = build_panel()
     files["sinif.html"] = build_sinif()
     files["profil.html"] = build_profil()
+    files["mesajlar.html"] = build_mesajlar()
     files["rapor.html"] = build_rapor()
     files["portfolyo.html"] = build_portfolyo()
     files["sunum.html"] = build_sunum()
@@ -2137,7 +2149,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/profil.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/profil.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

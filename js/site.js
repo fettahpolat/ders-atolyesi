@@ -361,8 +361,8 @@ function daYanCiz() {
   var h = '';
   if (kim === 'ogretmen') {
     h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' }]) +
-      grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html(?!.*sekme=mesaj)/ },
-        { href: 'sinif.html?sekme=mesaj', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^sinif\.html.*sekme=mesaj/ },
+      grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ },
+        { href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ },
         { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' },
         { href: 'scratch.html', ad: 'Scratch 3.0', ik: 'kod' }]) +
       grup('Dersler', dersOge) + grup('Hesap', [{ href: 'profil.html', ad: 'Profilim', ik: 'kisi' }]);
@@ -416,14 +416,77 @@ function daYanSayGetir() {
   daSupa().then(function (sb) {
     if (kim === 'ogretmen') {
       return sb.rpc('ogt_mesaj_ozet').then(function (r) {
-        if (!r.error) daYanSay((r.data || []).reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0));
+        if (!r.error) daZilGuncelle(r.data || []);
       });
     }
     var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
     return sb.rpc('ogr_mesaj_okunmamis', { p_token: tok }).then(function (r) {
-      if (!r.error) daYanSay(typeof r.data === 'number' ? r.data : (r.data && r.data.okunmamis) || 0);
+      if (!r.error) daZilSay(typeof r.data === 'number' ? r.data : (r.data && r.data.okunmamis) || 0, null);
     });
   }).catch(function () {});
+}
+
+/* ---------- Üst çubukta sağda mesaj bildirimi (zil) ----------
+   Öğretmen: okunmamış öğrenci mesajı sayısı; tek yazışmada yeni mesaj varsa tıklayınca doğrudan
+   o yazışma (mesajlar.html?sube=&ogr=) açılır, birden çoksa kısa liste, hiç yoksa Öğrenci mesajları.
+   Öğrenci: öğretmenden gelen okunmamış mesaj; tıklayınca portfolyo.html?sekme=mesaj.
+   Sayı 30 saniyede bir (sekme görünürken) yenilenir; mesajlar.html kendi yenilemesinde de günceller. */
+var DA_ZIL = { ozet: null, n: 0, baslik: '' };
+function daZilKur() {
+  var kim = daYanKim(), z = document.getElementById('da-zil');
+  if (!daYanUygun() || kim === 'ziyaretci') { if (z) z.parentNode.removeChild(z); return null; }
+  if (z) { z.dataset.kim = kim; return z; }
+  var yer = document.querySelector('header.top .tctl') || document.querySelector('header.top');
+  if (!yer) return null;
+  z = document.createElement('div'); z.id = 'da-zil'; z.className = 'zil-kap'; z.dataset.kim = kim; z.hidden = true;
+  z.innerHTML = '<button type="button" class="zil" aria-haspopup="true" aria-expanded="false" aria-label="Mesaj bildirimleri">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg>' +
+    '<em class="zil-say" hidden></em></button><div class="zil-pan" role="menu" hidden></div>';
+  yer.insertBefore(z, yer.firstChild);
+  z.querySelector('.zil').addEventListener('click', function (e) { e.stopPropagation(); daZilTikla(); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#da-zil')) daZilKapat(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') daZilKapat(); });
+  return z;
+}
+function daZilBag(x) { return daKok() + 'mesajlar.html?sube=' + encodeURIComponent(x.sube_id) + '&ogr=' + encodeURIComponent(x.ogrenci_id); }
+function daZilKapat() {
+  var z = document.getElementById('da-zil'); if (!z) return;
+  z.querySelector('.zil-pan').hidden = true; z.querySelector('.zil').setAttribute('aria-expanded', 'false');
+}
+function daZilTikla() {
+  var z = document.getElementById('da-zil'); if (!z) return;
+  if (z.dataset.kim === 'ogrenci') { location.href = daKok() + 'portfolyo.html?sekme=mesaj'; return; }
+  var yeni = (DA_ZIL.ozet || []).filter(function (x) { return x.okunmamis; });
+  if (yeni.length === 1) { location.href = daZilBag(yeni[0]); return; }
+  if (!yeni.length) { location.href = daKok() + 'mesajlar.html'; return; }
+  var pan = z.querySelector('.zil-pan');
+  if (!pan.hidden) { daZilKapat(); return; }
+  pan.innerHTML = '<b class="zil-bas">Yeni mesajlar</b>' + yeni.slice(0, 8).map(function (x) {
+    return '<a role="menuitem" href="' + daZilBag(x) + '"><span><b>' + daHx(x.ad) + '</b><small>' + daHx(x.sube_ad || '') + '</small>' +
+      '<small class="zil-on">' + daHx(String(x.son_metin || '').slice(0, 70)) + '</small></span><em class="zil-say">' + x.okunmamis + '</em></a>';
+  }).join('') + '<a class="zil-tum" href="' + daKok() + 'mesajlar.html">Tüm mesajlar</a>';
+  pan.hidden = false; z.querySelector('.zil').setAttribute('aria-expanded', 'true');
+}
+function daZilGuncelle(ozet) {
+  daZilSay((ozet || []).reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0), ozet || []);
+}
+function daZilSay(n, ozet) {
+  DA_ZIL.n = n || 0; if (ozet) DA_ZIL.ozet = ozet;
+  daYanSay(DA_ZIL.n);
+  var z = daZilKur();
+  if (z) {
+    z.hidden = !!(ozet && !ozet.length); // öğrencisi olmayan (ör. ders vermeyen) hesapta zil çıkmaz
+    var e = z.querySelector('.zil-say'), b = z.querySelector('.zil');
+    e.textContent = n > 99 ? '99+' : String(n || ''); e.hidden = !n;
+    b.classList.toggle('var', !!n);
+    b.title = n ? n + ' okunmamış mesaj' : 'Yeni mesaj yok';
+  }
+  if (!DA_ZIL.baslik) DA_ZIL.baslik = document.title.replace(/^\(\d+\+?\) /, '');
+  document.title = (n ? '(' + (n > 99 ? '99+' : n) + ') ' : '') + DA_ZIL.baslik;
+}
+function daZilZamanla() {
+  if (DA_ZIL.zaman) return;
+  DA_ZIL.zaman = setInterval(function () { if (!document.hidden) daYanSayGetir(); }, 30000);
 }
 function daYanCikis(kim) {
   if (kim === 'ogrenci') {
@@ -456,7 +519,7 @@ function initTeacherBar() {
     DA.ben = r.ben; DA.gercek = r.profil; DA.profil = daRolProfil(r.profil); DA.hazir = true;
     DA.t = daOgretmenMi() && !daGizlendi();
     try { if (DA.ben) localStorage.setItem('da_yan_ogt', '1'); else localStorage.removeItem('da_yan_ogt'); } catch (e) {}
-    daYanCiz(); daYanSayGetir();
+    daYanCiz(); daYanSayGetir(); daZilZamanla();
     paintTeacher();
     document.dispatchEvent(new CustomEvent('dahazir'));
   }, function () { DA.hazir = true; daYanCiz(); paintTeacher(); });
