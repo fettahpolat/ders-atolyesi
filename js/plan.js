@@ -1,5 +1,5 @@
 /* Ders Atölyesi · Ders planı (dersplan.html?sube=ID ya da ?ders=KOD)
-   Öğretmen sol menüde "Derslerim" altındaki derse tıklayınca açılır.
+   Öğretmen sol menüde "Derslerim"e tıklar: önce kurum, sonra ders seçer, sonra bu sayfa dersin planını açar.
    Akademik takvime göre: bu hafta hangi oturum, hangi gün ve tarihte anlatılacak, gelecek hafta hangi konu,
    ve o şubenin bütün dönem takvimi (haftalar + tatiller). Hesap veritabanındaki takvim_durumu (SQL 13,
    docs/MIMARI.md §5.5) ile yapılır; yeni tablo yoktur. Veri, kişinin kendi satır kurallarıyla okunur. */
@@ -41,15 +41,53 @@ function initDersPlan() {
     return liste();
   }).catch(function (e) { yuk.textContent = hataYaz(e); });
 
-  /* Parametre yoksa: öğretmenin şubeleri, birini seçsin */
+  /* Parametre yoksa (menüdeki "Derslerim"): önce kurum, sonra o kurumdaki ders/şube seçilir.
+     ?kurum=ID ikinci adımı açar (geri tuşu birinci adıma döner). Tek kurum varsa doğrudan ikinci adım. */
   function liste() {
-    return sec(sb.from('subeler').select('id, ad, ders_id, ders_gunu').eq('ogretmen_id', P.id).order('ad')).then(function (S) {
-      if (!S.length) { bilgi('Derslerim', 'Henüz şuben yok. Sınıflarım sayfasından şube açınca derslerin ve haftalık planın burada görünür.', '<a class="btn primary" href="sinif.html?sekme=yeni">Şube aç</a>'); return; }
-      return sec(sb.from('dersler').select('id, ad').in('id', S.map(function (x) { return x.ders_id; }))).then(function (D) {
-        bilgi('Derslerim', 'Planını görmek istediğin dersi seç.', '<div class="dp-sec">' + S.map(function (s) {
-          var d = D.find(function (x) { return x.id === s.ders_id; }) || {};
-          return '<a class="btn" href="dersplan.html?sube=' + hx(s.id) + '">' + hx(d.ad || 'Ders') + ' · ' + hx(s.ad) + (s.ders_gunu ? ' · ' + DA_GUN[s.ders_gunu] : '') + '</a>';
-        }).join('') + '</div>');
+    var kurumSec = URLP.get('kurum') || '';
+    return Promise.all([
+      sec(sb.from('subeler').select('id, ad, ders_id, ders_gunu, kurum_id, baslangic').eq('ogretmen_id', P.id).order('ad')),
+      sec(sb.from('ogretmen_ders').select('ders_id').eq('ogretmen_id', P.id).eq('durum', 'onaylandi')).catch(function () { return []; }),
+      sec(sb.from('kurumlar').select('id, ad')).catch(function () { return []; })
+    ]).then(function (a) {
+      var S = a[0], OD = a[1], K = a[2];
+      var ids = S.map(function (x) { return x.ders_id; }).concat(OD.map(function (x) { return x.ders_id; }))
+        .filter(function (v, i, l) { return v && l.indexOf(v) === i; });
+      if (!ids.length) { bilgi('Derslerim', 'Henüz dersin ya da şuben yok. Panelden ders seçip Sınıflarım sayfasından şube açınca derslerin burada görünür.', '<div class="dp-dug"><a class="btn primary" href="panel.html">Panel</a> <a class="btn" href="sinif.html?sekme=yeni">Şube aç</a></div>'); return; }
+      return sec(sb.from('dersler').select('id, kod, ad, sinif, renk, arsiv').in('id', ids)).then(function (D) {
+        function ders(id) { return D.find(function (x) { return x.id === id; }) || {}; }
+        function kurumAd(id) { var k = K.find(function (x) { return x.id === id; }); return k ? k.ad : 'Kurumu belirtilmemiş'; }
+        var gruplar = [];
+        S.forEach(function (s) {
+          var anah = s.kurum_id || '-', g = gruplar.find(function (x) { return x.id === anah; });
+          if (!g) gruplar.push(g = { id: anah, ad: kurumAd(s.kurum_id), S: [] });
+          g.S.push(s);
+        });
+        gruplar.sort(function (x, y) { return x.ad.localeCompare(y.ad, 'tr'); });
+        var acik = D.filter(function (d) { return !d.arsiv && !S.some(function (s) { return s.ders_id === d.id; }) && OD.some(function (o) { return o.ders_id === d.id; }); });
+        var g = gruplar.find(function (x) { return x.id === kurumSec; }) || (gruplar.length === 1 && !acik.length ? gruplar[0] : null);
+        var h = '';
+        if (!g) {
+          // 1. adım: kurum seç
+          h = '<section class="pkart"><h1>Derslerim</h1><p class="note">Önce kurumu seç, sonra o kurumdaki dersini aç.</p><div class="dp-secim">' +
+            gruplar.map(function (x) {
+              var dersler = x.S.map(function (s) { return ders(s.ders_id).ad; }).filter(function (v, i, l) { return v && l.indexOf(v) === i; });
+              return '<a class="dp-sk" href="dersplan.html?kurum=' + encodeURIComponent(x.id) + '"><b>' + hx(x.ad) + '</b><span>' + x.S.length + ' şube · ' + hx(dersler.join(', ')) + '</span></a>';
+            }).join('') + '</div></section>';
+          if (acik.length) h += '<section class="pkart"><h2>Şubesi açılmamış derslerin</h2><div class="dp-secim">' + acik.map(function (d) {
+            return '<a class="dp-sk" href="dersplan.html?ders=' + encodeURIComponent(d.kod) + '"><b>' + hx(d.ad) + '</b><span>' + hx(d.sinif || '') + ' · şube açılmadı</span></a>';
+          }).join('') + '</div></section>';
+        } else {
+          // 2. adım: kurumdaki ders/şube seç
+          h = '<section class="pkart"><div class="dp-tbas"><h1>' + hx(g.ad) + '</h1>' + (gruplar.length > 1 || acik.length ? '<a class="btn" href="dersplan.html">‹ Kurumlar</a>' : '') + '</div>' +
+            '<p class="note">Haftalık planını ve akademik takvimini görmek istediğin dersi seç.</p><div class="dp-secim">' +
+            g.S.map(function (s) {
+              var d = ders(s.ders_id);
+              return '<a class="dp-sk" href="dersplan.html?sube=' + encodeURIComponent(s.id) + '" style="--ac:' + hx(d.renk || 'var(--marka)') + '"><b>' + hx(d.ad || 'Ders') + '</b><span>' +
+                hx(s.ad) + (s.ders_gunu ? ' · ' + DA_GUN[s.ders_gunu] : '') + (d.sinif ? ' · ' + hx(d.sinif) : '') + '</span></a>';
+            }).join('') + '</div></section>';
+        }
+        kok.innerHTML = h; yuk.hidden = true; kok.hidden = false;
       });
     });
   }
@@ -122,7 +160,7 @@ function initDersPlan() {
       '<h1>' + hx(d.ad || 'Ders') + ' <small>' + hx(s.ad) + '</small></h1>' +
       '<p class="note">' + (gun ? 'Ders günü: <b>' + DA_GUN[gun] + '</b>' : 'Ders günü girilmedi') +
       (s.baslangic ? ' · Derse başlama: ' + tarihUzun(s.baslangic) : '') + (V.donem ? ' · Dönem ' + hx(V.donem.ad) : '') + '</p></div>' +
-      '<div class="dp-dug"><a class="btn" href="sinif.html?sube=' + hx(s.id) + '&amp;sekme=bitti">Ders bitti / yoklama</a> ' +
+      '<div class="dp-dug"><a class="btn" href="dersplan.html?kurum=' + encodeURIComponent(s.kurum_id || '-') + '">‹ Derslerim</a> <a class="btn" href="sinif.html?sube=' + hx(s.id) + '&amp;sekme=bitti">Ders bitti / yoklama</a> ' +
       '<a class="btn" href="' + hx(d.kod) + '.html">Ders sayfası</a> <button class="btn" type="button" onclick="window.print()">Yazdır</button></div></section>';
 
     if (!T || T.baslangic_yok) {

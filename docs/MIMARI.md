@@ -922,13 +922,12 @@ yoksa Öğrenciler.
   `localStorage.da_yan_ogt` ile titreme önlenir). Ders bağlantıları
   derlemenin her sayfaya koyduğu gizli `<nav id="da-dersler">`den okunur
   (`kaynak/build.py` `header()`), öğrenciye yalnız kendi dersi.
-  **2026-12-18'den beri:** öğretmenin menüsünde "Derslerim" grubu kendi
-  şubelerini (ad altında küçük yazıyla şube · gün · kurum) ve şubesi
-  açılmamış onaylı derslerini listeler; tıklayınca `dersplan.html` (6.11).
-  Liste `daYanDersGetir` ile çekilir, `localStorage.da_yan_ders`'te tutulur
-  (titreme olmasın), çıkışta silinir. Herkese açık ders listesi öğretmende
-  yalnız hiç dersi yoksa ya da `katalog_duzenle`/`zumre_gor`/`tum_gor`
-  yetkisi varsa "Tüm dersler" adıyla görünür. **Giriş yapılmamışken** sol
+  **2026-12-18'den beri:** öğretmen menüsü: Ana sayfa, Panel, **Derslerim**
+  (tek bağlantı → `dersplan.html`: önce kurum, sonra ders/şube seçilir,
+  sonra dersin planı açılır, 6.11), Sınıf grubu. Ders listesi ve ayrı
+  "Hesap › Profilim" grubu menüde yok; hesap tek yerde, menünün altındaki
+  ad + fotoğraf kutusu (`profil.html`'e gider) ve Çıkış. Menü kaydırma
+  çubuğu gizli (`.yan-nav` yine kaydırılabilir). **Giriş yapılmamışken** sol
   menüde yalnız "Giriş yap" vardır (öğrenci girişi bağlantısı `giris.html`
   içinde); anasayfa ona tanıtım sayfasını gösterir (6.12).
   Okunmamış mesaj sayısı `daYanSayGetir` ile (öğretmen `ogt_mesaj_ozet`,
@@ -966,6 +965,11 @@ yoksa Öğrenciler.
   işlem kaydına düşer.
 
 ### 6.11 Ders planı: Derslerim → `dersplan.html` (`js/plan.js`)
+
+**Seçim** (parametresiz, menüdeki Derslerim): 1. adım kurum kartları (şube
+sayısı, dersler) ve şubesi açılmamış onaylı dersler; 2. adım `?kurum=ID`
+o kurumdaki ders/şube kartları. Tek kurum varsa doğrudan 2. adım. Ders
+planında "‹ Derslerim" o kuruma döner.
 
 Yeni tablo yok; 13'teki `takvim_durumu` (5.5) ile `subeler`, `oturumlar`,
 `donemler`, `takvim_olaylari` kişinin kendi RLS kurallarıyla okunur.
@@ -1038,6 +1042,10 @@ Yeni tablo yok; 13'teki `takvim_durumu` (5.5) ile `subeler`, `oturumlar`,
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-18** · **Sol menü sadeleşti** (`js/site.js`, `js/plan.js`,
+  `css/site.css`): Derslerim tek bağlantı, tıklanınca önce kurum sonra ders
+  seçilir; menüdeki ikinci "Hesap" grubu kaldırıldı (hesap alttaki ad +
+  fotoğraf kutusunda); menünün kaydırma çubuğu gizlendi (6.10, 6.11).
 - **2026-12-18** · **Tanıtım anasayfası ve zümre panelinden yönetimi**
   (`supabase/16_tanitim.sql` canlıda, `js/tanitim.js`, `js/hesap.js`,
   `kaynak/build.py`, `css/site.css`): girişsiz ziyaretçi anasayfada

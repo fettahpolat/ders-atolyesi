@@ -361,22 +361,14 @@ function daYanCiz() {
   var dersOge = dersler.map(function (d) { return { href: d.href, ad: d.ad, ik: 'ders', esle: new RegExp('^(ogrenci-|tahta-)?' + d.kod + '(-yeni)?(-\\d+)?\\.html') }; });
   var h = '';
   if (kim === 'ogretmen') {
-    // Derslerim: öğretmenin kendi şubeleri (ve şubesi açılmamış onaylı dersleri); tıklayınca dersplan.html
-    var benim = daYanDersOku();
-    var derslerim = (benim || []).map(function (x) {
-      return x.sube
-        ? { href: 'dersplan.html?sube=' + encodeURIComponent(x.sube), ad: x.ad, ek: x.ek, ik: 'takvim', esle: new RegExp('^dersplan\\.html\\?(.*&)?sube=' + x.sube + '(&|$)') }
-        : { href: 'dersplan.html?ders=' + encodeURIComponent(x.kod), ad: x.ad, ek: 'Şube açılmadı', ik: 'takvim', esle: new RegExp('^dersplan\\.html\\?(.*&)?ders=' + x.kod + '(&|$)') };
-    });
-    // Tüm müfredat listesi yalnız yöneticilere (ve hiç dersi görünmeyen hesaba) görünür
-    var tumu = !derslerim.length || daHerhangi(DA.profil, ['katalog_duzenle', 'zumre_gor', 'tum_gor']);
-    h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' }]) +
-      grup('Derslerim', derslerim) +
+    // Derslerim tek bağlantı: dersplan.html önce kurum, sonra ders/şube seçtirir, sonra dersin haftalık planı açılır.
+    // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
+    h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' },
+        { href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }]) +
       grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ },
         { href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ },
         { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' },
-        { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }]) +
-      (tumu ? grup(derslerim.length ? 'Tüm dersler' : 'Dersler', dersOge) : '') + grup('Hesap', [{ href: 'profil.html', ad: 'Profilim', ik: 'kisi' }]);
+        { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }]);
   } else if (kim === 'ogrenci') {
     h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' },
         { href: 'portfolyo.html', ad: 'Portfolyom', ik: 'kisi', esle: /^portfolyo\.html(?!.*sekme=(mesaj|atolye))/ },
@@ -415,54 +407,6 @@ function daYanCiz() {
   yan.innerHTML = '<a class="yan-marka" href="' + kok + 'index.html">' + (logo && logo.querySelector('img') ? '<img src="' + logo.querySelector('img').getAttribute('src') + '" alt="">' : '') +
     '<span><b>Ders Atölyesi</b><small>Küçükçekmece Belediyesi</small></span></a><nav class="yan-nav">' + h + '</nav>' + alt;
   daYanSay(DA_YAN.sayac);
-}
-/* Öğretmenin menüdeki dersleri (Derslerim). Titreme olmasın diye son liste bu tarayıcıda saklanır:
-   localStorage 'da_yan_ders' = {kisi, liste:[{sube, kod, ad, ek}]}. Oturum açılınca veritabanından tazelenir. */
-function daYanDersOku() {
-  try {
-    var c = JSON.parse(localStorage.getItem('da_yan_ders') || 'null');
-    if (!c || !Array.isArray(c.liste)) return null;
-    if (DA.ben && c.kisi !== DA.ben.id) return null;
-    return c.liste;
-  } catch (e) { return null; }
-}
-function daYanDersGetir() {
-  if (!daAcik() || !DA.ben || !DA.profil) return;
-  var ben = DA.ben.id, sb;
-  daSupa().then(function (s) {
-    sb = s;
-    return Promise.all([
-      sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, kurum_id').eq('ogretmen_id', ben).order('ad'),
-      sb.from('ogretmen_ders').select('ders_id, durum').eq('ogretmen_id', ben).eq('durum', 'onaylandi'),
-      sb.from('kurumlar').select('id, ad')
-    ]);
-  }).then(function (a) {
-    var S = (a[0] && a[0].data) || [], OD = (a[1] && a[1].data) || [], K = (a[2] && a[2].data) || [];
-    if (a[0] && a[0].error) return;
-    var ids = S.map(function (x) { return x.ders_id; }).concat(OD.map(function (x) { return x.ders_id; }));
-    if (!ids.length) return [S, [], K];
-    return sb.from('dersler').select('id, kod, ad, arsiv').in('id', ids).then(function (r) { return [S, r.data || [], K, OD]; });
-  }).then(function (x) {
-    if (!x) return;
-    var S = x[0], D = x[1], K = x[2], OD = x[3] || [];
-    var kurumSay = {}; S.forEach(function (s) { kurumSay[s.kurum_id] = 1; });
-    var cokKurum = Object.keys(kurumSay).length > 1;
-    var liste = [];
-    S.forEach(function (s) {
-      var d = D.find(function (y) { return y.id === s.ders_id; });
-      if (!d) return;
-      var gun = s.ders_gunu || (s.baslangic ? (new Date(s.baslangic + 'T00:00:00').getDay() || 7) : null);
-      var k = cokKurum ? (K.find(function (y) { return y.id === s.kurum_id; }) || {}).ad : '';
-      liste.push({ sube: s.id, kod: d.kod, ad: d.ad, ek: [s.ad, gun ? DA_GUN[gun] : '', k].filter(Boolean).join(' · ') });
-    });
-    OD.forEach(function (o) {
-      var d = D.find(function (y) { return y.id === o.ders_id; });
-      if (d && !d.arsiv && !S.some(function (s) { return s.ders_id === d.id; })) liste.push({ sube: null, kod: d.kod, ad: d.ad });
-    });
-    var eski = JSON.stringify(daYanDersOku() || null), yeni = JSON.stringify(liste);
-    try { localStorage.setItem('da_yan_ders', JSON.stringify({ kisi: ben, liste: liste })); } catch (e) {}
-    if (eski !== yeni) daYanCiz();
-  }).catch(function () {});
 }
 function daYanSay(n) {
   DA_YAN.sayac = n || 0;
@@ -578,7 +522,7 @@ function initTeacherBar() {
     DA.ben = r.ben; DA.gercek = r.profil; DA.profil = daRolProfil(r.profil); DA.hazir = true;
     DA.t = daOgretmenMi() && !daGizlendi();
     try { if (DA.ben) localStorage.setItem('da_yan_ogt', '1'); else { localStorage.removeItem('da_yan_ogt'); localStorage.removeItem('da_yan_ders'); } } catch (e) {}
-    daYanCiz(); daYanSayGetir(); daZilZamanla(); daYanDersGetir();
+    daYanCiz(); daYanSayGetir(); daZilZamanla();
     paintTeacher();
     document.dispatchEvent(new CustomEvent('dahazir'));
   }, function () { DA.hazir = true; daYanCiz(); paintTeacher(); });

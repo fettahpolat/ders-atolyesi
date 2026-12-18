@@ -1372,3 +1372,10 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .tn-yeni h4{margin:0}
 .btn.tehlike{color:#b91c1c;border-color:#fecaca}
 @media (max-width:700px){.tn-karsi{padding:26px 20px}.tn-karsi h1{font-size:26px}}
+/* Sol menüde kaydırma çubuğu görünmez (içerik yine kaydırılabilir) */
+.yan-nav{scrollbar-width:none;-ms-overflow-style:none}
+.yan-nav::-webkit-scrollbar{display:none;width:0;height:0}
+.dp-secim{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.dp-sk{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--ac,var(--marka));border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none}
+.dp-sk:hover{border-color:var(--marka);box-shadow:0 2px 8px rgba(15,27,45,.08)}
+.dp-sk b{font-size:17px}.dp-sk span{font-size:14px;color:var(--mut)}
