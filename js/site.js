@@ -393,7 +393,8 @@ var DA_IKON = {
   kisi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   giris: 'M10 17l5-5-5-5M15 12H3M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5',
   cikis: 'M14 7l5 5-5 5M19 12H8M10 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5',
-  takvim: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3'
+  takvim: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3',
+  kurum: 'M4 20V8l8-4 8 4v12M4 20h16M9 20v-5h6v5M8 11h2M14 11h2'
 };
 function daIkon(k) {
   return '<svg class="yan-ik" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (DA_IKON[k] || DA_IKON.ders) + '"/></svg>';
@@ -432,6 +433,8 @@ function daYanCiz() {
     // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
     h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' },
         { href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }]) +
+      // Şubeler: kurumda şube açma/atama yetkisi olanlara (17_kurum_subeleri.sql)
+      grup('Kurum', daHerhangi(DA.profil, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']) ? [{ href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }] : []) +
       grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ },
         { href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ },
         { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' },

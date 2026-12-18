@@ -1668,6 +1668,18 @@ def build_sinif():
     return page("Sınıflarım", body, extra_head=HESAP_CSS,
                 script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/excel.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
 
+def build_subeler():
+    """Kurum şubeleri (js/subeler.js): kurum seç, şube aç, öğrenci listesi ekle, ders + öğretmen ata."""
+    body = f"""{header(0, [("Panel", "panel.html"), ("Şubeler", None)])}
+<main class="wrap hesap">
+  <p id="sb-yuk" class="note">Yükleniyor…</p>
+  <div id="sb" hidden></div>
+  <p id="sb-msg" class="kaydedildi" hidden>Kaydedildi</p>
+</main>
+{FOOT}"""
+    return page("Şubeler", body, extra_head=HESAP_CSS,
+                script='<script src="js/hesap.js"></script><script src="js/excel.js"></script><script src="js/subeler.js"></script><script>initSubeler();</script>')
+
 def build_mesajlar():
     """Ogretmen icin yalniz mesajlasma ekrani (js/mesaj.js): sube sec, ogrenci sec, yazis."""
     body = f"""{header(0, [("Panel", "panel.html"), ("Öğrenci mesajları", None)])}
@@ -2304,6 +2316,7 @@ def main():
     files["sinif.html"] = build_sinif()
     files["profil.html"] = build_profil()
     files["mesajlar.html"] = build_mesajlar()
+    files["subeler.html"] = build_subeler()
     files["dersplan.html"] = build_dersplan()
     files["rapor.html"] = build_rapor()
     files["portfolyo.html"] = build_portfolyo()
@@ -2322,7 +2335,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

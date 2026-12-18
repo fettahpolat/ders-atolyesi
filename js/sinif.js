@@ -224,7 +224,7 @@ function initSinif() {
       ['yok', 'Yoklama', ['yoklama_al']], ['kaz', 'Konu kazanımı', ['kazanim_gir']],
       ['portfolyo', 'Portfolyolar' + (prSay ? ' (' + prSay + ')' : ''), null],
       ['sunum', 'Sunumlar', ['sinif_yonet']], ['defter', 'Sınıf defteri', null], ['takvim', 'Takvim planı', null],
-      ['ayar', 'Şube ayarları ve ilerleme', null], ['yeni', 'Yeni şube aç', ['sinif_yonet']]]
+      ['ayar', 'Şube ayarları ve ilerleme', null], ['yeni', 'Şube aç / ata', ['sinif_yonet']]]
       .filter(function (t) { return !t[2] || daHerhangi(P, t[2]); })
       .filter(function (t) {
         var m = { portfolyo: 'portfolyo', sunum: 'sunumlar', takvim: 'takvim' }[t[0]];
@@ -347,6 +347,12 @@ function initSinif() {
   document.addEventListener('click', function (e) { if (!e.target.closest('.sb-menu-kap')) menuKapat(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menuKapat(); });
   function yeniSubeFormu(acik) {
+    // Şubeleri kurum yetkilisi Şubeler sayfasında açar ve öğretmene atar (17_kurum_subeleri.sql)
+    if (daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']))
+      return '<p class="note">Şubeler artık kurum bazında açılır: kurumu seç, şubeyi aç, öğrenci listesini ekle, sonra dersi ve öğretmeni ata.</p>' +
+        '<a class="btn primary" href="subeler.html">Şubeler sayfasına git</a>';
+    return '<p class="note">Şubeleri kurum yetkilisi açar ve sana atar. Atanan şubeler burada görünür.</p>';
+    /* eski kendi kendine şube açma formu (kullanılmıyor) */
     if (!daYetki(P, 'sinif_yonet')) return '<p class="note">Şube açma yetkin yok.</p>';
     if (!V.benimKurum.length) return '<p class="note">Şube açabilmen için zümre başkanının seni ders verdiğin bilgi evine eklemesi gerekiyor.</p>';
     if (!acik.length) return '<p class="note">Şube açmak için önce panelden aktif bir ders seç; ders onaylanınca burada şube açabilirsin.</p>';
@@ -390,7 +396,7 @@ function initSinif() {
         (s ? subeOzet(s) : '') + '<span class="sb-bosluk"></span>' + (s ? buHaftaDugmeleri(s) : '') + islemMenusu() + '</div></section>');
     }
     if (!V.subeler.length || (S.sekme === 'yeni' && !s)) {
-      h.push('<section class="pkart"><h2>Şubelerim</h2>' + (!V.subeler.length ? '<p class="pbos">Henüz şube açmadın.</p>' : '') + yeniSubeFormu(acik) + '</section>');
+      h.push('<section class="pkart"><h2>Şubelerim</h2>' + (!V.subeler.length ? '<p class="pbos">Henüz sana atanmış şube yok.</p>' : '') + yeniSubeFormu(acik) + '</section>');
     } else if (s) {
       var sekL = sekmeListesi();
       if (!sekL.some(function (t) { return t[0] === S.sekme; })) S.sekme = 'ogr';
@@ -1516,7 +1522,7 @@ function initRapor() {
     ]).then(function (a) {
       V.dersler = a[0]; V.oturumlar = a[1]; V.kisiler = a[3]; V.kurumlar = a[4];
       var yk = oniz && daYetki(GERCEK, 'yetki_yonet') ? V.kurumlar.map(function (k) { return k.id; }) : a[5].map(function (u) { return u.kurum_id; });
-      var subeler = a[2];
+      var subeler = a[2].filter(function (s) { return s.ders_id && s.ogretmen_id; }); // atanmamış şube raporda yok
       // Önizlemede o yetkilerin göreceği kadarını bırak (veritabanı kuralıyla aynı mantık)
       if (oniz && !daYetki(P, 'tum_gor')) subeler = subeler.filter(function (s) {
         return s.ogretmen_id === P.id || (daYetki(P, 'zumre_gor') && ders(s.ders_id).zumre_id === P.zumre_id)

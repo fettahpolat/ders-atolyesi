@@ -204,6 +204,7 @@ function initHesapPanel() {
     var alan = 'id, ad, ders_id, ogretmen_id, guncel_oturum_id, baslangic, kurum_id';
     return sec(sb.from('subeler').select(alan + ', ders_gunu')).catch(function () { return sec(sb.from('subeler').select(alan)); }).then(function (sl) {
       sl = sl.filter(function (s) {
+        if (!s.ders_id || !s.ogretmen_id) return false; // ders/öğretmen atanmamış şube (Şubeler sayfası) uyarı üretmez
         if (s.ogretmen_id === P.id) return true;
         if (s.kurum_id && km.indexOf(s.kurum_id) >= 0) return true;
         if (!genis) return false;
