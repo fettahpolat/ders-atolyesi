@@ -50,6 +50,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
 | `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
 | `js/ogrenci.js` | Öğrenci portfolyosu (`portfolyo.html`), gömülü TurboWarp Scratch 3.0 editörü, `.sb3` inceleme |
+| `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
 | `js/supabase.js` | Supabase istemci kütüphanesi (dış kaynak, küçültülmüş) |
@@ -67,6 +68,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/12_yonetim_ve_hesap_kasasi.sql` | Kurum silme, öğretmen ekle/çıkar, müfredat arşivi, öğrenci Scratch/Tinkercad hesap kasası |
 | `supabase/13_takvim_ve_paneller.sql` | Kurum türü, şube ders günü ve `sube_yonet`; akademik takvim (`takvim_olaylari`, `takvim_durumu`); paneller, modüller, yetki tanımlama ve `yetki_dagit`; Şef unvanı |
 | `supabase/14_mesajlasma_ve_kurum_kilidi.sql` | Canlıda (2026-12-17, Fettah'ın onayıyla). Öğrenci girişinde kurum kilidi (`ogr_giris` kurumu da denetler); öğrenci–öğretmen mesajlaşması (`mesajlar`, `mesaj_dosya`, `mesaj` modülü) ve RPC'leri |
+| `supabase/15_profil.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `profiller.telefon` ve `profiller.foto` (kırpılmış JPEG/PNG/WEBP veri adresi, en çok 200 KB); kişi profilinde yalnız `ad_soyad`, `telefon`, `foto` sütunlarını güncelleyebilir (sütun izni) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -224,8 +226,9 @@ kurum_gor ve kurum_yonet eklendi).
 
 ### 4.3 Kurallar
 
-- Kimse kendine yetki veremez; profil tablosunda kişi yalnızca `ad_soyad`
-  alanını değiştirebilir. Diğer her şey RPC fonksiyonlarıyla olur.
+- Kimse kendine yetki veremez; profil tablosunda kişi yalnızca kendi
+  `ad_soyad`, `telefon` ve `foto` alanlarını değiştirebilir (15: sütun
+  bazlı `grant update`, satır kuralı `profil_kendi_adi`). Diğer her şey RPC fonksiyonlarıyla olur.
 - `yetki_ver` yalnızca tam yetkilidir; kendi `yetki_yonet` yetkisini
   kaldıramaz, kendini pasif yapamaz.
 - `hesap_durumu` (uye_onayla): tam yetkili olmayan kişi yalnızca kendi
@@ -242,7 +245,7 @@ kurum_gor ve kurum_yonet eklendi).
 | Tablo | Amaç |
 |---|---|
 | `zumreler` | Bilişim vb. |
-| `profiller` | auth.users ile 1-1; ad_soyad, eposta, durum, unvan, yetkiler, zumre_id |
+| `profiller` | auth.users ile 1-1; ad_soyad, eposta, durum, unvan, yetkiler, zumre_id, telefon, foto (15) |
 | `yetkiler`, `unvanlar` | Yetki kataloğu ve unvan şablonları |
 | `donemler`, `dersler`, `moduller`, `oturumlar` | Ders kataloğu (`dersler.arsiv`, `arsiv_tarihi`, `arsiv_notu` ile arşive alma — 12) |
 | `ogretmen_notlari` | Oturum başına öğretmen notu (yalnızca dersi verenler okur) |
@@ -384,11 +387,12 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15`.
+15 canlıda (2026-12-18); kontrol: authenticated rolü yalnız ad_soyad/telefon/foto güncelleyebilir, yetkiler/unvan/durum reddedilir.
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`15_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`16_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -431,6 +435,7 @@ kurum olayı girilir.
 | Sayfa | Kim | İçerik |
 |---|---|---|
 | `giris.html` | herkes | Giriş ve kayıt; yeni kayıt "beklemede" olur |
+| `profil.html` | girişli | Profilim: ad soyad, telefon, salt okunur e-posta/unvan/durum; fotoğraf yükleme ve daire içinde kırpma (sürükle, yakınlaştır, döndür); mevcut şifre doğrulanarak şifre değiştirme. Sol menüde "Hesap › Profilim" ve alttaki ad/fotoğraf kutusu buraya gider (`js/profil.js`) |
 | `panel.html` | girişli | Yetkilere göre sekmeler (aşağıda) |
 | `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim, Sınıf Kodu, PIN/Giriş Kartları, Yoklama (otomatik giriş onayıyla), Portfolyo İnceleme ve Sınıf Defteri |
 | `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme ve öğrenci bazlı yüzdelik karne (katılım %, konu hakimiyeti %, portfolyo) |
@@ -482,7 +487,7 @@ anda bir bölüm; üçten çok bölümde "📋 Hepsi"). Seçim `sessionStorage
 da_pbolum_<panel>`. Düğme adı bölümün ilk `<h2>`'sidir. `PANEL_BOLUM`
 öğeleri `['Kategori', html]`: Öğretmen: Bu hafta / Kurumlar ve şubeler /
 Dersler; Zümre: Onaylar / Öğretmenler / Kurumlar ve şubeler / Müfredat /
-Kişiler ve yetkiler / Sistem; Kurum: Kurumum / Takvim; Koordinatör: Takvim /
+Kişiler ve yetkiler / Takvim / Sistem; Kurum: Kurumum / Takvim; Koordinatör: Takvim /
 Genel bakış / Kayıtlar; Şef: Özet; Geliştirici: Önizleme / Modüller /
 Öneriler / Sistem; modül bağlantıları "Bağlantılar", öneri formu "Öneri ve
 istek", eski düzen "Bölümler". Dar ekranda menü üste gelir. Uyarı kutusu
@@ -521,8 +526,19 @@ Adres sonuna `#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açıl
   **Kurumum** (kurum_gor: yöneticisi olduğu her kurumun sayıları, öğretmen
   adları, şube tablosu ve kuruma süzülmüş rapor bağlantısı),
   Zümre öğretmenleri (zumre_gor / uye_onayla; öğretmenin kurumları yazılır),
-  Genel bakış (tum_gor), **Kurumlar** (kurum_yonet: kurum aç, yeniden adlandır,
-  kapat, üye ekle/çıkar), onay satırında kurum seçimi (uye_onayla),
+  Genel bakış (tum_gor), **Kurumlar** (kurum_yonet: üstte kurum seçici
+  ve "+ Yeni kurum"; seçilen kurumun düzenleme formu: ad, tür, açık/kapalı,
+  sayılar, üye ekle/çıkar, şube listesi, şubesiz kurumu silme; altta
+  tıklanınca seçen özet tablo. Seçim `sessionStorage da_kurum_sec`),
+  **Akademik takvim** (`bolumTakvimYonet`): pazartesiden başlayan aylık
+  takvim, ay ileri/geri/Bugün, kapsam süzgeci (genel/kurum), olay türüne
+  göre renkli etiketler, yaklaşan olaylar. Güne tıklayınca pencere açılır:
+  o günün ders var/yok durumu, olayların düzenleme formu (ad, tür, başlangıç,
+  bitiş, kapsam, ders yok) ve yeni olay ekleme. Yazma yetkisi RLS'de
+  (`takvim_yazabilir`): genel olay takvim_yonet ya da tam yetki, kurum
+  olayı ayrıca o kurumun yöneticisi; yetkisiz kişi salt okur. Şube olayları
+  burada değişmez (Sınıflarım > Takvim planı). Seçim `sessionStorage da_takvim`.
+  Zümre, Kurum ve Koordinatör panellerinde görünür. onay satırında kurum seçimi (uye_onayla),
   Kişiler, unvanlar ve yetkiler + Unvan şablonları (yetki_yonet),
   Son işlemler (kayit_gor).
 - **Yazılım geliştirici paneli**: Önizleme (gelistirici), Gelen öneriler
@@ -859,6 +875,15 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-18** · **Kurum düzenleme, takvim görünümü, Profilim**
+  (`js/hesap.js`, `js/profil.js`, `js/site.js`, `css/site.css`,
+  `kaynak/build.py`, `supabase/15_profil.sql` canlıda): Kurumlar bölümünde
+  kurum seçip tek formda düzenleme; akademik takvim gerçek aylık takvim,
+  güne tıklayınca takvim_yonet/kurum yöneticisi olayları değiştirir (zümre
+  paneline de eklendi); yeni `profil.html` (bilgiler, şifre, kırpılabilir
+  fotoğraf), sol menüde Profilim ve fotoğraflı ad kutusu. Panelde "Adımı
+  kaydet" yerine Profilim bağlantısı.
 
 - **2026-12-18** · **Oturum başına yoklama, katılım ve başarı sayacı,
   İşlemler menüsü sağda** (`js/sinif.js`, `css/site.css`): Ders bitti'de

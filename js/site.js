@@ -365,7 +365,7 @@ function daYanCiz() {
         { href: 'sinif.html?sekme=mesaj', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^sinif\.html.*sekme=mesaj/ },
         { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' },
         { href: 'scratch.html', ad: 'Scratch 3.0', ik: 'kod' }]) +
-      grup('Dersler', dersOge);
+      grup('Dersler', dersOge) + grup('Hesap', [{ href: 'profil.html', ad: 'Profilim', ik: 'kisi' }]);
   } else if (kim === 'ogrenci') {
     h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' },
         { href: 'portfolyo.html', ad: 'Portfolyom', ik: 'kisi', esle: /^portfolyo\.html(?!.*sekme=(mesaj|atolye))/ },
@@ -378,9 +378,10 @@ function daYanCiz() {
   }
   var kimAd = kim === 'ogretmen' ? ((DA.gercek && DA.gercek.ad_soyad) || (DA.ben && DA.ben.email) || 'Öğretmen')
     : kim === 'ogrenci' ? ((ozet && ozet.ad) || 'Öğrenci') : '';
-  var alt = kim === 'ziyaretci' ? '' : '<div class="yan-alt"><div class="yan-kim">' + daIkon('kisi') + '<span><b>' + daHx(kimAd) + '</b><small>' +
+  var foto = kim === 'ogretmen' && DA.gercek && /^data:image\/(jpeg|png|webp);base64,/.test(DA.gercek.foto || '') ? '<img class="yan-foto" src="' + DA.gercek.foto + '" alt="">' : daIkon('kisi');
+  var alt = kim === 'ziyaretci' ? '' : '<div class="yan-alt">' + (kim === 'ogretmen' ? '<a class="yan-kim" href="' + kok + 'profil.html" title="Profilim">' : '<div class="yan-kim">') + foto + '<span><b>' + daHx(kimAd) + '</b><small>' +
     (kim === 'ogretmen' ? (DA.profil && DA.profil._rolAd ? daHx(DA.profil._rolAd) : 'Öğretmen') : (ozet && ozet.kurum ? daHx(ozet.kurum) : 'Öğrenci')) +
-    '</small></span></div><button type="button" class="yan-oge yan-cik" data-yan-cikis="' + kim + '">' + daIkon('cikis') + '<span>Çıkış yap</span></button></div>';
+    '</small></span>' + (kim === 'ogretmen' ? '</a>' : '</div>') + '<button type="button" class="yan-oge yan-cik" data-yan-cikis="' + kim + '">' + daIkon('cikis') + '<span>Çıkış yap</span></button></div>';
   var logo = document.querySelector('header.top .brand');
   var yan = document.getElementById('da-yan');
   if (!yan) {

@@ -1555,6 +1555,17 @@ def build_panel():
     return page("Panel", body, extra_head=HESAP_CSS,
                 script='<script src="js/hesap.js"></script><script>initHesapPanel();</script>')
 
+def build_profil():
+    """Profilim: kisi bilgileri, sifre, kirpilabilir fotograf (js/profil.js)."""
+    body = f"""{header(0, [("Panel", "panel.html"), ("Profilim", None)])}
+<main class="wrap hesap">
+  <p id="pf-yuk" class="note">Yükleniyor…</p>
+  <div id="pf" hidden></div>
+</main>
+{FOOT}"""
+    return page("Profilim", body, extra_head=HESAP_CSS,
+                script='<script src="js/profil.js"></script><script>initProfil();</script>')
+
 def build_sinif():
     body = f"""{header(0, [("Panel", "panel.html"), ("Sınıflarım", None)])}
 <main class="wrap hesap">
@@ -2109,6 +2120,7 @@ def main():
     files["giris.html"] = build_giris()
     files["panel.html"] = build_panel()
     files["sinif.html"] = build_sinif()
+    files["profil.html"] = build_profil()
     files["rapor.html"] = build_rapor()
     files["portfolyo.html"] = build_portfolyo()
     files["sunum.html"] = build_sunum()
@@ -2125,7 +2137,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/profil.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
