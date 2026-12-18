@@ -48,7 +48,12 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ayarlar.js` | Supabase URL ve herkese açık anahtar (build üretir) |
 | `js/site.js` | Ortak: Supabase bağlantısı, oturum, yetki yardımcıları, "Bu haftam" |
 | `js/hesap.js` | Giriş/kayıt ekranı ve panel (sekmeler, onaylar, yetki atama) |
-| `js/mesaj.js` | Öğrenci mesajları sayfası (`mesajlar.html`): şube → öğrenci → sohbet (6.7) |
+| `js/mesaj.js` | Öğrenci mesajları sayfası (`mesajlar.html`): şube → öğrenci → sohbet (6.7); "Şubeye toplu mesaj" (6.14) |
+| `js/istek.js` | İstek ve öneri sayfası (`istek.html`): personel ve öğrenci gönderir, oneri_yonet yanıtlar (6.14) |
+| `js/ekip.js` | Ekip mesajları (`ekip.html`): personel ↔ personel yazışma ve toplu mesaj (6.14) |
+| `js/odev.js` | Ödevler (`odevler.html`): öğretmen ödev verir, teslimleri değerlendirir (6.14) |
+| `js/denetim.js` | Öğretmenler (`ogretmenler.html`): zümre/yönetici salt okunur denetimi, kurum → öğretmen → şube → öğrenci (6.14) |
+| `js/klavye.js` | Klavye oyunları (`klavye.html`): on parmak dersleri, Balon patlat, Hız yarışı (6.14) |
 | `js/subeler.js` | Şubeler sayfası (`subeler.html`): kurum seç; şube aç, adını/gününü değiştir, sil; öğrenci ekle (tek tek, liste, Excel, toplu kod), düzenle (kod, PIN, doğum, veli tel, notlar), çıkar/geri al, Excel'e indir, giriş kartları, sınıf kodu. Ders/öğretmen atamaz (4.5) |
 | `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
 | `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
@@ -85,6 +90,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/17_kurum_subeleri.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Kurum şubeleri: `subeler.ogretmen_id` ve `ders_id` boş olabilir (atanmamış şube); `sube_kur` yetkisi; `kurumda_sube_kurar_mi`, `subeyi_kurar_mi`; RPC `kurum_sube_verisi`, `kurum_sube_kaydet`, `sube_ata`, `kurum_sube_sil`; kurum yetkilisine şube ve öğrenci okuma/yazma kuralları. Veri taşımaz, mevcut şubeler aynen kalır |
 | `supabase/19_ogretmen_sube_al.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmen kendine şube alır: `ogretmen_sube_secenekleri()` (öğretmen üyesi olduğu kurumlar ve boş şubeleri), `ogretmen_sube_al(p_sube, p_ders)` (boş şube + onaylı ders; yoklaması başka derse ait şubede reddeder), `ogretmen_sube_birak(p_sube)` (yalnız yoklamasız kendi şubesi); `sube_sinif_kodu_guncelle` kurum yetkilisine de açılır. Tablo ya da veri değişmez (4.5) |
 | `supabase/20_takvim_yonetimi.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Koordinatörün takvimi tamamen özelleştirmesi: eğitim yılı ekle/değiştir/sil, etkin yıl (`takvim_donem_kaydet`, `takvim_donem_sil`); düzenlenebilir olay türleri `takvim_turleri` (ad, renk, varsayılan ders yok; `takvim_tur_kaydet`, `takvim_tur_sil`); telafi günü (`takvim_olaylari.ders_var`, `yerine_gun`); olayın yılı tetikleyiciyle dolar; `takvim_durumu` şubenin yılını `sube_donem_id` ile bulur, yılın başlangıcını ve bitişini uygular, telafi gününü plana ek ders olarak koyar. Veri silmez; mevcut planlar aynen çıkar (5.5) |
+| `supabase/21_odev_mesaj_istek_denetim.sql` | Canlıda (2026-12-19, Fettah'ın el yazısı talimatlarıyla ve onayıyla). Yeni tablolar (yalnız RPC ile): `odevler`, `odev_teslim`, `klavye_sonuc`, `personel_mesajlar`; `geri_bildirim`'e `tur` (istek/oneri/sorun) ve `ogrenci_id` (öğrenci de gönderir); `ogrenciyi_gorur_mu`; 18'deki öğrenci görünümü şubeyi gören yöneticiye salt okunur açılır, öğrenci–öğretmen mesajları yine yalnız şubenin öğretmenine (`gizli`); `yon_*` denetim RPC'leri; `ogt_toplu_mesaj`; `pm_*`; MEB takviminden 3 eksik işaret. Hiçbir satır silinmez (6.14) |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -476,7 +482,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21`.
+21 canlıda (2026-12-19). Canlıda geri alınan denemede 37 kontrol geçti: öğretmen kendi şubesine ödev verir, öğrenci jetonla görür ve teslim eder, öğretmen "tamam" deyince öğrenci yeniden teslim edemez; başka öğretmen ödevi göremez, kaldıramaz, toplu mesaj atamaz; istek gönderilir, öğrenci de gönderir, istek listesini yalnız oneri_yonet görür; anon personel RPC'lerini çağıramaz; ekip mesajı gider, alıcı okuyunca okunmamış 0 olur; zümre başkanı başkasının şubesindeki öğrencinin profilini ve denetim ayrıntısını görür ama mesajları `gizli` gelir, o şubeye ödev veremez; klavye sonucunda ders adı temizlenir; takvime 3 işaret eklenir. Deneme sonrası tablolarda test verisi kalmadığı doğrulandı.
 20 canlıda (2026-12-18, Fettah'ın onayıyla; 10 şubenin planı uygulamadan önceki ile birebir aynı; 11 olay ve 2 yoklama duruyor, hepsi 2026-2027 yılına bağlı; 8 yerleşik tür; anon RPC'leri ve tür tablosunu okuyamaz; takvim_yonet olan hesap tür ekleyebildi (deneme geri alındı)). Önce yerel Postgres'te denendi (30 kontrol geçti; 20'den önce ve sonra iki şubenin planı aynı; iki kez çalıştırılabilir): yeni yıl eklenir, çakışan ya da ters tarihli yıl reddedilir; tek etkin yıl; etkin yıl kapatılamaz, silinemez; yoklamalı yıl silinmez; boş yıl olaylarıyla silinir; bitiş öne çekilince plan biter, başlangıç ileri alınınca ilk ders kayar; telafi (yalnız çarşamba) çarşamba şubesine ek ders koyar, cumartesi şubesine koymaz; tatile denk telafi tatili geçer; çok günlü telafi ve bilinmeyen tür reddedilir; tür eklenir, yerleşik tür yeniden adlandırılır ama silinmez, silinen türün olayları Diğer olur; öğretmen yıl ve tür değiştiremez, kendi şubesine telafi ekler; kurum yöneticisi yıl silemez; anon çağıramaz.
 19 canlıda (2026-12-18, Fettah'ın onayıyla; 8 şube ve 2 yoklama aynen duruyor; anon çağıramaz; Fettah'ta 2 kurum görünüyor). Önce yerel Postgres'te denendi: kurum yöneticisi sınıf kodunu değiştirir; öğretmen yalnız üyesi olduğu kurumun boş şubelerini görür; onaysız dersle alamaz; aldığı şubeyi ve öğrencilerini görür, ikinci kez alamaz; başka öğretmen aynı şubeyi alamaz, bırakamaz, kodunu değiştiremez; kurumda olmayan öğretmen hiçbir şey görmez; bırakınca şube boşa düşer; yoklamalı şube bırakılamaz; anon çağıramaz.
 18 canlıda (2026-12-18); kontrol: kendi öğretmeni profil, mesaj ve proje dosyasını okur; başka öğretmen üçünde de reddedilir, anon çağıramaz; giriş yoklaması ve mesajın okundu bilgisi değişmez; işlem kaydına düşer (geri alındı).
@@ -486,7 +493,7 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`21_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`22_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -554,6 +561,12 @@ kurum olayı girilir.
 | `scratch.html?oturum=` | öğretmen (ders_sec, katalog_duzenle, zumre_gor ya da tum_gor) | Öğretmenin öğrenciden bağımsız Scratch 3.0 sayfası: gömülü TurboWarp editörü, tam ekran, kendi scratch.mit.edu profilini yeni sekmede açma (`js/site.js` `initScratchOgretmen`) |
 | `portfolyo.html` › Öğretmenime Yaz | öğrenci | Kendi öğretmeniyle mesajlaşma ve dosya gönderme (6.7) |
 | `portfolyo.html?gorunum=<öğrenci>` | şubenin kendi öğretmeni | Öğrenci görünümü: öğrencinin gördüğü portfolyo, salt okunur (6.13). Sınıflarım öğrenci listesindeki "👁 Profilini aç" yeni sekmede açar |
+| `istek.html` | personel ve öğrenci | İstek, öneri ya da sorun bildirme ve kendi gönderdiklerinin durumu/yanıtı; oneri_yonet olan gelenlerin hepsini görür, durum ve yanıt yazar. Üst çubuktaki "İstek ve öneri" düğmesi buraya gelir (6.14) |
+| `ekip.html?kisi=` | aktif personel | Ekip mesajları: öğretmen ↔ öğretmen / yönetici, toplu mesaj (6.14) |
+| `odevler.html?sube=` | şube sahibi öğretmen | Ödev ver, teslimleri gör ve değerlendir (6.14) |
+| `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
+| `klavye.html` | herkes | On parmak klavye dersleri ve oyunları; öğrenci girişliyse sonuç kaydedilir (6.14) |
+| `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
 
 ### 6.0 Müfredat kapısı (`js/site.js` `daMufredatKapisi`, `kaynak/build.py`)
@@ -1132,6 +1145,54 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   öğrenci hesabı RPC'den hata alır; sayfa "Öğrenci görünümü açılamadı" der.
   Her açılış işlem kaydına `ogrenci_gorunumu` olarak düşer.
 
+### 6.14 El yazısı talimatlar (2026-12-19): roller, denetim, ödev, mesaj, istek, klavye
+
+- **Rol düzeni (sol menü, `js/site.js` `daYanCiz`)**: rol `localStorage.da_rol`'dan
+  (`daRolOku`). Öğretmen rolünde (ya da rol seçilmemişken) menü öğretmenlik işleridir:
+  Ana sayfa, Panel, Derslerim, Sınıflarım, Ödevler, Öğrenci mesajları, Raporlar, Sınıf
+  defteri, Scratch, Klavye oyunları, İletişim (Ekip mesajları, İstek ve öneri). Yönetim
+  rollerinde (zumre, kurum, koordinator, sef, gelistirici) menü idari işlerdir: Ana sayfa,
+  Yönetim paneli, Denetim (Öğretmenler, Şubeler, Raporlar; yetkiye göre), İletişim.
+  Birden çok rolü olana menünün altında **Rolüm** bölümü çıkar; tıklanan rol
+  `daRolYaz` ile yazılır ve `panel.html#rol` açılır. Rol listesi `paneller` tablosundan
+  (`daRollerGetir`, `localStorage.da_yan_roller`; panel `rolKur` da yazar). Panelin
+  içindeki "Rolüm" seçme kutusu kaldırıldı, panel başlığındaki "Profilim" düğmesi
+  kaldırıldı (profil sol menünün altındaki ad/fotoğraf kutusunda). Yetki yine
+  veritabanında; menü yalnız gösterimdir.
+- **"Senin haftan"** (`daHaftamCiz`) yalnız öğretmen rolünde (ya da rol yokken) çizilir.
+- **Üst çubuk**: sağdaki "Öğretmen" düğmesi yerine **İstek ve öneri** (`istek.html`);
+  solda logonun yanında **geri / ileri** düğmeleri (`daGezinKur`, geçmiş yoksa geri ana
+  sayfaya gider).
+- **Öğretmenler (denetim)**: `yon_kurumlar` → `yon_ogretmenler(kurum)` →
+  `yon_ogretmen_detay(ogretmen, kurum)` → `yon_ogrenci_detay(ogrenci)`. Kapsam
+  `subeyi_gorur_mu` ile süzülür. "Öğrenci görünümünü aç" → `portfolyo.html?gorunum=`
+  (6.13; 21 ile şubeyi gören yöneticiye de açık). **KVKK**: öğrenci–öğretmen mesajları
+  yalnız şubenin öğretmenine; yöneticiye `ogt_ogrenci_mesajlar` boş liste ve
+  `gizli:true` döner, portfolyo "mesajlar gizlidir" yazar.
+- **Ödev**: `ogt_odev_kaydet/kaldir/odevler/odev_teslimler/teslim_degerlendir`,
+  öğrenci `ogr_odevler`, `ogr_odev_teslim`. Ödev silinmez, kaldırılır. "Tamam"
+  denen ödev yeniden teslim edilmez. Modül `odev` (panelden kapatılabilir).
+- **Toplu mesaj**: Öğrenci mesajları'nda "Şubeye toplu mesaj" → `ogt_toplu_mesaj`
+  (şubedeki her aktif öğrenciye ayrı mesaj). Ekip mesajlarında "Toplu mesaj" →
+  `pm_gonder(alicilar[])` (en çok 300). Okunmamış ekip mesajı sol menüde rozet
+  (`pm_okunmamis`).
+- **İstek ve öneri**: `istek_gonder` (aktif personel), `ogr_istek_gonder`
+  (öğrenci, günde 10), `isteklerim`, `ogr_isteklerim`, `istek_listesi`
+  (oneri_yonet) ve yanıt için `geri_bildirim_yanitla`. Panelin eski "Öneri ve istek"
+  bölümü de aynı tabloyu okur.
+- **Klavye oyunları**: Türkçe Q klavye, parmak renkleri, 10 ders, Balon patlat, Hız
+  yarışı. Sonuç öğrencide `ogr_klavye_kaydet` (günde 300), yoksa `localStorage.da_klavye`.
+  Telefonda klavye küçülür; oyun fiziksel klavye ister.
+- **Kura**: `crypto.getRandomValues` ile gerçek rastgele; yeni turda önceki turun ilk
+  çekileni ilk sırada tekrar çıkmaz (`kura-ilk-*`); çekilenler listesi iki sütun.
+- **Tahta**: slayt içeriği sığmazsa `daSigdir` `--olcek` ile küçültür; görsel
+  kutusu küçülmez, üst üste binme kalktı.
+- **Yükleniyor**: `kaynak/build.py` `YUK()`; Çocuk Üniversitesi logosu etrafında iki
+  dönen halka ve parıltı (`.da-yuk`). Hata yazısı gelince düz yazıya döner.
+- **MEB takvimi**: tatiller MEB 2026-2027 çalışma takvimiyle zaten aynıydı; 21 ile
+  "1. dönem sonu (22 Ocak)", "2. dönem başlangıcı (8 Şubat)" ve "Kurban Bayramı arifesi
+  (15 Mayıs, yarım gün)" eklendi.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -1188,6 +1249,16 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-19** · **Fettah'ın el yazısı talimatları (15 madde)**
+  (`supabase/21_odev_mesaj_istek_denetim.sql` canlıda, `js/site.js`, `js/hesap.js`,
+  `js/mesaj.js`, `js/ogrenci.js`, yeni `js/istek.js`, `js/ekip.js`, `js/odev.js`,
+  `js/denetim.js`, `js/klavye.js`, `css/site.css`, `kaynak/build.py`): üst çubukta
+  İstek ve öneri düğmesi ve geri/ileri; panelde Profilim düğmesi kalktı; rol seçimi
+  sol menüde; Senin haftan yalnız öğretmen rolünde; yönetim rollerinde idari sol menü ve
+  Öğretmenler denetim sayfası; MEB takviminden eksik işaretler; gerçek rastgele kura ve
+  iki sütunlu liste; tahtada üst üste binme düzeltmesi; ödev; klavye oyunları;
+  yükleniyor ekranında logo efekti; şubeye toplu mesaj ve ekip mesajları (6.14).
 
 - **2026-12-18** · **Koordinatör akademik takvimi tamamen özelleştirir**
   (`supabase/20_takvim_yonetimi.sql` canlıda, `js/hesap.js`,

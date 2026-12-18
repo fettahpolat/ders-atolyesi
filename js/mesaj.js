@@ -92,7 +92,12 @@ function initMesajlar() {
   function iskelet() {
     kok.innerHTML = '<section class="pkart msj-app' + (S.ogr ? ' sohbet-acik' : '') + '" id="msj-app">' +
       '<div class="msj-ust"><h1>Öğrenci mesajları</h1>' +
-        '<label class="msj-sube"><span>Şube</span><select id="msj-sube" aria-label="Şube seç"></select></label></div>' +
+        '<label class="msj-sube"><span>Şube</span><select id="msj-sube" aria-label="Şube seç"></select></label>' +
+        '<button type="button" class="btn" data-toplu="1" title="Şubedeki bütün öğrencilere aynı mesajı gönder">Şubeye toplu mesaj</button></div>' +
+      '<form class="msj-toplu" id="msj-toplu" hidden><label><span>Şubedeki bütün öğrencilere gidecek mesaj</span>' +
+        '<textarea id="msj-toplu-m" rows="3" maxlength="2000" placeholder="Örnek: Yarın Scratch projelerinizi getirmeyi unutmayın."></textarea></label>' +
+        '<div class="msj-toplu-alt"><button type="submit" class="btn primary">Hepsine gönder</button> <button type="button" class="btn" data-toplu-kapat="1">Vazgeç</button>' +
+        ' <span class="note" id="msj-toplu-n"></span></div></form>' +
       '<div class="msj-govde">' +
         '<aside class="msj-kisiler"><div class="msj-ara"><input type="search" id="msj-ara" placeholder="Öğrenci ara" aria-label="Öğrenci ara"></div>' +
           '<div class="msj-kliste" id="msj-kliste" role="list"></div></aside>' +
@@ -251,12 +256,30 @@ function initMesajlar() {
   kok.addEventListener('keydown', function (e) {
     if (e.target.id === 'msj-metin' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); gonder(); }
   });
-  kok.addEventListener('submit', function (e) { if (e.target.id === 'msj-form') { e.preventDefault(); gonder(); } });
+  kok.addEventListener('submit', function (e) {
+    if (e.target.id === 'msj-form') { e.preventDefault(); gonder(); }
+    if (e.target.id === 'msj-toplu') { e.preventDefault(); topluGonder(); }
+  });
+  /* Toplu mesaj (SQL 21 ogt_toplu_mesaj): şubedeki her aktif öğrenciye ayrı bir mesaj olarak gider. */
+  function topluGonder() {
+    var t = document.getElementById('msj-toplu-m'), n = document.getElementById('msj-toplu-n'), m = t.value.trim();
+    if (!m) { n.textContent = 'Önce mesajı yaz.'; return; }
+    var adet = (V.ozet || []).filter(function (x) { return x.sube_id === S.sube; }).length;
+    if (!confirm('Bu mesaj şubedeki ' + adet + ' öğrencinin her birine ayrı ayrı gidecek. Gönderilsin mi?')) return;
+    n.textContent = 'Gönderiliyor…';
+    sb.rpc('ogt_toplu_mesaj', { p_sube: S.sube, p_metin: m }).then(function (r) {
+      if (r.error) throw r.error;
+      t.value = ''; n.textContent = (r.data && r.data.gonderilen || 0) + ' öğrenciye gönderildi.';
+      yenile();
+    }).catch(function (er) { n.textContent = hataYaz(er); });
+  }
   kok.addEventListener('click', function (e) {
     var k = e.target.closest('[data-ogr]');
     if (k) { if (k.dataset.ogr !== S.ogr) sohbetAc(k.dataset.ogr); else document.getElementById('msj-app').classList.add('sohbet-acik'); return; }
     if (e.target.closest('[data-geri]')) { S.ogr = ''; adresYaz(); kisilerCiz(); panoCiz(); return; }
     if (e.target.closest('[data-ek-sil]')) { S.dosya = null; S.b64 = ''; ekCiz(); return; }
+    if (e.target.closest('[data-toplu]')) { var f = document.getElementById('msj-toplu'); f.hidden = !f.hidden; if (!f.hidden) document.getElementById('msj-toplu-m').focus(); return; }
+    if (e.target.closest('[data-toplu-kapat]')) { document.getElementById('msj-toplu').hidden = true; return; }
     var d = e.target.closest('[data-indir]');
     if (d) {
       d.disabled = true;

@@ -424,11 +424,13 @@ function initHesapPanel() {
     if (ROLLER.length === 1) ROL = ROLLER[0].id;
     if (!ROL) daRolSil();
     P = ROL ? daRolProfil(GERCEK) : GERCEK;
+    try { localStorage.setItem('da_yan_roller', JSON.stringify({ kisi: GERCEK.id, liste: ROLLER.map(function (x) { return { id: x.id, ad: x.ad }; }) })); } catch (e) {}
+    if (typeof daYanCiz === 'function') { DA.profil = P; daYanCiz(); }
   }
   function rolAd(id) { var r = ROLLER.find(function (x) { return x.id === id; }); return r ? r.ad : id; }
   function rolSecimHtml() {
     return '<section class="pkart rolsec"><h2>Hangi rolle devam etmek istersin?</h2>' +
-      '<p class="note">Birden çok görevin var. Seçtiğin rolün paneli açılır; istediğin an sol menüdeki <b>Rolüm</b> kutusundan değiştirebilirsin.</p>' +
+      '<p class="note">Birden çok görevin var. Seçtiğin rolün paneli açılır; istediğin an soldaki ana menünün <b>Rolüm</b> bölümünden değiştirebilirsin.</p>' +
       '<div class="rol-grid">' + ROLLER.map(function (x) {
         return '<button type="button" class="rol-kart" data-rol="' + hx(x.id) + '"><b>' + hx(x.ad) + '</b>' +
           (x.aciklama ? '<small>' + hx(x.aciklama) + '</small>' : '') + '</button>';
@@ -516,7 +518,6 @@ function initHesapPanel() {
       (P.zumre_id && P.durum === 'aktif' ? ' ' + rozet(zumreAd(P.zumre_id) + ' zümresi') : '') +
       (ROL && ROLLER.length > 1 ? ' ' + rozet('Şu an: ' + rolAd(ROL) + ' rolü', 'ok') : '') +
       '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button></div>' +
-      '<div class="ad-duzen" style="margin-top:12px"><a class="btn" href="profil.html">Profilim: ad, telefon, fotoğraf, şifre</a></div>' +
       '</section>');
     var rolEkrani = !ONIZ && P.durum === 'aktif' && ROLLER.length > 1 && (!ROL || ROLSEC);
     if (!rolEkrani) h.push(bolumUyari());
@@ -556,10 +557,6 @@ function initHesapPanel() {
     var menu = [], icerik = [];
     if (s.length > 1) {
       menu.push('<label class="prol"><span>Rolüm</span><select data-rolsec aria-label="Rol değiştir">' + s.map(function (x) {
-        return '<option value="' + hx(x.id) + '"' + (x.id === SEKME ? ' selected' : '') + '>' + hx(x.ad) + '</option>';
-      }).join('') + '</select></label>');
-    } else if (ROLLER.length > 1 && !ONIZ) {
-      menu.push('<label class="prol"><span>Rolüm</span><select data-rolsec aria-label="Rol değiştir">' + ROLLER.map(function (x) {
         return '<option value="' + hx(x.id) + '"' + (x.id === SEKME ? ' selected' : '') + '>' + hx(x.ad) + '</option>';
       }).join('') + '</select></label>');
     } else if (s[0]) {

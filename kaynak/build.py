@@ -69,12 +69,16 @@ def header(depth=0, crumbs=None):
     {f'<img class="hlogo" src="{p}{SITE["logo_mark"]}" alt="{esc(SITE["logo_alt"])}">' if SITE.get("logo_mark") else '<span class="mark">DA</span>'}
     <span class="bname">{esc(SITE['title'])}</span>
   </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
   {trail}
   <nav id="da-dersler" hidden>{''.join(f'<a href="{p}{k}.html" data-ders="{k}">{esc(c["title"])}</a>' for k, c in COURSES.items())}</nav>
   <div class="tctl">
     <a id="obtn" class="olink" href="{p}portfolyo.html">Öğrenci</a>
     <a class="tlink tsc tonly" href="{p}scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
-    <button id="tbtn" class="tlink" type="button">Öğretmen</button>
+    <a id="ibtn" class="tlink istekbtn" href="{p}istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
   </div>
 </header>"""
 
@@ -90,6 +94,13 @@ def foot(depth=0):
 </footer>"""
 
 FOOT = foot(0)
+
+def YUK(eid, metin="Yükleniyor…"):
+    """Yükleniyor ekranı: Çocuk Üniversitesi logosu etrafında dönen halkalar ve parıltı (css .da-yuk).
+    JS hata yazınca (textContent) logo kalkar ve kutu düz yazıya döner (.da-yuk:not(:has(.da-yuk-y)))."""
+    return (f'<div id="{eid}" class="note da-yuk" role="status" aria-live="polite"><span class="da-yuk-logo" aria-hidden="true">'
+            f'<i class="da-yuk-h1"></i><i class="da-yuk-h2"></i><i class="da-yuk-n"></i><img src="{SITE.get("logo_mark", "assets/cocuk-universitesi-mark.png")}" alt=""></span>'
+            f'<span class="da-yuk-y">{esc(metin)}</span></div>')
 
 # ------------------------------------------------------------------ ANA SAYFA
 
@@ -1639,7 +1650,7 @@ def build_giris():
 def build_panel():
     body = f"""{header(0, [("Panel", None)])}
 <main class="wrap hesap">
-  <p id="pn-yuk" class="note">Yükleniyor…</p>
+  {YUK('pn-yuk')}
   <div id="pn" hidden></div>
 </main>
 {FOOT}"""
@@ -1650,7 +1661,7 @@ def build_profil():
     """Profilim: kisi bilgileri, sifre, kirpilabilir fotograf (js/profil.js)."""
     body = f"""{header(0, [("Panel", "panel.html"), ("Profilim", None)])}
 <main class="wrap hesap">
-  <p id="pf-yuk" class="note">Yükleniyor…</p>
+  {YUK('pf-yuk')}
   <div id="pf" hidden></div>
 </main>
 {FOOT}"""
@@ -1660,7 +1671,7 @@ def build_profil():
 def build_sinif():
     body = f"""{header(0, [("Panel", "panel.html"), ("Sınıflarım", None)])}
 <main class="wrap hesap">
-  <p id="sn-yuk" class="note">Yükleniyor…</p>
+  {YUK('sn-yuk')}
   <div id="sn" hidden></div>
   <p id="sn-msg" class="kaydedildi" hidden>Kaydedildi</p>
 </main>
@@ -1672,7 +1683,7 @@ def build_subeler():
     """Kurum şubeleri (js/subeler.js): kurum seç, şube aç, öğrenci listesi ekle, ders + öğretmen ata."""
     body = f"""{header(0, [("Panel", "panel.html"), ("Şubeler", None)])}
 <main class="wrap hesap">
-  <p id="sb-yuk" class="note">Yükleniyor…</p>
+  {YUK('sb-yuk')}
   <div id="sb" hidden></div>
   <p id="sb-msg" class="kaydedildi" hidden>Kaydedildi</p>
 </main>
@@ -1684,18 +1695,49 @@ def build_mesajlar():
     """Ogretmen icin yalniz mesajlasma ekrani (js/mesaj.js): sube sec, ogrenci sec, yazis."""
     body = f"""{header(0, [("Panel", "panel.html"), ("Öğrenci mesajları", None)])}
 <main class="wrap hesap">
-  <p id="ms-yuk" class="note">Yükleniyor…</p>
+  {YUK('ms-yuk')}
   <div id="ms" hidden></div>
 </main>
 {FOOT}"""
     return page("Öğrenci mesajları", body, extra_head=HESAP_CSS,
                 script='<script src="js/hesap.js"></script><script src="js/mesaj.js"></script><script>initMesajlar();</script>')
 
+def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html=""):
+    body = f"""{header(0, crumbs)}
+<main class="wrap hesap">
+  {YUK(kid + '-yuk')}
+  <div id="{kid}" hidden></div>{not_html}
+</main>
+{FOOT}"""
+    return page(baslik, body, extra_head=HESAP_CSS,
+                script=f'<script src="js/hesap.js"></script><script src="js/{js}"></script><script>{init}();</script>')
+
+def build_istek():
+    """İstek ve öneri: personel ve öğrenci gönderir, oneri_yonet yanıtlar (js/istek.js, SQL 21)."""
+    return _hesap_sayfa("İstek ve öneri", [("İstek ve öneri", None)], "is", "istek.js", "initIstek")
+
+def build_ekip():
+    """Ekip mesajları: öğretmen ↔ öğretmen / yönetici, toplu gönderme (js/ekip.js, SQL 21)."""
+    return _hesap_sayfa("Ekip mesajları", [("Panel", "panel.html"), ("Ekip mesajları", None)], "ek", "ekip.js", "initEkip")
+
+def build_odevler():
+    """Öğretmenin ödevleri: şubeye ödev ver, teslimleri değerlendir (js/odev.js, SQL 21)."""
+    return _hesap_sayfa("Ödevler", [("Panel", "panel.html"), ("Ödevler", None)], "od", "odev.js", "initOdevler")
+
+def build_ogretmenler():
+    """Zümre başkanı / yönetici denetimi: kurum → öğretmen → şube → öğrenci (js/denetim.js, SQL 21)."""
+    return _hesap_sayfa("Öğretmenler", [("Yönetim paneli", "panel.html"), ("Öğretmenler", None)], "dn", "denetim.js", "initDenetim")
+
+def build_klavye():
+    """On parmak klavye dersleri ve oyunları (js/klavye.js, SQL 21 sonuç kaydı)."""
+    return _hesap_sayfa("Klavye oyunları", [("Klavye oyunları", None)], "kl", "klavye.js", "initKlavye",
+        '\n  <p class="note kl-dokun">Klavye oyunları bilgisayar klavyesiyle oynanır.</p>')
+
 def build_dersplan():
     """Ogretmenin dersi: akademik takvime gore bu hafta, anlatma gunu, gelecek hafta, donem takvimi (js/plan.js)."""
     body = f"""{header(0, [("Derslerim", "dersplan.html"), ("Ders planı", None)])}
 <main class="wrap hesap">
-  <p id="dp-yuk" class="note">Yükleniyor…</p>
+  {YUK('dp-yuk')}
   <div id="dp" hidden></div>
 </main>
 {FOOT}"""
@@ -1733,7 +1775,7 @@ def build_sunum():
 def build_rapor():
     body = f"""{header(0, [("Panel", "panel.html"), ("Raporlar", None)])}
 <main class="wrap hesap">
-  <p id="rp-yuk" class="note">Yükleniyor…</p>
+  {YUK('rp-yuk')}
   <div id="rp" hidden></div>
 </main>
 {FOOT}"""
@@ -1743,7 +1785,7 @@ def build_rapor():
 def build_portfolyo():
     body = f"""{header(0, [("Öğrenci Portfolyosu", None)])}
 <main class="wrap hesap portf">
-  <p id="og-yuk" class="note">Yükleniyor…</p>
+  {YUK('og-yuk')}
   <div id="og" hidden></div>
 </main>
 {FOOT}"""
@@ -2316,6 +2358,11 @@ def main():
     files["sinif.html"] = build_sinif()
     files["profil.html"] = build_profil()
     files["mesajlar.html"] = build_mesajlar()
+    files["istek.html"] = build_istek()
+    files["ekip.html"] = build_ekip()
+    files["odevler.html"] = build_odevler()
+    files["ogretmenler.html"] = build_ogretmenler()
+    files["klavye.html"] = build_klavye()
     files["subeler.html"] = build_subeler()
     files["dersplan.html"] = build_dersplan()
     files["rapor.html"] = build_rapor()
@@ -2335,7 +2382,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/klavye.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

@@ -168,7 +168,7 @@
        oturumuyla salt okunur ogt_ogrenci_* RPC'lerini çağırır; öğrencinin token'ı ve PIN'i kullanılmaz,
        localStorage'a dokunulmaz, hiçbir yazma çağrısı gönderilmez. */
     S.gorunum = (typeof daGorunum === 'function' && daGorunum()) ? daGorunum().id : '';
-    var GOR_YAZMA = /^ogr_(giris|cikis|proje_kaydet|proje_sil|mesaj_gonder|hesap_kaydet|sube_dogrula|kurumlar)$/;
+    var GOR_YAZMA = /^ogr_(giris|cikis|proje_kaydet|proje_sil|mesaj_gonder|hesap_kaydet|sube_dogrula|kurumlar|odev_teslim|istek_gonder|klavye_kaydet)$/;
     function rpc(ad, args) {
       if (!S.gorunum) return sb.rpc(ad, args);
       if (GOR_YAZMA.test(ad)) return Promise.resolve({ data: null, error: new Error('Öğrenci görünümü salt okunurdur; burada hiçbir şey kaydedilmez.') });
@@ -321,7 +321,7 @@
           throw r.error;
         }
         var d = r.data || {};
-        S.msj.yuklendi = true; S.msj.acik = d.acik !== false; S.msj.ogretmen = d.ogretmen_ad || '';
+        S.msj.yuklendi = true; S.msj.acik = d.acik !== false; S.msj.ogretmen = d.ogretmen_ad || ''; S.msj.gizli = !!d.gizli;
         S.msj.liste = d.mesajlar || []; S.msj.okunmamis = S.gorunum ? (d.okunmamis || 0) : 0;
         if (sessiz) { msjListeyiYenile(); msjRozet(); } else { ciz(); var el = document.getElementById('msj-liste'); if (el) el.scrollTop = el.scrollHeight; }
       }).catch(function (er) { if (!sessiz) { S.msj.hata = hataMetni(er); S.msj.yuklendi = true; ciz(); } });
@@ -341,6 +341,7 @@
     function sekmeMesaj(P) {
       if (!S.msj.yuklendi) { setTimeout(function () { mesajlariGetir(false); }, 0); return '<section class="pkart"><p class="pbos">Mesajlar yükleniyor…</p></section>'; }
       if (S.msj.yok) return '<section class="pkart"><h2>💬 Öğretmenime Yaz</h2><p class="pbos">Mesajlaşma çok yakında açılacak.</p></section>';
+      if (S.msj.gizli) return '<section class="pkart"><h2>💬 Öğretmenime Yaz</h2><p class="pbos">Öğrenci ile öğretmeni arasındaki mesajlar gizlidir; yalnız şubenin öğretmeni görür.</p></section>';
       var ogt = S.msj.ogretmen || 'Öğretmenin';
       var dosyaBilgi = S.msj.dosya ? '<span class="msj-ek">📎 ' + hx(S.msj.dosya.name) + ' (' + boyutYaz(S.msj.dosya.size) + ') <button type="button" class="btn" data-a="msj-dosya-kaldir">✕</button></span>' : '';
       return '<section class="pkart msj-kutu">' +
@@ -361,6 +362,44 @@
         '<p class="kvkk" style="margin-top:10px">Kibar ol, adres, telefon ya da şifre gibi kişisel bilgileri yazma.</p>' +
       '</section>';
     }
+
+    /* ---- Ödevlerim (SQL 21: ogr_odevler, ogr_odev_teslim). Öğrenci cevabını ya da proje bağlantısını yazar. */
+    S.odev = { yuklendi: false, liste: [], hata: '', not: {} };
+    function odevleriGetir() {
+      return rpc('ogr_odevler', { p_token: S.token }).then(function (r) {
+        if (r.error) throw r.error;
+        S.odev.yuklendi = true; S.odev.liste = (r.data && r.data.odevler) || []; S.odev.hata = ''; ciz();
+      }).catch(function (er) { S.odev.yuklendi = true; S.odev.hata = hataMetni(er); ciz(); });
+    }
+    function sekmeOdev() {
+      if (!S.odev.yuklendi) { setTimeout(odevleriGetir, 0); return '<section class="pkart"><p class="pbos">Ödevler yükleniyor…</p></section>'; }
+      var DUR = { teslim: ['Teslim ettin, öğretmenin bakacak', 'bek'], tamam: ['Tamamlandı', 'ok'], tekrar: ['Öğretmenin tekrar yapmanı istedi', 'red'] };
+      var SV = ['', 'Gelişiyor', 'Bildi', 'Çok iyi'], bugun = new Date().toISOString().slice(0, 10);
+      return '<section class="pkart"><h2>📝 Ödevlerim</h2>' + (S.odev.hata ? '<p class="hmsg hata">' + hx(S.odev.hata) + '</p>' : '') +
+        (S.odev.liste.length ? S.odev.liste.map(function (o) {
+          var t = o.teslim, d = t ? DUR[t.durum] : null, gec = o.son_tarih && o.son_tarih < bugun && !t;
+          return '<div class="od-oge" data-odev="' + hx(o.id) + '"><div class="od-bas"><b>' + hx(o.baslik) + '</b>' +
+            (o.son_tarih ? '<span class="rozet' + (gec ? ' red' : '') + '">Son gün ' + hx(new Date(o.son_tarih + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })) + '</span>' : '') +
+            (d ? '<span class="rozet ' + d[1] + '">' + d[0] + '</span>' : '<span class="rozet bek">Teslim etmedin</span>') + '</div>' +
+            (o.aciklama ? '<p>' + hx(o.aciklama).replace(/\n/g, '<br>') + '</p>' : '') +
+            (o.link ? '<p><a href="' + hx(o.link) + '" target="_blank" rel="noopener">Ödevin bağlantısını aç</a></p>' : '') +
+            (t && t.ogretmen_notu ? '<p class="is-yanit"><b>Öğretmenin notu:</b> ' + hx(t.ogretmen_notu) + (t.seviye ? ' · ' + SV[t.seviye] : '') + '</p>' : '') +
+            (t && t.durum === 'tamam' ? '' : '<form class="od-teslim-form" data-odev="' + hx(o.id) + '">' +
+              '<textarea maxlength="4000" rows="3" placeholder="Cevabını yaz">' + hx((t && t.metin) || '') + '</textarea>' +
+              '<input type="url" maxlength="400" placeholder="Proje bağlantısı (Scratch, Tinkercad…) isteğe bağlı" value="' + hx((t && t.link) || '') + '">' +
+              '<div class="msj-alt"><button class="btn primary" type="submit">' + (t ? 'Yeniden teslim et' : 'Teslim et') + '</button> <span class="note">' + hx(S.odev.not[o.id] || '') + '</span></div></form>') + '</div>';
+        }).join('') : '<p class="pbos">Şu an ödevin yok.</p>') +
+        '<p class="kvkk">Adres, telefon ya da şifre gibi kişisel bilgileri yazma.</p></section>';
+    }
+    document.addEventListener('submit', function (e) {
+      var f = e.target.closest && e.target.closest('.od-teslim-form'); if (!f) return;
+      e.preventDefault();
+      if (S.gorunum) return;
+      var id = f.dataset.odev, b = f.querySelector('button'); b.disabled = true;
+      rpc('ogr_odev_teslim', { p_token: S.token, p_odev: id, p_metin: f.querySelector('textarea').value, p_link: f.querySelector('input').value || null })
+        .then(function (r) { if (r.error) throw r.error; S.odev.not[id] = 'Teslim edildi.'; return odevleriGetir(); })
+        .catch(function (er) { b.disabled = false; S.odev.not[id] = hataMetni(er); ciz(); });
+    });
 
     function msjDosyaSec(file) {
       if (!file) return;
@@ -797,8 +836,9 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', '📚 Ders & Konu Takibim'], ['mesaj', '💬 Öğretmenime Yaz' + msjRozetHtml()], ['atolye', '🧩 Scratch Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)']].filter(function (t) {
+        [['dersler', '📚 Ders & Konu Takibim'], ['odev', '📝 Ödevlerim'], ['mesaj', '💬 Öğretmenime Yaz' + msjRozetHtml()], ['atolye', '🧩 Scratch Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)']].filter(function (t) {
           if (t[0] === 'mesaj') return daModulAcik(S.moduller, 'mesaj');
+          if (t[0] === 'odev') return daModulAcik(S.moduller, 'odev') && !S.gorunum;
           if (t[0] === 'hesaplar') return daModulAcik(S.moduller, 'ogrenci_hesap');
           if (t[0] === 'projeler') return daModulAcik(S.moduller, 'portfolyo');
           return true;
@@ -807,7 +847,8 @@
         }).join('') + '</div>';
 
       if ((S.sekme === 'mesaj' && !daModulAcik(S.moduller, 'mesaj')) || (S.sekme === 'hesaplar' && !daModulAcik(S.moduller, 'ogrenci_hesap')) || (S.sekme === 'projeler' && !daModulAcik(S.moduller, 'portfolyo'))) S.sekme = 'dersler';
-      var icerik = S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : S.sekme === 'mesaj' ? sekmeMesaj(P) : sekmeDersler(P);
+      if (S.sekme === 'odev' && (!daModulAcik(S.moduller, 'odev') || S.gorunum)) S.sekme = 'dersler';
+      var icerik = S.sekme === 'odev' ? sekmeOdev(P) : S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : S.sekme === 'mesaj' ? sekmeMesaj(P) : sekmeDersler(P);
       return baslik + sekmeler + icerik + modalHtml();
     }
 
@@ -1042,6 +1083,7 @@
       } else if (a === 'sekme') {
         S.sekme = b.dataset.s; S.hata = ''; S.mesaj = '';
         if (S.sekme === 'mesaj') { S.msj.yuklendi = false; S.msj.hata = ''; }
+        if (S.sekme === 'odev') { S.odev.yuklendi = false; }
         ciz();
         if (b.dataset.kaydir) { var ps = document.querySelector('.psekme'); if (ps && ps.scrollIntoView) ps.scrollIntoView({ block: 'start' }); }
       } else if (a === 'msj-yenile') {
