@@ -733,6 +733,23 @@ def student_corner(skey, d):
 
   """
 
+def yol_html(d):
+    """Cocuk Universitesi 4 yillik yolunda bu oturumun yeri (data.COCUK_UNI_YOL)."""
+    if not d.get("yol"):
+        return ""
+    ders = COURSES[d["course"]]["title"]
+    adim = "".join(
+        f'<li class="{"now" if baslik == ders else ""}"><b>{esc(yil)} · {esc(sinif)}</b>'
+        f'<span>{esc(baslik)}</span><i>{esc(ne)}</i></li>'
+        for yil, sinif, baslik, ne in data.COCUK_UNI_YOL)
+    return f"""<section class="panel yol4">
+    <h3>4 yıllık yolda bu ders</h3>
+    <ol class="yol-list">{adim}</ol>
+    <p class="yol-bu"><b>Bu oturum neyi hazırlıyor?</b> {esc(d["yol"])}</p>
+  </section>
+
+  """
+
 def spiral_html(d):
     sp = d.get("spiral")
     if not sp:
@@ -1029,7 +1046,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>

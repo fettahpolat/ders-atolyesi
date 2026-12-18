@@ -72,6 +72,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
 | `.github/workflows/yayin.yml` | Otomatik yayın ve haftalık bağlantı denetimi |
 | `assets/cocuk-universitesi.png`, `-mark.png` | Çocuk Üniversitesi logosu (altbilgi 240px, başlık 120px yükseklik; kaynak şeffaf PNG'den kırpılıp küçültüldü). Logo `data.py` SITE'tan gelir; başkan adı alanı boşsa altbilgide yazılmaz |
+| `assets/tasarim-12-video.mp4`, `assets/tasarim-12-tinkercad.mp4` | Tasarım Oturum 12 videoları (45 sn, 1280×720, sessiz, altyazılı; Türkçe seslendirme sunucusuna buradan erişilemediği için ses yok, altyazı öğretmen ya da öğrenci tarafından okunur) |
 | `docs/MIMARI.md` | Bu belge |
 
 ## 3. Derleme ve yayın
@@ -727,6 +728,16 @@ yoksa Öğrenciler.
   Bir betikte anlamlı blok kalmıyorsa betiğin tamamı o adıma kayar.
 - Öğrenci robotik sayfaları ve `robotik-yeni` taslağı değişmedi.
 
+### 6.9.1 Çocuk Üniversitesi 4 yıllık yol paneli (`kaynak/build.py` `yol_html`)
+
+- `data.COCUK_UNI_YOL`: 1. yıl 4. sınıf Dijital Dünya 101, 2. yıl 5. sınıf
+  Tasarım Odaklı Düşünme, 3. yıl 6. sınıf ölçülü model ve test, 4. yıl
+  7. sınıf proje tasarımı. Oturum sözlüğünde `"yol"` metni varsa öğretmen
+  oturum sayfasında (öğrenci köşesinden sonra) "4 yıllık yolda bu ders"
+  paneli çıkar; o dersin kartı vurgulanır, altında "Bu oturum neyi
+  hazırlıyor?" yazar. `yol` alanı olmayan oturumlarda panel yoktur
+  (şimdilik yalnız `tasarim-12`). Stil: `css/site.css` `.yol-list`, `.yol-bu`.
+
 ### 6.4 Sunum (PDF → tahta)
 
 - **Neden PDF**: tarayıcı PowerPoint (.pptx) dosyasını kendisi gösteremez.
@@ -823,8 +834,21 @@ yoksa Öğrenciler.
 - Kurum yöneticisinin kendi kurumuna öğretmen eklemesi (şimdilik yalnız
   kurum_yonet ve uye_onayla ekler).
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
+- Tasarım Oturum 12 öğretmen notları (`03_ogretmen_notlari.sql`, gizli
+  klasör) Supabase `ogretmen_notlari` tablosuna henüz yüklenmedi; Fettah
+  onaylayınca çalıştırılacak.
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-18** · **Tasarım Odaklı Düşünme Oturum 12: Karton ve Mukavva
+  ile Üretim** (`kaynak/data.py`, `kaynak/build.py`, `css/site.css`,
+  `assets/tasarim-12-*.mp4`): bilgisayar odasına göre dijital oturum;
+  tahta akışı (karton/mukavva, açınım, katlama çizgisi ve kulakçık, ölç-çiz-
+  kes-katla), 45 sn altyazılı hikâye videosu, Tinkercad'de kalemlik açınımı
+  ve kurulmuş kalemlik (13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu),
+  20 soruluk Kahoot, sınıf defteri metni. Öğretmen oturum sayfasına 4 yıllık
+  yol paneli eklendi (6.9.1). Öğretmen notları gizli dosyada; veritabanına
+  yüklenmesi bekliyor (8).
 
 - **2026-12-17** · **Şube açılır menüsü, tek İşlemler düğmesi, kayıtlı ders
   görünür** (`js/sinif.js`, `css/site.css`): Şubelerim tablosu yerine şube

@@ -51,7 +51,7 @@ COURSES = {
             ]),
             ("Prototip Geliştirme", [
                 (11, "Maket ve Prototip Nedir? Düşük Sadakatli Modeller", "Tinkercad", "hazir"),
-                (12, "Karton ve Mukavva ile Üretim", "—", "sirada"),
+                (12, "Karton ve Mukavva ile Üretim", "Tinkercad", "hazir"),
                 (13, "LEGO ve Yapı Blokları ile Modüler Tasarım", "—", "sirada"),
                 (14, "Geri Dönüştürülebilir Malzemelerle Sürdürülebilir Tasarım", "Tinkercad", "sirada"),
                 (15, "İlk Prototip Sunumu: Asansör Konuşması", "Mentimeter", "sirada"),
@@ -1230,6 +1230,341 @@ STUDENT["dijital-12"]["video"] = "assets/dijital-12-oneri.mp4"
 STUDENT["dijital-12"]["video_note"] = ("41 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.")
 STUDENT["dijital-12"]["video_step"] = ("Öneri Makinesi videosunu göster",
                                        "41 saniye, sessiz ve altyazılı — önce bunu izlet")
+
+# ---------------------------------------------------------------- CUCUK UNIVERSITESI 4 YILLIK YOL
+
+# Cocuk Universitesi 4 yil surer. Her oturum sayfasinda bu basamagin neyi
+# hazirladigi "yol" alaniyla gosterilir (build.py yol_html).
+COCUK_UNI_YOL = [
+    ("1. yıl", "4. sınıf", "Dijital Dünya 101",
+     "Bilgisayarı ve dijital araçları güvenli kullanır, üretmeye başlar."),
+    ("2. yıl", "5. sınıf", "Tasarım Odaklı Düşünme",
+     "Problemi bulur, fikir üretir, eskiz çizer, kaba prototip yapar."),
+    ("3. yıl", "6. sınıf", "Ölçülü model ve test",
+     "Ölçülü modeller kurar, dener, geri bildirimle geliştirir."),
+    ("4. yıl", "7. sınıf", "Proje tasarımı",
+     "Kendi projesini problemden prototipe ve sunuma kadar tasarlar."),
+]
+
+# ---------------------------------------------------------------- TASARIM 12 SVG
+
+SVG["dagnik_masa"] = '''<svg viewBox="0 0 470 220" role="img" aria-label="Masada dağınık kalemler ve yanda düzenli bir kalemlik">
+  <line x1="20" y1="180" x2="450" y2="180" stroke="#111" stroke-width="8"/>
+  <line x1="40" y1="172" x2="150" y2="150" stroke="#111" stroke-width="7"/>
+  <line x1="70" y1="140" x2="190" y2="170" stroke="#dc2626" stroke-width="7"/>
+  <line x1="120" y1="120" x2="210" y2="150" stroke="#2563eb" stroke-width="7"/>
+  <rect x="60" y="100" width="34" height="18" rx="4" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="125" y="208" text-anchor="middle" font-size="19" fill="#dc2626">dağınık</text>
+  <path d="M 225 120 l 40 0" stroke="#16a34a" stroke-width="7"/><path d="M 265 110 l 14 10 l -14 10 z" fill="#16a34a"/>
+  <line x1="330" y1="45" x2="338" y2="110" stroke="#dc2626" stroke-width="7"/>
+  <line x1="355" y1="35" x2="355" y2="110" stroke="#2563eb" stroke-width="7"/>
+  <line x1="380" y1="50" x2="372" y2="110" stroke="#111" stroke-width="7"/>
+  <rect x="310" y="90" width="90" height="90" fill="none" stroke="#b45309" stroke-width="8"/>
+  <text x="355" y="208" text-anchor="middle" font-size="19" fill="#16a34a">düzenli</text>
+</svg>'''
+
+SVG["karton_mukavva"] = '''<svg viewBox="0 0 470 210" role="img" aria-label="İnce karton ve oluklu kalın mukavva kesiti">
+  <rect x="30" y="80" width="170" height="10" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="115" y="60" text-anchor="middle" font-size="22" font-weight="700" fill="#111">karton</text>
+  <text x="115" y="130" text-anchor="middle" font-size="18" fill="#111">ince, kolay katlanır</text>
+  <rect x="260" y="70" width="180" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <path d="M 262 106 q 11 -32 22 0 q 11 32 22 0 q 11 -32 22 0 q 11 32 22 0 q 11 -32 22 0 q 11 32 22 0 q 11 -32 22 0 q 11 32 22 0"
+        fill="none" stroke="#b45309" stroke-width="4" transform="translate(0,-16)"/>
+  <text x="350" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#111">mukavva</text>
+  <text x="350" y="140" text-anchor="middle" font-size="18" fill="#111">kalın, sert, yük taşır</text>
+  <text x="350" y="172" text-anchor="middle" font-size="17" fill="#7d746a">içi oluklu</text>
+</svg>'''
+
+SVG["acinim"] = '''<svg viewBox="0 0 470 240" role="img" aria-label="Küpün artı biçimli açınımı ve kurulmuş küp">
+  <g fill="none" stroke="#111" stroke-width="6">
+    <rect x="90" y="20" width="50" height="50"/><rect x="40" y="70" width="50" height="50"/>
+    <rect x="90" y="70" width="50" height="50"/><rect x="140" y="70" width="50" height="50"/>
+    <rect x="90" y="120" width="50" height="50"/><rect x="90" y="170" width="50" height="50"/>
+  </g>
+  <text x="115" y="102" text-anchor="middle" font-size="17" fill="#b45309">taban</text>
+  <path d="M 230 120 l 50 0" stroke="#16a34a" stroke-width="7"/><path d="M 280 110 l 14 10 l -14 10 z" fill="#16a34a"/>
+  <g fill="none" stroke="#111" stroke-width="6" stroke-linejoin="round">
+    <path d="M 320 100 L 380 100 L 380 160 L 320 160 Z"/>
+    <path d="M 320 100 L 350 75 L 410 75 L 380 100"/><path d="M 410 75 L 410 135 L 380 160"/>
+  </g>
+  <text x="365" y="200" text-anchor="middle" font-size="19" fill="#111">katla, kur</text>
+</svg>'''
+
+SVG["kulakcik"] = '''<svg viewBox="0 0 470 220" role="img" aria-label="Kesik çizgili katlama yerleri ve yapıştırma kulakçıkları">
+  <g fill="none" stroke="#111" stroke-width="6">
+    <rect x="60" y="60" width="90" height="90"/><rect x="150" y="60" width="90" height="90"/>
+    <rect x="240" y="60" width="90" height="90"/>
+  </g>
+  <line x1="150" y1="60" x2="150" y2="150" stroke="#fef3c7" stroke-width="8"/>
+  <line x1="150" y1="60" x2="150" y2="150" stroke="#2563eb" stroke-width="5" stroke-dasharray="10 8"/>
+  <line x1="240" y1="60" x2="240" y2="150" stroke="#fef3c7" stroke-width="8"/>
+  <line x1="240" y1="60" x2="240" y2="150" stroke="#2563eb" stroke-width="5" stroke-dasharray="10 8"/>
+  <path d="M 330 70 L 365 85 L 365 125 L 330 140" fill="#fde68a" stroke="#b45309" stroke-width="5"/>
+  <text x="195" y="40" text-anchor="middle" font-size="19" fill="#2563eb">katlama çizgisi</text>
+  <text x="400" y="185" text-anchor="middle" font-size="19" fill="#b45309">kulakçık</text>
+  <path d="M 395 165 L 360 125" stroke="#b45309" stroke-width="4"/>
+</svg>'''
+
+SVG["olc_kes"] = '''<svg viewBox="0 0 470 200" role="img" aria-label="Ölç, çiz, kes, katla sırası">
+  <g fill="none" stroke="#111" stroke-width="5">
+    <rect x="20" y="70" width="80" height="26"/>
+    <line x1="34" y1="70" x2="34" y2="82"/><line x1="48" y1="70" x2="48" y2="86"/><line x1="62" y1="70" x2="62" y2="82"/><line x1="76" y1="70" x2="76" y2="86"/>
+    <path d="M 150 100 L 190 60 L 198 68 L 158 108 Z"/>
+    <circle cx="265" cy="100" r="12"/><circle cx="295" cy="100" r="12"/><path d="M 272 90 L 300 55 M 288 90 L 260 55"/>
+    <path d="M 360 105 L 400 105 L 420 80 L 380 80 Z"/><line x1="380" y1="80" x2="360" y2="105" stroke-dasharray="6 6"/>
+  </g>
+  <text x="60" y="140" text-anchor="middle" font-size="20" font-weight="700" fill="#111">1 ölç</text>
+  <text x="172" y="140" text-anchor="middle" font-size="20" font-weight="700" fill="#111">2 çiz</text>
+  <text x="280" y="140" text-anchor="middle" font-size="20" font-weight="700" fill="#111">3 kes</text>
+  <text x="390" y="140" text-anchor="middle" font-size="20" font-weight="700" fill="#111">4 katla</text>
+  <text x="235" y="185" text-anchor="middle" font-size="18" fill="#16a34a">iki kere ölç, bir kere kes</text>
+</svg>'''
+
+SVG["kalemlik_acinim"] = '''<svg viewBox="0 0 470 250" role="img" aria-label="Kalemliğin artı biçimli açınımı ve ölçüleri">
+  <g fill="none" stroke="#111" stroke-width="6">
+    <rect x="195" y="95" width="60" height="60"/>
+    <rect x="195" y="15" width="60" height="80"/><rect x="195" y="155" width="60" height="80"/>
+    <rect x="115" y="95" width="80" height="60"/><rect x="255" y="95" width="80" height="60"/>
+  </g>
+  <text x="225" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">taban</text>
+  <text x="225" y="60" text-anchor="middle" font-size="15" fill="#111">duvar</text>
+  <text x="225" y="200" text-anchor="middle" font-size="15" fill="#111">duvar</text>
+  <text x="155" y="130" text-anchor="middle" font-size="15" fill="#111">duvar</text>
+  <text x="295" y="130" text-anchor="middle" font-size="15" fill="#111">duvar</text>
+  <text x="400" y="110" text-anchor="middle" font-size="17" fill="#111">taban 60×60</text>
+  <text x="400" y="138" text-anchor="middle" font-size="17" fill="#111">duvar 60×80</text>
+  <text x="400" y="166" text-anchor="middle" font-size="17" fill="#16a34a">yükseklik 3</text>
+</svg>'''
+
+SVG["kalemlik_kur"] = '''<svg viewBox="0 0 470 240" role="img" aria-label="Kalemliğin üstten görünüşü: ön-arka duvar 60, yan duvar 54">
+  <rect x="140" y="40" width="190" height="190" fill="none" stroke="#7d746a" stroke-width="3" stroke-dasharray="8 6"/>
+  <rect x="140" y="40" width="190" height="16" fill="#fde68a" stroke="#111" stroke-width="4"/>
+  <rect x="140" y="214" width="190" height="16" fill="#fde68a" stroke="#111" stroke-width="4"/>
+  <rect x="140" y="56" width="16" height="158" fill="#fef3c7" stroke="#111" stroke-width="4"/>
+  <rect x="314" y="56" width="16" height="158" fill="#fef3c7" stroke="#111" stroke-width="4"/>
+  <text x="235" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#111">ön-arka: 60</text>
+  <text x="395" y="140" text-anchor="middle" font-size="18" font-weight="700" fill="#16a34a">yan: 54</text>
+  <text x="235" y="140" text-anchor="middle" font-size="17" fill="#7d746a">üstten bakış</text>
+  <text x="70" y="140" text-anchor="middle" font-size="16" fill="#111">60−3−3</text>
+</svg>'''
+
+# ---------------------------------------------------------------- TASARIM 12
+
+SESSIONS["tasarim-12"] = {
+    "course": "tasarim", "no": 12,
+    "title": "Karton ve Mukavva ile Üretim",
+    "aim": "Düz bir levhadan katlayarak kutu kurulabileceğini görmek; açınım, katlama "
+           "çizgisi ve malzeme kalınlığını hesaba katarak ölçülü bir kalemlik tasarlamak.",
+    "tool": "Tinkercad",
+    "tool_url": "https://www.tinkercad.com",
+    "backup": "Tinkercad açılmazsa kalemliğin açınımı ölçüleriyle A4'e çizilir (1 kare = 1 cm). "
+              "Makas varsa kesilip katlanır, yoksa çizim yeterli.",
+    "notebook": {
+        "kazanim": "Karton ile mukavvanın farkını söyler. Kutunun açınımını tanır, ölçü ve "
+                   "malzeme kalınlığını düşünerek basit bir açınım tasarlar.",
+        "etkinlik": "Mukavva kalemlik üzerinden açınım, katlama çizgisi ve kulakçık konuşuldu. "
+                    "Tinkercad'de kalemliğin açınımı ve kurulmuş hâli ölçüyle yapıldı.",
+    },
+    "yol": ("4. yılda projesini tasarlarken öğrenci fikrini ölçülü bir plana döküp o plandan "
+            "maket kuracak. Bugün açınım çizmeyi, katlama yerini ve malzeme kalınlığını "
+            "hesaba katmayı öğreniyor; bu, planla çalışmanın ilk basamağı."),
+    "slides": [
+        {"kind": "acilis", "title": "Kalemlerin masada dağılıyor mu?",
+         "lead": "Kalem bir yanda, silgi öbür yanda, cetvel yere düşmüş. Oysa marketteki her şey bir kutunun içinde.",
+         "question": "Düz bir kartondan nasıl kutu çıkar?",
+         "link": "Geçen hafta kâğıdı katlayıp hızlı bir stand yaptık; bu hafta ölçüyle çalışıp sağlam bir kutu tasarlıyoruz.",
+         "svg": SVG["dagnik_masa"]},
+        {"kind": "kavram", "no": 1, "name": "Karton ve Mukavva",
+         "definition": "Karton ince ve kolay katlanır; mukavva kalın ve serttir, yük taşır.",
+         "examples": ["Mısır gevreği kutusu kartondur.", "Taşınma kolisi oluklu mukavvadır."],
+         "ask": "Ağır kitapları hangisiyle taşırsın?", "svg": SVG["karton_mukavva"]},
+        {"kind": "kavram", "no": 2, "name": "Açınım",
+         "definition": "Bir kutunun açılıp düz hâle getirilmiş planıdır.",
+         "examples": ["Boş bir süt kutusunu açınca çıkan şekil.", "Hediye kutusunun kalıbı."],
+         "ask": "Bir küpün açınımında kaç kare vardır?", "svg": SVG["acinim"]},
+        {"kind": "kavram", "no": 3, "name": "Katlama Çizgisi ve Kulakçık",
+         "definition": "Katlama çizgisi kartonun büküleceği yerdir; kulakçık yapıştırmak için bırakılan küçük kanattır.",
+         "examples": ["Kutunun kenarındaki ince çizgiler katlama yeridir.", "Zarfın yapışkanlı kapağı bir kulakçıktır."],
+         "ask": "Kulakçık olmasa duvarlar birbirine nasıl tutunur?", "svg": SVG["kulakcik"]},
+        {"kind": "kavram", "no": 4, "name": "Ölç, Çiz, Kes, Katla",
+         "definition": "Karton işinde sıra önemlidir: önce ölçülür, sonra çizilir, en son kesilir.",
+         "examples": ["Marangozun sözü: iki kere ölç, bir kere kes.", "Ölçüsüz kesilen duvarlar birbirini tutmaz."],
+         "ask": "Önce kesip sonra ölçersek ne olur?", "svg": SVG["olc_kes"]},
+        {"kind": "video", "title": "Zeynep'in Mukavva Kalemliği",
+         "note": "İzlerken bakın: Zeynep'in ilk kalemliği neden dağıldı?",
+         "ask": "Zeynep ikinci denemede neleri değiştirdi?"},
+        {"kind": "gorev", "no": 1, "title": "Tinkercad'de Kalemlik Açınımı",
+         "steps": ["Tinkercad'i aç, yeni bir 3B tasarım başlat.",
+                   "Bir kutu getir: taban 60 × 60, yükseklik 3.",
+                   "Dört duvar levhası ekle: 60 × 80, yükseklik 3.",
+                   "Duvarları tabanın dört kenarına değdirip artı biçiminde diz.",
+                   "Bu düz plan senin açınımın: kartondan kesilecek şekil."],
+         "svg": SVG["kalemlik_acinim"],
+         "note": "Yükseklik 3, levhanın 3 mm mukavva kadar ince olması demek."},
+        {"kind": "gorev", "no": 2, "title": "Kalemliği Kur",
+         "steps": ["Açınımın yanına yeni bir taban koy: 60 × 60 × 3.",
+                   "Ön ve arka duvar: 60 × 3, yükseklik 80. Tabanın kenarına diktir.",
+                   "Sağ ve sol duvar: 3 × 54, yükseklik 80. Aradaki boşluğa yerleştir.",
+                   "Hepsini seç, Group'a bas.",
+                   "Kendi eklemeni yap: içine bir bölme koy ya da ön duvarı alçalt."],
+         "svg": SVG["kalemlik_kur"],
+         "note": "Yan duvar neden 54? Ön ve arka duvarın kalınlığı 3 + 3 yer kaplıyor."},
+        {"kind": "kontrol",
+         "items": ["Karton ile mukavvanın farkını söyleyebiliyorum.",
+                   "Açınımın ne olduğunu anlattım.",
+                   "Tinkercad'de kalemliğimin açınımını dizdim.",
+                   "Kalemliği ölçülerine göre kurup Group yaptım."],
+         "extra": "Erken bitirdiysen: kalemliğe bir bölme ekle. Aynı bölmeyi açınımda nereye "
+                  "koyman gerektiğini sıra arkadaşına göster."},
+        {"kind": "gunluk",
+         "question": "Düz bir kartondan kutu yaparken en çok neye dikkat etmek gerekir?",
+         "closing": "Son söz: iki kere ölç, bir kere kes."},
+    ],
+    "kahoot": {
+        "title": "Oturum 12 - Karton ve Mukavva ile Üretim", "count": 20,
+        "url": "https://create.kahoot.it/creator/f55eff43-c82a-4474-9348-8e44673ad980",
+    },
+    "video": "assets/tasarim-12-video.mp4",
+    "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                   "gönüllü bir öğrenci sesli okur."),
+}
+
+# ---------------------------------------------------------------- TASARIM 12 OGRENCI ADIM ADIM
+
+def _ust(ic, etiket=""):
+    """Tinkercad calisma duzlemi, ustten bakis (kareli zemin)."""
+    kare = "".join(f'<line x1="{60 + i * 40}" y1="20" x2="{60 + i * 40}" y2="300" stroke="#e5ded2" stroke-width="2"/>'
+                   for i in range(14))
+    kare += "".join(f'<line x1="60" y1="{20 + i * 40}" x2="580" y2="{20 + i * 40}" stroke="#e5ded2" stroke-width="2"/>'
+                    for i in range(8))
+    alt = (f'<text x="320" y="330" text-anchor="middle" font-size="21" fill="#111">{etiket}</text>'
+           if etiket else "")
+    return f'<svg viewBox="0 0 640 340" role="img" aria-label="{etiket or "çalışma düzlemi"}">{kare}{ic}{alt}</svg>'
+
+def _lev(x, y, w, h, col="#111", fill="none"):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{col}" stroke-width="6"/>'
+
+_TB = (283, 123, 75, 75)            # taban, ustten (1 birim = 1.25 px)
+
+def _acinim_ciz(adet=4, vurgu=None):
+    s = _lev(*_TB, fill="#fef3c7")
+    yer = [(283, 23, 75, 100), (283, 198, 75, 100), (183, 123, 100, 75), (358, 123, 100, 75)]
+    for i in range(adet):
+        x, y, w, h = yer[i]
+        s += _lev(x, y, w, h, "#16a34a" if vurgu == i else "#111")
+    return s
+
+STUDENT["tasarim-12"] = {
+    "title": "Tinkercad'de Mukavva Kalemlik",
+    "intro": "Önce kalemliğin açınımını, yani kartondan kesilecek düz planını kuracaksın. Sonra aynı "
+             "kalemliği dik duvarlarla kurup ölçüleri karşılaştıracaksın. Takılırsan parmak kaldır.",
+    "steps": [
+        {"t": "Tinkercad'i aç",
+         "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+              "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+         "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+         "svg": svg(box(170, 90, 300, 150) +
+                    '<text x="320" y="150" text-anchor="middle" font-size="26" font-weight="700" fill="#111">Log In</text>'
+                    '<text x="320" y="196" text-anchor="middle" font-size="20" fill="#111">sınıf kodu + giriş adı</text>',
+                    alt="Tinkercad giriş kutusu")},
+        {"t": "Yeni bir 3D tasarım başlat",
+         "d": "Yeni bir 3B tasarım oluştur. Kareli zemine yukarıdan bakmak için sol üstteki küpün "
+              "TOP (üst) yüzüne tıkla. Böylece açınımı rahat dizersin.",
+         "stuck": "Küpü bulamazsan sol üst köşeye bak; F tuşu da görünümü toplar.",
+         "svg": _ust('<rect x="270" y="110" width="100" height="100" fill="#fff" stroke="#111" stroke-width="5"/>'
+                     '<text x="320" y="170" text-anchor="middle" font-size="28" font-weight="700" fill="#111">TOP</text>',
+                     "üstten bakış")},
+        {"t": "Tabanı getir: 60 × 60",
+         "d": "Box'ı zemine sürükle. Beyaz köşe karesine tıklayınca ölçü kutuları çıkar. "
+              "Uzunluk 60, genişlik 60 yaz.",
+         "stuck": "Ölçü kutusu çıkmazsa köşedeki beyaz kareye bir kez tıkla, sayıyı yaz, Enter'a bas.",
+         "svg": _ust(_lev(*_TB, fill="#fef3c7") +
+                     '<text x="320" y="167" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">60 × 60</text>',
+                     "taban")},
+        {"t": "Tabanı mukavva kadar incelt",
+         "d": "Kutunun üstündeki beyaz kareye tıkla, yüksekliği 3 yap. Artık bu kutu 3 mm "
+              "kalınlığında bir mukavva levha gibi.",
+         "stuck": "Yüksekliği bulamazsan modeli biraz döndür, üstteki kareyi gör.",
+         "svg": svg(grid() + box(170, 270, 300, 20) + HANDLE.format(x=312, y=262) +
+                    '<text x="320" y="230" text-anchor="middle" font-size="24" font-weight="700" fill="#16a34a">yükseklik 3</text>',
+                    alt="İnceltilmiş taban")},
+        {"t": "İlk duvar levhası: 60 × 80",
+         "d": "Yeni bir Box getir. Uzunluk 60, genişlik 80, yükseklik 3 yap. Tabanın üst kenarına "
+              "değdir; arada boşluk kalmasın.",
+         "stuck": "Levha tabanın üstüne binerse biraz yukarı çek, kenarlar sadece değsin.",
+         "svg": _ust(_acinim_ciz(1, 0) +
+                     '<text x="320" y="80" text-anchor="middle" font-size="18" fill="#16a34a">60 × 80</text>',
+                     "kenarlar değsin")},
+        {"t": "Kopyala, yapıştır: ikinci duvar",
+         "d": "Duvarı seç, Ctrl + C sonra Ctrl + V'ye bas. Kopyayı tabanın alt kenarına götür.",
+         "stuck": "Kopya görünmüyorsa ilkinin üstündedir; sürükleyip ayır.",
+         "svg": _ust(_acinim_ciz(2, 1) +
+                     '<text x="530" y="60" text-anchor="middle" font-size="22" font-weight="700" fill="#16a34a">Ctrl + C</text>'
+                     '<text x="530" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#16a34a">Ctrl + V</text>',
+                     "ikinci duvar")},
+        {"t": "Yan duvarları da diz",
+         "d": "İki kopya daha yap. Bunları tabanın sağına ve soluna koy. Yan duvarda ölçüleri "
+              "çevir: uzunluk 80, genişlik 60.",
+         "stuck": "Yan duvar yanlış yöne uzadıysa iki sayının yerini değiştir.",
+         "svg": _ust(_acinim_ciz(4, 3), "artı biçimi")},
+        {"t": "Açınımına bak",
+         "d": "Artı biçimli bu düz plan, kalemliğin açınımı. Kartondan bu şekli kesip "
+              "tabanın kenarlarından katlarsan kalemlik çıkar.",
+         "stuck": "Bir duvar tabana değmiyorsa katlanınca ayrı kalır; kenarına yaklaştır.",
+         "svg": _ust(_acinim_ciz(4) +
+                     '<g stroke="#2563eb" stroke-width="5" stroke-dasharray="10 8">'
+                     '<line x1="283" y1="123" x2="358" y2="123"/><line x1="283" y1="198" x2="358" y2="198"/>'
+                     '<line x1="283" y1="123" x2="283" y2="198"/><line x1="358" y1="123" x2="358" y2="198"/></g>',
+                     "mavi çizgiler = katlama yeri")},
+        {"t": "Kurulu hâli için yeni taban",
+         "d": "Açınımın yanına, boş bir yere yeni bir taban koy: 60 × 60, yükseklik 3. "
+              "Kalemliği bu kez dik duvarlarla kuracağız.",
+         "stuck": "Yer kalmadıysa açınımı biraz kenara sürükle.",
+         "svg": svg(grid() + box(170, 270, 300, 20) +
+                    '<text x="320" y="230" text-anchor="middle" font-size="22" fill="#111">60 × 60 × 3</text>',
+                    alt="Yeni taban")},
+        {"t": "Ön ve arka duvar: 60 × 3 × 80",
+         "d": "Bir Box getir. Uzunluk 60, genişlik 3, yükseklik 80 yap. İnce, dik bir duvar olur. "
+              "Tabanın ön kenarına koy, kopyasını arka kenara koy.",
+         "stuck": "Duvar havada duruyorsa D tuşuna bas, zemine iner.",
+         "svg": svg(grid() + box(170, 270, 300, 20) + box(170, 70, 300, 200, 6) +
+                    '<text x="320" y="178" text-anchor="middle" font-size="22" font-weight="700" fill="#111">60 × 3 × 80</text>',
+                    alt="Dik ön duvar")},
+        {"t": "Yan duvar neden 54?",
+         "d": "Yan duvarlar ön ve arka duvarın arasına girer. Ön ve arka duvar 3'er yer kaplar: "
+              "60 − 3 − 3 = 54. Yan duvar: uzunluk 3, genişlik 54, yükseklik 80.",
+         "stuck": "60 yazarsan duvarlar üst üste biner. Hesabı kâğıda yaz, sonra gir.",
+         "svg": svg('<rect x="190" y="30" width="260" height="22" fill="#fde68a" stroke="#111" stroke-width="5"/>'
+                    '<rect x="190" y="268" width="260" height="22" fill="#fde68a" stroke="#111" stroke-width="5"/>'
+                    '<rect x="190" y="52" width="22" height="216" fill="#fef3c7" stroke="#111" stroke-width="5"/>'
+                    '<rect x="428" y="52" width="22" height="216" fill="#fef3c7" stroke="#111" stroke-width="5"/>'
+                    '<text x="320" y="150" text-anchor="middle" font-size="26" font-weight="700" fill="#16a34a">60 − 3 − 3 = 54</text>'
+                    '<text x="320" y="190" text-anchor="middle" font-size="20" fill="#7d746a">üstten bakış</text>',
+                    alt="Yan duvar hesabı")},
+        {"t": "Hepsini seç, Group'a bas",
+         "d": "Kurulu kalemliğin taban ve dört duvarını çerçeveye al, Group'a bas. Tek parça oldu. "
+              "Modeli döndürüp içine bak.",
+         "stuck": "Açınım da seçildiyse Shift'e basılı tutup açınıma tıkla, seçimden çıkar.",
+         "svg": svg(grid() + box(170, 270, 300, 20) + box(170, 70, 22, 200) + box(448, 70, 22, 200) +
+                    box(140, 50, 360, 255, 5, "#0e7490", "14 10") +
+                    '<text x="320" y="170" text-anchor="middle" font-size="30" font-weight="700" fill="#0e7490">Group</text>',
+                    alt="Group")},
+        {"t": "Kendi bölmeni ekle",
+         "d": "Kalemliğin içine bir bölme koy: uzunluk 3, genişlik 54, yükseklik 50. Kalemler bir "
+              "yanda, cetvel öbür yanda dursun. Aynı bölme açınımda nereye gelirdi, düşün.",
+         "stuck": "Fikir bulamazsan ön duvarı alçalt; kalemleri almak kolaylaşır.",
+         "svg": svg('<rect x="190" y="30" width="260" height="22" fill="#fde68a" stroke="#111" stroke-width="5"/>'
+                    '<rect x="190" y="268" width="260" height="22" fill="#fde68a" stroke="#111" stroke-width="5"/>'
+                    '<rect x="190" y="52" width="22" height="216" fill="#fef3c7" stroke="#111" stroke-width="5"/>'
+                    '<rect x="428" y="52" width="22" height="216" fill="#fef3c7" stroke="#111" stroke-width="5"/>'
+                    '<rect x="300" y="52" width="16" height="216" fill="none" stroke="#dc2626" stroke-width="5"/>'
+                    '<text x="308" y="320" text-anchor="middle" font-size="21" fill="#dc2626">senin bölmen</text>',
+                    alt="Bölme eklenmiş kalemlik")},
+    ],
+    "video": "assets/tasarim-12-tinkercad.mp4",
+    "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+    "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+}
 
 # ---------------------------------------------------------------- BILGI EVLERI · ROBOTIK KODLAMA (34 HAFTA)
 from robotik_data import register_robotik

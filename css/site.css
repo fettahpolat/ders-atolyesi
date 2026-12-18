@@ -528,6 +528,16 @@ body:not(.tmode) .flow{display:none}
 .sp-card p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink2)}
 .std-tag{margin:14px 0 0;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:760px){.spiral-grid{grid-template-columns:1fr}}
+/* Cocuk Universitesi 4 yillik yol (oturum sayfasi) */
+.yol-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}
+.yol-list li{background:var(--paper);border:1px solid var(--line);border-top:4px solid #cbd5e1;
+  border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.yol-list li.now{border-top-color:var(--ac);background:var(--acs)}
+.yol-list b{font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink2)}
+.yol-list span{font-weight:700;font-size:15px}
+.yol-list i{font-style:normal;font-size:13.5px;line-height:1.4;color:var(--ink2)}
+.yol-bu{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:760px){.yol-list{grid-template-columns:1fr 1fr}}
 
 /* ---------- 120 dk (3x40) akis ---------- */
 .flow120{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
