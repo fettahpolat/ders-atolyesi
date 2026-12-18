@@ -877,6 +877,29 @@ yoksa Öğrenciler.
   kutusu doluluğu gösterir. Dolarsa eski sunumlar silinir ya da plan
   yükseltmesi Fettah'ın kararıdır.
 
+### 6.4.1 Tahta kurası: isimle çekiliş (`js/site.js` `initTools`, 2026-12-18)
+
+- **Şube**: tahta adresindeki `?sube=` (Sınıflarım ve "Senin haftan"daki
+  Tahta sunumu bağlantıları bunu ekler); yoksa bu sekmede son seçilen
+  şube (`sessionStorage kura-sube`); yoksa sayfanın dersindeki
+  (`tahta-<kod>.html` → `oturumlar.kod`) kendi şubelerinden bugün ders günü
+  olan, sonra bu oturumda olan, sonra ilki. Birden çok şube varsa kura
+  kutusunda şube seçici çıkar.
+- **Sınıf mevcudu**: şubenin aktif öğrenci sayısı; kutuda salt okunur.
+- **Kuraya girenler** (bugün, İstanbul saatiyle): bugünkü yoklamada `var`
+  ya da `gec` olanlar + bugün sisteme (portfolyo) giriş yapanlar
+  (`ogrenci_giris_yoklama`). Yoklamada `yok`/`izinli` işaretlenen giriş
+  yapmış olsa da çıkmaz. Bugün ikisi de boşsa bütün aktif liste; kutuda
+  hangisinin kullanıldığı yazar.
+- **Görünen ad**: `ad_soyad`, yoksa `gorunen_ad`, yoksa kod (Ö01).
+  Animasyon: isimler hızlanıp yavaşlayarak döner, tık sesi, çıkan isim
+  zıplar, konfeti ve tek bip. Her öğrenci bir kez çıkar; herkes çıkınca
+  baştan (`sessionStorage kura-d-<şube>`).
+- **Gizlilik**: isimler yalnızca öğretmenin kendi oturumunda, RLS ile
+  okunur (kendi şubesi); hiçbir yere yazılmaz. Girişsiz ya da şubesiz
+  açılışta eski numara kurası (elle mevcut) çalışır. Veritabanı
+  değişikliği yok.
+
 ### 6.10 Kurumsal tema ve sabit sol menü
 
 - **Tema** (`css/site.css` `:root` + sondaki "Kurumsal tema" bloğu):
@@ -957,6 +980,13 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-18** · **Tahta kurasında isimle çekiliş** (`js/site.js`,
+  `js/sinif.js`, `css/site.css`): kura sınıf mevcudunu şubeden alıyor ve
+  numara yerine bugün yoklamada var olan ya da sisteme giriş yapan
+  öğrencilerin adını soyadını çekiyor; dönen isim animasyonu, konfeti.
+  Tahta sunumu bağlantılarına `?sube=` eklendi (6.4.1). Veritabanı
+  değişmedi.
 
 - **2026-12-18** · **Kendi Scratch uygulamamız, menüde "Scratch"**
   (`blok.html`, `js/blok.js`, `js/blok-varlik.js`, `js/blockly/`,

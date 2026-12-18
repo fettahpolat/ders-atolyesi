@@ -303,7 +303,7 @@ function initSinif() {
     var go = V.oturumlar.find(function (o) { return o.id === s.guncel_oturum_id; }), hazir = window.DA_HAZIR || [];
     if (!go) return '';
     var l = oturumSunumlari(go.id);
-    return (hazir.indexOf(go.kod) >= 0 ? '<a class="btn" href="tahta-' + hx(go.kod) + '.html">Tahta sunumu</a>' : '') +
+    return (hazir.indexOf(go.kod) >= 0 ? '<a class="btn" href="tahta-' + hx(go.kod) + '.html?sube=' + encodeURIComponent(s.id) + '">Tahta sunumu</a>' : '') +
       l.slice(0, 2).map(function (x) {
         return '<a class="btn" href="sunum.html?id=' + x.id + '" title="' + hx(x.baslik) + '">' + (x.ogretmen_id === P.id ? 'Sunumum' : 'Paylaşılan sunum') + '</a>';
       }).join('');
@@ -441,7 +441,7 @@ function initSinif() {
         return '<option value="' + o.id + '"' + (o.id === s.guncel_oturum_id ? ' selected' : '') + '>Oturum ' + o.no + ': ' + hx(o.baslik) + '</option>';
       }).join('') + '</select>' +
       '<button class="btn" type="button" data-a="ilerle" data-y="1" title="Bir oturum ileri">İleri ▶</button>' +
-      (go && hazir.indexOf(go.kod) >= 0 ? '<a class="btn primary" href="tahta-' + hx(go.kod) + '.html">Tahta sunumu</a>' : '') +
+      (go && hazir.indexOf(go.kod) >= 0 ? '<a class="btn primary" href="tahta-' + hx(go.kod) + '.html?sube=' + encodeURIComponent(s.id) + '">Tahta sunumu</a>' : '') +
       (go ? oturumSunumlari(go.id).slice(0, 3).map(function (x) {
         return '<a class="btn primary" href="sunum.html?id=' + x.id + '" title="' + hx(x.baslik) + '">' + (x.ogretmen_id === P.id ? 'Sunumum' : 'Paylaşılan sunum') +
           (oturumSunumlari(go.id).length > 1 ? ': ' + hx(x.baslik.slice(0, 24)) : '') + '</a>';

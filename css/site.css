@@ -469,6 +469,21 @@ body.tmode .fstep.nolink .ftxt i::after{content:" · bağlantıyı aşağıdan e
 .knum{font-size:min(30vh,170px);font-weight:800;line-height:1.05;color:var(--ac);font-variant-numeric:tabular-nums;margin:6px 0}
 .knum.spin{color:var(--line2)}
 .kdone{font-size:14px;color:var(--mut);margin:12px 0 0;min-height:1.4em}
+/* isimli kura (ogretmen oturumunda subeden gelen liste) */
+.kbox{position:relative;overflow:hidden}
+.kbox.isimli{width:min(860px,94vw)}
+.ksube select{font:inherit;font-size:15px;padding:5px 10px;border:1px solid var(--line2);border-radius:8px;margin-bottom:8px}
+.kn.kilitli input{background:var(--bg2,#f3f4f6);border-color:transparent;font-weight:700}
+.kbilgi{font-size:13px;color:var(--mut);margin:6px 0 0}
+.knum.kad{font-size:min(12vh,76px);font-variant-numeric:normal;line-height:1.15;min-height:2.4em;
+  display:flex;align-items:center;justify-content:center;word-break:break-word;padding:0 6px}
+.knum.kad.spin{color:var(--ink2);opacity:.55;filter:blur(1px)}
+.knum.kcikti{animation:kzipla .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kzipla{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.kkonf{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;
+  animation:kdus 1.6s ease-in forwards}
+@keyframes kdus{to{transform:translate(var(--dx),520px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.knum.kcikti,.kkonf{animation:none}.kkonf{display:none}}
 .pencv{position:absolute;inset:0;z-index:4;cursor:crosshair;touch-action:none}
 .pentools{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:6px;
   background:#fff;border:1px solid var(--line2);border-radius:12px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.12)}

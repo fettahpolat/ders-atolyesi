@@ -625,7 +625,7 @@ function daHaftamCiz() {
         var plan = daPlanTakvim(T, s, dersO.length), gec = o ? daGecikme(plan, o.no) : '';
         var tt = T[s.id], tatil = tt && tt.bu_hafta && tt.bu_hafta.durum === 'tatil' ? 'Bu hafta ders yok: ' + daHx(tt.bu_hafta.neden) + '. ' : '';
         var btn = o && hazir.indexOf(o.kod) >= 0
-          ? '<a class="btn primary" href="' + kok + 'tahta-' + daHx(o.kod) + '.html">Tahta sunumu</a> <a class="btn" href="' + kok + daHx(o.kod) + '.html">Oturum sayfası</a>'
+          ? '<a class="btn primary" href="' + kok + 'tahta-' + daHx(o.kod) + '.html?sube=' + encodeURIComponent(s.id) + '">Tahta sunumu</a> <a class="btn" href="' + kok + daHx(o.kod) + '.html">Oturum sayfası</a>'
           : '<a class="btn" href="' + kok + daHx(d.kod) + '.html">Ders sayfası</a>';
         return '<div class="wcard" style="--ac:' + daHx(d.renk) + ';--acs:' + daHx(d.renk_acik) + '"><span class="cgrade">' + daHx(s.ad) + ' · ' + daHx(d.ad) +
           (o ? ' · Oturum ' + o.no : '') + '</span><h3>' + (o ? daHx(o.baslik) : 'Oturum seçilmedi') + '</h3><p>' +
@@ -1118,48 +1118,189 @@ function initTools() {
   });
   var savedM = parseInt(store('ts-m'), 10); setT(isNaN(savedM) ? 5 : savedM);
 
-  /* --- kura --- */
+  /* --- kura ---
+     Ogretmen oturumu varsa: sube (URL ?sube= ya da bugun dersi olan kendi subesi) secilir,
+     sinif mevcudu subeden gelir; kura bugunku yoklamada var/gec olanlar ile bugun sisteme
+     giris yapan ogrenciler arasindan ADI SOYADI ile cekilir. Yoklamada "yok/izinli" olan cikmaz.
+     Bugun kimse yoksa tum aktif liste; oturum/sube yoksa eski numara kurasi. Isimler yalnizca
+     ogretmenin kendi oturumunda yuklenir (RLS), hicbir yere yazilmaz. */
   var kp = mk('div', 'kpanel', '' +
     '<div class="kbox"><div class="thead"><b>Kura</b><button type="button" class="tx" title="Kapat">✕</button></div>' +
+    '<div class="ksube" hidden><select aria-label="Şube"></select></div>' +
     '<label class="kn">Sınıf mevcudu <input type="number" min="2" max="60" inputmode="numeric"></label>' +
+    '<p class="kbilgi" hidden></p>' +
     '<div class="knum">?</div>' +
     '<div class="tctl2"><button type="button" class="kdraw">Çek</button><button type="button" class="kreset">Baştan başla</button></div>' +
     '<p class="kdone"></p></div>');
   kp.hidden = true; board.appendChild(kp);
   var kin = kp.querySelector('input'), knum = kp.querySelector('.knum'), kdone = kp.querySelector('.kdone');
+  var kbilgi = kp.querySelector('.kbilgi'), ksube = kp.querySelector('.ksube'), ksel = ksube.querySelector('select');
+  var kbox = kp.querySelector('.kbox');
   kin.value = store('kura-n') || 20;
-  function drawn() { try { return JSON.parse(sessionStorage.getItem('kura-d') || '[]'); } catch (e) { return []; } }
-  function setDrawn(a) { try { sessionStorage.setItem('kura-d', JSON.stringify(a)); } catch (e) {} }
+  /* K: isim modu verisi. K.liste = [{id, ad}] (kuraya girenler), K.mevcut = aktif ogrenci sayisi */
+  var K = { yuklendi: false, yukleniyor: false, subeler: [], sube: null, liste: null, mevcut: 0, kaynak: '' };
+  function dkey() { return K.liste ? 'kura-d-' + K.sube : 'kura-d'; }
+  function drawn() { try { return JSON.parse(sessionStorage.getItem(dkey()) || '[]'); } catch (e) { return []; } }
+  function setDrawn(a) { try { sessionStorage.setItem(dkey(), JSON.stringify(a)); } catch (e) {} }
+  function kAd(id) { var o = (K.liste || []).find(function (x) { return x.id === id; }); return o ? o.ad : ''; }
   function paintK() {
     var d = drawn();
-    kdone.textContent = d.length ? 'Çekilenler: ' + d.join(', ') : 'Her numara bir kez çıkar. Bitince baştan başlar.';
+    if (K.liste) {
+      d = d.filter(function (id) { return kAd(id); });
+      kdone.textContent = d.length ? 'Çekilenler: ' + d.map(kAd).join(', ') : 'Her öğrenci bir kez çıkar. Herkes çıkınca baştan başlar.';
+    } else {
+      kdone.textContent = d.length ? 'Çekilenler: ' + d.join(', ') : 'Her numara bir kez çıkar. Bitince baştan başlar.';
+    }
   }
+  function kModu() {
+    var isim = !!K.liste;
+    kbox.classList.toggle('isimli', isim);
+    kin.readOnly = isim;
+    kin.parentNode.classList.toggle('kilitli', isim);
+    if (isim) kin.value = K.mevcut;
+    kbilgi.hidden = !K.kaynak; kbilgi.textContent = K.kaynak;
+    ksube.hidden = K.subeler.length < 2;
+    knum.textContent = '?'; knum.classList.remove('kad', 'kcikti');
+    paintK();
+  }
+  function bugun() {
+    try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' }); }
+    catch (e) { var t = new Date(); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+  }
+  function sayfaKodu() {
+    var m = (location.pathname.split('/').pop() || '').match(/^(?:tahta|ogrenci)-(.+)\.html$/);
+    return m ? m[1] : '';
+  }
+  /* Bugunku listeyi getirir: aktif ogrenciler, bugunku yoklama, bugunku girisler */
+  function kSubeYukle(sb, id) {
+    var g = bugun();
+    K.sube = id; try { sessionStorage.setItem('kura-sube', id); } catch (e) {}
+    return Promise.all([
+      sb.from('ogrenciler').select('id, etiket, ad_soyad, gorunen_ad, aktif').eq('sube_id', id).eq('aktif', true),
+      sb.from('yoklamalar').select('id').eq('sube_id', id).eq('tarih', g).maybeSingle(),
+      sb.from('ogrenci_giris_yoklama').select('ogrenci_id').eq('sube_id', id).eq('tarih', g)
+    ]).then(function (a) {
+      var ogr = a[0].data || [], yk = a[1].data, gir = (a[2].data || []).map(function (x) { return x.ogrenci_id; });
+      var p = yk ? sb.from('yoklama_kayit').select('ogrenci_id, durum').eq('yoklama_id', yk.id) : Promise.resolve({ data: [] });
+      return p.then(function (r) {
+        var kayit = {}; (r.data || []).forEach(function (x) { kayit[x.ogrenci_id] = x.durum; });
+        function ad(o) { return (o.ad_soyad || '').trim() || (o.gorunen_ad || '').trim() || o.etiket; }
+        var burada = ogr.filter(function (o) {
+          var d = kayit[o.id];
+          if (d === 'yok' || d === 'izinli') return false;
+          return d === 'var' || d === 'gec' || gir.indexOf(o.id) >= 0;
+        });
+        K.mevcut = ogr.length;
+        if (!ogr.length) { K.liste = null; K.kaynak = 'Bu şubede öğrenci kaydı yok; numara kurası çekiliyor.'; return; }
+        if (burada.length) {
+          K.liste = burada.map(function (o) { return { id: o.id, ad: ad(o) }; });
+          K.kaynak = 'Bugün sınıfta ' + burada.length + ' öğrenci var (yoklama ve sisteme giriş). Kura onların arasından çekiliyor.';
+        } else {
+          K.liste = ogr.map(function (o) { return { id: o.id, ad: ad(o) }; });
+          K.kaynak = 'Bugün için yoklama ya da giriş kaydı yok; kura bütün sınıf listesinden çekiliyor.';
+        }
+        K.liste.sort(function (x, y) { return x.ad.localeCompare(y.ad, 'tr'); });
+      });
+    });
+  }
+  function kYukle() {
+    if (K.yuklendi || K.yukleniyor) return Promise.resolve();
+    if (!DA.hazir || !DA.ben || !daAcik()) return Promise.resolve();
+    K.yukleniyor = true;
+    var sb, P = DA.profil || {}, istek = new URLSearchParams(location.search).get('sube');
+    var onceki = ''; try { onceki = sessionStorage.getItem('kura-sube') || ''; } catch (e) {}
+    return daSupa().then(function (s) {
+      sb = s;
+      return Promise.all([
+        sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id').eq('ogretmen_id', P.id || DA.ben.id).order('ad'),
+        sayfaKodu() ? sb.from('oturumlar').select('id, ders_id').eq('kod', sayfaKodu()).maybeSingle() : Promise.resolve({ data: null }),
+        istek ? sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id').eq('id', istek).maybeSingle() : Promise.resolve({ data: null })
+      ]);
+    }).then(function (a) {
+      var l = a[0].data || [], ot = a[1].data, tek = a[2].data;
+      if (ot) { var ayni = l.filter(function (x) { return x.ders_id === ot.ders_id; }); if (ayni.length) l = ayni; }
+      if (tek && !l.some(function (x) { return x.id === tek.id; })) l.unshift(tek);
+      K.subeler = l;
+      if (!l.length) return;
+      var gun = new Date().getDay() || 7;
+      function gunu(x) { return x.ders_gunu || (x.baslangic ? (new Date(x.baslangic + 'T12:00:00').getDay() || 7) : 0); }
+      var sec = (tek && tek.id) ||
+        (l.some(function (x) { return x.id === onceki; }) ? onceki : '') ||
+        ((l.find(function (x) { return gunu(x) === gun; }) || {}).id) ||
+        ((ot && l.find(function (x) { return x.guncel_oturum_id === ot.id; })) || {}).id || l[0].id;
+      ksel.innerHTML = l.map(function (x) { return '<option value="' + daHx(x.id) + '">' + daHx(x.ad) + '</option>'; }).join('');
+      ksel.value = sec;
+      return kSubeYukle(sb, sec);
+    }).catch(function () { K.liste = null; K.kaynak = ''; }).then(function () {
+      K.yuklendi = true; K.yukleniyor = false; kModu();
+    });
+  }
+  ksel.onchange = function () {
+    daSupa().then(function (sb) { return kSubeYukle(sb, ksel.value); }).catch(function () { K.liste = null; }).then(kModu);
+  };
+  document.addEventListener('dahazir', function () { if (!kp.hidden) kYukle(); });
   var kb = tbtn('Kura', 'Kura çek');
-  kb.onclick = function () { kp.hidden = !kp.hidden; paintK(); };
+  kb.onclick = function () { kp.hidden = !kp.hidden; paintK(); if (!kp.hidden) kYukle(); };
   kin.onchange = function () {
+    if (K.liste) return;
     var n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)); kin.value = n; store('kura-n', n);
     setDrawn([]); knum.textContent = '?'; paintK();
   };
+  /* kucuk konfeti: renkli parcalar kutunun ustunden dagilir */
+  function konfeti() {
+    var renk = ['#f59e0b', '#ef4444', '#3b82f6', '#10b981', '#a855f7', '#ec4899'];
+    for (var k = 0; k < 36; k++) {
+      var c = mk('i', 'kkonf');
+      c.style.left = (10 + Math.random() * 80) + '%';
+      c.style.background = renk[k % renk.length];
+      c.style.setProperty('--dx', (Math.random() * 240 - 120) + 'px');
+      c.style.animationDelay = (Math.random() * 0.25) + 's';
+      kbox.appendChild(c);
+      setTimeout(function (el) { return function () { el.remove(); }; }(c), 1800);
+    }
+  }
+  function tik(f) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+      o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.08); o.start(t); o.stop(t + 0.1);
+    } catch (e) {}
+  }
   var spinning = false;
   kp.addEventListener('click', function (e) {
     if (e.target === kp) { kp.hidden = true; return; }
     var b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('tx')) { kp.hidden = true; return; }
-    if (b.classList.contains('kreset')) { setDrawn([]); knum.textContent = '?'; paintK(); return; }
-    if (b.classList.contains('kdraw') && !spinning) {
-      var n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)), d = drawn(), pool = [];
-      for (var k = 1; k <= n; k++) if (d.indexOf(k) < 0) pool.push(k);
-      if (!pool.length) { d = []; for (k = 1; k <= n; k++) pool.push(k); }
-      var pick = pool[Math.floor(Math.random() * pool.length)], c = 0;
-      spinning = true; knum.classList.add('spin');
-      var iv = setInterval(function () {
-        knum.textContent = 1 + Math.floor(Math.random() * n);
-        if (++c > 12) {
-          clearInterval(iv); knum.textContent = pick; knum.classList.remove('spin');
-          d.push(pick); setDrawn(d); paintK(); spinning = false;
-        }
-      }, 60);
+    if (b.classList.contains('kreset')) { setDrawn([]); knum.textContent = '?'; knum.classList.remove('kad', 'kcikti'); paintK(); return; }
+    if (!b.classList.contains('kdraw') || spinning) return;
+    var d = drawn(), pool = [], hepsi, goster, k;
+    if (K.liste) {
+      hepsi = K.liste.map(function (x) { return x.id; });
+      d = d.filter(function (id) { return hepsi.indexOf(id) >= 0; });
+      goster = kAd;
+    } else {
+      var n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20));
+      hepsi = []; for (k = 1; k <= n; k++) hepsi.push(k);
+      goster = function (x) { return x; };
     }
+    pool = hepsi.filter(function (x) { return d.indexOf(x) < 0; });
+    if (!pool.length) { d = []; pool = hepsi.slice(); }
+    var pick = pool[Math.floor(Math.random() * pool.length)], adim = 0, son = K.liste ? 22 : 12;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (er) {}
+    spinning = true; knum.classList.toggle('kad', !!K.liste); knum.classList.remove('kcikti'); knum.classList.add('spin');
+    (function don() {
+      adim++;
+      if (adim < son) {
+        knum.textContent = goster(hepsi[Math.floor(Math.random() * hepsi.length)]);
+        if (K.liste) tik(500 + adim * 15);
+        setTimeout(don, K.liste ? 40 + adim * adim * 0.35 : 60);
+        return;
+      }
+      knum.textContent = goster(pick); knum.classList.remove('spin');
+      if (K.liste) { knum.classList.add('kcikti'); konfeti(); beep(1); }
+      d.push(pick); setDrawn(d); paintK(); spinning = false;
+    })();
   });
 
   /* --- kalem --- */
