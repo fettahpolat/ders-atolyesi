@@ -39,6 +39,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 |---|---|
 | `kaynak/data.py` | Site ayarları, dersler, oturum içerikleri |
 | `kaynak/robotik_data.py`, `kaynak/robotik_ornekler_data.py` | Bilgi Evleri 1. Seviye aktif 32 oturum ve `SCRATCH ÖRNEKLERİ HAFTA` arşivinden adım adım senaryolu + gerekçeli Scratch rehberleri (`assets/robotik/ornekler/`) |
+| `kaynak/dijital_yz_data.py` | Dijital Dünya 13-16. oturumlar (yapay zekâ ile resim, hikâye, doğru soru, doğru bilgi): sunum, öğrenci sayfası, defter metni; `data.py` sonunda `register_dijital_yz` ile eklenir |
 | `kaynak/robotik_yeni_data.py` | Yalnızca girişli öğretmenlere açık 3 yıllık dikey uyumlu Yeni Müfredat Taslağı V2 (`robotik-yeni*.html`) |
 | `kaynak/build.py` | HTML üreticisi; sayfa iskeletleri ve panel CSS'i burada |
 | `kaynak/ogretmen_verisi.py` | Öğretmen notları (depoda **yok**, gitignore) |
@@ -63,6 +64,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
 | `js/supabase.js` | Supabase istemci kütüphanesi (dış kaynak, küçültülmüş) |
 | `js/avi.js, cizim.js, makine.js, oneri.js` | Sınıf oyunları |
+| `js/resim.js, hikaye.js, komut.js, dogru.js` | Dijital Dünya 13-16 sitede çalışan oyunlar: `resim-makinesi.html`, `hikaye-makinesi.html`, `komut-ustasi.html`, `dogru-mu.html` (dış servis yok, hiçbir şey kaydedilmez) |
+| `assets/dijital-13..16-video.mp4` | Oturum 13-16 sessiz, altyazılı kısa videolar (~45 sn) |
 | `supabase/01_sema.sql` | Temel şema: zümre, profil, katalog, öğretmen-ders, işlem kaydı |
 | `supabase/02_katalog.sql` | Ders/modül/oturum kataloğu verisi |
 | `supabase/04_ogrenci_yoklama.sql` | Şube, öğrenci, yoklama, kazanım, öneri tabloları |
@@ -1042,6 +1045,19 @@ Yeni tablo yok; 13'teki `takvim_durumu` (5.5) ile `subeler`, `oturumlar`,
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-18** · **Dijital Dünya 13-16. hafta materyalleri**
+  (`kaynak/dijital_yz_data.py`, `kaynak/data.py`, `kaynak/build.py`,
+  `js/resim.js`, `js/hikaye.js`, `js/komut.js`, `js/dogru.js`,
+  `assets/dijital-13..16-video.mp4`): yapay zekâ ünitesi. Oturum 13 Resim
+  üretme (tarif), 14 Hikâye yazma (taslak, yazar sensin), 15 Doğru soru
+  sorma (komut), 16 Doğru bilgi (uydurma bilgi, iki kaynak). Her oturumda
+  10 sahnelik tahta sunumu, video, öğrenci sayfası, sitede çalışan oyun,
+  defter kazanım metni. Öğrenciler gerçek yapay zekâ aracına hesap açmaz;
+  oyunlar sitenin içinde, çevrimdışı. Öğretmen notları ve 20'şer Kahoot
+  sorusu gizli klasörde (`03_ogretmen_notlari.sql`), depoya girmedi.
+  Durumları "Sırada"; panelden "Hazır" yapılınca "Bu hafta" ilerler.
+  Kahoot bağlantıları panelden eklenir. `katalog.json` sürümü değişti,
+  `katalog_esitle` oturumları kendisi ekler.
 - **2026-12-18** · **Sol menü sadeleşti** (`js/site.js`, `js/plan.js`,
   `css/site.css`): Derslerim tek bağlantı, tıklanınca önce kurum sonra ders
   seçilir; menüdeki ikinci "Hesap" grubu kaldırıldı (hesap alttaki ad +

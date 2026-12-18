@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 15 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=e7148888">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0e7490;--acs:#cffafe">
+  <div class="bbar">
+    <a class="bx" href="dijital-15.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 15 · Yapay Zekâya Doğru Soru Sormak (Prompt)</span>
+    <span class="blinks tonly" data-sk="dijital-15" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 10</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Robot aşçıya “Yemek yap” dersen ne olur?</h2>
+  <p class="lead">Robot mutfakta bekliyor. Çorba mı, makarna mı, kaç kişilik, acılı mı? Hiçbirini söylemedin.</p>
+  <div class="art"><svg viewBox="0 0 440 220" role="img" aria-label="Robot aşçı yemek yap komutunu anlamıyor">
+  <rect x="60" y="70" width="100" height="90" rx="8" fill="none" stroke="#111" stroke-width="7"/>
+  <rect x="80" y="30" width="60" height="40" fill="none" stroke="#111" stroke-width="6"/>
+  <circle cx="98" cy="102" r="8" fill="#111"/><circle cx="122" cy="102" r="8" fill="#111"/>
+  <line x1="92" y1="135" x2="128" y2="135" stroke="#111" stroke-width="5"/>
+  <path d="M 190 60 h 190 v 70 h -150 l -20 20 v -20 h -20 z" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="285" y="104" text-anchor="middle" font-size="24" fill="#111">“Yemek yap.”</text>
+  <text x="290" y="190" text-anchor="middle" font-size="42" font-weight="700" fill="#dc2626">? ? ?</text>
+</svg></div>
+  <p class="qbig">Robotun istediğini yapması için ona ne söylemen gerekir?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Komut</h2>
+  <p class="lead">Yapay zekâya ne istediğimizi söyleyen cümledir. İngilizcesi “prompt”tur.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 440 220" role="img" aria-label="Robot aşçı yemek yap komutunu anlamıyor">
+  <rect x="60" y="70" width="100" height="90" rx="8" fill="none" stroke="#111" stroke-width="7"/>
+  <rect x="80" y="30" width="60" height="40" fill="none" stroke="#111" stroke-width="6"/>
+  <circle cx="98" cy="102" r="8" fill="#111"/><circle cx="122" cy="102" r="8" fill="#111"/>
+  <line x1="92" y1="135" x2="128" y2="135" stroke="#111" stroke-width="5"/>
+  <path d="M 190 60 h 190 v 70 h -150 l -20 20 v -20 h -20 z" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="285" y="104" text-anchor="middle" font-size="24" fill="#111">“Yemek yap.”</text>
+  <text x="290" y="190" text-anchor="middle" font-size="42" font-weight="700" fill="#dc2626">? ? ?</text>
+</svg></div>
+    <ul class="ex"><li>“Bana yardım et” bir komuttur ama çok belirsizdir.</li><li>“4. sınıf için kesirleri pizza örneğiyle anlat” açık bir komuttur.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Annene “bir şey al” dersen ne alır?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Açık Komutun Dört Parçası</h2>
+  <p class="lead">Ne istiyorum? Konu ne? Kimin için? Nasıl olsun?</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 180" role="img" aria-label="Açık komutun dört parçası">
+  <g fill="none" stroke="#0e7490" stroke-width="6">
+    <rect x="8" y="30" width="102" height="70"/><rect x="126" y="30" width="102" height="70"/>
+    <rect x="244" y="30" width="102" height="70"/><rect x="362" y="30" width="102" height="70"/>
+  </g>
+  <text x="59" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#111">NE?</text>
+  <text x="177" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#111">KONU?</text>
+  <text x="295" y="64" text-anchor="middle" font-size="17" font-weight="700" fill="#111">KİMİN</text>
+  <text x="295" y="86" text-anchor="middle" font-size="17" font-weight="700" fill="#111">İÇİN?</text>
+  <text x="413" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#111">NASIL?</text>
+  <text x="59" y="128" text-anchor="middle" font-size="16" fill="#111">masal yaz</text>
+  <text x="177" y="128" text-anchor="middle" font-size="16" fill="#111">bir tavşan</text>
+  <text x="295" y="128" text-anchor="middle" font-size="16" fill="#111">5 yaşındaki</text>
+  <text x="295" y="148" text-anchor="middle" font-size="16" fill="#111">kardeşim</text>
+  <text x="413" y="128" text-anchor="middle" font-size="16" fill="#111">3 cümle</text>
+</svg></div>
+    <ul class="ex"><li>Ne: masal yaz. Konu: korkak bir tavşan.</li><li>Kimin için: 5 yaşındaki kardeşim. Nasıl: 3 cümle, mutlu sonlu.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> “Şiir yaz” komutuna hangi parçaları ekleyebiliriz?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kavram">
+  <span class="kno">Kavram 3</span>
+  <h2>Sor, Bak, Düzelt</h2>
+  <p class="lead">İlk cevap beğenmediğin gibi olursa komutu geliştirip yeniden sorarsın.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 440 210" role="img" aria-label="Sor, bak, düzelt döngüsü">
+  <circle cx="220" cy="105" r="72" fill="none" stroke="#0e7490" stroke-width="6" stroke-dasharray="14 10"/>
+  <rect x="165" y="8" width="110" height="46" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>
+  <text x="220" y="39" text-anchor="middle" font-size="21" font-weight="700" fill="#111">SOR</text>
+  <rect x="290" y="140" width="110" height="46" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>
+  <text x="345" y="171" text-anchor="middle" font-size="21" font-weight="700" fill="#111">BAK</text>
+  <rect x="40" y="140" width="110" height="46" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>
+  <text x="95" y="171" text-anchor="middle" font-size="21" font-weight="700" fill="#111">DÜZELT</text>
+</svg></div>
+    <ul class="ex"><li>“Daha kısa yaz.” “Daha kolay kelimeler kullan.”</li><li>Resim makinesinde tarifi değiştirdiğimiz gibi.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Cevap çok uzun geldi. Ne yazarsın?</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kavram">
+  <span class="kno">Kavram 4</span>
+  <h2>Komuta Kişisel Bilgi Yazılmaz</h2>
+  <p class="lead">Adını, adresini, okulunu, şifreni ve fotoğrafını komuta yazmayız.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 440 210" role="img" aria-label="Komuta kişisel bilgi yazılmaz">
+  <rect x="40" y="30" width="360" height="150" rx="14" fill="none" stroke="#111" stroke-width="7"/>
+  <text x="70" y="78" font-size="21" fill="#111">Adım: ……</text>
+  <text x="70" y="114" font-size="21" fill="#111">Okulum: ……</text>
+  <text x="70" y="150" font-size="21" fill="#111">Şifrem: ……</text>
+  <line x1="60" y1="170" x2="380" y2="45" stroke="#dc2626" stroke-width="9"/>
+  <text x="220" y="204" text-anchor="middle" font-size="19" fill="#dc2626">Bunlar komuta yazılmaz.</text>
+</svg></div>
+    <ul class="ex"><li>“Benim adım Ali, Halkalı'da oturuyorum” yazmaya gerek yok.</li><li>Yazdığın her şey bir yerde saklanabilir; Oturum 6'yı hatırla.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Hikâyedeki kahramana kendi adın yerine ne ad verebilirsin?</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-video">
+  <span class="kno">Video</span>
+  <h2>Ela ve Robot Aşçı</h2>
+  <video class="vid" src="assets/dijital-15-video.mp4" controls preload="metadata" playsinline></video>
+  <p class="note">İzlerken sayın: Ela komutuna kaç parça ekledi?</p>
+  <p class="hand"><b>Parmak kaldır:</b> Ela'nın ilk komutunda ne eksikti?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Komut Ustası</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Öğretmeninin açtığı Komut Ustası sayfasına gir.</li><li>Her turda isteği oku.</li><li>Üç komuttan en açık olanı seç.</li><li>Makinenin üç komuta verdiği cevapları karşılaştır.</li><li>Sekiz turu bitir, puanını kâğıdına yaz.</li></ol>
+    
+  </div>
+  <p class="note">Oyun bu sitenin içinde çalışır. Hesap açılmaz, ad yazılmaz.</p>
+</div></section><section class="slide" data-i="7"><div class="sl sl-gorev">
+  <span class="kno">Görev 2</span>
+  <h2>Kendi Komutunu Kur</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Komut Ustası'nda “Komut Kurucu” bölümüne geç.</li><li>Dört kutudan seç: ne, konu, kimin için, nasıl.</li><li>Yıldızlara bak: dört yıldız olunca komut tamam.</li><li>Komutunu kâğıdına yaz.</li><li>İkinci bir komut kur, bu kez resim için.</li></ol>
+    
+  </div>
+  <p class="note">Komutlara gerçek ad, adres ya da okul adı yazılmaz.</p>
+</div></section><section class="slide" data-i="8"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Komutun ne olduğunu anlattım.</li><li><span class="box"></span>Açık komutun dört parçasını sayabiliyorum.</li><li><span class="box"></span>Komut Ustası'nın sekiz turunu bitirdim.</li><li><span class="box"></span>İki açık komut kurup kâğıdıma yazdım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Erken bitirdiysen: kâğıdına bilerek çok belirsiz bir komut yaz. Sıra arkadaşın onu dört parçalı açık komuta çevirsin.</p>
+</div></section><section class="slide" data-i="9"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">İyi bir komutta hangi dört parça olur?</p>
+  <p class="note">Son söz: açık sor, cevaba bak, gerekirse düzelt. Kişisel bilgin sende kalsın.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=e5e7e693"></script>
+<script src="js/site.js?v=11782f17"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

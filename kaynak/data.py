@@ -110,10 +110,10 @@ COURSES = {
             ("Yapay Zekâ ile Tanışıyorum", [
                 (11, "Yapay Zekâ Nedir?", "AI for Oceans", "hazir"),
                 (12, "Yapay Zekâ Günlük Hayatımızda Nerede?", "Öneri Makinesi", "hazir"),
-                (13, "Yapay Zekâ ile Resim Üretme", "Görsel üretim aracı", "sirada"),
-                (14, "Yapay Zekâ ile Hikâye Oluşturma", "Metin aracı", "sirada"),
-                (15, "Yapay Zekâya Doğru Soru Sormak (Prompt)", "Metin aracı", "sirada"),
-                (16, "Yapay Zekâ Doğru Bilgi Verir mi?", "Arama motoru", "sirada"),
+                (13, "Yapay Zekâ ile Resim Üretme", "Resim Makinesi (sitede)", "sirada"),
+                (14, "Yapay Zekâ ile Hikâye Oluşturma", "Hikâye Makinesi (sitede)", "sirada"),
+                (15, "Yapay Zekâya Doğru Soru Sormak (Prompt)", "Komut Ustası (sitede)", "sirada"),
+                (16, "Yapay Zekâ Doğru Bilgi Verir mi?", "Doğru mu? oyunu + arama motoru", "sirada"),
                 (17, "Yapay Zekâ ile Öğrenme", "Metin aracı", "sirada"),
                 (18, "Yapay Zekânın Sınırları", "—", "sirada"),
                 (19, "Yapay Zekâ ve Etik", "—", "sirada"),
@@ -1569,4 +1569,7 @@ STUDENT["tasarim-12"] = {
 # ---------------------------------------------------------------- BILGI EVLERI · ROBOTIK KODLAMA (34 HAFTA)
 from robotik_data import register_robotik
 register_robotik(COURSES, SESSIONS, STUDENT)
+
+from dijital_yz_data import register_dijital_yz
+register_dijital_yz(SESSIONS, STUDENT, _ekran)
 

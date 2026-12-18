@@ -1476,17 +1476,17 @@ OYUN12_CSS = """<style>
 .avpaper{border:2px dashed var(--ac);border-radius:14px;padding:12px 16px;max-width:560px;margin:18px auto 0;text-align:left;font-size:18px}
 </style>"""
 
-def build_oyun12(dosya, ad, etiket, lead, stage, js, meta):
+def build_oyun12(dosya, ad, etiket, lead, stage, js, meta, oturum=12, css=""):
     c = COURSES["dijital"]
-    body = f"""{header(0, [(c['title'], 'dijital.html'), ("Oturum 12", 'dijital-12.html'), (ad, None)])}
+    body = f"""{header(0, [(c['title'], 'dijital.html'), (f"Oturum {oturum}", f'dijital-{oturum}.html'), (ad, None)])}
 <main class="wrap mo" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
-  <span class="cgrade">{esc(c['grade'])} · Oturum 12 · {esc(etiket)}</span>
+  <span class="cgrade">{esc(c['grade'])} · Oturum {oturum} · {esc(etiket)}</span>
   <h1>{esc(ad)}</h1>
   <p class="lead">{esc(lead)}</p>
   <div class="mstage" id="{stage}"></div>
 </main>
 {FOOT}"""
-    return page(ad, body, extra_head=search_meta(meta) + "\n" + MAKINE_CSS + "\n" + OYUN12_CSS,
+    return page(ad, body, extra_head=search_meta(meta) + "\n" + MAKINE_CSS + "\n" + OYUN12_CSS + css,
                 script=f'<script src="js/{js}"></script>')
 
 def build_oneri():
@@ -1502,6 +1502,90 @@ def build_avi():
         "İpucu: öğreniyor ve tahmin ediyorsa yapay zekâ vardır.", "av", "avi.js",
         "Çocuklar için kart oyunu: öğrenci günlük hayattaki aletlerde yapay zekâ olup olmadığını seçer, "
         "her kartın açıklamasını okur, sonunda puanını görür. İri düğmeli bir sınıf etkinliği.")
+
+
+# --- Oturum 13-16: Yapay Zeka ile Tanisiyorum oyunlari (hepsi sitede, internetsiz) ---
+YZ_CSS = """
+<style>
+.rrow{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;text-align:left;margin:8px 0}
+.rrow>b{font-size:15px;color:var(--ac);letter-spacing:.4px}
+.rchips{display:flex;flex-wrap:wrap;gap:8px}
+.rchip{font:inherit;font-size:18px;font-weight:700;padding:9px 16px;border-radius:12px;border:2px solid var(--line2);background:#fff;cursor:pointer}
+.rchip.on{border-color:var(--ac);background:var(--acs)}
+.rnote{font-size:16px;color:var(--mut);margin:10px 0}
+.rtarif{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:19px;text-align:left;margin:8px 0 12px}
+.rtarif .rtl{font-size:14px;color:var(--mut);font-weight:700}
+.rtarif .s{font-weight:700}
+.rtarif .m{font-weight:700;color:#c2410c}
+.rtarif small{font-size:15px;color:var(--mut)}
+.rcanvas svg{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.hstory{text-align:left;font-size:21px;line-height:1.7;background:#fff;border:2px solid var(--line2);border-radius:14px;padding:16px 18px;margin:6px 0 14px}
+.hs{cursor:pointer;border-radius:6px;padding:1px 2px}
+.hs:hover,.hs:focus{background:var(--acs);outline:none}
+.hs.bad{background:#fee2e2;text-decoration:line-through;text-decoration-color:#dc2626}
+.hs.fixed{background:#dcfce7}
+.hlab{display:block;text-align:left;font-weight:700;font-size:17px;margin:12px 0 6px}
+.mstage textarea,.mstage input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:19px;padding:10px 12px;border:2px solid var(--line2);border-radius:12px}
+.hfinal{text-align:left;background:#fff;border:2px solid var(--ac);border-radius:14px;padding:18px 20px;font-size:20px;line-height:1.7}
+.hfinal h2{font-family:var(--serif);margin:0 0 8px}
+.hnot{font-size:16px;color:var(--mut);font-style:italic}
+.kistek{background:var(--acs);border-radius:14px;padding:14px 16px;font-size:21px;font-weight:700;margin:6px 0 12px}
+.kopts{display:grid;gap:10px}
+.kopt{font:inherit;font-size:19px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line2);background:#fff;cursor:pointer}
+.kopt:hover{border-color:var(--ac)}
+.kans{text-align:left;border:2px solid var(--line2);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.kans.iyi{border-color:#16a34a;background:#f0fdf4}
+.kans.sen{box-shadow:0 0 0 3px var(--acs)}
+.kans b{font-size:18px}
+.kcev{font-size:18px;margin:6px 0;color:var(--ink2)}
+.knot{font-size:16px;margin:4px 0 0;color:var(--mut)}
+.ketk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ketk span{background:#fff;border:2px solid #16a34a;border-radius:999px;padding:3px 10px;font-size:15px}
+.ketk i{font-style:normal;font-weight:800;color:#16a34a}
+.kyildiz{font-size:46px;color:#f59e0b;letter-spacing:6px;margin:12px 0 4px}
+.kkomut{font-size:21px;font-weight:700;background:#fff;border:2px dashed var(--ac);border-radius:14px;padding:14px 16px;margin:8px 0}
+.dsoru{font-size:20px;font-weight:700;margin:6px 0 12px}
+.dsoru span{display:block;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.dbalon{display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px 16px;margin:0 auto 14px;max-width:600px}
+.dbot{font-size:46px;line-height:1}
+.dbalon small{font-size:13px;font-weight:700;color:var(--mut)}
+.dbalon p{font-size:21px;margin:2px 0 0}
+.dkaynak{background:var(--acs);border-radius:14px;padding:12px 16px;font-size:18px;text-align:left;margin:0 auto 16px;max-width:600px}
+@media (max-width:560px){.rrow{grid-template-columns:1fr}}
+@media print{header,footer,.mbtns,.avpaper,.cgrade,.lead,.mo h1{display:none!important}.mstage{border:0}}
+</style>"""
+
+def build_resim():
+    return build_oyun12("resim-makinesi.html", "Resim Makinesi", "Bilgisayar görevi",
+        "Makineye tarif ver, o da sana resim yapsın. Önce kısa bir tarif dene, sonra ayrıntılı bir tarif. "
+        "Söylemediğin yerleri makine kendisi seçecek.", "rm", "resim.js",
+        "Çocuklar için resim üreten yapay zekâ oyunu: öğrenci ne, nerede, ne zaman ve nasıl seçerek "
+        "tarif verir, makine resmi çizer; seçilmeyen parçaları makine kendisi seçer. İnternetsiz çalışır.",
+        oturum=13, css=YZ_CSS)
+
+def build_hikaye():
+    return build_oyun12("hikaye-makinesi.html", "Hikâye Makinesi", "Bilgisayar görevi",
+        "Kahramanı, yeri, sorunu ve sonu sen seç; makine hikâyenin taslağını yazsın. "
+        "Ama dikkat: makine bir yerde şaşıracak. Hatayı bul, düzelt ve hikâyeni kendin bitir.", "hm", "hikaye.js",
+        "Çocuklar için hikâye yazan yapay zekâ oyunu: öğrenci hikâyenin parçalarını seçer, makine taslak yazar, "
+        "öğrenci taslaktaki hatayı bulup düzeltir ve kendi cümlesini ekler. İnternetsiz, kayıt tutmaz.",
+        oturum=14, css=YZ_CSS)
+
+def build_komut():
+    return build_oyun12("komut-ustasi.html", "Komut Ustası", "Bilgisayar görevi",
+        "Makine ancak açık söylersen istediğini yapar. Her turda en açık komutu seç, "
+        "sonra Komut Kurucu ile kendi komutunu kur.", "ku", "komut.js",
+        "Çocuklar için yapay zekâya doğru soru sorma oyunu: öğrenci belirsiz ve açık komutları karşılaştırır, "
+        "ne, konu, kimin için ve nasıl parçalarıyla kendi komutunu kurar. İnternetsiz çalışır.",
+        oturum=15, css=YZ_CSS)
+
+def build_dogru():
+    return build_oyun12("dogru-mu.html", "Doğru mu, Uydurma mı?", "Bilgisayar görevi",
+        "Bu asistan her soruya çok emin cevap veriyor. Ama hepsi doğru mu? "
+        "Her cevaba karar ver, sonra kaynağın ne dediğine bak.", "dm", "dogru.js",
+        "Çocuklar için doğru bilgi oyunu: öğrenci bir asistanın emin görünen cevaplarının doğru mu "
+        "uydurma mı olduğuna karar verir ve ders kitabı gibi kaynaklarla karşılaştırır. İnternetsiz çalışır.",
+        oturum=16, css=YZ_CSS)
 
 
 # ------------------------------------------------------------------ GIRIS VE PANEL
@@ -2211,6 +2295,10 @@ def main():
     files["makineye-ogret.html"] = build_makine()
     files["cizimi-tahmin.html"] = build_cizim()
     files["oneri-makinesi.html"] = build_oneri()
+    files["resim-makinesi.html"] = build_resim()
+    files["hikaye-makinesi.html"] = build_hikaye()
+    files["komut-ustasi.html"] = build_komut()
+    files["dogru-mu.html"] = build_dogru()
     files["yz-avi.html"] = build_avi()
     files["giris.html"] = build_giris()
     files["panel.html"] = build_panel()
@@ -2235,7 +2323,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

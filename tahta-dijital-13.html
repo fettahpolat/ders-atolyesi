@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 13 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=e7148888">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0e7490;--acs:#cffafe">
+  <div class="bbar">
+    <a class="bx" href="dijital-13.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 13 · Yapay Zekâ ile Resim Üretme</span>
+    <span class="blinks tonly" data-sk="dijital-13" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 10</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Bu resmi kim çizdi?</h2>
+  <p class="lead">Kimse fırça tutmadı. Biri sadece birkaç kelime yazdı, bilgisayar birkaç saniyede resmi yaptı.</p>
+  <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Yazılan tarif resme dönüşüyor">
+  <rect x="15" y="70" width="170" height="70" fill="none" stroke="#111" stroke-width="6"/>
+  <text x="100" y="100" text-anchor="middle" font-size="18" fill="#111">gece, çatıda</text>
+  <text x="100" y="126" text-anchor="middle" font-size="18" fill="#111">turuncu bir kedi</text>
+  <path d="M 200 105 l 46 0" stroke="#0e7490" stroke-width="7"/><path d="M 246 95 l 14 10 l -14 10 z" fill="#0e7490"/>
+  <rect x="278" y="25" width="175" height="165" fill="none" stroke="#111" stroke-width="7"/>
+  <circle cx="420" cy="58" r="16" fill="none" stroke="#111" stroke-width="5"/>
+  <path d="M 290 160 L 365 115 L 440 160" fill="none" stroke="#111" stroke-width="5"/>
+  <circle cx="365" cy="104" r="17" fill="#fb923c" stroke="#111" stroke-width="4"/>
+  <path d="M 352 92 l 3 -14 l 9 10 M 378 92 l -3 -14 l -9 10" fill="#fb923c" stroke="#111" stroke-width="3"/>
+  <text x="365" y="212" text-anchor="middle" font-size="18" fill="#111">yeni resim</text>
+</svg></div>
+  <p class="qbig">Bilgisayar daha önce hiç görmediği bir resmi nasıl yapabilir?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Resim Üreten Yapay Zekâ</h2>
+  <p class="lead">Yazdığın tarife bakıp yeni bir resim yapan yapay zekâdır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 200" role="img" aria-label="Çok sayıda resimden öğrenip yeni resim yapmak">
+  <g fill="none" stroke="#111" stroke-width="4">
+    <rect x="15" y="40" width="50" height="40"/><rect x="72" y="40" width="50" height="40"/>
+    <rect x="15" y="88" width="50" height="40"/><rect x="72" y="88" width="50" height="40"/>
+    <rect x="15" y="136" width="50" height="40"/><rect x="72" y="136" width="50" height="40"/>
+  </g>
+  <text x="68" y="28" text-anchor="middle" font-size="17" fill="#111">milyonlarca resim</text>
+  <path d="M 135 108 l 30 0" stroke="#111" stroke-width="7"/><path d="M 165 98 l 13 10 l -13 10 z" fill="#111"/>
+  <rect x="188" y="60" width="118" height="96" fill="none" stroke="#111" stroke-width="8"/>
+  <text x="247" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#111">YAPAY</text>
+  <text x="247" y="128" text-anchor="middle" font-size="19" font-weight="700" fill="#111">ZEKÂ</text>
+  <path d="M 318 108 l 30 0" stroke="#111" stroke-width="7"/><path d="M 348 98 l 13 10 l -13 10 z" fill="#111"/>
+  <rect x="372" y="58" width="85" height="100" fill="none" stroke="#0e7490" stroke-width="7"/>
+  <text x="414" y="116" text-anchor="middle" font-size="40" font-weight="700" fill="#0e7490">✦</text>
+  <text x="414" y="184" text-anchor="middle" font-size="17" fill="#0e7490">yeni resim</text>
+</svg></div>
+    <ul class="ex"><li>Milyonlarca resimden kedinin, denizin, gecenin neye benzediğini öğrenmiştir.</li><li>Resmi bir yerden kopyalamaz, öğrendiklerini karıştırıp yenisini yapar.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Hiç ejderha görmedin; yine de ejderha çizebilir misin? Nasıl?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Tarif</h2>
+  <p class="lead">Makineye ne istediğini anlatan cümledir. Ne kadar açıksa resim o kadar yakın olur.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Kısa tarif ve ayrıntılı tarif">
+  <rect x="20" y="20" width="200" height="46" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="120" y="51" text-anchor="middle" font-size="21" fill="#111">kedi</text>
+  <rect x="55" y="82" width="130" height="100" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="120" y="145" text-anchor="middle" font-size="40" font-weight="700" fill="#dc2626">?</text>
+  <text x="120" y="208" text-anchor="middle" font-size="18" fill="#dc2626">ne çıkacak belli değil</text>
+  <line x1="235" y1="15" x2="235" y2="205" stroke="#111" stroke-width="3" stroke-dasharray="9 7"/>
+  <rect x="250" y="20" width="205" height="46" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="352" y="40" text-anchor="middle" font-size="15" fill="#111">turuncu kedi, çatıda,</text>
+  <text x="352" y="59" text-anchor="middle" font-size="15" fill="#111">gece, çizgi film</text>
+  <rect x="287" y="82" width="130" height="100" fill="none" stroke="#111" stroke-width="5"/>
+  <circle cx="352" cy="130" r="22" fill="#fb923c" stroke="#111" stroke-width="4"/>
+  <circle cx="395" cy="100" r="9" fill="none" stroke="#111" stroke-width="3"/>
+  <text x="352" y="208" text-anchor="middle" font-size="18" fill="#16a34a">istediğine yakın</text>
+</svg></div>
+    <ul class="ex"><li>“kedi” yazarsan ne çıkacağı belli değil.</li><li>“gece, çatıda oturan turuncu bir kedi, çizgi film gibi” yazarsan istediğine yaklaşırsın.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Pastacıya sadece “pasta” dersen hangi pastayı yapar?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kavram">
+  <span class="kno">Kavram 3</span>
+  <h2>Söylemediğini Makine Seçer</h2>
+  <p class="lead">Tarifte eksik bıraktığın yerleri makine kendi tahminiyle doldurur.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 200" role="img" aria-label="Söylemediğin yerleri makine seçer">
+  <rect x="15" y="70" width="110" height="50" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="70" y="103" text-anchor="middle" font-size="22" fill="#111">kedi</text>
+  <path d="M 135 95 l 30 0" stroke="#111" stroke-width="6"/><path d="M 165 86 l 12 9 l -12 9 z" fill="#111"/>
+  <g fill="none" stroke="#111" stroke-width="5">
+    <rect x="195" y="30" width="80" height="70"/><rect x="285" y="30" width="80" height="70"/><rect x="375" y="30" width="80" height="70"/>
+  </g>
+  <circle cx="235" cy="70" r="16" fill="#111"/>
+  <circle cx="325" cy="70" r="16" fill="#fb923c" stroke="#111" stroke-width="3"/>
+  <circle cx="415" cy="70" r="16" fill="#e5e7eb" stroke="#111" stroke-width="3"/>
+  <text x="235" y="128" text-anchor="middle" font-size="16" fill="#111">siyah, evde</text>
+  <text x="325" y="128" text-anchor="middle" font-size="16" fill="#111">turuncu, bahçede</text>
+  <text x="415" y="128" text-anchor="middle" font-size="16" fill="#111">beyaz, karda</text>
+  <text x="325" y="178" text-anchor="middle" font-size="20" font-weight="700" fill="#0e7490">Söylemediğini makine seçti.</text>
+</svg></div>
+    <ul class="ex"><li>Rengini söylemezsen kedinin rengini o seçer.</li><li>Aynı kısa tarif her seferinde başka bir resim verebilir.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Yeri söylemezsek kedi nerede durur sence?</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kavram">
+  <span class="kno">Kavram 4</span>
+  <h2>Dikkatli Bak</h2>
+  <p class="lead">Üretilen resimde hata olabilir; gerçek bir fotoğraf gibi görünse bile.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 440 210" role="img" aria-label="Altı parmaklı el ve rakamsız saat">
+  <path d="M 70 190 L 70 120 M 70 120 L 52 60 M 82 118 L 76 45 M 96 118 L 100 42 M 108 120 L 122 50 M 118 124 L 140 70 M 70 160 L 30 120"
+        fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="120" cy="58" r="30" fill="none" stroke="#dc2626" stroke-width="5"/>
+  <text x="90" y="25" text-anchor="middle" font-size="18" fill="#dc2626">6 parmak!</text>
+  <circle cx="320" cy="105" r="70" fill="none" stroke="#111" stroke-width="8"/>
+  <line x1="320" y1="105" x2="320" y2="60" stroke="#111" stroke-width="6"/>
+  <line x1="320" y1="105" x2="352" y2="120" stroke="#111" stroke-width="6"/>
+  <text x="290" y="72" font-size="20" fill="#111">ʎ</text><text x="355" y="85" font-size="20" fill="#111">Ɛ8</text>
+  <text x="300" y="160" font-size="20" fill="#111">ƨ</text>
+  <text x="320" y="200" text-anchor="middle" font-size="18" fill="#dc2626">rakamlar karışık</text>
+</svg></div>
+    <ul class="ex"><li>Elde altı parmak, saatte karışık rakamlar, okunmayan yazılar.</li><li>Üretilmiş bir resmi “gerçek fotoğraf” diye paylaşmayız.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir resmin üretildiğini nereden anlarız?</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-video">
+  <span class="kno">Video</span>
+  <h2>Ela'nın Tarifi</h2>
+  <video class="vid" src="assets/dijital-13-video.mp4" controls preload="metadata" playsinline></video>
+  <p class="note">İzlerken bakın: Ela tarifine neler ekledi?</p>
+  <p class="hand"><b>Parmak kaldır:</b> İlk resim neden Ela'nın istediği gibi olmadı?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Resim Makinesi</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Öğretmeninin açtığı Resim Makinesi sayfasına gir.</li><li>Önce sadece NE kutusundan bir şey seç, “Resmi yap”a bas.</li><li>“Yeniden yap”a iki kez bas: resim her seferinde değişti mi?</li><li>Şimdi dört kutunun hepsinden seç: ne, nerede, ne zaman, nasıl.</li><li>İki resmi karşılaştır, farkı kâğıdına tek cümleyle yaz.</li></ol>
+    
+  </div>
+  <p class="note">Makine bu sitenin içinde çalışır. Hesap açılmaz, ad yazılmaz.</p>
+</div></section><section class="slide" data-i="7"><div class="sl sl-gorev">
+  <span class="kno">Görev 2</span>
+  <h2>Tarif Oyunu (kâğıtta)</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Sıra arkadaşınla sırt sırta otur.</li><li>Biriniz makine olsun, biriniz tarif versin.</li><li>Tarifçi önce tek kelime söylesin: “ev”. Makine çizsin.</li><li>Sonra ayrıntılı tarif versin: rengi, yeri, zamanı, nasıl çizileceği.</li><li>İki çizimi tarifçinin aklındakiyle karşılaştırın, sonra yer değiştirin.</li></ol>
+    
+  </div>
+  <p class="note">Çizimin güzel olması gerekmiyor. Önemli olan tarife ne kadar uyduğu.</p>
+</div></section><section class="slide" data-i="8"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Resim üreten yapay zekânın tarife göre çizdiğini anlattım.</li><li><span class="box"></span>Kısa ve ayrıntılı tarifle iki resim yaptım.</li><li><span class="box"></span>Söylemediğim yeri makinenin seçtiğini gördüm.</li><li><span class="box"></span>Tarif Oyunu'nda hem makine hem tarifçi oldum.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Erken bitirdiysen: Resim Makinesi'nde arkadaşının resmini gizlice taklit etmeye çalış. Onun tarifini sormadan aynı resmi kaç denemede yaptın?</p>
+</div></section><section class="slide" data-i="9"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Makineden istediğin resmi almak için ne yapmalısın?</p>
+  <p class="note">Son söz: makine tarife bakar. Tarif senin, resme dikkatli bakmak da senin işin.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=e5e7e693"></script>
+<script src="js/site.js?v=11782f17"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

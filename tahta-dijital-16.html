@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 16 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=e7148888">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0e7490;--acs:#cffafe">
+  <div class="bbar">
+    <a class="bx" href="dijital-16.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 16 · Yapay Zekâ Doğru Bilgi Verir mi?</span>
+    <span class="blinks tonly" data-sk="dijital-16" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 10</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Asistan “Kesin!” dedi. İnanır mısın?</h2>
+  <p class="lead">Ödev için sordun: Penguenler nerede yaşar? Cevap hemen geldi, çok emin: Kuzey Kutbu.</p>
+  <div class="art"><svg viewBox="0 0 450 220" role="img" aria-label="Emin konuşan ama yanlış söyleyen asistan">
+  <rect x="30" y="80" width="90" height="80" rx="10" fill="none" stroke="#111" stroke-width="7"/>
+  <circle cx="60" cy="112" r="7" fill="#111"/><circle cx="90" cy="112" r="7" fill="#111"/>
+  <path d="M 58 135 q 17 14 34 0" fill="none" stroke="#111" stroke-width="5"/>
+  <path d="M 140 40 h 285 v 90 h -230 l -25 22 v -22 h -30 z" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="282" y="78" text-anchor="middle" font-size="19" fill="#111">Penguenler Kuzey</text>
+  <text x="282" y="106" text-anchor="middle" font-size="19" fill="#111">Kutbu'nda yaşar. Kesin!</text>
+  <line x1="250" y1="160" x2="290" y2="205" stroke="#dc2626" stroke-width="8"/>
+  <line x1="290" y1="160" x2="250" y2="205" stroke="#dc2626" stroke-width="8"/>
+</svg></div>
+  <p class="qbig">Emin konuşan biri her zaman doğru mu söyler?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Uydurma Bilgi</h2>
+  <p class="lead">Yapay zekânın emin gibi konuşup yanlış ya da hiç olmayan bir şey söylemesidir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 450 220" role="img" aria-label="Emin konuşan ama yanlış söyleyen asistan">
+  <rect x="30" y="80" width="90" height="80" rx="10" fill="none" stroke="#111" stroke-width="7"/>
+  <circle cx="60" cy="112" r="7" fill="#111"/><circle cx="90" cy="112" r="7" fill="#111"/>
+  <path d="M 58 135 q 17 14 34 0" fill="none" stroke="#111" stroke-width="5"/>
+  <path d="M 140 40 h 285 v 90 h -230 l -25 22 v -22 h -30 z" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="282" y="78" text-anchor="middle" font-size="19" fill="#111">Penguenler Kuzey</text>
+  <text x="282" y="106" text-anchor="middle" font-size="19" fill="#111">Kutbu'nda yaşar. Kesin!</text>
+  <line x1="250" y1="160" x2="290" y2="205" stroke="#dc2626" stroke-width="8"/>
+  <line x1="290" y1="160" x2="250" y2="205" stroke="#dc2626" stroke-width="8"/>
+</svg></div>
+    <ul class="ex"><li>“Penguenler Kuzey Kutbu'nda yaşar.” Yanlış: penguenler Dünya'nın güney yarısında yaşar.</li><li>Hiç yazılmamış bir kitabı kaynak diye gösterebilir.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Cümle çok güzel kurulmuşsa doğru olduğu anlamına gelir mi?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Neden Yanılır?</h2>
+  <p class="lead">Çünkü bilmez, tahmin eder. Bilmediğinde de güzel bir cümle kurar.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 450 200" role="img" aria-label="Bilmediğinde de cevap uydurabilir">
+  <rect x="20" y="60" width="120" height="70" fill="none" stroke="#111" stroke-width="6"/>
+  <text x="80" y="104" text-anchor="middle" font-size="36" font-weight="700" fill="#111">?</text>
+  <text x="80" y="160" text-anchor="middle" font-size="17" fill="#111">bilmiyor</text>
+  <path d="M 155 95 l 40 0" stroke="#111" stroke-width="7"/><path d="M 195 85 l 14 10 l -14 10 z" fill="#111"/>
+  <rect x="225" y="45" width="205" height="100" fill="none" stroke="#dc2626" stroke-width="6"/>
+  <text x="327" y="88" text-anchor="middle" font-size="18" fill="#111">yine de güzel</text>
+  <text x="327" y="114" text-anchor="middle" font-size="18" fill="#111">bir cümle kurar</text>
+  <text x="327" y="178" text-anchor="middle" font-size="18" fill="#dc2626">uydurma</text>
+</svg></div>
+    <ul class="ex"><li>Sıradaki kelimeyi tahmin eder; doğruluğu kontrol etmez.</li><li>Öğrendiği bilgi eski ya da yanlış olabilir.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Oturum 11'deki makine hiç görmediği hayvanı neden yanlış bilmişti?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kavram">
+  <span class="kno">Kavram 3</span>
+  <h2>İki Kaynaktan Kontrol Et</h2>
+  <p class="lead">Önemli bir bilgiyi en az iki güvenilir yerden doğrularız.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 460 210" role="img" aria-label="Bir bilgiyi iki kaynaktan kontrol etmek">
+  <rect x="160" y="15" width="140" height="50" rx="10" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="230" y="47" text-anchor="middle" font-size="19" font-weight="700" fill="#111">bilgi</text>
+  <path d="M 200 70 L 110 110 M 260 70 L 350 110" stroke="#111" stroke-width="5"/>
+  <rect x="40" y="112" width="140" height="62" fill="none" stroke="#111" stroke-width="6"/>
+  <line x1="110" y1="112" x2="110" y2="174" stroke="#111" stroke-width="4"/>
+  <text x="110" y="198" text-anchor="middle" font-size="17" fill="#111">ders kitabı</text>
+  <rect x="280" y="112" width="140" height="62" rx="8" fill="none" stroke="#111" stroke-width="6"/>
+  <text x="350" y="150" text-anchor="middle" font-size="16" fill="#111">.gov.tr</text>
+  <text x="350" y="198" text-anchor="middle" font-size="17" fill="#111">resmi site</text>
+  <path d="M 205 145 l 10 12 l 22 -28" fill="none" stroke="#16a34a" stroke-width="7"/>
+</svg></div>
+    <ul class="ex"><li>Ders kitabı, ansiklopedi, atlas, öğretmen.</li><li>Resmi kurumların siteleri: meb.gov.tr, tubitak.gov.tr.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir bilgiyi iki kaynak farklı söylerse ne yaparsın?</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kavram">
+  <span class="kno">Kavram 4</span>
+  <h2>Kaynağına Bak</h2>
+  <p class="lead">Bilginin kimden geldiğine bakarız. Kim yazmış, gerçekten var mı?</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 460 200" role="img" aria-label="Güvenilir ve şüpheli kaynak">
+  <rect x="20" y="30" width="420" height="56" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="40" y="66" font-size="20" fill="#111">meb.gov.tr · tubitak.gov.tr</text>
+  <path d="M 395 52 l 12 14 l 24 -30" fill="none" stroke="#16a34a" stroke-width="8"/>
+  <rect x="20" y="114" width="420" height="56" fill="none" stroke="#111" stroke-width="5"/>
+  <text x="40" y="150" font-size="20" fill="#111">“Kaynak: Uzay Kedileri, 2019”</text>
+  <line x1="395" y1="128" x2="425" y2="158" stroke="#dc2626" stroke-width="8"/>
+  <line x1="425" y1="128" x2="395" y2="158" stroke="#dc2626" stroke-width="8"/>
+</svg></div>
+    <ul class="ex"><li>Sonu .gov.tr ya da .edu.tr olan siteler devlete ve üniversitelere aittir.</li><li>Adını hiç duymadığın bir kitap ya da blog önce kontrol edilir. Oturum 9'u hatırla.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> “Kaynak: Uzay Kedileri, 2019” yazıyorsa ne yaparsın?</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-video">
+  <span class="kno">Video</span>
+  <h2>Ela'nın Ödevi</h2>
+  <video class="vid" src="assets/dijital-16-video.mp4" controls preload="metadata" playsinline></video>
+  <p class="note">İzlerken bakın: Ela asistanın cevabını nereden kontrol etti?</p>
+  <p class="hand"><b>Parmak kaldır:</b> Ela kontrol etmeseydi ödevinde ne yazacaktı?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Doğru mu, Uydurma mı?</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Öğretmeninin açtığı Doğru mu, Uydurma mı? sayfasına gir.</li><li>Her kartta asistanın cevabını oku.</li><li>“Doğru” ya da “Uydurma” düğmesine bas.</li><li>Kaynak kutusunu oku: ders kitabı ne diyor?</li><li>Sonunda puanını ve seni en çok şaşırtan kartı kâğıdına yaz.</li></ol>
+    
+  </div>
+  <p class="note">Oyun bu sitenin içinde çalışır. Hesap açılmaz, ad yazılmaz.</p>
+</div></section><section class="slide" data-i="7"><div class="sl sl-gorev">
+  <span class="kno">Görev 2</span>
+  <h2>Kontrol Avı</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Kâğıdına oyundan iki bilgi seç.</li><li>Birinci kaynak: ders kitabında ya da sınıftaki atlasta ara.</li><li>İkinci kaynak: öğretmeninle arama motorunda ara, sonu .gov.tr olan siteyi aç.</li><li>İki kaynak aynı şeyi söylüyor mu? Yanına tik ya da çarpı koy.</li><li>Kaynakların adını bilginin yanına yaz.</li></ol>
+    
+  </div>
+  <p class="note">Arama öğretmenle birlikte yapılır; “Sponsorlu” yazanlar geçilir. Hiçbir yere ad yazılmaz.</p>
+</div></section><section class="slide" data-i="8"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Yapay zekânın neden yanılabileceğini anlattım.</li><li><span class="box"></span>Doğru mu, Uydurma mı? oyununu bitirdim.</li><li><span class="box"></span>İki bilgiyi iki kaynaktan kontrol ettim.</li><li><span class="box"></span>Kaynakların adını kâğıdıma yazdım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Erken bitirdiysen: kâğıdına emin görünen ama uydurma bir cümle yaz. Sıra arkadaşın hangi kaynaktan kontrol edeceğini söylesin.</p>
+</div></section><section class="slide" data-i="9"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Yapay zekâdan aldığın bir bilgiyi ödevine yazmadan önce ne yaparsın?</p>
+  <p class="note">Son söz: yapay zekâ cevap verir, doğruluğunu biz kontrol ederiz. İki kaynak, bir karar.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=e5e7e693"></script>
+<script src="js/site.js?v=11782f17"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>
