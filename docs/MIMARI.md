@@ -834,9 +834,6 @@ yoksa Öğrenciler.
 - Kurum yöneticisinin kendi kurumuna öğretmen eklemesi (şimdilik yalnız
   kurum_yonet ve uye_onayla ekler).
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
-- Tasarım Oturum 12 öğretmen notları (`03_ogretmen_notlari.sql`, gizli
-  klasör) Supabase `ogretmen_notlari` tablosuna henüz yüklenmedi; Fettah
-  onaylayınca çalıştırılacak.
 
 ## 9. Değişiklik günlüğü
 
@@ -847,8 +844,10 @@ yoksa Öğrenciler.
   kes-katla), 45 sn altyazılı hikâye videosu, Tinkercad'de kalemlik açınımı
   ve kurulmuş kalemlik (13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu),
   20 soruluk Kahoot, sınıf defteri metni. Öğretmen oturum sayfasına 4 yıllık
-  yol paneli eklendi (6.9.1). Öğretmen notları gizli dosyada; veritabanına
-  yüklenmesi bekliyor (8).
+  yol paneli eklendi (6.9.1). Öğretmen notları ve Kahoot cevap anahtarı
+  Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (yalnız
+  `tasarim-12` satırı); RLS gereği yalnız dersi veren öğretmen ve zümre
+  yetkilileri görür, öğrenci görmez.
 
 - **2026-12-17** · **Şube açılır menüsü, tek İşlemler düğmesi, kayıtlı ders
   görünür** (`js/sinif.js`, `css/site.css`): Şubelerim tablosu yerine şube
