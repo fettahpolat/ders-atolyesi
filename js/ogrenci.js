@@ -164,7 +164,7 @@
       else yedek();
     }
 
-    /* Öğretmenin öğrenci görünümü (17, MIMARI 6.13): portfolyo.html?gorunum=<öğrenci>. Öğretmen kendi
+    /* Öğretmenin öğrenci görünümü (18, MIMARI 6.13): portfolyo.html?gorunum=<öğrenci>. Öğretmen kendi
        oturumuyla salt okunur ogt_ogrenci_* RPC'lerini çağırır; öğrencinin token'ı ve PIN'i kullanılmaz,
        localStorage'a dokunulmaz, hiçbir yazma çağrısı gönderilmez. */
     S.gorunum = (typeof daGorunum === 'function' && daGorunum()) ? daGorunum().id : '';

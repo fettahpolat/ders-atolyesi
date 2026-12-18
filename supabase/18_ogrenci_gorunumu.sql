@@ -1,4 +1,4 @@
--- 17 · Öğretmenin öğrenci görünümü (salt okunur)
+-- 18 · Öğretmenin öğrenci görünümü (salt okunur)
 --
 -- Öğretmen Sınıflarım'da bir öğrencinin "👁 Profilini aç" düğmesine basınca yeni sekmede
 -- o öğrencinin portfolyo sayfası, öğrenci girmiş gibi açılır. Öğrencinin PIN'i ya da token'ı

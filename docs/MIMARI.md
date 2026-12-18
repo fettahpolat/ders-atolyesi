@@ -81,7 +81,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/14_mesajlasma_ve_kurum_kilidi.sql` | Canlıda (2026-12-17, Fettah'ın onayıyla). Öğrenci girişinde kurum kilidi (`ogr_giris` kurumu da denetler); öğrenci–öğretmen mesajlaşması (`mesajlar`, `mesaj_dosya`, `mesaj` modülü) ve RPC'leri |
 | `supabase/15_profil.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `profiller.telefon` ve `profiller.foto` (kırpılmış JPEG/PNG/WEBP veri adresi, en çok 200 KB); kişi profilinde yalnız `ad_soyad`, `telefon`, `foto` sütunlarını güncelleyebilir (sütun izni) |
 | `supabase/16_tanitim.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `tanitim_yonet` yetkisi; `tanitim_bolumleri` (6 sabit bölüm, açık/kapalı, sıra, başlık, metin, ayar) ve `tanitim_ogeleri` (görsel, başarı, duyuru); herkese açık `tanitim` dosya kovası (görsel/video, dosya başı 50 MB). Okuma herkese (yalnız açıklar), yazma `tanitim_yoneticisi()` |
-| `supabase/17_ogrenci_gorunumu.sql` | **Canlıya uygulanmadı, Fettah'ın onayını bekliyor.** Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
+| `supabase/18_ogrenci_gorunumu.sql` | **Canlıya uygulanmadı, Fettah'ın onayını bekliyor.** Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -348,7 +348,7 @@ kurum yöneticisini de kapsar.
   `ogt_mesajlar(p_ogrenci_id)`, `ogt_mesaj_gonder(p_ogrenci_id, p_metin, p_dosya_b64, p_dosya_ad)`,
   `ogt_mesaj_dosya(p_mesaj_id)`.
 
-17 ile gelenler (öğretmenin öğrenci görünümü, 6.13; `authenticated`, yalnız
+18 ile gelenler (öğretmenin öğrenci görünümü, 6.13; `authenticated`, yalnız
 `mesaj_ogretmeni_mi` geçen, yani şubenin kendi öğretmeni):
 - `ogt_ogrenci_profil(p_ogrenci_id)`: `ogr_profil` ile aynı yapı + `gorunum: true`;
   yoklama satırı **eklemez**, `bugun_giris` yalnız okunur; `ogrenci_gorunumu`
@@ -410,8 +410,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17`.
-17 **canlıya uygulanmadı** (Fettah'ın onayını bekliyor). Onaydan sonra denenecekler: başka öğretmen ve anon reddi, yoklama ve okundu değişmemesi, işlem kaydı.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18`.
+18 **canlıya uygulanmadı** (Fettah'ın onayını bekliyor). Onaydan sonra denenecekler: başka öğretmen ve anon reddi, yoklama ve okundu değişmemesi, işlem kaydı.
 16 canlıda (2026-12-18); kontrol: anon yalnız açık bölümleri okur, öğretmen bölüm güncelleyemez (0 satır), zümre başkanı bölüm açar ve öğe ekler, işlem kaydına düşer (geri alındı).
 15 canlıda (2026-12-18); kontrol: authenticated rolü yalnız ad_soyad/telefon/foto güncelleyebilir, yetkiler/unvan/durum reddedilir.
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
@@ -1001,7 +1001,7 @@ Yeni tablo yok; 13'teki `takvim_durumu` (5.5) ile `subeler`, `oturumlar`,
   sarı. Dönem haftası = dönem başlangıcının pazartesisinden sayılır.
 - **Takvimdeki tatil ve etkinlikler**: genel, kurum ve şube olayları.
 
-### 6.13 Öğretmenin öğrenci görünümü (17, `js/site.js`, `js/ogrenci.js`, `js/sinif.js`)
+### 6.13 Öğretmenin öğrenci görünümü (18, `js/site.js`, `js/ogrenci.js`, `js/sinif.js`)
 
 Üst sağda artık "Öğretmen modu" rozeti ve "Öğrenci/Öğretmen görünümü"
 düğmesi yok; girişli öğretmen ders sayfalarında öğretmene özel kısımları
@@ -1009,8 +1009,8 @@ düğmesi yok; girişli öğretmen ders sayfalarında öğretmene özel kısıml
 listesinde her etkin öğrencinin yanında **👁 Profilini aç** var; yeni
 sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
-- **PIN ve öğrenci oturumu kullanılmaz.** Öğretmen kendi oturumuyla 17'deki
-  salt okunur RPC'leri çağırır; öğrencinin token'ı üretilmez,
+- **PIN ve öğrenci oturumu kullanılmaz.** Öğretmen kendi oturumuyla 18'deki
+  salt okunur RPC'leri (18) çağırır; öğrencinin token'ı üretilmez,
   `localStorage` (`da_ogr_token`, `da_ogr_ozet`) değişmez, öğrencinin kendi
   girişi etkilenmez. Seçim yalnız o sekmede: `sessionStorage.da_gorunum` =
   `{id, ad, sube, ders, kurum}` (`daGorunum`, `daGorunumYaz`, `daGorunumBitir`).
@@ -1055,7 +1055,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 8. Açık işler
 
-- `supabase/17_ogrenci_gorunumu.sql` canlıya uygulanmadı; Fettah onaylayınca
+- `supabase/18_ogrenci_gorunumu.sql` canlıya uygulanmadı; Fettah onaylayınca
   uygulanıp denenecek. O zamana kadar "Profilini aç" sayfası "açılamadı" der.
 
 - Blok Atölyesi: kalem (çizim) blokları, listeler, "blok yap" (kendi
@@ -1091,7 +1091,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 - **2026-12-18** · **Öğretmenin öğrenci görünümü, üst sağdaki mod yazısı
   kaldırıldı** (`js/site.js`, `js/ogrenci.js`, `js/sinif.js`,
-  `css/site.css`, `kaynak/build.py`, `supabase/17_ogrenci_gorunumu.sql`
+  `css/site.css`, `kaynak/build.py`, `supabase/18_ogrenci_gorunumu.sql`
   onay bekliyor): üst sağda "Öğretmen modu" ve görünüm düğmesi yok;
   Sınıflarım'da "👁 Profilini aç" öğrencinin portfolyosunu yeni sekmede,
   öğretmenin kendi oturumuyla salt okunur açar (6.13).
