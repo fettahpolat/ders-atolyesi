@@ -578,9 +578,32 @@ başlığıdır. Şubesi olmayan öğretmene doğrudan yeni şube formu çıkar.
 bugün, değilse son ders günü (perşembe açılan çarşamba şubesi → dünkü
 tarih, kaydı yüklü gelir). Eskiden tarih hep bugündü; ertesi gün açılan
 şubede boş form çıktığı için kayıtlı yoklama "silinmiş" sanıldı.
-Ders bitti'de tarih satırının altında yeşil "dd.mm.yyyy dersi kayıtlı:
-Oturum N · x/y geldi · işlendi" kutusu ya da "bu tarih için kayıt yok"
-(+ ders günü uyarısı) ve **Kayıtlı dersler** tarih düğmeleri durur.
+Ders bitti'de tarih satırının altında yeşil "Oturum N yoklaması alınmış ·
+dd.mm.yyyy · işlendi" kutusu ya da sarı "Oturum N için yoklama alınmamış"
+kutusu (+ ders günü uyarısı) ve **Kayıtlı dersler** tarih düğmeleri durur.
+
+**Her oturumun yoklaması kendine ait** (2026-12-18): yoklama tabloda
+şube + tarih ile tutulur, oturum o kaydın alanıdır. Ders bitti'de oturum
+seçilince (`bittiOturumSec`) o oturumun bu şubedeki kaydı aranır
+(`oturumYoklamasi`, aynı oturum iki kez işlendiyse en yenisi): varsa
+tarihi o kayda geçer ve yoklaması yüklenir; yoksa form boş açılır ("yoklama
+alınmamış"), öğrenci düğmeleri hiçbir şey işaretli gelmez (eskiden hepsi
+"var" gelirdi ve son yoklama sanılıyordu). Seçili tarihte başka oturumun
+kaydı varsa tarih son ders günü (boşsa) ya da bugün olur, kayıtlıysa boş
+kalır; kaydetmede tarih boşsa uyarı, başka oturumun kaydının üstüne
+yazılacaksa onay sorulur. Oturum listesinde kaydı olanlar "✓ yoklama
+dd.mm.yyyy", olmayanlar "(yoklama yok)" diye işaretli. Tablonun üstünde
+canlı sayaç (`#b-ozet`, işaretledikçe güncellenir): var / yok / geç /
+izinli / işaretlenmedi, katılım % (var+geç / öğrenci), kazanım için
+biliyor / kısmen / henüz değil / bakılmadı ve konu başarısı % (biliyor 1,
+kısmen 0,5 sayılır; bakılmayanlar hesaba girmez). Sınıf defteri kartında
+da "x geldi, y gelmedi, z izinli (katılım %)" yazar.
+
+**İşlemler menüsünün konumu** (2026-12-18): menü `position:fixed`, açılırken
+`menuKonumla` düğmenin sağ kenarına hizalar; sol sabit menünün sağına ve
+ekran kenarına taşmaz, altta yer yoksa yukarı açılır, sığmazsa kaydırma
+çıkar. z-index 60 (sol menü 40, pencereler 999+). Pencere boyutu değişince
+kapanır, kaydırınca yeniden konumlanır. Düğme satırda hep sağa yaslı.
 
 Şube açılınca ilk bölüm **Ders bitti** (yoklama_al ya da kazanim_gir varsa),
 yoksa Öğrenciler.
@@ -836,6 +859,14 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-18** · **Oturum başına yoklama, katılım ve başarı sayacı,
+  İşlemler menüsü sağda** (`js/sinif.js`, `css/site.css`): Ders bitti'de
+  oturum seçince o oturumun kendi yoklaması açılır, kaydı olmayan oturumda
+  "yoklama alınmamış" ve boş form çıkar (eskiden son yoklama görünüyordu).
+  Var/yok/geç/izinli, katılım % ve konu başarısı % sayacı; sınıf defterinde
+  gelen/gelmeyen sayısı. İşlemler menüsü artık sol menünün altına girmiyor
+  (6.3). Veritabanı değişmedi.
 
 - **2026-12-18** · **Tasarım Odaklı Düşünme Oturum 12: Karton ve Mukavva
   ile Üretim** (`kaynak/data.py`, `kaynak/build.py`, `css/site.css`,

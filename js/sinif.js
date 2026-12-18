@@ -264,9 +264,11 @@ function initSinif() {
     return V.ogrenciler.filter(function (o) { return o.sube_id === S.sube && (aktif === undefined || o.aktif === aktif); });
   }
   function konular() { var s = sube(); return s ? V.oturumlar.filter(function (o) { return o.ders_id === s.ders_id; }) : []; }
-  function konuSec(secili, bos) {
+  function konuSec(secili, bos, isaretle) {
     return '<select data-k="konu" aria-label="Konu"><option value="">' + bos + '</option>' + konular().map(function (o) {
-      return '<option value="' + o.id + '"' + (o.id === secili ? ' selected' : '') + '>Oturum ' + o.no + ': ' + hx(o.baslik) + '</option>';
+      var y = isaretle ? oturumYoklamasi(o.id) : null;
+      return '<option value="' + o.id + '"' + (o.id === secili ? ' selected' : '') + '>Oturum ' + o.no + ': ' + hx(o.baslik) +
+        (isaretle ? (y ? '  ✓ yoklama ' + trTarih(y.tarih) : '  (yoklama yok)') : '') + '</option>';
     }).join('') + '</select>';
   }
 
@@ -318,6 +320,25 @@ function initSinif() {
     var m = document.getElementById('sb-menu'); if (!m || m.hidden) return;
     m.hidden = true; var b = kok.querySelector('button[data-a="menu"]'); if (b) b.setAttribute('aria-expanded', 'false');
   }
+  // Menü ekrana sabit konumlanır: düğmenin sağ kenarına hizalı, sol menünün ve ekran kenarının dışına taşmaz
+  function menuKonumla(m, btn) {
+    var r = btn.getBoundingClientRect(), vw = window.innerWidth || document.documentElement.clientWidth, vh = window.innerHeight || document.documentElement.clientHeight;
+    var yan = document.querySelector('.yan'), sol = 8;
+    if (yan) { var yr = yan.getBoundingClientRect(); if (yr.right > 0 && yr.width > 0 && getComputedStyle(yan).visibility !== 'hidden') sol = Math.max(sol, yr.right + 8); }
+    if (sol > vw - 240) sol = 8; // dar ekranda sol menü üstte açıksa yine de görünsün
+    m.style.maxHeight = ''; m.style.left = '0px'; m.style.top = '0px';
+    var w = Math.min(m.offsetWidth || 260, vw - 16), h = m.offsetHeight || 0;
+    var x = Math.max(sol, Math.min(r.right - w, vw - w - 8));
+    var asagi = vh - r.bottom - 14, yukari = r.top - 14, y;
+    if (h <= asagi || asagi >= yukari) { y = r.bottom + 6; if (h > asagi) m.style.maxHeight = Math.max(160, asagi) + 'px'; }
+    else { y = Math.max(8, r.top - 6 - Math.min(h, yukari)); if (h > yukari) m.style.maxHeight = yukari + 'px'; }
+    m.style.left = Math.round(x) + 'px'; m.style.top = Math.round(y) + 'px';
+  }
+  window.addEventListener('resize', menuKapat);
+  window.addEventListener('scroll', function () {
+    var m = document.getElementById('sb-menu'), b = kok.querySelector('button[data-a="menu"]');
+    if (m && !m.hidden && b) menuKonumla(m, b);
+  }, true);
   document.addEventListener('click', function (e) { if (!e.target.closest('.sb-menu-kap')) menuKapat(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menuKapat(); });
   function yeniSubeFormu(acik) {
@@ -881,6 +902,50 @@ function initSinif() {
       girisYoklamaGetir()
     ]);
   }
+  // Bir oturumun bu şubedeki yoklaması (aynı oturum iki kez işlendiyse en yenisi; liste tarihe göre yeniden eskiye)
+  function oturumYoklamasi(oid) {
+    return oid ? V.yoklamalar.find(function (y) { return y.sube_id === S.sube && y.oturum_id === oid; }) || null : null;
+  }
+  function tarihKaydi(t) { return t ? V.yoklamalar.find(function (y) { return y.sube_id === S.sube && y.tarih === t; }) || null : null; }
+  // Ders bitti'de oturum seçilince: o oturumun yoklaması varsa onu aç, yoksa "alınmamış" boş form
+  function bittiOturumSec(oid) {
+    var y = oturumYoklamasi(oid);
+    if (y) { S.tarih = y.tarih; return bittiGetir(); }
+    S.konu = oid; S.yoklama = null; S.kayit = {};
+    var tk = tarihKaydi(S.tarih);
+    if (tk && tk.oturum_id !== oid) { // başka oturumun kaydının üstüne yazılmasın: son ders günü boşsa onu, değilse bugünü öner
+      var sd = sonDersTarihi(sube());
+      S.tarih = sd && !tarihKaydi(sd) ? sd : (tarihKaydi(bugun()) ? '' : bugun());
+    }
+    return Promise.all([kazanimGetir(), defterMetni(oid ? [oid] : []), girisYoklamaGetir()]);
+  }
+  function sayac(kayit, kaz, ogr) { // yoklama ve kazanım sayıları
+    var c = { var: 0, yok: 0, gec: 0, izinli: 0, bos: 0, k1: 0, k2: 0, k3: 0, k0: 0, top: ogr.length };
+    ogr.forEach(function (o) {
+      var d = (kayit[o.id] || {}).durum; if (c[d] !== undefined && d) c[d]++; else c.bos++;
+      var v = kaz[o.id] || 0; c['k' + v]++;
+    });
+    return c;
+  }
+  function ozetHtml(c, kzVar) {
+    var gel = c.var + c.gec, deg = c.k1 + c.k2 + c.k3;
+    return '<div class="yk-ozet" id="b-ozet">' +
+      '<span class="yk-k var"><b>' + c.var + '</b> var</span><span class="yk-k yok"><b>' + c.yok + '</b> yok</span>' +
+      '<span class="yk-k gec"><b>' + c.gec + '</b> geç</span><span class="yk-k izn"><b>' + c.izinli + '</b> izinli</span>' +
+      (c.bos ? '<span class="yk-k bos"><b>' + c.bos + '</b> işaretlenmedi</span>' : '') +
+      '<span class="yk-oran">Katılım <b>' + (c.top ? '%' + Math.round(100 * gel / c.top) : '—') + '</b> (' + gel + '/' + c.top + ')</span>' +
+      (kzVar ? '<span class="yk-ayr"></span><span class="yk-k k3"><b>' + c.k3 + '</b> biliyor</span><span class="yk-k k2"><b>' + c.k2 + '</b> kısmen</span>' +
+        '<span class="yk-k k1"><b>' + c.k1 + '</b> henüz değil</span>' + (c.k0 ? '<span class="yk-k bos"><b>' + c.k0 + '</b> bakılmadı</span>' : '') +
+        '<span class="yk-oran">Konu başarısı <b>' + (deg ? '%' + Math.round(100 * (c.k3 + c.k2 * 0.5) / deg) : '—') + '</b></span>' : '') + '</div>';
+  }
+  function formdanSayac() {
+    var kayit = {}, kaz = {}, ogr = subeOgr(true);
+    ogr.forEach(function (o) {
+      var r = kok.querySelector('input[name="y-' + o.id + '"]:checked'), k = kok.querySelector('select[data-kaz="' + o.id + '"]');
+      kayit[o.id] = { durum: r ? r.value : '' }; kaz[o.id] = k ? parseInt(k.value, 10) || 0 : (S.kaz || {})[o.id] || 0;
+    });
+    return sayac(kayit, kaz, ogr);
+  }
   function formuOku() { // konu değişince girilen yoklama kaybolmasın
     subeOgr(true).forEach(function (o) {
       var r = kok.querySelector('input[name="y-' + o.id + '"]:checked'), k = kok.querySelector('select[data-katilim="' + o.id + '"]');
@@ -904,15 +969,18 @@ function initSinif() {
       return '<button class="btn' + (y.tarih === S.tarih ? ' primary' : '') + '" data-a="tarih" data-t="' + y.tarih + '" type="button">' + trTarih(y.tarih) +
         (o ? ' · O' + o.no : '') + '</button>';
     }).join(' ');
-    var dur;
+    var dur, ko = V.oturumlar.find(function (x) { return x.id === S.konu; });
     if (S.yoklama) {
-      var ok = Object.keys(S.kayit).map(function (k) { return S.kayit[k]; }), gel = ok.filter(function (k) { return k.durum === 'var' || k.durum === 'gec'; }).length;
       var oo = V.oturumlar.find(function (x) { return x.id === S.yoklama.oturum_id; });
-      dur = '<p class="kayitli"><b>' + trTarih(S.tarih) + ' dersi kayıtlı.</b> ' + (oo ? 'Oturum ' + oo.no + ' · ' : '') + gel + '/' + ok.length + ' öğrenci geldi' +
+      dur = '<p class="kayitli"><b>' + (oo ? 'Oturum ' + oo.no + ' yoklaması alınmış' : 'Bu tarihin yoklaması alınmış') + '</b> · ' + trTarih(S.tarih) +
         (S.yoklama.islendi ? ' · işlendi' : '') + '. Değiştirip tekrar kaydedebilirsin.</p>';
     } else {
-      var g = dersGunu(s), tg = new Date(S.tarih + 'T00:00:00').getDay() || 7;
-      dur = '<p class="note">' + trTarih(S.tarih) + ' için henüz kayıt yok.' + (g && g !== tg ? ' Bu şubenin ders günü <b>' + DA_GUN[g] + '</b>; tarihi doğru seçtiğinden emin ol.' : '') + '</p>';
+      var g = dersGunu(s), tg = S.tarih ? new Date(S.tarih + 'T00:00:00').getDay() || 7 : 0, baska = oturumYoklamasi(S.konu);
+      dur = '<p class="alinmadi"><b>' + (ko ? 'Oturum ' + ko.no + ' için yoklama alınmamış.' : 'Yoklama alınmamış.') + '</b> ' +
+        (baska ? 'Bu oturumun yoklaması ' + trTarih(baska.tarih) + ' tarihinde var: <button class="btn" type="button" data-a="tarih" data-t="' + baska.tarih + '">O kaydı aç</button>'
+          : !S.tarih ? 'Dersin yapıldığı tarihi seç, sonra öğrencileri işaretle.'
+          : 'Öğrencileri işaretleyip kaydedince ' + trTarih(S.tarih) + ' tarihine yazılır.' +
+            (g && tg && g !== tg ? ' Bu şubenin ders günü <b>' + DA_GUN[g] + '</b>; tarihi doğru seçtiğinden emin ol.' : '')) + '</p>';
     }
     return dur + (onceki ? '<p class="note sb-onceki">Kayıtlı dersler: ' + onceki + '</p>' : '');
   }
@@ -925,11 +993,11 @@ function initSinif() {
     var bas = '<p class="note">Ders bitince bu ekranı doldur: yoklama, kim konuyu öğrendi ve dersin işlendiği tek kayıtta. ' +
       'Kaydedince şube bir sonraki oturuma geçer ve sınıf defteri metni hazır olur.</p>' +
       (girisSay ? '<p class="note"><span class="rozet ok">' + girisSay + ' öğrenci</span> bugün profilinden derse giriş yaptı ✓</p>' : '') +
-      '<div class="ad-duzen"><label>Tarih <input type="date" id="b-tarih" value="' + S.tarih + '"></label> ' + konuSec(S.konu, 'Hangi oturumu işledin?') + '</div>' +
+      '<div class="ad-duzen"><label>Tarih <input type="date" id="b-tarih" value="' + S.tarih + '"></label> ' + konuSec(S.konu, 'Hangi oturumu işledin?', true) + '</div>' +
       kayitDurumu(s);
     if (!ogr.length) return bas + '<p class="pbos" style="margin-top:10px">Önce “Öğrenciler” sekmesinden öğrenci ekle.</p>';
     var satir = ogr.map(function (x) {
-      var kk = S.kayit[x.id] || { durum: S.yoklama ? '' : 'var', katilim: null }, sv = (S.kaz || {})[x.id] || 0;
+      var kk = S.kayit[x.id] || { durum: '', katilim: null }, sv = (S.kaz || {})[x.id] || 0;
       return '<tr><td><b>' + hx(ogrAd(x)) + '</b>' + girisRozet(x.id) + '</td>' +
         (yy ? '<td>' + ['var', 'yok', 'gec', 'izinli'].map(function (d) {
           return '<label class="yr"><input type="radio" name="y-' + x.id + '" value="' + d + '"' + (kk.durum === d ? ' checked' : '') + '> ' + YOK_AD[d] + '</label>';
@@ -948,7 +1016,7 @@ function initSinif() {
           : !sonraki ? 'Bu, dersin son oturumu.' : !sy ? 'Şubenin haftasını değiştirme yetkin yok.' : 'Şube zaten daha ileride; oturumu değişmez.') + '</span></label>' +
 ''; 
     }
-    return bas + '<table class="ptab" style="margin-top:12px"><tr><th>Öğrenci</th>' + (yy ? '<th>Yoklama</th><th>Katılım</th>' : '') +
+    return bas + ozetHtml(sayac(S.kayit, S.kaz || {}, ogr), kz && o) + '<table class="ptab" style="margin-top:12px"><tr><th>Öğrenci</th>' + (yy ? '<th>Yoklama</th><th>Katılım</th>' : '') +
       (kz && o ? '<th>Konuyu biliyor mu?</th>' : '') + '</tr>' + satir + '</table>' +
       (yy ? '<div class="ad-duzen" style="margin-top:10px">' +
         (girisSay ? '<button class="btn" data-a="giris-var" type="button">Giriş yapanları “Var”, diğerlerini “Yok” yap</button>' : '') +
@@ -965,8 +1033,8 @@ function initSinif() {
       defterMetni(ys.map(function (y) { return y.oturum_id; })),
       yIds.length ? sec(sb.from('yoklama_kayit').select('yoklama_id, durum').in('yoklama_id', yIds)).then(function (r) {
         r.forEach(function (k) {
-          var c = S.dsay[k.yoklama_id] || (S.dsay[k.yoklama_id] = { gel: 0, top: 0 });
-          c.top++; if (k.durum === 'var' || k.durum === 'gec') c.gel++;
+          var c = S.dsay[k.yoklama_id] || (S.dsay[k.yoklama_id] = { gel: 0, top: 0, yok: 0, izinli: 0 });
+          c.top++; if (k.durum === 'var' || k.durum === 'gec') c.gel++; else if (k.durum === 'yok') c.yok++; else if (k.durum === 'izinli') c.izinli++;
         });
       }) : null
     ]);
@@ -979,7 +1047,7 @@ function initSinif() {
       var o = oturum(y.oturum_id), c = S.dsay[y.id];
       return '<div class="dfgun"><div class="dfust"><b>' + trTarih(y.tarih) + '</b> · ' +
         (o ? 'Oturum ' + o.no + ': ' + hx(o.baslik) : '<span class="pbos">oturum seçilmemiş</span>') +
-        (c ? ' · ' + c.gel + '/' + c.top + ' geldi' : '') + (y.islendi ? ' ' + '<span class="rozet ok">işlendi</span>' : '') + '</div>' +
+        (c ? ' · <b>' + c.gel + '</b> geldi, <b>' + c.yok + '</b> gelmedi' + (c.izinli ? ', ' + c.izinli + ' izinli' : '') + ' (katılım %' + Math.round(100 * c.gel / (c.top || 1)) + ')' : '') + (y.islendi ? ' ' + '<span class="rozet ok">işlendi</span>' : '') + '</div>' +
         (o ? defterKutu(o, y.tarih) : '<p class="note">Bu derse oturum seçilmemiş. “Ders bitti” sekmesinde bu tarihi açıp oturumu seçerek tekrar kaydedebilirsin.</p>') + '</div>';
     }
     var h = [], eksik = 0, kullanilan = {};
@@ -1061,10 +1129,13 @@ function initSinif() {
     else if (t.id === 'pr-ogr') { S.prOgr = t.value; ciz(); }
     else if (t.id === 'pr-ot') { S.prOt = t.value; ciz(); }
     else if (t.dataset.k === 'konu') {
-      if (S.sekme === 'bitti') formuOku();
+      if (S.sekme === 'bitti') { bittiOturumSec(t.value).then(ciz).catch(hata); return; }
       S.konu = t.value;
       if (S.sekme === 'kaz') kazanimGetir().then(ciz).catch(hata);
-      else if (S.sekme === 'bitti') Promise.all([kazanimGetir(), defterMetni(S.konu ? [S.konu] : [])]).then(ciz).catch(hata);
+    }
+    if (S.sekme === 'bitti' && (t.name && t.name.indexOf('y-') === 0 || t.hasAttribute('data-kaz'))) {
+      var oz = document.getElementById('b-ozet'), ob = sube() && konular().find(function (x) { return x.id === S.konu; });
+      if (oz) oz.outerHTML = ozetHtml(formdanSayac(), daYetki(P, 'kazanim_gir') && !!ob);
     }
   });
   kok.addEventListener('click', function (e) {
@@ -1084,7 +1155,7 @@ function initSinif() {
     var a = b.dataset.a, id = b.dataset.id;
     if (a === 'menu') {
       var mn = document.getElementById('sb-menu');
-      if (mn) { mn.hidden = !mn.hidden; b.setAttribute('aria-expanded', mn.hidden ? 'false' : 'true'); var ilkB = !mn.hidden && mn.querySelector('button'); if (ilkB) ilkB.focus(); }
+      if (mn) { mn.hidden = !mn.hidden; if (!mn.hidden) menuKonumla(mn, b); b.setAttribute('aria-expanded', mn.hidden ? 'false' : 'true'); var ilkB = !mn.hidden && mn.querySelector('button'); if (ilkB) ilkB.focus(); }
       return;
     }
     if (a === 'ac') { subeyiAc(id); sekmeGetir().then(ciz).catch(hata); return; }
@@ -1348,6 +1419,12 @@ function initSinif() {
         if (!r) beksik.push(o.etiket);
         bkayit.push({ ogrenci_id: o.id, durum: r ? r.value : null, katilim: kt && kt.value ? parseInt(kt.value, 10) : null });
       });
+      if (!S.tarih) { alert('Önce dersin yapıldığı tarihi seç.'); b.disabled = false; return; }
+      var eskiK = tarihKaydi(S.tarih);
+      if (eskiK && eskiK.oturum_id && eskiK.oturum_id !== S.konu) {
+        var eo = V.oturumlar.find(function (x) { return x.id === eskiK.oturum_id; });
+        if (!confirm(trTarih(S.tarih) + ' tarihinde ' + (eo ? 'Oturum ' + eo.no : 'başka bir oturum') + ' yoklaması kayıtlı. Bu kayıt seçtiğin oturumla değiştirilsin mi?\n\nYeni bir ders kaydı için "İptal"e basıp tarihi değiştir.')) { b.disabled = false; return; }
+      }
       if (beksik.length) { alert('Şu öğrencilerin yoklamasını seç: ' + beksik.join(', ')); b.disabled = false; return; }
       if (daYetki(P, 'kazanim_gir') && S.konu) bo.forEach(function (o) {
         var ks = kok.querySelector('select[data-kaz="' + o.id + '"]'), v = ks ? parseInt(ks.value, 10) || 0 : 0;
