@@ -73,7 +73,7 @@ def header(depth=0, crumbs=None):
   <nav id="da-dersler" hidden>{''.join(f'<a href="{p}{k}.html" data-ders="{k}">{esc(c["title"])}</a>' for k, c in COURSES.items())}</nav>
   <div class="tctl">
     <a id="obtn" class="olink" href="{p}portfolyo.html">Öğrenci</a>
-    <a class="tlink tsc tonly" href="{p}scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch 3.0 editörünü açar">🧩 Scratch 3.0</a>
+    <a class="tlink tsc tonly" href="{p}scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
     <a class="tbadge" href="{p}panel.html" hidden>Öğretmen modu</a>
     <button id="tbtn" class="tlink" type="button">Öğretmen</button>
   </div>
@@ -918,9 +918,9 @@ def sprite_guides_html(skey, d):
     {sc_html}
     <div class="sglist">{''.join(items)}</div>
     <div class="sgfoot">
-      <b>Bitirdin mi?</b> Projeni sitedeki Scratch 3.0 editöründe yapabilir (hazır <code>.sb2</code> örnekleri de Scratch 3.0 / TurboWarp içinde doğrudan açılır!) ve <code>.sb3</code> olarak bilgisayarına indirip öğrenci portfolyona kaydedebilirsin!
+      <b>Bitirdin mi?</b> Projeni sitedeki Scratch atölyesinde blokları sürükleyerek yapabilir ve tek tıkla öğrenci portfolyona kaydedebilirsin! (Hazır <code>.sb2</code>/<code>.sb3</code> örnek dosyaları Scratch sitesinde açılır.)
       <div class="sgbtns">
-        <a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a>{sb3_btn}
+        <a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch Aç &amp; Portfolyoma Kaydet</a>{sb3_btn}
         <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
       </div>
     </div>
@@ -958,7 +958,7 @@ def code_panel_html(skey, d):
     note = f'<p class="code-note">{esc(d["code_note"])}</p>' if d.get("code_note") else ""
     sb3 = ""
     if d.get("sb3_file"):
-        sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch 3.0 Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="{esc(d["sb3_file"])}" download>Örnek (.sb3) İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>'
+        sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="{esc(d["sb3_file"])}" download>Örnek (.sb3) İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>'
     elif d.get("course") == "robotik" and ("Scratch" in (d.get("tool") or "") or "Tinkercad" in (d.get("tool") or "")):
         sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>'
     title = "Örnek Kod Blokları ve Arduino C++ Karşılığı" if (has_b and has_a) else ("Örnek Scratch 3.0 Kod Blokları" if has_b else "Atölye Kod Notu")
@@ -1637,33 +1637,34 @@ def build_portfolyo():
                 script='<script src="js/hesap.js"></script><script src="js/ogrenci.js"></script><script>initOgrenci();</script>')
 
 def build_scratch():
-    """Ogretmenin ogrenciden bagimsiz Scratch 3.0 atolyesi (js/site.js initScratchOgretmen)."""
-    body = f"""{header(0, [("Panel", "panel.html"), ("Scratch 3.0", None)])}
+    """Ogretmenin ogrenciden bagimsiz Scratch atolyesi (js/site.js initScratchOgretmen).
+    Icine kendi blok kodlama uygulamamiz blok.html gomulur (dis servise bagli degil)."""
+    body = f"""{header(0, [("Panel", "panel.html"), ("Scratch", None)])}
 <main class="wrap hesap">
   <section id="sc-kapi" class="pkart">
-    <h1 style="margin:0 0 6px">Öğretmen Scratch 3.0 Atölyesi</h1>
+    <h1 style="margin:0 0 6px">Öğretmen Scratch Atölyesi</h1>
     <p id="sc-kapi-m" class="note">Yükleniyor…</p>
     <p id="sc-kapi-b" hidden><a class="btn primary" href="giris.html?geri=scratch.html">Öğretmen Girişi Yap</a></p>
   </section>
   <div id="sc-ic" hidden>
     <section class="pkart">
       <div class="tw-head">
-        <div><h2 style="margin:0">Scratch 3.0 · Öğretmen</h2>
-          <p class="note" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Projeni <b>Dosya → Bilgisayarına Kaydet</b> ile <code>.sb3</code> olarak sakla.</p></div>
+        <div><h2 style="margin:0">Scratch · Öğretmen</h2>
+          <p class="note" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Çalışman bu tarayıcıda kendiliğinden saklanır; <b>Bilgisayara Kaydet</b> ile <code>.blok</code> dosyası olarak da indirebilirsin.</p></div>
         <div class="ad-duzen">
           <a id="sc-geri" class="btn" href="#" hidden>&larr; Oturuma dön</a>
           <button class="btn" type="button" id="sc-tam">⛶ Tam Ekran</button>
-          <a class="btn" href="https://turbowarp.org/editor?locale=tr" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+          <a class="btn" href="blok.html?k=ogt" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
         </div>
       </div>
       <div id="sc-wrap" class="tw-wrap">
-        <div class="tw-fullbar"><b>Scratch 3.0 · Öğretmen</b><button class="btn" type="button" id="sc-tam2">Tam Ekrandan Çık (ESC)</button></div>
-        <iframe id="sc-frame" class="tw-frame" title="Scratch 3.0 Editörü" allow="clipboard-read; clipboard-write; fullscreen; microphone; camera"></iframe>
+        <div class="tw-fullbar"><b>Scratch · Öğretmen</b><button class="btn" type="button" id="sc-tam2">Tam Ekrandan Çık (ESC)</button></div>
+        <iframe id="sc-frame" class="tw-frame blok-frame" title="Scratch blok kodlama atölyesi" allow="fullscreen"></iframe>
       </div>
     </section>
     <section class="pkart">
       <h2 style="margin:0 0 6px">Kendi scratch.mit.edu hesabım</h2>
-      <p class="note">Kullanıcı adını yaz, düğmeye bas: Scratch yeni sekmede profilinle açılır, kullanıcı adın kopyalanır. Scratch başka bir siteden otomatik girişe izin vermez; açılan sayfada <b>Giriş Yap</b> deyip yapıştırman yeterli. Şifren burada saklanmaz; yalnızca kullanıcı adın bu bilgisayarda hatırlanır.</p>
+      <p class="note">Hazır <code>.sb3</code> dosyalarını açmak ya da Scratch topluluğunda paylaşmak için. Kullanıcı adını yaz, düğmeye bas: Scratch yeni sekmede profilinle açılır, kullanıcı adın kopyalanır. Scratch başka bir siteden otomatik girişe izin vermez; açılan sayfada <b>Giriş Yap</b> deyip yapıştırman yeterli. Şifren burada saklanmaz; yalnızca kullanıcı adın bu bilgisayarda hatırlanır.</p>
       <div class="ad-duzen" style="align-items:center">
         <input type="text" id="sc-ad" maxlength="40" placeholder="Scratch kullanıcı adın" aria-label="Scratch kullanıcı adın" style="min-width:220px">
         <button class="btn primary" type="button" id="sc-ac">🌐 scratch.mit.edu hesabımı aç ↗</button>
@@ -1673,8 +1674,72 @@ def build_scratch():
   </div>
 </main>
 {FOOT}"""
-    return page("Öğretmen Scratch 3.0", body, extra_head=HESAP_CSS,
+    return page("Öğretmen Scratch", body, extra_head=HESAP_CSS,
                 script='<script>initScratchOgretmen();</script>')
+
+def build_blok():
+    """Kendi blok kodlama uygulamamiz (Scratch benzeri). Kendi kabugu var; scratch.html ve
+    portfolyo Atolye sekmesine ayni kokenden iframe ile gomulur. Blockly depoda (js/blockly/)."""
+    return """<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scratch · Blok Atölyesi</title>
+<link rel="stylesheet" href="css/blok.css">
+</head>
+<body>
+<div class="ba" id="ba">
+  <header class="ba-ust">
+    <span class="ba-logo"><i>▣</i>Blok Atölyesi</span>
+    <input id="ba-ad" type="text" maxlength="80" aria-label="Proje adı" title="Proje adı">
+    <button type="button" class="ba-dug" data-a="yeni" title="Boş proje">Yeni</button>
+    <button type="button" class="ba-dug" data-a="ac" title=".blok dosyası aç">Aç</button>
+    <button type="button" class="ba-dug" data-a="indir" title="Projeyi .blok dosyası olarak indir">Bilgisayara Kaydet</button>
+    <button type="button" class="ba-dug ana" id="ba-portfolyo" data-a="portfolyo" hidden>💾 Portfolyoma Kaydet</button>
+    <span class="ba-bosluk"></span>
+    <span class="ba-durum" id="ba-durum" role="status"></span>
+    <input id="ba-dosya" type="file" accept=".blok,.json,application/json" hidden>
+    <input id="ba-resim" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden>
+  </header>
+  <div class="ba-govde">
+    <div class="ba-kod"><div id="ba-blockly"></div></div>
+    <aside class="ba-sag">
+      <div class="ba-sahne-ust">
+        <div class="ba-oynat">
+          <button type="button" class="ba-btn basla" id="ba-basla" data-a="basla" title="Başlat">▶ Başlat</button>
+          <button type="button" class="ba-btn dur" data-a="dur" title="Durdur">■ Durdur</button>
+        </div>
+        <span class="ba-bosluk"></span>
+        <button type="button" class="ba-btn kucuk" data-a="buyuk" title="Büyük sahne (ESC ile çık)">⛶ Büyük sahne</button>
+      </div>
+      <div class="ba-sahne-kutu">
+        <canvas id="ba-sahne" tabindex="0" aria-label="Sahne"></canvas>
+        <div class="ba-sor" id="ba-sor" hidden>
+          <p id="ba-sor-metin"></p>
+          <form id="ba-sor-form"><input id="ba-sor-girdi" type="text" maxlength="200" autocomplete="off" aria-label="Cevap"><button type="submit">✓</button></form>
+        </div>
+      </div>
+      <div class="ba-panel ba-bilgi" id="ba-bilgi"></div>
+      <div class="ba-panel ba-izgara" id="ba-kuklalar"></div>
+      <div class="ba-panel ba-izgara" id="ba-kilikler"></div>
+    </aside>
+  </div>
+  <div class="ba-modal" id="ba-modal" hidden>
+    <div class="ba-modal-kutu" role="dialog" aria-modal="true" aria-labelledby="ba-modal-baslik">
+      <div class="ba-modal-bas"><span id="ba-modal-baslik">Seç</span><button type="button" data-a="modal-kapat" aria-label="Kapat">×</button></div>
+      <div class="ba-modal-ic" id="ba-modal-ic"></div>
+    </div>
+  </div>
+</div>
+<script src="js/blockly/blockly_compressed.js"></script>
+<script src="js/blockly/tr.js"></script>
+<script src="js/blok-varlik.js"></script>
+<script src="js/blok.js"></script>
+</body>
+</html>
+"""
 
 HESAP_CSS = """<style>
 .hesap{max-width:1280px}
@@ -2137,6 +2202,7 @@ def main():
     files["portfolyo.html"] = build_portfolyo()
     files["sunum.html"] = build_sunum()
     files["scratch.html"] = build_scratch()
+    files["blok.html"] = build_blok()
     files["js/ayarlar.js"] = build_ayarlar()
     files["supabase/02_katalog.sql"] = build_katalog_sql()
     files["katalog.json"] = build_katalog_json()
@@ -2149,7 +2215,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/profil.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/profil.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

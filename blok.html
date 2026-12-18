@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scratch · Blok Atölyesi</title>
+<link rel="stylesheet" href="css/blok.css?v=b1c48e79">
+</head>
+<body>
+<div class="ba" id="ba">
+  <header class="ba-ust">
+    <span class="ba-logo"><i>▣</i>Blok Atölyesi</span>
+    <input id="ba-ad" type="text" maxlength="80" aria-label="Proje adı" title="Proje adı">
+    <button type="button" class="ba-dug" data-a="yeni" title="Boş proje">Yeni</button>
+    <button type="button" class="ba-dug" data-a="ac" title=".blok dosyası aç">Aç</button>
+    <button type="button" class="ba-dug" data-a="indir" title="Projeyi .blok dosyası olarak indir">Bilgisayara Kaydet</button>
+    <button type="button" class="ba-dug ana" id="ba-portfolyo" data-a="portfolyo" hidden>💾 Portfolyoma Kaydet</button>
+    <span class="ba-bosluk"></span>
+    <span class="ba-durum" id="ba-durum" role="status"></span>
+    <input id="ba-dosya" type="file" accept=".blok,.json,application/json" hidden>
+    <input id="ba-resim" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden>
+  </header>
+  <div class="ba-govde">
+    <div class="ba-kod"><div id="ba-blockly"></div></div>
+    <aside class="ba-sag">
+      <div class="ba-sahne-ust">
+        <div class="ba-oynat">
+          <button type="button" class="ba-btn basla" id="ba-basla" data-a="basla" title="Başlat">▶ Başlat</button>
+          <button type="button" class="ba-btn dur" data-a="dur" title="Durdur">■ Durdur</button>
+        </div>
+        <span class="ba-bosluk"></span>
+        <button type="button" class="ba-btn kucuk" data-a="buyuk" title="Büyük sahne (ESC ile çık)">⛶ Büyük sahne</button>
+      </div>
+      <div class="ba-sahne-kutu">
+        <canvas id="ba-sahne" tabindex="0" aria-label="Sahne"></canvas>
+        <div class="ba-sor" id="ba-sor" hidden>
+          <p id="ba-sor-metin"></p>
+          <form id="ba-sor-form"><input id="ba-sor-girdi" type="text" maxlength="200" autocomplete="off" aria-label="Cevap"><button type="submit">✓</button></form>
+        </div>
+      </div>
+      <div class="ba-panel ba-bilgi" id="ba-bilgi"></div>
+      <div class="ba-panel ba-izgara" id="ba-kuklalar"></div>
+      <div class="ba-panel ba-izgara" id="ba-kilikler"></div>
+    </aside>
+  </div>
+  <div class="ba-modal" id="ba-modal" hidden>
+    <div class="ba-modal-kutu" role="dialog" aria-modal="true" aria-labelledby="ba-modal-baslik">
+      <div class="ba-modal-bas"><span id="ba-modal-baslik">Seç</span><button type="button" data-a="modal-kapat" aria-label="Kapat">×</button></div>
+      <div class="ba-modal-ic" id="ba-modal-ic"></div>
+    </div>
+  </div>
+</div>
+<script src="js/blockly/blockly_compressed.js"></script>
+<script src="js/blockly/tr.js"></script>
+<script src="js/blok-varlik.js?v=1106497f"></script>
+<script src="js/blok.js?v=61334bb3"></script>
+</body>
+</html>

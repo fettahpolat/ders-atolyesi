@@ -50,7 +50,12 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/mesaj.js` | Öğrenci mesajları sayfası (`mesajlar.html`): şube → öğrenci → sohbet (6.7) |
 | `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
 | `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
-| `js/ogrenci.js` | Öğrenci portfolyosu (`portfolyo.html`), gömülü TurboWarp Scratch 3.0 editörü, `.sb3` inceleme |
+| `js/ogrenci.js` | Öğrenci portfolyosu (`portfolyo.html`), gömülü Scratch atölyesi (`blok.html`) ile portfolyo kaydı ve Devam et, `.sb3` inceleme |
+| `blok.html` | `build.py` çıktısı: kendi blok kodlama uygulamamız (Scratch benzeri), kendi kabuğu var; `scratch.html` ve portfolyo Atölye sekmesine iframe ile gömülür (6.6.1) |
+| `js/blok.js` | Blok Atölyesi: blok tanımları, araç kutusu, derleyici, çalıştırıcı (30 adım/sn), sahne çizimi, kukla/kılık/dekor arayüzü, kayıt (elle) |
+| `js/blok-varlik.js` | Blok Atölyesi'nin kendi çizdiğimiz kukla ve dekor kütüphanesi (SVG veri adresleri; Scratch'in görsellerinden alınmadı) |
+| `js/blockly/` | Blockly 12.5.1 (Apache-2.0, `LICENSE`, `KAYNAK.txt`); blok düzenleyici. Sitenin içinde, dış servise bağlı değil |
+| `css/blok.css` | Blok Atölyesi stili (elle) |
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
@@ -676,6 +681,14 @@ yoksa Öğrenciler.
 
 ### 6.5.1 Kaydet ve Devam et (`js/ogrenci.js`)
 
+- **2026-12-18'den beri** Atölye sekmesinde TurboWarp yerine kendi
+  uygulamamız (`blok.html`, 6.6.1) var. **💾 Portfolyoma Kaydet** projeyi
+  doğrudan kaydeder (`ogr_proje_kaydet`, `p_tur='diger'`, dosya
+  `<başlık>.blok`, içerik JSON'un base64'ü, özet `uygulama:'blok'`).
+  Galeride bu kartlar "BLOK" yazar; **▶ Devam et** projeyi indirmeden
+  atölyede açar ve sonraki kayıt aynı projenin üstüne yazar
+  (`S.devam.blok`). Aşağıdaki maddeler `.sb3` dosyaları için hâlâ geçerli;
+  `.sb3` artık Scratch sitesinde açılır.
 - **Sınır**: TurboWarp ve scratch.mit.edu başka sitedir. Sitemiz onların
   içine düğme koyamaz, iframe'deki projeyi okuyamaz (tarayıcı güvenliği).
   Bu yüzden kayıt `.sb3` dosyası üzerinden yapılır.
@@ -699,19 +712,61 @@ yoksa Öğrenciler.
   dosyanın başka siteye açık bir adresten verilmesi gerekir ve buradan
   doğrulanamadı. İleride Edge Function ile denenebilir (8. Açık işler).
 
-### 6.6 Öğretmen Scratch 3.0 (`scratch.html`, `js/site.js`)
+### 6.6 Öğretmen Scratch (`scratch.html`, `js/site.js`)
 
-- Öğretmen modu açıkken başlıkta **🧩 Scratch 3.0** düğmesi görünür (`.tonly`);
-  `scratch.html` açılır. Öğrenci girişi gerekmez, öğretmen hesabı yeter;
-  hesabı olmayan ya da onaylanmamış kişiye giriş kutusu gösterilir ve editör
-  yüklenmez.
-- Ders sayfalarındaki "Sitede Scratch 3.0 Aç" düğmeleri (portfolyoya,
+- Menüde ve başlıkta adı **Scratch** (eskiden "Scratch 3.0"). Öğretmen modu
+  açıkken başlıkta **🧩 Scratch** düğmesi görünür (`.tonly`); `scratch.html`
+  açılır. Öğrenci girişi gerekmez, öğretmen hesabı yeter; hesabı olmayan ya
+  da onaylanmamış kişiye giriş kutusu gösterilir ve atölye yüklenmez.
+- Sayfada kendi uygulamamız `blok.html?k=ogt` gömülüdür (6.6.1); öğretmenin
+  çalışması o tarayıcıda `da_blok_ogt` anahtarıyla saklanır. Portfolyo
+  düğmesi öğretmende görünmez; Bilgisayara Kaydet ile `.blok` indirilir.
+- Ders sayfalarındaki "Sitede Scratch Aç" düğmeleri (portfolyoya,
   `sekme=atolye`) öğretmen modunda `scratch.html?oturum=<ders>` olur
   (`daScratchBaglantilari`); öğrenci görünümüne dönünce eski adres geri gelir.
 - Öğretmenin kendi scratch.mit.edu kullanıcı adı yalnızca o tarayıcıda
   (`localStorage` `da_ogretmen_scratch`) tutulur; şifre hiçbir yerde
-  tutulmaz. Düğme profili yeni sekmede açar ve adı kopyalar. Veritabanı
-  değişikliği yoktur.
+  tutulmaz. Düğme profili yeni sekmede açar ve adı kopyalar (hazır `.sb3`
+  dosyaları için). Veritabanı değişikliği yoktur.
+
+### 6.6.1 Blok Atölyesi: kendi Scratch benzeri uygulamamız (`blok.html`, `js/blok.js`)
+
+- **Neden**: TurboWarp başka siteydi; belediye ağı engelleyebiliyor, proje
+  içeriği okunamadığı için kayıt `.sb3` indir-yükle ile yapılıyordu. Kendi
+  uygulamamız aynı sitede çalışır, dış servise bağlanmaz.
+- **Parçalar**: blok düzenleyici Blockly 12.5.1 (`js/blockly/`, Apache-2.0,
+  değiştirilmedi). Blokların hepsi, derleyici, çalıştırıcı, sahne, sesler ve
+  arayüz `js/blok.js`'te bizim yazdığımız koddur. Kukla/dekor görselleri
+  `js/blok-varlik.js`'te kendi çizdiğimiz SVG'lerdir; Scratch'in logosu,
+  kedisi ve görünümü kullanılmadı, renkler ve adlar farklıdır.
+- **Bloklar** (Türkçe): Hareket, Görünüm, Ses, Olaylar, Kontrol, Algılama,
+  İşlemler, Değişkenler. Sahne seçiliyken Hareket ve kukla bloklarının bir
+  kısmı gizlenir. Kılık, dekor, kukla ve mesaj menüleri projeden gelir
+  (`field_dinamik`); "Yeni mesaj…" ad sorar.
+- **Çalıştırma**: blok JSON'u üretici (generator) fonksiyona derlenir
+  (`new Function`, yalnızca sabit parçalar + `JSON.stringify` ile kaçışlanmış
+  değerler). Her betik bir iplik; saniyede 30 adım, döngüler her turda ve
+  beklemeler süre dolana dek sıra verir. ▶ Başlat, tuş, kuklaya tıklama,
+  mesaj, kopya olarak başlama olayları; kopyalar (en çok 300); piksel
+  düzeyinde değme denetimi. Koordinatlar Scratch'teki gibi: orta (0,0),
+  sahne 480×360, yön 90 = sağ. Kod alanındaki bir yığına tıklamak onu
+  çalıştırır, yine tıklamak durdurur.
+- **Proje**: JSON (`.blok`). `{surum, ad, sahne{dekorlar, dekor, bloklar},
+  kuklalar[{id, ad, kilikler, kilik, x, y, yon, boyut, gorunur, donus,
+  bloklar}], degiskenler[{id, ad, deger, goster}], mesajlar}`. Resimler
+  yalnızca `data:image/...` olabilir; dosyadan açarken başka adresler kabul
+  edilmez (`projeDuzelt`). Yüklenen resim en çok 480×360'a küçültülür.
+- **Saklama**: her değişiklikte tarayıcıya (`localStorage`
+  `da_blok_<k>`; öğrenci `k=ogr-<öğrenci id>`, öğretmen `k=ogt`). Üst sayfa
+  her yeniden çizimden önce `BlokAtolye.sakla()` çağırır (iframe yeniden
+  yüklenince iş kaybolmasın).
+- **Üst sayfa ile bağ** (aynı köken): uygulama hazır olunca
+  `parent.daBlokHazir(BlokAtolye)` çağırır. `BlokAtolye.portfolyo(fn, etiket)`
+  portfolyo düğmesini gösterir; `ac(proje)`, `proje()`, `ozet()`,
+  `portfolyoKaydet()`.
+- **Sınırlar**: Scratch `.sb3` dosyaları bu uygulamada açılmaz (bağlantıları
+  Scratch sitesine verilir). Kalem, liste, kendi bloğunu yapma, ses kaydı
+  yok (8. Açık işler).
 
 ### 6.7 Öğrenci–öğretmen mesajlaşması ve kurum kilidi (14, `js/ogrenci.js`, `js/sinif.js`, `js/hesap.js`)
 
@@ -872,6 +927,11 @@ yoksa Öğrenciler.
 
 ## 8. Açık işler
 
+- Blok Atölyesi: kalem (çizim) blokları, listeler, "blok yap" (kendi
+  bloğunu tanımlama), ses kaydı/yükleme; `.sb3` içe aktarma; öğretmenin
+  Sınıflarım'daki portfolyo incelemesinde `.blok` projeyi tek tıkla
+  oynatması (şimdilik indirip `scratch.html`'de Aç).
+
 - Oturum sayfaları (`robotik-10.html` gibi) doğrudan bağlantıyla girişsiz
   açılıyor; kapı yalnız ana sayfa ve ders listelerinde (6.0).
 - Mesajlar için öğretmen dışı denetim (ör. zümre başkanının şikâyet
@@ -897,6 +957,17 @@ yoksa Öğrenciler.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-18** · **Kendi Scratch uygulamamız, menüde "Scratch"**
+  (`blok.html`, `js/blok.js`, `js/blok-varlik.js`, `js/blockly/`,
+  `css/blok.css`, `js/ogrenci.js`, `js/site.js`, `css/site.css`,
+  `kaynak/build.py`): menü, başlık ve ders düğmelerinde "Scratch 3.0"
+  yerine "Scratch". TurboWarp yerine siteye gömülü kendi blok kodlama
+  uygulamamız: sürükle-bırak bloklar, sahne, kuklalar, kılık/dekor
+  kütüphanesi, resim yükleme, ses, değişken, mesaj, kopya. Öğrenci tek
+  tıkla portfolyosuna kaydeder ve Devam et ile kaldığı yerden açar.
+  Blockly (Apache-2.0) depoya kondu. Veritabanı değişmedi (`tur='diger'`,
+  6.6.1).
 
 - **2026-12-18** · **Öğrenci mesajları ayrı sohbet sayfası ve zil**
   (`mesajlar.html`, `js/mesaj.js`, `js/site.js`, `js/sinif.js`,

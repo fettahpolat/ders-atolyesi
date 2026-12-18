@@ -190,7 +190,7 @@ function paintTeacher() {
   document.dispatchEvent(new CustomEvent('tmode', { detail: on }));
 }
 
-/* Ders sayfalarindaki "Sitede Scratch 3.0 Ac" dugmeleri ogrenci portfolyosuna gider (ogrenci girisi ister).
+/* Ders sayfalarindaki "Sitede Scratch Ac" dugmeleri ogrenci portfolyosuna gider (ogrenci girisi ister).
    Ogretmen modunda ayni dugmeler ogretmenin kendi Scratch sayfasini (scratch.html) acar. */
 function daScratchBaglantilari(on) {
   document.querySelectorAll('a[href*="portfolyo.html"][href*="sekme=atolye"], a[data-ogr-href]').forEach(function (a) {
@@ -200,7 +200,7 @@ function daScratchBaglantilari(on) {
   });
 }
 
-/* scratch.html: ogretmen ogrenciden bagimsiz Scratch 3.0 (TurboWarp) acar.
+/* scratch.html: ogretmen ogrenciden bagimsiz Scratch atolyesini (kendi uygulamamiz blok.html) acar.
    Yalnizca ogretmen hesabiyla; kendi Scratch kullanici adi yalnizca bu tarayicida (localStorage) tutulur, sifre tutulmaz. */
 function initScratchOgretmen() {
   var kapi = document.getElementById('sc-kapi'), km = document.getElementById('sc-kapi-m'), kb = document.getElementById('sc-kapi-b');
@@ -210,7 +210,7 @@ function initScratchOgretmen() {
   function ac() {
     kapi.hidden = true; ic.hidden = false;
     var fr = document.getElementById('sc-frame');
-    if (fr && !fr.getAttribute('src')) fr.setAttribute('src', 'https://turbowarp.org/editor?locale=tr');
+    if (fr && !fr.getAttribute('src')) fr.setAttribute('src', 'blok.html?k=ogt');
     var m = location.search.match(/[?&]oturum=([a-z0-9-]+)/);
     var geri = document.getElementById('sc-geri');
     if (m && geri) { geri.href = m[1] + '.html'; geri.hidden = false; }
@@ -364,13 +364,13 @@ function daYanCiz() {
       grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ },
         { href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ },
         { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' },
-        { href: 'scratch.html', ad: 'Scratch 3.0', ik: 'kod' }]) +
+        { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }]) +
       grup('Dersler', dersOge) + grup('Hesap', [{ href: 'profil.html', ad: 'Profilim', ik: 'kisi' }]);
   } else if (kim === 'ogrenci') {
     h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' },
         { href: 'portfolyo.html', ad: 'Portfolyom', ik: 'kisi', esle: /^portfolyo\.html(?!.*sekme=(mesaj|atolye))/ },
         { href: 'portfolyo.html?sekme=mesaj', ad: 'Öğretmenime yaz', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^portfolyo\.html.*sekme=mesaj/ },
-        { href: 'portfolyo.html?sekme=atolye', ad: 'Scratch atölyesi', ik: 'kod', esle: /^portfolyo\.html.*sekme=atolye/ }]) +
+        { href: 'portfolyo.html?sekme=atolye', ad: 'Scratch', ik: 'kod', esle: /^portfolyo\.html.*sekme=atolye/ }]) +
       grup('Dersim', dersOge.filter(function (d) { return !ozet || !ozet.ders || d.href.indexOf(ozet.ders) === 0; }));
   } else {
     h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }]) + grup('Dersler', dersOge) +

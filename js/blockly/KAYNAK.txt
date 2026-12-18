@@ -1,0 +1,4 @@
+Blockly 12.5.1 (Google / Raspberry Pi Foundation) — Apache License 2.0 (LICENSE dosyası bu klasörde).
+Kaynak: npm "blockly" paketi (blockly_compressed.js, msg/tr.js -> tr.js, media/).
+Dosyalar değiştirilmeden kondu. Blok Atölyesi (blok.html, js/blok.js) blok düzenleyici olarak bunu kullanır;
+site dış bir servise bağlanmadan çalışsın diye depoya konuldu.

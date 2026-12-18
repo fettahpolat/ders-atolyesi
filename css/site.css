@@ -764,6 +764,8 @@ body:not(.tmode) .flow{display:none}
 .tw-frame{width:100%;height:640px;border:0;display:block;background:#fff}
 .tw-wrap.full{position:fixed;inset:0;z-index:999;border-radius:0;display:flex;flex-direction:column;background:#0f172a}
 .tw-wrap.full .tw-frame{flex:1;height:100%}
+.tw-frame.blok-frame{height:min(84vh,820px);min-height:600px}
+.tw-wrap.full .tw-frame.blok-frame{height:100%;min-height:0}
 .tw-fullbar{display:none;padding:8px 14px;background:#0f172a;color:#fff;align-items:center;justify-content:space-between}
 .tw-wrap.full .tw-fullbar{display:flex}
 .dropz{border:2px dashed #93c5fd;border-radius:14px;padding:18px;background:#f8fbff;text-align:center;cursor:pointer;transition:all .15s}
