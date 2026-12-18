@@ -81,7 +81,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/14_mesajlasma_ve_kurum_kilidi.sql` | Canlıda (2026-12-17, Fettah'ın onayıyla). Öğrenci girişinde kurum kilidi (`ogr_giris` kurumu da denetler); öğrenci–öğretmen mesajlaşması (`mesajlar`, `mesaj_dosya`, `mesaj` modülü) ve RPC'leri |
 | `supabase/15_profil.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `profiller.telefon` ve `profiller.foto` (kırpılmış JPEG/PNG/WEBP veri adresi, en çok 200 KB); kişi profilinde yalnız `ad_soyad`, `telefon`, `foto` sütunlarını güncelleyebilir (sütun izni) |
 | `supabase/16_tanitim.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `tanitim_yonet` yetkisi; `tanitim_bolumleri` (6 sabit bölüm, açık/kapalı, sıra, başlık, metin, ayar) ve `tanitim_ogeleri` (görsel, başarı, duyuru); herkese açık `tanitim` dosya kovası (görsel/video, dosya başı 50 MB). Okuma herkese (yalnız açıklar), yazma `tanitim_yoneticisi()` |
-| `supabase/18_ogrenci_gorunumu.sql` | **Canlıya uygulanmadı, Fettah'ın onayını bekliyor.** Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
+| `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -411,7 +411,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 ### 5.4 SQL çalıştırma sırası
 
 Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18`.
-18 **canlıya uygulanmadı** (Fettah'ın onayını bekliyor). Onaydan sonra denenecekler: başka öğretmen ve anon reddi, yoklama ve okundu değişmemesi, işlem kaydı.
+18 canlıda (2026-12-18); kontrol: kendi öğretmeni profil, mesaj ve proje dosyasını okur; başka öğretmen üçünde de reddedilir, anon çağıramaz; giriş yoklaması ve mesajın okundu bilgisi değişmez; işlem kaydına düşer (geri alındı).
 16 canlıda (2026-12-18); kontrol: anon yalnız açık bölümleri okur, öğretmen bölüm güncelleyemez (0 satır), zümre başkanı bölüm açar ve öğe ekler, işlem kaydına düşer (geri alındı).
 15 canlıda (2026-12-18); kontrol: authenticated rolü yalnız ad_soyad/telefon/foto güncelleyebilir, yetkiler/unvan/durum reddedilir.
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
@@ -1055,8 +1055,6 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 8. Açık işler
 
-- `supabase/18_ogrenci_gorunumu.sql` canlıya uygulanmadı; Fettah onaylayınca
-  uygulanıp denenecek. O zamana kadar "Profilini aç" sayfası "açılamadı" der.
 
 - Blok Atölyesi: kalem (çizim) blokları, listeler, "blok yap" (kendi
   bloğunu tanımlama), ses kaydı/yükleme; `.sb3` içe aktarma; öğretmenin
@@ -1092,7 +1090,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - **2026-12-18** · **Öğretmenin öğrenci görünümü, üst sağdaki mod yazısı
   kaldırıldı** (`js/site.js`, `js/ogrenci.js`, `js/sinif.js`,
   `css/site.css`, `kaynak/build.py`, `supabase/18_ogrenci_gorunumu.sql`
-  onay bekliyor): üst sağda "Öğretmen modu" ve görünüm düğmesi yok;
+  canlıda): üst sağda "Öğretmen modu" ve görünüm düğmesi yok;
   Sınıflarım'da "👁 Profilini aç" öğrencinin portfolyosunu yeni sekmede,
   öğretmenin kendi oturumuyla salt okunur açar (6.13).
 - **2026-12-18** · **Dijital Dünya 13-16. hafta materyalleri**
