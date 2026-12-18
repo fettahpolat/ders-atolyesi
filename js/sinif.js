@@ -467,7 +467,9 @@ function initSinif() {
     var satir = (t.haftalar || []).map(function (h) {
       return '<tr' + (t.bu_hafta && t.bu_hafta.tarih === h.tarih ? ' class="on"' : '') + '><td>' + daTarihKisa(h.tarih) + '</td><td>' +
         (h.durum === 'tatil' ? '<span class="rozet bek">Ders yok</span> ' + hx(h.neden)
-          : h.no ? 'Oturum ' + h.no + ' <small>' + hx(ad[h.no] || '') + '</small>' : '<span class="pbos">Müfredat bitti, boş hafta</span>') +
+          : (h.telafi ? '<span class="rozet">Telafi</span> ' : '') +
+            (h.no ? 'Oturum ' + h.no + ' <small>' + hx(ad[h.no] || '') + '</small>' : '<span class="pbos">Müfredat bitti, boş hafta</span>') +
+            (h.telafi && h.neden ? ' <small>' + hx(h.neden) + '</small>' : '')) +
         '</td><td>' + (DUR[h.durum] || '') + '</td></tr>';
     }).join('');
     var benim = (V.olaylar || []).filter(function (o) { return o.sube_id === s.id; });

@@ -1,7 +1,7 @@
 /* Ders Atölyesi · Ders planı (dersplan.html?sube=ID ya da ?ders=KOD)
    Öğretmen sol menüde "Derslerim"e tıklar: önce kurum, sonra ders seçer, sonra bu sayfa dersin planını açar.
    Akademik takvime göre: bu hafta hangi oturum, hangi gün ve tarihte anlatılacak, gelecek hafta hangi konu,
-   ve o şubenin bütün dönem takvimi (haftalar + tatiller). Hesap veritabanındaki takvim_durumu (SQL 13,
+   ve o şubenin bütün dönem takvimi (haftalar + tatiller + telafi günleri). Hesap veritabanındaki takvim_durumu (SQL 13, 20;
    docs/MIMARI.md §5.5) ile yapılır; yeni tablo yoktur. Veri, kişinin kendi satır kurallarıyla okunur. */
 
 function initDersPlan() {
@@ -181,13 +181,23 @@ function initDersPlan() {
         sec(sb.from('kurumlar').select('id, ad').eq('id', s.kurum_id)).catch(function () { return []; }),
         sec(sb.from('donemler').select('id, ad, baslangic, bitis, aktif')).catch(function () { return []; }),
         daTakvim(sb, [s.id]),
-        sec(sb.from('takvim_olaylari').select('id, baslangic, bitis, tur, ad, ders_yok, kurum_id, sube_id, aciklama')
-          .or('kurum_id.is.null,kurum_id.eq.' + s.kurum_id).order('baslangic')).catch(function () { return null; })
+        sec(sb.from('takvim_olaylari').select('id, baslangic, bitis, tur, ad, ders_yok, ders_var, yerine_gun, kurum_id, sube_id, aciklama')
+          .or('kurum_id.is.null,kurum_id.eq.' + s.kurum_id).order('baslangic'))
+          .catch(function () { return sec(sb.from('takvim_olaylari').select('id, baslangic, bitis, tur, ad, ders_yok, kurum_id, sube_id, aciklama')
+            .or('kurum_id.is.null,kurum_id.eq.' + s.kurum_id).order('baslangic')); })
+          .catch(function () { return null; }),
+        sec(sb.from('takvim_turleri').select('kod, ad')).catch(function () { return []; })
       ]).then(function (a) {
         V.d = a[0][0] || {}; V.O = a[1]; V.k = a[2][0] || {};
-        V.donem = a[3].find(function (x) { return x.id === s.donem_id; }) || a[3].find(function (x) { return x.aktif; }) || a[3][0] || null;
+        // Şubenin eğitim yılı, veritabanındaki sube_donem_id ile aynı sırayla: kendi yılı → başlangıcını kapsayan yıl → etkin yıl
+        V.donem = a[3].find(function (x) { return x.id === s.donem_id; }) ||
+          (s.baslangic && a[3].find(function (x) { return x.baslangic && x.bitis && x.baslangic <= s.baslangic && x.bitis >= s.baslangic; })) ||
+          a[3].find(function (x) { return x.aktif; }) || a[3][0] || null;
+        (a[6] || []).forEach(function (t) { TUR_AD[t.kod] = t.ad; });
         V.T = (a[4] || {})[s.id] || null;
-        V.olay = (a[5] || []).filter(function (o) { return !o.sube_id || o.sube_id === s.id; });
+        V.olay = a[5] == null ? null : a[5].filter(function (o) {
+          return (!o.sube_id || o.sube_id === s.id) && !(o.ders_var && o.yerine_gun && o.yerine_gun !== s.ders_gunu); // başka gün şubelerinin telafisi gösterilmez
+        });
         ciz(V);
       });
     });
@@ -288,19 +298,22 @@ function initDersPlan() {
       if (ay !== sonAy) { satir.push('<tr class="dp-ay"><td colspan="5">' + ay + '</td></tr>'); sonAy = ay; }
       var dd = DURUM[h.durum] || ['', ''], o = h.no ? oturum(V, h.no) : null;
       var konu = h.durum === 'tatil' ? '<span class="dp-neden">' + hx(h.neden) + '</span>' : o ? konuHtml(o, true) : (h.no ? '' : '<span class="dp-neden">Oturum kalmadı</span>');
+      if (h.telafi) konu = '<span class="dp-chip tel">Telafi</span> ' + konu + (h.neden ? ' <small class="dp-neden">' + hx(h.neden) + '</small>' : '');
       satir.push('<tr class="' + (i === bi ? 'dp-bu ' : '') + (h.durum === 'tatil' ? 'dp-t' : '') + (h.tarih < bugun && i !== bi ? ' dp-gecmis' : '') + '">' +
-        '<td class="dp-no">' + (donemHaftasi(V, h.tarih) || '') + '</td>' +
+        '<td class="dp-no">' + (h.telafi ? '' : (donemHaftasi(V, h.tarih) || '')) + '</td>' +
         '<td>' + tarihOrta(h.tarih) + ' <small>' + DA_GUN[gunNo(h.tarih)] + '</small></td>' +
         '<td class="dp-no">' + (h.durum === 'tatil' ? '–' : (h.no || '')) + '</td>' +
         '<td>' + konu + '</td>' +
         '<td><span class="dp-chip ' + dd[1] + '">' + (i === bi && h.durum !== 'tatil' && h.durum !== 'islendi' ? 'Bu hafta' : dd[0]) + '</span></td></tr>');
     });
-    var tablo = '<section class="pkart"><div class="dp-tbas"><h2>Dersin akademik takvimi</h2><span class="note">' + H.length + ' hafta · ' +
-      H.filter(function (h) { return h.durum !== 'tatil'; }).length + ' ders haftası · ' + H.filter(function (h) { return h.durum === 'tatil'; }).length + ' hafta ders yok' +
+    var telSay = H.filter(function (h) { return h.telafi; }).length;
+    var tablo = '<section class="pkart"><div class="dp-tbas"><h2>Dersin akademik takvimi</h2><span class="note">' + (H.length - telSay) + ' hafta · ' +
+      H.filter(function (h) { return h.durum !== 'tatil' && !h.telafi; }).length + ' ders haftası · ' + H.filter(function (h) { return h.durum === 'tatil'; }).length + ' hafta ders yok' +
+      (telSay ? ' · ' + telSay + ' telafi dersi' : '') +
       (T.tahmini_bitis ? ' · son oturum ' + tarihOrta(T.tahmini_bitis) : '') + '</span></div>' +
       '<div class="dp-kay"><table class="dp-tab"><thead><tr><th>Dönem haftası</th><th>Ders tarihi</th><th>Oturum</th><th>Konu</th><th>Durum</th></tr></thead><tbody>' +
       satir.join('') + '</tbody></table></div>' +
-      '<p class="note">Tatil ya da ders yapılamayan haftada oturum numarası ilerlemez; o haftanın oturumu bir sonraki ders haftasına kayar. Şubeye özel iptal (hastalık, yağış) Sınıflarım › Takvim planı’ndan eklenir.</p></section>';
+      '<p class="note">Tatil ya da ders yapılamayan haftada oturum numarası ilerlemez; o haftanın oturumu bir sonraki ders haftasına kayar. Koordinatörün eklediği telafi günü ek ders olarak araya girer. Şubeye özel iptal (hastalık, yağış) Sınıflarım › Takvim planı’ndan eklenir.</p></section>';
 
     var olaylar = (V.olay || []).filter(function (o) {
       return !V.donem || !V.donem.baslangic || (o.bitis >= V.donem.baslangic && (!V.donem.bitis || o.baslangic <= V.donem.bitis));
@@ -308,7 +321,7 @@ function initDersPlan() {
     var oHtml = V.olay == null ? '' : '<section class="pkart"><h2>Takvimdeki tatil ve etkinlikler</h2>' + (olaylar.length ? '<ul class="dp-olay">' + olaylar.map(function (o) {
       var kapsam = o.sube_id ? 'Bu şube' : o.kurum_id ? 'Kurum' : 'Genel';
       return '<li class="' + (o.bitis < bugun ? 'dp-gecmis' : '') + '"><b>' + tarihOrta(o.baslangic) + (o.bitis !== o.baslangic ? ' – ' + tarihOrta(o.bitis) : '') + '</b>' +
-        '<span>' + hx(o.ad) + '</span><small>' + hx(TUR_AD[o.tur] || o.tur) + ' · ' + kapsam + (o.ders_yok ? ' · ders yok' : ' · ders var') + '</small></li>';
+        '<span>' + hx(o.ad) + '</span><small>' + hx(TUR_AD[o.tur] || o.tur) + ' · ' + kapsam + (o.ders_var ? ' · telafi dersi' + (o.yerine_gun ? ' (' + DA_GUN[o.yerine_gun] + ' şubeleri)' : '') : o.ders_yok ? ' · ders yok' : ' · ders var') + '</small></li>';
     }).join('') + '</ul>' : '<p class="note">Bu dönem için takvimde olay yok.</p>') + '</section>';
 
     kok.innerHTML = ust + '<div class="dp-kartlar">' + k1 + k2 + k3 + '</div>' +

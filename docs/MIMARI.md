@@ -84,6 +84,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/16_tanitim.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). `tanitim_yonet` yetkisi; `tanitim_bolumleri` (6 sabit bölüm, açık/kapalı, sıra, başlık, metin, ayar) ve `tanitim_ogeleri` (görsel, başarı, duyuru); herkese açık `tanitim` dosya kovası (görsel/video, dosya başı 50 MB). Okuma herkese (yalnız açıklar), yazma `tanitim_yoneticisi()` |
 | `supabase/17_kurum_subeleri.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Kurum şubeleri: `subeler.ogretmen_id` ve `ders_id` boş olabilir (atanmamış şube); `sube_kur` yetkisi; `kurumda_sube_kurar_mi`, `subeyi_kurar_mi`; RPC `kurum_sube_verisi`, `kurum_sube_kaydet`, `sube_ata`, `kurum_sube_sil`; kurum yetkilisine şube ve öğrenci okuma/yazma kuralları. Veri taşımaz, mevcut şubeler aynen kalır |
 | `supabase/19_ogretmen_sube_al.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmen kendine şube alır: `ogretmen_sube_secenekleri()` (öğretmen üyesi olduğu kurumlar ve boş şubeleri), `ogretmen_sube_al(p_sube, p_ders)` (boş şube + onaylı ders; yoklaması başka derse ait şubede reddeder), `ogretmen_sube_birak(p_sube)` (yalnız yoklamasız kendi şubesi); `sube_sinif_kodu_guncelle` kurum yetkilisine de açılır. Tablo ya da veri değişmez (4.5) |
+| `supabase/20_takvim_yonetimi.sql` | **Canlıda değil (Fettah'ın onayını bekliyor).** Koordinatörün takvimi tamamen özelleştirmesi: eğitim yılı ekle/değiştir/sil, etkin yıl (`takvim_donem_kaydet`, `takvim_donem_sil`); düzenlenebilir olay türleri `takvim_turleri` (ad, renk, varsayılan ders yok; `takvim_tur_kaydet`, `takvim_tur_sil`); telafi günü (`takvim_olaylari.ders_var`, `yerine_gun`); olayın yılı tetikleyiciyle dolar; `takvim_durumu` şubenin yılını `sube_donem_id` ile bulur, yılın başlangıcını ve bitişini uygular, telafi gününü plana ek ders olarak koyar. Veri silmez; mevcut planlar aynen çıkar (5.5) |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -185,7 +186,7 @@ Rol sistemi yoktur; her kişinin profilinde üç alan vardır:
 | `yetki_dagit` | Zümre başkanı | Kendi zümresindeki kişilere **kendi sahip olduğu** yetkileri verip almak (13) |
 | `sube_yonet` | Zümre başkanı | Zümresindeki şubelerin kurumunu, öğretmenini, ders gününü, başlangıcını değiştirmek (13) |
 | `sube_kur` | Zümre başkanı, Kurum yöneticisi | Yönetici üyesi olduğu kurumda şube açmak, öğrenci listesi eklemek, şubeye ders ve öğretmen atamak (17). sube_yonet, kurum_yonet ve tam yetkili her kurumda yapar |
-| `takvim_yonet` | Koordinatör | Akademik takvime genel ya da kurum olayı eklemek/silmek (13) |
+| `takvim_yonet` | Koordinatör | Akademik takvimi yönetmek: genel ya da kurum olayı; 20 ile eğitim yılı (başlangıç, bitiş, etkin yıl, yeni yıl, silme) ve olay türleri (13, 20) |
 | `tanitim_yonet` | Zümre başkanı | Girişsiz ziyaretçinin gördüğü tanıtım anasayfasını yönetmek: bölüm aç/kapa, sıra, video, görsel, başarı, duyuru (16) |
 | `modul_yonet` | Yazılım geliştirici | Modül açıp kapamak, panel ve yeni yetki tanımlamak (13) |
 
@@ -316,7 +317,8 @@ kurum_gor ve kurum_yonet eklendi).
 | `geri_bildirim` | Öneri/istek; durum yeni/inceleniyor/yapildi; yanıt |
 | `islem_kaydi` | Yönetim işlemleri günlüğü |
 | `sistem` | Anahtar/değer (ör. `katalog_surumu`); herkes okur, yalnız RPC yazar |
-| `takvim_olaylari` | Akademik takvim olayı (13): tarih aralığı, tür (resmi_tatil, ara_tatil, yariyil, hava, zorunlu, etkinlik, diger), `ders_yok`, kapsam: genel (kurum ve şube boş), `kurum_id` ya da `sube_id` |
+| `takvim_olaylari` | Akademik takvim olayı (13): tarih aralığı (20 ile en çok 370 gün), tür (20 ile `takvim_turleri.kod`, yabancı anahtar), `ders_yok`, 20 ile `ders_var` (telafi: o gün ek ders, tek gün, ders_yok ile birlikte olmaz) ve `yerine_gun` (telafi yalnız o ders günündeki şubelere; boşsa kapsamdaki bütün şubeler), `donem_id` (20 ile tetikleyici başlangıcı kapsayan yıla bağlar), kapsam: genel (kurum ve şube boş), `kurum_id` ya da `sube_id` |
+| `takvim_turleri` | Olay türleri (20): `kod`, `ad`, `renk` (#rrggbb), `ders_yok` (yeni olayda hazır seçim), `sira`, `yerlesik` (8 yerleşik tür silinmez: resmi_tatil, ara_tatil, yariyil, hava, zorunlu, etkinlik, telafi, diger). Giriş yapan herkes okur, yazma yalnız RPC |
 | `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
 | `sistem_modulleri` | Modüller (13): ad, panel, gereken yetki, aktif, isteğe bağlı `https://` bağlantı, yerleşik. Kapalı modül sayfalarda gizlenir; `ogrenci_hesap` kapalıysa `ogrenci_hesaplari` yazımı tetikleyiciyle durur |
 
@@ -463,13 +465,19 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
   ayrıca o kurumun yöneticisi (kurum_gor + yönetici üyeliği); şube olayı o
   şubenin öğretmeni (sinif_yonet).
 - Paneller ve modüller (13): herkes (anon dahil) okur; yazma yalnız RPC.
+- Takvim yönetimi (20): `takvim_yoneticisi()` = aktif ve (tam yetkili ya da
+  takvim_yonet). Eğitim yılı ve olay türü yalnız RPC ile yazılır
+  (`takvim_donem_kaydet`, `takvim_donem_sil`, `takvim_tur_kaydet`,
+  `takvim_tur_sil`; hepsi işlem kaydına düşer). `takvim_turleri` giriş yapan
+  herkese okunur, anon okuyamaz.
 - Kurum şubeleri (17): `sube_kurum_oku` (kurumda şube kurabilen kurumun
   bütün şubelerini okur); `ogr_kurum_oku` / `ogr_kurum_yaz` (o şubelerin
   öğrencilerini okur, ekler, günceller, siler). Şube ekleme/atama yalnız RPC.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20`.
+20 canlıda değil (Fettah'ın onayını bekliyor). Önce yerel Postgres'te denendi (30 kontrol geçti; 20'den önce ve sonra iki şubenin planı aynı; iki kez çalıştırılabilir): yeni yıl eklenir, çakışan ya da ters tarihli yıl reddedilir; tek etkin yıl; etkin yıl kapatılamaz, silinemez; yoklamalı yıl silinmez; boş yıl olaylarıyla silinir; bitiş öne çekilince plan biter, başlangıç ileri alınınca ilk ders kayar; telafi (yalnız çarşamba) çarşamba şubesine ek ders koyar, cumartesi şubesine koymaz; tatile denk telafi tatili geçer; çok günlü telafi ve bilinmeyen tür reddedilir; tür eklenir, yerleşik tür yeniden adlandırılır ama silinmez, silinen türün olayları Diğer olur; öğretmen yıl ve tür değiştiremez, kendi şubesine telafi ekler; kurum yöneticisi yıl silemez; anon çağıramaz.
 19 canlıda (2026-12-18, Fettah'ın onayıyla; 8 şube ve 2 yoklama aynen duruyor; anon çağıramaz; Fettah'ta 2 kurum görünüyor). Önce yerel Postgres'te denendi: kurum yöneticisi sınıf kodunu değiştirir; öğretmen yalnız üyesi olduğu kurumun boş şubelerini görür; onaysız dersle alamaz; aldığı şubeyi ve öğrencilerini görür, ikinci kez alamaz; başka öğretmen aynı şubeyi alamaz, bırakamaz, kodunu değiştiremez; kurumda olmayan öğretmen hiçbir şey görmez; bırakınca şube boşa düşer; yoklamalı şube bırakılamaz; anon çağıramaz.
 18 canlıda (2026-12-18); kontrol: kendi öğretmeni profil, mesaj ve proje dosyasını okur; başka öğretmen üçünde de reddedilir, anon çağıramaz; giriş yoklaması ve mesajın okundu bilgisi değişmez; işlem kaydına düşer (geri alındı).
 17 canlıda (2026-12-18, Fettah'ın onayıyla; 8 mevcut şube ve yoklamalar aynen duruyor). Önce yerel Postgres'te denendi: kurum yöneticisi kendi kurumunda şube açar, başka kurumda açamaz; öğrenci ekler; kurumda olmayan öğretmeni atayamaz; atanan öğretmen şubeyi ve öğrencilerini görür, başkası göremez; yoklamalı şubenin dersi değişmez; dolu şube silinmez; anon çağıramaz; atanmamış şubeye öğrenci girişi yok. Tekrar çalıştırılabilir.
@@ -478,7 +486,7 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`20_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`21_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -502,6 +510,16 @@ bulmak ve geride kalmanın nedenini yazmak.
    kayip, kayip_liste, kayitsiz, bu_hafta, tahmini_bitis, yetmiyor,
    donem_sonu, haftalar[{tarih, no, durum, neden, tur}]}`; başlangıç
    yoksa `{baslangic_yok}`.
+
+20 ile değişenler: şubenin yılı `sube_donem_id` ile bulunur (şubenin
+kendi `donem_id`'si → başlangıcını kapsayan yıl → etkin yıl → en son yıl);
+ilk ders tarihi şubenin başlangıcı ile yılın başlangıcından sonra olanıdır,
+son ders yılın bitişidir. Kapsamdaki `ders_var` (telafi) olayının günü,
+`yerine_gun` boşsa ya da şubenin ders günüyse, ders tarihlerine eklenir ve
+sıradaki oturumu alır (tatile denk gelse de ders sayılır); satırda
+`telafi: true` ve `neden` olur. Bir haftada iki ders varsa yoklama sayısı
+o haftanın kaçıncı dersi olduğuyla karşılaştırılır. Dönüşe `donem_bas`
+eklendi; imza ve yetkiler aynı.
 
 Ekranda `daTakvim` (site.js) bunu çağırır; modül kapalıysa ya da 13 yoksa
 `{}` döner ve sayfa eski haftalık sayıma (`daPlanNo`) düşer.
@@ -622,9 +640,22 @@ Adres sonuna `#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açıl
   tıklanınca seçen özet tablo. Seçim `sessionStorage da_kurum_sec`),
   **Akademik takvim** (`bolumTakvimYonet`): pazartesiden başlayan aylık
   takvim, ay ileri/geri/Bugün, kapsam süzgeci (genel/kurum), olay türüne
-  göre renkli etiketler, yaklaşan olaylar. Güne tıklayınca pencere açılır:
+  göre renkli etiketler, yaklaşan olaylar. 20 canlıysa üstte etkin eğitim
+  yılı özeti (1. ve 2. dönem genel yarıyıl tatilinden çıkarılır, yılın
+  başı/sonu düğmeleri) ve açılır kutular: **Eğitim yılı** (her yılın adı,
+  başlangıcı, bitişi, etkin seçimi, Kaydet/Sil, yeni yıl satırı), **Olay
+  türleri ve renkleri** (renk, ad, yeni olayda ders yok, sıra; yerleşik
+  olmayan silinir, yeni tür satırı; yalnız takvim_yonet ve tam yetki) ve
+  **Bu yılın bütün olayları** (tarih, tür, kapsam, derse etkisi, Sil).
+  Açık kutular yeniden çizimde açık kalır (`TK.acik`). Takvimde yıl dışı
+  günler gri çizgili, yılın başladığı ve bittiği gün etiketli, telafi günü
+  yeşil. Renk ve tür adı `takvim_turleri`nden gelir; tablo yoksa yerleşik
+  liste (`OLAY_AD`) kullanılır ve eski düzen çalışır. Güne tıklayınca pencere açılır:
   o günün ders var/yok durumu, olayların düzenleme formu (ad, tür, başlangıç,
-  bitiş, kapsam, ders yok) ve yeni olay ekleme. Yazma yetkisi RLS'de
+  bitiş, kapsam, ders yok; 20 ile **Derse etkisi**: ders yapılmaz / ders
+  saatini etkilemez / telafi: bu gün ek ders, telafide "Hangi şubeler"
+  bütün şubeler ya da yalnız bir ders gününün şubeleri) ve yeni olay ekleme.
+  Tür seçilince türün hazır etkisi gelir; telafi tek gündür. Yazma yetkisi RLS'de
   (`takvim_yazabilir`): genel olay takvim_yonet ya da tam yetki, kurum
   olayı ayrıca o kurumun yöneticisi; yetkisiz kişi salt okur. Şube olayları
   burada değişmez (Sınıflarım > Takvim planı). Seçim `sessionStorage da_takvim`.
@@ -1053,7 +1084,12 @@ kurumdaki ders/şube kartları ve **Kendine şube al** / **Bir şubeyi bırak**
 planında "‹ Derslerim" o kuruma döner.
 
 Yeni tablo yok; 13'teki `takvim_durumu` (5.5) ile `subeler`, `oturumlar`,
-`donemler`, `takvim_olaylari` kişinin kendi RLS kurallarıyla okunur.
+`donemler`, `takvim_olaylari`, `takvim_turleri` (20, tür adları) kişinin kendi
+RLS kurallarıyla okunur. Şubenin yılı veritabanıyla aynı sırayla bulunur
+(şubenin yılı → başlangıcını kapsayan yıl → etkin yıl). Telafi satırı
+tabloda "Telafi" etiketiyle durur, dönem haftası sayılmaz; başka ders
+gününün telafisi olay listesinde gösterilmez. Sınıflarım › Takvim planı
+da telafi satırını etiketler.
 - **Üst kart**: ders, şube, kurum, ders günü, başlama tarihi, dönem;
   "Ders bitti / yoklama" (`sinif.html?sube=…&sekme=bitti`), ders sayfası,
   yazdır. Başlama tarihi yoksa Sınıflarım › Ayarlar'a yönlendirir.
@@ -1136,8 +1172,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Devam et'te dosyayı indirip elle yükleme yerine TurboWarp'ta doğrudan
   açma: kısa ömürlü tek kullanımlık kod + Edge Function ile `project_url`
   denenebilir (doğrulanmadı).
-- Takvime toplu olay girişi (ör. il genelinde kar tatili için tek tıkla
-  bütün kurumlar) ve dönem tarihlerinin panelden değiştirilmesi.
+- Takvime toplu olay girişi (ör. aynı olayı seçilen birkaç kuruma tek
+  seferde; bütün kurumlar için genel olay zaten var).
 
 - Dijital portfolyo (öğrenci ürünleri) modülü.
 - Koordinatör için yazdırılabilir dönem raporu (PDF).
@@ -1153,6 +1189,14 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-18** · **Koordinatör akademik takvimi tamamen özelleştirir**
+  (`supabase/20_takvim_yonetimi.sql` canlıda değil, `js/hesap.js`,
+  `js/plan.js`, `js/sinif.js`, `css/site.css`): Akademik takvim bölümünde
+  eğitim yılı başlangıcı ve bitişi değişir, yeni yıl eklenir, etkin yıl
+  seçilir, boş yıl silinir; olay türleri adı ve rengiyle eklenir,
+  değiştirilir, silinir; olaylara telafi (ek ders) günü eklenir; yılın
+  bütün olayları tek listede. Derslerim planı yılın tarihlerine ve telafi
+  günlerine göre hesaplanır (4.1, 5, 5.5, 6.1, 6.11).
 - **2026-12-18** · **Şubeler yalnız şube ve öğrenci; öğretmen şubeyi
   Derslerim'den kendine alır** (`js/subeler.js`, `js/plan.js`,
   `js/sinif.js`, `css/site.css`, `supabase/19_ogretmen_sube_al.sql`

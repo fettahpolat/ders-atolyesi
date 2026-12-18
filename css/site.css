@@ -1143,6 +1143,31 @@ body.yanli>main,body.yanli>.wrap{flex:1 0 auto;width:100%}
 .tk-olay label.kutu-satir,.tk-yeni label.kutu-satir{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
 .tk-yeni{border-top:1px dashed var(--line2);padding-top:12px;margin-top:6px}
 .tk-yeni .ogr-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+/* 20: telafi, eğitim yılı dışı, yıl sınırı, ayar panelleri */
+.tk-cip.tel{border-left-width:3px;border-left-style:double;font-weight:600}
+.tk-cip.tk-sinir{background:#0f1b2d;color:#fff;border-left-color:#0f1b2d}
+.tk-cip.tk-inl{display:inline-block;max-width:180px}
+.tk-gun.tel{background:#eefaf7}
+.tk-gun.dd{background:repeating-linear-gradient(135deg,#f4f6f9 0 6px,#eceff3 6px 12px);color:#94a3b8}
+.tk-durum.tel{background:#e3f5f1;color:#0f5a52}
+.tk-yilsatir{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:4px 0 10px}
+.tk-yil{margin:0;font-size:14.5px}
+.tk-yil small{color:var(--mut)}
+.tk-yildug{display:flex;gap:6px}
+.tk-ayar{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;background:#fbfcfd}
+.tk-ayar > summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style-position:inside}
+.tk-ayar[open] > summary{border-bottom:1px solid var(--line)}
+.tk-ayar > :not(summary){margin:10px 12px}
+.tk-tab{width:100%;border-collapse:collapse;font-size:14px}
+.tk-tab th{text-align:left;font-size:12.5px;color:var(--mut);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tk-tab td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tk-tab input[type=text],.tk-tab input[type=date],.tk-tab input[type=number]{padding:6px 8px;border:1px solid var(--line2);border-radius:6px;font:inherit;font-size:14px;color:var(--ink);max-width:100%}
+.tk-tab input[type=color]{width:40px;height:32px;padding:0;border:1px solid var(--line2);border-radius:6px;background:#fff}
+.tk-tab .tk-sira{width:70px}
+.tk-tab .tk-dug{white-space:nowrap;text-align:right}
+.tk-tab .tk-dug .btn{margin-left:4px}
+.tk-tab label.kutu-satir{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tk-olay label.tk-yerine[hidden]{display:none}
 
 /* ---------- kurum duzenleme (panel) ---------- */
 .kurum-secici{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 14px}
@@ -1184,6 +1209,7 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 @media (max-width:640px){
   .tk-gun{min-height:60px;padding:3px}
   .tk-cip{font-size:0;height:6px;padding:0;border-left-width:0;border-radius:3px}
+  .tk-izgara .tk-cip{background:var(--tkr,#94a3b8)!important}
   .tk-renk .tk-cip{font-size:11.5px;height:auto;padding:2px 6px;border-left-width:3px}
   .tk-fazla{font-size:10px}
   .tk-filtre{margin-left:0;width:100%}
@@ -1308,6 +1334,7 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .dp-chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;background:#eef2f7;color:#475569}
 .dp-chip.ok{background:#dcfce7;color:#166534}.dp-chip.uyar{background:#fee2e2;color:#991b1b}
 .dp-chip.bu{background:#dbeafe;color:#1e40af}.dp-chip.tatil{background:#fef3c7;color:#92400e}
+.dp-chip.tel{background:#ccfbf1;color:#115e59}
 .dp-olay{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
 .dp-olay li{border:1px solid var(--line,#ddd);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
 .dp-olay small{color:var(--muted,#5b6b7f)}
