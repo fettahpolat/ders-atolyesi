@@ -93,7 +93,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/20_takvim_yonetimi.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Koordinatörün takvimi tamamen özelleştirmesi: eğitim yılı ekle/değiştir/sil, etkin yıl (`takvim_donem_kaydet`, `takvim_donem_sil`); düzenlenebilir olay türleri `takvim_turleri` (ad, renk, varsayılan ders yok; `takvim_tur_kaydet`, `takvim_tur_sil`); telafi günü (`takvim_olaylari.ders_var`, `yerine_gun`); olayın yılı tetikleyiciyle dolar; `takvim_durumu` şubenin yılını `sube_donem_id` ile bulur, yılın başlangıcını ve bitişini uygular, telafi gününü plana ek ders olarak koyar. Veri silmez; mevcut planlar aynen çıkar (5.5) |
 | `supabase/21_odev_mesaj_istek_denetim.sql` | Canlıda (2026-12-19, Fettah'ın el yazısı talimatlarıyla ve onayıyla). Yeni tablolar (yalnız RPC ile): `odevler`, `odev_teslim`, `klavye_sonuc`, `personel_mesajlar`; `geri_bildirim`'e `tur` (istek/oneri/sorun) ve `ogrenci_id` (öğrenci de gönderir); `ogrenciyi_gorur_mu`; 18'deki öğrenci görünümü şubeyi gören yöneticiye salt okunur açılır, öğrenci–öğretmen mesajları yine yalnız şubenin öğretmenine (`gizli`); `yon_*` denetim RPC'leri; `ogt_toplu_mesaj`; `pm_*`; MEB takviminden 3 eksik işaret. Hiçbir satır silinmez (6.14) |
 | `supabase/22_takvim_duzeltme.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). `takvim_donem_kaydet` içindeki etkin yıl satırına WHERE eklenir: Supabase API bağlantısı (safeupdate) WHERE'siz UPDATE/DELETE'i reddettiği için eğitim yılı kaydedilmiyordu. Yalnız fonksiyon yenilenir |
-| `supabase/23_yonetici_takip.sql` | **Canlıda değil (Fettah'ın onayını bekliyor).** Yönetici ders takibi: `subeler.kontenjan`, `subeler.ders_saati` (boş başlar); yeni tablolar (yalnız RPC ile) `yedek_ogrenciler`, `sinavlar`, `sinav_puanlari`; `sinav` modülü; RPC `takip_ozet`, `takip_sube`, `takip_sube_ayar`, `takip_yedek_kaydet`, `takip_yedek_durum`, `takip_yedek_al`, `ogt_sinav_kaydet`, `ogt_sinav_kaldir`, `ogt_sinavlar`, `ogt_sinav_puanlar`, `ogt_sinav_puan_kaydet`. Hiçbir satır silinmez, mevcut veri değişmez (6.15) |
+| `supabase/23_yonetici_takip.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). Yönetici ders takibi: `subeler.kontenjan`, `subeler.ders_saati` (boş başlar); yeni tablolar (yalnız RPC ile) `yedek_ogrenciler`, `sinavlar`, `sinav_puanlari`; `sinav` modülü; RPC `takip_ozet`, `takip_sube`, `takip_sube_ayar`, `takip_yedek_kaydet`, `takip_yedek_durum`, `takip_yedek_al`, `ogt_sinav_kaydet`, `ogt_sinav_kaldir`, `ogt_sinavlar`, `ogt_sinav_puanlar`, `ogt_sinav_puan_kaydet`. Hiçbir satır silinmez, mevcut veri değişmez (6.15) |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -422,7 +422,7 @@ kurum yöneticisini de kapsar.
 - `sube_ata(p_sube, p_ogretmen, p_ders, p_baslangic, p_ders_gunu)`.
 - `kurum_sube_sil(p_sube)`: yalnız boş şube.
 
-23 ile gelenler (6.15, **canlıda değil**):
+23 ile gelenler (6.15, canlıda):
 
 - Okuma (şubeyi gören: `subeyi_gorur_mu`): `takip_ozet(p_kurum)` (yalnız `denetci_mi`; kurumun
   bütün şubeleri + `takip_sube_sayilari` özeti), `takip_sube(p_sube)` (konular: kazanım =
@@ -506,7 +506,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 ### 5.4 SQL çalıştırma sırası
 
 Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23`.
-23 canlıda değil (Fettah'ın onayını bekliyor). Yerel Postgres'te 01–23 sırayla ve 23 iki kez çalıştı; deneme: öğretmen kendi şubesine sınav açar, puan girer, en yüksekten büyük puan reddedilir; öğretmen kontenjan değiştiremez, takip_ozet çağıramaz ama yedek ekler ve yedeğin telefonunu görür; başka öğretmen şubeyi göremez, sınav/yedek ekleyemez; koordinatör (tum_gor) özeti ve ayrıntıyı görür, yedek telefonunu görmez, kontenjan/yedek/puan yazamaz; sube_kur'suz kurum yöneticisi görür, yazamaz; sube_kur'lu kurum yöneticisi kontenjan girer, yedeği şubeye alır (Ö05 kodu, PIN kendiliğinden), alınan yedek ikinci kez alınamaz; zümre başkanı (sube_yonet) yazar, yedeği vazgeçti yapar; kısa veli telefonu reddedilir; kaldırılan sınav özetten düşer; anon hiçbir RPC'yi ve tabloyu okuyamaz.
+23 canlıda (2026-12-19, Fettah'ın onayıyla; 10 şube, 117 öğrenci, 4 yoklama aynen duruyor, öğrenci ve şube özetleri uygulamadan önceki ile aynı; anon ve authenticated yeni tablolara doğrudan erişemez, yardımcılar dışarı kapalı; Fettah hesabıyla geri alınan canlı denemede 5A'ya sınav açıldı, puan girildi, kontenjan 16 ve ders saati 2 yazıldı, yedek eklenip şubeye alındı (Ö17), özet doğru hesaplandı; deneme sonrası test verisi kalmadı). Yerel Postgres'te 01–23 sırayla ve 23 iki kez çalıştı; deneme: öğretmen kendi şubesine sınav açar, puan girer, en yüksekten büyük puan reddedilir; öğretmen kontenjan değiştiremez, takip_ozet çağıramaz ama yedek ekler ve yedeğin telefonunu görür; başka öğretmen şubeyi göremez, sınav/yedek ekleyemez; koordinatör (tum_gor) özeti ve ayrıntıyı görür, yedek telefonunu görmez, kontenjan/yedek/puan yazamaz; sube_kur'suz kurum yöneticisi görür, yazamaz; sube_kur'lu kurum yöneticisi kontenjan girer, yedeği şubeye alır (Ö05 kodu, PIN kendiliğinden), alınan yedek ikinci kez alınamaz; zümre başkanı (sube_yonet) yazar, yedeği vazgeçti yapar; kısa veli telefonu reddedilir; kaldırılan sınav özetten düşer; anon hiçbir RPC'yi ve tabloyu okuyamaz.
 22 canlıda (2026-12-19, Fettah'ın onayıyla; geri alınan denemede takvim_yonet hesabı başlangıcı 5 Ekim'e aldı, cumartesi şubesinin planı 14'ten 11'e indi, yeni yıl eklendi, etkin yapıldı, geri dönüldü, silindi; canlı veri değişmedi). Neden: canlıda eğitim yılı Kaydet'i "UPDATE requires a WHERE clause" ile reddediliyordu. **Kural:** Supabase API'den çağrılan fonksiyonlarda her UPDATE/DELETE'te WHERE olmalı (`authenticator` rolünde `safeupdate` yüklü; yerel Postgres'te yok, denemede görünmez; `on conflict do update` etkilenmez).
 21 canlıda (2026-12-19). Canlıda geri alınan denemede 37 kontrol geçti: öğretmen kendi şubesine ödev verir, öğrenci jetonla görür ve teslim eder, öğretmen "tamam" deyince öğrenci yeniden teslim edemez; başka öğretmen ödevi göremez, kaldıramaz, toplu mesaj atamaz; istek gönderilir, öğrenci de gönderir, istek listesini yalnız oneri_yonet görür; anon personel RPC'lerini çağıramaz; ekip mesajı gider, alıcı okuyunca okunmamış 0 olur; zümre başkanı başkasının şubesindeki öğrencinin profilini ve denetim ayrıntısını görür ama mesajları `gizli` gelir, o şubeye ödev veremez; klavye sonucunda ders adı temizlenir; takvime 3 işaret eklenir. Deneme sonrası tablolarda test verisi kalmadığı doğrulandı.
 20 canlıda (2026-12-18, Fettah'ın onayıyla; 10 şubenin planı uygulamadan önceki ile birebir aynı; 11 olay ve 2 yoklama duruyor, hepsi 2026-2027 yılına bağlı; 8 yerleşik tür; anon RPC'leri ve tür tablosunu okuyamaz; takvim_yonet olan hesap tür ekleyebildi (deneme geri alındı)). Önce yerel Postgres'te denendi (30 kontrol geçti; 20'den önce ve sonra iki şubenin planı aynı; iki kez çalıştırılabilir): yeni yıl eklenir, çakışan ya da ters tarihli yıl reddedilir; tek etkin yıl; etkin yıl kapatılamaz, silinemez; yoklamalı yıl silinmez; boş yıl olaylarıyla silinir; bitiş öne çekilince plan biter, başlangıç ileri alınınca ilk ders kayar; telafi (yalnız çarşamba) çarşamba şubesine ek ders koyar, cumartesi şubesine koymaz; tatile denk telafi tatili geçer; çok günlü telafi ve bilinmeyen tür reddedilir; tür eklenir, yerleşik tür yeniden adlandırılır ama silinmez, silinen türün olayları Diğer olur; öğretmen yıl ve tür değiştiremez, kendi şubesine telafi ekler; kurum yöneticisi yıl silemez; anon çağıramaz.
@@ -1288,8 +1288,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 8. Açık işler
 
-- 23 (ders takibi, sınav, yedek, kontenjan) canlıya alınacak (Fettah'ın onayı). Sonra her
-  şubeye kontenjan ve ders saati girilmeli; girilmezse saat ve kontenjan önerisi "girilmedi" görünür.
+- Her şubeye kontenjan ve ders saati girilmeli (Ders takibi › şube › "Kontenjan ve ders saati");
+  girilmezse saat ve kontenjan önerisi "girilmedi" görünür.
 - Öğrencinin şubeden ayrılış tarihi (kontenjan azalmasını zamana göre görmek için).
 - Öğrencinin kendi sınav puanlarını portfolyoda görmesi (istenmedi).
 
@@ -1325,7 +1325,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-19** · **Yönetici ders takibi** (`supabase/23_yonetici_takip.sql` canlıda değil,
+- **2026-12-19** · **Yönetici ders takibi** (`supabase/23_yonetici_takip.sql` canlıda,
   `takip.html`, `js/takip.js`, `js/odev.js` Sınavlar sekmesi, `js/site.js` menü "Ders takibi" ve
   "Ödev ve sınav", `css/site.css` `.tk-*`, `kaynak/build.py` `build_takip`): hangi öğretmen
   hangi şubede hangi dersi kaç saat işledi, plana göre geride/ileride, kazanımlar, ödevler,
