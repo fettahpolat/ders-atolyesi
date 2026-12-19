@@ -796,6 +796,20 @@
       '</section>';
     }
 
+    /* Öğretmenin girdiği Tinkercad sınıf kodu ve kullanıcı adı: profilin üstünde, kopyalanıp tek tıkla girilir */
+    function tinkercadKart(P) {
+      if (!daModulAcik(S.moduller, 'ogrenci_hesap')) return '';
+      var hs = P.hesap || {}, kod = hs.tinkercad_sinif_kodu || (P.sube && P.sube.tinkercad_sinif_kodu) || '', ad = hs.tinkercad_takma_ad || '';
+      if (!kod && !ad) return '';
+      return '<div class="tk-kart">' +
+        '<b class="tk-bas">🧱 Tinkercad sınıfım</b>' +
+        '<span class="tk-alan">Sınıf kodu: ' + (kod ? '<code>' + hx(kod) + '</code> <button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(kod) + '" data-etiket="Tinkercad sınıf kodu">Kopyala</button>' : '<span class="pbos">öğretmenin henüz girmedi</span>') + '</span>' +
+        '<span class="tk-alan">Kullanıcı adım: ' + (ad ? '<code>' + hx(ad) + '</code> <button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(ad) + '" data-etiket="Tinkercad kullanıcı adın">Kopyala</button>' : '<span class="pbos">öğretmenin henüz girmedi</span>') + '</span>' +
+        (kod ? '<button class="btn primary" type="button" data-a="tk-hizli">Tinkercad\'e gir ↗</button>' : '') +
+        '<small class="tk-not">Tinkercad\'e gir düğmesi sınıfının giriş ekranını açar ve kullanıcı adını kopyalar; açılan kutuya yapıştırman yeter.</small>' +
+      '</div>';
+    }
+
     function profilHtml() {
       var P = S.profil;
       var yk = P.yoklama || {}, kz = P.kazanim || {}, pr = P.projeler || [], hs = P.hesap || {};
@@ -819,7 +833,7 @@
           '<span style="flex:1"></span>' +
           (P.sube.guncel_kod ? '<a class="btn primary" href="' + hx(P.sube.guncel_kod) + '.html">Bu Haftanın Dersi (Oturum ' + P.sube.guncel_no + ')</a>' : '') +
           (daModulAcik(S.moduller, 'mesaj') ? '<button class="btn msj-bas" type="button" data-a="sekme" data-s="mesaj" data-kaydir="1">💬 Öğretmenime Yaz' + msjRozetHtml() + '</button>' : '') +
-          (tkVar ? '<button class="btn" type="button" data-a="tk-hizli">🧱 Tinkercad’e Gir ↗</button>' : '') +
+          (tkVar && !tinkercadKart(P) ? '<button class="btn" type="button" data-a="tk-hizli">🧱 Tinkercad’e Gir ↗</button>' : '') +
           '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>' +
         '</div>' +
         '<div class="psay" style="margin-top:14px">' +
@@ -833,6 +847,7 @@
           '</div>' +
           '<div><b>' + pr.length + '</b>Portfolyo Projesi <small>' + (rozetSayi ? '★ ' + rozetSayi + ' rozet' : 'ilk projeni ekle!') + '</small></div>' +
         '</div>' +
+        tinkercadKart(P) +
       '</section>';
 
       var sekmeler = '<div class="psekme">' +

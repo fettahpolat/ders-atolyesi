@@ -717,7 +717,7 @@ sekme çubuğu kalktı. Üstte tek satır: **Şube** açılır menüsü (kuruma 
 (gün, bu haftaki oturum, öğrenci sayısı, son ders tarihi), sağda o haftanın
 Tahta sunumu / Sunumum bağlantıları ve **İşlemler ▾** düğmesi. Menü üç
 grup: Ders (Ders bitti, Yoklama, Konu kazanımı, Sunumlar, Sınıf defteri),
-Öğrenciler (Öğrenciler, Mesajlar, Portfolyolar), Şube (Takvim planı,
+Öğrenciler (Öğrenciler, Tinkercad bilgileri, Mesajlar, Portfolyolar), Şube (Takvim planı,
 **Şube ayarları ve ilerleme** = eski ilerleme kutusu: oturum, başlama
 tarihi, ders günü, sınıf kodu, Tinkercad kodu; **Şube aç / ata** = 17'den beri Şubeler sayfasına yönlendirme, 4.5). Menü
 dışarı tıklayınca ya da Esc ile kapanır. Seçili bölümün adı içerik kartının
@@ -769,6 +769,17 @@ yoksa Öğrenciler.
   yoklama korunur.
 - **Öğrenciler**, **Yoklama**, **Konu kazanımı**: ayrı ayrı düzenleme
   (eski ekranlar).
+- **Tinkercad bilgileri** (`tinkercad`, sinif_yonet, 2026-12-19,
+  `bolumTinkercad`): üstte şubenin Tinkercad sınıf kodu (kaydet, kopyala,
+  Tinkercad sınıfı ↗); altta şubenin aktif öğrencileri tek tabloda, her
+  birine Tinkercad kullanıcı adı (takma ad) kutusu. **Tümünü kaydet**
+  yalnız değişen satırları `ogrenci_hesaplari`'na `upsert` eder ve yalnız
+  `tinkercad_takma_ad` gönderir (Scratch ve diğer alanlar olduğu gibi
+  kalır). **Listeyi kopyala**: sınıf kodu + "Ad (kod): kullanıcı adı"
+  satırları. Sekme `ogrenci_hesap` modülü kapalıysa ya da tablo/kolon
+  okunamazsa (`V.hesapVar`, `V.tkSubeVar`) gizlenir. Veritabanı değişikliği
+  yoktur (alanlar 12'den beri var). Şube ayarlarındaki Tinkercad kodu
+  kutusu artık şubenin öğrenci sınıf kodu olmasa da görünür.
 - **Sınıf defteri**: şubenin bütün ders kayıtları, yeniden eskiye: tarih,
   oturum, gelen/toplam, işlendi rozeti, kazanım ve etkinlik metni (oturum
   içeriğindeki `notebook`; PostgREST `notebook:icerik->notebook`), tek tek
@@ -807,6 +818,14 @@ yoksa Öğrenciler.
   (kullanıcı adı ve şifre için Göster/Kopyala, scratch.mit.edu düğmesi),
   böylece öğrenci sekme değiştirmeden şifresine bakar. Modül kapalıysa
   şerit görünmez.
+
+- **Tinkercad kartı** (2026-12-19, `tinkercadKart`): profil başlığında,
+  sayaçların altında "🧱 Tinkercad sınıfım" kartı: sınıf kodu (öğrencinin
+  kendi kodu yoksa şubenin kodu) ve öğretmenin girdiği kullanıcı adı, ikisi
+  için Kopyala, "Tinkercad'e gir ↗" (`tk-hizli`: `tinkercad.com/joinclass/<kod>`
+  açar, kullanıcı adını panoya kopyalar). İkisi de boşsa ya da modül
+  kapalıysa kart çıkmaz; kart varken başlıktaki eski Tinkercad düğmesi
+  gizlenir. Stil `kaynak/build.py` içindeki `.tk-kart`.
 
 ### 6.5.1 Kaydet ve Devam et (`js/ogrenci.js`)
 
@@ -1251,6 +1270,14 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-19** · **Tinkercad sınıf kodu ve öğrenci kullanıcı adları**
+  (`js/sinif.js`, `js/ogrenci.js`, `kaynak/build.py`; veritabanı değişikliği
+  yok): Sınıflarım › İşlemler › Tinkercad bilgileri sekmesinde öğretmen
+  şubenin Tinkercad kodunu ve bütün öğrencilerin Tinkercad kullanıcı
+  adlarını tek ekranda girer ve günceller (6.3). Öğrenci profilinin
+  üstünde Tinkercad kartı: kod, kullanıcı adı, Kopyala ve tek tıkla giriş
+  (6.5).
 
 - **2026-12-19** · **Eğitim yılı kaydedilmiyordu** (`supabase/22_takvim_duzeltme.sql`
   canlıda, `supabase/20_takvim_yonetimi.sql` yeni kurulum için

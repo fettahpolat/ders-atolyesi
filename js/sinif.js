@@ -220,6 +220,7 @@ function initSinif() {
   function sekmeListesi() {
     var prSay = (V.projeler || []).filter(function (p) { return p.sube_id === S.sube; }).length;
     return [['bitti', 'Ders bitti', ['yoklama_al', 'kazanim_gir']], ['ogr', 'Öğrenciler', null],
+      ['tinkercad', 'Tinkercad bilgileri', ['sinif_yonet']],
       ['mesaj', 'Mesajlar' + (msjOkunmamis(S.sube) ? ' <span class="msj-say">' + msjOkunmamis(S.sube) + '</span>' : ''), null],
       ['yok', 'Yoklama', ['yoklama_al']], ['kaz', 'Konu kazanımı', ['kazanim_gir']],
       ['portfolyo', 'Portfolyolar' + (prSay ? ' (' + prSay + ')' : ''), null],
@@ -230,6 +231,7 @@ function initSinif() {
         var m = { portfolyo: 'portfolyo', sunum: 'sunumlar', takvim: 'takvim' }[t[0]];
         if (t[0] === 'takvim' && V.olaylar == null) return false;
         if (t[0] === 'mesaj') return V.msjOzet != null && daModulAcik(V.moduller, 'mesaj');
+        if (t[0] === 'tinkercad') return V.hesapVar && V.tkSubeVar && daModulAcik(V.moduller, 'ogrenci_hesap');
         return !m || daModulAcik(V.moduller, m);
       });
   }
@@ -308,7 +310,7 @@ function initSinif() {
         return '<a class="btn" href="sunum.html?id=' + x.id + '" title="' + hx(x.baslik) + '">' + (x.ogretmen_id === P.id ? 'Sunumum' : 'Paylaşılan sunum') + '</a>';
       }).join('');
   }
-  var MENU_GRUP = [['Ders', ['bitti', 'yok', 'kaz', 'defter', 'sunum']], ['Öğrenciler', ['ogr', 'mesaj', 'portfolyo']], ['Şube', ['takvim', 'ayar', 'yeni']]];
+  var MENU_GRUP = [['Ders', ['bitti', 'yok', 'kaz', 'defter', 'sunum']], ['Öğrenciler', ['ogr', 'tinkercad', 'mesaj', 'portfolyo']], ['Şube', ['takvim', 'ayar', 'yeni']]];
   function islemMenusu() {
     var l = sekmeListesi();
     if (!sube()) l = l.filter(function (t) { return t[0] === 'yeni'; });
@@ -403,7 +405,7 @@ function initSinif() {
       var sAd = (sekL.find(function (t) { return t[0] === S.sekme; }) || [])[1] || '';
       h.push('<section class="pkart"><div class="pbas sb-bas"><h2>' + sAd + '</h2><small class="pbos">' + hx(s.ad) + ' · ' + hx(ders(s.ders_id).ad) +
         (cokKurumlu() && kurumAd(s.kurum_id) ? ' · ' + hx(kurumAd(s.kurum_id)) : '') + '</small></div>' +
-        (S.sekme === 'ogr' ? bolumOgr() : S.sekme === 'yok' ? bolumYok() : S.sekme === 'kaz' ? bolumKaz()
+        (S.sekme === 'ogr' ? bolumOgr() : S.sekme === 'tinkercad' ? bolumTinkercad(s) : S.sekme === 'yok' ? bolumYok() : S.sekme === 'kaz' ? bolumKaz()
           : S.sekme === 'bitti' ? bolumBitti() : S.sekme === 'portfolyo' ? bolumPortfolyo() : S.sekme === 'sunum' ? bolumSunum()
           : S.sekme === 'takvim' ? bolumTakvim() : S.sekme === 'mesaj' ? bolumMesaj() : S.sekme === 'ayar' ? bolumIlerleme(s)
           : S.sekme === 'yeni' ? yeniSubeFormu(acik) : bolumDefter()) + '</section>');
@@ -431,16 +433,16 @@ function initSinif() {
         '<b>Öğrenci Sınıf Kodu:</b> <span class="kod-kutu">' + hx(s.sinif_kodu) + '</span>' +
         '<button class="btn" type="button" data-kopya="' + hx(s.sinif_kodu) + '">Kodu Kopyala</button>' +
         (daYetki(P, 'sinif_yonet') ? '<button class="btn" type="button" data-a="kod-yenile">Kodu Değiştir</button>' : '') +
-        '<a class="btn" href="portfolyo.html" target="_blank" rel="noopener">Öğrenci Girişi ↗</a></div>' +
-        (V.tkSubeVar && daYetki(P, 'sinif_yonet')
+        '<a class="btn" href="portfolyo.html" target="_blank" rel="noopener">Öğrenci Girişi ↗</a></div>'
+      : '';
+    kodKutu += (V.tkSubeVar && daYetki(P, 'sinif_yonet')
           ? '<div class="ad-duzen" style="margin-top:8px">' +
             '<label style="display:inline-flex;align-items:center;gap:6px"><b>🧱 Tinkercad Sınıf Kodu:</b> ' +
             '<input type="text" id="ilr-tk-kod" maxlength="32" style="width:170px;text-transform:uppercase;font-weight:700;letter-spacing:.06em" placeholder="Örn. ABCD-1234-EFGH" value="' + hx(s.tinkercad_sinif_kodu || '') + '"></label>' +
             '<button class="btn" type="button" data-a="tk-kod-kaydet">Tinkercad Kodunu Kaydet</button>' +
             (tkTemiz ? '<a class="btn" href="https://www.tinkercad.com/joinclass/' + encodeURIComponent(tkTemiz) + '" target="_blank" rel="noopener">Tinkercad Sınıfı ↗</a>' : '') +
-            '<small class="pbos">Buraya yazdığın kod bu şubedeki tüm öğrencilerin paneline otomatik yansır.</small></div>'
-          : '')
-      : '';
+            '<small class="pbos">Buraya yazdığın kod bu şubedeki tüm öğrencilerin paneline otomatik yansır. Öğrencilerin kullanıcı adları için: İşlemler › Tinkercad bilgileri.</small></div>'
+          : '');
     return '<div class="ilerleme"><div class="ad-duzen"><b>Bu hafta:</b> ' +
       '<button class="btn" type="button" data-a="ilerle" data-y="-1" title="Bir oturum geri"' + (!go || go.no <= (k[0] || {}).no ? ' disabled' : '') + '>◀ Geri</button>' +
       '<select id="ilr-oturum" aria-label="Şu anki oturum"><option value="">Oturum seç</option>' + k.map(function (o) {
@@ -614,6 +616,33 @@ function initSinif() {
     }
     return out;
   }
+  /* ---------- Tinkercad bilgileri: şubenin sınıf kodu + her öğrencinin Tinkercad kullanıcı adı (takma ad) tek tabloda */
+  function bolumTinkercad(s) {
+    var liste = subeOgr(true), tkTemiz = (s.tinkercad_sinif_kodu || '').replace(/[^A-Za-z0-9]/g, '');
+    var dolu = liste.filter(function (o) { return ((V.hesaplar || {})[o.id] || {}).tinkercad_takma_ad; }).length;
+    var kodBol = '<div class="ekle-kutu" style="display:block">' +
+      '<div class="ad-duzen"><label style="display:inline-flex;align-items:center;gap:6px"><b>Tinkercad sınıf kodu</b> ' +
+        '<input type="text" id="ilr-tk-kod" maxlength="32" style="width:190px;text-transform:uppercase;font-weight:700;letter-spacing:.06em" placeholder="Örn. ABCD1234EFGH" value="' + hx(s.tinkercad_sinif_kodu || '') + '"></label>' +
+        '<button class="btn primary" type="button" data-a="tk-kod-kaydet">Kodu kaydet</button>' +
+        (tkTemiz ? '<button class="btn" type="button" data-kopya="' + hx(s.tinkercad_sinif_kodu) + '">Kopyala</button>' +
+          '<a class="btn" href="https://www.tinkercad.com/joinclass/' + encodeURIComponent(tkTemiz) + '" target="_blank" rel="noopener">Tinkercad sınıfı ↗</a>' : '') +
+      '</div><small class="pbos">Kodu Tinkercad\'de sınıfının sayfasından alırsın. Kaydedince bu şubedeki her öğrenci kendi panelinde görür.</small></div>';
+    if (!liste.length) return kodBol + '<p class="note">Bu şubede henüz öğrenci yok. Öğrenciler sekmesinden ekleyebilirsin.</p>';
+    var satir = liste.map(function (o) {
+      var hs = (V.hesaplar || {})[o.id] || {};
+      return '<tr><td><b>' + hx(ogrTamAd(o)) + '</b> <small style="color:var(--mut,#667)">(' + hx(o.etiket) + ')</small></td>' +
+        '<td><input type="text" data-tk-ad="' + o.id + '" data-eski="' + hx(hs.tinkercad_takma_ad || '') + '" maxlength="80" value="' + hx(hs.tinkercad_takma_ad || '') + '" placeholder="Tinkercad kullanıcı adı" style="width:100%;max-width:260px"></td>' +
+        '<td>' + (hs.tinkercad_takma_ad ? '<span class="rozet ok">Kayıtlı</span>' : '<span class="pbos">Boş</span>') + '</td></tr>';
+    }).join('');
+    return kodBol +
+      '<div class="ad-duzen" style="margin:14px 0 8px"><b>Öğrencilerin Tinkercad kullanıcı adları</b> <span class="rozet">' + dolu + ' / ' + liste.length + ' kayıtlı</span>' +
+        '<span style="flex:1"></span>' +
+        '<button class="btn" type="button" data-a="tk-liste-kopya">Listeyi kopyala</button>' +
+        '<button class="btn primary" type="button" data-a="tk-adlar-kaydet">Tümünü kaydet</button></div>' +
+      '<p class="note" style="margin-top:0">Tinkercad\'de sınıfına eklediğin öğrencinin takma adını (nickname) buraya yaz. Öğrenci kendi panelinde sınıf kodunu ve bu adı görür, tek tıkla sınıfa girer.</p>' +
+      '<div style="overflow-x:auto"><table class="ptab"><tr><th>Öğrenci</th><th>Tinkercad kullanıcı adı</th><th>Durum</th></tr>' + satir + '</table></div>';
+  }
+
   function bolumOgr() {
     var s = sube(), liste = subeOgr();
     var pinVar = liste.some(function (o) { return 'pin' in o; }) || (s && 'sinif_kodu' in s);
@@ -1219,6 +1248,15 @@ function initSinif() {
       return;
     }
     if (a === 'excel-iptal') { S.excelOniz = null; S.excelHata = ''; ciz(); return; }
+    if (a === 'tk-liste-kopya') {
+      var sbK = sube(), satirlar = ['Tinkercad sınıf kodu: ' + ((sbK && sbK.tinkercad_sinif_kodu) || '-')];
+      subeOgr(true).forEach(function (o) {
+        var el = kok.querySelector('input[data-tk-ad="' + o.id + '"]');
+        satirlar.push(ogrTamAd(o) + ' (' + o.etiket + '): ' + ((el && el.value.trim()) || '-'));
+      });
+      kopyala(satirlar.join('\n'), b);
+      return;
+    }
     if (oniz) return;
     if (a === 'herkes-var') { kok.querySelectorAll('input[type=radio][value=var]').forEach(function (r) { r.checked = true; }); return; }
     if (a === 'giris-var') {
@@ -1244,6 +1282,16 @@ function initSinif() {
       var tkVal = tkEl ? tkEl.value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 32) : '';
       is = sec(sb.from('subeler').update({ tinkercad_sinif_kodu: tkVal || null }).eq('id', S.sube).select('id'));
       mesaj = tkVal ? 'Tinkercad sınıf kodu kaydedildi (' + tkVal + ') ✓' : 'Tinkercad sınıf kodu temizlendi.';
+    } else if (a === 'tk-adlar-kaydet') {
+      var degisen = [];
+      kok.querySelectorAll('input[data-tk-ad]').forEach(function (el) {
+        var yeni = el.value.trim().slice(0, 80);
+        if (yeni !== (el.getAttribute('data-eski') || '')) degisen.push({ ogrenci_id: el.getAttribute('data-tk-ad'), tinkercad_takma_ad: yeni || null, guncelleme: new Date().toISOString() });
+      });
+      if (!degisen.length) { b.disabled = false; alert('Değişiklik yok.'); return; }
+      // Yalnız tinkercad_takma_ad gönderilir: öğrencinin Scratch ve diğer bilgileri olduğu gibi kalır
+      is = sec(sb.from('ogrenci_hesaplari').upsert(degisen, { onConflict: 'ogrenci_id' }).select('ogrenci_id'));
+      mesaj = degisen.length + ' öğrencinin Tinkercad kullanıcı adı kaydedildi ✓';
     } else if (a === 'pr-indir') {
       var pr = (V.projeler || []).find(function (x) { return x.id === id; });
       sb.from('ogrenci_proje_dosya').select('icerik_b64').eq('proje_id', id).maybeSingle().then(function (r) {
