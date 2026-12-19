@@ -40,6 +40,7 @@ function fallback(txt, cb) {
 function daSigdir() {
   var el = document.querySelector('.slide.on .sl') || document.querySelector('.sstep.on');
   if (!el || !el.clientHeight) return;
+  if (el.classList.contains('anl-kart')) { el.style.setProperty('--olcek', '1'); return; } /* konu kontrolü kaydırılır, küçültülmez */
   var o = 1;
   el.style.setProperty('--olcek', '1');
   for (var k = 0; k < 9 && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2); k++) {

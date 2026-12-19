@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 12 · Kaç Hakkım Kaldı? · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=f3c3f396">
+<link rel="stylesheet" href="css/site.css?v=d767c6ce">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-12.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 12 · Kaç Hakkım Kaldı?</span>
     <span class="bnav">
-      <span id="cnt">1 / 11</span>
+      <span id="cnt">1 / 12</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -105,6 +105,9 @@
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Puan 10&#x27;un katlarına ulaştığında oyuncuya +1 ekstra Can hedi</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section><section class="sstep anl-kart" data-i="11">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="robotik-12"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "robotik-12", "baslik": "Kaç Hakkım Kaldı?", "parcalar": [{"b": "Kalan Can değişkeni", "s": "Kalan Can değişkeninin ne işe yaradığını anladın mı?", "a": "Değişken, içinde bir sayı saklayan küçük bir kutudur. Bu oyunda 'Kalan Can' adında bir kutu açtık ve oyun başlarken içine 3 koyduk. Yere düşen her elma ve yakalanan Tuzak Kalp bu sayıyı 1 azaltır. Kırmızı Kalp yakalanınca ise 1 artar. Böylece oyuncu ilk hatada kaybetmez, 3 hakkı olur. Başlangıç değerini, yani Can'ı 3 yapan bloğu, Sahne'de 'sürekli tekrarla' döngüsünün üstüne koyarız. Döngünün içine koyarsan Can her an yeniden 3 olur ve oyun bozulur.", "o": "Oyun başladı, Kalan Can 3. Bir elma yere düştü, Can 2 oldu. Sonra Kırmızı Kalbi yakaladın, Can yeniden 3 oldu.", "k": "Kalan Can, cebindeki 3 bilye gibidir. Her hatada bir bilye verirsin, ödül alınca bir bilye kazanırsın. Bilyen kalmayınca oyun biter.", "d": {"q": "Bir elma kâseye girmeden yere düşerse Kalan Can ne olur?", "c": ["1 artar", "1 azalır", "Hiç değişmez"], "r": 1, "n": "Yere düşen her elma ceza sayılır ve Kalan Can'ı 1 azaltır."}, "adim": [3, 5, 7]}, {"b": "Can < 1 bitiş kuralı", "s": "Oyunun ne zaman ve neden bittiğini anladın mı?", "a": "Her oyunun bir bitiş kuralı olmalıdır. Bu oyunda Kalan Can 1'den küçük olunca 'kaybet' dekoruna geçeriz. Neden 'Can = 0' değil de 'Can < 1' yazdık? Çünkü bazen aynı anda iki elma yere düşer ve Can 1'den bir anda eksi 1'e iner. O zaman Can hiç 0 olmaz ve 'Can = 0' kontrolü oyunu bitiremez. 'Can < 1' ise 0'ı da eksi sayıları da yakalar. Ayrıca Kalan Süre 0 olunca da oyun biter, Puan 50 olunca kazanırsın.", "o": "Can 1 iken iki elma aynı anda düştü ve Can eksi 1 oldu. 'Can < 1' kontrolü bunu yakaladı ve 'kaybet' ekranı açıldı.", "k": "Bir kapı düşün: 'Sadece 0 numaralı kişi geçemez' dersen eksi 1 numaralı kişi kaçar. 'Bir sayıdan küçük olan herkes dursun' dersen kimse kaçamaz.", "d": {"q": "Hangi kontrol, Can birden eksi 1 olsa bile oyunu kesin bitirir?", "c": ["Kalan Can = 0", "Kalan Can > 3", "Kalan Can < 1"], "r": 2, "n": "Eksi 1 de 0 da 1'den küçüktür, bu yüzden 'Kalan Can < 1' ikisini de yakalar."}, "adim": [7]}, {"b": "Ödül ve tuzak nesneler", "s": "Kırmızı Kalp ile Tuzak Kalbin farkını anladın mı?", "a": "Oyunu heyecanlı yapmak için iki özel nesne ekledik. Kırmızı Kalp (Heart) bir ödüldür, kâseyle yakalarsan Kalan Can 1 artar. Mor Tuzak Kalp (Heart2) bir tuzaktır, kâseyle yakalarsan Kalan Can 1 azalır. Bu yüzden Tuzak Kalbi yakalamamalı, yere düşmesine izin vermelisin. Kalpler yere değince Can değişmez, çünkü ceza sadece elmaları kaçırınca gelir. 'gizle' ve 'bekle' blokları sayesinde kalpler arada bir çıkar ve sürpriz yapar.", "o": "Mor kalp düşerken kâseyi kenara çektin ve kalp yere düştü. Canın azalmadı, çünkü tuzaktan kaçtın.", "k": "Kırmızı Kalp, yolda bulduğun bir hediye paketi gibidir, alırsan kazanırsın. Mor Kalp ise içinden su fışkıran şaka kutusudur, uzak durmak en iyisidir.", "d": {"q": "Mor Tuzak Kalp (Heart2) kâseye girerse ne olur?", "c": ["Kalan Can 1 azalır", "Kalan Can 1 artar", "Puan 1 artar"], "r": 0, "n": "Tuzak Kalp yakalanınca oyuncuya ceza verir ve Kalan Can 1 azalır."}, "adim": [8, 9]}]}</script>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -119,8 +122,8 @@
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=e5e7e693"></script>
-<script src="js/site.js?v=033d26da"></script>
+<script src="js/site.js?v=7a5d360c"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=88319b95"></script><script>daAnlamaKur();</script>
 </body>
 </html>

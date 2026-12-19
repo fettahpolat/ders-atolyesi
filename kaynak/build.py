@@ -3,6 +3,7 @@ import os, re, hashlib, html, base64, json, shutil, unicodedata
 import data
 import robotik_yeni_data as ryd
 from data import SITE, COURSES, STATUS, SESSIONS, STUDENT
+from anlama_data import ANLAMA
 
 OUT = "out"
 # Ogretmen notlarinin SQL dosyasi buraya yazilir (herkese acik depoya girmez).
@@ -1042,6 +1043,52 @@ document.querySelectorAll('.ctabs button').forEach(function(b){
 });
 </script>"""
 
+# ------------------------------------------------------------------ KONU KONTROLÜ (SQL 25, js/anlama.js)
+
+def anlama_url(skey):
+    """Öğrencinin konu kontrolünü yaptığı yer: adım adım sayfasının son kartı ya da oturum sayfası."""
+    if skey in STUDENT:
+        return f"ogrenci-{skey}.html#{len(STUDENT[skey]['steps']) + 2}"
+    return f"{skey}.html#konu-kontrol"
+
+def anlama_veri_json(skey):
+    d = SESSIONS[skey]
+    veri = {"kod": skey, "baslik": d["title"], "parcalar": ANLAMA.get(skey, [])}
+    return json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")
+
+def anlama_kutu(skey):
+    return (f'<div class="anl" data-kod="{skey}"><p class="note">Konu kontrolü yükleniyor…</p></div>'
+            f'<script type="application/json" id="anlama-veri">{anlama_veri_json(skey)}</script>')
+
+ANLAMA_JS = '<script src="js/anlama.js"></script><script>daAnlamaKur();</script>'
+
+def anlama_panel(skey):
+    """Oturum sayfasında öğrenciye konu kontrolü: adım adım sayfası varsa oraya götürür, yoksa burada açar."""
+    if skey not in ANLAMA:
+        return ""
+    if skey in STUDENT:
+        return f"""<section class="panel anl-panel" id="konu-kontrol">
+    <h3>Konuyu anladın mı?</h3>
+    <p class="note">Konuyu inceledikten sonra her kısım için “Anladım” ya da “Anlamadım” de. Anlamadığın kısmı sana ayrıntılı anlatırız.</p>
+    <div class="sbtns"><a class="btn primary" href="{anlama_url(skey)}">Konu kontrolünü aç</a></div>
+  </section>
+
+  """
+    return f"""<section class="panel anl-panel" id="konu-kontrol">
+    {anlama_kutu(skey)}
+  </section>
+
+  """
+
+def build_anlama_json():
+    out = {}
+    for skey, parcalar in ANLAMA.items():
+        if skey not in SESSIONS:
+            continue
+        out[skey] = {"baslik": SESSIONS[skey]["title"], "no": SESSIONS[skey]["no"],
+                     "url": anlama_url(skey), "parcalar": parcalar}
+    return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+
 def build_session(skey):
     d = SESSIONS[skey]
     c = COURSES[d["course"]]
@@ -1063,7 +1110,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -1093,6 +1140,8 @@ def build_session(skey):
 </main>
 {FOOT}"""
     extra_js = CODE_TABS_JS if (d.get("blocks") and d.get("arduino_code")) else ""
+    if skey in ANLAMA and skey not in STUDENT:
+        extra_js += ANLAMA_JS
     return page(f"Oturum {d['no']} · {d['title']}", body,
                 script='<script>initLinks();initFlow();</script>' + extra_js)
 
@@ -1148,7 +1197,12 @@ def build_student(skey):
   {art_html}
   <p class="sstuck"><b>Takılırsan:</b> {esc(s['stuck'])}</p>
 </section>""")
-    n = len(st["steps"]) + 1
+    if skey in ANLAMA:
+        cards.append(f"""<section class="sstep anl-kart" data-i="{len(st['steps']) + 1}">
+  <span class="sno">Son · Konu kontrolü</span>
+  {anlama_kutu(skey)}
+</section>""")
+    n = len(cards)
     body = f"""<div class="board student" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <div class="bbar">
     <a class="bx" href="{d['course']}-{d['no']}.html">&larr; Oturum sayfası</a>
@@ -1173,7 +1227,7 @@ def build_student(skey):
   <div class="prog"><span id="pbar"></span></div>
 </div>"""
     return page(f"Öğrenci · {st['title']}", body, cls="boardpage",
-                script='<script>initSteps();</script>')
+                script='<script>initSteps();</script>' + (ANLAMA_JS if skey in ANLAMA else ""))
 
 # ------------------------------------------------------------------ OGRETMEN NOTU
 
@@ -1677,7 +1731,7 @@ def build_sinif():
 </main>
 {FOOT}"""
     return page("Sınıflarım", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/excel.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/excel.js"></script><script src="js/anlama.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
 
 def build_subeler():
     """Kurum şubeleri (js/subeler.js): kurum seç, şube aç, öğrenci listesi ekle, ders + öğretmen ata."""
@@ -1702,7 +1756,7 @@ def build_mesajlar():
     return page("Öğrenci mesajları", body, extra_head=HESAP_CSS,
                 script='<script src="js/hesap.js"></script><script src="js/mesaj.js"></script><script>initMesajlar();</script>')
 
-def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html=""):
+def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html="", ek_js=""):
     body = f"""{header(0, crumbs)}
 <main class="wrap hesap">
   {YUK(kid + '-yuk')}
@@ -1710,7 +1764,7 @@ def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html=""):
 </main>
 {FOOT}"""
     return page(baslik, body, extra_head=HESAP_CSS,
-                script=f'<script src="js/hesap.js"></script><script src="js/{js}"></script><script>{init}();</script>')
+                script=f'<script src="js/hesap.js"></script>{ek_js}<script src="js/{js}"></script><script>{init}();</script>')
 
 def build_istek():
     """İstek ve öneri: personel ve öğrenci gönderir, oneri_yonet yanıtlar (js/istek.js, SQL 21)."""
@@ -1730,7 +1784,8 @@ def build_ogretmenler():
 
 def build_takip():
     """Yönetici ders takibi: kurumun şubeleri, konu ilerlemesi, devamsızlık, kontenjan, yedek, ödev, sınav (js/takip.js, SQL 23)."""
-    return _hesap_sayfa("Ders takibi", [("Yönetim paneli", "panel.html"), ("Ders takibi", None)], "tk", "takip.js", "initTakip")
+    return _hesap_sayfa("Ders takibi", [("Yönetim paneli", "panel.html"), ("Ders takibi", None)], "tk", "takip.js", "initTakip",
+        ek_js='<script src="js/anlama.js"></script>')
 
 def build_klavye():
     """On parmak klavye dersleri ve oyunları (js/klavye.js, SQL 21 sonuç kaydı)."""
@@ -1794,7 +1849,7 @@ def build_portfolyo():
 </main>
 {FOOT}"""
     return page("Öğrenci Profili & Scratch Portfolyosu", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/ogrenci.js"></script><script>initOgrenci();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/ogrenci.js"></script><script>initOgrenci();</script>')
 
 def build_scratch():
     """Ogretmenin ogrenciden bagimsiz Scratch atolyesi (js/site.js initScratchOgretmen).
@@ -2383,6 +2438,7 @@ def main():
     files["js/ayarlar.js"] = build_ayarlar()
     files["supabase/02_katalog.sql"] = build_katalog_sql()
     files["katalog.json"] = build_katalog_json()
+    files["anlama.json"] = build_anlama_json()
     # tarayici onbellegi eski dosyayi vermesin: css/js adreslerine surum ekle
     kok = os.path.dirname(os.path.abspath(__file__)) + "/.."
     def surum(yol):
@@ -2392,7 +2448,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/klavye.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/klavye.js", "js/anlama.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

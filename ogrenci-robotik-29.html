@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 29 · Hareket Sensörü Kullanımı · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=f3c3f396">
+<link rel="stylesheet" href="css/site.css?v=d767c6ce">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-29.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 29 · Hareket Sensörü Kullanımı</span>
     <span class="bnav">
-      <span id="cnt">1 / 6</span>
+      <span id="cnt">1 / 7</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -87,6 +87,9 @@ void loop() {
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Alarm çalarken kırmızı LED yansın, hareket yokken güvenli ol</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section><section class="sstep anl-kart" data-i="6">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="robotik-29"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "robotik-29", "baslik": "Hareket Sensörü Kullanımı", "parcalar": [{"b": "PIR sensör nasıl çalışır?", "s": "PIR sensörünün hareketi nasıl algıladığını anladın mı?", "a": "PIR, pasif kızılötesi hareket sensörü demektir. İnsanlar ve hayvanlar vücutlarından gözle göremediğimiz bir ısı yayar. Buna kızılötesi ışık denir. PIR sensörü bu ısıdaki değişimi algılar. Önünden biri geçince sinyal pininden 1 (HIGH) gönderir, hareket yoksa 0 gönderir. Sensörün 3 bacağı vardır: Güç 5V'a, Toprak GND'ye, Sinyal ise Pin 5'e bağlanır. Simülasyonda sensöre tıklayıp çıkan yeşil noktayı hareket ettirerek birinin geçtiğini taklit edersin.", "o": "Apartman koridorlarındaki otomatik lambalar hareket sensörü kullanır. Yaklaştığında lamba yanar, kimse yokken söner.", "k": "PIR sensörü, karanlıkta sıcaklığı hisseden bir yılan gibidir. Göremese bile yanından sıcak bir canlı geçtiğinde bunu fark eder.", "d": {"q": "PIR sensörü neyi algılar?", "c": ["Canlıların yaydığı ısı değişimini", "Sesin yüksekliğini", "Odanın rengini"], "r": 0, "n": "PIR sensörü canlıların yaydığı kızılötesi ısıdaki değişimi algılar."}, "adim": [1, 3]}, {"b": "Sensör de buton gibi 1 ve 0", "s": "Sensörün de buton gibi 1 ve 0 gönderdiğini anladın mı?", "a": "Geçen hafta butonu digitalRead ile okumuştun. PIR sensörü de tıpkı buton gibi çalışır: hareket varsa 1, yoksa 0 gönderir. Tek fark, butona senin basman, sensörün ise kendiliğinden algılamasıdır. Bu yüzden aynı kalıbı kullanırsın. pinMode(5, INPUT) ile sensör pinini giriş yaparsın. Kodda eğer digitalRead(5) == 1 ise diye sorarsın. Cevap evetse LED (Pin 3) ve Buzzer (Pin 4) HIGH olur. Buzzer, elektrik gelince bip sesi çıkaran küçük bir parçadır.", "o": "Alarm kodunda hareket algılanınca LED ve Buzzer HIGH olur, 200 ms bekler, sonra LOW olur ve yine 200 ms bekler. Bu tekrarlanınca ışık yanıp söner ve bip bip sesi gelir.", "k": "Buton, kapıyı sen çalınca öten zil gibidir. PIR sensörü ise kapıya biri yaklaşınca kendi kendine öten zil gibidir. İkisi de Arduino'ya aynı haberi verir: 1 ya da 0.", "d": {"q": "PIR sensörü hareket algıladığında Arduino'ya ne gönderir?", "c": ["0", "1 (HIGH)", "100"], "r": 1, "n": "Hareket varken sensör tıpkı basılı buton gibi 1 (HIGH) sinyali gönderir."}, "adim": [2, 4]}, {"b": "else ile alarmı susturmak", "s": "Alarmın nasıl sustuğunu anladın mı?", "a": "Bir alarm sadece çalmayı değil, susmayı da bilmelidir. Bunun için if / else yapısının else (değilse) bölümünü kullanırsın. Hareket yoksa else bölümü çalışır. Burada hem LED'i hem Buzzer'ı LOW yapman gerekir. Sadece LED'i kapatıp Buzzer'ı unutursan, hareket bitse bile buzzer ötmeye devam eder. Kodu yazınca simülasyonda hareketi durdurup alarmın sustuğunu mutlaka test edersin. Hareket varken çalan, yokken susan alarm doğru çalışıyor demektir.", "o": "Buzzer hiç susmuyor. else bölümüne baktığında sadece digitalWrite(3, LOW) olduğunu görüyorsun. Altına digitalWrite(4, LOW) eklersin ve alarm hareket bitince susar.", "k": "else bölümü, oyun bitince ışığı ve müziği kapatan görevli gibidir. Görevli sadece ışığı kapatıp müziği unutursa, salon boş olsa bile müzik çalmaya devam eder.", "d": {"q": "Hareket bittiği halde buzzer susmuyorsa sorun büyük ihtimalle nerededir?", "c": ["Buzzer'ın rengi yanlıştır", "PIR sensörü çok büyüktür", "else bölümünde Buzzer LOW yapılmamıştır"], "r": 2, "n": "Hareket yokken else bölümü çalışır, Buzzer orada LOW yapılmazsa ötmeye devam eder."}, "adim": [2, 4, 5]}]}</script>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -101,8 +104,8 @@ void loop() {
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=e5e7e693"></script>
-<script src="js/site.js?v=033d26da"></script>
+<script src="js/site.js?v=7a5d360c"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=88319b95"></script><script>daAnlamaKur();</script>
 </body>
 </html>

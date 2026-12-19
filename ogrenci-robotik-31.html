@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 31 · DC Motor ve Servo Motor Kullanımı · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=f3c3f396">
+<link rel="stylesheet" href="css/site.css?v=d767c6ce">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-31.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 31 · DC Motor ve Servo Motor Kullanımı</span>
     <span class="bnav">
-      <span id="cnt">1 / 6</span>
+      <span id="cnt">1 / 7</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -86,6 +86,9 @@ void loop() {
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">28. haftadaki butonu ekleyip butona basınca Servo bariyer 90</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section><section class="sstep anl-kart" data-i="6">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="robotik-31"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "robotik-31", "baslik": "DC Motor ve Servo Motor Kullanımı", "parcalar": [{"b": "DC motor ve dönüş yönü", "s": "DC motorun yönünü nasıl değiştirdiğini anladın mı?", "a": "DC motor, elektrik verdiğin sürece durmadan dönen bir motordur. Tekerlekler ve vantilatörler DC motor kullanır. Bu derste motorun iki kontrol hattı Pin 5 ve Pin 6'ya bağlıdır. Pin 5'i HIGH, Pin 6'yı LOW yaparsan motor bir yöne, yani ileri döner. Tersini yaparsan, yani Pin 5 LOW ve Pin 6 HIGH olursa motor geri döner. Elektriğin geliş yönünü değiştirerek dönüş yönünü değiştirmiş olursun. Kodda her yönü delay(3000) ile 3 saniye çalıştırırsın.", "o": "Kodda önce digitalWrite(5, HIGH) ve digitalWrite(6, LOW) yazarsın, motor 3 saniye ileri döner. Sonra değerleri ters çevirirsin, motor 3 saniye geri döner.", "k": "DC motor bir fırıldak gibidir. Bir taraftan üflersen bir yöne, öbür taraftan üflersen ters yöne döner. Arduino da elektriği hangi taraftan vereceğine karar verir.", "d": {"q": "Pin 5 LOW ve Pin 6 HIGH yapılırsa DC motor ne yapar?", "c": ["Durur ve bir daha çalışmaz", "Ters yöne, yani geri döner", "Servo gibi 90 dereceye gider"], "r": 1, "n": "Pinlerin değerini ters çevirmek, motorun dönüş yönünü de ters çevirir."}, "adim": [1, 2, 4]}, {"b": "PWM ile hız ayarı", "s": "Motorun hızını nasıl ayarladığını anladın mı?", "a": "Motorun sadece yönünü değil, hızını da ayarlayabilirsin. Bunun için analogWrite komutunu kullanırsın. analogWrite(pin, değer) yazarken değere 0 ile 255 arasında bir sayı verirsin. 0 motoru durdurur, 128 orta hızda, 255 tam hızda döndürür. Buna PWM denir. Arduino elektriği çok hızlı açıp kapatarak motora daha az ya da daha çok güç verir. Bu iş için yanında dalga (~) işareti olan PWM destekli pinler gerekir, Pin 5 ve 6 bunlardandır.", "o": "Kodda analogWrite(5, 100) motoru yavaş döndürür. analogWrite(6, 200) ise motoru ters yönde daha hızlı döndürür.", "k": "PWM, bisiklet pedalına ne kadar güçlü bastığına benzer. Hafif basarsan yavaş gidersin, tüm gücünle basarsan hızlanırsın. 0 hiç basmamak, 255 tüm gücünle basmaktır.", "d": {"q": "analogWrite ile DC motoru tam hızda döndürmek için hangi değeri yazarsın?", "c": ["0", "128", "255"], "r": 2, "n": "255 en yüksek değerdir ve motoru tam hızda döndürür, 0 ise durdurur."}, "adim": [1, 2]}, {"b": "Servo motor ve açı", "s": "Servo motorun açıyla nasıl çalıştığını anladın mı?", "a": "Servo motor sürekli dönmez, söylediğin açıya gidip orada durur. 0° ile 180° arasında istediğin konuma gelebilir. Otopark bariyeri ve robot kolu gibi tam bir konumda durması gereken işlerde servo kullanılır. Kodda önce Servo.h kütüphanesini eklersin. Kütüphane, hazır komutlar içeren yardımcı bir dosyadır. Servoyu Pin 7'ye bağlarsın ve servo_7.write(90) gibi bir komutla açıyı söylersin. Servonun kırmızı kablosu 5V'a, kahverengi ya da siyah kablosu GND'ye bağlanmalıdır.", "o": "Kodda servo_7.write(0) bariyeri kapalı tutar, servo_7.write(90) bariyeri dik açar. 45° ya da 135° yazarak kolun arada durduğunu da görebilirsin.", "k": "Servo motor, saatin akrebi gibidir. Ona üçü göster dersen tam üçe gelir ve orada bekler. DC motor ise durmadan dönen bir dönme dolap gibidir.", "d": {"q": "Otopark bariyerini tam 90 derece açmak için hangi motor uygundur?", "c": ["Servo motor", "DC motor", "Buzzer"], "r": 0, "n": "Servo motor istenen açıya gidip durur, DC motor ise sürekli döner."}, "adim": [2, 3, 4, 5]}]}</script>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -100,8 +103,8 @@ void loop() {
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=e5e7e693"></script>
-<script src="js/site.js?v=033d26da"></script>
+<script src="js/site.js?v=7a5d360c"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=88319b95"></script><script>daAnlamaKur();</script>
 </body>
 </html>

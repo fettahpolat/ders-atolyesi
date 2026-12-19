@@ -179,6 +179,7 @@
       if (ad === 'ogr_mesaj_dosya') return sb.rpc('ogt_mesaj_dosya', { p_mesaj_id: args.p_mesaj_id });
       if (ad === 'ogr_proje_indir') return sb.rpc('ogt_ogrenci_proje_indir', { p_ogrenci_id: g, p_proje_id: args.p_proje_id });
       if (ad === 'ogr_konularim') return sb.rpc('ogt_ogrenci_konularim', { p_ogrenci_id: g });
+      if (ad === 'ogr_anlamalarim') return sb.rpc('ogt_ogrenci_anlama', { p_ogrenci: g });
       return Promise.resolve({ data: null, error: new Error('Bu işlem öğrenci görünümünde yok.') });
     }
 
@@ -571,6 +572,29 @@
     /* ---------- PROFİL EKRANI */
     function barCls(y) { return y === null ? '' : y < 50 ? ' low' : y < 75 ? ' mid' : ''; }
 
+    /* ---------- KONU KONTROLÜM (SQL 25: ogr_anlamalarim, js/anlama.js) */
+    S.anlG = { yuklendi: false };
+    function anlamaGetir() {
+      if (S.anlG.yukleniyor) return;
+      S.anlG.yukleniyor = true;
+      Promise.all([typeof daAnlamaIcerik === 'function' ? daAnlamaIcerik().catch(function () { return {}; }) : {}, rpc('ogr_anlamalarim', { p_token: S.token })]).then(function (a) {
+        var r = a[1];
+        S.anlG = { yuklendi: true, ic: a[0] };
+        if (r.error) {
+          if (r.error.code === 'PGRST202' || /Could not find the function/i.test(r.error.message || '')) S.anlG.yok = true;
+          else S.anlG.hata = (r.error && r.error.message) || String(r.error);
+        } else S.anlG.veri = r.data || {};
+        ciz();
+      }, function (er) { S.anlG = { yuklendi: true, hata: (er && er.message) || String(er) }; ciz(); });
+    }
+    function anlamaKarti() {
+      if (typeof daAnlamaOgrenciKart !== 'function' || !daModulAcik(S.moduller, 'konu_anlama')) return '';
+      if (!S.anlG.yuklendi) { setTimeout(anlamaGetir, 0); return '<section class="pkart"><h2>Konu kontrolüm</h2><p class="pbos">Yükleniyor…</p></section>'; }
+      if (S.anlG.yok || (S.anlG.veri && S.anlG.veri.kapali)) return '';
+      if (S.anlG.hata) return '<section class="pkart"><h2>Konu kontrolüm</h2><p class="hmsg hata">' + hx(S.anlG.hata) + '</p></section>';
+      return daAnlamaOgrenciKart(S.anlG.veri.kayitlar || [], S.anlG.ic || {});
+    }
+
     function sekmeDersler(P) {
       var konular = (P.kazanim && P.kazanim.konular) || [];
       var rows = konular.map(function (k) {
@@ -603,7 +627,7 @@
         '<p class="note">Her hafta dersi buradan açıp kodlarını ve dekorlarını indirebilir, bitirdiğin projeyi Atölye sekmesinden portfolyona kaydedebilirsin.</p>' +
         (rows ? '<div style="overflow-x:auto"><table class="ptab"><tr><th>#</th><th>Oturum</th><th>Durumum</th><th></th></tr>' + rows + '</table></div>'
           : '<p class="pbos">Bu ders için oturum listesi henüz yüklenmemiş.</p>') +
-        '</section>' + konuKarti() +
+        '</section>' + konuKarti() + anlamaKarti() +
         '<section class="pkart">' +
         '<h2>Son Yoklama Kayıtlarım</h2>' +
         (yokRows ? '<table class="ptab"><tr><th>Tarih</th><th>Durum</th><th>İşlenen Konu</th></tr>' + yokRows + '</table>'

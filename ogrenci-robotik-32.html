@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 32 · Micro:bit Kullanımı · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=f3c3f396">
+<link rel="stylesheet" href="css/site.css?v=d767c6ce">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-32.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 32 · Micro:bit Kullanımı</span>
     <span class="bnav">
-      <span id="cnt">1 / 6</span>
+      <span id="cnt">1 / 7</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -65,6 +65,9 @@
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Micro:bit sallandığında (on shake) 1 ile 6 arasında rastgele</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section><section class="sstep anl-kart" data-i="6">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="robotik-32"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "robotik-32", "baslik": "Micro:bit Kullanımı", "parcalar": [{"b": "Micro:bit kartını tanımak", "s": "Micro:bit kartının nelerden oluştuğunu anladın mı?", "a": "BBC Micro:bit, Arduino gibi kod yazarak çalıştırdığın küçük bir cep bilgisayarıdır. Üzerinde 25 LED'den oluşan 5×5 bir ekran vardır. Bu ekranda simge ve kayan yazı gösterebilirsin. Ayrıca A ve B adında iki buton ile sıcaklık, pusula ve ivme sensörleri bulunur. İvme sensörü kartın sallandığını anlar. Ekran sadece İngilizce harfleri gösterir. Bu yüzden Ü, İ, Ş, Ç, Ö, Ğ yerine U, I, S, C, O, G yazarsın, yoksa o harfler boşluk olarak çıkar.", "o": "Ekrana GÜNAYDIN yazdırmak istiyorsun ama Ü harfi boş çıkıyor. Bunun yerine GUNAYDIN yazınca kelime ekranda eksiksiz kayar.", "k": "Micro:bit, içinde küçük bir ışık panosu, iki düğmesi ve hisleri olan cep boyutunda bir robot beyni gibidir. Arduino'nun kuzenidir, benzer işleri farklı bir kartla yapar.", "d": {"q": "Micro:bit'in ekranında kaç tane LED vardır?", "c": ["10", "25", "100"], "r": 1, "n": "Ekran 5 satır ve 5 sütundan oluşur, 5 kere 5 de 25 eder."}, "adim": [1, 2]}, {"b": "Başlangıçta ve süresiz", "s": "Başlangıçta ve süresiz blokları arasındaki farkı anladın mı?", "a": "Micro:bit'te kodun iki ana bloğu vardır. Başlangıçta (on start) bloğu, kart açıldığında sadece bir kez çalışır. Kalp simgesini ve MERHABA yazısını buraya koyarsın. Süresiz (forever) bloğu ise durmadan tekrar tekrar çalışır. Butonları kontrol etmek gibi sürekli yapılması gereken işleri buraya koyarsın. Bu bloklar Arduino'daki void setup() ve void loop() ile aynı görevi yapar. Yani kart değişse de kodlama mantığı aynı kalır.", "o": "Başlangıçta bloğuna kalp simgesi koydun. Kart açılınca kalp bir kez görünür. Süresiz bloğuna koyduğun buton kontrolü ise kart açık kaldığı sürece çalışmaya devam eder.", "k": "Başlangıçta bloğu, sınıfa girince öğretmene bir kez günaydın demek gibidir. Süresiz bloğu ise ders boyunca tahtayı izlemek gibidir, hiç durmaz.", "d": {"q": "Micro:bit'teki süresiz bloğu Arduino'da hangisine benzer?", "c": ["void setup()", "delay()", "void loop()"], "r": 2, "n": "Süresiz bloğu da void loop() gibi durmadan tekrar tekrar çalışır."}, "adim": [2, 4]}, {"b": "A ve B butonlarıyla etkileşim", "s": "A ve B butonlarıyla kartı nasıl yönettiğini anladın mı?", "a": "Etkileşim, kartın senin yaptığın bir şeye cevap vermesidir. Micro:bit'te bunun için A ve B butonlarını kullanırsın. Süresiz bloğunun içine eğer A düğmesine basıldı mı ise bloğunu koyarsın. Cevap evetse ekranda gülen yüz simgesi gösterirsin. B için de aynı bloğu kurar, yıldız simgesi gösterirsin. Bu, Arduino'da butonu if ile kontrol etmenin aynısıdır. İstersen B'ye basınca 1 ile 6 arasında rastgele bir sayı göstererek zar da yapabilirsin.", "o": "Simülatörde A'ya tıkladığında ekranda gülen yüz, B'ye tıkladığında yıldız belirir. Böylece kart hangi butona bastığını anlar ve ona göre cevap verir.", "k": "A ve B butonları, oyun kumandasının tuşları gibidir. Hangi tuşa basarsan oyundaki karakter ona göre hareket eder. Micro:bit de bastığın tuşa göre farklı bir resim gösterir.", "d": {"q": "A'ya basınca gülen yüz göstermek için eğer A düğmesine basıldı mı bloğunu nereye koyarsın?", "c": ["Süresiz bloğunun içine", "Hiçbir bloğun içine koymam", "Sadece başlangıçta bloğuna"], "r": 0, "n": "Butona her an basılabileceği için kart bunu süresiz bloğunda sürekli kontrol etmelidir."}, "adim": [3, 5]}]}</script>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -79,8 +82,8 @@
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=e5e7e693"></script>
-<script src="js/site.js?v=033d26da"></script>
+<script src="js/site.js?v=7a5d360c"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=88319b95"></script><script>daAnlamaKur();</script>
 </body>
 </html>

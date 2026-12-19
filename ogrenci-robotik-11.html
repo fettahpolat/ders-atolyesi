@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 11 · Puanları Toplayalım · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=f3c3f396">
+<link rel="stylesheet" href="css/site.css?v=d767c6ce">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-11.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 11 · Puanları Toplayalım</span>
     <span class="bnav">
-      <span id="cnt">1 / 9</span>
+      <span id="cnt">1 / 10</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -89,6 +89,9 @@
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Nadir düşen ve +3 puan veren bir &#x27;Altın Elma&#x27; kuklası ekle!</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section><section class="sstep anl-kart" data-i="9">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="robotik-11"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "robotik-11", "baslik": "Puanları Toplayalım", "parcalar": [{"b": "Yerçekimi etkisi", "s": "Elmanın nasıl aşağı düştüğünü anladın mı?", "a": "Scratch'te gerçek bir yerçekimi yoktur, onu kodla taklit ederiz. Y değeri dikey konumdur, y küçüldükçe kukla aşağı iner. Elmanın kodunda döngünün içine 'y konumunu -5 değiştir' koyarsın. Böylece elma her seferinde biraz daha aşağı iner ve düşüyormuş gibi görünür. Apple elması -5 ile hızlı düşer. Apple2'yi kopyasını çıkart ile oluşturup -3 yaptın, o daha yavaş düşer. Sayı ne kadar büyük eksi olursa elma o kadar hızlı düşer.", "o": "Apple her adımda 5 birim, Apple2 ise 3 birim aşağı iniyor. Bu yüzden Apple kâseye Apple2'den önce ulaşıyor.", "k": "Bir merdivenden her seferinde bir basamak inmek gibidir. Bir seferde iki basamak inersen yere daha çabuk varırsın, -5 de -3'ten daha büyük adımdır.", "d": {"q": "Elmayı daha hızlı düşürmek için hangisini seçersin?", "c": ["y konumunu -3 değiştir", "y konumunu -5 değiştir", "y konumunu 5 değiştir"], "r": 1, "n": "-5, -3'ten daha büyük bir iniş adımıdır, bu yüzden elma daha hızlı düşer."}, "adim": [7]}, {"b": "Rastgele doğma", "s": "Elmanın her seferinde farklı yerden doğduğunu anladın mı?", "a": "Elmalar hep aynı yerden düşseydi oyun çok kolay olurdu. Bu yüzden elma her seferinde ekranın en tepesinden, y: 180'den, ama farklı bir yatay noktadan doğar. Bunun için x değerine '-200 ile 200 arası rastgele sayı' verirsin. Elma kâseye değince hemen tekrar y: 180'e ve yeni bir rastgele x noktasına ışınlanır. Böylece yeni bir elma gibi yeniden düşer. Elma kâsede beklerse tek elmadan çok sayıda puan sayılır, ışınlama bunu da önler.", "o": "Elma önce x: -120 noktasından düştü, kâseye girdi ve hemen tepeye ışınlandı. Bu sefer x: 85 noktasından düşmeye başladı.", "k": "Gözlerin kapalıyken bir torbadan rastgele bilye çekmek gibidir. Hangi bilyenin geleceğini bilemezsin, elmanın nereden düşeceğini de oyuncu bilemez.", "d": {"q": "Elma kâseye değince neden hemen y: 180'e ışınlanır?", "c": ["Kâse büyüsün diye", "Süre dursun diye", "Yeni elma gibi tekrar düşsün ve fazla puan saymasın diye"], "r": 2, "n": "Işınlanan elma yeniden düşer ve kâsede bekleyip aynı elmadan çok puan yazmaz."}, "adim": [7]}, {"b": "Puan ve süre Sahne'de", "s": "PUAN ve SÜRE değişkenlerinin oyunu nasıl yönettiğini anladın mı?", "a": "Bu oyunda iki değişken var: PUAN ve SÜRE. İkisini de 'Tüm kuklalar için' oluşturursun. Başlangıç ve sayaç kodlarını bu sefer Sahne'ye yazarsın, çünkü bu kurallar bütün oyuna aittir. Yeşil bayrağa basınca PUAN 0, SÜRE 30 yapılır. Ayrı bir betikte her 1 saniyede SÜRE 1 azalır. Kâseye giren her elma PUAN'ı 1 artırır. PUAN 20 olunca 'kazan' dekoruna geçersin. SÜRE 0'a inince 'kaybet' dekoruna geçilir ve tüm kuklalar durur.", "o": "25 saniye kala PUAN 12. Hızlı davranıp süre bitmeden 20 elma toplarsan 'KAZANDINIZ' ekranı gelir.", "k": "Sahne, bir maçın hakemi gibidir. Skoru ve süreyi o tutar, süre bitince düdüğü çalar. Oyuncular, yani kuklalar, sadece oynar.", "d": {"q": "Bu oyunda kazanmak için PUAN kaç olmalıdır?", "c": ["20", "10", "30"], "r": 0, "n": "Oyunun kuralına göre süre bitmeden PUAN 20'ye ulaşınca 'kazan' dekoruna geçilir."}, "adim": [3, 4, 5]}]}</script>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -103,8 +106,8 @@
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=e5e7e693"></script>
-<script src="js/site.js?v=033d26da"></script>
+<script src="js/site.js?v=7a5d360c"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=88319b95"></script><script>daAnlamaKur();</script>
 </body>
 </html>

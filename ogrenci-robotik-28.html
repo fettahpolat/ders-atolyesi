@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 28 · Buton ile LED Yakma · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=f3c3f396">
+<link rel="stylesheet" href="css/site.css?v=d767c6ce">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-28.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 28 · Buton ile LED Yakma</span>
     <span class="bnav">
-      <span id="cnt">1 / 6</span>
+      <span id="cnt">1 / 7</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -81,6 +81,9 @@ void loop() {
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Devreye 2. bir buton ekleyip 1. buton yeşil LED&#x27;i, 2. buton </text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section><section class="sstep anl-kart" data-i="6">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="robotik-28"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "robotik-28", "baslik": "Buton ile LED Yakma", "parcalar": [{"b": "Giriş (INPUT) ve çıkış (OUTPUT)", "s": "Giriş ve çıkış pinlerinin farkını anladın mı?", "a": "Arduino'nun pinleri iki farklı iş yapabilir. Çıkış (OUTPUT) pini dış dünyaya bir şey yaptırır: LED yakar, buzzer öttürür, motor döndürür. Giriş (INPUT) pini ise dış dünyadan bilgi okur: butona basıldı mı, sensör bir şey algıladı mı? Bu derste buton Pin 5'e bağlıdır ve pinMode(5, INPUT) ile giriş yapılır. LED Pin 3'e bağlıdır ve pinMode(3, OUTPUT) ile çıkış yapılır. digitalRead(5) komutu butonu okur, basılıysa 1, değilse 0 verir.", "o": "Kapı zili buna güzel bir örnektir. Düğme giriştir, zil sesi çıkıştır. Sen düğmeye basınca bilgi içeri girer, zil de ses çıkarır.", "k": "Giriş kulak, çıkış ağız gibidir. Kulağın dışarıdan bir ses duyar, ağzın da buna cevap verir. Arduino da butonu dinler, LED ile cevap verir.", "d": {"q": "Aşağıdakilerden hangisi bir giriş (INPUT) elemanıdır?", "c": ["LED", "Buton", "Buzzer"], "r": 1, "n": "Buton dış dünyadan bilgi verir, LED ve buzzer ise çıkış elemanıdır."}, "adim": [1]}, {"b": "if / else karar yapısı", "s": "if / else ile nasıl karar verildiğini anladın mı?", "a": "if / else, Arduino'nun karar vermesini sağlayan bir yapıdır. if eğer, else değilse demektir. Kodda şöyle düşünürsün: eğer Pin 5 okunduğunda 1 ise, yani butona basılmışsa, Pin 3'ü HIGH yap ve LED'i yak. Değilse Pin 3'ü LOW yap ve LED'i söndür. Arduino bu soruyu loop içinde çok sık sorar. Bu yüzden butona bastığın anda LED yanar, bıraktığın anda söner. Bu, Scratch'teki eğer ise, değilse bloğunun aynısıdır.", "o": "Kod if (digitalRead(5) == 1) diye başlar. Butona basılı tuttuğunda koşul doğru olur ve LED yanar. Bıraktığında else bölümü çalışır ve LED söner.", "k": "if / else, kapıdaki görevli gibidir. Görevli bileti var mı diye sorar. Varsa içeri alır, yoksa almaz. Arduino da butona basıldı mı diye sorar ve cevaba göre LED'i yakar ya da söndürür.", "d": {"q": "Butona basılmadığında hangi bölüm çalışır?", "c": ["else (değilse) bölümü", "if (eğer) bölümü", "Hiçbir bölüm çalışmaz"], "r": 0, "n": "Butona basılmayınca koşul yanlış olur ve else bölümü çalışarak LED'i söndürür."}, "adim": [2, 3, 4]}, {"b": "Pull-down direnç", "s": "Pull-down direncin neden gerektiğini anladın mı?", "a": "Butona basılmadığında pin hiçbir yere bağlı değilse Arduino kararsız kalır. Bazen 1, bazen 0 okur ve LED kendi kendine yanıp söner. Bunu önlemek için pull-down direnç kullanırsın. Bu derste 10KΩ direnç, buton pinini GND'ye bağlar. Butona basılmadığında pin bu direnç üzerinden GND'ye gider ve kesin olarak 0 okur. Butona basınca 5V gelir ve pin 1 okur. Böylece Arduino her zaman net bir cevap alır. LED için ise ayrıca 330Ω direnç kullanırsın.", "o": "Devrende butona dokunmadan LED rastgele yanıp sönüyor. 10KΩ direncin GND'ye bağlı olmadığını fark edip bağladığında LED sadece butona basınca yanar.", "k": "Pull-down direnç, kapıyı kapalı tutan bir yay gibidir. Kimse itmediğinde yay kapıyı hep kapalı tutar, yani 0. Sen itince kapı açılır, yani 1. Yay olmasa kapı rüzgârda gelişigüzel sallanırdı.", "d": {"q": "Butona basmadığın halde LED rastgele yanıp sönüyorsa neyi kontrol etmelisin?", "c": ["LED'in rengini", "Simülasyon hızını", "10KΩ direncin GND'ye bağlı olup olmadığını"], "r": 2, "n": "Pull-down direnç pini GND'ye bağlar, bağlı değilse pin kararsız kalır ve LED rastgele yanar."}, "adim": [1, 4]}]}</script>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -95,8 +98,8 @@ void loop() {
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=e5e7e693"></script>
-<script src="js/site.js?v=033d26da"></script>
+<script src="js/site.js?v=7a5d360c"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=88319b95"></script><script>daAnlamaKur();</script>
 </body>
 </html>

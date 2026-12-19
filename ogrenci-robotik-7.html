@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 7 · İlk Animasyonum · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=f3c3f396">
+<link rel="stylesheet" href="css/site.css?v=d767c6ce">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-7.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 7 · İlk Animasyonum</span>
     <span class="bnav">
-      <span id="cnt">1 / 9</span>
+      <span id="cnt">1 / 10</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -89,6 +89,9 @@
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Akvaryuma yukarı doğru yavaşça yükselen bir baloncuk kuklası</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section><section class="sstep anl-kart" data-i="9">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="robotik-7"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "robotik-7", "baslik": "İlk Animasyonum", "parcalar": [{"b": "Döngünün içi ve dışı", "s": "Hangi bloğun döngünün içine, hangisinin üstüne konduğunu anladın mı?", "a": "'Sürekli tekrarla' döngüsüne koyduğun bloklar durdur düğmesine basana kadar aralıksız çalışır. Bu yüzden blokların yerini doğru seçmelisin. Sadece bir kez yapılacak işler döngünün üstüne konur: göster, boyutu yüzde 50 yap, dönüş stilini ayarla ve yönüne yönel gibi. Sürekli yapılacak işler döngünün içine konur: 10 adım git, sonraki kostüm, bekle ve kenara geldiyse sektir gibi. Başlangıç konumunu döngünün içine koyarsan kukla sürekli aynı yere döner ve yerinde titrer.", "o": "Balığın kodunda 'göster' ve '104 yönüne yönel' döngünün üstünde, '10 adım git' ve 'kenara geldiyse sektir' ise döngünün içinde. Böylece balık bir kez hazırlanır, sonra durmadan yüzer.", "k": "Okula gitmeden önce çantanı bir kez hazırlarsın, bu döngünün üstüdür. Yolda ise adım atmayı sürekli tekrarlarsın, bu da döngünün içidir.", "d": {"q": "Balık yerinde titriyorsa ne yanlış olabilir?", "c": ["Dekor seçilmemiştir", "'Konumuna git' bloğu döngünün içine konmuştur", "Balığın kostümü yoktur"], "r": 1, "n": "'Konumuna git' döngünün içinde olursa balık her seferinde başa döner ve yerinde titrer."}, "adim": [5]}, {"b": "Sekme, yön ve dönüş stili", "s": "Kenardan sekme, yön ve dönüş stilini anladın mı?", "a": "'Kenara geldiyse sektir' bloğu kukla sahnenin kenarına değince onu geri döndürür, böylece kukla sahneden çıkıp kaybolmaz. Kukla dönünce baş aşağı olmasın diye 'dönüş stilini sol-sağ yap' bloğunu kullanırsın. Böylece kukla sadece sola ve sağa döner. Yön de çok önemlidir. 90 derece tam sağa bakmaktır, balığa 104 derece verince hafif çapraz gider ve tüm akvaryumu gezer. Köpekbalığına 118 derece verince farklı bir rotadan yüzer ve balıklarla karşılaşır.", "o": "Kurbağaya tam 90 derece verdin ve y değerini -143 yaptın. Böylece kurbağa yüzmeden, sadece kum zeminde sağa sola zıplar.", "k": "Kenardan sekmek, bilardo topunun masanın kenarına çarpıp geri gelmesine benzer. Dönüş stili ise topu değil yüzü olan bir balığı düşünmektir, balık geri dönerken takla atmamalıdır.", "d": {"q": "Kukla kenardan dönünce baş aşağı olmasın diye hangi bloğu kullanırız?", "c": ["Sonraki kostüm", "Gizle", "Dönüş stilini sol-sağ yap"], "r": 2, "n": "Bu blok kuklanın sadece sola ve sağa dönmesini sağlar, ters dönmesini engeller."}, "adim": [5, 6, 7]}, {"b": "İlk karar: eğer ise", "s": "'Eğer ... ise' bloğuyla kuklanın nasıl karar verdiğini anladın mı?", "a": "Bu derste ilk kez bir karar yapısı kullandın. 'Eğer ... ise' bloğu bir koşulu kontrol eder. Koşul doğruysa içindeki bloklar çalışır, yanlışsa hiçbir şey olmaz. Balığın kodunda 'eğer Shark değiyor mu ise gizle' yazdın. Balık köpekbalığına değerse gizlenir, değmezse yüzmeye devam eder. Bu kontrol döngünün içinde olduğu için sürekli yapılır. Yeşil bayrağa tekrar basınca gizlenen balıkların geri gelmesi için en üste 'göster' bloğunu koydun. Köpekbalığının adı da blokta yazan 'Shark' ile aynı olmalıdır.", "o": "Bir balık köpekbalığına değdi ve kayboldu. Yeşil bayrağa yeniden basınca en üstteki 'göster' bloğu çalıştı ve balık akvaryuma geri döndü.", "k": "'Eğer ise' bir kapı görevlisi gibidir. 'Yağmur yağıyorsa şemsiye aç' der, yağmur yoksa şemsiye kapalı kalır.", "d": {"q": "Balığın kodunda 'göster' bloğu neden en üstte durur?", "c": ["Gizlenen balıklar yeniden başlatınca geri gelsin diye", "Balık daha hızlı yüzsün diye", "Köpekbalığı görünmez olsun diye"], "r": 0, "n": "Yeşil bayrağa basınca önce 'göster' çalışır, böylece önceki oyunda gizlenen balıklar geri gelir."}, "adim": [5, 6]}]}</script>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -103,8 +106,8 @@
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=e5e7e693"></script>
-<script src="js/site.js?v=033d26da"></script>
+<script src="js/site.js?v=7a5d360c"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=88319b95"></script><script>daAnlamaKur();</script>
 </body>
 </html>

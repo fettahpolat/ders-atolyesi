@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 13 · Multiplayer Oyun – İki Kişilik · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=f3c3f396">
+<link rel="stylesheet" href="css/site.css?v=d767c6ce">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-13.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 13 · Multiplayer Oyun – İki Kişilik</span>
     <span class="bnav">
-      <span id="cnt">1 / 10</span>
+      <span id="cnt">1 / 11</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -97,6 +97,9 @@
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Her 5 saniyede bir çıkıp +3 puan veren bir Süper Elmas ekle!</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section><section class="sstep anl-kart" data-i="10">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="robotik-13"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "robotik-13", "baslik": "Multiplayer Oyun – İki Kişilik", "parcalar": [{"b": "İki ayrı kontrol tuşu", "s": "İki oyuncunun aynı klavyede nasıl oynadığını anladın mı?", "a": "Bu oyunda iki arkadaş aynı klavyeyi kullanır. Bunun için her oyuncuya farklı tuşlar veririz. 1. oyuncu Mavi Top (Ball-Soccer) W, A, S ve D tuşlarıyla, 2. oyuncu Yeşil Top (Ball-Soccer2) ok tuşlarıyla hareket eder. Her topun kendi kodu vardır ve bu kodlar aynı anda, yan yana çalışır. Kodun içinde 'eğer w tuşuna basıldı mı? ise y konumunu 3 değiştir' gibi bloklar bulunur. Tuşlar farklı olduğu için iki oyuncu birbirini hiç karıştırmaz.", "o": "Ayşe W tuşuna basınca Mavi Top yukarı çıkar. Aynı anda Ali sağ ok tuşuna basınca Yeşil Top sağa gider.", "k": "Bir arabanın iki direksiyonu olduğunu düşün. Biri sol taraftaki çocukta, biri sağ taraftakinde. Herkes sadece kendi direksiyonunu çevirir, kimse ötekinin arabasını sürmez.", "d": {"q": "Yeşil Topu (2. oyuncu) hangi tuşlar hareket ettirir?", "c": ["W, A, S, D tuşları", "Ok tuşları", "Boşluk tuşu"], "r": 1, "n": "Mavi Top W-A-S-D ile, Yeşil Top ise ok tuşlarıyla hareket eder."}, "adim": [6, 7]}, {"b": "Rakibe puan yazma", "s": "Duvara çarpınca neden rakibin puanının arttığını anladın mı?", "a": "Bu oyunda iki ayrı puan değişkeni var: Mavi ve Yeşil. Bir oyuncu siyah duvara çarparsa başlangıç noktasına geri döner ve rakibinin puanı 1 artar. Yani hata yapmak rakibine avantaj sağlar. Puanı 3 olan takım kazanır ve kendi zafer dekoru açılır. Ayrıca kırmızı çıkış kapısına ilk değen takım da hemen kazanır. 30 saniye dolar da kimse kazanamazsa oyun berabere biter. Bu kurallar Mavi Topun kodunda 'Yeşil değişkenini 1 kadar değiştir' bloğuyla yazılır.", "o": "Mavi Top üç kez duvara çarptı. Her çarpmada Yeşil'in puanı arttı ve 3 olunca 'YEŞİL TAKIM KAZANDI!' dekoru açıldı.", "k": "Futboldaki kendi kalene gol atmak gibi düşün. Topu kendi kalene sokarsan gol rakip takımın hanesine yazılır.", "d": {"q": "Mavi Top siyah duvara çarparsa hangi puan 1 artar?", "c": ["Mavi puanı", "Kalan Süre", "Yeşil puanı"], "r": 2, "n": "Duvara çarpmak bir hatadır ve puan rakibe, yani Yeşil'e yazılır."}, "adim": [5, 6]}, {"b": "Adil oyun ve kod kopyalama", "s": "Oyunu iki oyuncu için nasıl adil yaptığımızı anladın mı?", "a": "Adil oyun, iki oyuncunun da eşit şansla başlaması demektir. Bu yüzden iki topun hızı da tam 3'tür ve ikisi de kırmızı kapıya eşit uzaklıktan başlar. Kodu iki kez baştan yazmayız. Mavi Topun kodunu Yeşil Topun üstüne sürükleyip kopyalarız. Sonra sadece 3 şeyi değiştiririz: tuşları ok tuşları yaparız, başlangıç x değerini sağ tarafa alırız ve takım adlarını yer değiştiririz. Böylece hem zaman kazanırız hem de iki oyuncu birebir aynı kurallarla oynar.", "o": "Mavi Topun kodunu kopyaladın. 'w' yerine 'yukarı ok' seçtin, 'Yeşil' yazan yerlere 'Mavi' yazdın ve başlangıç x'ini sağa aldın.", "k": "Koşu yarışında herkes aynı çizgiden başlar ve aynı ayakkabıyı giyer. Biri öne başlasaydı yarış haksız olurdu.", "d": {"q": "Yeşil Topun kodunu yazmanın en kolay ve doğru yolu hangisi?", "c": ["Mavi Topun kodunu kopyalayıp tuşları ve adları değiştirmek", "Yeşil Topa daha yüksek hız vermek", "Yeşil Topa hiç kod yazmamak"], "r": 0, "n": "Kodu kopyalayıp sadece farklı olan yerleri değiştirmek hem hızlıdır hem de oyunu adil tutar."}, "adim": [7]}]}</script>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -111,8 +114,8 @@
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=e5e7e693"></script>
-<script src="js/site.js?v=033d26da"></script>
+<script src="js/site.js?v=7a5d360c"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=88319b95"></script><script>daAnlamaKur();</script>
 </body>
 </html>

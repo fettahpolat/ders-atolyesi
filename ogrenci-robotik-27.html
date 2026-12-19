@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenci · Oturum 27 · Arduino ile Trafik Lambası ve Karaşimşek Uygulaması · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=f3c3f396">
+<link rel="stylesheet" href="css/site.css?v=d767c6ce">
 
 </head>
 <body class="boardpage">
@@ -13,7 +13,7 @@
     <a class="bx" href="robotik-27.html">&larr; Oturum sayfası</a>
     <span class="btitle">Oturum 27 · Arduino ile Trafik Lambası ve Karaşimşek Uygulaması</span>
     <span class="bnav">
-      <span id="cnt">1 / 6</span>
+      <span id="cnt">1 / 7</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -86,6 +86,9 @@ void loop() {
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart"><svg viewBox="0 0 560 250" role="img" aria-label="Erken Bitirene Görev"><rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="#b45309" stroke-width="5"/><rect x="18" y="16" width="524" height="50" rx="20" fill="#fef3c7"/><rect x="18" y="46" width="524" height="20" fill="#fef3c7"/><text x="44" y="49" font-size="18" font-weight="700" fill="#b45309">★ MEYDAN OKUMA</text><text x="74" y="150" text-anchor="middle" font-size="52">⭐</text><text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">Erken Bitirene Görev</text><text x="132" y="164" font-size="17" fill="#413a32">Karaşimşek ışıklarının soldan sağa gidip sonra sağdan sola g</text><line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/><text x="132" y="212" font-size="14" font-weight="600" fill="#b45309">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text></svg></div>
   <p class="sstuck"><b>Takılırsan:</b> Önce ana görevi hatasız bitir, sonra bu yıldızlı görevi dene!</p>
+</section><section class="sstep anl-kart" data-i="6">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="robotik-27"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "robotik-27", "baslik": "Arduino ile Trafik Lambası ve Karaşimşek Uygulaması", "parcalar": [{"b": "Arduino ve HIGH / LOW", "s": "Arduino'nun LED'i nasıl yakıp söndürdüğünü anladın mı?", "a": "Arduino UNO, yazdığın koda göre çalışan mini bir bilgisayardır. Kenarında numaralı dijital pinler vardır. Bir pine LED bağlarsın ve önce kodda pinMode ile o pini OUTPUT, yani çıkış yaparsın. Sonra digitalWrite ile pine HIGH dersen 5V gönderir ve LED yanar. LOW dersen 0V gönderir ve LED söner. Pil LED'i sadece sürekli yakar, Arduino ise ne zaman yanıp söneceğine senin kodunla karar verir. LED'lerin eksi uçlarını Arduino'nun GND pinine bağlamayı unutmazsın.", "o": "LED'i 3 numaralı pine bağladın. digitalWrite(3, HIGH) yazınca LED yanar, digitalWrite(3, LOW) yazınca LED söner.", "k": "Arduino, odanın ışık düğmesine basan bir yardımcı gibidir. Sen kâğıda ne zaman açıp kapatacağını yazarsın, o da tam söylediğin anda basar. HIGH açmak, LOW kapatmaktır.", "d": {"q": "digitalWrite(3, HIGH) komutu ne yapar?", "c": ["3. pindeki LED'i söndürür", "3. pine 5V gönderip LED'i yakar", "Arduino'yu kapatır"], "r": 1, "n": "HIGH pine 5V gönderir, bu yüzden o pine bağlı LED yanar."}, "adim": [1, 2]}, {"b": "delay ile bekleme", "s": "delay komutunun ne işe yaradığını anladın mı?", "a": "Arduino komutları göz açıp kapayıncaya kadar hızlı çalıştırır. Hiç beklemeden yakıp söndürürsen ışığı göremezsin. Bu yüzden delay komutunu kullanırsın. delay, Arduino'ya bir süre bekle demektir. Süre milisaniye cinsinden yazılır ve 1000 milisaniye 1 saniyeye eşittir. Yani delay(1000) bir saniye, delay(200) saniyenin beşte biri kadar bekler. Karaşimşekte LED'ler 200 milisaniye arayla akar. Trafik lambasında kırmızı 10 saniye, sarı 2 saniye, yeşil 10 saniye yanar.", "o": "Trafik lambası kodunda kırmızı LED'i yaktıktan sonra delay(10000) yazarsın. Kırmızı ışık 10 saniye yanık kalır, sonra sıra sarıya geçer.", "k": "delay, saklambaçta gözünü kapatıp saymak gibidir. Sayma bitene kadar hiçbir şey yapmazsın, sayı bitince oyuna devam edersin.", "d": {"q": "delay(2000) Arduino'yu ne kadar bekletir?", "c": ["2 saniye", "20 saniye", "2 milisaniye"], "r": 0, "n": "1000 milisaniye 1 saniye olduğu için 2000 milisaniye 2 saniyedir."}, "adim": [2, 3, 4]}, {"b": "setup, loop ve sıralı yakma", "s": "setup ve loop bölümlerinin farkını anladın mı?", "a": "Arduino kodunun iki ana bölümü vardır. void setup() bölümü program başlarken sadece bir kez çalışır. Pinleri OUTPUT yapma işini burada yaparsın. void loop() bölümü ise sonsuza kadar tekrar tekrar çalışır. Scratch'teki yeşil bayrak setup'a, sürekli tekrarla bloğu loop'a benzer. Karaşimşekte loop içinde 3, 4, 5 ve 6 numaralı pinleri sırayla yakıp söndürürsün. Kodu kısaltmak için for döngüsü kullanılır. Bu döngü pin numarasını 3'ten 6'ya kadar birer birer artırır.", "o": "Karaşimşek kodunda loop önce 3. pini yakıp söndürür, sonra 4'ü, 5'i ve 6'yı. 6 bitince loop başa döner ve ışık yeniden baştan akmaya başlar.", "k": "setup, sabah okula gitmeden önce çantanı bir kez hazırlamaya benzer. loop ise her ders biter bitmez yeniden çalan zil gibidir, hiç durmaz.", "d": {"q": "Arduino'da sürekli tekrar eden bölüm hangisidir?", "c": ["void setup()", "pinMode", "void loop()"], "r": 2, "n": "void loop() bölümü program çalıştığı sürece tekrar tekrar çalışır, setup ise bir kez çalışır."}, "adim": [2, 4, 5]}]}</script>
 </section></div>
   <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
     <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -100,8 +103,8 @@ void loop() {
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=e5e7e693"></script>
-<script src="js/site.js?v=033d26da"></script>
+<script src="js/site.js?v=7a5d360c"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=88319b95"></script><script>daAnlamaKur();</script>
 </body>
 </html>

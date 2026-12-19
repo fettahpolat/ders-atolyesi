@@ -167,15 +167,35 @@ function initTakip() {
       '<div class="dn-ilerleme" aria-label="Konu ilerlemesi"><i style="width:' + (s.toplam_konu ? Math.round(100 * (s.islenen_konu || 0) / s.toplam_konu) : 0) + '%"></i></div></section>';
     if (S.form === 'ayar') h += ayarForm(s);
     if (S.form === 'yedek' || (S.form && S.form.indexOf('yedek:') === 0)) h += yedekForm(d);
-    var sek = [['konular', 'Konular ve kazanımlar'], ['ogrenciler', 'Öğrenciler'], ['odevler', 'Ödevler (' + (d.odevler || []).length + ')'],
+    var sek = [['konular', 'Konular ve kazanımlar'], ['ogrenciler', 'Öğrenciler'], ['anlama', 'Konu kontrolü'], ['odevler', 'Ödevler (' + (d.odevler || []).length + ')'],
       ['sinavlar', 'Sınavlar (' + (d.sinavlar || []).length + ')'], ['yedek', 'Yedek liste (' + (d.yedekler || []).filter(function (y) { return y.durum === 'bekliyor'; }).length + ')']];
     h += '<div class="dn-sekmeler tk-sek">' + sek.map(function (x) { return '<button type="button" data-sekme="' + x[0] + '"' + (S.sekme === x[0] ? ' class="on"' : '') + '>' + hx(x[1]) + '</button>'; }).join('') + '</div>';
     if (S.sekme === 'ogrenciler') h += ogrencilerHtml(d);
     else if (S.sekme === 'odevler') h += odevlerHtml(d);
     else if (S.sekme === 'sinavlar') h += sinavlarHtml(d);
     else if (S.sekme === 'yedek') h += yedekHtml(d);
+    else if (S.sekme === 'anlama') h += anlamaHtml(d);
     else h += konularHtml(d);
     return h;
+  }
+
+  /* Konu kontrolü (SQL 25): öğrencilerin "anladım / anlamadım" geri bildirimi, salt okunur (js/anlama.js). */
+  function anlamaHtml(d) {
+    var id = (d.sube || {}).id;
+    setTimeout(function () {
+      if (typeof daAnlamaRapor !== 'function') return;
+      Promise.all([daAnlamaIcerik().catch(function () { return {}; }), sb.rpc('ogt_anlama_sube', { p_sube: id })]).then(function (a) {
+        var el = document.getElementById('tk-anl'), r = a[1];
+        if (!el || el.getAttribute('data-sube') !== id) return;
+        if (r.error) {
+          el.innerHTML = (r.error.code === 'PGRST202' || /Could not find the function/i.test(r.error.message || ''))
+            ? '<p class="note">Konu kontrolü veritabanı güncellemesinden (SQL 25) sonra açılır.</p>' : '<p class="hmsg hata">' + hx(r.error.message || '') + '</p>';
+          return;
+        }
+        el.innerHTML = daAnlamaRapor(r.data, a[0]);
+      }).catch(function (e) { var el = document.getElementById('tk-anl'); if (el) el.innerHTML = '<p class="hmsg hata">' + hx((e && e.message) || e) + '</p>'; });
+    }, 0);
+    return '<section class="pkart"><h2>Konu kontrolü</h2><div id="tk-anl" data-sube="' + hx(id) + '"><p class="pbos">Yükleniyor…</p></div></section>';
   }
 
   function konularHtml(d) {

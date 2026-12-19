@@ -40,6 +40,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `kaynak/data.py` | Site ayarları, dersler, oturum içerikleri |
 | `kaynak/robotik_data.py`, `kaynak/robotik_ornekler_data.py` | Bilgi Evleri 1. Seviye aktif 32 oturum ve `SCRATCH ÖRNEKLERİ HAFTA` arşivinden adım adım senaryolu + gerekçeli Scratch rehberleri (`assets/robotik/ornekler/`) |
 | `kaynak/dijital_yz_data.py` | Dijital Dünya 13-16. oturumlar (yapay zekâ ile resim, hikâye, doğru soru, doğru bilgi): sunum, öğrenci sayfası, defter metni; `data.py` sonunda `register_dijital_yz` ile eklenir |
+| `kaynak/anlama_data.py` | Konu kontrolü içeriği (6.17): her oturum için 3 alt konu; soru, ayrıntılı açıklama, örnek, daha basit anlatım, kontrol sorusu, ilgili adımlar. Sıra veritabanındaki `parca` numarasıdır |
 | `kaynak/robotik_yeni_data.py` | Yalnızca girişli öğretmenlere açık 3 yıllık dikey uyumlu Yeni Müfredat Taslağı V2 (`robotik-yeni*.html`) |
 | `kaynak/build.py` | HTML üreticisi; sayfa iskeletleri ve panel CSS'i burada |
 | `kaynak/ogretmen_verisi.py` | Öğretmen notları (depoda **yok**, gitignore) |
@@ -53,6 +54,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ekip.js` | Ekip mesajları (`ekip.html`): personel ↔ personel yazışma ve toplu mesaj (6.14) |
 | `js/odev.js` | Ödev ve sınav (`odevler.html`): öğretmen ödev verir, teslimleri değerlendirir (6.14); Sınavlar sekmesinde (`?sekme=sinav`) sınav açar, puan girer (6.15) |
 | `js/denetim.js` | Öğretmenler (`ogretmenler.html`): zümre/yönetici salt okunur denetimi, kurum → öğretmen → şube → öğrenci (6.14) |
+| `js/anlama.js` | Konu kontrolü (6.17): öğrencinin "Anladım / Anlamadım" bileşeni (`daAnlamaKur`), öğretmen/yönetici şube raporu (`daAnlamaRapor`), portfolyo kartı (`daAnlamaOgrenciKart`), içerik okuyucu (`daAnlamaIcerik`, `anlama.json`) |
 | `js/takip.js` | Ders takibi (`takip.html`): koordinatör, kurum yöneticisi, zümre başkanı için kurumun şubeleri tek tabloda; şube ayrıntısında konular/kazanım/devamsızlık, öğrenciler, ödevler, sınavlar, yedek liste; kontenjan ve yedek yazma (6.15) |
 | `js/klavye.js` | Klavye oyunları (`klavye.html`): on parmak dersleri, Balon patlat, Hız yarışı (6.14) |
 | `js/subeler.js` | Şubeler sayfası (`subeler.html`): kurum seç; şube aç, adını/gününü değiştir, sil; öğrenci ekle (tek tek, liste, Excel, toplu kod), düzenle (kod, PIN, doğum, veli tel, notlar), çıkar/geri al, Excel'e indir, giriş kartları, sınıf kodu. Ders/öğretmen atamaz (4.5) |
@@ -96,6 +98,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/23_yonetici_takip.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). Yönetici ders takibi: `subeler.kontenjan`, `subeler.ders_saati` (boş başlar); yeni tablolar (yalnız RPC ile) `yedek_ogrenciler`, `sinavlar`, `sinav_puanlari`; `sinav` modülü; RPC `takip_ozet`, `takip_sube`, `takip_sube_ayar`, `takip_yedek_kaydet`, `takip_yedek_durum`, `takip_yedek_al`, `ogt_sinav_kaydet`, `ogt_sinav_kaldir`, `ogt_sinavlar`, `ogt_sinav_puanlar`, `ogt_sinav_puan_kaydet`. Hiçbir satır silinmez, mevcut veri değişmez (6.15) |
 | `supabase/24_yoklama_konu_arkadas_mesaj.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla; eski yoklamalara da işlendi). Derse gelmeyen öğrenciye o oturumda otomatik "henüz değil" (`kazanimlar.otomatik`, tetikleyiciler `yoklama_kayit_kazanim`, `yoklama_oturum_kazanim`, `kazanimlar_oto_bayrak`, iç işlev `yoklama_kazanim_esitle`); yoklama tekilliği şube + tarih + oturum (`yoklamalar_sube_tarih_oturum_key`, NULLS NOT DISTINCT; eski `yoklamalar_sube_id_tarih_key` kalkar) ve `ders_bitti` buna göre; öğrencinin konu geçmişi `ogr_konularim`, `ogt_ogrenci_konularim` (iç `konu_gecmisi`); öğrenciler arası mesaj: tablo `arkadas_mesajlar` (yalnız RPC), modül `arkadas_mesaj`, `ogr_arkadaslar`, `ogr_arkadas_okunmamis`, `ogr_arkadas_mesajlar`, `ogr_arkadas_mesaj_gonder`, `ogt_arkadas_mesajlar`, `ogt_arkadas_mesaj_kaldir`. Hiçbir satır silinmez ya da değişmez; eski yoklamalara otomatik işaret konmaz (6.3, 6.7.1, 6.16) |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
+| `supabase/25_konu_anlama.sql` | **Canlıda değil** (Fettah'ın onayı bekleniyor). Konu kontrolü: tablo `konu_anlama` (öğrenci × oturum × alt konu son durumu; yalnız RPC), modül `konu_anlama`; öğrenci `ogr_anlama`, `ogr_anlama_kaydet`, `ogr_anlamalarim`; personel `ogt_anlama_sube`, `ogt_ogrenci_anlama`; iç `anlama_kayitlari`. `kazanimlar`'a dokunmaz, hiçbir satır silinmez ya da değişmez (6.17) |
+| `anlama.json` | `build.py` çıktısı: konu kontrolü içeriği ve her konunun kontrol adresi (öğretmen raporu ve portfolyo okur) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -127,7 +131,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   gönderilince; her pazartesi 03.00 UTC (06.00 TR); elle "Run workflow".
 - **Ne yapar:** `build.py`'yi çalıştırır (öğretmen notları olmadan; notlar
   zaten HTML'e girmez, çıktı aynıdır), çıkan `*.html`, `js/ayarlar.js`,
-  `supabase/02_katalog.sql`, `katalog.json` değiştiyse depoya yazar ve
+  `supabase/02_katalog.sql`, `katalog.json`, `anlama.json` değiştiyse depoya yazar ve
   Pages yayınını tetikler. Zamanlı ve elle çalıştırmada bağlantı bekçisini
   de çalıştırıp `durum/baglantilar.json` yazar.
 - **Anahtar:** yalnızca GitHub'ın kendi geçici `GITHUB_TOKEN`'ı; depoya
@@ -324,6 +328,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `ogrenci_projeleri`, `ogrenci_proje_dosya` | Öğrencinin yüklediği `.sb3` / `.stl` / Tinkercad portfolyo projeleri (≤4 MB), otomatik `.sb3` özeti, öğretmen puanı/notu/rozeti (09) |
 | `yoklamalar`, `yoklama_kayit` | Ders kaydı ve katılım (1-3); `islendi`: o gün oturum işlendi. 24 ile tekillik şube + tarih + oturum: aynı gün ya da hafta iki oturum ayrı kayıt olur (öncesinde şube + tarih) |
 | `kazanimlar` | Öğrenci × oturum seviyesi (1-3); 24 ile `otomatik`: derse gelmediği için kendiliğinden konan "henüz değil" (öğretmenin her yazımı false yapar) |
+| `konu_anlama` | Konu kontrolü (25): öğrenci × oturum × `parca` (0-9) için son durum `anladi` / `anlamadi` / `ogrendi` / `ogrenemedi`, `baslik` (alt konu adı, en çok 80), `tur` (kaç kez anlamadım/öğrenemedim), `yanlis` (kontrol sorusunda yanlış sayısı), `ilk`, `son`. Öğretmenin `kazanimlar` değerlendirmesinden ayrıdır. Doğrudan erişim yok, yalnız RPC |
 | `arkadas_mesajlar` | Öğrenciler arası mesaj (24): şube, gönderen, alıcı (aynı şubenin aktif öğrencileri), metin (1–1000, dosya yok), okundu, `kaldirildi`/`kaldiran` (öğretmen gizlediyse). Doğrudan erişim yok, yalnız RPC |
 | `geri_bildirim` | Öneri/istek; durum yeni/inceleniyor/yapildi; yanıt |
 | `islem_kaydi` | Yönetim işlemleri günlüğü |
@@ -424,6 +429,16 @@ kurum yöneticisini de kapsar.
 - `sube_ata(p_sube, p_ogretmen, p_ders, p_baslangic, p_ders_gunu)`.
 - `kurum_sube_sil(p_sube)`: yalnız boş şube.
 
+25 ile gelenler (6.17, canlıda değil):
+
+- Öğrenci (`anon, authenticated`, jetonla): `ogr_anlama(p_token, p_kod)` (bir konudaki kendi durumları),
+  `ogr_anlama_kaydet(p_token, p_kod, p_parca, p_durum, p_baslik, p_yanlis)` (upsert; anlamadım/öğrenemedim `tur`u
+  bir artırır, `p_yanlis` eklenir, 0–50 ile sınırlı), `ogr_anlamalarim(p_token)` (bütün konular). Modül kapalıysa
+  okuma `kapali:true` ve boş, yazma `kaydedildi:false` döner.
+- Personel (`authenticated`): `ogt_anlama_sube(p_sube)` (şubenin aktif öğrencileri ve kayıtları; `subeyi_gorur_mu`:
+  şubenin öğretmeni, zümre başkanı, kurum yöneticisi, koordinatör), `ogt_ogrenci_anlama(p_ogrenci)`
+  (`ogrenciyi_gorur_mu`; öğrenci görünümü). Salt okunur; kimse öğrencinin yerine yazamaz.
+
 23 ile gelenler (6.15, canlıda):
 
 - Okuma (şubeyi gören: `subeyi_gorur_mu`): `takip_ozet(p_kurum)` (yalnız `denetci_mi`; kurumun
@@ -499,6 +514,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
   (`takvim_donem_kaydet`, `takvim_donem_sil`, `takvim_tur_kaydet`,
   `takvim_tur_sil`; hepsi işlem kaydına düşer). `takvim_turleri` giriş yapan
   herkese okunur, anon okuyamaz.
+- Konu kontrolü (25): `konu_anlama` RLS açık, hiçbir role doğrudan izin yok; yazma yalnız öğrencinin jetonuyla
+  `ogr_anlama_kaydet`, okuma öğrencinin kendisi ve şubeyi gören personel.
 - Takip (23): `yedek_ogrenciler`, `sinavlar`, `sinav_puanlari` RLS açık, hiçbir role doğrudan izin
   yok; her erişim 23'teki RPC'lerle. Görme `subeyi_gorur_mu`, yazma yukarıdaki kurallar.
 - Kurum şubeleri (17): `sube_kurum_oku` (kurumda şube kurabilen kurumun
@@ -507,7 +524,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25`.
+25 canlıda değil (Fettah'ın onayı bekleniyor). Canlıdaki bağımlılıklar salt okunur sorguyla denetlendi (`ogr_token_bul`, `modul_acik`, `aktif_mi`, `subeyi_gorur_mu`, `ogrenciyi_gorur_mu`; `ogrenciler.etiket/ad_soyad/gorunen_ad/aktif/sube_id`; `oturumlar.kod`; `sistem_modulleri` sütunları; `konu_anlama` yok). Yerel Postgres 16'da (bağımlılıkları taklit eden şema üstünde) 25 iki kez çalıştı; 23 kontrol geçti: öğrenci jetonla anladım / anlamadım / öğrenemedim / öğrendim yazar, `tur` ve `yanlis` birikir; süresi dolmuş jeton, geçersiz durum, 0-9 dışı parça ve bilinmeyen konu reddedilir; anon tabloyu, `ogt_*`'ı ve iç işlevi kullanamaz; authenticated tabloyu okuyamaz; öğretmen kendi şubesini ve öğrencisini görür, başka şubeyi ve öğrenciyi göremez; yönetici görür; modül kapalıyken yazma durur, okuma boş döner.
 24 canlıda (2026-12-19, Fettah'ın onayıyla, "Uygula, eskilere de işle"). Kontrol: 10 şube, 117 öğrenci, 4 yoklama, 58 yoklama satırı, 136 mesaj aynen; yoklama ve elle verilmiş 23 kazanımın özeti uygulamadan önceki ile aynı; tekillik yalnız `yoklamalar_sube_tarih_oturum_key`; 3 tetikleyici yerinde; anon ve authenticated `arkadas_mesajlar`'ı ve iç işlevleri kullanamaz, anon `ogt_*` çağıramaz; modül açık. Ardından eski yoklamalara işlendi: 13 gelmeyen kaydından 5'inde öğretmenin verdiği seviye vardı (dokunulmadı), 8'ine otomatik "henüz değil" kondu; işaretsiz gelmeyen kalmadı. Geri alınan canlı denemede öğrenci konu geçmişini gördü, arkadaşına yazdı, alıcı okudu, başka şubeden yazma reddedildi; deneme verisi kalmadı. Yerel Postgres'te 01–24 sırayla ve 24 iki kez çalıştı; deneme (20 kontrol, geri alınan işlemde): gelmeyen öğrenci oturumda otomatik 1 alır, gelen almaz; aynı tarihte ikinci oturum ayrı kayıt olur ve şube ilerler; öğrenci aynı oturumda "var"a çevrilince otomatik işaret kalkar, `islendi` korunur; öğretmenin elle verdiği seviye otomatikle ezilmez; oturumsuz kayıt yine tek; yoklama silinince otomatik işaret kalkar, elle verilen kalır; başka öğretmen yazamaz; öğrenci konu geçmişini görür; öğrenci yalnız kendi şubesindeki arkadaşına yazar ve onun mesajını okur, okundu işlenir; başka şubeden yazamaz, okuyamaz; şubenin öğretmeni görür ve kaldırır, kaldırılan öğrencilerden gizlenir; yönetici (tum_gor) ve anon göremez; iç işlevler dışarı kapalı.
 23 canlıda (2026-12-19, Fettah'ın onayıyla; 10 şube, 117 öğrenci, 4 yoklama aynen duruyor, öğrenci ve şube özetleri uygulamadan önceki ile aynı; anon ve authenticated yeni tablolara doğrudan erişemez, yardımcılar dışarı kapalı; Fettah hesabıyla geri alınan canlı denemede 5A'ya sınav açıldı, puan girildi, kontenjan 16 ve ders saati 2 yazıldı, yedek eklenip şubeye alındı (Ö17), özet doğru hesaplandı; deneme sonrası test verisi kalmadı). Yerel Postgres'te 01–23 sırayla ve 23 iki kez çalıştı; deneme: öğretmen kendi şubesine sınav açar, puan girer, en yüksekten büyük puan reddedilir; öğretmen kontenjan değiştiremez, takip_ozet çağıramaz ama yedek ekler ve yedeğin telefonunu görür; başka öğretmen şubeyi göremez, sınav/yedek ekleyemez; koordinatör (tum_gor) özeti ve ayrıntıyı görür, yedek telefonunu görmez, kontenjan/yedek/puan yazamaz; sube_kur'suz kurum yöneticisi görür, yazamaz; sube_kur'lu kurum yöneticisi kontenjan girer, yedeği şubeye alır (Ö05 kodu, PIN kendiliğinden), alınan yedek ikinci kez alınamaz; zümre başkanı (sube_yonet) yazar, yedeği vazgeçti yapar; kısa veli telefonu reddedilir; kaldırılan sınav özetten düşer; anon hiçbir RPC'yi ve tabloyu okuyamaz.
 22 canlıda (2026-12-19, Fettah'ın onayıyla; geri alınan denemede takvim_yonet hesabı başlangıcı 5 Ekim'e aldı, cumartesi şubesinin planı 14'ten 11'e indi, yeni yıl eklendi, etkin yapıldı, geri dönüldü, silindi; canlı veri değişmedi). Neden: canlıda eğitim yılı Kaydet'i "UPDATE requires a WHERE clause" ile reddediliyordu. **Kural:** Supabase API'den çağrılan fonksiyonlarda her UPDATE/DELETE'te WHERE olmalı (`authenticator` rolünde `safeupdate` yüklü; yerel Postgres'te yok, denemede görünmez; `on conflict do update` etkilenmez).
@@ -521,7 +539,7 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`24_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`26_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -1322,6 +1340,38 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   konu satırında iki tarih görünür. `takip_sube_sayilari.ders_sayisi` yoklama sayısıdır: aynı
   gün işlenen iki oturum iki ders sayılır.
 
+### 6.17 Konu kontrolü: öğrenci öğrenene kadar (25, `js/anlama.js`, `kaynak/anlama_data.py`)
+
+- **Nerede**: öğrenci adım adım sayfasının (`ogrenci-<kod>.html`) son kartı "Son · Konu kontrolü"
+  (`#<adım sayısı + 2>`); öğrenci sayfası olmayan oturumlarda (dijital-10, dijital-11, tasarim-10) oturum
+  sayfasında `#konu-kontrol` bölümü; diğer oturum sayfalarında "Konuyu anladın mı?" bölümü son karta götürür.
+  Adres `build.py` `anlama_url`.
+- **Akış** (her konu 3 alt konu): her alt konu için **✓ Anladım** / **✗ Anlamadım**. Anladım: yeşil tik ve
+  "Aferin". Anlamadım: "Tekrar bak, incele", ayrıntılı açıklama (`a`), örnek (`o`), "Konuya geri dön: Adım N"
+  (öğrenci sayfasında o adıma gider) ve **Kendini dene** sorusu (`d`). "Öğrendim" yalnız soru doğru
+  yanıtlanınca açılır; yanlışta "başka bir şık dene". **✗ Öğrenemedim**: "Daha basit anlatayım" (`k`) eklenir,
+  soru sıfırlanır; döngü öğrenene kadar sürer. İki turdan sonra "Öğretmenin görüyor, yardım edecek" ve
+  öğrenci girişliyse "buradan yaz" (portfolyo mesaj sekmesi). Bütün alt konular tamamsa büyük tik:
+  "Aferin! Bu konuyu öğrendin." "Baştan kendimi bir daha dene" yalnız ekranı sıfırlar.
+- **Kayıt**: öğrenci girişi (`da_ogr_token`) varsa her seçim `ogr_anlama_kaydet` ile yazılır, açılışta
+  `ogr_anlama` okunur (sunucu esastır; sunucuda olmayan yerel işaretler sunucuya taşınır). Girişsiz
+  öğrenci ve öğretmende yalnız `localStorage.da_anlama_<kod>`; ekranda nedeni yazar. Slayt sayfasının
+  ok/boşluk tuşları bileşende slaytı değiştirmez; `daSigdir` bu kartı küçültmez, kart kaydırılır.
+- **Öğrenci portfolyosu**: Ders & Konu Takibim'de **Konu kontrolüm** kartı (`ogr_anlamalarim`; öğrenci
+  görünümünde `ogt_ogrenci_anlama`): konu başına ✓ "öğrendin" ya da "N kısım kaldı" + **Tekrar incele**.
+- **Öğretmen**: Sınıflarım › İşlemler › Öğrenciler › **Konu kontrolü**. **Yönetici**: Ders takibi › şube ›
+  **Konu kontrolü** sekmesi. İkisi de `ogt_anlama_sube` + `daAnlamaRapor`: konu başına rozet (öğrenemedi /
+  tekrar bakıyor / herkes anladı), alt konu başına öğrenci adları (yeşil anladı/öğrendi, sarı tekrar
+  bakıyor, kırmızı öğrenemedi; `×N` tur, üstüne gelince yanlış sayısı). Öğrenemeyeni olan konu açık gelir.
+- **İçerik**: `kaynak/anlama_data.py` (42 oturum × 3 alt konu; çocuk diliyle elle yazıldı, oturum
+  verisindeki blok adları ve değerlerle uyumlu). Yapay zekâ servisi ya da gizli anahtar yok; her şey
+  statik. Alt konunun sırası `parca` numarasıdır: anlamı değişen alt konu sona eklenir. Yeni oturum
+  eklenince buraya da 3 alt konu eklenmeli, yoksa o konuda kontrol çıkmaz.
+- `kazanimlar`'a yazılmaz (6.16'daki kural): öğretmenin değerlendirmesi ayrı, öğrencinin geri bildirimi ayrı.
+- Modül `konu_anlama` panelden kapatılabilir; kapalıyken sekmeler gizlenir, öğrenci işaretleri yalnız
+  tarayıcıda kalır. 25 canlı değilse öğretmen sekmesi "veritabanı güncellemesinden sonra açılır" yazar,
+  öğrenci bileşeni yerel çalışır.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -1346,6 +1396,9 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- SQL 25 canlıya alınmalı (Fettah'ın onayı). Konu kontrolü ileride `oturumlar` dışındaki yeni dersler
+  (ör. Yeni Müfredat Taslağı) için de yazılabilir; `anlama_data.py`'de olmayan oturumda kontrol çıkmaz.
 
 - Öğrenciler arası mesajda öğrencinin "şikâyet et" düğmesi ve eski mesaj temizliği yok.
 
@@ -1385,6 +1438,14 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-19** · **Konu kontrolü: öğrenci öğrenene kadar** (`supabase/25_konu_anlama.sql` canlıda değil,
+  `js/anlama.js`, `kaynak/anlama_data.py`, `anlama.json`, `kaynak/build.py` öğrenci sayfası son kartı ve oturum
+  sayfası bölümü, `js/sinif.js` ve `js/takip.js` "Konu kontrolü" sekmeleri, `js/ogrenci.js` "Konu kontrolüm"
+  kartı, `js/site.js` `daSigdir`, `css/site.css` `.anl-*`, yayın akışı `anlama.json`'u da yazar): öğrenci
+  konunun sonunda her kısım için anladım / anlamadım der; anlamadığı kısmın ayrıntılı açıklamasını, örneğini
+  ve kontrol sorusunu görür, doğru yanıtlayınca "öğrendim" der, öğrenemezse daha basit anlatım gelir; hepsi
+  bitince "Aferin". Öğretmen ve yönetici kimin neyi anlamadığını görür (6.17).
 
 - **2026-12-19** · **Kaçırılan konu, aynı haftada iki oturum, şube içi mesaj**
   (`supabase/24_yoklama_konu_arkadas_mesaj.sql` canlıda, eski yoklamalara da işlendi, `js/sinif.js`, `js/ogrenci.js`,
