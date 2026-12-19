@@ -127,7 +127,7 @@ begin
     v_id := p_id;
   end if;
   if coalesce(p_aktif, false) or not exists (select 1 from public.donemler where aktif) then
-    update public.donemler set aktif = (id = v_id);
+    update public.donemler set aktif = (id = v_id) where aktif or id = v_id;  -- WHERE şart: canlıda safeupdate WHERE'siz UPDATE'i reddeder
   end if;
   -- Yeni tarihlere göre olayların yılı yeniden bağlanır.
   update public.takvim_olaylari o set donem_id = (select d.id from public.donemler d
