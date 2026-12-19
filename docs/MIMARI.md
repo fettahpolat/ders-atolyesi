@@ -94,7 +94,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/21_odev_mesaj_istek_denetim.sql` | Canlıda (2026-12-19, Fettah'ın el yazısı talimatlarıyla ve onayıyla). Yeni tablolar (yalnız RPC ile): `odevler`, `odev_teslim`, `klavye_sonuc`, `personel_mesajlar`; `geri_bildirim`'e `tur` (istek/oneri/sorun) ve `ogrenci_id` (öğrenci de gönderir); `ogrenciyi_gorur_mu`; 18'deki öğrenci görünümü şubeyi gören yöneticiye salt okunur açılır, öğrenci–öğretmen mesajları yine yalnız şubenin öğretmenine (`gizli`); `yon_*` denetim RPC'leri; `ogt_toplu_mesaj`; `pm_*`; MEB takviminden 3 eksik işaret. Hiçbir satır silinmez (6.14) |
 | `supabase/22_takvim_duzeltme.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). `takvim_donem_kaydet` içindeki etkin yıl satırına WHERE eklenir: Supabase API bağlantısı (safeupdate) WHERE'siz UPDATE/DELETE'i reddettiği için eğitim yılı kaydedilmiyordu. Yalnız fonksiyon yenilenir |
 | `supabase/23_yonetici_takip.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). Yönetici ders takibi: `subeler.kontenjan`, `subeler.ders_saati` (boş başlar); yeni tablolar (yalnız RPC ile) `yedek_ogrenciler`, `sinavlar`, `sinav_puanlari`; `sinav` modülü; RPC `takip_ozet`, `takip_sube`, `takip_sube_ayar`, `takip_yedek_kaydet`, `takip_yedek_durum`, `takip_yedek_al`, `ogt_sinav_kaydet`, `ogt_sinav_kaldir`, `ogt_sinavlar`, `ogt_sinav_puanlar`, `ogt_sinav_puan_kaydet`. Hiçbir satır silinmez, mevcut veri değişmez (6.15) |
-| `supabase/24_yoklama_konu_arkadas_mesaj.sql` | **Canlıda değil** (Fettah'ın onayı bekleniyor). Derse gelmeyen öğrenciye o oturumda otomatik "henüz değil" (`kazanimlar.otomatik`, tetikleyiciler `yoklama_kayit_kazanim`, `yoklama_oturum_kazanim`, `kazanimlar_oto_bayrak`, iç işlev `yoklama_kazanim_esitle`); yoklama tekilliği şube + tarih + oturum (`yoklamalar_sube_tarih_oturum_key`, NULLS NOT DISTINCT; eski `yoklamalar_sube_id_tarih_key` kalkar) ve `ders_bitti` buna göre; öğrencinin konu geçmişi `ogr_konularim`, `ogt_ogrenci_konularim` (iç `konu_gecmisi`); öğrenciler arası mesaj: tablo `arkadas_mesajlar` (yalnız RPC), modül `arkadas_mesaj`, `ogr_arkadaslar`, `ogr_arkadas_okunmamis`, `ogr_arkadas_mesajlar`, `ogr_arkadas_mesaj_gonder`, `ogt_arkadas_mesajlar`, `ogt_arkadas_mesaj_kaldir`. Hiçbir satır silinmez ya da değişmez; eski yoklamalara otomatik işaret konmaz (6.3, 6.7.1, 6.16) |
+| `supabase/24_yoklama_konu_arkadas_mesaj.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla; eski yoklamalara da işlendi). Derse gelmeyen öğrenciye o oturumda otomatik "henüz değil" (`kazanimlar.otomatik`, tetikleyiciler `yoklama_kayit_kazanim`, `yoklama_oturum_kazanim`, `kazanimlar_oto_bayrak`, iç işlev `yoklama_kazanim_esitle`); yoklama tekilliği şube + tarih + oturum (`yoklamalar_sube_tarih_oturum_key`, NULLS NOT DISTINCT; eski `yoklamalar_sube_id_tarih_key` kalkar) ve `ders_bitti` buna göre; öğrencinin konu geçmişi `ogr_konularim`, `ogt_ogrenci_konularim` (iç `konu_gecmisi`); öğrenciler arası mesaj: tablo `arkadas_mesajlar` (yalnız RPC), modül `arkadas_mesaj`, `ogr_arkadaslar`, `ogr_arkadas_okunmamis`, `ogr_arkadas_mesajlar`, `ogr_arkadas_mesaj_gonder`, `ogt_arkadas_mesajlar`, `ogt_arkadas_mesaj_kaldir`. Hiçbir satır silinmez ya da değişmez; eski yoklamalara otomatik işaret konmaz (6.3, 6.7.1, 6.16) |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -508,7 +508,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 ### 5.4 SQL çalıştırma sırası
 
 Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23`.
-24 canlıda değil (Fettah'ın onayı bekleniyor). Yerel Postgres'te 01–24 sırayla ve 24 iki kez çalıştı; deneme (20 kontrol, geri alınan işlemde): gelmeyen öğrenci oturumda otomatik 1 alır, gelen almaz; aynı tarihte ikinci oturum ayrı kayıt olur ve şube ilerler; öğrenci aynı oturumda "var"a çevrilince otomatik işaret kalkar, `islendi` korunur; öğretmenin elle verdiği seviye otomatikle ezilmez; oturumsuz kayıt yine tek; yoklama silinince otomatik işaret kalkar, elle verilen kalır; başka öğretmen yazamaz; öğrenci konu geçmişini görür; öğrenci yalnız kendi şubesindeki arkadaşına yazar ve onun mesajını okur, okundu işlenir; başka şubeden yazamaz, okuyamaz; şubenin öğretmeni görür ve kaldırır, kaldırılan öğrencilerden gizlenir; yönetici (tum_gor) ve anon göremez; iç işlevler dışarı kapalı.
+24 canlıda (2026-12-19, Fettah'ın onayıyla, "Uygula, eskilere de işle"). Kontrol: 10 şube, 117 öğrenci, 4 yoklama, 58 yoklama satırı, 136 mesaj aynen; yoklama ve elle verilmiş 23 kazanımın özeti uygulamadan önceki ile aynı; tekillik yalnız `yoklamalar_sube_tarih_oturum_key`; 3 tetikleyici yerinde; anon ve authenticated `arkadas_mesajlar`'ı ve iç işlevleri kullanamaz, anon `ogt_*` çağıramaz; modül açık. Ardından eski yoklamalara işlendi: 13 gelmeyen kaydından 5'inde öğretmenin verdiği seviye vardı (dokunulmadı), 8'ine otomatik "henüz değil" kondu; işaretsiz gelmeyen kalmadı. Geri alınan canlı denemede öğrenci konu geçmişini gördü, arkadaşına yazdı, alıcı okudu, başka şubeden yazma reddedildi; deneme verisi kalmadı. Yerel Postgres'te 01–24 sırayla ve 24 iki kez çalıştı; deneme (20 kontrol, geri alınan işlemde): gelmeyen öğrenci oturumda otomatik 1 alır, gelen almaz; aynı tarihte ikinci oturum ayrı kayıt olur ve şube ilerler; öğrenci aynı oturumda "var"a çevrilince otomatik işaret kalkar, `islendi` korunur; öğretmenin elle verdiği seviye otomatikle ezilmez; oturumsuz kayıt yine tek; yoklama silinince otomatik işaret kalkar, elle verilen kalır; başka öğretmen yazamaz; öğrenci konu geçmişini görür; öğrenci yalnız kendi şubesindeki arkadaşına yazar ve onun mesajını okur, okundu işlenir; başka şubeden yazamaz, okuyamaz; şubenin öğretmeni görür ve kaldırır, kaldırılan öğrencilerden gizlenir; yönetici (tum_gor) ve anon göremez; iç işlevler dışarı kapalı.
 23 canlıda (2026-12-19, Fettah'ın onayıyla; 10 şube, 117 öğrenci, 4 yoklama aynen duruyor, öğrenci ve şube özetleri uygulamadan önceki ile aynı; anon ve authenticated yeni tablolara doğrudan erişemez, yardımcılar dışarı kapalı; Fettah hesabıyla geri alınan canlı denemede 5A'ya sınav açıldı, puan girildi, kontenjan 16 ve ders saati 2 yazıldı, yedek eklenip şubeye alındı (Ö17), özet doğru hesaplandı; deneme sonrası test verisi kalmadı). Yerel Postgres'te 01–23 sırayla ve 23 iki kez çalıştı; deneme: öğretmen kendi şubesine sınav açar, puan girer, en yüksekten büyük puan reddedilir; öğretmen kontenjan değiştiremez, takip_ozet çağıramaz ama yedek ekler ve yedeğin telefonunu görür; başka öğretmen şubeyi göremez, sınav/yedek ekleyemez; koordinatör (tum_gor) özeti ve ayrıntıyı görür, yedek telefonunu görmez, kontenjan/yedek/puan yazamaz; sube_kur'suz kurum yöneticisi görür, yazamaz; sube_kur'lu kurum yöneticisi kontenjan girer, yedeği şubeye alır (Ö05 kodu, PIN kendiliğinden), alınan yedek ikinci kez alınamaz; zümre başkanı (sube_yonet) yazar, yedeği vazgeçti yapar; kısa veli telefonu reddedilir; kaldırılan sınav özetten düşer; anon hiçbir RPC'yi ve tabloyu okuyamaz.
 22 canlıda (2026-12-19, Fettah'ın onayıyla; geri alınan denemede takvim_yonet hesabı başlangıcı 5 Ekim'e aldı, cumartesi şubesinin planı 14'ten 11'e indi, yeni yıl eklendi, etkin yapıldı, geri dönüldü, silindi; canlı veri değişmedi). Neden: canlıda eğitim yılı Kaydet'i "UPDATE requires a WHERE clause" ile reddediliyordu. **Kural:** Supabase API'den çağrılan fonksiyonlarda her UPDATE/DELETE'te WHERE olmalı (`authenticator` rolünde `safeupdate` yüklü; yerel Postgres'te yok, denemede görünmez; `on conflict do update` etkilenmez).
 21 canlıda (2026-12-19). Canlıda geri alınan denemede 37 kontrol geçti: öğretmen kendi şubesine ödev verir, öğrenci jetonla görür ve teslim eder, öğretmen "tamam" deyince öğrenci yeniden teslim edemez; başka öğretmen ödevi göremez, kaldıramaz, toplu mesaj atamaz; istek gönderilir, öğrenci de gönderir, istek listesini yalnız oneri_yonet görür; anon personel RPC'lerini çağıramaz; ekip mesajı gider, alıcı okuyunca okunmamış 0 olur; zümre başkanı başkasının şubesindeki öğrencinin profilini ve denetim ayrıntısını görür ama mesajları `gizli` gelir, o şubeye ödev veremez; klavye sonucunda ders adı temizlenir; takvime 3 işaret eklenir. Deneme sonrası tablolarda test verisi kalmadığı doğrulandı.
@@ -1297,6 +1297,21 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ### 6.16 Öğrencinin işlenen ve kaçırılan konuları (24, `js/ogrenci.js`)
 
+**Konu seviyesi verisinin kuralları (başka özellikler için, çakışmasın):**
+- `kazanimlar` öğretmenin değerlendirmesidir (seviye 1 henüz değil, 2 kısmen, 3 biliyor). Yazanlar:
+  `ders_bitti`, Konu kazanımı ekranı, proje değerlendirme ve 24'ün tetikleyicisi.
+- `otomatik` sütununu **elle yazma**: `kazanimlar_oto_bayrak` tetikleyicisi her ekleme/güncellemede
+  onu yeniden belirler; yalnız `yoklama_kazanim_esitle` içinde (oturum ayarı `da.oto_kazanim = '1'`)
+  true olur, başka her yazım false yapar. Yani öğretmenin herhangi bir yazımı otomatik işareti
+  "elle verilmiş" seviyeye çevirir ve bu satıra tetikleyici artık dokunmaz.
+- Tetikleyici yalnız `otomatik = true` satırları siler; elle verilmiş seviyeyi asla silmez ya da
+  değiştirmez. Yoklama satırı eklenince, durumu değişince, yoklama silinince ya da oturumu
+  değişince o öğrenci + oturum için yeniden hesaplar.
+- **Öğrencinin kendi geri bildirimi** (ör. "anladım / anlamadım") `kazanimlar`'a yazılmamalı:
+  öğretmenin değerlendirmesini ezer ve otomatik işareti bozar. Ayrı bir tabloda (öğrenci ×
+  oturum, öğrenci token RPC'si ile) tutulup ekranda yan yana gösterilmeli.
+
+
 - Portfolyo › **Ders & Konu Takibim** sekmesinde **İşlediğimiz Konular** kartı (`ogr_konularim`;
   öğrenci görünümünde `ogt_ogrenci_konularim`). Şubede yoklaması alınmış her oturum: tarih(ler),
   konu ve öğrencinin durumu: **Katıldın** (o oturumun bir dersinde var/geç), **Kaçırdın**
@@ -1332,10 +1347,6 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 8. Açık işler
 
-- SQL 24 canlıya alınınca: istenirse eski yoklamalardaki gelmeyenlere de otomatik "henüz değil"
-  işlenir (`select yoklama_kazanim_esitle(r.ogrenci_id, y.oturum_id) from yoklama_kayit r join
-  yoklamalar y on y.id = r.yoklama_id where r.durum in ('yok','izinli') and y.oturum_id is not null;`;
-  elle verilmiş seviyelere dokunmaz). Fettah'ın kararı.
 - Öğrenciler arası mesajda öğrencinin "şikâyet et" düğmesi ve eski mesaj temizliği yok.
 
 - Her şubeye kontenjan ve ders saati girilmeli (Ders takibi › şube › "Kontenjan ve ders saati");
@@ -1376,7 +1387,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 ## 9. Değişiklik günlüğü
 
 - **2026-12-19** · **Kaçırılan konu, aynı haftada iki oturum, şube içi mesaj**
-  (`supabase/24_yoklama_konu_arkadas_mesaj.sql` canlıda değil, `js/sinif.js`, `js/ogrenci.js`,
+  (`supabase/24_yoklama_konu_arkadas_mesaj.sql` canlıda, eski yoklamalara da işlendi, `js/sinif.js`, `js/ogrenci.js`,
   `js/mesaj.js`, `js/site.js`, `css/site.css`): derse gelmeyen öğrencinin o konusu kendiliğinden
   "henüz değil" olur; öğretmen bir gün ya da haftada iki oturumun yoklamasını ayrı ayrı alır,
   yanlış ders kaydını silebilir; öğrenci işlenen ve kaçırdığı konuları görür; öğrenciler kendi
