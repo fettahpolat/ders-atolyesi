@@ -1,4 +1,4 @@
--- Ders Atölyesi · 21: Takvim düzeltmesi (20'den sonra çalıştırılır)
+-- Ders Atölyesi · 22: Takvim düzeltmesi (21'den sonra çalıştırılır)
 -- Eğitim yılı kaydedilmiyordu: takvim_donem_kaydet içindeki "update donemler set aktif = ..." satırında WHERE yoktu;
 -- Supabase'in API bağlantısı (authenticator, safeupdate eklentisi) WHERE'siz UPDATE/DELETE'i reddediyor
 -- ("UPDATE requires a WHERE clause"). Yerel Postgres'te bu eklenti olmadığı için denemede görünmedi.

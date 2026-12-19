@@ -91,6 +91,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/19_ogretmen_sube_al.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmen kendine şube alır: `ogretmen_sube_secenekleri()` (öğretmen üyesi olduğu kurumlar ve boş şubeleri), `ogretmen_sube_al(p_sube, p_ders)` (boş şube + onaylı ders; yoklaması başka derse ait şubede reddeder), `ogretmen_sube_birak(p_sube)` (yalnız yoklamasız kendi şubesi); `sube_sinif_kodu_guncelle` kurum yetkilisine de açılır. Tablo ya da veri değişmez (4.5) |
 | `supabase/20_takvim_yonetimi.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Koordinatörün takvimi tamamen özelleştirmesi: eğitim yılı ekle/değiştir/sil, etkin yıl (`takvim_donem_kaydet`, `takvim_donem_sil`); düzenlenebilir olay türleri `takvim_turleri` (ad, renk, varsayılan ders yok; `takvim_tur_kaydet`, `takvim_tur_sil`); telafi günü (`takvim_olaylari.ders_var`, `yerine_gun`); olayın yılı tetikleyiciyle dolar; `takvim_durumu` şubenin yılını `sube_donem_id` ile bulur, yılın başlangıcını ve bitişini uygular, telafi gününü plana ek ders olarak koyar. Veri silmez; mevcut planlar aynen çıkar (5.5) |
 | `supabase/21_odev_mesaj_istek_denetim.sql` | Canlıda (2026-12-19, Fettah'ın el yazısı talimatlarıyla ve onayıyla). Yeni tablolar (yalnız RPC ile): `odevler`, `odev_teslim`, `klavye_sonuc`, `personel_mesajlar`; `geri_bildirim`'e `tur` (istek/oneri/sorun) ve `ogrenci_id` (öğrenci de gönderir); `ogrenciyi_gorur_mu`; 18'deki öğrenci görünümü şubeyi gören yöneticiye salt okunur açılır, öğrenci–öğretmen mesajları yine yalnız şubenin öğretmenine (`gizli`); `yon_*` denetim RPC'leri; `ogt_toplu_mesaj`; `pm_*`; MEB takviminden 3 eksik işaret. Hiçbir satır silinmez (6.14) |
+| `supabase/22_takvim_duzeltme.sql` | **Canlıda değil (Fettah'ın onayını bekliyor).** `takvim_donem_kaydet` içindeki etkin yıl satırına WHERE eklenir: Supabase API bağlantısı (safeupdate) WHERE'siz UPDATE/DELETE'i reddettiği için eğitim yılı kaydedilmiyordu. Yalnız fonksiyon yenilenir |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -482,7 +483,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22`.
+22 canlıda değil (Fettah'ın onayını bekliyor). Neden: canlıda eğitim yılı Kaydet'i "UPDATE requires a WHERE clause" ile reddediliyordu. **Kural:** Supabase API'den çağrılan fonksiyonlarda her UPDATE/DELETE'te WHERE olmalı (`authenticator` rolünde `safeupdate` yüklü; yerel Postgres'te yok, denemede görünmez; `on conflict do update` etkilenmez).
 21 canlıda (2026-12-19). Canlıda geri alınan denemede 37 kontrol geçti: öğretmen kendi şubesine ödev verir, öğrenci jetonla görür ve teslim eder, öğretmen "tamam" deyince öğrenci yeniden teslim edemez; başka öğretmen ödevi göremez, kaldıramaz, toplu mesaj atamaz; istek gönderilir, öğrenci de gönderir, istek listesini yalnız oneri_yonet görür; anon personel RPC'lerini çağıramaz; ekip mesajı gider, alıcı okuyunca okunmamış 0 olur; zümre başkanı başkasının şubesindeki öğrencinin profilini ve denetim ayrıntısını görür ama mesajları `gizli` gelir, o şubeye ödev veremez; klavye sonucunda ders adı temizlenir; takvime 3 işaret eklenir. Deneme sonrası tablolarda test verisi kalmadığı doğrulandı.
 20 canlıda (2026-12-18, Fettah'ın onayıyla; 10 şubenin planı uygulamadan önceki ile birebir aynı; 11 olay ve 2 yoklama duruyor, hepsi 2026-2027 yılına bağlı; 8 yerleşik tür; anon RPC'leri ve tür tablosunu okuyamaz; takvim_yonet olan hesap tür ekleyebildi (deneme geri alındı)). Önce yerel Postgres'te denendi (30 kontrol geçti; 20'den önce ve sonra iki şubenin planı aynı; iki kez çalıştırılabilir): yeni yıl eklenir, çakışan ya da ters tarihli yıl reddedilir; tek etkin yıl; etkin yıl kapatılamaz, silinemez; yoklamalı yıl silinmez; boş yıl olaylarıyla silinir; bitiş öne çekilince plan biter, başlangıç ileri alınınca ilk ders kayar; telafi (yalnız çarşamba) çarşamba şubesine ek ders koyar, cumartesi şubesine koymaz; tatile denk telafi tatili geçer; çok günlü telafi ve bilinmeyen tür reddedilir; tür eklenir, yerleşik tür yeniden adlandırılır ama silinmez, silinen türün olayları Diğer olur; öğretmen yıl ve tür değiştiremez, kendi şubesine telafi ekler; kurum yöneticisi yıl silemez; anon çağıramaz.
 19 canlıda (2026-12-18, Fettah'ın onayıyla; 8 şube ve 2 yoklama aynen duruyor; anon çağıramaz; Fettah'ta 2 kurum görünüyor). Önce yerel Postgres'te denendi: kurum yöneticisi sınıf kodunu değiştirir; öğretmen yalnız üyesi olduğu kurumun boş şubelerini görür; onaysız dersle alamaz; aldığı şubeyi ve öğrencilerini görür, ikinci kez alamaz; başka öğretmen aynı şubeyi alamaz, bırakamaz, kodunu değiştiremez; kurumda olmayan öğretmen hiçbir şey görmez; bırakınca şube boşa düşer; yoklamalı şube bırakılamaz; anon çağıramaz.
@@ -493,7 +495,7 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`22_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`23_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -1250,6 +1252,10 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-19** · **Eğitim yılı kaydedilmiyordu** (`supabase/22_takvim_duzeltme.sql`
+  canlıda değil, `supabase/20_takvim_yonetimi.sql` yeni kurulum için
+  düzeltildi): etkin yıl satırında WHERE yoktu, Supabase API bağlantısı
+  reddediyordu. 5.4'e kural eklendi.
 - **2026-12-19** · **Fettah'ın el yazısı talimatları (15 madde)**
   (`supabase/21_odev_mesaj_istek_denetim.sql` canlıda, `js/site.js`, `js/hesap.js`,
   `js/mesaj.js`, `js/ogrenci.js`, yeni `js/istek.js`, `js/ekip.js`, `js/odev.js`,
