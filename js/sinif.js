@@ -289,7 +289,7 @@ function initSinif() {
     return s.baslangic && t < s.baslangic ? b : t;
   }
   function subeyiAc(id) {
-    S.sube = id; S.tarih = sonDersTarihi(sube()); S.sekme = ilkSekme();
+    S.sube = id; S.tarih = sonDersTarihi(sube()); S.sekme = ilkSekme(); S.konu = '';
     S.prOgr = ''; S.prOt = ''; S.pinKart = false; S.duzenOgr = null; S.excelOniz = null; S.excelHata = '';
     S.msjOgr = ''; S.msjListe = [];
   }
@@ -804,7 +804,9 @@ function initSinif() {
 
   /* ---------- Yoklama */
   function yoklamaGetir() {
-    var y = V.yoklamalar.find(function (x) { return x.sube_id === S.sube && x.tarih === S.tarih; });
+    return s24().then(function () {
+    var gun = tarihKayitlari(S.tarih);
+    var y = gun.find(function (x) { return (x.oturum_id || '') === (S.konu || ''); }) || (S.konu && V.s24 ? null : gun[0]) || null;
     S.yoklama = y || null; S.kayit = {};
     if (y) S.konu = y.oturum_id || '';
     return Promise.all([
@@ -813,6 +815,7 @@ function initSinif() {
       }) : null,
       girisYoklamaGetir()
     ]);
+    });
   }
   function girisRozet(oid) {
     var g = (S.giris || {})[oid];
@@ -831,7 +834,8 @@ function initSinif() {
       return '<tr><td><b>' + hx(ogrAd(o)) + '</b>' + girisRozet(o.id) + '</td><td>' + rd + '</td><td>' + kt + '</td></tr>';
     }).join('');
     var gecmis = V.yoklamalar.filter(function (y) { return y.sube_id === S.sube; }).slice(0, 12).map(function (y) {
-      return '<button class="btn' + (y.tarih === S.tarih ? ' primary' : '') + '" data-a="tarih" data-t="' + y.tarih + '" type="button">' + trTarih(y.tarih) + '</button>';
+      var o = V.oturumlar.find(function (x) { return x.id === y.oturum_id; });
+      return '<button class="btn' + (y.tarih === S.tarih && (y.oturum_id || '') === (S.konu || '') ? ' primary' : '') + '" data-a="tarih" data-t="' + y.tarih + '" data-o="' + (y.oturum_id || '') + '" type="button">' + trTarih(y.tarih) + (o ? ' · O' + o.no : '') + '</button>';
     }).join(' ');
     return '<div class="ad-duzen"><label>Tarih <input type="date" id="y-tarih" value="' + S.tarih + '"></label> ' + konuSec(S.konu, 'Konu (isteğe bağlı)') + '</div>' +
       (girisSay ? '<p class="note" style="margin-top:8px"><span class="rozet ok">' + girisSay + ' öğrenci</span> bu tarihte profilinden giriş yaptı. Onaylamak için yoklamayı kaydet.</p>' : '') +
@@ -846,13 +850,20 @@ function initSinif() {
   }
 
   /* ---------- Kazanım */
+  // SQL 24 canlı mı? (kazanimlar.otomatik sütunu var mı) Bir kez sorulur.
+  function s24() {
+    if (!V.s24p) V.s24p = Promise.resolve(sb.from('kazanimlar').select('otomatik').limit(1)).then(function (r) { V.s24 = !!(r && !r.error); }, function () { V.s24 = false; });
+    return V.s24p;
+  }
   function kazanimGetir() {
-    S.kaz = {};
+    S.kaz = {}; S.kazOto = {};
     if (!S.konu) return Promise.resolve();
     var ids = subeOgr().map(function (o) { return o.id; });
     if (!ids.length) return Promise.resolve();
-    return sec(sb.from('kazanimlar').select('ogrenci_id, seviye').eq('oturum_id', S.konu).in('ogrenci_id', ids)).then(function (r) {
-      r.forEach(function (k) { S.kaz[k.ogrenci_id] = k.seviye; });
+    return s24().then(function () {
+      return sec(sb.from('kazanimlar').select(V.s24 ? 'ogrenci_id, seviye, otomatik' : 'ogrenci_id, seviye').eq('oturum_id', S.konu).in('ogrenci_id', ids));
+    }).then(function (r) {
+      r.forEach(function (k) { S.kaz[k.ogrenci_id] = k.seviye; if (k.otomatik) S.kazOto[k.ogrenci_id] = true; });
     });
   }
   function bolumKaz() {
@@ -932,10 +943,17 @@ function initSinif() {
   }
 
   /* ---------- Ders bitti: yoklama + kazanım + "işlendi" tek ekranda */
+  // 24 ile bir tarihte birden çok oturumun yoklaması olabilir: seçili oturumunki tercih edilir.
+  // Seçili oturumun hiç kaydı yoksa o tarihe yeni ders kaydı açılır (aynı gün/hafta ikinci oturum).
   function bittiGetir() {
-    var s = sube(), y = V.yoklamalar.find(function (x) { return x.sube_id === S.sube && x.tarih === S.tarih; });
+    return s24().then(bittiGetir2);
+  }
+  function bittiGetir2() {
+    var s = sube(), gun = tarihKayitlari(S.tarih);
+    var y = gun.find(function (x) { return S.konu && x.oturum_id === S.konu; }) || null;
+    if (!y && gun.length && (!S.konu || !V.s24 || oturumYoklamasi(S.konu))) y = gun[0];
     S.yoklama = y || null; S.kayit = {};
-    S.konu = y && y.oturum_id ? y.oturum_id : (s && s.guncel_oturum_id) || '';
+    S.konu = y && y.oturum_id ? y.oturum_id : S.konu || (s && s.guncel_oturum_id) || '';
     return Promise.all([
       y ? sec(sb.from('yoklama_kayit').select('ogrenci_id, durum, katilim').eq('yoklama_id', y.id))
         .then(function (r) { r.forEach(function (k) { S.kayit[k.ogrenci_id] = k; }); }) : null,
@@ -948,14 +966,16 @@ function initSinif() {
   function oturumYoklamasi(oid) {
     return oid ? V.yoklamalar.find(function (y) { return y.sube_id === S.sube && y.oturum_id === oid; }) || null : null;
   }
-  function tarihKaydi(t) { return t ? V.yoklamalar.find(function (y) { return y.sube_id === S.sube && y.tarih === t; }) || null : null; }
-  // Ders bitti'de oturum seçilince: o oturumun yoklaması varsa onu aç, yoksa "alınmamış" boş form
+  function tarihKayitlari(t) { return t ? V.yoklamalar.filter(function (y) { return y.sube_id === S.sube && y.tarih === t; }) : []; }
+  function tarihKaydi(t) { return tarihKayitlari(t)[0] || null; }
+  // Ders bitti'de oturum seçilince: o oturumun yoklaması varsa onu aç, yoksa "alınmamış" boş form.
+  // 24 canlıysa tarih değişmez: aynı tarihe ikinci oturum ayrı kayıt olarak eklenir.
   function bittiOturumSec(oid) {
     var y = oturumYoklamasi(oid);
-    if (y) { S.tarih = y.tarih; return bittiGetir(); }
+    if (y) { S.tarih = y.tarih; S.konu = oid; return bittiGetir(); }
     S.konu = oid; S.yoklama = null; S.kayit = {};
     var tk = tarihKaydi(S.tarih);
-    if (tk && tk.oturum_id !== oid) { // başka oturumun kaydının üstüne yazılmasın: son ders günü boşsa onu, değilse bugünü öner
+    if (!V.s24 && tk && tk.oturum_id !== oid) { // başka oturumun kaydının üstüne yazılmasın: son ders günü boşsa onu, değilse bugünü öner
       var sd = sonDersTarihi(sube());
       S.tarih = sd && !tarihKaydi(sd) ? sd : (tarihKaydi(bugun()) ? '' : bugun());
     }
@@ -1008,14 +1028,15 @@ function initSinif() {
     var ys = V.yoklamalar.filter(function (y) { return y.sube_id === S.sube; });
     var onceki = ys.slice(0, 8).map(function (y) {
       var o = V.oturumlar.find(function (x) { return x.id === y.oturum_id; });
-      return '<button class="btn' + (y.tarih === S.tarih ? ' primary' : '') + '" data-a="tarih" data-t="' + y.tarih + '" type="button">' + trTarih(y.tarih) +
+      return '<button class="btn' + (y.tarih === S.tarih && y.oturum_id === S.konu ? ' primary' : '') + '" data-a="tarih" data-t="' + y.tarih + '" data-o="' + (y.oturum_id || '') + '" type="button">' + trTarih(y.tarih) +
         (o ? ' · O' + o.no : '') + '</button>';
     }).join(' ');
     var dur, ko = V.oturumlar.find(function (x) { return x.id === S.konu; });
     if (S.yoklama) {
       var oo = V.oturumlar.find(function (x) { return x.id === S.yoklama.oturum_id; });
       dur = '<p class="kayitli"><b>' + (oo ? 'Oturum ' + oo.no + ' yoklaması alınmış' : 'Bu tarihin yoklaması alınmış') + '</b> · ' + trTarih(S.tarih) +
-        (S.yoklama.islendi ? ' · işlendi' : '') + '. Değiştirip tekrar kaydedebilirsin.</p>';
+        (S.yoklama.islendi ? ' · işlendi' : '') + '. Değiştirip tekrar kaydedebilirsin.' +
+        (daYetki(P, 'yoklama_al') ? ' <button class="btn" type="button" data-a="yok-sil">Bu ders kaydını sil</button>' : '') + '</p>';
     } else {
       var g = dersGunu(s), tg = S.tarih ? new Date(S.tarih + 'T00:00:00').getDay() || 7 : 0, baska = oturumYoklamasi(S.konu);
       dur = '<p class="alinmadi"><b>' + (ko ? 'Oturum ' + ko.no + ' için yoklama alınmamış.' : 'Yoklama alınmamış.') + '</b> ' +
@@ -1023,6 +1044,10 @@ function initSinif() {
           : !S.tarih ? 'Dersin yapıldığı tarihi seç, sonra öğrencileri işaretle.'
           : 'Öğrencileri işaretleyip kaydedince ' + trTarih(S.tarih) + ' tarihine yazılır.' +
             (g && tg && g !== tg ? ' Bu şubenin ders günü <b>' + DA_GUN[g] + '</b>; tarihi doğru seçtiğinden emin ol.' : '')) + '</p>';
+      var ayniGun = V.s24 && S.tarih ? tarihKayitlari(S.tarih).filter(function (y) { return y.oturum_id !== S.konu; }) : [];
+      if (ayniGun.length && !baska) dur += '<p class="note">Bu tarihte ' + ayniGun.map(function (y) {
+        var x = V.oturumlar.find(function (q) { return q.id === y.oturum_id; }); return x ? 'Oturum ' + x.no : 'başka bir ders';
+      }).join(', ') + ' de kayıtlı. Bu oturum ayrı bir ders kaydı olarak eklenir; konuları yetiştirmek için aynı gün ya da aynı hafta iki oturum işleyebilirsin.</p>';
     }
     return dur + (onceki ? '<p class="note sb-onceki">Kayıtlı dersler: ' + onceki + '</p>' : '');
   }
@@ -1046,7 +1071,7 @@ function initSinif() {
         }).join('') + '</td><td><select data-katilim="' + x.id + '" aria-label="Derse katılım"><option value="">—</option>' + [1, 2, 3].map(function (n) {
           return '<option value="' + n + '"' + (kk.katilim === n ? ' selected' : '') + '>' + KATILIM_AD[n] + '</option>';
         }).join('') + '</select></td>' : '') +
-        (kz && o ? '<td><select data-kaz="' + x.id + '" aria-label="Konuyu biliyor mu"><option value="0">Bakılmadı</option>' + [1, 2, 3].map(function (n) {
+        (kz && o ? '<td><select data-kaz="' + x.id + '"' + ((S.kazOto || {})[x.id] ? ' data-oto="1" title="Derse gelmediği için kendiliğinden işaretlendi"' : '') + ' aria-label="Konuyu biliyor mu"><option value="0">Bakılmadı</option>' + [1, 2, 3].map(function (n) {
           return '<option value="' + n + '"' + (sv === n ? ' selected' : '') + '>' + SEVIYE_AD[n] + '</option>';
         }).join('') + '</select></td>' : '') + '</tr>';
     }).join('');
@@ -1058,7 +1083,9 @@ function initSinif() {
           : !sonraki ? 'Bu, dersin son oturumu.' : !sy ? 'Şubenin haftasını değiştirme yetkin yok.' : 'Şube zaten daha ileride; oturumu değişmez.') + '</span></label>' +
 ''; 
     }
-    return bas + ozetHtml(sayac(S.kayit, S.kaz || {}, ogr), kz && o) + '<table class="ptab" style="margin-top:12px"><tr><th>Öğrenci</th>' + (yy ? '<th>Yoklama</th><th>Katılım</th>' : '') +
+    return bas + ozetHtml(sayac(S.kayit, S.kaz || {}, ogr), kz && o) +
+      (V.s24 && o ? '<p class="note" style="margin-top:8px">Derse gelmeyen (yok ya da izinli) öğrencinin bu konusu kaydedince kendiliğinden <b>“' + SEVIYE_AD[1] + '”</b> olur; öğrenci bu oturumun bir dersine gelirse işaret kalkar.</p>' : '') +
+      '<table class="ptab" style="margin-top:12px"><tr><th>Öğrenci</th>' + (yy ? '<th>Yoklama</th><th>Katılım</th>' : '') +
       (kz && o ? '<th>Konuyu biliyor mu?</th>' : '') + '</tr>' + satir + '</table>' +
       (yy ? '<div class="ad-duzen" style="margin-top:10px">' +
         (girisSay ? '<button class="btn" data-a="giris-var" type="button">Giriş yapanları “Var”, diğerlerini “Yok” yap</button>' : '') +
@@ -1174,6 +1201,13 @@ function initSinif() {
       if (S.sekme === 'bitti') { bittiOturumSec(t.value).then(ciz).catch(hata); return; }
       S.konu = t.value;
       if (S.sekme === 'kaz') kazanimGetir().then(ciz).catch(hata);
+      if (S.sekme === 'yok' && V.s24) yoklamaGetir().then(ciz).catch(hata);
+    }
+    if (S.sekme === 'bitti' && t.hasAttribute('data-kaz')) delete t.dataset.oto; // öğretmen elle seçti
+    if (S.sekme === 'bitti' && t.name && t.name.indexOf('y-') === 0) {
+      var ksel = kok.querySelector('select[data-kaz="' + t.name.slice(2) + '"]');
+      if (ksel && (t.value === 'yok' || t.value === 'izinli') && ksel.value === '0') { ksel.value = '1'; ksel.dataset.oto = '1'; }
+      else if (ksel && (t.value === 'var' || t.value === 'gec') && ksel.dataset.oto === '1') { ksel.value = '0'; delete ksel.dataset.oto; }
     }
     if (S.sekme === 'bitti' && (t.name && t.name.indexOf('y-') === 0 || t.hasAttribute('data-kaz'))) {
       var oz = document.getElementById('b-ozet'), ob = sube() && konular().find(function (x) { return x.id === S.konu; });
@@ -1222,7 +1256,7 @@ function initSinif() {
       }).catch(function (er) { b.disabled = false; hata(er); });
       return;
     }
-    if (a === 'tarih') { S.tarih = b.dataset.t; if (S.sekme === 'bitti') S.kayit = {}; sekmeGetir().then(ciz).catch(hata); return; }
+    if (a === 'tarih') { S.tarih = b.dataset.t; if (b.dataset.o !== undefined) S.konu = b.dataset.o; if (S.sekme === 'bitti') S.kayit = {}; sekmeGetir().then(ciz).catch(hata); return; }
     if (a === 'pin-kartlar') { S.pinKart = !S.pinKart; ciz(); return; }
     if (a === 'ogr-duzen') { S.duzenOgr = S.duzenOgr === id ? null : id; ciz(); return; }
     if (a === 'ogr-duzen-kapat') { S.duzenOgr = null; ciz(); return; }
@@ -1469,11 +1503,17 @@ function initSinif() {
         return { ogrenci_id: o.id, durum: r ? r.value : null, katilim: kt ? parseInt(kt, 10) : null };
       });
       if (eksik.length) { alert('Şu öğrencilerin durumunu seç: ' + eksik.join(', ')); b.disabled = false; return; }
-      is = sec(sb.from('yoklamalar').upsert({ sube_id: S.sube, tarih: S.tarih, oturum_id: S.konu || null }, { onConflict: 'sube_id,tarih' }).select('id'))
+      is = sec(sb.from('yoklamalar').upsert({ sube_id: S.sube, tarih: S.tarih, oturum_id: S.konu || null }, { onConflict: V.s24 ? 'sube_id,tarih,oturum_id' : 'sube_id,tarih' }).select('id'))
         .then(function (r) {
           var yid = r[0].id;
           return sec(sb.from('yoklama_kayit').upsert(kay.map(function (k) { k.yoklama_id = yid; return k; }), { onConflict: 'yoklama_id,ogrenci_id' }).select('ogrenci_id'));
         });
+    } else if (a === 'yok-sil') {
+      var sy = S.yoklama, syo = sy && V.oturumlar.find(function (x) { return x.id === sy.oturum_id; });
+      if (!sy) { b.disabled = false; return; }
+      if (!confirm(trTarih(sy.tarih) + (syo ? ' · Oturum ' + syo.no : '') + ' ders kaydı (yoklama) silinsin mi?\n\nŞubenin oturumu geri alınmaz; gerekirse Şube ayarlarından değiştir.')) { b.disabled = false; return; }
+      is = sec(sb.from('yoklamalar').delete().eq('id', sy.id).select('id'));
+      mesaj = 'Ders kaydı silindi';
     } else if (a === 'bitti-kaydet') {
       var bo = subeOgr(true), beksik = [], bkayit = [], bkaz = [];
       if (daYetki(P, 'yoklama_al')) bo.forEach(function (o) {
@@ -1483,14 +1523,16 @@ function initSinif() {
       });
       if (!S.tarih) { alert('Önce dersin yapıldığı tarihi seç.'); b.disabled = false; return; }
       var eskiK = tarihKaydi(S.tarih);
-      if (eskiK && eskiK.oturum_id && eskiK.oturum_id !== S.konu) {
+      if (!V.s24 && eskiK && eskiK.oturum_id && eskiK.oturum_id !== S.konu) {
         var eo = V.oturumlar.find(function (x) { return x.id === eskiK.oturum_id; });
         if (!confirm(trTarih(S.tarih) + ' tarihinde ' + (eo ? 'Oturum ' + eo.no : 'başka bir oturum') + ' yoklaması kayıtlı. Bu kayıt seçtiğin oturumla değiştirilsin mi?\n\nYeni bir ders kaydı için "İptal"e basıp tarihi değiştir.')) { b.disabled = false; return; }
       }
       if (beksik.length) { alert('Şu öğrencilerin yoklamasını seç: ' + beksik.join(', ')); b.disabled = false; return; }
       if (daYetki(P, 'kazanim_gir') && S.konu) bo.forEach(function (o) {
         var ks = kok.querySelector('select[data-kaz="' + o.id + '"]'), v = ks ? parseInt(ks.value, 10) || 0 : 0;
-        if (v || (S.kaz || {})[o.id]) bkaz.push({ ogrenci_id: o.id, seviye: v });
+        // Yalnız değişen seviye gönderilir; otomatik işareti (gelmeyen → henüz değil) veritabanı kendisi koyar/kaldırır
+        if (V.s24 && ks && ks.dataset.oto === '1') return;
+        if (V.s24 ? v !== ((S.kaz || {})[o.id] || 0) : (v || (S.kaz || {})[o.id])) bkaz.push({ ogrenci_id: o.id, seviye: v });
       });
       var bi = document.getElementById('b-islendi'), islendi = !!(bi && bi.checked);
       if (!bkayit.length && !bkaz.length && !islendi) { alert('Kaydedilecek bir şey yok.'); b.disabled = false; return; }

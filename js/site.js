@@ -1362,13 +1362,15 @@ function initTools() {
     K.sube = id; try { sessionStorage.setItem('kura-sube', id); } catch (e) {}
     return Promise.all([
       sb.from('ogrenciler').select('id, etiket, ad_soyad, gorunen_ad, aktif').eq('sube_id', id).eq('aktif', true),
-      sb.from('yoklamalar').select('id').eq('sube_id', id).eq('tarih', g).maybeSingle(),
+      sb.from('yoklamalar').select('id').eq('sube_id', id).eq('tarih', g), // 24 ile aynı gün iki oturum olabilir
       sb.from('ogrenci_giris_yoklama').select('ogrenci_id').eq('sube_id', id).eq('tarih', g)
     ]).then(function (a) {
-      var ogr = a[0].data || [], yk = a[1].data, gir = (a[2].data || []).map(function (x) { return x.ogrenci_id; });
-      var p = yk ? sb.from('yoklama_kayit').select('ogrenci_id, durum').eq('yoklama_id', yk.id) : Promise.resolve({ data: [] });
+      var ogr = a[0].data || [], yk = (a[1].data || []).map(function (x) { return x.id; }), gir = (a[2].data || []).map(function (x) { return x.ogrenci_id; });
+      var p = yk.length ? sb.from('yoklama_kayit').select('ogrenci_id, durum').in('yoklama_id', yk) : Promise.resolve({ data: [] });
       return p.then(function (r) {
-        var kayit = {}; (r.data || []).forEach(function (x) { kayit[x.ogrenci_id] = x.durum; });
+        var kayit = {}; (r.data || []).forEach(function (x) { // bugünkü derslerin birinde var/geç ise burada sayılır
+          var e = kayit[x.ogrenci_id]; if (!e || e === 'yok' || e === 'izinli') kayit[x.ogrenci_id] = x.durum;
+        });
         function ad(o) { return (o.ad_soyad || '').trim() || (o.gorunen_ad || '').trim() || o.etiket; }
         var burada = ogr.filter(function (o) {
           var d = kayit[o.id];

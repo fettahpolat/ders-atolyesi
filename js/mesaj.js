@@ -93,7 +93,9 @@ function initMesajlar() {
     kok.innerHTML = '<section class="pkart msj-app' + (S.ogr ? ' sohbet-acik' : '') + '" id="msj-app">' +
       '<div class="msj-ust"><h1>Öğrenci mesajları</h1>' +
         '<label class="msj-sube"><span>Şube</span><select id="msj-sube" aria-label="Şube seç"></select></label>' +
-        '<button type="button" class="btn" data-toplu="1" title="Şubedeki bütün öğrencilere aynı mesajı gönder">Şubeye toplu mesaj</button></div>' +
+        '<button type="button" class="btn" data-toplu="1" title="Şubedeki bütün öğrencilere aynı mesajı gönder">Şubeye toplu mesaj</button>' +
+        '<button type="button" class="btn" data-ark="1" title="Bu şubedeki öğrencilerin birbirine yazdığı mesajlar">Öğrenciler arası mesajlar</button></div>' +
+      '<div class="msj-arkp" id="msj-ark" hidden></div>' +
       '<form class="msj-toplu" id="msj-toplu" hidden><label><span>Şubedeki bütün öğrencilere gidecek mesaj</span>' +
         '<textarea id="msj-toplu-m" rows="3" maxlength="2000" placeholder="Örnek: Yarın Scratch projelerinizi getirmeyi unutmayın."></textarea></label>' +
         '<div class="msj-toplu-alt"><button type="submit" class="btn primary">Hepsine gönder</button> <button type="button" class="btn" data-toplu-kapat="1">Vazgeç</button>' +
@@ -235,7 +237,9 @@ function initMesajlar() {
     if (t.id === 'msj-sube') {
       S.sube = t.value; S.ogr = ''; S.liste = []; S.ara = '';
       var a = document.getElementById('msj-ara'); if (a) a.value = '';
-      adresYaz(); kisilerCiz(); panoCiz(); return;
+      adresYaz(); kisilerCiz(); panoCiz();
+      var ap = document.getElementById('msj-ark'); if (ap && !ap.hidden) arkGetir();
+      return;
     }
     if (t.id === 'msj-dosya' && t.files && t.files[0]) {
       var f = t.files[0], uz = (f.name.split('.').pop() || '').toLowerCase();
@@ -273,7 +277,42 @@ function initMesajlar() {
       yenile();
     }).catch(function (er) { n.textContent = hataYaz(er); });
   }
+  /* Öğrenciler arası mesajlar (SQL 24): yalnız şubenin öğretmeni görür; okundu bilgisi değişmez.
+     Uygunsuz mesaj "Kaldır" ile öğrencilerden gizlenir (işlem kaydına düşer), "Geri getir" ile döner. */
+  function arkGetir() {
+    var el = document.getElementById('msj-ark'); if (!el) return;
+    el.innerHTML = '<p class="note">Yükleniyor…</p>';
+    sb.rpc('ogt_arkadas_mesajlar', { p_sube: S.sube }).then(function (r) {
+      if (r.error) {
+        if (r.error.code === 'PGRST202' || /Could not find the function/i.test(r.error.message || '')) { el.innerHTML = '<p class="note">Öğrenciler arası mesajlaşma henüz açılmadı.</p>'; return; }
+        throw r.error;
+      }
+      var L = r.data || [];
+      el.innerHTML = '<div class="msj-arkb"><b>Öğrenciler arası mesajlar</b> <span class="note">Bu şubede öğrencilerin birbirine yazdıkları (son 300). Yalnız sen görürsün; okundu bilgisi değişmez.</span>' +
+        ' <button type="button" class="btn" data-ark-kapat="1">Kapat</button></div>' +
+        (L.length ? '<div class="tablo-kap"><table class="tablo"><thead><tr><th>Zaman</th><th>Kimden → kime</th><th>Mesaj</th><th></th></tr></thead><tbody>' +
+          L.map(function (m) {
+            return '<tr' + (m.kaldirildi ? ' class="kaldirildi"' : '') + '><td>' + hx2(new Date(m.zaman).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) + '</td><td>' + hx2(m.gonderen) + ' → ' + hx2(m.alici) + '</td>' +
+              '<td>' + (m.kaldirildi ? '<s>' + hx2(m.metin) + '</s> <small>(kaldırıldı)</small>' : hx2(m.metin)) + '</td>' +
+              '<td><button type="button" class="btn" data-ark-kaldir="' + m.id + '" data-k="' + (m.kaldirildi ? '0' : '1') + '">' + (m.kaldirildi ? 'Geri getir' : 'Kaldır') + '</button></td></tr>';
+          }).join('') + '</tbody></table></div>'
+          : '<p class="note">Bu şubede öğrenciler henüz birbirine yazmadı.</p>');
+    }).catch(function (er) { el.innerHTML = '<p class="msj-hata">' + hx2(hataYaz(er)) + '</p>'; });
+  }
   kok.addEventListener('click', function (e) {
+    var ak = e.target.closest('[data-ark]');
+    if (ak) { var ap = document.getElementById('msj-ark'); ap.hidden = !ap.hidden; if (!ap.hidden) arkGetir(); return; }
+    if (e.target.closest('[data-ark-kapat]')) { document.getElementById('msj-ark').hidden = true; return; }
+    var kd = e.target.closest('[data-ark-kaldir]');
+    if (kd) {
+      var kal = kd.dataset.k === '1';
+      if (kal && !confirm('Bu mesaj öğrencilerden gizlensin mi? Sonra geri getirebilirsin.')) return;
+      kd.disabled = true;
+      sb.rpc('ogt_arkadas_mesaj_kaldir', { p_id: kd.dataset.arkKaldir, p_kaldir: kal }).then(function (r) {
+        if (r.error) throw r.error; arkGetir();
+      }).catch(function (er) { kd.disabled = false; alert(hataYaz(er)); });
+      return;
+    }
     var k = e.target.closest('[data-ogr]');
     if (k) { if (k.dataset.ogr !== S.ogr) sohbetAc(k.dataset.ogr); else document.getElementById('msj-app').classList.add('sohbet-acik'); return; }
     if (e.target.closest('[data-geri]')) { S.ogr = ''; adresYaz(); kisilerCiz(); panoCiz(); return; }

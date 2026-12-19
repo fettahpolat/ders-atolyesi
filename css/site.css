@@ -1587,3 +1587,9 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .tk-form{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));align-items:end}.tk-form .note,.tk-form .ad-duzen{grid-column:1/-1}
 .tk-alt{margin:10px 0 0}
 .od-sekme{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+/* 24: öğrenciler arası mesajlar (öğretmen paneli) ve öğrencinin kaçırdığı konular */
+.msj-arkp{padding:10px 14px;border-bottom:1px solid var(--line);max-height:46vh;overflow:auto;background:#fafbfd}
+.msj-arkb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.msj-arkb .btn{margin-left:auto}
+.msj-arkp tr.kaldirildi td{color:var(--mut,#667)}
+.ptab tr.kacan td{background:#fff7ed}
