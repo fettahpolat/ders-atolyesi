@@ -423,6 +423,7 @@ var DA_IKON = {
   ekip: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17 14a5 5 0 0 1 4 6',
   istek: 'M12 3a6 6 0 0 1 4 10.5V16H8v-2.5A6 6 0 0 1 12 3zM9 19h6M10 22h4',
   rol: 'M4 7h11M4 12h7M4 17h11M17 5l3 2-3 2M17 15l3 2-3 2',
+  takip: 'M4 19h16M5 15l4-5 4 3 6-8M16 5h3v3',
   denetim: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11l2 2 4-4'
 };
 function daIkon(k) {
@@ -473,6 +474,7 @@ function daYanCiz() {
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: /^panel\.html/ }]) +
         grup('Denetim', [].concat(
+          daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'takip.html', ad: 'Ders takibi', ik: 'takip', esle: /^takip\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],
           subeYetki ? [{ href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'ozet_gor', 'rapor_kendi']) ? [{ href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }] : [])) +
@@ -484,7 +486,7 @@ function daYanCiz() {
           { href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }]) +
         grup('Kurum', subeYetki && !rol ? [{ href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }] : []) +
         grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ },
-          { href: 'odevler.html', ad: 'Ödevler', ik: 'odev', esle: /^odevler\.html/ },
+          { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ },
           { href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ },
           { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' },
           { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, { href: 'klavye.html', ad: 'Klavye oyunları', ik: 'klavye', esle: /^klavye\.html/ }]) +
