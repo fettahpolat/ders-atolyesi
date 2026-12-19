@@ -1571,3 +1571,19 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .kl-dokun{display:none}
 @media(max-width:760px){.kl-tus{width:24px;height:30px;font-size:11px}.kl-tus.bosluk{width:160px}.kl-sira{gap:3px}.kl-s1,.kl-s2,.kl-s3{margin-left:0}.kl-metin{font-size:19px}.kl-dokun{display:block}}
 .sl .art svg,.sstep .sart svg{overflow:visible}
+
+/* ===== Ders takibi (takip.html, js/takip.js, SQL 23) ===== */
+.tk-kutular{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tk-kutu{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tk-kutu b{font-size:22px;color:var(--marka)}.tk-kutu span{font-size:13px;color:var(--mut)}
+.tk-kutu.red b{color:#b42318}
+.tk-tablo td{vertical-align:top}.tk-tablo .rozet{margin-top:4px;font-size:12px}
+.tk-durum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
+.tk-sek{margin:16px 0 0}
+.tk-konu td{vertical-align:top}.tk-konu tr.bekl td{color:var(--mut)}.tk-konu tr.simdi td{background:var(--acs)}
+.tk-konu td small.note{display:block;margin:2px 0 0;max-width:520px}
+.tk-ad{white-space:nowrap}
+.tk-is{white-space:nowrap}.tk-is .btn{padding:5px 10px;font-size:13px}
+.tk-form{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));align-items:end}.tk-form .note,.tk-form .ad-duzen{grid-column:1/-1}
+.tk-alt{margin:10px 0 0}
+.od-sekme{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}

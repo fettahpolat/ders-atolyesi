@@ -51,8 +51,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/mesaj.js` | Öğrenci mesajları sayfası (`mesajlar.html`): şube → öğrenci → sohbet (6.7); "Şubeye toplu mesaj" (6.14) |
 | `js/istek.js` | İstek ve öneri sayfası (`istek.html`): personel ve öğrenci gönderir, oneri_yonet yanıtlar (6.14) |
 | `js/ekip.js` | Ekip mesajları (`ekip.html`): personel ↔ personel yazışma ve toplu mesaj (6.14) |
-| `js/odev.js` | Ödevler (`odevler.html`): öğretmen ödev verir, teslimleri değerlendirir (6.14) |
+| `js/odev.js` | Ödev ve sınav (`odevler.html`): öğretmen ödev verir, teslimleri değerlendirir (6.14); Sınavlar sekmesinde (`?sekme=sinav`) sınav açar, puan girer (6.15) |
 | `js/denetim.js` | Öğretmenler (`ogretmenler.html`): zümre/yönetici salt okunur denetimi, kurum → öğretmen → şube → öğrenci (6.14) |
+| `js/takip.js` | Ders takibi (`takip.html`): koordinatör, kurum yöneticisi, zümre başkanı için kurumun şubeleri tek tabloda; şube ayrıntısında konular/kazanım/devamsızlık, öğrenciler, ödevler, sınavlar, yedek liste; kontenjan ve yedek yazma (6.15) |
 | `js/klavye.js` | Klavye oyunları (`klavye.html`): on parmak dersleri, Balon patlat, Hız yarışı (6.14) |
 | `js/subeler.js` | Şubeler sayfası (`subeler.html`): kurum seç; şube aç, adını/gününü değiştir, sil; öğrenci ekle (tek tek, liste, Excel, toplu kod), düzenle (kod, PIN, doğum, veli tel, notlar), çıkar/geri al, Excel'e indir, giriş kartları, sınıf kodu. Ders/öğretmen atamaz (4.5) |
 | `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
@@ -92,6 +93,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/20_takvim_yonetimi.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Koordinatörün takvimi tamamen özelleştirmesi: eğitim yılı ekle/değiştir/sil, etkin yıl (`takvim_donem_kaydet`, `takvim_donem_sil`); düzenlenebilir olay türleri `takvim_turleri` (ad, renk, varsayılan ders yok; `takvim_tur_kaydet`, `takvim_tur_sil`); telafi günü (`takvim_olaylari.ders_var`, `yerine_gun`); olayın yılı tetikleyiciyle dolar; `takvim_durumu` şubenin yılını `sube_donem_id` ile bulur, yılın başlangıcını ve bitişini uygular, telafi gününü plana ek ders olarak koyar. Veri silmez; mevcut planlar aynen çıkar (5.5) |
 | `supabase/21_odev_mesaj_istek_denetim.sql` | Canlıda (2026-12-19, Fettah'ın el yazısı talimatlarıyla ve onayıyla). Yeni tablolar (yalnız RPC ile): `odevler`, `odev_teslim`, `klavye_sonuc`, `personel_mesajlar`; `geri_bildirim`'e `tur` (istek/oneri/sorun) ve `ogrenci_id` (öğrenci de gönderir); `ogrenciyi_gorur_mu`; 18'deki öğrenci görünümü şubeyi gören yöneticiye salt okunur açılır, öğrenci–öğretmen mesajları yine yalnız şubenin öğretmenine (`gizli`); `yon_*` denetim RPC'leri; `ogt_toplu_mesaj`; `pm_*`; MEB takviminden 3 eksik işaret. Hiçbir satır silinmez (6.14) |
 | `supabase/22_takvim_duzeltme.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). `takvim_donem_kaydet` içindeki etkin yıl satırına WHERE eklenir: Supabase API bağlantısı (safeupdate) WHERE'siz UPDATE/DELETE'i reddettiği için eğitim yılı kaydedilmiyordu. Yalnız fonksiyon yenilenir |
+| `supabase/23_yonetici_takip.sql` | **Canlıda değil (Fettah'ın onayını bekliyor).** Yönetici ders takibi: `subeler.kontenjan`, `subeler.ders_saati` (boş başlar); yeni tablolar (yalnız RPC ile) `yedek_ogrenciler`, `sinavlar`, `sinav_puanlari`; `sinav` modülü; RPC `takip_ozet`, `takip_sube`, `takip_sube_ayar`, `takip_yedek_kaydet`, `takip_yedek_durum`, `takip_yedek_al`, `ogt_sinav_kaydet`, `ogt_sinav_kaldir`, `ogt_sinavlar`, `ogt_sinav_puanlar`, `ogt_sinav_puan_kaydet`. Hiçbir satır silinmez, mevcut veri değişmez (6.15) |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -310,7 +312,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `donemler`, `dersler`, `moduller`, `oturumlar` | Ders kataloğu (`dersler.arsiv`, `arsiv_tarihi`, `arsiv_notu` ile arşive alma — 12) |
 | `ogretmen_notlari` | Oturum başına öğretmen notu (yalnızca dersi verenler okur) |
 | `ogretmen_ders` | Öğretmenin ders seçimi; durum beklemede/onaylandi/reddedildi |
-| `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası; `kurum_id` (07); `sinif_kodu` (09); çoklu şube benzersizliği `(ogretmen_id, ders_id, kurum_id, ad)` (11); `tinkercad_sinif_kodu` (12) |
+| `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası; `kurum_id` (07); `sinif_kodu` (09); çoklu şube benzersizliği `(ogretmen_id, ders_id, kurum_id, ad)` (11); `tinkercad_sinif_kodu` (12); `kontenjan`, `ders_saati` (23, boş = girilmedi) |
 | `kurumlar` | Bilgi evi / kurum: `ad` (benzersiz), `aktif`; şubesiz ise `kurum_sil` ile kalıcı silinebilir (12) |
 | `kurum_uyeleri` | kurum × kişi × görev (`ogretmen` / `yonetici`) |
 | `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
@@ -327,6 +329,8 @@ kurum_gor ve kurum_yonet eklendi).
 | `takvim_olaylari` | Akademik takvim olayı (13): tarih aralığı (20 ile en çok 370 gün), tür (20 ile `takvim_turleri.kod`, yabancı anahtar), `ders_yok`, 20 ile `ders_var` (telafi: o gün ek ders, tek gün, ders_yok ile birlikte olmaz) ve `yerine_gun` (telafi yalnız o ders günündeki şubelere; boşsa kapsamdaki bütün şubeler), `donem_id` (20 ile tetikleyici başlangıcı kapsayan yıla bağlar), kapsam: genel (kurum ve şube boş), `kurum_id` ya da `sube_id` |
 | `takvim_turleri` | Olay türleri (20): `kod`, `ad`, `renk` (#rrggbb), `ders_yok` (yeni olayda hazır seçim), `sira`, `yerlesik` (8 yerleşik tür silinmez: resmi_tatil, ara_tatil, yariyil, hava, zorunlu, etkinlik, telafi, diger). Giriş yapan herkes okur, yazma yalnız RPC |
 | `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
+| `yedek_ogrenciler` | Şubenin bekleme listesi (23): ad soyad, doğum, veli tel, not, durum bekliyor/alindi/vazgecti, alınınca `ogrenci_id`. Yalnız RPC |
+| `sinavlar`, `sinav_puanlari` | Şube sınavı (23): ad, tarih, en yüksek puan, isteğe bağlı konu (oturum), aktif; öğrenci × sınav puanı ya da `girmedi`. Yalnız RPC |
 | `sistem_modulleri` | Modüller (13): ad, panel, gereken yetki, aktif, isteğe bağlı `https://` bağlantı, yerleşik. Kapalı modül sayfalarda gizlenir; `ogrenci_hesap` kapalıysa `ogrenci_hesaplari` yazımı tetikleyiciyle durur |
 
 ### 5.1 Yardımcı fonksiyonlar (security definer)
@@ -418,6 +422,22 @@ kurum yöneticisini de kapsar.
 - `sube_ata(p_sube, p_ogretmen, p_ders, p_baslangic, p_ders_gunu)`.
 - `kurum_sube_sil(p_sube)`: yalnız boş şube.
 
+23 ile gelenler (6.15, **canlıda değil**):
+
+- Okuma (şubeyi gören: `subeyi_gorur_mu`): `takip_ozet(p_kurum)` (yalnız `denetci_mi`; kurumun
+  bütün şubeleri + `takip_sube_sayilari` özeti), `takip_sube(p_sube)` (konular: kazanım =
+  `oturumlar.icerik->>'aim'`, işlendiği günler, gelen sayısı, gelmeyenler, kazanım ortalaması;
+  öğrenciler: katılım, devamsız olduğu konular, ödev teslim/tamam, sınav puanları; ödevler;
+  sınavlar; yedekler; yedek telefonu ve doğumu yalnız `yedek_yazar`a), `ogt_sinavlar(p_sube)`,
+  `ogt_sinav_puanlar(p_sinav)`.
+- Yazma: `takip_sube_ayar(p_sube, p_kontenjan, p_ders_saati)` yalnız `subeyi_kurar_mi`, işlem
+  kaydına düşer; `takip_yedek_kaydet`, `takip_yedek_durum` (bekliyor ↔ vazgecti),
+  `takip_yedek_al` (şubede yeni öğrenci: sıradaki `Ö` kodu, PIN sütun varsayılanı; işlem kaydı)
+  `yedek_yazar_mi` = şube yetkilisi ya da şubenin öğretmeni; `ogt_sinav_kaydet`,
+  `ogt_sinav_kaldir` (silinmez), `ogt_sinav_puan_kaydet(p_sinav, [{ogrenci, puan, girmedi}])`
+  yalnız şubenin öğretmeni (`sube_sahibi_mi`), puan 0…en yüksek.
+- Yardımcılar (dışarı kapalı): `yedek_yazar_mi`, `sinav_ort` (yüzde), `takip_sube_sayilari`.
+
 19 ile gelenler (4.5, canlıda):
 
 - `ogretmen_sube_secenekleri()`: öğretmen üyesi olunan aktif kurumlar ve
@@ -477,13 +497,16 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
   (`takvim_donem_kaydet`, `takvim_donem_sil`, `takvim_tur_kaydet`,
   `takvim_tur_sil`; hepsi işlem kaydına düşer). `takvim_turleri` giriş yapan
   herkese okunur, anon okuyamaz.
+- Takip (23): `yedek_ogrenciler`, `sinavlar`, `sinav_puanlari` RLS açık, hiçbir role doğrudan izin
+  yok; her erişim 23'teki RPC'lerle. Görme `subeyi_gorur_mu`, yazma yukarıdaki kurallar.
 - Kurum şubeleri (17): `sube_kurum_oku` (kurumda şube kurabilen kurumun
   bütün şubelerini okur); `ogr_kurum_oku` / `ogr_kurum_yaz` (o şubelerin
   öğrencilerini okur, ekler, günceller, siler). Şube ekleme/atama yalnız RPC.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23`.
+23 canlıda değil (Fettah'ın onayını bekliyor). Yerel Postgres'te 01–23 sırayla ve 23 iki kez çalıştı; deneme: öğretmen kendi şubesine sınav açar, puan girer, en yüksekten büyük puan reddedilir; öğretmen kontenjan değiştiremez, takip_ozet çağıramaz ama yedek ekler ve yedeğin telefonunu görür; başka öğretmen şubeyi göremez, sınav/yedek ekleyemez; koordinatör (tum_gor) özeti ve ayrıntıyı görür, yedek telefonunu görmez, kontenjan/yedek/puan yazamaz; sube_kur'suz kurum yöneticisi görür, yazamaz; sube_kur'lu kurum yöneticisi kontenjan girer, yedeği şubeye alır (Ö05 kodu, PIN kendiliğinden), alınan yedek ikinci kez alınamaz; zümre başkanı (sube_yonet) yazar, yedeği vazgeçti yapar; kısa veli telefonu reddedilir; kaldırılan sınav özetten düşer; anon hiçbir RPC'yi ve tabloyu okuyamaz.
 22 canlıda (2026-12-19, Fettah'ın onayıyla; geri alınan denemede takvim_yonet hesabı başlangıcı 5 Ekim'e aldı, cumartesi şubesinin planı 14'ten 11'e indi, yeni yıl eklendi, etkin yapıldı, geri dönüldü, silindi; canlı veri değişmedi). Neden: canlıda eğitim yılı Kaydet'i "UPDATE requires a WHERE clause" ile reddediliyordu. **Kural:** Supabase API'den çağrılan fonksiyonlarda her UPDATE/DELETE'te WHERE olmalı (`authenticator` rolünde `safeupdate` yüklü; yerel Postgres'te yok, denemede görünmez; `on conflict do update` etkilenmez).
 21 canlıda (2026-12-19). Canlıda geri alınan denemede 37 kontrol geçti: öğretmen kendi şubesine ödev verir, öğrenci jetonla görür ve teslim eder, öğretmen "tamam" deyince öğrenci yeniden teslim edemez; başka öğretmen ödevi göremez, kaldıramaz, toplu mesaj atamaz; istek gönderilir, öğrenci de gönderir, istek listesini yalnız oneri_yonet görür; anon personel RPC'lerini çağıramaz; ekip mesajı gider, alıcı okuyunca okunmamış 0 olur; zümre başkanı başkasının şubesindeki öğrencinin profilini ve denetim ayrıntısını görür ama mesajları `gizli` gelir, o şubeye ödev veremez; klavye sonucunda ders adı temizlenir; takvime 3 işaret eklenir. Deneme sonrası tablolarda test verisi kalmadığı doğrulandı.
 20 canlıda (2026-12-18, Fettah'ın onayıyla; 10 şubenin planı uygulamadan önceki ile birebir aynı; 11 olay ve 2 yoklama duruyor, hepsi 2026-2027 yılına bağlı; 8 yerleşik tür; anon RPC'leri ve tür tablosunu okuyamaz; takvim_yonet olan hesap tür ekleyebildi (deneme geri alındı)). Önce yerel Postgres'te denendi (30 kontrol geçti; 20'den önce ve sonra iki şubenin planı aynı; iki kez çalıştırılabilir): yeni yıl eklenir, çakışan ya da ters tarihli yıl reddedilir; tek etkin yıl; etkin yıl kapatılamaz, silinemez; yoklamalı yıl silinmez; boş yıl olaylarıyla silinir; bitiş öne çekilince plan biter, başlangıç ileri alınınca ilk ders kayar; telafi (yalnız çarşamba) çarşamba şubesine ek ders koyar, cumartesi şubesine koymaz; tatile denk telafi tatili geçer; çok günlü telafi ve bilinmeyen tür reddedilir; tür eklenir, yerleşik tür yeniden adlandırılır ama silinmez, silinen türün olayları Diğer olur; öğretmen yıl ve tür değiştiremez, kendi şubesine telafi ekler; kurum yöneticisi yıl silemez; anon çağıramaz.
@@ -495,7 +518,7 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`23_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`24_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -565,7 +588,8 @@ kurum olayı girilir.
 | `portfolyo.html?gorunum=<öğrenci>` | şubenin kendi öğretmeni | Öğrenci görünümü: öğrencinin gördüğü portfolyo, salt okunur (6.13). Sınıflarım öğrenci listesindeki "👁 Profilini aç" yeni sekmede açar |
 | `istek.html` | personel ve öğrenci | İstek, öneri ya da sorun bildirme ve kendi gönderdiklerinin durumu/yanıtı; oneri_yonet olan gelenlerin hepsini görür, durum ve yanıt yazar. Üst çubuktaki "İstek ve öneri" düğmesi buraya gelir (6.14) |
 | `ekip.html?kisi=` | aktif personel | Ekip mesajları: öğretmen ↔ öğretmen / yönetici, toplu mesaj (6.14) |
-| `odevler.html?sube=` | şube sahibi öğretmen | Ödev ver, teslimleri gör ve değerlendir (6.14) |
+| `odevler.html?sube=&sekme=sinav` | şube sahibi öğretmen | Ödev ve sınav: ödev ver, teslimleri gör ve değerlendir (6.14); Sınavlar sekmesi: sınav aç, puan ya da "girmedi" gir (6.15) |
+| `takip.html?kurum=&sube=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Ders takibi: kurumun şubeleri (öğretmen, ders, işlenen ders ve saat, konu, plan geride/ileride, katılım, öğrenci/kontenjan, yedek, ödev, sınav); şube ayrıntısı (konular ve kazanımlar, öğrenciler, ödevler, sınavlar, yedek liste) (6.15) |
 | `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
 | `klavye.html` | herkes | On parmak klavye dersleri ve oyunları; öğrenci girişliyse sonuç kaydedilir (6.14) |
 | `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
@@ -1170,10 +1194,10 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 - **Rol düzeni (sol menü, `js/site.js` `daYanCiz`)**: rol `localStorage.da_rol`'dan
   (`daRolOku`). Öğretmen rolünde (ya da rol seçilmemişken) menü öğretmenlik işleridir:
-  Ana sayfa, Panel, Derslerim, Sınıflarım, Ödevler, Öğrenci mesajları, Raporlar, Sınıf
+  Ana sayfa, Panel, Derslerim, Sınıflarım, Ödev ve sınav, Öğrenci mesajları, Raporlar, Sınıf
   defteri, Scratch, Klavye oyunları, İletişim (Ekip mesajları, İstek ve öneri). Yönetim
   rollerinde (zumre, kurum, koordinator, sef, gelistirici) menü idari işlerdir: Ana sayfa,
-  Yönetim paneli, Denetim (Öğretmenler, Şubeler, Raporlar; yetkiye göre), İletişim.
+  Yönetim paneli, Denetim (Ders takibi, Öğretmenler, Şubeler, Raporlar; yetkiye göre), İletişim.
   Birden çok rolü olana menünün altında **Rolüm** bölümü çıkar; tıklanan rol
   `daRolYaz` ile yazılır ve `panel.html#rol` açılır. Rol listesi `paneller` tablosundan
   (`daRollerGetir`, `localStorage.da_yan_roller`; panel `rolKur` da yazar). Panelin
@@ -1214,6 +1238,31 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   "1. dönem sonu (22 Ocak)", "2. dönem başlangıcı (8 Şubat)" ve "Kurban Bayramı arifesi
   (15 Mayıs, yarım gün)" eklendi.
 
+### 6.15 Ders takibi ve sınavlar (2026-12-19, 23, `js/takip.js`, `js/odev.js`)
+
+- **Kim**: sol menü (yönetim rolü) › Denetim › **Ders takibi** (`takip.html`); zumre_gor,
+  tum_gor, kurum_gor ya da yetki_yonet. Kapsam veritabanında: koordinatör bütün kurumlar,
+  kurum yöneticisi kendi kurumu, zümre başkanı zümresinin şubeleri.
+- **Özet** (kurum seç, sağ üstte): kutular (şube, öğretmen, işlenen ders/saat, öğrenci/kontenjan,
+  ortalama katılım, plandan geride şube, bekleyen yedek) ve şube tablosu: öğretmen, şube · ders ·
+  gün, işlenen ders sayısı (yoklama günü) ve saat (× `ders_saati`), son yoklama, şu anki konu,
+  **Plan** (takvim_durumu `plan_no` − şubenin oturumu: "N konu geride / ileride / Planda"),
+  katılım ve devamsızlık, öğrenci/kontenjan (ayrılan sayısı) ve **öneri** ("N yer boş, yedekten
+  alınabilir / yeni öğrenci alınabilir", "Kontenjan aşıldı", "Dolu", "girilmedi"), ödev teslim
+  oranı, sınav ortalaması.
+- **Şube** (satıra tıkla): üstte özet ve plan rozetleri, sağda "Kontenjan ve ders saati"
+  (şube yetkilisi) ve "Yedek öğrenci ekle" (şube yetkilisi ya da şubenin öğretmeni). Sekmeler:
+  Konular ve kazanımlar, Öğrenciler (öğrenciye tıklayınca `ogretmenler.html?ogrenci=`),
+  Ödevler, Sınavlar, Yedek liste (Şubeye al, Düzenle, Vazgeçti, Listeye geri al).
+- **Sınav girişi** öğretmende: sol menü › Sınıf › **Ödev ve sınav** (`odevler.html`), Sınavlar
+  sekmesi: Yeni sınav (ad, tarih, en yüksek puan, isteğe bağlı konu), Puanları gir (puan ya da
+  Girmedi), Düzenle, Kaldır/Geri getir. 23 canlı değilse sekme "veritabanı güncellemesinden sonra
+  açılır" yazar, ödevler eskisi gibi çalışır.
+- **KVKK**: öğrenci–öğretmen mesajları bu sayfada yok; yedeğin veli telefonu ve doğumu yalnız
+  yedek yazabilene döner. Yedek şubeye alınınca veli telefonu ve not öğrenci kartına taşınır.
+- Sınırlar: ayrılan öğrencinin ayrılış tarihi tutulmuyor (yalnız sayı); koordinatör (yalnız
+  tum_gor) kontenjan ve yedek yazamaz, gerekirse sube_kur ya da sube_yonet verilir.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -1238,6 +1287,11 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- 23 (ders takibi, sınav, yedek, kontenjan) canlıya alınacak (Fettah'ın onayı). Sonra her
+  şubeye kontenjan ve ders saati girilmeli; girilmezse saat ve kontenjan önerisi "girilmedi" görünür.
+- Öğrencinin şubeden ayrılış tarihi (kontenjan azalmasını zamana göre görmek için).
+- Öğrencinin kendi sınav puanlarını portfolyoda görmesi (istenmedi).
 
 
 - Blok Atölyesi: kalem (çizim) blokları, listeler, "blok yap" (kendi
@@ -1271,6 +1325,11 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-19** · **Yönetici ders takibi** (`supabase/23_yonetici_takip.sql` canlıda değil,
+  `takip.html`, `js/takip.js`, `js/odev.js` Sınavlar sekmesi, `js/site.js` menü "Ders takibi" ve
+  "Ödev ve sınav", `css/site.css` `.tk-*`, `kaynak/build.py` `build_takip`): hangi öğretmen
+  hangi şubede hangi dersi kaç saat işledi, plana göre geride/ileride, kazanımlar, ödevler,
+  konu bazında devamsızlık, katılım, kontenjan önerisi, yedek liste, sınav puanları (6.15).
 - **2026-12-19** · **Tinkercad sınıf kodu ve öğrenci kullanıcı adları**
   (`js/sinif.js`, `js/ogrenci.js`, `kaynak/build.py`; veritabanı değişikliği
   yok): Sınıflarım › İşlemler › Tinkercad bilgileri sekmesinde öğretmen

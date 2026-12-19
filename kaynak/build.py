@@ -1721,12 +1721,16 @@ def build_ekip():
     return _hesap_sayfa("Ekip mesajları", [("Panel", "panel.html"), ("Ekip mesajları", None)], "ek", "ekip.js", "initEkip")
 
 def build_odevler():
-    """Öğretmenin ödevleri: şubeye ödev ver, teslimleri değerlendir (js/odev.js, SQL 21)."""
-    return _hesap_sayfa("Ödevler", [("Panel", "panel.html"), ("Ödevler", None)], "od", "odev.js", "initOdevler")
+    """Öğretmenin ödevleri ve sınavları: şubeye ödev ver, teslimleri değerlendir; sınav aç, puan gir (js/odev.js, SQL 21, 23)."""
+    return _hesap_sayfa("Ödev ve sınav", [("Panel", "panel.html"), ("Ödev ve sınav", None)], "od", "odev.js", "initOdevler")
 
 def build_ogretmenler():
     """Zümre başkanı / yönetici denetimi: kurum → öğretmen → şube → öğrenci (js/denetim.js, SQL 21)."""
     return _hesap_sayfa("Öğretmenler", [("Yönetim paneli", "panel.html"), ("Öğretmenler", None)], "dn", "denetim.js", "initDenetim")
+
+def build_takip():
+    """Yönetici ders takibi: kurumun şubeleri, konu ilerlemesi, devamsızlık, kontenjan, yedek, ödev, sınav (js/takip.js, SQL 23)."""
+    return _hesap_sayfa("Ders takibi", [("Yönetim paneli", "panel.html"), ("Ders takibi", None)], "tk", "takip.js", "initTakip")
 
 def build_klavye():
     """On parmak klavye dersleri ve oyunları (js/klavye.js, SQL 21 sonuç kaydı)."""
@@ -2367,6 +2371,7 @@ def main():
     files["ekip.html"] = build_ekip()
     files["odevler.html"] = build_odevler()
     files["ogretmenler.html"] = build_ogretmenler()
+    files["takip.html"] = build_takip()
     files["klavye.html"] = build_klavye()
     files["subeler.html"] = build_subeler()
     files["dersplan.html"] = build_dersplan()
@@ -2387,7 +2392,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/klavye.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/klavye.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
