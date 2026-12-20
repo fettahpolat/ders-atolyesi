@@ -7561,6 +7561,240 @@ def _ogr02(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 3
+_ADIM5 = (("empati", "anla"), ("tanımla", "netleştir"), ("fikir", "çok çözüm"), ("prototip", "model yap"), ("test", "dene"))
+
+
+def _tahta_sahne(x, y, k=1.0, lw=3, isaret=False):
+    """Sınıf: tahta (alt satır), önde bir baş, arkada göremeyen öğrenci."""
+    s = (f'<rect x="{x}" y="{y}" width="{220 * k:.1f}" height="{110 * k:.1f}" fill="#14532d" stroke="#111" stroke-width="{lw}"/>'
+         + "".join(f'<line x1="{x + 20 * k:.1f}" y1="{y + (24 + i * 22) * k:.1f}" x2="{x + (170 - i * 30) * k:.1f}" y2="{y + (24 + i * 22) * k:.1f}" stroke="#f5f5f4" stroke-width="{max(2, 3 * k):.1f}"/>' for i in range(4)))
+    s += (f'<circle cx="{x + 95 * k:.1f}" cy="{y + 118 * k:.1f}" r="{26 * k:.1f}" fill="#fcd34d" stroke="#111" stroke-width="{lw}"/>'
+          f'<rect x="{x + 55 * k:.1f}" y="{y + 142 * k:.1f}" width="{80 * k:.1f}" height="{40 * k:.1f}" rx="{10 * k:.1f}" fill="#93c5fd" stroke="#111" stroke-width="{lw}"/>')
+    s += (f'<circle cx="{x + 170 * k:.1f}" cy="{y + 150 * k:.1f}" r="{18 * k:.1f}" fill="#fde68a" stroke="#111" stroke-width="{lw}"/>'
+          f'<rect x="{x + 145 * k:.1f}" y="{y + 168 * k:.1f}" width="{50 * k:.1f}" height="{24 * k:.1f}" rx="{8 * k:.1f}" fill="#fca5a5" stroke="#111" stroke-width="{lw}"/>'
+          + _t(round(x + 205 * k, 1), round(y + 140 * k, 1), "?", round(26 * k, 1), "#dc2626", True))
+    if isaret:
+        s += f'<ellipse cx="{x + 90 * k:.1f}" cy="{y + 92 * k:.1f}" rx="{88 * k:.1f}" ry="{26 * k:.1f}" fill="none" stroke="#dc2626" stroke-width="{lw + 2}"/>'
+    return s
+
+
+SVG["w3_acilis"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Arkadaki öğrenci tahtanın alt satırını göremiyor">'
+    + _tahta_sahne(30, 15, 1.0) + _balon(290, 40, 170, 70, 232, 150) + _t(375, 70, "Alt satırı", 15, "#111", True) + _t(375, 92, "göremiyorum!", 15, "#111", True)
+    + '</svg>')
+
+SVG["w3_adim5"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tasarım odaklı düşünmenin beş adımı">'
+    + _t(235, 40, "Tasarım odaklı düşünme: 5 adım", 16, "#b45309", True)
+    + _zincir(5, 75, 84, 64, 11, 10, _ADIM5)
+    + _t(235, 180, "bugün: problemi fark etmek", 14, "#7d746a", True)
+    + '</svg>')
+
+SVG["w3_problem"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Problem: sallanan sıra, kayan kalem">'
+    + '<rect x="40" y="90" width="180" height="16" fill="#d6b48a" stroke="#111" stroke-width="3" transform="rotate(-4 130 98)"/>'
+    + '<line x1="60" y1="106" x2="55" y2="190" stroke="#111" stroke-width="4"/><line x1="200" y1="100" x2="205" y2="175" stroke="#111" stroke-width="4"/>'
+    + _t(205, 200, "kısa ayak", 13, "#dc2626", True) + _t(130, 60, "sıra sallanıyor", 15, "#dc2626", True)
+    + _altigen_kalem(270, 120, 110, 18) + _ok(395, 150, 445, 175, "#dc2626", 3) + _t(360, 200, "kalem kayıyor", 14, "#dc2626", True)
+    + '</svg>')
+
+SVG["w3_gozlem"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Gözlem: dikkatle izlemek">'
+    + '<circle cx="110" cy="100" r="55" fill="#e0f2fe" stroke="#111" stroke-width="5"/>'
+    + '<line x1="150" y1="140" x2="200" y2="195" stroke="#111" stroke-width="10" stroke-linecap="round"/>'
+    + _t(110, 108, "kim?", 20, "#2563eb", True)
+    + _t(330, 70, "bakmak ✗", 18, "#dc2626", True) + _t(330, 110, "dikkatle izlemek ✓", 18, "#16a34a", True)
+    + _t(330, 160, "kim zorlanıyor, ne zaman?", 14, "#7d746a", True)
+    + '</svg>')
+
+SVG["w3_sorular"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Problem avcısı soruları: kim, nerede, ne zaman, neden">'
+    + "".join(f'<rect x="{15 + (i % 2) * 225}" y="{20 + (i // 2) * 100}" width="215" height="88" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>'
+              + _t(122 + (i % 2) * 225, 52 + (i // 2) * 100, q, 18, "#b45309", True) + _t(122 + (i % 2) * 225, 82 + (i // 2) * 100, a, 12, "#111")
+              for i, (q, a) in enumerate((("Kim?", "arka sıradakiler"), ("Nerede?", "tahtanın alt satırı"),
+                                          ("Ne zaman?", "alta yazı yazılınca"), ("Neden?", "öndeki baş kapatıyor"))))
+    + '</svg>')
+
+SVG["w3_liste"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tahtada problem listesi">'
+    + '<rect x="15" y="15" width="440" height="200" rx="6" fill="#14532d" stroke="#111" stroke-width="3"/>'
+    + _t(235, 45, "Sınıfımızdaki problemler", 16, "#fef3c7", True)
+    + "".join(_t(40, 80 + i * 32, f"{i + 1}. {a}", 14, "#f5f5f4", False, "start") for i, a in enumerate((
+        "Alt satır arkadan görünmüyor.", "Bir sıra sallanıyor.", "Kalemler masadan yuvarlanıyor.", "Günlük hayattan: otobüs durağı güneşte.")))
+    + '</svg>')
+
+SVG["w3_paint"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Paint: problemi çizip kırmızı daireyle göstermek">'
+    + _paint(15, 10, 440, 210, "sekil", "problem - Paint")
+    + _tahta_sahne(35, 78, 0.62, 2, True)
+    + _t(285, 105, "Kim? arka sıra", 12, "#111", True, "start") + _t(285, 125, "Nerede? alt satır", 12, "#111", True, "start")
+    + _t(285, 145, "Ne zaman? yazınca", 12, "#111", True, "start") + _t(285, 165, "Neden? baş kapatıyor", 12, "#111", True, "start")
+    + '</svg>')
+
+
+def _s03(svg, box, grid, HANDLE, _ust):
+    P = lambda v=None, b="Adsız - Paint": _paint(20, 10, 600, 320, v, b, 1.3)
+    sahne = _tahta_sahne(60, 105, 1.0, 3)
+    sahne_i = _tahta_sahne(60, 105, 1.0, 3, True)
+    return {
+        "gozlem": svg('<circle cx="200" cy="150" r="80" fill="#e0f2fe" stroke="#111" stroke-width="6"/>'
+                      '<line x1="258" y1="208" x2="320" y2="280" stroke="#111" stroke-width="14" stroke-linecap="round"/>' +
+                      _t(200, 160, "2 dakika", 24, "#2563eb", True) + _t(470, 120, "yerinden kalkma,", 20, "#111", True) +
+                      _t(470, 150, "sessizce izle", 20, "#111", True) + _t(470, 210, "kim zorlanıyor?", 20, "#dc2626", True), alt="Gözlem"),
+        "liste": svg('<rect x="20" y="20" width="600" height="300" rx="8" fill="#14532d" stroke="#111" stroke-width="4"/>' +
+                     _t(320, 60, "Problem listesi", 24, "#fef3c7", True) +
+                     "".join(_t(60, 110 + i * 48, f"{i + 1}. {a}", 20, "#f5f5f4", False, "start") for i, a in enumerate((
+                         "Alt satır arkadan görünmüyor.", "Bir sıra sallanıyor.", "Kalemler yuvarlanıyor.", "Günlük hayattan: ...")))
+                     , alt="Tahtada problem listesi"),
+        "ac": _paint_ac(svg),
+        "ciz": svg(P("sekil") + sahne + _t(480, 140, "problemi çiz:", 18, "#c2410c", True) + _t(480, 168, "kim, nerede?", 16, "#7d746a"),
+                   alt="Problemi çizmek"),
+        "daire": svg(P("sekil") + sahne_i + _t(480, 140, "Şekiller: oval", 18, "#dc2626", True) + _t(480, 168, "renk kırmızı, Boyut kalın", 15, "#7d746a"),
+                     alt="Kırmızı daire"),
+        "kim": svg(P("metin") + sahne_i + _t(320, 120, "Kim? arka sıradakiler", 16, "#111", True, "start") +
+                   _t(320, 150, "Nerede? alt satır", 16, "#111", True, "start"), alt="Kim, nerede"),
+        "neden": svg(P("metin") + sahne_i + _t(320, 120, "Kim? arka sıradakiler", 16, "#111", True, "start") +
+                     _t(320, 150, "Nerede? alt satır", 16, "#111", True, "start") + _t(320, 180, "Ne zaman? alta yazınca", 16, "#111", True, "start") +
+                     _t(320, 210, "Neden? baş kapatıyor", 16, "#111", True, "start"), alt="Ne zaman, neden"),
+        "baslik": svg(P("metin") + _t(320, 112, "Problem: Alt satır görünmüyor", 22, "#dc2626", True) + _tahta_sahne(80, 125, 0.9, 3, True),
+                      alt="Başlık"),
+        "kaydet": _kaydet(svg, "hafta3-problem"),
+        "konus": svg(_insan(150, 310) + _insan(470, 310, 1.0, "#7d746a") + _balon(155, 25, 340, 110, 168, 165) +
+                     _t(325, 62, "Bu problem kimi zorluyor?", 18, "#111", True) + _t(325, 90, "Neden önemli?", 18, "#111", True) +
+                     _t(325, 118, "Çözülmezse ne olur?", 16, "#b45309", True), alt="Arkadaşınla konuş"),
+    }
+
+
+def _ses03():
+    return {"tasarim-3": {
+        "course": "tasarim", "no": 3,
+        "title": "Problemi Fark Etmek: Problem Avcıları İş Başında",
+        "aim": "Tasarım odaklı düşünmenin beş adımını tanımak; problemi “birini zorlayan durum” olarak açıklamak, sınıfta ve "
+               "günlük hayatta gözlem yaparak problem fark etmek, problemi kim, nerede, ne zaman ve neden sorularıyla anlatmak.",
+        "tool": "Paint",
+        "uyarlama": "Problem Avı yürüyüşü yapılmaz: gözlem sınıfın içinde, yerinden kalkmadan yapılır; günlük hayattan "
+                    "problemler sözlü eklenir ve tahtaya yazılır. Bilgisayar görevi Paint ile yapılır; hesap ve internet gerekmez.",
+        "backup": "Bilgisayarlar açılmazsa seçilen problem tahtada birlikte çizilir ve dört soru tahtada cevaplanır.",
+        "notebook": {
+            "kazanim": "Tasarım odaklı düşünmenin aşamalarını sıralar. Çevresinde gözlem yaparak problemleri fark eder ve anlatır.",
+            "etkinlik": "Tasarım odaklı düşünmenin beş aşaması kısaca anlatıldı. Sınıf içinde gözlem yapılarak sınıftaki ve günlük "
+                        "hayattaki problemler fark edildi, tartışma soruları konuşuldu; bir problem Paint'te çizilip kim, nerede, ne "
+                        "zaman ve neden sorularıyla gösterildi.",
+        },
+        "yol": ("4. yılda kendi projesinin problemini kendisi seçecek. Bugün çevresindeki problemleri fark etmeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Sınıfta seni zorlayan bir şey var mı?",
+             "lead": "Arka sırada oturan bir arkadaşımız tahtanın alt satırını göremiyor. Her gün aynı şey oluyor ama kimse fark etmiyor.",
+             "question": "Sınıfımızda her gün yaşadığımız ama alıştığımız için fark etmediğimiz bir sorun var mı?",
+             "link": "Geçen hafta iyi tasarımın nasıl olduğunu konuştuk. İyi bir tasarım için önce bir problemi fark etmek gerekir.",
+             "svg": SVG["w3_acilis"]},
+            {"kind": "kavram", "no": 1, "name": "Tasarım Odaklı Düşünmenin 5 Adımı",
+             "definition": "Tasarımcılar bir sorunu çözerken beş adım izler: empati (kullanıcıyı anla), tanımla (sorunu net söyle), "
+                           "fikir (çok çözüm düşün), prototip (basit bir model yap), test (kullanıcıyla dene).",
+             "examples": ["Yıl boyunca bu adımları tek tek öğreneceğiz.",
+                          "Bugün işin başındayız: önce problemi fark etmek."],
+             "ask": "Sence neden önce kullanıcıyı anlamak gerekiyor?", "svg": SVG["w3_adim5"]},
+            {"kind": "kavram", "no": 2, "name": "Problem",
+             "definition": "Problem, birini zorlayan ya da olması gerektiği gibi olmayan bir durumdur. Tasarımcı için her problem, "
+                           "bir tasarım fırsatıdır.",
+             "examples": ["Sıranın bir ayağı kısa; yazı yazarken sıra sallanıyor.",
+                          "Masa hafif eğik; kalemler yuvarlanıp düşüyor."],
+             "ask": "Bu hafta seni zorlayan küçük bir durum oldu mu?", "svg": SVG["w3_problem"]},
+            {"kind": "kavram", "no": 3, "name": "Gözlem",
+             "definition": "Gözlem, bakmak değil dikkatle izlemektir. Problem avcısı insanların nerede zorlandığını, ne zaman "
+                           "beklediğini, neye kızdığını fark eder.",
+             "examples": ["Sabah kapıda kalabalık oluyor; herkes bekliyor.",
+                          "Bir arkadaşımız düşen kalemini almak için sık sık eğiliyor."],
+             "ask": "Şu an sınıfa bakınca kimin bir şeyle uğraştığını görüyorsun?", "svg": SVG["w3_gozlem"]},
+            {"kind": "kavram", "no": 4, "name": "Problem Avcısı Soruları",
+             "definition": "Fark ettiğin problemi dört soruyla anlatırsın: Kim zorlanıyor? Nerede? Ne zaman? Neden?",
+             "examples": ["Kim: arka sıradakiler. Nerede: tahtanın alt satırı.",
+                          "Ne zaman: öğretmen alta yazınca. Neden: öndeki arkadaşın başı kapatıyor."],
+             "ask": "Sallanan sıra için bu dört soruyu cevaplayabilir misin?", "svg": SVG["w3_sorular"]},
+            {"kind": "video", "title": "Mert Problem Avında",
+             "note": "İzlerken bakın: Mert hangi problemleri fark ediyor, hangi soruları soruyor?",
+             "ask": "Mert yerinden kalkmadan hangi problemleri fark etti?"},
+            {"kind": "gorev", "no": 1, "title": "Sınıfta Problem Avı",
+             "steps": ["Yerinden kalkmadan iki dakika sessizce sınıfı izle.",
+                       "Kimin, nerede zorlandığını düşün.",
+                       "Sırayla söyleyin; problemleri tahtaya yazalım.",
+                       "Günlük hayattan bir problem de ekle: yol, ev, otobüs.",
+                       "Hangisi en çok kişiyi zorluyor? Birlikte konuşalım."],
+             "svg": SVG["w3_liste"],
+             "note": "Problemi söylerken birini suçlamayalım: “Biri dağıtıyor” değil, “Çöp kutusu uzakta.”"},
+            {"kind": "gorev", "no": 2, "title": "Paint'te Problemi Göster",
+             "steps": ["Paint'i aç; listeden bir problem seç.",
+                       "Problemin olduğu yeri basit şekillerle çiz.",
+                       "Problemi kırmızı bir daireyle işaretle.",
+                       "Kim, nerede, ne zaman, neden: dört cevabı yaz.",
+                       "Kaydet ve arkadaşınla konuş: bu problem neden önemli?"],
+             "svg": SVG["w3_paint"],
+             "note": "Çözüm çizme; bugün yalnız problemi gösteriyoruz."},
+            {"kind": "kontrol",
+             "items": ["Tasarım odaklı düşünmenin beş adımını sırayla söyleyebiliyorum.",
+                       "Sınıfta en az bir problem fark ettim.",
+                       "Bir problemi kim, nerede, ne zaman ve neden sorularıyla anlattım.",
+                       "Paint'te problemi çizip kırmızı daireyle gösterdim."],
+             "extra": "Erken bitirdiysen: günlük hayattan bir problemi de aynı dört soruyla çiz."},
+            {"kind": "gunluk",
+             "question": "Okula gelirken yolda fark ettiğin bir problem var mı? Kimi zorluyor?",
+             "closing": "Son söz: Problemi fark eden, çözümün yarısını bulmuştur."},
+        ],
+        "kahoot": {"title": "Oturum 3 - Problemi Fark Etmek", "count": 20, "url": ""},
+        "video": "assets/tasarim-3-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr03(svg, box, grid, HANDLE, _ust):
+    s = _s03(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-3": {
+        "title": "Problem Avı ve Paint'te Problemi Göster",
+        "intro": "Bugün problem avcısısın: sınıfı dikkatle izleyecek, bir problemi Paint'te çizip dört soruyla anlatacaksın. "
+                 "Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Gözlem yap",
+             "d": "Yerinden kalkmadan iki dakika sessizce sınıfı izle. Kim bir şeyle uğraşıyor? Nerede bekleniyor, nerede zorlanılıyor?",
+             "stuck": "Kendine bak: bugün seni ne zorladı? Sandalye, kalem, tahta, pencere?",
+             "svg": s["gozlem"]},
+            {"t": "Problemleri söyle",
+             "d": "Sıra sana gelince fark ettiğin problemi söyle; tahtaya yazalım. Günlük hayattan da bir problem ekle.",
+             "stuck": "Şöyle söyle: “... zorlanıyor, çünkü ...”",
+             "svg": s["liste"]},
+            {"t": "Paint'i aç",
+             "d": "Başlat düğmesine bas, “paint” yaz ve Enter'a bas.",
+             "stuck": "Paint açılmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Problemi çiz",
+             "d": "Listeden bir problem seç. Problemin olduğu yeri basit şekillerle çiz: tahta, sıra, insanlar.",
+             "stuck": "İnsanı bir daire ve bir dikdörtgenle çizebilirsin.",
+             "svg": s["ciz"]},
+            {"t": "Kırmızı daire",
+             "d": "Renklerden kırmızıyı seç, Boyut'tan kalın çizgiyi seç. Şekiller'den ovalle problemin olduğu yeri çevrele.",
+             "stuck": "Oval içini kapatıyorsa Dolgu'yu “Dolgu yok” yap.",
+             "svg": s["daire"]},
+            {"t": "Kim? Nerede?",
+             "d": "Metin aracıyla yanına yaz: “Kim? ...” ve “Nerede? ...”",
+             "stuck": "Yazı rengini siyaha çevirmeyi unutma.",
+             "svg": s["kim"]},
+            {"t": "Ne zaman? Neden?",
+             "d": "Altına iki satır daha yaz: “Ne zaman? ...” ve “Neden? ...”",
+             "stuck": "Neden sorusunda birini suçlama; durumu anlat.",
+             "svg": s["neden"]},
+            {"t": "Başlık",
+             "d": "Sayfanın üstüne kırmızıyla başlık yaz: “Problem: ...”",
+             "stuck": "Başlık kısa olsun: dört beş kelime.",
+             "svg": s["baslik"]},
+            {"t": "Kaydet",
+             "d": "Dosya → Farklı kaydet → PNG. Adı “hafta3-problem” olsun, Resimler klasörüne kaydet.",
+             "stuck": "Kaydet penceresinde soldan Resimler'i seç.",
+             "svg": s["kaydet"]},
+            {"t": "Arkadaşınla konuş",
+             "d": "Çizimini sıra arkadaşına göster. Bu problem kimi zorluyor, neden önemli, çözülmezse ne olur?",
+             "stuck": "Arkadaşının problemi için de aynı soruları sor.",
+             "svg": s["konus"]},
+        ],
+        "video": "assets/tasarim-3-paint.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Paint videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -7586,6 +7820,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses34())
     SESSIONS.update(_ses01())
     SESSIONS.update(_ses02())
+    SESSIONS.update(_ses03())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -7610,3 +7845,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr34(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr01(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr02(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr03(svg, box, grid, HANDLE, _ust))

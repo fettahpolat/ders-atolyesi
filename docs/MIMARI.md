@@ -1450,8 +1450,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 1-9 ve 13 sonrası (şimdilik 1-2, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-2 ve 13-34; html'nin
+- Tasarım 1-9 ve 13 sonrası (şimdilik 1-3, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-3 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1497,6 +1497,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 3: Problemi Fark Etmek: Problem Avcıları İş Başında** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (tasarım odaklı düşünmenin 5 adımı, problem, gözlem,
+  kim/nerede/ne zaman/neden), 45 sn "Mert Problem Avında" videosu, sınıfta yerinden kalkmadan iki dakikalık gözlem ve
+  tahtada problem listesi (Problem Avı yürüyüşü yapılmadığı için gözlem sınıf içinde; günlük hayattan problemler sözlü
+  eklenir, deftere yazılmaz), Paint'te problemi çizip kırmızı daireyle işaretleme ve dört soruyu yazma (`_tahta_sahne`,
+  `_ADIM5`; 10 adımlı öğrenci sayfası + 45 sn Paint videosu), konu kontrolü, defter metni. Öğretmen notu gizli dosyada.
 
 - **2026-12-20** · **Tasarım Oturum 2: İyi Tasarım Nedir? (Kullanılabilirlik ve Estetik)** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (kullanılabilirlik, ergonomi, estetik, tasarım

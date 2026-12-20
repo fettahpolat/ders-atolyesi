@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1825,7 +1825,60 @@ def v2_paint():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint)}
+# ---------------------------------------------------------------- 3
+
+def v3_hikaye():
+    return [
+        (S, [(0, baslik("Mert", "Problem Avında"))], "Mert bugün problem avcısı."),
+        (S, [(0, daire(420, 280, 130, "#111", 10, "#e0f2fe")), (0, cizgi(512, 372, 600, 470, "#111", 22)),
+             (0.4, tx(420, 295, "2 dakika", 40, "#2563eb", True)),
+             (1.4, tx(900, 240, "Yerinden kalkmadan", 36, "#111", True)), (1.8, tx(900, 300, "sessizce izledi.", 36, "#111", True))],
+         "Mert yerinden kalkmadan iki dakika\nsınıfını dikkatle izledi."),
+        (S, [(0, _tahta_sahne(260, 90, 2.0, 5)), (1.6, _tahta_sahne(260, 90, 2.0, 5, True)),
+             (2.2, tx(1000, 330, "Alt satır görünmüyor!", 32, "#dc2626", True))],
+         "İlk problemi buldu: arka sıradaki arkadaşı\ntahtanın alt satırını göremiyordu."),
+        (S, [(0, cizgi(150, 500, 1130, 500, "#8a8378", 4)),
+             (0, '<rect x="260" y="250" width="420" height="34" fill="#d6b48a" stroke="#111" stroke-width="6" transform="rotate(-4 470 267)"/>'),
+             (0, cizgi(300, 290, 290, 500, "#111", 8)), (0, cizgi(640, 270, 650, 460, "#111", 8)),
+             (1.0, tx(680, 455, "kısa ayak", 30, "#dc2626", True, "start")),
+             (2.0, tx(980, 220, "Sıra sallanıyor,", 34, "#111", True)), (2.4, tx(980, 270, "yazı titriyor.", 34, "#111", True))],
+         "İkinci problem: bir sıranın ayağı kısaydı.\nYazı yazarken sıra sallanıyordu."),
+        (S, [(0, tx(640, 80, "Problem avcısının 4 sorusu", 36, "#b45309", True)),
+             (0.5, tx(640, 180, "Kim? arka sıradakiler", 34, "#111", True)), (1.1, tx(640, 250, "Nerede? tahtanın alt satırı", 34, "#111", True)),
+             (1.7, tx(640, 320, "Ne zaman? alta yazı yazılınca", 34, "#111", True)), (2.3, tx(640, 390, "Neden? öndeki baş kapatıyor", 34, "#111", True))],
+         "Mert ilk problemi dört soruyla anlattı:\nkim, nerede, ne zaman, neden?"),
+        (S, [(0, _zincir(70, 120, 200, 110, 28, 32, _ADIM5)), (0.4, kutu(300, 110, 220, 130, "#dc2626", 6, "none", rx=14)),
+             (1.6, tx(640, 330, "Problemi fark eden,", 40, "#16a34a", True)), (2.0, tx(640, 395, "çözümün yarısını bulmuştur.", 40, "#16a34a", True))],
+         "Tasarımın beş adımı var; önce problemi fark etmek gerekir.\nMert'in sözü: Problemi fark eden, çözümün yarısını bulmuştur."),
+    ]
+
+
+def v3_paint():
+    sahne = _tahta_sahne(220, 230, 1.6, 5)
+    sahne_i = _tahta_sahne(220, 230, 1.6, 5, True)
+    return [
+        (S, [(0, baslik("Paint'te", "Problemi Göster", "çiz + kırmızı daire + 4 soru"))], "Bir problemi Paint'te çizip dört soruyla anlatacağız."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "1. PROBLEMİ ÇİZ", 28, "#111", True)), (0.6, sahne),
+             (1.8, tx(720, 290, "tahta, sıra, insan", 30, "#c2410c", True, "start"))],
+         "Listeden bir problem seç ve problemin olduğu\nyeri basit şekillerle çiz."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "2. KIRMIZI DAİRE", 28, "#111", True)), (0, sahne), (1.0, sahne_i),
+             (1.6, tx(740, 290, "renk: kırmızı", 30, "#dc2626", True, "start")), (2.0, tx(740, 335, "Boyut: kalın", 30, "#7d746a", True, "start"))],
+         "Kırmızı rengi ve kalın çizgiyi seç;\nŞekiller'den ovalle problemi çevrele."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "3. KİM? NEREDE?", 28, "#111", True)), (0, sahne_i),
+             (0.6, tx(700, 270, "Kim? arka sıradakiler", 30, "#111", True, "start")), (1.4, tx(700, 320, "Nerede? alt satır", 30, "#111", True, "start"))],
+         "Metin aracıyla yanına yaz:\n“Kim? ...” ve “Nerede? ...”"),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "4. NE ZAMAN? NEDEN?", 28, "#111", True)), (0, sahne_i),
+             (0, tx(700, 270, "Kim? arka sıradakiler", 30, "#111", True, "start")), (0, tx(700, 320, "Nerede? alt satır", 30, "#111", True, "start")),
+             (0.6, tx(700, 370, "Ne zaman? alta yazınca", 30, "#111", True, "start")), (1.4, tx(700, 420, "Neden? baş kapatıyor", 30, "#111", True, "start"))],
+         "Altına iki satır daha yaz:\n“Ne zaman? ...” ve “Neden? ...”"),
+        (S, [(0, tx(640, 80, "5. KAYDET", 30, "#111", True)), (0.3, _kaydet_v()),
+             (1.6, kutu(240, 320, 800, 90, "#111", 4, "#fff", rx=8)), (1.6, tx(280, 378, "Dosya adı:", 30, "#7d746a", False, "start")),
+             (2.0, tx(470, 378, "hafta3-problem", 34, "#111", True, "start"))],
+         "Dosya → Farklı kaydet → PNG.\nAdı “hafta3-problem” olsun, Resimler'e kaydet."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
