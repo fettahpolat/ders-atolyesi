@@ -471,7 +471,8 @@ function initSinif() {
       return '<tr' + (t.bu_hafta && t.bu_hafta.tarih === h.tarih ? ' class="on"' : '') + '><td>' + daTarihKisa(h.tarih) + '</td><td>' +
         (h.durum === 'tatil' ? '<span class="rozet bek">Ders yok</span> ' + hx(h.neden)
           : (h.telafi ? '<span class="rozet">Telafi</span> ' : '') +
-            (h.no ? 'Oturum ' + h.no + ' <small>' + hx(ad[h.no] || '') + '</small>' : '<span class="pbos">Müfredat bitti, boş hafta</span>') +
+            (h.no ? 'Oturum ' + h.no + ' <small>' + hx(h.baslik || ad[h.no] || '') + '</small>'
+              : h.ozel ? '<span class="rozet">Ek hafta</span> <small>' + hx(h.baslik || '') + '</small>' : '<span class="pbos">Müfredat bitti, boş hafta</span>') +
             (h.telafi && h.neden ? ' <small>' + hx(h.neden) + '</small>' : '')) +
         '</td><td>' + (DUR[h.durum] || '') + '</td></tr>';
     }).join('');

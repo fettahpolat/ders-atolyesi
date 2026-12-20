@@ -204,6 +204,15 @@ function initDersPlan() {
   }
 
   function oturum(V, no) { return V.O.find(function (o) { return o.no === no; }); }
+  /* Kurum müfredatı (SQL 26): hafta.baslik kurumun başlığıdır, hafta.ozel ana müfredatta olmayan ek haftadır. */
+  function dersVar(h) { return !!(h && (h.no || h.ozel)); }
+  function etiket(h) { return h.ozel ? 'Ek hafta' : 'Oturum ' + h.no; }
+  function konuH(V, h, bag) {
+    if (h.ozel) return hx(h.baslik || '');
+    var o = oturum(V, h.no);
+    if (!o) return hx(h.baslik || '');
+    return h.baslik && h.baslik !== o.baslik ? konuHtml({ kod: o.kod, baslik: h.baslik }, bag) : konuHtml(o, bag);
+  }
   function donemHaftasi(V, t) {
     if (!V.donem || !V.donem.baslangic || !t) return null;
     return Math.round((pzt(t) - pzt(V.donem.baslangic)) / 6048e5) + 1;
@@ -247,7 +256,7 @@ function initDersPlan() {
     var si = bi >= 0 ? bi + 1 : H.findIndex(function (h) { return h.tarih > bugun; });
     var gelecek = si >= 0 && si < H.length ? H[si] : null;
     var sonrakiDers = null;
-    for (var i = (si >= 0 ? si : H.length); i < H.length; i++) { if (H[i].durum !== 'tatil' && H[i].no) { sonrakiDers = H[i]; break; } }
+    for (var i = (si >= 0 ? si : H.length); i < H.length; i++) { if (H[i].durum !== 'tatil' && dersVar(H[i])) { sonrakiDers = H[i]; break; } }
     var dh = donemHaftasi(V, bugun);
 
     // Kart 1: Bu hafta
@@ -261,7 +270,7 @@ function initDersPlan() {
       var ne = bu.durum === 'islendi' ? '<span class="dp-chip ok">İşlendi</span>' : bu.tarih === bugun ? '<span class="dp-chip bu">Bugün</span>'
         : bu.tarih < bugun ? '<span class="dp-chip uyar">Yoklama girilmedi</span>' : '<span class="dp-chip plan">Anlatılacak</span>';
       k1 = kart('Bu hafta', 'Dönemin ' + donemHaftasi(V, bu.tarih) + '. haftası',
-        bu.no ? '<p class="dp-oturum">Oturum ' + bu.no + '</p><p class="dp-konu">' + konuHtml(o, true) + '</p>' : '<p>Müfredattaki oturumlar bitti.</p>',
+        dersVar(bu) ? '<p class="dp-oturum">' + etiket(bu) + '</p><p class="dp-konu">' + konuH(V, bu, true) + '</p>' : '<p>Müfredattaki oturumlar bitti.</p>',
         bu.no ? oturumDugme(o) : '');
       k1 = k1.replace('<!--ne-->', ne);
     }
@@ -279,15 +288,13 @@ function initDersPlan() {
     var k3;
     if (!gelecek) k3 = kart('Gelecek hafta', '', '<p>Dönem sonu. Takvimde başka hafta yok.</p>', '');
     else if (gelecek.durum === 'tatil') {
-      var od = sonrakiDers ? oturum(V, sonrakiDers.no) : null;
       k3 = kart('Gelecek hafta', tarihOrta(gelecek.tarih) + ' ' + DA_GUN[gunNo(gelecek.tarih)],
-        '<p class="dp-tatil">Ders yok: ' + hx(gelecek.neden) + '</p>' + (sonrakiDers ? '<p>Sonraki ders <b>' + tarihOrta(sonrakiDers.tarih) + '</b>: Oturum ' + sonrakiDers.no + ' · ' + konuHtml(od, true) + '</p>' : ''), '');
-    } else if (!gelecek.no) {
+        '<p class="dp-tatil">Ders yok: ' + hx(gelecek.neden) + '</p>' + (sonrakiDers ? '<p>Sonraki ders <b>' + tarihOrta(sonrakiDers.tarih) + '</b>: ' + etiket(sonrakiDers) + ' · ' + konuH(V, sonrakiDers, true) + '</p>' : ''), '');
+    } else if (!dersVar(gelecek)) {
       k3 = kart('Gelecek hafta', tarihOrta(gelecek.tarih) + ' ' + DA_GUN[gunNo(gelecek.tarih)], '<p>Müfredattaki oturumlar bitiyor; tekrar ya da proje haftası.</p>', '');
     } else {
-      var og = oturum(V, gelecek.no);
       k3 = kart('Gelecek hafta', tarihOrta(gelecek.tarih) + ' ' + DA_GUN[gunNo(gelecek.tarih)],
-        '<p class="dp-oturum">Oturum ' + gelecek.no + '</p><p class="dp-konu">' + konuHtml(og, true) + '</p>', '');
+        '<p class="dp-oturum">' + etiket(gelecek) + '</p><p class="dp-konu">' + konuH(V, gelecek, true) + '</p>', '');
     }
     var durum = daTakvimMetin(T, T.guncel_no);
 
@@ -296,13 +303,13 @@ function initDersPlan() {
     H.forEach(function (h, i) {
       var d0 = tarih(h.tarih), ay = AY[d0.getMonth()] + ' ' + d0.getFullYear();
       if (ay !== sonAy) { satir.push('<tr class="dp-ay"><td colspan="5">' + ay + '</td></tr>'); sonAy = ay; }
-      var dd = DURUM[h.durum] || ['', ''], o = h.no ? oturum(V, h.no) : null;
-      var konu = h.durum === 'tatil' ? '<span class="dp-neden">' + hx(h.neden) + '</span>' : o ? konuHtml(o, true) : (h.no ? '' : '<span class="dp-neden">Oturum kalmadı</span>');
+      var dd = DURUM[h.durum] || ['', ''];
+      var konu = h.durum === 'tatil' ? '<span class="dp-neden">' + hx(h.neden) + '</span>' : dersVar(h) ? konuH(V, h, true) : '<span class="dp-neden">Oturum kalmadı</span>';
       if (h.telafi) konu = '<span class="dp-chip tel">Telafi</span> ' + konu + (h.neden ? ' <small class="dp-neden">' + hx(h.neden) + '</small>' : '');
       satir.push('<tr class="' + (i === bi ? 'dp-bu ' : '') + (h.durum === 'tatil' ? 'dp-t' : '') + (h.tarih < bugun && i !== bi ? ' dp-gecmis' : '') + '">' +
         '<td class="dp-no">' + (h.telafi ? '' : (donemHaftasi(V, h.tarih) || '')) + '</td>' +
         '<td>' + tarihOrta(h.tarih) + ' <small>' + DA_GUN[gunNo(h.tarih)] + '</small></td>' +
-        '<td class="dp-no">' + (h.durum === 'tatil' ? '–' : (h.no || '')) + '</td>' +
+        '<td class="dp-no">' + (h.durum === 'tatil' ? '–' : h.ozel ? 'Ek' : (h.no || '')) + '</td>' +
         '<td>' + konu + '</td>' +
         '<td><span class="dp-chip ' + dd[1] + '">' + (i === bi && h.durum !== 'tatil' && h.durum !== 'islendi' ? 'Bu hafta' : dd[0]) + '</span></td></tr>');
     });
@@ -313,6 +320,7 @@ function initDersPlan() {
       (T.tahmini_bitis ? ' · son oturum ' + tarihOrta(T.tahmini_bitis) : '') + '</span></div>' +
       '<div class="dp-kay"><table class="dp-tab"><thead><tr><th>Dönem haftası</th><th>Ders tarihi</th><th>Oturum</th><th>Konu</th><th>Durum</th></tr></thead><tbody>' +
       satir.join('') + '</tbody></table></div>' +
+      (T.mufredat ? '<p class="note">Bu plan kurumun kendi müfredatına göre: kapalı haftalar atlanır, ek haftalar araya girer. <a href="mufredat.html?kurum=' + encodeURIComponent(s.kurum_id || '') + '&amp;ders=' + encodeURIComponent(s.ders_id || '') + '">Müfredatı aç</a></p>' : '') +
       '<p class="note">Tatil ya da ders yapılamayan haftada oturum numarası ilerlemez; o haftanın oturumu bir sonraki ders haftasına kayar. Koordinatörün eklediği telafi günü ek ders olarak araya girer. Şubeye özel iptal (hastalık, yağış) Sınıflarım › Takvim planı’ndan eklenir.</p></section>';
 
     var olaylar = (V.olay || []).filter(function (o) {

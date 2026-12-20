@@ -191,7 +191,7 @@ function daOnizBitir() { try { sessionStorage.removeItem('da_onizleme'); } catch
    localStorage 'da_rol' = {kisi, kod, ad}; yalnız bu kişi için geçerli. Bu yalnızca ekranı değiştirir:
    "ogretmen" rolünde yetkiler öğretmen yetkilerine indirilir, diğer rollerde aynı kalır.
    Asıl izinleri her zaman veritabanı kuralları denetler. */
-var DA_OGRETMEN_YETKI = ['ders_sec', 'sinif_yonet', 'yoklama_al', 'kazanim_gir', 'rapor_kendi', 'oneri_gonder'];
+var DA_OGRETMEN_YETKI = ['ders_sec', 'sinif_yonet', 'yoklama_al', 'kazanim_gir', 'rapor_kendi', 'oneri_gonder', 'mufredat_duzenle'];
 function daRolOku(p) {
   try {
     var r = JSON.parse(localStorage.getItem('da_rol') || 'null');
@@ -407,6 +407,7 @@ function paintStudentBar() {
    Kimlik: öğretmen (Supabase oturumu), öğrenci (da_ogr_token) ya da ziyaretçi. */
 var DA_IKON = {
   ev: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  mufredat: 'M5 4h14v16H5zM8 8h1M11 8h5M8 12h1M11 12h5M8 16h1M11 16h3',
   panel: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',
   sinif: 'M3 7h18M3 12h18M3 17h12',
   mesaj: 'M4 5h16v11H8l-4 4z',
@@ -474,6 +475,8 @@ function daYanCiz() {
         { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ }]);
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: /^panel\.html/ }]) +
+        grup('Müfredat', daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ?
+          [{ href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ }] : []) +
         grup('Denetim', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'takip.html', ad: 'Ders takibi', ik: 'takip', esle: /^takip\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],
@@ -484,7 +487,8 @@ function daYanCiz() {
       // Derslerim tek bağlantı: dersplan.html önce kurum, sonra ders/şube seçtirir, sonra dersin haftalık planı açılır.
       // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' },
-          { href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }]) +
+          { href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }].concat(
+          daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [{ href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ }] : [])) +
         grup('Kurum', subeYetki && !rol ? [{ href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }] : []) +
         grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ },
           { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ },
@@ -757,6 +761,7 @@ function daTakvimMetin(t, guncelNo) {
   if (t.baslangic_yok) return 'Derse başlama tarihi girilmedi; plan hesaplanamıyor.';
   var p = [];
   if (t.bu_hafta && t.bu_hafta.durum === 'tatil') p.push('Bu hafta ders yok: <b>' + daHx(t.bu_hafta.neden) + '</b>.');
+  else if (t.mufredat && t.bu_hafta && t.bu_hafta.ozel) p.push('Takvime göre bu hafta ek hafta: <b>' + daHx(t.bu_hafta.baslik) + '</b>.');
   else if (t.plan_no) p.push('Takvime göre bu hafta <b>Oturum ' + t.plan_no + '</b>.');
   var gecmis = (t.kayip_liste || []).filter(function (k) { return k.gecti; });
   if (gecmis.length) p.push(gecmis.length + ' hafta tatil nedeniyle kaydı (' + gecmis.slice(-3).map(function (k) { return daHx(k.neden) + ', ' + daTarihKisa(k.tarih); }).join('; ') + ').');
@@ -765,8 +770,9 @@ function daTakvimMetin(t, guncelNo) {
     p.push(f > 0 ? 'Şu an Oturum ' + guncelNo + ': <b>' + f + ' oturum geride</b>.' : f < 0 ? 'Şu an Oturum ' + guncelNo + ': ' + (-f) + ' oturum önde.' : 'Plana uygun.');
   }
   if (t.kayitsiz) p.push(t.kayitsiz + ' ders haftasında yoklama yok.');
-  if (t.yetmiyor) p.push('<b>Dönem sonuna kadar ' + t.yetmiyor + ' oturum sığmıyor.</b>');
+  if (t.yetmiyor) p.push('<b>Dönem sonuna kadar ' + t.yetmiyor + (t.mufredat ? ' hafta' : ' oturum') + ' sığmıyor.</b>');
   else if (t.tahmini_bitis) p.push('Son oturum ' + daTarihKisa(t.tahmini_bitis) + '.');
+  if (t.mufredat) p.push('Plan bu kurumun kendi müfredatına göre (kapalı haftalar atlanır).');
   return p.join(' ');
 }
 function daHx(s) {
