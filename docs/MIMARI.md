@@ -1483,8 +1483,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 1-9 ve 13 sonrası (şimdilik 1-7, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-7 ve 13-34; html'nin
+- Tasarım 1-9 ve 13 sonrası (şimdilik 1-8, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-8 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1532,6 +1532,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 8: Fikir Seçmek: Karar Matrisi** (`kaynak/tasarim_data.py`, `kaynak/tasarim_video.py`,
+  `kaynak/anlama_data.py`): tahta akışı (fikir seçmek, ölçüt: işe yarar / yapılabilir / ucuz, 1-3 puanlı karar matrisi,
+  nokta oylaması), 45 sn "Emre Karar Veriyor" videosu, tahtada 7. haftanın anahtar çözümleriyle karar matrisi (ip 8, askı 7,
+  zil 5) ve Mentimeter yerine parmak kaldırarak nokta oylaması, Paint'te karar matrisi (`_karar08`, `_yildiz`, `_pasta`,
+  `_noktalar`, `_OLCUT08`, `_KARAR08`, `_OY08`; tablo, puan, toplam, yıldız; 10 adımlı öğrenci sayfası + 45 sn Paint videosu),
+  konu kontrolü, defter metni.
 
 - **2026-12-20** · **Tasarım Oturum 7: Bir Probleme Birden Fazla Çözüm Üretmek** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (yağmurda ıslanmamak örneği, tek problem çok çözüm,

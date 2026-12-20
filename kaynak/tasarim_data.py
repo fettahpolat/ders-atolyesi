@@ -8865,6 +8865,267 @@ def _ogr07(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 8
+_OLCUT08 = ("İşe yarar", "Yapılabilir", "Ucuz")
+_KARAR08 = (("Zilli anahtarlık", (1, 2, 2)), ("Kapı yanına askı", (2, 3, 2)), ("Çantaya bağlı ip", (3, 2, 3)))
+
+
+def _yildiz(cx, cy, r, fill="#facc15", lw=2):
+    import math
+    p = " ".join(f"{cx + (r if i % 2 == 0 else r * 0.45) * math.sin(math.pi * i / 5):.1f},"
+                 f"{cy - (r if i % 2 == 0 else r * 0.45) * math.cos(math.pi * i / 5):.1f}" for i in range(10))
+    return f'<polygon points="{p}" fill="{fill}" stroke="#111" stroke-width="{lw}"/>'
+
+
+def _karar08(x, y, w, h, size=13, satir=3, puan=3, toplam=True, yildiz=True, lw=3, cizgi="#111", yazi="#111", zemin="#fff", rp="#b45309", rt="#2563eb"):
+    """Karar matrisi: çözüm sütunu + üç ölçüt + toplam. puan: kaç ölçüt sütunu dolu."""
+    c0 = w * 0.34
+    cw = (w - c0) / 4
+    rh = h / 4
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{zemin}" stroke="{cizgi}" stroke-width="{lw}"/>'
+    for i in range(1, 4):
+        s += f'<line x1="{x}" y1="{y + rh * i:.1f}" x2="{x + w}" y2="{y + rh * i:.1f}" stroke="{cizgi}" stroke-width="{lw}"/>'
+    for j in range(4):
+        xx = x + c0 + cw * j
+        s += f'<line x1="{xx:.1f}" y1="{y}" x2="{xx:.1f}" y2="{y + h}" stroke="{cizgi}" stroke-width="{lw}"/>'
+    ty = lambda r: round(y + rh * r + rh / 2 + size * 0.35, 1)
+    s += _t(round(x + c0 / 2, 1), ty(0), "Çözüm", size, yazi, True)
+    for j, o in enumerate(_OLCUT08 + ("Toplam",)):
+        s += _t(round(x + c0 + cw * j + cw / 2, 1), ty(0), o, round(size * 0.85, 1), yazi if j < 3 else rt, True)
+    en = max(range(3), key=lambda i: sum(_KARAR08[i][1]))
+    for i, (ad, p) in enumerate(_KARAR08[:satir]):
+        s += _t(round(x + 8, 1), ty(i + 1), ad, round(size * 0.85, 1), yazi, True, "start")
+        for j in range(puan):
+            s += _t(round(x + c0 + cw * j + cw / 2, 1), ty(i + 1), str(p[j]), round(size * 1.1, 1), rp, True)
+        if toplam:
+            s += _t(round(x + c0 + cw * 3 + cw / 2, 1), ty(i + 1), str(sum(p)), round(size * 1.2, 1), rt, True)
+        if yildiz and toplam and i == en:
+            s += _yildiz(round(x + w - size * 0.9, 1), round(y + rh * (i + 1) + rh / 2, 1), round(size * 0.7, 1))
+    return s
+
+
+def _pasta(cx, yb, k=1.0, renk="#92400e", ust="#fbcfe8", lw=3):
+    return (f'<rect x="{cx - 40 * k:.1f}" y="{yb - 50 * k:.1f}" width="{80 * k:.1f}" height="{50 * k:.1f}" fill="{renk}" stroke="#111" stroke-width="{lw}"/>'
+            f'<rect x="{cx - 40 * k:.1f}" y="{yb - 60 * k:.1f}" width="{80 * k:.1f}" height="{12 * k:.1f}" rx="{5 * k:.1f}" fill="{ust}" stroke="#111" stroke-width="{lw}"/>'
+            f'<rect x="{cx - 3 * k:.1f}" y="{yb - 82 * k:.1f}" width="{6 * k:.1f}" height="{22 * k:.1f}" fill="#93c5fd" stroke="#111" stroke-width="{max(1, lw - 1)}"/>'
+            f'<path d="M {cx} {yb - 92 * k:.1f} q {5 * k:.1f} {6 * k:.1f} 0 {10 * k:.1f} q {-5 * k:.1f} {-4 * k:.1f} 0 {-10 * k:.1f} Z" fill="#f97316"/>')
+
+
+def _noktalar(x, y, n, r=6, aralik=16, renk="#dc2626", sira=10):
+    return "".join(f'<circle cx="{x + (i % sira) * aralik}" cy="{y + (i // sira) * aralik}" r="{r}" fill="{renk}"/>' for i in range(n))
+
+
+_OY08 = (5, 9, 14)
+
+SVG["w8_acilis"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üç pasta arasından seçim yapmak">'
+    + "".join(_pasta(85 + i * 150, 160, 1.1, r, u) + _t(85 + i * 150, 190, a, 14, "#111", True)
+              for i, (a, r, u) in enumerate((("çikolatalı", "#78350f", "#a16207"), ("meyveli", "#fde68a", "#f87171"), ("dondurmalı", "#e0f2fe", "#fbcfe8"))))
+    + _t(235, 220, "Hangisini seçerdin? Neye bakarak?", 15, "#b45309", True)
+    + '</svg>')
+
+SVG["w8_secmek"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Çok fikirden bir fikir seçmek">'
+    + "".join(_not(20 + (i % 3) * 52, 30 + (i // 3) * 52, 44, ("#fde68a", "#bfdbfe", "#fbcfe8")[i % 3]) for i in range(9))
+    + _ok(185, 107, 245, 107, "#16a34a", 5)
+    + '<path d="M 255 60 L 355 60 L 320 110 L 320 160 L 290 170 L 290 110 Z" fill="#e0f2fe" stroke="#111" stroke-width="3"/>'
+    + _t(305, 52, "ölçütler", 14, "#2563eb", True)
+    + _ok(365, 140, 395, 140, "#16a34a", 5)
+    + _not(400, 115, 55, "#bbf7d0", (), 12, 3, True)
+    + _t(235, 215, "Çok fikir → ölçüt süzgeci → en uygun fikir", 14, "#7d746a", True)
+    + '</svg>')
+
+SVG["w8_olcut"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üç ölçüt: işe yarar mı, yapılabilir mi, ucuz mu">'
+    + "".join(f'<rect x="{15 + i * 152}" y="30" width="136" height="110" rx="12" fill="#e0f2fe" stroke="#2563eb" stroke-width="3"/>'
+              + _t(83 + i * 152, 75, o, 16, "#111", True) + _t(83 + i * 152, 105, "mı?", 16, "#111", True)
+              for i, o in enumerate(_OLCUT08))
+    + _t(235, 180, "Her ölçüte 1, 2 ya da 3 puan", 16, "#b45309", True)
+    + _t(235, 205, "1 = az · 2 = orta · 3 = çok", 13, "#7d746a")
+    + '</svg>')
+
+SVG["w8_matris"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Karar matrisi: çözümler, ölçütler, puanlar ve toplam">'
+    + _karar08(10, 15, 450, 200, 14)
+    + '</svg>')
+
+SVG["w8_oy"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Nokta oylaması">'
+    + '<rect x="10" y="10" width="450" height="210" rx="6" fill="#14532d" stroke="#111" stroke-width="4"/>'
+    + "".join(_t(30, 60 + i * 60, ad, 14, "#f5f5f4", True, "start") + _noktalar(215, 46 + i * 60, n, 5, 13, "#fde68a")
+              for i, ((ad, _), n) in enumerate(zip(_KARAR08, (5, 9, 14))))
+    + _t(235, 210, "her öğrenci bir nokta", 13, "#fde68a", True)
+    + '</svg>')
+
+SVG["w8_tahta"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tahtada karar matrisi">'
+    + '<rect x="5" y="5" width="460" height="220" rx="6" fill="#14532d" stroke="#111" stroke-width="4"/>'
+    + _karar08(15, 15, 440, 200, 13, 3, 3, True, False, 2, "#f5f5f4", "#f5f5f4", "#14532d", "#fde68a", "#93c5fd")
+    + '</svg>')
+
+SVG["w8_paint"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Paint: karar matrisi">'
+    + _paint(15, 10, 440, 210, "metin", "karar - Paint")
+    + _karar08(28, 78, 414, 128, 11, lw=2)
+    + '</svg>')
+
+
+def _s08(svg, box, grid, HANDLE, _ust):
+    P = lambda v=None, b="Adsız - Paint": _paint(20, 10, 600, 320, v, b, 1.3)
+    X, Y, W, H = 40, 100, 560, 210
+    M = lambda **a: _karar08(X, Y, W, H, 17, **a)
+    return {
+        "hatirla": svg(_matris07(40, 20, 560, 230, 15) + _t(320, 290, "Geçen haftanın üç çözümü", 18, "#7d746a"), alt="Üç çözüm"),
+        "olcut": svg("".join(f'<rect x="{30 + i * 200}" y="40" width="180" height="120" rx="14" fill="#e0f2fe" stroke="#2563eb" stroke-width="4"/>'
+                             + _t(120 + i * 200, 92, o, 22, "#111", True) + _t(120 + i * 200, 126, "mı?", 22, "#111", True)
+                             for i, o in enumerate(_OLCUT08))
+                     + _t(320, 220, "1 = az · 2 = orta · 3 = çok", 22, "#b45309", True), alt="Ölçütler"),
+        "tablo": svg(P("sekil") + M(satir=0, puan=0, toplam=False).replace("Çözüm", "").replace(">Toplam<", "><")
+                     .replace(">İşe yarar<", "><").replace(">Yapılabilir<", "><").replace(">Ucuz<", "><"), alt="Tablo çizmek"),
+        "baslik": svg(P("metin") + M(satir=0, puan=0, toplam=False), alt="Başlıklar"),
+        "cozum": svg(P("metin") + M(puan=0, toplam=False), alt="Çözümler"),
+        "puan": svg(P("metin") + M(toplam=False), alt="Puanlar"),
+        "topla": svg(P("metin") + M(yildiz=False), alt="Toplam"),
+        "yildiz": svg(P("sekil") + M(), alt="En yüksek puana yıldız"),
+        "oy": svg('<rect x="30" y="20" width="580" height="290" rx="8" fill="#14532d" stroke="#111" stroke-width="5"/>'
+                  + _t(320, 56, "Sınıfın nokta oylaması", 22, "#fde68a", True)
+                  + "".join(_t(60, 115 + i * 70, ad, 20, "#f5f5f4", True, "start") + _noktalar(320, 98 + i * 70, n, 7, 19, "#fde68a")
+                            for i, ((ad, _), n) in enumerate(zip(_KARAR08, _OY08)))
+                  + _t(320, 296, "Senin matrisinle aynı mı çıktı?", 18, "#fde68a", True), alt="Nokta oylaması"),
+        "kaydet": _kaydet(svg, "hafta8-karar"),
+    }
+
+
+def _ses08():
+    return {"tasarim-8": {
+        "course": "tasarim", "no": 8,
+        "title": "Fikir Seçmek: Karar Matrisi",
+        "aim": "Çok sayıda fikir arasından seçim yaparken beğeniye değil ölçütlere bakmak gerektiğini fark etmek; işe yarar, "
+               "yapılabilir ve ucuz ölçütleriyle bir karar matrisi hazırlamak, puanları toplayıp en uygun çözümü seçmek.",
+        "tool": "Paint",
+        "uyarlama": "Yıllık plandaki Mentimeter oylaması yerine tahtada nokta oylaması yapılır: her öğrenci bir kez parmak kaldırır, "
+                    "öğretmen tahtaya nokta koyar. Hesap ve internet gerekmez. Matriste 7. haftanın anahtar çözümleri kullanılır.",
+        "backup": "Bilgisayarlar açılmazsa öğrenciler karar matrisini defterlerine çizip puanlar ve toplamı yazar.",
+        "notebook": {
+            "kazanim": "Ölçüt belirleyerek fikirleri karşılaştırır ve karar matrisiyle en uygun fikri seçer.",
+            "etkinlik": "Fikir seçerken ölçütlere bakmanın önemi konuşuldu. Geçen haftanın anahtar çözümleri tahtada işe yarar, "
+                        "yapılabilir ve ucuz ölçütleriyle puanlandı ve nokta oylaması yapıldı. Öğrenciler Paint'te karar matrisi hazırladı.",
+        },
+        "yol": ("4. yılda projesi için fikirleri arasından gerekçeli seçim yapacak. Bugün ölçütle karar vermeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Hangi pastayı seçerdin?",
+             "lead": "Doğum günün için üç pasta var: çikolatalı, meyveli ve dondurmalı. Birini seçmen gerekiyor. Neye bakarak "
+                     "karar verirsin: tadına mı, fiyatına mı, misafirlere mi?",
+             "question": "Hangi pastayı seçerdin? Neye bakarak karar verdin?",
+             "link": "Geçen hafta anahtar problemine üç çözüm bulduk. Bugün bunların arasından en uygununu nasıl seçeceğimizi öğreneceğiz.",
+             "svg": SVG["w8_acilis"]},
+            {"kind": "kavram", "no": 1, "name": "Fikir Seçmek",
+             "definition": "Çok fikir ürettikten sonra aralarından en uygun olanı seçeriz. Seçerken “en çok hangisini beğendim” diye "
+                           "değil, belirlediğimiz ölçütlere göre karar veririz.",
+             "examples": ["Emre zilli anahtarlığı görüntüsü için beğendi, ama ölçütlere bakınca başka bir çözüm öne çıktı.",
+                          "Bir okul gezisi için yer seçerken mesafeye, fiyata ve güvenliğe bakılır."],
+             "ask": "Beğendiğin fikir her zaman en uygun fikir midir?", "svg": SVG["w8_secmek"]},
+            {"kind": "kavram", "no": 2, "name": "Ölçüt",
+             "definition": "Ölçüt, bir fikri değerlendirmek için sorduğumuz sorudur. Bugün üç ölçüt kullanıyoruz: İşe yarar mı? "
+                           "Yapılabilir mi? Ucuz mu? Her ölçüte 1, 2 ya da 3 puan veririz.",
+             "examples": ["İşe yarar mı: problemi gerçekten çözüyor mu?",
+                          "Yapılabilir mi: elimizdeki imkânlarla yapabilir miyiz? Ucuz mu: az para mı tutar?"],
+             "ask": "Bir oyuncak seçerken hangi ölçütlere bakardın?", "svg": SVG["w8_olcut"]},
+            {"kind": "kavram", "no": 3, "name": "Karar Matrisi",
+             "definition": "Karar matrisi, çözümleri satırlara, ölçütleri sütunlara yazdığımız bir tablodur. Her çözüme her ölçüt "
+                           "için puan verir, puanları toplarız. En yüksek toplam, en uygun çözümü gösterir.",
+             "examples": ["Çantaya bağlı ip: 3 + 2 + 3 = 8 puan.",
+                          "Kapı yanına askı 7, zilli anahtarlık 5 puan aldı."],
+             "ask": "İki çözümün toplamı eşit çıkarsa ne yaparız?", "svg": SVG["w8_matris"]},
+            {"kind": "kavram", "no": 4, "name": "Nokta Oylaması",
+             "definition": "Nokta oylamasında herkes en uygun bulduğu fikrin yanına bir nokta koyar; en çok nokta alan fikir görünür "
+                           "olur. Karar matrisiyle birlikte kullanınca hem ölçütleri hem sınıfın görüşünü görürüz.",
+             "examples": ["Tahtada her çözümün yanına parmak kaldıran her öğrenci için bir nokta konur.",
+                          "Matrisle oylama aynı sonucu verirse kararımıza daha çok güveniriz."],
+             "ask": "Oylama ile matris farklı sonuç verirse ne düşünürsün?", "svg": SVG["w8_oy"]},
+            {"kind": "video", "title": "Emre Karar Veriyor",
+             "note": "İzlerken bakın: Emre önce hangi çözümü beğeniyor? Ölçütlere bakınca hangi çözüm kazanıyor?",
+             "ask": "Karar matrisinde hangi çözüm en yüksek puanı aldı?"},
+            {"kind": "gorev", "no": 1, "title": "Tahtada Karar Matrisi ve Nokta Oylaması",
+             "steps": ["Geçen haftanın üç anahtar çözümünü tahtaya yazalım.",
+                       "Her çözüme üç ölçüt için 1-3 puan verelim.",
+                       "Puanları toplayalım.",
+                       "Nokta oylaması: her öğrenci bir kez parmak kaldırsın, sonuçları karşılaştıralım."],
+             "svg": SVG["w8_tahta"],
+             "note": "Puan verirken nedenini de söyleyelim: “İşe yarar 3, çünkü anahtar hiç düşmez.”"},
+            {"kind": "gorev", "no": 2, "title": "Paint'te Karar Matrisi",
+             "steps": ["Paint'te beş sütun ve dört satırlık bir tablo çiz.",
+                       "Başlıkları ve kendi üç çözümünü yaz.",
+                       "Her ölçüt için 1-3 puan ver.",
+                       "Puanları topla, en yüksek puana yıldız koy.",
+                       "Nokta oylamasıyla karşılaştır; kaydet."],
+             "svg": SVG["w8_paint"],
+             "note": "Geçen haftaki kendi çözümlerini kullanabilirsin."},
+            {"kind": "kontrol",
+             "items": ["Fikir seçerken ölçüte bakmanın neden önemli olduğunu söyleyebiliyorum.",
+                       "Üç ölçütü sayabiliyorum: işe yarar, yapılabilir, ucuz.",
+                       "Karar matrisinde puan verip topladım.",
+                       "En uygun çözümümü yıldızla işaretleyip kaydettim."],
+             "extra": "Erken bitirdiysen: dördüncü bir ölçüt ekle, örneğin “güzel görünür mü?”, ve sonucun değişip değişmediğine bak."},
+            {"kind": "gunluk",
+             "question": "Bu hafta verdiğin bir kararı düşün. Hangi ölçütlere bakmıştın?",
+             "closing": "Son söz: Seçerken beğeniye değil, ölçüte bak."},
+        ],
+        "kahoot": {"title": "Oturum 8 - Fikir Seçmek", "count": 20, "url": ""},
+        "video": "assets/tasarim-8-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr08(svg, box, grid, HANDLE, _ust):
+    s = _s08(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-8": {
+        "title": "Karar Matrisi",
+        "intro": "Bugün geçen haftanın üç çözümünü ölçütlere göre puanlayacak ve Paint'te bir karar matrisi hazırlayacaksın. "
+                 "Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Çözümlerini hatırla",
+             "d": "Geçen hafta bir probleme üç çözüm bulmuştun. Hangileriydi? Anahtar problemi için: zilli anahtarlık, kapı yanına "
+                  "askı, çantaya bağlı ip.",
+             "stuck": "Geçen haftanın resmini görmek için Paint'te Dosya → Aç → Resimler → hafta7-cozumler.",
+             "svg": s["hatirla"]},
+            {"t": "Ölçütleri öğren",
+             "d": "Üç ölçüt: İşe yarar mı? Yapılabilir mi? Ucuz mu? Her birine 1 (az), 2 (orta) ya da 3 (çok) puan vereceksin.",
+             "stuck": "Ucuz mu sorusunda 3 puan “çok ucuz” demektir.",
+             "svg": s["olcut"]},
+            {"t": "Tabloyu çiz",
+             "d": "Paint'te yeni bir sayfa aç. Dikdörtgen çiz, sonra Shift ile çizgiler çizerek beş sütun ve dört satıra böl.",
+             "stuck": "İlk sütunu biraz geniş bırak; çözüm adları oraya yazılacak.",
+             "svg": s["tablo"]},
+            {"t": "Başlıkları yaz",
+             "d": "Üst satıra yaz: Çözüm, İşe yarar, Yapılabilir, Ucuz, Toplam.",
+             "stuck": "Yazı sığmazsa yazı boyutunu küçült.",
+             "svg": s["baslik"]},
+            {"t": "Çözümleri yaz",
+             "d": "İlk sütuna üç çözümünü alt alta yaz.",
+             "stuck": "Kısa adlar kullan: “Çantaya bağlı ip” gibi.",
+             "svg": s["cozum"]},
+            {"t": "Puan ver",
+             "d": "Her çözüme her ölçüt için 1, 2 ya da 3 puan yaz. Her puanın nedenini aklından söyle.",
+             "stuck": "“İşe yarar 3, çünkü anahtar hiç düşmez” gibi düşün.",
+             "svg": s["puan"]},
+            {"t": "Topla",
+             "d": "Her satırın puanlarını topla ve Toplam sütununa yaz.",
+             "stuck": "3 + 2 + 3 = 8.",
+             "svg": s["topla"]},
+            {"t": "Yıldız koy",
+             "d": "Şekiller'den yıldızı seç ve en yüksek toplamın yanına çiz; kova ile sarıya boya. Bu senin seçtiğin çözüm.",
+             "stuck": "İki toplam eşitse “İşe yarar” puanı yüksek olanı seç.",
+             "svg": s["yildiz"]},
+            {"t": "Oylamayla karşılaştır",
+             "d": "Tahtadaki nokta oylamasına bak. Sınıfın seçtiği çözüm ile senin matrisinin seçtiği çözüm aynı mı?",
+             "stuck": "Farklıysa sorun değil; sıra arkadaşına nedenini anlat.",
+             "svg": s["oy"]},
+            {"t": "Kaydet",
+             "d": "Dosya → Farklı kaydet → PNG. Adı “hafta8-karar” olsun, Resimler klasörüne kaydet.",
+             "stuck": "Kaydet penceresinde soldan Resimler'i seç.",
+             "svg": s["kaydet"]},
+        ],
+        "video": "assets/tasarim-8-paint.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Paint videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -8895,6 +9156,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses05())
     SESSIONS.update(_ses06())
     SESSIONS.update(_ses07())
+    SESSIONS.update(_ses08())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -8924,3 +9186,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr05(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr06(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr07(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr08(svg, box, grid, HANDLE, _ust))

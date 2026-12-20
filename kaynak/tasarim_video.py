@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5, _alcili, _canta, _empati_harita, _EMPATI04, _not, _FIKIR05, _KURAL05, _gruplar05, _sems, _fener, _hibrit06, _KURA06, _cozum07, _matris07, _COZUM07
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5, _alcili, _canta, _empati_harita, _EMPATI04, _not, _FIKIR05, _KURAL05, _gruplar05, _sems, _fener, _hibrit06, _KURA06, _cozum07, _matris07, _COZUM07, _karar08, _OLCUT08, _KARAR08, _noktalar, _OY08
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -2093,7 +2093,53 @@ def v7_paint():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint), 5: (v5_hikaye, v5_paint), 6: (v6_hikaye, v6_paint), 7: (v7_hikaye, v7_paint)}
+def v8_hikaye():
+    M = lambda **a: _karar08(140, 30, 1000, 470, 30, **a)
+    oy = (kutu(140, 30, 1000, 470, "#111", 6, "#14532d", rx=10) + tx(640, 90, "Nokta oylaması", 38, "#fde68a", True)
+          + "".join(tx(200, 190 + i * 110, ad, 34, "#f5f5f4", True, "start") + _noktalar(620, 175 + i * 110, n, 11, 30, "#fde68a", 14)
+                    for i, ((ad, _), n) in enumerate(zip(_KARAR08, _OY08))))
+    return [
+        (S, [(0, baslik("Emre", "Karar Veriyor"))], "Emre'nin anahtar problemi için üç çözümü var."),
+        (S, [(0.2 + i * 0.5, _cozum07(i, 280 + i * 360, 250, 2.4)) for i in range(3)]
+            + [(1.6, tx(320, 110, "♥", 90, "#dc2626", True))],
+         "Emre en çok zilli anahtarlığı beğendi,\nçünkü havalı görünüyordu."),
+        (S, [(0, _insan(1080, 520, 1.6, "#7d746a", 6)), (0, _balon(480, 40, 660, 100, 1050, 330, "#16a34a", 5)),
+             (0.2, tx(810, 105, "Beğenmek yetmez, ölçüte bak!", 32, "#16a34a", True))]
+            + [(0.8 + i * 0.4, kutu(60 + i * 300, 300, 270, 150, "#2563eb", 6, "#e0f2fe", rx=20)) for i in range(3)]
+            + [(0.9 + i * 0.4, tx(195 + i * 300, 385, o + " mı?", 32, "#111", True)) for i, o in enumerate(_OLCUT08)],
+         "Ablası üç ölçüt önerdi:\nişe yarar mı, yapılabilir mi, ucuz mu?"),
+        (S, [(0, M(puan=0, toplam=False, yildiz=False)), (0.8, M(toplam=False, yildiz=False)), (1.8, M(yildiz=False))],
+         "Her çözüme her ölçüt için 1'den 3'e puan verdi\nve puanları topladı."),
+        (S, [(0, M())],
+         "En yüksek puanı, 8 ile çantaya bağlı ip aldı.\nZilli anahtarlık uzaktan duyulmadığı için geride kaldı."),
+        (S, [(0, oy), (1.6, kutu(240, 440, 800, 50, "#16a34a", 0, "#14532d")), (1.6, tx(640, 478, "Seçerken beğeniye değil, ölçüte bak.", 32, "#86efac", True))],
+         "Sınıftaki nokta oylaması da aynı çözümü seçti.\nSeçerken beğeniye değil, ölçüte bak."),
+    ]
+
+
+def v8_paint():
+    M = lambda **a: _karar08(180, 205, 920, 315, 26, **a)
+    bos = M(satir=0, puan=0, toplam=False)
+    for k in ("Çözüm", "Toplam", "İşe yarar", "Yapılabilir", "Ucuz"):
+        bos = bos.replace(f">{k}<", "><")
+    return [
+        (S, [(0, baslik("Paint'te", "Karar Matrisi", "tablo · puan · toplam · yıldız"))], "Çözümlerimizi puanlayıp en uygununu seçeceğiz."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "1. TABLOYU ÇİZ", 28, "#111", True)), (0.6, bos)],
+         "Dikdörtgen çiz; Shift ile çizgiler çizip\nbeş sütun ve dört satıra böl."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "2. BAŞLIKLAR VE ÇÖZÜMLER", 28, "#111", True)), (0, bos),
+             (0.6, M(satir=0, puan=0, toplam=False)), (1.4, M(puan=0, toplam=False))],
+         "Üst satıra ölçütleri, ilk sütuna\nüç çözümünü yaz."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "3. PUAN VER", 28, "#111", True)), (0, M(puan=0, toplam=False)),
+             (0.6, M(puan=1, toplam=False)), (1.2, M(puan=2, toplam=False)), (1.8, M(toplam=False))],
+         "Her ölçüt için 1, 2 ya da 3 puan yaz.\n1 az, 2 orta, 3 çok demek."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "4. TOPLA", 28, "#111", True)), (0, M(toplam=False)), (0.8, M(yildiz=False))],
+         "Her satırın puanlarını topla\nve Toplam sütununa yaz."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "5. YILDIZ VE KAYDET", 28, "#111", True)), (0, M(yildiz=False)), (0.8, M())],
+         "En yüksek toplamın yanına yıldız çiz.\nDosya → Farklı kaydet → PNG: hafta8-karar."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint), 5: (v5_hikaye, v5_paint), 6: (v6_hikaye, v6_paint), 7: (v7_hikaye, v7_paint), 8: (v8_hikaye, v8_paint)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
