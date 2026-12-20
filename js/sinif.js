@@ -189,6 +189,12 @@ function initSinif() {
         (a[1] || []).forEach(function (x) { var y = V.subeler.find(function (z) { return z.id === x.id; }); if (y) y.ders_gunu = x.ders_gunu; });
         (a[2] || []).forEach(function (x) { var y = V.kurumlar.find(function (z) { return z.id === x.id; }); if (y) y.tur = x.tur; });
         V.olaylar = a[3]; V.moduller = a[4] || [];
+        // Kurum müfredatı (26): takvim "mufredat" diyen şubelerin açık haftaları (sıra, bağlı oturum, başlık)
+        V.muf = {};
+        var mIds = sIds.filter(function (id) { return V.takvim[id] && V.takvim[id].mufredat; });
+        return Promise.all(mIds.map(function (id) {
+          return sb.rpc('sube_mufredat_haftalari', { p_sube: id }).then(function (r) { if (!r.error && r.data && r.data.length) V.muf[id] = r.data; }, function () {});
+        }));
       });
     }).then(function () {
       if (!urlUygulandi) {
@@ -272,12 +278,49 @@ function initSinif() {
     return V.ogrenciler.filter(function (o) { return o.sube_id === S.sube && (aktif === undefined || o.aktif === aktif); });
   }
   function konular() { var s = sube(); return s ? V.oturumlar.filter(function (o) { return o.ders_id === s.ders_id; }) : []; }
+  /* Kurum müfredatı (SQL 26): şubenin kurumunda bu dersin kendi listesi varsa açık haftalar o sırayla gelir.
+     mufH: açık haftalar [{poz, oturum_id, no, baslik, ozel}]; konularSirali: listedeki oturuma bağlı haftalar sırayla
+     (hafta = müfredattaki sırası); konuSira: karşılaştırma için sıra (listede olmayan oturum sona). Liste yoksa ana müfredat. */
+  function mufH() { var s = sube(); return (s && V.muf && V.muf[s.id]) || null; }
+  function konularSirali() {
+    var k = konular(), m = mufH();
+    if (!m) return k;
+    var l = [], gor = {};
+    m.forEach(function (w) {
+      var o = w.oturum_id && !gor[w.oturum_id] && k.find(function (x) { return x.id === w.oturum_id; });
+      if (o) { gor[o.id] = 1; l.push(Object.assign({}, o, { hafta: w.poz, mBaslik: w.baslik })); }
+    });
+    return l;
+  }
+  function konuSira(o) {
+    if (!o) return null;
+    var m = mufH();
+    if (!m) return o.no;
+    var w = m.find(function (x) { return x.oturum_id === o.id; });
+    return w ? w.poz : 1000 + o.no;
+  }
+  function konuEtiket(o) {
+    return (o.hafta ? 'Hafta ' + o.hafta + ' · ' : '') + 'Oturum ' + o.no + ': ' + hx(o.mBaslik || o.baslik);
+  }
   function konuSec(secili, bos, isaretle) {
-    return '<select data-k="konu" aria-label="Konu"><option value="">' + bos + '</option>' + konular().map(function (o) {
+    function sec1(o) {
       var y = isaretle ? oturumYoklamasi(o.id) : null;
-      return '<option value="' + o.id + '"' + (o.id === secili ? ' selected' : '') + '>Oturum ' + o.no + ': ' + hx(o.baslik) +
+      return '<option value="' + o.id + '"' + (o.id === secili ? ' selected' : '') + '>' + konuEtiket(o) +
         (isaretle ? (y ? '  ✓ yoklama ' + trTarih(y.tarih) : '  (yoklama yok)') : '') + '</option>';
-    }).join('') + '</select>';
+    }
+    var m = mufH();
+    if (!m) return '<select data-k="konu" aria-label="Konu"><option value="">' + bos + '</option>' + konular().map(sec1).join('') + '</select>';
+    var sirali = konularSirali(), gor = {};
+    sirali.forEach(function (o) { gor[o.id] = 1; });
+    var h = m.map(function (w) {
+      if (w.ozel) return '<option disabled>Hafta ' + w.poz + ' · Ek hafta: ' + hx(w.baslik) + '</option>';
+      var o = sirali.find(function (x) { return x.id === w.oturum_id && x.hafta === w.poz; });
+      return o ? sec1(o) : '';
+    }).join('');
+    var disari = konular().filter(function (o) { return !gor[o.id]; });
+    return '<select data-k="konu" aria-label="Konu"><option value="">' + bos + '</option>' +
+      '<optgroup label="Kurum müfredatı (açık haftalar)">' + h + '</optgroup>' +
+      (disari.length ? '<optgroup label="Müfredatta kapalı ya da çıkarılmış oturumlar">' + disari.map(sec1).join('') + '</optgroup>' : '') + '</select>';
   }
 
   /* ---------- Şube seçici yardımcıları */
@@ -418,7 +461,7 @@ function initSinif() {
 
   /* ---------- Şubenin haftası (öğretmenin kendi ilerlemesi) + Sınıf Kodu + Tinkercad Sınıf Kodu */
   function bolumIlerleme(s) {
-    var k = konular(), go = k.find(function (o) { return o.id === s.guncel_oturum_id; });
+    var k = konularSirali(), go = konular().find(function (o) { return o.id === s.guncel_oturum_id; });
     var tk = (V.takvim || {})[s.id];
     var plan = daPlanTakvim(V.takvim, s, k.length), gec = go ? daGecikme(plan, go.no) : '';
     var hazir = window.DA_HAZIR || [];
@@ -445,10 +488,10 @@ function initSinif() {
             '<small class="pbos">Buraya yazdığın kod bu şubedeki tüm öğrencilerin paneline otomatik yansır. Öğrencilerin kullanıcı adları için: İşlemler › Tinkercad bilgileri.</small></div>'
           : '');
     return '<div class="ilerleme"><div class="ad-duzen"><b>Bu hafta:</b> ' +
-      '<button class="btn" type="button" data-a="ilerle" data-y="-1" title="Bir oturum geri"' + (!go || go.no <= (k[0] || {}).no ? ' disabled' : '') + '>◀ Geri</button>' +
+      '<button class="btn" type="button" data-a="ilerle" data-y="-1" title="Bir oturum geri"' + (!go || konuSira(go) <= konuSira(k[0]) ? ' disabled' : '') + '>◀ Geri</button>' +
       '<select id="ilr-oturum" aria-label="Şu anki oturum"><option value="">Oturum seç</option>' + k.map(function (o) {
-        return '<option value="' + o.id + '"' + (o.id === s.guncel_oturum_id ? ' selected' : '') + '>Oturum ' + o.no + ': ' + hx(o.baslik) + '</option>';
-      }).join('') + '</select>' +
+        return '<option value="' + o.id + '"' + (o.id === s.guncel_oturum_id ? ' selected' : '') + '>' + konuEtiket(o) + '</option>';
+      }).join('') + (go && !k.some(function (o) { return o.id === go.id; }) ? '<option value="' + go.id + '" selected>Oturum ' + go.no + ': ' + hx(go.baslik) + ' (müfredatta kapalı)</option>' : '') + '</select>' +
       '<button class="btn" type="button" data-a="ilerle" data-y="1" title="Bir oturum ileri">İleri ▶</button>' +
       (go && hazir.indexOf(go.kod) >= 0 ? '<a class="btn primary" href="tahta-' + hx(go.kod) + '.html?sube=' + encodeURIComponent(s.id) + '">Tahta sunumu</a>' : '') +
       (go ? oturumSunumlari(go.id).slice(0, 3).map(function (x) {
@@ -1075,7 +1118,10 @@ function initSinif() {
     var s = sube(), ogr = subeOgr(true), k = konular(), girisSay = Object.keys(S.giris || {}).length;
     var yy = daYetki(P, 'yoklama_al'), kz = daYetki(P, 'kazanim_gir'), sy = daYetki(P, 'sinif_yonet');
     var o = k.find(function (x) { return x.id === S.konu; }), go = k.find(function (x) { return x.id === s.guncel_oturum_id; });
-    var sonraki = o ? k.find(function (x) { return x.no > o.no; }) : null;
+    // Sonraki oturum: kurum müfredatı varsa listedeki bir sonraki açık ve oturuma bağlı hafta (ders_bitti de böyle ilerletir)
+    var ks = konularSirali(), oi = o ? ks.findIndex(function (x) { return x.id === o.id; }) : -1;
+    var sonraki = !o ? null : mufH() ? (oi >= 0 ? ks.slice(oi + 1).find(function (x) { return x.id !== o.id; }) || null : null)
+      : k.find(function (x) { return x.no > o.no; });
     var islenmis = S.yoklama && S.yoklama.islendi && S.yoklama.oturum_id === S.konu;
     var bas = '<p class="note">Ders bitince bu ekranı doldur: yoklama, kim konuyu öğrendi ve dersin işlendiği tek kayıtta. ' +
       'Kaydedince şube bir sonraki oturuma geçer ve sınıf defteri metni hazır olur.</p>' +
@@ -1097,10 +1143,10 @@ function initSinif() {
     }).join('');
     var isl = '';
     if (o) {
-      var ilerle = sy && sonraki && (!go || go.no <= o.no);
-      isl = '<label class="islendi"><input type="checkbox" id="b-islendi"' + (!islenmis && (!go || go.no <= o.no) ? ' checked' : '') + '> ' +
-        '<span><b>Oturum ' + o.no + ' işlendi.</b> ' + (ilerle ? 'Şube Oturum ' + sonraki.no + ': ' + hx(sonraki.baslik) + ' oturumuna geçsin.'
-          : !sonraki ? 'Bu, dersin son oturumu.' : !sy ? 'Şubenin haftasını değiştirme yetkin yok.' : 'Şube zaten daha ileride; oturumu değişmez.') + '</span></label>' +
+      var ilerle = sy && sonraki && (!go || konuSira(go) <= konuSira(o));
+      isl = '<label class="islendi"><input type="checkbox" id="b-islendi"' + (!islenmis && (!go || konuSira(go) <= konuSira(o)) ? ' checked' : '') + '> ' +
+        '<span><b>Oturum ' + o.no + ' işlendi.</b> ' + (ilerle ? 'Şube Oturum ' + sonraki.no + ': ' + hx(sonraki.mBaslik || sonraki.baslik) + ' oturumuna geçsin.'
+          : !sonraki ? (mufH() && oi < 0 ? 'Bu oturum kurum müfredatında kapalı; şube ilerlemez.' : 'Bu, dersin son oturumu.') : !sy ? 'Şubenin haftasını değiştirme yetkin yok.' : 'Şube zaten daha ileride; oturumu değişmez.') + '</span></label>' +
 ''; 
     }
     return bas + ozetHtml(sayac(S.kayit, S.kaz || {}, ogr), kz && o) +
@@ -1370,7 +1416,8 @@ function initSinif() {
         mesaj = 'Değerlendirme ve kazanım kaydedildi ✓';
       });
     } else if (a === 'ilerle' || a === 'ilerleme-kaydet') {
-      var k = konular(), sv = document.getElementById('ilr-oturum').value, ix = -1;
+      var k = konularSirali(), sv = document.getElementById('ilr-oturum').value, ix = -1;
+      if (sv && !k.some(function (o) { return o.id === sv; })) { var kd = konular().find(function (o) { return o.id === sv; }); if (kd) k = k.concat([kd]); }
       k.forEach(function (o, i) { if (o.id === sv) ix = i; });
       if (a === 'ilerle') ix = ix < 0 ? 0 : Math.max(0, Math.min(k.length - 1, ix + parseInt(b.dataset.y, 10)));
       var deg = { guncel_oturum_id: ix >= 0 && k[ix] ? k[ix].id : null };

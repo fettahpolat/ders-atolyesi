@@ -1415,6 +1415,11 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   `ders_bitti` "işlendi"de şubeyi listedeki bir sonraki açık ve oturuma bağlı haftaya ilerletir.
   `plan.js` (Derslerim), `sinif.js` (Takvim planı) ve `daTakvimMetin` başlığı ve "Ek hafta"yı gösterir.
   invoker işlevler tabloyu `sube_mufredat_haftalari(şube)` (yalnız şubeyi görene) ile okur.
+- **Sınıflarım** (`js/sinif.js`): takvim `mufredat` diyen şubelerin açık haftaları `sube_mufredat_haftalari` ile
+  `V.muf`'a alınır. Ders bitti'deki oturum seçici kurum müfredatı sırasıyla gelir ("Hafta N · Oturum M: kurumun
+  başlığı"; ek hafta seçilemez satır olarak yerinde görünür; kapalı ya da çıkarılmış oturumlar ayrı grupta, eski
+  yoklamaları açılabilsin diye). "İşlendi" kutusundaki sonraki oturum, "şube zaten ileride" karşılaştırması ve
+  Şubenin haftası seçicisi (Geri/İleri) aynı sırayı kullanır (`mufH`, `konularSirali`, `konuSira`, `konuEtiket`).
 - **Silme**: "Ana müfredata döndür" yalnız kurumun listesini siler; oturumlar, yoklama, kazanım silinmez.
 
 ## 7. Test yöntemi
@@ -1442,8 +1447,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 8. Açık işler
 
-- Müfredat modülü (26): Sınıflarım › Ders bitti'deki oturum
-  listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
+- Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
 - Tasarım 13 ve sonrası (şimdilik 13-31): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
@@ -1628,6 +1632,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   `DA_OGRETMEN_YETKI`, `daTakvimMetin`, `js/plan.js` ve `js/sinif.js` ek hafta ve kurum başlığı): Fettah'ın
   isteğiyle kuruma özel haftalık müfredat; öğretmen verdiği dersi, zümre başkanı kurum seçip bütün dersleri
   düzenler; hafta ekle/sil/değiştir/sırala/aç-kapat; plan ve şube ilerlemesi bu listeye göre (6.18).
+  Aynı gün: Sınıflarım › Ders bitti ve Şubenin haftası seçicisi kurum müfredatının sırasını gösterir (veritabanı
+  değişikliği yok).
 
 - **2026-12-20** · **Tasarım Oturum 14: Geri Dönüştürülebilir Malzemelerle Sürdürülebilir Tasarım**
   (`kaynak/tasarim_data.py`, `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (atık ve geri
