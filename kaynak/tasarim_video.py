@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -622,7 +622,85 @@ def v20_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad)}
+def _kullanici_tablo(x, y, sutun):
+    """sutun: [(v1, v2)] dört kullanıcı için."""
+    s = kutu(x, y, 760, 330, "#111", 6, "#fff", None, 12) + cizgi(x, y + 60, x + 760, y + 60, "#111", 4)
+    s += cizgi(x + 420, y, x + 420, y + 330, "#111", 3) + cizgi(x + 590, y, x + 590, y + 330, "#111", 3)
+    s += tx(x + 210, y + 42, "Kullanıcı", 28, "#111", True) + tx(x + 505, y + 42, "v1", 28, "#111", True)
+    s += tx(x + 675, y + 42, "v2", 28, "#111", True)
+    renk = {"✗": "#dc2626", "?": "#b45309", "✓": "#16a34a"}
+    for i, n in enumerate(("tekerlekli sandalye", "görme engelli", "bebek arabası", "ayağı alçıda")):
+        yy = y + 112 + i * 62
+        s += tx(x + 30, yy, n, 28, "#111", False, "start")
+        for j, xx in enumerate((505, 675)):
+            if sutun[i][j]:
+                s += tx(x + xx, yy + 4, sutun[i][j], 38, renk[sutun[i][j]], True)
+    return s
+
+
+def v21_hikaye():
+    zem = cizgi(60, 470, 1220, 470, "#111", 5)
+    return [
+        (S, [(0, baslik("Okulun", "Kapısı")), (1, _giris_yan(560, 450, 2.0))],
+         "Bu bir okulun giriş kapısı."),
+        (S, [(0, zem), (0, _giris_yan(560, 470, 6.0)), (0.6, _sandalye(330, 470, 1.6)),
+             (1.8, tx(330, 230, "Ali", 34, "#2563eb", True)),
+             (3.0, '<path d="M 540 360 l 70 70 M 610 360 l -70 70" stroke="#dc2626" stroke-width="8"/>')],
+         "Ali tekerlekli sandalye kullanıyor. Okulun\ngirişinde iki basamak var; Ali giremiyor."),
+        (S, [(0, zem), (0, _giris_yan(560, 470, 6.0)), (0, _sandalye(330, 470, 1.6)),
+             (0.8, daire(650, 425, 80, "#dc2626", 6)),
+             (2.0, tx(640, 120, "Engel Ali'de değil,", 40, "#111", True)),
+             (2.6, tx(640, 175, "basamakta.", 40, "#dc2626", True))],
+         "Sınıf düşündü: engel Ali'de değil,\nbasamaktaydı."),
+        (S, [(0, zem), (0, _giris_yan(560, 470, 6.0)), (0.8, _giris_yan(560, 470, 6.0, True)),
+             (2.0, _sandalye(420, 446, 1.4)), (3.2, tx(400, 160, "rampa", 40, "#16a34a", True))],
+         "Basamakların yanına bir rampa tasarladılar.\nAli artık okula girebiliyor."),
+        (S, [(0, zem), (0, _giris_yan(560, 470, 6.0, True)),
+             (0.6, _bebek_arabasi(330, 462, 1.4)), (1.8, _bavul(470, 428, 1.4)),
+             (3.0, tx(400, 160, "herkes kullanıyor", 40, "#16a34a", True))],
+         "Rampayı bebek arabalı bir anne\nve bavullu bir öğretmen de kullandı."),
+        (S, [(0, _sandalye(400, 330, 1.4)), (0.4, _bebek_arabasi(580, 330, 1.4)), (0.8, _bavul(780, 330, 1.4)),
+             (2.4, tx(640, 430, "Herkes için tasarla.", 48, "#16a34a", True))],
+         "Bir kişi için yapılan iyi tasarım herkese yaradı.\nSınıfın sözü: Herkes için tasarla."),
+    ]
+
+
+def v21_tinkercad():
+    zem = cizgi(120, 470, 1160, 470, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Herkes İçin Giriş", "rampa, şerit, geniş kapı"))],
+         "Basamaklı bir girişi herkes için tasarlayacağız."),
+        (S, [(0, tx(640, 50, "1. v1: BASAMAKLI GİRİŞ", 30, "#111", True)), (0, zem),
+             (0.4, kutu(620, 350, 320, 120, "#111", 5, "#e7e5e4")),
+             (1.8, _giris_yan(460, 470, 8.0)), (0.8, tx(780, 422, "sahanlık 40 × 60 × 15", 22, "#111", True)),
+             (2.4, tx(375, 458, "basamaklar", 26, "#7d746a", True)),
+             (3.2, tx(1090, 200, "kapı 6 × 20 × 25", 26, "#7c4a1e", True))],
+         "Sahanlık, iki basamak ve kapı:\nilk sürüm basamaklı bir giriş."),
+        (S, [(0, tx(640, 50, "2. KİM GİREMEZ?", 30, "#111", True)),
+             (0.4, _kullanici_tablo(260, 100, [("", "")] * 4)),
+             (1.2, _kullanici_tablo(260, 100, [("✗", ""), ("", ""), ("", ""), ("", "")])),
+             (2.0, _kullanici_tablo(260, 100, [("✗", ""), ("?", ""), ("", ""), ("", "")])),
+             (2.8, _kullanici_tablo(260, 100, [("✗", ""), ("?", ""), ("✗", ""), ("", "")])),
+             (3.6, _kullanici_tablo(260, 100, [("✗", ""), ("?", ""), ("✗", ""), ("✗", "")]))],
+         "Dört kullanıcıyı düşün: bu girişten kim giremez?\nA4 tablosuna yaz."),
+        (S, [(0, tx(640, 50, "3. RAMPA", 30, "#111", True)), (0, _giris_ust(560, 100, 5.0)),
+             (1.0, _giris_ust(560, 100, 5.0, True)), (1.8, tx(400, 440, "Wedge 60 × 20 × 15", 30, "#16a34a", True)),
+             (3.0, tx(1000, 440, "ters ise: M (Mirror)", 26, "#7d746a", True))],
+         "Wedge şekliyle rampa yap: 60 × 20 × 15.\nYüksek ucu sahanlığa baksın."),
+        (S, [(0, tx(640, 50, "4. ŞERİT + KAPI", 30, "#111", True)), (0, _giris_ust(560, 100, 5.0, True)),
+             (1.0, _giris_ust(560, 100, 5.0, True, True)), (1.6, tx(250, 330, "sarı şerit", 28, "#a16207", True)),
+             (2.6, _giris_ust(560, 100, 5.0, True, True, True, "#1d4ed8")),
+             (3.2, tx(1040, 240, "kapı 30 geniş", 28, "#1d4ed8", True)), (3.6, tx(1040, 280, "zıt renk", 28, "#1d4ed8", True))],
+         "Kapıya giden sarı yön şeridi ekle.\nKapıyı 30 genişlet, zıt bir renk ver."),
+        (S, [(0, tx(640, 50, "5. TABLOYU TAMAMLA", 30, "#111", True)),
+             (0, _kullanici_tablo(260, 100, [("✗", ""), ("?", ""), ("✗", ""), ("✗", "")])),
+             (1.0, _kullanici_tablo(260, 100, [("✗", "✓"), ("?", "✓"), ("✗", "✓"), ("✗", "✓")])),
+             (2.6, tx(640, 470, "herkes girebiliyor", 32, "#16a34a", True))],
+         "Group yap ve tabloya v2'yi işaretle:\nherkes girebiliyor mu?"),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

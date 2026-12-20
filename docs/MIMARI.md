@@ -1446,7 +1446,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-20): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+- Tasarım 13 ve sonrası (şimdilik 13-21): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1492,6 +1492,14 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 21: Engelsiz Yaşam ve Evrensel Tasarım** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (engel çevrededir, evrensel tasarım,
+  farklı kullanıcılar, "kim kullanamaz?"), 45 sn "Okulun Kapısı" videosu, Tinkercad'de basamaklı girişin v1'i ve
+  herkes için v2 (Wedge ile rampa, gerekirse Mirror; sarı yön şeridi; geniş ve zıt renkli kapı; 13 adımlı
+  öğrenci sayfası + 45 sn Tinkercad videosu), A4 kullanıcı tablosu, konu kontrolü, defter metni. Canva yerine
+  Tinkercad. Rampa eğimi için ölçü verilmedi; öğretmen notunda modelin gerçek rampadan dik olduğu söylenir.
+  Öğretmen notu gizli dosyada (8).
 
 - **2026-12-20** · **Tasarım Oturum 20: İkinci Nesil Prototip (v2.0) ve Nihai İnceleme** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (ikinci nesil, her değişiklik bir sorunu

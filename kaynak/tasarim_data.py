@@ -2511,6 +2511,346 @@ def _ogr20(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 21
+def _sandalye(x, yb, s=1.0, col="#2563eb"):
+    """Tekerlekli sandalyede oturan kişi (sade simge). x: tekerlek merkezi, yb: zemin."""
+    r = 22 * s
+    return (f'<circle cx="{x}" cy="{yb - r:.1f}" r="{r:.1f}" fill="none" stroke="{col}" stroke-width="{4 * s:.1f}"/>'
+            f'<circle cx="{x + 30 * s:.1f}" cy="{yb - 6 * s:.1f}" r="{6 * s:.1f}" fill="none" stroke="{col}" stroke-width="{3 * s:.1f}"/>'
+            f'<path d="M {x - 8 * s:.1f} {yb - 30 * s:.1f} L {x + 22 * s:.1f} {yb - 30 * s:.1f} L {x + 30 * s:.1f} {yb - 12 * s:.1f}" '
+            f'fill="none" stroke="{col}" stroke-width="{4 * s:.1f}"/>'
+            f'<line x1="{x - 8 * s:.1f}" y1="{yb - 30 * s:.1f}" x2="{x - 8 * s:.1f}" y2="{yb - 62 * s:.1f}" stroke="{col}" stroke-width="{4 * s:.1f}"/>'
+            f'<circle cx="{x + 2 * s:.1f}" cy="{yb - 74 * s:.1f}" r="{9 * s:.1f}" fill="none" stroke="#111" stroke-width="{3.5 * s:.1f}"/>'
+            f'<path d="M {x + 2 * s:.1f} {yb - 65 * s:.1f} L {x + 2 * s:.1f} {yb - 36 * s:.1f} L {x + 24 * s:.1f} {yb - 36 * s:.1f} '
+            f'L {x + 26 * s:.1f} {yb - 14 * s:.1f}" fill="none" stroke="#111" stroke-width="{3.5 * s:.1f}"/>'
+            f'<line x1="{x + 2 * s:.1f}" y1="{yb - 55 * s:.1f}" x2="{x + 18 * s:.1f}" y2="{yb - 46 * s:.1f}" stroke="#111" stroke-width="{3.5 * s:.1f}"/>')
+
+
+def _bebek_arabasi(x, yb, s=1.0, col="#b45309"):
+    return (f'<path d="M {x:.1f} {yb - 50 * s:.1f} q 0 -22 26 -22 l 0 22 z" fill="#fef3c7" stroke="{col}" stroke-width="{3 * s:.1f}"/>'
+            f'<rect x="{x:.1f}" y="{yb - 50 * s:.1f}" width="{40 * s:.1f}" height="{22 * s:.1f}" rx="{5 * s:.1f}" fill="#fef3c7" '
+            f'stroke="{col}" stroke-width="{3 * s:.1f}"/>'
+            f'<line x1="{x + 40 * s:.1f}" y1="{yb - 46 * s:.1f}" x2="{x + 54 * s:.1f}" y2="{yb - 66 * s:.1f}" stroke="{col}" stroke-width="{3 * s:.1f}"/>'
+            f'<circle cx="{x + 8 * s:.1f}" cy="{yb - 9 * s:.1f}" r="{8 * s:.1f}" fill="none" stroke="#111" stroke-width="{3 * s:.1f}"/>'
+            f'<circle cx="{x + 32 * s:.1f}" cy="{yb - 9 * s:.1f}" r="{8 * s:.1f}" fill="none" stroke="#111" stroke-width="{3 * s:.1f}"/>')
+
+
+def _bavul(x, yb, s=1.0, col="#7c3aed"):
+    return (f'<rect x="{x:.1f}" y="{yb - 50 * s:.1f}" width="{30 * s:.1f}" height="{40 * s:.1f}" rx="{4 * s:.1f}" fill="#ede9fe" '
+            f'stroke="{col}" stroke-width="{3 * s:.1f}"/>'
+            f'<path d="M {x + 9 * s:.1f} {yb - 50 * s:.1f} l 0 -14 l 12 0 l 0 14" fill="none" stroke="{col}" stroke-width="{3 * s:.1f}"/>'
+            f'<circle cx="{x + 7 * s:.1f}" cy="{yb - 5 * s:.1f}" r="{5 * s:.1f}" fill="#111"/>'
+            f'<circle cx="{x + 23 * s:.1f}" cy="{yb - 5 * s:.1f}" r="{5 * s:.1f}" fill="#111"/>')
+
+
+def _giris_yan(x0, yb, k=4.0, rampa=False, serit=False, kapi="#7c4a1e", lw=4):
+    """Önden (FRONT) giriş: model x = 0 svg'de x0. Basamaklar 0-20, sahanlık 20-60 (15 yüksek),
+    kapı 54-60 (25 yüksek); rampa -40..20 (Wedge 60 × 20 × 15); şerit -70..-40 zeminde."""
+    def r(xx, zz, w, h, f, c="#111"):
+        return (f'<rect x="{x0 + xx * k:.1f}" y="{yb - (zz + h) * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{c}" stroke-width="{lw}"/>')
+    s = ""
+    if rampa:
+        s += (f'<polygon points="{x0 - 40 * k:.1f},{yb} {x0 + 20 * k:.1f},{yb - 15 * k:.1f} {x0 + 20 * k:.1f},{yb}" '
+              f'fill="#dcfce7" stroke="#16a34a" stroke-width="{lw}"/>')
+    s += r(0, 0, 10, 5, "#e7e5e4") + r(10, 0, 10, 10, "#e7e5e4") + r(20, 0, 40, 15, "#e7e5e4")
+    s += r(54, 15, 6, 25, kapi)
+    if serit:
+        s += r(-70, 0, 30, 1.5, "#facc15", "#a16207") + r(20, 15, 34, 1.5, "#facc15", "#a16207")
+    return s
+
+
+def _giris_ust(x0, y0, k=2.6, rampa=False, serit=False, genis=False, kapi="#7c4a1e", lw=3):
+    """Üstten giriş: model (x, y) -> svg (x0 + x k, y0 + y k)."""
+    def r(xx, yy, w, h, f, c="#111", extra=""):
+        return (f'<rect x="{x0 + xx * k:.1f}" y="{y0 + yy * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{c}" stroke-width="{lw}"{extra}/>')
+    s = r(20, 0, 40, 60, "#e7e5e4") + r(0, 0, 10, 40, "#f5f5f4") + r(10, 0, 10, 40, "#d6d3d1")
+    if rampa:
+        s += r(-40, 40, 60, 20, "#dcfce7", "#16a34a")
+        s += "".join(f'<line x1="{x0 + xx * k:.1f}" y1="{y0 + 42 * k:.1f}" x2="{x0 + xx * k:.1f}" y2="{y0 + 58 * k:.1f}" '
+                     f'stroke="#16a34a" stroke-width="2"/>' for xx in range(-30, 20, 10))
+    if serit:
+        s += r(-70, 47, 30, 6, "#facc15", "#a16207") + r(20, 47, 34, 6, "#facc15", "#a16207")
+    s += r(54, 15, 6, 30, kapi) if genis else r(54, 20, 6, 20, kapi)
+    return s
+
+
+SVG["merdiven_giris"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Basamaklı bir giriş ve önünde tekerlekli sandalye kullanan biri">'
+    + '<line x1="20" y1="210" x2="450" y2="210" stroke="#8a8378" stroke-width="3"/>'
+    + _giris_yan(200, 210, 4.0)
+    + _sandalye(90, 210, 1.0)
+    + _t(160, 60, "?", 48, "#dc2626", True)
+    + '</svg>')
+
+SVG["engel_cevrede"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Engel basamaktadır; rampa engeli kaldırır">'
+    + '<line x1="10" y1="200" x2="460" y2="200" stroke="#8a8378" stroke-width="3"/>'
+    + _giris_yan(95, 200, 2.0) + _sandalye(45, 200, 0.6)
+    + '<path d="M 93 160 l 40 40 M 133 160 l -40 40" stroke="#dc2626" stroke-width="5"/>'
+    + _t(120, 40, "engel: basamak", 18, "#dc2626", True)
+    + _giris_yan(330, 200, 2.0, True) + _sandalye(285, 190, 0.6)
+    + _t(360, 40, "çözüm: rampa", 18, "#16a34a", True)
+    + '</svg>')
+
+SVG["herkes_rampa"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Rampayı tekerlekli sandalye, bebek arabası ve bavul kullanan herkes kullanır">'
+    + '<line x1="10" y1="205" x2="460" y2="205" stroke="#8a8378" stroke-width="3"/>'
+    + '<polygon points="40,205 400,95 400,205" fill="#dcfce7" stroke="#16a34a" stroke-width="5"/>'
+    + _sandalye(120, 181, 0.75) + _bebek_arabasi(215, 146, 0.9) + _bavul(320, 114, 0.9)
+    + _t(235, 30, "herkes kullanır", 22, "#16a34a", True)
+    + '</svg>')
+
+SVG["farkli_kullanicilar"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Farklı kullanıcılar ve ihtiyaçları">'
+    + "".join(f'<rect x="{12 + i * 114}" y="20" width="104" height="190" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+              + _t(64 + i * 114, 120, a, 15, "#111", True) + _t(64 + i * 114, 160, b, 14, "#16a34a", True)
+              + _t(64 + i * 114, 182, c, 14, "#16a34a", True)
+              for i, (a, b, c) in enumerate((("görme", "kabartma,", "zıt renk"), ("işitme", "ışıklı", "uyarı"),
+                                             ("hareket", "rampa,", "geniş kapı"), ("geçici", "otomatik", "kapı"))))
+    + '<circle cx="64" cy="70" r="24" fill="none" stroke="#111" stroke-width="4"/><circle cx="64" cy="70" r="8" fill="#111"/>'
+    + '<path d="M 160 52 q 26 0 26 24 q 0 14 -14 20 q -8 4 -8 14" fill="none" stroke="#111" stroke-width="5"/>'
+    + _sandalye(285, 100, 0.55)
+    + '<rect x="390" y="58" width="16" height="40" rx="4" fill="#e7e5e4" stroke="#111" stroke-width="4"/>'
+    + '<line x1="380" y1="62" x2="416" y2="62" stroke="#111" stroke-width="4"/>'
+    + '</svg>')
+
+SVG["kim_kullanamaz"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kim kullanamaz sorusu ve kullanıcı kartları">'
+    + _t(235, 50, "Bunu kim kullanamaz?", 26, "#dc2626", True)
+    + "".join(f'<rect x="{25 + i * 110}" y="80" width="90" height="120" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+              + _t(70 + i * 110, 185, n, 14, "#111", True) for i, n in enumerate(("Ayşe", "Murat", "Zehra", "Can")))
+    + _sandalye(62, 160, 0.5) + '<path d="M 156 125 q 24 -24 48 0 q -24 24 -48 0 z" fill="none" stroke="#111" stroke-width="4"/>'
+    + '<circle cx="180" cy="125" r="7" fill="#111"/><line x1="160" y1="145" x2="200" y2="105" stroke="#dc2626" stroke-width="4"/>'
+    + _bebek_arabasi(270, 160, 0.7) + '<rect x="376" y="100" width="14" height="50" rx="4" fill="#e7e5e4" stroke="#111" stroke-width="4"/>'
+    + '</svg>')
+
+SVG["giris_v1"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Basamaklı girişin ilk sürümü, önden">'
+    + '<line x1="20" y1="200" x2="450" y2="200" stroke="#8a8378" stroke-width="3"/>'
+    + _giris_yan(150, 200, 4.4)
+    + _t(180, 140, "basamak", 18, "#7d746a", True) + _t(320, 120, "sahanlık", 18, "#7d746a", True)
+    + _t(445, 60, "kapı", 18, "#7d746a", True)
+    + '</svg>')
+
+SVG["giris_v2"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Rampalı, sarı şeritli ve geniş kapılı giriş, üstten">'
+    + _giris_ust(205, 30, 2.6, True, True, True, "#1d4ed8")
+    + _t(100, 205, "rampa", 18, "#16a34a", True) + _t(62, 140, "şerit", 18, "#a16207", True)
+    + _t(420, 115, "geniş", 16, "#1d4ed8", True) + _t(420, 135, "kapı", 16, "#1d4ed8", True)
+    + '</svg>')
+
+
+def _s21(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    tablo = lambda isaret: svg(
+        '<rect x="40" y="20" width="560" height="300" fill="none" stroke="#111" stroke-width="6"/>'
+        '<line x1="40" y1="75" x2="600" y2="75" stroke="#111" stroke-width="4"/>'
+        '<line x1="300" y1="20" x2="300" y2="320" stroke="#111" stroke-width="3"/>'
+        '<line x1="450" y1="20" x2="450" y2="320" stroke="#111" stroke-width="3"/>' +
+        _t(170, 58, "Kullanıcı", 20, "#111", True) + _t(375, 58, "v1", 20, "#111", True) + _t(525, 58, "v2", 20, "#111", True) +
+        "".join(_t(60, 118 + i * 58, n, 18, "#111", False, "start") +
+                _t(375, 120 + i * 58, isaret[i][0], 26, {"✗": "#dc2626", "?": "#b45309"}.get(isaret[i][0], "#16a34a"), True) +
+                _t(525, 120 + i * 58, isaret[i][1], 26, "#dc2626" if isaret[i][1] == "✗" else "#16a34a", True)
+                for i, n in enumerate(("tekerlekli sandalye", "görme engelli", "bebek arabası", "ayağı alçıda")))
+        , alt="Kullanıcı tablosu")
+    return {
+        "ac": s13["ac"], "yeni": s13["yeni"],
+        "sahanlik": svg(G + f'<rect x="380" y="240" width="160" height="60" fill="#e7e5e4" stroke="#111" stroke-width="4"/>' +
+                        _t(460, 200, "Box 40 × 60 × 15", 22, "#111", True) + _t(460, 225, "sahanlık", 18, "#7d746a"),
+                        alt="Sahanlık"),
+        "basamak": svg(G + '<rect x="300" y="280" width="40" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'
+                       '<rect x="340" y="260" width="40" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'
+                       '<rect x="380" y="240" width="160" height="60" fill="#e7e5e4" stroke="#111" stroke-width="4"/>' +
+                       _t(160, 200, "10 × 40 × 5", 20, "#16a34a", True) + _t(160, 228, "10 × 40 × 10", 20, "#16a34a", True),
+                       alt="İki basamak"),
+        "kapi": svg(G + _giris_yan(300, 300, 4.0) + _t(160, 160, "kapı", 22, "#7c4a1e", True) +
+                    _t(160, 190, "6 × 20 × 25", 20, "#111", True) + _t(160, 218, "15 yukarı", 18, "#7d746a"),
+                    alt="Kapı"),
+        "empati": tablo([("✗", ""), ("?", ""), ("✗", ""), ("✗", "")]),
+        "kopya": _ust(_giris_ust(110, 60, 1.6) + _giris_ust(350, 60, 1.6) +
+                      f'<rect x="342" y="52" width="112" height="112" fill="none" stroke="#0e7490" stroke-width="3" stroke-dasharray="8 6"/>' +
+                      _t(260, 210, "Ctrl + A, Ctrl + D", 20, "#16a34a", True) + _t(260, 240, "Shift + → (15 kez)", 20, "#111", True),
+                      "üstten bakış: kopya 150 sağda"),
+        "rampa": _ust(_giris_ust(290, 60, 2.6, True) + _t(170, 260, "Wedge 60 × 20 × 15", 20, "#16a34a", True),
+                      "rampa basamakların yanında"),
+        "rampa_bak": svg(G + _giris_yan(300, 300, 4.0, True) +
+                         '<circle cx="380" cy="240" r="20" fill="none" stroke="#16a34a" stroke-width="4"/>' +
+                         _t(190, 190, "uç sahanlıkla", 20, "#16a34a", True) + _t(190, 215, "aynı hizada", 20, "#16a34a", True),
+                         alt="Rampa önden"),
+        "serit": _ust(_giris_ust(290, 60, 2.6, True, True) + _t(170, 260, "sarı şerit, 1 yüksek", 20, "#a16207", True),
+                      "kapıya giden yol"),
+        "kapi2": _ust(_giris_ust(290, 60, 2.6, True, True, True, "#1d4ed8") + _t(170, 260, "kapı 30 geniş, zıt renk", 20, "#1d4ed8", True),
+                      "geniş ve fark edilen kapı"),
+        "grup": _ust(_giris_ust(290, 60, 2.6, True, True, True, "#1d4ed8") +
+                     '<rect x="98" y="50" width="380" height="176" fill="none" stroke="#0e7490" stroke-width="4" stroke-dasharray="12 9"/>' +
+                     _t(290, 40, "Group (Multicolor)", 20, "#0e7490", True), "Group"),
+        "tablo": tablo([("✗", "✓"), ("?", "✓"), ("✗", "✓"), ("✗", "✓")]),
+    }
+
+
+def _ses21():
+    return {"tasarim-21": {
+        "course": "tasarim", "no": 21,
+        "title": "Engelsiz Yaşam ve Evrensel Tasarım",
+        "aim": "Engelin kişide değil çevrede olduğunu fark etmek; farklı kullanıcıların ihtiyaçlarını düşünerek "
+               "herkesin kullanabileceği bir tasarım yapmak; Tinkercad'de basamaklı bir girişi rampa, yön şeridi "
+               "ve geniş kapıyla herkes için kullanılır hâle getirmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Canva afişi yerine evrensel tasarım Tinkercad'de bir bina girişi modeliyle "
+                    "yapılır; kullanıcı tablosu A4'e çizilir.",
+        "backup": "Tinkercad açılmazsa okul girişi A4'e önden çizilir; dört kullanıcı kartına göre rampa, sarı "
+                  "şerit ve geniş kapı çizime eklenir, kullanıcı tablosu doldurulur.",
+        "notebook": {
+            "kazanim": "Engelin çevreden kaynaklandığını açıklar. Farklı kullanıcıların ihtiyaçlarını düşünerek "
+                       "herkesin kullanabileceği bir tasarım önerir.",
+            "etkinlik": "Erişilebilirlik ve evrensel tasarım konuşuldu. Tinkercad'de basamaklı bir giriş kuruldu, "
+                        "kullanıcı kartlarına göre rampa, yön şeridi ve geniş kapı eklendi.",
+        },
+        "yol": ("4. yılda öğrenci büyük projesini tasarlarken “bunu kim kullanamaz?” diye soracak. Bugün "
+                "ürününü herkes için düşünmeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Bu kapıdan herkes girebilir mi?",
+             "lead": "Bir binanın girişinde iki basamak var. Sen koşarak çıkarsın. Peki tekerlekli sandalye "
+                     "kullanan bir arkadaşın, bebek arabalı bir anne ya da ayağı alçıda biri ne yapar?",
+             "question": "Bir girişi herkes için nasıl tasarlarız?",
+             "link": "Geçen hafta ürünümüzü kullanıcı notlarıyla geliştirdik. Bugün kullanıcıların hepsini, "
+                     "farklı ihtiyaçları olanları da düşüneceğiz.",
+             "svg": SVG["merdiven_giris"]},
+            {"kind": "kavram", "no": 1, "name": "Engel Çevrededir",
+             "definition": "Bir kişi bir yere giremiyorsa çoğu zaman sorun o kişide değil, çevrededir. Basamak, "
+                           "tekerlekli sandalye kullanan biri için bir engeldir; rampa bu engeli kaldırır.",
+             "examples": ["Asansörü olmayan bir bina, yürüyemeyen biri için üst katları kapatır.",
+                          "Altyazısız bir video, işitme engelli biri için anlaşılmaz olur."],
+             "ask": "Okulumuzda birinin zorlanacağı bir yer var mı?", "svg": SVG["engel_cevrede"]},
+            {"kind": "kavram", "no": 2, "name": "Evrensel Tasarım",
+             "definition": "Evrensel tasarım, bir yeri ya da ürünü en baştan herkesin kullanabileceği şekilde "
+                           "tasarlamaktır. Böyle bir tasarım çoğu zaman herkesin işini kolaylaştırır.",
+             "examples": ["Rampayı tekerlekli sandalye kullananlar da, bebek arabası ve bavul taşıyanlar da kullanır.",
+                          "Otomatik kapıdan elleri dolu olan da, kolu alçıda olan da kolayca geçer."],
+             "ask": "Herkesin işine yarayan başka hangi tasarımları biliyorsun?", "svg": SVG["herkes_rampa"]},
+            {"kind": "kavram", "no": 3, "name": "Farklı Kullanıcılar",
+             "definition": "Tasarlarken farklı ihtiyaçları düşünürüz: görme, işitme, hareket ve geçici durumlar. "
+                           "Her biri için çözüm başka olabilir.",
+             "examples": ["Görme engelli biri yolu yerdeki kabartmalı sarı şeritlerle bulur.",
+                          "İşitme engelli biri yangın alarmını yanıp sönen ışıkla fark eder."],
+             "ask": "Kolun bir hafta alçıda olsa hangi işlerde zorlanırdın?", "svg": SVG["farkli_kullanicilar"]},
+            {"kind": "kavram", "no": 4, "name": "Kim Kullanamaz?",
+             "definition": "Bir tasarımı bitirmeden önce kendimize sorarız: bunu kim kullanamaz? Cevap bize neyi "
+                           "geliştirmemiz gerektiğini gösterir.",
+             "examples": ["Çok yüksek bir düğmeye boyu kısa olan uzanamaz; düğme alçaltılır.",
+                          "Küçük yazılı bir tabelayı gözleri az gören okuyamaz; yazı büyütülür."],
+             "ask": "Sınıfımızdaki bir eşyayı kim kullanamaz?", "svg": SVG["kim_kullanamaz"]},
+            {"kind": "video", "title": "Okulun Kapısı",
+             "note": "İzlerken bakın: Ali neden okula giremedi, sınıf ne tasarladı, rampayı kimler kullandı?",
+             "ask": "Rampa yalnız Ali'nin mi işine yaradı?"},
+            {"kind": "gorev", "no": 1, "title": "v1: Basamaklı Giriş",
+             "steps": ["Sahanlık: Box 40 × 60 × 15.",
+                       "Basamaklar: Box 10 × 40 × 5 ve 10 × 40 × 10, sahanlığın önüne.",
+                       "Kapı: Box 6 × 20 × 25, 15 yukarı, sahanlığın arka kenarına.",
+                       "A4'e kullanıcı tablosu çiz: dört kullanıcı bu girişi kullanabilir mi?",
+                       "Kullanamayanların yanına bir çözüm fikri yaz."],
+             "svg": SVG["giris_v1"],
+             "note": "Dört kullanıcı: tekerlekli sandalye kullanan, görme engelli, bebek arabalı, ayağı alçıda."},
+            {"kind": "gorev", "no": 2, "title": "v2: Herkes İçin Giriş",
+             "steps": ["v1'i kopyala, 150 sağa taşı.",
+                       "Rampa: Wedge 60 × 20 × 15, basamakların yanına; yüksek ucu sahanlığa.",
+                       "Sarı yön şeridi: zeminden kapıya kadar, 6 geniş, 1 yüksek.",
+                       "Kapıyı 30 genişlet ve zıt bir renk ver.",
+                       "Group yap, kullanıcı tablosuna v2'yi işaretle."],
+             "svg": SVG["giris_v2"],
+             "note": "Rampa ters duruyorsa seçip M tuşuna bas (Mirror) ve yatay oka tıkla."},
+            {"kind": "kontrol",
+             "items": ["Engelin çevrede olduğunu bir örnekle anlatabiliyorum.",
+                       "Evrensel tasarımın herkese yaradığını biliyorum.",
+                       "Girişime rampa, yön şeridi ve geniş kapı ekledim.",
+                       "Kullanıcı tablomda herkes için ✓ var."],
+             "extra": "Erken bitirdiysen: kapının yanına alçak bir zil düğmesi ekle; boyu kısa biri de ona "
+                      "uzanabilsin."},
+            {"kind": "gunluk",
+             "question": "Okulunda ya da mahallende herkes için değiştirmek istediğin bir yer var mı? Ne yapardın?",
+             "closing": "Son söz: herkes için tasarla."},
+        ],
+        "kahoot": {"title": "Oturum 21 - Engelsiz Yaşam ve Evrensel Tasarım", "count": 20, "url": ""},
+        "video": "assets/tasarim-21-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr21(svg, box, grid, HANDLE, _ust):
+    s = _s21(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-21": {
+        "title": "Tinkercad'de Herkes İçin Giriş",
+        "intro": "Önce basamaklı bir bina girişi yapacaksın. Sonra dört farklı kullanıcıyı düşünüp girişi herkesin "
+                 "kullanabileceği hâle getireceksin: rampa, yön şeridi ve geniş kapı. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni bir 3D tasarım başlat",
+             "d": "Yeni bir 3B tasarım oluştur. Karşına kareli zemin gelecek.",
+             "stuck": "Kareli zemini göremiyorsan sayfayı bir kez yenile.",
+             "svg": s["yeni"]},
+            {"t": "Sahanlık",
+             "d": "Box getir: 40, 60, yükseklik 15. Bu, kapının önündeki düz yer, yani sahanlık. Gri bir renk ver.",
+             "stuck": "Sayıyı yazamıyorsan beyaz kare tutamaca bir kez tıkla, çıkan kutuya yaz.",
+             "svg": s["sahanlik"]},
+            {"t": "İki basamak",
+             "d": "Box getir: 10, 40, yükseklik 5; sahanlığın önüne, ona değecek şekilde koy. Bir Box daha: 10, 40, "
+                  "yükseklik 10; ilk basamakla sahanlık arasına koy. İkisi de sahanlığın bir kenarıyla hizalı olsun.",
+             "stuck": "Basamaklar sahanlığa değmiyorsa üstten (TOP) bakıp ok tuşlarıyla yanaştır.",
+             "svg": s["basamak"]},
+            {"t": "Kapı",
+             "d": "Box getir: 6, 20, yükseklik 25. Siyah koniyle 15 yukarı kaldır ve sahanlığın arka kenarına koy. "
+                  "Kahverengi yap.",
+             "stuck": "Kapı sahanlığın içine gömüldüyse yüksekliği 15 olarak yeniden yaz.",
+             "svg": s["kapi"]},
+            {"t": "Kim giremez?",
+             "d": "A4'e bir tablo çiz: tekerlekli sandalye kullanan, görme engelli, bebek arabalı, ayağı alçıda. "
+                  "Her biri bu girişten girebilir mi? ✓ ya da ✗ koy; ✗ olanların yanına bir çözüm fikri yaz.",
+             "stuck": "Kendini her kullanıcının yerine koy: basamaklara nasıl çıkardın, kapıyı nasıl bulurdun?",
+             "svg": s["empati"]},
+            {"t": "v1'i kopyala",
+             "d": "Ctrl + A ile hepsini seç, Ctrl + D ile kopyala. Shift'e basılı tutup sağ oka 15 kez bas: kopya "
+                  "150 sağa gider. Soldaki v1 olduğu gibi kalsın.",
+             "stuck": "Ctrl + A çalışmazsa önce boş zemine bir kez tıkla.",
+             "svg": s["kopya"]},
+            {"t": "Rampa",
+             "d": "Sağdaki listeden Wedge (kama) şeklini getir: 60, 20, yükseklik 15. Basamakların yanına, sahanlığa "
+                  "değecek şekilde koy. Yüksek ucu sahanlığa baksın.",
+             "stuck": "Rampa ters duruyorsa seç, M tuşuna bas (Mirror) ve uzun kenar boyunca duran oka tıkla.",
+             "svg": s["rampa"]},
+            {"t": "Rampayı dene",
+             "d": "Küpte FRONT yüzüne tıkla. Rampanın üst ucu sahanlıkla aynı hizada mı, arada basamak kalmış mı? "
+                  "Tekerlekli bir sandalye buradan çıkabilir mi?",
+             "stuck": "Arada boşluk varsa rampayı ok tuşlarıyla sahanlığa yaklaştır.",
+             "svg": s["rampa_bak"]},
+            {"t": "Sarı yön şeridi",
+             "d": "Box getir: 30, 6, yükseklik 1; rampanın önüne zemine koy. Bir tane daha: 34, 6, yükseklik 1; 15 "
+                  "yukarı kaldırıp sahanlıkta kapıya kadar uzat. İkisini sarı yap. Görme engelli biri yolu bu şeritle bulur.",
+             "stuck": "Şerit görünmüyorsa sahanlığın içinde kalmıştır; yüksekliğinin 15'ten başladığına bak.",
+             "svg": s["serit"]},
+            {"t": "Geniş ve zıt renkli kapı",
+             "d": "Kapıyı seç, genişliğini 20'den 30'a çıkar ve sahanlıkta ortala. Duvara zıt, kolay fark edilen bir "
+                  "renk ver: örneğin koyu mavi.",
+             "stuck": "Kapı ortadan kaydıysa sahanlıkla birlikte seçip Align ile ortala.",
+             "svg": s["kapi2"]},
+            {"t": "Group",
+             "d": "v2'nin bütün parçalarını seç, Group'a bas. Renkler kalsın diye Multicolor'u seç.",
+             "stuck": "Bir parça seçime girmediyse Shift'e basılı tutup ona da tıkla.",
+             "svg": s["grup"]},
+            {"t": "Tabloyu tamamla",
+             "d": "Kullanıcı tablona v2 sütununu ekle. Dört kullanıcı yeni girişi kullanabilir mi? Hâlâ ✗ olan "
+                  "varsa onun için bir çözüm daha düşün.",
+             "stuck": "Her kullanıcı için tek tek düşün: rampa, şerit, geniş kapı onun işine yarıyor mu?",
+             "svg": s["tablo"]},
+        ],
+        "video": "assets/tasarim-21-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -2520,6 +2860,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses18())
     SESSIONS.update(_ses19())
     SESSIONS.update(_ses20())
+    SESSIONS.update(_ses21())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -2528,3 +2869,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr18(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr19(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr20(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr21(svg, box, grid, HANDLE, _ust))
