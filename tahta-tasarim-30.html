@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 30 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=da01ccbf">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#b45309;--acs:#fef3c7">
+  <div class="bbar">
+    <a class="bx" href="tasarim-30.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 30 · Prototip Üretimi: Detaylar ve İşlevsellik</span>
+    <span class="blinks tonly" data-sk="tasarim-30" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 10</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Bu parça ne işe yarıyor?</h2>
+  <p class="lead">Geçen hafta prototipin gövdesini ve iskeletini kurduk. Bugün ayrıntılar zamanı. Ama her ayrıntı bir işe yaramalı; süs olsun diye parça eklemiyoruz.</p>
+  <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Prototip v1 sıraya takılı, termos içinde"><rect x="188.0" y="144.0" width="150.0" height="18.8" fill="#e7e5e4" stroke="#78716c" stroke-width="3"/><rect x="183.5" y="139.5" width="4.5" height="82.5" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="188.0" y="139.5" width="30.0" height="4.5" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="188.0" y="162.8" width="30.0" height="4.5" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="195.5" y="137.2" width="15.0" height="2.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/><rect x="115.6" y="24.0" width="63.8" height="195.0" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><rect x="110.0" y="169.5" width="75.0" height="52.5" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="113.8,169.5 113.8,219.0 181.2,219.0 181.2,169.5" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><rect x="144.5" y="219.0" width="6.0" height="3.0" fill="none" stroke="#7d746a" stroke-width="3" stroke-dasharray="8 6"/><text x="380" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#78716c">sıra</text><text x="65" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">termos</text></svg></div>
+  <p class="qbig">Prototipine hangi parçayı eklersen kullanıcının işi kolaylaşır?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>İşlev</h2>
+  <p class="lead">İşlev, bir parçanın yaptığı iştir. Tasarıma bir parça eklerken “Bu ne işe yarıyor?” diye sorarız. Bir işe yaramayan parça gereksizdir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Her parçanın bir işi: kelepçe, süzgeç deliği, sıra numarası"><rect x="290.4" y="59.6" width="270.0" height="33.8" fill="#e7e5e4" stroke="#78716c" stroke-width="3"/><rect x="282.3" y="51.5" width="8.1" height="148.5" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="290.4" y="51.5" width="54.0" height="8.1" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="290.4" y="93.3" width="54.0" height="8.1" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="303.9" y="47.4" width="27.0" height="4.1" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/><rect x="150.0" y="105.5" width="135.0" height="94.5" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="156.8,105.5 156.8,194.6 278.2,194.6 278.2,105.5" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><rect x="212.1" y="194.6" width="10.8" height="5.4" fill="none" stroke="#7d746a" stroke-width="3" stroke-dasharray="8 6"/><line x1="95" y1="60" x2="276.0" y2="50.7" stroke="#1d4ed8" stroke-width="3"/><path d="M 290 50 L 273.6 42.8 L 274.4 58.8 Z" fill="#1d4ed8"/><text x="70" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">numara:</text><text x="70" y="70" text-anchor="middle" font-size="14" fill="#1d4ed8">kimin?</text><line x1="355" y1="150" x2="340.6" y2="116.8" stroke="#111" stroke-width="3"/><path d="M 335 104 L 334.0 121.9 L 348.7 115.5 Z" fill="#111"/><text x="380" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#111">kelepçe:</text><text x="380" y="186" text-anchor="middle" font-size="13" fill="#111">sıraya takılır</text><line x1="95" y1="205" x2="196.0" y2="198.9" stroke="#0e7490" stroke-width="3"/><path d="M 210 198 L 193.5 191.0 L 194.5 207.0 Z" fill="#0e7490"/><text x="55" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#0e7490">delik:</text><text x="55" y="218" text-anchor="middle" font-size="13" fill="#0e7490">su akar</text></svg></div>
+    <ul class="ex"><li>Kelepçe: yuvayı sıraya takar. Süzgeç deliği: içine su dökülürse akıp gider.</li><li>Sıra numarası: herkes kendi yuvasını bulur.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir işe yaramayan parçayı neden çıkarırız?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Kelepçe</h2>
+  <p class="lead">Kelepçe, bir parçayı bir yere sabitler. İki kol arasında, tutunacağı şeyin kalınlığı kadar boşluk bırakırız. Bu yüzden önce ölçü alırız.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Kelepçe: iki kol arasında sıra kalınlığı kadar boşluk"><rect x="190" y="88" width="270" height="62" fill="#e7e5e4" stroke="#78716c" stroke-width="3"/><rect x="160" y="20" width="16" height="200" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="176" y="72" width="110" height="16" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="176" y="150" width="110" height="16" fill="#d6d3d1" stroke="#111" stroke-width="3"/><line x1="320" y1="88" x2="320" y2="150" stroke="#dc2626" stroke-width="3"/><text x="345" y="125" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">25</text><text x="390" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#78716c">sıra</text><text x="231" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#111">üst kol</text><text x="231" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#111">alt kol</text><text x="80" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#111">plaka</text></svg></div>
+    <ul class="ex"><li>Sıra 25 mm kalınsa kolların arası da 25 mm olur.</li><li>Aralık küçükse kelepçe sıraya girmez; büyükse sallanır.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Sıra 30 mm olsaydı kollar arası ne olmalıydı?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kavram">
+  <span class="kno">Kavram 3</span>
+  <h2>Ayrıntılar</h2>
+  <p class="lead">Küçük ayrıntılar büyük farklar yaratır: küçük bir delik, bir yazı, bir işaret. Ayrıntıyı doğru yere ve doğru ölçüde koyarız.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Süzgeç deliği ve sıra numarası"><rect x="75.5" y="56.5" width="54.0" height="148.5" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="89.0" y="52.4" width="27.0" height="4.1" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/><rect x="35.0" y="110.5" width="135.0" height="94.5" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="41.8,110.5 41.8,199.6 163.2,199.6 163.2,110.5" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><rect x="97.1" y="199.6" width="10.8" height="5.4" fill="none" stroke="#7d746a" stroke-width="3" stroke-dasharray="8 6"/><rect x="290.5" y="11.6" width="54.0" height="54.0" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="290.5" y="65.6" width="54.0" height="8.1" fill="#d6d3d1" stroke="#111" stroke-width="3"/><circle cx="317.5" cy="138.5" r="67.5" fill="#fde68a" stroke="#111" stroke-width="3"/><circle cx="317.5" cy="138.5" r="60.8" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="317.5" cy="138.5" r="5.4" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><text x="317.5" y="46.7" text-anchor="middle" font-size="21.6" font-weight="700" fill="#1d4ed8">12</text><text x="102" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#7d746a">önden</text><text x="317" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#7d746a">üstten</text><text x="420" y="70" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">12</text><text x="420" y="90" text-anchor="middle" font-size="13" fill="#1d4ed8">numara</text><text x="420" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#0e7490">Ø8</text><text x="420" y="180" text-anchor="middle" font-size="13" fill="#0e7490">delik</text></svg></div>
+    <ul class="ex"><li>Bardağın tabanının ortasına 8 mm'lik süzgeç deliği.</li><li>Üst kolun üstüne 3 mm yüksekliğinde sıra numarası: üstten okunur.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Numarayı neden üst kolun üstüne koyduk?</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kavram">
+  <span class="kno">Kavram 4</span>
+  <h2>Kolay ve Güvenli Kullanım</h2>
+  <p class="lead">Tasarımı kullanıcı her gün elleyecek. Keskin köşeler ele batabilir; köşeleri yuvarlatırız. Parçalar kolay görünür ve kolay ulaşılır olmalı.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Kolay ve güvenli kullanım: yuvarlatılmış köşe"><rect x="50" y="50" width="120" height="90" fill="#d6d3d1" stroke="#111" stroke-width="4"/><rect x="290" y="50" width="120" height="90" rx="16" fill="#d6d3d1" stroke="#111" stroke-width="4"/><text x="110" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">köşeli: ele batar ✗</text><text x="350" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#16a34a">Radius 2: yumuşak ✓</text><text x="235" y="215" text-anchor="middle" font-size="15" font-weight="700" fill="#7d746a">kullanıcı her gün elleyecek</text></svg></div>
+    <ul class="ex"><li>Tinkercad'de Box'ın Radius ayarı köşeleri yuvarlatır: Radius 2.</li><li>Şişe sıranın dışında durduğu için alırken el klavyeye çarpmaz.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Sınıfındaki hangi eşyanın köşesi yuvarlatılmış?</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-video">
+  <span class="kno">Video</span>
+  <h2>Her Parçanın Bir İşi Var</h2>
+  <video class="vid" src="assets/tasarim-30-video.mp4" controls preload="metadata" playsinline></video>
+  <p class="note">İzlerken bakın: Mert hangi parçaları ekledi, her biri ne işe yarıyor?</p>
+  <p class="hand"><b>Parmak kaldır:</b> Süzgeç deliği ne işe yarar?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Kelepçe</h2>
+  <div class="krow">
+    <ol class="steps"><li>A4'e parça-işlev tablosu çiz: eklenecek parça ve işi.</li><li>“Buyuk Proje - Prototip” tasarımını aç.</li><li>Sıra kenarı: Box 200 × 100 × 25, 79 yukarı, plakanın arkasına.</li><li>Alt kol: Box 40 × 40 × 6, 73 yukarı; üst kol: aynı, 104 yukarı.</li><li>Yandan bak: sıra kolların arasına tam oturuyor mu?</li></ol>
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Kelepçe kolları: alt kol 73, üst kol 104 yukarıda"><rect x="160.0" y="85.0" width="250.0" height="31.2" fill="#e7e5e4" stroke="#78716c" stroke-width="3"/><rect x="152.5" y="77.5" width="7.5" height="137.5" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="160.0" y="77.5" width="50.0" height="7.5" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="160.0" y="116.2" width="50.0" height="7.5" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="30.0" y="127.5" width="125.0" height="87.5" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="36.2,127.5 36.2,210.0 148.8,210.0 148.8,127.5" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><text x="330" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#111">alt kol: 73 yukarı</text><text x="330" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#111">üst kol: 104 yukarı</text><text x="330" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">arası: 104 − 79 = 25</text></svg></div>
+  </div>
+  <p class="note">Kendi sıranın kalınlığını ölçtüysen kolların arasını ona göre ayarla.</p>
+</div></section><section class="slide" data-i="7"><div class="sl sl-gorev">
+  <span class="kno">Görev 2</span>
+  <h2>Ayrıntılar</h2>
+  <div class="krow">
+    <ol class="steps"><li>Süzgeç deliği: Cylinder 8 × 8 × 10, Hole, tabanın ortasına.</li><li>Sıra numarası: Text, yükseklik 3, üst kolun üstüne.</li><li>Plaka ve kolların köşelerini Radius 2 ile yuvarlat.</li><li>Sıra ve termos dışındaki her şeyi Group yap.</li><li>Termosu bardağa koy, takılı hâline yandan bak; tabloyu bitir.</li></ol>
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Parça ve işlev tablosu"><rect x="25" y="12" width="420" height="206" rx="10" fill="#fff" stroke="#111" stroke-width="4"/><line x1="25" y1="52" x2="445" y2="52" stroke="#111" stroke-width="3"/><line x1="200" y1="12" x2="200" y2="218" stroke="#111" stroke-width="2"/><text x="112" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#111">parça</text><text x="322" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#111">işi</text><text x="40" y="82" text-anchor="start" font-size="14" fill="#111">bardak</text><text x="215" y="82" text-anchor="start" font-size="14" fill="#16a34a">şişeyi tutar</text><text x="40" y="113" text-anchor="start" font-size="14" fill="#111">arka plaka</text><text x="215" y="113" text-anchor="start" font-size="14" fill="#16a34a">bardağı taşır</text><text x="40" y="144" text-anchor="start" font-size="14" fill="#111">kelepçe</text><text x="215" y="144" text-anchor="start" font-size="14" fill="#16a34a">sıraya takılır</text><text x="40" y="175" text-anchor="start" font-size="14" fill="#111">süzgeç deliği</text><text x="215" y="175" text-anchor="start" font-size="14" fill="#16a34a">dökülen su akar</text><text x="40" y="206" text-anchor="start" font-size="14" fill="#111">sıra numarası</text><text x="215" y="206" text-anchor="start" font-size="14" fill="#16a34a">kimin olduğu belli olur</text></svg></div>
+  </div>
+  <p class="note">Her parçanın işini tabloya yazamıyorsan o parçayı çıkarmayı düşün.</p>
+</div></section><section class="slide" data-i="8"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Eklediğim her parçanın işini söyleyebiliyorum.</li><li><span class="box"></span>Kelepçenin kolları arasını ölçüye göre ayarladım.</li><li><span class="box"></span>Küçük ayrıntıları (delik, numara) doğru yere koydum.</li><li><span class="box"></span>Köşeleri yuvarlattım ve prototipi takılı hâliyle denedim.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Erken bitirdiysen: kelepçenin üst koluna, sıraya daha sıkı tutunsun diye küçük bir çıkıntı ekle ve işini tabloya yaz.</p>
+</div></section><section class="slide" data-i="9"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Prototipine eklediğin en önemli ayrıntı hangisi? Kullanıcının işini nasıl kolaylaştırıyor?</p>
+  <p class="note">Son söz: Her parçanın bir işi olsun.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=29782ccb"></script>
+<script src="js/site.js?v=7697c8ee"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

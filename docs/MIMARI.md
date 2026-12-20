@@ -1446,8 +1446,9 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-29): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
+- Tasarım 13 ve sonrası (şimdilik 13-30): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-30; html'nin
+  md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
 
@@ -1492,6 +1493,15 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 30: Prototip Üretimi: Detaylar ve İşlevsellik** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (işlev, kelepçe ve ölçü, ayrıntılar, kolay ve
+  güvenli kullanım), 45 sn "Her Parçanın Bir İşi Var" videosu, A4 parça-işlev tablosu, Tinkercad'de "Buyuk Proje -
+  Prototip" üstüne sıra kenarı Box 200 × 100 × 25 (79 yukarı), kelepçe kolları Box 40 × 40 × 6 (73 ve 104 yukarı,
+  arası 25), süzgeç deliği Cylinder 8 Hole, sıra numarası Text (yükseklik 3, 110 yukarı), Radius 2, Group ve termosla
+  takılı hâli (`_yuva` artık `sise` ile şişeyi bardağın içinde çizer; 13 adımlı öğrenci sayfası + 45 sn Tinkercad
+  videosu), konu kontrolü, defter metni. Yıllık planda araç yok; Tinkercad'e uyarlandı. Öğretmen notu gizli
+  dosyada ve veritabanında (8). Aynı gün 13-29'un öğretmen notları da veritabanına yüklendi.
 
 - **2026-12-20** · **Tasarım Oturum 29: Prototip Üretimi: Gövde ve İskelet** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (prototip, gövde ve iskelet, Hole ile içi boş

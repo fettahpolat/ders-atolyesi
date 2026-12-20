@@ -5016,7 +5016,8 @@ def _ogr28(svg, box, grid, HANDLE, _ust):
 # plaka 140, ön tarafta parmak oyuğu 30 × 40.
 
 def _yuva(x0, yb, k=1.0, gor="yan", v=1, ic=True, plaka=True, kelepce=False, delik=False, numara=False,
-          oyuk=False, sira=False, renk="#fde68a", lw=4, bg="#fff", kesik=True):
+          oyuk=False, sira=False, renk="#fde68a", lw=4, bg="#fff", kesik=True, sise=None):
+    """sise: (çap, boy, dolgu, çizgi) ise şişe bardağın içinde çizilir."""
     H = 70 if v == 1 else 100
     P = H + 40
     gap = 25
@@ -5047,6 +5048,8 @@ def _yuva(x0, yb, k=1.0, gor="yan", v=1, ic=True, plaka=True, kelepce=False, del
             s += R(104, P - 6, 40, 6, gri) + R(104, H + 3, 40, 6, gri)
         if numara:
             s += R(114, P, 20, 3, "#1d4ed8", "#1d4ed8")
+        if sise:
+            s += R(50 - sise[0] / 2, 4, sise[0], sise[1], sise[2], sise[3])
         if oyuk:
             s += poly([(Y(0), Z(0)), (Y(100), Z(0)), (Y(100), Z(H)), (Y(5), Z(H)), (Y(5), Z(H - 40)), (Y(0), Z(H - 40))], renk)
         else:
@@ -5063,6 +5066,8 @@ def _yuva(x0, yb, k=1.0, gor="yan", v=1, ic=True, plaka=True, kelepce=False, del
             s += rect(X(-20), Z(P), 40 * k, P * k, gri)
         if numara:
             s += rect(X(-10), Z(P + 3), 20 * k, 3 * k, "#1d4ed8", "#1d4ed8")
+        if sise:
+            s += rect(X(-sise[0] / 2), Z(4 + sise[1]), sise[0] * k, sise[1] * k, sise[2], sise[3])
         if oyuk:
             s += poly([(X(-50), Z(0)), (X(50), Z(0)), (X(50), Z(H)), (X(15), Z(H)), (X(15), Z(H - 40)),
                        (X(-15), Z(H - 40)), (X(-15), Z(H)), (X(-50), Z(H))], renk)
@@ -5085,6 +5090,8 @@ def _yuva(x0, yb, k=1.0, gor="yan", v=1, ic=True, plaka=True, kelepce=False, del
     s += f'<circle cx="{X(0):.1f}" cy="{Yp(50):.1f}" r="{50 * k:.1f}" fill="{renk}" stroke="#111" stroke-width="{lw}"/>'
     if ic:
         s += f'<circle cx="{X(0):.1f}" cy="{Yp(50):.1f}" r="{45 * k:.1f}" fill="{bg}" stroke="#111" stroke-width="{lw}"/>'
+    if sise:
+        s += f'<circle cx="{X(0):.1f}" cy="{Yp(50):.1f}" r="{sise[0] / 2 * k:.1f}" fill="{sise[2]}" stroke="{sise[3]}" stroke-width="{lw}"/>'
     if oyuk:
         s += rect(X(-15), Yp(7), 30 * k, 9 * k, bg, bg) + \
              f'<polyline points="{X(-15):.1f},{Yp(-1):.1f} {X(-15):.1f},{Yp(7):.1f} {X(15):.1f},{Yp(7):.1f} {X(15):.1f},{Yp(-1):.1f}" ' \
@@ -5372,6 +5379,283 @@ def _ogr29(svg, box, grid, HANDLE, _ust):
 
 
 
+
+# ---------------------------------------------------------------- TASARIM 30
+_TERMOS = (85, 260, "#fecaca", "#dc2626")
+
+SVG["islev"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Her parçanın bir işi: kelepçe, süzgeç deliği, sıra numarası">'
+    + _yuva(150, 200, 1.35, "yan", kelepce=True, delik=True, numara=True, sira=True, lw=3)
+    + _ok(95, 60, 290, 50, "#1d4ed8", 3) + _t(70, 52, "numara:", 14, "#1d4ed8", True) + _t(70, 70, "kimin?", 14, "#1d4ed8")
+    + _ok(355, 150, 335, 104, "#111", 3) + _t(380, 168, "kelepçe:", 14, "#111", True) + _t(380, 186, "sıraya takılır", 13, "#111")
+    + _ok(95, 205, 210, 198, "#0e7490", 3) + _t(55, 200, "delik:", 14, "#0e7490", True) + _t(55, 218, "su akar", 13, "#0e7490")
+    + '</svg>')
+
+SVG["kelepce"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kelepçe: iki kol arasında sıra kalınlığı kadar boşluk">'
+    + '<rect x="190" y="88" width="270" height="62" fill="#e7e5e4" stroke="#78716c" stroke-width="3"/>'
+    + '<rect x="160" y="20" width="16" height="200" fill="#d6d3d1" stroke="#111" stroke-width="3"/>'
+    + '<rect x="176" y="72" width="110" height="16" fill="#d6d3d1" stroke="#111" stroke-width="3"/>'
+    + '<rect x="176" y="150" width="110" height="16" fill="#d6d3d1" stroke="#111" stroke-width="3"/>'
+    + '<line x1="320" y1="88" x2="320" y2="150" stroke="#dc2626" stroke-width="3"/>'
+    + _t(345, 125, "25", 18, "#dc2626", True) + _t(390, 125, "sıra", 16, "#78716c", True)
+    + _t(231, 62, "üst kol", 14, "#111", True) + _t(231, 188, "alt kol", 14, "#111", True)
+    + _t(80, 120, "plaka", 14, "#111", True)
+    + '</svg>')
+
+SVG["ayrintilar"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Süzgeç deliği ve sıra numarası">'
+    + _yuva(35, 205, 1.35, "on", delik=True, numara=True, lw=3)
+    + _yuva(250, 206, 1.35, "ust", kelepce=True, delik=True, numara=True, lw=3)
+    + _t(102, 222, "önden", 13, "#7d746a", True) + _t(317, 228, "üstten", 13, "#7d746a", True)
+    + _t(420, 70, "12", 16, "#1d4ed8", True) + _t(420, 90, "numara", 13, "#1d4ed8")
+    + _t(420, 160, "Ø8", 16, "#0e7490", True) + _t(420, 180, "delik", 13, "#0e7490")
+    + '</svg>')
+
+SVG["kelepce_olcu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kelepçe kolları: alt kol 73, üst kol 104 yukarıda">'
+    + _yuva(30, 215, 1.25, "yan", kelepce=True, sira=True, lw=3)
+    + _t(330, 180, "alt kol: 73 yukarı", 14, "#111", True) + _t(330, 200, "üst kol: 104 yukarı", 14, "#111", True)
+    + _t(330, 220, "arası: 104 − 79 = 25", 14, "#dc2626", True)
+    + '</svg>')
+
+SVG["kullanim"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kolay ve güvenli kullanım: yuvarlatılmış köşe">'
+    + '<rect x="50" y="50" width="120" height="90" fill="#d6d3d1" stroke="#111" stroke-width="4"/>'
+    + '<rect x="290" y="50" width="120" height="90" rx="16" fill="#d6d3d1" stroke="#111" stroke-width="4"/>'
+    + _t(110, 175, "köşeli: ele batar ✗", 15, "#dc2626", True) + _t(350, 175, "Radius 2: yumuşak ✓", 15, "#16a34a", True)
+    + _t(235, 215, "kullanıcı her gün elleyecek", 15, "#7d746a", True)
+    + '</svg>')
+
+SVG["takili_v1"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Prototip v1 sıraya takılı, termos içinde">'
+    + _yuva(110, 222, 0.75, "yan", kelepce=True, delik=True, numara=True, sira=True, lw=3, sise=_TERMOS)
+    + _t(380, 140, "sıra", 15, "#78716c", True) + _t(65, 120, "termos", 15, "#dc2626", True)
+    + '</svg>')
+
+SVG["islev_tablo"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Parça ve işlev tablosu">'
+    + '<rect x="25" y="12" width="420" height="206" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + '<line x1="25" y1="52" x2="445" y2="52" stroke="#111" stroke-width="3"/><line x1="200" y1="12" x2="200" y2="218" stroke="#111" stroke-width="2"/>'
+    + _t(112, 40, "parça", 16, "#111", True) + _t(322, 40, "işi", 16, "#111", True)
+    + "".join(_t(40, 82 + i * 31, a, 14, "#111", False, "start") + _t(215, 82 + i * 31, b, 14, "#16a34a", False, "start")
+              for i, (a, b) in enumerate((("bardak", "şişeyi tutar"), ("arka plaka", "bardağı taşır"), ("kelepçe", "sıraya takılır"),
+                                          ("süzgeç deliği", "dökülen su akar"), ("sıra numarası", "kimin olduğu belli olur"))))
+    + '</svg>')
+
+
+def _s30(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    K = 1.4
+    Y = lambda **kw: _yuva(40, 305, K, "yan", **kw)
+    return {
+        "ac": s13["ac"],
+        "ac2": svg(G + '<rect x="30" y="20" width="350" height="44" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                   _t(48, 50, "Buyuk Proje - Prototip", 22, "#111", True, "start") + _ok(450, 42, 390, 42, "#16a34a", 6) +
+                   _t(520, 50, "aç", 20, "#16a34a", True) + _yuva(220, 290, 1.4, "yan", lw=3), alt="Prototipi açmak"),
+        "liste": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                     '<line x1="30" y1="75" x2="610" y2="75" stroke="#111" stroke-width="4"/><line x1="270" y1="20" x2="270" y2="320" stroke="#111" stroke-width="3"/>' +
+                     _t(150, 58, "eklenecek parça", 20, "#111", True) + _t(440, 58, "işi", 20, "#111", True) +
+                     "".join(_t(50, 125 + i * 60, a, 20, "#111", False, "start") + _t(290, 125 + i * 60, b, 20, "#16a34a", False, "start")
+                             for i, (a, b) in enumerate((("kelepçe", "sıraya takılır"), ("süzgeç deliği", "dökülen su akar"),
+                                                         ("sıra numarası", "kimin olduğu belli olur"), ("yuvarlak köşe", "ele batmaz")))),
+                     alt="İşlev listesi"),
+        "sira": svg(G + Y(sira=True) + _t(340, 230, "sıra kenarı", 20, "#78716c", True) +
+                    _t(340, 256, "Box 200 × 100 × 25", 18, "#7d746a") + _t(340, 282, "79 yukarı", 18, "#16a34a", True),
+                    alt="Sıra kenarı"),
+        "alt": svg(G + Y(sira=True) +
+                   f'<rect x="{40 + 104 * K:.1f}" y="{305 - 79 * K:.1f}" width="{40 * K:.1f}" height="{6 * K:.1f}" fill="#d6d3d1" stroke="#111" stroke-width="4"/>' +
+                   _t(340, 250, "alt kol", 20, "#111", True) + _t(340, 278, "Box 40 × 40 × 6, 73 yukarı", 17, "#7d746a"),
+                   alt="Alt kol"),
+        "ust": svg(G + Y(sira=True, kelepce=True) + _t(340, 250, "üst kol", 20, "#111", True) +
+                   _t(340, 278, "Box 40 × 40 × 6, 104 yukarı", 17, "#7d746a"), alt="Üst kol"),
+        "olc": svg(G + Y(sira=True, kelepce=True) +
+                   f'<line x1="{40 + 128 * K:.1f}" y1="{305 - 79 * K:.1f}" x2="{40 + 128 * K:.1f}" y2="{305 - 104 * K:.1f}" stroke="#dc2626" stroke-width="4"/>' +
+                   _t(340, 250, "kollar arası: 25", 20, "#dc2626", True) + _t(340, 278, "sıra tam oturur ✓", 18, "#16a34a", True),
+                   alt="Kollar arası ölçü"),
+        "delik": svg(G + _yuva(120, 300, 2.0, "on", delik=True) + _t(480, 210, "süzgeç deliği", 20, "#0e7490", True) +
+                     _t(480, 238, "Cylinder 8 × 8 × 10 → Hole", 17, "#7d746a") + _t(480, 266, "tabanın ortasına", 17, "#7d746a"),
+                     alt="Süzgeç deliği"),
+        "numara": _ust(_yuva(170, 292, 1.55, "ust", kelepce=True, delik=True, numara=True) +
+                       _t(510, 70, "Text: 12", 22, "#1d4ed8", True) + _t(510, 98, "yükseklik 3", 18, "#7d746a") +
+                       _t(510, 126, "110 yukarı", 18, "#16a34a", True), "üstten: sıra numarası"),
+        "yuvarlak": svg('<rect x="80" y="70" width="180" height="140" fill="#d6d3d1" stroke="#111" stroke-width="6"/>' +
+                        '<rect x="380" y="70" width="180" height="140" rx="22" fill="#d6d3d1" stroke="#111" stroke-width="6"/>' +
+                        _ok(280, 140, 360, 140, "#16a34a", 6) + _t(170, 250, "köşeli", 20, "#dc2626", True) +
+                        _t(470, 250, "Radius 2", 20, "#16a34a", True) + _t(320, 40, "plaka ve kollar", 20, "#111", True),
+                        alt="Köşeleri yuvarlatmak"),
+        "grup": svg(G + Y(sira=True, kelepce=True, delik=True, numara=True) +
+                    f'<rect x="25" y="{305 - 116 * K:.1f}" width="{144 * K + 30:.1f}" height="{116 * K + 10:.1f}" fill="none" stroke="#0e7490" stroke-width="4" stroke-dasharray="12 9"/>' +
+                    _t(390, 250, "Group", 20, "#0e7490", True) + _t(390, 278, "sıra ve termos hariç", 18, "#7d746a"), alt="Group"),
+        "son": svg(G + _yuva(150, 300, 1.0, "yan", kelepce=True, delik=True, numara=True, sira=True, sise=_TERMOS) +
+                   _t(500, 60, "takılı hâli", 22, "#16a34a", True) + _t(500, 90, "termos içinde,", 18, "#111") +
+                   _t(500, 116, "kelepçe sırada", 18, "#111"), alt="Takılı hâli"),
+        "tablo": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                     _t(55, 65, "Her parçanın bir işi var mı?", 22, "#111", True, "start") +
+                     "".join(_t(55, 115 + i * 42, a, 19, "#111", False, "start") + _t(560, 115 + i * 42, "✓", 24, "#16a34a", True)
+                             for i, a in enumerate(("bardak: şişeyi tutar", "arka plaka: bardağı taşır", "kelepçe: sıraya takılır",
+                                                    "süzgeç deliği: su akar", "sıra numarası: kimin olduğu belli"))),
+                     alt="İşlev kontrolü"),
+    }
+
+
+def _ses30():
+    return {"tasarim-30": {
+        "course": "tasarim", "no": 30,
+        "title": "Prototip Üretimi: Detaylar ve İşlevsellik",
+        "aim": "Prototipe her biri bir işe yarayan ayrıntılar eklemek: tasarımı yerine bağlayan bir kelepçe, küçük işlevsel "
+               "delikler ve kullanıcıya yardım eden bir etiket; kolay ve güvenli kullanım için kenarları yumuşatmak; "
+               "Tinkercad'de bunları gerçek ölçüyle kurup sıra modeliyle denemek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "backup": "Tinkercad açılmazsa prototip A4'e yandan çizilir: sıra kenarı, kelepçenin iki kolu (aralarında 25 mm), "
+                  "süzgeç deliği ve sıra numarası eklenir; parça-işlev tablosu aynen doldurulur.",
+        "notebook": {
+            "kazanim": "Prototipine her biri bir işe yarayan ayrıntılar ekler. Parçaları ölçüye göre yerleştirir, "
+                       "kullanım kolaylığını ve güvenliği düşünür.",
+            "etkinlik": "İşlev, kelepçe, ayrıntılar ve kullanım kolaylığı konuşuldu. Tinkercad'de kelepçe, süzgeç deliği, "
+                        "sıra numarası eklendi, köşeler yuvarlatıldı ve prototip sıra modeliyle denendi.",
+        },
+        "yol": ("4. yılda büyük projenin her parçasını bir işe bağlayarak tasarlayacak. Bugün “bu parça ne işe yarıyor?” "
+                "diye sormayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Bu parça ne işe yarıyor?",
+             "lead": "Geçen hafta prototipin gövdesini ve iskeletini kurduk. Bugün ayrıntılar zamanı. Ama her ayrıntı bir işe "
+                     "yaramalı; süs olsun diye parça eklemiyoruz.",
+             "question": "Prototipine hangi parçayı eklersen kullanıcının işi kolaylaşır?",
+             "link": "Geçen hafta “önce gövde, sonra ayrıntı” dedik. Şimdi ayrıntıları ekliyoruz.",
+             "svg": SVG["takili_v1"]},
+            {"kind": "kavram", "no": 1, "name": "İşlev",
+             "definition": "İşlev, bir parçanın yaptığı iştir. Tasarıma bir parça eklerken “Bu ne işe yarıyor?” diye sorarız. "
+                           "Bir işe yaramayan parça gereksizdir.",
+             "examples": ["Kelepçe: yuvayı sıraya takar. Süzgeç deliği: içine su dökülürse akıp gider.",
+                          "Sıra numarası: herkes kendi yuvasını bulur."],
+             "ask": "Bir işe yaramayan parçayı neden çıkarırız?", "svg": SVG["islev"]},
+            {"kind": "kavram", "no": 2, "name": "Kelepçe",
+             "definition": "Kelepçe, bir parçayı bir yere sabitler. İki kol arasında, tutunacağı şeyin kalınlığı kadar boşluk "
+                           "bırakırız. Bu yüzden önce ölçü alırız.",
+             "examples": ["Sıra 25 mm kalınsa kolların arası da 25 mm olur.",
+                          "Aralık küçükse kelepçe sıraya girmez; büyükse sallanır."],
+             "ask": "Sıra 30 mm olsaydı kollar arası ne olmalıydı?", "svg": SVG["kelepce"]},
+            {"kind": "kavram", "no": 3, "name": "Ayrıntılar",
+             "definition": "Küçük ayrıntılar büyük farklar yaratır: küçük bir delik, bir yazı, bir işaret. Ayrıntıyı doğru yere "
+                           "ve doğru ölçüde koyarız.",
+             "examples": ["Bardağın tabanının ortasına 8 mm'lik süzgeç deliği.",
+                          "Üst kolun üstüne 3 mm yüksekliğinde sıra numarası: üstten okunur."],
+             "ask": "Numarayı neden üst kolun üstüne koyduk?", "svg": SVG["ayrintilar"]},
+            {"kind": "kavram", "no": 4, "name": "Kolay ve Güvenli Kullanım",
+             "definition": "Tasarımı kullanıcı her gün elleyecek. Keskin köşeler ele batabilir; köşeleri yuvarlatırız. Parçalar "
+                           "kolay görünür ve kolay ulaşılır olmalı.",
+             "examples": ["Tinkercad'de Box'ın Radius ayarı köşeleri yuvarlatır: Radius 2.",
+                          "Şişe sıranın dışında durduğu için alırken el klavyeye çarpmaz."],
+             "ask": "Sınıfındaki hangi eşyanın köşesi yuvarlatılmış?", "svg": SVG["kullanim"]},
+            {"kind": "video", "title": "Her Parçanın Bir İşi Var",
+             "note": "İzlerken bakın: Mert hangi parçaları ekledi, her biri ne işe yarıyor?",
+             "ask": "Süzgeç deliği ne işe yarar?"},
+            {"kind": "gorev", "no": 1, "title": "Kelepçe",
+             "steps": ["A4'e parça-işlev tablosu çiz: eklenecek parça ve işi.",
+                       "“Buyuk Proje - Prototip” tasarımını aç.",
+                       "Sıra kenarı: Box 200 × 100 × 25, 79 yukarı, plakanın arkasına.",
+                       "Alt kol: Box 40 × 40 × 6, 73 yukarı; üst kol: aynı, 104 yukarı.",
+                       "Yandan bak: sıra kolların arasına tam oturuyor mu?"],
+             "svg": SVG["kelepce_olcu"],
+             "note": "Kendi sıranın kalınlığını ölçtüysen kolların arasını ona göre ayarla."},
+            {"kind": "gorev", "no": 2, "title": "Ayrıntılar",
+             "steps": ["Süzgeç deliği: Cylinder 8 × 8 × 10, Hole, tabanın ortasına.",
+                       "Sıra numarası: Text, yükseklik 3, üst kolun üstüne.",
+                       "Plaka ve kolların köşelerini Radius 2 ile yuvarlat.",
+                       "Sıra ve termos dışındaki her şeyi Group yap.",
+                       "Termosu bardağa koy, takılı hâline yandan bak; tabloyu bitir."],
+             "svg": SVG["islev_tablo"],
+             "note": "Her parçanın işini tabloya yazamıyorsan o parçayı çıkarmayı düşün."},
+            {"kind": "kontrol",
+             "items": ["Eklediğim her parçanın işini söyleyebiliyorum.",
+                       "Kelepçenin kolları arasını ölçüye göre ayarladım.",
+                       "Küçük ayrıntıları (delik, numara) doğru yere koydum.",
+                       "Köşeleri yuvarlattım ve prototipi takılı hâliyle denedim."],
+             "extra": "Erken bitirdiysen: kelepçenin üst koluna, sıraya daha sıkı tutunsun diye küçük bir çıkıntı ekle ve işini "
+                      "tabloya yaz."},
+            {"kind": "gunluk",
+             "question": "Prototipine eklediğin en önemli ayrıntı hangisi? Kullanıcının işini nasıl kolaylaştırıyor?",
+             "closing": "Son söz: Her parçanın bir işi olsun."},
+        ],
+        "kahoot": {"title": "Oturum 30 - Prototip: Detaylar ve İşlevsellik", "count": 20, "url": ""},
+        "video": "assets/tasarim-30-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr30(svg, box, grid, HANDLE, _ust):
+    s = _s30(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-30": {
+        "title": "Tinkercad'de Kelepçe ve Ayrıntılar",
+        "intro": "Bugün prototipine her biri bir işe yarayan ayrıntılar ekleyeceksin: kelepçe, süzgeç deliği, sıra numarası "
+                 "ve yuvarlak köşeler. Sonra prototipini sıra modeline takıp deneyeceksin. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Prototipini aç",
+             "d": "Tasarımlar sayfasında “Buyuk Proje - Prototip”i bul ve aç. Geçen hafta kurduğun bardak ve plaka orada.",
+             "stuck": "Tasarımı bulamazsan tasarımlar sayfasındaki arama kutusuna Prototip yaz.",
+             "svg": s["ac2"]},
+            {"t": "Parça-işlev tablosu",
+             "d": "A4'e iki sütunlu tablo çiz: eklenecek parça ve işi. Örnek: kelepçe, sıraya takılır; süzgeç deliği, dökülen "
+                  "su akar; sıra numarası, kimin olduğu belli olur; yuvarlak köşe, ele batmaz.",
+             "stuck": "İşini yazamadığın parçayı ekleme.",
+             "svg": s["liste"]},
+            {"t": "Sıra kenarı",
+             "d": "Box getir: 200, 100, yükseklik 25, açık gri. 79 yukarı kaldır ve yandan bakarak plakanın arkasına koy. Bu, "
+                  "kelepçeyi denemek için sıranın kenarı. (Kullanici tasarımındakini de yapıştırabilirsin.)",
+             "stuck": "Yan görünüş için küpteki RIGHT yüzüne tıkla.",
+             "svg": s["sira"]},
+            {"t": "Alt kol",
+             "d": "Box getir: 40, 40, yükseklik 6, gri. 73 yukarı kaldır. Plakanın arkasına, sıranın altına koy.",
+             "stuck": "Kol plakadan ayrık duruyorsa plakaya değene kadar kaydır.",
+             "svg": s["alt"]},
+            {"t": "Üst kol",
+             "d": "Alt kolu seç, Ctrl + D ile kopyala ve 104 yukarı kaldır. Üst kol sıranın üstüne oturur.",
+             "stuck": "Kopya yana kaydıysa önden bak ve alt kolun tam üstüne getir.",
+             "svg": s["ust"]},
+            {"t": "Aralığı ölç",
+             "d": "Ruler ile ya da yandan bakarak kontrol et: iki kolun arası 25 mm mi? Sıra kenarı kolların arasına tam "
+                  "oturuyor mu?",
+             "stuck": "Alt kolun üstü 79, üst kolun altı 104: 104 − 79 = 25.",
+             "svg": s["olc"]},
+            {"t": "Süzgeç deliği",
+             "d": "Cylinder getir: 8, 8, yükseklik 10. Hole yap. Bardakla birlikte seçip Align ile tabanın ortasına getir. "
+                  "Yerde (0 yükseklikte) dursun ki tabanı delsin.",
+             "stuck": "Delik görünmüyorsa bardakla birlikte gruplamayı unutmuşsundur; Group'a bas.",
+             "svg": s["delik"]},
+            {"t": "Sıra numarası",
+             "d": "Text getir, yazıyı kendi sıra numaran yap (örnek: 12). Yüksekliği 3, mavi. 110 yukarı kaldır ve üst kolun "
+                  "üstüne koy. Üstten okunur.",
+             "stuck": "Yazı çok büyükse genişliğini 20 yap; üst kolun içine sığsın.",
+             "svg": s["numara"]},
+            {"t": "Köşeleri yuvarlat",
+             "d": "Plakayı seç; sağdaki pencerede Radius'u 2 yap. Aynısını iki kol için de yap. Köşeler artık ele batmaz.",
+             "stuck": "Radius görünmüyorsa parçayı Ungroup yap; Radius yalnız tek bir Box'ta görünür.",
+             "svg": s["yuvarlak"]},
+            {"t": "Group",
+             "d": "Bardak, plaka, kollar, delik ve numarayı seç, Group'a bas, Multicolor'u seç. Sıra kenarı ve termos gruba "
+                  "girmesin.",
+             "stuck": "Sıra da seçildiyse Shift'e basılı tutup ona tıkla, seçimden çıkar.",
+             "svg": s["grup"]},
+            {"t": "Takılı hâli",
+             "d": "Termosu bardağın içine koy (taban 4 yukarıda). Yandan bak: termos bardakta, kelepçe sırada. Prototipin "
+                  "kullanılırken böyle görünecek.",
+             "stuck": "Termos bardağın içinde görünmüyorsa 4 yukarı kaldır.",
+             "svg": s["son"]},
+            {"t": "Tabloyu bitir",
+             "d": "Parça-işlev tablonun her satırına bak. Her parça işini yapıyor mu? Yapıyorsa ✓ koy. Prototip günlüğüne bugün "
+                  "eklediklerini yaz.",
+             "stuck": "Bir parça işini yapmıyorsa yerini ya da ölçüsünü düzelt.",
+             "svg": s["tablo"]},
+        ],
+        "video": "assets/tasarim-30-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -5390,6 +5674,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses27())
     SESSIONS.update(_ses28())
     SESSIONS.update(_ses29())
+    SESSIONS.update(_ses30())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -5407,3 +5692,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr27(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr28(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr29(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr30(svg, box, grid, HANDLE, _ust))

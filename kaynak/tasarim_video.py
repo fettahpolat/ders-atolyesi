@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1297,7 +1297,86 @@ def v29_tinkercad():
          "Bardak ve plakayı grupla.\nPrototip günlüğüne üç satır yaz."),
     ]
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad)}
+# ---------------------------------------------------------------- 30
+
+def _damla(x, y):
+    return f'<path d="M {x} {y - 14} Q {x + 9} {y} {x} {y + 6} Q {x - 9} {y} {x} {y - 14} Z" fill="#7dd3fc" stroke="#0e7490" stroke-width="3"/>'
+
+
+def v30_hikaye():
+    zem = cizgi(80, 470, 1200, 470, "#8a8378", 4)
+    K = 3.0
+    return [
+        (S, [(0, baslik("Her Parçanın", "Bir İşi Var")), (1, _yuva(480, 545, 1.3, "yan", sira=True, lw=3, bg=BG))],
+         "Mert'in prototipi hazır ama sıraya nasıl\ntakılacak? Ayrıntı zamanı."),
+        (S, [(0, _yuva(150, 470, K, "yan", sira=True, bg=BG)), (0.6, tx(820, 330, "sıra: 25 mm", 34, "#78716c", True)),
+             (1.6, _yuva(150, 470, K, "yan", sira=True, kelepce=True, bg=BG)),
+             (2.2, cizgi(150 + 128 * K, 470 - 79 * K, 150 + 128 * K, 470 - 104 * K, "#dc2626", 6)),
+             (2.4, tx(820, 390, "kolların arası: 25", 34, "#dc2626", True)), (3.0, tx(820, 445, "kelepçe tam oturdu ✓", 32, "#16a34a", True))],
+         "Önce sıranın kalınlığını ölçtü: 25 mm.\nKelepçenin iki kolu arasına tam 25 mm bıraktı."),
+        (S, [(0, _yuva(330, 440, K, "on", bg=BG)), (0.4, tx(950, 140, "Can: “Şişeden su damlarsa?”", 30, "#111", True)),
+             (1.6, _yuva(330, 440, K, "on", delik=True, bg=BG)), (2.0, tx(950, 260, "süzgeç deliği: Ø8", 32, "#0e7490", True)),
+             (2.6, _damla(480, 485)), (3.0, _damla(480, 520)), (3.4, _damla(480, 552)),
+             (3.2, tx(950, 320, "su akıp gider ✓", 30, "#16a34a", True))],
+         "Can sordu: “Şişeden su damlarsa bardakta birikir mi?”\nMert tabana küçük bir süzgeç deliği açtı."),
+        (S, [(0, _yuva(400, 520, 2.8, "ust", kelepce=True, delik=True, bg=BG)), (0.4, tx(960, 150, "Elif: “Hangisi benim?”", 30, "#111", True)),
+             (1.6, _yuva(400, 520, 2.8, "ust", kelepce=True, delik=True, numara=True, bg=BG)),
+             (2.0, tx(960, 260, "sıra numarası", 32, "#1d4ed8", True)), (2.4, tx(960, 310, "üstten okunur ✓", 30, "#16a34a", True))],
+         "Elif sordu: “Hangisi benim?”\nMert üst kolun üstüne sıra numarasını koydu."),
+        (S, [(0, kutu(160, 140, 340, 250, "#111", 6, "#d6d3d1")), (0.4, tx(330, 450, "köşeli: ele batar ✗", 32, "#dc2626", True)),
+             (1.4, ok(560, 265, 720, 265, "#16a34a", 7)),
+             (1.8, f'<rect x="780" y="140" width="340" height="250" rx="40" fill="#d6d3d1" stroke="#111" stroke-width="6"/>'),
+             (2.2, tx(950, 450, "Radius 2: yumuşak ✓", 32, "#16a34a", True))],
+         "Zeynep'in eli plakanın köşesine takıldı.\nMert köşeleri yuvarlattı: artık ele batmıyor."),
+        (S, [(0, _yuva(180, 520, 1.5, "yan", kelepce=True, delik=True, numara=True, sira=True, bg=BG, sise=_TERMOS)),
+             (0.6, tx(900, 140, "kelepçe → sıraya takılır", 28, "#111", True)),
+             (1.0, tx(900, 190, "delik → su akar", 28, "#0e7490", True)),
+             (1.4, tx(900, 240, "numara → kimin olduğu belli", 28, "#1d4ed8", True)),
+             (1.8, tx(900, 290, "yuvarlak köşe → ele batmaz", 28, "#16a34a", True)),
+             (2.6, tx(880, 485, "Her parçanın bir işi olsun.", 40, "#16a34a", True))],
+         "Mert'in sözü: Her parçanın bir işi olsun.\nGelecek hafta prototipi kullanıcılarla test edecek."),
+    ]
+
+
+def v30_tinkercad():
+    K = 3.0
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Kelepçe ve Ayrıntılar", "Box + Hole + Text + Radius"))],
+         "Prototipe her biri bir işe yarayan\nayrıntılar ekleyeceğiz."),
+        (S, [(0, tx(640, 45, "1. SIRA KENARI", 30, "#111", True)), (0.2, _yuva(150, 470, K, "yan", bg=BG)),
+             (0.8, _yuva(150, 470, K, "yan", sira=True, bg=BG)),
+             (1.2, tx(820, 340, "Box 200 × 100 × 25", 32, "#78716c", True)), (1.6, tx(820, 395, "79 yukarı", 32, "#16a34a", True))],
+         "Sıra kenarı: Box 200 × 100, yükseklik 25.\n79 yukarı kaldır, plakanın arkasına koy."),
+        (S, [(0, tx(640, 45, "2. KELEPÇE", 30, "#111", True)), (0, _yuva(150, 470, K, "yan", sira=True, bg=BG)),
+             (0.6, kutu(150 + 104 * K, 470 - 79 * K, 40 * K, 6 * K, "#111", 5, "#d6d3d1")),
+             (0.8, tx(820, 340, "alt kol: Box 40 × 40 × 6, 73 yukarı", 28, "#111", True)),
+             (1.8, _yuva(150, 470, K, "yan", sira=True, kelepce=True, bg=BG)),
+             (2.0, tx(820, 390, "Ctrl + D → üst kol, 104 yukarı", 28, "#111", True)),
+             (2.6, cizgi(150 + 128 * K, 470 - 79 * K, 150 + 128 * K, 470 - 104 * K, "#dc2626", 6)),
+             (2.8, tx(820, 445, "104 − 79 = 25 ✓", 32, "#dc2626", True))],
+         "Alt kol 73 yukarıda, üst kol 104 yukarıda.\nAralarında sıranın kalınlığı kadar, 25 mm boşluk."),
+        (S, [(0, tx(640, 45, "3. SÜZGEÇ DELİĞİ", 30, "#111", True)), (0, cizgi(160, 470, 1120, 470, "#8a8378", 4)),
+             (0.2, _yuva(250, 470, K, "on", bg=BG)), (1.0, _yuva(250, 470, K, "on", delik=True, bg=BG)),
+             (1.2, tx(880, 250, "Cylinder 8 × 8 × 10", 30, "#111", True)), (1.6, tx(880, 300, "Hole → tabanın ortası", 30, "#0e7490", True)),
+             (2.2, tx(880, 350, "Align + Group", 30, "#16a34a", True))],
+         "Cylinder 8 × 8 × 10 getir, Hole yap.\nAlign ile tabanın ortasına koy, Group yap."),
+        (S, [(0, tx(640, 45, "4. SIRA NUMARASI + RADIUS", 30, "#111", True)),
+             (0.2, _yuva(330, 530, 2.6, "ust", kelepce=True, delik=True, bg=BG)),
+             (1.0, _yuva(330, 530, 2.6, "ust", kelepce=True, delik=True, numara=True, bg=BG)),
+             (1.2, tx(940, 200, "Text: 12", 32, "#1d4ed8", True)), (1.5, tx(940, 250, "yükseklik 3, 110 yukarı", 28, "#7d746a", True)),
+             (2.2, tx(940, 340, "plaka ve kollar:", 28, "#111", True)), (2.5, tx(940, 390, "Radius 2", 32, "#16a34a", True))],
+         "Text ile sıra numaranı yaz, üst kolun üstüne koy.\nPlaka ve kolların Radius ayarını 2 yap."),
+        (S, [(0, tx(640, 45, "5. GROUP + TAKILI HÂLİ", 30, "#111", True)),
+             (0, _yuva(180, 520, 1.5, "yan", kelepce=True, delik=True, numara=True, sira=True, bg=BG)),
+             (0.6, kutu(160, 520 - 118 * 1.5, 144 * 1.5 + 40, 118 * 1.5 + 14, "#0e7490", 5, "none", "16 12")),
+             (0.8, tx(900, 200, "Group (sıra ve termos hariç)", 28, "#0e7490", True)),
+             (1.8, _yuva(180, 520, 1.5, "yan", kelepce=True, delik=True, numara=True, sira=True, bg=BG, sise=_TERMOS)),
+             (2.2, tx(900, 290, "termos bardakta,", 30, "#111", True)), (2.5, tx(900, 340, "kelepçe sırada ✓", 30, "#16a34a", True))],
+         "Sıra ve termos dışındakileri grupla.\nTermosu bardağa koy, takılı hâline yandan bak."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
