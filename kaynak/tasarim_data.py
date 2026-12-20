@@ -7282,6 +7282,285 @@ def _ogr01(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 2
+def _kapi(x, y, k=1.0, kol=True, yazi="İTİNİZ", lw=3):
+    """Kapı: kasa, kanat, kol ya da itme plakası, üstte yazı."""
+    s = (f'<rect x="{x}" y="{y}" width="{100 * k:.1f}" height="{180 * k:.1f}" fill="#fde68a" stroke="#111" stroke-width="{lw}"/>'
+         f'<rect x="{x + 8 * k:.1f}" y="{y + 8 * k:.1f}" width="{84 * k:.1f}" height="{164 * k:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="{max(1, lw - 1)}"/>')
+    if kol:
+        s += (f'<rect x="{x + 74 * k:.1f}" y="{y + 70 * k:.1f}" width="{8 * k:.1f}" height="{44 * k:.1f}" rx="{4 * k:.1f}" fill="#78716c" stroke="#111" stroke-width="{max(1, lw - 1)}"/>')
+    else:
+        s += (f'<rect x="{x + 66 * k:.1f}" y="{y + 76 * k:.1f}" width="{22 * k:.1f}" height="{30 * k:.1f}" fill="#d6d3d1" stroke="#111" stroke-width="{max(1, lw - 1)}"/>')
+    if yazi:
+        s += (f'<rect x="{x + 18 * k:.1f}" y="{y + 30 * k:.1f}" width="{64 * k:.1f}" height="{20 * k:.1f}" fill="#fff" stroke="#111" stroke-width="{max(1, lw - 2)}"/>'
+              + _t(round(x + 50 * k, 1), round(y + 45 * k, 1), yazi, round(11 * k, 1), "#dc2626", True))
+    return s
+
+
+def _fincan(x, yb, k=1.0, kulp=False, renk="#93c5fd", lw=3, buhar=False):
+    s = ""
+    if kulp:
+        s += (f'<path d="M {x + 60 * k:.1f} {yb - 52 * k:.1f} q {26 * k:.1f} 0 {26 * k:.1f} {20 * k:.1f} q 0 {20 * k:.1f} {-26 * k:.1f} {20 * k:.1f}" '
+              f'fill="none" stroke="#111" stroke-width="{lw + 4 * k:.1f}"/>'
+              f'<path d="M {x + 60 * k:.1f} {yb - 52 * k:.1f} q {26 * k:.1f} 0 {26 * k:.1f} {20 * k:.1f} q 0 {20 * k:.1f} {-26 * k:.1f} {20 * k:.1f}" '
+              f'fill="none" stroke="{renk}" stroke-width="{lw + 1 * k:.1f}"/>')
+    s += f'<path d="M {x} {yb - 70 * k:.1f} L {x + 64 * k:.1f} {yb - 70 * k:.1f} L {x + 56 * k:.1f} {yb} L {x + 8 * k:.1f} {yb} Z" fill="{renk}" stroke="#111" stroke-width="{lw}"/>'
+    if buhar:
+        for i in range(3):
+            bx = x + (14 + i * 18) * k
+            s += f'<path d="M {bx:.1f} {yb - 78 * k:.1f} q {-8 * k:.1f} {-10 * k:.1f} 0 {-20 * k:.1f} q {8 * k:.1f} {-10 * k:.1f} 0 {-20 * k:.1f}" fill="none" stroke="#9ca3af" stroke-width="{max(1.5, lw - 1)}"/>'
+    return s
+
+
+def _fare(cx, cy, k=1.0, koseli=False, lw=3):
+    if koseli:
+        return (f'<rect x="{cx - 30 * k:.1f}" y="{cy - 45 * k:.1f}" width="{60 * k:.1f}" height="{90 * k:.1f}" fill="#e7e5e4" stroke="#111" stroke-width="{lw}"/>'
+                f'<line x1="{cx:.1f}" y1="{cy - 45 * k:.1f}" x2="{cx:.1f}" y2="{cy - 10 * k:.1f}" stroke="#111" stroke-width="{max(1, lw - 1)}"/>')
+    return (f'<path d="M {cx:.1f} {cy - 48 * k:.1f} C {cx + 38 * k:.1f} {cy - 48 * k:.1f} {cx + 36 * k:.1f} {cy + 48 * k:.1f} {cx:.1f} {cy + 48 * k:.1f} '
+            f'C {cx - 36 * k:.1f} {cy + 48 * k:.1f} {cx - 38 * k:.1f} {cy - 48 * k:.1f} {cx:.1f} {cy - 48 * k:.1f} Z" fill="#bfdbfe" stroke="#111" stroke-width="{lw}"/>'
+            f'<line x1="{cx:.1f}" y1="{cy - 48 * k:.1f}" x2="{cx:.1f}" y2="{cy - 12 * k:.1f}" stroke="#111" stroke-width="{max(1, lw - 1)}"/>')
+
+
+def _cesitler(x, y, s=1.0, lw=3):
+    """Tasarım çeşitleri: ürün, grafik, mimari, dijital, moda (her biri 80 birim aralıklı)."""
+    o = ""
+    for i, ad in enumerate(("ürün", "grafik", "mimari", "dijital", "moda")):
+        cx = x + (40 + i * 88) * s
+        cy = y + 40 * s
+        if ad == "ürün":
+            o += _fincan(cx - 32 * s, cy + 30 * s, 0.8 * s, True, "#fca5a5", lw)
+        elif ad == "grafik":
+            o += (f'<rect x="{cx - 26 * s:.1f}" y="{cy - 32 * s:.1f}" width="{52 * s:.1f}" height="{66 * s:.1f}" fill="#fff" stroke="#111" stroke-width="{lw}"/>'
+                  f'<rect x="{cx - 20 * s:.1f}" y="{cy - 26 * s:.1f}" width="{40 * s:.1f}" height="{12 * s:.1f}" fill="#b45309"/>'
+                  f'<circle cx="{cx:.1f}" cy="{cy + 8 * s:.1f}" r="{12 * s:.1f}" fill="#facc15" stroke="#111" stroke-width="{max(1, lw - 1)}"/>')
+        elif ad == "mimari":
+            o += (f'<path d="M {cx - 32 * s:.1f} {cy - 2 * s:.1f} L {cx:.1f} {cy - 32 * s:.1f} L {cx + 32 * s:.1f} {cy - 2 * s:.1f} Z" fill="#fca5a5" stroke="#111" stroke-width="{lw}"/>'
+                  f'<rect x="{cx - 26 * s:.1f}" y="{cy - 2 * s:.1f}" width="{52 * s:.1f}" height="{36 * s:.1f}" fill="#fef3c7" stroke="#111" stroke-width="{lw}"/>'
+                  f'<rect x="{cx - 7 * s:.1f}" y="{cy + 12 * s:.1f}" width="{14 * s:.1f}" height="{22 * s:.1f}" fill="#b45309"/>')
+        elif ad == "dijital":
+            o += (f'<rect x="{cx - 20 * s:.1f}" y="{cy - 34 * s:.1f}" width="{40 * s:.1f}" height="{68 * s:.1f}" rx="{6 * s:.1f}" fill="#111"/>'
+                  f'<rect x="{cx - 15 * s:.1f}" y="{cy - 27 * s:.1f}" width="{30 * s:.1f}" height="{50 * s:.1f}" fill="#bfdbfe"/>'
+                  + "".join(f'<rect x="{cx - 11 * s + (j % 2) * 13 * s:.1f}" y="{cy - 22 * s + (j // 2) * 14 * s:.1f}" width="{9 * s:.1f}" height="{9 * s:.1f}" fill="#2563eb"/>' for j in range(6)))
+        else:
+            o += (f'<path d="M {cx - 30 * s:.1f} {cy - 20 * s:.1f} L {cx - 12 * s:.1f} {cy - 32 * s:.1f} L {cx + 12 * s:.1f} {cy - 32 * s:.1f} L {cx + 30 * s:.1f} {cy - 20 * s:.1f} '
+                  f'L {cx + 22 * s:.1f} {cy - 6 * s:.1f} L {cx + 14 * s:.1f} {cy - 10 * s:.1f} L {cx + 14 * s:.1f} {cy + 32 * s:.1f} L {cx - 14 * s:.1f} {cy + 32 * s:.1f} '
+                  f'L {cx - 14 * s:.1f} {cy - 10 * s:.1f} L {cx - 22 * s:.1f} {cy - 6 * s:.1f} Z" fill="#86efac" stroke="#111" stroke-width="{lw}"/>')
+        o += _t(round(cx, 1), round(y + 100 * s, 1), ad, round(14 * s, 1), "#111", True)
+    return o
+
+
+SVG["w2_kapi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kolu olan ama İTİNİZ yazan kapı">'
+    + _kapi(60, 25, 1.0, True, "İTİNİZ")
+    + _insan(260, 215) + _balon(290, 25, 170, 70, 285, 112) + _t(375, 55, "İteyim mi,", 15, "#111", True) + _t(375, 77, "çekeyim mi?", 15, "#111", True)
+    + _t(110, 222, "kol: çek diyor", 12, "#dc2626", True)
+    + '</svg>')
+
+SVG["w2_kullanim"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kullanılabilirlik: plaka it, kol çek">'
+    + _kapi(40, 20, 0.95, False, "") + _t(88, 210, "plaka: it", 14, "#16a34a", True)
+    + _kapi(170, 20, 0.95, True, "") + _t(218, 210, "kol: çek", 14, "#16a34a", True)
+    + _t(380, 90, "Yazı okumadan", 15, "#111", True) + _t(380, 112, "anlaşılıyor ✓", 15, "#16a34a", True)
+    + '</svg>')
+
+SVG["w2_ergonomi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Ergonomi: köşeli fare ve ele uygun fare">'
+    + _fare(110, 105, 1.2, True) + _t(110, 200, "köşeli: el yorulur", 14, "#dc2626", True)
+    + _ok(180, 105, 260, 105, "#16a34a", 4)
+    + _fare(340, 105, 1.2, False) + _t(340, 200, "kavisli: ele oturur", 14, "#16a34a", True)
+    + '</svg>')
+
+SVG["w2_estetik"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Estetik: güzel ama kulpsuz fincan sıcakta eli yakar">'
+    + _fincan(50, 180, 1.4, False, "#f9a8d4", 3, True) + _t(95, 210, "güzel ama kulpsuz", 13, "#dc2626", True)
+    + _t(210, 120, "Ah, sıcak!", 15, "#dc2626", True)
+    + _fincan(280, 180, 1.4, True, "#f9a8d4", 3, True) + _t(330, 210, "güzel ve kullanışlı", 13, "#16a34a", True)
+    + '</svg>')
+
+SVG["w2_cesit"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tasarım çeşitleri: ürün, grafik, mimari, dijital, moda">'
+    + _t(235, 35, "Tasarım her yerde", 16, "#b45309", True)
+    + _cesitler(15, 75, 1.0)
+    + '</svg>')
+
+SVG["w2_dedektif"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Ürün dedektifi soruları tablosu">'
+    + '<rect x="10" y="15" width="450" height="200" rx="8" fill="#fff" stroke="#111" stroke-width="3"/>'
+    + '<line x1="10" y1="55" x2="460" y2="55" stroke="#111" stroke-width="3"/>'
+    + '<line x1="230" y1="15" x2="230" y2="215" stroke="#111" stroke-width="2"/><line x1="345" y1="15" x2="345" y2="215" stroke="#111" stroke-width="2"/>'
+    + _t(120, 42, "dedektif sorusu", 15, "#111", True) + _t(288, 42, "kulpsuz", 14, "#111", True) + _t(402, 42, "kulplu", 14, "#111", True)
+    + "".join(_t(120, 95 + i * 50, q, 13, "#111") + _t(288, 95 + i * 50, a, 18, "#dc2626" if a == "✗" else "#16a34a", True)
+              + _t(402, 95 + i * 50, "✓", 18, "#16a34a", True)
+              for i, (q, a) in enumerate((("Kullanması kolay mı?", "✗"), ("Vücuda uygun mu?", "✗"), ("Göze hoş mu?", "✓"))))
+    + '</svg>')
+
+SVG["w2_paint"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Paint: önce kulpsuz, sonra kulplu fincan">'
+    + _paint(15, 10, 440, 210, "kova", "iyi-tasarim - Paint")
+    + _fincan(80, 178, 1.0, False, "#93c5fd") + _t(112, 200, "önce ✗", 13, "#dc2626", True)
+    + _ok(180, 145, 240, 145, "#16a34a", 3)
+    + _fincan(280, 178, 1.0, True, "#93c5fd") + _t(312, 200, "sonra ✓", 13, "#16a34a", True)
+    + '</svg>')
+
+
+def _s02(svg, box, grid, HANDLE, _ust):
+    P = lambda v=None, b="Adsız - Paint": _paint(20, 10, 600, 320, v, b, 1.3)
+    return {
+        "dedektif": svg('<rect x="20" y="20" width="600" height="300" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+                        '<line x1="20" y1="75" x2="620" y2="75" stroke="#111" stroke-width="4"/>'
+                        '<line x1="330" y1="20" x2="330" y2="320" stroke="#111" stroke-width="3"/><line x1="475" y1="20" x2="475" y2="320" stroke="#111" stroke-width="3"/>' +
+                        _t(175, 58, "dedektif sorusu", 21, "#111", True) + _t(402, 58, "ürün 1", 20, "#111", True) + _t(547, 58, "ürün 2", 20, "#111", True) +
+                        _t(175, 135, "Kullanması kolay mı?", 19) + _t(175, 205, "Vücuda uygun mu?", 19) + _t(175, 275, "Göze hoş mu?", 19) +
+                        _t(402, 205, "✓ / ✗", 22, "#7d746a", True), alt="Ürün dedektifi tablosu"),
+        "ac": _paint_ac(svg),
+        "fincan": svg(P("sekil") + '<path d="M 230 130 L 380 130 L 362 290 L 248 290 Z" fill="none" stroke="#111" stroke-width="4"/>' +
+                      _t(500, 160, "Şekiller: yamuk", 18, "#c2410c", True) + _t(500, 188, "ya da dikdörtgen", 16, "#7d746a"), alt="Fincanı çizmek"),
+        "boya": svg(P("kova") + _fincan(230, 290, 2.3, False, "#93c5fd", 4) + _t(500, 160, "Renk ile doldur:", 18, "#c2410c", True) +
+                    _t(500, 188, "renk seç, içine tıkla", 16, "#7d746a"), alt="Boya kovası"),
+        "kopya": svg(P("sec") + _fincan(80, 290, 2.0, False, "#93c5fd", 4) +
+                     '<rect x="70" y="135" width="150" height="165" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 6"/>' +
+                     _fincan(360, 290, 2.0, False, "#93c5fd", 4) + _ok(240, 210, 340, 210, "#16a34a", 5) +
+                     _t(290, 130, "Ctrl + C, Ctrl + V", 18, "#16a34a", True), alt="Seç ve kopyala"),
+        "kulp": svg(P("sekil") + _fincan(80, 290, 2.0, False, "#93c5fd", 4) + _fincan(360, 290, 2.0, True, "#93c5fd", 4) +
+                    _t(520, 140, "kulp eklendi", 18, "#16a34a", True), alt="Kulp eklemek"),
+        "etiket": svg(P("metin") + _fincan(80, 290, 2.0, False, "#93c5fd", 4) + _fincan(360, 290, 2.0, True, "#93c5fd", 4) +
+                      _t(144, 130, "önce ✗ eli yakar", 18, "#dc2626", True) + _t(430, 130, "sonra ✓ kulp", 18, "#16a34a", True),
+                      alt="Etiketlemek"),
+        "baslik": svg(P("metin") + _t(320, 112, "Kötü Tasarımı Düzelttim", 24, "#111", True) +
+                      _fincan(120, 300, 1.8, False, "#93c5fd", 4) + _ok(250, 240, 350, 240, "#16a34a", 5) + _fincan(380, 300, 1.8, True, "#93c5fd", 4),
+                      alt="Başlık"),
+        "kaydet": _kaydet(svg, "hafta2-iyi-tasarim"),
+        "rapor": svg(_insan(150, 310) + _insan(470, 310, 1.0, "#7d746a") + _balon(155, 25, 340, 110, 168, 165) +
+                     _t(325, 60, "Kolay mı? Vücuda uygun mu?", 18, "#111", True) + _t(325, 88, "Göze hoş mu?", 18, "#111", True) +
+                     _t(325, 118, "Kulplu: üçü de ✓", 16, "#16a34a", True), alt="Dedektif raporu"),
+    }
+
+
+def _ses02():
+    return {"tasarim-2": {
+        "course": "tasarim", "no": 2,
+        "title": "İyi Tasarım Nedir? (Kullanılabilirlik ve Estetik)",
+        "aim": "İyi tasarımın kullanması kolay, vücuda uygun ve göze hoş olduğunu fark etmek; kullanılabilirlik, ergonomi ve "
+               "estetik kavramlarını örneklerle açıklamak, ürünleri dedektif sorularıyla değerlendirmek ve tasarım çeşitlerini tanımak.",
+        "tool": "Paint",
+        "uyarlama": "Yıllık plandaki Canva yerine Windows'taki Paint kullanılır; hesap ve internet gerekmez. Ürün Dedektifleri "
+                    "etkinliği tahtada, örnek ürünlerin çizimleriyle yapılır.",
+        "backup": "Bilgisayarlar açılmazsa önce-sonra fincan çizimi tahtada birlikte yapılır; dedektif tablosu tahtada doldurulur.",
+        "notebook": {
+            "kazanim": "İyi tasarımın özelliklerini (kullanılabilirlik, ergonomi, estetik) açıklar. Ürünleri bu ölçütlere göre değerlendirir.",
+            "etkinlik": "İyi ve kötü tasarım örnekleri incelendi, tasarım çeşitlerine değinildi. Ürün Dedektifleri etkinliğinde ürünler üç "
+                        "soruyla değerlendirildi; Paint'te kulpsuz fincan çizilip kulp eklenerek düzeltildi.",
+        },
+        "yol": ("4. yılda kendi ürününü kullanıcıya göre tasarlayacak. Bugün bir ürünün iyi olup olmadığına neye bakarak karar verildiğini öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Hiç itmen gereken bir kapıyı çektin mi?",
+             "lead": "Kapının üstünde “İTİNİZ” yazıyor ama kapıda çekmek için yapılmış bir kol var. Herkes önce çekiyor, sonra yazıyı görüyor.",
+             "question": "Bu kapıda sorun kapıyı kullanan kişide mi, yoksa tasarımda mı?",
+             "link": "Geçen hafta her eşyanın bir sorunu çözdüğünü gördük. Bugün iyi bir tasarımın nasıl olduğuna bakıyoruz.",
+             "svg": SVG["w2_kapi"]},
+            {"kind": "kavram", "no": 1, "name": "Kullanılabilirlik",
+             "definition": "Bir ürünün kolay anlaşılması ve kolay kullanılmasıdır. İyi tasarlanmış bir ürün, nasıl kullanılacağını "
+                           "kendisi gösterir; yazı okumaya gerek kalmaz.",
+             "examples": ["Kapıda düz bir plaka varsa itersin, kol varsa çekersin.",
+                          "Simgeli tuşları olan kumandayı ilk kez gören biri de kullanabilir."],
+             "ask": "Sınıfımızda kullanması kolay bir eşya hangisi?", "svg": SVG["w2_kullanim"]},
+            {"kind": "kavram", "no": 2, "name": "Ergonomi",
+             "definition": "Bir ürünün insan vücuduna uygun olmasıdır: ele oturması, yormaması, rahat kullanılması.",
+             "examples": ["Fare elin kavisine göre yapılır, el yorulmaz.",
+                          "Sandalye, oturunca ayakların yere basacağı yükseklikte olmalıdır."],
+             "ask": "Elini fareye koy: el yoruluyor mu, rahat mı?", "svg": SVG["w2_ergonomi"]},
+            {"kind": "kavram", "no": 3, "name": "Estetik",
+             "definition": "Bir ürünün renk, şekil ve görünüşüyle göze hoş gelmesidir. İnsan güzel bir eşyayı kullanmak ister; ama "
+                           "yalnız güzel olmak yetmez.",
+             "examples": ["Renkli, şık bir fincan göze hoş gelir.",
+                          "Kulpu yoksa sıcak çayda eli yakar: güzel ama kullanışsız."],
+             "ask": "Güzel ama kullanışsız bir eşya biliyor musun?", "svg": SVG["w2_estetik"]},
+            {"kind": "kavram", "no": 4, "name": "Tasarım Çeşitleri",
+             "definition": "Tasarım yalnız eşya yapmak değildir. Eşya, afiş, bina, telefon uygulaması ve kıyafet de tasarlanır.",
+             "examples": ["Ürün tasarımı: kalem, fincan. Grafik tasarım: afiş, kitap kapağı.",
+                          "Mimari: bina ve park. Dijital: uygulama ve oyun ekranı. Moda: kıyafet."],
+             "ask": "Bugün gördüğün bir grafik tasarım örneği söyler misin?", "svg": SVG["w2_cesit"]},
+            {"kind": "video", "title": "Mert'in Dedektif Günü",
+             "note": "İzlerken bakın: Mert hangi ürünlerde sorun buluyor, hangi üç soruyu soruyor?",
+             "ask": "Mert kulpsuz fincanda hangi sorunu buldu?"},
+            {"kind": "gorev", "no": 1, "title": "Ürün Dedektifleri",
+             "steps": ["Tahtadaki iki ürüne dedektif gibi bakın.",
+                       "Birinci soru: Kullanması kolay mı?",
+                       "İkinci soru: Vücuda uygun mu?",
+                       "Üçüncü soru: Göze hoş mu? Tabloya ✓ ya da ✗ koyalım."],
+             "svg": SVG["w2_dedektif"],
+             "note": "Her cevabın nedenini söyleyin: “Kulpu yok, çünkü...”"},
+            {"kind": "gorev", "no": 2, "title": "Paint'te Kötü Tasarımı Düzelt",
+             "steps": ["Paint'te kulpsuz bir fincan çiz ve boya.",
+                       "Seç aracıyla kopyala, yanına yapıştır.",
+                       "Kopyaya kulp ekle.",
+                       "Altlarına “önce ✗” ve “sonra ✓” yaz.",
+                       "Kaydet ve arkadaşına dedektif raporunu anlat."],
+             "svg": SVG["w2_paint"],
+             "note": "Fincan yerine başka bir kötü tasarım da seçebilirsin; önce-sonra düzeni aynı kalsın."},
+            {"kind": "kontrol",
+             "items": ["Kullanılabilirlik, ergonomi ve estetiği birer örnekle anlatabiliyorum.",
+                       "Bir ürünü üç dedektif sorusuyla değerlendirdim.",
+                       "Paint'te bir kötü tasarımı önce-sonra çizimiyle düzelttim.",
+                       "En az üç tasarım çeşidi sayabiliyorum."],
+             "extra": "Erken bitirdiysen: İTİNİZ yazan kollu kapıyı düzelt. Ne değiştirirdin?"},
+            {"kind": "gunluk",
+             "question": "Evinde güzel ama kullanışsız bir eşya var mı? Onu nasıl düzeltirdin?",
+             "closing": "Son söz: İyi tasarım kendini anlatır."},
+        ],
+        "kahoot": {"title": "Oturum 2 - İyi Tasarım Nedir?", "count": 20, "url": ""},
+        "video": "assets/tasarim-2-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr02(svg, box, grid, HANDLE, _ust):
+    s = _s02(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-2": {
+        "title": "Ürün Dedektifleri ve Paint'te Önce-Sonra",
+        "intro": "Bugün ürünlere dedektif gibi bakacak, Paint'te bir kötü tasarımı çizip düzelteceksin. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Dedektif ol",
+             "d": "Tahtadaki iki ürüne bak ve üç soruyu sor: Kullanması kolay mı? Vücuda uygun mu? Göze hoş mu? Cevaplarını söyle, tabloya yazalım.",
+             "stuck": "Ürünü elinde tuttuğunu düşün: rahat mı, eli yakar mı, nasıl açılır?",
+             "svg": s["dedektif"]},
+            {"t": "Paint'i aç",
+             "d": "Başlat düğmesine bas, “paint” yaz ve Enter'a bas.",
+             "stuck": "Paint açılmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Fincanı çiz",
+             "d": "Şekiller'den yamuğu ya da dikdörtgeni seç ve bir fincan gövdesi çiz. Kulp yok: bu bizim kötü tasarımımız.",
+             "stuck": "Yamuk ters çıktıysa Ctrl + Z ile geri al, aşağıdan yukarı sürükleyerek çiz.",
+             "svg": s["fincan"]},
+            {"t": "Boya",
+             "d": "Renk ile doldur aracını (boya kovası) seç, bir renk seç ve fincanın içine tıkla.",
+             "stuck": "Bütün sayfa boyandıysa çizginde boşluk var: Ctrl + Z, çizgiyi kapat, yeniden dene.",
+             "svg": s["boya"]},
+            {"t": "Seç ve kopyala",
+             "d": "Seç aracıyla fincanın çevresine bir çerçeve çiz. Ctrl + C ile kopyala, Ctrl + V ile yapıştır ve kopyayı sağa sürükle.",
+             "stuck": "Kopya sol üstte belirir; üzerine basılı tutup sürükle.",
+             "svg": s["kopya"]},
+            {"t": "Kulp ekle",
+             "d": "Sağdaki fincana kulp ekle: Şekiller'den ovali seç ve fincanın sağ yanına yarım bir halka çiz. Kalın çizgi seç.",
+             "stuck": "Çizgi kalınlığını Boyut düğmesinden seçebilirsin.",
+             "svg": s["kulp"]},
+            {"t": "Etiketle",
+             "d": "Metin aracıyla soldakinin üstüne “önce ✗ eli yakar”, sağdakinin üstüne “sonra ✓ kulp” yaz.",
+             "stuck": "✓ ve ✗ işaretleri yerine “doğru” ve “yanlış” da yazabilirsin.",
+             "svg": s["etiket"]},
+            {"t": "Başlık",
+             "d": "Sayfanın üstüne başlık yaz: “Kötü Tasarımı Düzelttim”. İki fincanın arasına bir ok çiz.",
+             "stuck": "Ok, Şekiller'in içinde.",
+             "svg": s["baslik"]},
+            {"t": "Kaydet",
+             "d": "Dosya → Farklı kaydet → PNG. Adı “hafta2-iyi-tasarim” olsun, Resimler klasörüne kaydet.",
+             "stuck": "Kaydet penceresinde soldan Resimler'i seç.",
+             "svg": s["kaydet"]},
+            {"t": "Dedektif raporu",
+             "d": "Sıra arkadaşına çizimini göster ve üç soruyu iki fincan için cevapla. Sonra o sana kendi raporunu anlatsın.",
+             "stuck": "“Kulpsuz fincan kolay değil, çünkü...” diye başla.",
+             "svg": s["rapor"]},
+        ],
+        "video": "assets/tasarim-2-paint.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Paint videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -7306,6 +7585,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses33())
     SESSIONS.update(_ses34())
     SESSIONS.update(_ses01())
+    SESSIONS.update(_ses02())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -7329,3 +7609,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr33(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr34(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr01(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr02(svg, box, grid, HANDLE, _ust))

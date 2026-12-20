@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1771,7 +1771,61 @@ def v1_paint():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint)}
+# ---------------------------------------------------------------- 2
+
+def v2_hikaye():
+    zem = cizgi(80, 500, 1200, 500, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Mert'in", "Dedektif Günü"))], "Mert bugün eşyalara dedektif gibi bakıyor."),
+        (S, [(0, zem), (0, _kapi(200, 140, 2.0, True, "İTİNİZ", 5)), (0.4, _insan(620, 500, 1.6)),
+             (1.2, _balon(720, 80, 420, 110, 680, 250, "#111", 5)), (1.4, tx(930, 125, "Yazı it diyor,", 32, "#111", True)),
+             (1.8, tx(930, 165, "kol çek diyor!", 32, "#dc2626", True))],
+         "Okul kapısında “İTİNİZ” yazıyordu ama kapıda bir kol vardı.\nMert önce çekti. Sorun Mert'te değil, tasarımdaydı."),
+        (S, [(0, _fincan(260, 470, 3.0, False, "#f9a8d4", 6, True)), (0.6, tx(360, 535, "Ah, sıcak!", 36, "#dc2626", True)),
+             (2.2, _fincan(760, 470, 3.0, True, "#f9a8d4", 6, True)), (2.6, tx(860, 540, "kulp: el yanmaz ✓", 32, "#16a34a", True))],
+         "Kulpsuz fincan çok güzeldi ama sıcak çayda eli yaktı.\nKulplu fincan hem güzel hem kullanışlıydı."),
+        (S, [(0, _fare(380, 300, 2.6, True, 6)), (0.4, tx(380, 520, "köşeli: el yorulur", 32, "#dc2626", True)),
+             (1.8, _fare(880, 300, 2.6, False, 6)), (2.2, tx(880, 520, "kavisli: ele oturur", 32, "#16a34a", True))],
+         "Bilgisayardaki fareye baktı: elinin şekline göre kavisliydi.\nKöşeli olsaydı eli çabuk yorulurdu. Buna ergonomi denir."),
+        (S, [(0, _cesitler(160, 140, 2.2, 6)), (2.4, tx(640, 80, "Tasarım her yerde", 38, "#b45309", True))],
+         "Sonra tasarımın her yerde olduğunu fark etti:\neşyada, afişte, binada, telefonda ve kıyafette."),
+        (S, [(0, tx(640, 120, "Mert'in üç sorusu", 38, "#b45309", True)),
+             (0.6, tx(640, 220, "1. Kullanması kolay mı?", 36, "#111", True)), (1.2, tx(640, 290, "2. Vücuda uygun mu?", 36, "#111", True)),
+             (1.8, tx(640, 360, "3. Göze hoş mu?", 36, "#111", True)), (2.8, tx(640, 470, "İyi tasarım kendini anlatır.", 40, "#16a34a", True))],
+         "Mert artık her ürüne bu üç soruyu soruyor.\nMert'in sözü: İyi tasarım kendini anlatır."),
+    ]
+
+
+def v2_paint():
+    return [
+        (S, [(0, baslik("Paint'te", "Kötü Tasarımı Düzelt", "şekil + boya + kopyala"))], "Kulpsuz bir fincanı çizip düzelteceğiz."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "1. FİNCANI ÇİZ", 28, "#111", True)),
+             (0.8, '<path d="M 300 260 L 520 260 L 495 500 L 325 500 Z" fill="none" stroke="#111" stroke-width="6"/>'),
+             (1.8, tx(860, 330, "Şekiller: yamuk", 32, "#c2410c", True))],
+         "Paint'i aç. Şekiller'den yamuğu seç\nve bir fincan gövdesi çiz."),
+        (S, [(0, _pw("kova")), (0, tx(640, 42, "2. BOYA", 28, "#111", True)),
+             (0, '<path d="M 300 260 L 520 260 L 495 500 L 325 500 Z" fill="none" stroke="#111" stroke-width="6"/>'),
+             (1.2, _fincan(300, 500, 3.43, False, "#93c5fd", 6)), (1.6, tx(860, 330, "renk seç, içine tıkla", 30, "#c2410c", True))],
+         "Renk ile doldur aracını seç,\nbir renk seç ve fincanın içine tıkla."),
+        (S, [(0, _pw("sec")), (0, tx(640, 42, "3. SEÇ, KOPYALA, YAPIŞTIR", 28, "#111", True)),
+             (0, _fincan(240, 500, 3.0, False, "#93c5fd", 6)),
+             (0.8, kutu(220, 270, 240, 250, "#2563eb", 4, "none", "14 10")),
+             (1.8, _fincan(700, 500, 3.0, False, "#93c5fd", 6)), (1.8, ok(480, 400, 680, 400, "#16a34a", 7)),
+             (2.2, tx(580, 245, "Ctrl + C · Ctrl + V", 28, "#16a34a", True))],
+         "Seç aracıyla fincanı çerçevele. Ctrl + C, Ctrl + V\nile kopyala ve kopyayı sağa sürükle."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "4. KULP EKLE", 28, "#111", True)),
+             (0, _fincan(240, 500, 3.0, False, "#93c5fd", 6)), (0, _fincan(700, 500, 3.0, False, "#93c5fd", 6)),
+             (1.2, _fincan(700, 500, 3.0, True, "#93c5fd", 6)), (1.8, tx(1010, 300, "oval, kalın", 28, "#c2410c", True))],
+         "Sağdaki fincana kulp ekle:\nŞekiller'den oval, kalın çizgi."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "5. ETİKETLE VE KAYDET", 28, "#111", True)),
+             (0, _fincan(240, 500, 3.0, False, "#93c5fd", 6)), (0, _fincan(700, 500, 3.0, True, "#93c5fd", 6)),
+             (0.6, tx(335, 250, "önce ✗", 34, "#dc2626", True)), (1.0, tx(795, 250, "sonra ✓", 34, "#16a34a", True)),
+             (2.2, tx(640, 535, "Kaydet: hafta2-iyi-tasarim.png", 26, "#111", True))],
+         "Metin aracıyla “önce ✗” ve “sonra ✓” yaz.\nDosya → Farklı kaydet → PNG: hafta2-iyi-tasarim."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
