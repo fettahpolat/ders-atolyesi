@@ -1483,8 +1483,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 1-9 ve 13 sonrası (şimdilik 1-5, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-5 ve 13-34; html'nin
+- Tasarım 1-9 ve 13 sonrası (şimdilik 1-6, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-6 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1532,6 +1532,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 6: SCAMPER ile Yaratıcı Düşünme** (`kaynak/tasarim_data.py`, `kaynak/tasarim_video.py`,
+  `kaynak/anlama_data.py`): tahta akışı (SCAMPER, S Yer değiştir, C Birleştir, A Uyarla), 45 sn "Zeynep'in Hibrit Nesnesi"
+  videosu, kart ya da zar yerine 1-6 arası sayılarla tahtadaki iki listeden kura yapılan "Nesne Hibritleri" etkinliği,
+  Paint'te hibrit nesne (`_sems`, `_fener`, `_hibrit06`, `_harf`, `_SCAMPER`, `_KURA06`; çiz, Seç ile taşı, Döndür; 10
+  adımlı öğrenci sayfası + 45 sn Paint videosu), konu kontrolü, defter metni. 7. oturumla aynı haftada işlendiği
+  uyarlama notunda yazılı.
 
 - **2026-12-20** · **Öğrenci: 50 dakikalık oturum, tahtada kura/kalem yok, yalnız kendi dersi** (`js/site.js`,
   `js/ogrenci.js`, `css/site.css`, `supabase/27_ogrenci_oturum_50dk.sql`): öğrenci girişi 50 dakika sonra kendiliğinden

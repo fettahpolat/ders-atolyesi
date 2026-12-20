@@ -8325,6 +8325,287 @@ def _ogr05(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 6
+_SCAMPER = (("S", "Yer değiştir"), ("C", "Birleştir"), ("A", "Uyarla"), ("M", "Büyüt, küçült"),
+            ("P", "Başka işte kullan"), ("E", "Çıkar"), ("R", "Ters çevir"))
+_KURA06 = (("kalem", "şemsiye", "çanta", "ayakkabı", "bardak", "saat"),
+           ("el feneri", "hoparlör", "mıknatıs", "tekerlek", "bitki", "yastık"))
+
+
+def _sems(cx, ty, r, fill="#93c5fd", lw=3):
+    """Şemsiye: kubbe (ty kubbenin tepesi), sap ve kıvrık kulp."""
+    return (f'<path d="M {cx - r} {ty + r * 0.75:.1f} Q {cx} {ty - r * 0.75:.1f} {cx + r} {ty + r * 0.75:.1f} Z" fill="{fill}" stroke="#111" stroke-width="{lw}"/>'
+            f'<line x1="{cx}" y1="{ty:.1f}" x2="{cx}" y2="{ty + r * 1.7:.1f}" stroke="#111" stroke-width="{lw}"/>'
+            f'<path d="M {cx} {ty + r * 1.7:.1f} q 0 {r * 0.28:.1f} {-r * 0.24:.1f} {r * 0.28:.1f} q {-r * 0.2:.1f} 0 {-r * 0.2:.1f} {-r * 0.16:.1f}" fill="none" stroke="#111" stroke-width="{lw}"/>')
+
+
+def _fener(x, y, k=1.0, aci=0, isik=True, lw=3):
+    """El feneri: (x, y) gövdenin sol orta noktası, sağa bakar; aci derece döndürür."""
+    s = ""
+    if isik:
+        s += (f'<path d="M {x + 78 * k:.1f} {y - 15 * k:.1f} L {x + 150 * k:.1f} {y - 38 * k:.1f} L {x + 150 * k:.1f} {y + 38 * k:.1f} '
+              f'L {x + 78 * k:.1f} {y + 15 * k:.1f} Z" fill="#fef08a" stroke="#eab308" stroke-width="{max(1, lw - 1)}"/>')
+    s += (f'<rect x="{x}" y="{y - 10 * k:.1f}" width="{60 * k:.1f}" height="{20 * k:.1f}" rx="{4 * k:.1f}" fill="#475569" stroke="#111" stroke-width="{lw}"/>'
+          f'<path d="M {x + 60 * k:.1f} {y - 10 * k:.1f} L {x + 78 * k:.1f} {y - 17 * k:.1f} L {x + 78 * k:.1f} {y + 17 * k:.1f} L {x + 60 * k:.1f} {y + 10 * k:.1f} Z" fill="#94a3b8" stroke="#111" stroke-width="{lw}"/>'
+          f'<rect x="{x + 22 * k:.1f}" y="{y - 5 * k:.1f}" width="{12 * k:.1f}" height="{10 * k:.1f}" fill="#dc2626"/>')
+    return f'<g transform="rotate({aci} {x} {y})">{s}</g>' if aci else s
+
+
+def _hibrit06(cx, ty, r, fill="#93c5fd", lw=3):
+    """Fenerli şemsiye: şemsiyenin sapına aşağı ve öne bakan fener."""
+    return _sems(cx, ty, r, fill, lw) + _fener(cx, ty + r * 1.05, r / 95, 35, True, lw)
+
+
+def _harf(x, y, s, harf, ad, vurgu=True, size=None):
+    size = size or s * 0.55
+    return (f'<rect x="{x}" y="{y}" width="{s}" height="{s}" rx="{s * 0.12:.1f}" fill="{"#fed7aa" if vurgu else "#f5f5f4"}" '
+            f'stroke="{"#c2410c" if vurgu else "#a8a29e"}" stroke-width="3"/>'
+            + _t(round(x + s / 2, 1), round(y + s * 0.7, 1), harf, round(size, 1), "#111" if vurgu else "#a8a29e", True))
+
+
+SVG["w6_acilis"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kalem ile el feneri birleşince ışıklı kalem olur">'
+    + _altigen_kalem(20, 60, 90, 18) + _t(70, 115, "kalem", 14, "#111", True)
+    + _t(162, 80, "+", 30, "#111", True)
+    + _fener(185, 69, 0.75, 0, False) + _t(215, 115, "el feneri", 14, "#111", True)
+    + _t(272, 80, "=", 30, "#111", True)
+    + _altigen_kalem(300, 60, 70, 18) + _fener(300, 52, 0.4, 0, True)
+    + _t(370, 115, "ışıklı kalem", 14, "#16a34a", True)
+    + _t(235, 180, "Karanlıkta da yazabilirim!", 16, "#b45309", True)
+    + '</svg>')
+
+SVG["w6_scamper"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="SCAMPER: yedi soru, bugün S, C ve A">'
+    + "".join(_harf(12 + i * 64, 40, 56, h, a, i < 3) for i, (h, a) in enumerate(_SCAMPER))
+    + _t(40, 115, "Yer", 11, "#111", True) + _t(40, 129, "değiştir", 11, "#111", True)
+    + _t(104, 115, "Birleştir", 11, "#111", True) + _t(168, 115, "Uyarla", 11, "#111", True)
+    + _t(235, 170, "Bugün ilk üç harf: S, C, A", 17, "#c2410c", True)
+    + _t(235, 200, "Diğerlerini ileride kullanacağız.", 13, "#7d746a")
+    + '</svg>')
+
+SVG["w6_s"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Yer değiştir: kumaşın yerine şeffaf plastik">'
+    + _sems(110, 50, 80, "#2563eb") + _t(110, 220, "kumaş: önünü göremez", 13, "#7d746a", True)
+    + _ok(205, 110, 255, 110, "#16a34a", 5)
+    + _sems(350, 50, 80, "#e0f2fe")
+    + _t(350, 220, "şeffaf: önünü görür", 13, "#16a34a", True)
+    + '</svg>')
+
+SVG["w6_c"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Birleştir: kalem ve silgi, silgili kalem olur">'
+    + _altigen_kalem(20, 90, 100, 22) + _t(80, 150, "kalem", 14, "#111", True)
+    + _t(170, 108, "+", 30, "#111", True)
+    + '<rect x="195" y="88" width="40" height="26" rx="4" fill="#fbcfe8" stroke="#111" stroke-width="3"/>' + _t(215, 150, "silgi", 14, "#111", True)
+    + _t(260, 108, "=", 30, "#111", True)
+    + '<rect x="285" y="90" width="28" height="22" rx="3" fill="#fbcfe8" stroke="#111" stroke-width="3"/>'
+    + '<rect x="311" y="88" width="10" height="26" fill="#a8a29e" stroke="#111" stroke-width="2"/>'
+    + _altigen_kalem(321, 90, 95, 22)
+    + _t(370, 150, "silgili kalem", 14, "#16a34a", True)
+    + '</svg>')
+
+SVG["w6_a"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Uyarla: dikenli tohumdan cırt cırt bant">'
+    + '<circle cx="110" cy="100" r="40" fill="#a16207" stroke="#111" stroke-width="3"/>'
+    + "".join(f'<path d="M {110 + 40 * c:.1f} {100 + 40 * s:.1f} l {14 * c:.1f} {14 * s:.1f} l {-6 * s:.1f} {6 * c:.1f}" fill="none" stroke="#111" stroke-width="3"/>'
+              for c, s in ((1, 0), (0.7, 0.7), (0, 1), (-0.7, 0.7), (-1, 0), (-0.7, -0.7), (0, -1), (0.7, -0.7)))
+    + _t(110, 185, "tüye yapışan tohum", 13, "#7d746a", True)
+    + _ok(190, 100, 250, 100, "#16a34a", 5)
+    + '<rect x="270" y="60" width="170" height="36" fill="#fca5a5" stroke="#111" stroke-width="3"/>'
+    + "".join(f'<path d="M {280 + i * 14} 96 q 0 12 6 12" fill="none" stroke="#111" stroke-width="2"/>' for i in range(11))
+    + '<rect x="270" y="116" width="170" height="36" fill="#93c5fd" stroke="#111" stroke-width="3"/>'
+    + "".join(f'<circle cx="{282 + i * 14}" cy="112" r="4" fill="none" stroke="#111" stroke-width="2"/>' for i in range(11))
+    + _t(355, 185, "cırt cırt bant", 14, "#16a34a", True)
+    + '</svg>')
+
+SVG["w6_kura"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tahtada iki liste, kurayla birer nesne">'
+    + '<rect x="15" y="10" width="440" height="210" rx="6" fill="#14532d" stroke="#111" stroke-width="4"/>'
+    + "".join(_t(60 + j * 210, 40 + i * 28, f"{i + 1}. {n}", 14, "#f5f5f4", False, "start")
+              for j, liste in enumerate(_KURA06) for i, n in enumerate(liste))
+    + '<ellipse cx="100" cy="63" rx="50" ry="13" fill="none" stroke="#fde68a" stroke-width="3"/>'
+    + '<ellipse cx="312" cy="35" rx="56" ry="13" fill="none" stroke="#fde68a" stroke-width="3"/>'
+    + _t(235, 210, "sıra arkadaşın 1-6 arası iki sayı söyler", 13, "#fde68a", True)
+    + '</svg>')
+
+SVG["w6_paint"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Paint: fenerli şemsiye">'
+    + _paint(15, 10, 440, 210, "sec", "hibrit - Paint")
+    + _hibrit06(150, 80, 50)
+    + _t(330, 120, "Fenerli Şemsiye", 17, "#111", True)
+    + _t(330, 150, "karanlıkta yolu aydınlatır", 12, "#7d746a", True)
+    + '</svg>')
+
+
+def _s06(svg, box, grid, HANDLE, _ust):
+    P = lambda v=None, b="Adsız - Paint": _paint(20, 10, 600, 320, v, b, 1.3)
+    sems = _sems(170, 115, 85)
+    fener_yan = _fener(380, 185, 0.9, 0, False)
+    hib = _hibrit06(170, 115, 85)
+    return {
+        "sca": svg("".join(_harf(40 + i * 200, 40, 160, h, a) + _t(120 + i * 200, 240, a, 22, "#111", True)
+                           for i, (h, a) in enumerate(_SCAMPER[:3]))
+                   + _t(320, 290, "Bir nesneyi değiştirmek için üç soru", 18, "#7d746a"), alt="S, C, A"),
+        "kura": svg('<rect x="30" y="20" width="580" height="290" rx="8" fill="#14532d" stroke="#111" stroke-width="5"/>'
+                    + "".join(_t(80 + j * 290, 70 + i * 38, f"{i + 1}. {n}", 21, "#f5f5f4", False, "start")
+                              for j, liste in enumerate(_KURA06) for i, n in enumerate(liste))
+                    + '<ellipse cx="134" cy="101" rx="68" ry="18" fill="none" stroke="#fde68a" stroke-width="4"/>'
+                    + '<ellipse cx="428" cy="63" rx="82" ry="18" fill="none" stroke="#fde68a" stroke-width="4"/>'
+                    + _t(320, 296, "“2 ve 1” → şemsiye + el feneri", 19, "#fde68a", True), alt="Kurayla iki nesne"),
+        "isim": svg(_sems(90, 60, 55) + _t(190, 110, "+", 40, "#111", True) + _fener(230, 100, 0.8, 0, False)
+                    + _t(380, 110, "=", 40, "#111", True)
+                    + '<rect x="410" y="55" width="200" height="110" rx="12" fill="#bbf7d0" stroke="#16a34a" stroke-width="4"/>'
+                    + _t(510, 100, "Fenerli", 22, "#111", True) + _t(510, 132, "Şemsiye", 22, "#111", True)
+                    + _t(320, 240, "Ne işe yarar? Karanlıkta yolu aydınlatır,", 19, "#111")
+                    + _t(320, 272, "arabalar seni uzaktan görür.", 19, "#111"), alt="Birleştir ve isim ver"),
+        "semsiye": svg(P("sekil") + sems + _t(460, 190, "yay + çizgi", 20, "#c2410c", True)
+                       + _t(460, 220, "kova ile mavi", 18, "#7d746a", True), alt="Şemsiyeyi çizmek"),
+        "fener": svg(P("sekil") + sems + fener_yan + _t(440, 290, "dikdörtgen + yamuk", 20, "#c2410c", True), alt="Feneri çizmek"),
+        "tasi": svg(P("sec") + sems + fener_yan
+                    + '<rect x="370" y="165" width="85" height="40" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 5"/>'
+                    + _ok(365, 185, 200, 205, "#2563eb", 4)
+                    + _t(470, 290, "Seç → sürükle", 20, "#c2410c", True), alt="Feneri taşımak"),
+        "dondur": svg(P("sec") + sems + _fener(170, 205, 0.9, 35, False)
+                      + _t(460, 170, "Döndür", 22, "#c2410c", True) + _t(460, 200, "ya da köşeden çevir", 17, "#7d746a", True), alt="Döndürmek"),
+        "etiket": svg(P("metin") + hib + _t(440, 130, "Fenerli Şemsiye", 24, "#111", True)
+                      + _ok(330, 255, 260, 255, "#16a34a", 4) + _t(340, 261, "ışık", 18, "#16a34a", True, "start")
+                      + _t(440, 290, "Ad + oklar + kısa açıklama", 17, "#7d746a", True), alt="Ad ve etiketler"),
+        "gelistir": svg(P("kova") + _hibrit06(170, 115, 85, "#e0f2fe") + _t(440, 150, "S: kumaş yerine", 21, "#c2410c", True)
+                        + _t(440, 180, "şeffaf plastik", 21, "#c2410c", True) + _t(440, 220, "önünü görürsün", 17, "#7d746a", True),
+                        alt="S ile geliştirmek"),
+        "kaydet": _kaydet(svg, "hafta6-hibrit"),
+    }
+
+
+def _ses06():
+    return {"tasarim-6": {
+        "course": "tasarim", "no": 6,
+        "title": "SCAMPER ile Yaratıcı Düşünme",
+        "aim": "SCAMPER'ın var olan bir nesneden yeni fikir çıkarmak için sorulan sorular olduğunu açıklamak; Yer değiştir, "
+               "Birleştir ve Uyarla sorularıyla bir nesneyi geliştirmek ve kurayla gelen iki nesneden yeni bir ürün tasarlamak.",
+        "tool": "Paint",
+        "uyarlama": "Kura için kart ya da zar yerine öğrenciler 1-6 arasında sayı söyler; nesneler tahtadaki iki listeden seçilir. "
+                    "Bu oturum 7. oturumla aynı haftada işlendi; iki oturum da kendi 30+30 dakikasına sığacak şekilde hazırlandı.",
+        "backup": "Bilgisayarlar açılmazsa öğrenciler hibrit nesnelerini defterlerine çizer, adını ve ne işe yaradığını yazar.",
+        "notebook": {
+            "kazanim": "SCAMPER tekniğinin Yer değiştir, Birleştir ve Uyarla sorularını açıklar ve bir nesneye uygular.",
+            "etkinlik": "SCAMPER'ın ilk üç harfi örneklerle konuşuldu. “Nesne Hibritleri” etkinliğinde kurayla gelen iki nesne "
+                        "birleştirilip yeni bir ürün düşünüldü. Öğrenciler hibrit nesnelerini Paint'te çizip adlandırdı.",
+        },
+        "yol": ("4. yılda projesini geliştirirken var olan çözümleri değiştirecek. Bugün bir nesneyi değiştirmenin yollarını öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Kalem ile el feneri birleşse?",
+             "lead": "Bir kalem ve bir el feneri düşünün. İkisini birleştirince ucunda ışığı olan bir kalem çıkar; karanlıkta da "
+                     "yazabilirsiniz.",
+             "question": "Sıranın üstündeki iki eşyayı birleştirsen ne çıkardı?",
+             "link": "Geçen hafta sıfırdan çok fikir ürettik. Bugün var olan bir nesneyi değiştirerek yeni fikirler bulacağız.",
+             "svg": SVG["w6_acilis"]},
+            {"kind": "kavram", "no": 1, "name": "SCAMPER",
+             "definition": "SCAMPER, var olan bir nesneden yeni fikir çıkarmak için sorduğumuz soruların listesidir. Her harf bir "
+                           "sorudur. Bugün ilk üç harfi öğreniyoruz: S, C ve A.",
+             "examples": ["S: Yer değiştir. C: Birleştir. A: Uyarla.",
+                          "Bir ürünü bu sorularla değiştirince ortaya yeni bir ürün çıkar."],
+             "ask": "Kullandığın eşyalardan hangisi başka bir eşyanın değiştirilmiş hâli olabilir?", "svg": SVG["w6_scamper"]},
+            {"kind": "kavram", "no": 2, "name": "S: Yer Değiştir",
+             "definition": "Nesnenin bir parçasının ya da malzemesinin yerine başka bir şey koyarız. Soru: “Bunun yerine ne "
+                           "kullanabilirim?”",
+             "examples": ["Şemsiyenin kumaşı yerine şeffaf plastik: yağmurda önünü görürsün.",
+                          "Bardağın camı yerine plastik: düşünce kırılmaz."],
+             "ask": "Okul çantanın kumaşı yerine ne kullanılsa daha iyi olurdu?", "svg": SVG["w6_s"]},
+            {"kind": "kavram", "no": 3, "name": "C: Birleştir",
+             "definition": "İki nesneyi ya da iki özelliği bir araya getiririz. Soru: “Bunu neyle birleştirebilirim?”",
+             "examples": ["Kalem ile silgi birleşti: silgili kalem.",
+                          "Telefon ile fotoğraf makinesi birleşti: kameralı telefon."],
+             "ask": "Su şişesini neyle birleştirirdin?", "svg": SVG["w6_c"]},
+            {"kind": "kavram", "no": 4, "name": "A: Uyarla",
+             "definition": "Başka bir yerde, doğada ya da başka bir üründe işe yarayan bir fikri kendi nesnemize uyarlarız. Soru: "
+                           "“Bu fikir başka nerede kullanılıyor?”",
+             "examples": ["Köpeğin tüyüne yapışan dikenli tohumdan cırt cırt bant yapıldı.",
+                          "Karanlıkta parlayan kedi gözünden yol kenarındaki reflektörler yapıldı."],
+             "ask": "Doğada gördüğün hangi şey bir ürüne fikir verebilir?", "svg": SVG["w6_a"]},
+            {"kind": "video", "title": "Zeynep'in Hibrit Nesnesi",
+             "note": "İzlerken bakın: Zeynep hangi iki nesneyi birleştiriyor, sonra S ve A ile neyi değiştiriyor?",
+             "ask": "Zeynep S harfiyle neyi değiştirdi?"},
+            {"kind": "gorev", "no": 1, "title": "Nesne Hibritleri",
+             "steps": ["Tahtadaki iki listeye bak.",
+                       "Sıra arkadaşın 1-6 arası iki sayı söylesin; her listeden bir nesne gelir.",
+                       "İki nesneyi birleştir ve yeni ürüne bir ad ver.",
+                       "Ne işe yaradığını tek cümleyle sınıfa söyle."],
+             "svg": SVG["w6_kura"],
+             "note": "Garip bir eşleşme gelirse daha iyi: en çılgın hibritler en çok konuşulanlardır."},
+            {"kind": "gorev", "no": 2, "title": "Paint'te Hibrit Nesne",
+             "steps": ["Kurayla gelen ilk nesneyi şekillerle çiz.",
+                       "İkinci nesneyi yanına çiz.",
+                       "Seç aracıyla birini taşıyıp diğerine ekle; gerekirse döndür.",
+                       "Ürüne ad ver, oklarla parçalarını göster.",
+                       "S ya da A ile bir şeyini daha geliştir; kaydet."],
+             "svg": SVG["w6_paint"],
+             "note": "Örnek: şemsiye + el feneri = Fenerli Şemsiye."},
+            {"kind": "kontrol",
+             "items": ["SCAMPER'ın ne işe yaradığını söyleyebiliyorum.",
+                       "S, C ve A harflerinin anlamını biliyorum.",
+                       "Kurayla gelen iki nesneden yeni bir ürün düşündüm.",
+                       "Hibrit nesnemi Paint'te çizip adlandırdım."],
+             "extra": "Erken bitirdiysen: aynı hibrite C ile üçüncü bir nesne ekle."},
+            {"kind": "gunluk",
+             "question": "Evdeki hangi eşyayı S, C ya da A ile değiştirmek isterdin? Nasıl?",
+             "closing": "Son söz: Yeni fikirler bazen eski şeylerin içinde saklıdır."},
+        ],
+        "kahoot": {"title": "Oturum 6 - SCAMPER", "count": 20, "url": ""},
+        "video": "assets/tasarim-6-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr06(svg, box, grid, HANDLE, _ust):
+    s = _s06(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-6": {
+        "title": "Nesne Hibritleri ve SCAMPER",
+        "intro": "Bugün kurayla gelen iki nesneyi birleştirip yeni bir ürün tasarlayacak ve Paint'te çizeceksin. Takılırsan "
+                 "parmak kaldır.",
+        "steps": [
+            {"t": "S, C, A'yı hatırla",
+             "d": "S: Yer değiştir, bir parçanın yerine başka bir şey koy. C: Birleştir, iki şeyi bir araya getir. A: Uyarla, başka "
+                  "yerdeki bir fikri kullan.",
+             "stuck": "Silgili kalem C'ye, cırt cırt bant A'ya örnektir.",
+             "svg": s["sca"]},
+            {"t": "Kurayla iki nesne",
+             "d": "Sıra arkadaşın 1'den 6'ya kadar iki sayı söylesin. Tahtadaki ilk listeden birinci sayıyı, ikinci listeden ikinci "
+                  "sayıyı al.",
+             "stuck": "“2 ve 1” derse: şemsiye ve el feneri.",
+             "svg": s["kura"]},
+            {"t": "Birleştir ve ad ver",
+             "d": "İki nesne birleşince ne olur? Yeni ürününe bir ad ver ve ne işe yaradığını düşün.",
+             "stuck": "“... ile ... birleşince ... yapabilen bir ... olur” diye cümle kur.",
+             "svg": s["isim"]},
+            {"t": "İlk nesneyi çiz",
+             "d": "Paint'i aç. Şekiller'den uygun şekilleri seçerek ilk nesneyi çiz; kova ile boya.",
+             "stuck": "Şemsiye için yay ve düz çizgi, çanta için dikdörtgen kullanabilirsin.",
+             "svg": s["semsiye"]},
+            {"t": "İkinci nesneyi çiz",
+             "d": "İkinci nesneyi ilkinin yanına, boş bir yere çiz ve boya.",
+             "stuck": "El feneri: bir dikdörtgen ve ucunda küçük bir yamuk.",
+             "svg": s["fener"]},
+            {"t": "Seç ve taşı",
+             "d": "Seç aracıyla ikinci nesnenin etrafını seç. Seçimi sürükleyip ilk nesneye ekle.",
+             "stuck": "Seçimi bırakmadan önce yerini iyi ayarla; yanlış olursa Ctrl+Z.",
+             "svg": s["tasi"]},
+            {"t": "Gerekirse döndür",
+             "d": "Seçim duruyorken Döndür düğmesine bas ya da seçimin köşesinden çevir. Nesne istediğin yöne baksın.",
+             "stuck": "Döndür düğmesi Resim bölümündedir.",
+             "svg": s["dondur"]},
+            {"t": "Ad ve oklar",
+             "d": "Metin aracıyla ürünün adını yaz. Oklarla parçalarını göster ve ne işe yaradığını kısaca yaz.",
+             "stuck": "Ok şekli Şekiller listesindedir.",
+             "svg": s["etiket"]},
+            {"t": "S ya da A ile geliştir",
+             "d": "Ürününde bir şeyi daha değiştir: S ile bir malzemenin yerine başka bir şey koy ya da A ile doğadan bir fikir ekle.",
+             "stuck": "Fenerli şemsiyenin kumaşını şeffaf yapınca önünü görürsün: bu S'dir.",
+             "svg": s["gelistir"]},
+            {"t": "Kaydet",
+             "d": "Dosya → Farklı kaydet → PNG. Adı “hafta6-hibrit” olsun, Resimler klasörüne kaydet.",
+             "stuck": "Kaydet penceresinde soldan Resimler'i seç.",
+             "svg": s["kaydet"]},
+        ],
+        "video": "assets/tasarim-6-paint.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Paint videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -8353,6 +8634,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses03())
     SESSIONS.update(_ses04())
     SESSIONS.update(_ses05())
+    SESSIONS.update(_ses06())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -8380,3 +8662,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr03(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr04(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr05(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr06(svg, box, grid, HANDLE, _ust))

@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5, _alcili, _canta, _empati_harita, _EMPATI04, _not, _FIKIR05, _KURAL05, _gruplar05
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5, _alcili, _canta, _empati_harita, _EMPATI04, _not, _FIKIR05, _KURAL05, _gruplar05, _sems, _fener, _hibrit06, _KURA06
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1981,7 +1981,69 @@ def v5_paint():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint), 5: (v5_hikaye, v5_paint)}
+def _kura_v(isaret=True):
+    s = kutu(160, 40, 960, 470, "#111", 6, "#14532d", rx=10)
+    for j, liste in enumerate(_KURA06):
+        for i, n in enumerate(liste):
+            s += tx(260 + j * 460, 105 + i * 62, f"{i + 1}. {n}", 34, "#f5f5f4", False, "start")
+    if isaret:
+        s += ('<ellipse cx="342" cy="155" rx="105" ry="30" fill="none" stroke="#fde68a" stroke-width="6"/>'
+              '<ellipse cx="818" cy="93" rx="125" ry="30" fill="none" stroke="#fde68a" stroke-width="6"/>')
+    return s
+
+
+def _serit(cx, ty, r):
+    return f'<line x1="{cx - r}" y1="{ty + r * 0.75:.1f}" x2="{cx + r}" y2="{ty + r * 0.75:.1f}" stroke="#f97316" stroke-width="12" stroke-dasharray="22 12"/>'
+
+
+def v6_hikaye():
+    return [
+        (S, [(0, baslik("Zeynep'in", "Hibrit Nesnesi"))], "Zeynep bugün iki nesneyi birleştirip yeni bir ürün yapacak."),
+        (S, [(0, _kura_v(False)), (1.2, _kura_v(True))], "Sıra arkadaşı “2 ve 1” dedi.\nKuradan şemsiye ve el feneri çıktı."),
+        (S, [(0, _sems(230, 150, 120)), (0.5, tx(420, 300, "+", 80, "#111", True)), (0.8, _fener(480, 280, 1.4, 0, False)),
+             (1.6, kutu(760, 200, 400, 180, "#16a34a", 6, "#bbf7d0", rx=20)), (1.8, tx(960, 280, "Fenerli", 46, "#111", True)),
+             (1.8, tx(960, 340, "Şemsiye", 46, "#111", True))],
+         "C ile ikisini birleştirdi:\nkaranlıkta yolu aydınlatan Fenerli Şemsiye."),
+        (S, [(0, _hibrit06(380, 120, 150, "#2563eb", 6)), (0.8, ok(620, 300, 700, 300, "#16a34a", 8)),
+             (1.2, _hibrit06(920, 120, 150, "#e0f2fe", 6)), (1.8, tx(920, 80, "S: şeffaf plastik", 34, "#c2410c", True))],
+         "S ile kumaşın yerine şeffaf plastik koydu;\nartık yağmurda önünü görüyor."),
+        (S, [(0, _hibrit06(520, 120, 150, "#e0f2fe", 6)), (0.8, _serit(520, 120, 150)),
+             (1.4, daire(970, 220, 30, "#111", 5, "#fde047")), (1.4, daire(1070, 220, 30, "#111", 5, "#fde047")),
+             (1.4, tx(1020, 310, "kedi gözü", 30, "#111", True)), (1.8, tx(1020, 360, "A: ışığı yansıtır", 30, "#c2410c", True))],
+         "A ile kedi gözünden fikir aldı:\nkenarına ışığı yansıtan şeritler ekledi."),
+        (S, [(0, kutu(0, 0, 1280, 560, "#1e293b", 0, "#1e293b")), (0, _hibrit06(420, 110, 150, "#e0f2fe", 6)), (0, _serit(420, 110, 150)),
+             (0.8, tx(900, 260, "Akşam yağmurunda", 40, "#fde68a", True)), (1.2, tx(900, 320, "güvenle yürü.", 40, "#fde68a", True))],
+         "Bir şemsiye ve bir fenerden yeni bir ürün çıktı.\nYeni fikirler bazen eski şeylerin içinde saklıdır."),
+    ]
+
+
+def v6_paint():
+    sm = _sems(420, 240, 120, "#93c5fd", 5)
+    fy = _fener(720, 360, 1.3, 0, False, 5)
+    return [
+        (S, [(0, baslik("Paint'te", "Hibrit Nesne", "çiz · seç · taşı · döndür"))], "İki nesneyi Paint'te çizip birleştireceğiz."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "1. İLK NESNE", 28, "#111", True)), (0.6, sm),
+             (1.6, tx(880, 300, "yay + çizgi", 34, "#c2410c", True))],
+         "Şekiller'den yay ve çizgiyle şemsiyeyi çiz;\nkova ile boya."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "2. İKİNCİ NESNE", 28, "#111", True)), (0, sm), (0.6, fy),
+             (1.6, tx(880, 470, "dikdörtgen + yamuk", 32, "#c2410c", True))],
+         "Yanına el fenerini çiz:\nbir dikdörtgen ve ucunda küçük bir yamuk."),
+        (S, [(0, _pw("sec")), (0, tx(640, 42, "3. SEÇ VE TAŞI", 28, "#111", True)), (0, sm), (0, fy),
+             (0.5, kutu(705, 325, 130, 70, "#2563eb", 4, dash="12 8")), (1.2, ok(700, 380, 450, 400, "#2563eb", 6))],
+         "Seç aracıyla feneri seç\nve şemsiyenin sapına sürükle."),
+        (S, [(0, _pw("sec")), (0, tx(640, 42, "4. DÖNDÜR", 28, "#111", True)), (0, sm),
+             (0.4, _fener(420, 366, 1.26, 35, False, 5)),
+             (1.0, '<path d="M 560 330 A 90 90 0 0 1 590 420" fill="none" stroke="#c2410c" stroke-width="6"/>'),
+             (1.0, ok(585, 405, 588, 425, "#c2410c", 6)), (1.4, tx(880, 300, "Döndür", 36, "#c2410c", True))],
+         "Seçim duruyorken Döndür düğmesine bas;\nfener aşağı ve öne baksın."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "5. AD VER VE KAYDET", 28, "#111", True)), (0, _hibrit06(420, 240, 120, "#93c5fd", 5)),
+             (0.6, tx(870, 280, "Fenerli Şemsiye", 40, "#111", True)), (1.2, ok(740, 450, 650, 450, "#16a34a", 6)),
+             (1.2, tx(760, 460, "ışık", 30, "#16a34a", True, "start"))],
+         "Ürüne ad ver, oklarla parçalarını göster.\nDosya → Farklı kaydet → PNG: hafta6-hibrit."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint), 5: (v5_hikaye, v5_paint), 6: (v6_hikaye, v6_paint)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
