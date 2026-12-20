@@ -3427,6 +3427,302 @@ def _ogr23(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 24
+_SIRA_V1 = [(30, 45), (70, 45), (110, 45), (30, 75), (70, 75), (110, 75)]
+_SIRA_V2 = [(15, 45), (35, 45), (15, 57), (35, 57), (70, 45), (70, 57)]
+
+
+def _sinif_ust(x0, y0, k=2.0, grup=False, okuma=False, bitki=False, atolye=False, lw=3):
+    """Üstten sınıf: zemin 160 × 120; tahta üstte, sıralar 20 × 12."""
+    def r(xx, yy, w, h, f, c="#111", rx=0):
+        return (f'<rect x="{x0 + xx * k:.1f}" y="{y0 + yy * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'rx="{rx * k:.1f}" fill="{f}" stroke="{c}" stroke-width="{lw}"/>')
+
+    def c(cx, cy, rr, f, col="#111"):
+        return (f'<circle cx="{x0 + cx * k:.1f}" cy="{y0 + cy * k:.1f}" r="{rr * k:.1f}" fill="{f}" '
+                f'stroke="{col}" stroke-width="{lw}"/>')
+    s = r(0, 0, 160, 120, "#fafaf9", "#78716c")
+    s += r(50, 0, 60, 4, "#166534") + r(120, 10, 30, 15, "#a16207")
+    for xx, yy in (_SIRA_V2 if grup else _SIRA_V1):
+        s += r(xx, yy, 20, 12, "#fde68a")
+    if okuma:
+        s += c(130, 95, 18, "#bfdbfe", "#1d4ed8") + c(122, 92, 5, "#fde047", "#a16207") + c(138, 99, 5, "#fde047", "#a16207")
+        s += r(115, 114, 30, 6, "#a16207")
+    if bitki:
+        for yy in (82, 97, 112):
+            s += c(8, yy, 4, "#d6d3d1", "#78716c") + c(8, yy, 3, "#86efac", "#15803d")
+    if atolye:
+        s += r(40, 92, 40, 20, "#fed7aa", "#c2410c")
+    return s
+
+
+SVG["gelecek_okul"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bugünkü sıra düzeniyle ve köşeli geleceğin sınıfı">'
+    + _sinif_ust(20, 30, 1.25) + _t(120, 22, "bugün", 17, "#7d746a", True)
+    + _ok(222, 105, 248, 105, "#7d746a", 4)
+    + _sinif_ust(250, 30, 1.25, True, True, True, True) + _t(350, 22, "gelecek?", 17, "#16a34a", True)
+    + '</svg>')
+
+SVG["hayal_ihtiyac"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Hayalden nedenini sorarak ihtiyaca ulaşmak">'
+    + _t(100, 34, "HAYAL", 19, "#7c3aed", True) + _t(370, 34, "İHTİYAÇ", 19, "#16a34a", True)
+    + "".join(f'<rect x="15" y="{48 + i * 58}" width="170" height="44" rx="22" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>'
+              + _t(100, 76 + i * 58, a, 15, "#111", True)
+              + _ok(192, 70 + i * 58, 268, 70 + i * 58, "#7d746a", 4) + _t(230, 62 + i * 58, "neden?", 13, "#dc2626", True)
+              + f'<rect x="275" y="{48 + i * 58}" width="180" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>'
+              + _t(365, 76 + i * 58, b, 15, "#111", True)
+              for i, (a, b) in enumerate((("uçan sıra", "daha çok yer"), ("robot öğretmen", "herkese yardım"),
+                                          ("orman sınıf", "doğayı görmek"))))
+    + '</svg>')
+
+SVG["esnek_sinif"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Aynı sıralar sıra düzeninde ve grup düzeninde">'
+    + "".join(f'<rect x="{30 + (i % 3) * 52}" y="{60 + (i // 3) * 50}" width="40" height="26" fill="#fde68a" stroke="#111" stroke-width="3"/>'
+              for i in range(6))
+    + _t(105, 40, "sınav, ders", 16, "#7d746a", True)
+    + _ok(205, 110, 255, 110, "#7d746a", 4)
+    + "".join(f'<rect x="{x}" y="{y}" width="40" height="26" fill="#fde68a" stroke="#111" stroke-width="3"/>'
+              for x, y in ((280, 70), (320, 70), (280, 96), (320, 96), (385, 70), (385, 96)))
+    + _t(350, 40, "grup çalışması", 16, "#16a34a", True)
+    + _t(235, 205, "masalar işe göre yer değiştirir", 15, "#111", True)
+    + '</svg>')
+
+SVG["ogrenme_koseleri"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Okuma köşesi, proje masası ve sessiz köşe">'
+    + '<circle cx="90" cy="110" r="55" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="4"/>'
+    + '<circle cx="75" cy="100" r="14" fill="#fde047" stroke="#a16207" stroke-width="3"/>'
+    + '<circle cx="108" cy="122" r="14" fill="#fde047" stroke="#a16207" stroke-width="3"/>'
+    + '<rect x="185" y="70" width="110" height="70" fill="#fed7aa" stroke="#c2410c" stroke-width="4"/>'
+    + '<rect x="340" y="75" width="100" height="60" rx="10" fill="#e9d5ff" stroke="#7c3aed" stroke-width="4"/>'
+    + _t(90, 195, "okuma köşesi", 16, "#1d4ed8", True) + _t(240, 195, "proje masası", 16, "#c2410c", True)
+    + _t(390, 195, "sessiz köşe", 16, "#7c3aed", True)
+    + '</svg>')
+
+SVG["doga_isik"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Büyük pencereli, bitkili, aydınlık bir sınıf duvarı">'
+    + '<rect x="30" y="30" width="410" height="170" fill="#fafaf9" stroke="#78716c" stroke-width="4"/>'
+    + '<rect x="70" y="55" width="150" height="90" fill="#e0f2fe" stroke="#0e7490" stroke-width="4"/>'
+    + '<line x1="145" y1="55" x2="145" y2="145" stroke="#0e7490" stroke-width="3"/>'
+    + '<rect x="250" y="55" width="150" height="90" fill="#e0f2fe" stroke="#0e7490" stroke-width="4"/>'
+    + '<line x1="325" y1="55" x2="325" y2="145" stroke="#0e7490" stroke-width="3"/>'
+    + '<circle cx="410" cy="40" r="18" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>'
+    + "".join(f'<rect x="{x - 12}" y="170" width="24" height="26" fill="#d6d3d1" stroke="#78716c" stroke-width="3"/>'
+              f'<circle cx="{x}" cy="160" r="16" fill="#86efac" stroke="#15803d" stroke-width="3"/>' for x in (100, 235, 370))
+    + '</svg>')
+
+SVG["sinif_v1"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bugünkü sınıf: sıra sıra masalar, önde tahta">'
+    + _sinif_ust(70, 15, 1.55)
+    + _t(40, 25, "tahta", 15, "#166534", True) + _t(370, 45, "öğretmen", 14, "#a16207", True)
+    + '</svg>')
+
+SVG["sinif_v2"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Geleceğin sınıfı: grup masaları, okuma köşesi, bitkiler, proje masası">'
+    + _sinif_ust(70, 15, 1.55, True, True, True, True)
+    + _t(365, 165, "okuma", 14, "#1d4ed8", True) + _t(40, 165, "bitki", 14, "#15803d", True)
+    + _t(163, 222, "proje masası", 14, "#c2410c", True)
+    + '</svg>')
+
+
+def _s24(svg, box, grid, HANDLE, _ust):
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    U = lambda etiket, ek="", **kw: _ust(_sinif_ust(160, 25, 2.0, **kw) + ek, etiket)
+    tablo = lambda v2: svg(
+        '<rect x="30" y="20" width="580" height="300" fill="none" stroke="#111" stroke-width="6"/>'
+        '<line x1="30" y1="75" x2="610" y2="75" stroke="#111" stroke-width="4"/>'
+        '<line x1="440" y1="20" x2="440" y2="320" stroke="#111" stroke-width="3"/>'
+        '<line x1="525" y1="20" x2="525" y2="320" stroke="#111" stroke-width="3"/>' +
+        _t(235, 58, "Bu sınıfta...", 20, "#111", True) + _t(482, 58, "v1", 20, "#111", True) +
+        _t(567, 58, "v2", 20, "#111", True) +
+        "".join(_t(48, 120 + i * 60, n, 17, "#111", False, "start") + _t(482, 124 + i * 60, "✗", 26, "#dc2626", True) +
+                (_t(567, 124 + i * 60, "✓", 26, "#16a34a", True) if v2 else "")
+                for i, n in enumerate(("grupla çalışabilir miyim?", "rahatça kitap okuyabilir miyim?",
+                                       "proje yapacak yer var mı?", "doğadan bir parça var mı?"))),
+        alt="İhtiyaç tablosu")
+    return {
+        "ac": s13["ac"], "yeni": s13["yeni"],
+        "zemin": _ust(f'<rect x="160" y="25" width="320" height="240" fill="#fafaf9" stroke="#78716c" stroke-width="3"/>' +
+                      _t(320, 150, "Box 160 × 120 × 2", 22, "#111", True), "sınıfın zemini"),
+        "tahta": _ust(f'<rect x="160" y="25" width="320" height="240" fill="#fafaf9" stroke="#78716c" stroke-width="3"/>'
+                      f'<rect x="260" y="25" width="120" height="8" fill="#166534" stroke="#111" stroke-width="3"/>'
+                      f'<rect x="400" y="45" width="60" height="30" fill="#a16207" stroke="#111" stroke-width="3"/>' +
+                      _t(300, 60, "tahta 60 × 4 × 30", 16, "#166534", True) + _t(430, 98, "öğretmen", 15, "#a16207", True) +
+                      _t(430, 116, "masası", 15, "#a16207", True),
+                      "tahta ve öğretmen masası"),
+        "siralar": U("6 sıra: Ctrl + D ile tekrarla"),
+        "ihtiyac": tablo(False),
+        "kopya": _ust(_sinif_ust(100, 150, 1.0) + _sinif_ust(100, 15, 1.0) +
+                      _t(400, 75, "kopya", 20, "#0e7490", True) + _t(400, 100, "Shift + ↑ (15 kez)", 18, "#111", True) +
+                      _t(400, 210, "v1", 20, "#b45309", True), "kopya 150 yukarıda"),
+        "grup": U("sıralardan grup masaları", grup=True),
+        "okuma": U("okuma köşesi: halı, minder, kitaplık", grup=True, okuma=True),
+        "bitki": U("pencere kenarına bitkiler", grup=True, okuma=True, bitki=True),
+        "atolye": U("proje masası", grup=True, okuma=True, bitki=True, atolye=True),
+        "grup2": U("Group (Multicolor)", '<rect x="150" y="15" width="340" height="260" fill="none" stroke="#0e7490" '
+                   'stroke-width="4" stroke-dasharray="12 9"/>', grup=True, okuma=True, bitki=True, atolye=True),
+        "tablo": tablo(True),
+    }
+
+
+def _ses24():
+    return {"tasarim-24": {
+        "course": "tasarim", "no": 24,
+        "title": "Geleceğin Okulu Nasıl Olmalı?",
+        "aim": "Geleceğin okulunu hayal edip her hayalin arkasındaki ihtiyacı bulmak; esnek sınıf, öğrenme köşeleri, "
+               "doğa ve ışık fikirleriyle Tinkercad'de bugünkü bir sınıfı geleceğin sınıfına dönüştürmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Miro panosu yerine hayaller ve ihtiyaçlar A4'e yazılır; geleceğin sınıfı "
+                    "Tinkercad'de üstten bir plan olarak tasarlanır.",
+        "backup": "Tinkercad açılmazsa sınıf A4'e üstten çizilir: önce bugünkü sıra düzeni, sonra grup masaları, okuma "
+                  "köşesi, bitkiler ve proje masası. İhtiyaç tablosu aynen doldurulur.",
+        "notebook": {
+            "kazanim": "Bir hayalin arkasındaki ihtiyacı bulur. Okulun bir bölümünü öğrencilerin ihtiyaçlarına göre "
+                       "yeniden tasarlar.",
+            "etkinlik": "Hayal ve ihtiyaç, esnek sınıf, öğrenme köşeleri, doğa ve ışık konuşuldu. Tinkercad'de bugünkü "
+                        "sınıf planı geleceğin sınıfına dönüştürüldü.",
+        },
+        "yol": ("4. yılda öğrenci büyük projesinde önce hayal kuracak, sonra hayalini gerçek bir ihtiyaca "
+                "bağlayacak. Bugün “neden?” diye sorarak hayalden ihtiyaca gitmeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "20 yıl sonra okullar nasıl olacak?",
+             "lead": "Belki uçan sıralar, belki robot yardımcılar, belki ağaçların arasında dersler... Hayal etmek "
+                     "serbest. Ama iyi bir tasarım, hayalin arkasındaki ihtiyacı da bulur.",
+             "question": "Senin hayalindeki okul neye benziyor?",
+             "link": "Geçen hafta bir sokağı çocuklar için tasarladık. Bugün her gün içinde olduğumuz yeri, okulu "
+                     "tasarlayacağız.",
+             "svg": SVG["gelecek_okul"]},
+            {"kind": "kavram", "no": 1, "name": "Hayal ve İhtiyaç",
+             "definition": "Geleceği tasarlarken önce hayal ederiz, sonra “neden?” diye sorup hayalin arkasındaki "
+                           "ihtiyacı buluruz. İhtiyacı bulunca onu bugün de karşılayabiliriz.",
+             "examples": ["“Uçan sıra” hayalinin arkasında “sınıfta daha çok yer olsun” ihtiyacı vardır.",
+                          "“Orman sınıf” hayalinin arkasında “doğayı görmek” ihtiyacı vardır."],
+             "ask": "Okulla ilgili bir hayalin var mı? Neden onu istiyorsun?", "svg": SVG["hayal_ihtiyac"]},
+            {"kind": "kavram", "no": 2, "name": "Esnek Sınıf",
+             "definition": "Esnek sınıf, farklı işler için şekil değiştirebilen sınıftır. Masalar ders için sıra sıra, "
+                           "grup çalışması için ada ada dizilebilir.",
+             "examples": ["Tekerlekli masalar birkaç saniyede yer değiştirir.",
+                          "Katlanır sandalyeler toplanınca sınıfta oyun ya da sahne için yer açılır."],
+             "ask": "Sınıfımızda masaları değiştirebilsek ne yapardık?", "svg": SVG["esnek_sinif"]},
+            {"kind": "kavram", "no": 3, "name": "Öğrenme Köşeleri",
+             "definition": "Herkes aynı şekilde öğrenmez. Okuma köşesi, proje masası, sessiz köşe gibi alanlar "
+                           "farklı işlere ve farklı öğrencilere uygun yer açar.",
+             "examples": ["Okuma köşesinde halı ve minderle rahatça kitap okunur.",
+                          "Proje masasında birlikte bir şey yapılır, kesilir, yapıştırılır."],
+             "ask": "Sınıfta bir köşe sana ait olsa nasıl bir köşe olurdu?", "svg": SVG["ogrenme_koseleri"]},
+            {"kind": "kavram", "no": 4, "name": "Doğa ve Işık",
+             "definition": "Aydınlık, havadar ve içinde doğadan bir parça olan sınıf daha rahattır. Pencereler, "
+                           "bitkiler ve okul bahçesi bunu sağlar.",
+             "examples": ["Pencere kenarındaki bitkileri sınıfça sulamak ve büyütmek.",
+                          "Güzel havada dersin bir bölümünü okul bahçesinde yapmak."],
+             "ask": "Sınıfımızda nereye bir bitki koyardın?", "svg": SVG["doga_isik"]},
+            {"kind": "video", "title": "Sınıfımızın Hayali",
+             "note": "İzlerken bakın: Zeynep'in sınıfı neler hayal etti, öğretmenleri hangi soruyu sordu?",
+             "ask": "Hayallerin arkasındaki ihtiyaçlar nelerdi?"},
+            {"kind": "gorev", "no": 1, "title": "v1: Bugünkü Sınıf",
+             "steps": ["Zemin: Box 160 × 120 × 2.",
+                       "Tahta: Box 60 × 4 × 30; öğretmen masası: Box 30 × 15 × 10.",
+                       "Sıra: Box 20 × 12 × 10; Ctrl + D tekrarıyla iki sıra hâlinde 6 tane.",
+                       "A4'e ihtiyaç tablosu çiz: bu sınıfta neler yapabiliyorum?",
+                       "Her ✗ için bir hayal ve onun ihtiyacını yaz."],
+             "svg": SVG["sinif_v1"],
+             "note": "Sınıfa üstten (TOP) bakarak çalış."},
+            {"kind": "gorev", "no": 2, "title": "v2: Geleceğin Sınıfı",
+             "steps": ["v1'i kopyala, 150 yukarı taşı.",
+                       "Sıraları 4'lü ve 2'li grup masası yap.",
+                       "Okuma köşesi: halı, iki minder, kitaplık.",
+                       "Pencere kenarına bitkiler, ortaya bir proje masası.",
+                       "Group yap, ihtiyaç tablosuna v2'yi işaretle."],
+             "svg": SVG["sinif_v2"],
+             "note": "Her yeni köşe tablodaki bir ihtiyacı karşılamalı."},
+            {"kind": "kontrol",
+             "items": ["Bir hayalin arkasındaki ihtiyacı söyleyebiliyorum.",
+                       "Sıraları grup masasına dönüştürdüm.",
+                       "Okuma köşesi, bitkiler ve proje masası ekledim.",
+                       "İhtiyaç tablomda v2 için hepsi ✓."],
+             "extra": "Erken bitirdiysen: sınıfa bir sessiz köşe ya da küçük bir sahne ekle; hangi ihtiyacı "
+                      "karşıladığını tabloya yaz."},
+            {"kind": "gunluk",
+             "question": "Geleceğin okulunda olmasını en çok istediğin şey ne? Hangi ihtiyacını karşılar?",
+             "closing": "Son söz: hayal et, nedenini sor, tasarla."},
+        ],
+        "kahoot": {"title": "Oturum 24 - Geleceğin Okulu", "count": 20, "url": ""},
+        "video": "assets/tasarim-24-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr24(svg, box, grid, HANDLE, _ust):
+    s = _s24(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-24": {
+        "title": "Tinkercad'de Geleceğin Sınıfı",
+        "intro": "Önce bugünkü gibi bir sınıf planı yapacaksın: sıra sıra masalar ve önde tahta. Sonra ihtiyaçları "
+                 "düşünüp onu geleceğin sınıfına dönüştüreceksin. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni bir 3D tasarım başlat",
+             "d": "Yeni bir 3B tasarım oluştur. Küpte TOP yüzüne tıkla, üstten bak.",
+             "stuck": "Kareli zemini göremiyorsan sayfayı bir kez yenile.",
+             "svg": s["yeni"]},
+            {"t": "Sınıfın zemini",
+             "d": "Box getir: 160, 120, yükseklik 2. Açık bir renk ver. Bu sınıfın tabanı.",
+             "stuck": "Zemin ekrana sığmıyorsa fare tekeriyle uzaklaş.",
+             "svg": s["zemin"]},
+            {"t": "Tahta ve öğretmen masası",
+             "d": "Tahta: Box 60, 4, yükseklik 30; koyu yeşil, zeminin üst kenarının ortasına. Öğretmen masası: Box 30, "
+                  "15, yükseklik 10; kahverengi, tahtanın sağ önüne. İkisini 2 yukarı kaldır.",
+             "stuck": "Parçalar zemine gömüldüyse siyah koniyle 2 yukarı kaldır.",
+             "svg": s["tahta"]},
+            {"t": "Sıralar",
+             "d": "Box getir: 20, 12, yükseklik 10, sarı, 2 yukarı. Tahtanın karşısına koy. Ctrl + D ile kopyala, 40 "
+                  "sağa kaydır, Ctrl + D ile tekrarla: üç sıra oldu. Üçünü seçip Ctrl + D, 30 aşağı kaydır: ikinci sıra.",
+             "stuck": "Kaydırmak için Shift + ok tuşu her basışta 10 kaydırır.",
+             "svg": s["siralar"]},
+            {"t": "İhtiyaç tablosu",
+             "d": "A4'e tablo çiz: Bu sınıfta grupla çalışabilir miyim? Rahatça kitap okuyabilir miyim? Proje yapacak "
+                  "yer var mı? Doğadan bir parça var mı? v1 için ✓ ya da ✗ koy. Her ✗ için bir hayal ve nedenini yaz.",
+             "stuck": "Hayalini yazınca “neden?” diye sor; cevabı ihtiyaçtır.",
+             "svg": s["ihtiyac"]},
+            {"t": "Kopyala",
+             "d": "Ctrl + A ile hepsini seç, Ctrl + D ile kopyala. Shift'e basılı tutup yukarı oka 15 kez bas: kopya "
+                  "150 yukarı gider. Alttaki v1 olduğu gibi kalsın.",
+             "stuck": "Ctrl + A çalışmazsa önce boş zemine bir kez tıkla.",
+             "svg": s["kopya"]},
+            {"t": "Grup masaları",
+             "d": "Kopyada sıraları taşı: dört sırayı ikişer ikişer karşılıklı birleştirip bir ada yap, kalan iki sırayı "
+                  "da yan yana karşılıklı koy. Artık grup hâlinde çalışılabilir.",
+             "stuck": "Sıralar birbirine tam değsin diye TOP'tan bakıp ok tuşlarıyla yanaştır.",
+             "svg": s["grup"]},
+            {"t": "Okuma köşesi",
+             "d": "Halı: Cylinder 36, 36, yükseklik 1, mavi; sağ arka köşeye. İki minder: Cylinder 10, 10, yükseklik 4, "
+                  "sarı, halının üstüne. Kitaplık: Box 30, 6, yükseklik 30, kahverengi, arka duvar kenarına.",
+             "stuck": "Minderler halıya gömüldüyse 3 yukarı kaldır.",
+             "svg": s["okuma"]},
+            {"t": "Bitkiler",
+             "d": "Saksı: Cylinder 8, 8, yükseklik 8, gri. Bitki: Sphere 10, 10, 10, yeşil, 8 yukarı. İkisini Group yap, "
+                  "sol kenara (pencere tarafına) koy. Ctrl + D ile iki tane daha yap.",
+             "stuck": "Sphere bulamazsan arama kutusuna Sphere yaz.",
+             "svg": s["bitki"]},
+            {"t": "Proje masası",
+             "d": "Box getir: 40, 20, yükseklik 10, turuncu, 2 yukarı. Sınıfın ön ortasına koy. Burada birlikte "
+                  "proje yapılır.",
+             "stuck": "Masa başka bir şeye çarpıyorsa biraz kaydır; aralarda yürüyecek yer kalsın.",
+             "svg": s["atolye"]},
+            {"t": "Group",
+             "d": "v2'nin bütün parçalarını seç, Group'a bas. Renkler kalsın diye Multicolor'u seç.",
+             "stuck": "Bir parça seçime girmediyse Shift'e basılı tutup ona da tıkla.",
+             "svg": s["grup2"]},
+            {"t": "İhtiyaçlara bak",
+             "d": "İhtiyaç tablona v2 sütununu ekle. Her ✓'nin yanına onu sağlayan köşeyi yaz: grup masası, okuma "
+                  "köşesi, proje masası, bitkiler.",
+             "stuck": "Hâlâ ✗ varsa onu karşılayacak bir köşe daha düşün.",
+             "svg": s["tablo"]},
+        ],
+        "video": "assets/tasarim-24-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -3439,6 +3735,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses21())
     SESSIONS.update(_ses22())
     SESSIONS.update(_ses23())
+    SESSIONS.update(_ses24())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -3450,3 +3747,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr21(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr22(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr23(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr24(svg, box, grid, HANDLE, _ust))

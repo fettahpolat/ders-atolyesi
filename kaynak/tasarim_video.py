@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -834,7 +834,83 @@ def v23_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad)}
+def _tablo4(x, y, satirlar, sutun, baslik_="", gen=800):
+    s = kutu(x, y, gen, 330, "#111", 6, "#fff", None, 12) + cizgi(x, y + 60, x + gen, y + 60, "#111", 4)
+    s += cizgi(x + gen - 340, y, x + gen - 340, y + 330, "#111", 3) + cizgi(x + gen - 170, y, x + gen - 170, y + 330, "#111", 3)
+    s += tx(x + (gen - 340) / 2, y + 42, baslik_, 28, "#111", True)
+    s += tx(x + gen - 255, y + 42, "v1", 28, "#111", True) + tx(x + gen - 85, y + 42, "v2", 28, "#111", True)
+    renk = {"✗": "#dc2626", "?": "#b45309", "✓": "#16a34a"}
+    for i, n in enumerate(satirlar):
+        yy = y + 112 + i * 62
+        s += tx(x + 24, yy, n, 26, "#111", False, "start")
+        for j, xx in enumerate((gen - 255, gen - 85)):
+            if sutun[i][j]:
+                s += tx(x + xx, yy + 4, sutun[i][j], 38, renk[sutun[i][j]], True)
+    return s
+
+
+_IHTIYAC = ("grupla çalışabilir miyim?", "rahatça okuyabilir miyim?", "proje yapacak yer var mı?", "doğadan bir parça var mı?")
+
+
+def v24_hikaye():
+    U = lambda **kw: _sinif_ust(400, 80, 3.0, **kw)
+    return [
+        (S, [(0, baslik("Sınıfımızın", "Hayali")), (1, _sinif_ust(590, 370, 0.65))],
+         "Zeynep'in sınıfı geleceğin okulunu düşünecek."),
+        (S, [(0, U()), (1.6, _balon(40, 60, 320, 100, 300, 200, "#111", 5)), (1.9, tx(200, 105, "Hep aynı", 30, "#111", True)),
+             (1.9, tx(200, 140, "sıralar...", 30, "#111", True))],
+         "Zeynep'in sınıfında sıralar hep aynı düzende.\nHerkes yalnız tahtaya bakıyor."),
+        (S, [(0, _ins(330, 470, 1.6, "#111", 7)), (0.4, _ins(640, 470, 1.6, "#7c3aed", 7)), (0.8, _ins(950, 470, 1.6, "#16a34a", 7)),
+             (1.2, _balon(170, 40, 330, 100, 320, 190, "#111", 5)), (1.4, tx(335, 105, "uçan sıra!", 34, "#111", True)),
+             (2.2, _balon(475, 40, 330, 100, 630, 190, "#7c3aed", 5)), (2.4, tx(640, 105, "dev kitaplık!", 34, "#7c3aed", True)),
+             (3.2, _balon(780, 40, 330, 100, 940, 190, "#16a34a", 5)), (3.4, tx(945, 105, "orman sınıf!", 34, "#16a34a", True))],
+         "Öğrenciler geleceğin okulunu hayal etti:\nuçan sıralar, dev kitaplık, orman sınıf."),
+        (S, [(0, tx(640, 70, "Neden?", 44, "#dc2626", True))] +
+            [(0.6 + i * 1.0, kutu(170, 120 + i * 120, 360, 84, "#7c3aed", 5, "#ede9fe", None, 42)) for i in range(3)] +
+            [(0.6 + i * 1.0, tx(350, 175 + i * 120, a, 32, "#111", True)) for i, a in enumerate(("uçan sıra", "dev kitaplık", "orman sınıf"))] +
+            [(1.0 + i * 1.0, ok(550, 162 + i * 120, 700, 162 + i * 120, "#7d746a", 6)) for i in range(3)] +
+            [(1.0 + i * 1.0, kutu(720, 120 + i * 120, 390, 84, "#16a34a", 5, "#dcfce7", None, 12)) for i in range(3)] +
+            [(1.0 + i * 1.0, tx(915, 175 + i * 120, b, 30, "#111", True)) for i, b in enumerate(("grupla çalışacak yer", "rahat okuma köşesi", "sınıfta bitkiler"))],
+         "Öğretmenleri her hayal için “Neden?” diye sordu.\nHayallerin arkasındaki ihtiyaçları buldular."),
+        (S, [(0, U()), (0.8, U(grup=True)), (1.6, U(grup=True, okuma=True)), (2.4, U(grup=True, okuma=True, bitki=True)),
+             (3.2, U(grup=True, okuma=True, bitki=True, atolye=True))],
+         "İhtiyaçlara göre sınıfı yeniden düzenlediler:\ngrup masaları, okuma köşesi, bitkiler, proje masası."),
+        (S, [(0, _sinif_ust(480, 70, 2.0, True, True, True, True)),
+             (2.0, tx(640, 450, "Hayal et, nedenini sor, tasarla.", 44, "#16a34a", True))],
+         "Sınıfın sözü:\nHayal et, nedenini sor, tasarla."),
+    ]
+
+
+def v24_tinkercad():
+    U = lambda **kw: _sinif_ust(400, 80, 3.0, **kw)
+    sil = '<rect x="0" y="60" width="1280" height="440" fill="#fbfaf5"/>'
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Geleceğin Sınıfı", "grup masası, köşeler, bitkiler"))],
+         "Bugünkü bir sınıfı geleceğin sınıfına dönüştüreceğiz."),
+        (S, [(0, tx(640, 45, "1. v1: BUGÜNKÜ SINIF", 30, "#111", True)),
+             (0.3, kutu(400, 80, 480, 360, "#78716c", 3, "#fafaf9")), (0.8, tx(220, 200, "zemin 160 × 120 × 2", 26, "#111", True)),
+             (1.6, U()), (2.4, tx(1080, 260, "sıra 20 × 12 × 10", 26, "#a16207", True)),
+             (3.0, tx(1080, 300, "Ctrl + D tekrar", 26, "#16a34a", True))],
+         "Zemin, tahta, öğretmen masası ve\nCtrl + D tekrarıyla altı sıra."),
+        (S, [(0, tx(640, 45, "2. GRUP MASALARI", 30, "#111", True)), (0, U()),
+             (1.2, sil), (1.2, tx(640, 45, "2. GRUP MASALARI", 30, "#111", True)), (1.2, U(grup=True)),
+             (2.2, tx(1080, 280, "4'lü ve 2'li", 28, "#111", True))],
+         "Kopyada sıraları taşı:\n4'lü ve 2'li grup masaları yap."),
+        (S, [(0, tx(640, 45, "3. OKUMA KÖŞESİ", 30, "#111", True)), (0, U(grup=True)), (1.0, U(grup=True, okuma=True)),
+             (1.8, tx(1080, 330, "halı, minder,", 26, "#1d4ed8", True)), (2.2, tx(1080, 365, "kitaplık", 26, "#1d4ed8", True))],
+         "Halı: Cylinder 36 × 36 × 1. Minderler ve\nkitaplıkla okuma köşesi kur."),
+        (S, [(0, tx(640, 45, "4. BİTKİ + PROJE MASASI", 30, "#111", True)), (0, U(grup=True, okuma=True)),
+             (1.0, U(grup=True, okuma=True, bitki=True)), (1.4, tx(240, 380, "bitkiler", 28, "#15803d", True)),
+             (2.4, U(grup=True, okuma=True, bitki=True, atolye=True)), (2.8, tx(640, 520, "proje masası 40 × 20 × 10", 26, "#c2410c", True))],
+         "Pencere kenarına saksılı bitkiler,\nortaya bir proje masası ekle."),
+        (S, [(0, tx(640, 45, "5. İHTİYAÇ TABLOSU", 30, "#111", True)),
+             (0, _tablo4(240, 100, _IHTIYAC, [("✗", "")] * 4, "Bu sınıfta...")),
+             (1.2, _tablo4(240, 100, _IHTIYAC, [("✗", "✓")] * 4, "Bu sınıfta..."))],
+         "Group yap ve ihtiyaç tablosuna bak:\nher ✓'yi hangi köşe sağlıyor?"),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
