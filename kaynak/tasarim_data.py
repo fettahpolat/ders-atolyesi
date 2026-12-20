@@ -3144,6 +3144,289 @@ def _ogr22(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 23
+def _agac_ust(cx, cy, r, lw=3):
+    return (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#86efac" stroke="#15803d" stroke-width="{lw}"/>'
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * 0.25:.1f}" fill="#7c4a1e"/>')
+
+
+def _sokak_ust(x0, y0, k=2.0, araba=True, gecit=False, kasis=False, agac=False, park=False, lw=3):
+    """Üstten sokak: x 0-160 (yol boyu), y: evler 0-20, kaldırım 20-35, yol 35-75, kaldırım 75-90, otopark 90-110."""
+    def r(xx, yy, w, h, f, c="#111", extra=""):
+        return (f'<rect x="{x0 + xx * k:.1f}" y="{y0 + yy * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{c}" stroke-width="{lw}"{extra}/>')
+    s = r(0, 35, 160, 40, "#6b7280") + r(0, 20, 160, 15, "#e5e7eb") + r(0, 75, 160, 15, "#e5e7eb")
+    s += "".join(f'<line x1="{x0 + xx * k:.1f}" y1="{y0 + 55 * k:.1f}" x2="{x0 + (xx + 10) * k:.1f}" y2="{y0 + 55 * k:.1f}" '
+                 f'stroke="#fff" stroke-width="{max(2, k):.1f}"/>' for xx in range(5, 100, 20))
+    s += r(20, 0, 30, 20, "#fde68a") + r(70, 0, 30, 20, "#fecaca")
+    s += r(90, 90, 60, 20, "#bbf7d0" if park else "#9ca3af", "#15803d" if park else "#111")
+    if araba:
+        s += r(60, 23.5, 16, 8, "#dc2626") + r(110, 78.5, 16, 8, "#2563eb")
+    if gecit:
+        s += "".join(r(120, yy, 16, 4, "#fff", "#d1d5db") for yy in (37, 45, 53, 61, 69))
+    if kasis:
+        s += r(106, 35, 4, 40, "#facc15", "#a16207") + r(146, 35, 4, 40, "#facc15", "#a16207")
+    if agac:
+        s += "".join(_agac_ust(x0 + xx * k, y0 + 27.5 * k, 6 * k, lw) for xx in (15, 45, 75, 105))
+        s += "".join(_agac_ust(x0 + xx * k, y0 + 82.5 * k, 6 * k, lw) for xx in (15, 45, 75))
+    if park:
+        s += r(96, 95, 12, 4, "#a16207") + r(118, 93, 14, 14, "#fde047", "#a16207")
+        s += _agac_ust(x0 + 142 * k, y0 + 100 * k, 6 * k, lw)
+    return s
+
+
+def _sokak_yan_cocuk(x, yb, s=1.0, col="#111"):
+    return _insan(x, yb, 0.9 * s, col, 5)
+
+
+SVG["sokak_soru"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Arabaların kaldırımda durduğu, geçidi olmayan bir sokak">'
+    + _sokak_ust(75, 5, 2.0)
+    + _t(40, 120, "?", 40, "#dc2626", True) + _t(430, 120, "?", 40, "#dc2626", True)
+    + '</svg>')
+
+SVG["cocuk_dostu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Ağaçlı, geçitli ve parklı çocuk dostu sokak">'
+    + _sokak_ust(75, 5, 2.0, False, True, True, True, True)
+    + '</svg>')
+
+SVG["guvenli_yol"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Yaya geçidi ve iki yanında yavaşlatma kasisi">'
+    + '<rect x="20" y="60" width="430" height="110" fill="#6b7280" stroke="#111" stroke-width="3"/>'
+    + "".join(f'<rect x="205" y="{66 + i * 21}" width="60" height="12" fill="#fff"/>' for i in range(5))
+    + '<rect x="150" y="60" width="14" height="110" fill="#facc15" stroke="#a16207" stroke-width="3"/>'
+    + '<rect x="306" y="60" width="14" height="110" fill="#facc15" stroke="#a16207" stroke-width="3"/>'
+    + _t(235, 40, "yaya geçidi", 18, "#111", True) + _t(157, 200, "kasis", 16, "#a16207", True)
+    + _t(313, 200, "kasis", 16, "#a16207", True)
+    + '<rect x="45" y="100" width="56" height="28" rx="6" fill="#dc2626" stroke="#111" stroke-width="3"/>'
+    + _t(73, 152, "yavaş", 15, "#fff", True)
+    + '</svg>')
+
+SVG["oyun_yesil"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Ağaçlı, banklı ve kum havuzlu küçük bir park">'
+    + '<rect x="40" y="30" width="390" height="170" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>'
+    + _agac_ust(95, 80, 30) + _agac_ust(380, 80, 30) + _agac_ust(95, 160, 26)
+    + '<rect x="270" y="130" width="80" height="50" fill="#fde047" stroke="#a16207" stroke-width="4"/>'
+    + '<rect x="170" y="70" width="80" height="18" fill="#a16207" stroke="#111" stroke-width="3"/>'
+    + _t(210, 110, "bank", 15, "#111", True) + _t(310, 160, "kum", 15, "#111", True)
+    + '</svg>')
+
+SVG["cocuga_sor"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Çocuklar fikirlerini söylüyor">'
+    + _insan(110, 215, 1.0, "#111", 5) + _insan(235, 215, 1.0, "#2563eb", 5) + _insan(360, 215, 1.0, "#16a34a", 5)
+    + _balon(20, 15, 150, 60, 100, 110, "#111", 3) + _t(95, 52, "geçit olsun", 16, "#111", True)
+    + _balon(160, 15, 150, 60, 230, 110, "#2563eb", 3) + _t(235, 52, "ağaç olsun", 16, "#2563eb", True)
+    + _balon(300, 15, 150, 60, 360, 110, "#16a34a", 3) + _t(375, 52, "park olsun", 16, "#16a34a", True)
+    + '</svg>')
+
+SVG["sokak_v1"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Sokağın ilk sürümü: arabalar kaldırımda">'
+    + _sokak_ust(75, 5, 2.0)
+    + _t(40, 60, "ev", 16, "#7d746a", True) + _t(40, 125, "yol", 16, "#7d746a", True)
+    + _t(430, 210, "otopark", 15, "#7d746a", True)
+    + '</svg>')
+
+SVG["sokak_v2"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Sokağın çocuk dostu ikinci sürümü">'
+    + _sokak_ust(75, 5, 2.0, False, True, True, True, True)
+    + _t(430, 210, "park", 15, "#15803d", True) + _t(430, 120, "geçit", 15, "#111", True)
+    + '</svg>')
+
+
+def _s23(svg, box, grid, HANDLE, _ust):
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    U = lambda etiket, ek="", **kw: _ust(_sokak_ust(150, 40, 2.0, **kw) + ek, etiket)
+    tablo = lambda v2: svg(
+        '<rect x="30" y="20" width="580" height="300" fill="none" stroke="#111" stroke-width="6"/>'
+        '<line x1="30" y1="75" x2="610" y2="75" stroke="#111" stroke-width="4"/>'
+        '<line x1="440" y1="20" x2="440" y2="320" stroke="#111" stroke-width="3"/>'
+        '<line x1="525" y1="20" x2="525" y2="320" stroke="#111" stroke-width="3"/>' +
+        _t(235, 58, "Çocuk gözüyle", 20, "#111", True) + _t(482, 58, "v1", 20, "#111", True) +
+        _t(567, 58, "v2", 20, "#111", True) +
+        "".join(_t(48, 120 + i * 60, n, 17, "#111", False, "start") + _t(482, 124 + i * 60, "✗", 26, "#dc2626", True) +
+                (_t(567, 124 + i * 60, "✓", 26, "#16a34a", True) if v2 else "")
+                for i, n in enumerate(("Karşıya güvenle geçebilir miyim?", "Kaldırımda rahat yürüyebilir miyim?",
+                                       "Arabalar yavaş mı gidiyor?", "Oynayacak, dinlenecek yer var mı?"))),
+        alt="Çocuk gözüyle tablo")
+    return {
+        "ac": s13["ac"], "yeni": s13["yeni"],
+        "yol": _ust(f'<rect x="150" y="110" width="320" height="80" fill="#6b7280" stroke="#111" stroke-width="3"/>' +
+                    _t(310, 90, "Box 160 × 40 × 1", 22, "#111", True), "yol: koyu gri"),
+        "kaldirim": _ust(f'<rect x="150" y="110" width="320" height="80" fill="#6b7280" stroke="#111" stroke-width="3"/>'
+                         f'<rect x="150" y="80" width="320" height="30" fill="#e5e7eb" stroke="#111" stroke-width="3"/>'
+                         f'<rect x="150" y="190" width="320" height="30" fill="#e5e7eb" stroke="#111" stroke-width="3"/>' +
+                         _t(310, 60, "2 × Box 160 × 15 × 3", 22, "#111", True), "kaldırımlar: açık gri"),
+        "ev_araba": U("evler, otopark ve kaldırımda arabalar", araba=True),
+        "cocuk_gozu": tablo(False),
+        "kopya": _ust(_sokak_ust(150, 150, 1.0) + _sokak_ust(150, 20, 1.0) +
+                      _t(430, 75, "kopya", 20, "#0e7490", True) + _t(430, 100, "Shift + ↑ (15 kez)", 18, "#111", True) +
+                      _t(430, 210, "v1", 20, "#b45309", True), "kopya 150 yukarıda"),
+        "temizle": U("kaldırımı arabalardan temizle", _t(340, 280, "seç + Delete", 20, "#dc2626", True), araba=False),
+        "gecit": U("yaya geçidi: Ctrl + D ile tekrarla", araba=False, gecit=True),
+        "kasis": U("geçidin iki yanına kasis", araba=False, gecit=True, kasis=True),
+        "agac": U("kaldırımlara ağaç", araba=False, gecit=True, kasis=True, agac=True),
+        "park": U("otopark yerine park", araba=False, gecit=True, kasis=True, agac=True, park=True),
+        "tablo": tablo(True),
+    }
+
+
+def _ses23():
+    return {"tasarim-23": {
+        "course": "tasarim", "no": 23,
+        "title": "Çocuk Dostu Şehir Tasarımı",
+        "aim": "Bir sokağa çocuk gözüyle bakıp güvenlik, oyun ve yeşil alan ihtiyaçlarını fark etmek; Tinkercad'de "
+               "arabaların öncelikli olduğu bir sokağı yaya geçidi, kasis, ağaç ve parkla çocuk dostu hâle getirmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "backup": "Tinkercad açılmazsa sokak A4'e üstten çizilir: önce arabaların kaldırımda olduğu hâli, sonra geçit, "
+                  "kasis, ağaç ve parklı hâli. Çocuk gözüyle tablosu aynen doldurulur.",
+        "notebook": {
+            "kazanim": "Bir sokağı çocukların güvenliği, oyunu ve yeşil alan ihtiyacı açısından değerlendirir. "
+                       "Sokağı çocuk dostu yapacak değişiklikler tasarlar.",
+            "etkinlik": "Çocuk dostu şehir, güvenli yol, oyun ve yeşil alan konuşuldu. Tinkercad'de bir sokak modeli "
+                        "kuruldu ve yaya geçidi, kasis, ağaç ve parkla çocuk dostu yapıldı.",
+        },
+        "yol": ("4. yılda öğrenci büyük projesini kendi mahallesi ya da okulu için seçebilir. Bugün bir yeri "
+                "kullanıcı gözüyle inceleyip değiştirmeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Sokağında güvenle yürüyebiliyor musun?",
+             "lead": "Bazı sokaklarda arabalar hızlı gider, kaldırıma park eder, karşıya geçecek yer yoktur. "
+                     "Oynayacak bir köşe de bulunmaz.",
+             "question": "Bir sokak çocuklar için nasıl daha iyi olur?",
+             "link": "Geçen hafta ürünü doğa için tasarladık. Bugün daha büyük bir şeyi, bir sokağı çocuklar için "
+                     "tasarlayacağız.",
+             "svg": SVG["sokak_soru"]},
+            {"kind": "kavram", "no": 1, "name": "Çocuk Dostu Şehir",
+             "definition": "Çocuk dostu şehir, çocukların güvenle yürüyebildiği, oynayabildiği ve fikirlerinin "
+                           "sorulduğu şehirdir. Çocuklar için güvenli bir sokak herkes için güvenlidir.",
+             "examples": ["Okula yürüyerek gidebilmek için güvenli kaldırım ve geçitler.",
+                          "Evlerin yakınında oyun alanları ve ağaçlar."],
+             "ask": "Mahallende seni en çok mutlu eden yer neresi?", "svg": SVG["cocuk_dostu"]},
+            {"kind": "kavram", "no": 2, "name": "Güvenli Yol",
+             "definition": "Yayaların güvenle yürüyüp karşıya geçebildiği yoldur. Yaya geçidi geçilecek yeri gösterir, "
+                           "kasis arabaları yavaşlatır, boş kaldırım yürümeyi kolaylaştırır.",
+             "examples": ["Okul önlerinde arabaları yavaşlatan kasisler olur.",
+                          "Kaldırıma park eden araba, bebek arabalı annenin de yolunu kapatır."],
+             "ask": "Okul yolunda seni zorlayan bir yer var mı?", "svg": SVG["guvenli_yol"]},
+            {"kind": "kavram", "no": 3, "name": "Oyun ve Yeşil Alan",
+             "definition": "Çocuklar oynamak, koşmak, dinlenmek için yere ihtiyaç duyar. Ağaçlar gölge yapar, havayı "
+                           "temizler; parklar herkesi buluşturur.",
+             "examples": ["Bir otopark küçük bir parka dönüşebilir.",
+                          "Kaldırım ağaçları yazın yolu serinletir."],
+             "ask": "Sokağında bir ağaç daha olsa nereye dikerdin?", "svg": SVG["oyun_yesil"]},
+            {"kind": "kavram", "no": 4, "name": "Çocuğa Sor",
+             "definition": "Şehri tasarlarken onu kullanan çocukların da fikri alınır. Çocuklar yetişkinlerin "
+                           "fark etmediği sorunları görebilir.",
+             "examples": ["Çocuklar, yetişkinlerin göremediği alçak engelleri fark eder.",
+                          "Okul yolunu çizip tehlikeli yerleri işaretleyen bir sınıf, belediyeye fikir verebilir."],
+             "ask": "Belediye başkanı olsan sokağında ilk neyi değiştirirdin?", "svg": SVG["cocuga_sor"]},
+            {"kind": "video", "title": "Mahallemizin Sokağı",
+             "note": "İzlerken bakın: Efe ve arkadaşları sokakta hangi sorunları gördü, ne önerdiler?",
+             "ask": "Sokak çocuk dostu olunca kimler sevindi?"},
+            {"kind": "gorev", "no": 1, "title": "v1: Bugünkü Sokak",
+             "steps": ["Yol: Box 160 × 40 × 1, koyu gri.",
+                       "İki kaldırım: Box 160 × 15 × 3, yolun iki yanına.",
+                       "İki ev, bir otopark ve kaldırıma park etmiş iki araba ekle.",
+                       "A4'e çocuk gözüyle tablosunu çiz, v1 için ✓ ya da ✗ koy.",
+                       "Her ✗ için bir çözüm fikri yaz."],
+             "svg": SVG["sokak_v1"],
+             "note": "Sokağa üstten (TOP) bakmak işini kolaylaştırır."},
+            {"kind": "gorev", "no": 2, "title": "v2: Çocuk Dostu Sokak",
+             "steps": ["v1'i kopyala, 150 yukarı taşı; kaldırımdaki arabaları sil.",
+                       "Yaya geçidi: Box 16 × 4 × 1,2 beyaz; Ctrl + D ile tekrarla.",
+                       "Geçidin iki yanına kasis: Box 4 × 40 × 2, sarı.",
+                       "Kaldırımlara ağaç: Cylinder gövde + Sphere tepe, Group.",
+                       "Otoparkı parka çevir: yeşil zemin, bank, kum havuzu."],
+             "svg": SVG["sokak_v2"],
+             "note": "Ctrl + D'ye ikinci kez basınca Tinkercad son kaydırmayı tekrar eder: çizgiler eşit aralıklı olur."},
+            {"kind": "kontrol",
+             "items": ["Çocuk dostu şehrin ne olduğunu anlatabiliyorum.",
+                       "Sokağıma yaya geçidi ve kasis ekledim.",
+                       "Kaldırımları boşaltıp ağaç diktim.",
+                       "Otoparkı parka çevirdim, tabloda hepsi ✓."],
+             "extra": "Erken bitirdiysen: parka bir kaydırak ya da salıncak çerçevesi yap; yalnız Box'larla."},
+            {"kind": "gunluk",
+             "question": "Okul yolunda değiştirmek istediğin bir yer var mı? Ne yapardın?",
+             "closing": "Son söz: çocuklar için güvenli sokak, herkes için güvenlidir."},
+        ],
+        "kahoot": {"title": "Oturum 23 - Çocuk Dostu Şehir", "count": 20, "url": ""},
+        "video": "assets/tasarim-23-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr23(svg, box, grid, HANDLE, _ust):
+    s = _s23(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-23": {
+        "title": "Tinkercad'de Çocuk Dostu Sokak",
+        "intro": "Önce bugünkü gibi bir sokak yapacaksın: arabalar kaldırımda, geçit yok, park yok. Sonra sokağa "
+                 "çocuk gözüyle bakıp onu çocuk dostu yapacaksın. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni bir 3D tasarım başlat",
+             "d": "Yeni bir 3B tasarım oluştur. Karşına kareli zemin gelecek. Küpte TOP yüzüne tıkla, üstten bak.",
+             "stuck": "Kareli zemini göremiyorsan sayfayı bir kez yenile.",
+             "svg": s["yeni"]},
+            {"t": "Yol",
+             "d": "Box getir: 160, 40, yükseklik 1. Koyu gri yap. Bu sokağın araba yolu.",
+             "stuck": "Yol ekrana sığmıyorsa fare tekeriyle uzaklaş.",
+             "svg": s["yol"]},
+            {"t": "Kaldırımlar",
+             "d": "Box getir: 160, 15, yükseklik 3. Açık gri yap, yolun bir kenarına değecek şekilde koy. Ctrl + D ile "
+                  "kopyala ve yolun öbür kenarına koy.",
+             "stuck": "Kaldırım yola tam değmiyorsa ikisini seçip Align ile kenarları hizala.",
+             "svg": s["kaldirim"]},
+            {"t": "Evler, otopark, arabalar",
+             "d": "Bir kaldırımın arkasına iki ev koy: Box 30, 20, yükseklik 30. Öbür kaldırımın arkasına otopark: Box "
+                  "60, 20, yükseklik 1, gri. İki araba yap: Box 16, 8, yükseklik 6; ikisini de kaldırımın üstüne koy.",
+             "stuck": "Arabalar kaldırıma gömüldüyse siyah koniyle 3 yukarı kaldır.",
+             "svg": s["ev_araba"]},
+            {"t": "Çocuk gözüyle bak",
+             "d": "A4'e tablo çiz. Dört soru: Karşıya güvenle geçebilir miyim? Kaldırımda rahat yürüyebilir miyim? "
+                  "Arabalar yavaş mı gidiyor? Oynayacak, dinlenecek yer var mı? v1 için ✓ ya da ✗ koy.",
+             "stuck": "Kendini 10 yaşında, okula yürüyen biri gibi düşün.",
+             "svg": s["cocuk_gozu"]},
+            {"t": "Kopyala",
+             "d": "Ctrl + A ile hepsini seç, Ctrl + D ile kopyala. Shift'e basılı tutup yukarı oka 15 kez bas: kopya "
+                  "150 yukarı gider. Alttaki v1 olduğu gibi kalsın.",
+             "stuck": "Ctrl + A çalışmazsa önce boş zemine bir kez tıkla.",
+             "svg": s["kopya"]},
+            {"t": "Kaldırımı temizle",
+             "d": "Kopyada kaldırımdaki iki arabayı tek tek seç ve Delete tuşuna bas. Kaldırım yayalara kaldı.",
+             "stuck": "Yanlış şeyi sildiysen Ctrl + Z ile geri al.",
+             "svg": s["temizle"]},
+            {"t": "Yaya geçidi",
+             "d": "Box getir: 16, 4, yükseklik 1,2; beyaz yap, yolun bir ucuna yakın, kaldırım kenarına koy. Ctrl + D "
+                  "ile kopyala, yukarı ok tuşuna 8 kez basarak kopyayı yolun karşısına doğru 8 kaydır. Sonra Ctrl + D'ye "
+                  "üç kez daha bas: Tinkercad aynı kaydırmayı tekrarlar, çizgiler eşit aralıkla dizilir.",
+             "stuck": "Ctrl + D tekrarı çalışmazsa ilk kopyayı taşıdıktan hemen sonra başka bir şeye tıklamadan bas.",
+             "svg": s["gecit"]},
+            {"t": "Kasis",
+             "d": "Box getir: 4, 40, yükseklik 2; sarı yap. Geçidin bir yanına, yolun enine koy. Ctrl + D ile kopyala, "
+                  "geçidin öbür yanına koy. Arabalar geçide yaklaşırken yavaşlar.",
+             "stuck": "Kasis yolun dışına taşıyorsa uzunluğunun 40 olduğuna bak.",
+             "svg": s["kasis"]},
+            {"t": "Ağaçlar",
+             "d": "Gövde: Cylinder 3, 3, yükseklik 10, kahverengi. Tepe: Sphere 12, 12, 12, yeşil, 10 yukarı. İkisini "
+                  "Group yap, 3 yukarı kaldırıp kaldırıma koy. Ctrl + D ile kopyala, Shift + sağ ok ile 30 sağa kaydır (3 kez), sonra Ctrl + D ile tekrarla.",
+             "stuck": "Sphere bulamazsan sağdaki listede top şeklindedir; arama kutusuna Sphere yazabilirsin.",
+             "svg": s["agac"]},
+            {"t": "Otoparktan park",
+             "d": "Otoparkı seç, yeşil yap. Üstüne bir bank: Box 12, 4, yükseklik 4, kahverengi. Bir kum havuzu: Box "
+                  "16, 16, yükseklik 2, sarı. Bir ağacı Ctrl + D ile kopyalayıp parka taşı.",
+             "stuck": "Bank otoparkın içine gömüldüyse 1 yukarı kaldır.",
+             "svg": s["park"]},
+            {"t": "Yeniden çocuk gözüyle",
+             "d": "Tablona v2 sütununu ekle ve dört soruyu yeniden sor. Hâlâ ✗ olan varsa onun için bir değişiklik "
+                  "daha yap.",
+             "stuck": "Her soruyu v2'deki bir parçayla eşleştir: geçit, kasis, boş kaldırım, park.",
+             "svg": s["tablo"]},
+        ],
+        "video": "assets/tasarim-23-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -3155,6 +3438,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses20())
     SESSIONS.update(_ses21())
     SESSIONS.update(_ses22())
+    SESSIONS.update(_ses23())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -3165,3 +3449,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr20(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr21(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr22(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr23(svg, box, grid, HANDLE, _ust))

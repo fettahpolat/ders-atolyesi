@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -773,7 +773,68 @@ def v22_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad)}
+def v23_hikaye():
+    U = lambda **kw: _sokak_ust(336, 80, 3.8, **kw)
+    sil = '<rect x="0" y="60" width="1280" height="440" fill="#fbfaf5"/>'
+    return [
+        (S, [(0, baslik("Mahallemizin", "Sokağı")), (1, _sokak_ust(570, 370, 0.85))],
+         "Efe'nin mahallesinde bir sokak var."),
+        (S, [(0, U()), (0.8, '<path d="M 300 300 l -60 0 M 300 330 l -80 0 M 300 360 l -60 0" stroke="#dc2626" stroke-width="6"/>'),
+             (1.2, tx(200, 260, "hızlı!", 34, "#dc2626", True)),
+             (2.4, daire(336 + 68 * 3.8, 80 + 27.5 * 3.8, 50, "#dc2626", 6)), (3.2, daire(336 + 118 * 3.8, 80 + 82.5 * 3.8, 50, "#dc2626", 6))],
+         "Efe'nin sokağında arabalar hızlı gidiyor,\nkaldırımlar park etmiş arabalarla dolu."),
+        (S, [(0, _ins(330, 460, 1.6, "#111", 7)), (0.4, _ins(640, 460, 1.6, "#2563eb", 7)), (0.8, _ins(950, 460, 1.6, "#16a34a", 7)),
+             (1.4, _balon(160, 40, 340, 100, 320, 180, "#111", 5)), (1.6, tx(330, 105, "geçit olsun", 34, "#111", True)),
+             (2.4, _balon(470, 40, 340, 100, 630, 180, "#2563eb", 5)), (2.6, tx(640, 105, "ağaç olsun", 34, "#2563eb", True)),
+             (3.4, _balon(780, 40, 340, 100, 940, 180, "#16a34a", 5)), (3.6, tx(950, 105, "park olsun", 34, "#16a34a", True))],
+         "Efe ve arkadaşları sokağı çocuk gözüyle\ninceleyip fikirlerini yazdı."),
+        (S, [(0, U()), (1.0, sil), (1.0, U(araba=False)), (2.0, U(araba=False, gecit=True)),
+             (3.0, U(araba=False, gecit=True, kasis=True))],
+         "Çizimlerini belediyeye götürdüler:\nboş kaldırım, yaya geçidi ve kasis."),
+        (S, [(0, U(araba=False, gecit=True, kasis=True)), (1.2, U(araba=False, gecit=True, kasis=True, agac=True)),
+             (2.6, U(araba=False, gecit=True, kasis=True, agac=True, park=True))],
+         "Sokak ağaçlarla yeşillendi,\notopark küçük bir parka dönüştü."),
+        (S, [(0, _sokak_ust(424, 60, 2.7, False, True, True, True, True)),
+             (1.8, tx(640, 420, "Çocuklar için güvenli sokak,", 40, "#16a34a", True)),
+             (1.8, tx(640, 470, "herkes için güvenlidir.", 40, "#16a34a", True))],
+         "Efe'nin sözü: Çocuklar için güvenli sokak,\nherkes için güvenlidir."),
+    ]
+
+
+def v23_tinkercad():
+    U = lambda **kw: _sokak_ust(336, 80, 3.8, **kw)
+    sil = '<rect x="0" y="60" width="1280" height="440" fill="#fbfaf5"/>'
+    k, x0, y0 = 3.8, 336, 80
+    bar = lambda yy: kutu(x0 + 120 * k, y0 + yy * k, 16 * k, 4 * k, "#d1d5db", 3, "#fff")
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Çocuk Dostu Sokak", "geçit, kasis, ağaç, park"))],
+         "Bugünkü bir sokağı çocuk dostu yapacağız."),
+        (S, [(0, tx(640, 45, "1. v1: BUGÜNKÜ SOKAK", 30, "#111", True)),
+             (0.3, kutu(x0, y0 + 35 * k, 160 * k, 40 * k, "#111", 3, "#6b7280")), (0.6, tx(200, 300, "yol", 28, "#7d746a", True)),
+             (1.2, U(araba=False)), (2.4, U()), (3.0, tx(200, 200, "kaldırımda", 26, "#dc2626", True)),
+             (3.0, tx(200, 235, "araba!", 26, "#dc2626", True))],
+         "Yol, kaldırımlar, evler ve otopark.\nArabalar kaldırıma park etmiş."),
+        (S, [(0, tx(640, 45, "2. SİL + YAYA GEÇİDİ", 30, "#111", True)), (0, U()),
+             (0.6, sil), (0.6, tx(640, 45, "2. SİL + YAYA GEÇİDİ", 30, "#111", True)), (0.6, U(araba=False)),
+             (1.4, bar(37)), (2.0, bar(45)), (2.4, bar(53)), (2.8, bar(61)), (3.2, bar(69)),
+             (2.0, tx(1130, 280, "Ctrl + D", 30, "#16a34a", True)), (2.4, tx(1130, 320, "tekrar", 28, "#16a34a", True))],
+         "Arabaları sil. Beyaz çizgiyi Ctrl + D ile kopyala,\n8 kaydır, sonra Ctrl + D ile tekrarla."),
+        (S, [(0, tx(640, 45, "3. KASİS", 30, "#111", True)), (0, U(araba=False, gecit=True)),
+             (1.0, U(araba=False, gecit=True, kasis=True)), (1.8, tx(1130, 300, "4 × 40 × 2", 28, "#a16207", True))],
+         "Geçidin iki yanına sarı kasis koy:\nBox 4 × 40 × 2. Arabalar yavaşlar."),
+        (S, [(0, tx(640, 45, "4. AĞAÇ", 30, "#111", True)),
+             (0.3, kutu(165, 330, 24, 120, "#111", 4, "#7c4a1e")), (0.6, cizgi(80, 450, 280, 450, "#8a8378", 4)),
+             (1.0, daire(177, 290, 58, "#15803d", 5, "#86efac")), (1.4, tx(177, 510, "Cylinder + Sphere", 24, "#111", True)),
+             (2.2, _sokak_ust(420, 90, 3.2, False, True, True, True))],
+         "Ağaç: Cylinder gövde, Sphere tepe, Group.\nKaldırıma koy, Ctrl + D ile çoğalt."),
+        (S, [(0, tx(640, 45, "5. PARK", 30, "#111", True)), (0, U(araba=False, gecit=True, kasis=True, agac=True)),
+             (1.0, U(araba=False, gecit=True, kasis=True, agac=True, park=True)),
+             (1.8, tx(1130, 420, "bank", 26, "#a16207", True)), (2.2, tx(1130, 455, "kum havuzu", 26, "#a16207", True))],
+         "Otoparkı yeşil yap; bank, kum havuzu\nve bir ağaç ekle. Sokak hazır."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
