@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 26 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=da01ccbf">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#b45309;--acs:#fef3c7">
+  <div class="bbar">
+    <a class="bx" href="tasarim-26.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 26 · Proje Seçimi ve Problem Tanımı</span>
+    <span class="blinks tonly" data-sk="tasarim-26" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 10</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Büyük projeye hoş geldin</h2>
+  <p class="lead">Bugünden itibaren dokuz hafta boyunca tek bir sorun üzerinde çalışacağız: seçeceğiz, araştıracağız, fikir üreteceğiz, prototip yapacağız, test edip geliştireceğiz ve fuarda sunacağız.</p>
+  <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Büyük projenin dokuz haftalık yolu"><path d="M 50 65 L 410 65 Q 450 65 430 115 Q 415 160 365 160 L 95 160" fill="none" stroke="#cfc6b8" stroke-width="6" stroke-dasharray="12 8"/><circle cx="50" cy="65" r="21" fill="#fde68a" stroke="#b45309" stroke-width="5"/><text x="50" y="71" text-anchor="middle" font-size="15" font-weight="700" fill="#111">26</text><text x="50" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">seç</text><circle cx="140" cy="65" r="21" fill="#fff" stroke="#111" stroke-width="3"/><text x="140" y="71" text-anchor="middle" font-size="15" font-weight="700" fill="#111">27</text><text x="140" y="107" text-anchor="middle" font-size="14" fill="#7d746a">araştır</text><circle cx="230" cy="65" r="21" fill="#fff" stroke="#111" stroke-width="3"/><text x="230" y="71" text-anchor="middle" font-size="15" font-weight="700" fill="#111">28</text><text x="230" y="107" text-anchor="middle" font-size="14" fill="#7d746a">fikir</text><circle cx="320" cy="65" r="21" fill="#fff" stroke="#111" stroke-width="3"/><text x="320" y="71" text-anchor="middle" font-size="15" font-weight="700" fill="#111">29</text><text x="320" y="107" text-anchor="middle" font-size="14" fill="#7d746a">gövde</text><circle cx="410" cy="65" r="21" fill="#fff" stroke="#111" stroke-width="3"/><text x="410" y="71" text-anchor="middle" font-size="15" font-weight="700" fill="#111">30</text><text x="410" y="107" text-anchor="middle" font-size="14" fill="#7d746a">detay</text><circle cx="365" cy="160" r="21" fill="#fff" stroke="#111" stroke-width="3"/><text x="365" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#111">31</text><text x="365" y="202" text-anchor="middle" font-size="14" fill="#7d746a">test</text><circle cx="275" cy="160" r="21" fill="#fff" stroke="#111" stroke-width="3"/><text x="275" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#111">32</text><text x="275" y="202" text-anchor="middle" font-size="14" fill="#7d746a">geliştir</text><circle cx="185" cy="160" r="21" fill="#fff" stroke="#111" stroke-width="3"/><text x="185" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#111">33</text><text x="185" y="202" text-anchor="middle" font-size="14" fill="#7d746a">sunum</text><circle cx="95" cy="160" r="21" fill="#fff" stroke="#111" stroke-width="3"/><text x="95" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#111">34</text><text x="95" y="202" text-anchor="middle" font-size="14" fill="#7d746a">fuar</text></svg></div>
+  <p class="qbig">Dokuz hafta boyunca bir sorunu çözecek olsan hangisini seçerdin?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Büyük Proje</h2>
+  <p class="lead">Büyük proje, bir sorunu baştan sona kendimiz çözdüğümüz uzun bir çalışmadır. Tasarım odaklı düşünmenin bütün adımlarını sırayla kullanırız: empati, tanımlama, fikir, prototip, test.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Tasarım odaklı düşünmenin beş adımı tek projede"><rect x="12" y="70" width="78" height="62" rx="10" fill="#fce7f3" stroke="#111" stroke-width="3"/><text x="51" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#111">empati</text><rect x="104" y="70" width="78" height="62" rx="10" fill="#fef3c7" stroke="#111" stroke-width="3"/><text x="143" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#111">tanımla</text><rect x="196" y="70" width="78" height="62" rx="10" fill="#dcfce7" stroke="#111" stroke-width="3"/><text x="235" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#111">fikir</text><rect x="288" y="70" width="78" height="62" rx="10" fill="#dbeafe" stroke="#111" stroke-width="3"/><text x="327" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#111">prototip</text><rect x="380" y="70" width="78" height="62" rx="10" fill="#ede9fe" stroke="#111" stroke-width="3"/><text x="419" y="107" text-anchor="middle" font-size="14" font-weight="700" fill="#111">test</text><line x1="91" y1="101" x2="89.0" y2="101.0" stroke="#7d746a" stroke-width="3"/><path d="M 103 101 L 87.0 93.0 L 87.0 109.0 Z" fill="#7d746a"/><line x1="183" y1="101" x2="181.0" y2="101.0" stroke="#7d746a" stroke-width="3"/><path d="M 195 101 L 179.0 93.0 L 179.0 109.0 Z" fill="#7d746a"/><line x1="275" y1="101" x2="273.0" y2="101.0" stroke="#7d746a" stroke-width="3"/><path d="M 287 101 L 271.0 93.0 L 271.0 109.0 Z" fill="#7d746a"/><line x1="367" y1="101" x2="365.0" y2="101.0" stroke="#7d746a" stroke-width="3"/><path d="M 379 101 L 363.0 93.0 L 363.0 109.0 Z" fill="#7d746a"/><path d="M 420 140 Q 235 215 52 140" fill="none" stroke="#16a34a" stroke-width="4"/><text x="235" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#16a34a">geliştir ve yeniden dene</text><text x="235" y="45" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">hepsi tek bir projede</text></svg></div>
+    <ul class="ex"><li>Bu hafta sorunu seçip tanımlıyoruz; 34. haftada tasarım fuarında sunuyoruz.</li><li>Her hafta projeye bir parça ekliyoruz; hepsi sonunda bir portfolyoda toplanıyor.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir sorunu dokuz hafta boyunca çalışmak neden işe yarar?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Proje Alanı</h2>
+  <p class="lead">Proje alanı, sorununu arayacağın yerdir: sınıfın, evin ya da okul bahçen ve mahallen. İyi bir proje, gerçek bir kullanıcının gerçek sorunudur ve dokuz haftada çözülebilecek büyüklüktedir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Üç proje alanı: sınıfım, evim, bahçem ve mahallem"><rect x="18" y="20" width="134" height="170" rx="12" fill="#fff" stroke="#111" stroke-width="4"/><rect x="168" y="20" width="134" height="170" rx="12" fill="#fff" stroke="#111" stroke-width="4"/><rect x="318" y="20" width="134" height="170" rx="12" fill="#fff" stroke="#111" stroke-width="4"/><rect x="30.0" y="113.2" width="3.7" height="36.8" fill="#a16207" stroke="#111" stroke-width="4"/><rect x="136.7" y="113.2" width="3.7" height="36.8" fill="#a16207" stroke="#111" stroke-width="4"/><rect x="30.0" y="109.5" width="110.4" height="3.7" fill="#d6a35c" stroke="#111" stroke-width="4"/><rect x="83.4" y="102.2" width="3.7" height="7.4" fill="#374151" stroke="#111" stroke-width="4"/><rect x="66.8" y="76.4" width="36.8" height="25.8" fill="#1f2937" stroke="#111" stroke-width="4"/><rect x="69.6" y="79.2" width="31.3" height="20.2" fill="#93c5fd" stroke="#1f2937" stroke-width="4"/><rect x="65.0" y="107.7" width="40.5" height="1.8" fill="#9ca3af" stroke="#111" stroke-width="4"/><rect x="111.0" y="107.7" width="5.5" height="1.8" fill="#9ca3af" stroke="#111" stroke-width="4"/><rect x="53.9" y="93.9" width="7.4" height="15.6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="4"/><rect x="55.8" y="91.1" width="3.7" height="2.8" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="4"/><rect x="195" y="94" width="80" height="56" fill="#fecaca" stroke="#111" stroke-width="4"/><path d="M 187 96 L 235 58 L 283 96 Z" fill="#fde68a" stroke="#111" stroke-width="4"/><rect x="227" y="122" width="16" height="28" fill="#fff" stroke="#111" stroke-width="3"/><rect x="379" y="110" width="12" height="40" fill="#a16207" stroke="#111" stroke-width="3"/><circle cx="385" cy="88" r="30" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/><text x="85" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#111">sınıfım</text><text x="235" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#111">evim</text><text x="385" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#111">bahçem</text><rect x="10" y="12" width="150" height="186" rx="16" fill="none" stroke="#16a34a" stroke-width="5" stroke-dasharray="12 8"/><text x="235" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#16a34a">gerçek kullanıcı + 9 haftada çözülebilir</text></svg></div>
+    <ul class="ex"><li>Sınıfım: bilgisayar sınıfında su şişeleri klavyenin yanında duruyor.</li><li>Bahçem: teneffüste oturacak gölge yer az. Ama “bütün şehri değiştirmek” dokuz haftaya sığmaz.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Hangi alanda daha çok sorun görüyorsun?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kavram">
+  <span class="kno">Kavram 3</span>
+  <h2>Problem Tanımı</h2>
+  <p class="lead">Problem tanımı, sorunu tek cümlede anlatmaktır: Kim, nerede, ne sorunu yaşıyor ve neden? Sorunu iyi tanımlarsak çözümü bulmak da kolaylaşır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Problem tanımı: kim, nerede, ne, çünkü"><rect x="20" y="15" width="430" height="200" rx="12" fill="#fff" stroke="#111" stroke-width="5"/><rect x="38" y="32" width="100" height="34" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="4"/><text x="88" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="#7c3aed">Kim?</text><text x="155" y="56" text-anchor="start" font-size="16" fill="#111">bilgisayar sınıfındaki öğrenciler</text><rect x="38" y="76" width="100" height="34" rx="8" fill="#fff" stroke="#0e7490" stroke-width="4"/><text x="88" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="#0e7490">Nerede?</text><text x="155" y="100" text-anchor="start" font-size="16" fill="#111">sıranın üstünde</text><rect x="38" y="120" width="100" height="34" rx="8" fill="#fff" stroke="#dc2626" stroke-width="4"/><text x="88" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">Ne?</text><text x="155" y="144" text-anchor="start" font-size="16" fill="#111">şişeyi güvenle koyacak yer yok</text><rect x="38" y="164" width="100" height="34" rx="8" fill="#fff" stroke="#b45309" stroke-width="4"/><text x="88" y="188" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">Çünkü?</text><text x="155" y="188" text-anchor="start" font-size="16" fill="#111">sıra klavye ve fareyle dolu</text></svg></div>
+    <ul class="ex"><li>İyi: Bilgisayar sınıfındaki öğrenciler sıranın üstünde şişelerini güvenle koyamıyor, çünkü sıra klavye ve fareyle dolu.</li><li>Kötü: “Sınıf kötü.” Kim, nerede, neden belli değil.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> “Okul kötü” neden iyi bir problem tanımı değildir?</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kavram">
+  <span class="kno">Kavram 4</span>
+  <h2>Nasıl Yapabiliriz?</h2>
+  <p class="lead">Problem tanımını bir soruya çeviririz: “… için nasıl bir şey tasarlayabiliriz?” Bu soru bizi çözüm düşünmeye çağırır ama çözümü baştan söylemez.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Nasıl yapabiliriz sorusu"><rect x="20" y="15" width="430" height="150" rx="14" fill="#fef9c3" stroke="#a16207" stroke-width="5"/><text x="235" y="50" text-anchor="middle" font-size="22" font-weight="700" fill="#a16207">Nasıl yapabiliriz?</text><text x="235" y="88" text-anchor="middle" font-size="17" fill="#111">Su şişelerini klavyeden uzakta</text><text x="235" y="114" text-anchor="middle" font-size="17" fill="#111">ve devrilmeden tutmak için</text><text x="235" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#111">nasıl bir şey tasarlayabiliriz?</text><rect x="70" y="180" width="330" height="40" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/><text x="235" y="207" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">✗ “Şişe rafı nasıl yaparız?”</text></svg></div>
+    <ul class="ex"><li>Doğru: Su şişelerini klavyeden uzakta ve devrilmeden tutmak için nasıl bir şey tasarlayabiliriz?</li><li>Yanlış: “Şişe rafı nasıl yaparız?” Çözümü baştan söylüyor, başka fikirlere yer bırakmıyor.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Sorunun çözümü baştan söylemesi neden fikirleri azaltır?</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-video">
+  <span class="kno">Video</span>
+  <h2>Mert'in Şişesi</h2>
+  <video class="vid" src="assets/tasarim-26-video.mp4" controls preload="metadata" playsinline></video>
+  <p class="note">İzlerken bakın: Mert hangi sorunu fark etti, problemi hangi cümleyle yazdı?</p>
+  <p class="hand"><b>Parmak kaldır:</b> Mert'in “Nasıl yapabiliriz?” sorusu neydi?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Proje Alanı ve Sorun Sahnesi</h2>
+  <div class="krow">
+    <ol class="steps"><li>A4'e üç alan yaz: sınıfım, evim, bahçem; birini seç.</li><li>Seçtiğin alandaki sorun için sorun avı notu al: ne, nerede, kim, ne zaman.</li><li>Tinkercad'de yeni tasarım aç, adını “Buyuk Proje - Sorun” yap.</li><li>Sorunun yaşandığı yeri kur: örnekte sıranın tablası ve ayakları.</li><li>Monitör, klavye ve fareyi ekle.</li></ol>
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Sorun sahnesi: klavyenin yanında ve kenarda şişeler"><line x1="20" y1="215" x2="450" y2="215" stroke="#8a8378" stroke-width="3"/><rect x="85.0" y="118.0" width="10.0" height="100.0" fill="#a16207" stroke="#111" stroke-width="4"/><rect x="375.0" y="118.0" width="10.0" height="100.0" fill="#a16207" stroke="#111" stroke-width="4"/><rect x="85.0" y="108.0" width="300.0" height="10.0" fill="#d6a35c" stroke="#111" stroke-width="4"/><rect x="230.0" y="88.0" width="10.0" height="20.0" fill="#374151" stroke="#111" stroke-width="4"/><rect x="185.0" y="18.0" width="100.0" height="70.0" fill="#1f2937" stroke="#111" stroke-width="4"/><rect x="192.5" y="25.5" width="85.0" height="55.0" fill="#93c5fd" stroke="#1f2937" stroke-width="4"/><rect x="180.0" y="103.0" width="110.0" height="5.0" fill="#9ca3af" stroke="#111" stroke-width="4"/><rect x="305.0" y="103.0" width="15.0" height="5.0" fill="#9ca3af" stroke="#111" stroke-width="4"/><rect x="150.0" y="65.5" width="20.0" height="42.5" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="4"/><rect x="155.0" y="58.0" width="10.0" height="7.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="4"/><rect x="355.0" y="65.5" width="20.0" height="42.5" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="4"/><rect x="360.0" y="58.0" width="10.0" height="7.5" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="4"/><polygon points="330.0,108.0 350.0,108.0 340.0,83.0" fill="#f97316" stroke="#111" stroke-width="4"/></svg></div>
+  </div>
+  <p class="note">Kendi sorunun başka bir yerdeyse o yeri basit şekillerle kur; yöntem aynı.</p>
+</div></section><section class="slide" data-i="7"><div class="sl sl-gorev">
+  <span class="kno">Görev 2</span>
+  <h2>Sorunu Tanımla</h2>
+  <div class="krow">
+    <ol class="steps"><li>Şişeleri ekle: Cylinder 8 × 8 × 20; biri klavyenin yanına, biri kenara.</li><li>Sorunun olduğu yere turuncu bir uyarı konisi koy, Group yap.</li><li>Proje kartına problem tanımını yaz: kim, nerede, ne, çünkü.</li><li>Bunu “Nasıl yapabiliriz?” sorusuna çevir.</li><li>Sıra arkadaşına oku; anlaşılmayan yeri düzelt.</li></ol>
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Proje kartı: problem tanımı ve nasıl yapabiliriz sorusu"><rect x="25" y="12" width="420" height="206" rx="10" fill="#fff" stroke="#111" stroke-width="5"/><text x="45" y="45" text-anchor="start" font-size="16" font-weight="700" fill="#16a34a">Proje alanım:</text><text x="180" y="45" text-anchor="start" font-size="16" fill="#111">sınıfım</text><text x="45" y="80" text-anchor="start" font-size="16" font-weight="700" fill="#dc2626">Problem:</text><text x="45" y="104" text-anchor="start" font-size="14" fill="#111">Bilgisayar sınıfındaki öğrenciler sıranın</text><text x="45" y="124" text-anchor="start" font-size="14" fill="#111">üstünde şişelerini güvenle koyamıyor, çünkü</text><text x="45" y="144" text-anchor="start" font-size="14" fill="#111">sıra klavye ve fareyle dolu.</text><text x="45" y="176" text-anchor="start" font-size="16" font-weight="700" fill="#a16207">Nasıl yapabiliriz?</text><text x="45" y="200" text-anchor="start" font-size="14" fill="#111">Şişeleri klavyeden uzakta ve devrilmeden tutmak için…</text></svg></div>
+  </div>
+  <p class="note">Soru çözümü söylememeli; birçok fikre kapı açmalı.</p>
+</div></section><section class="slide" data-i="8"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Proje alanımı seçtim.</li><li><span class="box"></span>Sorunun yaşandığı yeri Tinkercad'de sahne olarak kurdum.</li><li><span class="box"></span>Problem tanımımda kim, nerede, ne ve neden var.</li><li><span class="box"></span>“Nasıl yapabiliriz?” sorum çözümü baştan söylemiyor.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Erken bitirdiysen: aynı sorunu yaşayan iki farklı kullanıcı düşün; her birinin sorunu nasıl farklı yaşadığını kartının arkasına yaz.</p>
+</div></section><section class="slide" data-i="9"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Seçtiğin sorunu neden önemli buluyorsun? Çözülürse kimin işi kolaylaşır?</p>
+  <p class="note">Son söz: İyi tanımlanmış bir sorun, yarısı çözülmüş bir sorundur.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=97b2e17d"></script>
+<script src="js/site.js?v=7697c8ee"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

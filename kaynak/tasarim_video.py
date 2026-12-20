@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -982,7 +982,94 @@ def v25_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad)}
+
+# ---------------------------------------------------------------- 26
+
+def _sise_yatik(x, y, k=5.0):
+    """Tablanın üstünde yana devrilmiş şişe; (x, y) sol alt köşe, kapak sağda."""
+    return (kutu(x, y - 8 * k, 17 * k, 8 * k, "#1d4ed8", 4, "#bfdbfe") +
+            kutu(x + 17 * k, y - 6 * k, 3 * k, 4 * k, "#1d4ed8", 4, "#1d4ed8"))
+
+
+def _alanlar26(x, y, satirlar, gen=820, renkler=None):
+    s = kutu(x, y, gen, 80 + 78 * (len(satirlar) - 1) + 30, "#111", 6, "#fff", None, 14)
+    for i, (a, b) in enumerate(satirlar):
+        c = renkler[i] if renkler else "#dc2626"
+        s += tx(x + 40, y + 70 + i * 78, a, 34, c, True, "start") + tx(x + 270, y + 70 + i * 78, b, 32, "#111", False, "start")
+    return s
+
+
+_T26 = (("Kim?", "bilgisayar sınıfındaki öğrenciler", "#7c3aed"), ("Nerede?", "sıranın üstünde", "#0e7490"),
+        ("Ne?", "şişeyi güvenle koyacak yer yok", "#dc2626"), ("Çünkü?", "sıra klavye ve fareyle dolu", "#b45309"))
+
+
+def v26_hikaye():
+    M = lambda **kw: _masa_on(300, 470, 5.0, monitor=True, klavye=True, **kw)
+    zem = cizgi(80, 470, 1200, 470, "#8a8378", 4)
+    sil = '<rect x="424" y="140" width="52" height="107" fill="#fbfaf5"/>'
+    return [
+        (S, [(0, baslik("Mert'in", "Şişesi")), (1, _masa_on(560, 470, 1.4, monitor=True, klavye=True, sise=1))],
+         "Mert bilgisayar dersini çok seviyor."),
+        (S, [(0, zem), (0, M(sise=1)), (0.4, _ins(1060, 470, 2.0, "#2563eb", 7)), (0.8, tx(1060, 150, "Mert", 30, "#2563eb", True)),
+             (2.2, sil), (2.2, _sise_yatik(385, 250, 4.0)),
+             (2.6, daire(476, 240, 7, "#1d4ed8", 3, "#93c5fd")), (2.9, daire(496, 236, 6, "#1d4ed8", 3, "#93c5fd")),
+             (3.4, tx(200, 170, "az kalsın!", 38, "#dc2626", True))],
+         "Şişesini klavyenin yanına koydu. Şişe devrildi,\naz kalsın klavyeye dökülüyordu."),
+        (S, [(0, cizgi(60, 440, 1220, 440, "#8a8378", 4))] +
+            [(0.3 + i * 0.6, _masa_on(80 + i * 390, 440, 2.6, monitor=True, klavye=True, sise=2)) for i in range(3)] +
+            [(2.2 + i * 0.4, daire(80 + i * 390 + 30 * 2.6, 440 - 52 * 2.6, 40, "#dc2626", 5, "none")) for i in range(3)] +
+            [(2.4 + i * 0.4, daire(80 + i * 390 + 112 * 2.6, 440 - 52 * 2.6, 40, "#dc2626", 5, "none")) for i in range(3)],
+         "Sınıfa baktı: herkesin şişesi klavyenin\nyanında ya da sıranın kenarındaydı."),
+        (S, [(0, kutu(230, 60, 820, 400, "#111", 6, "#fff", None, 14))] +
+            [(0.5 + i * 0.8, tx(270, 150 + i * 85, a, 34, "#dc2626", True, "start")) for i, a in enumerate(("Ne?", "Nerede?", "Kim?", "Ne zaman?"))] +
+            [(0.8 + i * 0.8, tx(500, 150 + i * 85, b, 32, "#111", False, "start")) for i, b in
+             enumerate(("şişe devrilebiliyor", "bilgisayar sınıfı, sıra", "sınıf arkadaşlarım", "her bilgisayar dersinde"))],
+         "Mert sorun avı notunu aldı:\nne, nerede, kimi etkiliyor, ne zaman?"),
+        (S, [(0, tx(640, 60, "Problem tanımı", 38, "#111", True)), (0.2, kutu(150, 90, 980, 400, "#111", 6, "#fff", None, 14))] +
+            [(0.6 + i * 0.8, kutu(190, 125 + i * 88, 200, 64, c, 5, "#fff", None, 12)) for i, (a, b, c) in enumerate(_T26)] +
+            [(0.6 + i * 0.8, tx(290, 169 + i * 88, a, 32, c, True)) for i, (a, b, c) in enumerate(_T26)] +
+            [(0.9 + i * 0.8, tx(420, 169 + i * 88, b, 32, "#111", False, "start")) for i, (a, b, c) in enumerate(_T26)],
+         "Notunu tek cümlede topladı:\nkim, nerede, ne sorunu yaşıyor, çünkü…"),
+        (S, [(0, kutu(170, 50, 940, 280, "#a16207", 6, "#fef9c3", None, 18)), (0.2, tx(640, 115, "Nasıl yapabiliriz?", 44, "#a16207", True)),
+             (0.8, tx(640, 185, "Şişeleri klavyeden uzakta ve devrilmeden", 34, "#111")),
+             (1.2, tx(640, 240, "tutmak için nasıl bir şey tasarlayabiliriz?", 34, "#111", True)),
+             (2.6, tx(640, 420, "İyi tanımlanmış sorun, yarısı çözülmüş sorundur.", 38, "#16a34a", True))],
+         "Sonra problemini bir soruya çevirdi.\nİyi tanımlanmış sorun, yarısı çözülmüş sorundur."),
+    ]
+
+
+def v26_tinkercad():
+    M = lambda **kw: _masa_on(340, 480, 5.0, **kw)
+    zem = cizgi(160, 480, 1120, 480, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Sorun Sahnem", "sıra, monitör, klavye, şişeler"))],
+         "Sorunun yaşandığı yeri basit şekillerle kuracağız."),
+        (S, [(0, tx(640, 45, "1. SIRA: TABLA + AYAKLAR", 30, "#111", True)), (0, zem), (0.3, M(ayak=False)),
+             (0.8, tx(640, 150, "tabla 120 × 60 × 4, 40 yukarı", 28, "#a16207", True)), (1.8, M()),
+             (2.4, tx(640, 195, "ayak 4 × 4 × 40, Ctrl + D ile 4 köşe", 28, "#16a34a", True))],
+         "Tabla: Box 120 × 60 × 4, 40 yukarı.\nAyak: Box 4 × 4 × 40, Ctrl + D ile dört köşeye."),
+        (S, [(0, tx(640, 45, "2. MONİTÖR, KLAVYE, FARE", 30, "#111", True)), (0, zem), (0, M()), (0.6, M(monitor=True)),
+             (1.0, tx(200, 150, "ekran 40 × 4 × 28", 26, "#111", True)), (1.4, tx(200, 190, "52 yukarı", 24, "#7d746a")),
+             (2.2, M(monitor=True, klavye=True)), (2.6, tx(1080, 170, "klavye 40 × 14 × 2", 26, "#111", True)),
+             (3.0, tx(1080, 210, "fare 6 × 10 × 2", 26, "#111", True))],
+         "Monitör ayağı ve ekranı, önüne klavye,\nyanına fare."),
+        (S, [(0, tx(640, 45, "3. ŞİŞELER", 30, "#111", True)), (0, zem), (0, M(monitor=True, klavye=True)),
+             (0.8, M(monitor=True, klavye=True, sise=1)), (1.2, tx(220, 150, "Cylinder 8 × 8 × 20", 26, "#1d4ed8", True)),
+             (2.0, M(monitor=True, klavye=True, sise=2)), (2.4, tx(1080, 150, "Ctrl + D: kenara", 26, "#dc2626", True))],
+         "Şişe: Cylinder 8 × 8 × 20, 44 yukarı.\nBiri klavyenin yanında, biri kenarda."),
+        (S, [(0, tx(640, 45, "4. UYARI KONİSİ + GROUP", 30, "#111", True)), (0, zem), (0, M(monitor=True, klavye=True, sise=2)),
+             (0.8, M(monitor=True, klavye=True, sise=2, uyari=True)), (1.2, tx(1080, 150, "Cone 6 × 6 × 10", 26, "#f97316", True)),
+             (2.2, kutu(320, 90, 640, 400, "#0e7490", 5, "none", "16 12")), (2.4, tx(640, 525, "Group (Multicolor)", 28, "#0e7490", True))],
+         "Sorunun olduğu yere turuncu bir koni koy.\nHepsini seç, Group yap."),
+        (S, [(0, tx(640, 45, "5. PROJE KARTI", 30, "#111", True)), (0.2, kutu(150, 80, 980, 420, "#111", 6, "#fff", None, 14))] +
+            [(0.5 + i * 0.5, tx(190, 145 + i * 62, a, 30, c, True, "start")) for i, (a, b, c) in enumerate(_T26)] +
+            [(0.7 + i * 0.5, tx(390, 145 + i * 62, b, 28, "#111", False, "start")) for i, (a, b, c) in enumerate(_T26)] +
+            [(2.8, tx(190, 420, "Nasıl yapabiliriz?", 30, "#a16207", True, "start")),
+             (3.2, tx(190, 465, "Şişeleri klavyeden uzakta, devrilmeden tutmak için…", 28, "#111", False, "start"))],
+         "A4'e problem tanımını yaz ve bunu\n“Nasıl yapabiliriz?” sorusuna çevir."),
+    ]
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

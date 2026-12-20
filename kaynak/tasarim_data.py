@@ -4017,6 +4017,345 @@ def _ogr25(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 26
+# Büyük Tasarım Projesi (26-34) boyunca örnek proje: bilgisayar sınıfında su şişesi
+# yuvası (kullanıcı: sınıf arkadaşları). Öğrenciler kendi sorunlarını seçer; adımlar
+# örnek proje üzerinden aynı yöntemi gösterir.
+
+def _masa_on(x0, yb, k=3.0, ayak=True, tabla=True, monitor=False, klavye=False, sise=0, uyari=False, lw=4):
+    """Önden bilgisayar sırası sahnesi (küçük ölçek). Tabla x 0-120, 40-44 yukarı."""
+    def r(xx, zz, w, h, f, c="#111"):
+        return (f'<rect x="{x0 + xx * k:.1f}" y="{yb - (zz + h) * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{c}" stroke-width="{lw}"/>')
+    s = ""
+    if ayak:
+        s += r(0, 0, 4, 40, "#a16207") + r(116, 0, 4, 40, "#a16207")
+    if tabla:
+        s += r(0, 40, 120, 4, "#d6a35c")
+    if monitor:
+        s += r(58, 44, 4, 8, "#374151") + r(40, 52, 40, 28, "#1f2937") + r(43, 55, 34, 22, "#93c5fd", "#1f2937")
+    if klavye:
+        s += r(38, 44, 44, 2, "#9ca3af") + r(88, 44, 6, 2, "#9ca3af")
+    for i, xx in enumerate((26, 108)[:sise]):
+        s += r(xx, 44, 8, 17, "#bfdbfe", "#1d4ed8") + r(xx + 2, 61, 4, 3, "#1d4ed8", "#1d4ed8")
+    if uyari:
+        s += (f'<polygon points="{x0 + 98 * k:.1f},{yb - 44 * k:.1f} {x0 + 106 * k:.1f},{yb - 44 * k:.1f} '
+              f'{x0 + 102 * k:.1f},{yb - 54 * k:.1f}" fill="#f97316" stroke="#111" stroke-width="{lw}"/>')
+    return s
+
+
+_YOL26 = ("seç", "araştır", "fikir", "gövde", "detay", "test", "geliştir", "sunum", "fuar")
+
+
+def _yol26(vurgu=0):
+    xs = [(50, 65), (140, 65), (230, 65), (320, 65), (410, 65), (365, 160), (275, 160), (185, 160), (95, 160)]
+    s = ('<path d="M 50 65 L 410 65 Q 450 65 430 115 Q 415 160 365 160 L 95 160" fill="none" stroke="#cfc6b8" '
+         'stroke-width="6" stroke-dasharray="12 8"/>')
+    for i, ((x, y), ad) in enumerate(zip(xs, _YOL26)):
+        on = i == vurgu
+        s += (f'<circle cx="{x}" cy="{y}" r="21" fill="{"#fde68a" if on else "#fff"}" stroke="{"#b45309" if on else "#111"}" '
+              f'stroke-width="{5 if on else 3}"/>' + _t(x, y + 6, str(26 + i), 15, "#111", True) +
+              _t(x, y + 42, ad, 14, "#b45309" if on else "#7d746a", on))
+    return s
+
+
+SVG["proje_yolu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Büyük projenin dokuz haftalık yolu">'
+    + _yol26(0) + '</svg>')
+
+SVG["buyuk_proje"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tasarım odaklı düşünmenin beş adımı tek projede">'
+    + "".join(f'<rect x="{12 + i * 92}" y="70" width="78" height="62" rx="10" fill="{f}" stroke="#111" stroke-width="3"/>'
+              + _t(51 + i * 92, 107, a, 14, "#111", True)
+              for i, (a, f) in enumerate((("empati", "#fce7f3"), ("tanımla", "#fef3c7"), ("fikir", "#dcfce7"),
+                                          ("prototip", "#dbeafe"), ("test", "#ede9fe"))))
+    + "".join(_ok(91 + i * 92, 101, 103 + i * 92, 101, "#7d746a", 3) for i in range(4))
+    + '<path d="M 420 140 Q 235 215 52 140" fill="none" stroke="#16a34a" stroke-width="4"/>'
+    + _t(235, 205, "geliştir ve yeniden dene", 15, "#16a34a", True)
+    + _t(235, 45, "hepsi tek bir projede", 18, "#b45309", True)
+    + '</svg>')
+
+
+def _ev(x, yb, w=90, col="#111"):
+    return (f'<rect x="{x}" y="{yb - w * 0.7:.0f}" width="{w}" height="{w * 0.7:.0f}" fill="#fecaca" stroke="{col}" stroke-width="4"/>'
+            f'<path d="M {x - 8} {yb - w * 0.7 + 2:.0f} L {x + w / 2:.0f} {yb - w * 1.15:.0f} L {x + w + 8} {yb - w * 0.7 + 2:.0f} Z" '
+            f'fill="#fde68a" stroke="{col}" stroke-width="4"/>'
+            f'<rect x="{x + w * 0.4:.0f}" y="{yb - w * 0.35:.0f}" width="{w * 0.2:.0f}" height="{w * 0.35:.0f}" fill="#fff" stroke="{col}" stroke-width="3"/>')
+
+
+def _agac_yan(x, yb, s=1.0):
+    return (f'<rect x="{x - 6 * s:.0f}" y="{yb - 40 * s:.0f}" width="{12 * s:.0f}" height="{40 * s:.0f}" fill="#a16207" stroke="#111" stroke-width="3"/>'
+            f'<circle cx="{x}" cy="{yb - 62 * s:.0f}" r="{30 * s:.0f}" fill="#bbf7d0" stroke="#15803d" stroke-width="4"/>')
+
+
+SVG["proje_alanlari"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üç proje alanı: sınıfım, evim, bahçem ve mahallem">'
+    + "".join(f'<rect x="{18 + i * 150}" y="20" width="134" height="170" rx="12" fill="#fff" stroke="#111" stroke-width="4"/>' for i in range(3))
+    + _masa_on(30, 150, 0.92, True, True, True, True, 1)
+    + _ev(195, 150, 80) + _agac_yan(385, 150, 1.0)
+    + _t(85, 178, "sınıfım", 16, "#111", True) + _t(235, 178, "evim", 16, "#111", True) + _t(385, 178, "bahçem", 16, "#111", True)
+    + '<rect x="10" y="12" width="150" height="186" rx="16" fill="none" stroke="#16a34a" stroke-width="5" stroke-dasharray="12 8"/>'
+    + _t(235, 222, "gerçek kullanıcı + 9 haftada çözülebilir", 15, "#16a34a", True)
+    + '</svg>')
+
+_TANIM26 = (("Kim?", "bilgisayar sınıfındaki öğrenciler", "#7c3aed"), ("Nerede?", "sıranın üstünde", "#0e7490"),
+            ("Ne?", "şişeyi güvenle koyacak yer yok", "#dc2626"), ("Çünkü?", "sıra klavye ve fareyle dolu", "#b45309"))
+
+SVG["problem_tanimi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Problem tanımı: kim, nerede, ne, çünkü">'
+    + '<rect x="20" y="15" width="430" height="200" rx="12" fill="#fff" stroke="#111" stroke-width="5"/>'
+    + "".join(f'<rect x="38" y="{32 + i * 44}" width="100" height="34" rx="8" fill="#fff" stroke="{c}" stroke-width="4"/>'
+              + _t(88, 56 + i * 44, a, 16, c, True) + _t(155, 56 + i * 44, b, 16, "#111", False, "start")
+              for i, (a, b, c) in enumerate(_TANIM26))
+    + '</svg>')
+
+SVG["nasil_soru"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Nasıl yapabiliriz sorusu">'
+    + '<rect x="20" y="15" width="430" height="150" rx="14" fill="#fef9c3" stroke="#a16207" stroke-width="5"/>'
+    + _t(235, 50, "Nasıl yapabiliriz?", 22, "#a16207", True)
+    + _t(235, 88, "Su şişelerini klavyeden uzakta", 17, "#111") + _t(235, 114, "ve devrilmeden tutmak için", 17, "#111")
+    + _t(235, 140, "nasıl bir şey tasarlayabiliriz?", 17, "#111", True)
+    + '<rect x="70" y="180" width="330" height="40" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>'
+    + _t(235, 207, "✗ “Şişe rafı nasıl yaparız?”", 16, "#dc2626", True)
+    + '</svg>')
+
+SVG["sorun_sahnesi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Sorun sahnesi: klavyenin yanında ve kenarda şişeler">'
+    + '<line x1="20" y1="215" x2="450" y2="215" stroke="#8a8378" stroke-width="3"/>'
+    + _masa_on(85, 218, 2.5, True, True, True, True, 2, True)
+    + '</svg>')
+
+SVG["problem_karti"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Proje kartı: problem tanımı ve nasıl yapabiliriz sorusu">'
+    + '<rect x="25" y="12" width="420" height="206" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>'
+    + _t(45, 45, "Proje alanım:", 16, "#16a34a", True, "start") + _t(180, 45, "sınıfım", 16, "#111", False, "start")
+    + _t(45, 80, "Problem:", 16, "#dc2626", True, "start")
+    + _t(45, 104, "Bilgisayar sınıfındaki öğrenciler sıranın", 14, "#111", False, "start")
+    + _t(45, 124, "üstünde şişelerini güvenle koyamıyor, çünkü", 14, "#111", False, "start")
+    + _t(45, 144, "sıra klavye ve fareyle dolu.", 14, "#111", False, "start")
+    + _t(45, 176, "Nasıl yapabiliriz?", 16, "#a16207", True, "start")
+    + _t(45, 200, "Şişeleri klavyeden uzakta ve devrilmeden tutmak için…", 14, "#111", False, "start")
+    + '</svg>')
+
+
+def _s26(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    M = lambda **kw: _masa_on(140, 300, 3.0, **kw)
+    return {
+        "ac": s13["ac"],
+        "yeni": svg(G + '<rect x="30" y="20" width="300" height="44" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                    _t(48, 50, "Buyuk Proje - Sorun", 22, "#111", True, "start") + _ok(400, 42, 340, 42, "#16a34a", 6) +
+                    _t(480, 50, "adına tıkla", 20, "#16a34a", True), alt="Tasarımın adını değiştirmek"),
+        "alan": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                    _t(320, 62, "Proje alanım hangisi?", 24, "#111", True) +
+                    _masa_on(75, 260, 1.2, True, True, True, True, 1) + _ev(275, 260, 90) + _agac_yan(500, 260, 1.4) +
+                    _t(147, 295, "sınıfım", 20, "#111", True) + _t(320, 295, "evim", 20, "#111", True) +
+                    _t(500, 295, "bahçem", 20, "#111", True) +
+                    '<ellipse cx="147" cy="215" rx="100" ry="98" fill="none" stroke="#16a34a" stroke-width="5" stroke-dasharray="12 8"/>',
+                    alt="Üç proje alanından birini seçmek"),
+        "not": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                   "".join(_t(55, 85 + i * 62, a, 21, "#dc2626", True, "start") + _t(205, 85 + i * 62, b, 19, "#111", False, "start")
+                           for i, (a, b) in enumerate((("Ne?", "şişe devrilebiliyor"), ("Nerede?", "bilgisayar sınıfı, sıra"),
+                                                       ("Kim?", "sınıf arkadaşlarım"), ("Ne zaman?", "her bilgisayar dersinde")))),
+                   alt="Sorun avı notu"),
+        "tabla": svg(G + M(ayak=False) + _t(320, 100, "tabla 120 × 60 × 4", 22, "#a16207", True) +
+                     _t(320, 130, "40 yukarı", 20, "#16a34a", True), alt="Sıranın tablası"),
+        "ayak": svg(G + M() + _t(320, 100, "ayak 4 × 4 × 40", 22, "#a16207", True) +
+                    _t(320, 130, "Ctrl + D ile 4 köşeye", 20, "#16a34a", True), alt="Dört ayak"),
+        "monitor": svg(G + M(monitor=True) + _t(80, 70, "ekran", 20, "#111", True) + _t(80, 95, "40 × 4 × 28", 18, "#7d746a") +
+                       _t(80, 125, "ayağı", 20, "#111", True) + _t(80, 150, "4 × 4 × 8", 18, "#7d746a"), alt="Monitör"),
+        "klavye": svg(G + M(monitor=True, klavye=True) + _t(565, 70, "klavye", 20, "#111", True) +
+                      _t(565, 95, "40 × 14 × 2", 18, "#7d746a") + _t(565, 125, "fare", 20, "#111", True) +
+                      _t(565, 150, "6 × 10 × 2", 18, "#7d746a"), alt="Klavye ve fare"),
+        "sise": svg(G + M(monitor=True, klavye=True, sise=2) + _t(75, 70, "şişe", 20, "#1d4ed8", True) +
+                    _t(75, 95, "Cylinder", 18, "#7d746a") + _t(75, 120, "8 × 8 × 20", 18, "#7d746a") +
+                    _t(565, 80, "kenarda", 20, "#dc2626", True), alt="İki şişe"),
+        "uyari": svg(G + M(monitor=True, klavye=True, sise=2, uyari=True) + _t(550, 60, "uyarı konisi", 20, "#f97316", True) +
+                     _t(550, 85, "Cone 6 × 6 × 10", 18, "#7d746a"), alt="Uyarı konisi"),
+        "grup": svg(G + M(monitor=True, klavye=True, sise=2, uyari=True) +
+                    '<rect x="122" y="65" width="396" height="250" fill="none" stroke="#0e7490" stroke-width="4" stroke-dasharray="12 9"/>' +
+                    _t(320, 48, "Group (Multicolor)", 22, "#0e7490", True), alt="Group"),
+        "tanim": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                     "".join(f'<rect x="50" y="{45 + i * 66}" width="130" height="46" rx="10" fill="#fff" stroke="{c}" stroke-width="4"/>' +
+                             _t(115, 76 + i * 66, a, 21, c, True) + _t(200, 76 + i * 66, b, 19, "#111", False, "start")
+                             for i, (a, b, c) in enumerate(_TANIM26)), alt="Problem tanımı"),
+        "soru": svg('<rect x="30" y="20" width="580" height="210" rx="14" fill="#fef9c3" stroke="#a16207" stroke-width="6"/>' +
+                    _t(320, 65, "Nasıl yapabiliriz?", 28, "#a16207", True) +
+                    _t(320, 115, "Su şişelerini klavyeden uzakta ve", 22, "#111") +
+                    _t(320, 150, "devrilmeden tutmak için nasıl bir", 22, "#111") +
+                    _t(320, 185, "şey tasarlayabiliriz?", 22, "#111", True) +
+                    _insan(150, 330, 0.65, "#2563eb", 5) + _insan(490, 330, 0.65, "#16a34a", 5) +
+                    _t(320, 300, "sıra arkadaşına oku", 20, "#16a34a", True), alt="Nasıl yapabiliriz sorusu"),
+    }
+
+
+def _ses26():
+    return {"tasarim-26": {
+        "course": "tasarim", "no": 26,
+        "title": "Proje Seçimi ve Problem Tanımı",
+        "aim": "Büyük tasarım projesine başlarken bir proje alanı seçmek, gerçek bir kullanıcının sorununu kim, "
+               "nerede, ne ve neden sorularıyla tek cümlede tanımlamak ve bunu “Nasıl yapabiliriz?” sorusuna "
+               "çevirmek; Tinkercad'de sorunun yaşandığı yeri basit bir sahne olarak kurmak.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Padlet panosu yerine proje kartı A4'e yazılır; sorunun yaşandığı yer Tinkercad'de "
+                    "basit bir sahne olarak kurulur.",
+        "backup": "Tinkercad açılmazsa sorun sahnesi A4'e önden çizilir: sıra, monitör, klavye ve şişeler; sorunun olduğu "
+                  "yer kırmızıyla işaretlenir. Proje kartı aynen yazılır.",
+        "notebook": {
+            "kazanim": "Büyük tasarım projesi için bir proje alanı seçer. Gerçek bir kullanıcının sorununu kim, nerede, "
+                       "ne ve neden sorularıyla tanımlar ve “Nasıl yapabiliriz?” sorusuna çevirir.",
+            "etkinlik": "Büyük projenin dokuz haftalık yolu, proje alanı, problem tanımı ve “Nasıl yapabiliriz?” sorusu "
+                        "konuşuldu. Tinkercad'de sorunun yaşandığı yer sahne olarak kuruldu, proje kartı yazıldı.",
+        },
+        "yol": ("4. yılda öğrenci kendi büyük projesini baştan sona yürütecek. Bu yılki büyük proje onun ilk provası: "
+                "bugün bir sorun seçip onu tek cümlede tanımlamayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Büyük projeye hoş geldin",
+             "lead": "Bugünden itibaren dokuz hafta boyunca tek bir sorun üzerinde çalışacağız: seçeceğiz, araştıracağız, "
+                     "fikir üreteceğiz, prototip yapacağız, test edip geliştireceğiz ve fuarda sunacağız.",
+             "question": "Dokuz hafta boyunca bir sorunu çözecek olsan hangisini seçerdin?",
+             "link": "Şimdiye kadar öğrendiğimiz her şeyi (empati, fikir, prototip, test, geliştirme) bu projede birlikte "
+                     "kullanacağız.",
+             "svg": SVG["proje_yolu"]},
+            {"kind": "kavram", "no": 1, "name": "Büyük Proje",
+             "definition": "Büyük proje, bir sorunu baştan sona kendimiz çözdüğümüz uzun bir çalışmadır. Tasarım odaklı "
+                           "düşünmenin bütün adımlarını sırayla kullanırız: empati, tanımlama, fikir, prototip, test.",
+             "examples": ["Bu hafta sorunu seçip tanımlıyoruz; 34. haftada tasarım fuarında sunuyoruz.",
+                          "Her hafta projeye bir parça ekliyoruz; hepsi sonunda bir portfolyoda toplanıyor."],
+             "ask": "Bir sorunu dokuz hafta boyunca çalışmak neden işe yarar?", "svg": SVG["buyuk_proje"]},
+            {"kind": "kavram", "no": 2, "name": "Proje Alanı",
+             "definition": "Proje alanı, sorununu arayacağın yerdir: sınıfın, evin ya da okul bahçen ve mahallen. İyi bir "
+                           "proje, gerçek bir kullanıcının gerçek sorunudur ve dokuz haftada çözülebilecek büyüklüktedir.",
+             "examples": ["Sınıfım: bilgisayar sınıfında su şişeleri klavyenin yanında duruyor.",
+                          "Bahçem: teneffüste oturacak gölge yer az. Ama “bütün şehri değiştirmek” dokuz haftaya sığmaz."],
+             "ask": "Hangi alanda daha çok sorun görüyorsun?", "svg": SVG["proje_alanlari"]},
+            {"kind": "kavram", "no": 3, "name": "Problem Tanımı",
+             "definition": "Problem tanımı, sorunu tek cümlede anlatmaktır: Kim, nerede, ne sorunu yaşıyor ve neden? Sorunu "
+                           "iyi tanımlarsak çözümü bulmak da kolaylaşır.",
+             "examples": ["İyi: Bilgisayar sınıfındaki öğrenciler sıranın üstünde şişelerini güvenle koyamıyor, çünkü sıra "
+                          "klavye ve fareyle dolu.",
+                          "Kötü: “Sınıf kötü.” Kim, nerede, neden belli değil."],
+             "ask": "“Okul kötü” neden iyi bir problem tanımı değildir?", "svg": SVG["problem_tanimi"]},
+            {"kind": "kavram", "no": 4, "name": "Nasıl Yapabiliriz?",
+             "definition": "Problem tanımını bir soruya çeviririz: “… için nasıl bir şey tasarlayabiliriz?” Bu soru bizi "
+                           "çözüm düşünmeye çağırır ama çözümü baştan söylemez.",
+             "examples": ["Doğru: Su şişelerini klavyeden uzakta ve devrilmeden tutmak için nasıl bir şey tasarlayabiliriz?",
+                          "Yanlış: “Şişe rafı nasıl yaparız?” Çözümü baştan söylüyor, başka fikirlere yer bırakmıyor."],
+             "ask": "Sorunun çözümü baştan söylemesi neden fikirleri azaltır?", "svg": SVG["nasil_soru"]},
+            {"kind": "video", "title": "Mert'in Şişesi",
+             "note": "İzlerken bakın: Mert hangi sorunu fark etti, problemi hangi cümleyle yazdı?",
+             "ask": "Mert'in “Nasıl yapabiliriz?” sorusu neydi?"},
+            {"kind": "gorev", "no": 1, "title": "Proje Alanı ve Sorun Sahnesi",
+             "steps": ["A4'e üç alan yaz: sınıfım, evim, bahçem; birini seç.",
+                       "Seçtiğin alandaki sorun için sorun avı notu al: ne, nerede, kim, ne zaman.",
+                       "Tinkercad'de yeni tasarım aç, adını “Buyuk Proje - Sorun” yap.",
+                       "Sorunun yaşandığı yeri kur: örnekte sıranın tablası ve ayakları.",
+                       "Monitör, klavye ve fareyi ekle."],
+             "svg": SVG["sorun_sahnesi"],
+             "note": "Kendi sorunun başka bir yerdeyse o yeri basit şekillerle kur; yöntem aynı."},
+            {"kind": "gorev", "no": 2, "title": "Sorunu Tanımla",
+             "steps": ["Şişeleri ekle: Cylinder 8 × 8 × 20; biri klavyenin yanına, biri kenara.",
+                       "Sorunun olduğu yere turuncu bir uyarı konisi koy, Group yap.",
+                       "Proje kartına problem tanımını yaz: kim, nerede, ne, çünkü.",
+                       "Bunu “Nasıl yapabiliriz?” sorusuna çevir.",
+                       "Sıra arkadaşına oku; anlaşılmayan yeri düzelt."],
+             "svg": SVG["problem_karti"],
+             "note": "Soru çözümü söylememeli; birçok fikre kapı açmalı."},
+            {"kind": "kontrol",
+             "items": ["Proje alanımı seçtim.",
+                       "Sorunun yaşandığı yeri Tinkercad'de sahne olarak kurdum.",
+                       "Problem tanımımda kim, nerede, ne ve neden var.",
+                       "“Nasıl yapabiliriz?” sorum çözümü baştan söylemiyor."],
+             "extra": "Erken bitirdiysen: aynı sorunu yaşayan iki farklı kullanıcı düşün; her birinin sorunu nasıl farklı "
+                      "yaşadığını kartının arkasına yaz."},
+            {"kind": "gunluk",
+             "question": "Seçtiğin sorunu neden önemli buluyorsun? Çözülürse kimin işi kolaylaşır?",
+             "closing": "Son söz: İyi tanımlanmış bir sorun, yarısı çözülmüş bir sorundur."},
+        ],
+        "kahoot": {"title": "Oturum 26 - Proje Seçimi ve Problem Tanımı", "count": 20, "url": ""},
+        "video": "assets/tasarim-26-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr26(svg, box, grid, HANDLE, _ust):
+    s = _s26(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-26": {
+        "title": "Tinkercad'de Sorun Sahnem",
+        "intro": "Büyük projeye başlıyoruz. Önce proje alanını seçip sorununu not alacaksın. Sonra Tinkercad'de sorunun "
+                 "yaşandığı yeri kuracak ve problemini tek cümlede yazacaksın. Örnek projemiz bilgisayar sınıfındaki su "
+                 "şişeleri; senin sorunun başka olabilir, yöntem aynı. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni tasarım ve adı",
+             "d": "Yeni bir 3B tasarım oluştur. Sol üstteki tasarım adına tıkla, “Buyuk Proje - Sorun” yaz ve Enter'a bas. "
+                  "Dokuz hafta boyunca projeni bu adla bulacaksın.",
+             "stuck": "Ad değişmiyorsa adın üstüne bir kez tıkla, yazının seçildiğini gör, sonra yaz.",
+             "svg": s["yeni"]},
+            {"t": "Proje alanını seç",
+             "d": "A4'ün üstüne “Proje Kartım” yaz. Altına üç alan yaz: sınıfım, evim, bahçem. Her birinde gördüğün bir "
+                  "sorunu düşün ve en çok önemsediğini yuvarlak içine al.",
+             "stuck": "Karar veremiyorsan kendine sor: Bu sorunu kim yaşıyor? Onunla konuşabilir miyim?",
+             "svg": s["alan"]},
+            {"t": "Sorun avı notu",
+             "d": "Seçtiğin sorun için dört soruyu yanıtla: Ne? Nerede? Kim? Ne zaman? Örnek: şişe devrilebiliyor, "
+                  "bilgisayar sınıfında sıranın üstünde, sınıf arkadaşlarım, her bilgisayar dersinde.",
+             "stuck": "“Kim?” sorusunda yalnız kendini değil, aynı sorunu yaşayan başkalarını da düşün.",
+             "svg": s["not"]},
+            {"t": "Sıranın tablası",
+             "d": "Şimdi sorunun yaşandığı yeri kuruyoruz. Box getir: 120, 60, yükseklik 4, kahverengi. Siyah koniyle 40 "
+                  "yukarı kaldır. Kendi sorunun başka bir yerdeyse o yerin zeminini kur.",
+             "stuck": "Sayıyı yazmak için kutunun kenarındaki beyaz noktaya tıkla, sayıyı yaz, Enter'a bas.",
+             "svg": s["tabla"]},
+            {"t": "Ayaklar",
+             "d": "Box getir: 4, 4, yükseklik 40, koyu kahverengi. Tablanın bir köşesinin altına koy. Ctrl + D ile üç kez "
+                  "çoğalt, her birini bir köşeye taşı.",
+             "stuck": "Ayak tablanın içine girdiyse yerde, 0 yükseklikte durduğuna bak.",
+             "svg": s["ayak"]},
+            {"t": "Monitör",
+             "d": "Monitör ayağı: Box 4, 4, yükseklik 8, gri; 44 yukarı, tablanın ortasına ve arkasına. Ekran: Box 40, 4, "
+                  "yükseklik 28, siyah; 52 yukarı, ayağın üstüne.",
+             "stuck": "Ekran havada kaldıysa yüksekliğin 52'den başladığına bak.",
+             "svg": s["monitor"]},
+            {"t": "Klavye ve fare",
+             "d": "Klavye: Box 40, 14, yükseklik 2, gri; 44 yukarı, monitörün önüne. Fare: Box 6, 10, yükseklik 2; "
+                  "klavyenin sağına.",
+             "stuck": "Klavye görünmüyorsa TOP'tan (üstten) bak ve monitörün önünde olduğundan emin ol.",
+             "svg": s["klavye"]},
+            {"t": "Şişeler",
+             "d": "Cylinder getir: 8, 8, yükseklik 20, açık mavi; 44 yukarı kaldır ve klavyenin hemen yanına koy. Ctrl + D "
+                  "ile bir şişe daha yap, tablanın kenarına taşı.",
+             "stuck": "Şişe tablaya gömüldüyse yüksekliğinin 44'ten başladığına bak.",
+             "svg": s["sise"]},
+            {"t": "Sorunu işaretle",
+             "d": "Cone (koni) getir: 6, 6, yükseklik 10, turuncu; 44 yukarı kaldır ve kenardaki şişenin yanına koy. Bu "
+                  "uyarı konisi sorunun olduğu yeri gösterir.",
+             "stuck": "Cone'u bulamazsan arama kutusuna Cone yaz.",
+             "svg": s["uyari"]},
+            {"t": "Group",
+             "d": "Bütün parçaları seç, Group'a bas, Multicolor'u seç. Sahneye bir de TOP'tan bak: şişeler klavyeye ne "
+                  "kadar yakın?",
+             "stuck": "Bir parça seçime girmediyse Shift'e basılı tutup ona da tıkla.",
+             "svg": s["grup"]},
+            {"t": "Problem tanımı",
+             "d": "Proje kartına “Problem:” yaz ve dört parçayı tek cümlede birleştir: Kim, nerede, ne sorunu yaşıyor, "
+                  "çünkü… Örnek: Bilgisayar sınıfındaki öğrenciler sıranın üstünde şişelerini güvenle koyamıyor, çünkü "
+                  "sıra klavye ve fareyle dolu.",
+             "stuck": "Cümlede “çünkü” yoksa sorunun nedenini düşün: bu sorun neden oluyor?",
+             "svg": s["tanim"]},
+            {"t": "Nasıl yapabiliriz?",
+             "d": "Problemini bir soruya çevir: “… için nasıl bir şey tasarlayabiliriz?” Soruda çözümü söyleme. Kartını sıra "
+                  "arkadaşına oku; anlamadığı bir yer varsa düzelt.",
+             "stuck": "Sorunda “raf”, “kutu” gibi bir çözüm varsa onu çıkar ve ne istediğini yaz: “klavyeden uzakta tutmak” gibi.",
+             "svg": s["soru"]},
+        ],
+        "video": "assets/tasarim-26-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -4031,6 +4370,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses23())
     SESSIONS.update(_ses24())
     SESSIONS.update(_ses25())
+    SESSIONS.update(_ses26())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -4044,3 +4384,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr23(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr24(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr25(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr26(svg, box, grid, HANDLE, _ust))
