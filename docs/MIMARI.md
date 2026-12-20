@@ -1450,8 +1450,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 1-9 ve 13 sonrası (şimdilik 1-4, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-4 ve 13-34; html'nin
+- Tasarım 1-9 ve 13 sonrası (şimdilik 1-5, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-5 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1497,6 +1497,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 5: Beyin Fırtınası: Çılgın Fikirler Dünyası** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı ("Uçan Ayakkabı" ısınması, beyin fırtınası, önce çok
+  fikir, dört altın kural, fikirleri gruplamak), 45 sn "Can'ın Alarm Sorunu" videosu, Post-it Fırtınası yerine tahtada
+  "okula geç kalmayı engelleyen çılgın alarm" fikirleri ve Mekanik/Dijital/Eğlenceli gruplaması, Padlet yerine Paint'te
+  dijital yapışkan notlar (`_not`, `_gruplar05`, `_FIKIR05`, `_KURAL05`, `_kanatli`, `_bulut`, `_ampul`; Shift ile kare,
+  kova, metin, Seç + Ctrl+C/V; 10 adımlı öğrenci sayfası + 45 sn Paint videosu), konu kontrolü, defter metni.
 
 - **2026-12-20** · **Tasarım Oturum 4: Empati Kurmak: Başkasının Ayakkabılarıyla Yürümek** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (empati, kullanıcı, empati haritası, açık uçlu soru

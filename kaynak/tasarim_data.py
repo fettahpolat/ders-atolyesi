@@ -8032,6 +8032,299 @@ def _ogr04(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 5
+_FIKIR05 = {
+    "Mekanik": ("#fde68a", (("yatağı", "sallar"), ("yorganı", "çeker"), ("yüze su", "püskürtür"))),
+    "Dijital": ("#bfdbfe", (("matematik", "sorusu sorar"), ("kalkınca", "susan halı"), ("ışıkları", "yakar"))),
+    "Eğlenceli": ("#fbcfe8", (("odada", "kaçar"), ("dans edince", "susar"), ("kahvaltı", "kokusu yayar"))),
+}
+_KURAL05 = (("Eleştirmek", "yasak", "#fecaca"), ("Çılgın fikir", "serbest", "#fde68a"),
+            ("Ne kadar çok,", "o kadar iyi", "#bbf7d0"), ("Fikirleri", "birleştir", "#bfdbfe"))
+
+
+def _not(x, y, s, renk="#fde68a", satir=(), size=14, lw=3, yildiz=False):
+    """Kare yapışkan not: sağ alt köşesi kıvrık, içinde iki satır yazı."""
+    k = s / 10
+    d = (f'<path d="M {x} {y} L {x + s} {y} L {x + s} {y + s - 2 * k:.1f} L {x + s - 2 * k:.1f} {y + s} L {x} {y + s} Z" '
+         f'fill="{renk}" stroke="#111" stroke-width="{lw}"/>'
+         f'<path d="M {x + s} {y + s - 2 * k:.1f} L {x + s - 2 * k:.1f} {y + s - 2 * k:.1f} L {x + s - 2 * k:.1f} {y + s}" '
+         f'fill="none" stroke="#111" stroke-width="{max(1, lw - 1)}"/>')
+    n = len(satir)
+    for i, t in enumerate(satir):
+        d += _t(round(x + s / 2, 1), round(y + s / 2 + (i - (n - 1) / 2) * size * 1.25 + size * 0.35, 1), t, size, "#111", True)
+    if yildiz:
+        d += _t(round(x + s - 1.6 * k, 1), round(y + 2.4 * k, 1), "★", round(3 * k, 1), "#dc2626", True)
+    return d
+
+
+def _kanatli(x, y, k=1.0, lw=4):
+    """Kanatlı ayakkabı: (x, y) tabanın sol ucu."""
+    s = (f'<path d="M {x} {y} L {x + 150 * k:.1f} {y} Q {x + 170 * k:.1f} {y - 4 * k:.1f} {x + 165 * k:.1f} {y - 22 * k:.1f} '
+         f'Q {x + 150 * k:.1f} {y - 38 * k:.1f} {x + 100 * k:.1f} {y - 44 * k:.1f} L {x + 70 * k:.1f} {y - 70 * k:.1f} '
+         f'L {x + 18 * k:.1f} {y - 70 * k:.1f} Q {x + 4 * k:.1f} {y - 40 * k:.1f} {x} {y} Z" fill="#fca5a5" stroke="#111" stroke-width="{lw}"/>'
+         f'<line x1="{x}" y1="{y - 8 * k:.1f}" x2="{x + 160 * k:.1f}" y2="{y - 8 * k:.1f}" stroke="#111" stroke-width="{lw}"/>')
+    for i in range(3):
+        s += (f'<path d="M {x + 30 * k:.1f} {y - (50 - i * 8) * k:.1f} Q {x - (25 + i * 8) * k:.1f} {y - (95 - i * 22) * k:.1f} '
+              f'{x - (55 - i * 6) * k:.1f} {y - (80 - i * 24) * k:.1f} Q {x - 10 * k:.1f} {y - (55 - i * 10) * k:.1f} {x + 30 * k:.1f} {y - (40 - i * 8) * k:.1f} Z" '
+              f'fill="#fff" stroke="#111" stroke-width="{max(1.5, lw - 1)}"/>')
+    return s
+
+
+def _bulut(cx, cy, k=1.0, lw=4, fill="#e0f2fe"):
+    return (f'<path d="M {cx - 90 * k:.1f} {cy + 30 * k:.1f} Q {cx - 120 * k:.1f} {cy - 5 * k:.1f} {cx - 75 * k:.1f} {cy - 20 * k:.1f} '
+            f'Q {cx - 60 * k:.1f} {cy - 60 * k:.1f} {cx - 15 * k:.1f} {cy - 45 * k:.1f} Q {cx + 20 * k:.1f} {cy - 75 * k:.1f} {cx + 50 * k:.1f} {cy - 35 * k:.1f} '
+            f'Q {cx + 105 * k:.1f} {cy - 35 * k:.1f} {cx + 95 * k:.1f} {cy + 5 * k:.1f} Q {cx + 120 * k:.1f} {cy + 30 * k:.1f} {cx + 85 * k:.1f} {cy + 30 * k:.1f} Z" '
+            f'fill="{fill}" stroke="#111" stroke-width="{lw}"/>')
+
+
+def _ampul(cx, cy, r=14, lw=3):
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fde047" stroke="#111" stroke-width="{lw}"/>'
+            f'<rect x="{cx - r * 0.45:.1f}" y="{cy + r * 0.85:.1f}" width="{r * 0.9:.1f}" height="{r * 0.6:.1f}" fill="#a8a29e" stroke="#111" stroke-width="{max(1, lw - 1)}"/>')
+
+
+def _gruplar05(x, y, w, s, size, bas_size, lw=3, yan=False, sec=((0, 1), (0, 1), (0, 1))):
+    """Üç sütun: Mekanik / Dijital / Eğlenceli başlıkları ve altlarında birer çift not."""
+    g = w / 3
+    out = ""
+    for i, (ad, (renk, fikir)) in enumerate(_FIKIR05.items()):
+        cx = x + g * i + g / 2
+        out += _t(round(cx, 1), y + bas_size, ad, bas_size, "#111", True)
+        for j, f in enumerate(sec[i]):
+            if yan:
+                nx, ny = cx - s - 3 + j * (s + 6), y + bas_size * 1.6
+            else:
+                nx, ny = cx - s / 2, y + bas_size * 1.6 + j * (s + 8)
+            out += _not(round(nx, 1), round(ny, 1), s, renk, fikir[f], size, lw)
+    return out
+
+
+SVG["w5_ayakkabi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Uçan ayakkabı: kanatlı bir ayakkabı ve fikirler">'
+    + _kanatli(90, 190, 1.0)
+    + _balon(270, 15, 190, 50, 250, 95, "#16a34a", 3) + _t(365, 46, "Su birikintisi geç!", 14, "#111", True)
+    + _balon(270, 85, 190, 50, 250, 140, "#16a34a", 3) + _t(365, 116, "Merdiven çıkmaz!", 14, "#111", True)
+    + _t(330, 218, "“olmaz” demek yasak", 17, "#dc2626", True)
+    + '</svg>')
+
+SVG["w5_firtina"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Beyin fırtınası: bir bulut ve ondan yağan fikirler">'
+    + _bulut(235, 80, 1.3)
+    + _t(235, 85, "beyin fırtınası", 17, "#111", True)
+    + "".join(_ampul(120 + i * 58, 160 + (i % 2) * 22, 12) for i in range(5))
+    + _t(235, 222, "kısa sürede, yargılamadan, çok fikir", 14, "#7d746a", True)
+    + '</svg>')
+
+SVG["w5_nicelik"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Çok sayıda fikirden bir iyi fikir çıkar">'
+    + "".join(_not(20 + (i % 4) * 58, 22 + (i // 4) * 62, 48, ("#fde68a", "#bfdbfe", "#fbcfe8")[i % 3]) for i in range(12))
+    + _ok(255, 115, 320, 115, "#16a34a", 5)
+    + _not(335, 55, 115, "#bbf7d0", ("iyi", "fikir"), 17, 4, True)
+    + _t(120, 220, "12 fikir", 15, "#111", True) + _t(392, 200, "içinden çıkar", 14, "#7d746a", True)
+    + '</svg>')
+
+SVG["w5_kurallar"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Beyin fırtınasının dört altın kuralı">'
+    + "".join(_not(12 + i * 114, 40, 104, r, (a, b), 13, 3) + _t(64 + i * 114, 30, str(i + 1), 18, "#b45309", True)
+              for i, (a, b, r) in enumerate(_KURAL05))
+    + _t(235, 190, "“Olmaz” yerine “Evet, ve...” de.", 16, "#16a34a", True)
+    + '</svg>')
+
+SVG["w5_grup"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Fikirleri Mekanik, Dijital ve Eğlenceli diye gruplamak">'
+    + _gruplar05(10, 4, 450, 92, 11, 16)
+    + '</svg>')
+
+SVG["w5_tahta"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tahtada fikir listesi">'
+    + '<rect x="15" y="10" width="440" height="210" rx="6" fill="#14532d" stroke="#111" stroke-width="4"/>'
+    + _t(235, 38, "Okula geç kalmayı engelleyen çılgın alarm", 14, "#fde68a", True)
+    + "".join(_t(40 + (i // 4) * 210, 72 + (i % 4) * 34, f"{i + 1}. {a} {b}", 13, "#f5f5f4", False, "start")
+              for i, (a, b) in enumerate(_FIKIR05["Mekanik"][1] + _FIKIR05["Dijital"][1][:2] + _FIKIR05["Eğlenceli"][1]))
+    + _kronometre(432, 202, 13, "", 3)
+    + '</svg>')
+
+SVG["w5_paint"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Paint: dijital yapışkan notlar">'
+    + _paint(15, 10, 440, 210, "kova", "fikirler - Paint")
+    + _gruplar05(30, 80, 410, 60, 8, 12, 2, True, ((0, 1), (2, 1), (0, 1)))
+    + '</svg>')
+
+
+def _s05(svg, box, grid, HANDLE, _ust):
+    P = lambda v=None, b="Adsız - Paint": _paint(20, 10, 600, 320, v, b, 1.3)
+    dik = '<rect x="80" y="120" width="140" height="140" fill="none" stroke="#111" stroke-width="4"/>'
+    sari = _not(80, 120, 140, "#fde68a")
+    yazili = _not(80, 120, 140, "#fde68a", ("yatağı", "sallar"), 22)
+    return {
+        "kurallar": svg("".join(_not(20 + i * 152, 60, 140, r, (a, b), 18, 4) + _t(90 + i * 152, 48, str(i + 1), 24, "#b45309", True)
+                                for i, (a, b, r) in enumerate(_KURAL05))
+                        + _t(320, 265, "“Olmaz” yerine “Evet, ve...” de.", 22, "#16a34a", True), alt="Dört altın kural"),
+        "problem": svg(f'<circle cx="88" cy="88" r="26" fill="#fde047" stroke="#111" stroke-width="5"/><circle cx="192" cy="88" r="26" fill="#fde047" stroke="#111" stroke-width="5"/>'
+                       + '<line x1="95" y1="232" x2="78" y2="258" stroke="#111" stroke-width="7"/><line x1="185" y1="232" x2="202" y2="258" stroke="#111" stroke-width="7"/>'
+                       + _saat(140, 160, 80, "", "#111", 6)
+                       + '<rect x="260" y="70" width="350" height="170" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>'
+                       + _t(435, 120, "Okula geç kalmayı", 22, "#111", True) + _t(435, 152, "engelleyen", 22, "#111", True)
+                       + _t(435, 184, "çılgın bir alarm", 22, "#dc2626", True)
+                       + _t(435, 218, "5 dakika · çok fikir", 16, "#7d746a", True), alt="Problem"),
+        "tahta": svg('<rect x="30" y="20" width="580" height="290" rx="8" fill="#14532d" stroke="#111" stroke-width="5"/>'
+                     + _t(320, 58, "Çılgın alarm fikirleri", 22, "#fde68a", True)
+                     + "".join(_t(60 + (i // 4) * 290, 100 + (i % 4) * 46, f"{i + 1}. {a} {b}", 19, "#f5f5f4", False, "start")
+                               for i, (a, b) in enumerate(_FIKIR05["Mekanik"][1] + _FIKIR05["Dijital"][1] + _FIKIR05["Eğlenceli"][1][:2]))
+                     , alt="Tahtaya fikir söylemek"),
+        "dikdortgen": svg(P("sekil") + dik + _t(430, 190, "Dikdörtgen + Shift", 20, "#c2410c", True)
+                          + _t(430, 220, "= kare not", 18, "#7d746a", True), alt="Kare çizmek"),
+        "boya": svg(P("kova") + sari + _t(430, 190, "Kova + sarı", 20, "#c2410c", True)
+                    + _t(430, 220, "karenin içine tıkla", 18, "#7d746a", True), alt="Notu boyamak"),
+        "yaz": svg(P("metin") + yazili + _t(430, 190, "Metin aracı", 20, "#c2410c", True)
+                   + _t(430, 220, "fikrini kısaca yaz", 18, "#7d746a", True), alt="Fikri yazmak"),
+        "cogalt": svg(P("sec") + yazili
+                      + '<rect x="72" y="112" width="156" height="156" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 5"/>'
+                      + _not(270, 120, 140, "#fde68a") + _not(440, 120, 140, "#bfdbfe")
+                      + _t(320, 305, "Seç → Ctrl+C → Ctrl+V → sürükle", 19, "#c2410c", True), alt="Notu çoğaltmak"),
+        "grupla": svg(P("metin") + _gruplar05(40, 104, 560, 85, 11, 18, 3, True, ((0, 1), (2, 1), (0, 1)))
+                      + _t(320, 290, "sarı = Mekanik · mavi = Dijital · pembe = Eğlenceli", 17, "#7d746a", True), alt="Notları gruplamak"),
+        "birlestir": svg(P("sekil") + _not(50, 140, 120, "#bfdbfe", ("kalkınca", "susan halı"), 14)
+                         + _t(200, 210, "+", 40, "#111", True) + _not(230, 140, 120, "#fbcfe8", ("odada", "kaçar"), 14)
+                         + _ok(365, 200, 410, 200, "#16a34a", 5)
+                         + _not(425, 120, 160, "#bbf7d0", ("kaçar, halıya", "basınca susar"), 15, 3, True), alt="Fikirleri birleştirmek"),
+        "kaydet": _kaydet(svg, "hafta5-fikirler"),
+    }
+
+
+def _ses05():
+    return {"tasarim-5": {
+        "course": "tasarim", "no": 5,
+        "title": "Beyin Fırtınası: Çılgın Fikirler Dünyası",
+        "aim": "Beyin fırtınasını kısa sürede, yargılamadan çok sayıda fikir üretmek olarak açıklamak; dört altın kurala uyarak "
+               "bir probleme fikir üretmek, fikirleri birleştirmek ve benzer fikirleri gruplamak.",
+        "tool": "Paint",
+        "uyarlama": "Yıllık plandaki Post-it Fırtınası yerine fikirler tahtaya yazılır ve tahtada gruplanır. Bilgisayar görevinde "
+                    "hesap ve internet gerektiren Padlet yerine Paint'te dijital yapışkan notlar hazırlanır; Padlet istenirse "
+                    "yalnız tanıtım olarak gösterilebilir.",
+        "backup": "Bilgisayarlar açılmazsa öğrenciler fikirlerini defterlerine kare notlar çizerek yazar ve renkli kalemle gruplar.",
+        "notebook": {
+            "kazanim": "Beyin fırtınasının kurallarını açıklar. Bir probleme yargılamadan çok sayıda fikir üretir ve fikirleri gruplar.",
+            "etkinlik": "“Uçan Ayakkabı” ısınmasıyla beyin fırtınasının dört altın kuralı konuşuldu. “Okula geç kalmayı engelleyen "
+                        "çılgın alarm” için fikirler tahtaya yazılıp Mekanik, Dijital ve Eğlenceli diye gruplandı. Öğrenciler "
+                        "Paint'te fikirlerini dijital yapışkan notlara yazdı.",
+        },
+        "yol": ("4. yılda projesine çok sayıda fikirle başlayacak. Bugün fikir üretmenin kurallarını öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Uçabilen bir ayakkabı olsaydı?",
+             "lead": "Bir ayakkabı düşünün, kanatları var ve uçabiliyor. Bu ayakkabı ne işe yarardı? Bugün bir kural var: “olmaz” "
+                     "kelimesi yasak.",
+             "question": "Uçan ayakkabı ne işe yarardı? Aklınıza ilk gelen en çılgın şeyi söyleyin.",
+             "link": "Geçen hafta kullanıcıyı anlamayı öğrendik. Kullanıcıyı anlayınca sıra ona çözümler bulmaya gelir; bunun için "
+                     "önce bol bol fikir üretmemiz gerekir.",
+             "svg": SVG["w5_ayakkabi"]},
+            {"kind": "kavram", "no": 1, "name": "Beyin Fırtınası",
+             "definition": "Beyin fırtınası, bir problem için kısa sürede, birbirimizi yargılamadan olabildiğince çok fikir "
+                           "üretmektir. Fikirler bir fırtına gibi peş peşe gelir.",
+             "examples": ["Sınıf beş dakikada “okula geç kalmamak” için on iki fikir buldu.",
+                          "Bir şirket yeni bir ürün için toplantıda yüz fikir yazar, sonra en iyilerini seçer."],
+             "ask": "Tek başına mı, arkadaşlarınla mı daha çok fikir bulursun? Neden?", "svg": SVG["w5_firtina"]},
+            {"kind": "kavram", "no": 2, "name": "Önce Çok Fikir",
+             "definition": "Beyin fırtınasında fikirlerin sayısı önemlidir. Ne kadar çok fikir üretirsek içinden iyi bir fikir "
+                           "çıkma ihtimali o kadar artar. Seçmeyi sonraya bırakırız.",
+             "examples": ["Bir balıkçı tek oltayla değil, geniş bir ağla daha çok balık yakalar.",
+                          "Ressam ilk çizimde durmaz; çok eskiz yapar, en güzelini seçer."],
+             "ask": "İlk aklına gelen fikir her zaman en iyisi midir?", "svg": SVG["w5_nicelik"]},
+            {"kind": "kavram", "no": 3, "name": "Dört Altın Kural",
+             "definition": "1. Eleştirmek yasak. 2. Çılgın fikirler serbest. 3. Ne kadar çok fikir, o kadar iyi. 4. Fikirleri "
+                           "birleştir; arkadaşının fikrine “Evet, ve...” diye ekle.",
+             "examples": ["“Yatağı sallayan alarm” fikrine “Evet, ve kalkınca durur” diye eklemek.",
+                          "“Bu saçma” demek yerine “Bunu nasıl yapabiliriz?” diye sormak."],
+             "ask": "Biri fikrine “olmaz” deseydi ne hissederdin?", "svg": SVG["w5_kurallar"]},
+            {"kind": "kavram", "no": 4, "name": "Fikirleri Gruplamak",
+             "definition": "Fikirler çoğalınca benzer olanları bir araya koyarız. Böylece hangi tür fikirlerimizin çok, hangisinin "
+                           "az olduğunu görürüz.",
+             "examples": ["Mekanik: yatağı sallayan alarm. Dijital: matematik sorusu soran alarm.",
+                          "Eğlenceli: dans edince susan alarm."],
+             "ask": "Bir fikir iki gruba birden girebilir mi?", "svg": SVG["w5_grup"]},
+            {"kind": "video", "title": "Can'ın Alarm Sorunu",
+             "note": "İzlerken bakın: Sınıf hangi kuralları uyguluyor, hangi iki fikir birleşiyor?",
+             "ask": "Hangi iki fikir birleşti ve ortaya ne çıktı?"},
+            {"kind": "gorev", "no": 1, "title": "Tahtada Fikir Fırtınası",
+             "steps": ["Problem: Okula geç kalmayı engelleyen çılgın bir alarm.",
+                       "Beş dakika boyunca herkes fikir söyler, öğretmen tahtaya yazar.",
+                       "“Olmaz” yasak; arkadaşının fikrine “Evet, ve...” diye ekle.",
+                       "Fikirleri Mekanik, Dijital ve Eğlenceli diye gruplayalım."],
+             "svg": SVG["w5_tahta"],
+             "note": "Fikirleri yazarken hiçbirini silmiyoruz; en çılgın fikir de listeye girer."},
+            {"kind": "gorev", "no": 2, "title": "Paint'te Dijital Yapışkan Notlar",
+             "steps": ["Paint'te bir kare çiz ve kova ile boya.",
+                       "İçine bir alarm fikri yaz.",
+                       "Notu kopyalayıp çoğalt; en az altı not yap.",
+                       "Notları renklerine göre üç gruba yerleştir.",
+                       "İki fikri birleştirip yeni bir not yap; kaydet."],
+             "svg": SVG["w5_paint"],
+             "note": "Renkler: sarı Mekanik, mavi Dijital, pembe Eğlenceli."},
+            {"kind": "kontrol",
+             "items": ["Beyin fırtınasının ne olduğunu söyleyebiliyorum.",
+                       "Dört altın kuralı sayabiliyorum.",
+                       "Tahtaya en az bir fikir söyledim.",
+                       "Paint'te en az altı yapışkan not hazırlayıp grupladım."],
+             "extra": "Erken bitirdiysen: aynı problem için “hiç ses çıkarmayan” bir alarm fikri bul."},
+            {"kind": "gunluk",
+             "question": "Bugün söylenen fikirlerden hangisi seni en çok şaşırttı? Neden?",
+             "closing": "Son söz: İyi bir fikir bulmanın yolu, çok fikir bulmaktır."},
+        ],
+        "kahoot": {"title": "Oturum 5 - Beyin Fırtınası", "count": 20, "url": ""},
+        "video": "assets/tasarim-5-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr05(svg, box, grid, HANDLE, _ust):
+    s = _s05(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-5": {
+        "title": "Beyin Fırtınası ve Dijital Yapışkan Notlar",
+        "intro": "Bugün bir probleme çok sayıda fikir üreteceksin. Önce tahtada birlikte, sonra Paint'te kendi yapışkan notlarınla. "
+                 "Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Kuralları hatırla",
+             "d": "Dört altın kural: Eleştirmek yasak. Çılgın fikirler serbest. Ne kadar çok, o kadar iyi. Fikirleri birleştir.",
+             "stuck": "Arkadaşının fikrine “olmaz” yerine “Evet, ve...” diye başlayarak ekle.",
+             "svg": s["kurallar"]},
+            {"t": "Problemi oku",
+             "d": "Bugünün problemi: Okula geç kalmayı engelleyen çılgın bir alarm. Sabah uyanamayan biri için ne yapılabilir?",
+             "stuck": "Alarm ses çıkarmak zorunda değil; titreyebilir, ışık yakabilir, koku yayabilir.",
+             "svg": s["problem"]},
+            {"t": "Tahtaya fikir söyle",
+             "d": "Beş dakika boyunca fikirlerini söyle, öğretmen tahtaya yazsın. En az bir fikir söyle; çılgın olması sorun değil.",
+             "stuck": "“Yataktan kalkmadan susmayan bir alarm...” gibi bir cümleyle başla.",
+             "svg": s["tahta"]},
+            {"t": "Bir kare çiz",
+             "d": "Paint'i aç. Şekiller'den dikdörtgeni seç; Shift basılıyken çizersen kare olur. Bu senin yapışkan notun.",
+             "stuck": "Shift tuşunu fareyi bırakana kadar basılı tut.",
+             "svg": s["dikdortgen"]},
+            {"t": "Notu boya",
+             "d": "Renklerden sarıyı seç. Kova aracıyla karenin içine tıkla; not sarı olsun.",
+             "stuck": "Boya tüm sayfaya yayıldıysa kare kapalı değildir: Ctrl+Z ile geri al ve kareyi yeniden çiz.",
+             "svg": s["boya"]},
+            {"t": "Fikrini yaz",
+             "d": "Metin aracıyla notun içine bir alarm fikri yaz. İki üç kelime yeter: “yatağı sallar” gibi.",
+             "stuck": "Yazı nota sığmazsa yazı boyutunu küçült.",
+             "svg": s["yaz"]},
+            {"t": "Notu çoğalt",
+             "d": "Seç aracıyla notu seç, Ctrl+C ile kopyala, Ctrl+V ile yapıştır ve yeni notu yana sürükle. Her nota farklı bir "
+                  "fikir yaz; en az altı not yap.",
+             "stuck": "Eski yazıyı silmek için Seç ile yazıyı seçip Delete'e bas; beyaz kalan yeri kova ile notun rengine boya.",
+             "svg": s["cogalt"]},
+            {"t": "Notları grupla",
+             "d": "Üstte üç başlık yaz: Mekanik, Dijital, Eğlenceli. Notları sürükleyip doğru başlığın altına yerleştir. Mavi "
+                  "Dijital, pembe Eğlenceli için kova ile renk değiştirebilirsin.",
+             "stuck": "Mekanik: bir şeyi hareket ettirir. Dijital: ekran ya da sensör kullanır. Eğlenceli: oyun gibidir.",
+             "svg": s["grupla"]},
+            {"t": "Fikirleri birleştir",
+             "d": "İki farklı fikri birleştirip yeni bir not yap. Yeşil olsun ve köşesine yıldız koy.",
+             "stuck": "“Odada kaçan alarm” ile “kalkınca susan halı”: alarm kaçar, ancak halıya basınca susar.",
+             "svg": s["birlestir"]},
+            {"t": "Kaydet",
+             "d": "Dosya → Farklı kaydet → PNG. Adı “hafta5-fikirler” olsun, Resimler klasörüne kaydet.",
+             "stuck": "Kaydet penceresinde soldan Resimler'i seç.",
+             "svg": s["kaydet"]},
+        ],
+        "video": "assets/tasarim-5-paint.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Paint videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -8059,6 +8352,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses02())
     SESSIONS.update(_ses03())
     SESSIONS.update(_ses04())
+    SESSIONS.update(_ses05())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -8085,3 +8379,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr02(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr03(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr04(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr05(svg, box, grid, HANDLE, _ust))

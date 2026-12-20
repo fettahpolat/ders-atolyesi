@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5, _alcili, _canta, _empati_harita, _EMPATI04
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5, _alcili, _canta, _empati_harita, _EMPATI04, _not, _FIKIR05, _KURAL05, _gruplar05
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1930,7 +1930,58 @@ def v4_paint():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint)}
+def v5_hikaye():
+    fikir = [f for _, (r, fs) in _FIKIR05.items() for f in [(r, x) for x in fs]]
+    return [
+        (S, [(0, baslik("Can'ın", "Alarm Sorunu"))], "Can her sabah alarmı kapatıp yeniden uyuyor."),
+        (S, [(0, daire(470, 165, 40, "#111", 6, "#fde047")), (0, daire(650, 165, 40, "#111", 6, "#fde047")),
+             (0, _saat(560, 290, 140, "", "#111", 8)), (0.6, tx(860, 160, "Z z z", 54, "#2563eb", True)),
+             (1.4, _balon(780, 300, 400, 110, 700, 330, "#dc2626", 5)), (1.6, tx(980, 368, "Yine geç kaldım!", 34, "#dc2626", True))],
+         "Bu hafta üç kez okula geç kaldı.\nSınıf ona yardım etmek için beyin fırtınası yaptı."),
+        (S, [(0, tx(640, 80, "BEYİN FIRTINASININ KURALLARI", 34, "#111", True))]
+            + [(0.3 + i * 0.6, _not(110 + i * 270, 160, 240, r, (a, b), 30, 5)) for i, (a, b, r) in enumerate(_KURAL05)],
+         "Öğretmen önce dört kuralı hatırlattı:\neleştirmek yasak, çılgın fikirler serbest."),
+        (S, [(0.2 + i * 0.5, _not(150 + (i % 3) * 360 + (i // 3) * 60, 30 + (i // 3) * 165, 160, fikir[j][0], fikir[j][1], 22, 4))
+             for i, j in enumerate((0, 4, 8, 3, 7, 2, 6, 1, 5))],
+         "Beş dakikada tahtaya dokuz fikir yazıldı.\nKimse “olmaz” demedi."),
+        (S, [(0, _not(140, 170, 240, "#bfdbfe", ("kalkınca", "susan halı"), 30, 5)), (0.6, tx(450, 310, "+", 80, "#111", True)),
+             (0.6, _not(520, 170, 240, "#fbcfe8", ("odada", "kaçar"), 30, 5)), (1.4, ok(800, 290, 870, 290, "#16a34a", 8)),
+             (1.6, _not(890, 140, 300, "#bbf7d0", ("kaçar, halıya", "basınca susar"), 32, 5, True))],
+         "Defne iki fikri “Evet, ve...” diye birleştirdi:\nalarm odada kaçar, ancak halıya basınca susar."),
+        (S, [(0, _gruplar05(140, 20, 1000, 170, 24, 36, 5)), (1.6, tx(640, 520, "Çok fikir, iyi fikri getirir.", 36, "#16a34a", True))],
+         "Sonra fikirleri gruplara ayırdılar:\nMekanik, Dijital ve Eğlenceli."),
+    ]
+
+
+def v5_paint():
+    kare = kutu(300, 250, 200, 200, "#111", 6)
+    sari = _not(300, 250, 200, "#fde68a", (), 30, 5)
+    yaz = _not(300, 250, 200, "#fde68a", ("yatağı", "sallar"), 32, 5)
+    return [
+        (S, [(0, baslik("Paint'te", "Yapışkan Notlar", "kare · kova · metin · kopyala"))], "Fikirlerimizi Paint'te renkli yapışkan notlara yazacağız."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "1. KARE ÇİZ", 28, "#111", True)), (0.8, kare),
+             (1.6, tx(840, 360, "Dikdörtgen + Shift", 34, "#c2410c", True))],
+         "Şekiller'den dikdörtgeni seç;\nShift basılıyken çizince kare olur."),
+        (S, [(0, _pw("kova")), (0, tx(640, 42, "2. BOYA", 28, "#111", True)), (0, kare), (0.8, sari),
+             (1.4, tx(840, 360, "Kova + sarı", 34, "#c2410c", True))],
+         "Renklerden sarıyı seç.\nKova ile karenin içine tıkla."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "3. FİKRİNİ YAZ", 28, "#111", True)), (0, sari), (0.8, yaz),
+             (1.4, tx(840, 360, "Metin aracı", 34, "#c2410c", True))],
+         "Metin aracıyla notun içine\nkısa bir alarm fikri yaz."),
+        (S, [(0, _pw("sec")), (0, tx(640, 42, "4. ÇOĞALT", 28, "#111", True)), (0, yaz),
+             (0.4, kutu(288, 238, 224, 224, "#2563eb", 4, dash="12 8")),
+             (1.0, _not(560, 250, 200, "#fde68a", ("yorganı", "çeker"), 32, 5)),
+             (1.8, _not(820, 250, 200, "#bfdbfe", ("ışıkları", "yakar"), 32, 5)),
+             (2.2, tx(640, 510, "Seç → Ctrl+C → Ctrl+V → sürükle", 30, "#c2410c", True))],
+         "Notu seç, Ctrl+C ve Ctrl+V ile çoğalt; yanına sürükle.\nHer nota farklı bir fikir yaz; en az altı not yap."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "5. GRUPLA VE KAYDET", 28, "#111", True)),
+             (0.4, _gruplar05(170, 205, 940, 135, 20, 30, 4, True, ((0, 1), (2, 1), (0, 1)))),
+             (1.6, tx(640, 470, "sarı Mekanik · mavi Dijital · pembe Eğlenceli", 28, "#7d746a", True))],
+         "Notları Mekanik, Dijital, Eğlenceli diye grupla.\nDosya → Farklı kaydet → PNG: hafta5-fikirler."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint), 5: (v5_hikaye, v5_paint)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
