@@ -6944,6 +6944,344 @@ def _ogr34(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 1-9 ORTAK (Paint)
+def _paint(x, y, w, h, vurgu=None, baslik="Adsız - Paint", k=1.0, lw=3):
+    """Paint penceresi: başlık, araç şeridi, beyaz tuval. vurgu: kalem, metin, sekil, kova, sec, renk."""
+    bh, th = 22 * k, 36 * k
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{4 * k:.1f}" fill="#f5f5f4" stroke="#111" stroke-width="{lw}"/>'
+         f'<rect x="{x}" y="{y}" width="{w}" height="{bh:.1f}" rx="{4 * k:.1f}" fill="#e7e5e4" stroke="#111" stroke-width="{lw}"/>'
+         + _t(round(x + 10 * k, 1), round(y + 16 * k, 1), baslik, round(12 * k, 1), "#111", False, "start"))
+    ty = y + bh
+    ara = {"sec": 0, "kalem": 1, "kova": 2, "metin": 3, "sekil": 4, "renk": 5}
+    for ad, i in ara.items():
+        ix = x + (12 + i * 40) * k
+        if vurgu == ad:
+            s += f'<rect x="{ix - 4 * k:.1f}" y="{ty + 4 * k:.1f}" width="{(36 if ad != "renk" else 64) * k:.1f}" height="{28 * k:.1f}" rx="{4 * k:.1f}" fill="#fed7aa" stroke="#c2410c" stroke-width="{max(1.5, lw - 1)}"/>'
+        cx, cy = ix + 14 * k, ty + 18 * k
+        if ad == "sec":
+            s += f'<rect x="{cx - 9 * k:.1f}" y="{cy - 8 * k:.1f}" width="{18 * k:.1f}" height="{16 * k:.1f}" fill="none" stroke="#111" stroke-width="{1.5 * k:.1f}" stroke-dasharray="{3 * k:.1f} {2 * k:.1f}"/>'
+        elif ad == "kalem":
+            s += (f'<line x1="{cx - 8 * k:.1f}" y1="{cy + 8 * k:.1f}" x2="{cx + 7 * k:.1f}" y2="{cy - 7 * k:.1f}" stroke="#111" stroke-width="{3 * k:.1f}"/>'
+                  f'<circle cx="{cx - 8 * k:.1f}" cy="{cy + 8 * k:.1f}" r="{1.8 * k:.1f}" fill="#111"/>')
+        elif ad == "kova":
+            s += (f'<path d="M {cx - 8 * k:.1f} {cy - 4 * k:.1f} L {cx + 6 * k:.1f} {cy - 4 * k:.1f} L {cx + 3 * k:.1f} {cy + 8 * k:.1f} L {cx - 5 * k:.1f} {cy + 8 * k:.1f} Z" fill="#fff" stroke="#111" stroke-width="{1.6 * k:.1f}"/>'
+                  f'<circle cx="{cx + 9 * k:.1f}" cy="{cy + 5 * k:.1f}" r="{2.4 * k:.1f}" fill="#2563eb"/>')
+        elif ad == "metin":
+            s += _t(round(cx, 1), round(cy + 7 * k, 1), "A", round(19 * k, 1), "#111", True)
+        elif ad == "sekil":
+            s += (f'<rect x="{cx - 10 * k:.1f}" y="{cy - 6 * k:.1f}" width="{10 * k:.1f}" height="{10 * k:.1f}" fill="none" stroke="#111" stroke-width="{1.6 * k:.1f}"/>'
+                  f'<circle cx="{cx + 6 * k:.1f}" cy="{cy:.1f}" r="{5.5 * k:.1f}" fill="none" stroke="#111" stroke-width="{1.6 * k:.1f}"/>')
+        else:
+            for j, c in enumerate(("#111", "#dc2626", "#2563eb", "#16a34a", "#facc15")):
+                s += f'<circle cx="{ix + (4 + j * 12) * k:.1f}" cy="{cy:.1f}" r="{4.5 * k:.1f}" fill="{c}" stroke="#111" stroke-width="{0.8 * k:.1f}"/>'
+    s += f'<rect x="{x + 8 * k:.1f}" y="{ty + th + 4 * k:.1f}" width="{w - 16 * k:.1f}" height="{h - bh - th - 12 * k:.1f}" fill="#fff" stroke="#d6d3d1" stroke-width="{max(1, lw - 2)}"/>'
+    return s
+
+
+def _paint_ac(svg):
+    return svg('<rect x="130" y="60" width="380" height="48" rx="24" fill="#fff" stroke="#111" stroke-width="4"/>'
+               '<circle cx="165" cy="82" r="10" fill="none" stroke="#111" stroke-width="3"/>'
+               '<line x1="172" y1="89" x2="180" y2="97" stroke="#111" stroke-width="3"/>' + _t(195, 92, "paint", 22, "#111", False, "start") +
+               '<rect x="130" y="130" width="380" height="64" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/>'
+               '<path d="M 160 175 q -12 -22 8 -32 q 22 -8 30 8 q 5 12 -8 12 q -8 0 -6 8 q 2 8 -10 8 q -10 0 -14 -4 Z" fill="#fff" stroke="#111" stroke-width="2.5"/>'
+               '<circle cx="168" cy="152" r="3.5" fill="#dc2626"/><circle cx="181" cy="149" r="3.5" fill="#2563eb"/><circle cx="189" cy="159" r="3.5" fill="#16a34a"/>' +
+               _t(220, 170, "Paint", 24, "#111", True, "start") + _t(500, 170, "Enter", 18, "#c2410c", True, "end") +
+               _t(320, 250, "Başlat düğmesi → “paint” yaz → Enter", 20, "#7d746a") +
+               _t(320, 290, "Paint açılmazsa parmak kaldır.", 18, "#7d746a"), alt="Paint'i açmak")
+
+
+def _kaydet(svg, ad):
+    return svg('<rect x="40" y="70" width="140" height="56" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' + _t(110, 106, "Dosya", 22, "#111", True) +
+               _ok(190, 98, 240, 98, "#16a34a", 5) +
+               '<rect x="250" y="70" width="170" height="56" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' + _t(335, 106, "Farklı kaydet", 20, "#111", True) +
+               _ok(430, 98, 480, 98, "#16a34a", 5) +
+               '<rect x="490" y="70" width="120" height="56" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="4"/>' + _t(550, 106, "PNG", 22, "#111", True) +
+               '<rect x="120" y="180" width="400" height="50" rx="6" fill="#fff" stroke="#111" stroke-width="3"/>' +
+               _t(140, 213, "Dosya adı:", 18, "#7d746a", False, "start") + _t(250, 213, ad, 20, "#111", True, "start") +
+               _t(320, 280, "Resimler klasörüne kaydet → Kaydet", 20, "#16a34a", True), alt="Resmi kaydetmek")
+
+
+# ---------------------------------------------------------------- TASARIM 1
+def _kapak_tirtik(cx, cy, r, k=1.0, lw=3, renk="#fca5a5"):
+    import math
+    pts = []
+    for i in range(48):
+        a = i * math.pi / 24
+        rr = r if i % 2 == 0 else r * 0.9
+        pts.append(f"{cx + rr * math.cos(a):.1f},{cy + rr * math.sin(a):.1f}")
+    return f'<polygon points="{" ".join(pts)}" fill="{renk}" stroke="#111" stroke-width="{lw}"/>'
+
+
+def _altigen_kalem(x, y, L, h, lw=3):
+    """Yandan altıgen kalem: gövde, uç."""
+    return (f'<rect x="{x}" y="{y}" width="{L}" height="{h}" fill="#facc15" stroke="#111" stroke-width="{lw}"/>'
+            f'<line x1="{x}" y1="{y + h / 3:.1f}" x2="{x + L}" y2="{y + h / 3:.1f}" stroke="#b45309" stroke-width="{max(1, lw - 1)}"/>'
+            f'<line x1="{x}" y1="{y + 2 * h / 3:.1f}" x2="{x + L}" y2="{y + 2 * h / 3:.1f}" stroke="#b45309" stroke-width="{max(1, lw - 1)}"/>'
+            f'<path d="M {x + L} {y} L {x + L + h * 1.6:.1f} {y + h / 2:.1f} L {x + L} {y + h} Z" fill="#fde68a" stroke="#111" stroke-width="{lw}"/>'
+            f'<path d="M {x + L + h * 1.1:.1f} {y + h * 0.34:.1f} L {x + L + h * 1.6:.1f} {y + h / 2:.1f} L {x + L + h * 1.1:.1f} {y + h * 0.66:.1f} Z" fill="#111"/>')
+
+
+def _altigen_ust(cx, cy, r, lw=3, renk="#facc15"):
+    import math
+    pts = " ".join(f"{cx + r * math.cos(math.pi / 6 + i * math.pi / 3):.1f},{cy + r * math.sin(math.pi / 6 + i * math.pi / 3):.1f}" for i in range(6))
+    return f'<polygon points="{pts}" fill="{renk}" stroke="#111" stroke-width="{lw}"/>'
+
+
+def _tuslar(x, y, s, lw=3):
+    """Klavyede F ve J tuşları, üstlerinde çıkıntı."""
+    out = ""
+    for i, harf in enumerate("DFGHJK"):
+        tx_ = x + i * (s + 6)
+        out += (f'<rect x="{tx_}" y="{y}" width="{s}" height="{s}" rx="{s * 0.12:.1f}" fill="#fff" stroke="#111" stroke-width="{lw}"/>'
+                + _t(round(tx_ + s / 2, 1), round(y + s * 0.62, 1), harf, round(s * 0.42, 1), "#111", True))
+        if harf in "FJ":
+            out += f'<line x1="{tx_ + s * 0.35:.1f}" y1="{y + s * 0.82:.1f}" x2="{tx_ + s * 0.65:.1f}" y2="{y + s * 0.82:.1f}" stroke="#dc2626" stroke-width="{max(3, s * 0.08):.1f}" stroke-linecap="round"/>'
+    return out
+
+
+def _yaprak(cx, cy, r, lw=3):
+    return (f'<path d="M {cx - r} {cy} Q {cx} {cy - r * 0.9:.1f} {cx + r} {cy} Q {cx} {cy + r * 0.9:.1f} {cx - r} {cy} Z" fill="#86efac" stroke="#15803d" stroke-width="{lw}"/>'
+            f'<line x1="{cx - r}" y1="{cy}" x2="{cx + r * 0.9:.1f}" y2="{cy}" stroke="#15803d" stroke-width="{max(1, lw - 1)}"/>')
+
+
+def _semsiye(cx, ty, r, lw=3):
+    return (f'<path d="M {cx - r} {ty + r * 0.6:.1f} Q {cx} {ty - r * 0.5:.1f} {cx + r} {ty + r * 0.6:.1f} Z" fill="#93c5fd" stroke="#111" stroke-width="{lw}"/>'
+            f'<line x1="{cx}" y1="{ty + r * 0.1:.1f}" x2="{cx}" y2="{ty + r * 1.5:.1f}" stroke="#111" stroke-width="{lw}"/>'
+            f'<path d="M {cx} {ty + r * 1.5:.1f} q 0 {r * 0.25:.1f} {-r * 0.22:.1f} {r * 0.25:.1f} q {-r * 0.18:.1f} 0 {-r * 0.18:.1f} {-r * 0.15:.1f}" fill="none" stroke="#111" stroke-width="{lw}"/>')
+
+
+def _makas(cx, cy, k=1.0, lw=3):
+    return (f'<circle cx="{cx - 18 * k:.1f}" cy="{cy + 22 * k:.1f}" r="{11 * k:.1f}" fill="#fff" stroke="#dc2626" stroke-width="{lw}"/>'
+            f'<circle cx="{cx + 18 * k:.1f}" cy="{cy + 22 * k:.1f}" r="{11 * k:.1f}" fill="#fff" stroke="#dc2626" stroke-width="{lw}"/>'
+            f'<line x1="{cx - 10 * k:.1f}" y1="{cy + 14 * k:.1f}" x2="{cx + 12 * k:.1f}" y2="{cy - 40 * k:.1f}" stroke="#78716c" stroke-width="{lw + 1}"/>'
+            f'<line x1="{cx + 10 * k:.1f}" y1="{cy + 14 * k:.1f}" x2="{cx - 12 * k:.1f}" y2="{cy - 40 * k:.1f}" stroke="#78716c" stroke-width="{lw + 1}"/>'
+            f'<circle cx="{cx}" cy="{cy - 6 * k:.1f}" r="{2.5 * k:.1f}" fill="#111"/>')
+
+
+SVG["w1_sise"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Açılmayan şişe ve tırtıklı kapak">'
+    + '<rect x="60" y="80" width="70" height="130" rx="10" fill="#dbeafe" stroke="#111" stroke-width="3"/>'
+    + '<rect x="72" y="58" width="46" height="24" fill="#94a3b8" stroke="#111" stroke-width="3"/>'
+    + _t(95, 40, "kaygan kapak", 14, "#dc2626", True)
+    + _ok(160, 130, 230, 130, "#16a34a", 4)
+    + _kapak_tirtik(320, 115, 60) + _t(320, 120, "tırtık", 15, "#111", True)
+    + _t(320, 205, "parmak kaymıyor", 14, "#16a34a", True)
+    + '</svg>')
+
+SVG["w1_tasarim"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tasarım: sorun, düşünce, çözüm">'
+    + "".join(f'<rect x="{x}" y="70" width="120" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>' for x in (20, 175, 330))
+    + _t(80, 100, "sorun", 16, "#111", True) + _t(80, 122, "kalem yuvarlanıyor", 11, "#b45309")
+    + _t(235, 100, "düşünce", 16, "#111", True) + _t(235, 122, "köşe olsa durur", 11, "#b45309")
+    + _t(390, 100, "çözüm", 16, "#111", True) + _t(390, 122, "altıgen kalem", 11, "#b45309")
+    + _ok(145, 105, 172, 105, "#b45309", 3) + _ok(300, 105, 327, 105, "#b45309", 3)
+    + _altigen_ust(390, 185, 22) + _t(235, 200, "tasarım = bilerek yapılan plan", 13, "#7d746a", True)
+    + '</svg>')
+
+SVG["w1_dogal"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Doğal yaprak ve ondan esinlenen şemsiye">'
+    + _yaprak(110, 110, 70) + _t(110, 200, "doğal: yaprak", 15, "#15803d", True)
+    + _ok(200, 110, 260, 110, "#7d746a", 4)
+    + _semsiye(350, 55, 75) + _t(350, 215, "tasarlanmış: şemsiye", 15, "#2563eb", True)
+    + '</svg>')
+
+SVG["w1_iz"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tasarım izleri: makas sapı ve F, J tuşları">'
+    + _makas(110, 100, 1.5)
+    + _ok(30, 170, 70, 140, "#dc2626", 3) + _t(30, 190, "parmak delikleri", 13, "#dc2626", True, "start")
+    + _tuslar(215, 85, 36)
+    + _ok(300, 170, 268, 128, "#dc2626", 3) + _t(320, 185, "F ve J'de çıkıntı", 13, "#dc2626", True)
+    + _t(320, 205, "bakmadan bulursun", 12, "#7d746a")
+    + '</svg>')
+
+SVG["w1_neden"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tasarımcı gibi bakmak: Bu neden böyle yapılmış?">'
+    + _insan(90, 215) + _balon(150, 20, 290, 70, 125, 118) + _t(295, 62, "Bu neden böyle yapılmış?", 17, "#111", True)
+    + _altigen_kalem(200, 150, 130, 24) + _t(285, 205, "her şeklin bir nedeni var", 13, "#7d746a", True)
+    + '</svg>')
+
+SVG["w1_tablo"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Etrafımdaki tasarımlar tablosu">'
+    + '<rect x="10" y="15" width="450" height="200" rx="8" fill="#fff" stroke="#111" stroke-width="3"/>'
+    + '<line x1="10" y1="52" x2="460" y2="52" stroke="#111" stroke-width="3"/>'
+    + '<line x1="140" y1="15" x2="140" y2="215" stroke="#111" stroke-width="2"/><line x1="310" y1="15" x2="310" y2="215" stroke="#111" stroke-width="2"/>'
+    + _t(75, 40, "nesne", 15, "#111", True) + _t(225, 40, "çözdüğü sorun", 15, "#111", True) + _t(385, 40, "tasarım izi", 15, "#111", True)
+    + "".join(_t(75, 82 + i * 38, a, 13, "#111") + _t(225, 82 + i * 38, b, 12, "#111") + _t(385, 82 + i * 38, c, 12, "#b45309")
+              for i, (a, b, c) in enumerate((("kalem", "yuvarlanıyor", "altıgen gövde"), ("fare", "el yoruluyor", "ele göre kavis"),
+                                            ("sandalye", "sırt ağrıyor", "sırt dayanağı"), ("makas", "parmak acıyor", "yumuşak sap"))))
+    + '</svg>')
+
+SVG["w1_paint"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Paint penceresinde kalem ve tasarım izi">'
+    + _paint(15, 10, 440, 210, "metin", "tasarim-izi - Paint")
+    + _altigen_kalem(70, 130, 170, 30)
+    + _ok(300, 100, 190, 133, "#dc2626", 3) + _t(305, 92, "altıgen gövde:", 14, "#dc2626", True, "start")
+    + _t(305, 112, "yuvarlanmaz", 14, "#dc2626", True, "start")
+    + '</svg>')
+
+
+def _s01(svg, box, grid, HANDLE, _ust):
+    P = lambda v=None, b="Adsız - Paint": _paint(20, 10, 600, 320, v, b, 1.3)
+    return {
+        "ac": _paint_ac(svg),
+        "tablo": svg('<rect x="20" y="20" width="600" height="300" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+                     '<line x1="20" y1="70" x2="620" y2="70" stroke="#111" stroke-width="4"/>'
+                     '<line x1="190" y1="20" x2="190" y2="320" stroke="#111" stroke-width="3"/><line x1="420" y1="20" x2="420" y2="320" stroke="#111" stroke-width="3"/>' +
+                     _t(105, 55, "nesne", 20, "#111", True) + _t(305, 55, "çözdüğü sorun", 20, "#111", True) + _t(520, 55, "tasarım izi", 20, "#111", True) +
+                     _t(105, 115, "kalem", 19) + _t(305, 115, "yuvarlanıyor", 18) + _t(520, 115, "altıgen gövde", 18, "#b45309") +
+                     _t(105, 170, "...", 22, "#7d746a") + _t(305, 170, "...", 22, "#7d746a") + _t(520, 170, "...", 22, "#7d746a"),
+                     alt="Etrafımdaki tasarımlar tablosu"),
+        "kalem": svg(P("kalem") + '<path d="M 120 250 C 180 160, 260 300, 330 200 S 470 160, 520 240" fill="none" stroke="#111" stroke-width="4"/>' +
+                     _t(480, 120, "Kalem: serbest çizgi", 18, "#c2410c", True), alt="Kalem aracı"),
+        "sekil": svg(P("sekil") + '<rect x="110" y="150" width="200" height="110" fill="none" stroke="#111" stroke-width="4"/>' +
+                     '<circle cx="440" cy="205" r="55" fill="none" stroke="#111" stroke-width="4"/>' +
+                     _t(320, 300, "Shift basılıyken: düzgün kare ve daire", 17, "#c2410c", True), alt="Şekiller"),
+        "ciz": svg(P("sekil") + _altigen_kalem(90, 190, 260, 40, 4) + _t(320, 300, "bir nesne seç ve çiz", 18, "#7d746a"), alt="Nesneyi çizmek"),
+        "ok": svg(P("sekil") + _altigen_kalem(90, 190, 260, 40, 4) + _ok(480, 130, 270, 192, "#dc2626", 5) +
+                  _t(480, 120, "Şekiller: ok, kırmızı", 18, "#dc2626", True), alt="Okla göstermek"),
+        "metin": svg(P("metin") + _altigen_kalem(90, 190, 260, 40, 4) + _ok(470, 150, 270, 195, "#dc2626", 5) +
+                     '<rect x="420" y="95" width="180" height="50" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>' +
+                     _t(510, 118, "altıgen gövde:", 17, "#dc2626", True) + _t(510, 138, "yuvarlanmaz", 17, "#dc2626", True),
+                     alt="Metin aracı"),
+        "baslik": svg(P("metin") + _t(320, 105, "Etrafımdaki Tasarım: Kalem", 24, "#111", True) +
+                      _altigen_kalem(90, 190, 260, 40, 4) + _ok(470, 150, 270, 195, "#dc2626", 5) +
+                      _t(440, 290, "sorun: yuvarlanıyordu", 16, "#7d746a", True), alt="Başlık yazmak"),
+        "kaydet": _kaydet(svg, "hafta1-tasarim-izi"),
+        "goster": svg(_insan(150, 310) + _insan(470, 310, 1.0, "#7d746a") + _balon(170, 30, 300, 80, 168, 165) +
+                      _t(320, 65, "Bu kalem neden altıgen?", 20, "#111", True) + _t(320, 92, "Çünkü masadan yuvarlanmasın.", 16, "#16a34a"),
+                      alt="Sıra arkadaşına göstermek"),
+    }
+
+
+def _ses01():
+    return {"tasarim-1": {
+        "course": "tasarim", "no": 1,
+        "title": "Tasarım Nedir? Günlük Yaşamda Tasarım İzleri",
+        "aim": "Tasarımın bir sorunu çözmek için bilerek yapılan plan olduğunu fark etmek; çevresindeki nesnelerde tasarım "
+               "izlerini bulmak, doğal ve tasarlanmış nesneleri ayırt etmek, bir nesneye “Bu neden böyle yapılmış?” diye bakmak.",
+        "tool": "Paint",
+        "uyarlama": "Yıllık plandaki Canva yerine Windows'taki Paint kullanılır; hesap ve internet gerekmez. Etkinlikler tahtada "
+                    "ve bilgisayarda yapılır, başka malzeme gerekmez.",
+        "backup": "Bilgisayarlar açılmazsa nesne çizimi tahtada birlikte yapılır; her öğrenci bir nesnenin tasarım izini sözlü anlatır.",
+        "notebook": {
+            "kazanim": "Tasarımın bir sorunu çözmek için yapılan plan olduğunu açıklar. Çevresindeki nesnelerde tasarım izlerini bulur.",
+            "etkinlik": "Açılmayan şişe ve kırık kalem örnekleriyle tasarım konuşuldu. “Etrafımdaki Tasarımlar” etkinliğinde sınıftaki "
+                        "nesnelerin hangi sorunu çözdüğü tahtada tabloya yazıldı; Paint'te bir nesne çizilip tasarım izi gösterildi.",
+        },
+        "yol": ("4. yılda kendi projesini tasarlayacak. Bugün tasarımın bir sorunla başladığını ve her şeyin bir nedeni olduğunu görüyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Hiç açılmayan bir şişeyle uğraştın mı?",
+             "lead": "Elimiz kayıyor, kapak dönmüyor. Bir de ucu sürekli kırılan bir kalem düşünün. İkisinde de can sıkan bir sorun var.",
+             "question": "Bu kapağı ya da kalemi kim, nasıl daha iyi yapabilirdi?",
+             "link": "Bu yıl tasarımcı gibi düşünmeyi öğreneceğiz: sorunu fark edip ona çözüm üreteceğiz.",
+             "svg": SVG["w1_sise"]},
+            {"kind": "kavram", "no": 1, "name": "Tasarım",
+             "definition": "Tasarım, bir sorunu çözmek ya da bir işi kolaylaştırmak için düşünülerek yapılan plandır. Sonunda bir eşya, "
+                           "bir yer ya da bir hizmet ortaya çıkar.",
+             "examples": ["Kapağın kenarındaki tırtıklar elin kaymasını önler.",
+                          "Altıgen kalem masada yuvarlanmaz, düşüp ucu kırılmaz."],
+             "ask": "Sınıfımızda bir sorunu çözen hangi eşyayı görüyorsun?", "svg": SVG["w1_tasarim"]},
+            {"kind": "kavram", "no": 2, "name": "Doğal mı, Tasarlanmış mı?",
+             "definition": "Doğada kendiliğinden oluşan şeyler doğaldır. İnsanların bir amaçla düşünüp yaptığı şeyler tasarlanmıştır. "
+                           "Tasarımcılar çoğu zaman doğadan fikir alır.",
+             "examples": ["Yaprak doğaldır; yağmuru akıtan şekli şemsiyeye fikir vermiş olabilir.",
+                          "Taş doğaldır; taştan yapılmış merdiven tasarlanmıştır."],
+             "ask": "Penceren dışında gördüğün bir doğal şey ve bir tasarım söyler misin?", "svg": SVG["w1_dogal"]},
+            {"kind": "kavram", "no": 3, "name": "Tasarım İzi",
+             "definition": "Tasarım izi, tasarımcının bir eşyada verdiği kararın görünen yüzüdür: tutma yeri, şekil, renk, malzeme ya "
+                           "da küçük bir çıkıntı.",
+             "examples": ["Makasın sap delikleri parmaklara göre yapılmıştır.",
+                          "Klavyede F ve J tuşlarındaki küçük çıkıntı, bakmadan parmağını yerleştirmeni sağlar."],
+             "ask": "Kendi klavyende F ve J tuşlarını bulabilir misin?", "svg": SVG["w1_iz"]},
+            {"kind": "kavram", "no": 4, "name": "Tasarımcı Gibi Bakmak",
+             "definition": "Tasarımcı bir eşyaya bakınca “Bu neden böyle yapılmış?” diye sorar. Her şeklin, rengin ve parçanın bir "
+                           "nedeni olduğunu düşünür.",
+             "examples": ["Sandalyenin sırtı neden hafif eğik? Sırtımız rahat etsin diye.",
+                          "Uyarı levhaları neden sarı ya da kırmızı? Uzaktan görünsün diye."],
+             "ask": "Elindeki kalemin şekli neden böyle olabilir?", "svg": SVG["w1_neden"]},
+            {"kind": "video", "title": "Mert ve Açılmayan Şişe",
+             "note": "İzlerken bakın: Mert hangi sorunu yaşıyor, etrafında hangi tasarım izlerini buluyor?",
+             "ask": "Mert klavyede neyi fark etti?"},
+            {"kind": "gorev", "no": 1, "title": "Etrafımdaki Tasarımlar",
+             "steps": ["Yerinden kalkmadan sınıfa bak: beş eşya seç.",
+                       "Her eşyanın hangi sorunu çözdüğünü düşün.",
+                       "Sırayla söyleyin; tahtadaki tabloya yazalım.",
+                       "Her eşyada bir tasarım izi bul: şekil, tutma yeri, renk."],
+             "svg": SVG["w1_tablo"],
+             "note": "Kimse aynı eşyayı ikinci kez söylemesin; yeni bir eşya bul."},
+            {"kind": "gorev", "no": 2, "title": "Paint'te Tasarım İzi",
+             "steps": ["Paint'i aç.",
+                       "Tablodaki eşyalardan birini şekillerle çiz.",
+                       "Tasarım izini kırmızı okla göster.",
+                       "Metin aracıyla izin ne işe yaradığını yaz.",
+                       "Resmini kaydet ve sıra arkadaşına anlat."],
+             "svg": SVG["w1_paint"],
+             "note": "Güzel çizmek gerekmez; neyi gösterdiğin anlaşılsın yeter."},
+            {"kind": "kontrol",
+             "items": ["Tasarımın bir sorunu çözmek için yapılan plan olduğunu söyleyebiliyorum.",
+                       "Doğal ve tasarlanmış birer örnek verebiliyorum.",
+                       "Sınıfta en az iki eşyanın tasarım izini buldum.",
+                       "Paint'te bir eşyayı çizip tasarım izini okla gösterdim."],
+             "extra": "Erken bitirdiysen: aynı eşyanın kötü tasarlanmış hâlini çiz. Neyi değiştirdin?"},
+            {"kind": "gunluk",
+             "question": "Evinde her gün kullandığın bir eşya hangi sorunu çözüyor?",
+             "closing": "Son söz: Etrafındaki her eşya, bir sorunun çözümüdür."},
+        ],
+        "kahoot": {"title": "Oturum 1 - Tasarım Nedir?", "count": 20, "url": ""},
+        "video": "assets/tasarim-1-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr01(svg, box, grid, HANDLE, _ust):
+    s = _s01(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-1": {
+        "title": "Etrafımdaki Tasarımlar ve Paint",
+        "intro": "Bugün sınıftaki eşyalara tasarımcı gibi bakacak, bir eşyayı Paint'te çizip tasarım izini göstereceksin. "
+                 "Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Eşyaları seç",
+             "d": "Yerinden kalkmadan sınıfa bak. Beş eşya seç: kalem, sandalye, fare, pencere kolu gibi. Her biri hangi sorunu çözüyor?",
+             "stuck": "Elindeki eşyalardan başla: kalem, silgi, defter.",
+             "svg": s["tablo"]},
+            {"t": "Paint'i aç",
+             "d": "Ekranın altındaki Başlat düğmesine bas, “paint” yaz ve Enter'a bas. Beyaz bir sayfa açılacak.",
+             "stuck": "Paint açılmazsa parmak kaldır; öğretmenin masaüstündeki kısayolu gösterir.",
+             "svg": s["ac"]},
+            {"t": "Kalemi dene",
+             "d": "Araçlardan Kalem'e tıkla. Fareyi basılı tutup sürükle: çizgi çıkar. Yanlış olursa Ctrl + Z ile geri al.",
+             "stuck": "Ctrl + Z son çizgiyi siler; birkaç kez basabilirsin.",
+             "svg": s["kalem"]},
+            {"t": "Şekilleri dene",
+             "d": "Şekiller'den dikdörtgeni seç ve sürükleyerek çiz. Sonra daireyi (oval) çiz. Shift basılıyken çizersen düzgün kare ve "
+                  "daire olur.",
+             "stuck": "Şekil seçili kaldıysa boş bir yere tıkla.",
+             "svg": s["sekil"]},
+            {"t": "Eşyanı çiz",
+             "d": "Seçtiğin eşyalardan birini şekillerle çiz. Örnek: kalem için uzun bir dikdörtgen ve ucuna bir üçgen.",
+             "stuck": "Eşyayı basit şekillere böl: kutu, daire, üçgen.",
+             "svg": s["ciz"]},
+            {"t": "Tasarım izini göster",
+             "d": "Renklerden kırmızıyı seç. Şekiller'den oku seç ve tasarım izini gösterecek şekilde çiz.",
+             "stuck": "Ok ters çıktıysa Ctrl + Z ile geri al ve öbür yönden çiz.",
+             "svg": s["ok"]},
+            {"t": "Açıklama yaz",
+             "d": "Metin aracına (A) tıkla, okun yanına tıkla ve izin ne işe yaradığını yaz: “altıgen gövde: yuvarlanmaz”.",
+             "stuck": "Yazı kutusunun dışına tıklayınca yazı sabitlenir; düzeltmek için Ctrl + Z.",
+             "svg": s["metin"]},
+            {"t": "Başlık koy",
+             "d": "Sayfanın üstüne büyük harflerle başlık yaz: “Etrafımdaki Tasarım: ...” Altına eşyanın çözdüğü sorunu yaz.",
+             "stuck": "Yazı küçükse Metin aracında yazı boyutunu büyüt.",
+             "svg": s["baslik"]},
+            {"t": "Kaydet",
+             "d": "Dosya → Farklı kaydet → PNG resmi. Dosya adını “hafta1-tasarim-izi” yap ve Resimler klasörüne kaydet.",
+             "stuck": "Kaydet penceresinde soldan Resimler'i seç.",
+             "svg": s["kaydet"]},
+            {"t": "Arkadaşına anlat",
+             "d": "Çizimini sıra arkadaşına göster: eşya hangi sorunu çözüyor, tasarım izi ne? Sonra o sana anlatsın.",
+             "stuck": "Şöyle başla: “Bu eşya ... sorununu çözüyor, çünkü ...”",
+             "svg": s["goster"]},
+        ],
+        "video": "assets/tasarim-1-paint.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Paint videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -6967,6 +7305,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses32())
     SESSIONS.update(_ses33())
     SESSIONS.update(_ses34())
+    SESSIONS.update(_ses01())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -6989,3 +7328,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr32(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr33(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr34(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr01(svg, box, grid, HANDLE, _ust))

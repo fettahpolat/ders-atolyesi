@@ -1450,8 +1450,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-34; html'nin
+- Tasarım 1-9 ve 13 sonrası (şimdilik 1, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1497,6 +1497,15 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 1: Tasarım Nedir? Günlük Yaşamda Tasarım İzleri** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): 1-9. haftalar Tinkercad'den önce geldiği için bilgisayar görevi
+  Windows Paint ile (hesap ve internet gerekmez; `_paint` pencere çizimi, `_paint_ac`, `_kaydet`; öğrenci videosu
+  `assets/tasarim-N-paint.mp4`, `tasarim_video.py` 10'dan küçük haftalarda bu adı yazar; öğrenci sayfası 10 adım).
+  Tahta akışı (tasarım, doğal ve tasarlanmış, tasarım izi, tasarımcı gibi bakmak; açılmayan şişe ve kırık kalem),
+  45 sn "Mert ve Açılmayan Şişe" videosu, tahtada "Etrafımdaki Tasarımlar" tablosu, Paint'te bir eşyayı şekillerle
+  çizip tasarım izini okla ve yazıyla gösterme, PNG kaydetme, konu kontrolü, defter metni. Yıllık plandaki Canva
+  yerine Paint. Öğretmen notu gizli dosyada ve veritabanında (8).
 
 - **2026-12-20** · **Tasarım Oturum 34: Tasarım Fuarı ve Portfolyo Sunumu** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (tasarım fuarı ve stant, patlatılmış görünüm,

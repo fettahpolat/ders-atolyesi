@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1697,12 +1697,87 @@ def v34_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad)}
+# ---------------------------------------------------------------- 1-9 ortak
+
+def _pw(v=None, b="Adsız - Paint"):
+    return _paint(140, 60, 1000, 490, v, b, 2.0, 4)
+
+
+def _ara_paint():
+    return (kutu(340, 170, 600, 80, "#111", 5, "#fff", rx=40) + daire(400, 210, 18, "#111", 5) + cizgi(413, 223, 428, 238, "#111", 5) +
+            tx(450, 225, "paint", 36, "#111", False, "start"))
+
+
+def _paint_sonuc():
+    return (kutu(340, 290, 600, 100, "#c2410c", 5, "#fed7aa", rx=12) + tx(460, 355, "Paint", 40, "#111", True, "start") +
+            tx(910, 355, "Enter", 30, "#c2410c", True, "end") + daire(400, 340, 26, "#111", 4, "#fff"))
+
+
+def _kaydet_v():
+    return (kutu(120, 150, 240, 90, "#111", 5, "#fff", rx=12) + tx(240, 207, "Dosya", 36, "#111", True) +
+            ok(380, 195, 450, 195, "#16a34a", 7) +
+            kutu(470, 150, 330, 90, "#111", 5, "#fff", rx=12) + tx(635, 207, "Farklı kaydet", 34, "#111", True) +
+            ok(820, 195, 890, 195, "#16a34a", 7) +
+            kutu(910, 150, 220, 90, "#c2410c", 5, "#fed7aa", rx=12) + tx(1020, 207, "PNG", 36, "#111", True))
+
+
+# ---------------------------------------------------------------- 1
+
+def v1_hikaye():
+    zem = cizgi(80, 500, 1200, 500, "#8a8378", 4)
+    sise = (kutu(560, 260, 110, 240, "#111", 6, "#dbeafe", rx=16) + kutu(578, 222, 74, 40, "#111", 6, "#94a3b8"))
+    return [
+        (S, [(0, baslik("Mert ve", "Açılmayan Şişe"))], "Mert'in elinde bir su şişesi var."),
+        (S, [(0, zem), (0, _insan(330, 500, 1.6)), (0, sise),
+             (1.2, _balon(720, 80, 360, 100, 700, 230, "#dc2626", 5)), (1.4, tx(900, 142, "Açılmıyor!", 38, "#dc2626", True)),
+             (2.6, tx(545, 240, "kaygan kapak", 30, "#dc2626", True, "end"))],
+         "Mert suyunu içmek istedi ama kapak açılmadı.\nEli kapağın üstünde kayıyordu."),
+        (S, [(0, _kapak_tirtik(420, 290, 170, 1, 6)), (0.2, tx(420, 302, "tırtık", 40, "#111", True)),
+             (1.4, tx(920, 250, "Parmak kaymıyor,", 36, "#16a34a", True)), (1.8, tx(920, 310, "kapak dönüyor.", 36, "#16a34a", True))],
+         "Annesi tırtıklı kapaklı bir şişe verdi; kolayca açıldı.\nFark kapağın kenarındaki tırtıklardaydı."),
+        (S, [(0, zem), (0, daire(330, 450, 50, "#111", 6, "#facc15")), (0.6, ok(400, 470, 560, 470, "#dc2626", 7)),
+             (0.8, tx(330, 360, "yuvarlak: yuvarlanır", 30, "#dc2626", True)),
+             (2.0, _altigen_ust(860, 446, 54, 6)), (2.4, tx(860, 360, "altıgen: durur", 30, "#16a34a", True))],
+         "Mert masasındaki kaleme baktı: altıgen.\nYuvarlak olsaydı masadan yuvarlanıp düşerdi."),
+        (S, [(0, _tuslar(250, 230, 110, 6)),
+             (1.6, ok(470, 470, 420, 370, "#dc2626", 7)), (1.6, ok(820, 470, 860, 370, "#dc2626", 7)),
+             (2.0, tx(640, 520, "F ve J'de küçük çıkıntı", 34, "#dc2626", True))],
+         "Klavyede F ve J tuşlarında küçük çıkıntılar fark etti.\nBakmadan parmaklarını yerleştirebiliyordu."),
+        (S, [(0, _insan(300, 500, 1.6)), (0.4, _balon(420, 90, 560, 110, 360, 260, "#111", 5)),
+             (0.6, tx(700, 160, "Bu neden böyle yapılmış?", 36, "#111", True)),
+             (2.4, tx(820, 360, "Her eşya bir sorunun", 38, "#b45309", True)), (2.8, tx(820, 420, "çözümüdür.", 38, "#b45309", True))],
+         "Mert artık her eşyaya soruyor: Bu neden böyle yapılmış?\nMert'in sözü: Etrafındaki her eşya, bir sorunun çözümüdür."),
+    ]
+
+
+def v1_paint():
+    kalem = _altigen_kalem(260, 330, 420, 70, 5)
+    return [
+        (S, [(0, baslik("Paint'te", "Tasarım İzi", "çiz + ok + yazı"))], "Bir eşyayı Paint'te çizip tasarım izini göstereceğiz."),
+        (S, [(0, tx(640, 70, "1. PAINT'İ AÇ", 30, "#111", True)), (0.3, _ara_paint()), (1.6, _paint_sonuc())],
+         "Başlat düğmesine bas, “paint” yaz ve Enter'a bas."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "2. ŞEKİLLERLE ÇİZ", 28, "#111", True)), (1.0, kalem), (2.4, tx(640, 500, "dikdörtgen + üçgen", 30, "#c2410c", True))],
+         "Şekiller'den dikdörtgen ve üçgenle\nseçtiğin eşyayı çiz. Örnek: kalem."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "3. KIRMIZI OK", 28, "#111", True)), (0, kalem), (1.0, ok(980, 260, 560, 345, "#dc2626", 8)),
+             (1.6, tx(980, 240, "renk: kırmızı", 28, "#dc2626", True))],
+         "Renklerden kırmızıyı seç, Şekiller'den oku al\nve tasarım izini göster."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "4. YAZI EKLE", 28, "#111", True)), (0, kalem), (0, ok(930, 300, 560, 345, "#dc2626", 8)),
+             (0.8, tx(980, 230, "altıgen gövde:", 32, "#dc2626", True)), (1.4, tx(980, 272, "yuvarlanmaz", 32, "#dc2626", True))],
+         "Metin aracına (A) tıkla ve okun yanına\nizin ne işe yaradığını yaz."),
+        (S, [(0, tx(640, 80, "5. KAYDET", 30, "#111", True)), (0.3, _kaydet_v()),
+             (1.6, kutu(240, 320, 800, 90, "#111", 4, "#fff", rx=8)), (1.6, tx(280, 378, "Dosya adı:", 30, "#7d746a", False, "start")),
+             (2.0, tx(470, 378, "hafta1-tasarim-izi", 34, "#111", True, "start"))],
+         "Dosya → Farklı kaydet → PNG.\nAdı “hafta1-tasarim-izi” olsun, Resimler'e kaydet."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
     oniz = sys.argv[2] if len(sys.argv) > 2 else None
     h, t = VIDEOLAR[no]
     uret(h(), os.path.join(A, f"tasarim-{no}-video.mp4"), oniz and os.path.join(oniz, "hikaye"))
-    uret(t(), os.path.join(A, f"tasarim-{no}-tinkercad.mp4"), oniz and os.path.join(oniz, "tinkercad"))
+    ad = "paint" if no < 10 else "tinkercad"
+    uret(t(), os.path.join(A, f"tasarim-{no}-{ad}.mp4"), oniz and os.path.join(oniz, "tinkercad"))
     print("tamam", no)
