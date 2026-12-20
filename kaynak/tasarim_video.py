@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -329,7 +329,69 @@ def v16_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad)}
+# ---------------------------------------------------------------- 17
+
+def v17_hikaye():
+    zemin = cizgi(150, 470, 1130, 470, "#111", 5)
+    mert = _insan(300, 470, 2.0, "#111", 7)
+    elif_ = _insan(900, 470, 2.0, "#16a34a", 7)
+    saksi = _saksi(520, 470, 160, 150, 12, "#fef3c7", "#111", 7, True, True)
+    return [
+        (S, [(0, baslik("Elif'in", "Geri Bildirimi")), (1, _saksi(605, 410, 70, 70, 7, "#fef3c7", "#b45309", 5, False))],
+         "Elif saksısı için geri bildirim alacak."),
+        (S, [(0, zemin), (0, mert), (0, elif_), (0, saksi),
+             (0.8, _balon(150, 60, 300, 100, 290, 210, "#111", 5)), (1.2, tx(300, 125, "Güzel değil.", 38, "#111", True)),
+             (3.5, tx(1010, 160, "Neyi", 34, "#dc2626", True)), (3.5, tx(1010, 205, "değiştireyim?", 30, "#dc2626", True))],
+         "Mert, Elif'in saksısına bakıp “Güzel değil.” dedi.\nElif üzüldü; neyi değiştireceğini anlamadı."),
+        (S, [(0.5, _matris(290, 40, 700, 440, None, 7, None, 40))],
+         "Öğretmenleri bir matris gösterdi:\nBeğendim, Değiştirilmeli, Sorular, Fikirler."),
+        (S, [(0, _matris(290, 40, 700, 440, ["renk güzel", "delikler kenarda", "su nereye akar?", "altına tabak"], 7, None, 40))]
+         ,
+         "Mert bu kez somut yazdı: Delikler kenarda.\nSu nereye akacak? Altına bir tabak koy."),
+        (S, [(0, zemin), (0, mert), (0, elif_), (0, saksi),
+             (0.8, _balon(760, 60, 300, 100, 890, 210, "#16a34a", 5)), (1.2, tx(910, 125, "Teşekkürler!", 36, "#16a34a", True)),
+             (2.5, kutu(990, 290, 60, 80, "#111", 5, "#fff")), (3.8, tx(420, 110, "seçmek Elif'in elinde", 32, "#2563eb", True))],
+         "Elif sözünü kesmedi, teşekkür edip not aldı.\nHangi fikri kullanacağına kendisi karar verdi."),
+        (S, [(0, zemin), (0, _saksi(560, 450, 160, 150, 12, "#fef3c7", "#111", 7, True, True)),
+             (1, '<path d="M 520 450 L 540 470 L 740 470 L 760 450 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="7"/>'),
+             (1.6, tx(900, 460, "tabak", 32, "#16a34a", True)),
+             (3.5, tx(640, 120, "Geri bildirim bir hediyedir.", 42, "#16a34a", True))],
+         "Saksının altına bir tabak ekledi.\nElif'in sözü: Geri bildirim bir hediyedir."),
+    ]
+
+
+def v17_tinkercad():
+    zem = cizgi(300, 470, 980, 470, "#8a8378", 4)
+    kal = _kalemlik(480, 470, 150, 200, 9)
+    cubuk = kutu(680, 230, 15, 215, "#16a34a", 6, "#dcfce7")
+    kol_a = kutu(630, 420, 50, 25, "#16a34a", 6, "#dcfce7")
+    kol_u = kutu(630, 230, 50, 25, "#16a34a", 6, "#dcfce7")
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Geri Bildirimle Geliştir", "matris + bir değişiklik"))],
+         "Önce geri bildirim vereceğiz, sonra tasarımımızı geliştireceğiz."),
+        (S, [(0, tx(640, 30, "1. MATRİS", 30, "#111", True)), (0.5, _matris(340, 60, 600, 420, None, 7, None, 34))],
+         "A4'ü dörde böl: Beğendim, Değiştirilmeli,\nSorular, Fikirler."),
+        (S, [(0, tx(640, 30, "2. ARKADAŞINA BAK", 30, "#111", True)), (0, kutu(220, 170, 260, 170, "#111", 7)),
+             (0, _kalemlik(320, 320, 60, 100, 5)), (0, cizgi(350, 340, 350, 390, "#111", 7)),
+             (0.6, _insan(650, 470, 1.8, "#111", 7)), (1.2, _insan(850, 470, 1.8, "#16a34a", 7)),
+             (2.4, tx(750, 140, "nazik ve somut yaz", 34, "#16a34a", True))],
+         "Arkadaşının tasarımına onun ekranından bak.\nHer kutuya nazik ve somut bir not yaz."),
+        (S, [(0, tx(640, 30, "3. BİR NOT SEÇ", 30, "#111", True)),
+             (0, _matris(340, 60, 600, 420, ["renk güzel", "yazı küçük", "neden bu boy?", "yana kulp"], 7, None, 34)),
+             (2, _matris(340, 60, 600, 420, ["renk güzel", "yazı küçük", "neden bu boy?", "yana kulp"], 7, 3, 34))],
+         "Kendi matrisini oku, dinle, teşekkür et.\nEn işe yarayan bir notu seç."),
+        (S, [(0, tx(640, 30, "4. DEĞİŞİKLİĞİ YAP", 30, "#111", True)), (0, zem), (0, kal),
+             (0.8, cubuk), (1.4, tx(900, 260, "çubuk 6 × 20 × 50", 28, "#16a34a", True)),
+             (2.6, kol_a), (3.1, kol_u), (3.6, tx(900, 330, "iki kol 15 × 20 × 6", 28, "#16a34a", True))],
+         "Örnek, yana kulp: dik çubuk 15 yukarıda,\niki kol 15 ve 59 yukarıda."),
+        (S, [(0, tx(640, 30, "5. GROUP + YAZ", 30, "#111", True)), (0, zem), (0, kal), (0, cubuk), (0, kol_a), (0, kol_u),
+             (0.8, kutu(450, 220, 270, 265, "#0e7490", 5, "none", "14 10")), (1.2, tx(585, 205, "Group", 32, "#0e7490", True)),
+             (2.6, tx(950, 300, "Ne değiştirdim?", 30, "#111", True)), (3.2, tx(950, 350, "Neden?", 30, "#16a34a", True))],
+         "Group'a bas, rengini seç.\nMatrisin altına ne değiştirdiğini ve nedenini yaz."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

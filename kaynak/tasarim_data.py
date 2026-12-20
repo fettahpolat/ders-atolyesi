@@ -1326,12 +1326,296 @@ def _ogr16(svg, box, grid, HANDLE, _ust):
     }}
 
 
+
+# ---------------------------------------------------------------- 17 SVG
+
+def _matris(x, y, w, h, notlar=None, lw=5, vurgu=None, yazi=19):
+    """Geri bildirim matrisi: + Beğendim, Δ Değiştirilmeli, ? Sorular, ! Fikirler."""
+    bas = [("+ Beğendim", "#16a34a"), ("Δ Değiştirilmeli", "#dc2626"), ("? Sorular", "#2563eb"), ("! Fikirler", "#b45309")]
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke="#111" stroke-width="{lw}"/>'
+         f'<line x1="{x + w / 2}" y1="{y}" x2="{x + w / 2}" y2="{y + h}" stroke="#111" stroke-width="{lw}"/>'
+         f'<line x1="{x}" y1="{y + h / 2}" x2="{x + w}" y2="{y + h / 2}" stroke="#111" stroke-width="{lw}"/>')
+    yazi = min(yazi, int((w / 2 - 24) / 10.2))
+    for k, (b, c) in enumerate(bas):
+        bx, by = x + (k % 2) * w / 2, y + (k // 2) * h / 2
+        if vurgu == k:
+            s += (f'<rect x="{bx + 4}" y="{by + 4}" width="{w / 2 - 8}" height="{h / 2 - 8}" fill="none" '
+                  f'stroke="{c}" stroke-width="{lw + 2}"/>')
+        s += _t(bx + 12, by + yazi + 10, b, yazi, c, True, "start")
+        if notlar and notlar[k]:
+            s += _t(bx + 12, by + yazi * 2 + 22, notlar[k], yazi - 3, "#111", False, "start")
+    return s
+
+
+SVG["guzel_degil"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Güzel değil diyen biri ve ne yapacağını bilmeyen tasarımcı">'
+    + _insan(90, 215) + _balon(30, 15, 150, 60, 85, 102) + _t(105, 54, "Güzel değil.", 20, "#111", True)
+    + _insan(330, 215, 1.0, "#7d746a")
+    + '<path d="M 322 116 q 8 -6 16 0" fill="none" stroke="#7d746a" stroke-width="3"/>'
+    + _t(400, 45, "Neyi", 20, "#dc2626", True) + _t(400, 70, "değiştireyim?", 18, "#dc2626", True)
+    + '</svg>')
+
+SVG["hediye"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Geri bildirim bir hediye gibi ürünü geliştirir">'
+    + '<rect x="40" y="90" width="120" height="100" fill="#fef3c7" stroke="#111" stroke-width="6"/>'
+    + '<rect x="30" y="70" width="140" height="28" fill="#fef3c7" stroke="#111" stroke-width="6"/>'
+    + '<line x1="100" y1="70" x2="100" y2="190" stroke="#dc2626" stroke-width="8"/>'
+    + '<path d="M 100 70 q -30 -35 -40 -5 q 10 15 40 5 q 30 -35 40 -5 q -10 15 -40 5" fill="none" stroke="#dc2626" stroke-width="5"/>'
+    + _t(100, 220, "geri bildirim", 18, "#111", True)
+    + _ok(190, 140, 250, 140, "#16a34a", 6)
+    + _kalemlik(275, 190, 70, 80, 6) + _t(310, 220, "v1", 18, "#7d746a", True)
+    + _ok(355, 140, 375, 140, "#16a34a", 5)
+    + _kalemlik(385, 190, 70, 80, 6, "#dcfce7", "#16a34a")
+    + '<rect x="455" y="125" width="10" height="40" fill="none" stroke="#16a34a" stroke-width="4"/>'
+    + _t(420, 220, "v2", 18, "#16a34a", True)
+    + '</svg>')
+
+SVG["matris"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Geri bildirim matrisinin dört bölümü">'
+    + _matris(40, 15, 390, 210, ["renk güzel", "yazı küçük", "su nereye akar?", "altına tabak"], 5, None, 20)
+    + '</svg>')
+
+SVG["somut"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Genel söz yerine somut ve nazik geri bildirim">'
+    + _balon(20, 30, 180, 70, 70, 130, "#dc2626") + _t(110, 74, "Kötü olmuş.", 22, "#dc2626", True)
+    + '<path d="M 90 160 l 40 40 M 130 160 l -40 40" stroke="#dc2626" stroke-width="7"/>'
+    + _balon(235, 30, 220, 70, 300, 130, "#16a34a") + _t(345, 62, "Yazı küçük,", 21, "#16a34a", True)
+    + _t(345, 88, "okunmuyor.", 21, "#16a34a", True)
+    + '<path d="M 325 180 l 18 20 l 34 -44" fill="none" stroke="#16a34a" stroke-width="8"/>'
+    + '</svg>')
+
+SVG["dinle"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Geri bildirimi dinle, teşekkür et, not al">'
+    + _insan(120, 215, 1.0, "#16a34a")
+    + '<rect x="145" y="140" width="34" height="44" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + _balon(40, 15, 170, 60, 110, 100, "#16a34a") + _t(125, 52, "Teşekkürler!", 20, "#16a34a", True)
+    + _balon(260, 50, 170, 60, 300, 140, "#7d746a") + _t(345, 87, "Ama ben...", 20, "#7d746a", True)
+    + '<path d="M 270 55 L 420 105 M 420 55 L 270 105" stroke="#dc2626" stroke-width="6"/>'
+    + _t(345, 190, "savunma yapma", 19, "#dc2626", True)
+    + '</svg>')
+
+SVG["matris_a4"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="A4 kâğıtta dört bölmeli geri bildirim matrisi">'
+    + _matris(20, 10, 430, 220, ["", "", "", ""], 6, None, 20)
+    + '</svg>')
+
+SVG["kulp"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Kalemliğin yanına üç kutuyla eklenen kulp">'
+    + '<line x1="40" y1="220" x2="440" y2="220" stroke="#8a8378" stroke-width="4"/>'
+    + _kalemlik(100, 220, 150, 200, 9)
+    + '<rect x="250" y="168" width="38" height="15" fill="#dcfce7" stroke="#16a34a" stroke-width="5"/>'
+    + '<rect x="250" y="58" width="38" height="15" fill="#dcfce7" stroke="#16a34a" stroke-width="5"/>'
+    + '<rect x="288" y="58" width="15" height="125" fill="#dcfce7" stroke="#16a34a" stroke-width="5"/>'
+    + _t(375, 110, "kulp", 22, "#16a34a", True) + _t(375, 140, "3 kutu", 18, "#16a34a")
+    + '</svg>')
+
+
+def _s17(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    KX, KW, KH = 232, 96, 128
+    kal = _kalemlik(KX, 300, KW, KH, 6)
+    # kulp: 1 birim = 1,6 px; kol 15 × 6, çubuk 6 × 50, alt kol 15'te, üst kol 59'da
+    kol_alt = '<rect x="328" y="256.4" width="24" height="9.6" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'
+    kol_ust = '<rect x="328" y="186" width="24" height="9.6" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'
+    cubuk = '<rect x="352" y="186" width="9.6" height="80" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'
+    return {
+        "ac": s13["ac"],
+        "ac2": svg(G + kal + _t(470, 200, "kalemliğini aç", 22, "#b45309", True), alt="Kalemlik"),
+        "bol": svg(_matris(60, 20, 520, 300, None, 6, None, 24), alt="Dörde bölünmüş kâğıt"),
+        "bak": svg('<rect x="70" y="80" width="190" height="125" fill="none" stroke="#111" stroke-width="6"/>' +
+                   _kalemlik(135, 190, 50, 70, 4) +
+                   '<line x1="165" y1="205" x2="165" y2="240" stroke="#111" stroke-width="6"/>' +
+                   _insan(370, 310, 1.5) + _insan(510, 310, 1.5, "#16a34a") +
+                   _t(440, 60, "arkadaşının ekranı", 22, "#111", True), alt="Arkadaşın tasarımına bak"),
+        "ust_yaz": svg(_matris(60, 20, 520, 300, ["renk güzel", "yazı küçük", "", ""], 6, None, 24), alt="Beğendim ve Değiştirilmeli"),
+        "alt_yaz": svg(_matris(60, 20, 520, 300, ["renk güzel", "yazı küçük", "neden bu boy?", "yana kulp"], 6, None, 24),
+                       alt="Sorular ve Fikirler"),
+        "dinle": svg(_insan(200, 310, 1.6, "#16a34a") + _insan(450, 310, 1.6) +
+                     _balon(100, 20, 210, 70, 190, 120, "#16a34a") + _t(205, 64, "Teşekkürler!", 24, "#16a34a", True),
+                     alt="Teşekkür et"),
+        "sec": svg(_matris(60, 20, 520, 300, ["renk güzel", "yazı küçük", "neden bu boy?", "yana kulp"], 6, 3, 24),
+                   alt="Bir not seçildi"),
+        "cubuk": svg(G + kal + cubuk + _t(500, 150, "Box 6 × 20 × 50", 22, "#16a34a", True) +
+                     _t(500, 180, "15 yukarı", 20, "#16a34a"), alt="Kulp çubuğu"),
+        "kol": svg(G + kal + cubuk + kol_alt + kol_ust + _t(500, 150, "kol 15 × 20 × 6", 22, "#16a34a", True) +
+                   _t(500, 180, "biri 15, biri 59 yukarıda", 18, "#16a34a"), alt="Kulp kolları"),
+        "grup": svg(G + kal + cubuk + kol_alt + kol_ust + box(210, 150, 175, 165, 5, "#0e7490", "14 10") +
+                    _t(300, 135, "Group", 28, "#0e7490", True), alt="Group"),
+        "yaz": svg('<rect x="140" y="20" width="360" height="300" fill="none" stroke="#111" stroke-width="6"/>' +
+                   _t(160, 70, "Yaptığım değişiklik:", 24, "#16a34a", True, "start") +
+                   _t(160, 115, "yana kulp ekledim", 22, "#111", False, "start") +
+                   _t(160, 180, "Neden:", 24, "#16a34a", True, "start") +
+                   _t(160, 225, "arkadaşım fikir verdi,", 22, "#111", False, "start") +
+                   _t(160, 260, "taşıması kolay olsun", 22, "#111", False, "start"), alt="Değişikliği yaz"),
+    }
+
+
+def _ses17():
+    return {"tasarim-17": {
+        "course": "tasarim", "no": 17,
+        "title": "Geri Bildirim Almak: Geri Bildirim Matrisi",
+        "aim": "Geri bildirimin ürünü geliştiren bir hediye olduğunu fark etmek; dört bölmeli matrisle "
+               "nazik ve somut geri bildirim vermek, savunma yapmadan dinlemek ve aldığı bir geri "
+               "bildirime göre Tinkercad modelini geliştirmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Padlet panosu yerine matris A4 kâğıda çizilir, geri bildirim ikili "
+                    "verilir; tasarım Tinkercad'deki model üzerinden incelenip geliştirilir.",
+        "backup": "Tinkercad açılmazsa geri bildirim arkadaşın daha önceki çizimi ya da sınıftaki bir eşya "
+                  "üzerine verilir; seçilen değişiklik A4'e önce ve sonra hâliyle çizilir.",
+        "notebook": {
+            "kazanim": "Geri bildirim matrisini kullanarak bir ürün hakkında nazik ve somut görüş bildirir. "
+                       "Aldığı geri bildirimi dinler ve ürününü buna göre geliştirir.",
+            "etkinlik": "Geri bildirim matrisinin dört bölümü konuşuldu. İkili matris dolduruldu, bir "
+                        "geri bildirime göre Tinkercad modeli geliştirildi.",
+        },
+        "yol": ("4. yılda proje, kullanıcılardan ve jüriden gelen geri bildirimlerle olgunlaşacak. Bugün "
+                "geri bildirim vermeyi, almayı ve aldığını ürüne çevirmeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "“Güzel değil” sözü işine yarar mı?",
+             "lead": "Arkadaşın tasarımına bakıp “güzel değil” dedi. Üzüldün ama neyi değiştireceğini de "
+                     "bilmiyorsun.",
+             "question": "İşe yarayan bir geri bildirim nasıl verilir?",
+             "link": "Geçen hafta kullanıcımızı izleyip not aldık; bu hafta ondan düzenli geri bildirim "
+                     "alacağız.",
+             "svg": SVG["guzel_degil"]},
+            {"kind": "kavram", "no": 1, "name": "Geri Bildirim",
+             "definition": "Başkasının ürünün hakkında söylediği görüştür. Ürünü geliştirmek için verilen "
+                           "bir hediyedir.",
+             "examples": ["Öğretmenin ödevine yazdığı not bir geri bildirimdir.",
+                          "Arkadaşının “yazın küçük, okuyamadım” demesi de bir geri bildirimdir."],
+             "ask": "Bir geri bildirim seni ne zaman geliştirdi?", "svg": SVG["hediye"]},
+            {"kind": "kavram", "no": 2, "name": "Geri Bildirim Matrisi",
+             "definition": "Geri bildirimi dört kutuya ayırır: beğendiklerim, değişmesi gerekenler, "
+                           "sorularım ve fikirlerim.",
+             "examples": ["Beğendim: renkleri güzel. Değiştirilmeli: yazı küçük.",
+                          "Soru: su nereye akacak? Fikir: altına bir tabak koy."],
+             "ask": "Neden önce beğendiğimiz şeyi söyleriz?", "svg": SVG["matris"]},
+            {"kind": "kavram", "no": 3, "name": "Nazik ve Somut",
+             "definition": "Ürünü değerlendir, kişiyi değil. Genel söz yerine neyin, nerede ve neden "
+                           "değişmesi gerektiğini söyle.",
+             "examples": ["“Kötü olmuş” yerine “yazı küçük, arkadan okunmuyor.”",
+                          "“Bence şöyle olsa daha kolay taşınır” diye öneri ekle."],
+             "ask": "“Kötü olmuş” sözünü işe yarar hâle nasıl getiririz?", "svg": SVG["somut"]},
+            {"kind": "kavram", "no": 4, "name": "Dinle, Savunma Yapma",
+             "definition": "Geri bildirim alırken sözü kesme, hemen açıklama yapma. Teşekkür et, not al; "
+                           "hangisini kullanacağına sonra sen karar ver.",
+             "examples": ["“Ama ben öyle yapmak istedim” yerine “Teşekkürler, not aldım.”",
+                          "Bütün fikirleri uygulamak zorunda değilsin; en işe yarayanı seçersin."],
+             "ask": "Biri ürünümüzü eleştirince neden hemen kendimizi savunmak isteriz?", "svg": SVG["dinle"]},
+            {"kind": "video", "title": "Elif'in Geri Bildirimi",
+             "note": "İzlerken bakın: Mert'in ilk sözü Elif'e neden yardım etmedi?",
+             "ask": "Elif geri bildirimi aldıktan sonra ne yaptı?"},
+            {"kind": "gorev", "no": 1, "title": "Geri Bildirim Matrisi",
+             "steps": ["A4'ü dörde böl: + Beğendim, Δ Değiştirilmeli, ? Sorular, ! Fikirler.",
+                       "Arkadaşının Tinkercad'deki tasarımına onun ekranından bak.",
+                       "Her kutuya en az bir not yaz; nazik ve somut ol.",
+                       "Matrisi arkadaşına ver, onunkini sen al.",
+                       "Geri bildirimi dinle, “Teşekkürler” de, açıklama yapma."],
+             "svg": SVG["matris_a4"],
+             "note": "Ürünü değerlendir, arkadaşını değil."},
+            {"kind": "gorev", "no": 2, "title": "Geri Bildirimle Geliştir",
+             "steps": ["Matrisini oku, bir Değiştirilmeli ya da Fikir notu seç.",
+                       "Tasarımını aç, o değişikliği yap.",
+                       "Örnek, yana kulp: dik çubuk Box 6 × 20 × 50, 15 yukarıda.",
+                       "İki kol: Box 15 × 20 × 6; biri 15, biri 59 yukarıda. Group.",
+                       "Matrisin altına yaz: ne değiştirdin, neden?"],
+             "svg": SVG["kulp"],
+             "note": "Bütün fikirleri değil, en işe yarayanı seç."},
+            {"kind": "kontrol",
+             "items": ["Geri bildirim matrisinin dört bölümünü söyleyebiliyorum.",
+                       "Arkadaşıma nazik ve somut geri bildirim yazdım.",
+                       "Geri bildirimi savunma yapmadan dinledim.",
+                       "Bir geri bildirime göre tasarımımı geliştirdim."],
+             "extra": "Erken bitirdiysen: matristen ikinci bir notu da uygula ya da arkadaşının sorusuna "
+                      "tasarımında bir cevap ver."},
+            {"kind": "gunluk",
+             "question": "Aldığın geri bildirimlerden hangisi seni en çok düşündürdü? Neden?",
+             "closing": "Son söz: geri bildirim bir hediyedir."},
+        ],
+        "kahoot": {"title": "Oturum 17 - Geri Bildirim Matrisi", "count": 20, "url": ""},
+        "video": "assets/tasarim-17-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr17(svg, box, grid, HANDLE, _ust):
+    s = _s17(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-17": {
+        "title": "Geri Bildirim Matrisi ve Tinkercad'de Geliştirme",
+        "intro": "Arkadaşının tasarımına dört bölmeli bir matrisle geri bildirim vereceksin, kendi tasarımın "
+                 "için de geri bildirim alacaksın. Sonra bir notu seçip Tinkercad'de tasarımını "
+                 "geliştireceksin. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Tasarımını aç",
+             "d": "3D Designs bölümünden kalemliğini ya da geçen haftalardaki başka bir tasarımını aç. "
+                  "Ekranda açık bıraktığında arkadaşın onu inceleyecek.",
+             "stuck": "Bulamazsan hızlı kalemlik kur: Box 60 × 60 × 80, içine Hole kutu 54 × 54 × 80, "
+                      "3 yukarıda; Align ve Group.",
+             "svg": s["ac2"]},
+            {"t": "A4'ü dörde böl",
+             "d": "Kâğıdın ortasından bir dik, bir yatay çizgi çiz. Kutulara yaz: + Beğendim, "
+                  "Δ Değiştirilmeli, ? Sorular, ! Fikirler. Üstüne arkadaşının adını yaz.",
+             "stuck": "Δ işaretini çizemezsen küçük bir üçgen çiz; “değişim” demek.",
+             "svg": s["bol"]},
+            {"t": "Arkadaşının tasarımına bak",
+             "d": "Arkadaşının bilgisayarına geç. Tasarımını fareyle döndürüp her yanından incele. Bir "
+                  "şeyi değiştirme, sadece bak.",
+             "stuck": "Döndürmek için sağ tıklayıp sürükle; yakınlaştırmak için fare tekerleğini çevir.",
+             "svg": s["bak"]},
+            {"t": "Beğendim ve Değiştirilmeli",
+             "d": "Beğendiğin bir şeyi yaz. Sonra değişmesi gereken bir şeyi somut yaz: neyin, nerede, neden. "
+                  "“Kötü” değil, “yazı küçük, okunmuyor” gibi.",
+             "stuck": "Değişecek bir şey bulamazsan ürünü kullandığını düşün: nerede zorlanırdın?",
+             "svg": s["ust_yaz"]},
+            {"t": "Sorular ve Fikirler",
+             "d": "Merak ettiğin bir şeyi soru olarak yaz. Ürünü daha iyi yapacak bir fikri de Fikirler "
+                  "kutusuna yaz.",
+             "stuck": "Soru bulamazsan “Bu parça ne işe yarıyor?” diye başla.",
+             "svg": s["alt_yaz"]},
+            {"t": "Matrisi ver, dinle",
+             "d": "Matrisi arkadaşına ver, onunkini sen al. Arkadaşın anlatırken sözünü kesme, açıklama "
+                  "yapma. “Teşekkürler” de.",
+             "stuck": "Bir nota katılmıyorsan sorun yok; sadece not al, sonra karar verirsin.",
+             "svg": s["dinle"]},
+            {"t": "Bir not seç",
+             "d": "Kendi matrisine bak. Değiştirilmeli ya da Fikirler kutusundan ürününü en çok geliştirecek "
+                  "bir notu seç, etrafını yuvarlak içine al.",
+             "stuck": "Hangisini seçeceğini bilemezsen en kolay yapılabilecek olanla başla.",
+             "svg": s["sec"]},
+            {"t": "Örnek değişiklik: kulp çubuğu",
+             "d": "Örneğin arkadaşın “yana kulp” dediyse: Box getir, 6 × 20, yükseklik 50. Siyah koniyle 15 "
+                  "yukarı kaldır. Kalemliğin sağına, arada 15 boşluk kalacak şekilde koy.",
+             "stuck": "Senin notun başkaysa o değişikliği yap; bu adımı ve sonrakini kendi fikrine göre uygula.",
+             "svg": s["cubuk"]},
+            {"t": "Kulp kolları",
+             "d": "İki Box daha: 15 × 20, yükseklik 6. Birini 15, ötekini 59 yukarı kaldır. Kalemliğin duvarı "
+                  "ile çubuğun arasına koy; kulp C harfine benzesin.",
+             "stuck": "Kollar çubuğa değmiyorsa önden bak (FRONT) ve sağa-sola kaydır.",
+             "svg": s["kol"]},
+            {"t": "Group ve renk",
+             "d": "Kalemliği ve kulp parçalarını seç, Group'a bas. Rengini seç.",
+             "stuck": "Kalemlik zaten gruptaysa sorun değil; yeni parçalarla birlikte yeniden Group yap.",
+             "svg": s["grup"]},
+            {"t": "Değişikliği yaz",
+             "d": "Matrisin altına iki satır yaz: Yaptığım değişiklik ne? Neden yaptım?",
+             "stuck": "“Arkadaşım ... dediği için ... ekledim” diye yazabilirsin.",
+             "svg": s["yaz"]},
+        ],
+        "video": "assets/tasarim-17-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
     SESSIONS.update(_ses15())
     SESSIONS.update(_ses16())
+    SESSIONS.update(_ses17())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr16(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr17(svg, box, grid, HANDLE, _ust))
