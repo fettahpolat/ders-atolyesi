@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -181,7 +181,80 @@ def v14_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad)}
+# ---------------------------------------------------------------- 15
+
+def v15_hikaye():
+    zemin = cizgi(150, 470, 1130, 470, "#111", 5)
+    can = _insan(300, 470, 2.0, "#111", 7)
+    masa = (cizgi(380, 360, 600, 360, "#111", 8) + cizgi(400, 360, 400, 470, "#111", 6) +
+            cizgi(580, 360, 580, 470, "#111", 6))
+    kalem = kutu(450, 270, 90, 90, "#b45309", 7, "#fef3c7")
+    dinleyen = [_insan(820 + i * 140, 470, 1.6, "#7d746a", 6) for i in range(3)]
+    uzun = _balon(150, 40, 420, 150, 300, 230, "#111", 5) + "".join(
+        cizgi(180, 75 + j * 28, 540 - (j % 3) * 50, 75 + j * 28, "#7d746a", 8) for j in range(4))
+    kart = (kutu(260, 60, 760, 390, "#111", 7) + cizgi(260, 190, 1020, 190, "#111", 5) + cizgi(260, 320, 1020, 320, "#111", 5))
+    return [
+        (S, [(0, baslik("Can'ın", "Sunumu")), (1, kutu(612, 330, 56, 56, "#b45309", 6, "#fef3c7"))],
+         "Can bugün kalemliğini sınıfa tanıtacak."),
+        (S, [(0, zemin), (0, can), (0, masa), (0, kalem), (1, uzun), (3.5, _saat(760, 200, 55, "", "#dc2626", 7)),
+             (3.5, tx(760, 300, "3 dakika", 32, "#dc2626", True))],
+         "Can kalemliğini anlatmaya başladı.\nÜç dakika konuştu, bir türlü bitiremedi."),
+        (S, [(0, zemin)] + [(0.5 + i * 0.6, d) for i, d in enumerate(dinleyen)] +
+         [(2.5, tx(820, 200, "?", 70, "#dc2626", True)), (3, tx(960, 200, "?", 70, "#dc2626", True)),
+          (3.5, tx(1100, 200, "?", 70, "#dc2626", True))],
+         "Arkadaşları birbirine baktı.\nKalemliğin neyi çözdüğünü anlamadılar."),
+        (S, [(0, kart), (1, tx(295, 140, "Sorun: kalemler dağılıyor", 32, "#111", True, "start")),
+             (2.6, tx(295, 270, "Çözüm: bölmeli kalemlik", 32, "#111", True, "start")),
+             (4.2, tx(295, 400, "Neden iyi: her şey yerinde", 32, "#16a34a", True, "start"))],
+         "Can bir kart hazırladı: Sorun, Çözüm, Neden iyi.\nHer birine tek cümle yazdı."),
+        (S, [(0, zemin), (0, can), (0, masa), (0, kalem), (0.5, ok(560, 250, 760, 250, "#16a34a", 7)),
+             (1.5, _saat(900, 220, 60, "", "#16a34a", 7)), (2, tx(900, 330, "yarım dakika", 34, "#16a34a", True))],
+         "İkinci sunumda kalemliği sınıfa dönük tuttu.\nYarım dakikada bitirdi."),
+        (S, [(0, zemin), (0, can), (0, masa), (0, kalem)] + [(0, d) for d in dinleyen] +
+         [(1, _balon(840, 60, 300, 90, 960, 190, "#16a34a", 5)), (1.4, tx(990, 118, "Neden bölmeli?", 32, "#16a34a", True))],
+         "Arkadaşları soru sordu: Neden bölmeli?\nCan'ın sözü: Kısa, net, göstererek."),
+    ]
+
+
+def v15_tinkercad():
+    zem = cizgi(300, 470, 980, 470, "#8a8378", 4)
+    kaide = kutu(380, 430, 520, 40, "#111", 7, "#e5e7eb")
+    proto = kutu(660, 280, 180, 150, "#111", 7, "#fef3c7")
+    yazi = kutu(410, 410, 200, 20, "#1d4ed8", 4, "#1d4ed8")
+    pencere = (kutu(340, 60, 600, 400, "#111", 7) + cizgi(340, 120, 940, 120, "#111", 5) +
+               tx(640, 103, "3D Designs", 32, "#111", True))
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Sunum Kaidesi", "kaide + prototip + isim"))],
+         "Prototipini bir kaideye koyup adını yazacağız."),
+        (S, [(0, tx(640, 30, "1. TASARIMINI AÇ", 30, "#111", True)), (0, pencere)] +
+         [(0.5 + i * 0.5, kutu(380 + i * 190, 170, 150, 120, "#111", 6)) for i in range(3)] +
+         [(2.5, kutu(570, 170, 150, 120, "#16a34a", 9)), (3, tx(645, 340, "geçen haftaki tasarımın", 30, "#16a34a", True)),
+          (4.5, tx(640, 410, "Edit ile aç", 30, "#111", True))],
+         "3D Designs'tan geçen haftaki tasarımını aç.\nBulamazsan hızlı bir kalemlik kur."),
+        (S, [(0, tx(640, 30, "2. KAİDE", 30, "#111", True)), (0, zem), (0.5, kaide),
+             (1, tx(640, 520, "Box 100 × 70 × 10", 28, "#111", True)),
+             (2.5, proto), (3, ok(940, 460, 940, 330, "#16a34a", 8)), (3.4, tx(990, 400, "10", 32, "#16a34a", True))],
+         "Kaide: Box 100 × 70 × 10, açık renk.\nPrototipi 10 yukarı kaldır, arka yarıya koy."),
+        (S, [(0, tx(640, 30, "3. İSİM YAZISI", 30, "#111", True)), (0, kutu(700, 70, 280, 380, "#111", 6)),
+             (0, tx(840, 115, "Text", 32, "#111", True)), (1, kutu(725, 150, 230, 64, "#16a34a", 6, "#fff")),
+             (1.6, tx(840, 195, "KALEMLIK", 32, "#16a34a", True)), (2.5, tx(450, 280, "KALEMLIK", 70, "#111", True)),
+             (4, tx(450, 380, "uzunluk 80 · yükseklik 3", 28, "#16a34a", True))],
+         "Text şekli getir, sağdaki kutuya ürününün adını yaz.\nUzunluk 80, yükseklik 3 yap."),
+        (S, [(0, tx(640, 30, "4. ÖNE KOY + GROUP", 30, "#111", True)), (0, zem), (0, kaide), (0, proto),
+             (1, yazi), (1.6, tx(510, 380, "isim önde", 28, "#1d4ed8", True)),
+             (3.5, kutu(350, 250, 580, 240, "#0e7490", 5, "none", "14 10")),
+             (4, tx(640, 230, "Group", 34, "#0e7490", True))],
+         "Yazıyı 10 yukarı kaldır, kaidenin önüne koy.\nRenk ver, hepsini seç, Group'a bas."),
+        (S, [(0, tx(640, 30, "5. ANLAT", 30, "#111", True)), (0, kutu(300, 70, 460, 400, "#111", 7)),
+             (0, cizgi(300, 203, 760, 203, "#111", 5)), (0, cizgi(300, 336, 760, 336, "#111", 5)),
+             (0.8, tx(325, 145, "Sorun:", 34, "#111", True, "start")), (1.6, tx(325, 278, "Çözüm:", 34, "#111", True, "start")),
+             (2.4, tx(325, 411, "Neden iyi:", 34, "#16a34a", True, "start")),
+             (3.6, _saat(950, 230, 70, "", "#16a34a", 7)), (4, tx(950, 350, "yarım dakika", 32, "#16a34a", True))],
+         "Kartına üç cümle yaz: Sorun, Çözüm, Neden iyi.\nArkadaşına yarım dakikada anlat."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

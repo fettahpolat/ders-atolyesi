@@ -1446,7 +1446,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-14): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+- Tasarım 13 ve sonrası (şimdilik 13-15): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1492,6 +1492,12 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 15: İlk Prototip Sunumu: Asansör Konuşması** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (prototip sunumu, asansör konuşması, sorun-
+  çözüm-neden iyi, göster ve anlat), 45 sn "Can'ın Sunumu" videosu, Tinkercad'de prototipe kaide ve Text ile
+  isim (13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), yarım dakikalık ikili prova, konu kontrolü,
+  defter metni. Yıllık plandaki Mentimeter yerine sözlü sunum ve Kahoot. Öğretmen notu gizli dosyada (8).
 
 - **2026-12-20** · **Müfredat modülü** (`supabase/26_mufredat.sql` canlıda değil, `js/mufredat.js`,
   `mufredat.html`, `kaynak/build.py` `build_mufredat`, `css/site.css` `.mf-*`, `js/site.js` sol menü ve

@@ -55,6 +55,17 @@ def _ok(x1, y1, x2, y2, col="#16a34a", lw=7):
             f'<path d="M {x2} {y2} L {p1[0]:.1f} {p1[1]:.1f} L {p2[0]:.1f} {p2[1]:.1f} Z" fill="{col}"/>')
 
 
+def _ekran(ic, etiket=""):
+    """Öğrenci adım çizimleri için basit tarayıcı penceresi (data._ekran ile aynı)."""
+    alt = (f'<text x="320" y="326" text-anchor="middle" font-size="20" fill="#7d746a">{etiket}</text>'
+           if etiket else "")
+    return ('<svg viewBox="0 0 640 340" role="img" aria-label="' + (etiket or "ekran") + '">'
+            '<rect x="70" y="20" width="500" height="280" rx="14" fill="none" stroke="#111" stroke-width="6"/>'
+            '<line x1="70" y1="58" x2="570" y2="58" stroke="#111" stroke-width="4"/>'
+            '<circle cx="94" cy="39" r="6" fill="#111"/><circle cx="114" cy="39" r="6" fill="#111"/>'
+            '<circle cx="134" cy="39" r="6" fill="#111"/>' + ic + alt + '</svg>')
+
+
 # ---------------------------------------------------------------- 13 SVG
 
 SVG["kirik_oyuncak"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kırılan tek parça kule ve bir bloğu değiştirilen modüler kule">'
@@ -697,8 +708,331 @@ def _ogr14(svg, box, grid, HANDLE, _ust):
     }}
 
 
+
+# ---------------------------------------------------------------- 15 SVG
+
+def _insan(x, yf, k=1.0, col="#111", lw=5):
+    """Çöp adam: (x, yf) ayak hizasının ortası."""
+    h = 110 * k
+    bas = yf - h
+    return (f'<circle cx="{x}" cy="{bas + 14 * k:.1f}" r="{14 * k:.1f}" fill="none" stroke="{col}" stroke-width="{lw}"/>'
+            f'<line x1="{x}" y1="{bas + 28 * k:.1f}" x2="{x}" y2="{yf - 40 * k:.1f}" stroke="{col}" stroke-width="{lw}"/>'
+            f'<line x1="{x - 24 * k:.1f}" y1="{bas + 56 * k:.1f}" x2="{x + 24 * k:.1f}" y2="{bas + 46 * k:.1f}" stroke="{col}" stroke-width="{lw}"/>'
+            f'<line x1="{x}" y1="{yf - 40 * k:.1f}" x2="{x - 16 * k:.1f}" y2="{yf}" stroke="{col}" stroke-width="{lw}"/>'
+            f'<line x1="{x}" y1="{yf - 40 * k:.1f}" x2="{x + 16 * k:.1f}" y2="{yf}" stroke="{col}" stroke-width="{lw}"/>')
+
+
+def _balon(x, y, w, h, kuyruk_x, kuyruk_y, col="#111", lw=4, fill="#fff"):
+    return (f'<path d="M {x + 12} {y} L {x + w - 12} {y} Q {x + w} {y} {x + w} {y + 12} L {x + w} {y + h - 12} '
+            f'Q {x + w} {y + h} {x + w - 12} {y + h} L {x + w * 0.35:.1f} {y + h} L {kuyruk_x} {kuyruk_y} '
+            f'L {x + w * 0.22:.1f} {y + h} L {x + 12} {y + h} Q {x} {y + h} {x} {y + h - 12} L {x} {y + 12} '
+            f'Q {x} {y} {x + 12} {y} Z" fill="{fill}" stroke="{col}" stroke-width="{lw}"/>')
+
+
+def _saat(cx, cy, r, yazi="", col="#111", lw=5):
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" stroke="{col}" stroke-width="{lw}"/>'
+            f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - r * 0.7:.1f}" stroke="{col}" stroke-width="{lw}"/>'
+            f'<line x1="{cx}" y1="{cy}" x2="{cx + r * 0.5:.1f}" y2="{cy}" stroke="{col}" stroke-width="{lw}"/>'
+            + (_t(cx, cy + r + 24, yazi, 18, col, True) if yazi else ""))
+
+
+SVG["uzun_konusma"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Çok uzun konuşan biri ve sıkılan dinleyici">'
+    + _insan(70, 215, 1.0)
+    + _balon(20, 10, 210, 80, 70, 100)
+    + "".join(f'<line x1="36" y1="{28 + j * 14}" x2="{210 - (j % 3) * 22}" y2="{28 + j * 14}" stroke="#7d746a" stroke-width="5"/>' for j in range(4))
+    + _insan(380, 215, 1.0, "#7d746a")
+    + _t(380, 80, "?", 54, "#dc2626", True)
+    + _saat(250, 165, 26, "3 dakika", "#dc2626")
+    + '</svg>')
+
+SVG["prototip_sunumu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Prototipini gösteren öğrenci ve dinleyenler">'
+    + _insan(70, 215)
+    + '<line x1="110" y1="160" x2="230" y2="160" stroke="#111" stroke-width="6"/>'
+    + '<line x1="125" y1="160" x2="125" y2="215" stroke="#111" stroke-width="5"/><line x1="215" y1="160" x2="215" y2="215" stroke="#111" stroke-width="5"/>'
+    + '<rect x="145" y="110" width="50" height="50" fill="#fef3c7" stroke="#b45309" stroke-width="5"/>'
+    + _t(170, 100, "prototip", 17, "#b45309", True)
+    + _insan(330, 215, 0.85) + _insan(410, 215, 0.85)
+    + _balon(320, 20, 110, 52, 350, 90, "#16a34a")
+    + _t(375, 54, "Neden?", 20, "#16a34a", True)
+    + '</svg>')
+
+SVG["asansor_sure"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Asansör ve yarım dakikalık konuşma">'
+    + '<rect x="40" y="20" width="160" height="195" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<line x1="120" y1="20" x2="120" y2="215" stroke="#111" stroke-width="5"/>'
+    + _ok(95, 110, 60, 110, "#7d746a", 4) + _ok(145, 110, 180, 110, "#7d746a", 4)
+    + '<path d="M 230 60 l 14 -22 l 14 22 Z" fill="#111"/><path d="M 230 80 l 14 22 l 14 -22 Z" fill="#111"/>'
+    + _saat(360, 100, 50, "yarım dakika", "#16a34a")
+    + '</svg>')
+
+SVG["uc_parca"] = ('<svg viewBox="0 0 470 210" role="img" aria-label="Asansör konuşmasının üç parçası: sorun, çözüm, neden iyi">'
+    + '<rect x="5" y="40" width="140" height="120" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<rect x="165" y="40" width="140" height="120" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<rect x="325" y="40" width="140" height="120" fill="#dcfce7" stroke="#16a34a" stroke-width="6"/>'
+    + _t(75, 80, "1. Sorun", 19, "#111", True) + _t(75, 112, "kalemler", 18) + _t(75, 136, "dağılıyor", 18)
+    + _t(235, 80, "2. Çözüm", 19, "#111", True) + _t(235, 112, "bölmeli", 18) + _t(235, 136, "kalemlik", 18)
+    + _t(395, 80, "3. Neden iyi?", 17, "#16a34a", True) + _t(395, 112, "her şey", 18) + _t(395, 136, "yerinde", 18)
+    + _ok(147, 100, 163, 100, "#16a34a", 6) + _ok(307, 100, 323, 100, "#16a34a", 6)
+    + _t(235, 196, "her parçaya bir cümle", 18, "#7d746a")
+    + '</svg>')
+
+SVG["dinleyici"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Sunumda göz teması, yüksek ve yavaş ses, prototipi gösterme">'
+    + '<path d="M 25 110 Q 80 55 135 110 Q 80 165 25 110 Z" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<circle cx="80" cy="110" r="18" fill="#111"/>'
+    + _t(80, 200, "göz teması", 18, "#111", True)
+    + '<path d="M 185 90 L 205 90 L 230 68 L 230 152 L 205 130 L 185 130 Z" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<path d="M 248 88 q 16 22 0 44 M 264 76 q 26 34 0 68" fill="none" stroke="#16a34a" stroke-width="6"/>'
+    + _t(230, 200, "yüksek, yavaş", 18, "#111", True)
+    + '<rect x="345" y="80" width="64" height="64" fill="#fef3c7" stroke="#b45309" stroke-width="6"/>'
+    + _ok(377, 175, 377, 152, "#16a34a", 6)
+    + _t(377, 200, "göster", 18, "#111", True)
+    + '</svg>')
+
+SVG["kaide"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kaide, üstünde prototip ve önünde isim yazısı">'
+    + '<rect x="60" y="170" width="350" height="34" fill="#e5e7eb" stroke="#111" stroke-width="6"/>'
+    + '<rect x="220" y="60" width="150" height="110" fill="#fef3c7" stroke="#111" stroke-width="6"/>'
+    + '<rect x="80" y="155" width="120" height="15" fill="#111" stroke="#111" stroke-width="3"/>'
+    + _t(235, 224, "kaide 100 × 70 × 10", 18, "#111", True)
+    + _t(140, 140, "isim yazısı", 18, "#16a34a", True)
+    + _t(295, 120, "prototip", 20, "#b45309", True)
+    + '</svg>')
+
+SVG["konusma_karti"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Üç bölmeli konuşma kartı ve yarım dakika">'
+    + '<rect x="30" y="15" width="270" height="210" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<line x1="30" y1="85" x2="300" y2="85" stroke="#111" stroke-width="4"/>'
+    + '<line x1="30" y1="155" x2="300" y2="155" stroke="#111" stroke-width="4"/>'
+    + _t(45, 45, "Sorun:", 20, "#111", True, "start") + '<line x1="45" y1="68" x2="280" y2="68" stroke="#cfc6b8" stroke-width="3"/>'
+    + _t(45, 115, "Çözüm:", 20, "#111", True, "start") + '<line x1="45" y1="138" x2="280" y2="138" stroke="#cfc6b8" stroke-width="3"/>'
+    + _t(45, 185, "Neden iyi:", 20, "#16a34a", True, "start") + '<line x1="45" y1="208" x2="280" y2="208" stroke="#cfc6b8" stroke-width="3"/>'
+    + _saat(385, 105, 45, "yarım dakika", "#16a34a")
+    + '</svg>')
+
+
+def _s15(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    kaide = '<rect x="150" y="270" width="340" height="30" fill="#e5e7eb" stroke="#111" stroke-width="6"/>'
+    proto = '<rect x="330" y="170" width="120" height="100" fill="#fef3c7" stroke="#111" stroke-width="6"/>'
+    yazi_ust = ('<rect x="170" y="230" width="260" height="70" fill="#e5e7eb" stroke="#111" stroke-width="6"/>')
+    return {
+        "ac": s13["ac"],
+        "tasarimlar": svg(box(120, 40, 400, 260, 6) +
+                          '<line x1="120" y1="80" x2="520" y2="80" stroke="#111" stroke-width="4"/>' +
+                          _t(320, 68, "3D Designs", 22, "#111", True) +
+                          "".join(box(150 + i * 125, 110, 100, 80, 5, "#16a34a" if i == 1 else "#111") for i in range(3)) +
+                          _t(325, 220, "geçen haftaki tasarımın", 20, "#16a34a", True) +
+                          _t(320, 330, "bulamazsan: hızlı kalemlik kur", 18, "#7d746a"),
+                          alt="Tasarımlarım sayfası"),
+        "kaide": svg(G + kaide + _t(320, 250, "Box 100 × 70 × 10", 22, "#111", True) +
+                     _t(320, 210, "açık gri", 20, "#7d746a"), alt="Kaide"),
+        "proto": svg(G + kaide + proto + _ok(520, 290, 520, 220, "#16a34a", 6) +
+                     _t(565, 255, "10", 24, "#16a34a", True) + _t(390, 150, "prototip", 20, "#b45309", True) +
+                     _t(390, 225, "arka yarı", 18, "#7d746a"), alt="Prototip kaidenin üstünde"),
+        "metin": _ekran('<rect x="380" y="80" width="170" height="200" fill="none" stroke="#111" stroke-width="4"/>' +
+                        _t(465, 110, "Text", 22, "#111", True, "middle") +
+                        '<rect x="395" y="130" width="140" height="40" fill="#fff" stroke="#16a34a" stroke-width="4"/>' +
+                        _t(465, 158, "KALEMLIK", 20, "#16a34a", True) +
+                        _t(220, 170, "ABC", 60, "#111", True), "yazı kutusu sağ panelde"),
+        "kucult": svg(G + '<rect x="190" y="282" width="260" height="18" fill="#111"/>' +
+                      HANDLE.format(x=442, y=292) + _t(320, 250, "uzunluk 80 · yükseklik 3", 22, "#16a34a", True),
+                      alt="Küçültülmüş yazı"),
+        "onune": _ust(yazi_ust.replace('y="230"', 'y="120"').replace('height="70"', 'height="150"') +
+                      '<rect x="190" y="225" width="140" height="28" fill="#111"/>' +
+                      '<rect x="340" y="135" width="75" height="75" fill="#fef3c7" stroke="#111" stroke-width="5"/>' +
+                      _t(260, 290, "yazı önde", 20, "#16a34a", True) + _t(378, 110, "prototip", 18, "#b45309", True),
+                      "üstten bakış"),
+        "renk": svg(G + kaide + proto + '<rect x="170" y="258" width="130" height="12" fill="#1d4ed8"/>' +
+                    _t(235, 240, "koyu yazı", 20, "#1d4ed8", True) + _t(320, 330, "açık kaide", 18, "#7d746a"),
+                    alt="Renkler"),
+        "grup": svg(G + kaide + proto + '<rect x="170" y="258" width="130" height="12" fill="#1d4ed8"/>' +
+                    box(130, 150, 380, 165, 5, "#0e7490", "14 10") + _t(320, 135, "Group", 28, "#0e7490", True),
+                    alt="Group"),
+        "kart": svg('<rect x="140" y="20" width="360" height="300" fill="none" stroke="#111" stroke-width="6"/>'
+                    '<line x1="140" y1="120" x2="500" y2="120" stroke="#111" stroke-width="4"/>'
+                    '<line x1="140" y1="220" x2="500" y2="220" stroke="#111" stroke-width="4"/>' +
+                    _t(160, 60, "Sorun:", 24, "#111", True, "start") + _t(160, 160, "Çözüm:", 24, "#111", True, "start") +
+                    _t(160, 260, "Neden iyi:", 24, "#16a34a", True, "start"), alt="Konuşma kartı"),
+        "prova": svg(_insan(200, 300, 1.6) + _insan(450, 300, 1.6, "#7d746a") +
+                     _saat(450, 70, 36, "", "#16a34a") + _t(530, 80, "30", 30, "#16a34a", True) +
+                     _balon(70, 20, 200, 70, 190, 110) + _t(170, 64, "Sorun şu...", 22), alt="Arkadaşa prova"),
+        "soru": svg(_insan(200, 300, 1.6) + _insan(450, 300, 1.6, "#7d746a") +
+                    _balon(360, 20, 220, 70, 430, 110, "#16a34a") + _t(470, 64, "Neden bölmeli?", 22, "#16a34a", True),
+                    alt="Arkadaşın sorusu"),
+        "goster": svg(G + kaide + proto + '<rect x="170" y="258" width="130" height="12" fill="#1d4ed8"/>' +
+                      '<path d="M 590 150 A 50 50 0 1 1 540 100" fill="none" stroke="#16a34a" stroke-width="6"/>' +
+                      '<path d="M 540 86 l 20 14 l -20 14 Z" fill="#16a34a"/>' +
+                      _t(300, 80, "döndürerek göster", 22, "#16a34a", True), alt="Modeli döndür"),
+    }
+
+
+def _ses15():
+    return {"tasarim-15": {
+        "course": "tasarim", "no": 15,
+        "title": "İlk Prototip Sunumu: Asansör Konuşması",
+        "aim": "Prototipini kısa ve anlaşılır biçimde tanıtmayı öğrenmek: sorunu, çözümü ve "
+               "çözümün neden iyi olduğunu yarım dakikada anlatmak; Tinkercad'de prototipe isimli "
+               "bir sunum kaidesi yapmak.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Mentimeter anketi yerine sunum sözlü yapılır, ders sonu "
+                    "değerlendirmesi Kahoot ile olur; prototip Tinkercad'deki tasarım üzerinden gösterilir.",
+        "backup": "Tinkercad açılmazsa prototip A4'e çizilir, altına adı büyük harflerle yazılır; konuşma "
+                  "kartı ve 30 saniyelik prova aynen yapılır.",
+        "notebook": {
+            "kazanim": "Prototipini kısa ve anlaşılır biçimde tanıtır. Sunumda sorunu, çözümü ve çözümün "
+                       "neden iyi olduğunu sırasıyla anlatır.",
+            "etkinlik": "Asansör konuşmasının üç parçası konuşuldu. Tinkercad'de prototipe isimli bir kaide "
+                        "yapıldı, yarım dakikalık sunum sıra arkadaşına yapıldı.",
+        },
+        "yol": ("4. yılın sonunda öğrenci projesini bir fuarda dinleyicilere sunacak. Bugün ilk kez kendi "
+                "prototipini kısa ve düzenli anlatmayı deniyor; sunum becerisi her yıl bu küçük "
+                "konuşmalarla büyüyecek."),
+        "slides": [
+            {"kind": "acilis", "title": "Fikrini anlatırken herkes sıkıldı mı?",
+             "lead": "Harika bir fikrin var ama anlatmaya başlayınca bir türlü bitiremiyorsun. Dinleyenler "
+                     "sonunda fikrin ne olduğunu anlamıyor.",
+             "question": "Bir fikri kısa sürede nasıl anlatırız?",
+             "link": "Son haftalarda kalemlik, yapı bloğu ve saksı tasarladık; bugün birini seçip "
+                     "başkalarına tanıtacağız.",
+             "svg": SVG["uzun_konusma"]},
+            {"kind": "kavram", "no": 1, "name": "Prototip Sunumu",
+             "definition": "Yaptığın prototipi başkalarına gösterip fikrini anlatmaktır. Amaç övülmek değil, "
+                           "fikri anlaşılır kılıp görüş almaktır.",
+             "examples": ["Bir mucit yeni oyuncağını önce birkaç çocuğa gösterir.",
+                          "Mimar binanın maketini aileye anlatır, sorularını dinler."],
+             "ask": "Fikrini başkasına anlatmak sana ne kazandırır?", "svg": SVG["prototip_sunumu"]},
+            {"kind": "kavram", "no": 2, "name": "Asansör Konuşması",
+             "definition": "Fikrini bir asansör yolculuğu kadar kısa sürede, yarım dakika kadar, "
+                           "anlatmaktır.",
+             "examples": ["Asansörde karşılaştığın birine fikrini kapı açılmadan anlatmak.",
+                          "Okul gezisinde tek cümleyle ilgini çeken bir tanıtım."],
+             "ask": "Neden kısa konuşmak uzun konuşmaktan daha zordur?", "svg": SVG["asansor_sure"]},
+            {"kind": "kavram", "no": 3, "name": "Üç Parça: Sorun, Çözüm, Neden İyi",
+             "definition": "Asansör konuşması üç parçadır: önce sorunu, sonra çözümü, en son çözümün "
+                           "neden iyi olduğunu söylersin.",
+             "examples": ["Sorun: kalemler masada dağılıyor. Çözüm: bölmeli kalemlik.",
+                          "Neden iyi: her şey yerinde, aradığını hemen bulursun."],
+             "ask": "Sorunu söylemeden çözümü anlatırsak ne olur?", "svg": SVG["uc_parca"]},
+            {"kind": "kavram", "no": 4, "name": "Göster ve Anlat",
+             "definition": "Sunumda dinleyenlerin gözüne bak, yüksek ve yavaş konuş, prototipini onlara "
+                           "dönük tutarak göster.",
+             "examples": ["Tahtaya değil, sınıfa dönük konuşmak.",
+                          "Prototipin hangi parçasından söz ediyorsan onu göstermek."],
+             "ask": "İyi bir sunumu dinlerken sen neye dikkat edersin?", "svg": SVG["dinleyici"]},
+            {"kind": "video", "title": "Can'ın Sunumu",
+             "note": "İzlerken bakın: Can'ın ilk sunumunda arkadaşları neden bir şey anlamadı?",
+             "ask": "Can ikinci sunumda neyi değiştirdi?"},
+            {"kind": "gorev", "no": 1, "title": "Tinkercad'de Sunum Kaidesi",
+             "steps": ["Geçen haftalardaki tasarımlarından birini aç.",
+                       "Kaide: Box 100 × 70, yükseklik 10, açık renk.",
+                       "Prototipi 10 yukarı kaldır, kaidenin arka yarısına koy.",
+                       "Text şekli getir, ürününün adını yaz; yüksekliği 3 yap.",
+                       "Yazıyı 10 yukarı kaldır, kaidenin önüne koy, hepsini Group yap."],
+             "svg": SVG["kaide"],
+             "note": "Türkçe harf görünmezse (Ş, Ğ, İ) düz harfle yaz: KALEMLIK."},
+            {"kind": "gorev", "no": 2, "title": "Yarım Dakikalık Konuşma",
+             "steps": ["A4'ü üçe böl: Sorun, Çözüm, Neden iyi.",
+                       "Her bölmeye tek bir cümle yaz.",
+                       "Sıra arkadaşına prototipini göstererek anlat; o süre tutsun.",
+                       "Arkadaşın bir soru sorsun, sen cevapla.",
+                       "Yer değiştirin: şimdi sen dinle ve süre tut."],
+             "svg": SVG["konusma_karti"],
+             "note": "Kartı okuma, ona bakıp kendi sözlerinle anlat."},
+            {"kind": "kontrol",
+             "items": ["Asansör konuşmasının üç parçasını söyleyebiliyorum.",
+                       "Tinkercad'de prototipime isimli bir kaide yaptım.",
+                       "Konuşma kartıma üç cümle yazdım.",
+                       "Prototipimi yarım dakikada arkadaşıma anlattım."],
+             "extra": "Erken bitirdiysen: konuşmanı 15 saniyeye indir. Hangi kelimeleri çıkardın? "
+                      "Ya da kaidene ikinci bir yazı ekle: senin adının baş harfleri."},
+            {"kind": "gunluk",
+             "question": "Sunum yaparken seni en çok ne zorladı? Bir dahaki sefere neyi değiştirirsin?",
+             "closing": "Son söz: kısa, net, göstererek."},
+        ],
+        "kahoot": {"title": "Oturum 15 - Asansör Konuşması", "count": 20, "url": ""},
+        "video": "assets/tasarim-15-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr15(svg, box, grid, HANDLE, _ust):
+    s = _s15(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-15": {
+        "title": "Tinkercad'de Sunum Kaidesi ve Konuşma",
+        "intro": "Geçen haftalardaki prototiplerinden birini seçip isimli bir kaidenin üstüne koyacaksın. "
+                 "Sonra yarım dakikalık bir konuşma hazırlayıp arkadaşına sunacaksın. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Tasarımını aç",
+             "d": "Ana sayfada 3D Designs bölümüne bak. Kalemlik, yapı bloğu ya da saksı tasarımından "
+                  "birine tıkla, Edit ile aç.",
+             "stuck": "Tasarımını bulamazsan yeni bir tasarım başlat: Box 60 × 60 × 80 getir, içine "
+                      "Hole kutu 54 × 54 × 80 koyup 3 yukarı kaldır, Align ve Group yap. Hızlı bir kalemlik oldu.",
+             "svg": s["tasarimlar"]},
+            {"t": "Kaide: Box 100 × 70 × 10",
+             "d": "Prototipinin yanına bir Box getir. Uzunluk 100, genişlik 70, yükseklik 10 yap. "
+                  "Solid'e tıklayıp açık gri seç.",
+             "stuck": "Kaide prototipin içine girdiyse boş bir yere sürükle.",
+             "svg": s["kaide"]},
+            {"t": "Prototipi kaideye koy",
+             "d": "Prototipini seç. Siyah koniyle 10 yukarı kaldır ve kaidenin arka yarısına sürükle.",
+             "stuck": "Prototip kaideden büyükse köşe karelerinden biraz küçült.",
+             "svg": s["proto"]},
+            {"t": "Text şekli getir",
+             "d": "Şekil listesinden Text'i zemine sürükle. Sağ üstte açılan panelde Text kutusuna "
+                  "ürününün adını yaz: KALEMLIK, SAKSI, BLOK gibi.",
+             "stuck": "Ş, Ğ, İ gibi harfler görünmezse düz harf yaz: S, G, I.",
+             "svg": s["metin"]},
+            {"t": "Yazıyı küçült",
+             "d": "Yazının köşe karesine tıkla, uzunluğu 80 yap. Üstteki beyaz kareyle yüksekliği 3 yap. "
+                  "Yazı ince bir levha gibi olur.",
+             "stuck": "Yazı uzunluğu kaideden taşarsa sayıyı küçült: 70 dene.",
+             "svg": s["kucult"]},
+            {"t": "Yazıyı kaidenin önüne koy",
+             "d": "Yazıyı siyah koniyle 10 yukarı kaldır. Üstten bakarak kaidenin ön yarısına sürükle.",
+             "stuck": "Yazı ters görünüyorsa üstten bakışa geç (küpün TOP yüzü).",
+             "svg": s["onune"]},
+            {"t": "Renkleri seç",
+             "d": "Yazıyı seç, koyu bir renk ver. Kaide açık kalsın; yazı kolay okunsun.",
+             "stuck": "Renk paleti çıkmazsa Solid kutusuna tıkla.",
+             "svg": s["renk"]},
+            {"t": "Hepsini Group yap",
+             "d": "Kaide, prototip ve yazıyı çerçeveye al, Group'a bas. Sunum modelin hazır.",
+             "stuck": "Group sonrası renkler tek renk olduysa sorun değil; istersen Solid'den Multicolor seç.",
+             "svg": s["grup"]},
+            {"t": "Konuşma kartını yaz",
+             "d": "A4'ü üçe böl. Sorun, Çözüm ve Neden iyi başlıklarının altına birer cümle yaz.",
+             "stuck": "Sorunu bulamazsan kendine sor: bu ürünü neden yaptım, neyi kolaylaştırıyor?",
+             "svg": s["kart"]},
+            {"t": "Yarım dakikada anlat",
+             "d": "Ekranda prototipini göstererek sıra arkadaşına anlat. Arkadaşın süre tutsun; yarım "
+                  "dakikayı geçme.",
+             "stuck": "Süre yetmediyse her bölümden gereksiz kelimeleri çıkar, yeniden dene.",
+             "svg": s["prova"]},
+            {"t": "Soruya cevap ver",
+             "d": "Arkadaşın bir soru sorsun, sen kısaca cevapla. Sonra yer değiştirin: şimdi sen dinle "
+                  "ve süre tut.",
+             "stuck": "Cevabını bilmiyorsan “Bunu henüz denemedim, deneyeceğim.” demek de iyi bir cevaptır.",
+             "svg": s["soru"]},
+            {"t": "Sınıfa göster",
+             "d": "Öğretmenin seni seçerse modeli fareyle döndürerek sınıfa göster ve konuşmanı yap.",
+             "stuck": "Modeli döndürmek için sağ tıklayıp sürükle; yakınlaştırmak için fare tekerleğini çevir.",
+             "svg": s["goster"]},
+        ],
+        "video": "assets/tasarim-15-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
+    SESSIONS.update(_ses15())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
