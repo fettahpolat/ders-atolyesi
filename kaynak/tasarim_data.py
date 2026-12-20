@@ -7795,6 +7795,243 @@ def _ogr03(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 4
+_EMPATI04 = (["“Çantamı açar", "mısın?”"], ["“Herkese yük", "oluyorum.”"], ["tek elle", "yazıyor"], ["yorgun,", "biraz üzgün"])
+
+
+def _alcili(x, yf, k=1.0, col="#111", lw=5):
+    """Sağ kolu alçıda çöp adam."""
+    bas = yf - 110 * k
+    return (_insan(x, yf, k, col, lw)
+            + f'<line x1="{x + 3 * k:.1f}" y1="{bas + 50.5 * k:.1f}" x2="{x + 26 * k:.1f}" y2="{bas + 45.5 * k:.1f}" stroke="#111" stroke-width="{13 * k:.1f}" stroke-linecap="round"/>'
+            + f'<line x1="{x + 3 * k:.1f}" y1="{bas + 50.5 * k:.1f}" x2="{x + 26 * k:.1f}" y2="{bas + 45.5 * k:.1f}" stroke="#fff" stroke-width="{8 * k:.1f}" stroke-linecap="round"/>')
+
+
+def _canta(x, y, k=1.0, lw=3):
+    return (f'<rect x="{x}" y="{y}" width="{90 * k:.1f}" height="{70 * k:.1f}" rx="{10 * k:.1f}" fill="#fca5a5" stroke="#111" stroke-width="{lw}"/>'
+            f'<line x1="{x + 8 * k:.1f}" y1="{y + 14 * k:.1f}" x2="{x + 82 * k:.1f}" y2="{y + 14 * k:.1f}" stroke="#111" stroke-width="{max(1, lw - 1)}" stroke-dasharray="{4 * k:.1f} {3 * k:.1f}"/>'
+            f'<rect x="{x + 56 * k:.1f}" y="{y + 10 * k:.1f}" width="{8 * k:.1f}" height="{14 * k:.1f}" fill="#78716c"/>'
+            f'<path d="M {x + 25 * k:.1f} {y} q {20 * k:.1f} {-26 * k:.1f} {40 * k:.1f} 0" fill="none" stroke="#111" stroke-width="{lw}"/>')
+
+
+SVG["w4_acilis"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kolu alçıda biri çantasını tek elle açmaya çalışıyor">'
+    + _alcili(110, 215, 1.2) + _canta(200, 130, 1.0)
+    + _balon(280, 20, 180, 75, 250, 120) + _t(370, 52, "Tek elle", 15, "#111", True) + _t(370, 74, "açılmıyor!", 15, "#dc2626", True)
+    + '</svg>')
+
+SVG["w4_empati"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Empati: kendini başkasının yerine koymak">'
+    + _insan(110, 200, 1.1) + _alcili(330, 200, 1.1, "#7d746a")
+    + _ok(160, 120, 280, 120, "#b45309", 4) + _t(220, 105, "onun yerine geç", 13, "#b45309", True)
+    + _t(220, 220, "o ne hissediyor?", 14, "#111", True)
+    + '</svg>')
+
+SVG["w4_kullanici"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kullanıcı: ürünü kullanacak kişi">'
+    + _insan(90, 200, 1.1, "#7d746a") + _t(90, 222, "dede", 14, "#111", True)
+    + '<rect x="160" y="70" width="80" height="120" rx="10" fill="#111"/>'
+    + "".join(f'<rect x="{170 + (i % 3) * 22}" y="{82 + (i // 3) * 26}" width="18" height="20" rx="3" fill="#fef3c7"/>' for i in range(12))
+    + _t(200, 210, "büyük tuşlar", 13, "#16a34a", True)
+    + _t(350, 90, "Tasarımcı kendisi için", 14, "#111", True) + _t(350, 112, "değil, kullanıcı için", 14, "#111", True)
+    + _t(350, 134, "tasarlar.", 14, "#111", True)
+    + '</svg>')
+
+SVG["w4_harita"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Empati haritası: söylüyor, düşünüyor, yapıyor, hissediyor">'
+    + _empati_harita(15, 10, 440, 210, _EMPATI04, 13, 15)
+    + '</svg>')
+
+SVG["w4_soru"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Açık uçlu soru sormak">'
+    + '<rect x="15" y="25" width="205" height="110" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>'
+    + _t(117, 60, "Zor mu?", 18, "#dc2626", True) + _t(117, 90, "cevap: evet / hayır", 12, "#7d746a") + _t(117, 115, "az şey öğreniriz", 12, "#7d746a")
+    + '<rect x="250" y="25" width="205" height="110" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>'
+    + _t(352, 55, "En çok neyi yaparken", 13, "#16a34a", True) + _t(352, 75, "zorlanıyorsun?", 13, "#16a34a", True)
+    + _t(352, 110, "çok şey öğreniriz", 12, "#7d746a")
+    + _t(235, 180, "sor, sonra sözünü kesmeden dinle", 14, "#111", True)
+    + '</svg>')
+
+SVG["w4_drama"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bir gün onun yerinde olsaydım: durum kartları">'
+    + "".join(f'<rect x="{15 + i * 152}" y="30" width="135" height="90" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>'
+              + _t(82 + i * 152, 70, a, 13, "#111", True) + _t(82 + i * 152, 92, b, 13, "#111", True)
+              for i, (a, b) in enumerate((("kolu alçıda", "bir arkadaş"), ("gözlüğünü", "unutan biri"), ("okula yeni", "gelen öğrenci"))))
+    + _t(235, 160, "Bir gönüllü canlandırır,", 15, "#111", True) + _t(235, 185, "sınıf haritayı doldurur.", 15, "#111", True)
+    + '</svg>')
+
+SVG["w4_paint"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Paint: empati haritası">'
+    + _paint(15, 10, 440, 210, "metin", "empati - Paint")
+    + _empati_harita(30, 72, 410, 140, _EMPATI04, 9, 11)
+    + '</svg>')
+
+
+def _s04(svg, box, grid, HANDLE, _ust):
+    P = lambda v=None, b="Adsız - Paint": _paint(20, 10, 600, 320, v, b, 1.3)
+    X0, Y0, W, H = 40, 95, 560, 225
+    cizgi = (f'<line x1="{X0 + W / 2}" y1="{Y0}" x2="{X0 + W / 2}" y2="{Y0 + H}" stroke="#111" stroke-width="4"/>'
+             f'<line x1="{X0}" y1="{Y0 + H / 2}" x2="{X0 + W}" y2="{Y0 + H / 2}" stroke="#111" stroke-width="4"/>')
+    bas = (_t(X0 + 12, Y0 + 26, "Söylüyor", 18, "#2563eb", True, "start") + _t(X0 + W - 12, Y0 + 26, "Düşünüyor", 18, "#7c3aed", True, "end")
+           + _t(X0 + 12, Y0 + H / 2 + 26, "Yapıyor", 18, "#16a34a", True, "start") + _t(X0 + W - 12, Y0 + H / 2 + 26, "Hissediyor", 18, "#dc2626", True, "end"))
+    balon = _balon(X0 + 20, Y0 + 36, 200, 50, X0 + 30, Y0 + 104, "#2563eb", 3) + _t(X0 + 120, Y0 + 68, "“Çantamı açar mısın?”", 14, "#111", True)
+    return {
+        "durum": svg("".join(f'<rect x="{25 + i * 200}" y="50" width="180" height="120" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>'
+                             + _t(115 + i * 200, 100, a, 19, "#111", True) + _t(115 + i * 200, 130, b, 19, "#111", True)
+                             for i, (a, b) in enumerate((("kolu alçıda", "bir arkadaş"), ("gözlüğünü", "unutan biri"), ("okula yeni", "gelen öğrenci"))))
+                     + _t(320, 230, "Öğretmen bir kart okur, bir gönüllü canlandırır.", 18, "#7d746a"), alt="Durum kartları"),
+        "harita": svg(_empati_harita(40, 20, 560, 300, _EMPATI04, 17, 20), alt="Empati haritası tahtada"),
+        "tekel": svg('<rect x="40" y="60" width="250" height="200" rx="14" fill="#fef3c7" stroke="#111" stroke-width="4"/>' +
+                     _t(165, 120, "bir elin", 22, "#111", True) + _t(165, 152, "arkanda", 22, "#111", True) +
+                     _t(165, 210, "Paint'i aç, adını yaz", 17, "#b45309", True) +
+                     _kronometre(470, 160, 70, "kaç sn?", 5), alt="Tek elle deneyim"),
+        "his": svg(_insan(150, 310) + _insan(470, 310, 1.0, "#7d746a") + _balon(155, 25, 340, 110, 168, 165) +
+                   _t(325, 62, "Tek elle nasıl hissettin?", 18, "#111", True) + _t(325, 90, "En çok neyi zorlandın?", 18, "#111", True) +
+                   _t(325, 118, "yavaş, sinir bozucu...", 15, "#b45309", True), alt="Nasıl hissettin?"),
+        "bol": svg(P("sekil") + cizgi + _t(470, 300, "Shift ile dümdüz çizgi", 16, "#c2410c", True), alt="Sayfayı dörde bölmek"),
+        "basliklar": svg(P("metin") + cizgi + bas, alt="Başlıklar"),
+        "balon": svg(P("sekil") + cizgi + bas + balon, alt="Konuşma balonu"),
+        "doldur": svg(P("metin") + cizgi + bas + balon +
+                      _t(X0 + W - 12, Y0 + 60, "“Herkese yük oluyorum.”", 14, "#111", False, "end") +
+                      _t(X0 + 12, Y0 + H / 2 + 60, "tek elle yazıyor", 14, "#111", False, "start") +
+                      _t(X0 + W - 12, Y0 + H / 2 + 60, "yorgun, biraz üzgün", 14, "#111", False, "end"), alt="Haritayı doldurmak"),
+        "kaydet": _kaydet(svg, "hafta4-empati"),
+        "soru": svg('<rect x="60" y="60" width="520" height="120" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>' +
+                    _t(320, 105, "Benim sorum:", 20, "#16a34a", True) + _t(320, 145, "“En çok neyi yaparken zorlanıyorsun?”", 20, "#111", True) +
+                    _t(320, 240, "Evet/hayır ile cevaplanmayan bir soru yaz.", 18, "#7d746a"), alt="Açık uçlu soru"),
+    }
+
+
+def _ses04():
+    return {"tasarim-4": {
+        "course": "tasarim", "no": 4,
+        "title": "Empati Kurmak: Başkasının Ayakkabılarıyla Yürümek",
+        "aim": "Empatiyi kendini başkasının yerine koyup onun ne hissettiğini anlamak olarak açıklamak; tasarımcının kendisi için "
+               "değil kullanıcı için tasarladığını fark etmek, empati haritası hazırlamak ve kullanıcıya açık uçlu sorular sormak.",
+        "tool": "Paint",
+        "uyarlama": "Malzeme gerektiren eldivenle iğne alma deneyi yerine bilgisayarda tek elle çalışma deneyimi yapılır. Yıllık "
+                    "plandaki Mentimeter yerine empati haritası tahtada ve Paint'te hazırlanır; hesap ve internet gerekmez.",
+        "backup": "Bilgisayarlar açılmazsa tek elle deneyim tahtaya adını yazarak yapılır; empati haritası tahtada doldurulur.",
+        "notebook": {
+            "kazanim": "Empatinin ne olduğunu açıklar. Bir kullanıcının ne söylediğini, düşündüğünü, yaptığını ve hissettiğini empati "
+                       "haritasıyla gösterir.",
+            "etkinlik": "“Bir Gün Onun Yerinde Olsaydım” canlandırmasıyla empati konuşuldu ve empati haritası tahtada dolduruldu. "
+                        "Öğrenciler bilgisayarı tek elle kullanmayı denedi, Paint'te kolu alçıdaki bir arkadaş için empati haritası hazırladı.",
+        },
+        "yol": ("4. yılda projesine kullanıcısını tanıyarak başlayacak. Bugün başkasının yerine kendini koymayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Bir gün sağ elini kullanamasaydın?",
+             "lead": "Kolu alçıda olan bir arkadaşımız çantasının fermuarını tek elle açmaya çalışıyor. Kalemini düşürüyor, defteri kayıyor.",
+             "question": "Onun yerinde olsaydın gün içinde en çok neyi yaparken zorlanırdın?",
+             "link": "Geçen hafta problemleri fark ettik. Bir problemi gerçekten anlamak için onu yaşayan kişinin yerine geçmemiz gerekir.",
+             "svg": SVG["w4_acilis"]},
+            {"kind": "kavram", "no": 1, "name": "Empati",
+             "definition": "Empati, kendini başkasının yerine koyup onun ne hissettiğini ve neden zorlandığını anlamaya çalışmaktır. "
+                           "“Başkasının ayakkabılarıyla yürümek” de denir.",
+             "examples": ["Kolu alçıda olan arkadaşımız çantasını tek elle açamıyor; biz iki elle hiç düşünmüyoruz.",
+                          "Okula yeni gelen bir öğrenci ilk gün kimseyi tanımıyor; kendini yalnız hissedebilir."],
+             "ask": "En son ne zaman birinin ne hissettiğini anlamaya çalıştın?", "svg": SVG["w4_empati"]},
+            {"kind": "kavram", "no": 2, "name": "Kullanıcı",
+             "definition": "Kullanıcı, bir ürünü kullanacak kişidir. Tasarımcı kendisi için değil, kullanıcı için tasarlar; kendisine "
+                           "kolay gelen şey kullanıcıya zor gelebilir.",
+             "examples": ["Yaşlı bir dedenin telefonunun tuşları büyük ve yazıları net olmalı.",
+                          "Küçük bir çocuğun bardağı düşünce kırılmamalı."],
+             "ask": "Okul çantası tasarlasaydın kullanıcın kim olurdu?", "svg": SVG["w4_kullanici"]},
+            {"kind": "kavram", "no": 3, "name": "Empati Haritası",
+             "definition": "Empati haritası, kullanıcıyı dört soruyla anlamamızı sağlar: Ne söylüyor? Ne düşünüyor? Ne yapıyor? Ne "
+                           "hissediyor? Ortada kullanıcı vardır.",
+             "examples": ["Söylüyor: “Çantamı açar mısın?” Düşünüyor: “Herkese yük oluyorum.”",
+                          "Yapıyor: tek elle yazıyor. Hissediyor: yorgun, biraz üzgün."],
+             "ask": "Söylediği ile düşündüğü neden farklı olabilir?", "svg": SVG["w4_harita"]},
+            {"kind": "kavram", "no": 4, "name": "Sormak ve Dinlemek",
+             "definition": "Kullanıcıyı anlamak için sorular sorar ve sözünü kesmeden dinleriz. “Evet” ya da “hayır” ile cevaplanmayan "
+                           "açık uçlu sorular daha çok şey öğretir.",
+             "examples": ["“Zor mu?” yerine “En çok neyi yaparken zorlanıyorsun?”",
+                          "“Bunu sever misin?” yerine “Bunu kullanırken neler oluyor?”"],
+             "ask": "Kolu alçıdaki arkadaşına hangi açık uçlu soruyu sorardın?", "svg": SVG["w4_soru"]},
+            {"kind": "video", "title": "Mert'in Alçılı Günü",
+             "note": "İzlerken bakın: Mert tek elle neleri yapamıyor, Elif ona nasıl bir soru soruyor?",
+             "ask": "Elif, Mert'e “zor mu?” yerine ne sordu?"},
+            {"kind": "gorev", "no": 1, "title": "Bir Gün Onun Yerinde Olsaydım",
+             "steps": ["Öğretmen bir durum kartı okur.",
+                       "Bir gönüllü o kişiyi canlandırır: sabah, okul, ders.",
+                       "Sınıf olarak empati haritasını tahtada dolduralım.",
+                       "Söylediği ile hissettiği farklı mı? Konuşalım."],
+             "svg": SVG["w4_drama"],
+             "note": "Canlandırırken kimseyle alay etmiyoruz; amaç onu anlamak."},
+            {"kind": "gorev", "no": 2, "title": "Tek Elle Deneyim ve Paint'te Empati Haritası",
+             "steps": ["Bir elini arkana koy; Paint'i aç ve adını yaz.",
+                       "Nasıl hissettiğini arkadaşınla konuş.",
+                       "İki elinle Paint'te sayfayı dört bölmeye ayır.",
+                       "Söylüyor, Düşünüyor, Yapıyor, Hissediyor yaz ve doldur.",
+                       "Kullanıcıya soracağın açık uçlu bir soru yaz; kaydet."],
+             "svg": SVG["w4_paint"],
+             "note": "Haritayı kolu alçıdaki arkadaş için ya da canlandırılan başka bir kişi için yapabilirsin."},
+            {"kind": "kontrol",
+             "items": ["Empatinin ne olduğunu kendi cümlemle söyleyebiliyorum.",
+                       "Tasarımcının kullanıcı için tasarladığını anlatabiliyorum.",
+                       "Bilgisayarı tek elle kullanmayı denedim ve nasıl hissettiğimi anlattım.",
+                       "Paint'te dört bölmeli bir empati haritası hazırladım."],
+             "extra": "Erken bitirdiysen: aynı kişi için “Ne görüyor?” diye beşinci bir bölme ekle."},
+            {"kind": "gunluk",
+             "question": "Ailende ya da çevrende hangi kişinin yerine bir gün geçmek isterdin? Neyi anlamak için?",
+             "closing": "Son söz: Önce anla, sonra tasarla."},
+        ],
+        "kahoot": {"title": "Oturum 4 - Empati Kurmak", "count": 20, "url": ""},
+        "video": "assets/tasarim-4-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr04(svg, box, grid, HANDLE, _ust):
+    s = _s04(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-4": {
+        "title": "Tek Elle Deneyim ve Empati Haritası",
+        "intro": "Bugün başkasının yerine geçecek, bilgisayarı tek elle kullanmayı deneyecek ve Paint'te bir empati haritası "
+                 "hazırlayacaksın. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Durumu dinle",
+             "d": "Öğretmenin okuduğu durum kartını dinle: kolu alçıda bir arkadaş, gözlüğünü unutan biri ya da okula yeni gelen bir öğrenci. "
+                  "Bir gönüllü o kişiyi canlandırır.",
+             "stuck": "Gözlerini kapat ve o kişinin sabahını düşün: kalkıyor, giyiniyor, okula geliyor...",
+             "svg": s["durum"]},
+            {"t": "Haritayı birlikte doldur",
+             "d": "Tahtadaki empati haritası için fikir söyle: O kişi ne söylüyor, ne düşünüyor, ne yapıyor, ne hissediyor?",
+             "stuck": "Hissediyor bölmesine duygu yaz: üzgün, yorgun, utanmış, sinirli, mutlu.",
+             "svg": s["harita"]},
+            {"t": "Tek elle dene",
+             "d": "Yazmak için kullandığın elini arkana koy. Diğer elinle Paint'i aç ve Metin aracıyla adını yaz. Ne kadar sürdü?",
+             "stuck": "Acele etme; zorlandığın anları aklında tut.",
+             "svg": s["tekel"]},
+            {"t": "Nasıl hissettin?",
+             "d": "Sıra arkadaşınla konuş: Tek elle en çok neyi zorlandın? Nasıl hissettin? Kolu alçıdaki biri her gün böyle mi yaşıyor?",
+             "stuck": "“En çok ... zorlandım, çünkü ...” diye başla.",
+             "svg": s["his"]},
+            {"t": "Sayfayı dörde böl",
+             "d": "Şimdi iki elini kullan. Yeni bir sayfada Şekiller'den çizgiyi seç; Shift basılıyken biri dikey biri yatay iki çizgi çiz.",
+             "stuck": "Shift basılı tutarsan çizgi dümdüz olur.",
+             "svg": s["bol"]},
+            {"t": "Başlıkları yaz",
+             "d": "Metin aracıyla dört köşeye yaz: Söylüyor, Düşünüyor, Yapıyor, Hissediyor. Her birini farklı renkle yazabilirsin.",
+             "stuck": "Yazmadan önce rengi seç, sonra tuvale tıkla.",
+             "svg": s["basliklar"]},
+            {"t": "Konuşma balonu",
+             "d": "Şekiller'den konuşma balonunu seç ve Söylüyor bölmesine çiz. İçine kullanıcının söylediği bir cümleyi yaz.",
+             "stuck": "Balonun içine yazı sığmazsa balonu biraz büyük çiz.",
+             "svg": s["balon"]},
+            {"t": "Diğerlerini doldur",
+             "d": "Düşünüyor, Yapıyor ve Hissediyor bölmelerine de birer kısa not yaz.",
+             "stuck": "Düşündüğü, bazen söylemediği şeydir: “Herkese yük oluyorum.”",
+             "svg": s["doldur"]},
+            {"t": "Kaydet",
+             "d": "Dosya → Farklı kaydet → PNG. Adı “hafta4-empati” olsun, Resimler klasörüne kaydet.",
+             "stuck": "Kaydet penceresinde soldan Resimler'i seç.",
+             "svg": s["kaydet"]},
+            {"t": "Bir soru yaz",
+             "d": "Bu kullanıcıya soracağın açık uçlu bir soru düşün ve arkadaşına söyle. Evet ya da hayır ile cevaplanmasın.",
+             "stuck": "Soruyu “Ne, nasıl, neden, en çok” gibi kelimelerle başlat.",
+             "svg": s["soru"]},
+        ],
+        "video": "assets/tasarim-4-paint.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Paint videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -7821,6 +8058,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses01())
     SESSIONS.update(_ses02())
     SESSIONS.update(_ses03())
+    SESSIONS.update(_ses04())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -7846,3 +8084,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr01(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr02(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr03(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr04(svg, box, grid, HANDLE, _ust))

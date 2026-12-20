@@ -1450,8 +1450,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 1-9 ve 13 sonrası (şimdilik 1-3, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-3 ve 13-34; html'nin
+- Tasarım 1-9 ve 13 sonrası (şimdilik 1-4, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-4 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1497,6 +1497,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 4: Empati Kurmak: Başkasının Ayakkabılarıyla Yürümek** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (empati, kullanıcı, empati haritası, açık uçlu soru
+  ve dinlemek), 45 sn "Mert'in Alçılı Günü" videosu, "Bir Gün Onun Yerinde Olsaydım" canlandırması ve tahtada empati
+  haritası, malzeme gerektiren eldiven deneyi yerine bilgisayarı tek elle kullanma deneyimi, Paint'te Shift ile dört
+  bölme, konuşma balonu ve empati haritası (`_alcili`, `_canta`, `_EMPATI04`; `_empati_harita` 27. haftayla ortak; 10
+  adımlı öğrenci sayfası + 45 sn Paint videosu), konu kontrolü, defter metni. Mentimeter yerine tahta ve Paint.
 
 - **2026-12-20** · **Tasarım Oturum 3: Problemi Fark Etmek: Problem Avcıları İş Başında** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (tasarım odaklı düşünmenin 5 adımı, problem, gözlem,

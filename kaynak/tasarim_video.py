@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5, _alcili, _canta, _empati_harita, _EMPATI04
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1878,7 +1878,59 @@ def v3_paint():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint)}
+# ---------------------------------------------------------------- 4
+
+def v4_hikaye():
+    zem = cizgi(80, 500, 1200, 500, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Mert'in", "Alçılı Günü"))], "Mert'in sağ kolu bir hafta alçıda kalacak."),
+        (S, [(0, zem), (0, _alcili(330, 500, 2.0, "#111", 6)), (0.4, _canta(560, 330, 2.4, 5)),
+             (1.4, _balon(800, 70, 380, 110, 760, 300, "#dc2626", 5)), (1.6, tx(990, 135, "Tek elle açılmıyor!", 32, "#dc2626", True))],
+         "Sabah çantasının fermuarını tek elle açamadı.\nEskiden hiç düşünmeden yapıyordu."),
+        (S, [(0, _alcili(220, 500, 1.6, "#111", 6)), (0, kutu(360, 250, 560, 230, "#111", 6, "#fff")),
+             (0.2, '<path d="M 400 320 q 20 -24 40 0 t 40 0 t 40 0 t 40 0 M 400 380 q 25 30 50 0 t 50 0 t 50 0" fill="none" stroke="#2563eb" stroke-width="5"/>'),
+             (0.4, ok(640, 360, 820, 400, "#dc2626", 7)), (0.8, tx(640, 210, "Kâğıt kayıyor, yazı bozuluyor.", 34, "#111", True))],
+         "Derste tek elle yazmaya çalıştı.\nKâğıdı tutacak eli olmadığı için kâğıt hep kaydı."),
+        (S, [(0, _alcili(320, 500, 1.6, "#111", 6)), (0.3, _insan(900, 500, 1.6, "#7d746a", 6)),
+             (0.8, _balon(520, 60, 520, 110, 870, 280, "#16a34a", 5)), (1.0, tx(780, 105, "En çok neyi yaparken", 30, "#16a34a", True)),
+             (1.3, tx(780, 145, "zorlanıyorsun?", 30, "#16a34a", True))],
+         "Arkadaşı Elif “Zor mu?” diye sormadı.\n“En çok neyi yaparken zorlanıyorsun?” diye sordu ve dinledi."),
+        (S, [(0, _empati_harita(220, 40, 840, 470, _EMPATI04, 28, 32))],
+         "Elif öğrendiklerini bir empati haritasına yazdı:\nMert ne söylüyor, ne düşünüyor, ne yapıyor, ne hissediyor?"),
+        (S, [(0, _alcili(330, 500, 1.6, "#111", 6)), (0.4, tx(820, 240, "Önce anla,", 44, "#16a34a", True)),
+             (0.9, tx(820, 310, "sonra tasarla.", 44, "#16a34a", True))],
+         "Elif artık bir şey tasarlamadan önce kullanıcısını dinliyor.\nElif'in sözü: Önce anla, sonra tasarla."),
+    ]
+
+
+def v4_paint():
+    X0, Y0, W, H = 170, 200, 940, 330
+    ciz = (cizgi(X0 + W / 2, Y0, X0 + W / 2, Y0 + H, "#111", 6) + cizgi(X0, Y0 + H / 2, X0 + W, Y0 + H / 2, "#111", 6))
+    bas = (tx(X0 + 16, Y0 + 40, "Söylüyor", 30, "#2563eb", True, "start") + tx(X0 + W - 16, Y0 + 40, "Düşünüyor", 30, "#7c3aed", True, "end")
+           + tx(X0 + 16, Y0 + H / 2 + 40, "Yapıyor", 30, "#16a34a", True, "start") + tx(X0 + W - 16, Y0 + H / 2 + 40, "Hissediyor", 30, "#dc2626", True, "end"))
+    bal = _balon(X0 + 20, Y0 + 56, 360, 70, X0 + 40, Y0 + 150, "#2563eb", 4) + tx(X0 + 200, Y0 + 102, "“Çantamı açar mısın?”", 26, "#111", True)
+    return [
+        (S, [(0, baslik("Paint'te", "Empati Haritası", "tek elle dene + dört bölme"))], "Önce tek elle deneyeceğiz, sonra bir empati haritası çizeceğiz."),
+        (S, [(0, tx(640, 70, "1. TEK ELLE DENE", 30, "#111", True)),
+             (0.3, kutu(240, 160, 420, 300, "#111", 6, "#fef3c7", rx=20)), (0.5, tx(450, 280, "bir elin arkanda", 36, "#111", True)),
+             (0.9, tx(450, 360, "Paint'i aç, adını yaz", 30, "#b45309", True)), (1.6, _kronometre(920, 320, 110, "kaç sn?", 7))],
+         "Yazı yazdığın elini arkana koy.\nDiğer elinle Paint'i aç ve adını yaz: nasıl hissettin?"),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "2. DÖRDE BÖL", 28, "#111", True)), (0.8, ciz),
+             (1.8, tx(1100, 515, "Shift: dümdüz", 26, "#c2410c", True, "end"))],
+         "Şimdi iki elini kullan. Şekiller'den çizgiyi seç;\nShift basılıyken bir dikey, bir yatay çizgi çiz."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "3. BAŞLIKLAR", 28, "#111", True)), (0, ciz), (0.6, bas)],
+         "Metin aracıyla dört köşeye yaz:\nSöylüyor, Düşünüyor, Yapıyor, Hissediyor."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "4. KONUŞMA BALONU", 28, "#111", True)), (0, ciz), (0, bas), (0.8, bal)],
+         "Şekiller'den konuşma balonunu seç; içine\nkullanıcının söylediği bir cümleyi yaz."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "5. DOLDUR VE KAYDET", 28, "#111", True)), (0, ciz), (0, bas), (0, bal),
+             (0.5, tx(X0 + W - 16, Y0 + 100, "“Herkese yük oluyorum.”", 26, "#111", False, "end")),
+             (1.0, tx(X0 + 16, Y0 + H / 2 + 100, "tek elle yazıyor", 26, "#111", False, "start")),
+             (1.5, tx(X0 + W - 16, Y0 + H / 2 + 100, "yorgun, biraz üzgün", 26, "#111", False, "end"))],
+         "Diğer üç bölmeyi de doldur.\nDosya → Farklı kaydet → PNG: hafta4-empati."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
