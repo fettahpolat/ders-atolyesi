@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -99,7 +99,89 @@ def v13_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad)}
+# ---------------------------------------------------------------- 14
+
+def v14_hikaye():
+    zemin = cizgi(200, 470, 1080, 470, "#111", 6)
+    kova = ('<path d="M 480 250 L 505 470 L 735 470 L 760 250 Z" fill="none" stroke="#111" stroke-width="8"/>' +
+            cizgi(460, 250, 780, 250, "#111", 10))
+    siseler = [_sise(520 + i * 60, 270 + (i % 2) * 14, 44, 110, "none", "#111", 6) for i in range(4)]
+    tek = _sise(580, 470, 90, 230, "#fef3c7", "#111", 7)
+    return [
+        (S, [(0, baslik("Elif'in", "Saksısı")), (1, _sise(615, 410, 30, 70, "none", "#b45309", 5))],
+         "Elif bugün bir şişeye yeni bir iş bulacak."),
+        (S, [(0, zemin)] + [(0.6 + i * 0.7, x) for i, x in enumerate(siseler)] + [(0, kova),
+             (4, tx(960, 380, "kova hemen doldu", 32, "#dc2626", True))],
+         "Elif'in evinde her gün pet şişeler çöpe gidiyordu.\nÇöp kovası çabucak doluyordu."),
+        (S, [(0, zemin), (0.5, tek), (2.5, tx(800, 230, "?", 90, "#16a34a", True)),
+             (3.2, tx(470, 230, "?", 70, "#16a34a", True))],
+         "Elif bir şişeyi ayırdı. Atmadan önce sordu:\nBu şişe başka ne olabilir?"),
+        (S, [(0, zemin), (0, _sise(420, 470, 90, 230, "#fef3c7", "#111", 7, 140)),
+             (1.5, tx(320, 340, "kes", 30, "#dc2626", True)),
+             (3, ok(560, 380, 660, 380, "#16a34a", 8)),
+             (3.6, _saksi(700, 470, 150, 140, 10, "#fef3c7", "#111", 7)),
+             (5, tx(775, 520, "su delikleri", 28, "#2563eb", True))],
+         "Bir büyüğüyle şişeyi ortadan kesti.\nAlt kısmına küçük su delikleri açtılar."),
+        (S, [(0, zemin), (0, _saksi(565, 470, 150, 140, 10, "#fef3c7", "#111", 7)),
+             (1.5, cizgi(575, 365, 705, 365, "#92400e", 8)),
+             (3, _bitki(640, 365, 1.8)), (4.8, tx(900, 330, "yeni iş: saksı", 32, "#16a34a", True))],
+         "İçine toprak ve bir fide koydu.\nŞişe artık bir saksı."),
+        (S, [(0, zemin), (0, kutu(300, 300, 160, 170, "#16a34a", 8)),
+             (0, tx(380, 395, "geri", 28, "#16a34a", True)), (0, tx(380, 430, "dönüşüm", 26, "#16a34a", True)),
+             (1.5, _sise(330, 250, 40, 100, "none", "#111", 6)),
+             (3, tx(800, 170, "1. Azalt", 40, "#16a34a", True)),
+             (3.6, tx(800, 240, "2. Yeniden kullan", 36, "#111", True)),
+             (4.2, tx(800, 305, "3. Geri dönüştür", 32, "#111", True))],
+         "Kalan şişeleri geri dönüşüm kutusuna attı.\nElif'in sözü: Önce azalt, sonra yeniden kullan."),
+    ]
+
+
+def v14_tinkercad():
+    zem = cizgi(300, 470, 980, 470, "#8a8378", 4)
+    X, W = 590, 100                                 # 1 birim = 1,67 px
+
+    def sise(fill="#fef3c7"):
+        return (kutu(X, 270, W, 200, "#111", 7, fill) + kutu(X + 30, 220, 40, 50, "#111", 7, fill) +
+                kutu(X + 27, 203, 46, 17, "#111", 7, fill))
+    kesik = kutu(X, 353, W, 117, "#111", 7, "#fef3c7")
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Şişeden Saksı", "modelle + kes + oy"))],
+         "Önce pet şişe modelleyeceğiz, sonra saksıya çevireceğiz."),
+        (S, [(0, tx(640, 30, "1. ŞİŞE", 30, "#111", True)), (0, zem),
+             (0.5, kutu(X, 270, W, 200, "#111", 7, "#fef3c7")), (1, tx(860, 380, "60 × 60 × 120", 28, "#b45309", True)),
+             (2.2, kutu(X + 30, 220, 40, 50, "#16a34a", 7, "#dcfce7")), (2.6, tx(860, 250, "boyun: 120 yukarıda", 26, "#16a34a", True)),
+             (3.8, kutu(X + 27, 203, 46, 17, "#16a34a", 7, "#dcfce7")), (4.2, tx(860, 200, "kapak: 150 yukarıda", 26, "#16a34a", True)),
+             (5.5, tx(420, 300, "Align", 32, "#0e7490", True)), (5.5, tx(420, 340, "Group", 32, "#0e7490", True))],
+         "Gövde, boyun ve kapak: üç silindir.\nAlign ile ortala, Group'a bas."),
+        (S, [(0, tx(640, 30, "2. KES", 30, "#111", True)), (0, zem), (0, sise()),
+             (1, kutu(573, 220, 134, 133, "#7d746a", 6, "none", "12 8")),
+             (1.6, tx(860, 260, "Hole 80 × 80 × 80", 28, "#7d746a", True)),
+             (2.2, tx(860, 300, "70 yukarıda", 26, "#7d746a")),
+             (4, cizgi(540, 353, 740, 353, "#dc2626", 5, "10 8"))],
+         "Box'ı Hole yap: 80 × 80 × 80, 70 yukarıda.\nŞişeyle ortala, Group: şişe 70'ten kesildi."),
+        (S, [(0, tx(640, 30, "3. OY", 30, "#111", True)), (0, zem), (0, kesik),
+             (1.2, kutu(X + 5, 347, W - 10, 118, "#7d746a", 6, "none", "12 8")),
+             (1.8, tx(870, 360, "Hole 54 × 54 × 70", 28, "#7d746a", True)),
+             (2.4, tx(870, 400, "3 yukarıda", 26, "#7d746a")),
+             (4.2, _saksi(330, 470, W, 117, 6, "#fef3c7", "#111", 6, False)),
+             (4.2, tx(380, 330, "içi boş", 26, "#16a34a", True))],
+         "Hole silindir: 54 × 54 × 70, 3 yukarıda.\nOrtala, Group: içi boşaldı, duvar 3 kaldı."),
+        (S, [(0, tx(640, 30, "4. SU DELİKLERİ", 30, "#111", True)), (0, kareli(440, 60, 400, 400)),
+             (0, daire(640, 260, 110, "#111", 7, "#fef3c7")), (0, daire(640, 260, 100, "#111", 3, "#fff")),
+             (1.2, daire(605, 245, 12, "#2563eb", 5, "none")), (2, daire(675, 245, 12, "#2563eb", 5, "none")),
+             (2.8, daire(640, 300, 12, "#2563eb", 5, "none")),
+             (3.6, tx(1010, 250, "Hole 6 × 6 × 10", 26, "#2563eb", True)),
+             (4.6, tx(1010, 300, "Group", 30, "#0e7490", True))],
+         "Tabana üç küçük Hole silindir koy, ortaya yakın.\nHepsini seç, Group: su delikleri hazır."),
+        (S, [(0, tx(640, 30, "SAKSI HAZIR", 30, "#16a34a", True)), (0, zem),
+             (0, _saksi(565, 470, 150, 176, 10, "#dbeafe", "#1d4ed8", 7)),
+             (1.5, tx(900, 330, "duvar 3", 30, "#b45309", True)), (2, tx(900, 380, "taban 3", 30, "#b45309", True)),
+             (3, tx(380, 330, "atık şişe", 30, "#7d746a", True)), (3.6, ok(460, 345, 545, 375, "#16a34a", 7))],
+         "Modeli döndür: içi boş, tabanı kapalı.\nAtık şişe artık bir saksı."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

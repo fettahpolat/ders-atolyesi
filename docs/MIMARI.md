@@ -1400,7 +1400,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 8. Açık işler
 
-- Tasarım 13 ve sonrası: öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+- Tasarım 13 ve sonrası (şimdilik 13-14): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1446,6 +1446,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 14: Geri Dönüştürülebilir Malzemelerle Sürdürülebilir Tasarım**
+  (`kaynak/tasarim_data.py`, `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (atık ve geri
+  dönüşüm, yeniden kullanım, azalt-yeniden kullan-geri dönüştür sırası, sürdürülebilir tasarım), 45 sn
+  "Elif'in Saksısı" videosu, Tinkercad'de pet şişe modelleyip Hole ve Align ile kesip oyarak saksıya çevirme
+  (13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), konu kontrolü, defter metni. Sınıfta atık malzeme ve
+  makas olmadığı için saksı dijital modeldir. Öğretmen notu gizli dosyada, veritabanına yüklenmedi (8).
 
 - **2026-12-20** · **Tasarım Oturum 13: LEGO ve Yapı Blokları ile Modüler Tasarım** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/video_uret.py`, `kaynak/anlama_data.py`, `kaynak/build.py` oturum sayfasında

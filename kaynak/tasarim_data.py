@@ -349,6 +349,356 @@ def _students(svg, box, grid, HANDLE, _ust):
     return T
 
 
+
+# ---------------------------------------------------------------- 14 SVG
+
+def _sise(x, yb, w=24, h=60, fill="none", col="#111", lw=5, kesik=None):
+    """Yandan pet şişe: gövde + boyun + kapak. kesik: gövdenin kesileceği yükseklik (px)."""
+    nw, nh, kw, kh = w * 0.4, h * 0.25, w * 0.46, h * 0.08
+    s = f'<rect x="{x}" y="{yb - h}" width="{w}" height="{h}" fill="{fill}" stroke="{col}" stroke-width="{lw}"/>'
+    s += (f'<rect x="{x + (w - nw) / 2:.1f}" y="{yb - h - nh:.1f}" width="{nw:.1f}" height="{nh:.1f}" '
+          f'fill="{fill}" stroke="{col}" stroke-width="{lw}"/>')
+    s += (f'<rect x="{x + (w - kw) / 2:.1f}" y="{yb - h - nh - kh:.1f}" width="{kw:.1f}" height="{kh:.1f}" '
+          f'fill="{col}" stroke="{col}" stroke-width="{lw}"/>')
+    if kesik:
+        s += (f'<line x1="{x - 8}" y1="{yb - kesik}" x2="{x + w + 8}" y2="{yb - kesik}" stroke="#dc2626" '
+              f'stroke-width="{max(3, lw - 1)}" stroke-dasharray="8 6"/>')
+    return s
+
+
+def _bitki(cx, yt, k=1.0, col="#16a34a"):
+    """Saksı ağzından çıkan fide: sap + iki yaprak. yt: toprak çizgisi."""
+    h = 46 * k
+    return (f'<line x1="{cx}" y1="{yt}" x2="{cx}" y2="{yt - h:.1f}" stroke="{col}" stroke-width="{5 * k:.1f}"/>'
+            f'<path d="M {cx} {yt - h * 0.55:.1f} q {-26 * k:.1f} {-6 * k:.1f} {-30 * k:.1f} {-26 * k:.1f} '
+            f'q {22 * k:.1f} {0:.1f} {30 * k:.1f} {26 * k:.1f} Z" fill="{col}"/>'
+            f'<path d="M {cx} {yt - h * 0.8:.1f} q {26 * k:.1f} {-6 * k:.1f} {30 * k:.1f} {-26 * k:.1f} '
+            f'q {-22 * k:.1f} 0 {-30 * k:.1f} {26 * k:.1f} Z" fill="{col}"/>')
+
+
+def _saksi(x, yb, w, h, duvar=5, fill="#fef3c7", col="#111", lw=5, delik=True, bitki=False):
+    """Kesit: içi boş, tabanı kapalı saksı."""
+    s = (f'<path d="M {x} {yb - h} L {x} {yb} L {x + w} {yb} L {x + w} {yb - h} L {x + w - duvar} {yb - h} '
+         f'L {x + w - duvar} {yb - duvar} L {x + duvar} {yb - duvar} L {x + duvar} {yb - h} Z" '
+         f'fill="{fill}" stroke="{col}" stroke-width="{lw}" stroke-linejoin="round"/>')
+    if delik:
+        for dx in (0.32, 0.5, 0.68):
+            cx = x + w * dx
+            s += f'<rect x="{cx - 4:.1f}" y="{yb - duvar - 1:.1f}" width="8" height="{duvar + 2}" fill="#fff" stroke="none"/>'
+    if bitki:
+        yt = yb - h * 0.25
+        s += f'<line x1="{x + duvar}" y1="{yt:.1f}" x2="{x + w - duvar}" y2="{yt:.1f}" stroke="#92400e" stroke-width="5"/>'
+        s += _bitki(x + w / 2, yt, w / 110)
+    return s
+
+
+SVG["sise_saksi"] = ('<svg viewBox="0 0 470 245" role="img" aria-label="Çöpe giden şişeler ve şişeden yapılmış saksı">'
+    + _sise(58, 112, 24, 60) + _sise(90, 104, 24, 60) + _sise(122, 114, 24, 60)
+    + '<path d="M 40 100 L 52 210 L 152 210 L 164 100 Z" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<line x1="30" y1="100" x2="174" y2="100" stroke="#111" stroke-width="7"/>'
+    + _t(102, 238, "çöp", 19, "#dc2626", True)
+    + _ok(195, 155, 265, 155, "#16a34a", 7)
+    + _saksi(300, 210, 110, 110, 7, bitki=True)
+    + _t(355, 238, "saksı", 19, "#16a34a", True)
+    + '</svg>')
+
+SVG["geri_donusum"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Atık şişe fabrikada eritilip yeni malzemeye dönüşüyor">'
+    + _sise(30, 170, 34, 80)
+    + _t(47, 205, "atık", 19, "#111", True)
+    + _ok(80, 130, 125, 130, "#111", 6)
+    + '<path d="M 140 175 L 140 105 L 175 85 L 175 105 L 210 85 L 210 105 L 245 85 L 245 175 Z" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<rect x="222" y="50" width="16" height="40" fill="none" stroke="#111" stroke-width="5"/>'
+    + _t(192, 205, "eritilir", 19, "#111", True)
+    + _ok(258, 130, 303, 130, "#111", 6)
+    + "".join(f'<circle cx="{320 + (i % 3) * 16}" cy="{122 + (i // 3) * 16}" r="6" fill="#16a34a"/>' for i in range(6))
+    + _t(337, 205, "yeni malzeme", 19, "#16a34a", True)
+    + _ok(370, 130, 405, 130, "#111", 6)
+    + _sise(420, 170, 34, 80, "#dcfce7", "#16a34a")
+    + '</svg>')
+
+SVG["yeniden_kullan"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kavanoz kalemlik olarak, şişe saksı olarak yeniden kullanılıyor">'
+    + '<line x1="78" y1="40" x2="70" y2="120" stroke="#2563eb" stroke-width="6"/>'
+    + '<line x1="100" y1="34" x2="100" y2="120" stroke="#dc2626" stroke-width="6"/>'
+    + '<line x1="122" y1="44" x2="128" y2="120" stroke="#111" stroke-width="6"/>'
+    + '<rect x="50" y="80" width="100" height="110" rx="10" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<rect x="46" y="70" width="108" height="14" fill="none" stroke="#111" stroke-width="5"/>'
+    + _t(100, 220, "kavanoz → kalemlik", 18, "#111", True)
+    + _sise(270, 190, 50, 110, "none", "#7d746a", 4, 70)
+    + _ok(335, 150, 362, 150, "#16a34a", 5)
+    + _saksi(372, 190, 60, 70, 5, bitki=True)
+    + _t(350, 220, "şişe → saksı", 18, "#111", True)
+    + '</svg>')
+
+SVG["azalt_sira"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Önce azalt, sonra yeniden kullan, en son geri dönüştür">'
+    + '<rect x="70" y="20" width="380" height="54" fill="#dcfce7" stroke="#16a34a" stroke-width="6"/>'
+    + '<rect x="110" y="86" width="300" height="54" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<rect x="125" y="152" width="270" height="54" fill="none" stroke="#111" stroke-width="6"/>'
+    + _t(260, 56, "1. AZALT", 24, "#16a34a", True)
+    + _t(260, 122, "2. YENİDEN KULLAN", 22, "#111", True)
+    + _t(260, 188, "3. GERİ DÖNÜŞTÜR", 19, "#111", True)
+    + _ok(30, 30, 30, 200, "#7d746a", 6)
+    + _t(30, 222, "en son", 15, "#7d746a", True) + _t(30, 16, "önce", 15, "#16a34a", True)
+    + '</svg>')
+
+SVG["surdurulebilir"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Sürdürülebilir tasarım: az malzeme, uzun ömür, ayrılabilir parça">'
+    + '<path d="M 40 60 L 50 170 L 110 170 L 120 60" fill="none" stroke="#111" stroke-width="4"/>'
+    + _t(80, 210, "az malzeme", 18, "#111", True)
+    + '<rect x="185" y="70" width="100" height="90" rx="8" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<rect x="205" y="100" width="40" height="22" fill="none" stroke="#111" stroke-width="4"/>'
+    + '<rect x="245" y="106" width="6" height="10" fill="#111"/>'
+    + _ok(300, 112, 258, 112, "#16a34a", 5)
+    + _t(235, 210, "uzun ömür", 18, "#111", True)
+    + '<rect x="335" y="80" width="52" height="80" fill="#fef3c7" stroke="#111" stroke-width="6"/>'
+    + '<rect x="405" y="80" width="52" height="80" fill="#dcfce7" stroke="#16a34a" stroke-width="6"/>'
+    + _ok(380, 60, 340, 60, "#7d746a", 4) + _ok(412, 60, 452, 60, "#7d746a", 4)
+    + _t(396, 210, "parçalar ayrılır", 18, "#111", True)
+    + '</svg>')
+
+SVG["sise_olcu"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Pet şişe modelinin ölçüleri">'
+    + _sise(80, 220, 80, 150, "#fef3c7", "#111", 6)
+    + _t(195, 150, "gövde 60 × 60 × 120", 19, "#111", True, "start")
+    + _t(195, 66, "boyun 24 × 24 × 30", 19, "#111", True, "start")
+    + _t(195, 34, "kapak 28 × 28 × 10", 19, "#111", True, "start")
+    + '<line x1="190" y1="60" x2="140" y2="62" stroke="#111" stroke-width="3"/>'
+    + '<line x1="190" y1="28" x2="144" y2="26" stroke="#111" stroke-width="3"/>'
+    + _t(195, 205, "üçünü Align ile ortala", 19, "#16a34a", True, "start")
+    + '</svg>')
+
+SVG["saksi_kesit"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Saksının kesiti: duvar 3, taban 3, yükseklik 70, su delikleri">'
+    + _saksi(140, 210, 150, 150, 9, bitki=False)
+    + '<line x1="115" y1="60" x2="115" y2="210" stroke="#111" stroke-width="3"/>'
+    + _t(96, 140, "70", 20, "#111", True)
+    + _t(330, 82, "duvar 3", 19, "#b45309", True, "start") + '<line x1="325" y1="76" x2="290" y2="90" stroke="#b45309" stroke-width="3"/>'
+    + _t(330, 192, "taban 3", 19, "#b45309", True, "start") + '<line x1="325" y1="186" x2="290" y2="204" stroke="#b45309" stroke-width="3"/>'
+    + _t(215, 236, "su delikleri", 18, "#2563eb", True) + '<line x1="215" y1="220" x2="215" y2="212" stroke="#2563eb" stroke-width="3"/>'
+    + '</svg>')
+
+
+def _s14(svg, box, grid, HANDLE, _ust):
+    """Oturum 14 öğrenci adım çizimleri (640 × 340; 1 birim = 1,6 px)."""
+    G = grid()
+    X, YB, W = 272, 300, 96                        # gövde: 60 birim = 96 px
+
+    def govde(h=192, fill="#fef3c7", col="#111"):
+        return f'<rect x="{X}" y="{YB - h}" width="{W}" height="{h}" fill="{fill}" stroke="{col}" stroke-width="6"/>'
+    boyun = '<rect x="300.8" y="60" width="38.4" height="48" fill="{f}" stroke="{c}" stroke-width="6"/>'
+    kapak = '<rect x="297.6" y="44" width="44.8" height="16" fill="{f}" stroke="{c}" stroke-width="6"/>'
+    sise = govde() + boyun.format(f="#fef3c7", c="#111") + kapak.format(f="#fef3c7", c="#111")
+    kesik = govde(112)
+    oyuk = _saksi(X, YB, W, 112, 5, delik=False)
+    return {
+        "ac": _s13(svg, box, grid, HANDLE, _ust)["ac"],
+        "yeni": _s13(svg, box, grid, HANDLE, _ust)["yeni"],
+        "govde": svg(G + govde() + _t(470, 200, "60 × 60 × 120", 22, "#b45309", True), alt="Şişe gövdesi"),
+        "boyun": svg(G + govde() + boyun.format(f="#dcfce7", c="#16a34a") +
+                     _t(470, 80, "24 × 24 × 30", 22, "#16a34a", True) +
+                     _t(470, 110, "120 yukarıda", 20, "#16a34a"), alt="Şişe boynu"),
+        "kapak": svg(G + govde() + boyun.format(f="#fef3c7", c="#111") + kapak.format(f="#dcfce7", c="#16a34a") +
+                     _t(470, 50, "28 × 28 × 10", 22, "#16a34a", True) +
+                     _t(470, 80, "150 yukarıda", 20, "#16a34a"), alt="Şişe kapağı"),
+        "hizala": _ust('<circle cx="320" cy="160" r="70" fill="#fef3c7" stroke="#111" stroke-width="6"/>'
+                       '<circle cx="400" cy="110" r="30" fill="none" stroke="#7d746a" stroke-width="5" stroke-dasharray="8 6"/>'
+                       '<circle cx="320" cy="160" r="30" fill="#fff" stroke="#16a34a" stroke-width="6"/>' +
+                       _ok(385, 125, 345, 150, "#16a34a", 5) +
+                       '<circle cx="320" cy="38" r="8" fill="#111"/><circle cx="96" cy="160" r="8" fill="#111"/>' +
+                       _t(470, 66, "Align (L)", 22, "#16a34a", True) + _t(470, 92, "ortadaki noktalar", 19, "#16a34a", True), "üstten bakış"),
+        "grup": svg(G + sise + box(240, 30, 160, 285, 5, "#0e7490", "14 10") +
+                    _t(510, 170, "Group", 30, "#0e7490", True), alt="Şişe tek parça"),
+        "bicak": svg(G + sise + '<rect x="256" y="60" width="128" height="128" fill="none" stroke="#7d746a" '
+                     'stroke-width="5" stroke-dasharray="10 7"/>' +
+                     _t(510, 110, "Hole", 26, "#7d746a", True) + _t(510, 140, "80 × 80 × 80", 20, "#7d746a") +
+                     _t(510, 168, "70 yukarıda", 20, "#7d746a"), alt="Delik kutusu"),
+        "kesildi": svg(G + kesik + _t(500, 230, "70'ten kesildi", 22, "#16a34a", True) +
+                       '<line x1="240" y1="188" x2="400" y2="188" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/>',
+                       alt="Kesilmiş şişe"),
+        "oy": svg(G + kesik + '<rect x="276.8" y="183" width="86.4" height="112" fill="none" stroke="#7d746a" '
+                  'stroke-width="5" stroke-dasharray="10 7"/>' +
+                  _t(500, 210, "Hole silindir", 22, "#7d746a", True) + _t(500, 240, "54 × 54 × 70", 20, "#7d746a") +
+                  _t(500, 268, "3 yukarıda", 20, "#7d746a"), alt="Delik silindir"),
+        "oyuldu": svg(G + oyuk + _t(500, 210, "duvar 3", 22, "#b45309", True) +
+                      _t(500, 245, "taban 3", 22, "#b45309", True) + _t(320, 170, "kesit", 18, "#7d746a"),
+                      alt="İçi oyulmuş saksı"),
+        "delik": _ust('<circle cx="320" cy="160" r="70" fill="#fef3c7" stroke="#111" stroke-width="6"/>'
+                      '<circle cx="320" cy="160" r="63" fill="#fff" stroke="#111" stroke-width="3"/>' +
+                      "".join(f'<circle cx="{cx}" cy="{cy}" r="9" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="5 4"/>'
+                              for cx, cy in ((296, 150), (344, 150), (320, 186))) +
+                      _t(490, 70, "üç su deliği", 22, "#2563eb", True), "üstten bakış"),
+        "bitti": svg(G + _saksi(X, YB, W, 112, 5, "#dbeafe", "#1d4ed8") +
+                     '<path d="M 470 150 l 18 20 l 34 -44" fill="none" stroke="#16a34a" stroke-width="8"/>' +
+                     _t(500, 220, "içi boş,", 20, "#16a34a", True) + _t(500, 246, "tabanı kapalı", 20, "#16a34a", True), alt="Saksı hazır"),
+    }
+
+
+def _ses14():
+    return {"tasarim-14": {
+        "course": "tasarim", "no": 14,
+        "title": "Geri Dönüştürülebilir Malzemelerle Sürdürülebilir Tasarım",
+        "aim": "Atığın yeni bir ürünün malzemesi olabileceğini, önce azaltmanın sonra yeniden "
+               "kullanmanın en son geri dönüştürmenin geldiğini fark etmek; Tinkercad'de pet şişeyi "
+               "kesip oyarak saksıya çevirmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Sınıfta atık malzeme ve makas olmadığı için pet şişeden saksı Tinkercad'de "
+                    "dijital model olarak yapılır.",
+        "backup": "Tinkercad açılmazsa evdeki bir atığın (şişe, kavanoz, kutu) yeni işi A4'e çizilir: "
+                  "önce hâli, sonra yeni hâli ve hangi parçasının değiştiği.",
+        "notebook": {
+            "kazanim": "Geri dönüşüm ile yeniden kullanımı ayırt eder. Atığı azaltmanın önemini ve "
+                       "sürdürülebilir bir tasarımın özelliklerini açıklar.",
+            "etkinlik": "Azalt, yeniden kullan, geri dönüştür sırası konuşuldu. Tinkercad'de pet şişe "
+                        "modellenip delik şekilleriyle saksıya çevrildi.",
+        },
+        "yol": ("4. yılda öğrenci projesinin malzemesini seçerken doğaya etkisini de düşünecek. Bugün "
+                "bir atığı yeni bir ürüne dönüştürmeyi ve Hole ile Align araçlarıyla bir modeli kesip "
+                "oymayı öğreniyor; ikisi de proje tasarımında sık kullanacağı beceriler."),
+        "slides": [
+            {"kind": "acilis", "title": "Her gün kaç şişe çöpe gidiyor?",
+             "lead": "Su içtik, şişe çöpe. Meyve suyu bitti, şişe yine çöpe. Çöp kovası çabucak doluyor.",
+             "question": "Çöpe gidecek bir şişe başka neye dönüşebilir?",
+             "link": "Geçen hafta aynı modüllerle yapılar kurduk; bu hafta atılacak bir şeyi yeni bir "
+                     "ürüne çevireceğiz.",
+             "svg": SVG["sise_saksi"]},
+            {"kind": "kavram", "no": 1, "name": "Atık ve Geri Dönüşüm",
+             "definition": "Atık, kullanılıp atılan şeydir. Geri dönüşüm, atığın fabrikada işlenip yeni "
+                           "bir malzemeye çevrilmesidir.",
+             "examples": ["Kırık cam şişeler eritilir, yeni cam şişe yapılır.",
+                          "Atık kâğıttan yeniden kâğıt ve karton üretilir."],
+             "ask": "Evde en çok hangi atık çıkıyor?", "svg": SVG["geri_donusum"]},
+            {"kind": "kavram", "no": 2, "name": "Yeniden Kullanım",
+             "definition": "Bir eşyayı atmadan, olduğu gibi ya da küçük bir değişiklikle başka bir işte "
+                           "kullanmaktır.",
+             "examples": ["Boş reçel kavanozunda kalem saklamak.",
+                          "Pet şişeyi kesip saksı yapmak."],
+             "ask": "Çöpe atmadan önce bir eşyaya hangi yeni işi verebilirsin?", "svg": SVG["yeniden_kullan"]},
+            {"kind": "kavram", "no": 3, "name": "Azalt, Yeniden Kullan, Geri Dönüştür",
+             "definition": "En iyisi atığı hiç çıkarmamaktır: önce azalt, sonra yeniden kullan, en son "
+                           "geri dönüştür.",
+             "examples": ["Matarayla su içmek, her gün yeni şişe almamaktır.",
+                          "Kâğıdın iki yüzünü de kullanmak atığı azaltır."],
+             "ask": "Hangisi daha iyi: şişeyi geri dönüştürmek mi, hiç almamak mı?", "svg": SVG["azalt_sira"]},
+            {"kind": "kavram", "no": 4, "name": "Sürdürülebilir Tasarım",
+             "definition": "Doğaya az zarar veren tasarımdır: az malzeme kullanır, uzun ömürlüdür, "
+                           "parçaları ayrılıp geri dönüştürülebilir.",
+             "examples": ["Pil kapağı açılan oyuncak, pil bitince atılmaz.",
+                          "Tek malzemeden yapılan ürün kolay geri dönüştürülür."],
+             "ask": "Bir oyuncağın uzun ömürlü olması doğaya nasıl yardım eder?", "svg": SVG["surdurulebilir"]},
+            {"kind": "video", "title": "Elif'in Saksısı",
+             "note": "İzlerken bakın: Elif şişeyi atmadan önce kendine ne sordu?",
+             "ask": "Elif şişeyi saksı yaparken hangi adımları izledi?"},
+            {"kind": "gorev", "no": 1, "title": "Tinkercad'de Pet Şişe",
+             "steps": ["Cylinder getir: 60 × 60, yükseklik 120. Bu şişenin gövdesi.",
+                       "Boyun: Cylinder 24 × 24, yükseklik 30. 120 yukarı kaldır.",
+                       "Kapak: Cylinder 28 × 28, yükseklik 10. 150 yukarı kaldır.",
+                       "Üçünü seç, Align'a (L) bas, ortadaki noktalara tıkla.",
+                       "Group'a bas: pet şişen hazır."],
+             "svg": SVG["sise_olcu"],
+             "note": "Align, seçtiğin şekilleri birbirine göre ortalar."},
+            {"kind": "gorev", "no": 2, "title": "Şişeyi Saksıya Çevir",
+             "steps": ["Box getir, Hole yap: 80 × 80 × 80. 70 yukarı kaldır.",
+                       "Şişeyle birlikte seç, Align ile ortala, Group: şişe 70'ten kesildi.",
+                       "Hole silindir: 54 × 54, yükseklik 70. 3 yukarı kaldır.",
+                       "Saksıyla ortala, Group: içi oyuldu, duvar 3 kaldı.",
+                       "Tabana üç küçük Hole silindir koy, Group: su delikleri."],
+             "svg": SVG["saksi_kesit"],
+             "note": "Hole şekli, Group yapınca dokunduğu yeri oyar."},
+            {"kind": "kontrol",
+             "items": ["Geri dönüşüm ile yeniden kullanımın farkını söyleyebiliyorum.",
+                       "Azalt, yeniden kullan, geri dönüştür sırasını biliyorum.",
+                       "Tinkercad'de pet şişeyi Align ile ortalayıp Group yaptım.",
+                       "Hole ile şişeyi kesip oyarak saksıya çevirdim."],
+             "extra": "Erken bitirdiysen: saksının içine bir fide yap (ince silindir sap, iki küçük küre "
+                      "yaprak). Ya da şişenin kesilen üst parçasından bir huni tasarla."},
+            {"kind": "gunluk",
+             "question": "Evinden çıkan bir atığa hangi yeni işi verirdin?",
+             "closing": "Son söz: önce azalt, sonra yeniden kullan."},
+        ],
+        "kahoot": {"title": "Oturum 14 - Sürdürülebilir Tasarım", "count": 20, "url": ""},
+        "video": "assets/tasarim-14-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr14(svg, box, grid, HANDLE, _ust):
+    s = _s14(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-14": {
+        "title": "Tinkercad'de Şişeden Saksı",
+        "intro": "Önce bir pet şişe modelleyeceksin: gövde, boyun ve kapak. Sonra delik (Hole) "
+                 "şekilleriyle şişeyi kesip oyacak, saksıya çevireceksin. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni bir 3D tasarım başlat",
+             "d": "Yeni bir 3B tasarım oluştur. Karşına kareli zemin gelecek.",
+             "stuck": "Kareli zemini göremiyorsan sayfayı bir kez yenile.",
+             "svg": s["yeni"]},
+            {"t": "Gövde: Cylinder 60 × 60 × 120",
+             "d": "Cylinder'ı zemine sürükle. Köşedeki beyaz kareye tıklayıp uzunluk 60, genişlik 60 yaz. "
+                  "Üstteki beyaz kareyle yüksekliği 120 yap.",
+             "stuck": "Silindir yamuk görünüyorsa iki sayının da 60 olduğuna bak.",
+             "svg": s["govde"]},
+            {"t": "Boyun: 24 × 24 × 30, 120 yukarıda",
+             "d": "Bir Cylinder daha getir: 24, 24, yükseklik 30. Siyah koniyi yukarı çek, çıkan sayıya "
+                  "120 yaz. Boyun gövdenin tam üstünden başlar.",
+             "stuck": "Boyun gövdenin içinde kaldıysa yükseklik sayısına tekrar bak: 120 olmalı.",
+             "svg": s["boyun"]},
+            {"t": "Kapak: 28 × 28 × 10, 150 yukarıda",
+             "d": "Üçüncü Cylinder: 28, 28, yükseklik 10. Siyah koniyle 150 yukarı kaldır: 120 gövde + "
+                  "30 boyun = 150.",
+             "stuck": "Kapak boyundan ayrı duruyorsa yüksekliği 150 yaptığına bak.",
+             "svg": s["kapak"]},
+            {"t": "Üçünü ortala: Align",
+             "d": "Üç silindiri birden çerçeveye al. Align'a bas (kısayol L). Çıkan siyah noktalardan "
+                  "ortadakilere tıkla: biri sağ-sol, biri ön-arka için. Boyun ve kapak gövdenin "
+                  "tam ortasına gelir.",
+             "stuck": "Noktalar çıkmadıysa üç şekil de seçili mi bak; Shift'e basılı tutup eksik olana tıkla.",
+             "svg": s["hizala"]},
+            {"t": "Group: şişe tek parça",
+             "d": "Üçü seçiliyken Group'a bas (Ctrl + G). Pet şişen hazır.",
+             "stuck": "Group sonrası bir parça ayrı kaldıysa Ctrl + Z ile geri al, hepsini yeniden seç.",
+             "svg": s["grup"]},
+            {"t": "Kesme kutusu: Hole 80 × 80 × 80",
+             "d": "Box getir, sağ üstteki panelde Hole'a tıkla; kutu saydam ve çizgili olur. Ölçüsü "
+                  "80, 80, yükseklik 80. Siyah koniyle 70 yukarı kaldır. Bu kutu şişenin üstünü kesecek.",
+             "stuck": "Hole düğmesini bulamazsan kutu seçiliyken sağ üstteki küçük panele bak.",
+             "svg": s["bicak"]},
+            {"t": "Şişeyi 70'ten kes",
+             "d": "Şişeyi ve Hole kutusunu birlikte seç. Align ile ortala, sonra Group'a bas. Şişenin "
+                  "70'ten yukarısı gitti.",
+             "stuck": "Kesilmediyse kutu Hole değil Solid kalmıştır; Ctrl + Z, kutuyu Hole yap, tekrar Group.",
+             "svg": s["kesildi"]},
+            {"t": "İç oyma: Hole silindir 54 × 54 × 70",
+             "d": "Cylinder getir, Hole yap: 54, 54, yükseklik 70. Siyah koniyle 3 yukarı kaldır; "
+                  "böylece taban kapalı kalır.",
+             "stuck": "3 yerine 0 kalırsa saksının dibi de oyulur, su akıp gider.",
+             "svg": s["oy"]},
+            {"t": "Ortala ve oy",
+             "d": "Kesilmiş şişeyi ve Hole silindiri birlikte seç, Align ile ortala, Group'a bas. "
+                  "Saksının içi boşaldı; duvarı 3, tabanı 3 kalınlığında.",
+             "stuck": "Duvar bir yanda ince bir yanda kalın görünüyorsa Align'ı yapmadan Group'a basmışsın.",
+             "svg": s["oyuldu"]},
+            {"t": "Su delikleri",
+             "d": "Üç küçük Hole silindir yap: 6, 6, yükseklik 10. Üstten bakıp saksının tabanına, ortaya "
+                  "yakın yerleştir. Hepsini seç, Group'a bas.",
+             "stuck": "Delik duvara gelirse duvarı da keser; delikleri ortaya doğru çek.",
+             "svg": s["delik"]},
+            {"t": "Rengini seç, kontrol et",
+             "d": "Saksıyı seç, Solid'e tıklayıp bir renk seç. Modeli döndürüp içine bak: içi boş, "
+                  "tabanı kapalı, altında üç delik olmalı.",
+             "stuck": "Altını görmek için modeli fareyle sağ tıklayıp sürükleyerek döndür.",
+             "svg": s["bitti"]},
+        ],
+        "video": "assets/tasarim-14-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
+    SESSIONS.update(_ses14())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
