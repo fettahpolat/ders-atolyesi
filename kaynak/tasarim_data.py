@@ -2209,6 +2209,308 @@ def _ogr19(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 20
+_KANCA_RENK = ("#dc2626", "#2563eb", "#16a34a")
+
+
+def _askilik_on(x, yb, k=3.0, tirnak=False, yuva=False, renk=False, lw=4, fill="#fef3c7", col="#111"):
+    """Önden anahtarlık: duvar plakası 100 × 60; kancalar 6 × 6, 25 yukarıda, x = 17, 47, 77."""
+    def r(xx, zz, w, h, f, c=col, extra=""):
+        return (f'<rect x="{x + xx * k:.1f}" y="{yb - (zz + h) * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{c}" stroke-width="{lw}"{extra}/>')
+    s = r(0, 0, 100, 60, fill)
+    for i, cx in enumerate((17, 47, 77)):
+        f = _KANCA_RENK[i] if renk else "#fde68a"
+        s += r(cx, 25, 6, 10 if tirnak else 6, f)
+    if yuva:
+        s += r(45, 46, 10, 6, "#fff", "#7d746a", ' stroke-dasharray="5 4"')
+    return s
+
+
+def _askilik_yan(x, yb, k=4.0, tirnak=False, lw=4, fill="#fef3c7", col="#111"):
+    """Yandan (RIGHT) anahtarlık: plaka 6 kalın, 60 yüksek; kanca 20 öne çıkar, 25 yukarıda; tırnak 6 × 10."""
+    def r(yy, zz, w, h, f):
+        return (f'<rect x="{x + yy * k:.1f}" y="{yb - (zz + h) * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{col}" stroke-width="{lw}"/>')
+    s = r(0, 0, 6, 60, fill) + r(6, 25, 20, 6, "#fde68a")
+    if tirnak:
+        s += r(20, 31, 6, 4, "#fde68a")
+    return s
+
+
+def _anahtar(cx, cy, s=1.0, col="#7d746a", aci=0):
+    return (f'<g transform="rotate({aci} {cx} {cy})">'
+            f'<circle cx="{cx}" cy="{cy + 12 * s:.1f}" r="{12 * s:.1f}" fill="none" stroke="{col}" stroke-width="{4 * s:.1f}"/>'
+            f'<rect x="{cx - 4 * s:.1f}" y="{cy + 24 * s:.1f}" width="{8 * s:.1f}" height="{36 * s:.1f}" fill="{col}"/>'
+            f'<rect x="{cx + 4 * s:.1f}" y="{cy + 46 * s:.1f}" width="{8 * s:.1f}" height="{5 * s:.1f}" fill="{col}"/>'
+            f'<rect x="{cx + 4 * s:.1f}" y="{cy + 54 * s:.1f}" width="{6 * s:.1f}" height="{5 * s:.1f}" fill="{col}"/></g>')
+
+
+SVG["v1_v20"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Anahtarlığın ilk sürümü ve geliştirilmiş ikinci nesli">'
+    + _askilik_on(25, 170, 1.6) + _t(105, 200, "v1", 22, "#b45309", True)
+    + _ok(200, 120, 255, 120, "#7d746a", 5)
+    + _askilik_on(285, 170, 1.6, True, True, True) + _t(365, 200, "v2.0", 22, "#16a34a", True)
+    + _t(235, 40, "öğrendiklerimizle yeni sürüm", 20, "#111", True)
+    + '</svg>')
+
+SVG["ikinci_nesil"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="İlk sürümde anahtar kayıyor, ikinci nesilde tırnak tutuyor">'
+    + '<line x1="20" y1="215" x2="450" y2="215" stroke="#8a8378" stroke-width="3"/>'
+    + _askilik_yan(60, 215, 2.6) + _anahtar(140, 128, 0.8, "#dc2626", 35)
+    + _t(110, 40, "v1: kayıyor", 20, "#dc2626", True)
+    + _askilik_yan(290, 215, 2.6, True) + _anahtar(330, 132, 0.8, "#16a34a")
+    + _t(345, 40, "v2.0: tutuyor", 20, "#16a34a", True)
+    + '</svg>')
+
+SVG["sorun_cozum"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Her sorun için bir çözüm: kayma, asma, karışma">'
+    + _t(110, 34, "SORUN", 20, "#dc2626", True) + _t(350, 34, "ÇÖZÜM", 20, "#16a34a", True)
+    + "".join(f'<rect x="15" y="{50 + i * 58}" width="190" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>'
+              + _t(110, 78 + i * 58, a, 16, "#111", True)
+              + _ok(212, 72 + i * 58, 250, 72 + i * 58, "#7d746a", 4)
+              + f'<rect x="255" y="{50 + i * 58}" width="190" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>'
+              + _t(350, 78 + i * 58, b, 16, "#111", True)
+              for i, (a, b) in enumerate((("anahtar kayıyor", "uca tırnak"), ("duvara asılamıyor", "askı yuvası"),
+                                          ("anahtarlar karışıyor", "renkli kancalar"))))
+    + '</svg>')
+
+SVG["kontrol_listesi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Nihai inceleme için beş maddelik kontrol listesi">'
+    + '<rect x="90" y="12" width="290" height="208" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>'
+    + "".join(f'<rect x="110" y="{30 + i * 38}" width="22" height="22" fill="#fff" stroke="#111" stroke-width="3"/>'
+              f'<path d="M 113 {41 + i * 38} l 7 7 l 12 -14" fill="none" stroke="#16a34a" stroke-width="4"/>'
+              + _t(145, 48 + i * 38, m, 17, "#111", False, "start")
+              for i, m in enumerate(("sorunu çözüyor", "havada parça yok", "parçalar değiyor", "sağlam ve güvenli",
+                                     "Group yapıldı")))
+    + '</svg>')
+
+SVG["once_sonra"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Önce ve sonra kartı: iki çizim ve değişiklik listesi">'
+    + '<rect x="15" y="12" width="440" height="208" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>'
+    + '<line x1="235" y1="12" x2="235" y2="150" stroke="#111" stroke-width="3"/>'
+    + '<line x1="15" y1="150" x2="455" y2="150" stroke="#111" stroke-width="3"/>'
+    + _t(125, 40, "ÖNCE (v1)", 18, "#dc2626", True) + _t(345, 40, "SONRA (v2.0)", 18, "#16a34a", True)
+    + _askilik_on(65, 138, 1.2) + _askilik_on(285, 138, 1.2, True, True, True)
+    + _t(35, 178, "1. uca tırnak: anahtar kaymıyor", 15, "#111", False, "start")
+    + _t(35, 204, "2. askı yuvası: duvara asılıyor", 15, "#111", False, "start")
+    + '</svg>')
+
+SVG["v1_askilik"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Anahtarlığın ilk sürümü ve üç kullanıcı notu">'
+    + _askilik_on(20, 200, 2.0)
+    + "".join(f'<rect x="232" y="{25 + i * 62}" width="230" height="48" rx="10" fill="#fff" stroke="#111" stroke-width="3"/>'
+              + _t(347, 55 + i * 62, n, 14, "#111", True)
+              for i, n in enumerate(("“Anahtarım kayıp düştü.”", "“Duvara nasıl asacağım?”", "“Hangisi kimin, karıştı.”")))
+    + '</svg>')
+
+SVG["v20_askilik"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tırnaklı, askı yuvalı, renkli kancalı ikinci nesil anahtarlık">'
+    + _askilik_on(30, 200, 2.4, True, True, True)
+    + '<path d="M 330 110 l 22 22 l 40 -46" fill="none" stroke="#16a34a" stroke-width="10"/>'
+    + _t(370, 175, "v2.0", 26, "#16a34a", True)
+    + '</svg>')
+
+
+def _s20(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    ON = lambda **a: _askilik_on(90, 300, 2.6, **a)
+    YAN = lambda **a: _askilik_yan(260, 300, 3.6, **a)
+    return {
+        "ac": s13["ac"], "yeni": s13["yeni"],
+        "plaka": svg(G + '<rect x="90" y="144" width="260" height="156" fill="#fef3c7" stroke="#111" stroke-width="4"/>' +
+                     _t(500, 120, "Box 100 × 6 × 60", 22, "#111", True) + _t(500, 150, "dik duvar", 20, "#7d746a"),
+                     alt="Duvar plakası"),
+        "kanca": svg(G + YAN() + _t(470, 150, "Box 6 × 20 × 6", 22, "#111", True) +
+                     _t(470, 180, "25 yukarı, duvarın önüne", 18, "#7d746a") + _t(300, 40, "RIGHT: yandan", 20, "#7d746a"),
+                     alt="Bir kanca, yandan"),
+        "uc_kanca": svg(G + ON() + _t(500, 150, "Ctrl + D", 24, "#16a34a", True) + _t(500, 180, "3 kanca", 20, "#7d746a"),
+                        alt="Üç kanca, önden"),
+        "notlar": SVG["v1_askilik"],
+        "kopya": _ust('<rect x="80" y="150" width="160" height="10" fill="#fef3c7" stroke="#111" stroke-width="4"/>' +
+                      '<rect x="320" y="150" width="160" height="10" fill="#fff" stroke="#0e7490" stroke-width="4"/>' +
+                      "".join(f'<rect x="{x0 + c * 1.6:.1f}" y="160" width="9.6" height="32" fill="#fde68a" stroke="#111" stroke-width="3"/>'
+                              for x0 in (80, 320) for c in (17, 47, 77)) +
+                      _ok(250, 120, 310, 120, "#16a34a", 5) + _t(280, 100, "Ctrl + A, Ctrl + D", 20, "#16a34a", True) +
+                      _t(400, 250, "Shift + → (15 kez)", 20, "#111", True), "üstten bakış: kopya 150 sağda"),
+        "tirnak": svg(G + YAN(tirnak=True) + _t(500, 150, "Box 6 × 6 × 10", 22, "#16a34a", True) +
+                      _t(500, 180, "kancanın ucuna", 18, "#7d746a") + _t(500, 205, "25 yukarı", 18, "#7d746a") + _anahtar(310, 186, 0.8, "#16a34a"),
+                      alt="Kancanın ucunda tırnak"),
+        "yuva": svg(G + ON(tirnak=True, yuva=True) + _t(500, 110, "Box → Hole", 22, "#111", True) +
+                    _t(500, 140, "10 × 10 × 6, 46 yukarı", 18, "#7d746a") + _t(500, 168, "plakayı deler", 18, "#7d746a"),
+                    alt="Askı yuvası"),
+        "renk": svg(G + ON(tirnak=True, yuva=True, renk=True) + _t(500, 150, "her kanca", 22, "#111", True) +
+                    _t(500, 180, "bir renk", 22, "#111", True), alt="Renkli kancalar"),
+        "grup": svg(G + ON(tirnak=True, yuva=True, renk=True) +
+                    '<rect x="78" y="132" width="284" height="180" fill="none" stroke="#0e7490" stroke-width="4" stroke-dasharray="12 9"/>' +
+                    _t(220, 120, "Group", 24, "#0e7490", True), alt="Group"),
+        "inceleme": SVG["kontrol_listesi"],
+        "kart": SVG["once_sonra"],
+    }
+
+
+def _ses20():
+    return {"tasarim-20": {
+        "course": "tasarim", "no": 20,
+        "title": "İkinci Nesil Prototip (v2.0) ve Nihai İnceleme",
+        "aim": "Testlerden ve geri bildirimlerden gelen notlarla bir ürünün ikinci neslini tasarlamak; ürünü "
+               "bir kontrol listesiyle son kez incelemek ve önce-sonra karşılaştırmasıyla neyin neden "
+               "değiştiğini anlatmak.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Book Creator kitabı yerine önce-sonra kartı A4'e hazırlanır; ürün "
+                    "Tinkercad'de geliştirilir.",
+        "backup": "Tinkercad açılmazsa anahtarlığın v1'i A4'e önden ve yandan çizilir; kullanıcı notlarına göre "
+                  "v2.0 yanına çizilir, kontrol listesi ve önce-sonra kartı aynen yapılır.",
+        "notebook": {
+            "kazanim": "Kullanıcı notlarına göre bir ürünün ikinci neslini tasarlar. Ürünü kontrol listesiyle "
+                       "inceler, önce ve sonra hâlini karşılaştırıp değişiklikleri açıklar.",
+            "etkinlik": "İkinci nesil ürün, nihai inceleme ve önce-sonra karşılaştırması konuşuldu. Tinkercad'de "
+                        "anahtarlığın v1'i kuruldu, kullanıcı notlarına göre v2.0 yapıldı ve önce-sonra kartı hazırlandı.",
+        },
+        "yol": ("4. yılda öğrenci büyük projesini sunmadan önce son bir inceleme yapacak ve ilk hâliyle son hâlini "
+                "yan yana gösterecek. Bugün bunun provasını yapıyor."),
+        "slides": [
+            {"kind": "acilis", "title": "İkinci nesil ne demek?",
+             "lead": "Telefonların, bisikletlerin, oyun konsollarının yeni modelleri çıkar. Yeni model, eskisinde "
+                     "yaşanan sorunlardan öğrenilerek yapılır.",
+             "question": "Bir ürünün yeni modeli neden daha iyidir?",
+             "link": "Geçen hafta sürümleri sakladık ve her sürümde bir şeyi değiştirdik. Bugün ürünün ikinci "
+                     "neslini yapıp son incelemesini yapacağız.",
+             "svg": SVG["v1_v20"]},
+            {"kind": "kavram", "no": 1, "name": "İkinci Nesil (v2.0)",
+             "definition": "İkinci nesil, ilk sürümden öğrendiklerimizle yaptığımız yeni ve gelişmiş üründür. "
+                           "Küçük denemelerin hepsi bir araya gelir.",
+             "examples": ["Bir telefonun yeni modelinde eskisinin çabuk biten pili büyütülür.",
+                          "Anahtarlığın ilk hâlinde anahtar kayıyorsa ikinci neslinde kancanın ucuna tırnak konur."],
+             "ask": "Kullandığın bir eşyanın yeni modeli neyi daha iyi yapıyor?", "svg": SVG["ikinci_nesil"]},
+            {"kind": "kavram", "no": 2, "name": "Her Değişiklik Bir Sorunu Çözer",
+             "definition": "İkinci nesli yaparken kullanıcı notlarına döneriz. Her değişiklik bir sorunu çözmeli; "
+                           "sorunu olmayan yeri boşuna değiştirmeyiz.",
+             "examples": ["“Anahtarım düştü.” notu, kancaya tırnak eklemeye götürür.",
+                          "“Duvara nasıl asacağım?” notu, askı yuvası açmaya götürür."],
+             "ask": "Bir değişikliğin hangi sorunu çözdüğünü neden bilmeliyiz?", "svg": SVG["sorun_cozum"]},
+            {"kind": "kavram", "no": 3, "name": "Nihai İnceleme",
+             "definition": "Ürünü bitirmeden önce bir kontrol listesiyle son kez inceleriz: sorunu çözüyor mu, "
+                           "havada parça var mı, parçalar birbirine değiyor mu, sağlam ve güvenli mi?",
+             "examples": ["Pilot uçmadan önce bir listeyle uçağı kontrol eder.",
+                          "Ödevini teslim etmeden önce adını yazdın mı diye bakarsın."],
+             "ask": "Liste olmadan kontrol edersek ne olabilir?", "svg": SVG["kontrol_listesi"]},
+            {"kind": "kavram", "no": 4, "name": "Önce ve Sonra",
+             "definition": "İlk sürümü ve ikinci nesli yan yana gösterip neyin, neden değiştiğini anlatırız. "
+                           "Böylece emeğimiz ve öğrendiklerimiz görünür.",
+             "examples": ["Odanın toplanmadan önceki ve sonraki fotoğrafı farkı hemen gösterir.",
+                          "Önce-sonra kartında iki çizim ve altında değişiklik listesi olur."],
+             "ask": "Önce-sonra karşılaştırması bize ne gösterir?", "svg": SVG["once_sonra"]},
+            {"kind": "video", "title": "Ece'nin Anahtarlığı",
+             "note": "İzlerken bakın: Ece hangi notlara göre neyi değiştirdi, bitirmeden önce ne yaptı?",
+             "ask": "Ece'nin kontrol listesi neyi yakaladı?"},
+            {"kind": "gorev", "no": 1, "title": "v1: Anahtarlık",
+             "steps": ["Duvar: Box 100 × 6 × 60, dik dursun.",
+                       "Kanca: Box 6 × 20 × 6, 25 yukarı, duvarın önüne.",
+                       "Ctrl + D ile üç kanca yap, eşit aralıkla diz.",
+                       "Tahtadaki üç kullanıcı notunu oku, A4'e yaz.",
+                       "Her notun yanına bir çözüm fikri yaz."],
+             "svg": SVG["v1_askilik"],
+             "note": "Yandan bakmak için küpte RIGHT yüzüne tıkla; kancaların öne çıktığını görürsün."},
+            {"kind": "gorev", "no": 2, "title": "v2.0 ve Nihai İnceleme",
+             "steps": ["v1'i kopyala, Shift + → ile 150 sağa taşı.",
+                       "Kanca uçlarına tırnak: Box 6 × 6 × 10.",
+                       "Askı yuvası: Box Hole 10 × 10 × 6, 46 yukarı, plakanın ortası.",
+                       "Kancalara farklı renk ver, Group yap.",
+                       "Kontrol listesiyle incele, A4'e önce-sonra kartını hazırla."],
+             "svg": SVG["v20_askilik"],
+             "note": "Her değişikliği yapınca dene: anahtar kayar mı, duvara asılır mı?"},
+            {"kind": "kontrol",
+             "items": ["İkinci neslin ne demek olduğunu söyleyebiliyorum.",
+                       "Her değişikliğin hangi sorunu çözdüğünü biliyorum.",
+                       "Ürünümü kontrol listesiyle inceledim.",
+                       "Önce-sonra kartımı hazırladım."],
+             "extra": "Erken bitirdiysen: dördüncü bir kullanıcı notu uydur (örneğin “Kancalar az.”) ve v2.1'de "
+                      "çöz; kartına ekle."},
+            {"kind": "gunluk",
+             "question": "Ürününün ikinci neslinde en çok hangi değişiklikten memnunsun? Neden?",
+             "closing": "Son söz: bitirmeden önce bir kez daha bak."},
+        ],
+        "kahoot": {"title": "Oturum 20 - İkinci Nesil Prototip", "count": 20, "url": ""},
+        "video": "assets/tasarim-20-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr20(svg, box, grid, HANDLE, _ust):
+    s = _s20(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-20": {
+        "title": "Tinkercad'de Anahtarlık: v1'den v2.0'a",
+        "intro": "Önce basit bir anahtarlık yapacaksın. Sonra kullanıcıların üç notuna göre ikinci neslini "
+                 "tasarlayacak, kontrol listesiyle inceleyecek ve önce-sonra kartını hazırlayacaksın. "
+                 "Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni bir 3D tasarım başlat",
+             "d": "Yeni bir 3B tasarım oluştur. Karşına kareli zemin gelecek.",
+             "stuck": "Kareli zemini göremiyorsan sayfayı bir kez yenile.",
+             "svg": s["yeni"]},
+            {"t": "Duvar plakası",
+             "d": "Box getir: 100, 6, yükseklik 60. İnce ve dik bir duvar oldu. Açık bir renk ver.",
+             "stuck": "Plaka yatık görünüyorsa ikinci sayının 6, yüksekliğin 60 olduğuna bak.",
+             "svg": s["plaka"]},
+            {"t": "Bir kanca",
+             "d": "Box getir: 6, 20, yükseklik 6. Siyah koniyle 25 yukarı kaldır. Plakanın önüne, ona değecek "
+                  "şekilde koy. Küpte RIGHT yüzüne tıklayıp yandan bak.",
+             "stuck": "Kanca plakanın içinde kaldıysa ok tuşlarıyla öne doğru kaydır, plakaya değsin.",
+             "svg": s["kanca"]},
+            {"t": "Üç kanca",
+             "d": "FRONT görünümüne dön. Kancayı seç, Ctrl + D ile iki kez kopyala. Kancaları plaka boyunca eşit "
+                  "aralıkla diz.",
+             "stuck": "Kopya görünmüyorsa ilkinin tam üstündedir; ok tuşlarıyla yana kaydır.",
+             "svg": s["uc_kanca"]},
+            {"t": "Kullanıcı notlarını oku",
+             "d": "Tahtadaki üç notu A4'e yaz: “Anahtarım kayıp düştü.”, “Duvara nasıl asacağım?”, “Hangisi "
+                  "kimin, karıştı.” Her notun yanına bir çözüm fikri yaz.",
+             "stuck": "Notu okurken kendine sor: bu sorunu anahtarlıkta hangi parça çözer?",
+             "svg": s["notlar"]},
+            {"t": "v1'i kopyala",
+             "d": "Ctrl + A ile hepsini seç, Ctrl + D ile kopyala. Shift'e basılı tutup sağ oka 15 kez bas: kopya "
+                  "150 sağa gider. Soldaki v1 olduğu gibi kalsın.",
+             "stuck": "Ctrl + A çalışmazsa önce boş zemine bir kez tıkla.",
+             "svg": s["kopya"]},
+            {"t": "1. not: tırnak",
+             "d": "Sağdaki kopyada her kancanın ucuna küçük bir Box koy: 6, 6, yükseklik 10, 25 yukarıda. Kancanın "
+                  "ucu yukarı kalktı; anahtar artık kaymaz. Yandan bakıp dene.",
+             "stuck": "Tırnak kancanın ucundan taşıyorsa yandan bakarak ok tuşlarıyla geri kaydır.",
+             "svg": s["tirnak"]},
+            {"t": "2. not: askı yuvası",
+             "d": "Box getir, Hole yap: 10, 10, yükseklik 6. Siyah koniyle 46 yukarı kaldır, plakanın üst ortasına "
+                  "koy; plakayı önden arkaya geçsin. Bu yuvaya duvardaki çivi girer.",
+             "stuck": "Yuva plakanın içinde tam ortalanmadıysa plakayla birlikte seçip Align ile ortala.",
+             "svg": s["yuva"]},
+            {"t": "3. not: renkli kancalar",
+             "d": "Kancaları ve tırnaklarını tek tek seçip her birine başka bir renk ver: kırmızı, mavi, yeşil. "
+                  "Herkes anahtarını kendi renginde asar.",
+             "stuck": "Renk penceresi açılmıyorsa sağdaki Solid satırına tıkla.",
+             "svg": s["renk"]},
+            {"t": "Group",
+             "d": "v2.0'ın bütün parçalarını seç, Group'a bas. Askı yuvası plakada delik olarak açılır.",
+             "stuck": "Renkler tek renge döndüyse Group'tan sonra yeniden çok renk ayarını (Multicolor) seç.",
+             "svg": s["grup"]},
+            {"t": "Nihai inceleme",
+             "d": "A4'e kontrol listesini yaz ve tek tek bak: sorunları çözüyor mu, havada parça var mı, parçalar "
+                  "birbirine değiyor mu, sağlam ve güvenli mi, Group yapıldı mı?",
+             "stuck": "Havada parça var mı görmek için FRONT ve RIGHT görünümlerine geç.",
+             "svg": s["inceleme"]},
+            {"t": "Önce-sonra kartı",
+             "d": "A4'ün bir yüzünü ikiye böl. Sola v1'i, sağa v2.0'ı çiz. Altına her değişikliği ve hangi notu "
+                  "çözdüğünü yaz.",
+             "stuck": "Çizimin basit olabilir; önemli olan neyin neden değiştiğini yazman.",
+             "svg": s["kart"]},
+        ],
+        "video": "assets/tasarim-20-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -2217,6 +2519,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses17())
     SESSIONS.update(_ses18())
     SESSIONS.update(_ses19())
+    SESSIONS.update(_ses20())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -2224,3 +2527,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr17(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr18(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr19(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr20(svg, box, grid, HANDLE, _ust))

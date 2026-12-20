@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -539,7 +539,90 @@ def v19_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad)}
+def _liste(x, y, maddeler, isaret, boy=30):
+    """Kontrol listesi: isaret[i] = 'v' (tik), 'x' (çarpı) ya da '' (boş)."""
+    s = kutu(x, y, 520, 60 + len(maddeler) * 56, "#111", 6, "#fff", None, 14)
+    for i, m in enumerate(maddeler):
+        yy = y + 30 + i * 56
+        s += kutu(x + 30, yy, 34, 34, "#111", 4, "#fff")
+        if isaret[i] == "v":
+            s += f'<path d="M {x + 35} {yy + 17} l 10 10 l 18 -22" fill="none" stroke="#16a34a" stroke-width="6"/>'
+        elif isaret[i] == "x":
+            s += cizgi(x + 36, yy + 6, x + 58, yy + 28, "#dc2626", 6) + cizgi(x + 58, yy + 6, x + 36, yy + 28, "#dc2626", 6)
+        s += tx(x + 85, yy + 27, m, boy, "#111", False, "start")
+    return s
+
+
+_MADDE = ["sorunu çözüyor", "havada parça yok", "parçalar değiyor", "sağlam ve güvenli", "Group yapıldı"]
+
+
+def v20_hikaye():
+    return [
+        (S, [(0, baslik("Ece'nin", "Anahtarlığı")), (1, _askilik_on(560, 450, 1.6))],
+         "Ece ailesi için bir anahtarlık yapacak."),
+        (S, [(0, _askilik_on(470, 440, 3.4)), (0.3, tx(640, 470, "v1", 30, "#b45309", True)),
+             (1.0, _balon(40, 40, 360, 90, 200, 180, "#111", 5)), (1.2, tx(220, 98, "Anahtarım düştü!", 30, "#111", True)),
+             (2.0, _balon(460, 30, 360, 90, 640, 150, "#111", 5)), (2.2, tx(640, 88, "Nasıl asacağım?", 30, "#111", True)),
+             (3.0, _balon(880, 40, 360, 90, 1040, 180, "#111", 5)), (3.2, tx(1060, 98, "Hangisi kimin?", 30, "#111", True))],
+         "Ece anahtarlığının v1'ini yaptı.\nAilesi denedi ve üç not verdi."),
+        (S, [(0, tx(380, 90, "SORUN", 36, "#dc2626", True)), (0, tx(900, 90, "ÇÖZÜM", 36, "#16a34a", True))] +
+            [(0.5 + i * 1.1, kutu(150, 130 + i * 110, 460, 80, "#dc2626", 5, "#fee2e2", None, 14)) for i in range(3)] +
+            [(0.5 + i * 1.1, tx(380, 182 + i * 110, a, 32, "#111", True)) for i, a in enumerate(("anahtar kayıyor", "asılamıyor", "karışıyor"))] +
+            [(0.9 + i * 1.1, ok(625, 170 + i * 110, 665, 170 + i * 110, "#7d746a", 6)) for i in range(3)] +
+            [(0.9 + i * 1.1, kutu(680, 130 + i * 110, 460, 80, "#16a34a", 5, "#dcfce7", None, 14)) for i in range(3)] +
+            [(0.9 + i * 1.1, tx(910, 182 + i * 110, b, 32, "#111", True)) for i, b in enumerate(("uca tırnak", "askı yuvası", "renkli kancalar"))],
+         "Ece her not için bir çözüm yazdı:\ntırnak, askı yuvası, renkli kancalar."),
+        (S, [(0, _askilik_on(470, 440, 3.4)), (1.0, _askilik_on(470, 440, 3.4, True)),
+             (2.0, _askilik_on(470, 440, 3.4, True, True)), (3.0, _askilik_on(470, 440, 3.4, True, True, True)),
+             (3.6, tx(640, 120, "v2.0", 44, "#16a34a", True))],
+         "Değişiklikleri tek tek yapıp\nher birini denedi: v2.0 hazır."),
+        (S, [(0, _liste(380, 70, _MADDE, ["v", "x", "v", "v", "v"])),
+             (1.6, tx(1050, 210, "bir tırnak", 30, "#dc2626", True)), (1.6, tx(1050, 250, "havada!", 30, "#dc2626", True)),
+             (3.2, _liste(380, 70, _MADDE, ["v", "v", "v", "v", "v"])), (3.4, tx(1050, 330, "düzeldi", 30, "#16a34a", True))],
+         "Bitirmeden önce kontrol listesine baktı.\nBir tırnak havada kalmıştı; düzeltti."),
+        (S, [(0, kutu(240, 60, 800, 300, "#111", 6, "#fff", None, 14)), (0, cizgi(640, 60, 640, 360, "#111", 4)),
+             (0, tx(440, 110, "ÖNCE (v1)", 32, "#dc2626", True)), (0, tx(840, 110, "SONRA (v2.0)", 32, "#16a34a", True)),
+             (0, _askilik_on(340, 330, 2.0)), (0, _askilik_on(740, 330, 2.0, True, True, True)),
+             (2.6, tx(640, 440, "Bitirmeden önce bir kez daha bak.", 40, "#16a34a", True))],
+         "Önce-sonra kartını hazırladı. Ece'nin sözü:\nBitirmeden önce bir kez daha bak."),
+    ]
+
+
+def v20_tinkercad():
+    zem = cizgi(120, 470, 1160, 470, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Anahtarlık", "v1 → v2.0"))],
+         "Bir anahtarlığı kullanıcı notlarıyla geliştireceğiz."),
+        (S, [(0, tx(640, 50, "1. v1", 30, "#111", True)), (0, zem),
+             (0.4, kutu(160, 254, 360, 216, "#111", 4, "#fef3c7")), (0.8, tx(340, 230, "Box 100 × 6 × 60", 28, "#111", True)),
+             (1.6, _askilik_on(160, 470, 3.6)),
+             (2.6, _askilik_yan(820, 470, 3.6)), (3.0, tx(900, 210, "RIGHT", 30, "#111", True)),
+             (3.4, tx(960, 440, "kanca 6 × 20 × 6", 26, "#7d746a", True))],
+         "Dik bir duvar ve üç kanca yap.\nYandan bakınca kancalar öne çıkar."),
+        (S, [(0, tx(640, 50, "2. KOPYALA + TIRNAK", 30, "#111", True)), (0, zem), (0, _askilik_yan(500, 470, 5.0)),
+             (0.4, tx(420, 140, "Shift + → (15 kez)", 28, "#16a34a", True)),
+             (1.4, _askilik_yan(500, 470, 5.0, True)), (2.0, tx(900, 260, "tırnak 6 × 6 × 10", 30, "#16a34a", True)),
+             (3.0, _anahtar(570, 300, 1.4, "#16a34a")), (3.4, tx(900, 330, "anahtar kaymaz", 28, "#16a34a", True))],
+         "v1'i kopyala, 150 sağa taşı.\nKanca uçlarına 6 × 6 × 10 tırnak koy."),
+        (S, [(0, tx(640, 50, "3. ASKI YUVASI", 30, "#111", True)), (0, zem), (0, _askilik_on(380, 470, 4.0, True)),
+             (1.0, _askilik_on(380, 470, 4.0, True, True)), (1.6, tx(1000, 200, "Box → Hole", 30, "#111", True)),
+             (2.2, tx(1000, 245, "10 × 10 × 6", 28, "#7d746a", True)), (2.6, tx(1000, 290, "46 yukarı", 28, "#7d746a", True))],
+         "Askı yuvası: Box Hole 10 × 10 × 6,\n46 yukarı, plakanın üst ortası."),
+        (S, [(0, tx(640, 50, "4. RENK + GROUP", 30, "#111", True)), (0, zem), (0, _askilik_on(380, 470, 4.0, True, True)),
+             (1.0, _askilik_on(380, 470, 4.0, True, True, True)),
+             (2.4, kutu(365, 215, 430, 270, "#0e7490", 5, "none", "14 10")), (2.8, tx(580, 200, "Group", 32, "#0e7490", True)),
+             (3.4, tx(1000, 300, "Multicolor", 28, "#7d746a", True))],
+         "Kancalara renk ver, hepsini seçip Group yap.\nRenkler gitmesin diye Multicolor'u seç."),
+        (S, [(0, tx(640, 50, "5. NİHAİ İNCELEME", 30, "#111", True)),
+             (0.4, _liste(120, 90, _MADDE, ["v", "v", "v", "v", "v"], 26)),
+             (2.4, kutu(700, 120, 480, 300, "#111", 5, "#fff", None, 12)), (2.4, cizgi(940, 120, 940, 420, "#111", 3)),
+             (2.6, tx(820, 160, "ÖNCE", 26, "#dc2626", True)), (2.6, tx(1060, 160, "SONRA", 26, "#16a34a", True)),
+             (2.8, _askilik_on(730, 360, 1.8)), (2.8, _askilik_on(970, 360, 1.8, True, True, True))],
+         "Kontrol listesiyle incele.\nA4'e önce-sonra kartını hazırla."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
