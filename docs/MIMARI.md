@@ -1446,7 +1446,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-17): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+- Tasarım 13 ve sonrası (şimdilik 13-18): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1492,6 +1492,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 18: Hataları Görmek: Hata Benim Dostumdur** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (hata bir bilgidir, erken hata kolay
+  düzeltilir, ne-nerede-neden, düzelt ve yeniden dene), 45 sn "Can'ın Taburesi" videosu, Tinkercad'de bilerek
+  üç hatalı tarifle tabure ve hata avı (kısa bacak → 40, havadaki bacak → D tuşu, dışarıdaki bacak → Align;
+  13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), konu kontrolü, defter metni. Öğretmen notu gizli
+  dosyada (8); 17. haftanın Kahoot doğru cevap yerleri de karıştırıldı.
 
 - **2026-12-20** · **Tasarım Oturum 17: Geri Bildirim Almak: Geri Bildirim Matrisi** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (geri bildirim, dört bölmeli matris, nazik ve

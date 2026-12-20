@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -391,7 +391,82 @@ def v17_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad)}
+def v18_hikaye():
+    zemin = cizgi(150, 470, 1130, 470, "#111", 5)
+    can = _insan(260, 470, 2.0, "#111", 7)
+    sal = ('<path d="M 440 250 q -20 35 0 70 M 415 240 q -30 50 0 95" fill="none" stroke="#7d746a" stroke-width="6"/>'
+           '<path d="M 840 250 q 20 35 0 70 M 865 240 q 30 50 0 95" fill="none" stroke="#7d746a" stroke-width="6"/>')
+    return [
+        (S, [(0, baslik("Can'ın", "Taburesi")), (1, _tabure(580, 420, 2, (), lw=5))],
+         "Can bir tabure yaptı. Üstüne oturmak istiyor."),
+        (S, [(0, zemin), (0, can), (0, _tabure(490, 470, 5, ("kisa",), lw=7)), (0.8, sal),
+             (1.6, tx(640, 150, "sallanıyor!", 40, "#dc2626", True)),
+             (3.5, _balon(90, 40, 300, 100, 240, 200, "#111", 5)), (3.8, tx(240, 105, "Yapamıyorum!", 34, "#111", True))],
+         "Tabure sallandı. Can önce “Yapamıyorum!” dedi.\nSonra durdu ve düşündü."),
+        (S, [(0, zemin), (0, can), (0, _tabure(490, 470, 5, ("kisa",), lw=7)),
+             (0.8, _balon(90, 40, 360, 110, 240, 200, "#16a34a", 5)), (1.1, tx(270, 90, "Hata bana bir", 30, "#16a34a", True)),
+             (1.1, tx(270, 128, "şey söylüyor.", 30, "#16a34a", True)),
+             (2.6, daire(785, 390, 90, "#dc2626", 7)), (3.4, tx(1000, 300, "sağ bacak kısa", 32, "#dc2626", True))],
+         "“Hata bana bir şey söylüyor.” dedi.\nBaktı: sağ bacak ötekilerden kısa."),
+        (S, [(0, kutu(160, 150, 300, 200, "#111", 7)), (0.3, tx(310, 230, "NE?", 44, "#dc2626", True)),
+             (0.6, tx(310, 290, "bacak kısa", 30, "#111")),
+             (1.4, kutu(490, 150, 300, 200, "#111", 7)), (1.7, tx(640, 230, "NEREDE?", 44, "#dc2626", True)),
+             (2.0, tx(640, 290, "sağ ön", 30, "#111")),
+             (2.8, kutu(820, 150, 300, 200, "#111", 7)), (3.1, tx(970, 230, "NEDEN?", 44, "#dc2626", True)),
+             (3.4, tx(970, 290, "tabure sallanır", 30, "#111"))],
+         "Hatayı üç soruyla yazdı:\nNe? Nerede? Neden?"),
+        (S, [(0, zemin), (0, can), (0, _tabure(490, 470, 5, ("kisa",), lw=7)),
+             (1.2, _tabure(490, 470, 5, (), "#dcfce7", "#16a34a", 7)), (2.2, tx(1000, 300, "40 yaptı", 34, "#16a34a", True)),
+             (3.4, tx(640, 150, "yeniden dene", 38, "#16a34a", True))],
+         "Kısa bacağı ötekiler kadar uzattı.\nSonra yeniden denedi."),
+        (S, [(0, zemin), (0, _tabure(490, 470, 5, (), "#dcfce7", "#16a34a", 7)), (0.4, _insan(640, 270, 1.4, "#111", 6)),
+             (1.6, tx(1000, 330, "sallanmıyor", 32, "#16a34a", True)),
+             (3.3, tx(640, 80, "Hata benim dostumdur.", 44, "#16a34a", True))],
+         "Tabure artık sallanmıyor.\nCan'ın sözü: Hata benim dostumdur."),
+    ]
+
+
+def v18_tinkercad():
+    zem = cizgi(260, 470, 1020, 470, "#8a8378", 4)
+    hat = _tabure(490, 470, 5, ("kisa", "hava", "disari"), lw=7)
+    sil = '<rect x="0" y="75" width="1280" height="420" fill="#fbfaf5"/>'
+
+    def iz(x, ust, h):
+        return kutu(x - 14, ust - 14, 58, h + 28, "#dc2626", 5, "none", "10 8", 12)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Hata Avı", "bul, yaz, düzelt, dene"))],
+         "Hatalı bir tabure yapıp hatalarını bulacağız."),
+        (S, [(0, tx(640, 50, "1. HATALI TARİF", 30, "#111", True)), (0, zem), (0.5, hat),
+             (1.8, tx(1060, 180, "kısa bacak", 26, "#dc2626", True)), (2.4, tx(1060, 220, "havada bacak", 26, "#dc2626", True)),
+             (3.0, tx(1060, 260, "dışarıda bacak", 26, "#dc2626", True))],
+         "Tarifteki üç hatayı bilerek yap:\nkısa, havada ve dışarıda bir bacak."),
+        (S, [(0, tx(640, 50, "2. HATA AVI", 30, "#111", True)), (0, zem), (0, hat),
+             (0.6, tx(1080, 140, "FRONT", 36, "#111", True)), (1.6, iz(760, 320, 150)),
+             (2.2, iz(560, 220, 200)), (2.8, iz(820, 270, 200)),
+             (3.6, tx(1080, 300, "Ne? Nerede?", 30, "#111", True)), (3.6, tx(1080, 345, "Neden?", 30, "#dc2626", True))],
+         "Önden bak (FRONT). Her hatayı bul\nve A4 tablosuna Ne? Nerede? Neden? diye yaz."),
+        (S, [(0, tx(640, 50, "3. KISA BACAK", 30, "#111", True)), (0, zem), (0, hat),
+             (1.0, sil), (1.0, zem), (1.0, _tabure(490, 470, 5, ("hava", "disari"), lw=7)),
+             (1.0, kutu(760, 270, 30, 200, "#16a34a", 7, "#dcfce7")),
+             (2.0, tx(1080, 330, "yükseklik → 40", 30, "#16a34a", True))],
+         "Kısa bacağı seç.\nYüksekliğini 40 yap."),
+        (S, [(0, tx(640, 50, "4. HAVADAKİ BACAK", 30, "#111", True)), (0, zem),
+             (0, _tabure(490, 470, 5, ("hava", "disari"), lw=7)),
+             (1.0, sil), (1.0, zem), (1.0, _tabure(490, 470, 5, ("disari",), lw=7)),
+             (1.0, kutu(560, 270, 30, 200, "#16a34a", 7, "#dcfce7")),
+             (2.0, tx(1080, 330, "D tuşu", 34, "#16a34a", True))],
+         "Havada duran bacağı seç.\nD tuşuna bas; zemine iner."),
+        (S, [(0, tx(640, 50, "5. DIŞARIDAKİ BACAK", 30, "#111", True)), (0, zem),
+             (0, _tabure(490, 470, 5, ("disari",), lw=7)),
+             (1.0, sil), (1.0, zem), (1.0, _tabure(490, 470, 5, (), "#dcfce7", "#16a34a", 7)),
+             (1.6, tx(1080, 300, "Align", 34, "#16a34a", True)),
+             (2.6, kutu(470, 210, 340, 280, "#0e7490", 5, "none", "14 10")), (3.0, tx(640, 195, "Group", 32, "#0e7490", True)),
+             (3.8, tx(1080, 360, "yeniden dene", 30, "#16a34a", True))],
+         "Dışarıdaki bacağı Align ile köşeye hizala.\nGroup'a bas ve yeniden dene."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

@@ -1608,14 +1608,322 @@ def _ogr17(svg, box, grid, HANDLE, _ust):
     }}
 
 
+
+# ---------------------------------------------------------------- 18 SVG
+
+def _tabure(x, yb, k=1.0, hatali=(), fill="#fef3c7", col="#111", lw=5, numara=False):
+    """Önden tabure: oturak 60 × 6, 40 yukarıda; bacaklar 6 × 40. k: px/birim.
+    hatali: "kisa" (sağ bacak 30), "hava" (sol arka bacak 10 yukarıda), "disari" (sağ arka bacak dışarıda)."""
+    def r(xx, yy, w, h, c=col, f=fill):
+        return (f'<rect x="{x + xx * k:.1f}" y="{yb - (yy + h) * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{c}" stroke-width="{lw}"/>')
+    s = r(0, 40, 60, 6)
+    s += r(0, 0, 6, 40)                                                   # sol ön
+    s += r(54, 0, 6, 30, "#dc2626", "#fee2e2") if "kisa" in hatali else r(54, 0, 6, 40)
+    if "hava" in hatali:
+        s += r(14, 10, 6, 40, "#dc2626", "#fee2e2")
+    if "disari" in hatali:
+        s += r(66, 0, 6, 40, "#dc2626", "#fee2e2")
+    if numara:
+        for n, (xx, yy) in zip("123", ((46, 12), (17, 54), (82, 26))):
+            if (n == "1" and "kisa" in hatali) or (n == "2" and "hava" in hatali) or (n == "3" and "disari" in hatali):
+                s += (f'<circle cx="{x + xx * k:.1f}" cy="{yb - yy * k:.1f}" r="{13 * k / 3 + 6:.1f}" fill="#fff" '
+                      f'stroke="#dc2626" stroke-width="3"/>' + _t(x + xx * k, yb - yy * k + 6, n, 16, "#dc2626", True))
+    return s
+
+
+SVG["sallanan_tabure"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bir bacağı kısa olduğu için yere değmeyen ve sallanan tabure">'
+    + '<line x1="40" y1="210" x2="430" y2="210" stroke="#111" stroke-width="5"/>'
+    + '<rect x="140" y="72" width="180" height="18" fill="#fef3c7" stroke="#111" stroke-width="5"/>'
+    + '<rect x="140" y="90" width="18" height="120" fill="#fef3c7" stroke="#111" stroke-width="5"/>'
+    + '<rect x="302" y="90" width="18" height="90" fill="#fee2e2" stroke="#dc2626" stroke-width="5"/>'
+    + '<line x1="290" y1="195" x2="335" y2="195" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4"/>'
+    + _t(375, 200, "boşluk", 18, "#dc2626", True)
+    + '<path d="M 110 90 q -12 20 0 40 M 95 85 q -18 30 0 55" fill="none" stroke="#7d746a" stroke-width="4"/>'
+    + '<path d="M 350 90 q 12 20 0 40 M 365 85 q 18 30 0 55" fill="none" stroke="#7d746a" stroke-width="4"/>'
+    + _t(230, 50, "sallanıyor", 20, "#dc2626", True)
+    + '</svg>')
+
+SVG["hata_bilgi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Dar tabanlı kule yıkıldı, geniş tabanla yeniden kuruldu">'
+    + '<line x1="20" y1="200" x2="450" y2="200" stroke="#111" stroke-width="5"/>'
+    + '<g transform="rotate(25 120 200)">'
+    + "".join(f'<rect x="100" y="{170 - j * 30}" width="40" height="30" fill="none" stroke="#111" stroke-width="5"/>' for j in range(4))
+    + '</g>'
+    + _t(100, 225, "yıkıldı", 18, "#dc2626", True)
+    + _ok(200, 130, 255, 130, "#16a34a", 6)
+    + '<rect x="290" y="170" width="120" height="30" fill="#dcfce7" stroke="#16a34a" stroke-width="5"/>'
+    + '<rect x="310" y="140" width="80" height="30" fill="none" stroke="#111" stroke-width="5"/>'
+    + '<rect x="330" y="110" width="40" height="30" fill="none" stroke="#111" stroke-width="5"/>'
+    + '<rect x="330" y="80" width="40" height="30" fill="none" stroke="#111" stroke-width="5"/>'
+    + _t(350, 225, "geniş taban", 18, "#16a34a", True)
+    + '</svg>')
+
+SVG["erken_ucuz"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kâğıtta hatayı silmek kolay, kesilmiş tahtayı düzeltmek zor">'
+    + '<rect x="30" y="40" width="150" height="120" fill="none" stroke="#111" stroke-width="5"/>'
+    + '<path d="M 50 130 L 90 70 L 130 130" fill="none" stroke="#7d746a" stroke-width="4" stroke-dasharray="6 5"/>'
+    + '<rect x="120" y="120" width="44" height="22" rx="4" fill="#f9a8d4" stroke="#111" stroke-width="4" transform="rotate(-20 142 131)"/>'
+    + _t(105, 190, "kâğıtta: sil", 19, "#16a34a", True)
+    + '<rect x="270" y="90" width="80" height="34" fill="#fef3c7" stroke="#111" stroke-width="5"/>'
+    + '<rect x="362" y="90" width="60" height="34" fill="#fef3c7" stroke="#111" stroke-width="5"/>'
+    + '<path d="M 345 70 l 22 70" stroke="#dc2626" stroke-width="5" stroke-dasharray="7 5"/>'
+    + _t(345, 190, "kesilen geri gelmez", 19, "#dc2626", True)
+    + _ok(95, 215, 410, 215, "#7d746a", 4)
+    + _t(40, 222, "erken", 14, "#16a34a", True, "start") + _t(430, 222, "geç", 14, "#dc2626", True, "start")
+    + '</svg>')
+
+SVG["ne_nerede_neden"] = ('<svg viewBox="0 0 470 210" role="img" aria-label="Hatayı bul: ne, nerede, neden">'
+    + "".join(f'<rect x="{10 + i * 155}" y="40" width="140" height="120" fill="none" stroke="#111" stroke-width="6"/>' for i in range(3))
+    + _t(80, 85, "NE?", 24, "#dc2626", True) + _t(80, 122, "bacak kısa", 18)
+    + _t(235, 85, "NEREDE?", 24, "#dc2626", True) + _t(235, 122, "sağ ön", 18)
+    + _t(390, 85, "NEDEN?", 24, "#dc2626", True) + _t(390, 122, "tabure", 18) + _t(390, 146, "sallanır", 18)
+    + _ok(152, 100, 163, 100, "#111", 5) + _ok(307, 100, 318, 100, "#111", 5)
+    + '</svg>')
+
+SVG["duzelt_dene"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Hatayı bul, düzelt, yeniden dene döngüsü">'
+    + '<circle cx="235" cy="115" r="80" fill="none" stroke="#16a34a" stroke-width="6" stroke-dasharray="20 12"/>'
+    + _t(235, 24, "bul", 22, "#dc2626", True) + _t(375, 122, "düzelt", 22, "#111", True)
+    + _t(100, 122, "dene", 22, "#16a34a", True)
+    + '<path d="M 300 60 l 16 2 l -4 16" fill="none" stroke="#16a34a" stroke-width="6"/>'
+    + '<path d="M 250 196 l -14 -2 l 4 -14" fill="none" stroke="#16a34a" stroke-width="6"/>'
+    + '<path d="M 162 82 l 2 -16 l 14 6" fill="none" stroke="#16a34a" stroke-width="6"/>'
+    + _t(235, 122, "işe yaradı mı?", 17, "#7d746a", True)
+    + '</svg>')
+
+SVG["hatali_tabure"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Üç hatası numaralı tabure">'
+    + '<line x1="30" y1="220" x2="440" y2="220" stroke="#8a8378" stroke-width="4"/>'
+    + _tabure(120, 220, 3.0, ("kisa", "hava", "disari"), numara=True)
+    + _t(330, 60, "3 hata gizli", 20, "#dc2626", True, "start")
+    + '</svg>')
+
+SVG["duzgun_tabure"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Düzeltilmiş, dört bacağı yerde tabure">'
+    + '<line x1="30" y1="220" x2="440" y2="220" stroke="#8a8378" stroke-width="4"/>'
+    + _tabure(140, 220, 3.0, (), "#dcfce7", "#16a34a")
+    + '<path d="M 360 120 l 18 20 l 34 -44" fill="none" stroke="#16a34a" stroke-width="8"/>'
+    + _t(385, 180, "sağlam", 20, "#16a34a", True)
+    + '</svg>')
+
+
+def _s18(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    X, K = 230, 3.0
+    oturak = (f'<rect x="{X}" y="{300 - 46 * K}" width="{60 * K}" height="{6 * K}" fill="#fef3c7" stroke="#111" stroke-width="5"/>')
+
+    def bacak(xx, yy, h, c="#111", f="#fef3c7"):
+        return (f'<rect x="{X + xx * K}" y="{300 - (yy + h) * K}" width="{6 * K}" height="{h * K}" fill="{f}" '
+                f'stroke="{c}" stroke-width="5"/>')
+    tam = _tabure(X, 300, K, ("kisa", "hava", "disari"), numara=True)
+    return {
+        "ac": s13["ac"], "yeni": s13["yeni"],
+        "oturak": svg(G + oturak + _t(320, 120, "Box 60 × 60 × 6", 22, "#111", True) +
+                      _ok(500, 290, 500, 170, "#16a34a", 6) + _t(540, 240, "40", 24, "#16a34a", True), alt="Oturak"),
+        "iki": svg(G + oturak + bacak(0, 0, 40, "#16a34a", "#dcfce7") +
+                   _t(450, 200, "6 × 6 × 40", 22, "#16a34a", True) + _t(450, 230, "sol ön köşe", 18, "#7d746a"),
+                   alt="Birinci bacak"),
+        "kisa": svg(G + oturak + bacak(0, 0, 40) + bacak(54, 0, 30, "#dc2626", "#fee2e2") +
+                    _t(520, 200, "6 × 6 × 30", 22, "#dc2626", True) + _t(520, 230, "sağ ön, tarife uy", 18, "#7d746a"),
+                    alt="İkinci bacak"),
+        "hava": svg(G + tam + _t(520, 120, "10 yukarıda,", 20, "#dc2626", True) +
+                    _t(520, 146, "biraz dışarıda", 20, "#dc2626", True) + _t(520, 175, "tarife uy", 18, "#7d746a"),
+                    alt="Üçüncü ve dördüncü bacak"),
+        "bak": svg(G + tam + _t(510, 70, "FRONT", 26, "#111", True) + _t(510, 100, "önden bak", 20, "#7d746a"),
+                   alt="Önden bak"),
+        "yaz": svg('<rect x="60" y="20" width="520" height="300" fill="none" stroke="#111" stroke-width="6"/>'
+                   '<line x1="60" y1="75" x2="580" y2="75" stroke="#111" stroke-width="4"/>'
+                   '<line x1="230" y1="20" x2="230" y2="320" stroke="#111" stroke-width="3"/>'
+                   '<line x1="400" y1="20" x2="400" y2="320" stroke="#111" stroke-width="3"/>' +
+                   _t(145, 58, "NE?", 22, "#dc2626", True) + _t(315, 58, "NEREDE?", 22, "#dc2626", True) +
+                   _t(490, 58, "NEDEN?", 22, "#dc2626", True) +
+                   _t(145, 125, "bacak kısa", 19) + _t(315, 125, "sağ ön", 19) + _t(490, 125, "sallanır", 19) +
+                   "".join(f'<line x1="80" y1="{y}" x2="560" y2="{y}" stroke="#cfc6b8" stroke-width="3"/>' for y in (170, 230, 290)),
+                   alt="Hata tablosu"),
+        "d1": svg(G + _tabure(X, 300, K, ("hava", "disari")) + _t(530, 150, "kısa bacak → 40", 22, "#16a34a", True),
+                  alt="Kısa bacak düzeltildi"),
+        "d2": svg(G + _tabure(X, 300, K, ("disari",)) + _t(520, 180, "D tuşu", 26, "#16a34a", True) +
+                  _t(520, 210, "zemine indi", 20, "#16a34a"), alt="Havadaki bacak indi"),
+        "d3": _ust('<rect x="230" y="70" width="180" height="180" fill="#fef3c7" stroke="#111" stroke-width="5"/>' +
+                   "".join(f'<rect x="{x}" y="{y}" width="18" height="18" fill="#fff" stroke="#111" stroke-width="4"/>'
+                           for x, y in ((230, 70), (392, 70), (230, 232))) +
+                   '<rect x="428" y="232" width="18" height="18" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>' +
+                   '<rect x="392" y="232" width="18" height="18" fill="#dcfce7" stroke="#16a34a" stroke-width="4" stroke-dasharray="5 4"/>' +
+                   _ok(426, 241, 414, 241, "#16a34a", 4) + _t(320, 300, "Align: köşeye hizala", 20, "#16a34a", True),
+                   "üstten bakış"),
+        "grup": svg(G + _tabure(X, 300, K, ()) + box(205, 150, 230, 165, 5, "#0e7490", "14 10") +
+                    _t(320, 135, "Group", 28, "#0e7490", True), alt="Group"),
+        "dene": svg(G + _tabure(X, 300, K, (), "#dcfce7", "#16a34a") +
+                    '<path d="M 470 180 l 18 20 l 34 -44" fill="none" stroke="#16a34a" stroke-width="8"/>' +
+                    _t(530, 240, "dört bacak yerde", 20, "#16a34a", True), alt="Yeniden dene"),
+    }
+
+
+def _ses18():
+    return {"tasarim-18": {
+        "course": "tasarim", "no": 18,
+        "title": "Hataları Görmek: Hata Benim Dostumdur",
+        "aim": "Hatanın saklanacak bir şey değil, öğreten bir bilgi olduğunu ve erken bulunan hatanın kolay "
+               "düzeltildiğini fark etmek; Tinkercad'de hatalı bir modelin hatalarını bulup adlandırmak, "
+               "düzeltmek ve yeniden denemek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "backup": "Tinkercad açılmazsa tahtaya üç hatalı tabure çizimi yapılır; öğrenciler hataları A4'te "
+                  "ne-nerede-neden tablosuna yazar ve düzeltilmiş hâlini çizer.",
+        "notebook": {
+            "kazanim": "Hatanın öğrenmeye yarayan bir bilgi olduğunu açıklar. Bir modeldeki hataları bulur, "
+                       "nedenini söyler, düzeltip yeniden dener.",
+            "etkinlik": "Hatalardan öğrenme ve hatayı erken bulmanın önemi konuşuldu. Tinkercad'de hatalı bir "
+                        "tabure kurulup üç hata bulundu ve düzeltildi.",
+        },
+        "yol": ("4. yılda öğrenci projesinde çok kez yanılacak; iyi tasarımcı hatayı saklamaz, ondan "
+                "yararlanır. Bugün hatayı bulup adlandırmayı, düzeltip yeniden denemeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Taburen sallanıyorsa ne yaparsın?",
+             "lead": "Kendi yaptığın tabureye oturdun, sallanıyor. Sinirlenip bırakabilirsin ya da neden "
+                     "sallandığını bulabilirsin.",
+             "question": "Bir hata bize ne söyler?",
+             "link": "Geçen hafta arkadaşlarımızdan geri bildirim aldık; bu hafta hataları kendimiz bulup "
+                     "düzelteceğiz.",
+             "svg": SVG["sallanan_tabure"]},
+            {"kind": "kavram", "no": 1, "name": "Hata Bir Bilgidir",
+             "definition": "Hata, neyin işe yaramadığını gösteren bir bilgidir. Tasarımcı hatasını saklamaz, "
+                           "ondan öğrenir.",
+             "examples": ["Kulesi yıkılan çocuk bir dahaki sefere tabanı geniş yapar.",
+                          "Bisiklete binmeyi düşe kalka öğreniriz."],
+             "ask": "Bir hatadan bir şey öğrendiğin oldu mu?", "svg": SVG["hata_bilgi"]},
+            {"kind": "kavram", "no": 2, "name": "Erken Hata Ucuzdur",
+             "definition": "Hatayı ne kadar erken bulursan düzeltmek o kadar kolay ve ucuz olur.",
+             "examples": ["Kâğıttaki çizimi silmek kolaydır; kesilmiş tahtayı eski hâline getiremezsin.",
+                          "Tinkercad'de bir hatayı Ctrl + Z ile bir saniyede geri alırsın."],
+             "ask": "Bir hatayı neden üretimden önce bulmak isteriz?", "svg": SVG["erken_ucuz"]},
+            {"kind": "kavram", "no": 3, "name": "Hatayı Bul: Ne, Nerede, Neden?",
+             "definition": "Hatayı düzeltmeden önce adlandır: ne yanlış, nerede, neden sorun çıkarıyor?",
+             "examples": ["Ne: bacak kısa. Nerede: sağ ön. Neden: tabure sallanır.",
+                          "Ne: delik duvarda. Nerede: saksının dibi. Neden: duvar kesilir."],
+             "ask": "“Bir şey yanlış” demek neden yetmez?", "svg": SVG["ne_nerede_neden"]},
+            {"kind": "kavram", "no": 4, "name": "Düzelt ve Yeniden Dene",
+             "definition": "Hatayı düzelttikten sonra ürünü yeniden dene. Düzeltme işe yaradı mı, yeni bir "
+                           "sorun çıktı mı bak.",
+             "examples": ["Bacağı uzatınca tabureye yeniden oturup sallanıyor mu bakarsın.",
+                          "Bir yazım hatasını düzeltince cümleyi baştan okursun."],
+             "ask": "Düzelttikten sonra neden yeniden deneriz?", "svg": SVG["duzelt_dene"]},
+            {"kind": "video", "title": "Can'ın Taburesi",
+             "note": "İzlerken bakın: Can tabure sallanınca önce ne dedi, sonra ne yaptı?",
+             "ask": "Can hatayı nasıl buldu ve düzeltti?"},
+            {"kind": "gorev", "no": 1, "title": "Hatalı Tarifle Tabure Kur",
+             "steps": ["Oturak: Box 60 × 60 × 6, 40 yukarı kaldır.",
+                       "Birinci bacak: Box 6 × 6 × 40, sol ön köşenin altına.",
+                       "İkinci bacak: Box 6 × 6 × 30, sağ ön köşeye.",
+                       "Üçüncü bacak: 6 × 6 × 40, 10 yukarı kaldır, sol arka köşeye.",
+                       "Dördüncü bacak: 6 × 6 × 40, sağ arka köşenin biraz dışına. Group yapma."],
+             "svg": SVG["hatali_tabure"],
+             "note": "Bu tarifte bilerek üç hata var. Bulmak senin işin."},
+            {"kind": "gorev", "no": 2, "title": "Hata Avı ve Düzeltme",
+             "steps": ["Önden ve yandan bak; üç hatayı bul.",
+                       "Her hatayı yaz: ne, nerede, neden?",
+                       "Kısa bacağın yüksekliğini 40 yap.",
+                       "Havadaki bacağı seç, D tuşuna bas: zemine iner.",
+                       "Dışarıdaki bacağı Align ile köşeye hizala, Group yap, yeniden bak."],
+             "svg": SVG["duzgun_tabure"],
+             "note": "D tuşu, seçili şekli çalışma düzlemine indirir."},
+            {"kind": "kontrol",
+             "items": ["Hatanın neden bir bilgi olduğunu söyleyebiliyorum.",
+                       "Taburedeki üç hatayı buldum.",
+                       "Hataları ne, nerede, neden diye yazdım.",
+                       "Hataları düzeltip taburemi yeniden kontrol ettim."],
+             "extra": "Erken bitirdiysen: sıra arkadaşının taburesine bilerek bir hata koy (onun haberi olsun). "
+                      "O bulsun, sen de onunkini bul."},
+            {"kind": "gunluk",
+             "question": "Bugün yaptığın bir hatadan ne öğrendin?",
+             "closing": "Son söz: hata benim dostumdur."},
+        ],
+        "kahoot": {"title": "Oturum 18 - Hata Benim Dostumdur", "count": 20, "url": ""},
+        "video": "assets/tasarim-18-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr18(svg, box, grid, HANDLE, _ust):
+    s = _s18(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-18": {
+        "title": "Tinkercad'de Hatalı Tabure: Hata Avı",
+        "intro": "Önce bir tabureyi tarife aynen uyarak kuracaksın. Tarifte bilerek üç hata var. Sonra "
+                 "hataları bulup yazacak, düzeltecek ve tabureyi yeniden kontrol edeceksin. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni bir 3D tasarım başlat",
+             "d": "Yeni bir 3B tasarım oluştur. Karşına kareli zemin gelecek.",
+             "stuck": "Kareli zemini göremiyorsan sayfayı bir kez yenile.",
+             "svg": s["yeni"]},
+            {"t": "Oturak: 60 × 60 × 6",
+             "d": "Box getir: 60, 60, yükseklik 6. Siyah koniyle 40 yukarı kaldır. Bu taburenin oturağı.",
+             "stuck": "Yükseklik sayısı çıkmazsa koniyi tutarken çıkan sayıya bir kez tıkla, 40 yaz.",
+             "svg": s["oturak"]},
+            {"t": "Birinci bacak: 6 × 6 × 40",
+             "d": "Box getir: 6, 6, yükseklik 40. Üstten bakarak oturağın sol ön köşesinin altına koy. "
+                  "Bu bacak doğru.",
+             "stuck": "Bacak oturağın üstünde görünüyorsa yerde olduğuna bak; oturak 40'ta, bacak 0'dan başlar.",
+             "svg": s["iki"]},
+            {"t": "İkinci bacak (tarife uy)",
+             "d": "Birinci bacağı Ctrl + D ile kopyala, yüksekliğini 30 yap. Sağ ön köşenin altına koy.",
+             "stuck": "Bu bacak bilerek kısa. Şimdi düzeltme; hata avında bulacaksın.",
+             "svg": s["kisa"]},
+            {"t": "Üçüncü ve dördüncü bacak (tarife uy)",
+             "d": "Üçüncü bacak: 6, 6, yükseklik 40; siyah koniyle 10 yukarı kaldır, sol arka köşenin altına koy. "
+                  "Dördüncü bacak: 6, 6, yükseklik 40; sağ arka köşenin biraz dışına, yere koy.",
+             "stuck": "Bu iki bacakta da bilerek birer hata var. Group yapma.",
+             "svg": s["hava"]},
+            {"t": "Önden ve yandan bak",
+             "d": "Sağ üstteki küpün FRONT (ön) yüzüne, sonra RIGHT (sağ) yüzüne tıkla. Hangi bacaklar yere "
+                  "değmiyor, hangisi oturağa ulaşmıyor, hangisi dışarıda?",
+             "stuck": "Bulamazsan her bacağı tek tek seç, yüksekliğine ve yerden yüksekliğine bak.",
+             "svg": s["bak"]},
+            {"t": "Hataları yaz",
+             "d": "A4'e üç sütunlu bir tablo çiz: Ne? Nerede? Neden? Bulduğun üç hatayı yaz.",
+             "stuck": "Neden sütununa hatanın taburede ne sorun çıkaracağını yaz: sallanır, devrilir gibi.",
+             "svg": s["yaz"]},
+            {"t": "1. düzeltme: kısa bacak",
+             "d": "Kısa bacağı seç, yüksekliğini 40 yap. Artık oturağa değiyor.",
+             "stuck": "Bacak yukarı doğru uzamadıysa üstteki beyaz kareye tıklayıp 40 yaz.",
+             "svg": s["d1"]},
+            {"t": "2. düzeltme: havadaki bacak",
+             "d": "Havada duran bacağı seç ve klavyede D tuşuna bas. Bacak zemine iner.",
+             "stuck": "İnmediyse önce bacağa bir kez tıklayıp seçtiğinden emin ol.",
+             "svg": s["d2"]},
+            {"t": "3. düzeltme: dışarıdaki bacak",
+             "d": "Oturağı ve dışarıdaki bacağı birlikte seç, Align'a (L) bas. Bacağın olması gereken köşenin "
+                  "iki kenarındaki noktalara tıkla: bacak köşeye hizalanır.",
+             "stuck": "Yanlış noktaya tıklarsan Ctrl + Z ile geri al, öbür kenardaki noktayı dene.",
+             "svg": s["d3"]},
+            {"t": "Group",
+             "d": "Oturağı ve dört bacağı seç, Group'a bas. Taburen tek parça.",
+             "stuck": "Bir parça seçime girmediyse Shift'e basılı tutup ona da tıkla.",
+             "svg": s["grup"]},
+            {"t": "Yeniden dene",
+             "d": "Önden ve yandan yeniden bak. Dört bacak yerde mi, hepsi oturağa değiyor mu, hiçbiri dışarıda "
+                  "değil mi? Tablona “düzeldi” diye işaret koy.",
+             "stuck": "Yeni bir sorun gördüysen onu da tabloya yaz ve düzelt.",
+             "svg": s["dene"]},
+        ],
+        "video": "assets/tasarim-18-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
     SESSIONS.update(_ses15())
     SESSIONS.update(_ses16())
     SESSIONS.update(_ses17())
+    SESSIONS.update(_ses18())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr16(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr17(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr18(svg, box, grid, HANDLE, _ust))
