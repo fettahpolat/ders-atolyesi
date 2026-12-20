@@ -2721,3 +2721,31 @@ ANLAMA = {
   }
  ]
 }
+
+# ---------------------------------------------------------------- TASARIM 13+
+ANLAMA["tasarim-13"] = [
+ {"b": "Modül ve standart ölçü",
+  "s": "Modülün ne olduğunu ve neden hepsinin aynı ölçüde olması gerektiğini anladın mı?",
+  "a": "Modül, tek başına bir parça olan ama başka parçalarla birleşip büyük bir bütünü oluşturan, tekrar eden birimdir. Duvardaki her tuğla bir modüldür; yüzlercesi birleşince duvar olur. Modüllerin birbirine uyması için hepsi aynı ölçüde yapılır; buna standart ölçü denir. Bu derste bütün bloklarını 30 × 15, yükseklik 10 yaptın. Ölçüsü farklı bir blok ötekilerin üstüne tam oturmazdı.",
+  "o": "AA pil, AA yuvası olan her oyuncağa girer. Çünkü bütün AA pillerin ölçüsü aynıdır. Senin bloklarının da hepsi aynı ölçüde olduğu için her biri her birinin üstüne oturur.",
+  "k": "Bir sınıftaki sıraları düşün. Hepsi aynı boyda olduğu için yan yana dizince düz bir sıra olur. Biri çok büyük olsaydı sıra bozulurdu.",
+  "d": {"q": "Modüllerin birbirine uyması için ne gerekir?", "c": ["Hepsinin farklı renk olması", "Hepsinin aynı ölçüde olması", "Hepsinin çok büyük olması"], "r": 1,
+        "n": "Aynı ölçüde yapılan parçalar birbirine tam uyar; buna standart ölçü denir."},
+  "adim": [3, 8, 9]},
+ {"b": "Bağlantı: çıkıntı ve yuva",
+  "s": "Modüllerin birbirine nasıl tutunduğunu anladın mı?",
+  "a": "Modüllerin birbirine tutunduğu yere bağlantı denir. Yapı bloklarında üstte çıkıntılar, altta yuvalar vardır. Alttaki bloğun çıkıntısı üstteki bloğun yuvasına girer, bloklar birbirini tutar. Bu derste bloğunun üstüne 8 × 8, yükseklik 4 olan iki silindir çıkıntı koydun. Silindiri siyah koniyle 10 yukarı kaldırdın, çünkü gövde 10 yüksekliğindeydi ve çıkıntı tam onun üstünden başlamalıydı.",
+  "o": "Yapboz parçalarını düşün: bir parçanın çıkıntısı ötekinin girintisine girer ve ikisi birbirine kilitlenir.",
+  "k": "Çıkıntı bir anahtar, yuva da kilit gibidir. Anahtar kilide girince kapı tutar; çıkıntı yuvaya girince bloklar tutar.",
+  "d": {"q": "Gövdesi 10 yüksek olan bloğun çıkıntısını kaç yukarı kaldırırız?", "c": ["4", "10", "30"], "r": 1,
+        "n": "Çıkıntı gövdenin üst yüzünden başlamalı; gövde 10 yüksek olduğu için 10 yukarı kaldırırız."},
+  "adim": [4, 5, 6, 7, 10]},
+ {"b": "Modülerin gücü",
+  "s": "Modüler bir yapının neden işe yaradığını anladın mı?",
+  "a": "Modüler bir ürünün üç gücü vardır. Bozulan parçayı tek başına değiştirirsin, bütün ürünü atmazsın. Parça ekleyerek ürünü büyütürsün. Aynı parçalarla bambaşka bir şey kurarsın. Bu derste altı blokla merdiven kurdun; sonra bir bloğu silip yerine başka renkte yenisini koydun ve merdiven bozulmadı. Büyük projelerde de işi parçalara bölüp her parçayı ayrı yapmak bu yüzden işe yarar.",
+  "o": "Oyuncak tren rayında parça ekledikçe yol uzar. Bir ray kırılırsa yalnızca onu değiştirirsin. Aynı raylarla daireyi sekize de çevirebilirsin.",
+  "k": "Bir kolyedeki boncuklardan biri kırılırsa sadece o boncuğu değiştirirsin. Boncuk ekleyerek kolyeyi uzatırsın.",
+  "d": {"q": "Modüler bir oyuncağın bir parçası kırılınca ne yaparız?", "c": ["Bütün oyuncağı atarız", "Sadece o parçayı değiştiririz", "Oyuncağı boyarız"], "r": 1,
+        "n": "Modüler üründe kırılan parça tek başına değiştirilir, gerisi yerinde kalır."},
+  "adim": [11, 12]},
+]

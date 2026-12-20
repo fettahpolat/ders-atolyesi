@@ -1132,7 +1132,8 @@ def build_session(skey):
 
   <section class="panel">
     <h3>Bilgisayar görevi</h3>
-    <p><b>Araç:</b> {esc(d['tool'])}</p>
+    <p><b>Araç:</b> {esc(d['tool'])}</p>{f"""
+    <p><b>Uyarlama:</b> {esc(d['uyarlama'])}</p>""" if d.get('uyarlama') else ""}
     <p><b>Çalışmazsa:</b> {backup_html(d)}</p>
   </section>
 

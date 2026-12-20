@@ -40,6 +40,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `kaynak/data.py` | Site ayarları, dersler, oturum içerikleri |
 | `kaynak/robotik_data.py`, `kaynak/robotik_ornekler_data.py` | Bilgi Evleri 1. Seviye aktif 32 oturum ve `SCRATCH ÖRNEKLERİ HAFTA` arşivinden adım adım senaryolu + gerekçeli Scratch rehberleri (`assets/robotik/ornekler/`) |
 | `kaynak/dijital_yz_data.py` | Dijital Dünya 13-16. oturumlar (yapay zekâ ile resim, hikâye, doğru soru, doğru bilgi): sunum, öğrenci sayfası, defter metni; `data.py` sonunda `register_dijital_yz` ile eklenir |
+| `kaynak/tasarim_data.py` | Tasarım Odaklı Düşünme 13. oturum ve sonrası: tahta akışı, öğrenci Tinkercad adım sayfası, defter metni, 4 yıllık yol, `uyarlama` (fiziksel malzeme yerine ne yapıldığı); `data.py` sonunda `register_tasarim` ile eklenir |
+| `kaynak/tasarim_video.py`, `kaynak/video_uret.py` | Tasarım 13+ videolarını üretir (`python3 tasarim_video.py 13`): her sahne SVG çizim + altyazı, cairosvg ile PNG, ffmpeg ile mp4. Gerekenler: `pip install cairosvg`, ffmpeg. Derlemenin (build.py) parçası değildir; video bir kez üretilip `assets/`e konur |
 | `kaynak/anlama_data.py` | Konu kontrolü içeriği (6.17): her oturum için 3 alt konu; soru, ayrıntılı açıklama, örnek, daha basit anlatım, kontrol sorusu, ilgili adımlar. Sıra veritabanındaki `parca` numarasıdır |
 | `kaynak/robotik_yeni_data.py` | Yalnızca girişli öğretmenlere açık 3 yıllık dikey uyumlu Yeni Müfredat Taslağı V2 (`robotik-yeni*.html`) |
 | `kaynak/build.py` | HTML üreticisi; sayfa iskeletleri ve panel CSS'i burada |
@@ -106,6 +108,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `.github/workflows/yayin.yml` | Otomatik yayın ve haftalık bağlantı denetimi |
 | `assets/cocuk-universitesi.png`, `-mark.png` | Çocuk Üniversitesi logosu (altbilgi 240px, başlık 120px yükseklik; kaynak şeffaf PNG'den kırpılıp küçültüldü). Logo `data.py` SITE'tan gelir; başkan adı alanı boşsa altbilgide yazılmaz |
 | `assets/tasarim-12-video.mp4`, `assets/tasarim-12-tinkercad.mp4` | Tasarım Oturum 12 videoları (45 sn, 1280×720, sessiz, altyazılı; Türkçe seslendirme sunucusuna buradan erişilemediği için ses yok, altyazı öğretmen ya da öğrenci tarafından okunur) |
+| `assets/tasarim-NN-video.mp4`, `assets/tasarim-NN-tinkercad.mp4` (13+) | Tasarım 13 ve sonrası: hikâye videosu (tahtada) ve Tinkercad videosu (öğrenci sayfasında); 45 sn, 1280×720, sessiz, altyazılı |
 | `docs/MIMARI.md` | Bu belge |
 
 ## 3. Derleme ve yayın
@@ -1074,7 +1077,7 @@ yoksa Öğrenciler.
   oturum sayfasında (öğrenci köşesinden sonra) "4 yıllık yolda bu ders"
   paneli çıkar; o dersin kartı vurgulanır, altında "Bu oturum neyi
   hazırlıyor?" yazar. `yol` alanı olmayan oturumlarda panel yoktur
-  (şimdilik yalnız `tasarim-12`). Stil: `css/site.css` `.yol-list`, `.yol-bu`.
+  (`tasarim-12` ve `tasarim-13` ve sonrası). Stil: `css/site.css` `.yol-list`, `.yol-bu`.
 
 ### 6.4 Sunum (PDF → tahta)
 
@@ -1397,6 +1400,11 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 8. Açık işler
 
+- Tasarım 13 ve sonrası: öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
+  Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
+  "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
+
 - Konu kontrolü ileride `oturumlar` dışındaki yeni dersler
   (ör. Yeni Müfredat Taslağı) için de yazılabilir; `anlama_data.py`'de olmayan oturumda kontrol çıkmaz.
 
@@ -1438,6 +1446,14 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 13: LEGO ve Yapı Blokları ile Modüler Tasarım** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/video_uret.py`, `kaynak/anlama_data.py`, `kaynak/build.py` oturum sayfasında
+  "Uyarlama" satırı): tahta akışı (modül, standart ölçü, çıkıntı-yuva bağlantısı, modülerin gücü), 45 sn
+  altyazılı hikâye videosu, Tinkercad'de kendi yapı bloğunu tasarlayıp Ctrl + D ile çoğaltarak merdiven kurma
+  (12 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), konu kontrolü (3 alt konu), sınıf defteri metni.
+  Sınıfta LEGO olmadığı için bloklar Tinkercad'de tasarlanır. Araç sütunu "—" yerine Tinkercad.
+  Öğretmen notu ve 20 Kahoot sorusu gizli dosyada, veritabanına yüklenmedi (8).
 
 - **2026-12-19** · **Konu kontrolü: öğrenci öğrenene kadar** (`supabase/25_konu_anlama.sql` canlıda,
   `js/anlama.js`, `kaynak/anlama_data.py`, `anlama.json`, `kaynak/build.py` öğrenci sayfası son kartı ve oturum

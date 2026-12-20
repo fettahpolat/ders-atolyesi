@@ -52,7 +52,7 @@ COURSES = {
             ("Prototip Geliştirme", [
                 (11, "Maket ve Prototip Nedir? Düşük Sadakatli Modeller", "Tinkercad", "hazir"),
                 (12, "Karton ve Mukavva ile Üretim", "Tinkercad", "hazir"),
-                (13, "LEGO ve Yapı Blokları ile Modüler Tasarım", "—", "sirada"),
+                (13, "LEGO ve Yapı Blokları ile Modüler Tasarım", "Tinkercad", "sirada"),
                 (14, "Geri Dönüştürülebilir Malzemelerle Sürdürülebilir Tasarım", "Tinkercad", "sirada"),
                 (15, "İlk Prototip Sunumu: Asansör Konuşması", "Mentimeter", "sirada"),
             ]),
@@ -1573,3 +1573,5 @@ register_robotik(COURSES, SESSIONS, STUDENT)
 from dijital_yz_data import register_dijital_yz
 register_dijital_yz(SESSIONS, STUDENT, _ekran)
 
+from tasarim_data import register_tasarim
+register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust)
