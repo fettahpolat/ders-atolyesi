@@ -1446,7 +1446,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-26): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+- Tasarım 13 ve sonrası (şimdilik 13-27): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1492,6 +1492,14 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 27: Kullanıcı Araştırması ve Empati Haritası** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (kullanıcı araştırması, açık uçlu soru, empati
+  haritası, kullanıcı ölçüleri), 45 sn "Mert Soruyor" videosu, ikili görüşme ve ölçü (cetvel ya da A4'ün 21 cm'lik
+  kenarı), Tinkercad'de gerçek ölçü (1 birim = 1 mm): örnek şişeler pet Ø65×200, matara Ø75×250, termos Ø85×260
+  ve sıra kenarı Box 200×100×25, Ruler ile kontrol (`_sise_on`, `_empati_harita`; 13 adımlı öğrenci sayfası + 45 sn
+  Tinkercad videosu), A4 empati haritası ve ihtiyaç listesi, konu kontrolü, defter metni. Miro yerine A4 ve
+  Tinkercad. Ölçüler örnek olarak verildi; öğrenci kendi sınıfında ölçer. Öğretmen notu gizli dosyada (8).
 
 - **2026-12-20** · **Tasarım Oturum 26: Proje Seçimi ve Problem Tanımı** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): Büyük Tasarım Projesi (26-34) başladı. Örnek proje

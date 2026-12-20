@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1069,7 +1069,88 @@ def v26_tinkercad():
          "A4'e problem tanımını yaz ve bunu\n“Nasıl yapabiliriz?” sorusuna çevir."),
     ]
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad)}
+
+# ---------------------------------------------------------------- 27
+
+def _siseler_v(x, yb, k=1.0, aralik=60, etiket=True, adet=3, vurgu=None):
+    s = ""
+    for i, (tur, cap, boy, f, c, ad) in enumerate(_SISELER27[:adet]):
+        s += _sise_on(x, yb, cap, boy, k, tur, f, c, 5)
+        if etiket:
+            s += tx(x + cap * k / 2, yb + 46, f"Ø{cap} × {boy}", 26, c, True)
+        if vurgu == i:
+            s += kutu(x - 14, yb - boy * k - 14, cap * k + 28, boy * k + 28, "#dc2626", 5, "none", "14 10")
+        x += cap * k + aralik
+    return s
+
+
+def v27_hikaye():
+    zem = cizgi(80, 470, 1200, 470, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Mert", "Soruyor")), (1, _siseler_v(520, 470, 0.45, 30, False))],
+         "Mert sorununu yaşayan arkadaşlarını tanımak istiyor."),
+        (S, [(0, zem), (0, _ins(400, 470, 2.0, "#2563eb", 7)), (0.2, tx(400, 520, "Mert", 26, "#2563eb", True)),
+             (0, _ins(880, 470, 2.0, "#15803d", 7)), (0.2, tx(880, 520, "Elif", 26, "#15803d", True)),
+             (0.6, _balon(170, 40, 470, 100, 380, 200, "#2563eb", 5)), (0.8, tx(405, 102, "Şişe yuvası ister misin?", 30, "#2563eb", True)),
+             (2.0, _balon(800, 60, 200, 90, 880, 200, "#15803d", 5)), (2.2, tx(900, 118, "Evet.", 34, "#15803d", True)),
+             (3.2, tx(400, 250, "?", 60, "#dc2626", True))],
+         "İlk sorusu “evet” ya da “hayır” ile bitti.\nMert hiçbir şey öğrenemedi."),
+        (S, [(0, zem), (0, _ins(260, 470, 1.8, "#2563eb", 7)), (0, _ins(700, 470, 1.8, "#15803d", 7)), (0, _ins(1060, 470, 1.8, "#dc2626", 7)),
+             (0.2, _balon(60, 30, 400, 100, 250, 220, "#2563eb", 5)), (0.4, tx(260, 90, "Şişeni nereye koyuyorsun?", 23, "#2563eb", True)),
+             (1.4, _balon(480, 160, 430, 100, 690, 250, "#15803d", 5)), (1.6, tx(695, 205, "Yere koyuyorum, ama", 26, "#15803d", True)),
+             (1.6, tx(695, 240, "ayağım çarpıp deviriyor.", 26, "#15803d", True)),
+             (2.8, _balon(860, 30, 390, 100, 1050, 220, "#dc2626", 5)), (3.0, tx(1055, 75, "Termosum hiçbir", 26, "#dc2626", True)),
+             (3.0, tx(1055, 110, "yere sığmıyor!", 26, "#dc2626", True))],
+         "Sonra açık uçlu sordu: “Şişeni nereye koyuyorsun?”\nArkadaşları anlattıkça anlattı."),
+        (S, [(0, _empati_harita(220, 40, 840, 460, None, 26, 30)),
+             (0.6, tx(250, 140, "“Şişem hep devriliyor.”", 28, "#111", False, "start")),
+             (1.2, tx(1030, 140, "“Bilgisayar bozulursa?”", 28, "#111", False, "end")),
+             (1.8, tx(250, 370, "şişeyi yere koyuyor", 28, "#111", False, "start")),
+             (2.4, tx(1030, 370, "korkuyor, sıkılıyor", 28, "#111", False, "end"))],
+         "Öğrendiklerini empati haritasına yerleştirdi:\nne söylüyor, düşünüyor, yapıyor, hissediyor?"),
+        (S, [(0, zem), (0.3, _siseler_v(360, 470, 1.25, 90, True, 1)), (1.0, _siseler_v(360, 470, 1.25, 90, True, 2)),
+             (1.7, _siseler_v(360, 470, 1.25, 90, True, 3)), (2.8, _siseler_v(360, 470, 1.25, 90, True, 3, 2)),
+             (3.0, tx(1100, 200, "en kalın!", 34, "#dc2626", True))],
+         "Arkadaşlarının şişelerini ölçtü.\nZeynep'in termosu en kalın şişeydi: 85 mm."),
+        (S, [(0, kutu(260, 40, 760, 330, "#b45309", 6, "#fff", None, 14)), (0.2, tx(300, 100, "Tasarımım şunları yapmalı:", 34, "#b45309", True, "start"))] +
+            [(0.6 + i * 0.5, tx(300, 165 + i * 55, "☐ " + q, 30, "#111", False, "start")) for i, q in
+             enumerate(("şişeyi klavyeden uzakta tutmalı", "şişe devrilmemeli", "85 mm'lik termosu da almalı", "şişe kolay alınıp konmalı"))] +
+            [(2.8, tx(640, 450, "Önce kullanıcıyı dinle, sonra tasarla.", 40, "#16a34a", True))],
+         "Notlarından ihtiyaç listesini çıkardı.\nÖnce kullanıcıyı dinle, sonra tasarla."),
+    ]
+
+
+def v27_tinkercad():
+    zem = cizgi(160, 470, 1120, 470, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Kullanıcılarımın Şişeleri", "gerçek ölçü: 1 birim = 1 mm"))],
+         "Kullanıcıların şişelerini gerçek ölçüleriyle yapacağız."),
+        (S, [(0, tx(640, 45, "1. ÖLÇÜ AL", 30, "#111", True)), (0.2, kutu(300, 110, 380, 380, "#111", 5, "#fff")),
+             (0.2, tx(490, 98, "A4 kısa kenar = 21 cm", 24, "#7d746a", True, "middle")),
+             (0.6, daire(490, 270, 95, "#15803d", 6, "#bbf7d0")),
+             (1.4, cizgi(395, 140, 395, 475, "#dc2626", 4, "10 8")), (1.6, cizgi(585, 140, 585, 475, "#dc2626", 4, "10 8")),
+             (2.2, ok(410, 440, 570, 440, "#dc2626", 4)), (2.2, ok(570, 440, 410, 440, "#dc2626", 4)),
+             (2.4, tx(490, 425, "7,5 cm", 28, "#dc2626", True)), (3.2, tx(950, 280, "7,5 cm = 75 mm", 34, "#16a34a", True))],
+         "Şişeyi A4'e koy, iki yanını işaretle, cetvelle ölç.\nSantimetreyi 10 ile çarp: milimetre olur."),
+        (S, [(0, tx(640, 45, "2. ŞİŞELER: CYLINDER", 30, "#111", True)), (0, zem),
+             (0.4, _siseler_v(360, 470, 1.25, 90, True, 1)), (1.4, _siseler_v(360, 470, 1.25, 90, True, 2)),
+             (2.4, _siseler_v(360, 470, 1.25, 90, True, 3))],
+         "Pet şişe 65 × 200, matara 75 × 250,\ntermos 85 × 260 (örnek ölçüler)."),
+        (S, [(0, tx(640, 45, "3. RULER + SIRA KENARI", 30, "#111", True)), (0, zem), (0, _siseler_v(180, 470, 1.25, 90, True, 3)),
+             (0.8, cizgi(535, 110, 641, 110, "#b45309", 5)), (0.8, cizgi(535, 96, 535, 124, "#b45309", 5)), (0.8, cizgi(641, 96, 641, 124, "#b45309", 5)),
+             (1.0, tx(588, 88, "85", 30, "#b45309", True)),
+             (2.0, kutu(800, 440, 300, 30, "#111", 5, "#d6d3d1")), (2.4, tx(950, 410, "sıra: Box 200 × 100 × 25", 26, "#111", True))],
+         "Ruler ile ölçüleri kontrol et.\nSıra kenarı: Box 200 × 100 × 25."),
+        (S, [(0, tx(640, 45, "4. EMPATİ HARİTASI", 30, "#111", True)), (0.3, _empati_harita(240, 80, 800, 420, _EMPATI27, 26, 30))],
+         "A4'ü dört kutuya böl, görüşme notlarını\nsöylüyor, düşünüyor, yapıyor, hissediyor kutularına yaz."),
+        (S, [(0, tx(640, 45, "5. İHTİYAÇ LİSTESİ", 30, "#111", True)), (0.2, kutu(240, 90, 800, 360, "#b45309", 6, "#fff", None, 14)),
+             (0.4, tx(280, 150, "Tasarımım şunları yapmalı:", 32, "#b45309", True, "start"))] +
+            [(0.8 + i * 0.5, tx(280, 215 + i * 58, "☐ " + q, 28, "#111", False, "start")) for i, q in
+             enumerate(("şişeyi klavyeden uzakta tutmalı", "şişe devrilmemeli", "85 mm'lik termosu da almalı", "şişe kolay alınıp konmalı"))],
+         "Görüşmeden ve ölçülerden en az dört madde çıkar.\nŞişe modellerini silme, testte kullanacağız."),
+    ]
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

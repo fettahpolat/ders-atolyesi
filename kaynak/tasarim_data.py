@@ -4356,6 +4356,339 @@ def _ogr26(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 27
+# Örnek kullanıcı şişeleri (örnek ölçüler, mm): pet Ø65×200, matara Ø75×250, termos Ø85×260.
+_SISELER27 = (("pet", 65, 200, "#bfdbfe", "#1d4ed8", "Can'ın pet şişesi"),
+              ("matara", 75, 250, "#bbf7d0", "#15803d", "Elif'in matarası"),
+              ("termos", 85, 260, "#fecaca", "#dc2626", "Zeynep'in termosu"))
+
+
+def _sise_on(x, yb, cap, boy, k=1.0, tur="pet", fill="#bfdbfe", col="#1d4ed8", lw=4):
+    """Önden gerçek ölçülü şişe; x sol kenar, yb taban."""
+    W = cap * k
+    if tur == "pet":
+        g, o, b = boy * 0.72 * k, boy * 0.14 * k, boy * 0.14 * k
+        n = W * 0.45
+        return (f'<rect x="{x:.1f}" y="{yb - g:.1f}" width="{W:.1f}" height="{g:.1f}" rx="{W * 0.12:.1f}" fill="{fill}" stroke="{col}" stroke-width="{lw}"/>'
+                f'<path d="M {x:.1f} {yb - g:.1f} L {x + (W - n) / 2:.1f} {yb - g - o:.1f} L {x + (W + n) / 2:.1f} {yb - g - o:.1f} '
+                f'L {x + W:.1f} {yb - g:.1f} Z" fill="{fill}" stroke="{col}" stroke-width="{lw}"/>'
+                f'<rect x="{x + (W - n) / 2:.1f}" y="{yb - g - o - b:.1f}" width="{n:.1f}" height="{b:.1f}" fill="{col}" stroke="{col}" stroke-width="{lw}"/>')
+    if tur == "matara":
+        g, b = boy * 0.88 * k, boy * 0.12 * k
+        n = W * 0.6
+        return (f'<rect x="{x:.1f}" y="{yb - g:.1f}" width="{W:.1f}" height="{g:.1f}" rx="{W * 0.2:.1f}" fill="{fill}" stroke="{col}" stroke-width="{lw}"/>'
+                f'<rect x="{x + (W - n) / 2:.1f}" y="{yb - g - b:.1f}" width="{n:.1f}" height="{b:.1f}" rx="4" fill="{col}" stroke="{col}" stroke-width="{lw}"/>')
+    g, b = boy * 0.82 * k, boy * 0.18 * k
+    return (f'<rect x="{x:.1f}" y="{yb - g:.1f}" width="{W:.1f}" height="{g:.1f}" fill="{fill}" stroke="{col}" stroke-width="{lw}"/>'
+            f'<rect x="{x - 2:.1f}" y="{yb - g - b:.1f}" width="{W + 4:.1f}" height="{b:.1f}" fill="{col}" stroke="{col}" stroke-width="{lw}"/>')
+
+
+def _siseler27(x, yb, k=1.0, aralik=40, etiket=True, size=15):
+    s = ""
+    for tur, cap, boy, f, c, ad in _SISELER27:
+        s += _sise_on(x, yb, cap, boy, k, tur, f, c)
+        if etiket:
+            s += _t(round(x + cap * k / 2, 1), yb + size + 8, f"Ø{cap} × {boy}", size, c, True)
+        x += cap * k + aralik
+    return s
+
+
+def _empati_harita(x, y, w, h, yazi=None, size=15, baslik=17):
+    """2 × 2 empati haritası: Söylüyor, Düşünüyor, Yapıyor, Hissediyor; ortada kullanıcı."""
+    ad = (("Söylüyor", "#2563eb"), ("Düşünüyor", "#7c3aed"), ("Yapıyor", "#16a34a"), ("Hissediyor", "#dc2626"))
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+         f'<line x1="{x + w / 2}" y1="{y}" x2="{x + w / 2}" y2="{y + h}" stroke="#111" stroke-width="3"/>'
+         f'<line x1="{x}" y1="{y + h / 2}" x2="{x + w}" y2="{y + h / 2}" stroke="#111" stroke-width="3"/>')
+    for i, (a, c) in enumerate(ad):
+        sag = i % 2 == 1
+        tx_ = x + w - 12 if sag else x + 12
+        cy = y + (i // 2) * h / 2
+        an = "end" if sag else "start"
+        s += _t(round(tx_, 1), round(cy + baslik + 8, 1), a, baslik, c, True, an)
+        if yazi:
+            for j, satir in enumerate(yazi[i]):
+                s += _t(round(tx_, 1), round(cy + baslik + 14 + (j + 1) * (size + 6), 1), satir, size, "#111", False, an)
+    s += (f'<circle cx="{x + w / 2}" cy="{y + h / 2}" r="{min(w, h) * 0.11:.0f}" fill="#fef3c7" stroke="#111" stroke-width="4"/>'
+          + _insan(x + w / 2, y + h / 2 + min(w, h) * 0.08, min(w, h) * 0.0016, "#111", 3))
+    return s
+
+
+_EMPATI27 = ((["“Şişem hep", "devriliyor.”"], ["“Bilgisayar", "bozulursa?”"]),
+             (["şişeyi yere", "koyuyor"], ["korkuyor,", "sıkılıyor"]))
+_EMPATI27 = (_EMPATI27[0][0], _EMPATI27[0][1], _EMPATI27[1][0], _EMPATI27[1][1])
+
+SVG["kullanici_arastirma"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kullanıcı araştırması: gözlem ve görüşme">'
+    + '<rect x="20" y="20" width="200" height="190" rx="12" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + '<rect x="250" y="20" width="200" height="190" rx="12" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + '<circle cx="105" cy="95" r="34" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="105" cy="95" r="12" fill="#111"/>'
+    + '<path d="M 60 95 Q 105 45 150 95 Q 105 145 60 95 Z" fill="none" stroke="#111" stroke-width="4"/>'
+    + _t(120, 175, "gözlem", 18, "#0e7490", True) + _t(120, 198, "ne yapıyor?", 14, "#7d746a")
+    + _insan(315, 150, 0.55, "#2563eb", 4) + _insan(395, 150, 0.55, "#16a34a", 4)
+    + _balon(300, 40, 70, 34, 315, 85, "#2563eb", 3) + _t(335, 63, "?", 20, "#2563eb", True)
+    + _t(350, 175, "görüşme", 18, "#7c3aed", True) + _t(350, 198, "ne diyor?", 14, "#7d746a")
+    + '</svg>')
+
+SVG["iyi_soru"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Açık uçlu soru ve evet-hayır sorusu">'
+    + '<rect x="20" y="20" width="430" height="85" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>'
+    + _t(40, 52, "✗ “Şişe yuvası ister misin?”", 17, "#dc2626", True, "start")
+    + _t(40, 84, "→ “Evet.” (Hiçbir şey öğrenmedik.)", 16, "#111", False, "start")
+    + '<rect x="20" y="120" width="430" height="95" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'
+    + _t(40, 152, "✓ “Şişeni derste nereye koyuyorsun?”", 17, "#16a34a", True, "start")
+    + _t(40, 186, "→ “Yere koyuyorum, ama ayağım çarpıyor.”", 16, "#111", False, "start")
+    + '</svg>')
+
+SVG["empati_haritasi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Empati haritası: söylüyor, düşünüyor, yapıyor, hissediyor">'
+    + _empati_harita(25, 10, 420, 210, _EMPATI27, 14, 16) + '</svg>')
+
+SVG["kullanici_olcu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kullanıcıların şişeleri farklı ölçülerde">'
+    + '<line x1="20" y1="200" x2="450" y2="200" stroke="#8a8378" stroke-width="3"/>'
+    + _siseler27(70, 200, 0.58, 60, True, 14)
+    + _t(235, 24, "tasarım en büyüğüne de uymalı", 16, "#b45309", True)
+    + '</svg>')
+
+SVG["gorusme_karti"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Görüşme soruları kartı">'
+    + '<rect x="25" y="12" width="420" height="206" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>'
+    + _t(45, 45, "Görüşme soruları", 17, "#7c3aed", True, "start")
+    + "".join(_t(45, 82 + i * 34, f"{i + 1}. {q}", 15, "#111", False, "start")
+              for i, q in enumerate(("Şişeni derste nereye koyuyorsun?", "Şişen hiç devrildi mi? Ne oldu?",
+                                     "Şişen ne büyüklükte? Ölçebilir miyim?", "Sence en zor yanı ne?")))
+    + '</svg>')
+
+SVG["siseler_tinkercad"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tinkercad’de kullanıcıların şişeleri ve sıra kenarı">'
+    + '<line x1="20" y1="200" x2="450" y2="200" stroke="#8a8378" stroke-width="3"/>'
+    + _siseler27(30, 200, 0.6, 45, True, 12)
+    + '<rect x="290" y="185" width="150" height="15" fill="#d6d3d1" stroke="#111" stroke-width="3"/>'
+    + _t(365, 172, "sıra 25 kalın", 13, "#111", True)
+    + '</svg>')
+
+
+def _s27(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    kart = lambda ic, alt: svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' + ic, alt=alt)
+    S1 = lambda i, x: _sise_on(x, 300, _SISELER27[i][1], _SISELER27[i][2], 0.85, _SISELER27[i][0], _SISELER27[i][3], _SISELER27[i][4])
+    hepsi = S1(0, 80) + S1(1, 175) + S1(2, 280)
+    return {
+        "ac": s13["ac"],
+        "yeni": svg(G + '<rect x="30" y="20" width="350" height="44" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                    _t(48, 50, "Buyuk Proje - Kullanici", 22, "#111", True, "start") + _ok(450, 42, 390, 42, "#16a34a", 6) +
+                    _t(520, 50, "yeni ad", 20, "#16a34a", True), alt="Yeni tasarımın adı"),
+        "sorular": kart(_t(55, 70, "Görüşme soruları", 24, "#7c3aed", True, "start") +
+                        "".join(_t(55, 125 + i * 48, f"{i + 1}. {q}", 20, "#111", False, "start")
+                                for i, q in enumerate(("Şişeni derste nereye koyuyorsun?", "Şişen hiç devrildi mi? Ne oldu?",
+                                                       "Şişen ne büyüklükte? Ölçebilir miyim?", "Sence en zor yanı ne?"))),
+                        "Görüşme soruları"),
+        "gorusme": svg(_insan(200, 300, 1.1, "#2563eb", 6) + _insan(440, 300, 1.1, "#16a34a", 6) +
+                       _balon(90, 30, 220, 80, 200, 150, "#2563eb", 4) + _t(200, 78, "Nereye koyuyorsun?", 17, "#2563eb", True) +
+                       _balon(350, 30, 220, 80, 440, 150, "#16a34a", 4) + _t(460, 78, "Yere, ama...", 17, "#16a34a", True) +
+                       '<rect x="250" y="230" width="130" height="80" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                       "".join(f'<line x1="262" y1="{y}" x2="368" y2="{y}" stroke="#cfc6b8" stroke-width="3"/>' for y in (255, 275, 295)),
+                       alt="Sıra arkadaşıyla görüşme"),
+        "olcu": svg('<rect x="60" y="40" width="300" height="270" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                    _t(210, 30, "A4 kısa kenar = 21 cm", 18, "#7d746a", True) +
+                    '<circle cx="210" cy="165" r="70" fill="#bbf7d0" stroke="#15803d" stroke-width="5"/>' +
+                    '<line x1="140" y1="292" x2="140" y2="85" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/>' +
+                    '<line x1="280" y1="292" x2="280" y2="85" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/>' +
+                    _ok(150, 285, 270, 285, "#dc2626", 4) + _ok(270, 285, 150, 285, "#dc2626", 4) +
+                    _t(210, 278, "7,5 cm", 18, "#dc2626", True) +
+                    _t(490, 140, "Şişeyi kâğıda koy,", 18, "#111") + _t(490, 168, "iki yanını işaretle,", 18, "#111") +
+                    _t(490, 196, "arasını cetvelle ölç.", 18, "#111") + _t(490, 240, "Boyunu da ölç.", 18, "#16a34a", True),
+                    alt="Şişenin çapını ölçmek"),
+        "pet": svg(G + S1(0, 280) + _t(470, 150, "Cylinder", 20, "#111", True) + _t(470, 178, "65 × 65 × 200", 20, "#1d4ed8", True) +
+                   _t(150, 150, "1 birim = 1 mm", 20, "#16a34a", True), alt="Pet şişe"),
+        "matara": svg(G + S1(0, 120) + S1(1, 260) + _t(500, 150, "Cylinder", 20, "#111", True) +
+                      _t(500, 178, "75 × 75 × 250", 20, "#15803d", True), alt="Matara"),
+        "termos": svg(G + hepsi + _t(500, 150, "Cylinder", 20, "#111", True) + _t(500, 178, "85 × 85 × 260", 20, "#dc2626", True),
+                      alt="Termos"),
+        "cetvel": svg(G + hepsi + '<line x1="280" y1="70" x2="352" y2="70" stroke="#b45309" stroke-width="4"/>' +
+                      '<line x1="280" y1="60" x2="280" y2="80" stroke="#b45309" stroke-width="4"/>' +
+                      '<line x1="352" y1="60" x2="352" y2="80" stroke="#b45309" stroke-width="4"/>' +
+                      _t(316, 55, "85", 20, "#b45309", True) + _t(510, 150, "Ruler (cetvel)", 20, "#b45309", True) +
+                      _t(510, 178, "ölçüleri kontrol et", 18, "#7d746a"), alt="Ruler ile ölçmek"),
+        "sira": svg(G + hepsi + '<rect x="400" y="280" width="200" height="20" fill="#d6d3d1" stroke="#111" stroke-width="4"/>' +
+                    _t(500, 240, "sıra kenarı", 20, "#111", True) + _t(500, 266, "Box 200 × 100 × 25", 18, "#7d746a"),
+                    alt="Sıra kenarı"),
+        "sirala": svg(G + hepsi + '<rect x="270" y="60" width="92" height="245" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 7"/>' +
+                      _t(500, 130, "en kalın şişe:", 20, "#dc2626", True) + _t(500, 158, "termos, 85 mm", 20, "#111") +
+                      _t(500, 200, "yuva buna da", 18, "#b45309", True) + _t(500, 224, "uymalı", 18, "#b45309", True),
+                      alt="En kalın şişe"),
+        "harita": svg(_empati_harita(30, 20, 580, 300, _EMPATI27, 19, 21), alt="Empati haritası"),
+        "ihtiyac": kart(_t(55, 70, "Tasarımım şunları yapmalı:", 23, "#b45309", True, "start") +
+                        "".join(_t(55, 125 + i * 48, "☐ " + q, 20, "#111", False, "start")
+                                for i, q in enumerate(("şişeyi klavyeden uzakta tutmalı", "şişe devrilmemeli",
+                                                       "85 mm'lik termosu da almalı", "şişe kolay alınıp konmalı"))),
+                        "İhtiyaç listesi"),
+    }
+
+
+def _ses27():
+    return {"tasarim-27": {
+        "course": "tasarim", "no": 27,
+        "title": "Kullanıcı Araştırması ve Empati Haritası",
+        "aim": "Projenin kullanıcılarını gözlem ve açık uçlu sorularla araştırmak, öğrendiklerini empati haritasına "
+               "yerleştirmek ve kullanıcıların eşyalarını ölçerek tasarımın uyması gereken koşulları yazmak; "
+               "Tinkercad'de kullanıcıların şişelerini gerçek ölçüleriyle modellemek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Miro panosu yerine empati haritası A4'e çizilir; kullanıcıların eşyaları "
+                    "Tinkercad'de gerçek ölçüleriyle modellenir.",
+        "backup": "Tinkercad açılmazsa şişeler A4'e önden ve ölçekli çizilir (1 cm = 1 kare gibi); en kalını "
+                  "işaretlenir. Görüşme, empati haritası ve ihtiyaç listesi aynen yapılır.",
+        "notebook": {
+            "kazanim": "Projesinin kullanıcılarını gözlem ve açık uçlu sorularla araştırır. Öğrendiklerini empati "
+                       "haritasıyla düzenler ve kullanıcı ölçülerinden tasarım koşulları çıkarır.",
+            "etkinlik": "Kullanıcı araştırması, iyi soru, empati haritası ve kullanıcı ölçüleri konuşuldu. İkili "
+                        "görüşme yapıldı, şişeler ölçüldü ve Tinkercad'de gerçek ölçüleriyle modellendi.",
+        },
+        "yol": ("4. yılda büyük projede kullanıcıyla görüşmek ve ölçü almak ilk iş olacak. Bugün doğru soruyu sormayı "
+                "ve dinlediğini düzenlemeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Kullanıcını tanıyor musun?",
+             "lead": "Geçen hafta bir sorun seçtik. Ama o sorunu yaşayan kişiyi gerçekten tanıyor muyuz? Ne diyor, ne "
+                     "yapıyor, ne hissediyor, eşyaları ne büyüklükte?",
+             "question": "Sorununu yaşayan kişiye hangi soruyu sormak isterdin?",
+             "link": "Empati haftalarında kullanıcının yerine geçmeyi öğrenmiştik. Bugün bunu kendi projemizde yapıyoruz.",
+             "svg": SVG["kullanici_olcu"]},
+            {"kind": "kavram", "no": 1, "name": "Kullanıcı Araştırması",
+             "definition": "Kullanıcı araştırması, tasarımı kullanacak kişileri tanımak için yaptığımız çalışmadır. İki "
+                           "yolu var: gözlem (ne yaptığına bakmak) ve görüşme (ne düşündüğünü sormak).",
+             "examples": ["Gözlem: derste arkadaşların şişelerini nereye koyuyor?",
+                          "Görüşme: “Şişen hiç devrildi mi? Ne oldu?”"],
+             "ask": "Gözlem ile görüşme arasındaki fark ne?", "svg": SVG["kullanici_arastirma"]},
+            {"kind": "kavram", "no": 2, "name": "İyi Soru",
+             "definition": "İyi soru açık uçludur: cevabı “evet” ya da “hayır” değildir, kullanıcının anlatmasını sağlar. "
+                           "“Nasıl, ne zaman, nerede, neden” ile başlayan sorular kullanıcıyı konuşturur.",
+             "examples": ["Kötü: “Şişe yuvası ister misin?” Cevap “evet”; hiçbir şey öğrenmedik.",
+                          "İyi: “Şişeni derste nereye koyuyorsun?” Cevap: “Yere, ama ayağım çarpıyor.”"],
+             "ask": "“Şişen büyük mü?” sorusunu nasıl açık uçlu yaparsın?", "svg": SVG["iyi_soru"]},
+            {"kind": "kavram", "no": 3, "name": "Empati Haritası",
+             "definition": "Empati haritası, kullanıcıdan öğrendiklerimizi dört kutuya yerleştirdiğimiz bir çizimdir: "
+                           "ne söylüyor, ne düşünüyor, ne yapıyor, ne hissediyor.",
+             "examples": ["Söylüyor: “Şişem hep devriliyor.” Düşünüyor: “Bilgisayar bozulursa?”",
+                          "Yapıyor: şişeyi yere koyuyor. Hissediyor: korkuyor, sıkılıyor."],
+             "ask": "Bir kullanıcının ne hissettiğini nasıl anlayabiliriz?", "svg": SVG["empati_haritasi"]},
+            {"kind": "kavram", "no": 4, "name": "Kullanıcı Ölçüleri",
+             "definition": "Tasarımın kullanıcıya uyması için onun eşyalarını ölçeriz. Kullanıcıların eşyaları farklı "
+                           "büyüklükte olabilir; tasarım en büyüğüne de uymalıdır.",
+             "examples": ["Can'ın pet şişesi 6,5 cm, Elif'in matarası 7,5 cm, Zeynep'in termosu 8,5 cm genişliğinde "
+                          "(örnek ölçüler).",
+                          "Yuva yalnız pet şişeye göre yapılırsa termos sığmaz."],
+             "ask": "Neden yalnız kendi şişemizi ölçmek yetmez?", "svg": SVG["kullanici_olcu"]},
+            {"kind": "video", "title": "Mert Soruyor",
+             "note": "İzlerken bakın: Mert'in ilk sorusu neden işe yaramadı, sonra ne değiştirdi?",
+             "ask": "Mert görüşmelerden ne öğrendi?"},
+            {"kind": "gorev", "no": 1, "title": "Görüşme ve Ölçü",
+             "steps": ["A4'e dört açık uçlu görüşme sorusu yaz.",
+                       "Sıra arkadaşınla görüş: o kullanıcı, sen tasarımcı; sonra yer değiştirin.",
+                       "Cevapları kısa notlarla yaz.",
+                       "Arkadaşının şişesini ölç: genişliği ve boyu (cetvel ya da A4'ün 21 cm'lik kısa kenarı).",
+                       "Sıranın kalınlığını da ölç."],
+             "svg": SVG["gorusme_karti"],
+             "note": "Sözünü kesme; kullanıcı konuşsun, sen yaz."},
+            {"kind": "gorev", "no": 2, "title": "Şişeler ve Empati Haritası",
+             "steps": ["Tinkercad'de “Buyuk Proje - Kullanici” adlı yeni tasarım aç (1 birim = 1 mm).",
+                       "Şişeleri gerçek ölçüleriyle yap: Cylinder 65 × 200, 75 × 250, 85 × 260.",
+                       "Sıra kenarı: Box 200 × 100 × 25; Ruler ile ölçüleri kontrol et.",
+                       "A4'e empati haritasını çiz ve görüşme notlarını yerleştir.",
+                       "İhtiyaç listesini yaz: tasarımım şunları yapmalı…"],
+             "svg": SVG["siseler_tinkercad"],
+             "note": "Örnek ölçüler yerine kendi sınıfında ölçtüğün sayıları kullan."},
+            {"kind": "kontrol",
+             "items": ["En az dört açık uçlu soru sordum.",
+                       "Empati haritasının dört kutusunu doldurdum.",
+                       "Şişeleri gerçek ölçüleriyle Tinkercad'de yaptım.",
+                       "İhtiyaç listemde en büyük eşyayı da düşündüm."],
+             "extra": "Erken bitirdiysen: bir kullanıcı kartı hazırla: adı, yaşı, şişesi, en büyük derdi ve bir sözü."},
+            {"kind": "gunluk",
+             "question": "Görüşmede seni en çok şaşırtan cevap hangisiydi? Tasarımını nasıl değiştirebilir?",
+             "closing": "Son söz: Önce kullanıcıyı dinle, sonra tasarla."},
+        ],
+        "kahoot": {"title": "Oturum 27 - Kullanıcı Araştırması ve Empati Haritası", "count": 20, "url": ""},
+        "video": "assets/tasarim-27-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr27(svg, box, grid, HANDLE, _ust):
+    s = _s27(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-27": {
+        "title": "Tinkercad'de Kullanıcılarımın Şişeleri",
+        "intro": "Bugün kullanıcılarını araştıracaksın. Önce sıra arkadaşınla görüşüp şişesini ölçeceksin. Sonra "
+                 "Tinkercad'de şişeleri gerçek ölçüleriyle yapacak, empati haritanı ve ihtiyaç listeni yazacaksın. "
+                 "Örnekteki ölçüler yerine kendi ölçtüklerini kullanabilirsin. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni tasarım",
+             "d": "Yeni bir 3B tasarım oluştur ve adını “Buyuk Proje - Kullanici” yap. Bundan sonra gerçek ölçüyle "
+                  "çalışıyoruz: Tinkercad'de 1 birim 1 milimetredir.",
+             "stuck": "Geçen haftaki tasarımı silme; ikisi de projenin parçası.",
+             "svg": s["yeni"]},
+            {"t": "Görüşme soruları",
+             "d": "A4'e dört açık uçlu soru yaz. Örnek: Şişeni derste nereye koyuyorsun? Şişen hiç devrildi mi, ne oldu? "
+                  "Şişen ne büyüklükte? Sence en zor yanı ne?",
+             "stuck": "Sorunun cevabı “evet” ya da “hayır” olabiliyorsa başına “nasıl”, “nerede” ya da “neden” ekle.",
+             "svg": s["sorular"]},
+            {"t": "Görüşme",
+             "d": "Sıra arkadaşın kullanıcı, sen tasarımcısın. Sorularını sor, cevapları kısa notlarla yaz. Sonra yer "
+                  "değiştirin. Kendi sorunun başkaysa kendi kullanıcını düşünerek sor.",
+             "stuck": "Arkadaşın kısa cevap verirse “Biraz daha anlatır mısın?” de.",
+             "svg": s["gorusme"]},
+            {"t": "Ölçü al",
+             "d": "Arkadaşının şişesini A4'ün üstüne koy, iki yanını kalemle işaretle ve arasını cetvelle ölç. Cetvel "
+                  "yoksa A4'ün kısa kenarının 21 cm olduğunu kullan. Şişenin boyunu ve sıranın kalınlığını da ölç.",
+             "stuck": "Santimetreyi milimetreye çevirmek için 10 ile çarp: 7,5 cm = 75 mm.",
+             "svg": s["olcu"]},
+            {"t": "Pet şişe",
+             "d": "Cylinder getir: 65, 65, yükseklik 200, açık mavi. Bu, Can'ın pet şişesi (örnek ölçü). Kendi ölçtüğün "
+                  "bir şişe varsa onun sayılarını yaz.",
+             "stuck": "Şişe ekrana sığmıyorsa fare tekeriyle uzaklaş.",
+             "svg": s["pet"]},
+            {"t": "Matara",
+             "d": "Cylinder getir: 75, 75, yükseklik 250, yeşil. Bu, Elif'in matarası. Pet şişenin yanına koy.",
+             "stuck": "Şişeler birbirinin içine girdiyse aralarını aç.",
+             "svg": s["matara"]},
+            {"t": "Termos",
+             "d": "Cylinder getir: 85, 85, yükseklik 260, kırmızı. Bu, Zeynep'in termosu. Diğerlerinin yanına koy.",
+             "stuck": "Sayı kutusu kaybolduysa şekle bir kez tıkla, beyaz noktalar yeniden görünür.",
+             "svg": s["termos"]},
+            {"t": "Ruler ile kontrol",
+             "d": "Sağ üstteki Ruler'a (cetvel) bas ve çalışma düzlemine koy. Termosa tıkla: genişliği ve boyu sayı "
+                  "olarak görünür. 85 ve 260 mı?",
+             "stuck": "Ruler'ı kaldırmak için köşesindeki X'e bas.",
+             "svg": s["cetvel"]},
+            {"t": "Sıra kenarı",
+             "d": "Box getir: 200, 100, yükseklik 25, gri. Bu, sıranın kenarı; 25 mm sıranın kalınlığı. Kendi sıranı "
+                  "ölçtüysen onun kalınlığını yaz.",
+             "stuck": "Kalınlığı yükseklik kutusuna yaz; genişlik ve derinlik kutuları başka.",
+             "svg": s["sira"]},
+            {"t": "En büyüğü bul",
+             "d": "Şişeleri inceden kalına sırala. En kalın şişe hangisi? Örnekte termos, 85 mm. Tasarımın ona da uymalı. "
+                  "Bu modelleri silme; ileride testte kullanacağız.",
+             "stuck": "İki şişe aynı kalınlıktaysa daha uzun olanı da not al.",
+             "svg": s["sirala"]},
+            {"t": "Empati haritası",
+             "d": "A4'ü dört kutuya böl: Söylüyor, Düşünüyor, Yapıyor, Hissediyor. Ortaya kullanıcını çiz. Görüşme "
+                  "notlarını doğru kutulara yaz.",
+             "stuck": "“Hissediyor” kutusu boşsa yüz ifadesini ve ses tonunu hatırla: üzgün müydü, kızgın mı?",
+             "svg": s["harita"]},
+            {"t": "İhtiyaç listesi",
+             "d": "Kartına “Tasarımım şunları yapmalı:” yaz ve öğrendiklerinden en az dört madde çıkar. Örnek: şişeyi "
+                  "klavyeden uzakta tutmalı, şişe devrilmemeli, 85 mm'lik termosu da almalı, kolay alınıp konmalı.",
+             "stuck": "Her maddeyi empati haritandaki bir nota bağla.",
+             "svg": s["ihtiyac"]},
+        ],
+        "video": "assets/tasarim-27-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -4371,6 +4704,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses24())
     SESSIONS.update(_ses25())
     SESSIONS.update(_ses26())
+    SESSIONS.update(_ses27())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -4385,3 +4719,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr24(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr25(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr26(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr27(svg, box, grid, HANDLE, _ust))
