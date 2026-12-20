@@ -1446,7 +1446,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-28): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+- Tasarım 13 ve sonrası (şimdilik 13-29): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1492,6 +1492,15 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 29: Prototip Üretimi: Gövde ve İskelet** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (prototip, gövde ve iskelet, Hole ile içi boş
+  şekil, pay), 45 sn "Mert'in Prototipi" videosu, A4 ölçülü plan (önden, yandan), Tinkercad'de "Buyuk Proje -
+  Prototip": bardak Cylinder 100 × 70, iç boşluk Cylinder 90 Hole (4 yukarı), Align + Group, arka plaka Box
+  40 × 6 × 110, termosun yapıştırılıp üstten denenmesi (`_yuva`: önden/yandan/üstten, v1/v2, kelepçe, delik, numara,
+  oyuk, sıra seçenekleri; 13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), plan karşılaştırma ve prototip
+  günlüğü, konu kontrolü, defter metni. Yıllık planda araç yok; Tinkercad'e uyarlandı. Öğretmen notu gizli
+  dosyada (8).
 
 - **2026-12-20** · **Tasarım Oturum 28: Çözüm Fikri ve Eskizler** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (çok fikir, eskiz, puanla seçme / karar matrisi,

@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1220,7 +1220,84 @@ def v28_tinkercad():
          "En yüksek puanlı fikri yeşile boya.\nNedenini iki cümleyle arkadaşına anlat."),
     ]
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad)}
+
+# ---------------------------------------------------------------- 29
+BG = "#fbfaf5"
+
+
+def _termos_ust(cx, cy, k):
+    return (daire(cx, cy, 42.5 * k, "#dc2626", 5, "#fecaca") + tx(cx, cy + 12, "85", 34, "#dc2626", True))
+
+
+def v29_hikaye():
+    zem = cizgi(80, 470, 1200, 470, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Mert'in", "Prototipi")), (1, _yuva(560, 470, 1.2, "yan", lw=3, bg=BG))],
+         "Mert seçtiği kenar askısının prototipine başlıyor."),
+        (S, [(0, kutu(150, 40, 980, 460, "#111", 6, "#fff", None, 14)),
+             (0.4, _yuva(260, 440, 2.6, "on", lw=4)), (0.4, tx(390, 85, "önden", 28, "#7d746a", True)),
+             (1.4, _yuva(700, 440, 2.6, "yan", lw=4)), (1.4, tx(830, 85, "yandan", 28, "#7d746a", True)),
+             (2.2, tx(390, 485, "100", 28, "#dc2626", True)), (2.4, tx(225, 360, "70", 28, "#dc2626", True)),
+             (2.6, tx(500, 165, "110", 28, "#dc2626", True)), (2.8, tx(830, 485, "100", 28, "#dc2626", True))],
+         "Önce ölçülü bir plan çizdi:\nönden ve yandan, bütün ölçüleriyle."),
+        (S, [(0, zem), (0.2, kutu(340, 246, 320, 224, "#111", 5, "#fde68a")), (0.8, tx(500, 220, "Cylinder 100", 30, "#b45309", True)),
+             (1.6, kutu(356, 230, 288, 227, "#7d746a", 5, "#f5f5f4", "14 10")), (1.9, tx(860, 300, "Hole 90, 4 yukarı", 30, "#7d746a", True)),
+             (2.8, '<rect x="300" y="160" width="700" height="320" fill="#fbfaf5"/>'), (2.8, zem),
+             (2.8, _yuva(340, 470, 3.2, "on", plaka=False, bg=BG)), (3.1, tx(860, 300, "Group: içi boş!", 34, "#16a34a", True))],
+         "Gövdeyi kurdu: bir silindir, içine daha küçük\nbir Hole. Gruplayınca içi boş bir bardak oldu."),
+        (S, [(0, zem), (0, _yuva(300, 470, 3.2, "yan", plaka=False, bg=BG)), (1.0, _yuva(300, 470, 3.2, "yan", bg=BG)),
+             (1.4, ok(820, 200, 650, 200, "#111", 5)), (1.6, tx(980, 190, "arka plaka", 32, "#111", True)),
+             (1.8, tx(980, 230, "40 × 6 × 110", 28, "#7d746a", True))],
+         "Sonra iskeleti ekledi: bardağı sıraya\nbağlayacak arka plaka."),
+        (S, [(0, _yuva(470, 520, 3.4, "ust", bg=BG)), (1.0, _termos_ust(640, 350, 3.4)),
+             (2.0, tx(1000, 300, "85 < 90", 40, "#111", True)), (2.4, tx(1000, 360, "sığdı!", 40, "#16a34a", True))],
+         "Termosu bardağın içine koyup üstten baktı.\nDelik 90 mm, termos 85 mm: rahatça girdi."),
+        (S, [(0, cizgi(100, 400, 1180, 400, "#8a8378", 4)), (0, _yuva(150, 400, 1.8, "yan", plaka=False, bg=BG)),
+             (0.6, _yuva(500, 400, 1.8, "yan", bg=BG)), (1.2, _yuva(830, 400, 1.8, "yan", kelepce=True, delik=True, numara=True, bg=BG)),
+             (0.2, tx(240, 450, "gövde", 30, "#b45309", True)), (0.8, tx(590, 450, "iskelet", 30, "#111", True)),
+             (1.4, tx(960, 450, "ayrıntı: gelecek hafta", 28, "#16a34a", True)),
+             (2.4, tx(640, 90, "Önce gövde, sonra ayrıntı.", 44, "#16a34a", True))],
+         "Mert'in sözü: Önce gövde, sonra ayrıntı.\nGelecek hafta kelepçe ve delikler gelecek."),
+    ]
+
+
+def v29_tinkercad():
+    zem = cizgi(160, 470, 1120, 470, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Gövde ve İskelet", "Cylinder + Hole + arka plaka"))],
+         "Prototipin gövdesini gerçek ölçüyle kuracağız."),
+        (S, [(0, tx(640, 45, "1. BARDAK", 30, "#111", True)), (0, zem),
+             (0.4, kutu(300, 246, 320, 224, "#111", 5, "#fde68a")), (1.2, tx(920, 280, "Cylinder", 32, "#111", True)),
+             (1.5, tx(920, 325, "100 × 100 × 70", 32, "#b45309", True))],
+         "Cylinder: 100 × 100, yükseklik 70.\nBu, şişenin gireceği gövde."),
+        (S, [(0, tx(640, 45, "2. İÇ BOŞLUK + ALIGN + GROUP", 30, "#111", True)), (0, zem),
+             (0, kutu(300, 246, 320, 224, "#111", 5, "#fde68a")),
+             (0.6, kutu(330, 220, 288, 224, "#7d746a", 5, "#f5f5f4", "14 10")), (0.9, tx(920, 230, "Cylinder 90 → Hole", 28, "#7d746a", True)),
+             (1.2, tx(920, 270, "4 yukarı", 28, "#16a34a", True)),
+             (2.0, '<rect x="280" y="200" width="360" height="290" fill="#fbfaf5"/>'), (2.0, zem),
+             (2.0, kutu(300, 246, 320, 224, "#111", 5, "#fde68a")), (2.0, kutu(316, 230, 288, 227, "#7d746a", 5, "#f5f5f4", "14 10")),
+             (2.0, tx(920, 330, "Align (L) → ortala", 28, "#111", True)),
+             (2.8, '<rect x="280" y="200" width="360" height="290" fill="#fbfaf5"/>'), (2.8, zem),
+             (2.8, _yuva(300, 470, 3.2, "on", plaka=False, bg=BG)), (2.9, tx(920, 390, "Group: içi boş", 30, "#16a34a", True))],
+         "İç silindiri Hole yap, 4 yukarı kaldır.\nAlign ile ortala, Group yap."),
+        (S, [(0, tx(640, 45, "3. ARKA PLAKA", 30, "#111", True)), (0, zem), (0, _yuva(300, 470, 3.2, "yan", plaka=False, bg=BG)),
+             (0.8, _yuva(300, 470, 3.2, "yan", bg=BG)), (1.2, tx(920, 220, "Box 40 × 6 × 110", 30, "#111", True)),
+             (1.6, tx(920, 265, "yandan bak (RIGHT)", 26, "#7d746a", True))],
+         "Arka plaka: Box 40 × 6 × 110.\nYandan bakıp bardağın arkasına koy."),
+        (S, [(0, tx(640, 45, "4. TERMOSU DENE", 30, "#111", True)), (0.2, _yuva(370, 520, 3.4, "ust", bg=BG)),
+             (1.0, _termos_ust(540, 350, 3.4)), (1.6, tx(980, 280, "Ctrl + C → Ctrl + V", 28, "#16a34a", True)),
+             (2.2, tx(980, 340, "üstten: sığdı ✓", 32, "#16a34a", True))],
+         "Termosu yapıştır, bardağa koy ve üstten bak.\nDuvarlara değmeden giriyor mu?"),
+        (S, [(0, tx(640, 45, "5. GROUP + GÜNLÜK", 30, "#111", True)), (0, zem), (0, _yuva(200, 470, 3.0, "yan", bg=BG)),
+             (0.6, kutu(180, 100, 360, 385, "#0e7490", 5, "none", "16 12")), (0.8, tx(360, 520, "Group (Multicolor)", 26, "#0e7490", True)),
+             (1.4, kutu(650, 110, 500, 300, "#b45309", 5, "#fff", None, 12)), (1.6, tx(680, 165, "Prototip günlüğüm", 30, "#b45309", True, "start")),
+             (2.0, tx(680, 225, "Bugün: bardak, plaka", 26, "#111", False, "start")),
+             (2.4, tx(680, 280, "Zorlandım: Hole'u ortalamak", 26, "#111", False, "start")),
+             (2.8, tx(680, 335, "Gelecek hafta: kelepçe", 26, "#16a34a", False, "start"))],
+         "Bardak ve plakayı grupla.\nPrototip günlüğüne üç satır yaz."),
+    ]
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

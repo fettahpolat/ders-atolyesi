@@ -5010,6 +5010,368 @@ def _ogr28(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 29
+# Prototip (şişe yuvası, gerçek ölçü, mm). v1: bardak Ø100 × 70, iç Ø90 (taban 4), arka plaka 40 × 6 × 110,
+# kelepçe kolları 40 × 40 × 6 (alt kol 73, üst kol 104; aralık 25 = sıra kalınlığı). v2: bardak 100 yüksek,
+# plaka 140, ön tarafta parmak oyuğu 30 × 40.
+
+def _yuva(x0, yb, k=1.0, gor="yan", v=1, ic=True, plaka=True, kelepce=False, delik=False, numara=False,
+          oyuk=False, sira=False, renk="#fde68a", lw=4, bg="#fff", kesik=True):
+    H = 70 if v == 1 else 100
+    P = H + 40
+    gap = 25
+    gri, kes = "#d6d3d1", ' stroke-dasharray="8 6"'
+
+    def rect(px, py, w, h, f, c="#111", d=""):
+        return (f'<rect x="{px:.1f}" y="{py:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{f}" stroke="{c}" '
+                f'stroke-width="{lw}"{d}/>')
+
+    def poly(pts, f, c="#111", d=""):
+        return (f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{f}" stroke="{c}" '
+                f'stroke-width="{lw}"{d}/>')
+
+    def path(pts, c="#7d746a"):
+        return (f'<polyline points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="none" stroke="{c}" '
+                f'stroke-width="{max(2, lw - 1)}"{kes}/>')
+
+    s = ""
+    if gor == "yan":
+        Y = lambda y: x0 + y * k
+        Z = lambda z: yb - z * k
+        R = lambda y, z, w, h, f, c="#111", d="": rect(Y(y), Z(z + h), w * k, h * k, f, c, d)
+        if sira:
+            s += R(104, H + 9, 200, gap, "#e7e5e4", "#78716c")
+        if plaka:
+            s += R(98, 0, 6, P, gri)
+        if kelepce:
+            s += R(104, P - 6, 40, 6, gri) + R(104, H + 3, 40, 6, gri)
+        if numara:
+            s += R(114, P, 20, 3, "#1d4ed8", "#1d4ed8")
+        if oyuk:
+            s += poly([(Y(0), Z(0)), (Y(100), Z(0)), (Y(100), Z(H)), (Y(5), Z(H)), (Y(5), Z(H - 40)), (Y(0), Z(H - 40))], renk)
+        else:
+            s += R(0, 0, 100, H, renk)
+        if ic and kesik:
+            s += path([(Y(5), Z(H)), (Y(5), Z(4)), (Y(95), Z(4)), (Y(95), Z(H))])
+        if delik:
+            s += R(46, 0, 8, 4, "none", "#7d746a", kes)
+        return s
+    if gor == "on":
+        X = lambda x: x0 + (x + 50) * k
+        Z = lambda z: yb - z * k
+        if plaka:
+            s += rect(X(-20), Z(P), 40 * k, P * k, gri)
+        if numara:
+            s += rect(X(-10), Z(P + 3), 20 * k, 3 * k, "#1d4ed8", "#1d4ed8")
+        if oyuk:
+            s += poly([(X(-50), Z(0)), (X(50), Z(0)), (X(50), Z(H)), (X(15), Z(H)), (X(15), Z(H - 40)),
+                       (X(-15), Z(H - 40)), (X(-15), Z(H)), (X(-50), Z(H))], renk)
+        else:
+            s += rect(X(-50), Z(H), 100 * k, H * k, renk)
+        if ic and kesik:
+            s += path([(X(-45), Z(H)), (X(-45), Z(4)), (X(45), Z(4)), (X(45), Z(H))])
+        if delik:
+            s += rect(X(-4), Z(4), 8 * k, 4 * k, "none", "#7d746a", kes)
+        return s
+    # üstten: ön (y = 0) altta, sıra yukarıda
+    X = lambda x: x0 + (x + 50) * k
+    Yp = lambda y: yb - y * k
+    if sira:
+        s += rect(X(-110), Yp(304), 220 * k, 200 * k, "#e7e5e4", "#78716c")
+    if kelepce:
+        s += rect(X(-20), Yp(144), 40 * k, 40 * k, gri)
+    if plaka:
+        s += rect(X(-20), Yp(104), 40 * k, 6 * k, gri)
+    s += f'<circle cx="{X(0):.1f}" cy="{Yp(50):.1f}" r="{50 * k:.1f}" fill="{renk}" stroke="#111" stroke-width="{lw}"/>'
+    if ic:
+        s += f'<circle cx="{X(0):.1f}" cy="{Yp(50):.1f}" r="{45 * k:.1f}" fill="{bg}" stroke="#111" stroke-width="{lw}"/>'
+    if oyuk:
+        s += rect(X(-15), Yp(7), 30 * k, 9 * k, bg, bg) + \
+             f'<polyline points="{X(-15):.1f},{Yp(-1):.1f} {X(-15):.1f},{Yp(7):.1f} {X(15):.1f},{Yp(7):.1f} {X(15):.1f},{Yp(-1):.1f}" ' \
+             f'fill="none" stroke="#111" stroke-width="{lw}"/>'
+    if delik:
+        s += f'<circle cx="{X(0):.1f}" cy="{Yp(50):.1f}" r="{4 * k:.1f}" fill="none" stroke="#7d746a" stroke-width="{max(2, lw - 1)}"{kes}/>'
+    if numara:
+        s += _t(round(X(0), 1), round(Yp(118), 1), "12", round(16 * k, 1), "#1d4ed8", True)
+    return s
+
+
+SVG["prototip_nedir"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Taslaktan prototipe">'
+    + '<line x1="20" y1="185" x2="450" y2="185" stroke="#8a8378" stroke-width="3"/>'
+    + _taslak28(45, 185, 0.9, "A", lw=3)
+    + _ok(170, 120, 230, 120, "#16a34a", 5)
+    + _yuva(260, 185, 1.15, "yan", lw=3)
+    + _t(88, 214, "taslak: büyüklük", 15, "#7d746a", True) + _t(330, 214, "prototip: gerçek ölçü, içi boş", 15, "#16a34a", True)
+    + '</svg>')
+
+SVG["govde_iskelet"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Önce gövde, sonra iskelet, sonra ayrıntılar">'
+    + '<line x1="15" y1="175" x2="455" y2="175" stroke="#8a8378" stroke-width="3"/>'
+    + _yuva(20, 175, 0.85, "yan", plaka=False, lw=3)
+    + _yuva(165, 175, 0.85, "yan", lw=3)
+    + _yuva(305, 175, 0.85, "yan", kelepce=True, numara=True, delik=True, lw=3)
+    + _t(62, 205, "1. gövde", 16, "#b45309", True) + _t(210, 205, "2. iskelet", 16, "#111", True)
+    + _t(375, 205, "3. ayrıntı", 16, "#16a34a", True) + _t(375, 224, "(gelecek hafta)", 13, "#7d746a")
+    + '</svg>')
+
+SVG["ici_bos"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Cylinder ve Hole ile içi boş bardak">'
+    + '<line x1="15" y1="170" x2="455" y2="170" stroke="#8a8378" stroke-width="3"/>'
+    + '<rect x="25" y="86" width="100" height="84" fill="#fde68a" stroke="#111" stroke-width="3"/>'
+    + _t(140, 132, "+", 30, "#111", True)
+    + '<rect x="160" y="82" width="90" height="84" fill="#f5f5f4" stroke="#7d746a" stroke-width="3" stroke-dasharray="8 6"/>'
+    + _t(272, 132, "=", 30, "#111", True)
+    + _yuva(300, 170, 1.2, "on", plaka=False, lw=3)
+    + _t(75, 196, "Cylinder 100", 14, "#b45309", True) + _t(75, 214, "yükseklik 70", 13, "#7d746a")
+    + _t(205, 196, "Hole 90", 14, "#7d746a", True) + _t(205, 214, "4 yukarı", 13, "#7d746a")
+    + _t(360, 196, "Group → kap", 14, "#16a34a", True) + _t(360, 214, "taban 4, duvar 5", 13, "#7d746a")
+    + '</svg>')
+
+SVG["pay"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Termos ile delik arasında pay">'
+    + '<circle cx="120" cy="105" r="72" fill="#fde68a" stroke="#111" stroke-width="4"/>'
+    + '<circle cx="120" cy="105" r="66" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + '<circle cx="120" cy="105" r="56" fill="#fecaca" stroke="#dc2626" stroke-width="4"/>'
+    + _t(120, 112, "85", 20, "#dc2626", True) + _t(120, 205, "delik 90: rahat girer ✓", 15, "#16a34a", True)
+    + '<circle cx="350" cy="105" r="68" fill="#fde68a" stroke="#111" stroke-width="4"/>'
+    + '<circle cx="350" cy="105" r="61" fill="#fecaca" stroke="#dc2626" stroke-width="4"/>'
+    + _t(350, 112, "85", 20, "#dc2626", True) + _t(350, 205, "delik 85: sıkışır ✗", 15, "#dc2626", True)
+    + '</svg>')
+
+SVG["plan29"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Ölçülü plan: önden ve yandan">'
+    + '<rect x="15" y="10" width="440" height="210" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + _yuva(55, 195, 1.15, "on", lw=3)
+    + _yuva(260, 195, 1.15, "yan", lw=3)
+    + _t(112, 30, "önden", 14, "#7d746a", True) + _t(330, 30, "yandan", 14, "#7d746a", True)
+    + _t(112, 215, "100", 13, "#dc2626", True) + _t(40, 160, "70", 13, "#dc2626", True)
+    + _t(160, 75, "110", 13, "#dc2626", True) + _t(320, 215, "100", 13, "#dc2626", True)
+    + '</svg>')
+
+SVG["termos_dene"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üstten bakış: termos bardağa sığıyor">'
+    + _yuva(140, 215, 1.6, "ust")
+    + '<circle cx="220" cy="135" r="68" fill="#fecaca" fill-opacity="0.85" stroke="#dc2626" stroke-width="4"/>'
+    + _t(220, 142, "termos 85", 18, "#dc2626", True) + _t(400, 120, "iç 90", 18, "#111", True)
+    + _t(400, 150, "sığdı ✓", 18, "#16a34a", True)
+    + '</svg>')
+
+
+def _s29(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    k = 2.0
+    return {
+        "ac": s13["ac"],
+        "yeni": svg(G + '<rect x="30" y="20" width="350" height="44" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                    _t(48, 50, "Buyuk Proje - Prototip", 22, "#111", True, "start") + _ok(450, 42, 390, 42, "#16a34a", 6) +
+                    _t(520, 50, "yeni ad", 20, "#16a34a", True), alt="Yeni tasarımın adı"),
+        "plan": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                    _yuva(90, 290, 1.6, "on", lw=3) + _yuva(350, 290, 1.6, "yan", lw=3) +
+                    _t(170, 50, "önden", 18, "#7d746a", True) + _t(445, 50, "yandan", 18, "#7d746a", True) +
+                    _t(170, 312, "100", 17, "#dc2626", True) + _t(65, 240, "70", 17, "#dc2626", True) +
+                    _t(235, 140, "110", 17, "#dc2626", True) + _t(203, 105, "40", 17, "#dc2626", True) +
+                    _t(430, 312, "100", 17, "#dc2626", True) + _t(530, 180, "6", 17, "#dc2626", True),
+                    alt="Ölçülü plan"),
+        "bardak": svg(G + _yuva(120, 300, k, "on", ic=False, plaka=False) + _t(480, 160, "Cylinder", 22, "#111", True) +
+                      _t(480, 190, "100 × 100 × 70", 22, "#b45309", True), alt="Bardak"),
+        "hole": svg(G + _yuva(120, 300, k, "on", ic=False, plaka=False) +
+                    '<rect x="130" y="152" width="180" height="140" fill="#f5f5f4" fill-opacity="0.7" stroke="#7d746a" stroke-width="4" stroke-dasharray="10 7"/>' +
+                    _t(480, 150, "Cylinder 90 × 90 × 70", 19, "#111", True) + _t(480, 180, "Hole yap", 20, "#7d746a", True) +
+                    _t(480, 210, "4 yukarı", 20, "#16a34a", True), alt="İç boşluk"),
+        "hizala": svg(G + _yuva(120, 300, k, "on", plaka=False) + _t(480, 150, "ikisini seç:", 20, "#111", True) +
+                      _t(480, 180, "Align → ortala", 22, "#16a34a", True), alt="Hizalama"),
+        "grup": _ust(f'<circle cx="320" cy="160" r="100" fill="#fde68a" stroke="#111" stroke-width="5"/>'
+                     f'<circle cx="320" cy="160" r="90" fill="#fff" stroke="#111" stroke-width="5"/>' +
+                     _t(320, 167, "içi boş", 22, "#16a34a", True) + _t(530, 90, "Group", 24, "#0e7490", True),
+                     "üstten: kap oldu"),
+        "plaka": svg(G + _yuva(150, 300, k, "yan", plaka=True) + _t(480, 120, "arka plaka", 22, "#111", True) +
+                     _t(480, 150, "Box 40 × 6 × 110", 20, "#7d746a") + _t(480, 190, "yandan bak", 18, "#16a34a", True),
+                     alt="Arka plaka"),
+        "ust": _ust(_yuva(200, 300, 2.2, "ust") + _t(500, 100, "plaka bardağın", 20, "#111", True) +
+                    _t(500, 128, "arkasına değsin", 20, "#111", True), "üstten bakış"),
+        "termos": _ust(_yuva(200, 300, 2.2, "ust") +
+                       '<circle cx="310" cy="190" r="93" fill="#fecaca" fill-opacity="0.85" stroke="#dc2626" stroke-width="4"/>' +
+                       _t(310, 197, "85", 24, "#dc2626", True) + _t(530, 120, "termos 85", 20, "#dc2626", True) +
+                       _t(530, 150, "iç 90", 20, "#111", True) + _t(530, 185, "sığdı ✓", 22, "#16a34a", True),
+                       "termosu dene"),
+        "grup2": svg(G + _yuva(150, 300, k, "yan") +
+                     '<rect x="135" y="68" width="250" height="245" fill="none" stroke="#0e7490" stroke-width="4" stroke-dasharray="12 9"/>' +
+                     _t(500, 150, "Group", 24, "#0e7490", True) + _t(500, 180, "(Multicolor)", 20, "#0e7490"), alt="Group"),
+        "karsilastir": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                           _t(55, 70, "Planım ile Tinkercad aynı mı?", 23, "#111", True, "start") +
+                           "".join(_t(55, 125 + i * 45, a, 20, "#111", False, "start") + _t(450, 125 + i * 45, "✓", 24, "#16a34a", True)
+                                   for i, a in enumerate(("bardak 100 × 70", "iç boşluk 90, taban 4", "plaka 40 × 6 × 110",
+                                                          "termos sığıyor"))), alt="Plan karşılaştırma"),
+        "gunluk": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                      _t(55, 70, "Prototip günlüğüm", 23, "#b45309", True, "start") +
+                      _t(55, 125, "Bugün kurdum: bardak, iç boşluk, arka plaka.", 19, "#111", False, "start") +
+                      _t(55, 175, "Zorlandım: Hole'u ortalamak.", 19, "#111", False, "start") +
+                      _t(55, 225, "Gelecek hafta: kelepçe, süzgeç deliği,", 19, "#16a34a", False, "start") +
+                      _t(55, 255, "sıra numarası.", 19, "#16a34a", False, "start"), alt="Prototip günlüğü"),
+    }
+
+
+def _ses29():
+    return {"tasarim-29": {
+        "course": "tasarim", "no": 29,
+        "title": "Prototip Üretimi: Gövde ve İskelet",
+        "aim": "Seçilen fikrin prototipine ölçülü bir planla başlamak; önce taşıyıcı parçaları kurmak, Hole ile içi boş "
+               "gövde yapmak ve kullanıcının eşyasının rahat girmesi için pay bırakmak; Tinkercad'de prototipin gövdesini "
+               "ve iskeletini gerçek ölçüyle kurmak.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık planda bu hafta için dijital araç yok; sınıfta malzeme olmadığından prototip gövdesi "
+                    "Tinkercad'de gerçek ölçüyle kurulur.",
+        "backup": "Tinkercad açılmazsa prototip A4'e önden, yandan ve üstten ölçülü çizilir; iç boşluk kesik çizgiyle "
+                  "gösterilir. Termos aynı ölçekte üstten çizilip sığıp sığmadığına bakılır.",
+        "notebook": {
+            "kazanim": "Seçtiği fikrin prototipine ölçülü bir planla başlar. Gövdeyi ve taşıyıcı parçaları gerçek ölçüyle "
+                       "kurar, içi boş şekil yapar ve pay bırakır.",
+            "etkinlik": "Prototip, gövde ve iskelet, içi boş şekil ve pay konuşuldu. A4'e ölçülü plan çizildi; Tinkercad'de "
+                        "Cylinder ve Hole ile bardak, arka plaka kuruldu ve termos denendi.",
+        },
+        "yol": ("4. yılda büyük projenin prototipini ölçülü bir planla, adım adım kuracak. Bugün işe taşıyıcı parçalardan "
+                "başlamayı ve ölçüyle çalışmayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Taslaktan prototipe",
+             "lead": "Geçen hafta üç taslak arasından birini seçtik. Taslak yalnız büyüklüğü gösteriyordu. Bugün onu gerçek "
+                     "ölçülü, içi boş, denenebilir bir prototipe dönüştürmeye başlıyoruz.",
+             "question": "Bir evi yaparken işe hangi parçalardan başlanır?",
+             "link": "Prototip haftalarında düşük sadakatli modelleri tanımıştık. Şimdi kendi fikrimizin daha gerçekçi "
+                     "modelini yapıyoruz.",
+             "svg": SVG["prototip_nedir"]},
+            {"kind": "kavram", "no": 1, "name": "Prototip",
+             "definition": "Prototip, fikrin denenebilir ilk modelidir. Taslaktan farkı: gerçek ölçülüdür ve işe yarayıp "
+                           "yaramadığını görebiliriz.",
+             "examples": ["Taslak A dolu bir silindirdi; prototipte içi boş bir bardak olacak, termos içine girecek.",
+                          "Prototip mükemmel olmak zorunda değil; denenip geliştirilecek."],
+             "ask": "Taslak ile prototip arasındaki fark ne?", "svg": SVG["prototip_nedir"]},
+            {"kind": "kavram", "no": 2, "name": "Gövde ve İskelet",
+             "definition": "Önce tasarımı taşıyan ana parçaları kurarız: gövde ve iskelet. Ayrıntılar (delik, yazı, süs) "
+                           "sonra gelir. Ev yaparken de önce temel ve duvarlar yapılır, boya en son.",
+             "examples": ["Gövde: şişenin girdiği bardak. İskelet: bardağı sıraya bağlayacak arka plaka.",
+                          "Kelepçe, süzgeç deliği ve sıra numarası gelecek haftanın ayrıntıları."],
+             "ask": "Ayrıntıya önce başlarsak ne olur?", "svg": SVG["govde_iskelet"]},
+            {"kind": "kavram", "no": 3, "name": "İçi Boş Şekil",
+             "definition": "Bir şeklin içini boşaltmak için içine daha küçük bir şekil koyup onu Hole yaparız ve ikisini "
+                           "gruplarız. Hole'u biraz yukarı kaldırırsak altta taban kalır.",
+             "examples": ["Cylinder 100 + Hole 90 (4 yukarı) = tabanı 4 mm, duvarı 5 mm olan bardak.",
+                          "Duvar kalınlığı: (100 − 90) ÷ 2 = 5 mm."],
+             "ask": "Hole'u yukarı kaldırmasaydık ne olurdu?", "svg": SVG["ici_bos"]},
+            {"kind": "kavram", "no": 4, "name": "Pay",
+             "definition": "Bir şeyin bir yere rahatça girmesi için biraz boşluk bırakırız; buna pay denir. Delik tam eşya "
+                           "kadar olursa sıkışır.",
+             "examples": ["Termos 85 mm, delik 90 mm: her yanda 2,5 mm pay, rahat girer.",
+                          "Delik 85 mm olsaydı termos sıkışırdı; hiç girmeyebilirdi."],
+             "ask": "Ayakkabın neden ayağından biraz büyüktür?", "svg": SVG["pay"]},
+            {"kind": "video", "title": "Mert'in Prototipi",
+             "note": "İzlerken bakın: Mert işe hangi parçayla başladı, termosu nasıl denedi?",
+             "ask": "Mert neden deliği 90 mm yaptı?"},
+            {"kind": "gorev", "no": 1, "title": "Plan ve Gövde",
+             "steps": ["A4'e prototipin ölçülü planını çiz: önden ve yandan.",
+                       "Tinkercad'de “Buyuk Proje - Prototip” adlı tasarım aç.",
+                       "Bardak: Cylinder 100 × 100 × 70.",
+                       "İç boşluk: Cylinder 90 × 90 × 70, Hole yap, 4 yukarı.",
+                       "İkisini Align ile ortala ve Group yap."],
+             "svg": SVG["plan29"],
+             "note": "Kendi prototipinin ana gövdesi neyse onu kur; yöntem aynı."},
+            {"kind": "gorev", "no": 2, "title": "İskelet ve Deneme",
+             "steps": ["Arka plaka: Box 40 × 6 × 110, bardağın arkasına.",
+                       "Termosu Kullanici tasarımından yapıştır.",
+                       "TOP'tan bak: termos bardağa sığıyor mu?",
+                       "Bardak ve plakayı Group yap (Multicolor).",
+                       "Planı Tinkercad ile karşılaştır, prototip günlüğünü yaz."],
+             "svg": SVG["termos_dene"],
+             "note": "Termosu silme; yanına çek, gelecek haftalarda da kullanacağız."},
+            {"kind": "kontrol",
+             "items": ["Prototipimin ölçülü planını çizdim.",
+                       "Hole ile içi boş bir gövde yaptım.",
+                       "Taşıyıcı parçayı (iskelet) ekledim.",
+                       "Kullanıcının eşyasının rahat girdiğini denedim."],
+             "extra": "Erken bitirdiysen: prototipin üstten görünüşünü de A4'e ölçülü çiz."},
+            {"kind": "gunluk",
+             "question": "Prototipini kurarken seni en çok ne zorladı? Nasıl çözdün?",
+             "closing": "Son söz: Önce gövde, sonra ayrıntı."},
+        ],
+        "kahoot": {"title": "Oturum 29 - Prototip: Gövde ve İskelet", "count": 20, "url": ""},
+        "video": "assets/tasarim-29-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr29(svg, box, grid, HANDLE, _ust):
+    s = _s29(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-29": {
+        "title": "Tinkercad'de Prototipin Gövdesi",
+        "intro": "Bugün seçtiğin fikrin prototipine başlıyorsun. Önce ölçülü planını çizecek, sonra Tinkercad'de gövdeyi ve "
+                 "taşıyıcı parçayı gerçek ölçüyle kuracaksın. Örnekte şişe yuvasının bardağı ve arka plakası var. "
+                 "Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni tasarım",
+             "d": "Yeni bir 3B tasarım oluştur ve adını “Buyuk Proje - Prototip” yap. 1 birim 1 milimetre.",
+             "stuck": "Ad değişmiyorsa sol üstteki ada bir kez tıkla, yazı seçilince yaz.",
+             "svg": s["yeni"]},
+            {"t": "Ölçülü plan",
+             "d": "A4'e prototipini önden ve yandan çiz, ölçülerini yaz. Örnek: bardak 100 genişlik, 70 yükseklik; arka plaka "
+                  "40 genişlik, 6 kalınlık, 110 yükseklik. İç boşluğu kesik çizgiyle göster.",
+             "stuck": "Önden çizim: karşıdan bakınca gördüğün. Yandan çizim: yan taraftan bakınca gördüğün.",
+             "svg": s["plan"]},
+            {"t": "Bardak",
+             "d": "Cylinder getir: 100, 100, yükseklik 70, sarı. Bu, şişenin gireceği gövde.",
+             "stuck": "Silindir çok küçük göründüyse sayıları yeniden yaz ve Enter'a bas.",
+             "svg": s["bardak"]},
+            {"t": "İç boşluk",
+             "d": "Bir Cylinder daha getir: 90, 90, yükseklik 70. Sağdaki pencereden Hole'u seç. Siyah koniyle 4 yukarı "
+                  "kaldır. Böylece altta 4 mm taban kalacak.",
+             "stuck": "Hole'u bulamazsan şekle tıkla; sağdaki pencerede Solid'in yanındaki çizgili kutu Hole'dur.",
+             "svg": s["hole"]},
+            {"t": "Ortala",
+             "d": "İki silindiri birlikte seç, Align'a bas (L tuşu da olur). Çıkan noktalardan iki yönün ortadaki noktasına "
+                  "tıkla. Hole tam ortaya gelir.",
+             "stuck": "İkisini seçmek için fareyle çevrelerine bir kutu çiz.",
+             "svg": s["hizala"]},
+            {"t": "Group: kap oldu",
+             "d": "İkisi seçiliyken Group'a bas. TOP'tan bak: bardağın içi boş olmalı. Duvar 5 mm, taban 4 mm.",
+             "stuck": "İçi dolu görünüyorsa Hole'u seçmeyi unutmuşsundur; Ungroup yapıp yeniden dene.",
+             "svg": s["grup"]},
+            {"t": "Arka plaka",
+             "d": "Box getir: 40, 6, yükseklik 110, gri. Yandan bak ve plakayı bardağın arkasına koy; bardağa biraz girsin ki "
+                  "sağlam birleşsin. Bu, bardağı sıraya bağlayacak iskelet.",
+             "stuck": "Yan görünüş için küpteki RIGHT yüzüne tıkla.",
+             "svg": s["plaka"]},
+            {"t": "Üstten kontrol",
+             "d": "TOP'tan bak: plaka bardağın arkasının ortasında mı? Değilse ikisini seçip Align ile sağ-sol ortala.",
+             "stuck": "Yalnız sağ-sol ortalanacak; ön-arka hizalamayı değiştirme.",
+             "svg": s["ust"]},
+            {"t": "Termosu dene",
+             "d": "“Buyuk Proje - Kullanici”dan termosu Ctrl + C ile kopyala, buraya Ctrl + V ile yapıştır. Termosu bardağın "
+                  "içine taşı ve TOP'tan bak: duvarlara değmeden giriyor mu? Sonra yanına çek.",
+             "stuck": "Yapıştırma olmazsa termosu yeniden yap: Cylinder 85, 85, yükseklik 260.",
+             "svg": s["termos"]},
+            {"t": "Group",
+             "d": "Bardağı ve plakayı seç, Group'a bas, Multicolor'u seç. Termos gruba girmesin.",
+             "stuck": "Termos da seçildiyse Shift'e basılı tutup ona tıkla, seçimden çıkar.",
+             "svg": s["grup2"]},
+            {"t": "Planla karşılaştır",
+             "d": "A4'teki planına bak. Tinkercad'deki ölçüler aynı mı? Her satırın yanına ✓ koy; farklıysa hangisinin doğru "
+                  "olduğuna karar ver ve düzelt.",
+             "stuck": "Ölçüyü görmek için parçaya tıkla ya da Ruler kullan.",
+             "svg": s["karsilastir"]},
+            {"t": "Prototip günlüğü",
+             "d": "A4'e üç satır yaz: Bugün ne kurdum? Beni ne zorladı? Gelecek hafta ne ekleyeceğim? Örnek: kelepçe, süzgeç "
+                  "deliği, sıra numarası.",
+             "stuck": "Gelecek hafta için ihtiyaç listene bak: hangi ihtiyaç henüz karşılanmadı?",
+             "svg": s["gunluk"]},
+        ],
+        "video": "assets/tasarim-29-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -5027,6 +5389,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses26())
     SESSIONS.update(_ses27())
     SESSIONS.update(_ses28())
+    SESSIONS.update(_ses29())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -5043,3 +5406,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr26(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr27(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr28(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr29(svg, box, grid, HANDLE, _ust))
