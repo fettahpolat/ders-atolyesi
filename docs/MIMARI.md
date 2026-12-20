@@ -101,6 +101,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/23_yonetici_takip.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). Yönetici ders takibi: `subeler.kontenjan`, `subeler.ders_saati` (boş başlar); yeni tablolar (yalnız RPC ile) `yedek_ogrenciler`, `sinavlar`, `sinav_puanlari`; `sinav` modülü; RPC `takip_ozet`, `takip_sube`, `takip_sube_ayar`, `takip_yedek_kaydet`, `takip_yedek_durum`, `takip_yedek_al`, `ogt_sinav_kaydet`, `ogt_sinav_kaldir`, `ogt_sinavlar`, `ogt_sinav_puanlar`, `ogt_sinav_puan_kaydet`. Hiçbir satır silinmez, mevcut veri değişmez (6.15) |
 | `supabase/24_yoklama_konu_arkadas_mesaj.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla; eski yoklamalara da işlendi). Derse gelmeyen öğrenciye o oturumda otomatik "henüz değil" (`kazanimlar.otomatik`, tetikleyiciler `yoklama_kayit_kazanim`, `yoklama_oturum_kazanim`, `kazanimlar_oto_bayrak`, iç işlev `yoklama_kazanim_esitle`); yoklama tekilliği şube + tarih + oturum (`yoklamalar_sube_tarih_oturum_key`, NULLS NOT DISTINCT; eski `yoklamalar_sube_id_tarih_key` kalkar) ve `ders_bitti` buna göre; öğrencinin konu geçmişi `ogr_konularim`, `ogt_ogrenci_konularim` (iç `konu_gecmisi`); öğrenciler arası mesaj: tablo `arkadas_mesajlar` (yalnız RPC), modül `arkadas_mesaj`, `ogr_arkadaslar`, `ogr_arkadas_okunmamis`, `ogr_arkadas_mesajlar`, `ogr_arkadas_mesaj_gonder`, `ogt_arkadas_mesajlar`, `ogt_arkadas_mesaj_kaldir`. Hiçbir satır silinmez ya da değişmez; eski yoklamalara otomatik işaret konmaz (6.3, 6.7.1, 6.16) |
 | `supabase/26_mufredat.sql` | Canlıda (2026-12-20, Fettah'ın onayıyla). Müfredat modülü: tablolar `mufredatlar` (kurum × ders) ve `mufredat_haftalari` (sıra, isteğe bağlı oturum, başlık, açıklama, kazanım, araç, aktif; yalnız RPC); yetkiler `mufredat_duzenle` (öğretmen) ve `mufredat_yonet` (zümre başkanı); modül `mufredat`; RPC `mufredat_kapsam`, `mufredat_getir`, `mufredat_olustur`, `mufredat_aciklama`, `mufredat_hafta_kaydet`, `mufredat_hafta_aktif`, `mufredat_hafta_sil`, `mufredat_sirala`, `mufredat_sil`; `takvim_durumu` ve `ders_bitti` kurum müfredatına göre (yoksa birebir eski çıktı). Mevcut satır silinmez (6.18) |
+| `supabase/27_ogrenci_oturum_50dk.sql` | **Canlıda değil** (2026-12-20, Fettah'ın onayı bekleniyor). Öğrenci oturum anahtarı en çok 50 dakika: `ogrenci_oturumlari.bitis` varsayılanı `now() + 50 dakika` (eskisi 14 gün); açık oturumların bitişi girişten 50 dakika sonrasına çekilir. Fonksiyon ya da başka satır değişmez (6.19) |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `supabase/25_konu_anlama.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). Konu kontrolü: tablo `konu_anlama` (öğrenci × oturum × alt konu son durumu; yalnız RPC), modül `konu_anlama`; öğrenci `ogr_anlama`, `ogr_anlama_kaydet`, `ogr_anlamalarim`; personel `ogt_anlama_sube`, `ogt_ogrenci_anlama`; iç `anlama_kayitlari`. `kazanimlar`'a dokunmaz, hiçbir satır silinmez ya da değişmez (6.17) |
 | `anlama.json` | `build.py` çıktısı: konu kontrolü içeriği ve her konunun kontrol adresi (öğretmen raporu ve portfolyo okur) |
@@ -615,8 +616,8 @@ kurum olayı girilir.
 | `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
 | `robotik-yeni.html`, `robotik-yeni-1..32.html` | yalnızca girişli öğretmen (`#ygate` + `tonly`) | 3 yıllık dikey uyumlu (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) ve referans öğretmen PDF'li yeni müfredat taslağı (öğrencilere gizli; katalog.json'a girmez) |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
-| `index.html` | herkes (müfredat girişliye) | Giriş yapmayana tanıtım sayfası (6.12; tablo okunamazsa yalnız giriş kapısı); öğretmen/personel her şeyi, öğrenci yalnız kendi kurumunun derslerini görür (6.0). Girişli öğretmene "Senin haftan" kutusu, üst çubukta öğrenci portfolyo rozeti |
-| `tasarim.html`, `dijital.html`, `robotik.html` … | girişli | Ders sayfası: müfredat kapının arkasında; öğrenci yalnız kendi kurumundaki dersi açar (6.0) |
+| `index.html` | herkes (müfredat girişliye) | Giriş yapmayana tanıtım sayfası (6.12; tablo okunamazsa yalnız giriş kapısı); öğretmen/personel her şeyi, öğrenci yalnız kendisine tanımlı dersi görür (6.0). Girişli öğretmene "Senin haftan" kutusu, üst çubukta öğrenci portfolyo rozeti |
+| `tasarim.html`, `dijital.html`, `robotik.html` … | girişli | Ders sayfası: müfredat kapının arkasında; öğrenci yalnız kendi dersini açar (6.0) |
 | `scratch.html?oturum=` | öğretmen (ders_sec, katalog_duzenle, zumre_gor ya da tum_gor) | Öğretmenin öğrenciden bağımsız Scratch 3.0 sayfası: gömülü TurboWarp editörü, tam ekran, kendi scratch.mit.edu profilini yeni sekmede açma (`js/site.js` `initScratchOgretmen`) |
 | `portfolyo.html` › Öğretmenime Yaz | öğrenci | Kendi öğretmeniyle mesajlaşma ve dosya gönderme (6.7) |
 | `portfolyo.html?gorunum=<öğrenci>` | şubenin kendi öğretmeni | Öğrenci görünümü: öğrencinin gördüğü portfolyo, salt okunur (6.13). Sınıflarım öğrenci listesindeki "👁 Profilini aç" yeni sekmede açar |
@@ -638,10 +639,18 @@ kurum olayı girilir.
 - **Öğrenci** (`da_ogr_token` + `da_ogr_ozet`): kurum, öğrencinin dersinden
   bulunur (`DA_DERS_KURUM`, `js/ayarlar.js`; build.py data.py'deki grup
   adından üretir: "Bilgi Ev…" → bilgi_evi, "Çocuk Üniversitesi…" →
-  cocuk_universitesi). Ana sayfada yalnız kendi kurumunun grubu, kendi
-  dersinin hafta kartı ve "Merhaba … / Portfolyoma git" kapısı görünür;
-  "nasıl kullanılır" (`.tonly-ana`) gizlenir. Başka kurumun ders sayfasında
-  "Bu ders senin kurumunda yok" yazar. `da_ogr_ozet.kurum` = şubenin kurum adı.
+  cocuk_universitesi). **2026-12-20'den beri** ana sayfada yalnız kendisine
+  tanımlı dersin kartı (aynı kurumun öbür dersleri de gizli), o dersin hafta
+  kartı ve "Merhaba … / Portfolyoma git" kapısı görünür; grup başlığındaki
+  ders sayısı "Dersin" olur; "nasıl kullanılır" (`.tonly-ana`) gizlenir. Başka
+  bir dersin ders sayfasında (aynı kurumda olsa da) "Bu ders senin dersin
+  değil" yazar. `da_ogr_ozet.kurum` = şubenin kurum adı.
+- **Başka dersin oturum/tahta/adım sayfası** (`daDersKilidi`, `initTeacherBar`
+  çağırır): girişli öğrenci (personel değil, öğrenci görünümü değil)
+  `tasarim-5.html`, `tahta-dijital-12.html`, `ogrenci-robotik-3.html` gibi
+  başka bir dersin sayfasını açarsa sayfanın üstüne "Bu ders senin dersin
+  değil" kutusu gelir (Ana sayfa / Portfolyom). Ders adı dosya adından okunur,
+  `DA_DERS_KURUM`'da olmalı. Girişsiz ziyaretçiye dokunmaz.
 - Hesabı beklemede olan personele "Hesabın henüz onaylanmadı" yazar.
 - **Sınır**: site durağandır; oturum sayfaları (`tasarim-10.html` gibi)
   doğrudan bağlantıyla yine açılır. Kapı yalnız göstermeyi düzenler, gizli
@@ -1131,10 +1140,34 @@ yoksa Öğrenciler.
   Animasyon: isimler hızlanıp yavaşlayarak döner, tık sesi, çıkan isim
   zıplar, konfeti ve tek bip. Her öğrenci bir kez çıkar; herkes çıkınca
   baştan (`sessionStorage kura-d-<şube>`).
+- **Kim görür (2026-12-20)**: Kura ve ✎ Kalem düğmeleri yalnız personelde
+  (`daPersonelGibi`; DA hazır olunca yeniden bakılır, `initTools` sonundaki
+  `personelAraclari`). Öğrenci ya da girişsiz ziyaretçi tahta (`tahta-*`),
+  öğrenci adım (`ogrenci-*`) ve PDF sunum sayfalarında bu iki düğmeyi görmez;
+  ⏱ Süre herkeste kalır.
 - **Gizlilik**: isimler yalnızca öğretmenin kendi oturumunda, RLS ile
   okunur (kendi şubesi); hiçbir yere yazılmaz. Girişsiz ya da şubesiz
   açılışta eski numara kurası (elle mevcut) çalışır. Veritabanı
   değişikliği yok.
+
+### 6.19 Öğrenci oturum süresi: en çok 50 dakika (2026-12-20, `js/site.js`, `js/ogrenci.js`, 27)
+
+- **Giriş anı**: `ogrenci.js` PIN girişi başarılı olunca `localStorage.da_ogr_bas`
+  (ms) yazar. Bu değişiklikten önce açılmış oturumda yoksa site ilk görüldüğü
+  anı yazar (o öğrenci en çok 50 dakika daha kalır).
+- **Bekçi** (`daOgrSureKur` / `daOgrSureBak`, her sayfada `initTeacherBar`):
+  açılışta, 15 saniyede bir ve sekmeye dönünce bakar. 5 dakika kala bir kez
+  sarı uyarı: "Oturumun N dakika sonra kapanacak. Çalışmanı şimdi portfolyona
+  kaydet." (`da_ogr_uyari` = o girişin `bas` değeri). 50 dakika dolunca
+  (`daOgrSureDoldu`) `ogr_cikis` çağrılır, `da_ogr_token`, `da_ogr_ozet`,
+  `da_ogr_bas`, `da_ogr_uyari` silinir, `portfolyo.html?sure=1` açılır ve giriş
+  ekranında "Oturum süren (50 dakika) doldu" yazar. Süre `DA_OGR_SURE_DK`.
+- Öğretmenin öğrenci görünümünü (6.13) etkilemez; Blok Atölyesi iframe'i ana
+  sayfanın bekçisine bağlıdır.
+- **Veritabanında**: oturum anahtarı şu an 14 gün geçerli; `27_ogrenci_oturum_50dk.sql`
+  uygulanınca anahtar da 50 dakikada biter (`ogr_token_bul` `bitis > now()`).
+  O zamana kadar sınır yalnız sitededir: anahtarı saklayan biri RPC'leri 14 gün
+  kullanabilir.
 
 ### 6.10 Kurumsal tema ve sabit sol menü
 
@@ -1473,7 +1506,9 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   oynatması (şimdilik indirip `scratch.html`'de Aç).
 
 - Oturum sayfaları (`robotik-10.html` gibi) doğrudan bağlantıyla girişsiz
-  açılıyor; kapı yalnız ana sayfa ve ders listelerinde (6.0).
+  açılıyor; kapı ana sayfa ve ders listelerinde, girişli öğrenciye başka dersin
+  sayfasında kilit kutusu (6.0). Site durağan olduğu için içerik yine indirilebilir.
+- `supabase/27_ogrenci_oturum_50dk.sql` Fettah'ın onayıyla canlıya uygulanacak (6.19).
 - Mesajlar için öğretmen dışı denetim (ör. zümre başkanının şikâyet
   üzerine bakması) ve eski mesaj/dosya temizliği (ör. dönem sonu)
   kararlaştırılmadı. Veritabanı boyutu izlenmeli.
@@ -1497,6 +1532,12 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Öğrenci: 50 dakikalık oturum, tahtada kura/kalem yok, yalnız kendi dersi** (`js/site.js`,
+  `js/ogrenci.js`, `css/site.css`, `supabase/27_ogrenci_oturum_50dk.sql`): öğrenci girişi 50 dakika sonra kendiliğinden
+  kapanır, 5 dakika kala uyarı (6.19); Kura ve Kalem yalnız personelde, Süre herkeste (6.4.1); öğrenci ana sayfada
+  yalnız kendisine tanımlı dersi görür, başka dersin ders/oturum/tahta/adım sayfasında "Bu ders senin dersin değil"
+  (6.0). 27 canlıda değil, onay bekliyor.
 
 - **2026-12-20** · **Tasarım Oturum 5: Beyin Fırtınası: Çılgın Fikirler Dünyası** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı ("Uçan Ayakkabı" ısınması, beyin fırtınası, önce çok

@@ -344,21 +344,25 @@ function daMufredatKapisi(tur) {
   function ogrenciGoster(o) {
     var km = window.DA_DERS_KURUM || {}, kurum = km[o.ders] || '';
     if (tur === 'ana') {
+      /* Öğrenci yalnız kendisine tanımlı dersi görür (2026-12-20): aynı kurumun öbür dersleri de gizlenir */
       ic.querySelectorAll('.cgroup').forEach(function (g) {
-        var benim = g.dataset.kurum === kurum && kurum !== 'diger';
-        g.hidden = !benim && !g.querySelector('[data-ders="' + o.ders + '"]');
-        if (!benim) g.querySelectorAll('[data-ders]').forEach(function (c) { c.hidden = c.dataset.ders !== o.ders; });
+        var kartlar = g.querySelectorAll('.cards > *');
+        kartlar.forEach(function (c) { c.hidden = c.dataset.ders !== o.ders; });
+        var benim = !!g.querySelector('.cards > [data-ders="' + o.ders + '"]');
+        g.hidden = !benim;
+        var say = g.querySelector('.cghead > span:not(.cgbtns)');
+        if (benim && say) say.textContent = 'Dersin';
       });
-      ic.querySelectorAll('.wcard[data-ders]').forEach(function (c) { c.hidden = c.dataset.ders !== o.ders; });
+      ic.querySelectorAll('.wcard').forEach(function (c) { c.hidden = c.dataset.ders !== o.ders; });
       ic.querySelectorAll('.tonly-ana').forEach(function (x) { x.hidden = true; });
       bas.textContent = 'Merhaba ' + (o.ad || '') + '!';
-      msj.textContent = (o.kurum ? o.kurum + ' öğrencisisin. ' : '') + 'Aşağıda kendi kurumunun dersleri var.';
+      msj.textContent = (o.kurum ? o.kurum + ' öğrencisisin. ' : '') + 'Aşağıda kendi dersin var.';
       dz.innerHTML = '<a class="btn primary" href="portfolyo.html">Portfolyoma git</a>';
       kapi.hidden = false; ic.hidden = false;
       return;
     }
-    if (ic.dataset.ders === o.ders || (kurum && kurum !== 'diger' && ic.dataset.kurum === kurum)) { ac(); return; }
-    bas.textContent = 'Bu ders senin kurumunda yok';
+    if (ic.dataset.ders === o.ders) { ac(); return; }
+    bas.textContent = 'Bu ders senin dersin değil';
     msj.textContent = 'Kendi derslerini ana sayfada ya da portfolyonda bulabilirsin.';
     dz.innerHTML = '<a class="btn primary" href="index.html">Ana sayfa</a> <a class="btn" href="portfolyo.html">Portfolyom</a>';
   }
@@ -658,7 +662,7 @@ function daZilZamanla() {
 function daYanCikis(kim) {
   if (kim === 'gorunum') { daGorunumKapat(); return; }
   if (kim === 'ogrenci') {
-    var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); } catch (e) {}
+    var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
     var git = function () { location.href = daKok() + 'portfolyo.html'; };
     if (!daAcik() || !tok) { git(); return; }
     daSupa().then(function (sb) { return sb.rpc('ogr_cikis', { p_token: tok }); }).then(git, git);
@@ -669,6 +673,88 @@ function daYanCikis(kim) {
   if (typeof daOnizBitir === 'function') daOnizBitir();
   if (typeof daRolSil === 'function') daRolSil();
   daSupa().then(function (sb) { return sb.auth.signOut(); }).then(function () { location.href = daKok() + 'giris.html'; }, function () { location.href = daKok() + 'giris.html'; });
+}
+
+/* ---------- Öğrenci oturum süresi (2026-12-20) ----------
+   Öğrenci girişi en çok DA_OGR_SURE_DK (50) dakika sürer. Giriş anı localStorage.da_ogr_bas (ms;
+   ogrenci.js girişte yazar; bu değişiklikten önce açılmış oturumda yoksa ilk görüldüğü an yazılır).
+   5 dakika kala bir kez uyarı çıkar (da_ogr_uyari = o girişin bas değeri). Süre dolunca ogr_cikis
+   çağrılır, anahtarlar silinir ve portfolyo.html?sure=1 açılır. Her sayfada initTeacherBar kurar;
+   15 saniyede bir ve sekmeye dönünce bakar. Öğretmenin öğrenci görünümünde çalışmaz.
+   Veritabanında da oturum anahtarı 50 dakikada biter (supabase/27, ogrenci_oturumlari.bitis). */
+var DA_OGR_SURE_DK = 50;
+var DA_OGR_SURE = { zaman: null };
+function daOgrSureBak() {
+  if (daGorunumAktif()) return;
+  var tok = '', bas = 0;
+  try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; } catch (e) { return; }
+  if (!tok) return;
+  if (!bas || bas > Date.now()) { bas = Date.now(); try { localStorage.setItem('da_ogr_bas', String(bas)); } catch (e) {} }
+  var kalan = bas + DA_OGR_SURE_DK * 60000 - Date.now();
+  if (kalan <= 0) { daOgrSureDoldu(); return; }
+  var uyari = ''; try { uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) {}
+  if (kalan <= 5 * 60000 && uyari !== String(bas)) {
+    try { localStorage.setItem('da_ogr_uyari', String(bas)); } catch (e) {}
+    daOgrSureUyar(Math.max(1, Math.ceil(kalan / 60000)));
+  }
+}
+function daOgrSureUyar(dk) {
+  if (!document.body || document.getElementById('ogr-sure-uyari')) return;
+  var d = document.createElement('div');
+  d.id = 'ogr-sure-uyari'; d.className = 'ogr-sure-uyari'; d.setAttribute('role', 'alert');
+  d.innerHTML = '<span>⏰ Oturumun <b>' + dk + ' dakika</b> sonra kapanacak. Çalışmanı şimdi portfolyona kaydet.</span>' +
+    '<button type="button" aria-label="Kapat">Tamam</button>';
+  d.querySelector('button').onclick = function () { d.remove(); };
+  document.body.appendChild(d);
+}
+function daOgrSureDoldu() {
+  var tok = '';
+  try {
+    tok = localStorage.getItem('da_ogr_token') || '';
+    ['da_ogr_token', 'da_ogr_ozet', 'da_ogr_bas', 'da_ogr_uyari'].forEach(function (k) { localStorage.removeItem(k); });
+  } catch (e) {}
+  if (DA_OGR_SURE.zaman) { clearInterval(DA_OGR_SURE.zaman); DA_OGR_SURE.zaman = null; }
+  var git = function () { location.href = daKok() + 'portfolyo.html?sure=1'; };
+  if (!daAcik() || !tok) { git(); return; }
+  var bitti = false, son = function () { if (!bitti) { bitti = true; git(); } };
+  setTimeout(son, 3000);
+  daSupa().then(function (sb) { return sb.rpc('ogr_cikis', { p_token: tok }); }).then(son, son);
+}
+function daOgrSureKur() {
+  daOgrSureBak();
+  if (DA_OGR_SURE.zaman) return;
+  DA_OGR_SURE.zaman = setInterval(daOgrSureBak, 15000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) daOgrSureBak(); });
+}
+
+/* ---------- Başka dersin sayfası (öğrenci) ----------
+   Öğrenci girişliyken (personel değil) başka bir dersin oturum, tahta ya da adım sayfası açılırsa
+   içerik kapatılır: "Bu ders senin dersin değil". Ders adı dosya adından okunur
+   ((ogrenci-|tahta-)?<ders>(-N)?.html, ders DA_DERS_KURUM'da olmalı). Ders listesi sayfaları
+   (#ana-kapi) daMufredatKapisi ile ayrıca düzenlenir. Site durağandır: bu yalnız göstermeyi düzenler. */
+function daDersKilidi() {
+  if (document.getElementById('ana-kapi')) return;
+  var m = (location.pathname.split('/').pop() || '').match(/^(?:ogrenci-|tahta-)?([a-z]+)(?:-\d+)?\.html$/);
+  var km = window.DA_DERS_KURUM || {};
+  if (!m || !Object.prototype.hasOwnProperty.call(km, m[1])) return;
+  var ders = m[1];
+  function benimDersim() {
+    if (daGorunumAktif()) return true;
+    var o = null; try { o = localStorage.getItem('da_ogr_token') ? JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null') : null; } catch (e) {}
+    return !o || !o.ders || o.ders === ders || daPersonelGibi();
+  }
+  function uygula() {
+    var k = document.getElementById('ders-kilit');
+    if (benimDersim()) { if (k) k.remove(); document.body.classList.remove('ders-kilitli'); return; }
+    if (k) return;
+    k = document.createElement('div'); k.id = 'ders-kilit'; k.className = 'ders-kilit';
+    k.innerHTML = '<div class="pkart"><h2>Bu ders senin dersin değil</h2>' +
+      '<p class="note">Kendi dersini ana sayfada ya da portfolyonda bulabilirsin.</p>' +
+      '<p><a class="btn primary" href="' + daKok() + 'index.html">Ana sayfa</a> <a class="btn" href="' + daKok() + 'portfolyo.html">Portfolyom</a></p></div>';
+    document.body.appendChild(k); document.body.classList.add('ders-kilitli');
+  }
+  uygula();
+  document.addEventListener('dahazir', uygula);
 }
 
 /* Üst çubukta geri / ileri (tarayıcı geçmişi). Geçmiş yoksa geri ana sayfaya gider. */
@@ -684,6 +770,8 @@ function daGezinKur() {
 }
 
 function initTeacherBar() {
+  daOgrSureKur();
+  daDersKilidi();
   daYanCiz();
   var btn = document.getElementById('tbtn');
   paintTeacher();
@@ -1550,6 +1638,17 @@ function initTools() {
   });
   document.addEventListener('slide', clearPen);
   window.addEventListener('resize', function () { if (!cv.hidden) fit(); });
+
+  /* Kura ve kalem yalnız personelde (2026-12-20): öğrenci ya da girişsiz ziyaretçi tahta ve adım
+     sayfalarında bu iki düğmeyi görmez; süre sayacı herkeste kalır. Karar daPersonelGibi'den,
+     DA hazır olunca yeniden. */
+  function personelAraclari() {
+    var p = daPersonelGibi();
+    kb.hidden = pb.hidden = !p;
+    if (!p) { kp.hidden = true; if (!cv.hidden) { clearPen(); penOn(false); } }
+  }
+  personelAraclari();
+  document.addEventListener('dahazir', personelAraclari);
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

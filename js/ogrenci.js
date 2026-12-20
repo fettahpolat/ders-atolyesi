@@ -146,6 +146,8 @@
       mesaj: '',
       modal: null
     };
+    /* 50 dakika dolunca site.js daOgrSureDoldu buraya ?sure=1 ile getirir */
+    if (/[?&]sure=1/.test(location.search)) S.hata = 'Oturum süren (' + (window.DA_OGR_SURE_DK || 50) + ' dakika) doldu. Devam etmek için yeniden giriş yap.';
 
     function kopyalaYazi(metin, etiket, cb) {
       if (!metin) return;
@@ -188,7 +190,7 @@
     function oturumuTemizle() {
       S.token = ''; S.profil = null;
       if (S.gorunum) return;
-      try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(OZET_KEY); } catch (e) {}
+      try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(OZET_KEY); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
       if (typeof paintStudentBar === 'function') paintStudentBar();
     }
     function oturumuKaydet(token, profil) {
@@ -1140,7 +1142,11 @@
         var pin = (document.getElementById('og-pin').value || '').trim();
         ogrGiris(S.secOgrId, pin, S.secKurum || null).then(function (r) {
           if (r.error) throw r.error;
+          /* Giriş anı: oturum en çok 50 dakika (site.js daOgrSureKur) */
+          try { localStorage.setItem('da_ogr_bas', String(Date.now())); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
+          if (/[?&]sure=1/.test(location.search) && history.replaceState) history.replaceState(null, '', location.pathname);
           oturumuKaydet(r.data.token, r.data.profil);
+          if (typeof daOgrSureKur === 'function') daOgrSureKur();
           if (!S.oturumKod && r.data.profil.sube && r.data.profil.sube.guncel_kod) {
             S.oturumKod = r.data.profil.sube.guncel_kod;
           }
