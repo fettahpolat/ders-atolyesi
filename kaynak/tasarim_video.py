@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -254,7 +254,82 @@ def v15_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad)}
+# ---------------------------------------------------------------- 16
+
+def v16_hikaye():
+    zemin = cizgi(150, 470, 1130, 470, "#111", 5)
+    zeynep = _insan(260, 470, 2.0, "#111", 7)
+    ali = _insan(260, 470, 2.0, "#16a34a", 7)
+    kal = _kalemlik(560, 470, 180, 190, 12)
+    kalemler = _kalem(600, 458, 250, 20) + _kalem(630, 458, 240, 20, "#2563eb")
+    cetvel_dik = '<rect x="680" y="190" width="30" height="268" fill="#fde68a" stroke="#111" stroke-width="5"/>'
+    cetvel_dus = ('<rect x="680" y="190" width="30" height="268" fill="#fde68a" stroke="#dc2626" stroke-width="6" '
+                  'transform="rotate(35 695 458)"/>')
+    silgi = '<rect x="590" y="430" width="60" height="28" fill="#f9a8d4" stroke="#111" stroke-width="4"/>'
+    return [
+        (S, [(0, baslik("Zeynep'in", "Kullanıcı Testi")), (1, kutu(612, 330, 56, 56, "#b45309", 6, "#fef3c7"))],
+         "Zeynep kalemliğini bir kullanıcıyla deneyecek."),
+        (S, [(0, zemin), (0, zeynep), (0.8, kal), (0.8, kalemler),
+             (2.2, _balon(110, 60, 260, 100, 250, 210, "#111", 5)), (2.6, tx(240, 125, "Harika!", 40, "#111", True))],
+         "Zeynep kalemliğinin çok iyi olduğunu düşünüyordu.\nYine de bir kullanıcıyla denemeye karar verdi."),
+        (S, [(0, kutu(300, 70, 680, 300, "#111", 7)), (0.6, tx(640, 150, "Görev:", 44, "#2563eb", True)),
+             (1.4, tx(640, 230, "Cetveli ve silgiyi kalemliğe koy.", 36, "#111", True)),
+             (3.4, tx(640, 320, "Sonra sus ve izle.", 32, "#16a34a", True))],
+         "Ali'ye bir görev verdi: Cetveli ve silgiyi koy.\nSonra sustu ve yalnızca izledi."),
+        (S, [(0, zemin), (0, ali), (0, kal), (0, kalemler),
+             (0.5, _balon(110, 60, 280, 100, 250, 210, "#16a34a", 5)), (0.8, tx(250, 125, "Çok güzel!", 38, "#16a34a", True)),
+             (1.8, cetvel_dik), (3, cetvel_dus), (3.2, tx(950, 230, "devrildi", 34, "#dc2626", True)),
+             (4.2, silgi), (4.6, tx(950, 330, "silgi zor çıktı", 32, "#dc2626", True))],
+         "Ali “Çok güzel!” dedi ama cetvel devrildi.\nSilgiyi dipten çıkarmakta zorlandı."),
+        (S, [(0, kutu(380, 50, 520, 410, "#111", 7)), (0.5, tx(410, 130, "Ne yaptı?", 34, "#111", True, "start")),
+             (1.2, tx(410, 180, "cetveli dik koydu", 28, "#7d746a", False, "start")),
+             (2, tx(410, 250, "Nerede zorlandı?", 34, "#dc2626", True, "start")),
+             (2.7, tx(410, 300, "cetvel devrildi, silgi dipte", 28, "#7d746a", False, "start")),
+             (3.5, tx(410, 370, "Ne dedi?", 34, "#111", True, "start")),
+             (4.2, tx(410, 420, "“Çok güzel!”", 28, "#7d746a", False, "start"))],
+         "Zeynep gördüklerini not aldı.\nAli “güzel” demişti ama zorlanmıştı."),
+        (S, [(0, zemin), (0, kal), (0, kalemler),
+             (1, kutu(745, 380, 130, 90, "#16a34a", 8, "#dcfce7")), (1.6, tx(880, 360, "silgi gözü", 30, "#16a34a", True)),
+             (2.6, kutu(500, 230, 46, 240, "#16a34a", 7, "#dcfce7")), (3.1, tx(430, 220, "cetvel yeri", 28, "#16a34a", True)),
+             (4.4, tx(640, 110, "Kullanıcı ne yapıyorsa ona bak.", 40, "#16a34a", True))],
+         "İkinci sürüme silgi gözü ve cetvel yeri ekledi.\nZeynep'in sözü: Kullanıcı ne yapıyorsa ona bak."),
+    ]
+
+
+def v16_tinkercad():
+    zem = cizgi(300, 470, 980, 470, "#8a8378", 4)
+    kal = _kalemlik(560, 470, 120, 160, 9)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Sığma Testi", "kalem + silgi + cetvel"))],
+         "Kalemliği gerçek ölçülerdeki nesnelerle deneyeceğiz."),
+        (S, [(0, tx(640, 30, "1. KALEM MODELİ", 30, "#111", True)), (0, zem),
+             (0.6, _kalem(500, 470, 300, 18)), (1.6, tx(800, 250, "Cylinder 8 × 8 × 150", 30, "#dc2626", True)),
+             (2.6, tx(800, 300, "rengi kırmızı", 28, "#7d746a"))],
+         "Kalem modeli yap: Cylinder 8 × 8, yükseklik 150.\nBu senin test kalemin."),
+        (S, [(0, tx(640, 30, "2. KALEMLİĞE KOY", 30, "#111", True)), (0, zem), (0, kal),
+             (0.8, _kalem(585, 461, 300, 18)), (2, _kalem(610, 461, 300, 18, "#2563eb")),
+             (2.4, _kalem(635, 461, 300, 18, "#16a34a")), (2, tx(880, 170, "Ctrl + D", 32, "#16a34a", True)),
+             (3.6, cizgi(760, 120, 760, 310, "#dc2626", 5)), (4, tx(880, 230, "70 dışarıda", 32, "#dc2626", True))],
+         "Kalemi 3 yukarı kaldır, kalemliğe koy.\nCtrl + D ile çoğalt. Kalemin ne kadarı dışarıda?"),
+        (S, [(0, tx(640, 30, "3. SİLGİ VE CETVEL", 30, "#111", True)), (0, zem), (0, kal),
+             (0.6, kutu(580, 438, 80, 24, "#111", 4, "#f9a8d4")), (1.2, tx(400, 420, "silgi sığdı", 28, "#16a34a", True)),
+             (2.6, kutu(608, 60, 24, 400, "#dc2626", 5, "#fde68a")), (3.4, tx(900, 200, "cetvel 300", 30, "#111", True)),
+             (4, tx(900, 250, "çok dışarıda", 30, "#dc2626", True))],
+         "Silgi (40 × 20 × 10) sığdı mı?\nCetvel (300 × 30 × 3) ne kadar dışarıda kaldı?"),
+        (S, [(0, tx(640, 30, "4. KULLANICI TESTİ", 30, "#111", True)), (0, kutu(220, 170, 260, 170, "#111", 7)),
+             (0, cizgi(350, 340, 350, 390, "#111", 7)), (0.6, _insan(600, 470, 1.8, "#16a34a", 7)),
+             (1.4, _insan(880, 470, 1.8, "#111", 7)), (2.2, tx(880, 150, "sessizce izle", 34, "#2563eb", True)),
+             (3.4, tx(600, 140, "görevi yap", 30, "#16a34a", True))],
+         "Arkadaşın senin bilgisayarında görevi yapsın.\nSen sessizce izle, yardım etme."),
+        (S, [(0, tx(640, 30, "5. NOT AL", 30, "#111", True)), (0, kutu(380, 60, 520, 410, "#111", 7)),
+             (0.6, tx(410, 160, "Ne yaptı?", 38, "#111", True, "start")),
+             (1.6, tx(410, 290, "Nerede zorlandı?", 38, "#dc2626", True, "start")),
+             (2.6, tx(410, 420, "Ne dedi?", 38, "#111", True, "start"))],
+         "Üç başlıkla not al: Ne yaptı, nerede zorlandı, ne dedi?\nSonra yer değiştirin."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

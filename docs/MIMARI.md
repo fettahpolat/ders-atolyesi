@@ -1446,7 +1446,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-15): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+- Tasarım 13 ve sonrası (şimdilik 13-16): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1492,6 +1492,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 16: Ürünü Test Etmek: Kullanıcı Deneyimi Gözlemi** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (test etmek, kullanıcı, gözlem, görev ver
+  ve not al), 45 sn "Zeynep'in Kullanıcı Testi" videosu, Tinkercad'de kalemliği gerçek ölçülerdeki kalem, silgi
+  ve cetvel modelleriyle sığma testi ve ikili kullanıcı testi (12 adımlı öğrenci sayfası + 45 sn Tinkercad
+  videosu), konu kontrolü, defter metni. Mentimeter anketi yerine ikili gözlem ve kâğıda not. Öğretmen notu
+  gizli dosyada (8).
 
 - **2026-12-20** · **Tasarım Oturum 15: İlk Prototip Sunumu: Asansör Konuşması** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (prototip sunumu, asansör konuşması, sorun-

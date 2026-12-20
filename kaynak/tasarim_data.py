@@ -1029,10 +1029,309 @@ def _ogr15(svg, box, grid, HANDLE, _ust):
     }}
 
 
+
+# ---------------------------------------------------------------- 16 SVG
+
+def _kalemlik(x, yb, w=60, h=80, duvar=6, fill="#fef3c7", col="#111", lw=5):
+    """Kesit kalemlik (delik yok)."""
+    return _saksi(x, yb, w, h, duvar, fill, col, lw, delik=False)
+
+
+def _kalem(x, yb, h, w=10, col="#dc2626"):
+    """Dik kalem: gövde + sivri uç (yukarıda)."""
+    return (f'<rect x="{x}" y="{yb - h}" width="{w}" height="{h}" fill="{col}" stroke="#111" stroke-width="2"/>'
+            f'<path d="M {x} {yb - h} L {x + w / 2:.1f} {yb - h - w * 1.4:.1f} L {x + w} {yb - h} Z" fill="#fde68a" stroke="#111" stroke-width="2"/>')
+
+
+SVG["test_acilis"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kalemlikten devrilen cetvel ve dipte kaybolan silgi">'
+    + '<line x1="40" y1="210" x2="430" y2="210" stroke="#111" stroke-width="5"/>'
+    + _kalemlik(170, 210, 110, 120, 8)
+    + _kalem(195, 202, 150, 12, "#2563eb") + _kalem(215, 202, 140, 12, "#16a34a")
+    + '<rect x="240" y="40" width="22" height="170" fill="#fde68a" stroke="#dc2626" stroke-width="4" transform="rotate(28 251 200)"/>'
+    + '<rect x="186" y="186" width="30" height="16" fill="#f9a8d4" stroke="#111" stroke-width="3"/>'
+    + _t(380, 70, "devrildi", 20, "#dc2626", True)
+    + _t(100, 170, "silgi", 18, "#7d746a", True) + '<line x1="122" y1="172" x2="184" y2="192" stroke="#7d746a" stroke-width="3"/>'
+    + '</svg>')
+
+SVG["tadina_bak"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Aşçının yemeği tadarak denemesi">'
+    + '<path d="M 60 110 L 70 200 L 230 200 L 240 110 Z" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<line x1="40" y1="110" x2="260" y2="110" stroke="#111" stroke-width="7"/>'
+    + '<path d="M 110 95 q 10 -25 0 -45 M 150 95 q 10 -25 0 -45 M 190 95 q 10 -25 0 -45" fill="none" stroke="#7d746a" stroke-width="4"/>'
+    + '<line x1="280" y1="150" x2="370" y2="70" stroke="#111" stroke-width="6"/>'
+    + '<ellipse cx="380" cy="62" rx="20" ry="12" fill="none" stroke="#111" stroke-width="5" transform="rotate(-40 380 62)"/>'
+    + _t(330, 215, "önce tadına bak", 20, "#16a34a", True)
+    + '</svg>')
+
+SVG["kullanici"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tasarımcı ve ürünü kullanan kullanıcı">'
+    + _insan(90, 205, 1.1)
+    + '<line x1="114" y1="140" x2="140" y2="110" stroke="#2563eb" stroke-width="5"/>'
+    + _t(90, 225, "tasarımcı", 18, "#111", True)
+    + _ok(160, 140, 250, 140, "#7d746a", 5)
+    + _insan(330, 205, 0.85, "#16a34a")
+    + '<rect x="360" y="160" width="50" height="45" fill="#fef3c7" stroke="#b45309" stroke-width="5"/>'
+    + _t(350, 225, "kullanıcı", 18, "#16a34a", True)
+    + '</svg>')
+
+SVG["gozlem"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kullanıcı kolay diyor ama üç kez deniyor">'
+    + _insan(110, 210, 1.0)
+    + _balon(40, 20, 130, 56, 100, 92)
+    + _t(105, 56, "Kolay!", 24, "#111", True)
+    + '<rect x="200" y="150" width="60" height="60" fill="#fef3c7" stroke="#111" stroke-width="5"/>'
+    + '<path d="M 215 140 q 15 -30 30 0" fill="none" stroke="#dc2626" stroke-width="4"/>'
+    + '<path d="M 210 125 q 20 -45 40 0" fill="none" stroke="#dc2626" stroke-width="4"/>'
+    + '<path d="M 205 110 q 25 -60 50 0" fill="none" stroke="#dc2626" stroke-width="4"/>'
+    + _t(230, 40, "3 deneme", 18, "#dc2626", True)
+    + '<path d="M 310 120 Q 365 75 420 120 Q 365 165 310 120 Z" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<circle cx="365" cy="120" r="16" fill="#111"/>'
+    + _t(365, 200, "yaptığına bak", 19, "#16a34a", True)
+    + '</svg>')
+
+SVG["not_al"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Gözlem notu: ne yaptı, nerede zorlandı, ne dedi">'
+    + '<rect x="70" y="15" width="330" height="215" fill="none" stroke="#111" stroke-width="6"/>'
+    + _t(90, 50, "Görev: kırmızı kalemi koy", 19, "#2563eb", True, "start")
+    + '<line x1="70" y1="65" x2="400" y2="65" stroke="#111" stroke-width="4"/>'
+    + _t(90, 105, "Ne yaptı?", 20, "#111", True, "start")
+    + _t(90, 155, "Nerede zorlandı?", 20, "#dc2626", True, "start")
+    + _t(90, 205, "Ne dedi?", 20, "#111", True, "start")
+    + "".join(f'<line x1="270" y1="{y}" x2="385" y2="{y}" stroke="#cfc6b8" stroke-width="3"/>' for y in (108, 158, 208))
+    + '</svg>')
+
+SVG["sigma_testi"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Kalemlikte kalem, silgi ve cetvel testi">'
+    + '<line x1="30" y1="220" x2="440" y2="220" stroke="#8a8378" stroke-width="4"/>'
+    + _kalemlik(60, 220, 100, 110, 7)
+    + _kalem(80, 213, 180, 12) + _kalem(100, 213, 180, 12, "#2563eb") + _kalem(120, 213, 180, 12, "#16a34a")
+    + _t(260, 60, "kalem 8 × 8 × 150", 18, "#111", True, "start")
+    + _t(260, 92, "silgi 40 × 20 × 10", 18, "#111", True, "start")
+    + _t(260, 124, "cetvel 300 × 30 × 3", 18, "#111", True, "start")
+    + _t(260, 175, "sığdı mı? taştı mı?", 20, "#16a34a", True, "start")
+    + '</svg>')
+
+SVG["kullanici_testi"] = ('<svg viewBox="0 0 470 240" role="img" aria-label="Kullanıcı bilgisayarda görevi yaparken tasarımcı not alıyor">'
+    + '<rect x="40" y="70" width="140" height="95" fill="none" stroke="#111" stroke-width="6"/>'
+    + '<line x1="110" y1="165" x2="110" y2="195" stroke="#111" stroke-width="6"/><line x1="80" y1="195" x2="140" y2="195" stroke="#111" stroke-width="6"/>'
+    + _insan(230, 225, 1.0, "#16a34a") + _t(230, 238, "kullanıcı", 15, "#16a34a", True)
+    + _insan(370, 225, 1.0)
+    + '<rect x="395" y="150" width="34" height="44" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + _t(370, 238, "tasarımcı", 15, "#111", True)
+    + _t(370, 40, "sessizce izle", 20, "#2563eb", True)
+    + '</svg>')
+
+
+def _s16(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    KX, KW, KH = 272, 96, 128                    # kalemlik 60 × 80, 1 birim = 1,6 px
+    kal = _kalemlik(KX, 300, KW, KH, 6)
+    return {
+        "ac": s13["ac"],
+        "kalemlik": svg(G + kal + _t(500, 200, "kalemlik 60 × 80", 22, "#b45309", True) +
+                        _t(320, 330, "yoksa: hızlı kalemlik kur", 18, "#7d746a"), alt="Kalemlik kesiti"),
+        "kalem": svg(G + _kalem(150, 300, 240, 13) + _t(380, 150, "Cylinder 8 × 8 × 150", 22, "#dc2626", True) +
+                     _t(380, 185, "kırmızı", 20, "#7d746a"), alt="Kalem modeli"),
+        "koy": svg(G + kal + _kalem(300, 295, 240, 13) + _ok(470, 290, 470, 250, "#16a34a", 6) +
+                   _t(510, 275, "3", 24, "#16a34a", True) + _t(510, 120, "içeri", 22, "#16a34a", True),
+                   alt="Kalem kalemliğin içinde"),
+        "cogalt": svg(G + kal + _kalem(288, 295, 240, 13) + _kalem(306, 295, 240, 13, "#2563eb") +
+                      _kalem(324, 295, 240, 13, "#16a34a") + _kalem(342, 295, 240, 13, "#111") +
+                      _t(500, 120, "Ctrl + D", 24, "#16a34a", True), alt="Beş kalem"),
+        "olc": svg(G + kal + _kalem(300, 295, 240, 13) +
+                   '<line x1="420" y1="55" x2="420" y2="172" stroke="#dc2626" stroke-width="4"/>' +
+                   '<line x1="410" y1="172" x2="430" y2="172" stroke="#dc2626" stroke-width="4"/>' +
+                   _t(500, 115, "70 dışarıda", 22, "#dc2626", True) + _t(500, 145, "150 − 80", 20, "#7d746a"),
+                   alt="Kalemin dışarıda kalan kısmı"),
+        "silgi": svg(G + kal + '<rect x="288" y="278" width="64" height="16" fill="#f9a8d4" stroke="#111" stroke-width="4"/>' +
+                     _t(510, 200, "silgi 40 × 20 × 10", 22, "#111", True) +
+                     '<path d="M 490 240 l 14 16 l 26 -34" fill="none" stroke="#16a34a" stroke-width="7"/>',
+                     alt="Silgi sığdı"),
+        "cetvel": svg(grid() + _kalemlik(272, 300, 48, 64, 4) +
+                      '<rect x="290" y="60" width="12" height="236" fill="#fde68a" stroke="#dc2626" stroke-width="4"/>' +
+                      _t(470, 120, "cetvel 300 × 30 × 3", 22, "#111", True) +
+                      _t(470, 160, "çok dışarıda: devrilir mi?", 20, "#dc2626", True), alt="Cetvel taşıyor"),
+        "plan": svg('<rect x="140" y="30" width="360" height="280" fill="none" stroke="#111" stroke-width="6"/>' +
+                    _t(320, 80, "Görev:", 26, "#2563eb", True) +
+                    _t(320, 130, "Kalemliğe kırmızı kalemi", 22, "#111") + _t(320, 162, "ve silgiyi koy.", 22, "#111") +
+                    '<line x1="170" y1="200" x2="470" y2="200" stroke="#cfc6b8" stroke-width="3"/>' +
+                    '<line x1="170" y1="240" x2="470" y2="240" stroke="#cfc6b8" stroke-width="3"/>', alt="Görev kartı"),
+        "izle": svg('<rect x="70" y="90" width="170" height="115" fill="none" stroke="#111" stroke-width="6"/>' +
+                    '<line x1="155" y1="205" x2="155" y2="240" stroke="#111" stroke-width="6"/>' +
+                    _insan(320, 310, 1.5, "#16a34a") + _insan(500, 310, 1.5) +
+                    _t(500, 60, "sessiz", 24, "#2563eb", True) +
+                    '<path d="M 470 80 l 60 0" stroke="#2563eb" stroke-width="5"/>', alt="Sessizce izle"),
+        "not": svg('<rect x="150" y="20" width="340" height="300" fill="none" stroke="#111" stroke-width="6"/>' +
+                   _t(170, 80, "Ne yaptı?", 26, "#111", True, "start") +
+                   _t(170, 170, "Nerede zorlandı?", 26, "#dc2626", True, "start") +
+                   _t(170, 260, "Ne dedi?", 26, "#111", True, "start") +
+                   "".join(f'<line x1="170" y1="{y}" x2="470" y2="{y}" stroke="#cfc6b8" stroke-width="3"/>' for y in (110, 200, 290)),
+                   alt="Gözlem notu"),
+        "gelistir": svg(G + _kalemlik(200, 300, 150, 128, 6) +
+                        '<rect x="372" y="252" width="80" height="48" fill="#dcfce7" stroke="#16a34a" stroke-width="6"/>' +
+                        _t(440, 236, "silgi gözü", 20, "#16a34a", True) + _t(320, 60, "bir geliştirme fikri", 24, "#16a34a", True),
+                        alt="Geliştirme fikri"),
+    }
+
+
+def _ses16():
+    return {"tasarim-16": {
+        "course": "tasarim", "no": 16,
+        "title": "Ürünü Test Etmek: Kullanıcı Deneyimi Gözlemi",
+        "aim": "Bir ürünün iyi olup olmadığına tasarımcının değil kullanıcının karar verdiğini fark etmek; "
+               "kullanıcıya görev verip sessizce gözlem yapmayı ve gördüğünü not etmeyi öğrenmek; "
+               "Tinkercad'de kalemliği gerçek ölçülerdeki nesnelerle denemek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Mentimeter kullanıcı anketi yerine sınıfta ikili gözlem yapılır, notlar "
+                    "kâğıda alınır; ürün Tinkercad'deki modelle denenir.",
+        "backup": "Tinkercad açılmazsa kalemlik A4'e yandan çizilir; kalem, silgi ve cetvel aynı ölçekte "
+                  "yanına çizilip sığıp sığmadığına bakılır. İkili gözlem kâğıt üzerinde yapılır.",
+        "notebook": {
+            "kazanim": "Ürünün kullanıcıyla denenmesi gerektiğini açıklar. Kullanıcıya görev verip "
+                       "sessizce gözlem yapar ve gördüklerini not eder.",
+            "etkinlik": "Test, kullanıcı ve gözlem kuralları konuşuldu. Tinkercad'de kalemlik kalem, silgi ve "
+                        "cetvelle denendi, ikili kullanıcı testi yapıldı.",
+        },
+        "yol": ("3. ve 4. yılda öğrenci her modelini gerçek kullanıcılarla deneyip sonuca göre geliştirecek. "
+                "Bugün test etmenin ilk kuralını öğreniyor: kullanıcıya görev ver, karışma, gördüğünü yaz."),
+        "slides": [
+            {"kind": "acilis", "title": "Kalemliğin gerçekten işe yarıyor mu?",
+             "lead": "Ekranda harika görünüyor. Ama biri onu kullanınca cetvel devrilebilir, silgi dipte "
+                     "kaybolabilir.",
+             "question": "Bir ürünün iyi olduğunu nasıl anlarız?",
+             "link": "Geçen hafta prototipimizi anlattık; bu hafta onu bir kullanıcıyla deneyeceğiz.",
+             "svg": SVG["test_acilis"]},
+            {"kind": "kavram", "no": 1, "name": "Test Etmek",
+             "definition": "Ürünün gerçekten işe yarayıp yaramadığını kullanarak denemektir.",
+             "examples": ["Aşçı yemeği sofraya koymadan önce tadına bakar.",
+                          "Yeni ayakkabıyı almadan önce mağazada birkaç adım yürürsün."],
+             "ask": "Bir oyunu oynamadan iyi olup olmadığını bilebilir misin?", "svg": SVG["tadina_bak"]},
+            {"kind": "kavram", "no": 2, "name": "Kullanıcı",
+             "definition": "Ürünü kullanacak kişidir. Ürünün iyi olup olmadığına tasarımcı değil, "
+                           "kullanıcı karar verir.",
+             "examples": ["Çocuk sandalyesinin kullanıcısı çocuktur, mobilyacı değil.",
+                          "Okul çantasının kullanıcısı onu her gün taşıyan öğrencidir."],
+             "ask": "Senin kalemliğinin kullanıcısı kim?", "svg": SVG["kullanici"]},
+            {"kind": "kavram", "no": 3, "name": "Gözlem",
+             "definition": "Kullanıcının ne söylediğinden çok ne yaptığına sessizce bakmaktır.",
+             "examples": ["Arkadaşın “Kolay!” der ama kapağı açmak için üç kez dener.",
+                          "Kullanıcı takılınca hemen yardım etme; nerede takıldığını gör."],
+             "ask": "İnsanlar bazen söylediklerinden farklı davranır mı?", "svg": SVG["gozlem"]},
+            {"kind": "kavram", "no": 4, "name": "Görev Ver, Not Al",
+             "definition": "Kullanıcıya yapacağı işi söyle, karışma, gördüğünü yaz: ne yaptı, nerede "
+                           "zorlandı, ne dedi.",
+             "examples": ["Görev: kalemliğe kırmızı kalemi ve silgiyi koy.",
+                          "Not: silgiyi dipten çıkarmakta zorlandı."],
+             "ask": "Not almazsak ne olur?", "svg": SVG["not_al"]},
+            {"kind": "video", "title": "Zeynep'in Kullanıcı Testi",
+             "note": "İzlerken bakın: Ali ne söyledi, ne yaptı?",
+             "ask": "Zeynep testten sonra kalemliğinde neyi değiştirdi?"},
+            {"kind": "gorev", "no": 1, "title": "Tinkercad'de Sığma Testi",
+             "steps": ["Kalemliğini aç (yoksa hızlı bir kalemlik kur).",
+                       "Kalem modeli: Cylinder 8 × 8 × 150. 3 yukarı kaldır, kalemliğe koy.",
+                       "Ctrl + D ile dört kalem daha yap, renklerini değiştir.",
+                       "Silgiyi (40 × 20 × 10) ve cetveli (300 × 30 × 3) de dene.",
+                       "Kâğıda yaz: ne sığdı, ne taştı, ne devrilebilir?"],
+             "svg": SVG["sigma_testi"],
+             "note": "Ölçüler gerçek eşyaların milimetre ölçüleri gibidir."},
+            {"kind": "gorev", "no": 2, "title": "Arkadaşınla Kullanıcı Testi",
+             "steps": ["Görevini kâğıda yaz: “Kalemliğe kırmızı kalemi ve silgiyi koy.”",
+                       "Arkadaşın senin bilgisayarına geçsin, görevi okusun.",
+                       "Sessizce izle, yardım etme, ipucu verme.",
+                       "Not al: ne yaptı, nerede zorlandı, ne dedi?",
+                       "Yer değiştirin; sonra birer geliştirme fikri yazın."],
+             "svg": SVG["kullanici_testi"],
+             "note": "Kullanıcı takılırsa bu bir hata değil, bir bilgidir."},
+            {"kind": "kontrol",
+             "items": ["Testin ve kullanıcının ne olduğunu söyleyebiliyorum.",
+                       "Kalemliğimi kalem, silgi ve cetvelle denedim.",
+                       "Arkadaşıma görev verip sessizce izledim.",
+                       "Gördüklerimi üç başlıkla not aldım."],
+             "extra": "Erken bitirdiysen: notlarına göre kalemliğine bir geliştirme ekle, örneğin alçak bir "
+                      "silgi gözü ya da cetvel için uzun bir bölme."},
+            {"kind": "gunluk",
+             "question": "Kullanıcın senin hiç düşünmediğin bir şeyi yaptı mı? Ne öğrendin?",
+             "closing": "Son söz: kullanıcı ne yapıyorsa ona bak."},
+        ],
+        "kahoot": {"title": "Oturum 16 - Kullanıcı Testi", "count": 20, "url": ""},
+        "video": "assets/tasarim-16-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr16(svg, box, grid, HANDLE, _ust):
+    s = _s16(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-16": {
+        "title": "Tinkercad'de Sığma Testi ve Kullanıcı Testi",
+        "intro": "Kalemliğini gerçek ölçülerdeki kalem, silgi ve cetvel modelleriyle deneyeceksin. Sonra "
+                 "arkadaşına bir görev verip sessizce izleyecek, not alacaksın. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Kalemliğini aç",
+             "d": "3D Designs bölümünden 12. haftada yaptığın kalemliği aç. İçi boş, 60 × 60, yüksekliği 80.",
+             "stuck": "Bulamazsan yeni tasarımda Box 60 × 60 × 80 kur, içine Hole kutu 54 × 54 × 80 koyup "
+                      "3 yukarı kaldır, Align ve Group yap.",
+             "svg": s["kalemlik"]},
+            {"t": "Kalem modeli yap",
+             "d": "Cylinder getir: 8, 8, yükseklik 150. Rengini kırmızı yap. Bu senin test kalemin.",
+             "stuck": "Kalem çok kalın görünüyorsa iki ölçünün de 8 olduğuna bak.",
+             "svg": s["kalem"]},
+            {"t": "Kalemi kalemliğe koy",
+             "d": "Kalemi siyah koniyle 3 yukarı kaldır; kalemliğin tabanı 3 kalınlığında. Üstten bakarak "
+                  "kalemliğin içine sürükle.",
+             "stuck": "Kalem duvarın içinden geçiyorsa biraz ortaya çek.",
+             "svg": s["koy"]},
+            {"t": "Dört kalem daha",
+             "d": "Kalemi seç, Ctrl + D'ye bas, kopyayı biraz yana çek. Dört kez yap, her kalemi başka renk yap.",
+             "stuck": "Kopya görünmüyorsa ilk kalemin içindedir; tutup yana çek.",
+             "svg": s["cogalt"]},
+            {"t": "Ne kadarı dışarıda?",
+             "d": "Modeli yandan gör. Kalem 150, kalemlik 80: kalemin 70'i dışarıda. Bunu kâğıdına yaz.",
+             "stuck": "Yandan bakmak için sağ üstteki küpün FRONT (ön) yüzüne tıkla.",
+             "svg": s["olc"]},
+            {"t": "Silgi testi",
+             "d": "Box getir: 40, 20, yükseklik 10, rengi pembe. 3 yukarı kaldırıp kalemliğin dibine koy. "
+                  "Sığdı mı? Kalemlerin arasından nasıl çıkardın?",
+             "stuck": "Silgi duvara giriyorsa döndürmeden ortaya çek; iç genişlik 54.",
+             "svg": s["silgi"]},
+            {"t": "Cetvel testi",
+             "d": "Box getir: 300, 30, yükseklik 3. Bu 30 santimetrelik bir cetvel. Kalemliğin içine dik "
+                  "koymaya çalış. Ne kadarı dışarıda kaldı? Gerçekte devrilir mi? Kâğıdına yaz.",
+             "stuck": "Cetveli dik koymak zorsa yan yatır ve kalemlikle boyunu karşılaştır.",
+             "svg": s["cetvel"]},
+            {"t": "Görevini yaz",
+             "d": "Kâğıdına kullanıcıya vereceğin görevi yaz: “Kalemliğe kırmızı kalemi ve silgiyi koy.”",
+             "stuck": "Görev tek bir iş olsun; ne yapacağını açıkça söylesin.",
+             "svg": s["plan"]},
+            {"t": "Sessizce izle",
+             "d": "Arkadaşın senin bilgisayarına geçsin, görevini okusun ve yapsın. Sen yanında dur, konuşma, "
+                  "yardım etme.",
+             "stuck": "Arkadaşın sana soru sorarsa “Sen nasıl yapardın?” de, cevabı söyleme.",
+             "svg": s["izle"]},
+            {"t": "Not al",
+             "d": "Üç başlıkla yaz: Ne yaptı? Nerede zorlandı? Ne dedi? Gördüğünü yaz, tahmin yazma.",
+             "stuck": "Zorlandığı yer yoksa ne kadar sürede bitirdiğini yaz.",
+             "svg": s["not"]},
+            {"t": "Yer değiştir, geliştir",
+             "d": "Şimdi sen arkadaşının kalemliğini dene, o not alsın. Sonra notlarına bakıp kalemliğin için "
+                  "bir geliştirme fikri yaz, istersen Tinkercad'de hemen ekle.",
+             "stuck": "Fikir bulamazsan en çok zorlanılan yere bak: oradaki sorunu çözen bir parça ekle.",
+             "svg": s["gelistir"]},
+        ],
+        "video": "assets/tasarim-16-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
     SESSIONS.update(_ses15())
+    SESSIONS.update(_ses16())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr16(svg, box, grid, HANDLE, _ust))
