@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1460,7 +1460,91 @@ def v31_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad)}
+# ---------------------------------------------------------------- 32
+
+def v32_hikaye():
+    zem = cizgi(80, 520, 1200, 520, "#8a8378", 4)
+    K = 2.2
+    return [
+        (S, [(0, baslik("Mert'in", "v2'si")),
+             (1, _test_yan(400, 545, 0.85, 2, egik=-8, eksen="taban", kelepce=True, bg=BG)),
+             (1.6, ok(560, 450, 680, 450, "#16a34a", 6)),
+             (2.0, _test_yan(740, 545, 0.85, 2, v=2, oyuk=True, kelepce=True, bg=BG))],
+         "Mert v2 listesini açtı: bardak 100 mm derin olacak,\nönüne de parmak oyuğu açılacak."),
+        (S, [(0, zem), (0, _yuva(200, 520, K, "yan", kelepce=True, sira=True, bg=BG)),
+             (1.2, '<rect x="150" y="80" width="1100" height="445" fill="#fbfaf5"/>'), (1.2, zem),
+             (1.2, _yuva(200, 520, K, "yan", v=2, plaka=False, bg=BG)),
+             (1.2, kutu(200 + 104 * K, 520 - 79 * K, 40 * K, 6 * K, "#dc2626", 4, "#fecaca")),
+             (1.2, kutu(200 + 104 * K, 520 - 110 * K, 40 * K, 6 * K, "#dc2626", 4, "#fecaca")),
+             (1.5, tx(900, 240, "Kollar bardağın hizasında kaldı!", 30, "#dc2626", True)),
+             (3.2, '<rect x="150" y="80" width="1100" height="445" fill="#fbfaf5"/>'), (3.2, zem),
+             (3.2, _yuva(200, 520, K, "yan", v=2, kelepce=True, sira=True, bg=BG)),
+             (3.5, tx(900, 440, "plaka +30 · kollar +30 ✓", 30, "#16a34a", True))],
+         "Bardağı uzatınca kollar yanlış yerde kaldı.\nPlakayı ve kolları da 30 mm yukarı taşıdı."),
+        (S, [(0, _yuva(380, 520, 3.2, "on", v=2, kesik=False, bg=BG)),
+             (0.8, kutu(380 + 35 * 3.2, 520 - 100 * 3.2, 30 * 3.2, 40 * 3.2, "#7d746a", 5, "none", "14 10")),
+             (0.9, tx(980, 200, "Box 30 × 10 × 40 → Hole", 30, "#111", True)),
+             (2.0, _yuva(380, 520, 3.2, "on", v=2, oyuk=True, kesik=False, bg=BG)),
+             (2.6, f'<ellipse cx="{380 + 50 * 3.2:.1f}" cy="{520 - 75 * 3.2:.1f}" rx="22" ry="32" fill="#fed7aa" stroke="#c2410c" stroke-width="5"/>'),
+             (2.8, tx(980, 300, "parmak oyuğu ✓", 34, "#16a34a", True))],
+         "Bardağın önüne Hole yapılmış bir kutuyla\nparmak oyuğu açtı."),
+        (S, [(0, cizgi(100, 520, 1180, 520, "#8a8378", 4)),
+             (0.2, "".join(_test_yan(x, 520, 1.15, i, v=2, oyuk=True, bg=BG, lw=4) for i, x in enumerate((240, 560, 880)))),
+             (1.2, tx(640, 80, "Yeniden test: bütün testler, ✓ alanlar da", 32, "#111", True)),
+             (2.0, "".join(tx(x + 58, 560, "✓", 40, "#16a34a", True) for x in (240, 560, 880)))],
+         "Bitince bütün testleri yeniden yaptı;\ngeçen hafta ✓ alanları da."),
+        (S, [(0, _surum_tablo(260, 60, 760, 82, 30))],
+         "v1 ve v2'yi aynı testlerle karşılaştırdı.\nİki ✗ de ✓ oldu, kelepçe hâlâ yerine oturuyor."),
+        (S, [(0, _test_yan(220, 520, 1.1, 2, v=2, oyuk=True, kelepce=True, numara=True, sira=True, bg=BG, lw=4)),
+             (0.8, tx(880, 220, "Hepsi ✓: sürüm hazır.", 40, "#16a34a", True)),
+             (1.6, tx(880, 290, "Süs eklemek yok,", 30, "#111", True)), (1.9, tx(880, 335, "sırada sunum var.", 30, "#111", True)),
+             (2.8, tx(880, 430, "Değiştir, yeniden test et.", 38, "#16a34a", True))],
+         "Mert'in sözü: Değiştir, yeniden test et.\nGelecek hafta projesinin sunumunu hazırlayacak."),
+    ]
+
+
+def v32_tinkercad():
+    zem = cizgi(120, 500, 1160, 500, "#8a8378", 4)
+    K = 2.0
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Prototip v2", "Ungroup + uzat + oyuk"))],
+         "Prototipin ikinci sürümünü yapacağız."),
+        (S, [(0, tx(640, 45, "1. KOPYALA + UNGROUP", 30, "#111", True)), (0, zem),
+             (0.2, _yuva(200, 500, 1.6, "yan", kelepce=True, delik=True, numara=True, bg=BG)),
+             (0.8, _yuva(700, 500, 1.6, "yan", kelepce=True, delik=True, numara=True, bg=BG, renk="#fef3c7")),
+             (0.8, ok(470, 330, 680, 330, "#16a34a", 6)), (1.0, tx(575, 305, "Ctrl + D", 28, "#16a34a", True)),
+             (2.0, kutu(680, 250, 270, 260, "#dc2626", 5, "none", "14 10")), (2.2, tx(815, 230, "Ungroup", 30, "#dc2626", True))],
+         "v1'i Ctrl + D ile kopyala, 150 sağa taşı.\nKopyada Ungroup yap; v1 olduğu gibi kalsın."),
+        (S, [(0, tx(640, 45, "2. BARDAK VE PLAKA: +30", 30, "#111", True)), (0, zem),
+             (0.2, kutu(300, 500 - 70 * K, 100 * K, 70 * K, "#7d746a", 5, "none", "14 10")),
+             (1.0, _yuva(300, 500, K, "yan", v=2, plaka=False, bg=BG)),
+             (1.2, tx(900, 230, "Cylinder ve iç Hole: 70 → 100", 28, "#111", True)),
+             (2.2, _yuva(300, 500, K, "yan", v=2, bg=BG)), (2.4, tx(900, 290, "plaka: 110 → 140", 28, "#16a34a", True))],
+         "Bardak silindirini ve iç Hole'u 100 yap.\nPlakayı 140'a uzat."),
+        (S, [(0, tx(640, 45, "3. KELEPÇE VE NUMARA: +30", 30, "#111", True)), (0, zem),
+             (0, _yuva(300, 500, K, "yan", v=2, bg=BG)),
+             (0.2, kutu(300 + 104 * K, 500 - 79 * K, 40 * K, 6 * K, "#dc2626", 4, "#fecaca")),
+             (0.2, kutu(300 + 104 * K, 500 - 110 * K, 40 * K, 6 * K, "#dc2626", 4, "#fecaca")),
+             (0.6, tx(900, 230, "üçünü birlikte seç", 28, "#111", True)),
+             (1.6, '<rect x="280" y="150" width="320" height="360" fill="#fbfaf5"/>'), (1.6, zem),
+             (1.6, _yuva(300, 500, K, "yan", v=2, kelepce=True, numara=True, bg=BG)),
+             (1.8, tx(900, 290, "siyah koni: 73 → 103", 28, "#16a34a", True)), (2.4, tx(900, 345, "kollar arası yine 25", 28, "#dc2626", True))],
+         "İki kolu ve numarayı birlikte seç.\nSiyah koniyle 73'ten 103'e kaldır: hepsi 30 yukarı."),
+        (S, [(0, tx(640, 45, "4. PARMAK OYUĞU", 30, "#111", True)), (0, zem),
+             (0.2, _yuva(330, 500, 2.8, "on", v=2, kesik=False, bg=BG)),
+             (0.8, kutu(330 + 35 * 2.8, 500 - 100 * 2.8, 30 * 2.8, 40 * 2.8, "#7d746a", 5, "#e7e5e4", "14 10")),
+             (1.0, tx(930, 220, "Box 30 × 10 × 40 → Hole", 28, "#111", True)), (1.3, tx(930, 265, "60 yukarı, önde ortada", 26, "#7d746a", True)),
+             (2.2, _yuva(330, 500, 2.8, "on", v=2, oyuk=True, kesik=False, bg=BG)), (2.4, tx(930, 330, "Group → oyuk açıldı", 28, "#16a34a", True))],
+         "Box 30 × 10 × 40'ı Hole yap, 60 yukarı kaldır,\nbardağın önüne koy ve hepsini grupla."),
+        (S, [(0, tx(640, 45, "5. YENİDEN TEST", 30, "#111", True)), (0, zem),
+             (0.2, "".join(_test_yan(x, 500, 1.1, i, v=2, oyuk=True, bg=BG, lw=4) for i, x in enumerate((240, 560, 880)))),
+             (1.2, tx(640, 95, "boy ÷ 3: 67 · 83 · 87 ≤ 100 ✓", 28, "#16a34a", True)),
+             (2.0, tx(640, 140, "A4: test · v1 · v2 + sürüm notu", 28, "#111", True))],
+         "Şişeleri v2'ye koy ve bütün testleri yeniden yap.\nTabloya v1 ve v2'yi yan yana yaz."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

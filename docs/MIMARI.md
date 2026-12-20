@@ -1450,8 +1450,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-31): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-31; html'nin
+- Tasarım 13 ve sonrası (şimdilik 13-32): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-32; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1497,6 +1497,15 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 32: Tasarımı Geliştirme (İterasyon)** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (değişiklik zinciri, Hole kutuyla oyuk, yeniden
+  test, ne zaman durulur; 19. ve 20. haftaya bağlanır), 45 sn "Mert'in v2'si" videosu, A4 değişiklik zinciri tablosu,
+  Tinkercad'de v1'in kopyası + Ungroup, bardak ve iç Hole 70 → 100, plaka 110 → 140, kollar ve numara 30 yukarı
+  (73 → 103, 104 → 134), parmak oyuğu Box 30 × 10 × 40 Hole (60 yukarı), Group, üç şişe ve kelepçeyle yeniden test,
+  v1/v2 test tablosu, sürüm notu (`_zincir`, `_surum_tablo`; `_test_yan` artık v2, oyuk ve tabandan yatma çizer;
+  13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), konu kontrolü, defter metni. Yıllık planda araç yok;
+  Tinkercad'e uyarlandı. Öğretmen notu gizli dosyada ve veritabanında (8).
 
 - **2026-12-20** · **Tasarım Oturum 31: Test Etme ve İlk Geri Bildirimler** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (test planı: soru + geçme ölçütü, sayıyla test,

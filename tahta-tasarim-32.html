@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 32 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=da01ccbf">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#b45309;--acs:#fef3c7">
+  <div class="bbar">
+    <a class="bx" href="tasarim-32.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 32 · Tasarımı Geliştirme (İterasyon)</span>
+    <span class="blinks tonly" data-sk="tasarim-32" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 10</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>v2 listesi hazır. Şimdi ne olacak?</h2>
+  <p class="lead">Geçen hafta testler iki sorun gösterdi: uzun şişeler sallanıyor, termosu kavramak zor. Listemiz hazır: bardak 100 mm derin olacak, önüne parmak oyuğu açılacak. Bugün v2'yi yapıyoruz.</p>
+  <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Prototip v1 ve v2 yan yana"><g transform="rotate(-8 44.5 212.6)"><rect x="44.5" y="84.7" width="51.0" height="127.9" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><rect x="42.5" y="56.6" width="55.0" height="28.1" fill="#dc2626" stroke="#dc2626" stroke-width="3"/></g><rect x="98.8" y="149.0" width="3.6" height="66.0" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="102.4" y="149.0" width="24.0" height="3.6" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="102.4" y="167.6" width="24.0" height="3.6" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="40.0" y="173.0" width="60.0" height="42.0" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="43.0,173.0 43.0,212.6 97.0,212.6 97.0,173.0" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><rect x="284.5" y="84.7" width="51.0" height="127.9" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><rect x="282.5" y="56.6" width="55.0" height="28.1" fill="#dc2626" stroke="#dc2626" stroke-width="3"/><rect x="338.8" y="131.0" width="3.6" height="84.0" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="342.4" y="131.0" width="24.0" height="3.6" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="342.4" y="149.6" width="24.0" height="3.6" fill="#d6d3d1" stroke="#111" stroke-width="3"/><polygon points="280.0,215.0 340.0,215.0 340.0,155.0 283.0,155.0 283.0,179.0 280.0,179.0" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="283.0,155.0 283.0,212.6 337.0,212.6 337.0,155.0" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><line x1="170" y1="150" x2="246.0" y2="150.0" stroke="#16a34a" stroke-width="4"/><path d="M 260 150 L 244.0 142.0 L 244.0 158.0 Z" fill="#16a34a"/><text x="75" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#7d746a">v1</text><text x="315" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">v2</text></svg></div>
+  <p class="qbig">Bardağı uzatınca başka hangi parçalar değişmek zorunda kalır?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Değişiklik Zinciri</h2>
+  <p class="lead">Bir parçayı değiştirince ona bağlı parçalar da değişebilir. Değiştirmeden önce sorarız: Bu değişiklik başka neyi etkiler?</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Değişiklik zinciri: bardak, plaka, kelepçe 30 mm"><rect x="25" y="30" width="120" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><text x="85.0" y="57.0" text-anchor="middle" font-size="15" font-weight="700" fill="#111">bardak</text><text x="85.0" y="76.0" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">+30</text><rect x="175" y="30" width="120" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><text x="235.0" y="57.0" text-anchor="middle" font-size="15" font-weight="700" fill="#111">plaka</text><text x="235.0" y="76.0" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">+30</text><line x1="149" y1="59.0" x2="157.0" y2="59.0" stroke="#b45309" stroke-width="3"/><path d="M 171 59.0 L 155.0 51.0 L 155.0 67.0 Z" fill="#b45309"/><rect x="325" y="30" width="120" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><text x="385.0" y="57.0" text-anchor="middle" font-size="15" font-weight="700" fill="#111">kelepçe</text><text x="385.0" y="76.0" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">+30</text><line x1="299" y1="59.0" x2="307.0" y2="59.0" stroke="#b45309" stroke-width="3"/><path d="M 321 59.0 L 305.0 51.0 L 305.0 67.0 Z" fill="#b45309"/><text x="235" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#111">kollar: 73 → 103 · 104 → 134</text><text x="235" y="170" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">numara: 110 → 140</text><text x="235" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">Bu değişiklik başka neyi etkiler?</text></svg></div>
+    <ul class="ex"><li>Bardak 30 mm uzayınca plaka da 30 uzamalı; yoksa kelepçe bardağın hizasında kalır.</li><li>Kollar ve sıra numarası da 30 yukarı çıkar: 73 → 103, 104 → 134.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bardağı 20 mm uzatsaydık kollar kaç yukarı çıkmalıydı?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Oyuk Açmak</h2>
+  <p class="lead">Bir parçanın kenarından küçük bir parça çıkarmaya oyuk açmak denir. Tinkercad'de oyuk, Hole yapılmış bir kutuyla açılır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Parmak oyuğu: bardağın önünde Hole kutuyla açılan kesik"><rect x="61.0" y="47.0" width="48.0" height="168.0" fill="#d6d3d1" stroke="#111" stroke-width="4"/><rect x="25.0" y="95.0" width="120.0" height="120.0" fill="#fde68a" stroke="#111" stroke-width="4"/><rect x="67.0" y="95.0" width="36.0" height="48.0" fill="none" stroke="#7d746a" stroke-width="3" stroke-dasharray="8 6"/><line x1="155" y1="150" x2="181.0" y2="150.0" stroke="#16a34a" stroke-width="4"/><path d="M 195 150 L 179.0 142.0 L 179.0 158.0 Z" fill="#16a34a"/><rect x="241.0" y="47.0" width="48.0" height="168.0" fill="#d6d3d1" stroke="#111" stroke-width="4"/><polygon points="205.0,215.0 325.0,215.0 325.0,95.0 283.0,95.0 283.0,143.0 247.0,143.0 247.0,95.0 205.0,95.0" fill="#fde68a" stroke="#111" stroke-width="4"/><ellipse cx="265.0" cy="128.6" rx="9" ry="13" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/><text x="462" y="120" text-anchor="end" font-size="13" font-weight="700" fill="#111">Box 30 × 10 × 40</text><text x="462" y="140" text-anchor="end" font-size="13" font-weight="700" fill="#7d746a">Hole, 60 yukarı</text></svg></div>
+    <ul class="ex"><li>Parmak oyuğu: Box 30 × 10 × 40, Hole, 60 yukarı, bardağın önüne ortalı.</li><li>Oyuk 30 mm geniş: parmak rahat girer, şişe yine de yerinde kalır.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Oyuğu bardağın en altına kadar açsaydık ne olurdu?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kavram">
+  <span class="kno">Kavram 3</span>
+  <h2>Yeniden Test</h2>
+  <p class="lead">Değişiklikten sonra testleri yeniden yaparız; önceki testte ✓ alanları da. Bir düzeltme başka bir şeyi bozmuş olabilir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Yeniden test: v1 ve v2 sonuçları"><rect x="35" y="18" width="400" height="192" rx="10" fill="#fff" stroke="#111" stroke-width="4"/><line x1="35" y1="60" x2="435" y2="60" stroke="#111" stroke-width="3"/><line x1="267.0" y1="18" x2="267.0" y2="210" stroke="#111" stroke-width="2"/><line x1="351.0" y1="18" x2="351.0" y2="210" stroke="#111" stroke-width="2"/><text x="51" y="48" text-anchor="start" font-size="16" font-weight="700" fill="#111">test</text><text x="309.0" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#111">v1</text><text x="393.0" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#111">v2</text><text x="51" y="88" text-anchor="start" font-size="15" fill="#111">sığıyor mu?</text><text x="309.0" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#16a34a">✓</text><text x="393.0" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#16a34a">✓</text><text x="51" y="124" text-anchor="start" font-size="15" fill="#111">devrilir mi?</text><text x="309.0" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">✗</text><text x="393.0" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#16a34a">✓</text><text x="51" y="160" text-anchor="start" font-size="15" fill="#111">kolay çıkar mı?</text><text x="309.0" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">✗</text><text x="393.0" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#16a34a">✓</text><text x="51" y="196" text-anchor="start" font-size="15" fill="#111">kelepçe oturur mu?</text><text x="309.0" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#16a34a">✓</text><text x="393.0" y="196" text-anchor="middle" font-size="18" font-weight="700" fill="#16a34a">✓</text></svg></div>
+    <ul class="ex"><li>Bardak uzayınca termos artık sallanmıyor: 87 &lt; 100 ✓.</li><li>Kelepçe hâlâ sıraya oturuyor mu? Kollar taşındığı için onu da yeniden ölçeriz.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Geçen hafta ✓ alan testi neden yeniden yaparız?</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kavram">
+  <span class="kno">Kavram 4</span>
+  <h2>Ne Zaman Dururuz?</h2>
+  <p class="lead">Bütün ölçütler ✓ olduğunda ve kullanıcı memnun olduğunda sürüm hazırdır. Ondan sonra değişiklik ancak yeni bir ihtiyaç çıkarsa yapılır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Ne zaman dururuz: bütün testler geçtiyse sürüm hazır"><rect x="20" y="85" width="110" height="56" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><text x="75" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#111">yeniden test</text><line x1="134" y1="113" x2="162.0" y2="113.0" stroke="#111" stroke-width="3"/><path d="M 176 113 L 160.0 105.0 L 160.0 121.0 Z" fill="#111"/><polygon points="235,63 300,113 235,163 170,113" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><text x="235" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#111">hepsi</text><text x="235" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#111">✓ mi?</text><line x1="300" y1="113" x2="323.1" y2="72.2" stroke="#16a34a" stroke-width="3"/><path d="M 330 60 L 315.2 70.0 L 329.1 77.9 Z" fill="#16a34a"/><text x="395" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">evet: sürüm hazır</text><line x1="300" y1="113" x2="323.5" y2="157.6" stroke="#dc2626" stroke-width="3"/><path d="M 330 170 L 329.6 152.1 L 315.5 159.6 Z" fill="#dc2626"/><text x="395" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">hayır: v3 listesi</text></svg></div>
+    <ul class="ex"><li>v2 bütün testleri geçti; Mert süs eklemek yerine sunuma hazırlanıyor.</li><li>Bir test hâlâ ✗ ise v3 listesi yazılır ve döngü sürer.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bütün testleri geçen bir tasarıma neden süs eklemeyiz?</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-video">
+  <span class="kno">Video</span>
+  <h2>Mert'in v2'si</h2>
+  <video class="vid" src="assets/tasarim-32-video.mp4" controls preload="metadata" playsinline></video>
+  <p class="note">İzlerken bakın: Mert bardağı uzatınca başka neleri değiştirmek zorunda kaldı?</p>
+  <p class="hand"><b>Parmak kaldır:</b> Mert v2'yi bitirince neden testleri yeniden yaptı?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>v2'yi Kur</h2>
+  <div class="krow">
+    <ol class="steps"><li>A4'e değişiklik zinciri tablosu çiz: değişiklik ve etkilediği parçalar.</li><li>v1'i Ctrl + D ile kopyala, 150 sağa taşı; kopyada Ungroup yap.</li><li>Bardak ve iç Hole: yükseklik 100. Plaka: 140.</li><li>İki kolu ve numarayı birlikte seç, 30 yukarı kaldır.</li><li>Box 30 × 10 × 40'ı Hole yap, 60 yukarı, bardağın önüne koy; Group.</li></ol>
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Prototip v2 yandan: bardak 100, plaka 140, kollar 103 ve 134"><rect x="175.2" y="45.8" width="260.0" height="32.5" fill="#e7e5e4" stroke="#78716c" stroke-width="3"/><rect x="167.4" y="38.0" width="7.8" height="182.0" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="175.2" y="38.0" width="52.0" height="7.8" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="175.2" y="78.3" width="52.0" height="7.8" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="188.2" y="34.1" width="26.0" height="3.9" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/><polygon points="40.0,220.0 170.0,220.0 170.0,90.0 46.5,90.0 46.5,142.0 40.0,142.0" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="46.5,90.0 46.5,214.8 163.5,214.8 163.5,90.0" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><text x="20" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">100</text><text x="390" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#111">plaka 140</text><text x="390" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#111">kollar 103 · 134</text><text x="390" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">arası yine 25</text></svg></div>
+  </div>
+  <p class="note">v1'e dokunma; karşılaştırmak için yanında kalsın.</p>
+</div></section><section class="slide" data-i="7"><div class="sl sl-gorev">
+  <span class="kno">Görev 2</span>
+  <h2>Yeniden Test ve Karar</h2>
+  <div class="krow">
+    <ol class="steps"><li>Üç şişeyi v2'ye koy, geçen haftaki üç testi yeniden yap.</li><li>Kelepçe testini de tekrarla: kolların arası hâlâ 25 mi?</li><li>A4'e v1 ve v2 sütunlu test tablosu yaz.</li><li>Prototip günlüğüne v2'nin sürüm notunu yaz.</li><li>Hepsi ✓ mi? Değilse v3 listesini yaz.</li></ol>
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="v2 yeniden test: üç şişe de dik duruyor"><rect x="55.9" y="113.2" width="40.3" height="89.3" rx="4.8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><path d="M 55.9 113.2 L 66.9 95.9 L 85.1 95.9 L 96.2 113.2 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><rect x="66.9" y="78.5" width="18.1" height="17.4" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/><rect x="105.8" y="118.2" width="3.7" height="86.8" fill="#d6d3d1" stroke="#111" stroke-width="3"/><polygon points="45.0,205.0 107.0,205.0 107.0,143.0 48.1,143.0 48.1,167.8 45.0,167.8" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="48.1,143.0 48.1,202.5 103.9,202.5 103.9,143.0" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><rect x="202.8" y="66.1" width="46.5" height="136.4" rx="9.3" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><rect x="212.1" y="47.5" width="27.9" height="18.6" rx="4" fill="#15803d" stroke="#15803d" stroke-width="3"/><rect x="255.8" y="118.2" width="3.7" height="86.8" fill="#d6d3d1" stroke="#111" stroke-width="3"/><polygon points="195.0,205.0 257.0,205.0 257.0,143.0 198.1,143.0 198.1,167.8 195.0,167.8" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="198.1,143.0 198.1,202.5 253.9,202.5 253.9,143.0" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><rect x="349.6" y="70.3" width="52.7" height="132.2" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><rect x="347.6" y="41.3" width="56.7" height="29.0" fill="#dc2626" stroke="#dc2626" stroke-width="3"/><rect x="405.8" y="118.2" width="3.7" height="86.8" fill="#d6d3d1" stroke="#111" stroke-width="3"/><polygon points="345.0,205.0 407.0,205.0 407.0,143.0 348.1,143.0 348.1,167.8 345.0,167.8" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="348.1,143.0 348.1,202.5 403.9,202.5 403.9,143.0" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><text x="76" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#16a34a">✓</text><text x="226" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#16a34a">✓</text><text x="376" y="225" text-anchor="middle" font-size="20" font-weight="700" fill="#16a34a">✓</text></svg></div>
+  </div>
+  <p class="note">Bütün testler ✓ ise yeni parça ekleme; tasarımın hazır.</p>
+</div></section><section class="slide" data-i="8"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Bir değişikliğin hangi parçaları etkilediğini buldum.</li><li><span class="box"></span>Hole kutuyla oyuk açtım.</li><li><span class="box"></span>Değişiklikten sonra bütün testleri yeniden yaptım.</li><li><span class="box"></span>v1 ve v2'yi aynı testlerle karşılaştırıp sürüm notu yazdım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Erken bitirdiysen: v2'nin üstten görünüşünü A4'e ölçülü çiz ve oyuğun genişliğini göster.</p>
+</div></section><section class="slide" data-i="9"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">v1'den v2'ye en önemli değişiklik hangisiydi? Hangi testin sonucunu değiştirdi?</p>
+  <p class="note">Son söz: Değiştir, yeniden test et.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=c6cafbe9"></script>
+<script src="js/site.js?v=7697c8ee"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

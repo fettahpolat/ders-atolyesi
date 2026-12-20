@@ -5657,13 +5657,15 @@ def _ogr30(svg, box, grid, HANDLE, _ust):
 
 
 # ---------------------------------------------------------------- TASARIM 31
-def _test_yan(x0, yb, k, i, renk="#fde68a", egik=0, lw=3, bg="#fff", kelepce=False):
-    """Yandan prototip v1 ve içinde _SISELER27[i] şişesi; egik derece kadar şişe yana yatar."""
+def _test_yan(x0, yb, k, i, renk="#fde68a", egik=0, lw=3, bg="#fff", kelepce=False, v=1, eksen="kenar", **kw):
+    """Yandan prototip (v1 ya da v2) ve içinde _SISELER27[i] şişesi; egik derece kadar şişe yana yatar."""
     tur, cap, boy, fill, col, _ = _SISELER27[i]
     sise = _sise_on(x0 + (50 - cap / 2) * k, yb - 4 * k, cap, boy, k, tur, fill, col, lw)
     if egik:
-        sise = f'<g transform="rotate({egik} {x0 + 50 * k:.1f} {yb - 70 * k:.1f})">{sise}</g>'
-    return sise + _yuva(x0, yb, k, "yan", renk=renk, lw=lw, bg=bg, kelepce=kelepce)
+        ex = x0 + ((50 - cap / 2) if eksen == "taban" else 50) * k
+        ey = yb - (4 if eksen == "taban" else (70 if v == 1 else 100)) * k
+        sise = f'<g transform="rotate({egik} {ex:.1f} {ey:.1f})">{sise}</g>'
+    return sise + _yuva(x0, yb, k, "yan", v=v, renk=renk, lw=lw, bg=bg, kelepce=kelepce, **kw)
 
 
 def _parmak_ust(cx, cy, k, lw=3, bg="#fff"):
@@ -5961,6 +5963,309 @@ def _ogr31(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 32
+def _zincir(x, y, w=130, h=58, size=15, gap=36, kutular=None):
+    """Değişiklik zinciri: kutular ve oklar."""
+    kutular = kutular or (("bardak", "+30"), ("plaka", "+30"), ("kelepçe", "+30"))
+    s = ""
+    for i, (a, b) in enumerate(kutular):
+        bx = x + i * (w + gap)
+        s += (f'<rect x="{bx}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>'
+              + _t(bx + w / 2, y + h / 2 - 2, a, size, "#111", True) + _t(bx + w / 2, y + h / 2 + size + 2, b, size - 1, "#b45309", True))
+        if i:
+            s += _ok(bx - gap + 4, y + h / 2, bx - 4, y + h / 2, "#b45309", 3)
+    return s
+
+
+def _surum_tablo(x, y, w, satir_h=34, size=15, satirlar=None, bas=("test", "v1", "v2")):
+    satirlar = satirlar or (("sığıyor mu?", "✓", "✓"), ("devrilir mi?", "✗", "✓"), ("kolay çıkar mı?", "✗", "✓"), ("kelepçe oturur mu?", "✓", "✓"))
+    h = satir_h * (len(satirlar) + 1) + 12
+    c1, c2 = x + w * 0.58, x + w * 0.79
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+         f'<line x1="{x}" y1="{y + satir_h + 6}" x2="{x + w}" y2="{y + satir_h + 6}" stroke="#111" stroke-width="3"/>'
+         f'<line x1="{c1}" y1="{y}" x2="{c1}" y2="{y + h}" stroke="#111" stroke-width="2"/>'
+         f'<line x1="{c2}" y1="{y}" x2="{c2}" y2="{y + h}" stroke="#111" stroke-width="2"/>'
+         + _t(x + 16, y + satir_h - 6, bas[0], size + 1, "#111", True, "start")
+         + _t((c1 + c2) / 2, y + satir_h - 6, bas[1], size + 1, "#111", True) + _t((c2 + x + w) / 2, y + satir_h - 6, bas[2], size + 1, "#111", True))
+    for i, (a, b, c) in enumerate(satirlar):
+        yy = y + satir_h * (i + 2) - 2
+        s += (_t(x + 16, yy, a, size, "#111", False, "start")
+              + _t((c1 + c2) / 2, yy, b, size + 3, "#16a34a" if b == "✓" else "#dc2626", True)
+              + _t((c2 + x + w) / 2, yy, c, size + 3, "#16a34a" if c == "✓" else "#dc2626", True))
+    return s
+
+
+SVG["v1v2"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Prototip v1 ve v2 yan yana">'
+    + _test_yan(40, 215, 0.6, 2, egik=-8, kelepce=True, eksen="taban") + _test_yan(280, 215, 0.6, 2, v=2, oyuk=True, kelepce=True)
+    + _ok(170, 150, 260, 150, "#16a34a", 4)
+    + _t(75, 228, "v1", 14, "#7d746a", True) + _t(315, 228, "v2", 14, "#16a34a", True)
+    + '</svg>')
+
+SVG["zincir"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Değişiklik zinciri: bardak, plaka, kelepçe 30 mm">'
+    + _zincir(25, 30, 120, 58, 15, 30)
+    + _t(235, 140, "kollar: 73 → 103 · 104 → 134", 16, "#111", True)
+    + _t(235, 170, "numara: 110 → 140", 16, "#1d4ed8", True)
+    + _t(235, 205, "Bu değişiklik başka neyi etkiler?", 15, "#b45309", True)
+    + '</svg>')
+
+SVG["oyuk"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Parmak oyuğu: bardağın önünde Hole kutuyla açılan kesik">'
+    + _yuva(25, 215, 1.2, "on", v=2, kesik=False)
+    + f'<rect x="{25 + 35 * 1.2:.1f}" y="{215 - 100 * 1.2:.1f}" width="{30 * 1.2:.1f}" height="{40 * 1.2:.1f}" fill="none" stroke="#7d746a" stroke-width="3" stroke-dasharray="8 6"/>'
+    + _ok(155, 150, 195, 150, "#16a34a", 4)
+    + _yuva(205, 215, 1.2, "on", v=2, oyuk=True, kesik=False)
+    + f'<ellipse cx="{205 + 50 * 1.2:.1f}" cy="{215 - 72 * 1.2:.1f}" rx="9" ry="13" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/>'
+    + _t(462, 120, "Box 30 × 10 × 40", 13, "#111", True, "end") + _t(462, 140, "Hole, 60 yukarı", 13, "#7d746a", True, "end")
+    + '</svg>')
+
+SVG["v2_yan"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Prototip v2 yandan: bardak 100, plaka 140, kollar 103 ve 134">'
+    + _yuva(40, 220, 1.3, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, lw=3)
+    + _t(20, 160, "100", 14, "#16a34a", True) + _t(390, 30, "plaka 140", 14, "#111", True)
+    + _t(390, 120, "kollar 103 · 134", 14, "#111", True) + _t(390, 140, "arası yine 25", 14, "#dc2626", True)
+    + '</svg>')
+
+SVG["test_v2"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="v2 yeniden test: üç şişe de dik duruyor">'
+    + "".join(_test_yan(x, 205, 0.62, i, v=2, oyuk=True) for i, x in enumerate((45, 195, 345)))
+    + "".join(_t(x + 31, 225, "✓", 20, "#16a34a", True) for x in (45, 195, 345))
+    + '</svg>')
+
+SVG["yeniden"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Yeniden test: v1 ve v2 sonuçları">'
+    + _surum_tablo(35, 18, 400, 36, 15) + '</svg>')
+
+SVG["dur"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Ne zaman dururuz: bütün testler geçtiyse sürüm hazır">'
+    + '<rect x="20" y="85" width="110" height="56" rx="10" fill="#fff" stroke="#111" stroke-width="3"/>' + _t(75, 119, "yeniden test", 14, "#111", True)
+    + _ok(134, 113, 176, 113, "#111", 3)
+    + '<polygon points="235,63 300,113 235,163 170,113" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>' + _t(235, 110, "hepsi", 14, "#111", True) + _t(235, 128, "✓ mi?", 14, "#111", True)
+    + _ok(300, 113, 330, 60, "#16a34a", 3) + _t(395, 52, "evet: sürüm hazır", 14, "#16a34a", True)
+    + _ok(300, 113, 330, 170, "#dc2626", 3) + _t(395, 185, "hayır: v3 listesi", 14, "#dc2626", True)
+    + '</svg>')
+
+
+def _s32(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    K = 1.55
+    Y1 = lambda x, **kw: _yuva(x, 312, K, "yan", **kw)
+    return {
+        "ac": s13["ac"],
+        "liste": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                     '<line x1="30" y1="75" x2="610" y2="75" stroke="#111" stroke-width="4"/><line x1="290" y1="20" x2="290" y2="320" stroke="#111" stroke-width="3"/>' +
+                     _t(160, 58, "değişiklik", 20, "#111", True) + _t(450, 58, "etkilediği parçalar", 20, "#111", True) +
+                     "".join(_t(48, 130 + i * 70, a, 19, "#111", False, "start") + _t(308, 130 + i * 70, b, 19, "#b45309", False, "start")
+                             for i, (a, b) in enumerate((("bardak 70 → 100", "plaka, kelepçe, numara"),
+                                                         ("parmak oyuğu", "bardağın önü"),
+                                                         ("kelepçe", "değişmez ✓")))),
+                     alt="Değişiklik zinciri tablosu"),
+        "kopya": svg(G + _yuva(60, 300, 1.1, "yan", kelepce=True, delik=True, numara=True, lw=3) +
+                     _yuva(360, 300, 1.1, "yan", kelepce=True, delik=True, numara=True, lw=3, renk="#fef3c7") +
+                     _ok(235, 200, 345, 200, "#16a34a", 5) + _t(290, 180, "Ctrl + D", 18, "#16a34a", True) +
+                     _t(120, 330, "v1 (kalsın)", 17, "#7d746a", True) + _t(420, 330, "kopya → v2", 17, "#16a34a", True),
+                     alt="v1'i kopyalamak"),
+        "ungroup": svg(G + _yuva(150, 300, 1.4, "yan", kelepce=True, delik=True, numara=True, lw=3, renk="#fef3c7") +
+                       '<rect x="135" y="80" width="235" height="235" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="12 9"/>' +
+                       _t(500, 150, "Ungroup", 24, "#dc2626", True) + _t(500, 180, "Ctrl + Shift + G", 18, "#7d746a"),
+                       alt="Ungroup"),
+        "bardak": svg(G + f'<rect x="80" y="{312 - 70 * K:.1f}" width="{100 * K:.1f}" height="{70 * K:.1f}" fill="none" stroke="#7d746a" stroke-width="4" stroke-dasharray="10 8"/>' +
+                      _yuva(380, 312, K, "yan", v=2, plaka=False) +
+                      _ok(250, 230, 360, 230, "#16a34a", 5) + _t(70, 265, "70", 22, "#7d746a", True, "end") + _t(550, 240, "100", 22, "#16a34a", True, "start") +
+                      _t(320, 40, "Cylinder ve iç Hole: yükseklik 100", 18, "#111", True), alt="Bardağı uzatmak"),
+        "plaka": svg(G + Y1(150, v=2) + _t(470, 120, "plaka", 22, "#111", True) + _t(470, 150, "110 → 140", 20, "#16a34a", True),
+                     alt="Plakayı uzatmak"),
+        "kelepce": svg(G + Y1(130, v=2) +
+                       f'<rect x="{130 + 104 * K:.1f}" y="{312 - 79 * K:.1f}" width="{40 * K:.1f}" height="{6 * K:.1f}" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/>' +
+                       f'<rect x="{130 + 104 * K:.1f}" y="{312 - 110 * K:.1f}" width="{40 * K:.1f}" height="{6 * K:.1f}" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/>' +
+                       Y1(130, v=2, kelepce=True, numara=True, ic=False, kesik=False) +
+                       _t(500, 120, "kollar + numara", 20, "#111", True) + _t(500, 150, "73 → 103", 20, "#16a34a", True) +
+                       _t(500, 180, "hepsi 30 yukarı", 18, "#7d746a"), alt="Kelepçeyi taşımak"),
+        "oyuk": svg(G + _yuva(110, 312, 1.8, "on", v=2, kesik=False) +
+                    f'<rect x="{110 + 35 * 1.8:.1f}" y="{312 - 100 * 1.8:.1f}" width="{30 * 1.8:.1f}" height="{40 * 1.8:.1f}" fill="#e7e5e4" fill-opacity="0.6" stroke="#7d746a" stroke-width="4" stroke-dasharray="10 8"/>' +
+                    _t(470, 120, "Box 30 × 10 × 40", 20, "#111", True) + _t(470, 150, "Hole, 60 yukarı", 20, "#7d746a", True) +
+                    _t(470, 180, "bardağın önüne, ortaya", 18, "#7d746a"), alt="Parmak oyuğu"),
+        "grup": svg(G + _yuva(110, 312, 1.8, "on", v=2, oyuk=True, numara=True, kesik=False) +
+                    f'<rect x="95" y="{312 - 146 * 1.8:.1f}" width="{100 * 1.8 + 30:.1f}" height="{146 * 1.8 + 10:.1f}" fill="none" stroke="#0e7490" stroke-width="4" stroke-dasharray="12 9"/>' +
+                    _t(470, 140, "Group", 24, "#0e7490", True) + _t(470, 170, "Multicolor", 18, "#7d746a"), alt="Group"),
+        "test": svg(G + "".join(_test_yan(x, 312, 0.88, i, v=2, oyuk=True) for i, x in enumerate((60, 250, 440))) +
+                    "".join(_t(x + 44, 336, "✓", 24, "#16a34a", True) for x in (60, 250, 440)),
+                    alt="Yeniden test"),
+        "tablo": svg(_surum_tablo(70, 30, 500, 52, 20), alt="v1 ve v2 test tablosu"),
+        "not": svg('<rect x="80" y="20" width="480" height="300" rx="12" fill="#fff" stroke="#b45309" stroke-width="6"/>' +
+                   _t(110, 70, "Sürüm notu: v2", 24, "#b45309", True, "start") +
+                   "".join(_t(110, 125 + i * 55, a, 19, "#111", False, "start")
+                           for i, a in enumerate(("Ne değişti? bardak 100, oyuk", "Neden? termos sallanıyordu,", "parmak sığmıyordu", "Sonuç: bütün testler ✓"))),
+                   alt="Sürüm notu"),
+        "dur": svg('<rect x="40" y="135" width="150" height="70" rx="12" fill="#fff" stroke="#111" stroke-width="4"/>' + _t(115, 177, "yeniden test", 20, "#111", True) +
+                   _ok(195, 170, 245, 170, "#111", 5) +
+                   '<polygon points="320,95 400,170 320,245 240,170" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>' +
+                   _t(320, 165, "hepsi", 20, "#111", True) + _t(320, 190, "✓ mi?", 20, "#111", True) +
+                   _ok(400, 170, 440, 95, "#16a34a", 5) + _t(530, 85, "evet: hazır", 20, "#16a34a", True) +
+                   _ok(400, 170, 440, 245, "#dc2626", 5) + _t(530, 265, "hayır: v3 listesi", 20, "#dc2626", True),
+                   alt="Ne zaman dururuz?"),
+    }
+
+
+def _ses32():
+    return {"tasarim-32": {
+        "course": "tasarim", "no": 32,
+        "title": "Tasarımı Geliştirme (İterasyon)",
+        "aim": "Test sonuçlarından çıkan v2 listesini uygulamak: bir değişikliğin başka hangi parçaları etkilediğini bulmak, "
+               "Hole kutuyla oyuk açmak, değişiklikten sonra bütün testleri yeniden yapmak ve bütün ölçütler geçince "
+               "durmayı bilmek; Tinkercad'de prototipin ikinci sürümünü yapıp v1 ile karşılaştırmak.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık planda bu hafta için dijital araç yok; prototipin ikinci sürümü Tinkercad'de yapılır.",
+        "backup": "Tinkercad açılmazsa v2 A4'e v1'in yanına yandan ve önden çizilir: bardak 100, plaka 140, kollar 30 yukarıda, "
+                  "önde parmak oyuğu; v1 ve v2 test tablosu aynen doldurulur.",
+        "notebook": {
+            "kazanim": "Test sonuçlarına göre tasarımının yeni sürümünü yapar. Bir değişikliğin diğer parçaları nasıl "
+                       "etkilediğini fark eder, değişiklikten sonra yeniden test eder.",
+            "etkinlik": "Değişiklik zinciri, oyuk açmak, yeniden test ve ne zaman durulacağı konuşuldu. Tinkercad'de prototipin "
+                        "v2'si yapıldı: bardak ve plaka 30 mm uzatıldı, kelepçe taşındı, parmak oyuğu açıldı; v1 ve v2 aynı "
+                        "testlerle karşılaştırıldı.",
+        },
+        "yol": ("4. yılda tasarımlarını sürüm sürüm geliştirecek. Bugün bir değişikliğin zincirleme etkisini ve yeniden test "
+                "etmeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "v2 listesi hazır. Şimdi ne olacak?",
+             "lead": "Geçen hafta testler iki sorun gösterdi: uzun şişeler sallanıyor, termosu kavramak zor. Listemiz hazır: "
+                     "bardak 100 mm derin olacak, önüne parmak oyuğu açılacak. Bugün v2'yi yapıyoruz.",
+             "question": "Bardağı uzatınca başka hangi parçalar değişmek zorunda kalır?",
+             "link": "19. haftada sürümleri saklamayı, 20. haftada ikinci nesli öğrendik. Bugün bunları büyük projede "
+                     "test sonuçlarıyla birlikte kullanıyoruz.",
+             "svg": SVG["v1v2"]},
+            {"kind": "kavram", "no": 1, "name": "Değişiklik Zinciri",
+             "definition": "Bir parçayı değiştirince ona bağlı parçalar da değişebilir. Değiştirmeden önce sorarız: Bu değişiklik "
+                           "başka neyi etkiler?",
+             "examples": ["Bardak 30 mm uzayınca plaka da 30 uzamalı; yoksa kelepçe bardağın hizasında kalır.",
+                          "Kollar ve sıra numarası da 30 yukarı çıkar: 73 → 103, 104 → 134."],
+             "ask": "Bardağı 20 mm uzatsaydık kollar kaç yukarı çıkmalıydı?", "svg": SVG["zincir"]},
+            {"kind": "kavram", "no": 2, "name": "Oyuk Açmak",
+             "definition": "Bir parçanın kenarından küçük bir parça çıkarmaya oyuk açmak denir. Tinkercad'de oyuk, Hole "
+                           "yapılmış bir kutuyla açılır.",
+             "examples": ["Parmak oyuğu: Box 30 × 10 × 40, Hole, 60 yukarı, bardağın önüne ortalı.",
+                          "Oyuk 30 mm geniş: parmak rahat girer, şişe yine de yerinde kalır."],
+             "ask": "Oyuğu bardağın en altına kadar açsaydık ne olurdu?", "svg": SVG["oyuk"]},
+            {"kind": "kavram", "no": 3, "name": "Yeniden Test",
+             "definition": "Değişiklikten sonra testleri yeniden yaparız; önceki testte ✓ alanları da. Bir düzeltme başka bir "
+                           "şeyi bozmuş olabilir.",
+             "examples": ["Bardak uzayınca termos artık sallanmıyor: 87 < 100 ✓.",
+                          "Kelepçe hâlâ sıraya oturuyor mu? Kollar taşındığı için onu da yeniden ölçeriz."],
+             "ask": "Geçen hafta ✓ alan testi neden yeniden yaparız?", "svg": SVG["yeniden"]},
+            {"kind": "kavram", "no": 4, "name": "Ne Zaman Dururuz?",
+             "definition": "Bütün ölçütler ✓ olduğunda ve kullanıcı memnun olduğunda sürüm hazırdır. Ondan sonra değişiklik "
+                           "ancak yeni bir ihtiyaç çıkarsa yapılır.",
+             "examples": ["v2 bütün testleri geçti; Mert süs eklemek yerine sunuma hazırlanıyor.",
+                          "Bir test hâlâ ✗ ise v3 listesi yazılır ve döngü sürer."],
+             "ask": "Bütün testleri geçen bir tasarıma neden süs eklemeyiz?", "svg": SVG["dur"]},
+            {"kind": "video", "title": "Mert'in v2'si",
+             "note": "İzlerken bakın: Mert bardağı uzatınca başka neleri değiştirmek zorunda kaldı?",
+             "ask": "Mert v2'yi bitirince neden testleri yeniden yaptı?"},
+            {"kind": "gorev", "no": 1, "title": "v2'yi Kur",
+             "steps": ["A4'e değişiklik zinciri tablosu çiz: değişiklik ve etkilediği parçalar.",
+                       "v1'i Ctrl + D ile kopyala, 150 sağa taşı; kopyada Ungroup yap.",
+                       "Bardak ve iç Hole: yükseklik 100. Plaka: 140.",
+                       "İki kolu ve numarayı birlikte seç, 30 yukarı kaldır.",
+                       "Box 30 × 10 × 40'ı Hole yap, 60 yukarı, bardağın önüne koy; Group."],
+             "svg": SVG["v2_yan"],
+             "note": "v1'e dokunma; karşılaştırmak için yanında kalsın."},
+            {"kind": "gorev", "no": 2, "title": "Yeniden Test ve Karar",
+             "steps": ["Üç şişeyi v2'ye koy, geçen haftaki üç testi yeniden yap.",
+                       "Kelepçe testini de tekrarla: kolların arası hâlâ 25 mi?",
+                       "A4'e v1 ve v2 sütunlu test tablosu yaz.",
+                       "Prototip günlüğüne v2'nin sürüm notunu yaz.",
+                       "Hepsi ✓ mi? Değilse v3 listesini yaz."],
+             "svg": SVG["test_v2"],
+             "note": "Bütün testler ✓ ise yeni parça ekleme; tasarımın hazır."},
+            {"kind": "kontrol",
+             "items": ["Bir değişikliğin hangi parçaları etkilediğini buldum.",
+                       "Hole kutuyla oyuk açtım.",
+                       "Değişiklikten sonra bütün testleri yeniden yaptım.",
+                       "v1 ve v2'yi aynı testlerle karşılaştırıp sürüm notu yazdım."],
+             "extra": "Erken bitirdiysen: v2'nin üstten görünüşünü A4'e ölçülü çiz ve oyuğun genişliğini göster."},
+            {"kind": "gunluk",
+             "question": "v1'den v2'ye en önemli değişiklik hangisiydi? Hangi testin sonucunu değiştirdi?",
+             "closing": "Son söz: Değiştir, yeniden test et."},
+        ],
+        "kahoot": {"title": "Oturum 32 - Tasarımı Geliştirme", "count": 20, "url": ""},
+        "video": "assets/tasarim-32-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr32(svg, box, grid, HANDLE, _ust):
+    s = _s32(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-32": {
+        "title": "Tinkercad'de Prototip v2",
+        "intro": "Bugün geçen haftaki v2 listenle prototipinin ikinci sürümünü yapacaksın. Bir değişikliğin başka hangi "
+                 "parçaları etkilediğini bulacak, oyuk açacak ve bütün testleri yeniden yapacaksın. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Değişiklik zinciri",
+             "d": "A4'e iki sütunlu tablo çiz: değişiklik ve etkilediği parçalar. Bardak 70 → 100 olunca plaka, kelepçe ve "
+                  "numara da değişir. Parmak oyuğu yalnız bardağın önünü etkiler. Kelepçe sorunsuz: değişmez.",
+             "stuck": "Her değişiklik için “Bu parçaya bağlı başka parça var mı?” diye sor.",
+             "svg": s["liste"]},
+            {"t": "v1'i kopyala",
+             "d": "“Buyuk Proje - Prototip”i aç. Gruplanmış v1'i seç, Ctrl + D'ye bas, Shift'e basılı tutup sağ oka 15 kez bas: "
+                  "kopya 150 sağa gider. v1 olduğu gibi kalsın; kopya v2 olacak.",
+             "stuck": "Geçen haftaki şişeler ve kopyalar ekrandaysa v1 dışındakileri kenara çek.",
+             "svg": s["kopya"]},
+            {"t": "Ungroup",
+             "d": "Kopyayı seç, Ungroup'a bas (Ctrl + Shift + G). Bardak, iç Hole, plaka, kollar, delik ve numara yeniden ayrı "
+                  "parçalar oldu.",
+             "stuck": "Ungroup düğmesi Group düğmesinin hemen yanında.",
+             "svg": s["ungroup"]},
+            {"t": "Bardağı uzat",
+             "d": "Bardak silindirini seç, yüksekliğini 70'ten 100'e çıkar. İç Hole silindirini seç, onun da yüksekliğini 100 "
+                  "yap; 4 yukarıda kalsın.",
+             "stuck": "İç Hole'u seçemiyorsan bardağı bir an kenara çek, Hole'u seç, sonra bardağı geri getir.",
+             "svg": s["bardak"]},
+            {"t": "Plakayı uzat",
+             "d": "Arka plakayı seç, yüksekliğini 110'dan 140'a çıkar. Plaka bardaktan yine 40 mm yukarı uzanır.",
+             "stuck": "Yalnız yükseklik sayısını değiştir; genişlik 40, kalınlık 6 kalsın.",
+             "svg": s["plaka"]},
+            {"t": "Kelepçe ve numara",
+             "d": "Alt kolu, üst kolu ve sıra numarasını Shift ile birlikte seç. Siyah koniyi tutup çıkan sayıyı 73'ten 103'e "
+                  "değiştir: üçü birlikte 30 yukarı çıkar. Üst kol artık 134'te.",
+             "stuck": "Yalnız biri yükseldiyse Ctrl + Z ile geri al, üçünü yeniden birlikte seç.",
+             "svg": s["kelepce"]},
+            {"t": "Parmak oyuğu",
+             "d": "Box getir: 30, 10, yükseklik 40. Hole yap. Siyah koniyle 60 yukarı kaldır, bardağın ön duvarına, tam ortaya "
+                  "koy. Oyuk bardağın üst kenarından 40 mm aşağı iner.",
+             "stuck": "Ortalamak için Hole kutuyla bardağı birlikte seçip Align'da yalnız sağ-sol orta noktaya tıkla.",
+             "svg": s["oyuk"]},
+            {"t": "Group",
+             "d": "Bardak, iç Hole, plaka, kollar, delik, numara ve oyuk kutusunu seçip Group'a bas, Multicolor'u seç. Önden "
+                  "bak: oyuk açıldı mı?",
+             "stuck": "Oyuk görünmüyorsa oyuk kutusu gruba girmemiştir; Shift ile ekleyip yeniden Group yap.",
+             "svg": s["grup"]},
+            {"t": "Yeniden test",
+             "d": "Üç şişeyi v2'ye koy (4 yukarı). Üç testi yeniden yap: sığıyor mu, boy ÷ 3 ≤ 100 mü, parmak oyuktan giriyor mu? "
+                  "Kelepçe kollarının arasını da ölç: 25 mi?",
+             "stuck": "Ruler'ı alt kolun üstüne koy: üst kolun altına kadar 25 olmalı.",
+             "svg": s["test"]},
+            {"t": "Test tablosu",
+             "d": "A4'e üç sütunlu tablo çiz: test, v1, v2. Her testin iki sonucunu yan yana yaz. Hangi ✗'lar ✓ oldu?",
+             "stuck": "v1 sütununu geçen haftaki test tablondan kopyala.",
+             "svg": s["tablo"]},
+            {"t": "Sürüm notu",
+             "d": "Prototip günlüğüne v2'nin sürüm notunu yaz: ne değişti, neden değişti, sonuç ne oldu?",
+             "stuck": "19. haftada yazdığın sürüm notlarını hatırla: üç kısa satır yeter.",
+             "svg": s["not"]},
+            {"t": "Ne zaman dururuz?",
+             "d": "Tablona bak. Bütün testler ✓ ise v2 hazır; yeni parça ekleme. Bir test ✗ ise v3 için listeni yaz.",
+             "stuck": "Süs eklemek istersen önce sor: hangi testi ya da hangi ihtiyacı karşılıyor?",
+             "svg": s["dur"]},
+        ],
+        "video": "assets/tasarim-32-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -5981,6 +6286,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses29())
     SESSIONS.update(_ses30())
     SESSIONS.update(_ses31())
+    SESSIONS.update(_ses32())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -6000,3 +6306,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr29(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr30(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr31(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr32(svg, box, grid, HANDLE, _ust))
