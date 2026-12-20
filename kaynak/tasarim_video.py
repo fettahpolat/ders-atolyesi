@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5, _alcili, _canta, _empati_harita, _EMPATI04, _not, _FIKIR05, _KURAL05, _gruplar05, _sems, _fener, _hibrit06, _KURA06, _cozum07, _matris07, _COZUM07, _karar08, _OLCUT08, _KARAR08, _noktalar, _OY08
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34, _paint, _kapak_tirtik, _altigen_kalem, _altigen_ust, _tuslar, _yaprak, _semsiye, _makas, _kapi, _fincan, _fare, _cesitler, _tahta_sahne, _ADIM5, _alcili, _canta, _empati_harita, _EMPATI04, _not, _FIKIR05, _KURAL05, _gruplar05, _sems, _fener, _hibrit06, _KURA06, _cozum07, _matris07, _COZUM07, _karar08, _OLCUT08, _KARAR08, _noktalar, _OY08, _eskiz09
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -2139,7 +2139,51 @@ def v8_paint():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint), 5: (v5_hikaye, v5_paint), 6: (v6_hikaye, v6_paint), 7: (v7_hikaye, v7_paint), 8: (v8_hikaye, v8_paint)}
+def v9_hikaye():
+    E = lambda **a: _eskiz09(200, 40, 1.9, lab=13, **a)
+    return [
+        (S, [(0, baslik("Defne", "Eskiz Çiziyor"))], "Defne, sınıfın seçtiği fikri arkadaşına anlatmak istiyor."),
+        (S, [(0, _insan(250, 510, 1.8, "#111", 6)), (0, _insan(1030, 510, 1.8, "#7d746a", 6)),
+             (0.3, _balon(120, 30, 560, 220, 250, 300, "#7d746a", 5))]
+            + [(0.4 + j * 0.25, cizgi(150, 70 + j * 34, 640 - (j % 3) * 60, 70 + j * 34, "#a8a29e", 10)) for j in range(5)]
+            + [(1.8, tx(1030, 230, "?", 110, "#dc2626", True))],
+         "Defne fikrini arkadaşı Arda'ya uzun uzun anlattı.\nArda kafasında canlandıramadı."),
+        (S, [(0, E(ana=False, ip=False, anahtar=False, ok=False, detay=False))],
+         "Defne önce silik, ince kılavuz çizgileri çizdi:\nçantanın yeri ve ipin yolu."),
+        (S, [(0, E(ana=False, ip=False, anahtar=False, ok=False, detay=False)), (0.5, E(ip=False, anahtar=False, ok=False, detay=False)),
+             (1.2, E(anahtar=False, ok=False, detay=False)), (1.8, E(ok=False, detay=False))],
+         "Sonra üzerinden koyu çizgilerle\nçantayı, ipi ve anahtarı çizdi."),
+        (S, [(0, E(ok=False, detay=False)), (0.6, E(detay=False)), (1.6, E())],
+         "Oklar ve etiketler ekledi;\nküçük klipsi yanına büyüterek çizdi."),
+        (S, [(0, _eskiz09(90, 120, 1.05, kilavuz=False, lab=13)), (0.3, _insan(1060, 510, 1.8, "#7d746a", 6)),
+             (0.6, _balon(640, 40, 420, 100, 1040, 300, "#16a34a", 5)), (0.8, tx(850, 105, "Şimdi anladım!", 38, "#16a34a", True)),
+             (1.6, tx(330, 470, "Güzel değil, anlaşılır.", 34, "#b45309", True))],
+         "Arda hemen anladı. Eskiz güzel olmak zorunda değil,\nanlaşılır olmalı."),
+    ]
+
+
+def v9_paint():
+    E = lambda **a: _eskiz09(330, 212, 1.3, lab=13, **a)
+    return [
+        (S, [(0, baslik("Paint'te", "Eskiz", "kılavuz · ana çizgi · ok · yakın plan"))], "Seçtiğimiz fikrin eskizini Paint'te çizeceğiz."),
+        (S, [(0, _pw("renk")), (0, tx(640, 42, "1. KILAVUZ ÇİZGİLERİ", 28, "#111", True)),
+             (0.6, E(ana=False, ip=False, anahtar=False, ok=False, detay=False))],
+         "Açık gri rengi seç; çantanın yerini ve\nipin yolunu ince çizgilerle çiz."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "2. ANA ÇİZGİLER", 28, "#111", True)),
+             (0, E(ana=False, ip=False, anahtar=False, ok=False, detay=False)), (0.8, E(ip=False, anahtar=False, ok=False, detay=False))],
+         "Siyah rengi seç, kalınlığı artır;\nkılavuzların üzerinden çantayı çiz."),
+        (S, [(0, _pw("kalem")), (0, tx(640, 42, "3. İP VE ANAHTAR", 28, "#111", True)),
+             (0, E(ip=False, anahtar=False, ok=False, detay=False)), (0.6, E(anahtar=False, ok=False, detay=False)), (1.4, E(ok=False, detay=False))],
+         "Kalemle klipsten zikzak bir ip çiz;\nucuna anahtarı ekle."),
+        (S, [(0, _pw("metin")), (0, tx(640, 42, "4. OKLAR VE ETİKETLER", 28, "#111", True)),
+             (0, E(ok=False, detay=False)), (0.6, E(detay=False, etiket=False)), (1.4, E(detay=False))],
+         "Oklar çiz ve parçaların adlarını\nboş yerlere yaz."),
+        (S, [(0, _pw("sekil")), (0, tx(640, 42, "5. YAKIN PLAN VE KAYDET", 28, "#111", True)), (0, E(detay=False)), (0.8, E())],
+         "Klipsi büyük bir dairenin içinde yeniden çiz.\nDosya → Farklı kaydet → PNG: hafta9-eskiz."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint), 5: (v5_hikaye, v5_paint), 6: (v6_hikaye, v6_paint), 7: (v7_hikaye, v7_paint), 8: (v8_hikaye, v8_paint), 9: (v9_hikaye, v9_paint)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

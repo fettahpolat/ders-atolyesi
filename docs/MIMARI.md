@@ -1483,8 +1483,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 1-9 ve 13 sonrası (şimdilik 1-8, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-8 ve 13-34; html'nin
+- Tasarım 1-9 ve 13 sonrası (şimdilik 1-9, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-9 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1532,6 +1532,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 9: Eskiz: Fikrimizi Çizerek Anlatmak** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (eskiz, kılavuz çizgileri, etiket ve ok, yakın plan),
+  45 sn "Defne Eskiz Çiziyor" videosu, tahtada sınıfla adım adım örnek eskiz, kâğıt yerine Paint'te 8. haftada seçilen
+  "çantaya bağlı uzayan anahtarlık" eskizi (`_eskiz09`, `_yay09`; açık gri kılavuz, siyah kalın ana çizgi, zikzak ip, ok,
+  etiket, yakın plan; 10 adımlı öğrenci sayfası + 45 sn Paint videosu), konu kontrolü, defter metni. Böylece 1-9 tamam;
+  10. oturumdan sonra Tinkercad başlar.
 
 - **2026-12-20** · **Tasarım Oturum 8: Fikir Seçmek: Karar Matrisi** (`kaynak/tasarim_data.py`, `kaynak/tasarim_video.py`,
   `kaynak/anlama_data.py`): tahta akışı (fikir seçmek, ölçüt: işe yarar / yapılabilir / ucuz, 1-3 puanlı karar matrisi,

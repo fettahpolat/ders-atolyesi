@@ -9126,6 +9126,260 @@ def _ogr08(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 9
+def _yay09(x1, y1, x2, y2, n=9, a=8, col="#2563eb", lw=3):
+    """İki nokta arasında zikzak (uzayan ip)."""
+    import math
+    L = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / L, (y2 - y1) / L
+    px, py = -uy, ux
+    pts = [(x1, y1)]
+    for i in range(1, n):
+        t = i / n
+        sgn = 1 if i % 2 else -1
+        pts.append((x1 + ux * L * t + px * a * sgn, y1 + uy * L * t + py * a * sgn))
+    pts.append((x2, y2))
+    return f'<polyline points="{" ".join(f"{p:.1f},{q:.1f}" for p, q in pts)}" fill="none" stroke="{col}" stroke-width="{lw}"/>'
+
+
+def _eskiz09(x, y, k=1.0, kilavuz=True, ana=True, ip=True, anahtar=True, ok=True, detay=True, lab=12, etiket=True):
+    """Çantaya bağlı uzayan anahtarlık eskizi; yaklaşık 450 × 225, (x, y) sol üst."""
+    s = ""
+    if kilavuz:
+        s += ('<rect x="20" y="50" width="150" height="130" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>'
+              '<line x1="0" y1="180" x2="340" y2="180" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>'
+              '<line x1="172" y1="105" x2="292" y2="140" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>'
+              '<circle cx="305" cy="160" r="28" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>')
+    if ana:
+        s += ('<rect x="20" y="50" width="150" height="130" rx="14" fill="none" stroke="#111" stroke-width="4"/>'
+              '<path d="M 20 85 Q 95 112 170 85" fill="none" stroke="#111" stroke-width="3"/>'
+              '<path d="M 60 50 Q 95 4 130 50" fill="none" stroke="#111" stroke-width="4"/>')
+    if ip:
+        s += ('<rect x="164" y="96" width="14" height="18" rx="3" fill="#94a3b8" stroke="#111" stroke-width="2"/>'
+              + _yay09(178, 105, 296, 140))
+    if anahtar:
+        s += _anahtar(300, 132, 0.9, "#111", -20)
+    if ok:
+        s += _ok(95, 200, 95, 184, "#16a34a", 3) + _ok(232, 200, 236, 132, "#16a34a", 3) + _ok(340, 202, 318, 188, "#16a34a", 3)
+        if etiket:
+            s += (_t(95, 214, "çanta", lab, "#111", True) + _t(225, 214, "uzayan ip", lab, "#111", True)
+                  + _t(350, 214, "anahtar", lab, "#111", True))
+    if detay:
+        s += ('<circle cx="171" cy="105" r="16" fill="none" stroke="#dc2626" stroke-width="2"/>'
+              '<line x1="185" y1="97" x2="350" y2="75" stroke="#dc2626" stroke-width="2"/>'
+              '<circle cx="395" cy="68" r="48" fill="#fff" stroke="#dc2626" stroke-width="3"/>'
+              '<rect x="378" y="42" width="30" height="42" rx="6" fill="#94a3b8" stroke="#111" stroke-width="3"/>'
+              '<path d="M 393 84 L 393 98 Q 393 108 403 108" fill="none" stroke="#111" stroke-width="3"/>'
+              '<line x1="385" y1="52" x2="401" y2="52" stroke="#111" stroke-width="2"/>'
+              + _t(395, 134, "yakın plan: klips", lab, "#dc2626", True))
+    return f'<g transform="translate({x} {y}) scale({k})">{s}</g>'
+
+
+SVG["w9_acilis"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bir fikri sözle anlatmak ve çizerek anlatmak">'
+    + _balon(10, 10, 210, 120, 60, 160, "#7d746a", 3)
+    + "".join(f'<line x1="26" y1="{32 + j * 16}" x2="{204 - (j % 3) * 22}" y2="{32 + j * 16}" stroke="#a8a29e" stroke-width="5"/>' for j in range(6))
+    + _insan(40, 220, 0.5) + _t(140, 215, "uzun uzun anlatmak", 12, "#7d746a", True)
+    + _eskiz09(240, 30, 0.5, kilavuz=False, ok=False, detay=False)
+    + _t(355, 165, "tek bir çizim", 13, "#16a34a", True) + _t(355, 185, "“Hah, şimdi anladım!”", 13, "#16a34a", True)
+    + '</svg>')
+
+SVG["w9_eskiz"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Eskiz: çantaya bağlı uzayan anahtarlık taslağı">'
+    + _eskiz09(10, 2, 1.0, kilavuz=False, detay=False)
+    + '</svg>')
+
+SVG["w9_kilavuz"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Kılavuz çizgileri: silik ince çizgilerle başlamak">'
+    + _eskiz09(10, 2, 1.0, ana=False, ip=False, anahtar=False, ok=False, detay=False)
+    + _t(395, 60, "önce silik,", 15, "#64748b", True) + _t(395, 82, "ince çizgiler", 15, "#64748b", True)
+    + _t(395, 120, "sonra koyu", 15, "#111", True) + _t(395, 142, "çizgiler", 15, "#111", True)
+    + '</svg>')
+
+SVG["w9_etiket"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Etiket ve ok: parçaların adlarını göstermek">'
+    + _eskiz09(10, 2, 1.0, kilavuz=False, detay=False, lab=14)
+    + _t(400, 60, "ok + kısa ad", 15, "#16a34a", True)
+    + '</svg>')
+
+SVG["w9_detay"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Yakın plan: küçük bir parçayı büyüterek göstermek">'
+    + _eskiz09(10, 2, 1.0, kilavuz=False, ok=False)
+    + '</svg>')
+
+SVG["w9_tahta"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tahtada adım adım eskiz">'
+    + '<rect x="5" y="5" width="460" height="220" rx="6" fill="#14532d" stroke="#111" stroke-width="4"/>'
+    + "".join(f'<rect x="{18 + i * 112}" y="30" width="100" height="100" rx="8" fill="none" stroke="#f5f5f4" stroke-width="2"/>'
+              + _t(68 + i * 112, 155, f"{i + 1}. {a}", 13, "#fde68a", True)
+              for i, a in enumerate(("kılavuz", "ana çizgi", "ok + ad", "yakın plan")))
+    + '<rect x="35" y="55" width="50" height="45" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>'
+    + '<rect x="147" y="55" width="50" height="45" rx="6" fill="none" stroke="#f5f5f4" stroke-width="3"/>' + _yay09(197, 72, 235, 85, 5, 4, "#93c5fd", 2)
+    + '<rect x="259" y="55" width="40" height="40" rx="6" fill="none" stroke="#f5f5f4" stroke-width="3"/>' + _ok(320, 115, 300, 95, "#86efac", 3)
+    + '<circle cx="404" cy="80" r="35" fill="none" stroke="#fca5a5" stroke-width="3"/>'
+    + _t(235, 200, "Sınıf parça adlarını söyler, öğretmen çizer.", 13, "#f5f5f4")
+    + '</svg>')
+
+SVG["w9_paint"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Paint: eskiz">'
+    + _paint(15, 10, 440, 210, "kalem", "eskiz - Paint")
+    + _eskiz09(30, 74, 0.6, lab=13)
+    + _t(395, 150, "Çantaya Bağlı", 11, "#111", True) + _t(395, 166, "Uzayan Anahtarlık", 11, "#111", True)
+    + '</svg>')
+
+
+def _s09(svg, box, grid, HANDLE, _ust):
+    P = lambda v=None, b="Adsız - Paint": _paint(20, 10, 600, 320, v, b, 1.3)
+    E = lambda v, **a: svg(P(v) + _eskiz09(90, 94, 0.98, **a), alt="Eskiz")
+    return {
+        "hatirla": svg(_karar08(60, 30, 520, 200, 17) + _t(320, 290, "Seçtiğimiz fikir: çantaya bağlı uzayan ip", 18, "#7d746a"), alt="Seçilen fikir"),
+        "parca": svg("".join(f'<rect x="{30 + i * 150}" y="70" width="130" height="90" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>'
+                             + _t(95 + i * 150, 122, a, 20, "#111", True) for i, a in enumerate(("çanta", "klips", "uzayan ip", "anahtar")))
+                     + _t(320, 230, "Önce parçaları say, sonra çiz.", 20, "#7d746a"), alt="Parçalar"),
+        "kilavuz": E("sekil", ana=False, ip=False, anahtar=False, ok=False, detay=False),
+        "ana": E("sekil", ip=False, anahtar=False, ok=False, detay=False),
+        "ip": E("kalem", anahtar=False, ok=False, detay=False),
+        "anahtar": E("sekil", ok=False, detay=False),
+        "oklar": svg(P("sekil") + _eskiz09(90, 94, 0.98, detay=False, etiket=False), alt="Oklar"),
+        "etiket": E("metin", detay=False, lab=14),
+        "detay": E("sekil", lab=14),
+        "kaydet": _kaydet(svg, "hafta9-eskiz"),
+    }
+
+
+def _ses09():
+    return {"tasarim-9": {
+        "course": "tasarim", "no": 9,
+        "title": "Eskiz: Fikrimizi Çizerek Anlatmak",
+        "aim": "Eskizin fikri hızlı ve anlaşılır biçimde gösteren basit bir taslak olduğunu fark etmek; kılavuz çizgileriyle "
+               "başlayıp ana çizgileri, etiketleri, okları ve yakın planı ekleyerek seçilen fikrin eskizini çizmek.",
+        "tool": "Paint",
+        "uyarlama": "Eskiz kâğıt yerine Paint'te çizilir; kılavuz çizgileri için açık gri renk, ana çizgiler için siyah ve kalın "
+                    "çizgi kullanılır. Tahtadaki örnek eskizi öğretmen sınıfla birlikte adım adım çizer.",
+        "backup": "Bilgisayarlar açılmazsa öğrenciler eskizi defterlerine kurşun kalemle çizer: önce hafif, sonra bastırarak.",
+        "notebook": {
+            "kazanim": "Seçtiği fikrin eskizini kılavuz çizgileri, etiketler, oklar ve yakın planla çizer.",
+            "etkinlik": "Eskizin ne olduğu ve nasıl çizildiği konuşuldu; tahtada sınıfla birlikte adım adım örnek eskiz çizildi. "
+                        "Öğrenciler geçen hafta seçtikleri çantaya bağlı uzayan anahtarlığın eskizini Paint'te çizdi.",
+        },
+        "yol": ("4. yılda projesinin fikrini önce eskizle anlatacak. Bugün fikrini hızlı ve anlaşılır çizmeyi öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Sözle mi, çizerek mi?",
+             "lead": "Arkadaşına “çantaya klipsle takılan, çekince uzayan, bırakınca geri toplanan bir ip ve ucunda anahtar” diye "
+                     "anlatıyorsun. Arkadaşın kafasında canlandıramıyor. Bir çizim yapınca hemen anlıyor.",
+             "question": "Bir fikri anlatmak için sözle mi, çizimle mi daha kolay? Neden?",
+             "link": "Geçen hafta karar matrisiyle en uygun çözümü seçtik: çantaya bağlı uzayan anahtarlık. Bugün bu fikri "
+                     "çizerek anlatacağız.",
+             "svg": SVG["w9_acilis"]},
+            {"kind": "kavram", "no": 1, "name": "Eskiz",
+             "definition": "Eskiz, bir fikri hızlıca gösteren basit bir çizimdir. Güzel olması değil, anlaşılır olması önemlidir. "
+                           "Tasarımcılar bir şeyi yapmadan önce mutlaka eskizini çizer.",
+             "examples": ["Bir mimar binayı önce bir kâğıda birkaç çizgiyle çizer.",
+                          "Bir araba tasarımcısı yüzlerce eskiz çizip aralarından birini seçer."],
+             "ask": "Bir eskizin güzel olması mı, anlaşılır olması mı daha önemli?", "svg": SVG["w9_eskiz"]},
+            {"kind": "kavram", "no": 2, "name": "Kılavuz Çizgileri",
+             "definition": "Kılavuz çizgileri, çizime başlarken kullandığımız silik ve ince çizgilerdir. Önce nesnenin ana şeklini "
+                           "ve yerini bu çizgilerle belirler, sonra üzerinden koyu çizgilerle çizeriz.",
+             "examples": ["Çantayı önce kesik çizgili bir dikdörtgenle, ipin yolunu tek bir çizgiyle gösteririz.",
+                          "Paint'te kılavuz için açık gri, ana çizgi için siyah renk kullanırız."],
+             "ask": "Neden hemen koyu çizgilerle başlamıyoruz?", "svg": SVG["w9_kilavuz"]},
+            {"kind": "kavram", "no": 3, "name": "Etiket ve Ok",
+             "definition": "Eskizde parçaların adlarını kısa etiketlerle yazar, oklarla hangi parçayı gösterdiğimizi belirtiriz. "
+                           "Böylece eskizi gören herkes parçaları anlar.",
+             "examples": ["“uzayan ip” yazısından ipe bir ok çizeriz.",
+                          "Etiketler kısa olmalı: “anahtar”, “çanta”, “klips”."],
+             "ask": "Etiket olmasaydı arkadaşın ipi neyle karıştırabilirdi?", "svg": SVG["w9_etiket"]},
+            {"kind": "kavram", "no": 4, "name": "Yakın Plan",
+             "definition": "Küçük ama önemli bir parçayı yanına büyük bir daire içinde ayrıca çizeriz. Buna yakın plan (detay) "
+                           "denir. Böylece küçük parçanın nasıl çalıştığı görünür.",
+             "examples": ["Çantaya takılan klipsi büyüterek yanına çizeriz.",
+                          "Bir telefon eskizinde küçük düğmeyi büyüterek gösteririz."],
+             "ask": "Senin fikrinde hangi küçük parçanın yakın planı gerekir?", "svg": SVG["w9_detay"]},
+            {"kind": "video", "title": "Defne Eskiz Çiziyor",
+             "note": "İzlerken bakın: Defne çizime nasıl başlıyor? Hangi parçayı büyüterek çiziyor?",
+             "ask": "Defne çizime hangi çizgilerle başladı?"},
+            {"kind": "gorev", "no": 1, "title": "Tahtada Adım Adım Eskiz",
+             "steps": ["Öğretmen tahtada kılavuz çizgilerini çizer.",
+                       "Sınıf parçaları sayar; öğretmen ana çizgileri çizer.",
+                       "Öğrenciler parça adlarını söyler, oklar ve etiketler eklenir.",
+                       "Klipsin yakın planı çizilir."],
+             "svg": SVG["w9_tahta"],
+             "note": "Tahtadaki eskiz mükemmel olmak zorunda değil; anlaşılır olması yeter."},
+            {"kind": "gorev", "no": 2, "title": "Paint'te Eskiz",
+             "steps": ["Açık gri renkle kılavuz çizgilerini çiz.",
+                       "Siyah ve kalın çizgiyle ana şekilleri üzerinden çiz.",
+                       "Uzayan ipi ve anahtarı ekle.",
+                       "Oklar çiz ve parçaların adlarını yaz.",
+                       "Klipsin yakın planını çiz; kaydet."],
+             "svg": SVG["w9_paint"],
+             "note": "Geçen hafta matrisinde başka bir çözüm seçtiysen onun eskizini çizebilirsin."},
+            {"kind": "kontrol",
+             "items": ["Eskizin ne olduğunu ve neden çizildiğini söyleyebiliyorum.",
+                       "Çizime kılavuz çizgileriyle başladım.",
+                       "Eskizime oklar ve etiketler ekledim.",
+                       "Küçük bir parçanın yakın planını çizip eskizimi kaydettim."],
+             "extra": "Erken bitirdiysen: aynı ürünü yandan gören ikinci bir küçük eskiz çiz."},
+            {"kind": "gunluk",
+             "question": "Eskiz çizmek fikrini anlatmana nasıl yardım etti?",
+             "closing": "Son söz: İyi bir eskiz bin kelimeye bedeldir."},
+        ],
+        "kahoot": {"title": "Oturum 9 - Eskiz", "count": 20, "url": ""},
+        "video": "assets/tasarim-9-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr09(svg, box, grid, HANDLE, _ust):
+    s = _s09(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-9": {
+        "title": "Paint'te Eskiz",
+        "intro": "Bugün geçen hafta seçtiğin fikrin eskizini Paint'te çizeceksin: önce kılavuz çizgileri, sonra ana çizgiler, "
+                 "oklar, etiketler ve yakın plan. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Seçtiğin fikri hatırla",
+             "d": "Geçen hafta karar matrisinde en yüksek puanı alan çözüm: çantaya bağlı uzayan ip. Kendi matrisinde başka bir "
+                  "çözüm seçtiysen onu çizebilirsin.",
+             "stuck": "Geçen haftanın resmi için Paint'te Dosya → Aç → Resimler → hafta8-karar.",
+             "svg": s["hatirla"]},
+            {"t": "Parçaları say",
+             "d": "Çizmeden önce fikrinin parçalarını say: çanta, klips, uzayan ip, anahtar.",
+             "stuck": "Parçaları arkadaşına söyle; o da eksik bir parça var mı diye baksın.",
+             "svg": s["parca"]},
+            {"t": "Kılavuz çizgileri",
+             "d": "Paint'te yeni bir sayfa aç. Açık gri rengi seç. Şekiller'den dikdörtgen ve çizgiyle çantanın yerini ve ipin "
+                  "yolunu ince çizgilerle çiz.",
+             "stuck": "Rengi değiştirmek için Renk 1 kutusuna tıklayıp açık griyi seç.",
+             "svg": s["kilavuz"]},
+            {"t": "Ana çizgiler",
+             "d": "Siyah rengi seç ve çizgi kalınlığını artır. Kılavuz çizgilerinin üzerinden çantayı, kapağını ve sapını çiz.",
+             "stuck": "Kalınlık için Boyut düğmesine bas ve kalın bir çizgi seç.",
+             "svg": s["ana"]},
+            {"t": "Uzayan ipi çiz",
+             "d": "Çantanın yanına küçük bir klips çiz. Kalem aracıyla klipsten anahtara doğru zikzak bir ip çiz; ip uzayabilir.",
+             "stuck": "Zikzak için fareyi küçük adımlarla bir yukarı bir aşağı oynat.",
+             "svg": s["ip"]},
+            {"t": "Anahtarı çiz",
+             "d": "İpin ucuna anahtarı çiz: bir daire ve uzun bir dikdörtgen yeter.",
+             "stuck": "Daireyi Shift ile çizersen yuvarlak olur.",
+             "svg": s["anahtar"]},
+            {"t": "Oklar ekle",
+             "d": "Şekiller'den oku seç. Her parçaya, altına yazacağın etiketten bir ok çiz.",
+             "stuck": "Okları yeşil renkle çizersen çizimden ayrılır.",
+             "svg": s["oklar"]},
+            {"t": "Etiketleri yaz",
+             "d": "Metin aracıyla okların ucuna kısa adlar yaz: çanta, uzayan ip, anahtar.",
+             "stuck": "Etiketleri çizimin üstüne değil, boş yere yaz.",
+             "svg": s["etiket"]},
+            {"t": "Yakın plan",
+             "d": "Klipsin etrafına küçük kırmızı bir daire çiz. Yanına büyük bir daire çiz ve içine klipsi büyük çiz. İki daireyi "
+                  "bir çizgiyle birleştir.",
+             "stuck": "Büyük dairenin içi boş kalsın diye Şekil Doldurma'yı kapalı bırak.",
+             "svg": s["detay"]},
+            {"t": "Kaydet",
+             "d": "Dosya → Farklı kaydet → PNG. Adı “hafta9-eskiz” olsun, Resimler klasörüne kaydet.",
+             "stuck": "Kaydet penceresinde soldan Resimler'i seç.",
+             "svg": s["kaydet"]},
+        ],
+        "video": "assets/tasarim-9-paint.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Paint videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -9157,6 +9411,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses06())
     SESSIONS.update(_ses07())
     SESSIONS.update(_ses08())
+    SESSIONS.update(_ses09())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -9187,3 +9442,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr06(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr07(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr08(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr09(svg, box, grid, HANDLE, _ust))
