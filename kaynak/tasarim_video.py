@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -700,7 +700,80 @@ def v21_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad)}
+def _kitaplar(x, yb, k=1.0):
+    renk = ("#dc2626", "#2563eb", "#16a34a", "#b45309")
+    s = ""
+    for i, c in enumerate(renk):
+        s += kutu(x + i * 34 * k, yb - (150 - i * 8) * k, 30 * k, (150 - i * 8) * k, "#111", 4, c)
+    return s
+
+
+def _cop(x, yb):
+    return ('<polygon points="{0},{1} {2},{1} {3},{4} {5},{4}" fill="#e5e7eb" stroke="#111" stroke-width="6"/>'
+            .format(x, yb - 200, x + 180, x + 160, yb, x + 20) + cizgi(x - 15, yb - 200, x + 195, yb - 200, "#111", 8)
+            + cizgi(x + 60, yb - 170, x + 65, yb - 30, "#7d746a", 4) + cizgi(x + 120, yb - 170, x + 115, yb - 30, "#7d746a", 4))
+
+
+def v22_hikaye():
+    zem = cizgi(80, 470, 1200, 470, "#111", 5)
+    catlak = '<path d="M 640 150 l 25 40 l -30 40 l 30 45 l -25 40" fill="none" stroke="#dc2626" stroke-width="8"/>'
+    return [
+        (S, [(0, baslik("Defne'nin", "Kitap Desteği")), (1, _destek_on(580, 450, 1.4))],
+         "Defne kitapları için bir destek yapacak."),
+        (S, [(0, zem), (0.4, _destek_on(514, 470, 4.2)), (1.6, _kitaplar(370, 470, 1.0)),
+             (2.6, tx(950, 200, "v1", 40, "#b45309", True)), (3.2, tx(950, 250, "dolu, tek parça", 30, "#111", True))],
+         "Defne dolu ve tek parça\nbir kitap desteği yaptı: v1."),
+        (S, [(0, zem), (0, _destek_on(514, 470, 4.2)), (0.8, catlak), (1.4, tx(640, 110, "çatladı!", 38, "#dc2626", True)),
+             (2.8, _cop(900, 470)), (3.4, ok(820, 300, 890, 330, "#dc2626", 6))],
+         "Duvar çatladı. Parçalar yapıştırılmış\nolduğu için hepsi çöpe gitti."),
+        (S, [(0, tx(640, 90, "Defne yeniden düşündü", 38, "#111", True))] +
+            [(0.8 + i * 1.0, kutu(330, 140 + i * 105, 620, 80, "#16a34a", 5, "#dcfce7", None, 14)) for i in range(3)] +
+            [(0.8 + i * 1.0, tx(640, 192 + i * 105, t, 34, "#111", True)) for i, t in
+             enumerate(("daha az malzeme", "sökülüp takılan parçalar", "bir iş daha: kalem oluğu"))],
+         "Daha az malzeme, sökülebilir parçalar\nve bir iş daha gören bir taban."),
+        (S, [(0, zem), (0, _destek_on(514, 470, 4.2, True, True, 20, True, fill="#dcfce7", col="#16a34a")),
+             (2.4, '<rect x="0" y="75" width="1280" height="420" fill="#fbfaf5"/>'), (2.4, zem),
+             (2.4, _destek_on(514, 470, 4.2, True, True, 0, True, fill="#dcfce7", col="#16a34a")),
+             (2.4, ok(420, 120, 420, 240, "#16a34a", 7)), (3.0, tx(1000, 300, "tak", 36, "#16a34a", True))],
+         "Duvara pencereler açtı, pimlerle taktı,\ntabana kalem oluğu ekledi."),
+        (S, [(0, zem), (0, _destek_on(514, 470, 4.2, True, True, 0, True, fill="#dcfce7", col="#16a34a")),
+             (0.6, _kitaplar(370, 470, 1.0)),
+             (2.4, tx(640, 110, "Az kullan, tamir et, uzun kullan.", 42, "#16a34a", True))],
+         "Defne'nin sözü:\nAz kullan, tamir et, uzun kullan."),
+    ]
+
+
+def v22_tinkercad():
+    zem = cizgi(160, 470, 1120, 470, "#8a8378", 4)
+    D = lambda *a, **kw: _destek_on(514, 470, 4.2, *a, **kw)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Çevre Dostu Kitap Desteği", "az malzeme, sökülebilir, uzun ömürlü"))],
+         "Dolu bir kitap desteğini çevre dostu yapacağız."),
+        (S, [(0, tx(640, 50, "1. v1: TEK PARÇA", 30, "#111", True)), (0, zem), (0.4, D()),
+             (1.4, tx(1000, 300, "taban 60 × 40 × 6", 26, "#111", True)), (1.8, tx(1000, 200, "duvar 60 × 6 × 60", 26, "#111", True)),
+             (2.8, kutu(500, 160, 280, 325, "#0e7490", 5, "none", "14 10")),
+             (3.2, tx(320, 300, "Group", 32, "#0e7490", True))],
+         "Taban ve duvarı yap, Group ile tek parça yap.\nSonra kopyala, sağa taşı, Ungroup yap."),
+        (S, [(0, tx(640, 50, "2. PENCERELER", 30, "#111", True)), (0, zem), (0, D()), (1.0, D(True)),
+             (1.8, tx(1010, 250, "3 × Box Hole", 30, "#16a34a", True)), (2.4, tx(1010, 295, "12 × 10 × 30", 28, "#7d746a", True))],
+         "Duvara üç pencere aç: Box Hole 12 × 10 × 30.\nAynı iş, daha az malzeme."),
+        (S, [(0, tx(640, 50, "3. DELİK VE PİM", 30, "#111", True)), (0, zem), (0, D(True, "delik")),
+             (1.0, tx(1010, 440, "delik 6 × 6 × 6", 26, "#7d746a", True)),
+             (2.0, '<rect x="0" y="75" width="1280" height="420" fill="#fbfaf5"/>'), (2.0, zem), (2.0, D(True, True, 20)), (2.0, tx(1010, 440, "delik 6 × 6 × 6", 26, "#7d746a", True)),
+             (2.8, tx(1010, 330, "pim 5 × 5 × 6", 26, "#16a34a", True))],
+         "Tabana iki delik, duvarın altına iki pim yap.\nDuvar ile pimleri, taban ile delikleri grupla."),
+        (S, [(0, tx(640, 50, "4. KALEM OLUĞU", 30, "#111", True)), (0, zem), (0, D(True, True, 20)),
+             (1.0, D(True, True, 20, True)), (1.8, tx(1010, 440, "Box Hole 40 × 8 × 4", 26, "#7d746a", True))],
+         "Tabanın önüne kalem oluğu aç.\nTaban bir iş daha görür."),
+        (S, [(0, tx(640, 50, "5. TAK VE DENE", 30, "#111", True)), (0, zem), (0, D(True, True, 20, True)),
+             (1.0, '<rect x="0" y="75" width="1280" height="420" fill="#fbfaf5"/>'), (1.0, zem), (1.0, D(True, True, 0, True)),
+             (1.0, ok(400, 140, 400, 260, "#16a34a", 7)), (1.4, tx(1010, 260, "D tuşu", 34, "#16a34a", True)),
+             (2.6, tx(1010, 320, "kırılırsa: yalnız", 26, "#111", True)), (2.6, tx(1010, 356, "o parça değişir", 26, "#111", True))],
+         "Duvarı D tuşuyla indir: pimler deliğe girer.\nKırılan parça tek başına değiştirilir."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

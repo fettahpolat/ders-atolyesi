@@ -2851,6 +2851,299 @@ def _ogr21(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 22
+def _destek_on(x, yb, k=3.0, pencere=False, pim=False, ayrik=0, oluk=False, lw=4,
+               fill="#fef3c7", col="#111"):
+    """Önden kitap desteği: taban 60 × 6 (önden), duvar 60 × 60 tabanın üstünde.
+    pencere: duvarda üç 12 × 30 boşluk; pim: tabanda iki delik + duvarın altında iki pim;
+    ayrik: duvarın kaç birim yukarı kaldırıldığı (pim görünür); oluk: tabanın önünde kalem oluğu."""
+    def r(xx, zz, w, h, f, c=col, extra=""):
+        return (f'<rect x="{x + xx * k:.1f}" y="{yb - (zz + h) * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{c}" stroke-width="{lw}"{extra}/>')
+    kes = ' stroke-dasharray="6 4"'
+    s = r(0, 0, 60, 6, fill)
+    if oluk:
+        s += r(10, 3, 40, 3, "#fff", "#7d746a", kes)
+    if pim:  # True: delik + pim, "delik": yalnız delik
+        s += r(12, 0, 6, 6, "#fff", "#7d746a", kes) + r(42, 0, 6, 6, "#fff", "#7d746a", kes)
+    s += r(0, 6 + ayrik, 60, 60, fill)
+    if pencere:
+        for wx in (6, 24, 42):
+            s += r(wx, 20 + ayrik, 12, 30, "#fff", "#7d746a", kes)
+    if pim is True:
+        for px in (12.5, 42.5):
+            s += r(px, ayrik, 5, 6, "#dcfce7" if ayrik else "none", "#16a34a", "" if ayrik else kes)
+    return s
+
+
+SVG["kitap_destegi_ikisi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Dolu kitap desteği ve çevre dostu ikinci sürümü">'
+    + _destek_on(40, 210, 2.6) + _t(118, 30, "v1", 20, "#b45309", True)
+    + _ok(212, 120, 252, 120, "#7d746a", 5)
+    + _destek_on(272, 210, 2.6, True, True, 0, True, fill="#dcfce7", col="#16a34a")
+    + _t(350, 30, "çevre dostu", 20, "#16a34a", True)
+    + '</svg>')
+
+SVG["yasam_dongusu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Ürünün yaşam döngüsü: malzeme, üretim, kullanım, atık ya da yeniden">'
+    + "".join(f'<rect x="{x}" y="{y}" width="130" height="48" rx="12" fill="{f}" stroke="{c}" stroke-width="4"/>'
+              + _t(x + 65, y + 30, n, 15, "#111", True)
+              for x, y, n, f, c in ((170, 10, "malzeme", "#dcfce7", "#16a34a"), (325, 90, "üretim", "#fef3c7", "#b45309"),
+                                    (170, 172, "kullanım", "#e0f2fe", "#0e7490"), (15, 90, "atık / yeniden", "#fee2e2", "#dc2626")))
+    + _ok(298, 40, 360, 84, "#7d746a", 4) + _ok(372, 142, 300, 186, "#7d746a", 4)
+    + _ok(170, 190, 104, 144, "#7d746a", 4) + _ok(92, 84, 168, 40, "#7d746a", 4)
+    + _t(235, 112, "tasarımcı", 15, "#16a34a", True) + _t(235, 132, "hepsini düşünür", 15, "#16a34a", True)
+    + '</svg>')
+
+SVG["az_malzeme"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Dolu duvar ve pencereli, daha az malzemeli duvar">'
+    + _destek_on(40, 205, 2.4) + _t(112, 30, "dolu", 20, "#dc2626", True)
+    + _destek_on(280, 205, 2.4, True, fill="#dcfce7", col="#16a34a") + _t(352, 30, "pencereli", 20, "#16a34a", True)
+    + _t(235, 224, "aynı iş, az malzeme", 15, "#16a34a", True)
+    + '</svg>')
+
+SVG["sokulebilir"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Geçmeli parçalar: duvar pimlerle tabana takılır, sökülür">'
+    + _destek_on(160, 215, 2.2, False, True, 18, fill="#dcfce7", col="#16a34a")
+    + _ok(400, 60, 400, 150, "#16a34a", 5) + _ok(430, 150, 430, 60, "#7d746a", 5)
+    + _t(405, 180, "tak", 16, "#16a34a", True) + _t(436, 45, "sök", 16, "#7d746a", True)
+    + _t(80, 175, "pim", 16, "#16a34a", True) + _t(80, 205, "delik", 16, "#7d746a", True)
+    + '</svg>')
+
+SVG["uzun_omur"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tek kullanımlık şişe çabuk atılır, matara yıllarca kullanılır">'
+    + _sise(80, 200, 48, 120, "#e0f2fe", "#0e7490", 4)
+    + '<path d="M 60 70 l 80 120 M 140 70 l -80 120" stroke="#dc2626" stroke-width="5"/>'
+    + _t(110, 222, "bir kez", 17, "#dc2626", True)
+    + '<rect x="315" y="80" width="60" height="120" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="5"/>'
+    + '<rect x="330" y="62" width="30" height="20" rx="5" fill="#16a34a"/>'
+    + _t(345, 222, "yıllarca", 17, "#16a34a", True)
+    + _ok(190, 140, 270, 140, "#7d746a", 5)
+    + '</svg>')
+
+SVG["destek_v1"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Dolu, tek parça kitap desteği">'
+    + _destek_on(150, 215, 2.8)
+    + _t(80, 190, "taban", 16, "#7d746a", True) + _t(80, 110, "duvar", 16, "#7d746a", True)
+    + _t(390, 110, "Group:", 16, "#111", True) + _t(390, 132, "tek parça", 16, "#111", True)
+    + '</svg>')
+
+SVG["destek_v2"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Pencereli, pimli ve kalem oluklu çevre dostu kitap desteği, parçaları ayrık">'
+    + _destek_on(150, 215, 2.6, True, True, 14, True, fill="#dcfce7", col="#16a34a")
+    + _t(390, 80, "pencere", 16, "#16a34a", True) + _t(390, 160, "pim", 16, "#16a34a", True)
+    + _t(390, 205, "kalem oluğu", 16, "#7d746a", True)
+    + '</svg>')
+
+
+def _s22(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    D = lambda *a, **kw: _destek_on(230, 300, 3.0, *a, **kw)
+    return {
+        "ac": s13["ac"], "yeni": s13["yeni"],
+        "taban": svg(G + '<rect x="230" y="282" width="180" height="18" fill="#fef3c7" stroke="#111" stroke-width="4"/>' +
+                     _t(320, 250, "Box 60 × 40 × 6", 22, "#111", True), alt="Taban"),
+        "duvar": svg(G + D() + _t(530, 150, "Box 60 × 6 × 60", 20, "#111", True) +
+                     _t(530, 178, "6 yukarı, arka kenar", 18, "#7d746a"), alt="Duvar"),
+        "grup1": svg(G + D() + '<rect x="218" y="88" width="204" height="222" fill="none" stroke="#0e7490" stroke-width="4" stroke-dasharray="12 9"/>' +
+                     _t(530, 160, "Group", 24, "#0e7490", True) + _t(530, 190, "v1: tek parça", 18, "#7d746a"), alt="v1"),
+        "kopya": _ust('<rect x="80" y="110" width="96" height="64" fill="#fef3c7" stroke="#111" stroke-width="4"/>'
+                      '<rect x="80" y="164" width="96" height="10" fill="#fde68a" stroke="#111" stroke-width="3"/>'
+                      '<rect x="320" y="110" width="96" height="64" fill="#fff" stroke="#0e7490" stroke-width="4"/>'
+                      '<rect x="320" y="164" width="96" height="10" fill="#fff" stroke="#0e7490" stroke-width="3"/>' +
+                      _ok(200, 92, 290, 92, "#16a34a", 5) + _t(245, 70, "Ctrl + D, sonra Ungroup", 18, "#16a34a", True) +
+                      _t(368, 230, "Shift + → (15 kez)", 20, "#111", True), "üstten bakış: kopya 150 sağda"),
+        "pencere": svg(G + D(True) + _t(530, 140, "3 × Box Hole", 20, "#16a34a", True) +
+                       _t(530, 168, "12 × 10 × 30", 18, "#7d746a") + _t(530, 194, "20 yukarı", 18, "#7d746a"),
+                       alt="Pencereler"),
+        "delik": svg(G + D(True, "delik") + _t(530, 230, "2 × Cylinder Hole", 20, "#7d746a", True) +
+                     _t(530, 256, "6 × 6 × 6", 18, "#7d746a"), alt="Tabanda delikler"),
+        "pim": svg(G + D(True, True, 20) + _t(520, 220, "2 × Cylinder", 20, "#16a34a", True) +
+                   _t(520, 246, "5 × 5 × 6, 20 yukarı", 18, "#7d746a"), alt="Pimler"),
+        "ayir": svg(G + D(True, True, 20) +
+                    '<rect x="218" y="22" width="204" height="248" fill="none" stroke="#0e7490" stroke-width="3" stroke-dasharray="10 8"/>' +
+                    _t(520, 120, "Group 1:", 20, "#0e7490", True) + _t(520, 146, "duvar + pimler", 18, "#0e7490") +
+                    _t(520, 250, "Group 2:", 20, "#0e7490", True) + _t(520, 276, "taban + delikler", 18, "#0e7490"), alt="İki ayrı parça"),
+        "oluk": svg(G + D(True, True, 20, True) + _t(530, 230, "Box Hole 40 × 8 × 4", 18, "#7d746a", True) +
+                    _t(530, 256, "3 yukarı, ön kenar", 18, "#7d746a"), alt="Kalem oluğu"),
+        "tak": svg(G + D(True, True, 0, True) + _ok(500, 80, 500, 150, "#16a34a", 6) +
+                   _t(560, 200, "D tuşu", 24, "#16a34a", True) + _t(560, 228, "pimler deliğe", 18, "#7d746a"),
+                   alt="Duvar tabana takıldı"),
+        "tablo": svg('<rect x="40" y="20" width="560" height="300" fill="none" stroke="#111" stroke-width="6"/>'
+                     '<line x1="40" y1="75" x2="600" y2="75" stroke="#111" stroke-width="4"/>'
+                     '<line x1="360" y1="20" x2="360" y2="320" stroke="#111" stroke-width="3"/>'
+                     '<line x1="480" y1="20" x2="480" y2="320" stroke="#111" stroke-width="3"/>' +
+                     _t(200, 58, "Çevre sorusu", 20, "#111", True) + _t(420, 58, "v1", 20, "#111", True) +
+                     _t(540, 58, "v2", 20, "#111", True) +
+                     "".join(_t(60, 125 + i * 62, n, 18, "#111", False, "start") +
+                             _t(420, 128 + i * 62, "✗", 26, "#dc2626", True) + _t(540, 128 + i * 62, "✓", 26, "#16a34a", True)
+                             for i, n in enumerate(("az malzeme mi?", "sökülüp tamir edilir mi?", "birden çok iş görür mü?"))),
+                     alt="Çevre tablosu"),
+    }
+
+
+def _ses22():
+    return {"tasarim-22": {
+        "course": "tasarim", "no": 22,
+        "title": "Çevre Dostu Tasarım ve Sürdürülebilirlik",
+        "aim": "Bir ürünün doğadan gelip yeniden doğaya ya da çöpe dönen yolculuğunu fark etmek; ürünü baştan az "
+               "malzemeli, sökülüp tamir edilebilen ve uzun ömürlü tasarlamak; Tinkercad'de dolu bir kitap "
+               "desteğini pencereli, geçmeli ve kalem oluklu çevre dostu bir sürüme çevirmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Canva afişi yerine çevre dostu tasarım Tinkercad'de bir kitap desteği "
+                    "modeliyle yapılır; çevre tablosu A4'e çizilir.",
+        "backup": "Tinkercad açılmazsa kitap desteği A4'e önden çizilir: önce dolu ve tek parça, sonra pencereli, "
+                  "pimli ve kalem oluklu. Çevre tablosu aynen doldurulur.",
+        "notebook": {
+            "kazanim": "Bir ürünün yaşam döngüsünü açıklar. Ürünü az malzemeli, sökülüp tamir edilebilen ve uzun "
+                       "ömürlü olacak şekilde yeniden tasarlar.",
+            "etkinlik": "Ürünün yaşam döngüsü, az malzeme, sökülebilirlik ve uzun ömür konuşuldu. Tinkercad'de kitap "
+                        "desteği pencereli, geçmeli ve kalem oluklu olarak yeniden tasarlandı.",
+        },
+        "yol": ("4. yılda öğrenci büyük projesinin malzemesini seçerken ve parçalarını birleştirirken doğayı da "
+                "düşünecek. Bugün çevre dostu tasarımın üç sorusunu öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Bir eşya kırılınca nereye gider?",
+             "lead": "Bir oyuncağın küçük bir parçası kırılınca çoğu zaman bütün oyuncak çöpe gider. Peki tasarımcı "
+                     "bunu en baştan önleyebilir mi?",
+             "question": "Bir ürünü doğa için nasıl daha iyi tasarlarız?",
+             "link": "14. haftada atıkları yeniden kullanmayı konuştuk. Bugün ürünü en baştan çevre dostu "
+                     "tasarlayacağız.",
+             "svg": SVG["kitap_destegi_ikisi"]},
+            {"kind": "kavram", "no": 1, "name": "Ürünün Yaşam Döngüsü",
+             "definition": "Her ürün bir yolculuk yapar: malzemesi doğadan gelir, üretilir, kullanılır, sonra çöpe "
+                           "gider ya da yeniden malzeme olur. Tasarımcı bu yolculuğun hepsini düşünür.",
+             "examples": ["Bir kâğıt defterin yolculuğu ağaçla başlar, geri dönüşüm kutusunda yeni kâğıda döner.",
+                          "Plastik bir oyuncak kırılıp çöpe giderse yolculuğu çöplükte biter."],
+             "ask": "Elindeki kalemin yolculuğu nerede başladı, nerede bitecek?", "svg": SVG["yasam_dongusu"]},
+            {"kind": "kavram", "no": 2, "name": "Az Malzeme",
+             "definition": "Aynı işi daha az malzemeyle yapmak doğayı korur. Gerekmeyen yerleri boşaltırız ama ürün "
+                           "yine sağlam kalır.",
+             "examples": ["Meyve kasalarının yanları delikli olur; hem hafiftir hem az malzeme harcar.",
+                          "Kitap desteğinin duvarına pencereler açarsak kitaplar yine durur."],
+             "ask": "Sınıftaki hangi eşya daha az malzemeyle yapılabilirdi?", "svg": SVG["az_malzeme"]},
+            {"kind": "kavram", "no": 3, "name": "Sök, Tamir Et, Değiştir",
+             "definition": "Parçaları yapıştırmak yerine geçmeli yaparsak ürün sökülebilir. Bir parça kırılınca "
+                           "yalnız o parça değiştirilir; bütün ürün çöpe gitmez.",
+             "examples": ["Kumandanın pil kapağı kırılınca yalnız kapak değişir.",
+                          "Vidalı bir sandalyenin kırılan ayağı sökülüp yenisi takılır."],
+             "ask": "Bir parçası kırıldığı için attığın bir eşya oldu mu?", "svg": SVG["sokulebilir"]},
+            {"kind": "kavram", "no": 4, "name": "Uzun Ömür",
+             "definition": "Uzun süre kullanılan ürün daha az atık demektir. Dayanıklı ve birden çok işe yarayan "
+                           "ürünler daha geç çöpe gider.",
+             "examples": ["Tek kullanımlık şişe yerine yıllarca kullanılan bir matara.",
+                          "Kitap desteğinin tabanına kalem oluğu açarsak o da bir iş daha görür."],
+             "ask": "Yıllardır kullandığın bir eşyan var mı? Neden bu kadar dayandı?", "svg": SVG["uzun_omur"]},
+            {"kind": "video", "title": "Defne'nin Kitap Desteği",
+             "note": "İzlerken bakın: Defne'nin ilk kitap desteği neden çöpe gitti, ikincisini nasıl tasarladı?",
+             "ask": "Defne hangi üç şeyi değiştirdi?"},
+            {"kind": "gorev", "no": 1, "title": "v1: Dolu Kitap Desteği",
+             "steps": ["Taban: Box 60 × 40 × 6.",
+                       "Duvar: Box 60 × 6 × 60, 6 yukarı, tabanın arka kenarına.",
+                       "İkisini seçip Group yap: yapıştırılmış gibi tek parça.",
+                       "A4'e çevre tablosu çiz: az malzeme mi, sökülür mü, çok iş görür mü?",
+                       "v1 için ✓ ya da ✗ koy."],
+             "svg": SVG["destek_v1"],
+             "note": "v1 bilerek dolu ve tek parça; bugün onu çevre dostu yapacağız."},
+            {"kind": "gorev", "no": 2, "title": "v2: Çevre Dostu Kitap Desteği",
+             "steps": ["v1'i kopyala, 150 sağa taşı, Ungroup yap.",
+                       "Duvara üç pencere aç: Box Hole 12 × 10 × 30, 20 yukarı.",
+                       "Tabana iki delik, duvarın altına iki pim: duvar takılıp sökülsün.",
+                       "Tabanın önüne kalem oluğu aç: Box Hole 40 × 8 × 4.",
+                       "Duvarı D ile tak, tabloya v2'yi işaretle."],
+             "svg": SVG["destek_v2"],
+             "note": "Pim deliğe girsin diye pim 5, delik 6 genişliğinde; arada biraz boşluk kalır."},
+            {"kind": "kontrol",
+             "items": ["Bir ürünün yaşam döngüsünü anlatabiliyorum.",
+                       "Duvara pencere açarak malzemeyi azalttım.",
+                       "Duvarı pimlerle sökülebilir yaptım.",
+                       "Çevre tablomda v2 için üç ✓ var."],
+             "extra": "Erken bitirdiysen: duvarı yukarı kaldırıp kırıldığını düşün. Yalnız duvarın yeni bir kopyasını "
+                      "yapıp tabana tak: tamir edilebilir!"},
+            {"kind": "gunluk",
+             "question": "Evinde ya da okulunda çevre dostu olmayan bir eşya düşün. Sen olsan onu nasıl tasarlardın?",
+             "closing": "Son söz: az kullan, tamir et, uzun kullan."},
+        ],
+        "kahoot": {"title": "Oturum 22 - Çevre Dostu Tasarım", "count": 20, "url": ""},
+        "video": "assets/tasarim-22-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr22(svg, box, grid, HANDLE, _ust):
+    s = _s22(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-22": {
+        "title": "Tinkercad'de Çevre Dostu Kitap Desteği",
+        "intro": "Önce dolu ve tek parça bir kitap desteği yapacaksın. Sonra onu çevre dostu yapacaksın: daha az "
+                 "malzeme, sökülüp takılabilen parçalar ve bir iş daha gören bir taban. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni bir 3D tasarım başlat",
+             "d": "Yeni bir 3B tasarım oluştur. Karşına kareli zemin gelecek.",
+             "stuck": "Kareli zemini göremiyorsan sayfayı bir kez yenile.",
+             "svg": s["yeni"]},
+            {"t": "Taban",
+             "d": "Box getir: 60, 40, yükseklik 6. Bu kitap desteğinin tabanı.",
+             "stuck": "Sayıyı yazamıyorsan beyaz kare tutamaca bir kez tıkla, çıkan kutuya yaz.",
+             "svg": s["taban"]},
+            {"t": "Duvar",
+             "d": "Box getir: 60, 6, yükseklik 60. Siyah koniyle 6 yukarı kaldır ve tabanın arka kenarına koy. "
+                  "Kitaplar bu duvara yaslanacak.",
+             "stuck": "Duvar tabanın dışına taştıysa ikisini birlikte seçip Align ile hizala.",
+             "svg": s["duvar"]},
+            {"t": "v1: tek parça",
+             "d": "Tabanı ve duvarı seçip Group yap. Bu, parçaları yapıştırmak gibidir. A4'e çevre tablosunu çiz ve "
+                  "v1 için az malzeme, sökülür, çok iş sorularına ✓ ya da ✗ koy.",
+             "stuck": "Tablodaki üç soru: Az malzeme mi? Sökülüp tamir edilir mi? Birden çok iş görür mü?",
+             "svg": s["grup1"]},
+            {"t": "Kopyala ve ayır",
+             "d": "v1'i seç, Ctrl + D ile kopyala, Shift'e basılı tutup sağ oka 15 kez bas. Kopya seçiliyken "
+                  "Ungroup'a bas (Ctrl + Shift + G): taban ve duvar yeniden ayrı.",
+             "stuck": "Ungroup düğmesi, üstteki araç çubuğunda Group düğmesinin yanındadır.",
+             "svg": s["kopya"]},
+            {"t": "Az malzeme: pencereler",
+             "d": "Box getir, Hole yap: 12, 10, yükseklik 30. 20 yukarı kaldır ve duvarın soluna yerleştir; duvarı "
+                  "önden arkaya geçsin. Ctrl + D ile iki kopya yap, aralıklı diz. Duvarla üç deliği seçip Group yap.",
+             "stuck": "Pencereler duvarın kenarına çok yakınsa ortadakini önce ortala, ötekileri ona göre diz.",
+             "svg": s["pencere"]},
+            {"t": "Tabana iki delik",
+             "d": "Cylinder getir, Hole yap: 6, 6, yükseklik 6. Duvarın tam altına gelecek yere, tabanın içine koy. "
+                  "Ctrl + D ile ikincisini yap, öbür uca koy. Bunlar pimlerin gireceği delikler.",
+             "stuck": "Delikleri görmek için tabanın üstünden bak (TOP); duvarın duracağı şeridin içinde olsunlar.",
+             "svg": s["delik"]},
+            {"t": "Duvarın altına iki pim",
+             "d": "Duvarı seç, siyah koniyle 26 yukarı kaldır. Cylinder getir: 5, 5, yükseklik 6; siyah koniyle 20 "
+                  "yukarı kaldır ve bir deliğin tam üstüne koy. Ctrl + D ile ikincisini öbür deliğin üstüne koy.",
+             "stuck": "Pim deliğin tam üstünde mi görmek için TOP görünümüne geç.",
+             "svg": s["pim"]},
+            {"t": "İki ayrı parça",
+             "d": "Duvarla iki pimi seçip Group yap. Tabanla iki deliği seçip Group yap. Artık iki parçan var: "
+                  "duvar ve taban.",
+             "stuck": "Yanlış parçaları gruplarsan Ctrl + Z ile geri al.",
+             "svg": s["ayir"]},
+            {"t": "Uzun ömür: kalem oluğu",
+             "d": "Box getir, Hole yap: 40, 8, yükseklik 4. 3 yukarı kaldır ve tabanın ön kenarına koy. Tabanla "
+                  "birlikte seçip Group yap. Taban artık kalemleri de tutar.",
+             "stuck": "Oluk tabanı delip geçtiyse yüksekliğini 3'ten başlattığına bak.",
+             "svg": s["oluk"]},
+            {"t": "Tak ve dene",
+             "d": "Duvarı seç ve D tuşuna bas: duvar iner, pimler deliklere girer. Önden bak: duvar tabanın üstüne "
+                  "oturdu mu?",
+             "stuck": "Pimler deliğe denk gelmediyse duvarı yeniden kaldırıp TOP'tan bakarak hizala.",
+             "svg": s["tak"]},
+            {"t": "Tabloyu tamamla",
+             "d": "Çevre tablona v2 sütununu ekle: az malzeme, sökülür, çok iş görür. Yanına bir cümle yaz: "
+                  "duvar kırılırsa ne olur?",
+             "stuck": "İpucu: duvar kırılırsa yalnız duvarı yeniden yapıp tabana takarız.",
+             "svg": s["tablo"]},
+        ],
+        "video": "assets/tasarim-22-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -2861,6 +3154,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses19())
     SESSIONS.update(_ses20())
     SESSIONS.update(_ses21())
+    SESSIONS.update(_ses22())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -2870,3 +3164,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr19(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr20(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr21(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr22(svg, box, grid, HANDLE, _ust))
