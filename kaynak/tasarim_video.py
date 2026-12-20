@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -466,7 +466,80 @@ def v18_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad)}
+def v19_hikaye():
+    zemin = cizgi(80, 470, 1200, 470, "#111", 5)
+    kapi = kutu(850, 90, 240, 380, "#7c4a1e", 7, "#f5e6d3") + daire(1060, 290, 10, "#7c4a1e", 5, "#7c4a1e")
+    kardes = _insan(220, 470, 1.8, "#111", 7)
+    civi = daire(970, 150, 6, "#111", 4, "#111")
+    return [
+        (S, [(0, baslik("Deniz'in", "Kapı Tabelası")), (1, _tabela(560, 390, 2.0, 24))],
+         "Deniz odasının kapısına bir tabela yapacak."),
+        (S, [(0, zemin), (0, kapi), (0.6, _tabela(906, 180, 1.6, 24)), (0.4, kardes),
+             (2.0, _balon(110, 60, 280, 100, 220, 210, "#111", 5)), (2.3, tx(250, 125, "Ne yazıyor?", 34, "#111", True)),
+             (3.6, tx(970, 70, "v1", 34, "#b45309", True))],
+         "Deniz ilk tabelasını yaptı: v1.\nKardeşi uzaktan yazıyı okuyamadı."),
+        (S, [(0, _tabela(150, 170, 4.0, 24, False)), (0, tx(310, 380, "v1", 38, "#b45309", True)),
+             (1.2, ok(500, 250, 640, 250, "#16a34a", 7)), (1.6, _tabela(680, 170, 4.0, 64, False)),
+             (2.0, tx(840, 380, "v2", 38, "#b45309", True)),
+             (3.2, tx(640, 110, "yalnız yazı büyüdü", 34, "#16a34a", True))],
+         "Deniz v1'i silmedi. Kopyaladı ve\nyalnız yazıyı büyüttü: v2."),
+        (S, [(0, zemin), (0, kapi), (0, kardes), (0, _tabela(906, 180, 1.6, 64)),
+             (0.8, _balon(110, 60, 280, 100, 220, 210, "#16a34a", 5)), (1.1, tx(250, 125, "ODAM!", 38, "#16a34a", True)),
+             (2.6, tx(640, 300, "Nasıl asacağım?", 34, "#dc2626", True))],
+         "Kardeşi bu kez yazıyı okudu.\nAma tabelayı kapıya asmanın bir yolu yoktu."),
+        (S, [(0, zemin), (0, kapi), (0, civi), (0.8, _tabela(906, 140, 1.6, 64, True)),
+             (1.6, tx(640, 200, "v3: asma deliği", 34, "#16a34a", True))],
+         "v3'te tek bir şey ekledi: asma deliği.\nTabela kapıya asıldı."),
+        (S, [(0, _tabela(140, 150, 3.0, 24, False, None)), (0, _tabela(500, 150, 3.0, 64)),
+             (0, _tabela(860, 150, 3.0, 64, True)),
+             (0.3, tx(260, 320, "v1", 34, "#b45309", True)), (0.3, tx(620, 320, "v2", 34, "#b45309", True)),
+             (0.3, tx(980, 320, "v3", 34, "#b45309", True)),
+             (2.8, tx(640, 420, "Her sürüm bir adımdır.", 44, "#16a34a", True))],
+         "Üç sürümü yan yana koyup notunu yazdı.\nDeniz'in sözü: Her sürüm bir adımdır."),
+    ]
+
+
+def v19_tinkercad():
+    sil = '<rect x="0" y="75" width="1280" height="420" fill="#fbfaf5"/>'
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Kapı Tabelası", "v1 → v2 → v3"))],
+         "Bir tabelayı üç sürümde geliştireceğiz."),
+        (S, [(0, tx(640, 50, "1. v1", 30, "#111", True)), (0.4, _tabela(160, 140, 4.0, 0)),
+             (0.9, tx(320, 345, "Box 80 × 40 × 4", 28, "#111", True)), (1.6, _tabela(160, 140, 4.0, 24)),
+             (2.2, tx(860, 200, "Text: ODAM", 30, "#0e7490", True)), (2.6, tx(860, 245, "24 × 6, 4 yukarı", 28, "#7d746a", True)),
+             (3.6, tx(860, 340, "TOP + uzaklaş", 30, "#111", True)), (4.2, tx(860, 385, "okunuyor mu?", 30, "#dc2626", True))],
+         "Plaka ve küçük bir ODAM yazısı yap.\nÜstten bak, uzaklaş: okunuyor mu?"),
+        (S, [(0, tx(640, 50, "2. KOPYALA", 30, "#111", True)), (0, _tabela(160, 170, 3.0, 24)),
+             (1.0, _tabela(560, 170, 3.0, 24, False, None, "#fff")),
+             (1.0, kutu(545, 155, 270, 150, "#0e7490", 4, "none", "12 9")),
+             (1.6, tx(640, 120, "Ctrl + A, Ctrl + D", 32, "#16a34a", True)),
+             (2.6, ok(560, 380, 800, 380, "#16a34a", 6)), (2.6, tx(680, 440, "Shift + → (10 kez)", 30, "#111", True))],
+         "Hepsini seç, Ctrl + D ile kopyala,\nShift + sağ ok ile 100 sağa taşı."),
+        (S, [(0, tx(640, 50, "3. v2: YALNIZ YAZI", 30, "#111", True)), (0, _tabela(160, 170, 3.0, 24)),
+             (0, _tabela(560, 170, 3.0, 24)), (1.2, sil), (1.2, tx(640, 50, "3. v2: YALNIZ YAZI", 30, "#111", True)),
+             (1.2, _tabela(160, 170, 3.0, 24)), (1.2, _tabela(560, 170, 3.0, 64)),
+             (2.0, tx(1030, 230, "64 × 16", 32, "#16a34a", True)), (2.6, tx(1030, 275, "Align: ortala", 26, "#7d746a", True)),
+             (3.4, tx(640, 420, "başka hiçbir şeye dokunma", 30, "#dc2626", True))],
+         "v2'de yalnız yazıyı 64 × 16 yap\nve Align ile ortala."),
+        (S, [(0, tx(640, 50, "4. v3: DELİK", 30, "#111", True)), (0, _tabela(340, 130, 7.0, 64)),
+             (1.0, daire(620, 172, 21, "#7d746a", 5, "#e5e7eb")), (1.6, tx(1030, 170, "Hole", 32, "#7d746a", True)),
+             (1.6, tx(1030, 210, "6 × 6 × 10", 28, "#7d746a", True)),
+             (2.8, _tabela(340, 130, 7.0, 64, True)), (2.8, tx(1030, 330, "Group", 32, "#0e7490", True))],
+         "v2'yi kopyala. v3'te üst ortaya bir delik koy,\nplakayla birlikte Group yap."),
+        (S, [(0, tx(640, 50, "5. ETİKET + NOT", 30, "#111", True)),
+             (0, _tabela(140, 110, 3.0, 24)), (0, _tabela(500, 110, 3.0, 64)), (0, _tabela(860, 110, 3.0, 64, True)),
+             (0.8, tx(260, 270, "v1", 32, "#b45309", True)), (1.1, tx(620, 270, "v2", 32, "#b45309", True)),
+             (1.4, tx(980, 270, "v3", 32, "#b45309", True)),
+             (2.4, kutu(240, 320, 800, 140, "#111", 5, "#fff")), (2.4, cizgi(240, 365, 1040, 365, "#111", 4)),
+             (2.6, tx(340, 352, "Sürüm", 26, "#111", True)), (2.6, tx(540, 352, "Ne değişti?", 26, "#111", True)),
+             (2.6, tx(760, 352, "Neden?", 26, "#dc2626", True)), (2.6, tx(940, 352, "Sonuç", 26, "#16a34a", True)),
+             (3.4, tx(340, 420, "v2", 26, "#111", True)), (3.4, tx(540, 420, "yazı büyüdü", 24, "#111")),
+             (3.4, tx(760, 420, "okunmuyordu", 24, "#111")), (3.4, tx(940, 420, "okunuyor", 24, "#111"))],
+         "Altlarına Text ile v1, v2, v3 yaz.\nSürüm tablosuna her değişikliği ve nedenini yaz."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

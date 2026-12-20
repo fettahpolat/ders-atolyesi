@@ -1914,6 +1914,301 @@ def _ogr18(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 19
+def _tabela(x, y, k=1.6, yazi=30, delik=False, etiket=None, renk="#e0f2fe", cizgi="#0e7490", yazi_renk="#111", lw=4):
+    """Üstten tabela: plaka 80 × 40; yazi = ODAM yazısının genişliği (birim). k: px/birim."""
+    w, h = 80 * k, 40 * k
+    s = (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{3 * k:.1f}" fill="{renk}" '
+         f'stroke="{cizgi}" stroke-width="{lw}"/>')
+    boy = yazi * k / 3.44
+    s += _t(round(x + w / 2, 1), round(y + h / 2 + boy * 0.36, 1), "ODAM", round(boy, 1), yazi_renk, True)
+    if delik:
+        s += f'<circle cx="{x + w / 2:.1f}" cy="{y + 6 * k:.1f}" r="{3 * k:.1f}" fill="#fff" stroke="#111" stroke-width="3"/>'
+    if etiket:
+        s += _t(round(x + w / 2, 1), round(y + h + 26, 1), etiket, 20, "#b45309", True)
+    return s
+
+
+SVG["uc_surum"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bir tabelanın üç sürümü: v1, v2, v3">'
+    + _tabela(30, 80, 1.4, 24, False, "v1")
+    + _ok(148, 108, 172, 108, "#7d746a", 4)
+    + _tabela(180, 80, 1.4, 64, False, "v2")
+    + _ok(298, 108, 322, 108, "#7d746a", 4)
+    + _tabela(330, 80, 1.4, 64, True, "v3")
+    + _t(235, 45, "her sürüm biraz daha iyi", 20, "#16a34a", True)
+    + '</svg>')
+
+SVG["iterasyon_dongu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Yap, dene, geliştir döngüsü">'
+    + '<circle cx="235" cy="120" r="72" fill="none" stroke="#16a34a" stroke-width="6" stroke-dasharray="18 12"/>'
+    + '<path d="M 291 78 l 14 -4 l -2 15 z" fill="#16a34a"/><path d="M 238 192 l -12 8 l 14 6 z" fill="#16a34a"/>'
+    + '<path d="M 170 88 l 2 -15 l 12 9 z" fill="#16a34a"/>'
+    + _t(235, 32, "yap", 24, "#111", True) + _t(362, 160, "dene", 24, "#dc2626", True)
+    + _t(100, 160, "geliştir", 24, "#16a34a", True)
+    + _t(235, 128, "tekrar", 18, "#7d746a", True)
+    + '</svg>')
+
+SVG["surumler"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üç sürüm yan yana saklanıyor, hiçbiri silinmiyor">'
+    + "".join(f'<rect x="{30 + i * 145}" y="50" width="120" height="110" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>'
+              + _t(90 + i * 145, 98, f"v{i + 1}", 30, "#111", True)
+              + _t(90 + i * 145, 135, ("ilk hâl", "1. değişiklik", "2. değişiklik")[i], 14, "#7d746a", True)
+              for i in range(3))
+    + _t(235, 200, "eskisini silme, sakla", 20, "#16a34a", True)
+    + '</svg>')
+
+SVG["bir_degisiklik"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bir seferde tek değişiklik yapılınca neyin işe yaradığı bilinir">'
+    + _tabela(20, 40, 1.3, 24)
+    + _ok(130, 60, 175, 60, "#16a34a", 5) + _tabela(180, 40, 1.3, 56)
+    + _t(395, 64, "yazı büyüdü", 18, "#16a34a", True)
+    + _tabela(20, 140, 1.3, 24)
+    + _ok(130, 160, 175, 160, "#dc2626", 5)
+    + _tabela(180, 140, 1.3, 40, True, None, "#fde68a", "#b45309")
+    + _t(375, 158, "3 şey değişti:", 18, "#dc2626", True) + _t(375, 182, "hangisi işe yaradı?", 15, "#dc2626", True)
+    + '</svg>')
+
+SVG["surum_notu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Sürüm notu tablosu: sürüm, ne değişti, neden, sonuç">'
+    + '<rect x="15" y="20" width="440" height="190" fill="#fff" stroke="#111" stroke-width="5"/>'
+    + '<line x1="15" y1="62" x2="455" y2="62" stroke="#111" stroke-width="4"/>'
+    + "".join(f'<line x1="{x}" y1="20" x2="{x}" y2="210" stroke="#111" stroke-width="3"/>' for x in (85, 215, 340))
+    + _t(50, 48, "Sürüm", 16, "#111", True) + _t(150, 48, "Ne değişti?", 16, "#111", True)
+    + _t(277, 48, "Neden?", 16, "#dc2626", True) + _t(397, 48, "Sonuç", 16, "#16a34a", True)
+    + _t(50, 100, "v2", 18, "#111", True) + _t(150, 100, "yazı büyüdü", 15)
+    + _t(277, 100, "uzaktan", 15) + _t(277, 120, "okunmuyordu", 15) + _t(397, 100, "okunuyor", 15)
+    + _t(50, 160, "v3", 18, "#111", True) + _t(150, 160, "delik eklendi", 15)
+    + _t(277, 160, "asılamıyordu", 15) + _t(397, 160, "asılabilir", 15)
+    + '</svg>')
+
+SVG["v1_tabela"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Uzaktan bakınca küçük yazılı tabela okunmuyor">'
+    + _tabela(40, 70, 2.0, 24, False, "v1")
+    + '<circle cx="340" cy="100" r="20" fill="none" stroke="#111" stroke-width="5"/>'
+    + '<line x1="320" y1="100" x2="230" y2="100" stroke="#7d746a" stroke-width="3" stroke-dasharray="8 6"/>'
+    + _t(340, 160, "uzaktan:", 18, "#111", True) + _t(340, 186, "okunmuyor", 20, "#dc2626", True)
+    + '</svg>')
+
+SVG["uc_tabela"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tinkercad\'de yan yana üç tabela sürümü">'
+    + _tabela(15, 70, 1.75, 24, False, "v1") + _tabela(165, 70, 1.75, 64, False, "v2")
+    + _tabela(315, 70, 1.75, 64, True, "v3", "#dcfce7", "#16a34a")
+    + _t(235, 40, "kopyala, bir şeyi değiştir, dene", 18, "#16a34a", True)
+    + '</svg>')
+
+
+def _s19(svg, box, grid, HANDLE, _ust):
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    K = 1.6
+
+    def uc(n, vurgu=None, delik3=False):
+        t = ""
+        for i in range(n):
+            t += _tabela(80 + i * 160, 120, K, 24 if i == 0 else 64, delik3 and i == 2, None)
+        return t
+    return {
+        "ac": s13["ac"], "yeni": s13["yeni"],
+        "plaka": _ust(_tabela(80, 120, 3.0, 0) + _t(200, 100, "Box 80 × 40 × 4", 24, "#111", True), "üstten bakış"),
+        "yazi": _ust(_tabela(80, 120, 3.0, 24) + _t(470, 150, "Text: ODAM", 24, "#0e7490", True) +
+                     _t(470, 180, "24 × 6, yükseklik 2", 18, "#7d746a") + _t(470, 210, "4 yukarı", 18, "#7d746a"),
+                     "üstten bakış"),
+        "bak1": _ust(_tabela(260, 140, 1.0, 24) + _t(320, 90, "TOP + uzaklaş", 24, "#111", True) +
+                     _t(320, 230, "okunuyor mu?", 24, "#dc2626", True), "fare tekerini geri çevir"),
+        "not1": svg('<rect x="40" y="20" width="560" height="300" fill="none" stroke="#111" stroke-width="6"/>'
+                    '<line x1="40" y1="75" x2="600" y2="75" stroke="#111" stroke-width="4"/>' +
+                    "".join(f'<line x1="{x}" y1="20" x2="{x}" y2="320" stroke="#111" stroke-width="3"/>' for x in (130, 290, 450)) +
+                    _t(85, 58, "Sürüm", 20, "#111", True) + _t(210, 58, "Ne değişti?", 20, "#111", True) +
+                    _t(370, 58, "Neden?", 20, "#dc2626", True) + _t(525, 58, "Sonuç", 20, "#16a34a", True) +
+                    _t(85, 125, "v1", 24, "#111", True) + _t(210, 125, "ilk hâl", 19) + _t(370, 125, "—", 19) +
+                    _t(525, 125, "okunmuyor", 19, "#dc2626") +
+                    "".join(f'<line x1="60" y1="{y}" x2="580" y2="{y}" stroke="#cfc6b8" stroke-width="3"/>' for y in (175, 235, 295)),
+                    alt="Sürüm tablosu"),
+        "kopya": _ust(_tabela(80, 120, K, 24) + _tabela(240, 120, K, 24, False, None, "#fff", "#0e7490") +
+                      '<rect x="234" y="114" width="140" height="76" fill="none" stroke="#0e7490" stroke-width="3" stroke-dasharray="8 6"/>' +
+                      _ok(212, 92, 262, 92, "#16a34a", 5) + _t(240, 70, "Ctrl + A, Ctrl + D", 20, "#16a34a", True) +
+                      _t(310, 220, "Shift + → (10 kez)", 20, "#111", True), "kopyayı 100 sağa taşı"),
+        "v2": _ust(uc(2) + _t(400, 220, "yazı 64 × 16", 20, "#16a34a", True) +
+                   _t(400, 248, "Align ile ortala", 18, "#7d746a"), "v2: tek değişiklik"),
+        "bak2": _ust(_tabela(170, 140, 1.0, 24) + _tabela(370, 140, 1.0, 64) +
+                     _t(210, 220, "okunmuyor", 20, "#dc2626", True) + _t(410, 220, "okunuyor", 20, "#16a34a", True),
+                     "uzaktan iki sürüm"),
+        "kopya2": _ust(uc(3) + '<rect x="394" y="114" width="140" height="76" fill="none" stroke="#0e7490" stroke-width="3" stroke-dasharray="8 6"/>' +
+                       _t(464, 220, "v2'yi kopyala", 20, "#16a34a", True), "v3 için kopya"),
+        "delik": _ust(_tabela(140, 100, 4.0, 64, True) +
+                      _t(300, 300, "Cylinder → Hole, 6 × 6 × 10", 20, "#111", True), "üstte ortada delik, sonra Group"),
+        "etiket": _ust(uc(3, delik3=True) + "".join(_t(144 + i * 160, 205, f"v{i + 1}", 24, "#b45309", True) for i in range(3)),
+                       "Text ile v1, v2, v3"),
+        "not": svg('<rect x="40" y="20" width="560" height="300" fill="none" stroke="#111" stroke-width="6"/>'
+                   '<line x1="40" y1="75" x2="600" y2="75" stroke="#111" stroke-width="4"/>' +
+                   "".join(f'<line x1="{x}" y1="20" x2="{x}" y2="320" stroke="#111" stroke-width="3"/>' for x in (130, 290, 450)) +
+                   _t(85, 58, "Sürüm", 20, "#111", True) + _t(210, 58, "Ne değişti?", 20, "#111", True) +
+                   _t(370, 58, "Neden?", 20, "#dc2626", True) + _t(525, 58, "Sonuç", 20, "#16a34a", True) +
+                   _t(85, 125, "v1", 24, "#111", True) + _t(210, 125, "ilk hâl", 19) + _t(525, 125, "okunmuyor", 19) +
+                   _t(85, 195, "v2", 24, "#111", True) + _t(210, 195, "yazı büyüdü", 19) + _t(370, 195, "okunmuyordu", 19) +
+                   _t(525, 195, "okunuyor", 19) +
+                   _t(85, 265, "v3", 24, "#111", True) + _t(210, 265, "delik", 19) + _t(370, 265, "asılamıyordu", 19) +
+                   _t(525, 265, "asılabilir", 19),
+                   alt="Doldurulmuş sürüm tablosu"),
+    }
+
+
+def _ses19():
+    return {"tasarim-19": {
+        "course": "tasarim", "no": 19,
+        "title": "Ürünü Geliştirmek (İterasyon)",
+        "aim": "Bir tasarımın tek seferde değil, dene-geliştir döngüsüyle adım adım iyileştiğini fark etmek; "
+               "Tinkercad'de bir ürünün sürümlerini yan yana saklayarak her sürümde tek bir değişiklik yapmak "
+               "ve bunu sürüm notuyla kaydetmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Padlet panosu yerine sürüm notları A4 kâğıda tablo olarak yazılır; "
+                    "sürümler Tinkercad'de yan yana kopyalanarak saklanır.",
+        "backup": "Tinkercad açılmazsa kapı tabelası A4'e üç kez çizilir: v1 küçük yazılı, v2 büyük yazılı, "
+                  "v3 asma delikli. Sürüm tablosu aynen doldurulur.",
+        "notebook": {
+            "kazanim": "Bir ürünü dene-geliştir döngüsüyle adım adım iyileştirir. Sürümlerini saklar, her "
+                       "sürümde yaptığı değişikliği ve nedenini yazar.",
+            "etkinlik": "İterasyon, sürüm ve tek değişiklik kuralı konuşuldu. Tinkercad'de kapı tabelasının üç "
+                        "sürümü yapıldı, her biri denenip sürüm notu yazıldı.",
+        },
+        "yol": ("4. yılda öğrencinin büyük projesi tek seferde bitmeyecek; v1, v2, v3 diye gelişecek. Bugün "
+                "sürümleri saklamayı ve her değişikliğin nedenini yazmayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Bir tasarım bir kerede mi biter?",
+             "lead": "Telefonundaki oyun ya da uygulama sık sık güncellenir. Her güncelleme bir öncekinden biraz "
+                     "daha iyidir. Tasarımcılar da ürünlerini böyle adım adım geliştirir.",
+             "question": "Bir ürün neden birçok kez yeniden yapılır?",
+             "link": "Geçen haftalarda test ettik, geri bildirim aldık, hataları bulduk. Bugün bunları sırayla "
+                     "kullanıp ürünü geliştireceğiz.",
+             "svg": SVG["uc_surum"]},
+            {"kind": "kavram", "no": 1, "name": "İterasyon",
+             "definition": "İterasyon, bir tasarımı yapıp deneyerek ve her seferinde biraz geliştirerek tekrar "
+                           "tekrar yenilemektir: yap, dene, geliştir, yine dene.",
+             "examples": ["Bir resmi önce kurşun kalemle çizer, sonra düzeltir, sonra boyarız.",
+                          "Bir oyunun yeni sürümünde önceki sürümdeki sorunlar giderilir."],
+             "ask": "Bir şeyi birkaç denemede geliştirdiğin oldu mu?", "svg": SVG["iterasyon_dongu"]},
+            {"kind": "kavram", "no": 2, "name": "Sürümleri Sakla",
+             "definition": "Her deneme bir sürümdür: v1, v2, v3. Eski sürümü silmeyiz; yenisiyle karşılaştırır, "
+                           "gerekirse ona geri döneriz.",
+             "examples": ["Yazdığın hikâyenin ilk taslağını saklarsan neyi geliştirdiğini görürsün.",
+                          "Tinkercad'de tasarımı kopyalayıp yanında değiştirirsen ikisi de kalır."],
+             "ask": "Eski sürümü neden silmeyiz?", "svg": SVG["surumler"]},
+            {"kind": "kavram", "no": 3, "name": "Bir Seferde Bir Değişiklik",
+             "definition": "Her sürümde yalnız bir şeyi değiştir. Aynı anda çok şeyi değiştirirsen hangisinin işe "
+                           "yaradığını bilemezsin.",
+             "examples": ["Kek tarifinde yalnız şekeri artırırsan tadın neden değiştiğini bilirsin.",
+                          "Tabelada yalnız yazıyı büyütürsen okunmanın yazı boyundan geldiğini anlarsın."],
+             "ask": "Rengi, boyu ve yazıyı aynı anda değiştirirsen ne olur?", "svg": SVG["bir_degisiklik"]},
+            {"kind": "kavram", "no": 4, "name": "Sürüm Notu",
+             "definition": "Her sürümün altına kısa bir not yazarız: ne değişti, neden, sonuç ne oldu?",
+             "examples": ["v2: yazı büyüdü, çünkü uzaktan okunmuyordu; şimdi okunuyor.",
+                          "v3: delik eklendi, çünkü asılamıyordu; şimdi asılabilir."],
+             "ask": "Not yazmazsak bir hafta sonra ne olur?", "svg": SVG["surum_notu"]},
+            {"kind": "video", "title": "Deniz'in Kapı Tabelası",
+             "note": "İzlerken bakın: Deniz tabelasını kaç kez değiştirdi, her seferinde neyi?",
+             "ask": "Deniz eski sürümleri neden sakladı?"},
+            {"kind": "gorev", "no": 1, "title": "v1: Kapı Tabelası",
+             "steps": ["Plaka: Box 80 × 40 × 4.",
+                       "Text şekli: ODAM yaz; boyut 24 × 6, yükseklik 2.",
+                       "Yazıyı 4 yukarı kaldır, Align ile plakanın ortasına getir.",
+                       "TOP görünümüne geç, fare tekeriyle uzaklaş: okunuyor mu?",
+                       "A4'teki sürüm tablosuna v1 satırını yaz."],
+             "svg": SVG["v1_tabela"],
+             "note": "Text şeklinde Türkçe harfler görünmeyebilir; ODAM yazısında Türkçe harf yok."},
+            {"kind": "gorev", "no": 2, "title": "v2 ve v3: Kopyala ve Geliştir",
+             "steps": ["Ctrl + A ile hepsini seç, Ctrl + D ile kopyala, Shift + → ile 100 sağa taşı.",
+                       "v2'de yalnız yazıyı 64 × 16 yap, ortala, yeniden uzaktan bak.",
+                       "v2'yi kopyalayıp sağa taşı; v3'te üst ortaya 6 × 6 delik aç, Group yap.",
+                       "Her tabelanın altına Text ile v1, v2, v3 yaz.",
+                       "Sürüm tablosuna v2 ve v3 satırlarını yaz."],
+             "svg": SVG["uc_tabela"],
+             "note": "Her sürümde tek değişiklik: v2'de yazı, v3'te delik."},
+            {"kind": "kontrol",
+             "items": ["İterasyonun ne demek olduğunu söyleyebiliyorum.",
+                       "Üç sürümü yan yana sakladım.",
+                       "Her sürümde yalnız bir şeyi değiştirdim.",
+                       "Sürüm tablosuna ne değiştiğini ve nedenini yazdım."],
+             "extra": "Erken bitirdiysen: v4 yap. Tek bir şeyi değiştir (örneğin plakanın rengi ya da köşeleri) "
+                      "ve tablona yaz."},
+            {"kind": "gunluk",
+             "question": "Bugün tasarımını hangi sürümde en çok geliştirdin? Neden?",
+             "closing": "Son söz: her sürüm bir adımdır."},
+        ],
+        "kahoot": {"title": "Oturum 19 - Ürünü Geliştirmek (İterasyon)", "count": 20, "url": ""},
+        "video": "assets/tasarim-19-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr19(svg, box, grid, HANDLE, _ust):
+    s = _s19(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-19": {
+        "title": "Tinkercad'de Kapı Tabelası: v1, v2, v3",
+        "intro": "Odanın kapısına bir tabela yapacaksın. Önce ilk sürümü yapıp deneyeceksin. Sonra kopyalayıp "
+                 "her seferinde tek bir şeyi değiştireceksin ve sürüm tablona yazacaksın. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni bir 3D tasarım başlat",
+             "d": "Yeni bir 3B tasarım oluştur. Karşına kareli zemin gelecek.",
+             "stuck": "Kareli zemini göremiyorsan sayfayı bir kez yenile.",
+             "svg": s["yeni"]},
+            {"t": "Plaka: 80 × 40 × 4",
+             "d": "Box getir: 80, 40, yükseklik 4. Açık bir renk seç. Bu tabelanın plakası.",
+             "stuck": "Sayıyı yazamıyorsan beyaz kare tutamaca bir kez tıkla, çıkan kutuya yaz.",
+             "svg": s["plaka"]},
+            {"t": "Yazı: ODAM",
+             "d": "Sağdaki listeden Text şeklini getir, yazısını ODAM yap. Boyutunu 24 × 6, yüksekliğini 2 yap. "
+                  "Siyah koniyle 4 yukarı kaldır. Yazıyla plakayı birlikte seçip Align ile ortala. Koyu bir renk ver.",
+             "stuck": "Yazı kutusu sağdaki ayar penceresinde, Text satırındadır.",
+             "svg": s["yazi"]},
+            {"t": "v1'i dene",
+             "d": "Sağ üstteki küpün TOP (üst) yüzüne tıkla. Fare tekerini geri çevirip uzaklaş; tabelanı kapıdan "
+                  "bakıyormuş gibi küçük gör. Yazı okunuyor mu?",
+             "stuck": "Çok uzaklaştıysan teker ile yaklaş ya da küpün altındaki ev simgesine bas.",
+             "svg": s["bak1"]},
+            {"t": "Sürüm tablosu",
+             "d": "A4'e dört sütunlu bir tablo çiz: Sürüm, Ne değişti?, Neden?, Sonuç. İlk satıra v1'i yaz.",
+             "stuck": "Sonuç sütununa denemede ne gördüğünü yaz: okunuyor ya da okunmuyor.",
+             "svg": s["not1"]},
+            {"t": "Kopyala",
+             "d": "Ctrl + A ile plakayı ve yazıyı seç, Ctrl + D ile kopyala. Shift'e basılı tutup sağ ok tuşuna "
+                  "10 kez bas: kopya 100 sağa gider. Soldaki v1 olduğu gibi kalır.",
+             "stuck": "Kopya yerinden oynamadıysa önce zemine değil, kopyaya tıklayıp seçili olduğuna bak.",
+             "svg": s["kopya"]},
+            {"t": "v2: yalnız yazı",
+             "d": "Sağdaki kopyada yalnız yazıyı değiştir: boyutunu 64 × 16 yap, sonra plakayla birlikte seçip "
+                  "Align ile yeniden ortala. Başka hiçbir şeye dokunma.",
+             "stuck": "Yazı ezilmiş görünüyorsa iki sayıyı da yazdığından emin ol: 64 ve 16.",
+             "svg": s["v2"]},
+            {"t": "v2'yi dene",
+             "d": "TOP görünümünde yine uzaklaş ve iki tabelayı karşılaştır. Tabloya v2 satırını yaz: ne değişti, "
+                  "neden, sonuç.",
+             "stuck": "Neden sütununa v1'in denemesinde gördüğün sorunu yaz.",
+             "svg": s["bak2"]},
+            {"t": "v3 için kopyala",
+             "d": "v2'nin plakasını ve yazısını seç, Ctrl + D ile kopyala, Shift + sağ ok ile 100 sağa taşı.",
+             "stuck": "Üç tabela ekrana sığmazsa uzaklaş.",
+             "svg": s["kopya2"]},
+            {"t": "v3: asma deliği",
+             "d": "Tabela kapıya nasıl asılacak? Cylinder getir, Hole yap: 6 × 6, yükseklik 10. Plakanın üst "
+                  "kenarına yakın, tam ortaya koy. Plakayı ve deliği seçip Group yap.",
+             "stuck": "Delik yazının üstüne biniyorsa deliği biraz yukarı, plakanın kenarına doğru kaydır.",
+             "svg": s["delik"]},
+            {"t": "Sürüm etiketleri",
+             "d": "Text ile küçük v1, v2, v3 yazıları yap ve her tabelanın altına koy.",
+             "stuck": "Etiket yazısı büyük gelirse boyutunu 12 × 6 yap.",
+             "svg": s["etiket"]},
+            {"t": "Tabloyu bitir",
+             "d": "Tabloya v3 satırını yaz. Üç sürüme birlikte bak: en büyük gelişme hangisinde oldu?",
+             "stuck": "Her satırda tek değişiklik olmalı; birden fazla yazdıysan hangisinin işe yaradığını düşün.",
+             "svg": s["not"]},
+        ],
+        "video": "assets/tasarim-19-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -1921,9 +2216,11 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses16())
     SESSIONS.update(_ses17())
     SESSIONS.update(_ses18())
+    SESSIONS.update(_ses19())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr16(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr17(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr18(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr19(svg, box, grid, HANDLE, _ust))

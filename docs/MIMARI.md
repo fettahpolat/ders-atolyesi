@@ -1446,7 +1446,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-18): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+- Tasarım 13 ve sonrası (şimdilik 13-19): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1492,6 +1492,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 19: Ürünü Geliştirmek (İterasyon)** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (iterasyon döngüsü, sürümleri saklamak,
+  bir seferde bir değişiklik, sürüm notu), 45 sn "Deniz'in Kapı Tabelası" videosu, Tinkercad'de kapı
+  tabelasının v1-v2-v3 sürümleri yan yana (Ctrl + A, Ctrl + D, Shift + ok; v2 yalnız yazı, v3 yalnız asma
+  deliği; 13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), A4 sürüm tablosu, konu kontrolü, defter metni.
+  Padlet yerine A4. Öğretmen notu gizli dosyada (8).
 
 - **2026-12-20** · **Tasarım Oturum 18: Hataları Görmek: Hata Benim Dostumdur** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (hata bir bilgidir, erken hata kolay
