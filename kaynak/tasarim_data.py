@@ -6266,6 +6266,313 @@ def _ogr32(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 33
+_HIKAYE33 = (("sorun", "dökülüyor"), ("kullanıcı", "Can, Elif..."), ("çözüm", "şişe yuvası"),
+             ("test", "v1 → v2"), ("sonuç", "hepsi ✓"))
+
+
+def _poster(x, y, w, h, lw=3, baslik="Sıra Şişe Yuvası", tablo=True):
+    """A4 dikey poster taslağı: başlık, resim, tablo, sonuç."""
+    k = w / 200
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{6 * k:.1f}" fill="#fff" stroke="#111" stroke-width="{lw}"/>'
+         f'<rect x="{x + 10 * k:.1f}" y="{y + 10 * k:.1f}" width="{180 * k:.1f}" height="{34 * k:.1f}" rx="{4 * k:.1f}" fill="#b45309"/>'
+         + _t(x + w / 2, y + 33 * k, baslik, max(9, int(15 * k)), "#fff", True)
+         + _t(x + 14 * k, y + 62 * k, "Sorun: şişeler klavyeye dökülüyor", max(7, int(8.5 * k)), "#111", False, "start")
+         + f'<rect x="{x + 10 * k:.1f}" y="{y + 70 * k:.1f}" width="{180 * k:.1f}" height="{h - 150 * k:.1f}" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="2"/>'
+         + _yuva(x + 40 * k, y + h - 88 * k, 0.55 * k * (h / w) / 1.4, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, lw=2, bg="#f5f5f4"))
+    if tablo:
+        ty = y + h - 72 * k
+        s += (f'<rect x="{x + 10 * k:.1f}" y="{ty:.1f}" width="{110 * k:.1f}" height="{44 * k:.1f}" fill="#fff" stroke="#111" stroke-width="2"/>'
+              + "".join(f'<line x1="{x + 10 * k:.1f}" y1="{ty + i * 11 * k:.1f}" x2="{x + 120 * k:.1f}" y2="{ty + i * 11 * k:.1f}" stroke="#d6d3d1" stroke-width="1.5"/>' for i in (1, 2, 3))
+              + _t(x + 155 * k, ty + 26 * k, "✓✓✓✓", max(8, int(11 * k)), "#16a34a", True))
+    s += _t(x + w / 2, y + h - 12 * k, "Sonuç: bütün testler geçti", max(7, int(8.5 * k)), "#111", True)
+    return s
+
+
+def _kronometre(cx, cy, r, yazi="60 sn", lw=4, col="#111"):
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" stroke="{col}" stroke-width="{lw}"/>'
+            f'<rect x="{cx - r * 0.18:.1f}" y="{cy - r * 1.32:.1f}" width="{r * 0.36:.1f}" height="{r * 0.22:.1f}" fill="{col}"/>'
+            f'<line x1="{cx}" y1="{cy}" x2="{cx + r * 0.45:.1f}" y2="{cy - r * 0.6:.1f}" stroke="#dc2626" stroke-width="{lw}"/>'
+            + _t(cx, cy + r * 0.55, yazi, max(10, int(r * 0.32)), col, True))
+
+
+SVG["hikaye5"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Sunumun hikâyesi: sorun, kullanıcı, çözüm, test, sonuç">'
+    + _zincir(5, 70, 84, 64, 12, 10, _HIKAYE33)
+    + _t(235, 40, "Projenin yolculuğu, sırayla", 16, "#b45309", True)
+    + _t(235, 185, "15. hafta: 3 parça · şimdi: 5 adım", 14, "#7d746a", True)
+    + '</svg>')
+
+SVG["aci"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Doğru açı: yandan kelepçe, önden oyuk görünür">'
+    + _yuva(25, 200, 1.0, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, lw=3)
+    + _yuva(350, 200, 1.0, "on", v=2, oyuk=True, numara=True, kesik=False, lw=3)
+    + _t(120, 222, "yandan: kelepçe ✓", 13, "#16a34a", True) + _t(400, 222, "önden: oyuk ✓", 13, "#16a34a", True)
+    + '</svg>')
+
+SVG["poster"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Poster düzeni: büyük başlık, büyük resim, az yazı">'
+    + _poster(150, 8, 150, 214)
+    + _ok(318, 25, 318, 205, "#7d746a", 3) + _t(330, 30, "1. başlık", 13, "#111", True, "start")
+    + _t(330, 110, "2. resim", 13, "#111", True, "start") + _t(330, 180, "3. tablo + sonuç", 13, "#111", True, "start")
+    + _t(75, 110, "3 metreden", 13, "#7d746a", True) + _t(75, 128, "okunmalı", 13, "#7d746a", True)
+    + '</svg>')
+
+SVG["prova"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Prova ve sorulara hazırlık">'
+    + _kronometre(90, 120, 55, "60 sn")
+    + _insan(250, 215) + _balon(285, 20, 175, 60, 300, 110) + _t(372, 47, "Termos", 15, "#111", True) + _t(372, 66, "dökülürse?", 15, "#111", True)
+    + _t(372, 150, "cevap hazır:", 13, "#7d746a", True) + _t(372, 170, "süzgeç deliği var", 13, "#16a34a", True)
+    + '</svg>')
+
+SVG["uc_goruntu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üç ekran görüntüsü: yandan, önden, üstten">'
+    + "".join(f'<rect x="{x}" y="20" width="140" height="170" rx="8" fill="#fff" stroke="#2563eb" stroke-width="3"/>' for x in (12, 165, 318))
+    + _yuva(24, 170, 0.6, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, lw=2)
+    + _yuva(195, 170, 0.8, "on", v=2, oyuk=True, numara=True, kesik=False, lw=2)
+    + _yuva(348, 175, 0.75, "ust", v=2, kelepce=True, delik=True, numara=True, lw=2)
+    + _t(82, 212, "sunum-1", 13, "#111", True) + _t(235, 212, "sunum-2", 13, "#111", True) + _t(388, 212, "sunum-3", 13, "#111", True)
+    + '</svg>')
+
+SVG["konusma5"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bir dakikalık konuşma: beş adım, beş cümle">'
+    + '<rect x="10" y="12" width="330" height="206" rx="10" fill="#fff" stroke="#b45309" stroke-width="3"/>'
+    + _t(25, 40, "Konuşmam", 16, "#b45309", True, "start")
+    + "".join(_t(25, 70 + i * 32, a, 12, "#111", False, "start") for i, a in enumerate((
+        "1. Şişeler klavyeye dökülüyordu.", "2. Can, Elif ve Zeynep'i dinledim.", "3. Sıraya takılan bir yuva yaptım.",
+        "4. Test ettim, v2'de derinleştirdim.", "5. Şimdi bütün şişeler güvende.")))
+    + _kronometre(405, 120, 45, "60 sn", 3)
+    + '</svg>')
+
+SVG["sahne"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Sunum sahnesi: v1 ve v2 yan yana, v2 sıraya takılı">'
+    + _test_yan(50, 205, 0.62, 2, egik=-8, eksen="taban", kelepce=True)
+    + _test_yan(200, 205, 0.62, 2, v=2, oyuk=True, kelepce=True, numara=True, sira=True)
+    + _t(80, 224, "v1", 14, "#7d746a", True) + _t(230, 224, "v2", 14, "#16a34a", True)
+    + f'<rect x="10" y="12" width="450" height="200" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="10 7"/>'
+    + _t(450, 200, "Win + Shift + S", 13, "#2563eb", True, "end")
+    + '</svg>')
+
+
+def _s33(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    return {
+        "ac": s13["ac"],
+        "plan": svg(_zincir(18, 110, 105, 90, 16, 15, _HIKAYE33) + _t(320, 60, "Sunum planı: beş adım", 24, "#b45309", True) +
+                    _t(320, 270, "her kutuya bir cümle", 20, "#7d746a"), alt="Sunum planı"),
+        "yeni": svg(G + '<rect x="30" y="20" width="350" height="44" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                    _t(48, 50, "Buyuk Proje - Sunum", 22, "#111", True, "start") + _ok(450, 42, 390, 42, "#16a34a", 6) +
+                    _t(520, 50, "yeni ad", 20, "#16a34a", True) +
+                    _yuva(120, 300, 1.2, "yan", kelepce=True, delik=True, numara=True, lw=3) +
+                    _yuva(370, 300, 1.2, "yan", v=2, oyuk=True, kelepce=True, delik=True, numara=True, lw=3) +
+                    _t(320, 110, "Ctrl + C → Ctrl + V: v1, v2, termos", 18, "#16a34a", True), alt="Yeni sunum tasarımı"),
+        "sahne": svg(G + _test_yan(50, 312, 0.85, 2, egik=-8, eksen="taban", kelepce=True) +
+                     _test_yan(260, 312, 0.85, 2, v=2, oyuk=True, kelepce=True, numara=True, sira=True) +
+                     _t(560, 70, "v2 sırada,", 20, "#111", True) + _t(560, 98, "termos içinde", 20, "#111", True),
+                     alt="Sahneyi kurmak"),
+        "etiket": svg(G + _test_yan(50, 290, 0.85, 2, egik=-8, eksen="taban", kelepce=True) +
+                      _test_yan(260, 290, 0.85, 2, v=2, oyuk=True, kelepce=True, numara=True, sira=True) +
+                      '<rect x="70" y="300" width="50" height="26" fill="#d6d3d1" stroke="#111" stroke-width="3"/>' + _t(95, 320, "v1", 18, "#111", True) +
+                      '<rect x="280" y="300" width="50" height="26" fill="#86efac" stroke="#111" stroke-width="3"/>' + _t(305, 320, "v2", 18, "#111", True) +
+                      _t(520, 70, "Text: v1, v2", 20, "#111", True) + _t(520, 98, "yükseklik 2", 18, "#7d746a"),
+                      alt="Etiketler"),
+        "aci": svg(G + '<circle cx="110" cy="110" r="50" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="12 8"/>' +
+                   _ok(150, 80, 160, 105, "#2563eb", 5) + _t(110, 190, "sağ tık + sürükle", 18, "#2563eb", True) +
+                   _yuva(330, 300, 1.25, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, lw=3) +
+                   _t(110, 230, "Home: ev simgesi", 18, "#7d746a", True), alt="Açı seçmek"),
+        "ekran": svg(G + _yuva(150, 290, 1.35, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, lw=3) +
+                     '<rect x="120" y="60" width="440" height="250" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="14 9"/>' +
+                     _t(340, 45, "Win + Shift + S → alanı seç", 20, "#2563eb", True) + _t(340, 335, "bildirime tıkla → Kaydet: sunum-1", 17, "#111", True),
+                     alt="Ekran görüntüsü"),
+        "uc": svg("".join(f'<rect x="{x}" y="60" width="180" height="200" rx="10" fill="#fff" stroke="#2563eb" stroke-width="4"/>' for x in (30, 230, 430)) +
+                  _yuva(55, 230, 0.75, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, lw=2) +
+                  _yuva(270, 230, 1.0, "on", v=2, oyuk=True, numara=True, kesik=False, lw=2) +
+                  _yuva(470, 235, 0.95, "ust", v=2, kelepce=True, delik=True, numara=True, lw=2) +
+                  _t(120, 290, "sunum-1: yandan", 16, "#111", True) + _t(320, 290, "sunum-2: önden", 16, "#111", True) +
+                  _t(520, 290, "sunum-3: üstten", 16, "#111", True), alt="Üç ekran görüntüsü"),
+        "duzen": svg('<rect x="220" y="15" width="200" height="310" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                     '<rect x="235" y="30" width="170" height="40" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="8 6"/>' + _t(320, 56, "başlık", 16, "#b45309", True) +
+                     '<rect x="235" y="85" width="170" height="140" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 6"/>' + _t(320, 160, "resim", 16, "#2563eb", True) +
+                     '<rect x="235" y="240" width="105" height="50" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/>' + _t(287, 270, "tablo", 15, "#111", True) +
+                     _t(320, 312, "sonuç", 15, "#16a34a", True) + _t(110, 170, "A4 dikey", 20, "#7d746a", True),
+                     alt="Poster düzeni"),
+        "poster": svg(_poster(210, 12, 220, 316), alt="Poster"),
+        "konusma": svg('<rect x="60" y="20" width="520" height="300" rx="12" fill="#fff" stroke="#b45309" stroke-width="6"/>' +
+                       _t(90, 65, "Konuşmam (1 dakika)", 22, "#b45309", True, "start") +
+                       "".join(_t(90, 112 + i * 46, a, 18, "#111", False, "start") for i, a in enumerate((
+                           "1. Şişeler klavyeye dökülüyordu.", "2. Can, Elif ve Zeynep'i dinledim.",
+                           "3. Sıraya takılan bir şişe yuvası yaptım.", "4. Test ettim, v2'de bardağı derinleştirdim.",
+                           "5. Şimdi bütün şişeler güvende.")))
+                       , alt="Konuşma metni"),
+        "prova": svg(_kronometre(150, 180, 85, "60 sn") + _insan(400, 300) + _insan(520, 300, 1.0, "#7d746a") +
+                     _t(460, 60, "arkadaşın süre tutsun", 18, "#111", True), alt="Prova"),
+        "soru": svg(_insan(130, 300) + _balon(40, 30, 260, 90, 140, 150) + _t(170, 70, "Termos dökülürse?", 18, "#111", True) +
+                    _t(170, 96, "Masa kalınsa?", 18, "#111", True) +
+                    '<rect x="330" y="60" width="270" height="200" rx="10" fill="#fff" stroke="#16a34a" stroke-width="4"/>' +
+                    _t(350, 100, "cevaplarım:", 18, "#16a34a", True, "start") + _t(350, 145, "süzgeç deliği var", 17, "#111", False, "start") +
+                    _t(350, 185, "kolları kalınlığa", 17, "#111", False, "start") + _t(350, 210, "göre ayarlarım", 17, "#111", False, "start"),
+                    alt="Sorulara hazırlık"),
+    }
+
+
+def _ses33():
+    return {"tasarim-33": {
+        "course": "tasarim", "no": 33,
+        "title": "Sunum Hazırlıkları",
+        "aim": "Büyük projenin sunumunu hazırlamak: projenin yolculuğunu sorun, kullanıcı, çözüm, test ve sonuç adımlarıyla "
+               "anlatmak, doğru açıdan görsel kanıt seçmek, uzaktan okunur bir poster düzenlemek, bir dakikalık konuşmayı "
+               "prova edip sorulara hazırlanmak; Tinkercad'de sunum sahnesi kurup ekran görüntüleri almak.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Canva yerine poster A4'e elle hazırlanır; modelin görüntüleri Tinkercad'den ekran "
+                    "alıntısıyla alınıp bilgisayara kaydedilir ve tahtada gösterilir.",
+        "backup": "Tinkercad açılmazsa sunum sahnesi A4'e yandan ve önden çizilir; poster ve konuşma metni aynen hazırlanır, "
+                  "prova sıra arkadaşıyla yapılır.",
+        "notebook": {
+            "kazanim": "Projesinin sunumunu hazırlar. Projenin yolculuğunu sırayla anlatır, görsel kanıt ve poster kullanır, "
+                       "konuşmasını prova eder.",
+            "etkinlik": "Sunumun hikâyesi, görsel kanıt, poster düzeni, prova ve sorulara hazırlık konuşuldu. Tinkercad'de sunum "
+                        "sahnesi kurulup üç ekran görüntüsü alındı; A4 poster ve bir dakikalık konuşma hazırlanıp prova edildi.",
+        },
+        "yol": ("4. yılda projelerini sergide kendisi sunacak. Bugün projesinin hikâyesini kanıtlarla anlatmayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Projeni hiç görmemiş birine nasıl anlatırsın?",
+             "lead": "Dokuz haftadır bir sorun üzerinde çalışıyoruz. Gelecek hafta tasarım fuarı var: arkadaşlarımız, belki "
+                     "aileler gelecek. Bugün projemizi anlatmaya hazırlanıyoruz.",
+             "question": "Projeni hiç görmemiş birine ilk olarak neyi söylersin?",
+             "link": "15. haftada asansör konuşması yaptık: sorun, çözüm, neden iyi. Bugün büyük projenin bütün yolculuğunu "
+                     "anlatacağız.",
+             "svg": SVG["sahne"]},
+            {"kind": "kavram", "no": 1, "name": "Sunumun Hikâyesi",
+             "definition": "İyi bir sunum projenin yolculuğunu sırayla anlatır: sorun, kullanıcı, çözüm, test, sonuç. Dinleyen "
+                           "kişi her adımda nedenini anlar.",
+             "examples": ["Sorun: şişeler klavyeye dökülüyordu. Kullanıcı: Can, Elif ve Zeynep.",
+                          "Test: termos sallandı, v2'de bardağı derinleştirdik. Sonuç: bütün testler ✓."],
+             "ask": "Asansör konuşmasıyla bu sunum arasındaki fark ne?", "svg": SVG["hikaye5"]},
+            {"kind": "kavram", "no": 2, "name": "Görsel Kanıt",
+             "definition": "Doğru açıdan bir resim uzun bir anlatımdan iyidir. Önemli parçaların göründüğü açıyı seçeriz; "
+                           "söylediğimizi resimle kanıtlarız.",
+             "examples": ["Yandan bakınca kelepçe ve sıra, önden bakınca parmak oyuğu görünür.",
+                          "v1 ile v2'yi yan yana koymak neyin değiştiğini tek bakışta gösterir."],
+             "ask": "Kelepçeyi göstermek için hangi açıyı seçersin?", "svg": SVG["aci"]},
+            {"kind": "kavram", "no": 3, "name": "Poster Düzeni",
+             "definition": "Poster uzaktan bakılınca anlaşılmalı: büyük başlık, büyük resim, az yazı. Göz posteri yukarıdan "
+                           "aşağıya, soldan sağa okur.",
+             "examples": ["Başlık en üstte, üç metreden okunacak kadar büyük.",
+                          "Uzun paragraf yerine kısa satırlar ve küçük bir test tablosu."],
+             "ask": "Posterde hangi bilgi en büyük yazılmalı?", "svg": SVG["poster"]},
+            {"kind": "kavram", "no": 4, "name": "Prova ve Sorulara Hazırlık",
+             "definition": "Sunumdan önce yüksek sesle prova yaparız ve süreyi ölçeriz. Dinleyicilerin soracağı soruları "
+                           "tahmin edip cevaplarını hazırlarız.",
+             "examples": ["Bir dakikalık konuşma: beş adımın her birinden bir cümle.",
+                          "Olası soru: “Termos dökülürse?” Cevap: “Tabanda süzgeç deliği var.”"],
+             "ask": "Projen hakkında sana hangi soru sorulabilir?", "svg": SVG["prova"]},
+            {"kind": "video", "title": "Mert Sunuma Hazırlanıyor",
+             "note": "İzlerken bakın: Mert sunumunu hangi sırayla anlatıyor, hangi soruya hazırlanıyor?",
+             "ask": "Mert neden v1 ile v2'yi yan yana koydu?"},
+            {"kind": "gorev", "no": 1, "title": "Sunum Sahnesi ve Ekran Görüntüleri",
+             "steps": ["A4'e sunum planını yaz: sorun, kullanıcı, çözüm, test, sonuç.",
+                       "“Buyuk Proje - Sunum” adlı yeni tasarımı aç; v1, v2 ve termosu yapıştır.",
+                       "v2'yi sıraya tak, termosu içine koy; v1 yanında dursun, etiketle.",
+                       "Önemli parçaların göründüğü açıyı seç.",
+                       "Win + Shift + S ile üç ekran görüntüsü al ve kaydet."],
+             "svg": SVG["uc_goruntu"],
+             "note": "Görüntüleri “sunum-1, sunum-2, sunum-3” adıyla kaydet; gelecek hafta fuarda kullanacağız."},
+            {"kind": "gorev", "no": 2, "title": "Poster ve Konuşma",
+             "steps": ["A4'ü dik tut, düzeni kurşun kalemle çiz: başlık, resim, tablo, sonuç.",
+                       "Posteri doldur: büyük başlık, sorun cümlesi, v2 çizimi, test tablosu.",
+                       "Konuşma metnini yaz: beş adımdan beş cümle.",
+                       "Sıra arkadaşına anlat; o süre tutsun: bir dakika.",
+                       "Arkadaşın iki soru sorsun; cevaplarını not al."],
+             "svg": SVG["konusma5"],
+             "note": "Posterde uzun paragraf olmasın; kısa satır, büyük resim."},
+            {"kind": "kontrol",
+             "items": ["Sunum planımda beş adım var: sorun, kullanıcı, çözüm, test, sonuç.",
+                       "Önemli parçaların göründüğü üç ekran görüntüsü aldım.",
+                       "Posterimde büyük başlık, resim ve test tablosu var.",
+                       "Konuşmamı bir dakikada prova ettim ve iki soruya cevap hazırladım."],
+             "extra": "Erken bitirdiysen: konuşmanı 30 saniyeye kısalt. Hangi cümleleri tuttun, neden?"},
+            {"kind": "gunluk",
+             "question": "Sunumunda en çok neyi göstermek istiyorsun? Neden?",
+             "closing": "Son söz: Sunum, projenin hikâyesidir."},
+        ],
+        "kahoot": {"title": "Oturum 33 - Sunum Hazırlıkları", "count": 20, "url": ""},
+        "video": "assets/tasarim-33-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr33(svg, box, grid, HANDLE, _ust):
+    s = _s33(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-33": {
+        "title": "Sunum Sahnesi, Poster ve Konuşma",
+        "intro": "Bugün gelecek haftaki tasarım fuarına hazırlanacaksın: Tinkercad'de bir sunum sahnesi kurup ekran görüntüleri "
+                 "alacak, A4'e poster yapacak ve bir dakikalık konuşmanı prova edeceksin. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Sunum planı",
+             "d": "A4'ün bir yüzüne beş kutu çiz: 1. sorun, 2. kullanıcı, 3. çözüm, 4. test, 5. sonuç. Her kutuya projenden kısa "
+                  "bir not yaz.",
+             "stuck": "Notları proje kartından, empati haritandan ve test tablolarından al.",
+             "svg": s["plan"]},
+            {"t": "Sunum tasarımı",
+             "d": "Yeni bir tasarım aç, adını “Buyuk Proje - Sunum” yap. Prototip tasarımından v1'i, v2'yi ve termosu seçip "
+                  "Ctrl + C, burada Ctrl + V.",
+             "stuck": "Yapıştırma olmazsa önce v2'yi getir; v1 olmasa da sunum yapılır.",
+             "svg": s["yeni"]},
+            {"t": "Sahneyi kur",
+             "d": "Box 200 × 100 × 25 ile sıra kenarını yap, 109 yukarı kaldır ve v2'nin kollarının arasına koy. Termosu v2'nin "
+                  "içine koy (4 yukarı). v1'i biraz solda bırak.",
+             "stuck": "Sıra kenarı kolların arasına girmiyorsa yandan (RIGHT) bakıp kaydır.",
+             "svg": s["sahne"]},
+            {"t": "Etiketle",
+             "d": "Text ile “v1” ve “v2” yaz; yükseklik 2. Her etiketi kendi modelinin önüne, yere koy. İstersen v2'yi parlak bir "
+                  "renge boya.",
+             "stuck": "Yazı ters görünüyorsa üstten (TOP) bakıp döndür.",
+             "svg": s["etiket"]},
+            {"t": "Açıyı seç",
+             "d": "Küpün yanındaki ev simgesine bas. Sonra farenin sağ tuşuna basılı tutup sürükle: model döner. Kelepçenin, "
+                  "termosun ve oyuğun birlikte göründüğü açıda dur.",
+             "stuck": "Model kaybolursa yine ev simgesine bas.",
+             "svg": s["aci"]},
+            {"t": "Ekran görüntüsü",
+             "d": "Win + Shift + S tuşlarına bas, fareyle modelin çevresini seç. Sağ altta çıkan bildirime tıkla ve “sunum-1” "
+                  "adıyla kaydet.",
+             "stuck": "Win + Shift + S çalışmazsa PrtSc tuşuna bas, Paint'i aç, Ctrl + V ile yapıştırıp kaydet.",
+             "svg": s["ekran"]},
+            {"t": "Üç görüntü",
+             "d": "İki görüntü daha al: FRONT'tan (parmak oyuğu görünsün) “sunum-2”, TOP'tan (numara ve kelepçe) “sunum-3”.",
+             "stuck": "Her görüntüden önce küpte doğru yüze tıkla, sonra Win + Shift + S.",
+             "svg": s["uc"]},
+            {"t": "Poster düzeni",
+             "d": "Yeni bir A4'ü dik tut. Kurşun kalemle hafifçe düzeni çiz: üstte başlık, ortada büyük resim, altta küçük tablo ve "
+                  "bir sonuç cümlesi.",
+             "stuck": "Resim yeri kâğıdın yarısı kadar büyük olsun.",
+             "svg": s["duzen"]},
+            {"t": "Posteri doldur",
+             "d": "Başlığı büyük harflerle yaz. Altına sorun cümleni yaz. Ortaya ekrandaki görüntüye bakarak v2'yi çiz. Altta "
+                  "v1 ve v2 test tablosunu ve sonuç cümleni yaz.",
+             "stuck": "Başlığı uzaktan okuyabiliyor musun? Arkadaşın üç adım geri gidip baksın.",
+             "svg": s["poster"]},
+            {"t": "Konuşma metni",
+             "d": "Sunum planındaki beş kutudan beş cümle yaz. Bir cümle, bir adım. Toplam yaklaşık bir dakika sürmeli.",
+             "stuck": "Cümleleri “ben” diye kur: “Şişelerin döküldüğünü fark ettim.”",
+             "svg": s["konusma"]},
+            {"t": "Prova",
+             "d": "Posterini göstererek konuşmanı sıra arkadaşına anlat. Arkadaşın süre tutsun. Bir dakikayı geçtiyse bir cümleyi "
+                  "kısalt. Sonra yer değiştirin.",
+             "stuck": "Metne bakmadan anlatmayı dene; takılırsan posterdeki resim sana hatırlatır.",
+             "svg": s["prova"]},
+            {"t": "Sorulara hazırlık",
+             "d": "Arkadaşın projen hakkında iki soru sorsun. Soruları ve cevaplarını konuşma metninin altına yaz.",
+             "stuck": "Soru gelmezse kendine sor: “Bu tasarım hangi durumda işe yaramaz?”",
+             "svg": s["soru"]},
+        ],
+        "video": "assets/tasarim-33-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -6287,6 +6594,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses30())
     SESSIONS.update(_ses31())
     SESSIONS.update(_ses32())
+    SESSIONS.update(_ses33())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -6307,3 +6615,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr30(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr31(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr32(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr33(svg, box, grid, HANDLE, _ust))

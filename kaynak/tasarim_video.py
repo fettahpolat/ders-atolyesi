@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1544,7 +1544,88 @@ def v32_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad)}
+# ---------------------------------------------------------------- 33
+
+def v33_hikaye():
+    zem = cizgi(80, 520, 1200, 520, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Mert", "Sunuma Hazırlanıyor")),
+             (1.2, _kronometre(1080, 420, 60, "60 sn", 5))],
+         "Mert'in fuarda projesini anlatmak için\nbir dakikası olacak."),
+        (S, [(0, tx(640, 90, "Projenin yolculuğu: beş adım", 34, "#b45309", True)),
+             (0.4, _zincir(85, 200, 190, 110, 26, 40, _HIKAYE33)),
+             (2.6, tx(640, 420, "Her kutu bir cümle.", 34, "#16a34a", True))],
+         "Mert projesini sırayla anlatmaya karar verdi:\nsorun, kullanıcı, çözüm, test, sonuç."),
+        (S, [(0, cizgi(80, 465, 1200, 465, "#8a8378", 4)),
+             (0.3, _test_yan(220, 465, 1.15, 2, egik=-8, eksen="taban", kelepce=True, bg=BG, lw=4)),
+             (0.9, _test_yan(640, 465, 1.15, 2, v=2, oyuk=True, kelepce=True, numara=True, sira=True, bg=BG, lw=4)),
+             (1.8, kutu(262, 480, 70, 40, "#111", 4, "#d6d3d1")), (1.8, tx(297, 510, "v1", 28, "#111", True)),
+             (1.8, kutu(682, 480, 70, 40, "#111", 4, "#86efac")), (1.8, tx(717, 510, "v2", 28, "#111", True)),
+             (2.8, tx(1080, 230, "önce ve sonra", 32, "#111", True))],
+         "Tinkercad'de v1 ile v2'yi yan yana koydu\nve altlarına etiket yazdı."),
+        (S, [(0, _poster(150, 40, 300, 480, 4)),
+             (1.0, ok(700, 70, 470, 70, "#b45309", 5)), (1.0, tx(720, 80, "başlık: 3 metreden okunur", 28, "#b45309", True, "start")),
+             (1.8, ok(700, 260, 470, 260, "#2563eb", 5)), (1.8, tx(720, 270, "ekran görüntüsü", 28, "#2563eb", True, "start")),
+             (2.6, ok(700, 440, 470, 440, "#16a34a", 5)), (2.6, tx(720, 450, "test tablosu + sonuç", 28, "#16a34a", True, "start"))],
+         "Üç ekran görüntüsü aldı ve A4'e posterini çizdi:\nbaşlık, resim, tablo."),
+        (S, [(0, _insan(400, 500, 1.6)), (0, _kronometre(820, 300, 110, "2 dk", 6, "#dc2626")),
+             (2.6, '<rect x="690" y="140" width="260" height="290" fill="#fbfaf5"/>'),
+             (2.6, _kronometre(820, 300, 110, "60 sn", 6, "#16a34a")),
+             (3.0, tx(820, 490, "uzun cümleler çıktı ✓", 30, "#16a34a", True))],
+         "İlk provası iki dakika sürdü.\nUzun cümleleri kısalttı, bir dakikaya indi."),
+        (S, [(0, _balon(120, 60, 420, 110, 260, 260, "#111", 5)), (0.2, tx(330, 128, "Termos dökülürse?", 32, "#111", True)),
+             (0, _insan(260, 500, 1.4, "#7d746a")),
+             (1.4, tx(880, 160, "süzgeç deliği var", 32, "#16a34a", True)),
+             (2.8, tx(880, 330, "Sunum, projenin", 40, "#b45309", True)), (3.0, tx(880, 390, "hikâyesidir.", 40, "#b45309", True))],
+         "Arkadaşları zor sorular sordu, Mert cevaplarını hazırladı.\nMert'in sözü: Sunum, projenin hikâyesidir."),
+    ]
+
+
+def v33_tinkercad():
+    zem = cizgi(120, 500, 1160, 500, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Sunum Sahnesi", "kopyala + etiket + ekran görüntüsü"))],
+         "Sunum için Tinkercad'de bir sahne kuracağız."),
+        (S, [(0, tx(640, 45, "1. SAHNEYİ KUR", 30, "#111", True)),
+             (0.2, kutu(380, 80, 520, 60, "#111", 5, "#fff", rx=8)), (0.2, tx(640, 122, "Buyuk Proje - Sunum", 32, "#111", True)),
+             (0.8, zem), (1.0, _test_yan(260, 500, 1.1, 2, egik=-8, eksen="taban", kelepce=True, bg=BG, lw=4)),
+             (1.6, _test_yan(640, 500, 1.1, 2, v=2, oyuk=True, kelepce=True, numara=True, sira=True, bg=BG, lw=4)),
+             (2.2, tx(1060, 300, "Ctrl + C → Ctrl + V", 28, "#16a34a", True))],
+         "Yeni tasarım aç: “Buyuk Proje - Sunum”.\nv1, v2 ve termosu kopyalayıp buraya yapıştır."),
+        (S, [(0, tx(640, 45, "2. ETİKETLE", 30, "#111", True)), (0, zem),
+             (0, _test_yan(260, 500, 1.1, 2, egik=-8, eksen="taban", kelepce=True, bg=BG, lw=4)),
+             (0, _test_yan(640, 500, 1.1, 2, v=2, oyuk=True, kelepce=True, numara=True, sira=True, bg=BG, lw=4)),
+             (0.8, kutu(290, 515, 70, 40, "#111", 4, "#d6d3d1")), (0.8, tx(325, 545, "v1", 28, "#111", True)),
+             (1.6, kutu(670, 515, 70, 40, "#111", 4, "#86efac")), (1.6, tx(705, 545, "v2", 28, "#111", True)),
+             (2.2, tx(1060, 260, "Text, yükseklik 2", 28, "#111", True)), (2.5, tx(1060, 305, "yerde, önde", 28, "#7d746a", True))],
+         "Text şekliyle v1 ve v2 yaz.\nYüksekliği 2 yap, yuvaların önüne koy."),
+        (S, [(0, tx(640, 45, "3. AÇIYI SEÇ", 30, "#111", True)),
+             (0.2, '<circle cx="250" cy="250" r="90" fill="none" stroke="#2563eb" stroke-width="7" stroke-dasharray="20 12"/>'),
+             (0.2, ok(320, 190, 335, 235, "#2563eb", 7)), (0.6, tx(250, 390, "sağ tık + sürükle", 30, "#2563eb", True)),
+             (1.2, tx(250, 440, "Home: ev simgesi", 28, "#7d746a", True)),
+             (1.8, cizgi(520, 470, 1200, 470, "#8a8378", 4)),
+             (1.8, _yuva(600, 470, 1.8, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, bg=BG))],
+         "Sağ tıkla sürükleyerek sahneyi döndür.\nKaybolursan ev simgesiyle başa dön."),
+        (S, [(0, tx(640, 45, "4. EKRAN GÖRÜNTÜSÜ", 30, "#111", True)),
+             (0, cizgi(160, 470, 1120, 470, "#8a8378", 4)),
+             (0, _yuva(300, 470, 2.0, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, bg=BG)),
+             (0.8, kutu(220, 120, 820, 380, "#2563eb", 6, "none", "20 12")),
+             (0.8, tx(630, 105, "Win + Shift + S → alanı seç", 30, "#2563eb", True)),
+             (2.2, tx(640, 538, "bildirime tıkla → Kaydet: sunum-1", 28, "#111", True))],
+         "Win + Shift + S ile alanı seç.\nBildirime tıkla ve “sunum-1” adıyla kaydet."),
+        (S, [(0, tx(640, 45, "5. ÜÇ GÖRÜNTÜ", 30, "#111", True)),
+             (0, "".join(kutu(x, 100, 330, 360, "#2563eb", 6, "#fff", rx=12) for x in (100, 475, 850))),
+             (0.4, _yuva(140, 410, 1.4, "yan", v=2, oyuk=True, kelepce=True, numara=True, sira=True, lw=4)),
+             (0.4, tx(265, 500, "sunum-1: yandan", 28, "#111", True)),
+             (1.2, _yuva(555, 410, 1.7, "on", v=2, oyuk=True, numara=True, kesik=False, lw=4)),
+             (1.2, tx(640, 500, "sunum-2: önden", 28, "#111", True)),
+             (2.0, _yuva(930, 420, 1.6, "ust", v=2, kelepce=True, delik=True, numara=True, lw=4)),
+             (2.0, tx(1015, 500, "sunum-3: üstten", 28, "#111", True))],
+         "Yandan, önden ve üstten üç görüntü al.\nPostere bunlardan birini koyacaksın."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

@@ -1450,8 +1450,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-32): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-32; html'nin
+- Tasarım 13 ve sonrası (şimdilik 13-33): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-33; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1497,6 +1497,16 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 33: Sunum Hazırlıkları** (`kaynak/tasarim_data.py`, `kaynak/tasarim_video.py`,
+  `kaynak/anlama_data.py`): tahta akışı (sunumun hikâyesi: sorun, kullanıcı, çözüm, test, sonuç; görsel kanıt ve doğru
+  açı; poster düzeni; prova ve sorulara hazırlık; 15. haftanın asansör konuşmasına bağlanır), 45 sn "Mert Sunuma
+  Hazırlanıyor" videosu, A4 beş kutulu sunum planı, Tinkercad'de "Buyuk Proje - Sunum" sahnesi (v1, v2 ve termos
+  kopyalanır, sıra kenarı Box 200 × 100 × 25, 109 yukarı), Text etiketleri (yükseklik 2), açı seçimi, Win + Shift + S
+  ile üç ekran görüntüsü (sunum-1/2/3; olmazsa PrtSc + Paint), A4 poster, bir dakikalık konuşma metni, süre tutarak
+  prova ve iki soruya cevap (`_poster`, `_kronometre`, `_HIKAYE33`; 13 adımlı öğrenci sayfası + 45 sn Tinkercad
+  videosu), konu kontrolü, defter metni. Yıllık plandaki Canva yerine poster A4'e elle; görseller ekran alıntısıyla.
+  Öğretmen notu gizli dosyada ve veritabanında (8).
 
 - **2026-12-20** · **Tasarım Oturum 32: Tasarımı Geliştirme (İterasyon)** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (değişiklik zinciri, Hole kutuyla oyuk, yeniden
