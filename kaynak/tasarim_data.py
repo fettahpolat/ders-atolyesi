@@ -3723,6 +3723,300 @@ def _ogr24(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 25
+def _durak_on(x0, yb, k=3.0, v2=False, cati=False, bank=False, panel=False, rampa=False, cop=False, lw=4):
+    """Önden otobüs durağı. v1: tek direk + DURAK tabelası. v2: 2 yüksek platform (x 0-60) üstüne parçalar."""
+    def r(xx, zz, w, h, f, c="#111", extra=""):
+        return (f'<rect x="{x0 + xx * k:.1f}" y="{yb - (zz + h) * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{c}" stroke-width="{lw}"{extra}/>')
+    if not v2:
+        return (r(28.5, 0, 3, 50, "#9ca3af") + r(22, 42, 16, 10, "#1d4ed8")
+                + _t(round(x0 + 30 * k, 1), round(yb - 45.5 * k, 1), "DURAK", round(3.2 * k, 1), "#fff", True))
+    s = r(0, 0, 60, 2, "#d6d3d1")
+    if panel:
+        s += r(6, 2, 48, 30, "#e0f2fe", "#0e7490") + r(40, 12, 12, 16, "#fef08a", "#a16207")
+    if cati:
+        s += r(2, 2, 3, 40, "#9ca3af") + r(55, 2, 3, 40, "#9ca3af") + r(-2, 42, 64, 2, "#1d4ed8")
+    if bank:
+        s += r(12, 2, 30, 8, "#a16207")
+    if rampa:
+        s += (f'<polygon points="{x0 - 14 * k:.1f},{yb} {x0:.1f},{yb - 2 * k:.1f} {x0:.1f},{yb}" fill="#dcfce7" '
+              f'stroke="#16a34a" stroke-width="{lw}"/>')
+    if cop:
+        s += r(64, 0, 6, 10, "#16a34a")
+    return s
+
+
+SVG["kucukcekmece"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="İlçemizde göl, deniz, okul, park ve durak">'
+    + '<path d="M 20 195 q 60 -24 120 0 t 120 0 t 120 0 t 80 -8 L 460 225 L 20 225 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>'
+    + '<rect x="40" y="70" width="70" height="70" fill="#fde68a" stroke="#111" stroke-width="4"/>'
+    + '<path d="M 35 72 L 75 40 L 115 72 Z" fill="#fecaca" stroke="#111" stroke-width="4"/>'
+    + _agac_ust(180, 110, 26) + _agac_ust(230, 125, 20)
+    + _durak_on(310, 160, 1.6)
+    + _t(75, 160, "okul", 15, "#111", True) + _t(205, 160, "park", 15, "#15803d", True)
+    + _t(408, 150, "durak", 15, "#1d4ed8", True) + _t(240, 221, "göl ve deniz", 15, "#1d4ed8", True)
+    + '</svg>')
+
+SVG["yerel_tasarim"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Mahallesini en iyi orada yaşayan bilir">'
+    + '<rect x="40" y="40" width="390" height="150" rx="16" fill="#f5f5f4" stroke="#78716c" stroke-width="4"/>'
+    + "".join(f'<rect x="{x}" y="{y}" width="50" height="40" fill="{c}" stroke="#111" stroke-width="3"/>'
+              for x, y, c in ((70, 70, "#fde68a"), (140, 70, "#fecaca"), (300, 70, "#bfdbfe"), (370, 70, "#fde68a"),
+                              (70, 130, "#bbf7d0"), (370, 130, "#fecaca")))
+    + _insan(235, 175, 0.9, "#2563eb", 5)
+    + '<circle cx="235" cy="105" r="46" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 7"/>'
+    + _t(235, 30, "burayı en iyi ben tanırım", 17, "#2563eb", True)
+    + '</svg>')
+
+SVG["sorun_avi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Sorun avı notu: ne, nerede, kim, ne zaman">'
+    + '<rect x="25" y="15" width="365" height="200" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>'
+    + "".join(_t(45, 55 + i * 42, a, 17, "#dc2626", True, "start") + _t(165, 55 + i * 42, b, 16, "#111", False, "start")
+              for i, (a, b) in enumerate((("Ne?", "durakta oturacak yer yok"), ("Nerede?", "okulun önündeki durak"),
+                                          ("Kim?", "yaşlılar, çocuklar"), ("Ne zaman?", "her sabah, yağmurda"))))
+    + '<circle cx="425" cy="60" r="22" fill="none" stroke="#111" stroke-width="5"/>'
+    + '<line x1="441" y1="76" x2="462" y2="98" stroke="#111" stroke-width="7"/>'
+    + '</svg>')
+
+SVG["fikir_karti"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Fikir kartı: sorun, kullanıcı, fikir ve çizim">'
+    + '<rect x="20" y="15" width="430" height="200" rx="12" fill="#fff" stroke="#111" stroke-width="5"/>'
+    + '<line x1="250" y1="15" x2="250" y2="215" stroke="#111" stroke-width="3"/>'
+    + _t(40, 50, "Sorun:", 16, "#dc2626", True, "start") + _t(40, 75, "oturacak yer yok", 15, "#111", False, "start")
+    + _t(40, 110, "Kullanıcı:", 16, "#7c3aed", True, "start") + _t(40, 135, "yaşlılar, çocuklar", 15, "#111", False, "start")
+    + _t(40, 170, "Fikrim:", 16, "#16a34a", True, "start") + _t(40, 195, "banklı, çatılı durak", 15, "#111", False, "start")
+    + _t(350, 45, "Çizim", 16, "#7d746a", True)
+    + _durak_on(272, 200, 2.4, True, True, True, False)
+    + '</svg>')
+
+SVG["etki_kolaylik"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Fikirleri etki ve kolaylığa göre dört kutuya ayırmak">'
+    + '<rect x="90" y="15" width="170" height="90" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'
+    + '<rect x="260" y="15" width="170" height="90" fill="#fef9c3" stroke="#a16207" stroke-width="4"/>'
+    + '<rect x="90" y="105" width="170" height="90" fill="#f5f5f4" stroke="#78716c" stroke-width="4"/>'
+    + '<rect x="260" y="105" width="170" height="90" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>'
+    + _t(175, 66, "önce bunu yap", 16, "#16a34a", True) + _t(345, 66, "planla", 16, "#a16207", True)
+    + _t(175, 156, "belki", 16, "#78716c", True) + _t(345, 156, "bekleyebilir", 16, "#dc2626", True)
+    + _t(175, 218, "kolay", 15, "#111", True) + _t(345, 218, "zor", 15, "#111", True)
+    + _t(50, 64, "çok", 15, "#111", True) + _t(50, 84, "kişiye", 15, "#111", True)
+    + _t(50, 154, "az", 15, "#111", True) + _t(50, 174, "kişiye", 15, "#111", True)
+    + '</svg>')
+
+SVG["durak_v1"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bugünkü durak: yalnız bir direk ve tabela">'
+    + '<line x1="40" y1="210" x2="430" y2="210" stroke="#8a8378" stroke-width="3"/>'
+    + _durak_on(110, 210, 3.6) + _insan(330, 210, 1.0, "#111", 5)
+    + _t(330, 85, "nerede oturayım?", 16, "#dc2626", True)
+    + '</svg>')
+
+SVG["durak_v2"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Yeni durak: çatı, bank, bilgi panosu, rampa ve çöp kutusu">'
+    + '<line x1="20" y1="215" x2="450" y2="215" stroke="#8a8378" stroke-width="3"/>'
+    + _durak_on(110, 215, 3.6, True, True, True, True, True, True)
+    + '</svg>')
+
+
+def _s25(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    D = lambda **kw: _durak_on(250, 300, 3.6, True, **kw)
+    kart = svg('<rect x="30" y="15" width="580" height="310" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>'
+               '<line x1="330" y1="15" x2="330" y2="325" stroke="#111" stroke-width="3"/>' +
+               _t(55, 60, "Sorun:", 20, "#dc2626", True, "start") + _t(55, 120, "Kim etkileniyor?", 20, "#7c3aed", True, "start") +
+               _t(55, 180, "Nerede?", 20, "#0e7490", True, "start") + _t(55, 240, "Fikrim:", 20, "#16a34a", True, "start") +
+               "".join(f'<line x1="55" y1="{y}" x2="305" y2="{y}" stroke="#cfc6b8" stroke-width="3"/>' for y in (85, 145, 205, 265, 300)) +
+               _t(470, 55, "Çizim", 20, "#7d746a", True), alt="Fikir kartı")
+    return {
+        "ac": s13["ac"], "yeni": s13["yeni"],
+        "sorun": kart,
+        "v1": svg(G + _durak_on(300, 300, 4.0) + _t(150, 150, "Cylinder 3 × 3 × 50", 20, "#111", True) +
+                  _t(150, 180, "tabela 16 × 2 × 10", 20, "#1d4ed8", True), alt="Bugünkü durak"),
+        "zemin": svg(G + D() + _t(470, 240, "zemin 60 × 20 × 2", 20, "#111", True), alt="Durak zemini"),
+        "cati": svg(G + D(cati=True) + _t(120, 150, "2 direk 3 × 3 × 40", 18, "#111", True) +
+                    _t(120, 176, "çatı 64 × 24 × 2", 18, "#1d4ed8", True), alt="Çatı"),
+        "bank": svg(G + D(cati=True, bank=True) + _t(120, 250, "bank 30 × 8 × 8", 18, "#a16207", True), alt="Bank"),
+        "panel": svg(G + D(cati=True, bank=True, panel=True) + _t(120, 150, "arka panel", 18, "#0e7490", True) +
+                     _t(120, 176, "48 × 2 × 30", 18, "#7d746a") + _t(120, 210, "bilgi panosu", 18, "#a16207", True),
+                     alt="Panel ve bilgi panosu"),
+        "rampa": svg(G + D(cati=True, bank=True, panel=True, rampa=True) + _t(160, 240, "Wedge 14 × 20 × 2", 18, "#16a34a", True),
+                     alt="Rampa"),
+        "cop": svg(G + D(cati=True, bank=True, panel=True, rampa=True, cop=True) + _t(560, 240, "çöp kutusu", 18, "#16a34a", True),
+                   alt="Çöp kutusu"),
+        "grup": svg(G + D(cati=True, bank=True, panel=True, rampa=True, cop=True) +
+                    '<rect x="190" y="125" width="320" height="185" fill="none" stroke="#0e7490" stroke-width="4" stroke-dasharray="12 9"/>' +
+                    _t(350, 112, "Group (Multicolor)", 20, "#0e7490", True), alt="Group"),
+        "esle": svg('<rect x="30" y="20" width="580" height="300" fill="none" stroke="#111" stroke-width="6"/>'
+                    '<line x1="30" y1="75" x2="610" y2="75" stroke="#111" stroke-width="4"/>'
+                    '<line x1="330" y1="20" x2="330" y2="320" stroke="#111" stroke-width="3"/>' +
+                    _t(180, 58, "Kullanıcının ihtiyacı", 20, "#111", True) + _t(470, 58, "Durağın parçası", 20, "#111", True) +
+                    "".join(_t(50, 115 + i * 45, a, 17, "#111", False, "start") + _t(350, 115 + i * 45, b, 17, "#16a34a", True, "start")
+                            for i, (a, b) in enumerate((("yağmurda ıslanmamak", "çatı"), ("oturup beklemek", "bank"),
+                                                        ("otobüsü öğrenmek", "bilgi panosu"), ("tekerlekle çıkmak", "rampa"),
+                                                        ("çöpü atmak", "çöp kutusu")))),
+                    alt="İhtiyaç ve parça eşleme"),
+        "kart": kart,
+    }
+
+
+def _ses25():
+    return {"tasarim-25": {
+        "course": "tasarim", "no": 25,
+        "title": "Küçükçekmece İçin Tasarım Fikirleri",
+        "aim": "Kendi ilçemizde gözlem yapıp gerçek bir sorunu bulmak, bunu bir fikir kartıyla anlatmak ve fikirleri "
+               "etkisine ve kolaylığına göre sıralamak; Tinkercad'de mahalledeki bir otobüs durağını kullanıcıların "
+               "ihtiyaçlarına göre yeniden tasarlamak.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Miro panosu yerine fikir kartları A4'e hazırlanır; seçilen fikir Tinkercad'de "
+                    "otobüs durağı modeliyle tasarlanır.",
+        "backup": "Tinkercad açılmazsa durak A4'e önden çizilir: önce yalnız direk ve tabela, sonra çatı, bank, panel, "
+                  "rampa ve çöp kutusu. Fikir kartı ve ihtiyaç eşlemesi aynen yapılır.",
+        "notebook": {
+            "kazanim": "Yaşadığı çevrede gözlem yaparak bir sorunu tanımlar. Fikrini fikir kartıyla anlatır ve "
+                       "kullanıcı ihtiyaçlarına göre bir çözüm tasarlar.",
+            "etkinlik": "Yerel tasarım, sorun avı, fikir kartı ve etki-kolaylık matrisi konuşuldu. Tinkercad'de bir "
+                        "otobüs durağı kullanıcı ihtiyaçlarına göre yeniden tasarlandı.",
+        },
+        "yol": ("4. yılda öğrencinin büyük projesi büyük olasılıkla kendi çevresindeki bir soruna çözüm olacak. Bugün "
+                "ilçesine tasarımcı gözüyle bakmayı ve fikrini bir kartla anlatmayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "İlçemiz için ne tasarlardın?",
+             "lead": "Küçükçekmece bizim ilçemiz: okullarımız, parklarımız, sokaklarımız, duraklarımız, gölümüz ve "
+                     "denizimiz var. Her gün gördüğümüz yerlerde küçük sorunlar da var.",
+             "question": "Mahallende her gün karşılaştığın bir sorun hangisi?",
+             "link": "Geçen haftalarda sokak ve okul tasarladık. Bugün kendi ilçemiz için fikir üreteceğiz.",
+             "svg": SVG["kucukcekmece"]},
+            {"kind": "kavram", "no": 1, "name": "Yerel Tasarım",
+             "definition": "Yerel tasarım, insanın kendi yaşadığı yer için tasarım yapmasıdır. Bir yerin sorunlarını "
+                           "en iyi orada yaşayanlar bilir.",
+             "examples": ["Okul yolunda hangi kaldırımın bozuk olduğunu her gün yürüyen öğrenci bilir.",
+                          "Parkta hangi salıncağın eksik olduğunu orada oynayan çocuklar bilir."],
+             "ask": "Mahallenin en iyi bildiğin yeri neresi?", "svg": SVG["yerel_tasarim"]},
+            {"kind": "kavram", "no": 2, "name": "Sorun Avı",
+             "definition": "Sorun avı, çevremize dikkatle bakıp sorunları not almaktır. Dört soru sorarız: Ne? Nerede? "
+                           "Kimi etkiliyor? Ne zaman?",
+             "examples": ["Ne: durakta oturacak yer yok. Nerede: okulun önündeki durak.",
+                          "Kim: yaşlılar ve çocuklar. Ne zaman: her sabah, özellikle yağmurda."],
+             "ask": "Okul yolunda bugün ne gördün?", "svg": SVG["sorun_avi"]},
+            {"kind": "kavram", "no": 3, "name": "Fikir Kartı",
+             "definition": "Fikir kartı, bir fikri kısa ve anlaşılır anlatan kâğıttır: sorun, kullanıcı, fikir ve "
+                           "küçük bir çizim. Bir fikri başkasına göstermenin en kolay yoludur.",
+             "examples": ["Sorun: oturacak yer yok. Kullanıcı: yaşlılar. Fikir: banklı, çatılı durak.",
+                          "Kartı arkadaşına gösterince fikrin hemen anlaşılır."],
+             "ask": "Bir fikri anlatırken neden çizim de ekleriz?", "svg": SVG["fikir_karti"]},
+            {"kind": "kavram", "no": 4, "name": "Önce Hangisi?",
+             "definition": "Çok fikir olunca hangisinden başlayacağımızı seçeriz. İki soru: Çok kişiye yarar mı? "
+                           "Kolay yapılır mı? Çok kişiye yarayan ve kolay olan fikir önce gelir.",
+             "examples": ["Durağa bank koymak çok kişiye yarar ve kolaydır: önce bu.",
+                          "Yeni bir metro hattı çok kişiye yarar ama zordur: planlanır."],
+             "ask": "Sınıfımızın fikirlerinden hangisi önce yapılmalı?", "svg": SVG["etki_kolaylik"]},
+            {"kind": "video", "title": "Ayşe Nine'nin Durağı",
+             "note": "İzlerken bakın: Ali durakta neyi fark etti, sınıf durağa neler ekledi?",
+             "ask": "Yeni durak kimlerin işine yaradı?"},
+            {"kind": "gorev", "no": 1, "title": "Sorun Avı ve v1",
+             "steps": ["A4'e fikir kartı çiz: sorun, kim etkileniyor, nerede, fikrim.",
+                       "Mahallendeki bir durağı düşünüp kartın ilk üç satırını doldur.",
+                       "Tinkercad'de bugünkü durak: direk Cylinder 3 × 3 × 50.",
+                       "Tabela: Box 16 × 2 × 10, mavi, direğin tepesine.",
+                       "İstersen tabelaya Text ile DURAK yaz."],
+             "svg": SVG["durak_v1"],
+             "note": "DURAK kelimesinde Türkçe harf yok, Text şeklinde rahat görünür."},
+            {"kind": "gorev", "no": 2, "title": "Yeni Durak",
+             "steps": ["v1'in yanına zemin: Box 60 × 20 × 2.",
+                       "Çatı: iki direk 3 × 3 × 40 ve üstte Box 64 × 24 × 2.",
+                       "Bank 30 × 8 × 8; arka panel 48 × 2 × 30 ve bilgi panosu.",
+                       "Rampa: Wedge 14 × 20 × 2; yanına çöp kutusu.",
+                       "Group yap; her parçayı bir ihtiyaçla eşleştir, kartı bitir."],
+             "svg": SVG["durak_v2"],
+             "note": "Her parça bir kullanıcının ihtiyacını karşılamalı."},
+            {"kind": "kontrol",
+             "items": ["Yerel tasarımın ne demek olduğunu söyleyebiliyorum.",
+                       "Sorun avında dört soruyu kullandım.",
+                       "Durağa çatı, bank, panel, rampa ve çöp kutusu ekledim.",
+                       "Fikir kartımı çizimle tamamladım."],
+             "extra": "Erken bitirdiysen: durağın yanına bir bisiklet park yeri ya da bir ağaç ekle; hangi ihtiyacı "
+                      "karşıladığını kartına yaz."},
+            {"kind": "gunluk",
+             "question": "Küçükçekmece için bir şey tasarlayabilsen ne olurdu? Kimin işine yarardı?",
+             "closing": "Son söz: mahallemi en iyi ben tanırım."},
+        ],
+        "kahoot": {"title": "Oturum 25 - Küçükçekmece İçin Tasarım", "count": 20, "url": ""},
+        "video": "assets/tasarim-25-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr25(svg, box, grid, HANDLE, _ust):
+    s = _s25(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-25": {
+        "title": "Tinkercad'de Mahallemin Durağı",
+        "intro": "Önce mahallendeki bir sorunu fikir kartına yazacaksın. Sonra Tinkercad'de bugünkü gibi basit bir "
+                 "durak yapıp yanına herkesin işine yarayan yeni bir durak tasarlayacaksın. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni bir 3D tasarım başlat",
+             "d": "Yeni bir 3B tasarım oluştur. Küpte FRONT yüzüne tıkla, önden bak.",
+             "stuck": "Kareli zemini göremiyorsan sayfayı bir kez yenile.",
+             "svg": s["yeni"]},
+            {"t": "Fikir kartı",
+             "d": "A4'ü dikey çizgiyle ikiye böl. Sola dört satır yaz: Sorun, Kim etkileniyor?, Nerede?, Fikrim. "
+                  "Mahallendeki bir durağı düşün ve ilk üç satırı doldur.",
+             "stuck": "Sorun bulamazsan düşün: durakta beklerken neler zor geliyor?",
+             "svg": s["sorun"]},
+            {"t": "v1: bugünkü durak",
+             "d": "Direk: Cylinder 3, 3, yükseklik 50, gri. Tabela: Box 16, 2, yükseklik 10, mavi; siyah koniyle 42 "
+                  "yukarı kaldır, direğin tepesine koy. İstersen Text ile tabelaya DURAK yaz.",
+             "stuck": "Tabela direğe değmiyorsa ikisini seçip Align ile ortala.",
+             "svg": s["v1"]},
+            {"t": "Yeni durağın zemini",
+             "d": "v1'in sağına, aralık bırakarak Box getir: 60, 20, yükseklik 2, açık gri. Bu yeni durağın zemini.",
+             "stuck": "Zemin ekrana sığmıyorsa fare tekeriyle uzaklaş.",
+             "svg": s["zemin"]},
+            {"t": "Çatı",
+             "d": "İki direk: Box 3, 3, yükseklik 40, gri; 2 yukarı, zeminin iki ucuna. Çatı: Box 64, 24, yükseklik 2, "
+                  "mavi; 42 yukarı kaldır, direklerin üstüne ortala. Artık yağmurda ıslanılmaz.",
+             "stuck": "Çatı direklere oturmuyorsa yüksekliğinin 42'den başladığına bak.",
+             "svg": s["cati"]},
+            {"t": "Bank",
+             "d": "Box getir: 30, 8, yükseklik 8, kahverengi; 2 yukarı kaldır, zeminin arka tarafına koy. Bekleyenler "
+                  "oturabilir.",
+             "stuck": "Bank direğe çarpıyorsa biraz ortaya kaydır.",
+             "svg": s["bank"]},
+            {"t": "Panel ve bilgi panosu",
+             "d": "Arka panel: Box 48, 2, yükseklik 30, açık mavi; 2 yukarı, zeminin arka kenarına. Bilgi panosu: Box "
+                  "12, 1, yükseklik 16, sarı; panelin önüne, 12 yukarı. Burada otobüs saatleri yazar.",
+             "stuck": "Bilgi panosu panelin içinde kaldıysa önüne doğru biraz kaydır.",
+             "svg": s["panel"]},
+            {"t": "Rampa",
+             "d": "Wedge getir: 14, 20, yükseklik 2. Zeminin sol kenarına, yüksek ucu zemine bakacak şekilde koy. "
+                  "Tekerlekli sandalye ve bebek arabası rahat çıkar.",
+             "stuck": "Rampa ters duruyorsa seç, M tuşuna bas ve uzun kenar boyunca duran oka tıkla.",
+             "svg": s["rampa"]},
+            {"t": "Çöp kutusu",
+             "d": "Cylinder getir: 6, 6, yükseklik 10, yeşil. Zeminin sağ yanına koy.",
+             "stuck": "Çöp kutusu zemine gömüldüyse zeminin dışında, yerde durduğuna bak.",
+             "svg": s["cop"]},
+            {"t": "Group",
+             "d": "Yeni durağın bütün parçalarını seç, Group'a bas. Renkler kalsın diye Multicolor'u seç.",
+             "stuck": "Bir parça seçime girmediyse Shift'e basılı tutup ona da tıkla.",
+             "svg": s["grup"]},
+            {"t": "İhtiyaç ve parça",
+             "d": "Kartının altına iki sütun çiz: kullanıcının ihtiyacı ve durağın parçası. Her parçayı bir ihtiyaçla "
+                  "eşleştir: çatı, bank, bilgi panosu, rampa, çöp kutusu.",
+             "stuck": "Bir parça hiçbir ihtiyaca yaramıyorsa onu çıkarmayı düşün.",
+             "svg": s["esle"]},
+            {"t": "Kartı bitir",
+             "d": "Fikir kartının “Fikrim” satırını doldur ve sağ yarısına yeni durağının çizimini yap. Kartı sıra "
+                  "arkadaşına göster.",
+             "stuck": "Çizim basit olabilir; önemli olan fikrin anlaşılması.",
+             "svg": s["kart"]},
+        ],
+        "video": "assets/tasarim-25-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -3736,6 +4030,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses22())
     SESSIONS.update(_ses23())
     SESSIONS.update(_ses24())
+    SESSIONS.update(_ses25())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -3748,3 +4043,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr22(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr23(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr24(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr25(svg, box, grid, HANDLE, _ust))

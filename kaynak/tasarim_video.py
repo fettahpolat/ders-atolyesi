@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -910,7 +910,79 @@ def v24_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad)}
+def _yagmur(x1, x2, y1, y2):
+    return "".join(cizgi(x, y1 + (i % 3) * 30, x - 12, y1 + (i % 3) * 30 + 34, "#60a5fa", 4)
+                   for i, x in enumerate(range(x1, x2, 46)))
+
+
+def v25_hikaye():
+    zem = cizgi(80, 470, 1200, 470, "#111", 5)
+    D = lambda **kw: _durak_on(430, 470, 6.0, True, **kw)
+    return [
+        (S, [(0, baslik("Ayşe Nine'nin", "Durağı")), (1, _durak_on(620, 450, 1.6))],
+         "Ali'nin mahallesinde bir otobüs durağı var."),
+        (S, [(0, zem), (0, _durak_on(400, 470, 6.0)), (0.6, _ins(820, 470, 2.0, "#7c3aed", 7)),
+             (1.0, tx(820, 150, "Ayşe Nine", 30, "#7c3aed", True)), (1.8, _yagmur(140, 1180, 80, 200)),
+             (2.6, _ins(1080, 470, 1.6, "#2563eb", 7)), (2.8, tx(1080, 260, "Ali", 30, "#2563eb", True))],
+         "Ali her sabah durakta Ayşe Nine'yi görüyor.\nYağmurda bile ayakta bekliyor."),
+        (S, [(0, kutu(260, 70, 760, 380, "#111", 6, "#fff", None, 14))] +
+            [(0.5 + i * 0.8, tx(300, 150 + i * 80, a, 34, "#dc2626", True, "start")) for i, a in enumerate(("Ne?", "Nerede?", "Kim?", "Ne zaman?"))] +
+            [(0.8 + i * 0.8, tx(520, 150 + i * 80, b, 32, "#111", False, "start")) for i, b in
+             enumerate(("oturacak, sığınacak yer yok", "okulun önündeki durak", "yaşlılar, çocuklar", "her sabah, yağmurda"))],
+         "Ali sorun avına çıktı ve notunu aldı:\nne, nerede, kimi etkiliyor, ne zaman?"),
+        (S, [(0, kutu(290, 70, 350, 190, "#16a34a", 6, "#dcfce7")), (0, kutu(640, 70, 350, 190, "#a16207", 6, "#fef9c3")),
+             (0, kutu(290, 260, 350, 190, "#78716c", 6, "#f5f5f4")), (0, kutu(640, 260, 350, 190, "#dc2626", 6, "#fee2e2")),
+             (0.8, tx(465, 150, "bank + çatı", 32, "#111", True)), (1.2, tx(815, 150, "yeni metro", 32, "#111", True)),
+             (1.6, tx(465, 340, "renkli tabela", 32, "#111", True)), (2.0, tx(815, 340, "uçan otobüs", 32, "#111", True)),
+             (2.8, tx(465, 210, "önce bunu yap!", 30, "#16a34a", True)), (2.8, kutu(296, 76, 338, 178, "#16a34a", 10))],
+         "Sınıf fikirleri sıraladı: çok kişiye yarayan\nve kolay olan fikir önce gelir."),
+        (S, [(0, zem), (0, D()), (0.6, D(cati=True)), (1.2, D(cati=True, bank=True)), (1.8, D(cati=True, bank=True, panel=True)),
+             (2.4, D(cati=True, bank=True, panel=True, rampa=True)), (3.0, D(cati=True, bank=True, panel=True, rampa=True, cop=True))],
+         "Yeni durakta çatı, bank, bilgi panosu,\nrampa ve çöp kutusu var."),
+        (S, [(0, zem), (0, D(cati=True, bank=True, panel=True, rampa=True, cop=True)), (0.6, _yagmur(120, 1180, 60, 120)),
+             (1.0, _ins(730, 458, 1.4, "#7c3aed", 6)),
+             (2.4, tx(640, 530, "Mahallemi en iyi ben tanırım.", 40, "#16a34a", True))],
+         "Ayşe Nine artık çatının altında bekliyor.\nAli'nin sözü: Mahallemi en iyi ben tanırım."),
+    ]
+
+
+def v25_tinkercad():
+    zem = cizgi(160, 470, 1120, 470, "#8a8378", 4)
+    D = lambda **kw: _durak_on(460, 470, 6.0, True, **kw)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Mahallemin Durağı", "çatı, bank, panel, rampa"))],
+         "Bugünkü bir durağı herkes için yeniden tasarlayacağız."),
+        (S, [(0, tx(640, 45, "1. v1: BUGÜNKÜ DURAK", 30, "#111", True)), (0, zem),
+             (0.4, _durak_on(460, 470, 7.0)), (1.2, tx(400, 300, "direk", 28, "#7d746a", True)),
+             (1.6, tx(400, 335, "Cylinder 3 × 3 × 50", 24, "#7d746a", True)),
+             (2.4, tx(900, 140, "tabela 16 × 2 × 10", 26, "#1d4ed8", True)), (3.0, tx(900, 180, "Text: DURAK", 26, "#1d4ed8", True))],
+         "Direk ve tabela: bugünkü durak.\nTabelaya Text ile DURAK yazabilirsin."),
+        (S, [(0, tx(640, 45, "2. ZEMİN + ÇATI", 30, "#111", True)), (0, zem), (0.3, D()),
+             (0.8, tx(640, 510, "zemin 60 × 20 × 2", 24, "#111", True)), (1.4, D(cati=True)),
+             (2.0, tx(250, 200, "direk 3 × 3 × 40", 24, "#111", True)), (2.4, tx(250, 235, "çatı 64 × 24 × 2", 24, "#1d4ed8", True))],
+         "Zemin, iki direk ve çatı:\nartık yağmurda ıslanılmaz."),
+        (S, [(0, tx(640, 45, "3. BANK + PANEL", 30, "#111", True)), (0, zem), (0, D(cati=True)),
+             (1.0, D(cati=True, bank=True)), (1.4, tx(250, 420, "bank 30 × 8 × 8", 24, "#a16207", True)),
+             (2.2, D(cati=True, bank=True, panel=True)), (2.6, tx(250, 250, "arka panel", 24, "#0e7490", True)),
+             (2.8, tx(250, 285, "bilgi panosu", 24, "#a16207", True))],
+         "Bekleyenler için bank, arka panel\nve otobüs saatleri için bilgi panosu."),
+        (S, [(0, tx(640, 45, "4. RAMPA + ÇÖP KUTUSU", 30, "#111", True)), (0, zem), (0, D(cati=True, bank=True, panel=True)),
+             (1.0, D(cati=True, bank=True, panel=True, rampa=True)), (1.4, tx(330, 420, "Wedge 14 × 20 × 2", 24, "#16a34a", True)),
+             (2.2, D(cati=True, bank=True, panel=True, rampa=True, cop=True)), (2.6, tx(1020, 380, "çöp kutusu", 24, "#16a34a", True))],
+         "Rampa: Wedge 14 × 20 × 2.\nYanına bir çöp kutusu ekle, Group yap."),
+        (S, [(0, tx(640, 45, "5. İHTİYAÇ ↔ PARÇA", 30, "#111", True)),
+             (0.2, kutu(240, 90, 800, 400, "#111", 6, "#fff", None, 12)), (0.2, cizgi(240, 150, 1040, 150, "#111", 4)),
+             (0.2, cizgi(640, 90, 640, 490, "#111", 3)),
+             (0.2, tx(440, 132, "ihtiyaç", 28, "#111", True)), (0.2, tx(840, 132, "parça", 28, "#111", True))] +
+            [(0.6 + i * 0.6, tx(270, 205 + i * 62, a, 26, "#111", False, "start")) for i, a in
+             enumerate(("ıslanmamak", "oturmak", "saati öğrenmek", "tekerlekle çıkmak", "çöpü atmak"))] +
+            [(0.9 + i * 0.6, tx(670, 205 + i * 62, b, 26, "#16a34a", True, "start")) for i, b in
+             enumerate(("çatı", "bank", "bilgi panosu", "rampa", "çöp kutusu"))],
+         "Her parçayı bir ihtiyaçla eşleştir.\nFikir kartını çizimle tamamla."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
