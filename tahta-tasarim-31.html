@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 31 · Ders Atölyesi</title>
+<link rel="stylesheet" href="css/site.css?v=da01ccbf">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#b45309;--acs:#fef3c7">
+  <div class="bbar">
+    <a class="bx" href="tasarim-31.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 31 · Test Etme ve İlk Geri Bildirimler</span>
+    <span class="blinks tonly" data-sk="tasarim-31" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 10</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Prototipin gerçekten işe yarıyor mu?</h2>
+  <p class="lead">Prototipimiz hazır: bardak, plaka, kelepçe, delik ve numara. Ekranda iyi görünüyor. Peki Can'ın, Elif'in ve Zeynep'in şişeleriyle gerçekten işe yarıyor mu?</p>
+  <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Üç şişe, üç prototip: hangisi işe yarıyor?"><rect x="55.9" y="118.2" width="40.3" height="89.3" rx="4.8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><path d="M 55.9 118.2 L 66.9 100.9 L 85.1 100.9 L 96.2 118.2 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><rect x="66.9" y="83.5" width="18.1" height="17.4" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/><rect x="105.8" y="141.8" width="3.7" height="68.2" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="45.0" y="166.6" width="62.0" height="43.4" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="48.1,166.6 48.1,207.5 103.9,207.5 103.9,166.6" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><rect x="202.8" y="71.1" width="46.5" height="136.4" rx="9.3" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><rect x="212.1" y="52.5" width="27.9" height="18.6" rx="4" fill="#15803d" stroke="#15803d" stroke-width="3"/><rect x="255.8" y="141.8" width="3.7" height="68.2" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="195.0" y="166.6" width="62.0" height="43.4" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="198.1,166.6 198.1,207.5 253.9,207.5 253.9,166.6" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><rect x="349.6" y="75.3" width="52.7" height="132.2" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><rect x="347.6" y="46.3" width="56.7" height="29.0" fill="#dc2626" stroke="#dc2626" stroke-width="3"/><rect x="405.8" y="141.8" width="3.7" height="68.2" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="345.0" y="166.6" width="62.0" height="43.4" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="348.1,166.6 348.1,207.5 403.9,207.5 403.9,166.6" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><text x="76" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">pet</text><text x="226" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">matara</text><text x="376" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">termos</text><text x="132" y="110" text-anchor="middle" font-size="30" font-weight="700" fill="#b45309">?</text><text x="282" y="110" text-anchor="middle" font-size="30" font-weight="700" fill="#b45309">?</text><text x="432" y="110" text-anchor="middle" font-size="30" font-weight="700" fill="#b45309">?</text></svg></div>
+  <p class="qbig">Prototipinin işe yaradığından nasıl emin olursun?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Test Planı</h2>
+  <p class="lead">Test planı, prototipte neyi deneyeceğimizi önceden yazdığımız listedir. Her satırda bir soru ve bir geçme ölçütü olur. Ölçüt, sonucun ✓ mi ✗ mi olduğuna karar vermemizi sağlar.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Test planı: soru ve ölçüt"><rect x="15" y="12" width="440" height="206" rx="10" fill="#fff" stroke="#111" stroke-width="4"/><line x1="15" y1="50" x2="455" y2="50" stroke="#111" stroke-width="3"/><line x1="200" y1="12" x2="200" y2="218" stroke="#111" stroke-width="2"/><text x="107" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#111">soru</text><text x="327" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#111">geçme ölçütü</text><text x="28" y="88" text-anchor="start" font-size="14" fill="#111">Termos sığıyor mu?</text><text x="213" y="88" text-anchor="start" font-size="14" fill="#16a34a">bardağa değmeden girer</text><text x="28" y="140" text-anchor="start" font-size="14" fill="#111">Uzun şişe devrilir mi?</text><text x="213" y="140" text-anchor="start" font-size="14" fill="#16a34a">bardak ≥ şişe boyu ÷ 3</text><text x="28" y="192" text-anchor="start" font-size="14" fill="#111">Kolay çıkarılıyor mu?</text><text x="213" y="192" text-anchor="start" font-size="14" fill="#16a34a">parmaklar şişeyi kavrar</text></svg></div>
+    <ul class="ex"><li>Soru: Termos sığıyor mu? Ölçüt: termos bardağa değmeden girer.</li><li>Ölçüt yoksa biri “iyi” der, biri “kötü” der; karar çıkmaz.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> “Kolay çıkarılıyor mu?” sorusu için nasıl bir ölçüt yazarsın?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Sayıyla Test</h2>
+  <p class="lead">Bazı sonuçları gözle değil sayıyla kontrol ederiz: ölçeriz, hesaplarız, karşılaştırırız. Sayı, tahmini bitirir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Üçte bir kuralı: bardak 70 mm, şişe boyunun üçte biri"><line x1="20" y1="212" x2="450" y2="212" stroke="#8a8378" stroke-width="3"/><line x1="20" y1="163" x2="450" y2="163" stroke="#b45309" stroke-width="3" stroke-dasharray="10 7"/><text x="22" y="155" text-anchor="start" font-size="13" font-weight="700" fill="#b45309">bardak 70</text><rect x="110.0" y="111.2" width="45.5" height="100.8" rx="5.5" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><path d="M 110.0 111.2 L 122.5 91.6 L 143.0 91.6 L 155.5 111.2 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><rect x="122.5" y="72.0" width="20.5" height="19.6" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/><rect x="220.0" y="58.0" width="52.5" height="154.0" rx="10.5" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><rect x="230.5" y="37.0" width="31.5" height="21.0" rx="4" fill="#15803d" stroke="#15803d" stroke-width="3"/><rect x="330.0" y="62.8" width="59.5" height="149.2" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><rect x="328.0" y="30.0" width="63.5" height="32.8" fill="#dc2626" stroke="#dc2626" stroke-width="3"/><line x1="102" y1="165.3" x2="163.5" y2="165.3" stroke="#1d4ed8" stroke-width="4"/><line x1="212" y1="153.7" x2="280.5" y2="153.7" stroke="#15803d" stroke-width="4"/><line x1="322" y1="151.3" x2="397.5" y2="151.3" stroke="#dc2626" stroke-width="4"/><text x="178" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#16a34a">67 ✓</text><text x="298" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">83 ✗</text><text x="428" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">87 ✗</text></svg></div>
+    <ul class="ex"><li>Uzun şişe için kural: bardak, şişe boyunun en az üçte biri kadar derin olmalı. Termos 260 mm: 260 ÷ 3 ≈ 87. Bardak 70 mm: ✗.</li><li>Pay: 90 − 85 = 5 mm, her yanda 2,5 mm. Termos sığar ama parmak sığmaz.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Can'ın pet şişesi 200 mm. Bardak en az kaç mm derin olmalı?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kavram">
+  <span class="kno">Kavram 3</span>
+  <h2>En Zor Durum</h2>
+  <p class="lead">Prototipi yalnız kolay durumda değil, en zor durumda da deneriz: en büyük eşya, en uzun şişe, sıraya çarpan bir dirsek. Tasarım en zor durumda da çalışmalı.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="En zor durum: sıraya çarpınca uzun termos sallanır"><rect x="80.8" y="123.2" width="40.3" height="89.3" rx="4.8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><path d="M 80.8 123.2 L 91.9 105.9 L 110.1 105.9 L 121.1 123.2 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><rect x="91.9" y="88.5" width="18.1" height="17.4" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/><rect x="130.8" y="146.8" width="3.7" height="68.2" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="70.0" y="171.6" width="62.0" height="43.4" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="73.1,171.6 73.1,212.5 128.9,212.5 128.9,171.6" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><g transform="rotate(-10 281.0 171.6)"><rect x="254.7" y="80.3" width="52.7" height="132.2" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><rect x="252.7" y="51.3" width="56.7" height="29.0" fill="#dc2626" stroke="#dc2626" stroke-width="3"/></g><rect x="310.8" y="146.8" width="3.7" height="68.2" fill="#d6d3d1" stroke="#111" stroke-width="3"/><rect x="250.0" y="171.6" width="62.0" height="43.4" fill="#fde68a" stroke="#111" stroke-width="3"/><polyline points="253.1,171.6 253.1,212.5 308.9,212.5 308.9,171.6" fill="none" stroke="#7d746a" stroke-width="2" stroke-dasharray="8 6"/><line x1="440" y1="150" x2="359.0" y2="150.0" stroke="#dc2626" stroke-width="4"/><path d="M 345 150 L 361.0 158.0 L 361.0 142.0 Z" fill="#dc2626"/><text x="425" y="135" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">çarp!</text><text x="100" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">pet: sabit ✓</text><text x="285" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">termos: sallanır ✗</text></svg></div>
+    <ul class="ex"><li>En kalın ve en uzun şişe Zeynep'in termosu; testleri onunla da yaparız.</li><li>Sıraya hafifçe çarpınca pet şişe yerinde kaldı, uzun termos sallandı.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Ayakkabı rafını denerken neden en büyük ayakkabıyı da koyarız?</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kavram">
+  <span class="kno">Kavram 4</span>
+  <h2>Bulgudan Karara</h2>
+  <p class="lead">Test sonuçlarını bir tabloya yazarız: ne oldu, ne yapacağız. ✗ alan her satır gelecek sürüm için bir iş olur. ✓ alan parçayı boşuna değiştirmeyiz.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Bulgudan karara: test sonucu ve değişiklik"><rect x="15" y="12" width="440" height="206" rx="10" fill="#fff" stroke="#111" stroke-width="4"/><line x1="15" y1="50" x2="455" y2="50" stroke="#111" stroke-width="3"/><line x1="225" y1="12" x2="225" y2="218" stroke="#111" stroke-width="2"/><text x="120" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#111">ne oldu?</text><text x="340" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="#111">ne yapacağım?</text><text x="28" y="88" text-anchor="start" font-size="14" fill="#16a34a">✓ termos sığdı</text><text x="238" y="88" text-anchor="start" font-size="14" fill="#111">aynı kalsın</text><text x="28" y="140" text-anchor="start" font-size="14" fill="#dc2626">✗ termos sallandı</text><text x="238" y="140" text-anchor="start" font-size="14" fill="#111">bardak 100 derin</text><text x="28" y="192" text-anchor="start" font-size="14" fill="#dc2626">✗ parmak sığmadı</text><text x="238" y="192" text-anchor="start" font-size="14" fill="#111">önüne parmak oyuğu</text></svg></div>
+    <ul class="ex"><li>Termos sallandı → bardağı 100 mm derin yap.</li><li>Parmak sığmadı → bardağın önüne parmak oyuğu aç.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Testte ✓ alan bir parçayı neden değiştirmeyiz?</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-video">
+  <span class="kno">Video</span>
+  <h2>Mert Test Ediyor</h2>
+  <video class="vid" src="assets/tasarim-31-video.mp4" controls preload="metadata" playsinline></video>
+  <p class="note">İzlerken bakın: Mert hangi testleri yaptı, hangileri ✗ aldı?</p>
+  <p class="hand"><b>Parmak kaldır:</b> Termos neden sallandı?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Test Planı ve Şişe Testi</h2>
+  <div class="krow">
+    <ol class="steps"><li>A4'e test planını yaz: üç soru ve geçme ölçütleri.</li><li>“Buyuk Proje - Prototip”i aç, üç şişeyi Kullanici tasarımından yapıştır.</li><li>Prototipi Ctrl + D ile iki kez çoğalt, yan yana diz.</li><li>Her şişeyi bir bardağa koy (4 yukarı) ve üstten bak.</li><li>Test 1'in sonucunu yaz: hepsi sığdı mı?</li></ol>
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Üstten: üç şişe de bardağa sığıyor"><circle cx="85" cy="105" r="62" fill="#fde68a" stroke="#111" stroke-width="3"/><circle cx="85" cy="105" r="56" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="85" cy="105" r="40.3" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/><text x="85" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">65</text><text x="85" y="200" text-anchor="middle" font-size="26" font-weight="700" fill="#16a34a">✓</text><circle cx="235" cy="105" r="62" fill="#fde68a" stroke="#111" stroke-width="3"/><circle cx="235" cy="105" r="56" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="235" cy="105" r="46.5" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/><text x="235" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#15803d">75</text><text x="235" y="200" text-anchor="middle" font-size="26" font-weight="700" fill="#16a34a">✓</text><circle cx="385" cy="105" r="62" fill="#fde68a" stroke="#111" stroke-width="3"/><circle cx="385" cy="105" r="56" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="385" cy="105" r="52.7" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><text x="385" y="112" text-anchor="middle" font-size="17" font-weight="700" fill="#dc2626">85</text><text x="385" y="200" text-anchor="middle" font-size="26" font-weight="700" fill="#16a34a">✓</text><text x="235" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#7d746a">üstten: üçü de sığdı</text></svg></div>
+  </div>
+  <p class="note">Kendi kullanıcılarının şişe ölçüleri farklıysa onlarla test et.</p>
+</div></section><section class="slide" data-i="7"><div class="sl sl-gorev">
+  <span class="kno">Görev 2</span>
+  <h2>Ölç, Dene, Karar Ver</h2>
+  <div class="krow">
+    <ol class="steps"><li>Test 2: Ruler ile şişe boylarını ölç, üçte bir kuralını hesapla.</li><li>Test 3: üstten bak; termos ile bardak arasında parmak sığar mı?</li><li>Geçen prototipi yeşile, kalanı kırmızıya boya.</li><li>Sıra arkadaşın prototipini incelesin, geri bildirim matrisini doldursun.</li><li>Test tablosunu ve v2 için değişiklik listeni yaz.</li></ol>
+    <div class="art"><svg viewBox="0 0 470 230" role="img" aria-label="Üstten: termos ile bardak arasında parmak sığmıyor"><circle cx="150" cy="112" r="87.5" fill="#fde68a" stroke="#111" stroke-width="3"/><circle cx="150" cy="112" r="78.8" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="150" cy="112" r="74.4" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><ellipse cx="150.0" cy="189.0" rx="14.0" ry="19.2" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/><text x="330" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#111">boşluk: 2,5 mm</text><text x="330" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#c2410c">parmak: ~15 mm</text><text x="330" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">kavramak zor ✗</text></svg></div>
+  </div>
+  <p class="note">✓ alan parçayı değiştirme; yalnız ✗ alanları listeye yaz.</p>
+</div></section><section class="slide" data-i="8"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Test planımda her testin bir sorusu ve ölçütü var.</li><li><span class="box"></span>Sonuçları ölçerek ve hesaplayarak kontrol ettim.</li><li><span class="box"></span>Prototipimi en zor durumla, en büyük şişeyle de denedim.</li><li><span class="box"></span>✗ alan her test için ne değiştireceğimi yazdım.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Erken bitirdiysen: dördüncü bir test ekle: kelepçe 30 mm kalın bir masaya takılır mı? Ölçütünü ve sonucunu tabloya yaz.</p>
+</div></section><section class="slide" data-i="9"><div class="sl sl-gunluk">
+  <span class="kno">Tasarım Günlüğü</span>
+  <p class="qbig">Testte seni en çok şaşırtan sonuç neydi? Prototipinde neyi değiştireceksin?</p>
+  <p class="note">Son söz: Tahmin etme, test et.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=3dbc1965"></script>
+<script src="js/site.js?v=7697c8ee"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

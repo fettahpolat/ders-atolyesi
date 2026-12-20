@@ -5656,6 +5656,311 @@ def _ogr30(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 31
+def _test_yan(x0, yb, k, i, renk="#fde68a", egik=0, lw=3, bg="#fff", kelepce=False):
+    """Yandan prototip v1 ve içinde _SISELER27[i] şişesi; egik derece kadar şişe yana yatar."""
+    tur, cap, boy, fill, col, _ = _SISELER27[i]
+    sise = _sise_on(x0 + (50 - cap / 2) * k, yb - 4 * k, cap, boy, k, tur, fill, col, lw)
+    if egik:
+        sise = f'<g transform="rotate({egik} {x0 + 50 * k:.1f} {yb - 70 * k:.1f})">{sise}</g>'
+    return sise + _yuva(x0, yb, k, "yan", renk=renk, lw=lw, bg=bg, kelepce=kelepce)
+
+
+def _parmak_ust(cx, cy, k, lw=3, bg="#fff"):
+    """Üstten: bardak (iç 90), içinde termos (85) ve sığmayan parmak."""
+    return (f'<circle cx="{cx}" cy="{cy}" r="{50 * k:.1f}" fill="#fde68a" stroke="#111" stroke-width="{lw}"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{45 * k:.1f}" fill="{bg}" stroke="#111" stroke-width="{lw}"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{42.5 * k:.1f}" fill="#fecaca" stroke="#dc2626" stroke-width="{lw}"/>'
+            f'<ellipse cx="{cx:.1f}" cy="{cy + 44 * k:.1f}" rx="{8 * k:.1f}" ry="{11 * k:.1f}" fill="#fed7aa" stroke="#c2410c" stroke-width="{lw}"/>')
+
+
+SVG["test_uc"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üç şişe, üç prototip: hangisi işe yarıyor?">'
+    + _test_yan(45, 210, 0.62, 0) + _test_yan(195, 210, 0.62, 1) + _test_yan(345, 210, 0.62, 2)
+    + "".join(_t(x, 226, n, 13, c, True) for x, n, c in ((76, "pet", "#1d4ed8"), (226, "matara", "#15803d"), (376, "termos", "#dc2626")))
+    + _t(132, 110, "?", 30, "#b45309", True) + _t(282, 110, "?", 30, "#b45309", True) + _t(432, 110, "?", 30, "#b45309", True)
+    + '</svg>')
+
+SVG["test_plan"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Test planı: soru ve ölçüt">'
+    + '<rect x="15" y="12" width="440" height="206" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + '<line x1="15" y1="50" x2="455" y2="50" stroke="#111" stroke-width="3"/><line x1="200" y1="12" x2="200" y2="218" stroke="#111" stroke-width="2"/>'
+    + _t(107, 38, "soru", 16, "#111", True) + _t(327, 38, "geçme ölçütü", 16, "#111", True)
+    + "".join(_t(28, 88 + i * 52, a, 14, "#111", False, "start") + _t(213, 88 + i * 52, b, 14, "#16a34a", False, "start")
+              for i, (a, b) in enumerate((("Termos sığıyor mu?", "bardağa değmeden girer"),
+                                          ("Uzun şişe devrilir mi?", "bardak ≥ şişe boyu ÷ 3"),
+                                          ("Kolay çıkarılıyor mu?", "parmaklar şişeyi kavrar"))))
+    + '</svg>')
+
+SVG["ucte_bir"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üçte bir kuralı: bardak 70 mm, şişe boyunun üçte biri">'
+    + '<line x1="20" y1="212" x2="450" y2="212" stroke="#8a8378" stroke-width="3"/>'
+    + '<line x1="20" y1="163" x2="450" y2="163" stroke="#b45309" stroke-width="3" stroke-dasharray="10 7"/>'
+    + _t(22, 155, "bardak 70", 13, "#b45309", True, "start")
+    + _sise_on(110, 212, 65, 200, 0.7, "pet", "#bfdbfe", "#1d4ed8", 3)
+    + _sise_on(220, 212, 75, 250, 0.7, "matara", "#bbf7d0", "#15803d", 3)
+    + _sise_on(330, 212, 85, 260, 0.7, "termos", "#fecaca", "#dc2626", 3)
+    + "".join(f'<line x1="{x - 8}" y1="{212 - h * 0.7 / 3:.1f}" x2="{x + w * 0.7 + 8:.1f}" y2="{212 - h * 0.7 / 3:.1f}" stroke="{c}" stroke-width="4"/>'
+              for x, w, h, c in ((110, 65, 200, "#1d4ed8"), (220, 75, 250, "#15803d"), (330, 85, 260, "#dc2626")))
+    + _t(178, 148, "67 ✓", 15, "#16a34a", True) + _t(298, 142, "83 ✗", 15, "#dc2626", True) + _t(428, 138, "87 ✗", 15, "#dc2626", True)
+    + '</svg>')
+
+SVG["en_zor"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="En zor durum: sıraya çarpınca uzun termos sallanır">'
+    + _test_yan(70, 215, 0.62, 0) + _test_yan(250, 215, 0.62, 2, egik=-10)
+    + _ok(440, 150, 345, 150, "#dc2626", 4) + _t(425, 135, "çarp!", 16, "#dc2626", True)
+    + _t(100, 226, "pet: sabit ✓", 13, "#16a34a", True) + _t(285, 226, "termos: sallanır ✗", 13, "#dc2626", True)
+    + '</svg>')
+
+SVG["bulgu"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bulgudan karara: test sonucu ve değişiklik">'
+    + '<rect x="15" y="12" width="440" height="206" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + '<line x1="15" y1="50" x2="455" y2="50" stroke="#111" stroke-width="3"/><line x1="225" y1="12" x2="225" y2="218" stroke="#111" stroke-width="2"/>'
+    + _t(120, 38, "ne oldu?", 16, "#111", True) + _t(340, 38, "ne yapacağım?", 16, "#111", True)
+    + "".join(_t(28, 88 + i * 52, a, 14, c, False, "start") + _t(238, 88 + i * 52, b, 14, "#111", False, "start")
+              for i, (a, b, c) in enumerate((("✓ termos sığdı", "aynı kalsın", "#16a34a"),
+                                             ("✗ termos sallandı", "bardak 100 derin", "#dc2626"),
+                                             ("✗ parmak sığmadı", "önüne parmak oyuğu", "#dc2626"))))
+    + '</svg>')
+
+SVG["sigma_ust"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üstten: üç şişe de bardağa sığıyor">'
+    + "".join(f'<circle cx="{x}" cy="105" r="62" fill="#fde68a" stroke="#111" stroke-width="3"/>'
+              f'<circle cx="{x}" cy="105" r="56" fill="#fff" stroke="#111" stroke-width="3"/>'
+              f'<circle cx="{x}" cy="105" r="{c * 0.62:.1f}" fill="{f}" stroke="{cl}" stroke-width="3"/>'
+              + _t(x, 112, str(c), 17, cl, True) + _t(x, 200, "✓", 26, "#16a34a", True)
+              for x, (t, c, b, f, cl, _) in zip((85, 235, 385), _SISELER27))
+    + _t(235, 225, "üstten: üçü de sığdı", 13, "#7d746a", True)
+    + '</svg>')
+
+SVG["parmak"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üstten: termos ile bardak arasında parmak sığmıyor">'
+    + _parmak_ust(150, 112, 1.75)
+    + _t(330, 80, "boşluk: 2,5 mm", 16, "#111", True) + _t(330, 108, "parmak: ~15 mm", 16, "#c2410c", True)
+    + _t(330, 140, "kavramak zor ✗", 16, "#dc2626", True)
+    + '</svg>')
+
+
+def _s31(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    k = 0.88
+    uc = lambda r=("#fde68a",) * 3, **kw: "".join(_test_yan(x, 312, k, i, renk=r[i], **kw) for i, x in enumerate((60, 250, 440)))
+    return {
+        "ac": s13["ac"],
+        "plan": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                    '<line x1="30" y1="75" x2="610" y2="75" stroke="#111" stroke-width="4"/><line x1="300" y1="20" x2="300" y2="320" stroke="#111" stroke-width="3"/>' +
+                    _t(165, 58, "soru", 20, "#111", True) + _t(455, 58, "geçme ölçütü", 20, "#111", True) +
+                    "".join(_t(48, 130 + i * 70, a, 19, "#111", False, "start") + _t(318, 130 + i * 70, b, 19, "#16a34a", False, "start")
+                            for i, (a, b) in enumerate((("1. Termos sığıyor mu?", "bardağa değmeden girer"),
+                                                        ("2. Uzun şişe devrilir mi?", "bardak ≥ boy ÷ 3"),
+                                                        ("3. Kolay çıkarılıyor mu?", "parmaklar kavrar")))),
+                    alt="Test planı"),
+        "ac2": svg(G + '<rect x="30" y="20" width="350" height="44" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                   _t(48, 50, "Buyuk Proje - Prototip", 22, "#111", True, "start") + _ok(450, 42, 390, 42, "#16a34a", 6) +
+                   _t(520, 50, "aç", 20, "#16a34a", True) + _yuva(220, 300, 1.3, "yan", kelepce=True, delik=True, numara=True, lw=3),
+                   alt="Prototipi açmak"),
+        "siseler": svg(G + "".join(_sise_on(x, 312, c, b, k, t, f, cl, 4) for (t, c, b, f, cl, _), x in zip(_SISELER27, (90, 280, 470))) +
+                       _t(320, 40, "Ctrl + C → Ctrl + V", 22, "#16a34a", True), alt="Şişeleri yapıştırmak"),
+        "cogalt": svg(G + "".join(_yuva(x, 312, k, "yan", lw=3) for x in (60, 250, 440)) +
+                      _t(320, 60, "Ctrl + D, Shift + → (15 kez)", 22, "#16a34a", True) + _t(320, 92, "üç prototip yan yana", 18, "#7d746a"),
+                      alt="Prototipi çoğaltmak"),
+        "yerles": svg(G + uc() + _t(320, 40, "her şişe bir bardağa, 4 yukarı", 20, "#16a34a", True), alt="Şişeleri yerleştirmek"),
+        "sigma": _ust("".join(f'<circle cx="{x}" cy="170" r="{50 * 1.2:.1f}" fill="#fde68a" stroke="#111" stroke-width="4"/>'
+                              f'<circle cx="{x}" cy="170" r="{45 * 1.2:.1f}" fill="#fff" stroke="#111" stroke-width="4"/>'
+                              f'<circle cx="{x}" cy="170" r="{c / 2 * 1.2:.1f}" fill="{f}" stroke="{cl}" stroke-width="4"/>' +
+                              _t(x, 177, str(c), 20, cl, True) + _t(x, 262, "✓", 30, "#16a34a", True)
+                              for x, (t, c, b, f, cl, _) in zip((150, 320, 490), _SISELER27)), "üstten: üçü de sığdı"),
+        "olcum": svg(G + uc() + "".join(f'<line x1="{x - 12}" y1="{312 - (b / 3 + 4) * k:.1f}" x2="{x + 100 * k + 12:.1f}" y2="{312 - (b / 3 + 4) * k:.1f}" stroke="{cl}" stroke-width="4"/>'
+                                         for x, (t, c, b, f, cl, _) in zip((60, 250, 440), _SISELER27)) +
+                     _t(45, 40, "boy ÷ 3 (bardak 70)", 18, "#111", True, "start") + _t(45, 66, "200 → 67 ✓", 17, "#1d4ed8", True, "start") +
+                     _t(45, 90, "250 → 83 ✗", 17, "#15803d", True, "start") + _t(45, 114, "260 → 87 ✗", 17, "#dc2626", True, "start"),
+                     alt="Üçte bir kuralı"),
+        "parmak": _ust(_parmak_ust(220, 160, 2.3, 4) + _t(480, 120, "boşluk 2,5 mm", 20, "#111", True) +
+                       _t(480, 150, "parmak ~15 mm", 20, "#c2410c", True) + _t(480, 185, "✗", 30, "#dc2626", True), "üstten: parmak sığıyor mu?"),
+        "renk": svg(G + uc(("#86efac", "#fca5a5", "#fca5a5")) + _t(320, 40, "geçti: yeşil · kaldı: kırmızı", 20, "#111", True),
+                    alt="Sonuçları renkle işaretlemek"),
+        "tablo": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                     '<line x1="30" y1="75" x2="610" y2="75" stroke="#111" stroke-width="4"/><line x1="320" y1="20" x2="320" y2="320" stroke="#111" stroke-width="3"/>' +
+                     _t(175, 58, "ne oldu?", 20, "#111", True) + _t(465, 58, "ne yapacağım?", 20, "#111", True) +
+                     "".join(_t(48, 130 + i * 70, a, 19, c, False, "start") + _t(338, 130 + i * 70, b, 19, "#111", False, "start")
+                             for i, (a, b, c) in enumerate((("✓ üç şişe de sığdı", "aynı kalsın", "#16a34a"),
+                                                            ("✗ uzun şişeler sallandı", "bardak 100 derin", "#dc2626"),
+                                                            ("✗ parmak sığmadı", "önüne parmak oyuğu", "#dc2626")))),
+                     alt="Test tablosu"),
+        "matris": svg(_matris(60, 20, 520, 300, ["kelepçe sağlam", "termos sallanıyor", "kalın masa olursa?", "daha derin bardak"], 6, None, 22),
+                      alt="Arkadaşınla geri bildirim matrisi"),
+        "liste": svg('<rect x="80" y="20" width="480" height="300" rx="12" fill="#fff" stroke="#b45309" stroke-width="6"/>' +
+                     _t(110, 70, "Prototip günlüğüm: v2 için", 22, "#b45309", True, "start") +
+                     "".join(_t(110, 130 + i * 55, a, 20, "#111", False, "start")
+                             for i, a in enumerate(("1. bardağı 100 mm derin yap", "2. önüne parmak oyuğu aç",
+                                                    "3. plakayı da 30 uzat (140)", "4. kelepçe aynı kalsın"))) +
+                     "",
+                     alt="v2 listesi"),
+    }
+
+
+def _ses31():
+    return {"tasarim-31": {
+        "course": "tasarim", "no": 31,
+        "title": "Test Etme ve İlk Geri Bildirimler",
+        "aim": "Prototipi bir test planıyla denemek: her test için bir soru ve geçme ölçütü yazmak, sonuçları ölçerek ve en zor "
+               "durumla kontrol etmek, arkadaştan geri bildirim almak ve bulgulardan bir sonraki sürüm için değişiklik listesi "
+               "çıkarmak; Tinkercad'de prototipi üç şişeyle test etmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Canva yerine test tablosu ve geri bildirim matrisi A4'e hazırlanır; testler Tinkercad'de "
+                    "prototip ve şişe modelleriyle yapılır.",
+        "backup": "Tinkercad açılmazsa prototip ve üç şişe A4'e yandan, aynı ölçekte çizilir; üçte bir kuralı hesaplanır, test "
+                  "tablosu ve geri bildirim matrisi aynen doldurulur.",
+        "notebook": {
+            "kazanim": "Prototipini bir test planıyla dener. Sonuçları ölçerek ve geri bildirimle değerlendirir, bir sonraki "
+                       "sürüm için ne değiştireceğini belirler.",
+            "etkinlik": "Test planı, sayıyla test, en zor durum ve bulgudan karara konuşuldu. Tinkercad'de prototip üç şişeyle "
+                        "sığma, derinlik ve kavrama açısından test edildi; sonuçlar test tablosuna ve geri bildirim matrisine yazıldı.",
+        },
+        "yol": ("4. yılda projelerini test planıyla deneyecek. Bugün ölçütle test etmeyi ve sonuçtan karar çıkarmayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Prototipin gerçekten işe yarıyor mu?",
+             "lead": "Prototipimiz hazır: bardak, plaka, kelepçe, delik ve numara. Ekranda iyi görünüyor. Peki Can'ın, Elif'in ve "
+                     "Zeynep'in şişeleriyle gerçekten işe yarıyor mu?",
+             "question": "Prototipinin işe yaradığından nasıl emin olursun?",
+             "link": "16. haftada kullanıcı testi yaptık, 17. haftada geri bildirim matrisini kullandık. Bugün ikisini büyük "
+                     "projede birleştiriyoruz.",
+             "svg": SVG["test_uc"]},
+            {"kind": "kavram", "no": 1, "name": "Test Planı",
+             "definition": "Test planı, prototipte neyi deneyeceğimizi önceden yazdığımız listedir. Her satırda bir soru ve bir "
+                           "geçme ölçütü olur. Ölçüt, sonucun ✓ mi ✗ mi olduğuna karar vermemizi sağlar.",
+             "examples": ["Soru: Termos sığıyor mu? Ölçüt: termos bardağa değmeden girer.",
+                          "Ölçüt yoksa biri “iyi” der, biri “kötü” der; karar çıkmaz."],
+             "ask": "“Kolay çıkarılıyor mu?” sorusu için nasıl bir ölçüt yazarsın?", "svg": SVG["test_plan"]},
+            {"kind": "kavram", "no": 2, "name": "Sayıyla Test",
+             "definition": "Bazı sonuçları gözle değil sayıyla kontrol ederiz: ölçeriz, hesaplarız, karşılaştırırız. Sayı, "
+                           "tahmini bitirir.",
+             "examples": ["Uzun şişe için kural: bardak, şişe boyunun en az üçte biri kadar derin olmalı. Termos 260 mm: "
+                          "260 ÷ 3 ≈ 87. Bardak 70 mm: ✗.",
+                          "Pay: 90 − 85 = 5 mm, her yanda 2,5 mm. Termos sığar ama parmak sığmaz."],
+             "ask": "Can'ın pet şişesi 200 mm. Bardak en az kaç mm derin olmalı?", "svg": SVG["ucte_bir"]},
+            {"kind": "kavram", "no": 3, "name": "En Zor Durum",
+             "definition": "Prototipi yalnız kolay durumda değil, en zor durumda da deneriz: en büyük eşya, en uzun şişe, "
+                           "sıraya çarpan bir dirsek. Tasarım en zor durumda da çalışmalı.",
+             "examples": ["En kalın ve en uzun şişe Zeynep'in termosu; testleri onunla da yaparız.",
+                          "Sıraya hafifçe çarpınca pet şişe yerinde kaldı, uzun termos sallandı."],
+             "ask": "Ayakkabı rafını denerken neden en büyük ayakkabıyı da koyarız?", "svg": SVG["en_zor"]},
+            {"kind": "kavram", "no": 4, "name": "Bulgudan Karara",
+             "definition": "Test sonuçlarını bir tabloya yazarız: ne oldu, ne yapacağız. ✗ alan her satır gelecek sürüm için bir "
+                           "iş olur. ✓ alan parçayı boşuna değiştirmeyiz.",
+             "examples": ["Termos sallandı → bardağı 100 mm derin yap.",
+                          "Parmak sığmadı → bardağın önüne parmak oyuğu aç."],
+             "ask": "Testte ✓ alan bir parçayı neden değiştirmeyiz?", "svg": SVG["bulgu"]},
+            {"kind": "video", "title": "Mert Test Ediyor",
+             "note": "İzlerken bakın: Mert hangi testleri yaptı, hangileri ✗ aldı?",
+             "ask": "Termos neden sallandı?"},
+            {"kind": "gorev", "no": 1, "title": "Test Planı ve Şişe Testi",
+             "steps": ["A4'e test planını yaz: üç soru ve geçme ölçütleri.",
+                       "“Buyuk Proje - Prototip”i aç, üç şişeyi Kullanici tasarımından yapıştır.",
+                       "Prototipi Ctrl + D ile iki kez çoğalt, yan yana diz.",
+                       "Her şişeyi bir bardağa koy (4 yukarı) ve üstten bak.",
+                       "Test 1'in sonucunu yaz: hepsi sığdı mı?"],
+             "svg": SVG["sigma_ust"],
+             "note": "Kendi kullanıcılarının şişe ölçüleri farklıysa onlarla test et."},
+            {"kind": "gorev", "no": 2, "title": "Ölç, Dene, Karar Ver",
+             "steps": ["Test 2: Ruler ile şişe boylarını ölç, üçte bir kuralını hesapla.",
+                       "Test 3: üstten bak; termos ile bardak arasında parmak sığar mı?",
+                       "Geçen prototipi yeşile, kalanı kırmızıya boya.",
+                       "Sıra arkadaşın prototipini incelesin, geri bildirim matrisini doldursun.",
+                       "Test tablosunu ve v2 için değişiklik listeni yaz."],
+             "svg": SVG["parmak"],
+             "note": "✓ alan parçayı değiştirme; yalnız ✗ alanları listeye yaz."},
+            {"kind": "kontrol",
+             "items": ["Test planımda her testin bir sorusu ve ölçütü var.",
+                       "Sonuçları ölçerek ve hesaplayarak kontrol ettim.",
+                       "Prototipimi en zor durumla, en büyük şişeyle de denedim.",
+                       "✗ alan her test için ne değiştireceğimi yazdım."],
+             "extra": "Erken bitirdiysen: dördüncü bir test ekle: kelepçe 30 mm kalın bir masaya takılır mı? Ölçütünü ve "
+                      "sonucunu tabloya yaz."},
+            {"kind": "gunluk",
+             "question": "Testte seni en çok şaşırtan sonuç neydi? Prototipinde neyi değiştireceksin?",
+             "closing": "Son söz: Tahmin etme, test et."},
+        ],
+        "kahoot": {"title": "Oturum 31 - Test Etme ve Geri Bildirim", "count": 20, "url": ""},
+        "video": "assets/tasarim-31-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr31(svg, box, grid, HANDLE, _ust):
+    s = _s31(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-31": {
+        "title": "Tinkercad'de Prototip Testi",
+        "intro": "Bugün prototipini üç şişeyle test edeceksin. Önce bir test planı yazacak, sonra ölçecek, hesaplayacak ve "
+                 "arkadaşından geri bildirim alacaksın. Sonunda v2 için bir değişiklik listen olacak. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Test planı",
+             "d": "A4'e iki sütunlu tablo çiz: soru ve geçme ölçütü. Üç satır yaz: 1. Termos sığıyor mu? (bardağa değmeden "
+                  "girer) 2. Uzun şişe devrilir mi? (bardak ≥ şişe boyu ÷ 3) 3. Kolay çıkarılıyor mu? (parmaklar kavrar).",
+             "stuck": "Ölçüt, sonuca ✓ ya da ✗ diye karar verdirecek kadar açık olmalı.",
+             "svg": s["plan"]},
+            {"t": "Prototipini aç",
+             "d": "Tasarımlar sayfasında “Buyuk Proje - Prototip”i aç. Sıra kenarını ve eski termosu seçip sil; test için "
+                  "yalnız gruplanmış prototip kalsın.",
+             "stuck": "Prototip yanlışlıkla silinirse hemen Ctrl + Z'ye bas.",
+             "svg": s["ac2"]},
+            {"t": "Şişeleri getir",
+             "d": "“Buyuk Proje - Kullanici” tasarımını aç, üç şişeyi seç, Ctrl + C'ye bas. Prototip tasarımına dön, "
+                  "Ctrl + V'ye bas.",
+             "stuck": "Yapıştırma olmazsa şişeleri yeniden yap: 65 × 200, 75 × 250, 85 × 260.",
+             "svg": s["siseler"]},
+            {"t": "Prototipi çoğalt",
+             "d": "Prototipi seç, Ctrl + D'ye bas ve Shift'e basılı tutup sağ oka 15 kez bas: kopya 150 sağa gider. "
+                  "Bir kez daha Ctrl + D'ye bas: üçüncü prototip de aynı aralıkla gelir.",
+             "stuck": "Üçüncüsü gelmezse araya başka bir tıklama girmiştir; yeniden kopyalayıp taşı.",
+             "svg": s["cogalt"]},
+            {"t": "Şişeleri yerleştir",
+             "d": "Her şişeyi bir bardağın içine koy: pet birinciye, matara ikinciye, termos üçüncüye. Şişeyi 4 yukarı kaldır, "
+                  "bardakla birlikte seçip Align ile ortala.",
+             "stuck": "Align'dan sonra bardak kaydıysa Ctrl + Z ile geri al, önce şişeyi seçip sonra bardağa tıkla.",
+             "svg": s["yerles"]},
+            {"t": "Test 1: Sığıyor mu?",
+             "d": "Küpte TOP'a tıkla, üstten bak. Her şişe bardağın iç duvarına değmeden duruyor mu? Sonucu test planına yaz.",
+             "stuck": "Termos bardağa değiyorsa bardağın iç deliğinin 90 olduğunu kontrol et.",
+             "svg": s["sigma"]},
+            {"t": "Test 2: Devrilir mi?",
+             "d": "Ruler ile her şişenin boyunu ölç ve 3'e böl: 200 → 67, 250 → 83, 260 → 87. Bardak 70 mm. Sonuç bardaktan "
+                  "büyükse şişe sallanır: ✗.",
+             "stuck": "Ruler'ı şişenin dibine koy, yukarı doğru çıkan sayıya bak.",
+             "svg": s["olcum"]},
+            {"t": "Test 3: Kolay çıkar mı?",
+             "d": "Üstten termosa bak. Termos ile bardak arasında her yanda yalnız 2,5 mm var. Parmağın yaklaşık 15 mm: "
+                  "termosu alttan kavrayabilir misin? Sonucu yaz.",
+             "stuck": "Kendi parmağını cetvelle ölç; kaç milimetre geldi?",
+             "svg": s["parmak"]},
+            {"t": "Renkle işaretle",
+             "d": "Bütün testlerden geçen prototipi yeşile, bir testten kalan prototipi kırmızıya boya. Böylece sonuçlar bir "
+                  "bakışta görünür.",
+             "stuck": "Gruplanmış parçanın rengi değişmiyorsa Multicolor işaretini kaldır, sonra renk seç.",
+             "svg": s["renk"]},
+            {"t": "Test tablosu",
+             "d": "A4'e ikinci tablo çiz: ne oldu, ne yapacağım. ✓ alan satıra “aynı kalsın”, ✗ alan satıra ne değiştireceğini "
+                  "yaz.",
+             "stuck": "Bir satırda iki değişiklik yazdıysan en önemlisini seç.",
+             "svg": s["tablo"]},
+            {"t": "Arkadaşınla dene",
+             "d": "Sıra arkadaşın senin prototipine baksın; sen karışma. Gördüklerini geri bildirim matrisine yazsın: "
+                  "beğendim, değiştirilmeli, sorular, fikirler. Sonra yer değiştirin.",
+             "stuck": "Arkadaşın “güzel” derse “En çok neyi değiştirirdin?” diye sor.",
+             "svg": s["matris"]},
+            {"t": "v2 listesi",
+             "d": "Prototip günlüğüne v2 için değişiklik listesini yaz: test tablosundaki ✗'lar ve matristeki önemli notlar. "
+                  "Gelecek hafta bu listeyle v2'yi yapacaksın.",
+             "stuck": "Listede en fazla dört madde olsun; en büyük sorun en üstte.",
+             "svg": s["liste"]},
+        ],
+        "video": "assets/tasarim-31-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -5675,6 +5980,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses28())
     SESSIONS.update(_ses29())
     SESSIONS.update(_ses30())
+    SESSIONS.update(_ses31())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -5693,3 +5999,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr28(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr29(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr30(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr31(svg, box, grid, HANDLE, _ust))

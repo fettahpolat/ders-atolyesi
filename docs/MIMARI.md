@@ -1446,8 +1446,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-30): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-30; html'nin
+- Tasarım 13 ve sonrası (şimdilik 13-31): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-31; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1493,6 +1493,15 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 31: Test Etme ve İlk Geri Bildirimler** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (test planı: soru + geçme ölçütü, sayıyla test,
+  en zor durum, bulgudan karara; 16. haftanın kullanıcı testine ve 17. haftanın geri bildirim matrisine bağlanır),
+  45 sn "Mert Test Ediyor" videosu, Tinkercad'de prototipin üç kopyası ve üç şişeyle (65 × 200, 75 × 250, 85 × 260)
+  sığma testi (TOP), Ruler ile üçte bir kuralı (200 → 67 ✓, 250 → 83 ✗, 260 → 87 ✗; bardak 70), üstten parmak
+  testi (boşluk 2,5 mm), yeşil/kırmızı işaretleme, A4 test tablosu, arkadaşla geri bildirim matrisi ve v2 listesi
+  (`_test_yan`, `_parmak_ust`; 13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), konu kontrolü, defter metni.
+  Yıllık plandaki Canva yerine tablo ve matris A4'e uyarlandı. Öğretmen notu gizli dosyada ve veritabanında (8).
 
 - **2026-12-20** · **Tasarım Oturum 30: Prototip Üretimi: Detaylar ve İşlevsellik** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (işlev, kelepçe ve ölçü, ayrıntılar, kolay ve

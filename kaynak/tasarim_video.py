@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1376,7 +1376,91 @@ def v30_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad)}
+# ---------------------------------------------------------------- 31
+
+def _ust3(cy, k, tik=True):
+    s = ""
+    for x, (t, c, b, f, cl, _) in zip((340, 640, 940), _SISELER27):
+        s += (daire(x, cy, 50 * k, "#111", 5, "#fde68a") + daire(x, cy, 45 * k, "#111", 5, BG) +
+              daire(x, cy, c / 2 * k, cl, 5, f) + tx(x, cy + 12, str(c), 34, cl, True))
+    return s
+
+
+def _tikler3(y):
+    return "".join(tx(x, y, "✓", 54, "#16a34a", True) for x in (340, 640, 940))
+
+
+def v31_hikaye():
+    zem = cizgi(80, 520, 1200, 520, "#8a8378", 4)
+    tablo = lambda satir: (kutu(200, 60, 880, 400, "#111", 6, "#fff", None, 14) + cizgi(200, 130, 1080, 130, "#111", 4) +
+                           cizgi(650, 60, 650, 460, "#111", 3) + satir)
+    return [
+        (S, [(0, baslik("Mert", "Test Ediyor")),
+             (1, "".join(_test_yan(x, 545, 0.8, i, bg=BG) for i, x in enumerate((400, 600, 800))))],
+         "Prototip hazır. Ama Can'ın, Elif'in ve Zeynep'in\nşişeleriyle gerçekten işe yarıyor mu?"),
+        (S, [(0, tablo(tx(425, 108, "soru", 32, "#111", True) + tx(865, 108, "geçme ölçütü", 32, "#111", True))),
+             (0.6, tx(230, 210, "1. Termos sığıyor mu?", 30, "#111", False, "start")), (0.9, tx(675, 210, "bardağa değmeden girer", 30, "#16a34a", False, "start")),
+             (1.5, tx(230, 310, "2. Uzun şişe devrilir mi?", 30, "#111", False, "start")), (1.8, tx(675, 310, "bardak ≥ şişe boyu ÷ 3", 30, "#16a34a", False, "start")),
+             (2.4, tx(230, 410, "3. Kolay çıkarılıyor mu?", 30, "#111", False, "start")), (2.7, tx(675, 410, "parmaklar şişeyi kavrar", 30, "#16a34a", False, "start"))],
+         "Önce bir test planı yazdı:\nüç soru ve her birinin geçme ölçütü."),
+        (S, [(0, tx(640, 70, "TEST 1: SIĞIYOR MU?", 34, "#111", True)), (0.3, _ust3(280, 2.4)),
+             (1.4, tx(340, 470, "✓", 54, "#16a34a", True)), (1.9, tx(640, 470, "✓", 54, "#16a34a", True)),
+             (2.4, tx(940, 470, "✓", 54, "#16a34a", True))],
+         "Test 1: Üç şişeyi de bardağa koydu.\nHepsi duvara değmeden sığdı."),
+        (S, [(0, zem), (0, tx(640, 60, "TEST 2: DEVRİLİR Mİ?", 34, "#111", True)),
+             (0.2, _test_yan(260, 520, 1.4, 2, bg=BG, lw=4)),
+             (1.2, '<rect x="200" y="80" width="440" height="460" fill="#fbfaf5"/>'), (1.2, zem),
+             (1.2, _test_yan(260, 520, 1.4, 2, egik=-10, bg=BG, lw=4)),
+             (1.0, ok(640, 380, 450, 380, "#dc2626", 7)), (1.1, tx(560, 360, "çarp!", 30, "#dc2626", True)),
+             (2.0, tx(930, 260, "260 ÷ 3 ≈ 87", 38, "#111", True)), (2.4, tx(930, 320, "bardak: 70", 34, "#b45309", True)),
+             (2.8, tx(930, 390, "sallanıyor ✗", 38, "#dc2626", True))],
+         "Test 2: Sıraya hafifçe çarpınca uzun termos sallandı.\nHesapladı: 260 ÷ 3 ≈ 87, bardak ise 70 mm."),
+        (S, [(0, tx(640, 60, "TEST 3: KOLAY ÇIKAR MI?", 34, "#111", True)), (0.3, _parmak_ust(420, 310, 3.6, 5, BG)),
+             (1.2, tx(900, 240, "Zeynep:", 30, "#111", True)), (1.5, tx(900, 285, "“Parmağım girmiyor!”", 30, "#c2410c", True)),
+             (2.3, tx(900, 360, "boşluk 2,5 mm ✗", 34, "#dc2626", True))],
+         "Test 3: Zeynep termosu çıkarmak istedi.\nParmakları bardağa sığmadı; termosu zor kavradı."),
+        (S, [(0, tablo(tx(425, 108, "ne oldu?", 32, "#111", True) + tx(865, 108, "ne yapacağım?", 32, "#111", True))),
+             (0.4, tx(230, 210, "✓ hepsi sığdı", 30, "#16a34a", False, "start")), (0.6, tx(675, 210, "aynı kalsın", 30, "#111", False, "start")),
+             (1.0, tx(230, 310, "✗ termos sallandı", 30, "#dc2626", False, "start")), (1.2, tx(675, 310, "bardak 100 derin", 30, "#111", False, "start")),
+             (1.6, tx(230, 410, "✗ parmak sığmadı", 30, "#dc2626", False, "start")), (1.8, tx(675, 410, "önüne parmak oyuğu", 30, "#111", False, "start")),
+             (2.6, tx(640, 530, "Tahmin etme, test et.", 42, "#16a34a", True))],
+         "Mert'in sözü: Tahmin etme, test et.\nGelecek hafta bu listeyle v2'yi yapacak."),
+    ]
+
+
+def v31_tinkercad():
+    zem = cizgi(120, 500, 1160, 500, "#8a8378", 4)
+    uc = lambda r=("#fde68a",) * 3: "".join(_test_yan(x, 500, 1.2, i, renk=r[i], bg=BG, lw=4) for i, x in enumerate((240, 560, 880)))
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Prototip Testi", "üç şişe + Ruler + renk"))],
+         "Prototipi üç şişeyle test edeceğiz."),
+        (S, [(0, tx(640, 45, "1. ŞİŞELER VE KOPYALAR", 30, "#111", True)), (0, zem),
+             (0.3, _yuva(240, 500, 1.2, "yan", lw=4, bg=BG)), (0.9, _yuva(560, 500, 1.2, "yan", lw=4, bg=BG)),
+             (1.3, _yuva(880, 500, 1.2, "yan", lw=4, bg=BG)), (0.9, tx(640, 100, "Ctrl + D, Shift + → (15 kez)", 28, "#16a34a", True)),
+             (2.2, uc()), (2.4, tx(640, 140, "Ctrl + C → Ctrl + V: şişeler, 4 yukarı", 28, "#16a34a", True))],
+         "Prototipi iki kez çoğalt. Kullanici tasarımından\nşişeleri yapıştır, her birini bir bardağa koy."),
+        (S, [(0, tx(640, 45, "2. TEST 1: SIĞIYOR MU? (TOP)", 30, "#111", True)), (0.3, _ust3(260, 2.4)), (1.6, _tikler3(450))],
+         "Küpte TOP'a tıkla, üstten bak.\nHer şişe bardağa değmeden duruyor mu?"),
+        (S, [(0, tx(640, 45, "3. TEST 2: RULER İLE ÖLÇ", 30, "#111", True)), (0, zem), (0, uc()),
+             (0.8, "".join(cizgi(x - 15, 500 - (b / 3 + 4) * 1.2, x + 135, 500 - (b / 3 + 4) * 1.2, cl, 6)
+                           for x, (t, c, b, f, cl, _) in zip((240, 560, 880), _SISELER27))),
+             (1.4, tx(70, 120, "200 ÷ 3 ≈ 67 ✓", 28, "#1d4ed8", True, "start")),
+             (1.8, tx(70, 165, "250 ÷ 3 ≈ 83 ✗", 28, "#15803d", True, "start")),
+             (2.2, tx(70, 210, "260 ÷ 3 ≈ 87 ✗", 28, "#dc2626", True, "start")),
+             (2.6, tx(70, 255, "bardak: 70", 28, "#b45309", True, "start"))],
+         "Ruler ile şişe boylarını ölç ve 3'e böl.\nSonuç 70'ten büyükse şişe sallanır: ✗."),
+        (S, [(0, tx(640, 45, "4. TEST 3: PARMAK SIĞAR MI?", 30, "#111", True)), (0.3, _parmak_ust(420, 300, 3.6, 5, BG)),
+             (1.2, tx(900, 260, "boşluk: 2,5 mm", 32, "#111", True)), (1.6, tx(900, 310, "parmak: ~15 mm", 32, "#c2410c", True)),
+             (2.2, tx(900, 380, "✗", 60, "#dc2626", True))],
+         "Üstten termosa bak. Arada her yanda 2,5 mm var.\nParmağın sığar mı? Sonucu yaz."),
+        (S, [(0, tx(640, 45, "5. RENK + TEST TABLOSU", 30, "#111", True)), (0, zem), (0, uc()),
+             (0.8, uc(("#86efac", "#fca5a5", "#fca5a5"))), (1.2, tx(640, 100, "geçti: yeşil · kaldı: kırmızı", 30, "#111", True)),
+             (2.2, tx(640, 150, "A4: ne oldu? → ne yapacağım?", 30, "#16a34a", True))],
+         "Geçeni yeşile, kalanı kırmızıya boya.\nTest tablosunu ve v2 listesini A4'e yaz."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])
