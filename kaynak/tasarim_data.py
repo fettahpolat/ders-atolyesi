@@ -4689,6 +4689,327 @@ def _ogr27(svg, box, grid, HANDLE, _ust):
 
 
 
+# ---------------------------------------------------------------- TASARIM 28
+def _taslak28(x, yb, k=1.0, tur="A", fill=None, lw=4):
+    """Önden 3B taslaklar (gerçek ölçü, mm). A: kenar askısı, B: ağır tabanlı stand, C: monitör arkası cep."""
+    def r(xx, zz, w, h, f, c="#111"):
+        return (f'<rect x="{x + xx * k:.1f}" y="{yb - (zz + h) * k:.1f}" width="{w * k:.1f}" height="{h * k:.1f}" '
+                f'fill="{f}" stroke="{c}" stroke-width="{lw}"/>')
+    if tur == "A":
+        f = fill or "#fde68a"
+        return r(27.5, 0, 40, 110, "#d6d3d1") + r(0, 0, 95, 70, f)
+    if tur == "B":
+        f = fill or "#bfdbfe"
+        return r(0, 0, 140, 15, "#d6d3d1") + r(22.5, 15, 95, 80, f)
+    f = fill or "#e9d5ff"
+    return r(0, 0, 100, 120, f)
+
+
+_FIKIR28 = (("A", "kenar askısı", "#b45309"), ("B", "ağır tabanlı stand", "#1d4ed8"), ("C", "monitör arkası cep", "#7c3aed"))
+_PUAN28 = (("klavyeden uzak", (2, 0, 2)), ("devrilmez", (2, 2, 1)), ("termos sığar", (2, 2, 0)), ("kolay alınır", (1, 2, 1)))
+
+
+def _puan_tablo(x, y, w, satir_h=34, size=15, vurgu=True, dolu=4):
+    """İhtiyaç × fikir puan tablosu (0-1-2). dolu: kaç satır doldurulmuş."""
+    sol = w * 0.46
+    sw = (w - sol) / 3
+    n = len(_PUAN28) + 2
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{n * satir_h}" fill="#fff" stroke="#111" stroke-width="4"/>'
+    for i in range(1, n):
+        s += f'<line x1="{x}" y1="{y + i * satir_h}" x2="{x + w}" y2="{y + i * satir_h}" stroke="#111" stroke-width="{3 if i in (1, n - 1) else 1.5}"/>'
+    for j in range(3):
+        s += f'<line x1="{x + sol + j * sw:.1f}" y1="{y}" x2="{x + sol + j * sw:.1f}" y2="{y + n * satir_h}" stroke="#111" stroke-width="2"/>'
+    ty = lambda i: y + i * satir_h + satir_h * 0.68
+    s += _t(x + 10, round(ty(0), 1), "ihtiyaç", size, "#111", True, "start")
+    for j, (h, _, c) in enumerate(_FIKIR28):
+        s += _t(round(x + sol + (j + 0.5) * sw, 1), round(ty(0), 1), h, size + 1, c, True)
+    top = [0, 0, 0]
+    for i, (ad, p) in enumerate(_PUAN28):
+        s += _t(x + 10, round(ty(i + 1), 1), ad, size, "#111", False, "start")
+        if i < dolu:
+            for j in range(3):
+                top[j] += p[j]
+                s += _t(round(x + sol + (j + 0.5) * sw, 1), round(ty(i + 1), 1), str(p[j]), size, "#111")
+    s += _t(x + 10, round(ty(n - 1), 1), "toplam", size, "#111", True, "start")
+    if dolu >= len(_PUAN28):
+        for j in range(3):
+            s += _t(round(x + sol + (j + 0.5) * sw, 1), round(ty(n - 1), 1), str(top[j]), size + 1, "#16a34a" if j == 0 else "#111", True)
+        if vurgu:
+            s += (f'<rect x="{x + sol + 3:.1f}" y="{y + 3}" width="{sw - 6:.1f}" height="{n * satir_h - 6}" fill="none" '
+                  f'stroke="#16a34a" stroke-width="4" stroke-dasharray="10 7"/>')
+    return s
+
+
+def _eskiz_kagit(x, y, w, h, size=14, cizim=True):
+    """A4'ü üçe bölünmüş eskiz kâğıdı: her bölmede bir fikir çizimi ve adı."""
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>'
+    s += "".join(f'<line x1="{x + w * i / 3:.1f}" y1="{y}" x2="{x + w * i / 3:.1f}" y2="{y + h}" stroke="#cfc6b8" stroke-width="3"/>' for i in (1, 2))
+    k = min(w / 3 / 170, h / 190)
+    for j, ((h_, _, c), ad) in enumerate(zip(_FIKIR28, ("kenar askısı", "ağır stand", "monitör cebi"))):
+        cx = x + w * (j + 0.5) / 3
+        s += _t(round(x + w * j / 3 + 10, 1), y + size + 8, h_, size + 4, c, True, "start")
+        if cizim:
+            tw = (95, 140, 100)[j] * k
+            s += _taslak28(cx - tw / 2, y + h - size * 2.6, k, h_, lw=3)
+        s += _t(round(cx, 1), round(y + h - size * 0.9, 1), ad, size, c, True)
+    return s
+
+
+SVG["fikir_uretmek"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Önce çok fikir, sonra seçim">'
+    + "".join(f'<rect x="{x}" y="{y}" width="110" height="46" rx="10" fill="#fef9c3" stroke="#a16207" stroke-width="3"/>'
+              + _t(x + 55, y + 29, a, 14, "#111", True)
+              for (x, y), a in zip(((20, 25), (150, 15), (20, 90), (150, 85), (20, 155), (150, 160)),
+                                   ("kenar askısı", "ağır stand", "monitör cebi", "duvar rafı", "şişe kılıfı", "yer tutacağı")))
+    + _ok(280, 115, 345, 115, "#16a34a", 5)
+    + '<rect x="355" y="85" width="100" height="60" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>'
+    + _t(405, 112, "en iyisini", 14, "#16a34a", True) + _t(405, 132, "seç", 14, "#16a34a", True)
+    + '</svg>')
+
+SVG["eskiz"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Etiketli hızlı eskiz">'
+    + '<rect x="20" y="15" width="430" height="200" rx="10" fill="#fff" stroke="#111" stroke-width="4"/>'
+    + '<path d="M 230 40 L 228 170" stroke="#111" stroke-width="3" fill="none"/>'
+    + '<path d="M 228 170 L 300 172" stroke="#111" stroke-width="3" fill="none"/>'
+    + '<path d="M 140 105 Q 138 175 185 176 Q 228 176 226 105" fill="#fde68a" stroke="#111" stroke-width="3"/>'
+    + '<ellipse cx="183" cy="104" rx="43" ry="10" fill="#fff" stroke="#111" stroke-width="3"/>'
+    + '<rect x="228" y="40" width="85" height="14" fill="#d6d3d1" stroke="#111" stroke-width="3"/>'
+    + _ok(95, 70, 150, 120, "#dc2626", 3) + _t(70, 62, "halka", 15, "#dc2626", True)
+    + _ok(380, 60, 318, 50, "#dc2626", 3) + _t(395, 82, "sıraya", 15, "#dc2626", True) + _t(395, 100, "takılır", 15, "#dc2626", True)
+    + _ok(95, 175, 140, 160, "#dc2626", 3) + _t(70, 195, "şişe girer", 15, "#dc2626", True)
+    + '</svg>')
+
+SVG["fikir_secmek"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Fikirleri ihtiyaç listesine göre puanlamak">'
+    + _puan_tablo(40, 10, 390, 34, 15) + '</svg>')
+
+SVG["taslak_3b"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üç fikrin Tinkercad’de hızlı taslakları ve termos">'
+    + '<line x1="20" y1="200" x2="450" y2="200" stroke="#8a8378" stroke-width="3"/>'
+    + _taslak28(30, 200, 0.62, "A") + _taslak28(130, 200, 0.62, "B") + _taslak28(255, 200, 0.62, "C")
+    + _sise_on(360, 200, 85, 260, 0.62, "termos", "#fecaca", "#dc2626")
+    + _t(59, 224, "A", 16, "#b45309", True) + _t(173, 224, "B", 16, "#1d4ed8", True) + _t(286, 224, "C", 16, "#7c3aed", True)
+    + _t(386, 224, "termos", 14, "#dc2626", True)
+    + '</svg>')
+
+SVG["eskiz_kagidi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üç fikrin eskizleri">'
+    + _eskiz_kagit(20, 15, 430, 200, 13) + '</svg>')
+
+
+def _s28(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    k = 1.1
+    A = lambda f=None: _taslak28(60, 300, k, "A", f)
+    B = lambda f=None: _taslak28(215, 300, k, "B", f)
+    C = lambda f=None: _taslak28(410, 300, k, "C", f)
+    T = _sise_on(535, 300, 85, 260, k, "termos", "#fecaca", "#dc2626")
+    harf = lambda: (_t(112, 330, "A", 22, "#b45309", True) + _t(292, 330, "B", 22, "#1d4ed8", True) +
+                    _t(465, 330, "C", 22, "#7c3aed", True))
+    return {
+        "ac": s13["ac"],
+        "yeni": svg(G + '<rect x="30" y="20" width="330" height="44" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                    _t(48, 50, "Buyuk Proje - Fikirler", 22, "#111", True, "start") + _ok(440, 42, 370, 42, "#16a34a", 6) +
+                    _t(520, 50, "yeni ad", 20, "#16a34a", True), alt="Yeni tasarımın adı"),
+        "fikirler": svg('<rect x="30" y="20" width="580" height="300" rx="12" fill="#fff" stroke="#111" stroke-width="6"/>' +
+                        _t(55, 70, "Üç fikrim", 24, "#a16207", True, "start") +
+                        "".join(_t(55, 130 + i * 60, f"{h}: {ad}", 22, c, True, "start") for i, (h, ad, c) in enumerate(_FIKIR28)),
+                        alt="Üç fikir"),
+        "eskiz": svg(_eskiz_kagit(30, 20, 580, 300, 18), alt="Üç eskiz"),
+        "A": svg(G + A() + _t(380, 120, "A: kenar askısı", 22, "#b45309", True) +
+                 _t(380, 160, "Cylinder 95 × 95 × 70", 18, "#111") + _t(380, 188, "Box 40 × 6 × 110", 18, "#111"),
+                 alt="Taslak A"),
+        "B": svg(G + A() + B() + _t(470, 120, "B: ağır tabanlı stand", 20, "#1d4ed8", True) +
+                 _t(470, 156, "taban 140 × 140 × 15", 18, "#111") + _t(470, 184, "Cylinder 95 × 95 × 80", 18, "#111"),
+                 alt="Taslak B"),
+        "C": svg(G + A() + B() + C() + _t(520, 90, "C: monitör", 20, "#7c3aed", True) + _t(520, 116, "arkası cep", 20, "#7c3aed", True) +
+                 _t(520, 150, "Box 100 × 40 × 120", 17, "#111"), alt="Taslak C"),
+        "harf": svg(G + A() + B() + C() + harf() + _t(320, 80, "Text: A, B, C", 22, "#111", True), alt="Harfler"),
+        "termos": svg(G + A() + B() + C() + T + _t(300, 60, "Ctrl + C → Ctrl + V", 22, "#16a34a", True) +
+                      _t(582, 330, "termos", 18, "#dc2626", True), alt="Termosu yapıştırmak"),
+        "ust": _ust('<rect x="60" y="80" width="200" height="140" fill="#fff" stroke="#7d746a" stroke-width="3"/>' +
+                    _t(160, 240, "sıranın köşesi", 16, "#7d746a") +
+                    '<rect x="150" y="135" width="105" height="80" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="4"/>' +
+                    _t(202, 182, "B", 22, "#1d4ed8", True) +
+                    '<circle cx="390" cy="140" r="38" fill="#fde68a" stroke="#b45309" stroke-width="4"/>' +
+                    '<line x1="265" y1="80" x2="265" y2="230" stroke="#111" stroke-width="4"/>' +
+                    _t(390, 147, "A", 22, "#b45309", True) + _t(390, 205, "sıranın dışında", 16, "#b45309", True),
+                    "üstten: B sırada yer kaplar"),
+        "puan": svg(_puan_tablo(60, 25, 520, 46, 20), alt="Puan tablosu"),
+        "sec": svg(G + A("#bbf7d0") + B("#e5e7eb") + C("#e5e7eb") + harf() + _t(112, 150, "★", 40, "#16a34a", True) +
+                   _t(380, 100, "seçilen: yeşil", 22, "#16a34a", True) + _t(380, 130, "diğerleri: gri", 20, "#7d746a"),
+                   alt="Seçilen fikir"),
+        "anlat": svg('<rect x="30" y="20" width="580" height="200" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="6"/>' +
+                     _t(55, 65, "Seçtiğim fikir: A, kenar askısı", 22, "#16a34a", True, "start") +
+                     _t(55, 110, "Neden: şişeyi sıranın dışında tutuyor,", 20, "#111", False, "start") +
+                     _t(55, 145, "termos da sığıyor, en yüksek puanı aldı.", 20, "#111", False, "start") +
+                     _insan(200, 335, 0.6, "#2563eb", 5) + _insan(440, 335, 0.6, "#16a34a", 5) +
+                     _t(320, 305, "arkadaşına anlat", 20, "#16a34a", True), alt="Seçimini anlatmak"),
+    }
+
+
+def _ses28():
+    return {"tasarim-28": {
+        "course": "tasarim", "no": 28,
+        "title": "Çözüm Fikri ve Eskizler",
+        "aim": "İhtiyaç listesine bakarak birbirinden farklı en az üç çözüm fikri üretmek, bunları etiketli eskizlerle "
+               "çizmek ve Tinkercad'de hızlı 3B taslaklarla karşılaştırmak; fikirleri ihtiyaçlara göre puanlayıp en "
+               "uygununu seçmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "backup": "Tinkercad açılmazsa üç fikir A4'te önden ve üstten çizilir, termos aynı ölçekte yanına çizilir. Puan "
+                  "tablosu ve seçim aynen yapılır.",
+        "notebook": {
+            "kazanim": "İhtiyaçlara göre birden fazla çözüm fikri üretir ve etiketli eskizlerle anlatır. Fikirleri "
+                       "ölçütlere göre puanlayıp en uygun olanı seçer.",
+            "etkinlik": "Çok fikir üretmek, eskiz, fikir seçmek ve 3B taslak konuşuldu. Üç fikir eskizle çizildi, "
+                        "Tinkercad'de hızlı taslaklar yapıldı, puan tablosuyla bir fikir seçildi.",
+        },
+        "yol": ("4. yılda büyük projede fikirleri karşılaştırıp gerekçesiyle seçmek gerekecek. Bugün tek fikre "
+                "takılmadan seçenek üretmeyi ve seçimini açıklamayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Tek fikir yeter mi?",
+             "lead": "Geçen hafta kullanıcılarımızı dinledik ve ihtiyaç listemizi yazdık. Şimdi çözüm zamanı. Ama aklımıza "
+                     "gelen ilk fikir en iyisi olmayabilir.",
+             "question": "İhtiyaç listene bakınca aklına kaç farklı çözüm geliyor?",
+             "link": "Fikir üretme haftalarında beyin fırtınası, karar matrisi ve eskizi öğrenmiştik. Bugün üçünü de "
+                     "kendi projemizde kullanacağız.",
+             "svg": SVG["taslak_3b"]},
+            {"kind": "kavram", "no": 1, "name": "Çok Fikir Üretmek",
+             "definition": "İyi bir fikre ulaşmanın yolu çok fikir üretmektir. Önce fikirleri eleştirmeden yazarız, sonra "
+                           "seçeriz. Fikirler birbirinden farklı olmalı.",
+             "examples": ["Şişe için: sıranın kenarına asılan halka, ağır tabanlı stand, monitörün arkasına cep.",
+                          "“Mavi halka” ile “kırmızı halka” iki fikir değildir; ikisi aynı fikir."],
+             "ask": "Neden ilk fikrimizde durmuyoruz?", "svg": SVG["fikir_uretmek"]},
+            {"kind": "kavram", "no": 2, "name": "Eskiz",
+             "definition": "Eskiz, bir fikri hızlıca çizip göstermektir. Güzel olmak zorunda değildir, anlaşılır olmalıdır. "
+                           "Parçalara ok ve kısa etiketler ekleriz.",
+             "examples": ["Halka çizilir, yanına “şişe girer” yazılır.",
+                          "Sıraya takılan parçaya ok çizilir: “sıraya takılır”."],
+             "ask": "Eskizde etiketler ne işe yarar?", "svg": SVG["eskiz"]},
+            {"kind": "kavram", "no": 3, "name": "Fikir Seçmek",
+             "definition": "Fikirleri ihtiyaç listemize göre puanlarız: ihtiyacı karşılamıyorsa 0, biraz karşılıyorsa 1, "
+                           "tam karşılıyorsa 2. Bu tabloya karar matrisi de denir. En yüksek puanlı ve yapılabilir fikri seçeriz.",
+             "examples": ["Monitör arkası cep termosu almıyor: “termos sığar” satırında 0.",
+                          "Kenar askısı toplam 7 puanla birinci oldu."],
+             "ask": "Puanla seçmek neden “en çok beğendiğimi seçerim”den daha iyidir?", "svg": SVG["fikir_secmek"]},
+            {"kind": "kavram", "no": 4, "name": "3B Taslak",
+             "definition": "3B taslak, fikri Tinkercad'de birkaç basit şekille hızlıca kurmaktır. Ayrıntı yoktur; yalnız "
+                           "büyüklüğü ve yeri görürüz. Fikirleri yan yana ve gerçek ölçüyle karşılaştırırız.",
+             "examples": ["Termos modelini taslakların yanına koyunca cebin dar olduğu hemen görülür.",
+                          "Üstten bakınca standın sırada ne kadar yer kapladığı görülür."],
+             "ask": "Taslakta neden ayrıntı eklemiyoruz?", "svg": SVG["taslak_3b"]},
+            {"kind": "video", "title": "Üç Fikir",
+             "note": "İzlerken bakın: Mert hangi üç fikri buldu, hangisini neden seçti?",
+             "ask": "Monitör arkası cep neden en az puanı aldı?"},
+            {"kind": "gorev", "no": 1, "title": "Fikirler ve Eskizler",
+             "steps": ["İhtiyaç listene bak; birbirinden farklı üç fikir yaz: A, B, C.",
+                       "A4'ü üçe böl, her fikrin eskizini çiz.",
+                       "Eskizlere ok ve kısa etiketler ekle.",
+                       "Tinkercad'de “Buyuk Proje - Fikirler” adlı yeni tasarım aç.",
+                       "Her fikrin hızlı taslağını birkaç şekille kur."],
+             "svg": SVG["eskiz_kagidi"],
+             "note": "Eskiz güzel olmak zorunda değil, anlaşılır olsun."},
+            {"kind": "gorev", "no": 2, "title": "Karşılaştır ve Seç",
+             "steps": ["Taslakların önüne Text ile A, B, C yaz.",
+                       "Kullanici tasarımından termosu kopyala, buraya yapıştır.",
+                       "Taslaklara önden ve üstten bak, termosu yanlarına koy.",
+                       "A4'te puan tablosunu doldur: 0, 1 ya da 2.",
+                       "En yüksek puanlıyı seç, yeşile boya; nedenini arkadaşına anlat."],
+             "svg": SVG["fikir_secmek"],
+             "note": "Puanlar eşitse hangisini yapabileceğine bak."},
+            {"kind": "kontrol",
+             "items": ["Birbirinden farklı üç fikir ürettim.",
+                       "Fikirlerimin etiketli eskizlerini çizdim.",
+                       "Tinkercad'de üç hızlı taslak kurdum.",
+                       "Puan tablosuyla bir fikir seçtim ve nedenini söyleyebiliyorum."],
+             "extra": "Erken bitirdiysen: dördüncü bir fikir bul ve tabloya ekle. Seçtiğin fikri geçebiliyor mu?"},
+            {"kind": "gunluk",
+             "question": "Hangi fikri seçtin, neden? Seçmediğin bir fikrin en güzel yanı neydi?",
+             "closing": "Son söz: Çok fikir üret, sonra en iyisini seç."},
+        ],
+        "kahoot": {"title": "Oturum 28 - Çözüm Fikri ve Eskizler", "count": 20, "url": ""},
+        "video": "assets/tasarim-28-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr28(svg, box, grid, HANDLE, _ust):
+    s = _s28(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-28": {
+        "title": "Tinkercad'de Üç Hızlı Taslak",
+        "intro": "Bugün sorunun için üç farklı fikir üretecek, eskizlerini çizecek ve Tinkercad'de hızlı taslaklarını "
+                 "kuracaksın. Sonra puan tablosuyla en iyisini seçeceksin. Örnek proje şişe yuvası; senin fikirlerin kendi "
+                 "sorununa göre olacak. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Yeni tasarım",
+             "d": "Yeni bir 3B tasarım oluştur ve adını “Buyuk Proje - Fikirler” yap. Gerçek ölçüyle çalışıyoruz: 1 birim "
+                  "1 milimetre.",
+             "stuck": "Ad değişmiyorsa sol üstteki ada bir kez tıkla, yazı seçilince yaz.",
+             "svg": s["yeni"]},
+            {"t": "Üç fikir",
+             "d": "Geçen haftaki ihtiyaç listene bak. A4'e birbirinden farklı üç fikir yaz: A, B, C. Örnek: A kenar askısı, "
+                  "B ağır tabanlı stand, C monitör arkası cep.",
+             "stuck": "Fikir bulamazsan sor: Şişe sıranın üstünde, yanında, altında ya da arkasında nerede durabilir?",
+             "svg": s["fikirler"]},
+            {"t": "Eskizler",
+             "d": "A4'ü dikey iki çizgiyle üçe böl. Her bölmeye bir fikrin eskizini çiz. Parçalara ok çiz ve kısa etiketler "
+                  "yaz: “şişe girer”, “sıraya takılır” gibi.",
+             "stuck": "Çizim güzel olmak zorunda değil; arkadaşın baktığında anlarsa yeter.",
+             "svg": s["eskiz"]},
+            {"t": "Taslak A",
+             "d": "Kenar askısı: Cylinder 95, 95, yükseklik 70, sarı. Arkasına Box 40, 6, yükseklik 110, gri: sıraya "
+                  "takılacak plaka. Ayrıntı yok, yalnız büyüklük.",
+             "stuck": "Plaka silindirin içine girdiyse arka kenarına doğru kaydır.",
+             "svg": s["A"]},
+            {"t": "Taslak B",
+             "d": "Ağır tabanlı stand: taban Box 140, 140, yükseklik 15, gri. Üstüne Cylinder 95, 95, yükseklik 80, mavi; 15 "
+                  "yukarı kaldır ve tabanın ortasına koy.",
+             "stuck": "Silindir tabana gömüldüyse yüksekliğinin 15'ten başladığına bak.",
+             "svg": s["B"]},
+            {"t": "Taslak C",
+             "d": "Monitör arkası cep: Box 100, 40, yükseklik 120, mor. Taslakları aralarında boşluk bırakarak yan yana diz.",
+             "stuck": "Taslaklar ekrana sığmıyorsa fare tekeriyle uzaklaş.",
+             "svg": s["C"]},
+            {"t": "Harfler",
+             "d": "Text getir, sağdaki ayar penceresinde yazıyı A yap ve A taslağının önüne koy. Aynı şekilde B ve C'yi yaz. "
+                  "Harfler yerde yatar; üstten okunur.",
+             "stuck": "Yazı değişmiyorsa Text satırındaki eski yazıyı silip yeniden yaz.",
+             "svg": s["harf"]},
+            {"t": "Termosu getir",
+             "d": "Tasarımlar sayfasından “Buyuk Proje - Kullanici”yı aç, termosu seç, Ctrl + C'ye bas. “Buyuk Proje - "
+                  "Fikirler”e dön ve Ctrl + V'ye bas. Termosu taslakların yanına koy.",
+             "stuck": "Yapıştırma olmazsa termosu burada yeniden yap: Cylinder 85, 85, yükseklik 260.",
+             "svg": s["termos"]},
+            {"t": "Önden ve üstten bak",
+             "d": "Önden bak: termos hangi taslağa sığmaz? Sonra TOP'tan bak: hangisi sıranın üstünde yer kaplar? "
+                  "Gördüklerini not al.",
+             "stuck": "Termos ile cebi karşılaştır: cebin derinliği 40, termos 85.",
+             "svg": s["ust"]},
+            {"t": "Puan tablosu",
+             "d": "A4'e tablo çiz: satırlara ihtiyaç listendeki maddeler, sütunlara A, B, C. Her kutuya 0, 1 ya da 2 yaz: "
+                  "karşılamıyor, biraz, tam. Sonra toplamları yaz.",
+             "stuck": "Notlarına bak: termos C'ye sığmıyorsa “termos sığar” satırında C'ye 0.",
+             "svg": s["puan"]},
+            {"t": "Seç ve boya",
+             "d": "En yüksek puanlı ve yapabileceğin fikri seç. Tinkercad'de onun taslağını yeşile, diğerlerini griye boya. "
+                  "Eskizinin yanına bir yıldız çiz.",
+             "stuck": "Puanlar eşitse kendine sor: Hangisini Tinkercad'de yapabilirim?",
+             "svg": s["sec"]},
+            {"t": "Seçimini anlat",
+             "d": "A4'e iki cümle yaz: “Seçtiğim fikir… Neden: …” Sonra sıra arkadaşına anlat. O da sana anlatsın.",
+             "stuck": "Nedeni yazarken puan tablosundaki en yüksek puanlara bak.",
+             "svg": s["anlat"]},
+        ],
+        "video": "assets/tasarim-28-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -4705,6 +5026,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses25())
     SESSIONS.update(_ses26())
     SESSIONS.update(_ses27())
+    SESSIONS.update(_ses28())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -4720,3 +5042,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr25(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr26(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr27(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr28(svg, box, grid, HANDLE, _ust))

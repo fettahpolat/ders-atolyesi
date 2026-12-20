@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1150,7 +1150,77 @@ def v27_tinkercad():
          "Görüşmeden ve ölçülerden en az dört madde çıkar.\nŞişe modellerini silme, testte kullanacağız."),
     ]
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad)}
+
+# ---------------------------------------------------------------- 28
+
+def _taslaklar_v(k=1.6, yb=470, renk=None, termos=False, harf=True, xs=(150, 380, 680, 930)):
+    renk = renk or (None, None, None)
+    s = (_taslak28(xs[0], yb, k, "A", renk[0], 5) + _taslak28(xs[1], yb, k, "B", renk[1], 5) +
+         _taslak28(xs[2], yb, k, "C", renk[2], 5))
+    if harf:
+        s += (tx(xs[0] + 47.5 * k, yb + 40, "A", 32, "#b45309", True) + tx(xs[1] + 70 * k, yb + 40, "B", 32, "#1d4ed8", True) +
+              tx(xs[2] + 50 * k, yb + 40, "C", 32, "#7c3aed", True))
+    if termos:
+        s += _sise_on(xs[3], yb, 85, 260, k, "termos", "#fecaca", "#dc2626", 5) + tx(xs[3] + 42.5 * k, yb + 40, "termos", 28, "#dc2626", True)
+    return s
+
+
+def v28_hikaye():
+    zem = cizgi(80, 470, 1200, 470, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Mert'in", "Üç Fikri")), (1, _taslaklar_v(0.55, 450, harf=False, xs=(500, 580, 680, 0)))],
+         "Mert ihtiyaç listesine baktı ve düşünmeye başladı."),
+        (S, [(0, zem), (0, _ins(640, 470, 2.0, "#2563eb", 7)),
+             (0.6, _balon(60, 60, 320, 100, 520, 250, "#b45309", 5)), (0.8, tx(220, 122, "kenar askısı", 32, "#b45309", True)),
+             (1.6, _balon(480, 20, 320, 100, 620, 200, "#1d4ed8", 5)), (1.8, tx(640, 82, "ağır stand", 32, "#1d4ed8", True)),
+             (2.6, _balon(900, 60, 320, 100, 760, 250, "#7c3aed", 5)), (2.8, tx(1060, 122, "monitör cebi", 32, "#7c3aed", True))],
+         "İlk fikirde durmadı.\nBirbirinden farklı üç fikir buldu."),
+        (S, [(0, _eskiz_kagit(190, 40, 900, 460, 28))],
+         "Her fikrin hızlı bir eskizini çizdi.\nGüzel değil ama anlaşılır."),
+        (S, [(0, zem), (0, _taslaklar_v(1.6, 470, termos=True)),
+             (1.4, cizgi(685, 285, 835, 462, "#dc2626", 8)), (1.4, cizgi(835, 285, 685, 462, "#dc2626", 8)),
+             (1.8, tx(760, 250, "termos sığmaz", 30, "#dc2626", True)),
+             (2.6, tx(492, 290, "sırada yer kaplar", 28, "#1d4ed8", True))],
+         "Tinkercad'de hızlı taslaklar kurdu, termosu yanlarına koydu.\nCep çok dardı, stand sırada yer kaplıyordu."),
+        (S, [(0, _puan_tablo(290, 50, 700, 72, 30, False, 0)), (0.8, _puan_tablo(290, 50, 700, 72, 30, False, 1)),
+             (1.4, _puan_tablo(290, 50, 700, 72, 30, False, 2)), (2.0, _puan_tablo(290, 50, 700, 72, 30, False, 3)),
+             (2.6, _puan_tablo(290, 50, 700, 72, 30, True, 4))],
+         "İhtiyaç listesine göre puan verdi: 0, 1 ya da 2.\nKenar askısı 7 puanla birinci oldu."),
+        (S, [(0, zem), (0, _taslaklar_v(1.6, 470, ("#bbf7d0", "#e5e7eb", "#e5e7eb"))),
+             (0.8, tx(226, 220, "★", 80, "#16a34a", True)),
+             (2.4, tx(640, 120, "Çok fikir üret, sonra en iyisini seç.", 42, "#16a34a", True))],
+         "Mert kenar askısını seçti.\nÇok fikir üret, sonra en iyisini seç."),
+    ]
+
+
+def v28_tinkercad():
+    zem = cizgi(100, 470, 1180, 470, "#8a8378", 4)
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Üç Hızlı Taslak", "A, B, C ve termos"))],
+         "Üç fikri birkaç şekille hızlıca kuracağız."),
+        (S, [(0, tx(640, 45, "1. TASLAK A: KENAR ASKISI", 30, "#111", True)), (0, zem),
+             (0.4, _taslak28(150, 470, 1.6, "A", None, 5)), (1.0, tx(700, 220, "Cylinder 95 × 95 × 70", 30, "#b45309", True)),
+             (1.8, tx(700, 270, "arkasına Box 40 × 6 × 110", 30, "#111", True))],
+         "Kenar askısı: Cylinder 95 × 95 × 70,\narkasına gri plaka Box 40 × 6 × 110."),
+        (S, [(0, tx(640, 45, "2. TASLAK B VE C", 30, "#111", True)), (0, zem), (0, _taslak28(150, 470, 1.6, "A", None, 5)),
+             (0.6, _taslak28(380, 470, 1.6, "B", None, 5)), (1.0, tx(560, 150, "taban 140 × 140 × 15", 26, "#1d4ed8", True)),
+             (1.3, tx(560, 190, "Cylinder 95 × 95 × 80", 26, "#1d4ed8", True)),
+             (2.2, _taslak28(680, 470, 1.6, "C", None, 5)), (2.6, tx(1000, 250, "Box 100 × 40 × 120", 26, "#7c3aed", True))],
+         "Stand: taban ve üstünde silindir.\nCep: Box 100 × 40 × 120."),
+        (S, [(0, tx(640, 45, "3. HARFLER + TERMOS", 30, "#111", True)), (0, zem), (0, _taslaklar_v(1.6, 470, harf=False)),
+             (0.6, _taslaklar_v(1.6, 470)), (1.6, _taslaklar_v(1.6, 470, termos=True)),
+             (2.0, tx(640, 130, "Ctrl + C → Ctrl + V", 30, "#16a34a", True))],
+         "Text ile A, B, C yaz. Termosu Kullanici\ntasarımından kopyala ve buraya yapıştır."),
+        (S, [(0, tx(640, 45, "4. PUAN TABLOSU", 30, "#111", True)), (0.2, _puan_tablo(290, 80, 700, 68, 28, False, 0)),
+             (1.0, _puan_tablo(290, 80, 700, 68, 28, False, 2)), (1.8, _puan_tablo(290, 80, 700, 68, 28, False, 4))],
+         "Her ihtiyaç için 0, 1 ya da 2 puan ver.\nToplamları yaz."),
+        (S, [(0, tx(640, 45, "5. SEÇ VE BOYA", 30, "#111", True)), (0, zem), (0, _taslaklar_v(1.6, 470)),
+             (0.8, _taslaklar_v(1.6, 470, ("#bbf7d0", "#e5e7eb", "#e5e7eb"))), (1.4, tx(226, 220, "★", 80, "#16a34a", True)),
+             (2.2, tx(960, 200, "seçilen: yeşil", 30, "#16a34a", True)), (2.4, tx(960, 245, "diğerleri: gri", 28, "#7d746a"))],
+         "En yüksek puanlı fikri yeşile boya.\nNedenini iki cümleyle arkadaşına anlat."),
+    ]
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

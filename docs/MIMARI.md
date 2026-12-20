@@ -1446,7 +1446,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   listesi kurum müfredatının sırasını göstermiyor (ana müfredat sırası); Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-27): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+- Tasarım 13 ve sonrası (şimdilik 13-28): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); `ogretmen_notlari` tablosuna yüklenmesi Fettah'ın onayını bekliyor.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1492,6 +1492,14 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 28: Çözüm Fikri ve Eskizler** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (çok fikir, eskiz, puanla seçme / karar matrisi,
+  3B taslak), 45 sn "Mert'in Üç Fikri" videosu, A4'te üç etiketli eskiz ve puan tablosu (0-1-2), Tinkercad'de
+  "Buyuk Proje - Fikirler" tasarımında gerçek ölçülü üç hızlı taslak (A kenar askısı, B ağır tabanlı stand, C monitör
+  arkası cep; `_taslak28`, `_puan_tablo`, `_eskiz_kagit`), termosun Kullanici tasarımından Ctrl + C / Ctrl + V ile
+  getirilmesi, seçilen taslağın yeşile boyanması (13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), konu
+  kontrolü, defter metni. Öğretmen notu gizli dosyada (8).
 
 - **2026-12-20** · **Tasarım Oturum 27: Kullanıcı Araştırması ve Empati Haritası** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (kullanıcı araştırması, açık uçlu soru, empati
