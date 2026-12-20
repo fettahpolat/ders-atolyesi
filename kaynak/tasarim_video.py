@@ -9,7 +9,7 @@ Her oturumda iki video: hikâye videosu (tahtada) ve Tinkercad videosu
 """
 import os, sys
 from video_uret import uret, tx, kutu, cizgi, daire, ok, kareli, baslik
-from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33
+from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, _kalemlik, _kalem, _matris, _tabure, _tabela, _askilik_on, _askilik_yan, _anahtar, _giris_yan, _giris_ust, _sandalye, _bebek_arabasi, _bavul, _destek_on, _sokak_ust, _agac_ust, _insan as _ins, _sinif_ust, _durak_on, _masa_on, _sise_on, _SISELER27, _empati_harita, _EMPATI27, _taslak28, _puan_tablo, _eskiz_kagit, _yuva, _TERMOS, _test_yan, _parmak_ust, _surum_tablo, _zincir, _poster, _kronometre, _HIKAYE33, _patlat, _stant, _sayfa, _YOLCULUK34, _KART34
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
@@ -1625,7 +1625,79 @@ def v33_tinkercad():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad)}
+# ---------------------------------------------------------------- 34
+
+def v34_hikaye():
+    zem = cizgi(80, 500, 1200, 500, "#8a8378", 4)
+    ort = '<rect x="150" y="60" width="900" height="470" fill="#fbfaf5"/>'
+    return [
+        (S, [(0, baslik("Mert'in", "Tasarım Fuarı")), (1.2, _stant(950, 360, 0.9, 4))],
+         "Büyük projenin son günü: bugün tasarım fuarı var."),
+        (S, [(0, _stant(160, 110, 1.9, 5)),
+             (1.0, tx(1010, 190, "poster", 34, "#b45309", True)), (1.8, tx(1010, 260, "ekranda model", 34, "#2563eb", True)),
+             (2.6, tx(1010, 330, "portfolyo", 34, "#16a34a", True))],
+         "Mert standını kurdu: posteri, portfolyosu\nve ekranda Tinkercad modeli."),
+        (S, [(0, _insan(330, 500, 1.6)), (0.6, _insan(950, 500, 1.6, "#7d746a")),
+             (1.0, _balon(790, 60, 380, 100, 920, 250, "#7d746a", 5)), (1.2, tx(980, 122, "Bu ne işe yarıyor?", 30, "#111", True)),
+             (2.4, tx(620, 300, "sorun → kullanıcı → çözüm", 30, "#b45309", True)),
+             (3.2, _kronometre(620, 420, 50, "1 dk", 5))],
+         "İlk ziyaretçi sordu: Bu ne işe yarıyor?\nMert bir dakikada sorunu, kullanıcıları ve çözümü anlattı."),
+        (S, [(0, zem), (0, _patlat(330, 500, 1.9, 0, 5, bg=BG)),
+             (1.4, ort), (1.4, zem), (1.4, _patlat(330, 500, 1.9, 0.5, 5, bg=BG)),
+             (2.6, ort), (2.6, zem), (2.6, _patlat(330, 500, 1.9, 1, 5, etiket=True, bg=BG)),
+             (3.2, tx(1060, 190, "1 bardak", 32, "#111", True)), (3.5, tx(1060, 245, "2 plaka", 32, "#111", True)),
+             (3.8, tx(1060, 300, "3 kollar", 32, "#111", True)), (4.1, tx(1060, 355, "4 numara", 32, "#111", True))],
+         "Ziyaretçi nasıl yapıldığını merak etti.\nMert patlatılmış görünümü gösterdi: dört parça."),
+        (S, [(0, _matris(180, 50, 640, 440, _KART34, 6, yazi=30)),
+             (2.4, _matris(180, 50, 640, 440, _KART34, 6, vurgu=3, yazi=30)),
+             (2.8, ok(840, 380, 930, 380, "#b45309", 7)),
+             (3.0, tx(1080, 370, "v3 fikri:", 36, "#b45309", True)), (3.2, tx(1080, 420, "kalem yuvası", 32, "#b45309", True))],
+         "Ziyaretçiler kartına not bıraktı.\nMert bir fikri seçti: v3'e kalem yuvası."),
+        (S, [(0, tx(640, 80, "Bir projenin yolculuğu", 34, "#b45309", True)),
+             (0.3, _zincir(70, 140, 165, 110, 26, 30, _YOLCULUK34)),
+             (2.4, tx(640, 380, "Tasarımcı dinler,", 42, "#16a34a", True)), (2.8, tx(640, 445, "dener, geliştirir.", 42, "#16a34a", True))],
+         "Mert portfolyosunun son sayfasına öğrendiklerini yazdı.\nMert'in sözü: Tasarımcı dinler, dener, geliştirir."),
+    ]
+
+
+def v34_tinkercad():
+    zem = cizgi(120, 500, 1160, 500, "#8a8378", 4)
+    ort = '<rect x="250" y="90" width="620" height="440" fill="#fbfaf5"/>'
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Patlatılmış Görünüm", "Ungroup + grupla + aralıkla"))],
+         "Şişe yuvasının parçalarını ayrık göstereceğiz."),
+        (S, [(0, tx(640, 45, "1. YAPIŞTIR VE UNGROUP", 30, "#111", True)),
+             (0.2, kutu(360, 70, 560, 60, "#111", 5, "#fff", rx=8)), (0.2, tx(640, 112, "Buyuk Proje - Parcalar", 32, "#111", True)),
+             (0.8, zem), (0.8, _patlat(420, 500, 2.0, 0, 5, bg=BG)),
+             (2.0, kutu(395, 180, 340, 340, "#dc2626", 5, "none", "16 10")), (2.2, tx(1000, 330, "Ungroup", 34, "#dc2626", True))],
+         "Yeni tasarım aç: “Buyuk Proje - Parcalar”.\nv2'yi buraya yapıştır ve Ungroup yap."),
+        (S, [(0, tx(640, 45, "2. BARDAĞI BİRLEŞTİR", 30, "#111", True)), (0, zem),
+             (0, _patlat(300, 500, 2.0, 0, 5, bg=BG)),
+             (0.6, kutu(280, 280, 245, 235, "#16a34a", 6, "none", "16 10")),
+             (1.0, tx(930, 220, "silindir + iç Hole", 30, "#111", True)), (1.4, tx(930, 270, "+ süzgeç deliği + oyuk", 30, "#111", True)),
+             (2.4, tx(930, 350, "→ Group: tek parça", 32, "#16a34a", True))],
+         "Bardak silindirini ve üç Hole'u birlikte seç,\nGroup yap: bardak tek parça oldu."),
+        (S, [(0, tx(640, 45, "3. PARÇALARI AYIR", 30, "#111", True)), (0, zem),
+             (0, _patlat(300, 500, 2.0, 0, 5, bg=BG)),
+             (1.0, ort), (1.0, zem), (1.0, _patlat(300, 500, 2.0, 0.5, 5, bg=BG)),
+             (2.2, ort), (2.2, zem), (2.2, _patlat(300, 500, 2.0, 1, 5, bg=BG)),
+             (1.2, tx(1020, 230, "plaka: ~40 arkaya", 28, "#16a34a", True)), (2.4, tx(1020, 285, "kollar + numara: ~80", 28, "#16a34a", True)),
+             (3.4, tx(1020, 340, "numara: 30 yukarı", 28, "#2563eb", True))],
+         "Yandan bakarak plakayı yaklaşık 40, kolları ve numarayı\n80 arkaya sürükle; numarayı 30 yukarı kaldır."),
+        (S, [(0, tx(640, 45, "4. NUMARALA", 30, "#111", True)), (0, zem),
+             (0, _patlat(300, 500, 2.0, 1, 5, bg=BG)), (0.8, _patlat(300, 500, 2.0, 1, 5, etiket=True, bg=BG)),
+             (1.2, tx(1020, 250, "Text: 1, 2, 3, 4", 30, "#111", True)), (1.6, tx(1020, 300, "yükseklik 2", 28, "#7d746a", True))],
+         "Text ile 1, 2, 3, 4 yaz ve her rakamı\nkendi parçasının önüne koy."),
+        (S, [(0, tx(640, 45, "5. GÖRÜNTÜ AL", 30, "#111", True)), (0, zem),
+             (0, _patlat(260, 480, 1.8, 1, 5, etiket=True, bg=BG)),
+             (0.6, kutu(220, 120, 500, 420, "#2563eb", 6, "none", "20 12")),
+             (0.8, tx(470, 105, "Win + Shift + S → parcalar", 28, "#2563eb", True)),
+             (2.2, _sayfa(3, 880, 90, 260, 4)), (2.2, tx(1010, 540, "portfolyo: sayfa 3", 26, "#111", True))],
+         "Win + Shift + S ile görüntüyü al, “parcalar” adıyla kaydet.\nPortfolyonun üçüncü sayfasına bu resmi çiz."),
+    ]
+
+
+VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

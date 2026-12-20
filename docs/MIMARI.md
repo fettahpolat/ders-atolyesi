@@ -1450,8 +1450,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 
-- Tasarım 13 ve sonrası (şimdilik 13-33): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
-  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-33; html'nin
+- Tasarım 13 ve sonrası (şimdilik 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
+  `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
@@ -1497,6 +1497,17 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-20** · **Tasarım Oturum 34: Tasarım Fuarı ve Portfolyo Sunumu** (`kaynak/tasarim_data.py`,
+  `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (tasarım fuarı ve stant, patlatılmış görünüm,
+  portfolyo, ziyaretçi geri bildirimi ve yansıtma; 17. haftanın geri bildirim matrisi ziyaretçi kartı olur), 45 sn
+  "Mert'in Tasarım Fuarı" videosu, Tinkercad'de "Buyuk Proje - Parcalar": v2 yapıştırılır, Ungroup, bardak + iç Hole +
+  süzgeç deliği + oyuk kutusu yeniden Group, plaka ~40, kollar ve numara ~80 arkaya, numara 30 yukarı, Text ile 1-4,
+  Win + Shift + S ile "parcalar" görüntüsü; A4'ten dört sayfalık portfolyo (kapak, süreç, prototip ve test,
+  öğrendiklerim), stant ve dört bölmeli ziyaretçi kartı, A/B gruplu fuar (10 + 10 dk), "v3 fikri" ve yıl
+  değerlendirmesi (`_patlat`, `_sayfa`, `_stant`; 13 adımlı öğrenci sayfası + 45 sn Tinkercad videosu), konu kontrolü,
+  defter metni. Yıllık plandaki Book Creator yerine portfolyo A4 kitapçık. 33. haftanın açılışındaki hafta sayısı
+  düzeltildi (sekiz hafta). Öğretmen notu gizli dosyada ve veritabanında (8).
 
 - **2026-12-20** · **Tasarım Oturum 33: Sunum Hazırlıkları** (`kaynak/tasarim_data.py`, `kaynak/tasarim_video.py`,
   `kaynak/anlama_data.py`): tahta akışı (sunumun hikâyesi: sorun, kullanıcı, çözüm, test, sonuç; görsel kanıt ve doğru

@@ -6431,7 +6431,7 @@ def _ses33():
         "yol": ("4. yılda projelerini sergide kendisi sunacak. Bugün projesinin hikâyesini kanıtlarla anlatmayı öğreniyor."),
         "slides": [
             {"kind": "acilis", "title": "Projeni hiç görmemiş birine nasıl anlatırsın?",
-             "lead": "Dokuz haftadır bir sorun üzerinde çalışıyoruz. Gelecek hafta tasarım fuarı var: arkadaşlarımız, belki "
+             "lead": "Sekiz haftadır bir sorun üzerinde çalışıyoruz. Gelecek hafta tasarım fuarı var: arkadaşlarımız, belki "
                      "aileler gelecek. Bugün projemizi anlatmaya hazırlanıyoruz.",
              "question": "Projeni hiç görmemiş birine ilk olarak neyi söylersin?",
              "link": "15. haftada asansör konuşması yaptık: sorun, çözüm, neden iyi. Bugün büyük projenin bütün yolculuğunu "
@@ -6573,6 +6573,377 @@ def _ogr33(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 34
+_YOLCULUK34 = (("26", "sorun"), ("27", "kullanıcı"), ("28", "fikir"), ("29-30", "prototip"), ("31", "test"), ("32", "v2"))
+_KART34 = ("kelepçe sağlam", "renkli olabilir", "masa kalınsa?", "kalem yuvası")
+
+
+def _patlat(x0, yb, k=1.0, d=1.0, lw=3, etiket=False, renk="#fde68a", bg="#fff"):
+    """v2 şişe yuvasının yandan patlatılmış görünümü. d = 0 birleşik, d = 1 tam ayrık.
+    1 bardak, 2 plaka (40 arkaya), 3 kollar (80 arkaya), 4 numara (80 arkaya, 30 yukarı)."""
+    H, P = 100, 140
+    Y = lambda y: x0 + y * k
+    Z = lambda z: yb - z * k
+    gri = "#d6d3d1"
+
+    def R(y, z, w, h, f, c="#111", dash=""):
+        return (f'<rect x="{Y(y):.1f}" y="{Z(z + h):.1f}" width="{w * k:.1f}" height="{h * k:.1f}" fill="{f}" stroke="{c}" '
+                f'stroke-width="{lw}"{dash}/>')
+    p, a = 40 * d, 80 * d
+    s = R(98 + p, 0, 6, P, gri) + R(104 + a, P - 6, 40, 6, gri) + R(104 + a, H + 3, 40, 6, gri)
+    s += R(114 + a, P + 30 * d, 20, 3, "#1d4ed8", "#1d4ed8")
+    s += (f'<polygon points="{Y(0):.1f},{Z(0):.1f} {Y(100):.1f},{Z(0):.1f} {Y(100):.1f},{Z(H):.1f} {Y(5):.1f},{Z(H):.1f} '
+          f'{Y(5):.1f},{Z(H - 40):.1f} {Y(0):.1f},{Z(H - 40):.1f}" fill="{renk}" stroke="#111" stroke-width="{lw}"/>')
+    s += (f'<polyline points="{Y(5):.1f},{Z(H):.1f} {Y(5):.1f},{Z(4):.1f} {Y(95):.1f},{Z(4):.1f} {Y(95):.1f},{Z(H):.1f}" '
+          f'fill="none" stroke="#7d746a" stroke-width="{max(2, lw - 1)}" stroke-dasharray="8 6"/>')
+    s += R(46, 0, 8, 4, "none", "#7d746a", ' stroke-dasharray="8 6"')
+    if etiket:
+        r = max(8, 9 * k)
+        for no, (yy, zz) in enumerate(((50, -16), (101 + p, -16), (124 + a, -16), (124 + a, P + 30 * d + 18)), 1):
+            s += (f'<circle cx="{Y(yy):.1f}" cy="{Z(zz):.1f}" r="{r:.1f}" fill="#fff" stroke="#111" stroke-width="{max(2, lw - 1)}"/>'
+                  + _t(round(Y(yy), 1), round(Z(zz) + r * 0.45, 1), str(no), round(r * 1.25, 1), "#111", True))
+    return s
+
+
+def _sayfa(i, x, y, w, lw=3):
+    """Portfolyo kitapçığının sayfası (taban 100 × 140)."""
+    k = w / 100
+    h = 140 * k
+    fs = lambda n: round(max(6, n * k), 1)
+    s = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{3 * k:.1f}" fill="#fff" stroke="#111" stroke-width="{lw}"/>'
+    if i == 1:
+        s += (f'<rect x="{x + 8 * k:.1f}" y="{y + 10 * k:.1f}" width="{84 * k:.1f}" height="{24 * k:.1f}" rx="{3 * k:.1f}" fill="#b45309"/>'
+              + _t(round(x + w / 2, 1), round(y + 26 * k, 1), "Sıra Şişe Yuvası", fs(9.5), "#fff", True)
+              + _yuva(x + 22 * k, y + 108 * k, 0.4 * k, "yan", v=2, oyuk=True, kelepce=True, numara=True, lw=max(1.5, lw - 1))
+              + _t(round(x + w / 2, 1), round(y + 128 * k, 1), "Portfolyo", fs(10), "#111", True))
+    elif i == 2:
+        s += _t(round(x + w / 2, 1), round(y + 20 * k, 1), "Süreç", fs(11), "#b45309", True)
+        for j, (a, b) in enumerate((("sorun", "dökülüyor"), ("kullanıcı", "Can, Elif..."), ("fikir", "kenar askısı"))):
+            yy = y + (32 + j * 34) * k
+            s += (f'<rect x="{x + 8 * k:.1f}" y="{yy:.1f}" width="{84 * k:.1f}" height="{28 * k:.1f}" rx="{3 * k:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="{max(1.5, lw - 1)}"/>'
+                  + _t(round(x + w / 2, 1), round(yy + 12 * k, 1), a, fs(8.5), "#111", True)
+                  + _t(round(x + w / 2, 1), round(yy + 23 * k, 1), b, fs(7.5), "#b45309", False))
+    elif i == 3:
+        s += (_t(round(x + w / 2, 1), round(y + 20 * k, 1), "Prototip ve test", fs(10), "#b45309", True)
+              + _yuva(x + 8 * k, y + 72 * k, 0.28 * k, "yan", kelepce=True, lw=max(1.5, lw - 1))
+              + _yuva(x + 54 * k, y + 72 * k, 0.28 * k, "yan", v=2, oyuk=True, kelepce=True, lw=max(1.5, lw - 1))
+              + _t(round(x + 22 * k, 1), round(y + 84 * k, 1), "v1", fs(8), "#7d746a", True)
+              + _t(round(x + 68 * k, 1), round(y + 84 * k, 1), "v2", fs(8), "#16a34a", True))
+        for j, (a, b, c) in enumerate((("devrilir mi?", "✗", "✓"), ("kolay çıkar mı?", "✗", "✓"))):
+            yy = y + (96 + j * 16) * k
+            s += (f'<line x1="{x + 8 * k:.1f}" y1="{yy + 5 * k:.1f}" x2="{x + 92 * k:.1f}" y2="{yy + 5 * k:.1f}" stroke="#d6d3d1" stroke-width="1.5"/>'
+                  + _t(round(x + 9 * k, 1), round(yy, 1), a, fs(7), "#111", False, "start")
+                  + _t(round(x + 72 * k, 1), round(yy, 1), b, fs(8), "#dc2626", True) + _t(round(x + 86 * k, 1), round(yy, 1), c, fs(8), "#16a34a", True))
+    else:
+        s += _t(round(x + w / 2, 1), round(y + 20 * k, 1), "Öğrendiklerim", fs(10), "#b45309", True)
+        for j, a in enumerate(("1. Kullanıcıyı dinle.", "2. Ölçütle test et.", "3. Değiştir, yine dene.")):
+            s += _t(round(x + 9 * k, 1), round(y + (42 + j * 18) * k, 1), a, fs(7.5), "#111", False, "start")
+        s += (f'<rect x="{x + 8 * k:.1f}" y="{y + 100 * k:.1f}" width="{84 * k:.1f}" height="{28 * k:.1f}" rx="{3 * k:.1f}" fill="none" stroke="#16a34a" stroke-width="{max(1.5, lw - 1)}" stroke-dasharray="6 4"/>'
+              + _t(round(x + w / 2, 1), round(y + 112 * k, 1), "v3 fikri:", fs(7.5), "#16a34a", True)
+              + _t(round(x + w / 2, 1), round(y + 123 * k, 1), "kalem yuvası", fs(7.5), "#16a34a", True))
+    return s
+
+
+def _stant(x, y, k=1.0, lw=3):
+    """Fuar standı (taban 300 × 190): masa, poster, ekranda model, portfolyo."""
+    X = lambda a: x + a * k
+    Yy = lambda b: y + b * k
+    s = (f'<rect x="{X(0):.1f}" y="{Yy(150):.1f}" width="{300 * k:.1f}" height="{10 * k:.1f}" fill="#e7e5e4" stroke="#111" stroke-width="{lw}"/>'
+         f'<line x1="{X(20):.1f}" y1="{Yy(160):.1f}" x2="{X(20):.1f}" y2="{Yy(190):.1f}" stroke="#111" stroke-width="{lw}"/>'
+         f'<line x1="{X(280):.1f}" y1="{Yy(160):.1f}" x2="{X(280):.1f}" y2="{Yy(190):.1f}" stroke="#111" stroke-width="{lw}"/>')
+    ince = max(1.5, lw - 1)
+    s += (f'<rect x="{X(12):.1f}" y="{Yy(42):.1f}" width="{72 * k:.1f}" height="{108 * k:.1f}" rx="{3 * k:.1f}" fill="#fff" stroke="#111" stroke-width="{ince}"/>'
+          f'<rect x="{X(18):.1f}" y="{Yy(48):.1f}" width="{60 * k:.1f}" height="{14 * k:.1f}" fill="#b45309"/>'
+          f'<rect x="{X(18):.1f}" y="{Yy(68):.1f}" width="{60 * k:.1f}" height="{50 * k:.1f}" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.5"/>'
+          + _yuva(X(28), Yy(114), 0.28 * k, "yan", v=2, oyuk=True, kelepce=True, lw=max(1, ince - 1), bg="#f5f5f4")
+          + "".join(f'<line x1="{X(18):.1f}" y1="{Yy(b):.1f}" x2="{X(62):.1f}" y2="{Yy(b):.1f}" stroke="#7d746a" stroke-width="1.5"/>' for b in (126, 133, 140))
+          + _t(round(X(71), 1), round(Yy(136), 1), "✓", round(max(7, 10 * k), 1), "#16a34a", True))
+    s += (f'<rect x="{X(104):.1f}" y="{Yy(52):.1f}" width="{116 * k:.1f}" height="{76 * k:.1f}" rx="{4 * k:.1f}" fill="#fff" stroke="#111" stroke-width="{lw}"/>'
+          f'<rect x="{X(156):.1f}" y="{Yy(128):.1f}" width="{12 * k:.1f}" height="{18 * k:.1f}" fill="#111"/>'
+          f'<rect x="{X(140):.1f}" y="{Yy(145):.1f}" width="{44 * k:.1f}" height="{5 * k:.1f}" fill="#111"/>'
+          + _yuva(X(128), Yy(120), 0.45 * k, "yan", v=2, oyuk=True, kelepce=True, numara=True, lw=max(1.5, lw - 1)))
+    s += (f'<rect x="{X(232):.1f}" y="{Yy(118):.1f}" width="{58 * k:.1f}" height="{32 * k:.1f}" fill="#fff" stroke="#111" stroke-width="{lw}"/>'
+          f'<line x1="{X(261):.1f}" y1="{Yy(118):.1f}" x2="{X(261):.1f}" y2="{Yy(150):.1f}" stroke="#7d746a" stroke-width="{max(1.5, lw - 1)}"/>'
+          f'<rect x="{X(236):.1f}" y="{Yy(122):.1f}" width="{21 * k:.1f}" height="{7 * k:.1f}" fill="#b45309"/>')
+    return s
+
+
+SVG["stant"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Fuar standı: poster, ekranda model, portfolyo">'
+    + _stant(20, 25, 1.0)
+    + _t(395, 60, "poster", 14, "#b45309", True) + _t(395, 90, "ekranda model", 14, "#2563eb", True)
+    + _t(395, 120, "portfolyo", 14, "#16a34a", True) + _t(395, 175, "1 dakika", 14, "#111", True)
+    + '</svg>')
+
+SVG["fuar"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tasarım fuarı: tasarımcılar sunar, ziyaretçiler gezer">'
+    + _stant(40, 120, 0.5, 2) + _stant(275, 120, 0.5, 2)
+    + _insan(20, 218, 0.7) + _insan(255, 218, 0.7)
+    + _insan(212, 218, 0.7, "#7d746a") + _insan(448, 218, 0.7, "#7d746a")
+    + _t(5, 105, "sunan", 12, "#111", True, "start") + _t(212, 105, "ziyaretçi", 12, "#7d746a", True)
+    + _ok(180, 50, 290, 50, "#7d746a", 3) + _t(235, 30, "ziyaretçiler stantları gezer", 14, "#7d746a", True)
+    + '</svg>')
+
+SVG["patlat"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Patlatılmış görünüm: parçalar aralıklı ve numaralı">'
+    + '<line x1="10" y1="175" x2="460" y2="175" stroke="#8a8378" stroke-width="2"/>'
+    + _patlat(20, 175, 0.75, 0, 2)
+    + _ok(145, 110, 190, 110, "#16a34a", 4)
+    + _patlat(205, 175, 0.85, 1, 2, etiket=True)
+    + _t(70, 215, "birleşik", 13, "#7d746a", True) + _t(320, 215, "1 bardak · 2 plaka · 3 kollar · 4 numara", 12, "#111", True)
+    + '</svg>')
+
+SVG["kitapcik4"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Dört sayfalık portfolyo kitapçığı">'
+    + "".join(_sayfa(i, 12 + (i - 1) * 115, 12, 100, 2) for i in (1, 2, 3, 4))
+    + _t(235, 175, "A4 ikiye katlanır: 4 sayfa", 14, "#7d746a", True)
+    + '</svg>')
+
+SVG["kart"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Ziyaretçi kartı: geri bildirim matrisi ve v3 fikri">'
+    + _matris(15, 15, 300, 200, _KART34, 3, vurgu=3, yazi=15)
+    + _ok(320, 165, 360, 165, "#b45309", 4)
+    + _t(410, 160, "v3 fikri", 15, "#b45309", True) + _t(410, 180, "kalem yuvası", 13, "#b45309", True)
+    + '</svg>')
+
+SVG["yolculuk"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Projenin yolculuğu: sorun, kullanıcı, fikir, prototip, test, v2">'
+    + _t(235, 35, "Portfolyo yolculuğu gösterir", 16, "#b45309", True)
+    + _zincir(11, 75, 68, 64, 10, 8, _YOLCULUK34)
+    + _t(235, 180, "her hafta bir sayfa değil: en önemli adımlar", 13, "#7d746a", True)
+    + '</svg>')
+
+SVG["ab"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="A grubu sunar, B grubu gezer, sonra yer değiştirir">'
+    + '<rect x="15" y="20" width="200" height="170" rx="10" fill="#fff" stroke="#2563eb" stroke-width="3"/>'
+    + '<rect x="255" y="20" width="200" height="170" rx="10" fill="#fff" stroke="#16a34a" stroke-width="3"/>'
+    + _t(115, 48, "1. tur", 15, "#2563eb", True) + _t(355, 48, "2. tur", 15, "#16a34a", True)
+    + _t(115, 85, "A grubu sunar", 14, "#111", True) + _t(115, 110, "B grubu gezer", 14, "#7d746a", True)
+    + _t(355, 85, "B grubu sunar", 14, "#111", True) + _t(355, 110, "A grubu gezer", 14, "#7d746a", True)
+    + _kronometre(115, 155, 22, "10 dk", 2) + _kronometre(355, 155, 22, "10 dk", 2)
+    + _ok(220, 105, 250, 105, "#b45309", 4) + _t(235, 215, "öğretmen işaret verince yer değiştir", 13, "#b45309", True)
+    + '</svg>')
+
+
+def _s34(svg, box, grid, HANDLE, _ust):
+    G = grid()
+    s13 = _s13(svg, box, grid, HANDLE, _ust)
+    zem = '<line x1="30" y1="300" x2="610" y2="300" stroke="#8a8378" stroke-width="3"/>'
+    return {
+        "ac": s13["ac"],
+        "yeni": svg(G + '<rect x="30" y="20" width="370" height="44" rx="8" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                    _t(48, 50, "Buyuk Proje - Parcalar", 22, "#111", True, "start") + _ok(470, 42, 410, 42, "#16a34a", 6) +
+                    _t(540, 50, "yeni ad", 20, "#16a34a", True) +
+                    _yuva(150, 300, 1.3, "yan", v=2, oyuk=True, kelepce=True, delik=True, numara=True, lw=3) +
+                    _t(490, 160, "Prototipten v2:", 18, "#111", True) + _t(490, 190, "Ctrl + C → Ctrl + V", 18, "#16a34a", True),
+                    alt="Yeni parçalar tasarımı"),
+        "grup": svg(G + zem + _patlat(120, 300, 1.3, 0, 3) +
+                    '<rect x="105" y="155" width="160" height="155" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="12 8"/>' +
+                    _t(185, 140, "Ungroup", 20, "#dc2626", True) +
+                    _t(470, 120, "bardak silindiri", 17, "#111", True) + _t(470, 148, "+ iç Hole + süzgeç deliği", 17, "#111", True) +
+                    _t(470, 176, "+ oyuk kutusu", 17, "#111", True) + _t(470, 220, "→ Group: tek parça", 19, "#16a34a", True),
+                    alt="Ungroup ve bardağı birleştirmek"),
+        "ayir": svg(G + zem + _patlat(60, 300, 1.3, 1, 3) +
+                    _ok(196, 225, 234, 225, "#16a34a", 4) + _t(215, 212, "~40", 16, "#16a34a", True) +
+                    _ok(252, 142, 294, 142, "#16a34a", 4) + _t(273, 190, "~80", 16, "#16a34a", True) +
+                    _ok(325, 114, 325, 92, "#2563eb", 4) + _t(345, 100, "30 yukarı", 16, "#2563eb", True, "start") +
+                    _t(520, 180, "hepsi arkaya,", 18, "#111", True) + _t(520, 208, "aynı sırayla", 18, "#111", True),
+                    alt="Parçaları ayırmak"),
+        "goruntu": svg(G + zem + _patlat(60, 280, 1.25, 1, 3, etiket=True) +
+                       '<rect x="30" y="30" width="390" height="300" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="14 9"/>' +
+                       _t(530, 120, "Text: 1, 2, 3, 4", 18, "#111", True) + _t(530, 148, "yükseklik 2", 16, "#7d746a") +
+                       _t(530, 220, "Win + Shift + S", 18, "#2563eb", True) + _t(530, 248, "Kaydet: parcalar", 16, "#2563eb", True),
+                       alt="Numaralamak ve görüntü almak"),
+        "kitapcik": svg('<rect x="30" y="80" width="250" height="176" fill="#fff" stroke="#111" stroke-width="4"/>' +
+                        '<line x1="155" y1="80" x2="155" y2="256" stroke="#7d746a" stroke-width="3" stroke-dasharray="10 7"/>' +
+                        _t(155, 60, "A4 yatay: ortadan katla", 18, "#111", True) + _ok(295, 170, 345, 170, "#16a34a", 5) +
+                        "".join(_sayfa(i, 360 + (i - 1) % 2 * 130, 20 + (i - 1) // 2 * 160, 105, 2) for i in (1, 2, 3, 4)),
+                        alt="Portfolyo kitapçığı"),
+        "kapak": svg(_sayfa(1, 230, 10, 230, 4) + _t(110, 170, "sayfa 1", 20, "#7d746a", True), alt="Kapak"),
+        "surec": svg(_sayfa(2, 230, 10, 230, 4) + _t(110, 170, "sayfa 2", 20, "#7d746a", True), alt="Süreç sayfası"),
+        "prototip": svg(_sayfa(3, 230, 10, 230, 4) + _t(110, 170, "sayfa 3", 20, "#7d746a", True), alt="Prototip ve test sayfası"),
+        "ogrendim": svg(_sayfa(4, 230, 10, 230, 4) + _t(110, 170, "sayfa 4", 20, "#7d746a", True), alt="Öğrendiklerim sayfası"),
+        "stant": svg(_stant(20, 70, 1.3, 4) +
+                     '<rect x="440" y="90" width="180" height="150" fill="#fff" stroke="#111" stroke-width="3"/>' +
+                     '<line x1="530" y1="90" x2="530" y2="240" stroke="#111" stroke-width="3"/>' +
+                     '<line x1="440" y1="165" x2="620" y2="165" stroke="#111" stroke-width="3"/>' +
+                     _t(485, 140, "+", 34, "#16a34a", True) + _t(575, 140, "Δ", 30, "#dc2626", True) +
+                     _t(485, 215, "?", 32, "#2563eb", True) + _t(575, 215, "!", 32, "#b45309", True) +
+                     _t(530, 70, "ziyaretçi kartı", 16, "#111", True), alt="Stant"),
+        "fuar": svg(_stant(60, 190, 0.7, 3) + _stant(380, 190, 0.7, 3) +
+                    _insan(32, 325, 0.85) + _insan(352, 325, 0.85) +
+                    _insan(300, 325, 0.85, "#7d746a") + _insan(615, 325, 0.85, "#7d746a") +
+                    _t(32, 208, "A", 22, "#111", True) + _t(352, 208, "A", 22, "#111", True) +
+                    _t(300, 208, "B", 22, "#7d746a", True) + _t(615, 208, "B", 22, "#7d746a", True) +
+                    _ok(250, 80, 390, 80, "#7d746a", 4) + _t(320, 60, "B grubu gezer", 18, "#7d746a", True) +
+                    _t(320, 120, "A grubu sunar", 18, "#111", True), alt="Fuar"),
+        "degerlendir": svg(_matris(30, 30, 380, 280, _KART34, 4, vurgu=3, yazi=18) +
+                           _ok(420, 240, 470, 240, "#b45309", 5) +
+                           _t(545, 232, "v3 fikri:", 20, "#b45309", True) + _t(545, 262, "kalem yuvası", 18, "#b45309", True),
+                           alt="Kartları değerlendirmek"),
+    }
+
+
+def _ses34():
+    return {"tasarim-34": {
+        "course": "tasarim", "no": 34,
+        "title": "Tasarım Fuarı ve Portfolyo Sunumu",
+        "aim": "Büyük projeyi tasarım fuarında ziyaretçilere sunmak: ürünün parçalarını patlatılmış görünümle göstermek, "
+               "projenin yolculuğunu dört sayfalık bir portfolyoda toplamak, ziyaretçi geri bildirimlerini okuyup bir sonraki "
+               "sürüm için fikir çıkarmak ve yıl boyunca öğrendiklerini değerlendirmek.",
+        "tool": "Tinkercad",
+        "tool_url": "https://www.tinkercad.com",
+        "uyarlama": "Yıllık plandaki Book Creator yerine portfolyo, ikiye katlanmış bir A4'ten dört sayfalık kitapçık olarak elle "
+                    "hazırlanır; Tinkercad'de patlatılmış görünüm hazırlanır ve fuarda ekranda gösterilir.",
+        "backup": "Tinkercad açılmazsa patlatılmış görünüm portfolyonun üçüncü sayfasına elle çizilir; fuar poster, portfolyo ve "
+                  "geçen haftanın ekran görüntüleriyle yapılır.",
+        "notebook": {
+            "kazanim": "Projesini tasarım fuarında sunar. Patlatılmış görünümle ürünün parçalarını gösterir, süreci portfolyoda "
+                       "belgeler, ziyaretçi geri bildirimlerinden bir sonraki sürüm için fikir çıkarır.",
+            "etkinlik": "Tasarım fuarı, patlatılmış görünüm, portfolyo, geri bildirim ve yansıtma konuşuldu. Tinkercad'de patlatılmış "
+                        "görünüm hazırlandı; A4'ten dört sayfalık portfolyo yapıldı. Sınıf iki grup hâlinde fuar düzenledi, "
+                        "ziyaretçi kartları okunup yıl değerlendirildi.",
+        },
+        "yol": ("4. yılda projelerini ailelerin geldiği büyük bir sergide sunacak. Bugün ilk tasarım fuarını yapıyor ve "
+                "projesinin yolculuğunu portfolyoda topluyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Bugün tasarım fuarı!",
+             "lead": "Dokuz hafta önce bir sorun seçtik: şişeler klavyeye dökülüyordu. Kullanıcıları dinledik, fikir ürettik, "
+                     "prototip yaptık, test edip geliştirdik. Bugün emeğimizi ziyaretçilere gösteriyoruz.",
+             "question": "Fuarda bir ziyaretçiye projenle ilgili ilk neyi göstermek istersin?",
+             "link": "Geçen hafta poster, üç ekran görüntüsü ve bir dakikalık konuşma hazırladık. Bugün hepsini standımızda kullanacağız.",
+             "svg": SVG["stant"]},
+            {"kind": "kavram", "no": 1, "name": "Tasarım Fuarı",
+             "definition": "Tasarım fuarında her tasarımcının bir standı olur: poster, model ve kısa bir konuşma. Ziyaretçiler "
+                           "stantları gezer, dinler, soru sorar ve geri bildirim bırakır.",
+             "examples": ["Sınıfın yarısı sunar, yarısı gezer; sonra yer değiştirir.",
+                          "Ziyaretçiye önce sorunu söyle, sonra modeli göster."],
+             "ask": "Bir ziyaretçiyi standına çekmek için ne yaparsın?", "svg": SVG["fuar"]},
+            {"kind": "kavram", "no": 2, "name": "Patlatılmış Görünüm",
+             "definition": "Bir ürünün parçalarını birbirinden biraz ayırıp aynı sırayla göstermeye patlatılmış görünüm denir. "
+                           "Ürünün hangi parçalardan oluştuğunu ve nasıl birleştiğini tek resimde gösterir.",
+             "examples": ["Mobilya kurulum kâğıtlarında parçalar böyle ayrık çizilir.",
+                          "Şişe yuvası: 1 bardak, 2 plaka, 3 kelepçe kolları, 4 numara."],
+             "ask": "Patlatılmış görünüm ziyaretçiye neyi anlatır?", "svg": SVG["patlat"]},
+            {"kind": "kavram", "no": 3, "name": "Portfolyo",
+             "definition": "Portfolyo, bir tasarımcının işlerini ve sürecini gösteren dosyadır. Yalnız son ürünü değil, "
+                           "yolculuğu da gösterir: sorun, kullanıcı, fikir, prototip, test.",
+             "examples": ["Bir A4'ü ikiye katlayınca dört sayfalık kitapçık olur.",
+                          "Üçüncü sayfa: v1 ve v2 yan yana, test sonuçlarıyla."],
+             "ask": "Portfolyoya neden yalnız son ürünü koymuyoruz?", "svg": SVG["kitapcik4"]},
+            {"kind": "kavram", "no": 4, "name": "Geri Bildirim ve Yansıtma",
+             "definition": "Fuarda ziyaretçiler kartımıza not bırakır: beğendim, değiştirilmeli, soru, fikir. Sonunda kendi "
+                           "yolculuğumuza bakıp ne öğrendiğimizi yazarız; buna yansıtma denir.",
+             "examples": ["17. haftadaki geri bildirim matrisi bugün ziyaretçi kartı oluyor.",
+                          "Bir ziyaretçi fikri “v3 fikri” olur: tasarım burada bitmez."],
+             "ask": "Bir ziyaretçi “renkli olsun” derse ne yaparsın?", "svg": SVG["kart"]},
+            {"kind": "video", "title": "Mert'in Tasarım Fuarı",
+             "note": "İzlerken bakın: Mert standında neler var, ziyaretçiye ne gösteriyor, karttan hangi fikri alıyor?",
+             "ask": "Ziyaretçi patlatılmış görünüme bakınca neyi anladı?"},
+            {"kind": "gorev", "no": 1, "title": "Patlatılmış Görünüm ve Portfolyo",
+             "steps": ["“Buyuk Proje - Parcalar” adlı yeni tasarıma v2'yi yapıştır.",
+                       "Ungroup yap; bardağı ve deliklerini yeniden grupla.",
+                       "Plakayı, kolları ve numarayı arkaya doğru aralıklı taşı; Text ile 1-4 yaz.",
+                       "Win + Shift + S ile “parcalar” görüntüsünü al.",
+                       "A4'ü ikiye katla, dört sayfalık portfolyonu doldur."],
+             "svg": SVG["yolculuk"],
+             "note": "Portfolyoda uzun yazı yok: her sayfada bir resim ve iki üç kısa satır."},
+            {"kind": "gorev", "no": 2, "title": "Tasarım Fuarı",
+             "steps": ["Standını kur: poster, portfolyo, ekranda sunum tasarımın.",
+                       "Bir A4'ü dört bölmeye ayır: ziyaretçi kartın.",
+                       "A grubu sunar, B grubu gezer; işaret gelince yer değiştirin.",
+                       "Her ziyaretçiye bir dakikada anlat; kartına not bırakmasını iste.",
+                       "Kartını oku, bir fikri “v3 fikri” olarak yaz."],
+             "svg": SVG["ab"],
+             "note": "Ziyaretçiyken nazik ve somut yaz: neyi beğendin, neyi değiştirirdin?"},
+            {"kind": "kontrol",
+             "items": ["Tinkercad'de patlatılmış görünüm hazırladım ve görüntüsünü aldım.",
+                       "Portfolyomun dört sayfası dolu: kapak, süreç, prototip ve test, öğrendiklerim.",
+                       "Fuarda projemi en az iki ziyaretçiye anlattım.",
+                       "Ziyaretçi kartımı okudum ve bir v3 fikri yazdım."],
+             "extra": "Erken bitirdiysen: patlatılmış görünümü portfolyonun üçüncü sayfasına ölçüleriyle çiz."},
+            {"kind": "gunluk",
+             "question": "Bu projede en çok neyi öğrendin? Gelecek yıl hangi sorunu çözmek istersin?",
+             "closing": "Son söz: Tasarımcı dinler, dener, geliştirir."},
+        ],
+        "kahoot": {"title": "Oturum 34 - Tasarım Fuarı ve Portfolyo", "count": 20, "url": ""},
+        "video": "assets/tasarim-34-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr34(svg, box, grid, HANDLE, _ust):
+    s = _s34(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-34": {
+        "title": "Patlatılmış Görünüm, Portfolyo ve Fuar",
+        "intro": "Bugün büyük projenin son günü: Tinkercad'de ürününün parçalarını ayrık gösterecek, dört sayfalık portfolyonu "
+                 "hazırlayacak ve tasarım fuarında projeni ziyaretçilere anlatacaksın. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Tinkercad'i aç",
+             "d": "tinkercad.com adresine git. “Log In” düğmesine bas, “Students with a Class Code” seç, "
+                  "öğretmeninin verdiği sınıf kodunu ve giriş adını yaz.",
+             "stuck": "Giriş adın kabul edilmezse büyük-küçük harfe bak, olmazsa parmak kaldır.",
+             "svg": s["ac"]},
+            {"t": "Parçalar tasarımı",
+             "d": "Yeni bir tasarım aç, adını “Buyuk Proje - Parcalar” yap. “Buyuk Proje - Prototip”ten v2'yi seçip Ctrl + C, "
+                  "burada Ctrl + V.",
+             "stuck": "Yapıştırma olmazsa iki tasarımı da kapatıp yeniden aç, sonra tekrar dene.",
+             "svg": s["yeni"]},
+            {"t": "Ungroup ve bardak",
+             "d": "v2'yi seçip Ungroup'a bas. Bardak silindirini, iç Hole'u, süzgeç deliğini ve oyuk kutusunu Shift ile birlikte "
+                  "seç, Group'a bas: bardak yine oyuklu ve delikli, ama tek parça.",
+             "stuck": "Hole'lar görünmüyorsa bardağı bir an yana çek; içlerindeki şeffaf şekilleri o zaman seçersin.",
+             "svg": s["grup"]},
+            {"t": "Parçaları ayır",
+             "d": "Yandan (RIGHT) bak. Plakayı arkaya doğru yaklaşık 40 mm sürükle. İki kolu ve numarayı birlikte seçip yaklaşık "
+                  "80 mm arkaya sürükle. Sonra yalnız numarayı siyah koniyle 30 yukarı kaldır.",
+             "stuck": "Parçalar aynı hizada kalsın: yalnız arkaya kaydır, yukarı ya da yana kaçırma.",
+             "svg": s["ayir"]},
+            {"t": "Numarala ve görüntü al",
+             "d": "Text ile 1, 2, 3, 4 yaz (yükseklik 2): 1 bardak, 2 plaka, 3 kollar, 4 numara. Her rakamı kendi parçasının "
+                  "önüne koy. Win + Shift + S ile görüntüyü al, “parcalar” adıyla kaydet.",
+             "stuck": "Win + Shift + S çalışmazsa PrtSc tuşuna bas, Paint'i aç, Ctrl + V ile yapıştırıp kaydet.",
+             "svg": s["goruntu"]},
+            {"t": "Portfolyo kitapçığı",
+             "d": "Bir A4'ü yatay tut ve ortadan ikiye katla. Dört sayfan oldu: 1 kapak, 2 süreç, 3 prototip ve test, "
+                  "4 öğrendiklerim. Sayfaların köşesine numara yaz.",
+             "stuck": "Katlama çizgisini parmağınla bastırarak düzelt; sayfalar düz dursun.",
+             "svg": s["kitapcik"]},
+            {"t": "Kapak",
+             "d": "Birinci sayfaya projenin adını büyük harflerle yaz, ortasına şişe yuvasını çiz, altına “Portfolyo” yaz.",
+             "stuck": "Çizimi posterdeki resminden ya da ekran görüntüsünden kopyalayabilirsin.",
+             "svg": s["kapak"]},
+            {"t": "Süreç sayfası",
+             "d": "İkinci sayfaya üç kutu çiz: sorun, kullanıcı, fikir. Her kutuya kısa bir not yaz: şişeler klavyeye dökülüyordu, "
+                  "Can, Elif ve Zeynep, kenar askısı.",
+             "stuck": "Notları geçen haftaki sunum planından al.",
+             "svg": s["surec"]},
+            {"t": "Prototip ve test sayfası",
+             "d": "Üçüncü sayfaya v1 ve v2'yi yan yana küçük çiz. Altına iki satır test sonucu yaz: v1'de ✗ olan, v2'de ✓ olan "
+                  "testler.",
+             "stuck": "Test tablonu 32. haftadaki sürüm notundan al.",
+             "svg": s["prototip"]},
+            {"t": "Öğrendiklerim sayfası",
+             "d": "Dördüncü sayfaya bu projede öğrendiğin üç şeyi kısa cümlelerle yaz. Altta bir kutu bırak: “v3 fikri” buraya "
+                  "fuardan sonra yazılacak.",
+             "stuck": "Kendine sor: Kullanıcıyı dinlemek bana ne kazandırdı? Test olmasaydı ne olurdu?",
+             "svg": s["ogrendim"]},
+            {"t": "Standını kur",
+             "d": "Masana posterini ve portfolyonu koy, ekranda “Buyuk Proje - Sunum” ya da “Parcalar” tasarımını aç. Bir A4'ü dört "
+                  "bölmeye ayır ve başlıkları yaz: + Beğendim, Δ Değiştirilmeli, ? Sorular, ! Fikirler. Bu, ziyaretçi kartın.",
+             "stuck": "Kart başlıklarını 17. haftadaki geri bildirim matrisinden hatırla.",
+             "svg": s["stant"]},
+            {"t": "Tasarım fuarı",
+             "d": "Önce A grubu sunar, B grubu gezer; öğretmen işaret verince yer değiştirin. Sunarken her ziyaretçiye bir dakikada "
+                  "anlat ve kartına not bırakmasını iste. Gezerken her standın kartına nazik ve somut bir not yaz.",
+             "stuck": "Ne diyeceğini unutursan posterine bak: başlık, resim, tablo sırayla anlat.",
+             "svg": s["fuar"]},
+            {"t": "Kartları değerlendir",
+             "d": "Ziyaretçi kartını oku. Bir fikri seç ve portfolyonun dördüncü sayfasındaki “v3 fikri” kutusuna yaz. Tasarım "
+                  "günlüğüne bu projede en çok neyi öğrendiğini yaz.",
+             "stuck": "Bir fikri seçerken sor: Bu, kullanıcının işine yarar mı?",
+             "svg": s["degerlendir"]},
+        ],
+        "video": "assets/tasarim-34-tinkercad.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Tinkercad videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -6595,6 +6966,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses31())
     SESSIONS.update(_ses32())
     SESSIONS.update(_ses33())
+    SESSIONS.update(_ses34())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -6616,3 +6988,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr31(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr32(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr33(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr34(svg, box, grid, HANDLE, _ust))
