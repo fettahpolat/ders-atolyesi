@@ -8606,6 +8606,265 @@ def _ogr06(svg, box, grid, HANDLE, _ust):
     }}
 
 
+# ---------------------------------------------------------------- TASARIM 7
+_COZUM07 = ((("Zilli", "anahtarlık"), "sallayınca öter", "uzakta duyulmaz"),
+            (("Kapı yanına", "askı"), "hep aynı yerde", "asmayı unutursun"),
+            (("Çantaya bağlı", "uzayan ip"), "hiç düşmez", "ip takılabilir"))
+
+
+def _cozum07(i, cx, cy, k=1.0):
+    """Anahtar çözümlerinin simgesi, (cx, cy) merkezli, yaklaşık 90 × 80."""
+    if i == 0:
+        s = (_anahtar(-18, -38, 1.0, "#7d746a")
+             + '<line x1="-18" y1="-38" x2="22" y2="-30" stroke="#111" stroke-width="3"/>'
+             + '<path d="M 8 0 L 36 0 Q 34 -28 22 -30 Q 10 -28 8 0 Z" fill="#fde047" stroke="#111" stroke-width="3"/>'
+             + '<circle cx="22" cy="5" r="4" fill="#111"/>'
+             + '<path d="M 44 -22 q 8 8 0 16 M 52 -28 q 14 14 0 28" fill="none" stroke="#2563eb" stroke-width="3"/>')
+    elif i == 1:
+        s = ('<rect x="-45" y="-40" width="42" height="80" fill="#d6b38a" stroke="#111" stroke-width="3"/>'
+             '<circle cx="-11" cy="2" r="4" fill="#111"/>'
+             '<rect x="8" y="-22" width="36" height="12" fill="#fde68a" stroke="#111" stroke-width="3"/>'
+             '<line x1="26" y1="-10" x2="26" y2="-4" stroke="#111" stroke-width="3"/>'
+             + _anahtar(26, -4, 0.55, "#7d746a"))
+    else:
+        s = (_canta(-48, -12, 0.55, 3)
+             + '<path d="M 2 8 l 6 -9 l 6 9 l 6 -9 l 6 9 l 6 -9" fill="none" stroke="#2563eb" stroke-width="3"/>'
+             + _anahtar(40, -12, 0.55, "#7d746a", -30))
+    return f'<g transform="translate({cx} {cy}) scale({k})">{s}</g>'
+
+
+def _matris07(x, y, w, h, size=12, cizim=True, arti=True, eksi=True, lw=3, kare=None):
+    g = w / 3
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#fff" stroke="#111" stroke-width="{lw}"/>'
+         + "".join(f'<line x1="{x + g * i:.1f}" y1="{y}" x2="{x + g * i:.1f}" y2="{y + h}" stroke="#111" stroke-width="{lw}"/>' for i in (1, 2)))
+    for i, (ad, a, e) in enumerate(_COZUM07):
+        cx = x + g * i + g / 2
+        s += _t(round(cx, 1), round(y + size * 1.4, 1), ad[0], size, "#111", True) + _t(round(cx, 1), round(y + size * 2.7, 1), ad[1], size, "#111", True)
+        if cizim:
+            s += _cozum07(i, round(cx, 1), round(y + h * 0.48, 1), kare or h / 240)
+        if arti:
+            s += _t(round(cx, 1), round(y + h - size * 2.4, 1), "+ " + a, size, "#16a34a", True)
+        if eksi:
+            s += _t(round(cx, 1), round(y + h - size * 0.9, 1), "− " + e, size, "#dc2626", True)
+    return s
+
+
+def _yagmur07(x1, x2, y1, y2, n=9):
+    return "".join(f'<line x1="{x1 + (x2 - x1) * i / (n - 1):.1f}" y1="{y1 + (i % 2) * 10}" x2="{x1 + (x2 - x1) * i / (n - 1) - 8:.1f}" '
+                   f'y2="{y2 + (i % 2) * 10}" stroke="#2563eb" stroke-width="3"/>' for i in range(n))
+
+
+SVG["w7_acilis"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Yağmurda ıslanmamak için üç farklı yol">'
+    + _bulut(120, 55, 0.7) + _yagmur07(70, 175, 85, 105) + _insan(120, 215, 0.8)
+    + "".join(f'<rect x="250" y="{20 + i * 62}" width="200" height="48" rx="10" fill="#e0f2fe" stroke="#2563eb" stroke-width="3"/>'
+              + _t(350, 51 + i * 62, t, 15, "#111", True) for i, t in enumerate(("şemsiye aç", "yağmurluk giy", "saçak altında bekle")))
+    + _t(220, 120, "?", 34, "#b45309", True)
+    + '</svg>')
+
+SVG["w7_cok"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Bir problem, birden fazla çözüm">'
+    + '<rect x="15" y="85" width="130" height="60" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>'
+    + _t(80, 112, "anahtar", 15, "#111", True) + _t(80, 132, "kayboluyor", 15, "#111", True)
+    + "".join(_ok(150, 115, 250, 40 + i * 75, "#16a34a", 4) for i in range(3))
+    + "".join(f'<rect x="260" y="{15 + i * 75}" width="195" height="50" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>'
+              + _t(357, 46 + i * 75, f"{c[0][0]} {c[0][1]}", 13, "#111", True) for i, c in enumerate(_COZUM07))
+    + '</svg>')
+
+SVG["w7_yon"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Çözümün türleri: nesne, yer, alışkanlık">'
+    + "".join(_cozum07(i, 80 + i * 155, 85, 0.85) + _t(80 + i * 155, 170, t, 15, "#b45309", True)
+              + _t(80 + i * 155, 192, a, 12, "#7d746a") for i, (t, a) in
+              enumerate((("nesneyi değiştir", "zilli anahtarlık"), ("yeri düzenle", "kapı yanına askı"), ("alışkanlık edin", "anahtarı çantaya bağla"))))
+    + '</svg>')
+
+SVG["w7_matris"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Üç çözümlü matris">'
+    + _matris07(10, 10, 450, 210, 12, True, False, False)
+    + '</svg>')
+
+SVG["w7_artieksi"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Her çözümün artısı ve eksisi var">'
+    + _matris07(10, 10, 450, 210, 11)
+    + '</svg>')
+
+SVG["w7_tahta"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Tahtada üç çözümlü matris">'
+    + '<rect x="10" y="10" width="450" height="210" rx="6" fill="#14532d" stroke="#111" stroke-width="4"/>'
+    + _t(235, 36, "Problem: Anahtar kayboluyor", 14, "#fde68a", True)
+    + '<line x1="160" y1="50" x2="160" y2="210" stroke="#f5f5f4" stroke-width="2"/><line x1="310" y1="50" x2="310" y2="210" stroke="#f5f5f4" stroke-width="2"/>'
+    + "".join(_t(85 + i * 150, 75, f"{i + 1}. çözüm", 13, "#f5f5f4", True) + _t(85 + i * 150, 150, "+ ...", 13, "#86efac", True)
+              + _t(85 + i * 150, 185, "− ...", 13, "#fca5a5", True) for i in range(3))
+    + '</svg>')
+
+SVG["w7_paint"] = ('<svg viewBox="0 0 470 230" role="img" aria-label="Paint: üç çözüm kartı">'
+    + _paint(15, 10, 440, 210, "metin", "cozumler - Paint")
+    + _matris07(25, 72, 420, 140, 9, True, True, True, 2, 0.6)
+    + '</svg>')
+
+
+def _s07(svg, box, grid, HANDLE, _ust):
+    P = lambda v=None, b="Adsız - Paint": _paint(20, 10, 600, 320, v, b, 1.3)
+    X, Y, W, H = 40, 98, 560, 216
+    cz = (f'<line x1="{X + W / 3:.1f}" y1="{Y}" x2="{X + W / 3:.1f}" y2="{Y + H}" stroke="#111" stroke-width="4"/>'
+          f'<line x1="{X + 2 * W / 3:.1f}" y1="{Y}" x2="{X + 2 * W / 3:.1f}" y2="{Y + H}" stroke="#111" stroke-width="4"/>')
+    bas = "".join(_t(round(X + W / 6 + i * W / 3, 1), Y + 22, c[0][0], 16, "#111", True) + _t(round(X + W / 6 + i * W / 3, 1), Y + 42, c[0][1], 16, "#111", True)
+                  for i, c in enumerate(_COZUM07))
+    cizim = lambda n: "".join(_cozum07(i, round(X + W / 6 + i * W / 3, 1), Y + 105, 0.9) for i in range(n))
+    arti = "".join(_t(round(X + W / 6 + i * W / 3, 1), Y + 172, "+ " + c[1], 14, "#16a34a", True) for i, c in enumerate(_COZUM07))
+    eksi = "".join(_t(round(X + W / 6 + i * W / 3, 1), Y + 200, "− " + c[2], 14, "#dc2626", True) for i, c in enumerate(_COZUM07))
+    return {
+        "problem": svg('<rect x="60" y="40" width="300" height="120" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>'
+                       + _t(210, 92, "Anahtar", 26, "#111", True) + _t(210, 128, "hep kayboluyor!", 26, "#dc2626", True)
+                       + _anahtar(470, 60, 2.0, "#7d746a", 25)
+                       + _t(210, 220, "Ya da 3. haftada fark ettiğin bir problem", 16, "#7d746a"), alt="Problem"),
+        "uc": svg("".join(_cozum07(i, 110 + i * 210, 110, 1.4) + _t(110 + i * 210, 215, t, 19, "#b45309", True)
+                          for i, t in enumerate(("nesne", "yer", "alışkanlık")))
+                  + _t(320, 270, "Üç farklı yönden üç çözüm düşün.", 19, "#7d746a"), alt="Üç çözüm düşünmek"),
+        "bol": svg(P("sekil") + cz + _t(320, 205, "Shift + çizgi", 18, "#c2410c", True), alt="Sayfayı üçe bölmek"),
+        "baslik": svg(P("metin") + cz + bas, alt="Başlıklar"),
+        "ciz1": svg(P("sekil") + cz + bas + cizim(1), alt="Birinci çözümü çizmek"),
+        "ciz23": svg(P("sekil") + cz + bas + cizim(3), alt="Diğer çözümleri çizmek"),
+        "arti": svg(P("metin") + cz + bas + cizim(3) + arti, alt="Artılar"),
+        "eksi": svg(P("metin") + cz + bas + cizim(3) + arti + eksi, alt="Eksiler"),
+        "anlat": svg(_insan(150, 300) + _insan(480, 300, 1.0, "#7d746a") + _balon(170, 30, 300, 110, 175, 175)
+                     + _t(320, 70, "Üç çözümüm var:", 19, "#111", True) + _t(320, 100, "zil, askı ve ip.", 19, "#111", True)
+                     + _t(320, 125, "Her birinin artısı...", 15, "#7d746a"), alt="Arkadaşına anlatmak"),
+        "kaydet": _kaydet(svg, "hafta7-cozumler"),
+    }
+
+
+def _ses07():
+    return {"tasarim-7": {
+        "course": "tasarim", "no": 7,
+        "title": "Bir Probleme Birden Fazla Çözüm Üretmek",
+        "aim": "Bir problemin genellikle birden fazla çözümü olduğunu fark etmek; probleme nesne, yer ve alışkanlık gibi farklı "
+               "yönlerden bakarak üç çözüm üretmek ve her çözümün artısını ve eksisini bir matriste göstermek.",
+        "tool": "Paint",
+        "uyarlama": "Bu oturum 6. oturumla aynı haftada işlendi; iki oturum da kendi 30+30 dakikasına sığacak şekilde hazırlandı. "
+                    "Çözüm matrisi kâğıt yerine tahtada ve Paint'te yapılır.",
+        "backup": "Bilgisayarlar açılmazsa öğrenciler defterlerine üç sütunlu matris çizip çözümlerini, artılarını ve eksilerini yazar.",
+        "notebook": {
+            "kazanim": "Bir probleme farklı yönlerden bakarak birden fazla çözüm üretir; çözümlerin artı ve eksilerini karşılaştırır.",
+            "etkinlik": "Yağmurda ıslanmamak örneğiyle bir problemin birden fazla çözümü olduğu konuşuldu. “Anahtar kayboluyor” "
+                        "problemi için tahtada üç çözümlü matris yapıldı. Öğrenciler Paint'te üç çözümü çizip artı ve eksilerini yazdı.",
+        },
+        "yol": ("4. yılda projesi için tek bir fikirle yetinmeyip seçenekler üretecek. Bugün bir probleme birkaç çözüm bulmayı öğreniyor."),
+        "slides": [
+            {"kind": "acilis", "title": "Yağmurda ıslanmamak için kaç yol var?",
+             "lead": "Okuldan çıktın, yağmur başladı. Şemsiye açabilir, yağmurluk giyebilir ya da bir saçak altında bekleyebilirsin. "
+                     "Bir problemin tek bir çözümü yoktur.",
+             "question": "Yağmurda ıslanmamak için başka hangi yolları sayabilirsin?",
+             "link": "Geçen derste SCAMPER ile bir nesneden yeni fikirler çıkardık. Bugün bir probleme tek değil, birden fazla "
+                     "çözüm bulacağız.",
+             "svg": SVG["w7_acilis"]},
+            {"kind": "kavram", "no": 1, "name": "Tek Problem, Çok Çözüm",
+             "definition": "Bir problemin genellikle birden fazla çözümü vardır. Aklımıza gelen ilk çözümde durmaz, “Başka nasıl?” "
+                           "diye sormaya devam ederiz.",
+             "examples": ["Anahtar kayboluyor: zilli anahtarlık, kapı yanına askı, çantaya bağlı uzayan ip.",
+                          "Okula geç kalmak: erken yatmak, iki alarm kurmak, çantayı akşamdan hazırlamak."],
+             "ask": "Bir probleme neden tek çözüm yetmeyebilir?", "svg": SVG["w7_cok"]},
+            {"kind": "kavram", "no": 2, "name": "Farklı Yönlerden Bakmak",
+             "definition": "Çözümler farklı yönlerden gelebilir: nesneyi değiştirmek, yeri düzenlemek ya da yeni bir alışkanlık "
+                           "edinmek. Her yönden en az bir çözüm aramak fikirlerimizi çeşitlendirir.",
+             "examples": ["Nesne: anahtara zil takmak. Yer: kapının yanına askı koymak.",
+                          "Alışkanlık: eve girer girmez anahtarı aynı yere bırakmak."],
+             "ask": "Okula geç kalmak için bir nesne, bir yer ve bir alışkanlık çözümü söyleyebilir misin?", "svg": SVG["w7_yon"]},
+            {"kind": "kavram", "no": 3, "name": "Çözüm Matrisi",
+             "definition": "Çözüm matrisi, çözümleri yan yana yazdığımız bir tablodur. Her sütunda bir çözüm, onun çizimi ve kısa "
+                           "açıklaması olur. Böylece çözümleri bir bakışta görürüz.",
+             "examples": ["Üç sütun: zilli anahtarlık, kapı yanına askı, çantaya bağlı uzayan ip.",
+                          "Altına her çözümün nasıl çalıştığını kısaca yazarız."],
+             "ask": "Çözümleri tabloya yazmak neden işimizi kolaylaştırır?", "svg": SVG["w7_matris"]},
+            {"kind": "kavram", "no": 4, "name": "Artı ve Eksi",
+             "definition": "Her çözümün iyi yanları (artı) ve zayıf yanları (eksi) vardır. Artıları ve eksileri yazınca çözümleri "
+                           "karşılaştırabiliriz. Hangisini seçeceğimize gelecek derste karar vereceğiz.",
+             "examples": ["Zilli anahtarlık: artısı sallayınca öter, eksisi uzaktaysa duyulmaz.",
+                          "Kapı yanına askı: artısı hep aynı yerde, eksisi asmayı unutabilirsin."],
+             "ask": "Şemsiyenin artısı ve eksisi ne?", "svg": SVG["w7_artieksi"]},
+            {"kind": "video", "title": "Emre'nin Kayıp Anahtarı",
+             "note": "İzlerken bakın: Emre önce kaç çözüm buluyor, sonra kaç? Her çözümün eksisi ne?",
+             "ask": "Emre hangi üç çözümü buldu?"},
+            {"kind": "gorev", "no": 1, "title": "Tahtada Üç Çözümlü Matris",
+             "steps": ["Problem: Anahtar kayboluyor.",
+                       "Sınıf olarak üç farklı çözüm bulalım: nesne, yer, alışkanlık.",
+                       "Her çözümü bir sütuna yazalım.",
+                       "Her çözümün altına bir artı ve bir eksi yazalım."],
+             "svg": SVG["w7_tahta"],
+             "note": "Matrisi silmiyoruz; gelecek derste bu çözümlerden birini seçeceğiz."},
+            {"kind": "gorev", "no": 2, "title": "Paint'te Çözüm Matrisi",
+             "steps": ["Paint'te sayfayı Shift ile iki dikey çizgiyle üçe böl.",
+                       "Her sütunun üstüne bir çözümün adını yaz.",
+                       "Her çözümü şekillerle küçükçe çiz.",
+                       "Altına yeşille artısını, kırmızıyla eksisini yaz.",
+                       "Arkadaşına anlat ve kaydet."],
+             "svg": SVG["w7_paint"],
+             "note": "Anahtar problemini ya da 3. haftada fark ettiğin bir problemi seçebilirsin."},
+            {"kind": "kontrol",
+             "items": ["Bir problemin birden fazla çözümü olabileceğini anlatabiliyorum.",
+                       "Bir probleme farklı yönlerden üç çözüm buldum.",
+                       "Her çözümün bir artısını ve bir eksisini yazdım.",
+                       "Paint'te üç sütunlu çözüm matrisimi kaydettim."],
+             "extra": "Erken bitirdiysen: dördüncü bir çözüm bul ve eksisini nasıl giderebileceğini yaz."},
+            {"kind": "gunluk",
+             "question": "Bu hafta yaşadığın bir problem için üç farklı çözüm yaz.",
+             "closing": "Son söz: İlk çözüm, son çözüm değildir."},
+        ],
+        "kahoot": {"title": "Oturum 7 - Birden Fazla Çözüm", "count": 20, "url": ""},
+        "video": "assets/tasarim-7-video.mp4",
+        "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
+                       "gönüllü bir öğrenci sesli okur."),
+    }}
+
+
+def _ogr07(svg, box, grid, HANDLE, _ust):
+    s = _s07(svg, box, grid, HANDLE, _ust)
+    return {"tasarim-7": {
+        "title": "Üç Çözümlü Matris",
+        "intro": "Bugün bir probleme üç farklı çözüm bulacak, Paint'te üç sütunlu bir matrise çizecek ve artı ile eksilerini "
+                 "yazacaksın. Takılırsan parmak kaldır.",
+        "steps": [
+            {"t": "Problemi seç",
+             "d": "Problem: Anahtar hep kayboluyor. İstersen 3. haftada fark ettiğin bir problemi de seçebilirsin.",
+             "stuck": "Seçemezsen anahtar problemiyle devam et.",
+             "svg": s["problem"]},
+            {"t": "Üç çözüm düşün",
+             "d": "Probleme üç farklı yönden bak: nesneyi değiştir, yeri düzenle, bir alışkanlık edin. Her yönden bir çözüm bul.",
+             "stuck": "Nesne: anahtara zil tak. Yer: kapının yanına askı koy. Alışkanlık: anahtarı çantaya bağla.",
+             "svg": s["uc"]},
+            {"t": "Sayfayı üçe böl",
+             "d": "Paint'i aç. Şekiller'den çizgiyi seç; Shift basılıyken iki dikey çizgi çizerek sayfayı üç sütuna böl.",
+             "stuck": "Çizgiler eşit aralıklı olsun; tuvalin altındaki ölçüye bakabilirsin.",
+             "svg": s["bol"]},
+            {"t": "Başlıkları yaz",
+             "d": "Metin aracıyla her sütunun üstüne bir çözümün adını yaz.",
+             "stuck": "Kısa yaz: “Zilli anahtarlık” gibi.",
+             "svg": s["baslik"]},
+            {"t": "Birinci çözümü çiz",
+             "d": "Şekillerle birinci çözümü küçükçe çiz ve boya.",
+             "stuck": "Anahtar için daire ve dikdörtgen, zil için yamuk yeter.",
+             "svg": s["ciz1"]},
+            {"t": "Diğer çözümleri çiz",
+             "d": "İkinci ve üçüncü çözümü de kendi sütunlarına çiz.",
+             "stuck": "Benzer bir parçayı tekrar çizmek yerine Seç, Ctrl+C ve Ctrl+V ile kopyalayabilirsin.",
+             "svg": s["ciz23"]},
+            {"t": "Artıları yaz",
+             "d": "Yeşil rengi seç. Her çözümün altına “+” ile iyi yanını yaz.",
+             "stuck": "“Bu çözüm neden işe yarar?” diye sor.",
+             "svg": s["arti"]},
+            {"t": "Eksileri yaz",
+             "d": "Kırmızı rengi seç. Her çözümün altına “−” ile zayıf yanını yaz.",
+             "stuck": "“Bu çözüm nerede işe yaramayabilir?” diye sor.",
+             "svg": s["eksi"]},
+            {"t": "Arkadaşına anlat",
+             "d": "Sıra arkadaşına üç çözümünü ve artı, eksilerini anlat. O da sana anlatsın.",
+             "stuck": "“Birinci çözümüm ..., artısı ..., eksisi ...” diye başla.",
+             "svg": s["anlat"]},
+            {"t": "Kaydet",
+             "d": "Dosya → Farklı kaydet → PNG. Adı “hafta7-cozumler” olsun, Resimler klasörüne kaydet.",
+             "stuck": "Kaydet penceresinde soldan Resimler'i seç.",
+             "svg": s["kaydet"]},
+        ],
+        "video": "assets/tasarim-7-paint.mp4",
+        "video_note": "45 saniye, sessiz ve altyazılı. Önce bunu izletip sonra adımlara geç.",
+        "video_step": ("Paint videosunu göster", "45 saniye, sessiz ve altyazılı — önce bunu izlet"),
+    }}
+
+
 def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_sessions())
     SESSIONS.update(_ses14())
@@ -8635,6 +8894,7 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     SESSIONS.update(_ses04())
     SESSIONS.update(_ses05())
     SESSIONS.update(_ses06())
+    SESSIONS.update(_ses07())
     STUDENT.update(_students(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr14(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr15(svg, box, grid, HANDLE, _ust))
@@ -8663,3 +8923,4 @@ def register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust):
     STUDENT.update(_ogr04(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr05(svg, box, grid, HANDLE, _ust))
     STUDENT.update(_ogr06(svg, box, grid, HANDLE, _ust))
+    STUDENT.update(_ogr07(svg, box, grid, HANDLE, _ust))
