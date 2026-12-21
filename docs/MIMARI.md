@@ -43,6 +43,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `kaynak/tasarim_data.py` | Tasarım Odaklı Düşünme 13. oturum ve sonrası: tahta akışı, öğrenci Tinkercad adım sayfası, defter metni, 4 yıllık yol, `uyarlama` (fiziksel malzeme yerine ne yapıldığı); `data.py` sonunda `register_tasarim` ile eklenir |
 | `kaynak/tasarim_video.py`, `kaynak/video_uret.py` | Tasarım 13+ videolarını üretir (`python3 tasarim_video.py 13`): her sahne SVG çizim + altyazı, cairosvg ile PNG, ffmpeg ile mp4. Gerekenler: `pip install cairosvg`, ffmpeg. Derlemenin (build.py) parçası değildir; video bir kez üretilip `assets/`e konur |
 | `kaynak/anlama_data.py` | Konu kontrolü içeriği (6.17): her oturum için 3 alt konu; soru, ayrıntılı açıklama, örnek, daha basit anlatım, kontrol sorusu, ilgili adımlar. Sıra veritabanındaki `parca` numarasıdır |
+| `kaynak/sinav_sql.py` | Konu sınavı soru bankasını veritabanına yükleyen SQL'i üretir (6.20): `python3 sinav_sql.py <gizli klasör> <çıktı.sql>`. Yalnız biçimi bilir; sorular ve cevap anahtarı gizli klasörden okunur (öğretmen notlarındaki Kahoot soruları + `sinav_ek/<kod>.json`), çıktı gizli kalır, depoya girmez |
 | `kaynak/robotik_yeni_data.py` | Yalnızca girişli öğretmenlere açık 3 yıllık dikey uyumlu Yeni Müfredat Taslağı V2 (`robotik-yeni*.html`) |
 | `kaynak/build.py` | HTML üreticisi; sayfa iskeletleri ve panel CSS'i burada |
 | `kaynak/ogretmen_verisi.py` | Öğretmen notları (depoda **yok**, gitignore) |
@@ -57,6 +58,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/odev.js` | Ödev ve sınav (`odevler.html`): öğretmen ödev verir, teslimleri değerlendirir (6.14); Sınavlar sekmesinde (`?sekme=sinav`) sınav açar, puan girer (6.15) |
 | `js/denetim.js` | Öğretmenler (`ogretmenler.html`): zümre/yönetici salt okunur denetimi, kurum → öğretmen → şube → öğrenci (6.14) |
 | `js/anlama.js` | Konu kontrolü (6.17): öğrencinin "Anladım / Anlamadım" bileşeni (`daAnlamaKur`), öğretmen/yönetici şube raporu (`daAnlamaRapor`), portfolyo kartı (`daAnlamaOgrenciKart`), içerik okuyucu (`daAnlamaIcerik`, `anlama.json`) |
+| `js/sinav.js` | Konu sınavı (6.20): `sinav.html` Kahoot gibi sınav ekranı (`daSinavSayfa`; öğrenci jetonla, girişli öğretmen önizleme/tahtada oynatma), şube raporu (`daSinavRapor`), portfolyo kartı (`daSinavOgrenciKart`) |
 | `js/mufredat.js` | Müfredat modülü (`mufredat.html`): kurum seç → ders → kurumun haftalık müfredatı; oluştur, hafta ekle/düzenle/sil, sırala, aç/kapat, not, değişiklik geçmişi (6.18) |
 | `js/takip.js` | Ders takibi (`takip.html`): koordinatör, kurum yöneticisi, zümre başkanı için kurumun şubeleri tek tabloda; şube ayrıntısında konular/kazanım/devamsızlık, öğrenciler, ödevler, sınavlar, yedek liste; kontenjan ve yedek yazma (6.15) |
 | `js/klavye.js` | Klavye oyunları (`klavye.html`): on parmak dersleri, Balon patlat, Hız yarışı (6.14) |
@@ -102,9 +104,11 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/24_yoklama_konu_arkadas_mesaj.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla; eski yoklamalara da işlendi). Derse gelmeyen öğrenciye o oturumda otomatik "henüz değil" (`kazanimlar.otomatik`, tetikleyiciler `yoklama_kayit_kazanim`, `yoklama_oturum_kazanim`, `kazanimlar_oto_bayrak`, iç işlev `yoklama_kazanim_esitle`); yoklama tekilliği şube + tarih + oturum (`yoklamalar_sube_tarih_oturum_key`, NULLS NOT DISTINCT; eski `yoklamalar_sube_id_tarih_key` kalkar) ve `ders_bitti` buna göre; öğrencinin konu geçmişi `ogr_konularim`, `ogt_ogrenci_konularim` (iç `konu_gecmisi`); öğrenciler arası mesaj: tablo `arkadas_mesajlar` (yalnız RPC), modül `arkadas_mesaj`, `ogr_arkadaslar`, `ogr_arkadas_okunmamis`, `ogr_arkadas_mesajlar`, `ogr_arkadas_mesaj_gonder`, `ogt_arkadas_mesajlar`, `ogt_arkadas_mesaj_kaldir`. Hiçbir satır silinmez ya da değişmez; eski yoklamalara otomatik işaret konmaz (6.3, 6.7.1, 6.16) |
 | `supabase/26_mufredat.sql` | Canlıda (2026-12-20, Fettah'ın onayıyla). Müfredat modülü: tablolar `mufredatlar` (kurum × ders) ve `mufredat_haftalari` (sıra, isteğe bağlı oturum, başlık, açıklama, kazanım, araç, aktif; yalnız RPC); yetkiler `mufredat_duzenle` (öğretmen) ve `mufredat_yonet` (zümre başkanı); modül `mufredat`; RPC `mufredat_kapsam`, `mufredat_getir`, `mufredat_olustur`, `mufredat_aciklama`, `mufredat_hafta_kaydet`, `mufredat_hafta_aktif`, `mufredat_hafta_sil`, `mufredat_sirala`, `mufredat_sil`; `takvim_durumu` ve `ders_bitti` kurum müfredatına göre (yoksa birebir eski çıktı). Mevcut satır silinmez (6.18) |
 | `supabase/27_ogrenci_oturum_50dk.sql` | Canlıda (2026-12-20, Fettah'ın onayıyla). Öğrenci oturum anahtarı en çok 50 dakika: `ogrenci_oturumlari.bitis` varsayılanı `now() + 50 dakika` (eskisi 14 gün); açık oturumların bitişi girişten 50 dakika sonrasına çekilir. Fonksiyon ya da başka satır değişmez (6.19) |
+| `supabase/28_konu_sinavi.sql` | Canlıda (2026-12-21, Fettah'ın onayıyla). Konu sınavı: tablolar `sinav_sorulari` (soru bankası, cevap anahtarı yalnız burada), `konu_sinav_deneme`, `konu_sinav_cevap` (yalnız RPC); modül `konu_sinavi`; öğrenci `ogr_sinav_durum`, `ogr_sinav_basla`, `ogr_sinav_soru`, `ogr_sinav_cevap`, `ogr_sinavlarim`; personel `ogt_sinav_sube`, `ogt_ogrenci_sinav`, `ogt_sinav_onizle`, `ogt_sinav_var`; iç `sinav_bitmis`, `sinav_acik_mi`, `sinav_kapat`, `sinav_ozetleri`, `sinav_deneme_al`. Mevcut hiçbir satır değişmez (6.20). Sorular ayrı, gizli SQL ile yüklenir |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `supabase/25_konu_anlama.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). Konu kontrolü: tablo `konu_anlama` (öğrenci × oturum × alt konu son durumu; yalnız RPC), modül `konu_anlama`; öğrenci `ogr_anlama`, `ogr_anlama_kaydet`, `ogr_anlamalarim`; personel `ogt_anlama_sube`, `ogt_ogrenci_anlama`; iç `anlama_kayitlari`. `kazanimlar`'a dokunmaz, hiçbir satır silinmez ya da değişmez (6.17) |
 | `anlama.json` | `build.py` çıktısı: konu kontrolü içeriği ve her konunun kontrol adresi (öğretmen raporu ve portfolyo okur) |
+| `sinav.html` | `build.py` çıktısı: konu sınavı sayfası (`?k=<oturum kodu>`), içinde soru yok; sorular sınav sırasında RPC ile birer birer gelir |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -537,7 +541,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28`.
+28 canlıda (2026-12-21, Fettah'ın onayıyla, "Uygula"). Yerel Postgres 16'da 01–27 sırayla, 28 iki kez çalıştı; deneme (36 kontrol, geri alınan işlemde): konu işlenmeden sınav açılmaz, işlenince açılır; 10 soru gelir, soruda doğru şık yok; sayfa yenilenince aynı soru ve süre; yarım deneme sürer; başkasının denemesi açılmaz; doğru cevap 500-1000 puan, yanlış ve süre bitti 0, ikinci cevap sonucu değiştirmez, gösterilmeyen soru cevaplanmaz, geç cevap (30 sn + 2,5 sn sonra) sayılmaz; 8/10 sonuç ve portfolyo özeti doğru; yeni deneme 2. olur; öğretmen kendi şubesini, soru istatistiğini ve önizlemeyi görür, başka şubeyi ve vermediği dersin sorularını göremez; anon ve authenticated tabloları okuyamaz, anon iç işlevleri ve personel işlevlerini çağıramaz; modül kapalıyken sınav açılmaz. Canlıda: işlevlerin tanımı yereldekiyle aynı (md5; `ogr_sinav_basla`'da yalnız bir yorum satırı eksik). Sorular: öğretmen notlarındaki Kahoot soruları sunucuda `ogretmen_notlari.icerik`ten kopyalandı (35 konu, yerel gizli dosyayla md5 aynı), ek sorular gizli dosyadan; toplam 73 konu, 1017 soru, md5 gizli `28_sinav_sorulari.sql` ile aynı. Geri alınan canlı denemede gerçek bir öğrenciye geçici jetonla sınav başladı, 10 soru cevaplandı (soruda doğru şık yoktu), sonuç ve puan doğru; anon tabloyu, önizlemeyi ve iç işlevi kullanamadı; şubenin öğretmeni 14 öğrenciyi, soru istatistiğini ve önizlemeyi gördü, tabloyu doğrudan okuyamadı. Sonra deneme verisi ve jeton kalmadı; 132 öğrenci, 10 şube, 10 yoklama, 3 konu kontrolü kaydı aynen.
 26 canlıda (2026-12-20, Fettah'ın onayıyla). Kontrol: 10 şube, 117 öğrenci, 102 oturum, 6 yoklama, 34 kazanım ve şubelerin güncel oturumları aynen; yeni tablolar boş, RLS açık; anon ve authenticated tabloları okuyamaz; anon RPC'yi çağıramaz, iç yardımcılar (`mufredat_yazma_izni` vb.) authenticated'a kapalı; mufredat_duzenle 2 kişide, mufredat_yonet 1 kişide; modül açık, zümre paneli mufredat_yonet ile açılır. 10 şubenin `takvim_durumu` çıktısı uygulamadan önceki ile aynı; tek fark başlama tarihi girilmemiş 2 şubeye eklenen `"mufredat": false` (ekran bunu kullanmaz). Geri alınan canlı denemede tam yetkili hesap 8 kurum gördü, ana müfredatın 34 oturumunu kopyalayarak kurum müfredatı oluşturdu, 2. haftayı kapatıp başa ek hafta ekledi: plan 34 hafta, sıra ek hafta → Oturum 1 → Oturum 3; anon kapsamı çağıramadı; deneme verisi ve işlem kaydı kalmadı. Canlıdaki `ders_bitti` 24 ile birebir aynıydı, `takvim_durumu` yalnız bir yorum satırı farkıyla 20 ile aynıydı (uygulamadan önce denetlendi). Yerel Postgres 16'da 01–25 sırayla ve 26 iki kez çalıştı; 26'dan önce ve sonra kurum müfredatı olmayan 3 şubenin `takvim_durumu` çıktısı birebir aynı (md5). Deneme (35 kontrol, geri alınan işlemde): öğretmen kapsamda kendi kurumunu ve dersini görür, başka kurumu görmez; kurum müfredatı yokken ana müfredat döner; oluşturunca 34 oturum kopyalanır ve plan değişmez; ikinci kez oluşturulamaz; tablo doğrudan okunamaz; kapalı hafta plandan çıkar (2. ders haftası Oturum 3 olur); ek hafta araya girer (başlığıyla, `no` boş); "işlendi" olunca şube kapalı ve ek haftayı atlayıp Oturum 3'e geçer; başka dersin oturumu ve boş başlık reddedilir; taşıma ve sıralama sırayı boşluksuz tutar, eksik sıra listesi reddedilir; silince yeniden numaralanır; işlem kaydına düşer; dersi vermeyen öğretmen göremez, yazamaz; kurumun üyesi olmayan öğretmen o kurumda oluşturamaz; zümre başkanı her kurumda her dersi düzenler, boş müfredat başlatır, oturum seçince başlık oturumdan gelir; koordinatör okur, düzenleyemez, silemez; anon RPC'yi ve tabloyu kullanamaz; modül kapalıyken yazma durur ve plan ana müfredata döner; müfredat silinince plan ve `ders_bitti` eski hâline döner.
 25 canlıda (2026-12-19, Fettah'ın onayıyla). Kontrol: 117 öğrenci, 10 şube, 102 oturum, 31 kazanım, 4 yoklama aynen; öğrenci ve kazanım özetleri uygulamadan önceki ile aynı; `konu_anlama` boş, RLS açık; anon ve authenticated tabloya doğrudan erişemez; anon `ogt_*` ve iç `anlama_kayitlari`'nı çağıramaz; modül açık. Geri alınan canlı denemede öğrenci jetonla anladım / anlamadım / öğrendim yazdı (tur 1, yanlış 2 birikti), anon öğretmen işlevini ve tabloyu kullanamadı, yanlış jeton reddedildi, şubenin öğretmeni şubeyi (14 öğrenci) ve öğrencinin 2 kaydını gördü; deneme verisi ve deneme jetonu kalmadı. Uygulamadan önce canlıdaki bağımlılıklar salt okunur sorguyla denetlendi (`ogr_token_bul`, `modul_acik`, `aktif_mi`, `subeyi_gorur_mu`, `ogrenciyi_gorur_mu`; `ogrenciler.etiket/ad_soyad/gorunen_ad/aktif/sube_id`; `oturumlar.kod`; `sistem_modulleri` sütunları; `konu_anlama` yok). Yerel Postgres 16'da (bağımlılıkları taklit eden şema üstünde) 25 iki kez çalıştı; 23 kontrol geçti: öğrenci jetonla anladım / anlamadım / öğrenemedim / öğrendim yazar, `tur` ve `yanlis` birikir; süresi dolmuş jeton, geçersiz durum, 0-9 dışı parça ve bilinmeyen konu reddedilir; anon tabloyu, `ogt_*`'ı ve iç işlevi kullanamaz; authenticated tabloyu okuyamaz; öğretmen kendi şubesini ve öğrencisini görür, başka şubeyi ve öğrenciyi göremez; yönetici görür; modül kapalıyken yazma durur, okuma boş döner.
 24 canlıda (2026-12-19, Fettah'ın onayıyla, "Uygula, eskilere de işle"). Kontrol: 10 şube, 117 öğrenci, 4 yoklama, 58 yoklama satırı, 136 mesaj aynen; yoklama ve elle verilmiş 23 kazanımın özeti uygulamadan önceki ile aynı; tekillik yalnız `yoklamalar_sube_tarih_oturum_key`; 3 tetikleyici yerinde; anon ve authenticated `arkadas_mesajlar`'ı ve iç işlevleri kullanamaz, anon `ogt_*` çağıramaz; modül açık. Ardından eski yoklamalara işlendi: 13 gelmeyen kaydından 5'inde öğretmenin verdiği seviye vardı (dokunulmadı), 8'ine otomatik "henüz değil" kondu; işaretsiz gelmeyen kalmadı. Geri alınan canlı denemede öğrenci konu geçmişini gördü, arkadaşına yazdı, alıcı okudu, başka şubeden yazma reddedildi; deneme verisi kalmadı. Yerel Postgres'te 01–24 sırayla ve 24 iki kez çalıştı; deneme (20 kontrol, geri alınan işlemde): gelmeyen öğrenci oturumda otomatik 1 alır, gelen almaz; aynı tarihte ikinci oturum ayrı kayıt olur ve şube ilerler; öğrenci aynı oturumda "var"a çevrilince otomatik işaret kalkar, `islendi` korunur; öğretmenin elle verdiği seviye otomatikle ezilmez; oturumsuz kayıt yine tek; yoklama silinince otomatik işaret kalkar, elle verilen kalır; başka öğretmen yazamaz; öğrenci konu geçmişini görür; öğrenci yalnız kendi şubesindeki arkadaşına yazar ve onun mesajını okur, okundu işlenir; başka şubeden yazamaz, okuyamaz; şubenin öğretmeni görür ve kaldırır, kaldırılan öğrencilerden gizlenir; yönetici (tum_gor) ve anon göremez; iç işlevler dışarı kapalı.
@@ -553,7 +558,7 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`26_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`29_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -1455,6 +1460,37 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   Şubenin haftası seçicisi (Geri/İleri) aynı sırayı kullanır (`mufH`, `konularSirali`, `konuSira`, `konuEtiket`).
 - **Silme**: "Ana müfredata döndür" yalnız kurumun listesini siler; oturumlar, yoklama, kazanım silinmez.
 
+### 6.20 Konu sınavı: Kahoot gibi, öğrenci konuyu ne kadar anladı (28, `js/sinav.js`, `sinav.html`)
+
+- **Nerede**: konu kontrolünün hemen altında mor "Konu sınavı" kutusu (`build.py` `sinav_kutu`): öğrenci adım adım sayfasının
+  son kartında, öğrenci sayfası olmayan oturumda oturum sayfasının `#konu-kontrol` bölümünde. "Sınava gir" → `sinav.html?k=<kod>`.
+  Portfolyo › Ders & Konu Takibim'de **Konu sınavlarım** kartı (işlenen konular: "Sınava gir" / "Devam et" / ilk ve en iyi yüzde,
+  "Tekrar dene"; öğrenci görünümünde düğmesiz, `ogt_ogrenci_sinav`).
+- **Kural**: öğrenci girişi gerekir (jeton). Konu kendi şubesinde işlenmeden (yoklaması alınmadan) sınav açılmaz; böylece
+  derste Kahoot oynanmadan sorular görülmez. Her denemede bankadan **rastgele en çok 10 soru**, her soruda şıklar karışık.
+  Süre soru başına **30 sn**, süre sunucuda ölçülür (sayfa yenilense de sıfırlanmaz; 2,5 sn tolerans). Puan Kahoot gibi:
+  doğruya `1000 × (1 − süre/30/2)` (500-1000), yanlış ve süre bitti 0. Her sorudan sonra doğru şık ve açıklama görünür
+  (yalnız o soru için, cevaptan sonra). Yarım kalan deneme 3 saat içinde kaldığı yerden sürer, sonra kapanır.
+  **Anlama ölçüsü ilk denemenin doğru yüzdesidir** (sonraki denemelerde sorular tanıdık gelebilir); raporlar ilk ve en iyiyi ayrı gösterir.
+- **Ekran** (`daSinavSayfa`): lobi (soru sayısı, süre, önceki denemeler, "Önce konuya bak"), soru (Soru N/T, dairesel sayaç,
+  puan; büyük soru, 🔊 sesli oku; dört renkli şık ▲◆●■ kırmızı/mavi/sarı/yeşil; klavyede 1-4), geri bildirim (Doğru! +puan,
+  üst üste doğru serisi / Yanlış / Süre bitti, doğrusu ve nedeni, "Sonraki soru"), sonuç (büyük yüzde, çubuk, ≥80 / 50-79 / <50
+  mesajı, yanlış yapılan sorular ve doğruları, "Konuyu tekrar incele", %80 altında "Konu kontrolünü aç", "Yeniden dene").
+- **Öğretmen**: girişli personel aynı sayfada `ogt_sinav_onizle` ile bütün soruları sırayla dener, cevap anahtarını açar; tahtada
+  sınıfça oynatılabilir. Hiçbir şey kaydedilmez. Yetki öğretmen notuyla aynı (dersi onaylı veren, zümresini gören, katalog düzenleyen, tam yetkili).
+- **Rapor** (`daSinavRapor`): öğretmende Sınıflarım › Öğrenciler › **Konu sınavı**, yöneticide Ders takibi › şube › **Konu sınavı**
+  (ikisi de `ogt_sinav_sube` + `ogt_sinav_var`). Şubede işlenen ve sınavı hazır her konu: "Anlama %N" (ilk deneme ortalaması),
+  "giren / öğrenci", %50 altı sayısı; öğrenci adları ilk yüzdeye göre yeşil (≥80) / sarı (50-79) / kırmızı (<50), girmeyen kesik
+  çizgili; çok deneme yapanda "→ en iyi ×N"; **en çok yanlış yapılan 3 soru** (ilk denemelerde doğru oranı). Öğretmende "Soruları gör, tahtada oynat".
+- **Soru bankası** (`sinav_sorulari`): öğretmen notlarındaki 20'şer Kahoot sorusu (`kaynak: kahoot`) ve Kahoot'u olmayan konular
+  için 10'ar ek soru (`kaynak: ek`; gizli `sinav_ek/<kod>.json`). Sitedeki konu kontrolü sorusuyla (cevabı `anlama.json`'da açık)
+  neredeyse aynı olan soru bankaya alınmaz. Sorular herkese açık depoda yoktur: `kaynak/sinav_sql.py` gizli klasörden
+  `28_sinav_sorulari.sql` üretir, tekrar çalıştırılabilir ((oturum, sıra) üstüne yazar, fazlayı pasif yapar, silmez).
+  Yeni oturum eklenince ya da öğretmen notundaki Kahoot soruları değişince betik yeniden çalıştırılıp çıktı veritabanına uygulanır.
+- `kazanimlar`'a ve `konu_anlama`'ya yazmaz (6.16 kuralı): öğretmen değerlendirmesi, öğrencinin geri bildirimi ve sınav sonucu ayrı.
+  Ders takibi'ndeki "sınav ortalaması" öğretmenin girdiği sınavlardır (6.15), konu sınavı oraya katılmaz.
+- Modül `konu_sinavi` panelden kapatılabilir: kapalıyken öğrenci sınava giremez, sekmeler ve portfolyo kartı gizlenir.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -1479,6 +1515,12 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- Konu sınavı (28): öğretmen notunda Kahoot'u sonradan yazılan dijital-11, dijital-12, tasarim-11, tasarim-12 için yerel gizli
+  `ogretmen_verisi.py`'de soru yok, bu dört konu şimdilik 10'ar ek soruyla çalışıyor; gizli dosya güncellenince `sinav_sql.py`
+  yeniden çalıştırılırsa Kahoot sorularına geçer. Ders takibi özet tablosunda konu sınavı ortalaması yok (yalnız şube ayrıntısında).
+  Öğretmen sınavı şubeye kendisi açıp kapatamıyor (konu işlenince kendiliğinden açılır). Kaynakta çelişen sayılar (robotik-8 ok
+  tuşu ±4/±5, robotik-10 sayaç 30/15, robotik-11 elma y 170/180, robotik-13 Yeşil Top x 160/203) sınav sorusu yapılmadı; içerik düzeltilmeli.
 
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
@@ -1531,6 +1573,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-21** · **Konu sınavı: her konuya Kahoot gibi sınav** (Fettah'ın isteği 2026-12-20, "Uygula" onayı 2026-12-21;
+  `supabase/28_konu_sinavi.sql`, `js/sinav.js`, `sinav.html`, `kaynak/sinav_sql.py`, `kaynak/build.py` `sinav_kutu`/`build_sinav`,
+  `js/sinif.js` Konu sınavı sekmesi, `js/takip.js` Konu sınavı sekmesi, `js/ogrenci.js` Konu sınavlarım kartı, `css/site.css` `.ks-*`):
+  öğrenci işlenen konunun sonunda süreli, puanlı, dört renkli şıklı sınava girer; cevap anahtarı yalnız veritabanında, puan ve süre
+  sunucuda; öğretmen ve yönetici ilk deneme yüzdesini ve en çok yanlış yapılan soruları görür, öğretmen soruları tahtada oynatır.
+  73 konu, 1017 soru (Kahoot olmayan 38 konuya 10'ar soru yazıldı, gizli). Ayrıntı 6.20, deneme 5.4.
 
 - **2026-12-20** · **Tasarım Oturum 9: Eskiz: Fikrimizi Çizerek Anlatmak** (`kaynak/tasarim_data.py`,
   `kaynak/tasarim_video.py`, `kaynak/anlama_data.py`): tahta akışı (eskiz, kılavuz çizgileri, etiket ve ok, yakın plan),

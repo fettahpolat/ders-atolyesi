@@ -1062,6 +1062,24 @@ def anlama_kutu(skey):
 
 ANLAMA_JS = '<script src="js/anlama.js"></script><script>daAnlamaKur();</script>'
 
+# ------------------------------------------------------------------ KONU SINAVI (SQL 28, js/sinav.js)
+
+def sinav_kutu(skey):
+    """Konu kontrolünün altında: Kahoot gibi konu sınavına giriş. Sorular ve cevap anahtarı sayfada yoktur (veritabanında)."""
+    return f"""<div class="ks-giris">
+    <div><b>Konu sınavı</b><span>Kahoot gibi süreli bir sınavla konuyu ne kadar anladığını gör. Konu derste işlendikten sonra açılır; sonucunu öğretmenin görür.</span></div>
+    <a class="btn primary" href="sinav.html?k={skey}">Sınava gir</a>
+  </div>"""
+
+def build_sinav():
+    """Konu sınavı sayfası (js/sinav.js): öğrenci jetonla girer; girişli öğretmen soruları dener, tahtada oynatır."""
+    body = f"""{header(0, [("Konu sınavı", None)])}
+<main class="wrap ks-sayfa">
+  <div id="sinav-kok"></div>
+</main>
+{FOOT}"""
+    return page("Konu sınavı", body, script='<script src="js/sinav.js"></script><script>daSinavSayfa();</script>')
+
 def anlama_panel(skey):
     """Oturum sayfasında öğrenciye konu kontrolü: adım adım sayfası varsa oraya götürür, yoksa burada açar."""
     if skey not in ANLAMA:
@@ -1071,11 +1089,13 @@ def anlama_panel(skey):
     <h3>Konuyu anladın mı?</h3>
     <p class="note">Konuyu inceledikten sonra her kısım için “Anladım” ya da “Anlamadım” de. Anlamadığın kısmı sana ayrıntılı anlatırız.</p>
     <div class="sbtns"><a class="btn primary" href="{anlama_url(skey)}">Konu kontrolünü aç</a></div>
+    {sinav_kutu(skey)}
   </section>
 
   """
     return f"""<section class="panel anl-panel" id="konu-kontrol">
     {anlama_kutu(skey)}
+    {sinav_kutu(skey)}
   </section>
 
   """
@@ -1202,6 +1222,7 @@ def build_student(skey):
         cards.append(f"""<section class="sstep anl-kart" data-i="{len(st['steps']) + 1}">
   <span class="sno">Son · Konu kontrolü</span>
   {anlama_kutu(skey)}
+  {sinav_kutu(skey)}
 </section>""")
     n = len(cards)
     body = f"""<div class="board student" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
@@ -1732,7 +1753,7 @@ def build_sinif():
 </main>
 {FOOT}"""
     return page("Sınıflarım", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/excel.js"></script><script src="js/anlama.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/excel.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/sinif.js"></script><script>initSinif();</script>')
 
 def build_subeler():
     """Kurum şubeleri (js/subeler.js): kurum seç, şube aç, öğrenci listesi ekle, ders + öğretmen ata."""
@@ -1786,7 +1807,7 @@ def build_ogretmenler():
 def build_takip():
     """Yönetici ders takibi: kurumun şubeleri, konu ilerlemesi, devamsızlık, kontenjan, yedek, ödev, sınav (js/takip.js, SQL 23)."""
     return _hesap_sayfa("Ders takibi", [("Yönetim paneli", "panel.html"), ("Ders takibi", None)], "tk", "takip.js", "initTakip",
-        ek_js='<script src="js/anlama.js"></script>')
+        ek_js='<script src="js/anlama.js"></script><script src="js/sinav.js"></script>')
 
 def build_mufredat():
     """Müfredat modülü: kurum seç → ders → haftalık kurum müfredatı; ekle, sil, değiştir, sırala, aç/kapat (js/mufredat.js, SQL 26)."""
@@ -1854,7 +1875,7 @@ def build_portfolyo():
 </main>
 {FOOT}"""
     return page("Öğrenci Profili & Scratch Portfolyosu", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/ogrenci.js"></script><script>initOgrenci();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/ogrenci.js"></script><script>initOgrenci();</script>')
 
 def build_scratch():
     """Ogretmenin ogrenciden bagimsiz Scratch atolyesi (js/site.js initScratchOgretmen).
@@ -2432,6 +2453,7 @@ def main():
     files["odevler.html"] = build_odevler()
     files["ogretmenler.html"] = build_ogretmenler()
     files["takip.html"] = build_takip()
+    files["sinav.html"] = build_sinav()
     files["mufredat.html"] = build_mufredat()
     files["klavye.html"] = build_klavye()
     files["subeler.html"] = build_subeler()
@@ -2454,7 +2476,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/klavye.js", "js/anlama.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

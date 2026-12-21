@@ -1713,3 +1713,78 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .ders-kilit{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(248,247,244,.97)}
 .ders-kilit .pkart{max-width:460px;width:100%;text-align:center;background:#fff;border:1px solid #e5e2da;border-radius:16px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 body.ders-kilitli{overflow:hidden}
+
+/* ---------- Konu sınavı (SQL 27, js/sinav.js): Kahoot gibi ---------- */
+.ks-giris{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:10px;
+  background:linear-gradient(135deg,#46178f,#6c2bd9);color:#fff}
+.ks-giris>div{flex:1;min-width:220px}.ks-giris b{display:block;font-size:19px}.ks-giris span{font-size:15px;opacity:.92}
+.ks-giris .btn.primary{background:#fff;color:#46178f;border-color:#fff;font-weight:700}
+.ks-sayfa{max-width:980px}
+.ks-kart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0}
+.ks-lobi h1{margin:8px 0 6px;font-size:28px}
+.ks-konu{font-weight:600;color:var(--ink2)}
+.ks-kural{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0}
+.ks-kural li{background:#f1ebfb;color:#46178f;border-radius:999px;padding:5px 14px;font-size:15px}
+.ks-dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ks-basla{font-size:19px;padding:12px 26px;background:#46178f;border-color:#46178f}
+.ks-onceki{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.ks-dn{border-left:5px solid var(--line2);padding:4px 10px;background:var(--paper);border-radius:6px;font-size:15px}
+.ks-dn.ok{border-left-color:#26890c}.ks-dn.bek{border-left-color:#d89e00}.ks-dn.zor{border-left-color:#e21b3c}
+.ks-anahtar{margin:14px 0 0;padding-left:22px}.ks-anahtar li{margin:0 0 8px}.ks-anahtar .ok{color:#14653a;font-weight:600}
+.ks-oyun{margin:14px 0}
+.ks-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ks-no,.ks-puan{font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.ks-sure{--oran:1;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;
+  background:conic-gradient(#46178f calc(var(--oran)*360deg),#e4dcf3 0)}
+.ks-sure b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;font-size:22px;color:#46178f}
+.ks-soru{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 56px 22px 22px;margin-bottom:14px;box-shadow:0 2px 6px rgba(15,27,45,.06)}
+.ks-soru p{margin:0;font-size:clamp(20px,2.6vw,28px);font-weight:700;line-height:1.35;text-align:center}
+.ks-dinle{position:absolute;right:10px;top:10px;border:0;background:var(--paper);border-radius:8px;font-size:20px;cursor:pointer;padding:4px 8px}
+.ks-siklar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ks-sik{display:flex;align-items:center;gap:14px;min-height:92px;border:0;border-radius:10px;padding:14px 18px;color:#fff;
+  font:inherit;font-size:clamp(17px,2vw,22px);font-weight:700;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .08s,opacity .2s}
+.ks-sik:hover:not([disabled]){transform:translateY(-2px)}
+.ks-sik:active:not([disabled]){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.ks-sik[disabled]{cursor:default}
+.ks-sekil{font-size:30px;line-height:1;flex:none}
+.ks-yazi{flex:1}
+.ks-isaret{font-size:30px;flex:none}
+.k-kirmizi{background:#e21b3c}.k-mavi{background:#1368ce}.k-sari{background:#d89e00}.k-yesil{background:#26890c}
+.ks-sik.soluk{opacity:.32}
+.ks-sik.dogru{outline:5px solid #0f5c00;outline-offset:2px}
+.ks-sik.yanlis{opacity:.75;outline:5px solid #7a0b1d;outline-offset:2px}
+.ks-geri{margin-top:14px;border-radius:12px;padding:16px 18px;color:#fff}
+.ks-geri.ok{background:#26890c}.ks-geri.no{background:#c0392b}
+.ks-geri>b{font-size:24px;display:inline-block;margin-right:10px}
+.ks-geri p{margin:8px 0 12px;font-size:17px}
+.ks-geri .btn.primary{background:#fff;color:#0f1b2d;border-color:#fff;font-weight:700}
+.ks-seri{background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-weight:600}
+.ks-sonuc{text-align:center}
+.ks-buyuk b{display:block;font-size:72px;line-height:1.1;color:#46178f}
+.ks-sonuc.ok .ks-buyuk b{color:#26890c}.ks-sonuc.zor .ks-buyuk b{color:#c0392b}
+.ks-buyuk span{color:var(--ink2);font-weight:600}
+.ks-cubuk{height:14px;background:var(--line);border-radius:999px;overflow:hidden;margin:14px auto;max-width:520px}
+.ks-cubuk i{display:block;height:100%;background:#46178f;border-radius:999px}
+.ks-sonuc.ok .ks-cubuk i{background:#26890c}.ks-sonuc.zor .ks-cubuk i{background:#e21b3c}.ks-sonuc.bek .ks-cubuk i{background:#d89e00}
+.ks-mesaj{font-size:19px;font-weight:600}
+.ks-yanlis{text-align:left;background:var(--paper);border-radius:10px;padding:12px 16px;margin:12px 0}
+.ks-yanlis ul{margin:6px 0 0;padding-left:20px}.ks-yanlis li{margin:0 0 8px}.ks-yanlis .ok{color:#14653a;font-weight:600}
+.ks-sonuc .ks-dugmeler{justify-content:center}
+.ks-hata{margin-top:10px}
+/* rapor ve portfolyo */
+.ks-rapor{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px;background:var(--card)}
+.ks-rapor summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ks-r-ogr{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ks-r-kisi{display:inline-block;border-radius:999px;padding:3px 10px;font-size:14px;background:var(--paper);border:1px solid var(--line2)}
+.ks-r-kisi.ok{background:#e6f4e1;border-color:#8cc97a;color:#1f5f10}
+.ks-r-kisi.bek{background:#fdf3d8;border-color:#e3c15f;color:#6b4e00}
+.ks-r-kisi.zor{background:#fbe4e7;border-color:#e88a98;color:#8a1426}
+.ks-r-kisi.bos{color:var(--mut);border-style:dashed}
+.ks-r-soru ul{margin:4px 0 0;padding-left:18px}.ks-r-soru li{margin:0 0 4px}
+.ks-r-oran{font-weight:700;font-size:13px;border-radius:6px;padding:1px 6px}
+.ks-r-oran.ok{background:#e6f4e1;color:#1f5f10}.ks-r-oran.bek{background:#fdf3d8;color:#6b4e00}.ks-r-oran.zor{background:#fbe4e7;color:#8a1426}
+.ks-r-alt{margin:6px 0 0;font-size:15px}
+.ks-liste .anl-l-tik{width:auto;min-width:44px;padding:0 6px;border-radius:999px;font-size:14px}
+.ks-l-ok{background:#26890c!important}.ks-l-bek{background:#d89e00!important}.ks-l-zor{background:#e21b3c!important}
+@media (max-width:640px){.ks-siklar{grid-template-columns:1fr}.ks-sik{min-height:64px}.ks-kart{padding:16px}}
+@media print{.ks-giris{display:none!important}}

@@ -226,7 +226,7 @@ function initSinif() {
   function sekmeListesi() {
     var prSay = (V.projeler || []).filter(function (p) { return p.sube_id === S.sube; }).length;
     return [['bitti', 'Ders bitti', ['yoklama_al', 'kazanim_gir']], ['ogr', 'Öğrenciler', null],
-      ['tinkercad', 'Tinkercad bilgileri', ['sinif_yonet']], ['anlama', 'Konu kontrolü', null],
+      ['tinkercad', 'Tinkercad bilgileri', ['sinif_yonet']], ['anlama', 'Konu kontrolü', null], ['ksinav', 'Konu sınavı', null],
       ['mesaj', 'Mesajlar' + (msjOkunmamis(S.sube) ? ' <span class="msj-say">' + msjOkunmamis(S.sube) + '</span>' : ''), null],
       ['yok', 'Yoklama', ['yoklama_al']], ['kaz', 'Konu kazanımı', ['kazanim_gir']],
       ['portfolyo', 'Portfolyolar' + (prSay ? ' (' + prSay + ')' : ''), null],
@@ -239,6 +239,7 @@ function initSinif() {
         if (t[0] === 'mesaj') return V.msjOzet != null && daModulAcik(V.moduller, 'mesaj');
         if (t[0] === 'tinkercad') return V.hesapVar && V.tkSubeVar && daModulAcik(V.moduller, 'ogrenci_hesap');
         if (t[0] === 'anlama') return typeof daAnlamaRapor === 'function' && daModulAcik(V.moduller, 'konu_anlama');
+        if (t[0] === 'ksinav') return typeof daSinavRapor === 'function' && daModulAcik(V.moduller, 'konu_sinavi');
         return !m || daModulAcik(V.moduller, m);
       });
   }
@@ -354,7 +355,7 @@ function initSinif() {
         return '<a class="btn" href="sunum.html?id=' + x.id + '" title="' + hx(x.baslik) + '">' + (x.ogretmen_id === P.id ? 'Sunumum' : 'Paylaşılan sunum') + '</a>';
       }).join('');
   }
-  var MENU_GRUP = [['Ders', ['bitti', 'yok', 'kaz', 'defter', 'sunum']], ['Öğrenciler', ['ogr', 'anlama', 'tinkercad', 'mesaj', 'portfolyo']], ['Şube', ['takvim', 'ayar', 'yeni']]];
+  var MENU_GRUP = [['Ders', ['bitti', 'yok', 'kaz', 'defter', 'sunum']], ['Öğrenciler', ['ogr', 'anlama', 'ksinav', 'tinkercad', 'mesaj', 'portfolyo']], ['Şube', ['takvim', 'ayar', 'yeni']]];
   function islemMenusu() {
     var l = sekmeListesi();
     if (!sube()) l = l.filter(function (t) { return t[0] === 'yeni'; });
@@ -449,7 +450,7 @@ function initSinif() {
       var sAd = (sekL.find(function (t) { return t[0] === S.sekme; }) || [])[1] || '';
       h.push('<section class="pkart"><div class="pbas sb-bas"><h2>' + sAd + '</h2><small class="pbos">' + hx(s.ad) + ' · ' + hx(ders(s.ders_id).ad) +
         (cokKurumlu() && kurumAd(s.kurum_id) ? ' · ' + hx(kurumAd(s.kurum_id)) : '') + '</small></div>' +
-        (S.sekme === 'ogr' ? bolumOgr() : S.sekme === 'tinkercad' ? bolumTinkercad(s) : S.sekme === 'anlama' ? bolumAnlama(s) : S.sekme === 'yok' ? bolumYok() : S.sekme === 'kaz' ? bolumKaz()
+        (S.sekme === 'ogr' ? bolumOgr() : S.sekme === 'tinkercad' ? bolumTinkercad(s) : S.sekme === 'anlama' ? bolumAnlama(s) : S.sekme === 'ksinav' ? bolumSinav(s) : S.sekme === 'yok' ? bolumYok() : S.sekme === 'kaz' ? bolumKaz()
           : S.sekme === 'bitti' ? bolumBitti() : S.sekme === 'portfolyo' ? bolumPortfolyo() : S.sekme === 'sunum' ? bolumSunum()
           : S.sekme === 'takvim' ? bolumTakvim() : S.sekme === 'mesaj' ? bolumMesaj() : S.sekme === 'ayar' ? bolumIlerleme(s)
           : S.sekme === 'yeni' ? yeniSubeFormu(acik) : bolumDefter()) + '</section>');
@@ -679,6 +680,24 @@ function initSinif() {
       }
       el.innerHTML = daAnlamaRapor(r.data, a[0]);
     }).catch(function (e) { var el = document.getElementById('anl-sube'); if (el) el.innerHTML = '<p class="hmsg hata">' + hx(hataMetni(e)) + '</p>'; });
+  }
+  /* ---------- Konu sınavı (SQL 28): Kahoot gibi sınavın ilk deneme yüzdesi, en çok yanlış yapılan sorular (js/sinav.js) */
+  function bolumSinav(s) {
+    setTimeout(function () { sinavYukle(s.id); }, 0);
+    return '<div id="ks-sube" data-sube="' + hx(s.id) + '"><p class="pbos">Yükleniyor…</p></div>';
+  }
+  function sinavYukle(subeId) {
+    Promise.all([daSinavIcerik(), sb.rpc('ogt_sinav_sube', { p_sube: subeId }), sb.rpc('ogt_sinav_var')]).then(function (a) {
+      var el = document.getElementById('ks-sube'), r = a[1];
+      if (!el || el.getAttribute('data-sube') !== subeId) return;
+      if (r.error) {
+        el.innerHTML = (r.error.code === 'PGRST202' || /Could not find the function/i.test(r.error.message || ''))
+          ? '<p class="note">Konu sınavı veritabanı güncellemesinden (SQL 28) sonra açılır.</p>'
+          : '<p class="hmsg hata">' + hx(hataMetni(r.error)) + '</p>';
+        return;
+      }
+      el.innerHTML = daSinavRapor(r.data, a[0], { hazir: a[2].error ? null : a[2].data, onizle: true });
+    }).catch(function (e) { var el = document.getElementById('ks-sube'); if (el) el.innerHTML = '<p class="hmsg hata">' + hx(hataMetni(e)) + '</p>'; });
   }
   function bolumTinkercad(s) {
     var liste = subeOgr(true), tkTemiz = (s.tinkercad_sinif_kodu || '').replace(/[^A-Za-z0-9]/g, '');

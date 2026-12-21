@@ -182,6 +182,7 @@
       if (ad === 'ogr_proje_indir') return sb.rpc('ogt_ogrenci_proje_indir', { p_ogrenci_id: g, p_proje_id: args.p_proje_id });
       if (ad === 'ogr_konularim') return sb.rpc('ogt_ogrenci_konularim', { p_ogrenci_id: g });
       if (ad === 'ogr_anlamalarim') return sb.rpc('ogt_ogrenci_anlama', { p_ogrenci: g });
+      if (ad === 'ogr_sinavlarim') return sb.rpc('ogt_ogrenci_sinav', { p_ogrenci: g });
       return Promise.resolve({ data: null, error: new Error('Bu işlem öğrenci görünümünde yok.') });
     }
 
@@ -597,6 +598,28 @@
       return daAnlamaOgrenciKart(S.anlG.veri.kayitlar || [], S.anlG.ic || {});
     }
 
+    /* ---------- KONU SINAVLARIM (SQL 28: ogr_sinavlarim, js/sinav.js) */
+    S.ksG = { yuklendi: false };
+    function sinavGetir() {
+      if (S.ksG.yukleniyor) return;
+      S.ksG.yukleniyor = true;
+      rpc('ogr_sinavlarim', { p_token: S.token }).then(function (r) {
+        S.ksG = { yuklendi: true };
+        if (r.error) {
+          if (r.error.code === 'PGRST202' || /Could not find the function/i.test(r.error.message || '')) S.ksG.yok = true;
+          else S.ksG.hata = (r.error && r.error.message) || String(r.error);
+        } else S.ksG.veri = r.data || {};
+        ciz();
+      }, function (er) { S.ksG = { yuklendi: true, hata: (er && er.message) || String(er) }; ciz(); });
+    }
+    function sinavKarti() {
+      if (typeof daSinavOgrenciKart !== 'function' || !daModulAcik(S.moduller, 'konu_sinavi')) return '';
+      if (!S.ksG.yuklendi) { setTimeout(sinavGetir, 0); return '<section class="pkart"><h2>Konu sınavlarım</h2><p class="pbos">Yükleniyor…</p></section>'; }
+      if (S.ksG.yok || (S.ksG.veri && S.ksG.veri.kapali)) return '';
+      if (S.ksG.hata) return '<section class="pkart"><h2>Konu sınavlarım</h2><p class="hmsg hata">' + hx(S.ksG.hata) + '</p></section>';
+      return daSinavOgrenciKart(S.ksG.veri, ((S.konuG && S.konuG.veri) || {}).konular || [], !!S.gorunum);
+    }
+
     function sekmeDersler(P) {
       var konular = (P.kazanim && P.kazanim.konular) || [];
       var rows = konular.map(function (k) {
@@ -629,7 +652,7 @@
         '<p class="note">Her hafta dersi buradan açıp kodlarını ve dekorlarını indirebilir, bitirdiğin projeyi Atölye sekmesinden portfolyona kaydedebilirsin.</p>' +
         (rows ? '<div style="overflow-x:auto"><table class="ptab"><tr><th>#</th><th>Oturum</th><th>Durumum</th><th></th></tr>' + rows + '</table></div>'
           : '<p class="pbos">Bu ders için oturum listesi henüz yüklenmemiş.</p>') +
-        '</section>' + konuKarti() + anlamaKarti() +
+        '</section>' + konuKarti() + anlamaKarti() + sinavKarti() +
         '<section class="pkart">' +
         '<h2>Son Yoklama Kayıtlarım</h2>' +
         (yokRows ? '<table class="ptab"><tr><th>Tarih</th><th>Durum</th><th>İşlenen Konu</th></tr>' + yokRows + '</table>'

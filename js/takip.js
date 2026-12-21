@@ -167,7 +167,7 @@ function initTakip() {
       '<div class="dn-ilerleme" aria-label="Konu ilerlemesi"><i style="width:' + (s.toplam_konu ? Math.round(100 * (s.islenen_konu || 0) / s.toplam_konu) : 0) + '%"></i></div></section>';
     if (S.form === 'ayar') h += ayarForm(s);
     if (S.form === 'yedek' || (S.form && S.form.indexOf('yedek:') === 0)) h += yedekForm(d);
-    var sek = [['konular', 'Konular ve kazanımlar'], ['ogrenciler', 'Öğrenciler'], ['anlama', 'Konu kontrolü'], ['odevler', 'Ödevler (' + (d.odevler || []).length + ')'],
+    var sek = [['konular', 'Konular ve kazanımlar'], ['ogrenciler', 'Öğrenciler'], ['anlama', 'Konu kontrolü'], ['ksinav', 'Konu sınavı'], ['odevler', 'Ödevler (' + (d.odevler || []).length + ')'],
       ['sinavlar', 'Sınavlar (' + (d.sinavlar || []).length + ')'], ['yedek', 'Yedek liste (' + (d.yedekler || []).filter(function (y) { return y.durum === 'bekliyor'; }).length + ')']];
     h += '<div class="dn-sekmeler tk-sek">' + sek.map(function (x) { return '<button type="button" data-sekme="' + x[0] + '"' + (S.sekme === x[0] ? ' class="on"' : '') + '>' + hx(x[1]) + '</button>'; }).join('') + '</div>';
     if (S.sekme === 'ogrenciler') h += ogrencilerHtml(d);
@@ -175,6 +175,7 @@ function initTakip() {
     else if (S.sekme === 'sinavlar') h += sinavlarHtml(d);
     else if (S.sekme === 'yedek') h += yedekHtml(d);
     else if (S.sekme === 'anlama') h += anlamaHtml(d);
+    else if (S.sekme === 'ksinav') h += sinavHtml(d);
     else h += konularHtml(d);
     return h;
   }
@@ -196,6 +197,25 @@ function initTakip() {
       }).catch(function (e) { var el = document.getElementById('tk-anl'); if (el) el.innerHTML = '<p class="hmsg hata">' + hx((e && e.message) || e) + '</p>'; });
     }, 0);
     return '<section class="pkart"><h2>Konu kontrolü</h2><div id="tk-anl" data-sube="' + hx(id) + '"><p class="pbos">Yükleniyor…</p></div></section>';
+  }
+
+  /* Konu sınavı (SQL 28): Kahoot gibi sınavın ilk deneme yüzdesi (anlama oranı), salt okunur (js/sinav.js). */
+  function sinavHtml(d) {
+    var id = (d.sube || {}).id;
+    setTimeout(function () {
+      if (typeof daSinavRapor !== 'function') return;
+      Promise.all([daSinavIcerik(), sb.rpc('ogt_sinav_sube', { p_sube: id }), sb.rpc('ogt_sinav_var')]).then(function (a) {
+        var el = document.getElementById('tk-ks'), r = a[1];
+        if (!el || el.getAttribute('data-sube') !== id) return;
+        if (r.error) {
+          el.innerHTML = (r.error.code === 'PGRST202' || /Could not find the function/i.test(r.error.message || ''))
+            ? '<p class="note">Konu sınavı veritabanı güncellemesinden (SQL 28) sonra açılır.</p>' : '<p class="hmsg hata">' + hx(r.error.message || '') + '</p>';
+          return;
+        }
+        el.innerHTML = daSinavRapor(r.data, a[0], { hazir: a[2].error ? null : a[2].data });
+      }).catch(function (e) { var el = document.getElementById('tk-ks'); if (el) el.innerHTML = '<p class="hmsg hata">' + hx((e && e.message) || e) + '</p>'; });
+    }, 0);
+    return '<section class="pkart"><h2>Konu sınavı</h2><div id="tk-ks" data-sube="' + hx(id) + '"><p class="pbos">Yükleniyor…</p></div></section>';
   }
 
   function konularHtml(d) {
