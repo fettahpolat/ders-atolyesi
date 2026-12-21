@@ -1,6 +1,6 @@
 {
- "zaman": "2026-12-14T18:29:56+00:00",
- "toplam": 6,
+ "zaman": "2026-12-21T10:03:43+00:00",
+ "toplam": 22,
  "sorunlu": 0,
  "hepsi": [
   {
@@ -11,7 +11,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-14T18:29:56+00:00"
+   "son_basarili": "2026-12-21T10:03:43+00:00"
   },
   {
    "url": "https://create.kahoot.it/creator/16380060-e955-4495-a7a8-1df3036bcdb8",
@@ -21,7 +21,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-14T18:29:56+00:00"
+   "son_basarili": "2026-12-21T10:03:43+00:00"
   },
   {
    "url": "https://create.kahoot.it/creator/ce14950e-aa4d-46d3-a866-72eeec62ac7e",
@@ -31,7 +31,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-14T18:29:56+00:00"
+   "son_basarili": "2026-12-21T10:03:43+00:00"
   },
   {
    "url": "https://create.kahoot.it/creator/e9d2cbc4-7815-4319-a4d6-3fac2febc7bb",
@@ -41,7 +41,168 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-14T18:29:56+00:00"
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/f55eff43-c82a-4474-9348-8e44673ad980",
+   "oturumlar": [
+    "tasarim-12"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/view4018555",
+   "oturumlar": [
+    "robotik-2"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/view4268411",
+   "oturumlar": [
+    "robotik-2"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/watch?v=p0zx9j16j18",
+   "oturumlar": [
+    "robotik-1"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/watch?v=p4xaa608a16",
+   "oturumlar": [
+    "robotik-3"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/watch?v=pj9wtx29n17",
+   "oturumlar": [
+    "robotik-1"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/watch?v=pm3vrsu9n17",
+   "oturumlar": [
+    "robotik-2"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/watch?v=pqfkx04nt17",
+   "oturumlar": [
+    "robotik-1"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/watch?v=pqz5yjfun19",
+   "oturumlar": [
+    "robotik-2",
+    "robotik-4"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/watch?v=prnoeqokt17",
+   "oturumlar": [
+    "robotik-1"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/watch?v=ptvvzsow517",
+   "oturumlar": [
+    "robotik-4"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://learningapps.org/watch?v=pw8g0eeck19",
+   "oturumlar": [
+    "robotik-2"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://makecode.microbit.org/",
+   "oturumlar": [
+    "robotik-32"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://scratch.mit.edu/projects/editor/",
+   "oturumlar": [
+    "robotik-10",
+    "robotik-11",
+    "robotik-12",
+    "robotik-13",
+    "robotik-14",
+    "robotik-15",
+    "robotik-16",
+    "robotik-6",
+    "robotik-7",
+    "robotik-8",
+    "robotik-9"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://studio.code.org/courses",
+   "oturumlar": [
+    "robotik-5"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
   },
   {
    "url": "https://studio.code.org/s/oceans",
@@ -51,18 +212,64 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-14T18:29:56+00:00"
+   "son_basarili": "2026-12-21T10:03:43+00:00"
   },
   {
    "url": "https://www.tinkercad.com",
    "oturumlar": [
     "tasarim-10",
-    "tasarim-11"
+    "tasarim-11",
+    "tasarim-12",
+    "tasarim-13",
+    "tasarim-14",
+    "tasarim-15",
+    "tasarim-16",
+    "tasarim-17",
+    "tasarim-18",
+    "tasarim-19",
+    "tasarim-20",
+    "tasarim-21",
+    "tasarim-22",
+    "tasarim-23",
+    "tasarim-24",
+    "tasarim-25",
+    "tasarim-26",
+    "tasarim-27",
+    "tasarim-28",
+    "tasarim-29",
+    "tasarim-30",
+    "tasarim-31",
+    "tasarim-32",
+    "tasarim-33",
+    "tasarim-34"
    ],
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-14T18:29:56+00:00"
+   "son_basarili": "2026-12-21T10:03:43+00:00"
+  },
+  {
+   "url": "https://www.tinkercad.com/",
+   "oturumlar": [
+    "robotik-18",
+    "robotik-19",
+    "robotik-20",
+    "robotik-21",
+    "robotik-22",
+    "robotik-23",
+    "robotik-24",
+    "robotik-25",
+    "robotik-26",
+    "robotik-27",
+    "robotik-28",
+    "robotik-29",
+    "robotik-30",
+    "robotik-31"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-21T10:03:43+00:00"
   }
  ]
 }
