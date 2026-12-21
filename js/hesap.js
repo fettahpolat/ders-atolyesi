@@ -183,7 +183,7 @@ function initHesapPanel() {
       if (ONIZ) onizSuz(); else rolKur();
       /* Girişten gelen ve seçecek rolü olmayan kişi doğrudan istediği sayfaya döner */
       if (!ONIZ && ROLSEC && GERI && ROLLER.length <= 1 && GERCEK.durum === 'aktif') { location.replace(GERI); return new Promise(function () {}); }
-      return Promise.all([uyariVerisi(), baglantiRaporu(), katalogEsitle(), sunumAlani(), mesajOzeti()]);
+      return Promise.all([uyariVerisi(), baglantiRaporu(), katalogEsitle(), sunumAlani(), mesajOzeti(), cevrimiciOzeti(), denetimOzeti()]);
     }).then(adlariGetir).then(ciz);
   }
 
@@ -274,6 +274,55 @@ function initHesapPanel() {
     if (ONIZ || !V.subeler.length || !daModulAcik(V.moduller, 'mesaj')) return Promise.resolve();
     return sb.rpc('ogt_mesaj_ozet').then(function (r) { V.msjOzet = r.error ? null : (r.data || []); }, function () { V.msjOzet = null; });
   }
+  /* 29: şu an sitede olan öğrenciler. Öğretmen kendi şubelerini, zümre başkanı zümresini görür (veritabanı süzer). */
+  function cevrimiciOzeti() {
+    V.cv = null;
+    if (ONIZ) return Promise.resolve();
+    return sb.rpc('cevrimici_ogrenciler').then(function (r) { V.cv = r.error ? null : (r.data || []); }, function () { V.cv = null; });
+  }
+  function denetimOzeti() {
+    V.zb = null;
+    if (ONIZ || !YH(['zumre_gor', 'yetki_yonet'])) return Promise.resolve();
+    return sb.rpc('zb_arkadas_subeler').then(function (r) { V.zb = r.error ? null : (r.data || []); }, function () { V.zb = null; });
+  }
+  function bolumCevrimici(kapsam) {
+    if (V.cv == null) return '';
+    var l = kapsam === 'ogretmen' ? V.cv.filter(function (x) { return x.kendi; }) : V.cv;
+    if (kapsam === 'ogretmen' && !V.subeler.length) return '';
+    var gruplar = [];
+    l.forEach(function (x) { var g = gruplar.find(function (y) { return y.id === x.sube_id; }); if (!g) gruplar.push(g = { id: x.sube_id, x: x, l: [] }); g.l.push(x); });
+    var tablo = gruplar.map(function (g) {
+      return '<tr><td><b>' + hx(g.x.sube_ad) + '</b><br><small>' + hx([g.x.kurum_ad, g.x.ders_ad, kapsam === 'ogretmen' ? '' : g.x.ogretmen_ad].filter(Boolean).join(' · ')) + '</small></td>' +
+        '<td>' + g.l.map(function (x) { return '<span class="cv-cip"><span class="cv-nokta on"></span>' + hx(x.ad) + '</span>'; }).join(' ') + '</td>' +
+        '<td class="act">' + (g.x.kendi ? '<a class="btn" href="mesajlar.html?sube=' + encodeURIComponent(g.id) + '">Yaz</a>' : '') + '</td></tr>';
+    }).join('');
+    return '<section class="pkart" data-cv-kok="' + kapsam + '"><h2>Şu an sistemde olan öğrenciler <span class="cv-say">' + l.length + '</span></h2>' +
+      (tablo ? '<div class="tablo-kay"><table class="ptab">' + tablo + '</table></div>' : '<p class="pbos">' + (kapsam === 'ogretmen' ? 'Şu an şubelerinden sitede öğrenci yok.' : 'Şu an zümrendeki şubelerden sitede öğrenci yok.') + '</p>') +
+      '<p class="note">Sitede bir sayfası açık olan öğrenci yeşil görünür; 3 dakika ses gelmezse ya da çıkış yaparsa listeden düşer. Liste dakikada bir kendiliğinden yenilenir.</p></section>';
+  }
+  function bolumMesajDenetim() {
+    if (V.zb == null) return '';
+    var m7 = V.zb.reduce(function (t, x) { return t + (+x.mesaj7 || 0); }, 0), e7 = V.zb.reduce(function (t, x) { return t + (+x.engel7 || 0); }, 0);
+    var satir = V.zb.filter(function (x) { return +x.engel7 || +x.mesaj7; }).slice(0, 8).map(function (x) {
+      return '<tr><td><b>' + hx(x.ad) + '</b><br><small>' + hx([x.kurum_ad, x.ders_ad, x.ogretmen_ad].filter(Boolean).join(' · ')) + '</small></td>' +
+        '<td>' + x.mesaj7 + ' mesaj' + (+x.engel7 ? ' · <span class="msj-say">' + x.engel7 + ' engellendi</span>' : '') + '</td>' +
+        '<td class="act"><a class="btn" href="mesajlar.html?denetim=1&zsube=' + encodeURIComponent(x.id) + '">İncele</a></td></tr>';
+    }).join('');
+    return '<section class="pkart"><h2>Öğrenciler arası mesaj denetimi</h2>' +
+      '<p class="note">Öğrencilerin sınıf arkadaşlarına yazdığı mesajları yalnız zümre başkanı görür, öğretmen görmez. Son 7 günde ' + m7 + ' mesaj yazıldı, ' + e7 + ' mesaj filtreye takıldı (kaba söz, izin verilmeyen bağlantı, telefon numarası).</p>' +
+      (satir ? '<table class="ptab">' + satir + '</table>' : '') +
+      '<div class="ad-duzen"><a class="btn primary" href="mesajlar.html?denetim=1">Mesajları incele</a></div></section>';
+  }
+  function cvYenile() {
+    if (document.hidden || ONIZ || !kok || !kok.querySelector('[data-cv-kok]')) return;
+    cevrimiciOzeti().then(function () {
+      kok.querySelectorAll('[data-cv-kok]').forEach(function (el) {
+        var g = document.createElement('div'); g.innerHTML = bolumCevrimici(el.getAttribute('data-cv-kok'));
+        if (g.firstChild) el.replaceWith(g.firstChild);
+      });
+    });
+  }
+  setInterval(cvYenile, 60000);
   function bolumMesajlar() {
     if (V.msjOzet == null) return '';
     var yazan = V.msjOzet.filter(function (x) { return x.son_zaman; });
@@ -457,9 +506,10 @@ function initHesapPanel() {
   /* Eski bağlantılar (#yonetim) yeni panel adına (#zumre) yönlenir */
   function yonetimSekmesi() { return V.paneller ? 'zumre' : 'yonetim'; }
   var PANEL_BOLUM = {
-    ogretmen:    function () { return [['Bu hafta', bolumKisayol()], ['Mesajlar', bolumMesajlar()], ['Kurumlar ve şubeler', bolumKurumlarim()], ['Dersler', bolumDerslerim()]]; },
+    ogretmen:    function () { return [['Bu hafta', bolumKisayol()], ['Mesajlar', bolumMesajlar()], ['Mesajlar', bolumCevrimici('ogretmen')], ['Kurumlar ve şubeler', bolumKurumlarim()], ['Dersler', bolumDerslerim()]]; },
     zumre:       function () { return [['Onaylar', bolumBekleyen()], ['Onaylar', bolumSecimOnay()],
                                        ['Öğretmenler', bolumZumre()],
+                                       ['Öğrenciler ve mesajlar', bolumCevrimici('zumre')], ['Öğrenciler ve mesajlar', bolumMesajDenetim()],
                                        ['Kurumlar ve şubeler', bolumSubeAtama()], ['Kurumlar ve şubeler', bolumKurumlar()],
                                        ['Müfredat', bolumMufredatArsiv()],
                                        ['Kişiler ve yetkiler', bolumYetkiDagit()], ['Kişiler ve yetkiler', bolumKisiler()], ['Kişiler ve yetkiler', bolumUnvanlar()],
@@ -1160,7 +1210,7 @@ function initHesapPanel() {
   function tkTarih(t) { var p = t.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function tkUzun(t) { var d = tkTarih(t), g = d.getDay() || 7; return d.getDate() + ' ' + AYLAR[d.getMonth()] + ' ' + d.getFullYear() + ', ' + DA_GUN[g]; }
   function tkYetki() {
-    var genel = YH(['takvim_yonet', 'yetki_yonet']), km = kurumlarim('yonetici');
+    var genel = YH(['takvim_yonet', 'yetki_yonet', 'zumre_gor']), km = kurumlarim('yonetici');
     var kurumYon = Y('kurum_gor') && km.length > 0;
     var kapsamlar = (genel ? [{ id: '', ad: 'Tüm kurumlar' }] : []).concat(V.kurumlar.filter(function (k) {
       return k.aktif && (genel || km.indexOf(k.id) >= 0);
@@ -1287,10 +1337,12 @@ function initHesapPanel() {
     var ekle = yt.kapsamlar.length && !ONIZ ? '<div class="tk-olay tk-form tk-yeni" data-tk-olay=""><h3>Bu güne olay ekle</h3>' +
       tkOlayForm({ ad: '', tur: 'hava', baslangic: t, bitis: t, kurum_id: TK.kapsam, ders_yok: vt.ders_yok !== false, ders_var: false }, yt, true) +
       '<div class="ad-duzen"><button class="btn primary" type="button" data-a="tk-ekle">Takvime ekle</button></div></div>' : '';
-    return '<div class="tk-ort" data-tk-kapat></div><div class="tk-pencere" role="dialog" aria-modal="true" aria-label="' + hx(tkUzun(t)) + '">' +
+    /* Pencere örtünün İÇİNDE durur: eskiden ikisi kardeşti, örtü (z-index 1000) pencerenin üstünü kapatıyor,
+       her tıklama örtüye gidip pencereyi kapatıyordu (2026-12-21). Örtüye yalnız boş yerden tıklanınca kapanır. */
+    return '<div class="tk-ort" data-tk-ort><div class="tk-pencere" role="dialog" aria-modal="true" aria-label="' + hx(tkUzun(t)) + '">' +
       '<div class="tk-pbas"><h3>' + hx(tkUzun(t)) + '</h3><button type="button" class="btn" data-tk-kapat aria-label="Kapat">Kapat</button></div>' +
       durum + (kartlar || '<p class="pbos">Bu gün için takvimde olay yok.</p>') + ekle +
-      (!yt.kapsamlar.length ? '<p class="note">Takvimi yalnız koordinatör, zümre başkanı ya da kurum yöneticisi değiştirir.</p>' : '') + '</div>';
+      (!yt.kapsamlar.length ? '<p class="note">Takvimi yalnız koordinatör, zümre başkanı ya da kurum yöneticisi değiştirir.</p>' : '') + '</div></div>';
   }
   /* Tanıtım anasayfası yönetimi (16, js/tanitim.js): içerik ciz() sonunda daTanitimYonet ile dolar */
   function bolumTanitim() {
@@ -1408,7 +1460,7 @@ function initHesapPanel() {
       else { var p = TK.ay.split('-'), d = new Date(+p[0], +p[1] - 1 + v, 1); TK.ay = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
       tkKaydet(); tkYenidenCiz(); return true;
     }
-    if (e.target.closest('[data-tk-kapat]')) { TK.gun = null; tkYenidenCiz(); return true; }
+    if (e.target.closest('[data-tk-kapat]') || (e.target.hasAttribute && e.target.hasAttribute('data-tk-ort'))) { TK.gun = null; tkYenidenCiz(); return true; }
     return false;
   }
   /* Tür ya da etki değişince formu uydur: türün varsayılan etkisi; telafi tek gündür */

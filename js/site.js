@@ -484,6 +484,7 @@ function daYanCiz() {
         grup('Denetim', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'takip.html', ad: 'Ders takibi', ik: 'takip', esle: /^takip\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],
+          daHerhangi(P, ['zumre_gor', 'yetki_yonet']) ? [{ href: 'mesajlar.html?denetim=1', ad: 'Mesaj denetimi', ik: 'mesaj', esle: /^mesajlar\.html.*denetim=1/ }] : [],
           subeYetki ? [{ href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'ozet_gor', 'rapor_kendi']) ? [{ href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }] : [])) +
         iletisim + rolOge;
@@ -503,10 +504,11 @@ function daYanCiz() {
     }
   } else if (kim === 'ogrenci') {
     h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' },
-        { href: 'portfolyo.html', ad: 'Portfolyom', ik: 'kisi', esle: /^portfolyo\.html(?!.*sekme=(mesaj|atolye))/ },
+        { href: 'portfolyo.html', ad: 'Portfolyom', ik: 'kisi', esle: /^portfolyo\.html(?!.*sekme=(mesaj|atolye|odev|scratch))/ },
         { href: 'portfolyo.html?sekme=mesaj', ad: 'Öğretmenime yaz', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^portfolyo\.html.*sekme=mesaj/ },
         { href: 'portfolyo.html?sekme=odev', ad: 'Ödevlerim', ik: 'odev', esle: /^portfolyo\.html.*sekme=odev/ },
         { href: 'portfolyo.html?sekme=atolye', ad: 'Scratch', ik: 'kod', esle: /^portfolyo\.html.*sekme=atolye/ },
+        { href: 'portfolyo.html?sekme=scratch', ad: 'Scratch Sayfam', ik: 'kisi', esle: /^portfolyo\.html.*sekme=scratch/ },
         { href: 'klavye.html', ad: 'Klavye oyunları', ik: 'klavye', esle: /^klavye\.html/ },
         { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ }]) +
       grup('Dersim', dersOge.filter(function (d) { return !ozet || !ozet.ders || d.href.indexOf(ozet.ders) === 0; }));
@@ -724,7 +726,20 @@ function daOgrSureKur() {
   daOgrSureBak();
   if (DA_OGR_SURE.zaman) return;
   DA_OGR_SURE.zaman = setInterval(daOgrSureBak, 15000);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) daOgrSureBak(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { daOgrSureBak(); daOgrNabiz(); } });
+  daOgrNabiz();
+  setInterval(daOgrNabiz, 60000);
+}
+/* Çevrimiçi (29): öğrenci sitede bir sayfa açıkken dakikada bir "buradayım" der (ogr_nabiz).
+   3 dakika ses gelmezse ya da çıkış yapınca çevrimdışı sayılır. Öğretmen kendi şubesini, zümre başkanı
+   zümresini, öğrenci yalnız kendi sınıfındaki arkadaşlarını çevrimiçi görür. Sekme arkadayken gönderilmez. */
+var DA_NABIZ_SON = 0;
+function daOgrNabiz() {
+  if (document.hidden || daGorunumAktif() || !daAcik()) return;
+  var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; } catch (e) { return; }
+  if (!tok || Date.now() - DA_NABIZ_SON < 45000) return;
+  DA_NABIZ_SON = Date.now();
+  daSupa().then(function (sb) { return sb.rpc('ogr_nabiz', { p_token: tok }); }).then(function () {}, function () {});
 }
 
 /* ---------- Başka dersin sayfası (öğrenci) ----------

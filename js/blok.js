@@ -7,8 +7,11 @@
 (function () {
   'use strict';
   var V = window.BLOK_VARLIK;
-  var RENK = { hareket: '#2f6fd1', gorunum: '#7c4dd6', ses: '#c03f97', olay: '#c99210',
-    kontrol: '#e07b18', algi: '#1494b5', islem: '#3f9b4f', degisken: '#e0602a' };
+  /* Kategori renkleri: blok tabanlı kodlamada alışılmış renk düzeni (öğrenci Scratch'te gördüğü rengi burada da
+     görsün diye, Fettah'ın isteği 2026-12-21). Logo, kedi ve adlar kullanılmaz. */
+  var RENK = { hareket: '#4c97ff', gorunum: '#9966ff', ses: '#cf63cf', olay: '#ffbf00',
+    kontrol: '#ffab19', algi: '#5cb1d6', islem: '#59c059', degisken: '#ff8c1a' };
+  var OYNAT = /[?&]oynat=1(&|$)/.test(location.search);
   var SAHNE_HEDEF = 'sahne';
 
   function kopya(o) { return JSON.parse(JSON.stringify(o)); }
@@ -965,7 +968,7 @@
     if (E.secili && E.secili !== id) E.kaydet();
     E.secili = id;
     var sahneMi = id === SAHNE_HEDEF;
-    if (oncekiTur !== sahneMi) { E.ws.updateToolbox(aracKutusu(sahneMi)); oncekiTur = sahneMi; }
+    if (oncekiTur !== sahneMi) { E.ws.updateToolbox(aracKutusu(sahneMi)); oncekiTur = sahneMi; setTimeout(kategoriBoya, 0); }
     wsYukle(hedefBul(id));
     arayuz();
   };
@@ -990,6 +993,7 @@
     saklaZaman = setTimeout(E.sakla, 800);
   };
   E.sakla = function () {
+    if (OYNAT) return;   // oynatıcı (proje sayfası) tarayıcıya yazmaz
     E.kaydet();
     try { localStorage.setItem(ANAHTAR, JSON.stringify(temizProje())); durum(''); }
     catch (e) { durum('Proje bu tarayıcıya sığmadı; Bilgisayara Kaydet ile dosya olarak sakla.'); }
@@ -1043,9 +1047,12 @@
   function kilikOnizleme(src) { return '<img src="' + hx(src) + '" alt="" draggable="false">'; }
   function arayuz() {
     var h = hedefBul(E.secili), sahneMi = E.secili === SAHNE_HEDEF;
-    var kl = $('ba-kuklalar');
-    kl.innerHTML = '<button type="button" class="ba-kart ba-sahne-kart' + (sahneMi ? ' on' : '') + '" data-hedef="' + SAHNE_HEDEF + '">' +
-      kilikOnizleme(proje.sahne.dekorlar[proje.sahne.dekor].src) + '<span>Sahne</span></button>' +
+    var kl = $('ba-kuklalar'), ss = $('ba-sahne-sec');
+    var sahneKart = '<button type="button" class="ba-kart ba-sahne-kart' + (sahneMi ? ' on' : '') + '" data-hedef="' + SAHNE_HEDEF + '">' +
+      kilikOnizleme(proje.sahne.dekorlar[proje.sahne.dekor].src) + '<span>Sahne</span><small>' + proje.sahne.dekorlar.length + ' dekor</small></button>';
+    if (ss) ss.innerHTML = '<b class="ba-kb">Sahne</b>' + sahneKart;
+    var skAd = $('ba-sekme-kilik-ad'); if (skAd) skAd.textContent = sahneMi ? 'Dekorlar' : 'Kılıklar';
+    kl.innerHTML = (ss ? '' : sahneKart) +
       proje.kuklalar.map(function (k) {
         return '<div class="ba-kart' + (k.id === E.secili ? ' on' : '') + '" data-hedef="' + hx(k.id) + '" role="button" tabindex="0">' +
           kilikOnizleme((k.kilikler[k.kilik] || k.kilikler[0]).src) + '<span>' + hx(k.ad) + '</span>' +
@@ -1054,12 +1061,12 @@
       '<button type="button" class="ba-kart ba-ekle" data-a="kukla-ekle"><b>+</b><span>Kukla ekle</span></button>';
     var bi = $('ba-bilgi');
     if (sahneMi) {
-      bi.innerHTML = '<b class="ba-bilgi-baslik">Sahne</b><span class="ba-not">Sahnenin de kendi betikleri olabilir (dekor değiştirme, mesaj, ses).</span>';
+      bi.innerHTML = '<b class="ba-bilgi-baslik">Sahne seçili</b><span class="ba-not">Sahnenin de kendi betikleri olabilir (dekor değiştirme, mesaj, ses). Kuklaya dönmek için aşağıdan bir kukla seç.</span>';
     } else {
-      bi.innerHTML = '<label>Kukla <input id="ba-k-ad" type="text" maxlength="40" value="' + hx(h.ad) + '"></label>' +
-        '<label>x <input id="ba-k-x" type="number" step="1"></label><label>y <input id="ba-k-y" type="number" step="1"></label>' +
-        '<label>Yön <input id="ba-k-yon" type="number" step="15"></label><label>Boyut <input id="ba-k-boyut" type="number" step="10" min="5" max="500"></label>' +
-        '<label class="ba-onay"><input id="ba-k-gor" type="checkbox"> Görünsün</label>' +
+      bi.innerHTML = '<label class="ba-genis">Kukla <input id="ba-k-ad" type="text" maxlength="40" value="' + hx(h.ad) + '"></label>' +
+        '<label><span class="ba-ok">↔</span> x <input id="ba-k-x" type="number" step="1"></label><label><span class="ba-ok">↕</span> y <input id="ba-k-y" type="number" step="1"></label>' +
+        '<label class="ba-onay"><input id="ba-k-gor" type="checkbox"> Göster</label>' +
+        '<label>Boyut <input id="ba-k-boyut" type="number" step="10" min="5" max="500"></label><label>Yön <input id="ba-k-yon" type="number" step="15"></label>' +
         '<button type="button" class="ba-dug kucuk" data-a="kukla-cogalt">Çoğalt</button>';
       bilgiTazele(true);
     }
@@ -1072,6 +1079,24 @@
     }).join('') +
       '<button type="button" class="ba-kilik ba-ekle" data-a="kilik-ekle"><b>+</b><span>Kütüphane</span></button>' +
       '<button type="button" class="ba-kilik ba-ekle" data-a="kilik-yukle"><b>⤒</b><span>Resim yükle</span></button>';
+  }
+  /* Kod / Kılıklar sekmesi: kılıklar sol alanı doldurur, kod gizlenir */
+  var SEKME = 'kod';
+  function sekmeSec(s) {
+    SEKME = s === 'kilik' ? 'kilik' : 'kod';
+    Array.prototype.forEach.call(document.querySelectorAll('.ba-sekmeler [data-s]'), function (b) {
+      b.classList.toggle('on', b.dataset.s === SEKME); b.setAttribute('aria-selected', b.dataset.s === SEKME ? 'true' : 'false');
+    });
+    var ka = $('ba-kilikler'); if (ka) ka.hidden = SEKME !== 'kilik';
+    $('ba').classList.toggle('kilik-sekme', SEKME === 'kilik');
+    if (SEKME === 'kod') setTimeout(function () { Blockly.svgResize(E.ws); }, 30);
+  }
+  /* Araç kutusundaki her kategoriye renkli daire (renk, Blockly'nin satıra koyduğu kenar renginden alınır) */
+  function kategoriBoya() {
+    Array.prototype.forEach.call(document.querySelectorAll('.blocklyToolboxCategory'), function (r) {
+      var c = r.style.borderLeftColor || r.style.borderRightColor || '';
+      if (c) r.style.setProperty('--kr', c);
+    });
   }
   function bilgiTazele(zorla) {
     var h = hedefBul(E.secili); if (!h || h === proje.sahne) return;
@@ -1284,6 +1309,7 @@
       }
       switch (a) {
         case 'basla': R.bayrak(); tuval.focus(); break;
+        case 'sekme': sekmeSec(t.dataset.s); break;
         case 'dur': R.durdur(); break;
         case 'buyuk': kok.classList.toggle('buyuk'); setTimeout(function () { Blockly.svgResize(E.ws); }, 50); break;
         case 'kukla-ekle': kutuphane('kukla'); break;
@@ -1376,10 +1402,10 @@
   function tema() {
     return Blockly.Theme.defineTheme('dersAtolyesi', {
       base: Blockly.Themes.Classic,
-      fontStyle: { family: '"Segoe UI", -apple-system, Roboto, Arial, sans-serif', weight: '600', size: 11 },
-      componentStyles: { workspaceBackgroundColour: '#f6f8fb', toolboxBackgroundColour: '#ffffff', toolboxForegroundColour: '#0f1b2d',
-        flyoutBackgroundColour: '#eef2f7', flyoutForegroundColour: '#334155', flyoutOpacity: 1, scrollbarColour: '#c3cedd',
-        insertionMarkerColour: '#0b4f8c', insertionMarkerOpacity: 0.35, cursorColour: '#0b4f8c' },
+      fontStyle: { family: '"Helvetica Neue", Helvetica, Arial, sans-serif', weight: '500', size: 12 },
+      componentStyles: { workspaceBackgroundColour: '#f9f9f9', toolboxBackgroundColour: '#ffffff', toolboxForegroundColour: '#575e75',
+        flyoutBackgroundColour: '#f9f9f9', flyoutForegroundColour: '#575e75', flyoutOpacity: 1, scrollbarColour: '#cecdce',
+        insertionMarkerColour: '#000000', insertionMarkerOpacity: 0.2, cursorColour: '#4c97ff' },
       startHats: true
     });
   }
@@ -1387,15 +1413,17 @@
     if (!window.Blockly || !V) { document.body.innerHTML = '<p style="padding:20px">Blok Atölyesi yüklenemedi. Sayfayı yenile.</p>'; return; }
     tanimla();
     var p = null;
-    try { var s = localStorage.getItem(ANAHTAR); if (s) p = projeDuzelt(JSON.parse(s)); } catch (e) { p = null; }
+    if (OYNAT) document.body.classList.add('oynat');
+    try { var s = OYNAT ? null : localStorage.getItem(ANAHTAR); if (s) p = projeDuzelt(JSON.parse(s)); } catch (e) { p = null; }
     proje = p || yeniProje();
     E.ws = Blockly.inject('ba-blockly', {
       toolbox: aracKutusu(false), renderer: 'zelos', theme: tema(), media: 'js/blockly/media/', sounds: true,
-      trashcan: true, grid: { spacing: 24, length: 2, colour: '#dfe6ef', snap: false },
+      trashcan: true, grid: { spacing: 40, length: 2, colour: '#dddddd', snap: false },
       zoom: { controls: true, wheel: true, startScale: 0.72, maxScale: 2, minScale: 0.35, scaleSpeed: 1.15 },
       move: { scrollbars: true, drag: true, wheel: false }
     });
     oncekiTur = false;
+    setTimeout(kategoriBoya, 0);
     E.ws.registerToolboxCategoryCallback('DEGISKEN', degiskenPaleti);
     E.ws.registerButtonCallback('DEG_OLUSTUR', function () { Blockly.Variables.createVariableButtonHandler(E.ws, null, ''); });
     E.ws.addChangeListener(function (e) {
@@ -1410,11 +1438,16 @@
     tuval = $('ba-sahne'); tuval.width = 960; tuval.height = 720; ctx = tuval.getContext('2d');
     tuvalOlaylari(); klavye(); arayuzOlaylari();
     E.yukleProje(proje);
-    if (p) durum('Kaldığın yerden devam ediyorsun.');
+    if (p && !OYNAT) durum('Kaldığın yerden devam ediyorsun.');
     new ResizeObserver(function () { Blockly.svgResize(E.ws); }).observe($('ba-blockly'));
     window.requestAnimationFrame(dongu);
     /* Aynı sitedeki üst sayfaya hazır olduğunu bildir (portfolyo kaydı, devam et). */
-    try { if (window.parent && window.parent !== window && typeof window.parent.daBlokHazir === 'function') window.parent.daBlokHazir(window.BlokAtolye); } catch (e) {}
+    try {
+      if (window.parent && window.parent !== window) {
+        if (OYNAT) { if (typeof window.parent.daBlokOynatHazir === 'function') window.parent.daBlokOynatHazir(window.BlokAtolye); }
+        else if (typeof window.parent.daBlokHazir === 'function') window.parent.daBlokHazir(window.BlokAtolye);
+      }
+    } catch (e) {}
   }
 
   /* Üst sayfa (aynı site) için: projeyi al, aç, portfolyo düğmesini göster. */
@@ -1427,6 +1460,16 @@
       var d = $('ba-portfolyo'); if (d) { d.hidden = !portfolyoKaydet; if (etiket) d.textContent = etiket; }
     },
     sakla: function () { E.sakla(); },
+    /* Sahnenin küçük resmi (portfolyo kapağı): 200×150 JPEG, data adresi */
+    kapak: function () {
+      try {
+        R.ciz();
+        var c = document.createElement('canvas'); c.width = 200; c.height = 150;
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 200, 150); x.drawImage(tuval, 0, 0, 200, 150);
+        return c.toDataURL('image/jpeg', 0.6);
+      } catch (e) { return null; }
+    },
+    oynatici: OYNAT,
     portfolyoKaydet: function () { portfolyoyaKaydet(); },
     anahtar: ANAHTAR,
     _R: R, _derle: function (st) { sayac = 0; return govde({ block: st }); }

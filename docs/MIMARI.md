@@ -200,7 +200,7 @@ Rol sistemi yoktur; her kişinin profilinde üç alan vardır:
 | `ders_onayla` | Yönetim | Ders seçimlerini onaylamak |
 | `katalog_duzenle` | Yönetim | Ders, modül, oturum, öğretmen notu düzenlemek |
 | `mufredat_yonet` | Zümre başkanı | Kurum seçip zümresindeki bütün derslerin o kurumdaki müfredatını düzenlemek (26, 6.18) |
-| `zumre_gor` | Yönetim | Zümresindeki öğretmenleri ve şubelerini görmek |
+| `zumre_gor` | Yönetim | Zümresindeki öğretmenleri ve şubelerini görmek; 29 ile zümresindeki öğrencilerin birbirine yazdığı mesajları denetlemek, zümresinin çevrimiçi öğrencilerini görmek ve akademik takvimde tam yetki (`takvim_yoneticisi`) |
 | `kurum_gor` | Yönetim | Yöneticisi olduğu kurum(lar)ın şubelerini, öğretmen adlarını, raporlarını görmek (salt okunur) |
 | `tum_gor` | Yönetim | Bütün zümreleri, şubeleri, raporları görmek (salt okunur) |
 | `kayit_gor` | Yönetim | İşlem kaydını görmek |
@@ -212,7 +212,7 @@ Rol sistemi yoktur; her kişinin profilinde üç alan vardır:
 | `yetki_dagit` | Zümre başkanı | Kendi zümresindeki kişilere **kendi sahip olduğu** yetkileri verip almak (13) |
 | `sube_yonet` | Zümre başkanı | Zümresindeki şubelerin kurumunu, öğretmenini, ders gününü, başlangıcını değiştirmek (13) |
 | `sube_kur` | Zümre başkanı, Kurum yöneticisi | Yönetici üyesi olduğu kurumda şube açmak, öğrenci listesi eklemek, şubeye ders ve öğretmen atamak (17). sube_yonet, kurum_yonet ve tam yetkili her kurumda yapar |
-| `takvim_yonet` | Koordinatör | Akademik takvimi yönetmek: genel ya da kurum olayı; 20 ile eğitim yılı (başlangıç, bitiş, etkin yıl, yeni yıl, silme) ve olay türleri (13, 20) |
+| `takvim_yonet` | Koordinatör, Zümre başkanı | Akademik takvimi yönetmek: genel ya da kurum olayı; 20 ile eğitim yılı (başlangıç, bitiş, etkin yıl, yeni yıl, silme) ve olay türleri (13, 20) |
 | `tanitim_yonet` | Zümre başkanı | Girişsiz ziyaretçinin gördüğü tanıtım anasayfasını yönetmek: bölüm aç/kapa, sıra, video, görsel, başarı, duyuru (16) |
 | `modul_yonet` | Yazılım geliştirici | Modül açıp kapamak, panel ve yeni yetki tanımlamak (13) |
 
@@ -541,7 +541,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29`.
+29 yazıldı (2026-12-21), **canlıda değil**, Fettah'ın onayını bekliyor. Yerel Postgres 16'da 01–28 sırayla, 29 üç kez çalıştı; deneme (60 kontrol, geri alınan işlemde): küfür filtresi (tam söz, 0/1/3/@ yazımı, aralıklı ve noktalı yazım, büyük İ/I) yakalar, "sıkıcı, sıktı, yaramaz, mal, it, amin" gibi normal sözlere takılmaz; Scratch/Tinkercad bağlantısı geçer, başka bağlantı ve arkadaşa telefon numarası engellenir; .exe'nin resim adıyla gönderilmesi, çift uzantı, JavaScript'li PDF, makrolu Word, sahte .sb3, bozuk base64 reddedilir, gerçek png/pdf/docx/sb3/txt geçer; nabız ve çevrimiçi (3 dk, çıkışta düşer); öğrenci yalnız kendi sınıfının çevrimiçisini görür; engellenen mesaj kaydedilir, gönderilmez; öğretmen öğrenciler arası mesajları ve engel kaydını göremez, zümre başkanı yalnız kendi zümresindekini görür ve kaldırır, koordinatör göremez; öğretmen kendi şubesinin, zümre başkanı zümresinin çevrimiçi listesini görür, koordinatör görmez; anon iç işlevleri, tabloyu ve personel işlevlerini kullanamaz; zümre başkanı takvim yöneticisidir.
 28 canlıda (2026-12-21, Fettah'ın onayıyla, "Uygula"). Yerel Postgres 16'da 01–27 sırayla, 28 iki kez çalıştı; deneme (36 kontrol, geri alınan işlemde): konu işlenmeden sınav açılmaz, işlenince açılır; 10 soru gelir, soruda doğru şık yok; sayfa yenilenince aynı soru ve süre; yarım deneme sürer; başkasının denemesi açılmaz; doğru cevap 500-1000 puan, yanlış ve süre bitti 0, ikinci cevap sonucu değiştirmez, gösterilmeyen soru cevaplanmaz, geç cevap (30 sn + 2,5 sn sonra) sayılmaz; 8/10 sonuç ve portfolyo özeti doğru; yeni deneme 2. olur; öğretmen kendi şubesini, soru istatistiğini ve önizlemeyi görür, başka şubeyi ve vermediği dersin sorularını göremez; anon ve authenticated tabloları okuyamaz, anon iç işlevleri ve personel işlevlerini çağıramaz; modül kapalıyken sınav açılmaz. Canlıda: işlevlerin tanımı yereldekiyle aynı (md5; `ogr_sinav_basla`'da yalnız bir yorum satırı eksik). Sorular: öğretmen notlarındaki Kahoot soruları sunucuda `ogretmen_notlari.icerik`ten kopyalandı (35 konu, yerel gizli dosyayla md5 aynı), ek sorular gizli dosyadan; toplam 73 konu, 1017 soru (aynı gün robotik ekiyle 1033), md5 gizli `28_sinav_sorulari.sql` ile aynı. Geri alınan canlı denemede gerçek bir öğrenciye geçici jetonla sınav başladı, 10 soru cevaplandı (soruda doğru şık yoktu), sonuç ve puan doğru; anon tabloyu, önizlemeyi ve iç işlevi kullanamadı; şubenin öğretmeni 14 öğrenciyi, soru istatistiğini ve önizlemeyi gördü, tabloyu doğrudan okuyamadı. Sonra deneme verisi ve jeton kalmadı; 132 öğrenci, 10 şube, 10 yoklama, 3 konu kontrolü kaydı aynen.
 26 canlıda (2026-12-20, Fettah'ın onayıyla). Kontrol: 10 şube, 117 öğrenci, 102 oturum, 6 yoklama, 34 kazanım ve şubelerin güncel oturumları aynen; yeni tablolar boş, RLS açık; anon ve authenticated tabloları okuyamaz; anon RPC'yi çağıramaz, iç yardımcılar (`mufredat_yazma_izni` vb.) authenticated'a kapalı; mufredat_duzenle 2 kişide, mufredat_yonet 1 kişide; modül açık, zümre paneli mufredat_yonet ile açılır. 10 şubenin `takvim_durumu` çıktısı uygulamadan önceki ile aynı; tek fark başlama tarihi girilmemiş 2 şubeye eklenen `"mufredat": false` (ekran bunu kullanmaz). Geri alınan canlı denemede tam yetkili hesap 8 kurum gördü, ana müfredatın 34 oturumunu kopyalayarak kurum müfredatı oluşturdu, 2. haftayı kapatıp başa ek hafta ekledi: plan 34 hafta, sıra ek hafta → Oturum 1 → Oturum 3; anon kapsamı çağıramadı; deneme verisi ve işlem kaydı kalmadı. Canlıdaki `ders_bitti` 24 ile birebir aynıydı, `takvim_durumu` yalnız bir yorum satırı farkıyla 20 ile aynıydı (uygulamadan önce denetlendi). Yerel Postgres 16'da 01–25 sırayla ve 26 iki kez çalıştı; 26'dan önce ve sonra kurum müfredatı olmayan 3 şubenin `takvim_durumu` çıktısı birebir aynı (md5). Deneme (35 kontrol, geri alınan işlemde): öğretmen kapsamda kendi kurumunu ve dersini görür, başka kurumu görmez; kurum müfredatı yokken ana müfredat döner; oluşturunca 34 oturum kopyalanır ve plan değişmez; ikinci kez oluşturulamaz; tablo doğrudan okunamaz; kapalı hafta plandan çıkar (2. ders haftası Oturum 3 olur); ek hafta araya girer (başlığıyla, `no` boş); "işlendi" olunca şube kapalı ve ek haftayı atlayıp Oturum 3'e geçer; başka dersin oturumu ve boş başlık reddedilir; taşıma ve sıralama sırayı boşluksuz tutar, eksik sıra listesi reddedilir; silince yeniden numaralanır; işlem kaydına düşer; dersi vermeyen öğretmen göremez, yazamaz; kurumun üyesi olmayan öğretmen o kurumda oluşturamaz; zümre başkanı her kurumda her dersi düzenler, boş müfredat başlatır, oturum seçince başlık oturumdan gelir; koordinatör okur, düzenleyemez, silemez; anon RPC'yi ve tabloyu kullanamaz; modül kapalıyken yazma durur ve plan ana müfredata döner; müfredat silinince plan ve `ders_bitti` eski hâline döner.
 25 canlıda (2026-12-19, Fettah'ın onayıyla). Kontrol: 117 öğrenci, 10 şube, 102 oturum, 31 kazanım, 4 yoklama aynen; öğrenci ve kazanım özetleri uygulamadan önceki ile aynı; `konu_anlama` boş, RLS açık; anon ve authenticated tabloya doğrudan erişemez; anon `ogt_*` ve iç `anlama_kayitlari`'nı çağıramaz; modül açık. Geri alınan canlı denemede öğrenci jetonla anladım / anlamadım / öğrendim yazdı (tur 1, yanlış 2 birikti), anon öğretmen işlevini ve tabloyu kullanamadı, yanlış jeton reddedildi, şubenin öğretmeni şubeyi (14 öğrenci) ve öğrencinin 2 kaydını gördü; deneme verisi ve deneme jetonu kalmadı. Uygulamadan önce canlıdaki bağımlılıklar salt okunur sorguyla denetlendi (`ogr_token_bul`, `modul_acik`, `aktif_mi`, `subeyi_gorur_mu`, `ogrenciyi_gorur_mu`; `ogrenciler.etiket/ad_soyad/gorunen_ad/aktif/sube_id`; `oturumlar.kod`; `sistem_modulleri` sütunları; `konu_anlama` yok). Yerel Postgres 16'da (bağımlılıkları taklit eden şema üstünde) 25 iki kez çalıştı; 23 kontrol geçti: öğrenci jetonla anladım / anlamadım / öğrenemedim / öğrendim yazar, `tur` ve `yanlis` birikir; süresi dolmuş jeton, geçersiz durum, 0-9 dışı parça ve bilinmeyen konu reddedilir; anon tabloyu, `ogt_*`'ı ve iç işlevi kullanamaz; authenticated tabloyu okuyamaz; öğretmen kendi şubesini ve öğrencisini görür, başka şubeyi ve öğrenciyi göremez; yönetici görür; modül kapalıyken yazma durur, okuma boş döner.
@@ -592,6 +593,8 @@ sıradaki oturumu alır (tatile denk gelse de ders sayılır); satırda
 `telafi: true` ve `neden` olur. Bir haftada iki ders varsa yoklama sayısı
 o haftanın kaçıncı dersi olduğuyla karşılaştırılır. Dönüşe `donem_bas`
 eklendi; imza ve yetkiler aynı.
+
+29 ile `takvim_yoneticisi()` ve `takvim_yazabilir()` `zumre_gor` (zümre başkanı) için de doğrudur; panelde zümre başkanı eğitim yılını, olay türlerini ve bütün olayları yönetir.
 
 Ekranda `daTakvim` (site.js) bunu çağırır; modül kapalıysa ya da 13 yoksa
 `{}` döner ve sayfa eski haftalık sayıma (`daPlanNo`) düşer.
@@ -968,6 +971,16 @@ yoksa Öğrenciler.
 - **Neden**: TurboWarp başka siteydi; belediye ağı engelleyebiliyor, proje
   içeriği okunamadığı için kayıt `.sb3` indir-yükle ile yapılıyordu. Kendi
   uygulamamız aynı sitede çalışır, dış servise bağlanmaz.
+- **Görünüm (2026-12-21)**: Fettah "gerçek Scratch gibi görünsün" dedi. Düzen, öğrencinin alıştığı blok kodlama
+  düzenine çekildi: üstte mavi menü çubuğu, solda **Kod / Kılıklar (sahne seçiliyken Dekorlar)** sekmeleri, renkli
+  daireli kategori sütunu (`kategoriBoya`: renk Blockly'nin satıra koyduğu kenar renginden `--kr` olarak alınır),
+  ortada açık gri noktalı kod alanı, sağda yeşil bayrak ve kırmızı durdur simgeleri, sahne, altında kukla bilgisi
+  (ad, x, y, göster, boyut, yön) ve kukla listesi, sağ sütunda sahne seçimi; seçili kukla mor çerçeve. Kategori
+  renkleri alışılmış düzende (`RENK`). Logo, kedi, adlar ve kukla çizimleri yine bizim; Scratch'in logosu ve kedisi
+  kullanılmaz. Kılıklar sekmesi `#ba-kilikler`i sol alana açar (`sekmeSec`). Stil `css/blok.css`, kabuk `build_blok`.
+- **Oynatıcı** (`blok.html?oynat=1`): yalnız sahne, bayrak ve durdur; tarayıcıya yazmaz (`OYNAT`), hazır olunca üst
+  sayfada `daBlokOynatHazir(api)` çağrılır (öğrencinin proje sayfası, 6.22). `BlokAtolye.kapak()` sahnenin 200×150
+  JPEG küçük resmini verir (portfolyo kapağı).
 - **Parçalar**: blok düzenleyici Blockly 12.5.1 (`js/blockly/`, Apache-2.0,
   değiştirilmedi). Blokların hepsi, derleyici, çalıştırıcı, sahne, sesler ve
   arayüz `js/blok.js`'te bizim yazdığımız koddur. Kukla/dekor görselleri
@@ -1005,7 +1018,8 @@ yoksa Öğrenciler.
 ### 6.7 Öğrenci–öğretmen mesajlaşması ve kurum kilidi (14, `js/ogrenci.js`, `js/sinif.js`, `js/hesap.js`)
 
 - **Kim kiminle**: öğrenci yalnızca kendi şubesinin öğretmeniyle yazışır.
-  Öğrenciler birbirine 24 ile ayrı bir yerden yazar (6.7.1). Zümre başkanı, koordinatör ve kurum
+  Öğrenciler birbirine 24 ile ayrı bir yerden yazar (6.7.1). 29 ile öğrencinin gönderdiği metin ve dosya güvenlik
+  süzgecinden geçer (6.21). Zümre başkanı, koordinatör ve kurum
   yöneticisi mesajları göremez (KVKK). Tablolara doğrudan erişim yoktur;
   her şey `SECURITY DEFINER` RPC'lerle olur.
 - **Nereden açılır (bulunurluk)** (2026-12-18): öğretmende sol menüde
@@ -1067,11 +1081,14 @@ yoksa Öğrenciler.
   yoktur.
 - **Kim kiminle**: yalnız aynı şubedeki iki aktif öğrenci (`arkadas_mi`). Başka şubeye yazamaz,
   okuyamaz. Öğrenci şubeden çıkarılınca (pasif) yazışma kapanır.
-- **Öğretmen denetimi**: `mesajlar.html` üstünde **Öğrenciler arası mesajlar** düğmesi; seçili
-  şubenin son 300 mesajı (zaman, kimden → kime, metin), okundu bilgisi değişmez. **Kaldır**
-  mesajı öğrencilerden gizler (`kaldirildi`), **Geri getir** geri açar; ikisi de işlem kaydına
-  düşer. Yalnız şubenin öğretmeni görür (`sube_sahibi_mi`); zümre başkanı, koordinatör ve kurum
-  yöneticisi görmez (KVKK, 6.7 ile aynı ilke).
+- **Denetim: yalnız zümre başkanı** (29, Fettah'ın isteği 2026-12-21: "öğrenciden öğrenciye olan mesajları
+  öğretmen görmesin, sadece zümre başkanı görsün"). `mesajlar.html?denetim=1` (sol menü Denetim › **Mesaj denetimi**,
+  panelde Zümre başkanı › Öğrenciler ve mesajlar, mesajlar sayfasında **Öğrenciler arası mesaj denetimi** düğmesi):
+  şube seç (`zb_arkadas_subeler`: 7 günlük mesaj ve engel sayısı, çevrimiçi sayısı), son 300 mesaj, **Kaldır / Geri
+  getir** (işlem kaydına düşer) ve **Engellenen denemeler** (`zb_mesaj_engelleri`). Kapı `arkadas_denetcisi_mi`:
+  `zumre_gor` + şubenin dersi kendi zümresinde, ya da tam yetkili. Şubenin öğretmeni, koordinatör ve kurum yöneticisi
+  görmez. Şubesi olmayan zümre başkanı sayfayı doğrudan denetimde açar. Öğrenci sekmesinde "Bu mesajları zümre başkanı
+  denetleyebilir" yazar.
 - Modül `arkadas_mesaj` panelden kapatılabilir; kapalıyken sekme gizlenir, gönderim durur.
 
 ### 6.8 Mobil görünüm (`css/site.css`)
@@ -1081,6 +1098,11 @@ yoksa Öğrenciler.
   yatay kayar, kartların iç boşluğu azalır, gömülü editör 72vh,
   `html, body` yatay taşmayı keser; resim, video ve iframe genişliği
   ekranı aşmaz.
+- 2026-12-21 (Fettah: "mobil görünüm menüler taşmasın"): 640px altında üst çubuk iki satır (ekmek kırıntısı alt
+  satırda), "İstek ve öneri" yalnız 💡 simgesi, öğretmenin "🧩 Scratch" kısayolu gizli (sol menüde var), 380px altında
+  geri/ileri okları gizli. Portfolyo sekmeleri yana kayan tek şerit. Mesajlar üst çubuğunda şube seçici tam satır.
+  Takvim penceresi telefonda daha dar kenar boşluklu, form iki sütun (380px altında tek). Blok Atölyesi 900px altında
+  menü çubuğu sarılır.
 
 ### 6.9 Robotik adım adım akış (`kaynak/build.py` `sprite_guides_html`)
 
@@ -1491,6 +1513,48 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   Ders takibi'ndeki "sınav ortalaması" öğretmenin girdiği sınavlardır (6.15), konu sınavı oraya katılmaz.
 - Modül `konu_sinavi` panelden kapatılabilir: kapalıyken öğrenci sınava giremez, sekmeler ve portfolyo kartı gizlenir.
 
+### 6.21 Çevrimiçi öğrenci ve mesaj güvenliği (29, `js/site.js` `daOgrNabiz`, `js/mesaj.js`, `js/hesap.js`, `js/ogrenci.js`)
+
+- **Çevrimiçi**: öğrenci sitede bir sayfa açıkken dakikada bir `ogr_nabiz` çağrılır (sekme arkadayken gönderilmez,
+  öğretmenin öğrenci görünümünde hiç gönderilmez). Son 3 dakikada nabzı olan ve oturumu açık öğrenci çevrimiçidir
+  (`cevrimici_mi`); `ogr_cikis` işareti hemen siler. Kim görür: öğrenci yalnız kendi sınıfındaki arkadaşlarını
+  (Sınıf Arkadaşlarım: yeşil nokta, "N arkadaşın şu an sitede", çevrimiçiler üstte); öğretmen kendi şubelerini
+  (`mesajlar.html`: avatarda yeşil nokta, "Şu an sitede: N öğrenci", sohbet başlığında "Şu an sitede"; panel
+  Öğretmen › Mesajlar › **Şu an sistemde olan öğrenciler**); zümre başkanı zümresindeki bütün şubeleri (panel Zümre
+  başkanı › Öğrenciler ve mesajlar); tam yetkili hepsini. Koordinatör ve kurum yöneticisi görmez. Panel listesi
+  dakikada bir kendiliğinden yenilenir (`cvYenile`).
+- **Metin süzgeci** (`metin_sade`, `metin_uygunsuz`, `ogr_mesaj_denetle`): yalnız öğrencinin gönderdiği metne
+  (öğretmene ve arkadaşa) uygulanır. Küçük harf, Türkçe harf → Latin, 0/1/3/4/5/7/@/$ → harf, işaretler silinir,
+  aralıklı tek harfler birleşir, harf tekrarı teke iner; sonra kısa bir küfür/hakaret listesi (tam söz ve kök) aranır.
+  Normal sözlere takılmaması için "sik" kökü yerine tam biçimler, "yaram", "mal", "it", "eşek" listede yok. Bağlantı
+  yalnız scratch.mit.edu, tinkercad.com ve github.io; arkadaşa telefon numarası gönderilmez. Takılan mesaj
+  **gönderilmez**, `{engellendi, hata}` döner (öğrenci nedeni görür) ve `mesaj_engelleri`ne yazılır (yalnız zümre
+  başkanı görür). Dosya adında küfür de engellenir.
+- **Dosya denetimi** (`mesaj_dosya_denetle`, öğretmen ve öğrenci için ortak): uzantı listesi ve 3 MB aynı; ayrıca
+  dosyanın ilk baytları uzantıyla uyuşmalı (png/jpg/gif/webp imzası, PDF `%PDF`, zip tabanlılar `PK`, .sb3 içinde
+  project.json, Office içinde word/ppt/xl klasörü, txt'de boş bayt yok), program (MZ/ELF) ve adında çalıştırılabilir
+  uzantı (`ödev.pdf.exe`, `x.exe.pdf`) reddedilir; makrolu Office (vbaProject.bin) ve JavaScript/otomatik
+  çalıştırma/gömülü dosya içeren PDF reddedilir. Bu bir virüs tarayıcısı değildir; bilinen tehlikeli türleri durdurur.
+- Hız sınırları (10 dakikada 20 mesaj, günde 10 dosya / 200 arkadaş mesajı) aynen.
+
+### 6.22 Scratch Sayfam ve proje sayfası (`js/ogrenci.js` `sekmeScratch`, `projeSayfaHtml`)
+
+- Portfolyoda **⭐ Scratch Sayfam** sekmesi (sol menüde de): Scratch profiline benzer sayfa. Baş harfli renkli
+  avatar, ad, sınıf ve kurum, sayaçlar (proje, kod bloğu, rozet, ek öğrenme), scratch.mit.edu profil düğmesi (hesabı
+  kayıtlıysa), **Projelerim** ızgarası: kapak resmi (`ozet.kapak`, atölyede kaydederken sahnenin küçük resmi; yalnız
+  `data:image/jpeg;base64` kabul edilir), başlık, "Ek öğrenme" ya da oturum, tarih. Scratch projesi sayılanlar: Blok
+  Atölyesi projesi, .sb3, Scratch bağlantısı (stl ve Tinkercad sayılmaz).
+- **Proje sayfası** (karta ya da galerideki **Proje sayfası**na basınca): solda sahne (`blok.html?oynat=1`, yeşil
+  bayrakla oynar; .sb3 için indirme, bağlantı için Scratch'te aç), sağda **Talimatlar** ve **Notlar ve Katkılar**
+  (`ozet.talimat`, `ozet.notlar`; öğrenci yazar ve Kaydet'e basar, öğretmenin öğrenci görünümünde salt okunur),
+  öğretmen yorumu (not, rozet, seviye), **İçeriye bak** (projeyi atölyede açar = Devam et). Not kaydı içeriği
+  indirip aynı projeye `ogr_proje_kaydet` ile yazar; içerik değişmez. Atölyede üstüne kaydedince talimat, notlar ve
+  ek öğrenme işareti korunur.
+- **Ek öğrenme**: Kodlama ve Robotik dersi olmayan öğrenci (`ders.kod`/`ad` içinde robotik ya da kodlama yoksa)
+  atölyeyi aynen kullanır; atölyede kaydettiği ve .sb3 / Scratch bağlantısı olarak yüklediği projeler `ozet.ek_ogrenme
+  = true` ile ve oturumsuz saklanır, galeride ve Scratch Sayfam'da mor **Ek öğrenme** rozeti çıkar. Veritabanı
+  değişikliği yoktur (özet serbest JSON). Tinkercad .stl yüklemeleri dersin oturumuna bağlanmaya devam eder.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -1536,6 +1600,10 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   (ör. Yeni Müfredat Taslağı) için de yazılabilir; `anlama_data.py`'de olmayan oturumda kontrol çıkmaz.
 
 - Öğrenciler arası mesajda öğrencinin "şikâyet et" düğmesi ve eski mesaj temizliği yok.
+- Mesaj süzgeci (29) kısa bir liste ve kurallarla çalışır; yeni kaba sözler `metin_uygunsuz` listesine eklenir.
+  Dosyalar gerçek bir virüs tarayıcısından geçmez (ücretsiz planda yok); türü ve tehlikeli içerik izleri denetlenir.
+- Scratch Sayfam (6.22): "Hakkımda" yazısı yok (veritabanında yeri yok); öğrenciler birbirinin Scratch sayfasını
+  göremez (istenmedi). Telefonda düzen gerçek cihazda denenmeli.
 
 - Her şubeye kontenjan ve ders saati girilmeli (Ders takibi › şube › "Kontenjan ve ders saati");
   girilmezse saat ve kontenjan önerisi "girilmedi" görünür.
@@ -1574,6 +1642,20 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-21** · **Çevrimiçi öğrenci, mesaj güvenliği, zümre denetimi, takvim penceresi, Scratch görünümü, Scratch
+  Sayfam, mobil menüler** (Fettah'ın isteği 2026-12-21; `supabase/29_cevrimici_mesaj_guvenligi.sql` (canlıya onayla),
+  `js/site.js`, `js/mesaj.js`, `js/hesap.js`, `js/ogrenci.js`, `js/blok.js`, `css/blok.css`, `css/site.css`,
+  `kaynak/build.py` `build_blok`): 6.21 çevrimiçi ve süzgeç, 6.7.1 öğrenciler arası mesajı yalnız zümre başkanı
+  denetler, 6.22 Scratch Sayfam / proje sayfası / ek öğrenme, 6.6.1 yeni atölye görünümü ve oynatıcı, 6.8 telefon.
+  **Hata**: akademik takvimde güne basınca açılan pencerede hiçbir şey yapılamıyordu; pencere ile arkasındaki koyu
+  örtü kardeş öğelerdi, örtü (z-index 1000) pencerenin üstünü kapatıyor, her tıklama örtüye gidip pencereyi
+  kapatıyordu. Pencere örtünün içine alındı, örtü yalnız boş yerine tıklanınca kapanır (`data-tk-ort`). Zümre başkanı
+  (`zumre_gor`) takvimde tam yetkili (ekran + 29). Supabase güvenlik denetiminin iki bulgusu (arama yolu sabit
+  olmayan `ogrenci_adi`, `sinav_bitmis`) 29'da düzeltildi. Deneme: yerel Postgres 60/60; jsdom ile panel (takvim
+  penceresi, çevrimiçi, denetim) 15/15, portfolyo (Scratch Sayfam, proje sayfası, not kaydı, ek öğrenme, çevrimiçi
+  arkadaş, engellenen mesaj) 21/21, mesajlar (öğretmen / zümre / şubesiz zümre / yetkisiz) 9/9; 27 sayfa çalışma
+  hatasız açıldı.
 
 - **2026-12-21** · **Konu sınavı: her konuya Kahoot gibi sınav** (Fettah'ın isteği 2026-12-20, "Uygula" onayı 2026-12-21;
   `supabase/28_konu_sinavi.sql`, `js/sinav.js`, `sinav.html`, `kaynak/sinav_sql.py`, `kaynak/build.py` `sinav_kutu`/`build_sinav`,

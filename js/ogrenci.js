@@ -348,8 +348,15 @@
     }
     function arkSolHtml() {
       if (!S.ark.liste.length) return '<p class="pbos">Sınıfında başka öğrenci yok.</p>';
-      return S.ark.liste.map(function (x) {
-        return '<button type="button" class="msj-kisi' + (x.id === S.ark.sec ? ' on' : '') + '" data-a="ark-sec" data-id="' + x.id + '"><b>' + hx(x.ad) + '</b>' +
+      var say = S.ark.liste.filter(function (x) { return x.cevrimici; }).length;
+      var l = S.ark.liste.slice().sort(function (a, b) {
+        if (!!b.okunmamis !== !!a.okunmamis) return b.okunmamis ? 1 : -1;
+        if (!!b.cevrimici !== !!a.cevrimici) return b.cevrimici ? 1 : -1;
+        return 0;
+      });
+      return '<p class="cv-ozet"><span class="cv-nokta on"></span> ' + (say ? say + ' arkadaşın şu an sitede' : 'Şu an sitede başka arkadaşın yok') + '</p>' + l.map(function (x) {
+        return '<button type="button" class="msj-kisi' + (x.id === S.ark.sec ? ' on' : '') + '" data-a="ark-sec" data-id="' + x.id + '">' +
+          '<b><span class="cv-nokta' + (x.cevrimici ? ' on' : '') + '" title="' + (x.cevrimici ? 'Şu an sitede' : 'Sitede değil') + '"></span>' + hx(x.ad) + '</b>' +
           (x.okunmamis ? ' <span class="msj-say">' + x.okunmamis + '</span>' : '') +
           '<small>' + (x.son_metin ? (x.son_benden ? 'Sen: ' : '') + hx(x.son_metin) : 'Henüz yazışmadınız') + '</small></button>';
       }).join('');
@@ -368,11 +375,12 @@
       var kisi = S.ark.liste.find(function (x) { return x.id === S.ark.sec; });
       return '<section class="pkart msj-kutu">' +
         '<div class="pbas"><h2 style="margin:0">👥 Sınıf Arkadaşlarım</h2><span style="flex:1"></span><button class="btn" type="button" data-a="ark-yenile">↻ Yenile</button></div>' +
-        '<p class="note" style="margin:4px 0 10px">Yalnız kendi sınıfındaki arkadaşlarına yazabilirsin. <b>Öğretmenin bu mesajları görebilir.</b></p>' +
+        '<p class="note" style="margin:4px 0 10px">Yalnız kendi sınıfındaki arkadaşlarına yazabilirsin. <b>Bu mesajları zümre başkanı denetleyebilir.</b> Kaba sözler, bağlantılar ve telefon numaraları gönderilmez.</p>' +
         (S.ark.hata ? '<p class="hmsg hata">' + hx(S.ark.hata) + '</p>' : '') +
         '<div class="msj-ogt' + (kisi ? ' sohbet-acik' : '') + '"><div class="msj-sol" id="ark-sol">' + arkSolHtml() + '</div>' +
         '<div class="msj-sag">' + (kisi
-          ? '<div class="pbas"><button class="btn msj-geri" type="button" data-a="ark-geri">← Liste</button><b>' + hx(kisi.ad) + '</b></div>' +
+          ? '<div class="pbas"><button class="btn msj-geri" type="button" data-a="ark-geri">← Liste</button><b>' + hx(kisi.ad) + '</b>' +
+            '<small class="cv-durum' + (kisi.cevrimici ? ' on' : '') + '"><span class="cv-nokta' + (kisi.cevrimici ? ' on' : '') + '"></span>' + (kisi.cevrimici ? 'Şu an sitede' : 'Sitede değil') + '</small></div>' +
             '<div class="msj-liste" id="ark-liste">' + arkKonusmaHtml() + '</div>' +
             (S.ark.acik
               ? '<form id="ark-form" class="msj-form"><textarea id="ark-metin" maxlength="1000" rows="2" placeholder="Mesajını yaz…">' + hx(S.ark.taslak) + '</textarea>' +
@@ -724,7 +732,7 @@
 
       return '<section class="pkart">' + hesapSerit + devamBant +
         '<div class="tw-head">' +
-          '<div><h2 style="margin:0">Sitede Scratch Atölyesi</h2>' +
+          '<div><h2 style="margin:0">Sitede Scratch Atölyesi' + (kodlamaDersi(P) ? '' : ' <span class="rozet ek">Ek öğrenme</span>') + '</h2>' +
           '<p class="note" style="margin:2px 0 0">Blokları sürükle bırak, <b>▶ Başlat</b>a bas. Çalışman bu bilgisayarda kendiliğinden saklanır; bitince <b>💾 Portfolyoma Kaydet</b>e bas, öğretmenin görsün!</p></div>' +
           '<div class="ad-duzen">' + dersBtn +
             '<button class="btn primary" type="button" data-a="kaydet-git">💾 Portfolyoma Kaydet</button>' +
@@ -770,6 +778,100 @@
         '</section>';
     }
 
+    /* ---------- SCRATCH SAYFAM (2026-12-21): Scratch profiline benzer sayfa ve proje sayfası ----------
+       Kodlama ve Robotik dersi olmayan öğrencinin Scratch projeleri "Ek öğrenme" olarak saklanır (ozet.ek_ogrenme,
+       oturum yok). Proje sayfası: sahnede oynatma (blok.html?oynat=1), Talimatlar ve Notlar (ozet.talimat/notlar),
+       öğretmen yorumu, "İçeriye bak" (atölyede açar). Veritabanı değişikliği yok: ozet zaten serbest JSON. */
+    function kodlamaDersi(P) { return /robotik|kodlama/i.test(((P && P.ders && (P.ders.kod + ' ' + P.ders.ad)) || '')); }
+    function scratchMi(p) { return !!p && (blokMu(p) || p.tur === 'sb3' || (p.tur === 'tinkercad' && !!scratchEditorLink(p.link || ''))); }
+    function kapakSrc(p) { var k = p && p.ozet && p.ozet.kapak; return typeof k === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(k) && k.length < 60000 ? k : ''; }
+    function basHarfler(ad) { var q = String(ad || '?').trim().split(/\s+/); return ((q[0] || '?').charAt(0) + (q.length > 1 ? q[q.length - 1].charAt(0) : '')).toLocaleUpperCase('tr-TR'); }
+    function projeKarti(p) {
+      var k = kapakSrc(p), oz = p.ozet || {};
+      return '<button type="button" class="sc-proje" data-a="sc-proje" data-id="' + p.id + '">' +
+        '<span class="sc-kapak">' + (k ? '<img src="' + k + '" alt="">' : '<span class="sc-kapak-bos">' + hx(String(p.baslik || '?').charAt(0).toLocaleUpperCase('tr-TR')) + '</span>') + '</span>' +
+        '<b>' + hx(p.baslik) + '</b><small>' + (oz.ek_ogrenme ? '<span class="rozet ek">Ek öğrenme</span> ' : (p.oturum_no ? 'Oturum ' + p.oturum_no + ' · ' : '')) + trTarih(p.olusturma) + '</small></button>';
+    }
+    function sekmeScratch(P) {
+      var tum = (P.projeler || []).filter(scratchMi);
+      if (S.projeSayfa) {
+        var pp = tum.find(function (x) { return x.id === S.projeSayfa; });
+        if (pp) return projeSayfaHtml(P, pp);
+        S.projeSayfa = null;
+      }
+      var blok = tum.reduce(function (t, x) { return t + ((x.ozet && x.ozet.blok) || 0); }, 0);
+      var ek = tum.filter(function (x) { return x.ozet && x.ozet.ek_ogrenme; }).length;
+      var roz = tum.filter(function (x) { return x.rozet; }).length;
+      var sc = (P.hesap || {}).scratch_kullanici || '';
+      var kod = kodlamaDersi(P);
+      return '<section class="pkart sc-profil">' +
+        '<div class="sc-ust"><span class="sc-avatar">' + hx(basHarfler(P.ogrenci.gorunen_ad)) + '</span>' +
+          '<div class="sc-kim"><h2>' + hx(P.ogrenci.gorunen_ad) + '</h2><p class="note">' + hx((P.sube.kurum_ad ? P.sube.kurum_ad + ' · ' : '') + P.sube.ad) +
+          (kod ? ' · Kodlama öğreniyorum' : ' · Scratch\'i ek öğrenme olarak öğreniyorum') + '</p></div>' +
+          '<div class="sc-dug">' + (sc ? '<button class="btn" type="button" data-a="sc-hizli">🌐 scratch.mit.edu profilim ↗</button>' : '') +
+          '<button class="btn primary" type="button" data-a="sekme" data-s="atolye">+ Yeni proje</button></div></div>' +
+        '<div class="sc-sayac"><div><b>' + tum.length + '</b>Proje</div><div><b>' + blok + '</b>Kod bloğu</div><div><b>' + roz + '</b>Rozet</div>' + (ek ? '<div><b>' + ek + '</b>Ek öğrenme</div>' : '') + '</div>' +
+        (!kod ? '<p class="sc-ek-not">Kodlama ve Robotik dersin yok, ama Scratch\'i burada istediğin kadar öğrenebilirsin. Atölyede yaptığın projeler portfolyonda <b>Ek öğrenme</b> olarak saklanır; öğretmenin de görür.</p>' : '') +
+        '<h3 class="sc-bas">Projelerim</h3>' +
+        (tum.length ? '<div class="sc-izgara">' + tum.map(projeKarti).join('') + '</div>'
+          : '<p class="pbos">Henüz Scratch projen yok. <b>+ Yeni proje</b> ile atölyeyi aç, bitince <b>💾 Portfolyoma Kaydet</b>e bas.</p>') +
+        '</section>';
+    }
+    function projeSayfaHtml(P, p) {
+      var oz = p.ozet || {}, blok = blokMu(p), link = p.tur === 'tinkercad' ? scratchEditorLink(p.link || '') : '';
+      var yaz = !S.gorunum;
+      var sv = p.seviye === 3 ? 'Biliyor ✓' : p.seviye === 2 ? 'Kısmen' : p.seviye === 1 ? 'Geliştirilmeli' : '';
+      var oyun = blok
+        ? '<div class="sc-oyna"><iframe id="blok-oynat" src="blok.html?oynat=1&k=oynat" title="Projeyi oynat" allow="fullscreen"></iframe></div>' +
+          '<p class="note">Yeşil bayrağa bas, proje çalışsın. Kırmızı düğme durdurur.</p>'
+        : link
+          ? '<div class="sc-oyna sc-oyna-bos"><p>Bu proje Scratch sitesinde duruyor.</p><a class="btn primary" href="' + hx(p.link) + '" target="_blank" rel="noopener">Scratch\'te aç ↗</a></div>'
+          : '<div class="sc-oyna sc-oyna-bos"><p>Bu proje Scratch dosyası (.sb3). Sitede oynatılmaz; indirip Scratch\'te açabilirsin.</p>' +
+            '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ Dosyayı indir</button></div>';
+      return '<section class="pkart sc-sayfa">' +
+        '<div class="sc-sayfa-ust"><button class="btn" type="button" data-a="sc-geri">← Scratch Sayfam</button>' +
+          '<div class="sc-baslik"><span class="sc-avatar kucuk">' + hx(basHarfler(P.ogrenci.gorunen_ad)) + '</span><div><h2>' + hx(p.baslik) + '</h2>' +
+          '<small>' + hx(P.ogrenci.gorunen_ad) + ' · ' + trTarih(p.olusturma) + (oz.ek_ogrenme ? ' · <span class="rozet ek">Ek öğrenme</span>' : (p.oturum_no ? ' · Oturum ' + p.oturum_no : '')) + '</small></div></div>' +
+          '<span style="flex:1"></span>' +
+          (blok || p.tur === 'sb3' || !p.tur ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + p.id + '">İçeriye bak</button>' : '') + '</div>' +
+        '<div class="sc-sayfa-govde"><div class="sc-sol">' + oyun +
+          '<div class="pr-meta">' + (oz.kukla != null ? '<span class="pr-stat">🎭 ' + (oz.kukla || 0) + ' kukla</span><span class="pr-stat">🖼️ ' + (oz.dekor || 0) + ' dekor</span><span class="pr-stat">🧩 ' + (oz.blok || 0) + ' blok</span>' : '') +
+            (oz.degisken ? '<span class="pr-stat">🔢 ' + oz.degisken + ' değişken</span>' : '') + '</div></div>' +
+        '<div class="sc-sag">' +
+          '<label class="sc-alan"><b>Talimatlar</b><small>Projen nasıl oynanır? Hangi tuşlar ne yapar?</small>' +
+            '<textarea id="sc-talimat" maxlength="1000" rows="4"' + (yaz ? '' : ' readonly') + ' placeholder="Örnek: Yeşil bayrağa bas. Ok tuşlarıyla robotu yürüt, yıldızları topla.">' + hx(oz.talimat || '') + '</textarea></label>' +
+          '<label class="sc-alan"><b>Notlar ve Katkılar</b><small>Ne öğrendin, kimden fikir aldın, neyi geliştirmek istiyorsun?</small>' +
+            '<textarea id="sc-notlar" maxlength="1000" rows="4"' + (yaz ? '' : ' readonly') + ' placeholder="Örnek: Döngüleri ve değişkenleri öğrendim. Bir sonraki adımda puan tablosu ekleyeceğim.">' + hx(oz.notlar || '') + '</textarea></label>' +
+          (yaz ? '<div class="ad-duzen"><button class="btn primary" type="button" data-a="sc-not-kaydet" data-id="' + p.id + '">Kaydet</button><span class="note" id="sc-not-durum"></span></div>' : '') +
+          ((p.ogretmen_notu || p.rozet || sv) ? '<div class="sc-yorum"><b>Öğretmenimin yorumu</b>' + (p.rozet ? ' <span class="rozet" style="background:#fef3c7;color:#92400e">★ ' + hx(p.rozet) + '</span>' : '') +
+            (sv ? ' <span class="rozet">' + sv + '</span>' : '') + (p.ogretmen_notu ? '<p>' + hx(p.ogretmen_notu) + '</p>' : '') + '</div>' : '') +
+        '</div></div></section>';
+    }
+    /* Proje sayfasındaki oynatıcı hazır olunca projeyi yükle */
+    window.daBlokOynatHazir = function (api) {
+      var id = S.projeSayfa; if (!id) return;
+      rpc('ogr_proje_indir', { p_token: S.token, p_proje_id: id }).then(function (r) {
+        if (r.error || !r.data || !r.data.icerik_b64 || S.projeSayfa !== id) return;
+        try { api.ac(decodeURIComponent(escape(atob(r.data.icerik_b64)))); } catch (e) {}
+      }, function () {});
+    };
+    /* Talimat ve notlar: proje içeriği aynen kalır, yalnız özet güncellenir (ogr_proje_kaydet, aynı proje) */
+    function projeNotKaydet(id, dug) {
+      var p = (S.profil.projeler || []).find(function (x) { return x.id === id; }); if (!p) return;
+      var d = document.getElementById('sc-not-durum');
+      var oz = Object.assign({}, p.ozet || {}, { talimat: (document.getElementById('sc-talimat').value || '').trim().slice(0, 1000), notlar: (document.getElementById('sc-notlar').value || '').trim().slice(0, 1000) });
+      dug.disabled = true; if (d) d.textContent = 'Kaydediliyor…';
+      var icerik = p.tur === 'tinkercad' ? Promise.resolve(null)
+        : rpc('ogr_proje_indir', { p_token: S.token, p_proje_id: id }).then(function (r) { if (r.error) throw r.error; return r.data && r.data.icerik_b64; });
+      icerik.then(function (b64) {
+        return rpc('ogr_proje_kaydet', { p_token: S.token, p_oturum_kod: p.oturum_kod || null, p_baslik: p.baslik, p_dosya_adi: p.dosya_adi || null,
+          p_tur: p.tur || 'sb3', p_boyut: p.boyut || 0, p_ozet: oz, p_icerik_b64: b64 || null, p_link: p.link || null, p_proje_id: id });
+      }).then(function (r) {
+        if (r.error) throw r.error;
+        p.ozet = oz; dug.disabled = false; if (d) d.textContent = 'Kaydedildi ✓';
+      }).catch(function (er) { dug.disabled = false; if (d) d.textContent = hataMetni(er); });
+    }
+
     function sekmeProjeler(P) {
       var liste = P.projeler || [];
       if (!liste.length) {
@@ -794,7 +896,7 @@
         }
         return '<article class="pr-card">' +
           '<div class="pr-meta">' +
-            (p.oturum_no ? '<span class="rozet">Oturum ' + p.oturum_no + '</span>' : '<span class="rozet">Serbest</span>') +
+            ((p.ozet || {}).ek_ogrenme ? '<span class="rozet ek">Ek öğrenme</span>' : p.oturum_no ? '<span class="rozet">Oturum ' + p.oturum_no + '</span>' : '<span class="rozet">Serbest</span>') +
             '<span class="pr-stat">' + hx(blokMu(p) ? 'BLOK' : (p.tur || 'sb3').toUpperCase()) + (p.boyut ? ' · ' + boyutYaz(p.boyut) : '') + '</span>' +
             sv + roz +
           '</div>' +
@@ -809,7 +911,7 @@
                   : '') +
                 '<a class="btn' + (scratchEditorLink(p.link) ? '' : ' primary') + '" href="' + hx(p.link) + '" target="_blank" rel="noopener">Projeyi Aç ↗</a>'
               : (p.tur === 'sb3' || !p.tur || blokMu(p) ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + p.id + '">▶ Devam et</button>' : '') +
-                '<button class="btn" type="button" data-a="pr-incele" data-id="' + p.id + '">İncele / Çalıştır</button>' +
+                (scratchMi(p) ? '<button class="btn" type="button" data-a="sc-proje" data-id="' + p.id + '">Proje sayfası</button>' : '<button class="btn" type="button" data-a="pr-incele" data-id="' + p.id + '">İncele / Çalıştır</button>') +
                 '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ İndir</button>') +
             '<button class="btn" type="button" data-a="pr-sil" data-id="' + p.id + '">Sil</button>' +
           '</div>' +
@@ -1008,21 +1110,21 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', '📚 Ders & Konu Takibim'], ['odev', '📝 Ödevlerim'], ['mesaj', '💬 Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', '👥 Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', '🧩 Scratch Atölyesi & Yükle'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)']].filter(function (t) {
+        [['dersler', '📚 Ders & Konu Takibim'], ['odev', '📝 Ödevlerim'], ['mesaj', '💬 Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', '👥 Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', '🧩 Scratch Atölyesi & Yükle'], ['scratch', '⭐ Scratch Sayfam'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)']].filter(function (t) {
           if (t[0] === 'mesaj') return daModulAcik(S.moduller, 'mesaj');
           if (t[0] === 'arkadas') return daModulAcik(S.moduller, 'arkadas_mesaj') && !S.gorunum && !S.ark.yok;
           if (t[0] === 'odev') return daModulAcik(S.moduller, 'odev') && !S.gorunum;
           if (t[0] === 'hesaplar') return daModulAcik(S.moduller, 'ogrenci_hesap');
-          if (t[0] === 'projeler') return daModulAcik(S.moduller, 'portfolyo');
+          if (t[0] === 'projeler' || t[0] === 'scratch') return daModulAcik(S.moduller, 'portfolyo');
           return true;
         }).map(function (t) {
           return '<button type="button" class="' + (S.sekme === t[0] ? 'on' : '') + '" data-a="sekme" data-s="' + t[0] + '">' + t[1] + '</button>';
         }).join('') + '</div>';
 
-      if ((S.sekme === 'mesaj' && !daModulAcik(S.moduller, 'mesaj')) || (S.sekme === 'hesaplar' && !daModulAcik(S.moduller, 'ogrenci_hesap')) || (S.sekme === 'projeler' && !daModulAcik(S.moduller, 'portfolyo'))) S.sekme = 'dersler';
+      if ((S.sekme === 'mesaj' && !daModulAcik(S.moduller, 'mesaj')) || (S.sekme === 'hesaplar' && !daModulAcik(S.moduller, 'ogrenci_hesap')) || ((S.sekme === 'projeler' || S.sekme === 'scratch') && !daModulAcik(S.moduller, 'portfolyo'))) S.sekme = 'dersler';
       if (S.sekme === 'odev' && (!daModulAcik(S.moduller, 'odev') || S.gorunum)) S.sekme = 'dersler';
       if (S.sekme === 'arkadas' && (!daModulAcik(S.moduller, 'arkadas_mesaj') || S.gorunum)) S.sekme = 'dersler';
-      var icerik = S.sekme === 'odev' ? sekmeOdev(P) : S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : S.sekme === 'mesaj' ? sekmeMesaj(P) : S.sekme === 'arkadas' ? sekmeArkadas() : sekmeDersler(P);
+      var icerik = S.sekme === 'odev' ? sekmeOdev(P) : S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'scratch' ? sekmeScratch(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : S.sekme === 'mesaj' ? sekmeMesaj(P) : S.sekme === 'arkadas' ? sekmeArkadas() : sekmeDersler(P);
       return baslik + sekmeler + icerik + modalHtml();
     }
 
@@ -1045,9 +1147,17 @@
       var boyut = new Blob([json]).size;
       if (boyut > MAX_BOYUT) return Promise.reject(new Error('Proje 4 MB sınırını aşıyor; büyük resimleri silip tekrar dene.'));
       var dosyaAdi = baslik.replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) + '.blok';
+      /* Önceki talimat/notlar korunur; kapak resmi eklenir; Kodlama dersi olmayan öğrencide "Ek öğrenme" */
+      var eskiOz = guncelle ? (((S.profil.projeler || []).find(function (x) { return x.id === S.devam.id; }) || {}).ozet || {}) : {};
+      ozet = Object.assign({}, ozet || {});
+      ['talimat', 'notlar', 'ek_ogrenme'].forEach(function (k) { if (eskiOz[k] != null) ozet[k] = eskiOz[k]; });
+      var ek = !kodlamaDersi(S.profil);
+      if (ek) ozet.ek_ogrenme = true;
+      var api0 = blokApi(), kp = api0 && api0.kapak ? api0.kapak() : null;
+      if (kp && kp.length < 60000) ozet.kapak = kp;
       return rpc('ogr_proje_kaydet', {
-        p_token: S.token, p_oturum_kod: S.oturumKod || null, p_baslik: baslik, p_dosya_adi: dosyaAdi,
-        p_tur: 'diger', p_boyut: boyut, p_ozet: ozet || {}, p_icerik_b64: b64, p_link: null,
+        p_token: S.token, p_oturum_kod: ek ? null : (S.oturumKod || null), p_baslik: baslik, p_dosya_adi: dosyaAdi,
+        p_tur: 'diger', p_boyut: boyut, p_ozet: ozet, p_icerik_b64: b64, p_link: null,
         p_proje_id: guncelle ? S.devam.id : null
       }).then(function (r) {
         if (r.error) throw new Error(hataMetni(r.error));
@@ -1055,7 +1165,7 @@
         var api = blokApi(); if (api) api.portfolyo(blokKaydet, '💾 Üstüne Kaydet');
         /* Galeri sayısı güncellensin; atölye açıkken sayfa yeniden çizilmez. */
         rpc('ogr_profil', { p_token: S.token }).then(function (q) { if (!q.error && q.data) { S.profil = q.data; } });
-        return guncelle ? '“' + baslik + '” üstüne kaydedildi ✓' : '“' + baslik + '” portfolyona kaydedildi ✓';
+        return (guncelle ? '“' + baslik + '” üstüne kaydedildi ✓' : '“' + baslik + '” portfolyona kaydedildi ✓') + (ek ? ' (Ek öğrenme)' : '');
       });
     }
     window.daBlokHazir = function (api) {
@@ -1143,6 +1253,7 @@
         rpc('ogr_mesaj_gonder', { p_token: S.token, p_metin: metin || null,
           p_dosya_b64: S.msj.b64 || null, p_dosya_ad: S.msj.dosya ? S.msj.dosya.name : null }).then(function (r) {
           if (r.error) throw r.error;
+          if (r.data && r.data.engellendi) throw new Error(r.data.hata || 'Bu mesaj gönderilemez.');
           S.msj.liste.push(r.data); S.msj.taslak = ''; S.msj.dosya = null; S.msj.b64 = ''; S.msj.gonderiyor = false;
           ciz(); var el = document.getElementById('msj-liste'); if (el) el.scrollTop = el.scrollHeight;
           var ta = document.getElementById('msj-metin'); if (ta) ta.focus();
@@ -1154,6 +1265,7 @@
         S.ark.gonderiyor = true; S.ark.hata = ''; S.ark.taslak = am; ciz();
         rpc('ogr_arkadas_mesaj_gonder', { p_token: S.token, p_arkadas: S.ark.sec, p_metin: am }).then(function (r) {
           if (r.error) throw r.error;
+          if (r.data && r.data.engellendi) throw new Error(r.data.hata || 'Bu mesaj gönderilemez.');
           S.ark.konusma.push(r.data); S.ark.taslak = ''; S.ark.gonderiyor = false;
           ciz(); var el = document.getElementById('ark-liste'); if (el) el.scrollTop = el.scrollHeight;
           var ta = document.getElementById('ark-metin'); if (ta) ta.focus();
@@ -1197,7 +1309,7 @@
           p_dosya_adi: S.secDosya ? S.secDosya.name : null,
           p_tur: tur,
           p_boyut: S.secDosya ? S.secDosya.size : 0,
-          p_ozet: S.secOzet || {},
+          p_ozet: (!kodlamaDersi(S.profil) && (tur === 'sb3' || (tur === 'tinkercad' && scratchEditorLink(link || '')))) ? Object.assign({}, S.secOzet || {}, { ek_ogrenme: true }) : (S.secOzet || {}),
           p_icerik_b64: tur === 'tinkercad' ? null : S.secB64,
           p_link: link || null,
           p_proje_id: (S.devam && !S.devam.blok && tur === 'sb3') ? S.devam.id : null
@@ -1272,7 +1384,7 @@
         S.secOgrId = b.dataset.id; S.hata = ''; ciz();
         var pi = document.getElementById('og-pin'); if (pi) pi.focus();
       } else if (a === 'sekme') {
-        S.sekme = b.dataset.s; S.hata = ''; S.mesaj = '';
+        S.sekme = b.dataset.s; S.hata = ''; S.mesaj = ''; S.projeSayfa = null;
         if (S.sekme === 'mesaj') { S.msj.yuklendi = false; S.msj.hata = ''; }
         if (S.sekme === 'odev') { S.odev.yuklendi = false; }
         if (S.sekme === 'arkadas') { S.ark.yuklendi = false; S.ark.hata = ''; }
@@ -1393,6 +1505,12 @@
           if (!r.data || !r.data.icerik_b64) { alert('Bu projede indirilebilir dosya yok.'); return; }
           window.daB64Indir(r.data.icerik_b64, r.data.dosya_adi || (r.data.baslik + '.sb3'));
         }).catch(function (er) { b.disabled = false; alert(hataMetni(er)); });
+      } else if (a === 'sc-proje') {
+        S.projeSayfa = b.dataset.id; S.sekme = 'scratch'; S.modal = null; ciz(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (a === 'sc-geri') {
+        S.projeSayfa = null; ciz();
+      } else if (a === 'sc-not-kaydet') {
+        projeNotKaydet(b.dataset.id, b);
       } else if (a === 'pr-incele') {
         var p = (S.profil.projeler || []).find(function (x) { return x.id === b.dataset.id; });
         if (p) { S.modal = p; ciz(); }

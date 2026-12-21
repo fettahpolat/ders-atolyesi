@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Scratch · Blok Atölyesi</title>
-<link rel="stylesheet" href="css/blok.css?v=b1c48e79">
+<link rel="stylesheet" href="css/blok.css?v=aaea6093">
 </head>
 <body>
 <div class="ba" id="ba">
   <header class="ba-ust">
     <span class="ba-logo"><i>▣</i>Blok Atölyesi</span>
-    <input id="ba-ad" type="text" maxlength="80" aria-label="Proje adı" title="Proje adı">
+    <span class="ba-ayrac"></span>
     <button type="button" class="ba-dug" data-a="yeni" title="Boş proje">Yeni</button>
     <button type="button" class="ba-dug" data-a="ac" title=".blok dosyası aç">Aç</button>
     <button type="button" class="ba-dug" data-a="indir" title="Projeyi .blok dosyası olarak indir">Bilgisayara Kaydet</button>
+    <input id="ba-ad" type="text" maxlength="80" aria-label="Proje adı" title="Proje adı">
     <button type="button" class="ba-dug ana" id="ba-portfolyo" data-a="portfolyo" hidden>💾 Portfolyoma Kaydet</button>
     <span class="ba-bosluk"></span>
     <span class="ba-durum" id="ba-durum" role="status"></span>
@@ -22,15 +23,21 @@
     <input id="ba-resim" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden>
   </header>
   <div class="ba-govde">
-    <div class="ba-kod"><div id="ba-blockly"></div></div>
+    <div class="ba-sol">
+      <div class="ba-sekmeler" role="tablist">
+        <button type="button" class="on" role="tab" data-a="sekme" data-s="kod"><span class="ba-sk-ikon">⌨</span>Kod</button>
+        <button type="button" role="tab" data-a="sekme" data-s="kilik" id="ba-sekme-kilik"><span class="ba-sk-ikon">🖌</span><span id="ba-sekme-kilik-ad">Kılıklar</span></button>
+      </div>
+      <div class="ba-kod"><div id="ba-blockly"></div><div class="ba-kilik-alan ba-izgara" id="ba-kilikler" hidden></div></div>
+    </div>
     <aside class="ba-sag">
       <div class="ba-sahne-ust">
         <div class="ba-oynat">
-          <button type="button" class="ba-btn basla" id="ba-basla" data-a="basla" title="Başlat">▶ Başlat</button>
-          <button type="button" class="ba-btn dur" data-a="dur" title="Durdur">■ Durdur</button>
+          <button type="button" class="ba-ikon basla" id="ba-basla" data-a="basla" title="Yeşil bayrak: başlat" aria-label="Başlat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18" stroke="#3d7a2a" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M6 4c3-1.6 5.5 1.4 8.5 0 1.3-.6 2.6-.9 3.9-.5v9.4c-1.3-.4-2.6-.1-3.9.5-3 1.4-5.5-1.6-8.5 0z" fill="#4cbf56" stroke="#3d7a2a" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="ba-ikon dur" data-a="dur" title="Durdur" aria-label="Durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z" fill="#ec5959" stroke="#b84848" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
         </div>
         <span class="ba-bosluk"></span>
-        <button type="button" class="ba-btn kucuk" data-a="buyuk" title="Büyük sahne (ESC ile çık)">⛶ Büyük sahne</button>
+        <button type="button" class="ba-ikon kucuk" data-a="buyuk" title="Büyük sahne (ESC ile çık)" aria-label="Büyük sahne"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="#575e75" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
       </div>
       <div class="ba-sahne-kutu">
         <canvas id="ba-sahne" tabindex="0" aria-label="Sahne"></canvas>
@@ -39,9 +46,13 @@
           <form id="ba-sor-form"><input id="ba-sor-girdi" type="text" maxlength="200" autocomplete="off" aria-label="Cevap"><button type="submit">✓</button></form>
         </div>
       </div>
-      <div class="ba-panel ba-bilgi" id="ba-bilgi"></div>
-      <div class="ba-panel ba-izgara" id="ba-kuklalar"></div>
-      <div class="ba-panel ba-izgara" id="ba-kilikler"></div>
+      <div class="ba-hedef-alan">
+        <div class="ba-kukla-panel">
+          <div class="ba-bilgi" id="ba-bilgi"></div>
+          <div class="ba-izgara" id="ba-kuklalar"></div>
+        </div>
+        <div class="ba-sahne-sec" id="ba-sahne-sec"></div>
+      </div>
     </aside>
   </div>
   <div class="ba-modal" id="ba-modal" hidden>
@@ -54,6 +65,6 @@
 <script src="js/blockly/blockly_compressed.js"></script>
 <script src="js/blockly/tr.js"></script>
 <script src="js/blok-varlik.js?v=1106497f"></script>
-<script src="js/blok.js?v=61334bb3"></script>
+<script src="js/blok.js?v=4c200028"></script>
 </body>
 </html>
