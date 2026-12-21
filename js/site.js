@@ -143,6 +143,9 @@ function daGorunumAktif() {
 }
 function daGorunumKapat() {
   daGorunumBitir();
+  /* Şef'in "Öğrenci" rolü aynı sekmede açar; kapatınca geldiği panele döner (da_gorunum_donus). */
+  var donus = ''; try { donus = sessionStorage.getItem('da_gorunum_donus') || ''; sessionStorage.removeItem('da_gorunum_donus'); } catch (e) {}
+  if (/^[a-z]+\.html(#[a-z]+)?$/.test(donus)) { location.href = daKok() + donus; return; }
   try { window.close(); } catch (e) {}
   /* Sekme bir bağlantıyla açılmadıysa tarayıcı kapatmaz: öğretmen Sınıflarım'a döner. */
   setTimeout(function () { location.href = daKok() + 'sinif.html'; }, 150);
@@ -470,10 +473,18 @@ function daYanCiz() {
        Rol değiştirme bu menünün "Rolüm" bölümündedir (birden çok rolü olana). Yetki yine veritabanında. */
     var rol = DA.profil && DA.profil._rol, idari = !!rol && rol !== 'ogretmen', P = DA.profil;
     var roller = daYanRoller();
-    var rolOge = roller.length > 1 ? '<div class="yan-grup yan-roller"><b>Rolüm</b>' + roller.map(function (r) {
-      return '<button type="button" class="yan-oge' + (r.id === rol ? ' on' : '') + '" data-yan-rol="' + daHx(r.id) + '" data-yan-rolad="' + daHx(r.ad) + '"' +
-        (r.id === rol ? ' aria-current="true"' : '') + '>' + daIkon(r.id === 'ogretmen' ? 'sinif' : 'rol') + '<span>' + daHx(r.ad) + '</span></button>';
-    }).join('') + '</div>' : '';
+    /* Rolüm (2026-12-21): tek düğme; tıklanınca açılır menüde roller. Şef rolü olan "Öğrenci" rolünü de
+       seçebilir: şube ve öğrenci seçilir, site o öğrencinin gözüyle salt okunur açılır (6.13 görünümü). */
+    var sefMi = roller.some(function (r) { return r.id === 'sef'; });
+    var rolSimdi = roller.find(function (r) { return r.id === rol; });
+    var rolOge = roller.length > 1 || sefMi ? '<div class="yan-grup yan-roller">' +
+      '<button type="button" class="yan-oge yan-rol-ac" data-yan-rolac="1" aria-haspopup="true" aria-expanded="false">' + daIkon('rol') +
+        '<span>Rolüm<small class="yan-ek">' + daHx(rolSimdi ? rolSimdi.ad : (rol ? (P && P._rolAd) || rol : 'Seçilmedi')) + '</small></span><i class="yan-ok" aria-hidden="true">▾</i></button>' +
+      '<div class="yan-rol-menu" role="menu" hidden>' + roller.map(function (r) {
+        return '<button type="button" role="menuitem" class="yan-oge' + (r.id === rol ? ' on' : '') + '" data-yan-rol="' + daHx(r.id) + '" data-yan-rolad="' + daHx(r.ad) + '"' +
+          (r.id === rol ? ' aria-current="true"' : '') + '>' + daIkon(r.id === 'ogretmen' ? 'sinif' : 'rol') + '<span>' + daHx(r.ad) + '</span></button>';
+      }).join('') + (sefMi ? '<button type="button" role="menuitem" class="yan-oge" data-yan-ogrrol="1">' + daIkon('kisi') + '<span>Öğrenci<small class="yan-ek">Öğrencinin gözüyle</small></span></button>' : '') +
+      '</div></div>' : '';
     var subeYetki = daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']);
     var iletisim = grup('İletişim', [{ href: 'ekip.html', ad: 'Ekip mesajları', ik: 'ekip', id: 'yan-pm', say: 1, esle: /^ekip\.html/ },
         { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ }]);
@@ -535,9 +546,22 @@ function daYanCiz() {
     ac.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     ac.addEventListener('click', function () { document.body.classList.toggle('yan-acik'); });
     top.insertBefore(ac, top.firstChild);
+    // Rolüm menüsü: dışarı tıklayınca ya da Esc ile kapanır
+    document.addEventListener('click', function (e) {
+      var rm = yan.querySelector('.yan-rol-menu');
+      if (rm && !rm.hidden && !e.target.closest('.yan-roller')) daYanRolKapat();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') daYanRolKapat(); });
     yan.addEventListener('click', function (e) {
       var c = e.target.closest('[data-yan-cikis]');
       if (c) { daYanCikis(c.dataset.yanCikis); return; }
+      var ra = e.target.closest('[data-yan-rolac]');
+      if (ra) {
+        var rm = yan.querySelector('.yan-rol-menu');
+        if (rm) { rm.hidden = !rm.hidden; ra.setAttribute('aria-expanded', rm.hidden ? 'false' : 'true'); ra.classList.toggle('acik', !rm.hidden); if (!rm.hidden) rm.scrollIntoView({ block: 'nearest' }); }
+        return;
+      }
+      if (e.target.closest('[data-yan-ogrrol]')) { document.body.classList.remove('yan-acik'); daOgrRolSec(); return; }
       var rb = e.target.closest('[data-yan-rol]');
       if (rb && DA.gercek) {
         daRolYaz(DA.gercek, rb.dataset.yanRol, rb.dataset.yanRolad);
@@ -554,6 +578,75 @@ function daYanCiz() {
   daYanSay(DA_YAN.sayac);
 }
 function kokYan() { return daKok(); }
+function daYanRolKapat() {
+  var rm = document.querySelector('#da-yan .yan-rol-menu'), ra = document.querySelector('#da-yan [data-yan-rolac]');
+  if (rm) rm.hidden = true;
+  if (ra) { ra.setAttribute('aria-expanded', 'false'); ra.classList.remove('acik'); }
+}
+/* Şef'in "Öğrenci" rolü (2026-12-21): kurum → şube → öğrenci seçilir, aynı sekmede portfolyo.html?gorunum=<id>
+   açılır (6.13 salt okunur öğrenci görünümü). Liste kişinin kendi satır kurallarıyla okunur (Şef tum_gor ile
+   bütün şubeleri görür); öğrencinin verisi de veritabanında ogrenciyi_gorur_mu ile denetlenir. */
+function daOgrRolSec() {
+  daYanRolKapat();
+  var eski = document.getElementById('da-ogrrol'); if (eski) eski.parentNode.removeChild(eski);
+  var d = document.createElement('div'); d.id = 'da-ogrrol'; d.className = 'ogrrol-ort';
+  d.innerHTML = '<div class="ogrrol" role="dialog" aria-modal="true" aria-labelledby="ogrrol-b"><div class="ogrrol-bas"><h2 id="ogrrol-b">Öğrenci rolü</h2>' +
+    '<button type="button" class="ogrrol-x" data-ogrrol-kapat="1" aria-label="Kapat">✕</button></div>' +
+    '<p class="note">Bir öğrenci seç; site o öğrencinin gördüğü gibi açılır. Salt okunurdur, hiçbir şey kaydedilmez. Sol menüdeki "Görünümü kapat" ile geri dönersin.</p>' +
+    '<div class="ogrrol-g"><label>Kurum <select id="ogrrol-kurum"><option value="">Yükleniyor…</option></select></label>' +
+    '<label>Şube <select id="ogrrol-sube" disabled><option value="">Önce kurum seç</option></select></label>' +
+    '<label>Öğrenci <select id="ogrrol-ogr" disabled><option value="">Önce şube seç</option></select></label></div>' +
+    '<p class="hmsg" id="ogrrol-m" hidden></p>' +
+    '<div class="ogrrol-dug"><button type="button" class="btn primary" id="ogrrol-ac" disabled>Öğrencinin gözüyle aç</button> <button type="button" class="btn" data-ogrrol-kapat="1">Vazgeç</button></div></div>';
+  document.body.appendChild(d);
+  var $ = function (id) { return document.getElementById(id); }, SB, SUBE = [], KUR = {}, DERS = {};
+  function msj(t) { var m = $('ogrrol-m'); m.textContent = t || ''; m.hidden = !t; m.classList.toggle('hata', !!t); }
+  function kapat() { if (d.parentNode) d.parentNode.removeChild(d); document.removeEventListener('keydown', esc); }
+  function esc(e) { if (e.key === 'Escape') kapat(); }
+  document.addEventListener('keydown', esc);
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-ogrrol-kapat]')) kapat(); });
+  function opt(l, bos) { return '<option value="">' + bos + '</option>' + l.map(function (x) { return '<option value="' + daHx(x.id) + '">' + daHx(x.ad) + '</option>'; }).join(''); }
+  daSupa().then(function (sb) {
+    SB = sb;
+    return Promise.all([sb.from('subeler').select('id, ad, kurum_id, ders_id').not('ders_id', 'is', null).order('ad'),
+      sb.from('kurumlar').select('id, ad').order('ad'), sb.from('dersler').select('id, ad')]);
+  }).then(function (r) {
+    if (r[0].error) throw r[0].error;
+    SUBE = r[0].data || [];
+    (r[1].data || []).forEach(function (k) { KUR[k.id] = k.ad; });
+    (r[2].data || []).forEach(function (x) { DERS[x.id] = x.ad; });
+    var ks = Object.keys(SUBE.reduce(function (a, s) { if (s.kurum_id) a[s.kurum_id] = 1; return a; }, {}))
+      .map(function (id) { return { id: id, ad: KUR[id] || 'Kurum' }; }).sort(function (a, b) { return a.ad.localeCompare(b.ad, 'tr'); });
+    $('ogrrol-kurum').innerHTML = ks.length ? opt(ks, 'Kurum seç') : '<option value="">Görebildiğin şube yok</option>';
+    if (ks.length === 1) { $('ogrrol-kurum').value = ks[0].id; $('ogrrol-kurum').dispatchEvent(new Event('change')); }
+  }).catch(function (e) { msj((e && e.message) || 'Liste okunamadı.'); });
+  $('ogrrol-kurum').addEventListener('change', function () {
+    var k = this.value, l = SUBE.filter(function (s) { return s.kurum_id === k; }).map(function (s) { return { id: s.id, ad: s.ad + (DERS[s.ders_id] ? ' · ' + DERS[s.ders_id] : '') }; });
+    $('ogrrol-sube').innerHTML = opt(l, k ? 'Şube seç' : 'Önce kurum seç'); $('ogrrol-sube').disabled = !k;
+    $('ogrrol-ogr').innerHTML = '<option value="">Önce şube seç</option>'; $('ogrrol-ogr').disabled = true; $('ogrrol-ac').disabled = true;
+  });
+  $('ogrrol-sube').addEventListener('change', function () {
+    var s = this.value; $('ogrrol-ac').disabled = true; msj('');
+    if (!s) { $('ogrrol-ogr').innerHTML = '<option value="">Önce şube seç</option>'; $('ogrrol-ogr').disabled = true; return; }
+    $('ogrrol-ogr').innerHTML = '<option value="">Yükleniyor…</option>';
+    SB.from('ogrenciler').select('id, etiket, gorunen_ad, ad_soyad').eq('sube_id', s).eq('aktif', true).order('etiket').then(function (r) {
+      if (r.error) throw r.error;
+      var l = (r.data || []).map(function (g) { return { id: g.id, ad: (g.ad_soyad || g.gorunen_ad || g.etiket) + (g.etiket && (g.ad_soyad || g.gorunen_ad) ? ' (' + g.etiket + ')' : '') }; });
+      $('ogrrol-ogr').innerHTML = l.length ? opt(l, 'Öğrenci seç') : '<option value="">Bu şubede öğrenci yok</option>';
+      $('ogrrol-ogr').disabled = !l.length;
+    }).catch(function (e) { msj((e && e.message) || 'Öğrenciler okunamadı.'); });
+  });
+  $('ogrrol-ogr').addEventListener('change', function () { $('ogrrol-ac').disabled = !this.value; });
+  $('ogrrol-ac').addEventListener('click', function () {
+    var id = $('ogrrol-ogr').value; if (!id) return;
+    var sec = $('ogrrol-ogr').selectedOptions[0];
+    daGorunumYaz({ id: id, ad: sec ? sec.textContent : '' });
+    var don = (location.pathname.split('/').pop() || 'index.html') + (location.hash || '');
+    if (!/^[a-z]+\.html(#[a-z]+)?$/.test(don) || /^portfolyo/.test(don)) don = 'panel.html';
+    try { sessionStorage.setItem('da_gorunum_donus', don); } catch (e) {}
+    location.href = daKok() + 'portfolyo.html?gorunum=' + encodeURIComponent(id);
+  });
+}
 /* Görebildiği roller (paneller tablosundan; sol menünün Rolüm bölümü için tarayıcıda saklanır). */
 function daYanRoller() {
   try {

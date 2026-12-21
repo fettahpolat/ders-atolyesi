@@ -1877,3 +1877,65 @@ tr.kaldirildi td{color:var(--mut)}
   .tgezin{display:none}
   .tk-olay .ogr-grid,.tk-yeni .ogr-grid{grid-template-columns:1fr}
 }
+
+/* ---------- Rolüm açılır menüsü ve Şef'in Öğrenci rolü (2026-12-21, MIMARI 6.1) ---------- */
+.yan-rol-ac .yan-ek{display:block}
+.yan-rol-ac .yan-ok{font-style:normal;font-size:12px;opacity:.8;transition:transform .15s}
+.yan-rol-ac.acik .yan-ok{transform:rotate(180deg)}
+.yan-rol-menu{margin:4px 0 0 8px;padding:4px;border-left:2px solid rgba(255,255,255,.12)}
+.yan-rol-menu .yan-oge{padding:7px 10px}
+.yan-rol-menu .yan-ek{display:block}
+.ogrrol-ort{position:fixed;inset:0;z-index:90;background:rgba(10,25,45,.45);display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 16px;overflow:auto}
+.ogrrol{background:#fff;border-radius:10px;max-width:520px;width:100%;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.ogrrol-bas{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ogrrol-bas h2{margin:0;font-size:18px}
+.ogrrol-x{border:0;background:none;font-size:18px;cursor:pointer;color:#5a6b7f;padding:4px 8px}
+.ogrrol-g{display:grid;gap:10px;margin:12px 0}
+.ogrrol-g label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.ogrrol-g select{padding:8px;border:1px solid #c9d3df;border-radius:6px;font:inherit}
+.ogrrol-dug{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Müfredat 30: kendi müfredatım, kaynaklar, sorular, işledim tiki (MIMARI 6.18) ---------- */
+.mf-durum.benim{color:#0f7b4f}
+.mf-gor{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mf-gor>button{padding:7px 14px;border:1px solid var(--line2);border-radius:6px;background:#fff;font:inherit;font-size:14.5px;font-weight:600;color:var(--marka);cursor:pointer}
+.mf-gor>button.on{background:var(--marka);color:#fff;border-color:var(--marka)}
+.mf-gor-ogt{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.mf-gor-ogt select{padding:6px 8px;border:1px solid var(--line2);border-radius:6px;font:inherit;font-size:14px}
+.mf-h-bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
+.mf-isle-sube{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink2)}
+.mf-isle-sube select{padding:6px 8px;border:1px solid var(--line2);border-radius:6px;font:inherit;font-size:14px}
+.mf-c-tik{width:70px;text-align:center}
+.mf-tik input{width:22px;height:22px;accent-color:#0f7b4f;cursor:pointer}
+.mf-islendi td{background:#f1faf5}
+.mf-islendi .mf-konu::after{content:" ✓";color:#0f7b4f}
+.mf-cips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mf-cip{border:1px solid var(--line2);background:#fff;border-radius:99px;padding:2px 10px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer}
+.mf-cip b{display:inline-block;min-width:18px;padding:0 5px;border-radius:99px;background:var(--acs);color:var(--marka);font-size:12px}
+.mf-cip:hover,.mf-cip.on{border-color:var(--marka);color:var(--marka)}
+.mf-cip.on{background:var(--acs)}
+.mf-acilir>td{background:#f8fbff;padding:12px 16px}
+.mf-kp-bas{display:grid;gap:2px;margin-bottom:8px}
+.mf-kp-bas .note{margin:0}
+.mf-kaynak{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.mf-kaynak>li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.mf-k-tur{font-size:18px;line-height:1.2;width:24px;text-align:center}
+.mf-k-g{flex:1;min-width:0;display:grid;gap:2px}
+.mf-k-g a{color:var(--marka);text-decoration:none}.mf-k-g a:hover{text-decoration:underline}
+.mf-k-g .note{margin:0;font-size:12.5px;overflow-wrap:anywhere}
+.mf-k-is{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mf-onz{display:block;max-width:280px;max-height:180px;margin-top:6px;border-radius:6px;border:1px solid var(--line)}
+.mf-kform,.mf-sform{display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1.4fr);gap:10px 14px;align-items:end;padding:12px;border:1px dashed var(--line2);border-radius:8px;background:#fff}
+.mf-kform label,.mf-sform label{display:grid;gap:4px;font-weight:600;font-size:13.5px}
+.mf-kform input[type=text],.mf-kform input[type=url],.mf-kform select,.mf-sform textarea,.mf-sform input[type=text]{font:inherit;font-size:14.5px;padding:7px 9px;border:1px solid var(--line2);border-radius:6px;background:#fff;width:100%}
+.mf-kform .mf-onay,.mf-kform .mf-form-dug,.mf-sform .mf-gen,.mf-sform h3,.mf-sform .mf-siklar,.mf-sform .note,.mf-sform .mf-form-dug{grid-column:1/-1}
+.mf-sform h3{margin:0;font-size:15px}
+.mf-siklar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mf-sik{display:flex!important;align-items:center;gap:6px}
+.mf-sik span{font-weight:700;color:var(--marka);width:16px}
+.mf-sik input[type=radio]{width:18px;height:18px;accent-color:#0f7b4f}
+.mf-sorular{margin:0 0 12px;padding-left:22px;display:grid;gap:8px}
+.mf-sorular>li>div:first-child ul{margin:4px 0;padding-left:18px;font-size:14px}
+.mf-sorular li.dogru{color:#0f7b4f;font-weight:700}
+.mf-sorular>li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+@media (max-width:900px){.mf-kform,.mf-sform{grid-template-columns:1fr}.mf-siklar{grid-template-columns:1fr}.mf-gor-ogt{margin-left:0}}

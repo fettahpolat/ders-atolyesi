@@ -351,7 +351,9 @@ kurum_gor ve kurum_yonet eklendi).
 | `sistem` | Anahtar/değer (ör. `katalog_surumu`); herkes okur, yalnız RPC yazar |
 | `takvim_olaylari` | Akademik takvim olayı (13): tarih aralığı (20 ile en çok 370 gün), tür (20 ile `takvim_turleri.kod`, yabancı anahtar), `ders_yok`, 20 ile `ders_var` (telafi: o gün ek ders, tek gün, ders_yok ile birlikte olmaz) ve `yerine_gun` (telafi yalnız o ders günündeki şubelere; boşsa kapsamdaki bütün şubeler), `donem_id` (20 ile tetikleyici başlangıcı kapsayan yıla bağlar), kapsam: genel (kurum ve şube boş), `kurum_id` ya da `sube_id` |
 | `takvim_turleri` | Olay türleri (20): `kod`, `ad`, `renk` (#rrggbb), `ders_yok` (yeni olayda hazır seçim), `sira`, `yerlesik` (8 yerleşik tür silinmez: resmi_tatil, ara_tatil, yariyil, hava, zorunlu, etkinlik, telafi, diger). Giriş yapan herkes okur, yazma yalnız RPC |
-| `mufredatlar`, `mufredat_haftalari` | Kurum müfredatı (26): kurum × ders tekil; haftalar `sira` (1..200, tekil, ertelenmiş denetim), `oturum_id` (boşsa ek hafta), `baslik` (1–160), `aciklama`, `kazanim`, `arac`, `aktif`. Doğrudan erişim yok, yalnız RPC |
+| `mufredatlar`, `mufredat_haftalari` | Kurum müfredatı (26): kurum × ders tekil; haftalar `sira` (1..200, tekil, ertelenmiş denetim), `oturum_id` (boşsa ek hafta), `baslik` (1–160), `aciklama`, `kazanim`, `arac`, `aktif`. 30 ile `mufredatlar.ogretmen_id` (boş = kurum müfredatı, kurum × ders tekil; dolu = öğretmenin kendi müfredatı, kurum × ders × öğretmen tekil; iki kısmi tekil dizin) ve `mufredat_haftalari.kopya_kaynagi` (kopyalanan ek haftanın ilk haftası; hafta anahtarı). Doğrudan erişim yok, yalnız RPC |
+| `mufredat_kaynaklari` | Konu kaynağı (30): ders, konu (`oturum_id` ya da ek hafta için `hafta_anahtar`, ikisinden biri), `ekleyen`, `herkes`, `tur` (video/resim/site/uygulama/youtube), `baslik`, `url` (http/https) ya da `dosya_yolu` (`mufredat` kovasında `<ekleyen>/<uuid>.<uzantı>`), `dosya_tur`, `boyut`. Yalnız RPC |
+| `konu_islendi` | İşledim tiki (30): şube × konu (`oturum_id` ya da `hafta_anahtar`), `isaretleyen`, `zaman`; yoklama ve kazanımdan ayrı. Yalnız RPC |
 | `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
 | `yedek_ogrenciler` | Şubenin bekleme listesi (23): ad soyad, doğum, veli tel, not, durum bekliyor/alindi/vazgecti, alınınca `ogrenci_id`. Yalnız RPC |
 | `sinavlar`, `sinav_puanlari` | Şube sınavı (23): ad, tarih, en yüksek puan, isteğe bağlı konu (oturum), aktif; öğrenci × sınav puanı ya da `girmedi`. Yalnız RPC |
@@ -541,7 +543,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30`.
+30 yazıldı (2026-12-21, öğretmen müfredatı, kaynaklar, öğretmen soruları, işledim tiki), **canlıda değil**, Fettah'ın onayını bekliyor; Yerel Postgres 16'da 01–29 sırayla, 30 iki kez çalıştı; 30'dan önce ve sonra iki şubenin `takvim_durumu` çıktısı birebir aynı (md5, biri kurum müfredatlı, biri ek haftalı). Deneme (77 kontrol, geri alınan işlemde): öğretmen kendi müfredatını açar (kurum listesi kapalı ve ek haftasıyla kopyalanır), ikinci kez açamaz; kendi şubesi bu listeyle, başka öğretmenin şubesi eski listeyle ilerler; başka öğretmen, zümre başkanı ve koordinatör değiştiremez, silemez (yönetici salt okur, öğretmen göremez); dersi vermeyen açamaz, göremez; boş müfredat başlatılır; YouTube olmayan adres, http olmayan bağlantı, başka dersin oturumu, iki konu birden, başkasının klasöründeki dosya, site türüne dosya reddedilir; herkese açık olmayan kaynağı başka öğretmen görmez, açılınca görür, zümre başkanı hepsini görür; depoya yalnız kendi klasörüne yükler, başkasının dosyasını yalnız kaynağı görürse okur, anon okuyamaz; öğretmen sorusu 101. sırada, yalnız kendi şubesinin öğrencisinin sınavına girer (T1 öğrencisi 1 soruyla sınava girer, T2 öğrencisi giremez); tek şık, aralık dışı doğru, vermediği dersin konusu reddedilir; cevaplanmış soru değişince eskisi pasif olur, cevaplanmamış silinir; işledim tiki tek kayıt, başka dersin konusu ve olmayan ek hafta reddedilir, başka öğretmen kaldıramaz, koordinatör görür, ilgisiz öğretmen görmez; kendi müfredatı silinince plan ilk hâline döner; modül kapalıyken yazma durur ve plan ana müfredata döner; anon RPC'leri ve tabloları kullanamaz.
 29 yazıldı (2026-12-21) ve Fettah'ın onayıyla **canlıya uygulandı** (2026-12-21 22:05 UTC, migration 29_cevrimici_mesaj_guvenligi). Canlıda 18 fonksiyonun gövdesi yerelde denenen sürümle aynı (yorum satırları hariç md5 eşleşti); öğrenci, profil, takvim olayı ve arkadaş mesajı sayıları değişmedi; güvenlik denetimindeki iki arama yolu bulgusu kapandı. Yerel Postgres 16'da 01–28 sırayla, 29 üç kez çalıştı; deneme (60 kontrol, geri alınan işlemde): küfür filtresi (tam söz, 0/1/3/@ yazımı, aralıklı ve noktalı yazım, büyük İ/I) yakalar, "sıkıcı, sıktı, yaramaz, mal, it, amin" gibi normal sözlere takılmaz; Scratch/Tinkercad bağlantısı geçer, başka bağlantı ve arkadaşa telefon numarası engellenir; .exe'nin resim adıyla gönderilmesi, çift uzantı, JavaScript'li PDF, makrolu Word, sahte .sb3, bozuk base64 reddedilir, gerçek png/pdf/docx/sb3/txt geçer; nabız ve çevrimiçi (3 dk, çıkışta düşer); öğrenci yalnız kendi sınıfının çevrimiçisini görür; engellenen mesaj kaydedilir, gönderilmez; öğretmen öğrenciler arası mesajları ve engel kaydını göremez, zümre başkanı yalnız kendi zümresindekini görür ve kaldırır, koordinatör göremez; öğretmen kendi şubesinin, zümre başkanı zümresinin çevrimiçi listesini görür, koordinatör görmez; anon iç işlevleri, tabloyu ve personel işlevlerini kullanamaz; zümre başkanı takvim yöneticisidir.
 28 canlıda (2026-12-21, Fettah'ın onayıyla, "Uygula"). Yerel Postgres 16'da 01–27 sırayla, 28 iki kez çalıştı; deneme (36 kontrol, geri alınan işlemde): konu işlenmeden sınav açılmaz, işlenince açılır; 10 soru gelir, soruda doğru şık yok; sayfa yenilenince aynı soru ve süre; yarım deneme sürer; başkasının denemesi açılmaz; doğru cevap 500-1000 puan, yanlış ve süre bitti 0, ikinci cevap sonucu değiştirmez, gösterilmeyen soru cevaplanmaz, geç cevap (30 sn + 2,5 sn sonra) sayılmaz; 8/10 sonuç ve portfolyo özeti doğru; yeni deneme 2. olur; öğretmen kendi şubesini, soru istatistiğini ve önizlemeyi görür, başka şubeyi ve vermediği dersin sorularını göremez; anon ve authenticated tabloları okuyamaz, anon iç işlevleri ve personel işlevlerini çağıramaz; modül kapalıyken sınav açılmaz. Canlıda: işlevlerin tanımı yereldekiyle aynı (md5; `ogr_sinav_basla`'da yalnız bir yorum satırı eksik). Sorular: öğretmen notlarındaki Kahoot soruları sunucuda `ogretmen_notlari.icerik`ten kopyalandı (35 konu, yerel gizli dosyayla md5 aynı), ek sorular gizli dosyadan; toplam 73 konu, 1017 soru (aynı gün robotik ekiyle 1033), md5 gizli `28_sinav_sorulari.sql` ile aynı. Geri alınan canlı denemede gerçek bir öğrenciye geçici jetonla sınav başladı, 10 soru cevaplandı (soruda doğru şık yoktu), sonuç ve puan doğru; anon tabloyu, önizlemeyi ve iç işlevi kullanamadı; şubenin öğretmeni 14 öğrenciyi, soru istatistiğini ve önizlemeyi gördü, tabloyu doğrudan okuyamadı. Sonra deneme verisi ve jeton kalmadı; 132 öğrenci, 10 şube, 10 yoklama, 3 konu kontrolü kaydı aynen.
 26 canlıda (2026-12-20, Fettah'ın onayıyla). Kontrol: 10 şube, 117 öğrenci, 102 oturum, 6 yoklama, 34 kazanım ve şubelerin güncel oturumları aynen; yeni tablolar boş, RLS açık; anon ve authenticated tabloları okuyamaz; anon RPC'yi çağıramaz, iç yardımcılar (`mufredat_yazma_izni` vb.) authenticated'a kapalı; mufredat_duzenle 2 kişide, mufredat_yonet 1 kişide; modül açık, zümre paneli mufredat_yonet ile açılır. 10 şubenin `takvim_durumu` çıktısı uygulamadan önceki ile aynı; tek fark başlama tarihi girilmemiş 2 şubeye eklenen `"mufredat": false` (ekran bunu kullanmaz). Geri alınan canlı denemede tam yetkili hesap 8 kurum gördü, ana müfredatın 34 oturumunu kopyalayarak kurum müfredatı oluşturdu, 2. haftayı kapatıp başa ek hafta ekledi: plan 34 hafta, sıra ek hafta → Oturum 1 → Oturum 3; anon kapsamı çağıramadı; deneme verisi ve işlem kaydı kalmadı. Canlıdaki `ders_bitti` 24 ile birebir aynıydı, `takvim_durumu` yalnız bir yorum satırı farkıyla 20 ile aynıydı (uygulamadan önce denetlendi). Yerel Postgres 16'da 01–25 sırayla ve 26 iki kez çalıştı; 26'dan önce ve sonra kurum müfredatı olmayan 3 şubenin `takvim_durumu` çıktısı birebir aynı (md5). Deneme (35 kontrol, geri alınan işlemde): öğretmen kapsamda kendi kurumunu ve dersini görür, başka kurumu görmez; kurum müfredatı yokken ana müfredat döner; oluşturunca 34 oturum kopyalanır ve plan değişmez; ikinci kez oluşturulamaz; tablo doğrudan okunamaz; kapalı hafta plandan çıkar (2. ders haftası Oturum 3 olur); ek hafta araya girer (başlığıyla, `no` boş); "işlendi" olunca şube kapalı ve ek haftayı atlayıp Oturum 3'e geçer; başka dersin oturumu ve boş başlık reddedilir; taşıma ve sıralama sırayı boşluksuz tutar, eksik sıra listesi reddedilir; silince yeniden numaralanır; işlem kaydına düşer; dersi vermeyen öğretmen göremez, yazamaz; kurumun üyesi olmayan öğretmen o kurumda oluşturamaz; zümre başkanı her kurumda her dersi düzenler, boş müfredat başlatır, oturum seçince başlık oturumdan gelir; koordinatör okur, düzenleyemez, silemez; anon RPC'yi ve tabloyu kullanamaz; modül kapalıyken yazma durur ve plan ana müfredata döner; müfredat silinince plan ve `ders_bitti` eski hâline döner.
@@ -559,7 +562,7 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 14 canlıda (2026-12-17). Canlı deneme: kurumsuz/yanlış kurumla liste ve giriş reddi, doğru giriş, mesaj ve pdf gönderimi, .exe reddi, öğretmen özeti ve yanıtı, başka öğretmenin erişememesi (13 kontrol, geri alındı).
 05–13 tekrar çalıştırılabilir (13 hiçbir şey silmez, yalnız ekler). 05'ten sonra 01 ya da 04 **yeniden çalıştırılmaz**
 (eski kuralları geri getirir); yeni şema değişikliği bir sonraki numaralı
-dosyayla (`29_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
+dosyayla (`31_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
 
@@ -672,7 +675,7 @@ istersin?" kartlarını görür; seçim `localStorage.da_rol` = `{kisi, kod, ad}
 (yalnız o kişi için; `daRolOku/daRolYaz/daRolSil`, `js/site.js`). Her girişte
 ve Çıkış yap'ta silinir. Tek rolü olan seçmez; girişten gelen `geri` adresi
 varsa oraya döner. Seçili rolde panel yalnız o rolün sayfasını çizer; sol
-menüdeki **Rolüm** kutusu rol değiştirir (uyarı kutusundaki başka panel
+menüdeki **Rolüm** düğmesi (2026-12-21'den beri tek düğme, altında şu anki rol; tıklanınca açılır menüde roller, dışarı tıklayınca ya da Esc ile kapanır; `daYanRolKapat`) rol değiştirir. Rolleri arasında **Şef** olan kişide menüde **Öğrenci** de var: kurum → şube → öğrenci seçilir (`daOgrRolSec`, liste kişinin kendi satır kurallarıyla `subeler`, `kurumlar`, `dersler`, `ogrenciler`den okunur), aynı sekmede 6.13'teki salt okunur öğrenci görünümü (`portfolyo.html?gorunum=<id>`) açılır; "Görünümü kapat" geldiği sayfaya döner (`sessionStorage.da_gorunum_donus`). `da_rol` değişmez. Şef'in tek rolü olsa da Rolüm görünür (uyarı kutusundaki başka panel
 bağlantısı da). Başlıkta "Şu an: … rolü" rozeti. `daRolProfil`:
 **ogretmen** rolünde yetkiler `DA_OGRETMEN_YETKI` ile öğretmen yetkilerine
 indirilir (site sayfaları, Sınıflarım ve Raporlar da öyle görür); diğer
@@ -1314,6 +1317,9 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   müfredat kapısı öğrencinin kendi kurumunun derslerini gösterir; zil ve
   okunmamış sayısı sorgulanmaz. Profilde "Bugün giriş yaptı / henüz
   yapmadı" gerçek yoklamadan okunur.
+- **Şef'in Öğrenci rolü** (2026-12-21, 6.1): aynı görünüm sol menü › Rolüm › Öğrenci'den de açılır (öğrenciyi gören
+  yönetici, 21'deki `ogrenciyi_gorur_mu`); `daGorunumKapat` önce `da_gorunum_donus`'a bakar, yoksa eskisi gibi
+  sekmeyi kapatır / Sınıflarım'a döner.
 - **Yetki veritabanında**: başka şubenin öğrencisi, girişsiz kişi ya da
   öğrenci hesabı RPC'den hata alır; sayfa "Öğrenci görünümü açılamadı" der.
   Her açılış işlem kaydına `ogrenci_gorunumu` olarak düşer.
@@ -1482,6 +1488,37 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   yoklamaları açılabilsin diye). "İşlendi" kutusundaki sonraki oturum, "şube zaten ileride" karşılaştırması ve
   Şubenin haftası seçicisi (Geri/İleri) aynı sırayı kullanır (`mufH`, `konularSirali`, `konuSira`, `konuEtiket`).
 - **Silme**: "Ana müfredata döndür" yalnız kurumun listesini siler; oturumlar, yoklama, kazanım silinmez.
+- **Benim müfredatım** (30, 2026-12-21, Fettah: "öğretmen her şeyi ekleyebilsin, ana müfredata kendi ekini yapıp kendine
+  göre özelleştirsin"): dersin üst kartında sekmeler **Kurum müfredatı** / **Benim müfredatım** (yöneticide ayrıca
+  **Öğretmen müfredatları** seçicisi, salt okunur). Adres `?gorunum=kurum|benim|<id>`. Kendi müfredatı yoksa kopyalanacak
+  liste salt okunur görünür; "Kendi müfredatımı oluştur" kurum müfredatını (yoksa ana müfredatı; kapalı haftalar ve ek
+  haftalar dahil, ek haftada `kopya_kaynagi`) kopyalar, "Boş başlat" boş açar. Sonra 26'daki bütün işlemler (ekle, sil,
+  düzenle, sırala, aç/kapat, not) kendi listesinde; "Kurum müfredatına dön" yalnız listeyi siler (kaynak, soru, tik, yoklama
+  kalır). Yalnız sahibi değiştirir (`mufredat_yazma_izni`); kim açabilir: `mufredat_kendim_olusturur` (dersi onaylı veren +
+  mufredat_duzenle ya da sinif_yonet + kurumun öğretmen üyesi ya da o kurumda o derse şubesi var; tam yetkili). **Plan**:
+  `sube_mufredati(şube)` = şubenin öğretmeninin kendi müfredatı > kurum müfredatı > ana; `takvim_durumu`, `ders_bitti`,
+  `sube_mufredat_haftalari` ve Sınıflarım (6.3) değişmeden buna uyar. Şube tablosunda "Liste" sütunu (öğretmenin kendi /
+  kurum / ana) ve "İşlendi" sayısı.
+- **Hafta anahtarı** (30): oturuma bağlı hafta için `oturum_id`, ek hafta için `coalesce(kopya_kaynagi, id)`
+  (`mufredat_getir` → `anahtar`). Kaynak ve tik bu anahtara bağlıdır; böylece aynı oturumun kaynağı ana, kurum ve kendi
+  listesinde görünür, kopyalanan ek haftanın kaynağı ve tiki kopyada da görünür.
+- **Konu kaynakları** (30): her satırda **Kaynaklar (N)** düğmesi satırın altında panel açar: liste (YouTube ▶, video, resim
+  önizlemesi, site, uygulama; ekleyen/herkes bilgisi; kendi kaynağında "Herkes görsün" anahtarı ve Sil) ve ekleme formu
+  (tür, ad, bağlantı; resim ve videoda bağlantı yerine dosya). Dosya önce `mufredat` kovasına `<kişi>/<uuid>.<uzantı>` olarak
+  yüklenir, sonra `mufredat_kaynak_kaydet`; kayıt reddedilirse dosya silinir. Sınır: resim 5 MB (sayfa), video 50 MB (kova),
+  yalnız jpg/png/webp/gif/mp4/webm. Dosya imzalı bağlantıyla (1 saat) gösterilir. Kim ekler: `ders_icerik_ekler_mu` (dersi
+  veren, zümrede mufredat_yonet / katalog_duzenle, tam yetkili). Kim görür: `kaynagi_gorur_mu` (ekleyen, tam yetkili,
+  zümresini gören, `herkes` ise dersi veren öğretmenler). Silinen kaynağın dosyası başka kaynakta kullanılmıyorsa depodan da
+  silinir (`mufredat_kaynak_sil` → `dosya_sil`). Öğrenci şimdilik kaynakları görmez.
+- **Sorularım** (30, 6.20): oturuma bağlı satırda **Sorularım (N)**: bankadaki soru sayısı, "Sınavı önizle", öğretmenin
+  kendi soruları (cevap anahtarıyla, Düzenle / Sil) ve form (soru, 2-4 şık, doğru şık, açıklama; boş şıklar atılır, doğru
+  şıkkın yeri korunur). Ek haftada konu sınavı olmadığı için yok.
+- **İşledim tiki** (30): öğretmenin bu kurumda bu derste şubesi varsa tabloda **İşledim** sütunu ve üstte şube seçici
+  (birden çok şubede). Tik `konu_islendi_isaretle(şube, oturum | anahtar, true/false)`; yalnız şubenin öğretmeni (ya da tam
+  yetkili). Tikli satır yeşil, konunun yanında ✓; üst kartta "N işlendi (şube)". `konu_islendi_listesi(şube)` şubeyi
+  gören herkese (Ders planı ve denetim için hazır, şimdilik yalnız bu sayfa kullanıyor). Yoklama ve kazanıma yazmaz.
+- 30 canlı değilse sayfa eski imzaya (`mufredat_getir(kurum, ders)`) düşer, yeni bölümler gizlenir ve "veritabanı
+  güncellemesinden (30) sonra açılır" yazar.
 
 ### 6.20 Konu sınavı: Kahoot gibi, öğrenci konuyu ne kadar anladı (28, `js/sinav.js`, `sinav.html`)
 
@@ -1510,6 +1547,12 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   neredeyse aynı olan soru bankaya alınmaz. Sorular herkese açık depoda yoktur: `kaynak/sinav_sql.py` gizli klasörden
   `28_sinav_sorulari.sql` üretir, tekrar çalıştırılabilir ((oturum, sıra) üstüne yazar, fazlayı pasif yapar, silmez).
   Yeni oturum eklenince ya da öğretmen notundaki Kahoot soruları değişince betik yeniden çalıştırılıp çıktı veritabanına uygulanır.
+- **Öğretmen soruları** (30): `sinav_sorulari.kaynak = 'ogretmen'`, `ekleyen`, sıra 101-200 (Kahoot ve ek sorular 1-100;
+  `sinav_sql.py` 100'den çok banka sorusuna izin vermez ve pasif yaparken öğretmen sorularına dokunmaz). Müfredat › Sorularım'dan
+  `ogt_sorularim`, `ogt_soru_kaydet`, `ogt_soru_sil`. Öğretmen sorusu yalnız ekleyenin şubesindeki öğrencinin çekilişine girer
+  (`sinav_soru_ogrenciye`; `ogr_sinav_durum`, `ogr_sinav_basla`, `ogr_sinavlarim`, `ogt_ogrenci_sinav`); personel önizlemesi
+  ve `ogt_sinav_var` bankayı ve kişinin kendi sorularını sayar (`sinav_soru_bana`). Cevaplanmış soru değişirse eskisi pasif,
+  yenisi eklenir; silinirse cevaplanmışsa pasif, değilse silinir (raporlar bozulmaz).
 - `kazanimlar`'a ve `konu_anlama`'ya yazmaz (6.16 kuralı): öğretmen değerlendirmesi, öğrencinin geri bildirimi ve sınav sonucu ayrı.
   Ders takibi'ndeki "sınav ortalaması" öğretmenin girdiği sınavlardır (6.15), konu sınavı oraya katılmaz.
 - Modül `konu_sinavi` panelden kapatılabilir: kapalıyken öğrenci sınava giremez, sekmeler ve portfolyo kartı gizlenir.
@@ -1590,6 +1633,10 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
+- Müfredat 30: konu kaynakları ve işledim tiki şimdilik yalnız Müfredat sayfasında; Ders planı (Derslerim), tahta ve öğrenci
+  portfolyosu göstermiyor. Öğretmen sorusu en çok 100 / konu (bütün öğretmenler birlikte). Bir şubeye öğretmen değişirse
+  şube yeni öğretmenin kendi müfredatına (varsa) geçer; eski tikler şubede kalır. Kova boyutu sunumlarla aynı 1 GB'lık ücretsiz
+  alanı paylaşır; panelin Sistem sayacı yalnız sunumları sayıyor.
 
 - Tasarım 1-9 ve 13 sonrası (şimdilik 1-9, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-9 ve 13-34; html'nin
@@ -1644,9 +1691,19 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-21** · **Öğretmen müfredatı, konu kaynakları, öğretmen soruları, işledim tiki; Rolüm açılır menü ve Şef'in
+  Öğrenci rolü** (Fettah'ın isteği 2026-12-21; `supabase/30_ogretmen_mufredati.sql` (canlıya onayla), `js/mufredat.js`,
+  `js/site.js` (`daYanCiz` Rolüm, `daYanRolKapat`, `daOgrRolSec`, `daGorunumKapat`), `css/site.css`, `kaynak/sinav_sql.py`):
+  6.18 Benim müfredatım / kaynaklar / sorularım / işledim tiki, 6.20 öğretmen soruları, 6.1 ve 6.13 Rolüm ve Öğrenci rolü.
+  Deneme: yerel Postgres 77/77 (5.4); jsdom ile müfredat sayfası 24/24 (kendi müfredatı oluşturma, tik/kaldırma, ek konu
+  anahtarı, YouTube reddi ve kaydı, resim yükleme + imzalı önizleme, ek konuya kaynak, soru ekleme ve şık sıkıştırma) ve
+  sol menü 15/15 (tek rollü Şef'te Rolüm, aç/kapa, dışarı tık ve Esc, Öğrenci penceresi kurum → şube → öğrenci, görünüm ve
+  dönüş adresi, Şef olmayanda Öğrenci yok, tek rollü öğretmende Rolüm yok).
+
 - **2026-12-21** · **Tahta süre sayacı düzeltmesi** (öğrenci önerisi, istek ve öneri kutusu, klavye.html): sayaç
   60 dakikadan sonra saate geçmiyor, 99 dakikadan sonra 00'a dönüyordu. `js/site.js` `fmt` artık 1 saat ve üstünü
   `1:05:00` gibi yazar; "+1 dk" 9:59:59'da durur; `css/site.css` `.tpanel.uzun` uzun süreyi sığdırır. Veritabanı değişmedi.
+
 - **2026-12-21** · **Çevrimiçi öğrenci, mesaj güvenliği, zümre denetimi, takvim penceresi, Scratch görünümü, Scratch
   Sayfam, mobil menüler** (Fettah'ın isteği 2026-12-21; `supabase/29_cevrimici_mesaj_guvenligi.sql` (Fettah onayıyla canlıda),
   `js/site.js`, `js/mesaj.js`, `js/hesap.js`, `js/ogrenci.js`, `js/blok.js`, `css/blok.css`, `css/site.css`,

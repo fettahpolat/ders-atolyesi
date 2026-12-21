@@ -88,6 +88,8 @@ def uret(gizli):
                 atlanan += 1
                 continue
             sorular.append(q)
+        # 101-200 öğretmen sorularına ayrılmıştır (SQL 30); banka bir konuda en çok 100 soru olur.
+        assert len(sorular) <= 100, f'{kod}: 100\'den çok soru'
         for i, q in enumerate(sorular, 1):
             soru, siklar, dogru, aciklama = kontrol(kod, i, q)
             satirlar.append(
@@ -99,7 +101,7 @@ def uret(gizli):
             toplam += 1
         satirlar.append(
             f"update public.sinav_sorulari set aktif = false, guncellendi = now()\n"
-            f" where sira > {len(sorular)} and aktif and oturum_id = (select id from public.oturumlar where kod = {dq(kod)});")
+            f" where sira > {len(sorular)} and sira <= 100 and kaynak <> 'ogretmen' and aktif and oturum_id = (select id from public.oturumlar where kod = {dq(kod)});")
     satirlar.append("commit;")
     return "\n".join(satirlar) + "\n", len(b), toplam, atlanan
 
