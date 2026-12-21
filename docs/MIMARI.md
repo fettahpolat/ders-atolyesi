@@ -1644,7 +1644,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 ## 9. Değişiklik günlüğü
 
 - **2026-12-21** · **Çevrimiçi öğrenci, mesaj güvenliği, zümre denetimi, takvim penceresi, Scratch görünümü, Scratch
-  Sayfam, mobil menüler** (Fettah'ın isteği 2026-12-21; `supabase/29_cevrimici_mesaj_guvenligi.sql` (canlıya onayla),
+  Sayfam, mobil menüler** (Fettah'ın isteği 2026-12-21; `supabase/29_cevrimici_mesaj_guvenligi.sql` (Fettah onayıyla canlıda),
   `js/site.js`, `js/mesaj.js`, `js/hesap.js`, `js/ogrenci.js`, `js/blok.js`, `css/blok.css`, `css/site.css`,
   `kaynak/build.py` `build_blok`): 6.21 çevrimiçi ve süzgeç, 6.7.1 öğrenciler arası mesajı yalnız zümre başkanı
   denetler, 6.22 Scratch Sayfam / proje sayfası / ek öğrenme, 6.6.1 yeni atölye görünümü ve oynatıcı, 6.8 telefon.
