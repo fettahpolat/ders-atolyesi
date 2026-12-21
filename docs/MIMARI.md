@@ -1141,7 +1141,8 @@ yoksa Öğrenciler.
   sayfa bir `.slide.pdfslide` içinde tuvale çizilir; yalnızca açık sayfa ve
   iki komşusu çizilir, pencere boyutu ya da tam ekran değişince yeniden.
   Gezinme, kalem, süre sayacı `initBoard`/`initTools` (diğer tahta
-  sunumlarıyla aynı).
+  sunumlarıyla aynı). Süre sayacı 60 dakikadan sonra `s:dd:ss` gösterir
+  (`.tpanel.uzun` yazıyı küçültür); "+1 dk" en çok 9:59:59'a kadar ekler.
 - **Güvenlik**: pdf.js `isEvalSupported: false` ile açılır (PDF yazı
   tiplerinden kod üretimi kapalı). Kova gizlidir; bağlantıyı bilen ama
   yetkisi olmayan açamaz.
@@ -1643,6 +1644,9 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-21** · **Tahta süre sayacı düzeltmesi** (öğrenci önerisi, istek ve öneri kutusu, klavye.html): sayaç
+  60 dakikadan sonra saate geçmiyor, 99 dakikadan sonra 00'a dönüyordu. `js/site.js` `fmt` artık 1 saat ve üstünü
+  `1:05:00` gibi yazar; "+1 dk" 9:59:59'da durur; `css/site.css` `.tpanel.uzun` uzun süreyi sığdırır. Veritabanı değişmedi.
 - **2026-12-21** · **Çevrimiçi öğrenci, mesaj güvenliği, zümre denetimi, takvim penceresi, Scratch görünümü, Scratch
   Sayfam, mobil menüler** (Fettah'ın isteği 2026-12-21; `supabase/29_cevrimici_mesaj_guvenligi.sql` (Fettah onayıyla canlıda),
   `js/site.js`, `js/mesaj.js`, `js/hesap.js`, `js/ogrenci.js`, `js/blok.js`, `css/blok.css`, `css/site.css`,

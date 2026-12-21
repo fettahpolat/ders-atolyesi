@@ -1371,11 +1371,14 @@ function initTools() {
   tp.hidden = true; board.appendChild(tp);
   var dig = tp.querySelector('.tdig'), go = tp.querySelector('.tgo');
   var total = 300, left = 300, timer = null, endAt = 0;
-  function fmt(s) { s = Math.max(0, Math.ceil(s)); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2); }
+  /* 60 dk ve üstü saat:dakika:saniye gösterilir (eskiden 99 dk'dan sonra 00'a dönüyordu). */
+  function iki(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(s) { s = Math.max(0, Math.ceil(s)); var sa = Math.floor(s / 3600), dk = Math.floor(s / 60) % 60; return (sa ? sa + ':' + iki(dk) : iki(dk)) + ':' + iki(s % 60); }
   function paintT() {
     dig.textContent = fmt(left);
     tp.classList.toggle('last', left > 0 && left <= 10);
     tp.classList.toggle('over', left <= 0);
+    tp.classList.toggle('uzun', left >= 3600);
     go.textContent = timer ? 'Durdur' : (left <= 0 ? 'Yeniden' : 'Başlat');
     tb.classList.toggle('run', !!timer);
     tb.querySelector('i') && (tb.querySelector('i').textContent = timer ? fmt(left) : '');
@@ -1399,7 +1402,7 @@ function initTools() {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.m) { setT(+b.dataset.m); store('ts-m', b.dataset.m); }
     else if (b.classList.contains('tgo')) { timer ? (stopT(), paintT()) : startT(); }
-    else if (b.classList.contains('tadd')) { left += 60; total = Math.max(total, left); if (timer) endAt += 60000; paintT(); }
+    else if (b.classList.contains('tadd')) { if (left + 60 > 35999) return; left += 60; total = Math.max(total, left); if (timer) endAt += 60000; paintT(); }
     else if (b.classList.contains('treset')) { stopT(); left = total; paintT(); }
     else if (b.classList.contains('tbig')) { tp.classList.toggle('big'); }
     else if (b.classList.contains('tx')) { tp.hidden = true; tp.classList.remove('big'); }
