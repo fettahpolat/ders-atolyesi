@@ -1,0 +1,22 @@
+# scratch3/ · Gerçek blok kodlama düzenleyicisi (deneme)
+
+Bu klasördeki düzenleyici (`gui.js`, `chunks/`, `static/`), Scratch Vakfı'nın açık kaynak
+düzenleyicisinin kendi yayınladığı derlenmiş sürümüdür:
+
+- Kaynak: https://github.com/scratchfoundation/scratch-editor (gh-pages dalı, `develop/scratch-gui`)
+- Lisans: GNU AGPL-3.0 (https://scratchfoundation.org/open-source-license). Lisans metinleri `gui.js.LICENSE.txt`.
+
+## Bizim yaptığımız değişiklikler
+
+Hepsi `kaynak/scratch3_hazirla.py` ile yapılır ve bu depoda herkese açıktır:
+
+1. Varsayılan projedeki kedi kılıkları, Ders Atölyesi'nin kendi "Robi" kılıklarıyla değiştirildi.
+2. Kukla ve kılık kütüphanesinden markalı karakterler (kedi, Gobo, Pico, Nano, Tera, Giga) çıkarıldı.
+3. Portfolyoya kaydetmek için düzenleyicinin sanal makinesi `window.daScratchVM` olarak açıldı.
+4. Yalnız Türkçe ve İngilizce eğitim resimleri bırakıldı.
+5. `index.html` bizim yazdığımız kabuktur: menü logosu ve sekme simgesi Ders Atölyesi'nindir, logo başka siteye götürmez.
+
+"Scratch" adı, Scratch logosu, Scratch Kedisi, Gobo, Pico, Nano, Tera ve Giga MIT'nin markasıdır; bu sayfa
+Scratch Vakfı tarafından onaylanmış ya da desteklenmiş değildir.
+
+Hazır kukla, dekor ve seslerin görselleri çalışırken Scratch'in kendi sunucusundan (assets.scratch.mit.edu) gelir.

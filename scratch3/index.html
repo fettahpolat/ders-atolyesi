@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" value="notranslate">
+<meta name="robots" content="noindex">
+<title>Blok Kodlama (deneme) · Ders Atölyesi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c97ff'/%3E%3Crect x='8' y='8' width='16' height='16' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  /* Ders Atölyesi: gerçek blok kodlama düzenleyicisi (Scratch Vakfı'nın açık kaynak düzenleyicisi, scratch3/OKU.md).
+     Scratch adı, logosu ve kedisi kullanılmaz; logo aşağıdaki betikle bizimkiyle değiştirilir. */
+  #logo_img { cursor: default !important; }
+</style>
+<script>
+(function () {
+  'use strict';
+  var LOGO = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="150" height="32" viewBox="0 0 150 32">' +
+    '<rect x="1" y="3" width="26" height="26" rx="7" fill="#fff"/><rect x="8" y="10" width="12" height="12" rx="2" fill="#4c97ff"/>' +
+    '<text x="34" y="22" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">Ders Atölyesi</text></svg>');
+  function logoDegistir() {
+    var im = document.getElementById('logo_img');
+    if (im && im.getAttribute('src') !== LOGO) { im.setAttribute('src', LOGO); im.setAttribute('alt', 'Ders Atölyesi'); }
+  }
+  new MutationObserver(logoDegistir).observe(document.documentElement, { childList: true, subtree: true });
+  /* Logoya tıklamak başka siteye götürmesin */
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'logo_img') { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  /* Üst sayfa (portfolyo) ile köprü: düzenleyici hazır olunca window.parent.daScratch3Hazir(api) çağrılır. */
+  var degisti = false;
+  var api = {
+    vm: function () { return window.daScratchVM || null; },
+    kaydet: function () { var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.')); return vm.saveProjectSb3(); },
+    ac: function (buf) { var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.')); return vm.loadProject(buf).then(function () { degisti = false; }); },
+    kaydedildi: function () { degisti = false; },
+    degistiMi: function () { return degisti; },
+    kapak: function () {
+      try { var c = document.querySelector('canvas'); return c ? c.toDataURL('image/jpeg', 0.7) : null; } catch (e) { return null; }
+    }
+  };
+  window.Scratch3Api = api;
+  var n = 0, t = setInterval(function () {
+    var vm = window.daScratchVM;
+    if (vm) {
+      clearInterval(t);
+      vm.on('PROJECT_CHANGED', function () { degisti = true; });
+      try { if (window.parent !== window && typeof window.parent.daScratch3Hazir === 'function') window.parent.daScratch3Hazir(api); } catch (e) { /* farklı köken */ }
+    } else if (++n > 600) clearInterval(t);
+  }, 100);
+  window.addEventListener('beforeunload', function (e) {
+    if (degisti && window.parent === window) { e.preventDefault(); e.returnValue = ''; }
+  });
+})();
+</script>
+<script defer="defer" src="gui.js"></script>
+</head>
+<body></body>
+</html>
