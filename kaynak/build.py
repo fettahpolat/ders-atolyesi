@@ -1947,7 +1947,7 @@ def build_blok():
         <button type="button" class="on" role="tab" data-a="sekme" data-s="kod"><span class="ba-sk-ikon">⌨</span>Kod</button>
         <button type="button" role="tab" data-a="sekme" data-s="kilik" id="ba-sekme-kilik"><span class="ba-sk-ikon">🖌</span><span id="ba-sekme-kilik-ad">Kılıklar</span></button>
       </div>
-      <div class="ba-kod"><div id="ba-blockly"></div><div class="ba-kilik-alan ba-izgara" id="ba-kilikler" hidden></div></div>
+      <div class="ba-kod"><div class="ba-kat" id="ba-kat" role="tablist" aria-label="Blok kategorileri"></div><div id="ba-blockly"></div><div class="ba-kilik-alan ba-izgara" id="ba-kilikler" hidden></div></div>
     </div>
     <aside class="ba-sag">
       <div class="ba-sahne-ust">

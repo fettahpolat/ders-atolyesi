@@ -40,7 +40,7 @@ button, input { font: inherit; }
 .ba-sk-ikon { font-size: 14px; }
 .ba-kod { position: relative; min-width: 0; min-height: 0; background: #fff; border: 1px solid var(--cizgi2); border-radius: 0 8px 8px 8px; overflow: hidden; }
 #ba-blockly { position: absolute; inset: 0; }
-.ba.kilik-sekme #ba-blockly { visibility: hidden; }
+.ba.kilik-sekme #ba-blockly, .ba.kilik-sekme .ba-kat { visibility: hidden; }
 .ba-kilik-alan { position: absolute; inset: 0; overflow-y: auto; padding: 14px; background: #fff; align-content: start; }
 .ba-kilik-alan[hidden] { display: none; }
 
@@ -124,17 +124,21 @@ body.oynat .ba-sag { padding: 4px; align-items: center; overflow: hidden; }
 body.oynat .ba-sahne-ust { width: min(100%, calc((100vh - 50px) * 4 / 3)); }
 body.oynat .ba-sahne-kutu { width: min(100%, calc((100vh - 50px) * 4 / 3)); }
 
-/* Blockly: kategori sütunu renkli daireler, seçili kategori açık zemin */
-.blocklyToolboxDiv, .blocklyToolbox { width: 64px; border-right: 1px solid var(--cizgi); padding-top: 4px; background: #fff; }
-.blocklyToolboxCategory { border-left: 0 !important; border-right: 0 !important; margin: 0 !important; padding: 6px 0 !important; height: auto !important;
-  background: transparent !important; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-.blocklyToolboxCategory:hover { background: #f2f6fd !important; }
-.blocklyToolboxSelected { background: #e9f1fc !important; }
-.blocklyTreeRowContentContainer { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.blocklyToolboxCategoryIcon { display: block !important; width: 20px !important; height: 20px !important; border-radius: 50%; background: var(--kr, #ccc) !important;
-  border: 1px solid rgba(0,0,0,.15); background-image: none !important; margin: 0 !important; visibility: visible !important; }
-.blocklyToolboxCategoryLabel { font-size: 11px !important; font-weight: 500 !important; color: var(--yazi) !important; padding: 0 2px !important; text-align: center; line-height: 1.1; white-space: normal; }
-.blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: var(--mavi) !important; }
+/* Kategori sütunu (kendi HTML'imiz): renkli daire + ad; tıklanınca tek parça palet o kategoriye kayar */
+.ba-kat { position: absolute; left: 0; top: 0; bottom: 0; width: 62px; overflow-y: auto; overflow-x: hidden; background: #fff;
+  border-right: 1px solid var(--cizgi); padding: 2px 0; scrollbar-width: none; z-index: 2; }
+.ba-kat::-webkit-scrollbar { display: none; }
+.ba-kat-d { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; border: 0; background: transparent;
+  padding: 7px 1px 6px; cursor: pointer; color: var(--yazi); font-size: 10.5px; line-height: 1.1; }
+.ba-kat-d i { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--kr); border: 1px solid rgba(0,0,0,.15); }
+.ba-kat-d span { max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ba-kat-d:hover { background: #f2f6fd; }
+.ba-kat-d.on { background: #e9f1fc; }
+.ba-kat-d.on span { color: var(--mavi); font-weight: 700; }
+#ba-blockly { left: 62px; }
+.ba-pal-baslik .blocklyFlyoutLabelText, .blocklyFlyoutLabelText { fill: #575e75 !important; font-weight: 700 !important; font-size: 14px !important; }
+.blocklyFlyoutButton .blocklyFlyoutButtonBackground { fill: #fff; stroke: #c6c6c6; }
+.blocklyFlyoutButton .blocklyText { fill: #575e75 !important; }
 .blocklyFlyoutBackground { fill: #f9f9f9; fill-opacity: 1; }
 .blocklyMainBackground { stroke: none; }
 

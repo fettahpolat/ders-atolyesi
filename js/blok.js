@@ -277,7 +277,7 @@
     if (alanlar) x.fields = alanlar;
     return x;
   }
-  function aracKutusu(sahneMi) {
+  function kategoriler(sahneMi) {
     var c = [];
     if (!sahneMi) c.push({ kind: 'category', name: 'Hareket', colour: RENK.hareket, contents: [
       b('hr_adim', { N: 10 }), b('hr_saga', { N: 15 }), b('hr_sola', { N: 15 }), b('hr_git_xy', { X: 0, Y: 0 }), b('hr_git'),
@@ -298,8 +298,72 @@
       b('op_rastgele', { A: 1, B: 10 }), b('op_buyuk', { A: '', B: 50 }), b('op_kucuk', { A: '', B: 50 }), b('op_esit', { A: '', B: 50 }), b('op_ve'), b('op_veya'), b('op_degil'),
       b('op_birlestir', { A: 'elma ', B: 'armut' }), b('op_harf', { A: 1, B: 'elma' }), b('op_uzunluk', { A: 'elma' }), b('op_icerir', { A: 'elma', B: 'e' }),
       b('op_mod', { A: '', B: '' }), b('op_yuvarla', { A: '' }), b('op_mat', { A: '' })] });
-    c.push({ kind: 'category', name: 'Değişkenler', colour: RENK.degisken, custom: 'DEGISKEN' });
-    return { kind: 'categoryToolbox', contents: c };
+    c.push({ kind: 'category', name: 'Değişkenler', colour: RENK.degisken, contents: E.ws ? degiskenPaleti(E.ws) : [] });
+    return c;
+  }
+  /* Gerçek blok kodlama düzenindeki gibi tek, sürekli kayan blok paleti: bütün kategoriler alt alta, her birinin
+     başında adı. Soldaki renkli daireye tıklanınca palet o kategoriye kayar; palet kaydıkça daire seçili olur. */
+  function aracKutusu(sahneMi) {
+    var c = kategoriler(sahneMi), l = [];
+    E.kat = c.map(function (k) { return { ad: k.name, renk: k.colour }; });
+    c.forEach(function (k, i) {
+      if (i) l.push({ kind: 'sep', gap: 40 });
+      l.push({ kind: 'label', text: k.name, 'web-class': 'ba-pal-baslik' });
+      k.contents.forEach(function (x) { l.push(x); });
+    });
+    return { kind: 'flyoutToolbox', contents: l };
+  }
+  function paletBasliklari() {
+    var f = E.ws && E.ws.getFlyout && E.ws.getFlyout(); if (!f || !f.getContents) return [];
+    return f.getContents().filter(function (o) { var e = o.getElement && o.getElement(); return e && e.isLabel && e.isLabel(); })
+      .map(function (o) { var e = o.getElement(); return { ad: e.getButtonText(), y: e.getPosition().y }; })
+      .filter(function (b) { return (E.kat || []).some(function (c) { return c.ad === b.ad; }); });
+  }
+  function paletKaydir(hedef, anim) {
+    var f = E.ws.getFlyout(), fw = f && f.getWorkspace(); if (!fw || !fw.scrollbar) return;
+    var mm = fw.getMetricsManager(), sm = mm.getScrollMetrics(), bas = mm.getViewMetrics().top - sm.top;
+    var son = Math.max(0, hedef), t0 = simdi();
+    if (!anim) { fw.scrollbar.setY(son); return; }
+    (function adim() {
+      var o = Math.min(1, (simdi() - t0) / 220), e = 1 - Math.pow(1 - o, 3);
+      fw.scrollbar.setY(bas + (son - bas) * e);
+      if (o < 1) requestAnimationFrame(adim);
+    })();
+  }
+  function katGit(ad, anim) {
+    var fw = E.ws.getFlyout() && E.ws.getFlyout().getWorkspace(); if (!fw) return;
+    var bs = paletBasliklari(), sm = fw.getMetricsManager().getScrollMetrics();
+    for (var i = 0; i < bs.length; i++) if (bs[i].ad === ad) { katKilit = simdi() + 450; paletKaydir(bs[i].y * fw.scale - sm.top - 6, anim !== false); katSecili(ad); return; }
+  }
+  var katSec = null, katKilit = 0;
+  function katSecili(ad) {
+    katSec = ad;
+    Array.prototype.forEach.call(document.querySelectorAll('#ba-kat .ba-kat-d'), function (b) {
+      var on = b.getAttribute('data-k') === ad; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function katCiz() {
+    var k = $('ba-kat'); if (!k || !E.kat) return;
+    k.innerHTML = E.kat.map(function (c) {
+      return '<button type="button" class="ba-kat-d" role="tab" data-a="kat" data-k="' + hx(c.ad) + '" style="--kr:' + hx(c.renk) + '">' +
+        '<i></i><span>' + hx(c.ad) + '</span></button>';
+    }).join('');
+    katSecili(katSec && E.kat.some(function (c) { return c.ad === katSec; }) ? katSec : E.kat[0].ad);
+  }
+  /* Palet kaydıkça hangi kategoride olunduğunu soldaki sütunda göster */
+  function katIzle() {
+    if (document.hidden || !E.ws || SEKME !== 'kod' || simdi() < katKilit) return;
+    var fw = E.ws.getFlyout() && E.ws.getFlyout().getWorkspace(); if (!fw) return;
+    var mm = fw.getMetricsManager(), ust = mm.getViewMetrics().top + 20, bs = paletBasliklari(), ad = bs.length ? bs[0].ad : null;
+    bs.forEach(function (b) { if (b.y * fw.scale <= ust) ad = b.ad; });
+    if (ad && ad !== katSec) katSecili(ad);
+  }
+  function aracYenile(sahneMi, git) {
+    if (!E.ws) return;
+    if (sahneMi == null) sahneMi = E.secili === SAHNE_HEDEF;
+    E.ws.updateToolbox(aracKutusu(sahneMi));
+    katCiz();
+    if (git) setTimeout(function () { katGit(git, false); }, 0);
   }
   function degiskenPaleti(ws) {
     var l = [{ kind: 'button', text: 'Değişken Oluştur', callbackKey: 'DEG_OLUSTUR' }];
@@ -968,8 +1032,8 @@
     if (E.secili && E.secili !== id) E.kaydet();
     E.secili = id;
     var sahneMi = id === SAHNE_HEDEF;
-    if (oncekiTur !== sahneMi) { E.ws.updateToolbox(aracKutusu(sahneMi)); oncekiTur = sahneMi; setTimeout(kategoriBoya, 0); }
     wsYukle(hedefBul(id));
+    aracYenile(sahneMi, oncekiTur === sahneMi ? katSec : null); oncekiTur = sahneMi;
     arayuz();
   };
   E.yukleProje = function (p) {
@@ -1090,23 +1154,6 @@
     var ka = $('ba-kilikler'); if (ka) ka.hidden = SEKME !== 'kilik';
     $('ba').classList.toggle('kilik-sekme', SEKME === 'kilik');
     if (SEKME === 'kod') setTimeout(function () { Blockly.svgResize(E.ws); }, 30);
-  }
-  /* Araç kutusundaki her kategoriye renkli daire (renk, Blockly'nin satıra koyduğu kenar renginden alınır) */
-  function kategoriBoya() {
-    /* Blockly kategori simgesini "visibility:hidden" ile gizler ve rengi yalnız satırın kenarına koyar; kenarı
-       CSS ile kaldırdığımız için rengi araç kutusunun kendi kaydından alıp simgeye veriyoruz. */
-    var tb = E.ws && E.ws.getToolbox && E.ws.getToolbox();
-    var ogeler = (tb && tb.getToolboxItems) ? tb.getToolboxItems() : [];
-    ogeler.forEach(function (o) {
-      var div = o.getDiv && o.getDiv(); var renk = o.colour_ || (o.toolboxItemDef_ && o.toolboxItemDef_.colour);
-      if (!div || !renk) return;
-      div.style.setProperty('--kr', renk);
-      var ik = div.querySelector('.blocklyToolboxCategoryIcon'); if (ik) { ik.style.background = renk; ik.style.visibility = 'visible'; }
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.blocklyToolboxCategory'), function (r) {
-      var c = r.style.borderLeftColor || r.style.borderRightColor || '';
-      if (c && !r.style.getPropertyValue('--kr')) r.style.setProperty('--kr', c);
-    });
   }
   function bilgiTazele(zorla) {
     var h = hedefBul(E.secili); if (!h || h === proje.sahne) return;
@@ -1320,6 +1367,7 @@
       switch (a) {
         case 'basla': R.bayrak(); tuval.focus(); break;
         case 'sekme': sekmeSec(t.dataset.s); break;
+        case 'kat': katGit(t.dataset.k); break;
         case 'dur': R.durdur(); break;
         case 'buyuk': kok.classList.toggle('buyuk'); setTimeout(function () { Blockly.svgResize(E.ws); }, 50); break;
         case 'kukla-ekle': kutuphane('kukla'); break;
@@ -1433,8 +1481,7 @@
       move: { scrollbars: true, drag: true, wheel: false }
     });
     oncekiTur = false;
-    setTimeout(kategoriBoya, 0);
-    E.ws.registerToolboxCategoryCallback('DEGISKEN', degiskenPaleti);
+    katCiz(); setInterval(katIzle, 250);
     E.ws.registerButtonCallback('DEG_OLUSTUR', function () { Blockly.Variables.createVariableButtonHandler(E.ws, null, ''); });
     E.ws.addChangeListener(function (e) {
       if (E.yukleniyor) return;
@@ -1443,13 +1490,15 @@
       if (e.type === Blockly.Events.VAR_DELETE) {
         proje.degiskenler = proje.degiskenler.filter(function (v) { return v.id !== e.varId; });
       }
+      if (e.type === Blockly.Events.VAR_CREATE || e.type === Blockly.Events.VAR_RENAME || e.type === Blockly.Events.VAR_DELETE)
+        setTimeout(function () { aracYenile(null, 'Değişkenler'); }, 0);
       if (!e.isUiEvent) E.degisti();
     });
     tuval = $('ba-sahne'); tuval.width = 960; tuval.height = 720; ctx = tuval.getContext('2d');
     tuvalOlaylari(); klavye(); arayuzOlaylari();
     E.yukleProje(proje);
     if (p && !OYNAT) durum('Kaldığın yerden devam ediyorsun.');
-    new ResizeObserver(function () { Blockly.svgResize(E.ws); }).observe($('ba-blockly'));
+    if (window.ResizeObserver) new ResizeObserver(function () { Blockly.svgResize(E.ws); }).observe($('ba-blockly'));
     window.requestAnimationFrame(dongu);
     /* Aynı sitedeki üst sayfaya hazır olduğunu bildir (portfolyo kaydı, devam et). */
     try {
