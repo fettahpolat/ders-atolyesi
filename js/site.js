@@ -94,7 +94,7 @@ function initBoard() {
   document.getElementById('pr').onclick = function () { window.print(); };
 
   document.addEventListener('keydown', function (e) {
-    if (e.target.tagName === 'INPUT') return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (e.key === 'Escape') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
@@ -1761,62 +1761,37 @@ function initTools() {
     })();
   });
 
-  /* --- kalem --- */
-  var cv = mk('canvas', 'pencv'), ctx = cv.getContext('2d');
-  var pt = mk('div', 'pentools', '' +
-    '<button type="button" data-c="#16130f" class="on" title="Siyah"><span style="background:#16130f"></span></button>' +
-    '<button type="button" data-c="#dc2626" title="Kırmızı"><span style="background:#dc2626"></span></button>' +
-    '<button type="button" data-c="#2563eb" title="Mavi"><span style="background:#2563eb"></span></button>' +
-    '<button type="button" data-c="#16a34a" title="Yeşil"><span style="background:#16a34a"></span></button>' +
-    '<button type="button" class="pclr">Temizle</button><button type="button" class="pend">Kalemi kapat</button>');
-  cv.hidden = pt.hidden = true; stage.appendChild(cv); stage.appendChild(pt);
-  var color = '#16130f', down = false, lx = 0, ly = 0;
-  function fit() {
-    var r = stage.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-    cv.width = r.width * dpr; cv.height = r.height * dpr;
-    cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineCap = ctx.lineJoin = 'round';
+  /* --- kalem: js/kalem.js + css/kalem.css (MIMARI 6.4.2) ---
+     Yalnız personele yüklenir (personelAraclari); öğrenciye dosya hiç inmez. */
+  var kalem = null, kalemSoz = null, pb = tbtn('✎ Kalem', 'Kalemle çiz, yaz, şekil ekle');
+  function kalemYukle() {
+    if (kalemSoz) return kalemSoz;
+    kalemSoz = new Promise(function (ok, no) {
+      /* site.js'in ?v= eki kullanılır; build.py bu eki kalem dosyalarından da hesaplar */
+      var sc = document.querySelector('script[src*="js/site.js"]'), kaynak = sc ? sc.src : 'js/site.js';
+      var st = document.createElement('link'); st.rel = 'stylesheet'; st.href = kaynak.replace('js/site.js', 'css/kalem.css');
+      document.head.appendChild(st);
+      var el = document.createElement('script'); el.src = kaynak.replace('js/site.js', 'js/kalem.js');
+      el.onload = function () { kalem = window.daKalemKur({ stage: stage, durum: function (on) { pb.classList.toggle('run', on); } }); ok(kalem); };
+      el.onerror = function () { kalemSoz = null; el.remove(); st.remove(); no(new Error('Kalem yüklenemedi')); };
+      document.head.appendChild(el);
+    });
+    return kalemSoz;
   }
-  function clearPen() { ctx.clearRect(0, 0, cv.width, cv.height); }
-  function penOn(on) {
-    document.body.classList.toggle('drawing', on);
-    cv.hidden = pt.hidden = !on; pb.classList.toggle('run', on);
-    if (on) fit();
-  }
-  var pb = tbtn('✎ Kalem', 'Kalemle çiz');
-  pb.onclick = function () { penOn(cv.hidden); };
-  function xy(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-  cv.addEventListener('pointerdown', function (e) {
-    down = true; var p = xy(e); lx = p[0]; ly = p[1];
-    try { cv.setPointerCapture(e.pointerId); } catch (er) {}
-    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(lx, ly, 2.5, 0, 7); ctx.fill();
-  });
-  cv.addEventListener('pointermove', function (e) {
-    if (!down) return; var p = xy(e);
-    ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(p[0], p[1]); ctx.stroke();
-    lx = p[0]; ly = p[1];
-  });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { cv.addEventListener(ev, function () { down = false; }); });
-  cv.addEventListener('click', function (e) { e.stopPropagation(); });
-  pt.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.c) { color = b.dataset.c; pt.querySelectorAll('[data-c]').forEach(function (x) { x.classList.toggle('on', x === b); }); }
-    else if (b.classList.contains('pclr')) clearPen();
-    else if (b.classList.contains('pend')) { clearPen(); penOn(false); }
-  });
-  document.addEventListener('slide', clearPen);
-  window.addEventListener('resize', function () { if (!cv.hidden) fit(); });
+  pb.onclick = function () {
+    kalemYukle().then(function (k) { if (!daTahtaAracGorur()) return; k.acik() ? k.kapat() : k.ac(); },
+      function () { pb.title = 'Kalem yüklenemedi. İnternet bağlantısını kontrol edip yeniden bas.'; });
+  };
 
   /* Süre, kura ve kalem yalnız personelde (2026-12-22): öğrenci, girişsiz ziyaretçi ve Şef'in Öğrenci
      rolü (6.13) hiçbirini görmez. Karar daTahtaAracGorur'dan; oturum okununca yeniden bakılır. */
   function personelAraclari() {
     var p = daTahtaAracGorur();
     tb.hidden = kb.hidden = pb.hidden = !p;
-    if (p) return;
+    if (p) { kalemYukle().catch(function () {}); return; }
     if (timer) { stopT(); left = total; paintT(); }
     tp.hidden = kp.hidden = true; tp.classList.remove('big');
-    if (!cv.hidden) { clearPen(); penOn(false); }
+    if (kalem) { kalem.bosalt(); kalem.kapat(); }
   }
   personelAraclari();
   document.addEventListener('dahazir', personelAraclari);
@@ -1827,6 +1802,6 @@ function initTools() {
     if (e.key !== 'Escape') return;
     if (!kp.hidden) kp.hidden = true;
     else if (tp.classList.contains('big')) tp.classList.remove('big');
-    else if (!cv.hidden) { clearPen(); penOn(false); }
+    else if (kalem && kalem.acik()) kalem.esc();
   });
 }

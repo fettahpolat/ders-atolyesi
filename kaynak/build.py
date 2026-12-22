@@ -2482,6 +2482,10 @@ def main():
         else:
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
+        if yol == "js/site.js":  # kalem dosyalarini site.js kendi ?v= ekiyle yukler (6.4.2)
+            for ek in ("js/kalem.js", "css/kalem.css"):
+                with open(os.path.join(kok, ek), "rb") as f:
+                    veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
     varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
     for name in list(files):

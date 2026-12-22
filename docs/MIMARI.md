@@ -75,6 +75,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/tanitim.js` | Tanıtım anasayfası: girişsiz ziyaretçiye `index.html`de açık bölümleri çizer (`daTanitimAnasayfa`); zümre panelinde "Tanıtım sayfası" yönetimi (`daTanitimYonet`) (6.12) |
 | `js/altbilgi.js` | Altbilgi (footer) ve logo ayarı: Yazılım geliştirici paneli › Altbilgi ve logo (`daAltbilgiYonet`); gösterim `js/site.js` `daAltbilgi` (6.23) |
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
+| `js/kalem.js`, `css/kalem.css` | Tahta kalemi (6.4.2): çizim, otomatik düzeltme, şekil, yazı; yalnız personele `js/site.js` yükler (elle) |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
 | `js/supabase.js` | Supabase istemci kütüphanesi (dış kaynak, küçültülmüş) |
@@ -1200,6 +1201,26 @@ yoksa Öğrenciler.
   açılışta eski numara kurası (elle mevcut) çalışır. Veritabanı
   değişikliği yok.
 
+### 6.4.2 Tahta kalemi: çizim, yazı, şekil (`js/kalem.js`, `css/kalem.css`, 2026-12-22)
+
+- **Yükleme**: `initTools` içindeki `kalemYukle`, yalnız `daTahtaAracGorur()` doğruysa; öğrenciye dosya hiç inmez.
+  Adres `js/site.js`'in kendi `?v=` ekini kullanır; `build.py` `surum("js/site.js")` bu eki kalem dosyalarından da
+  hesaplar (yalnız kalem değişse bile önbellek yenilenir). Tahta, öğrenci adım ve `sunum.html` aynı kalemi kullanır.
+- **Araçlar**: Kalem (serbest), Düzgün çiz, Şekil (14 hazır şekil, "İçini boya"), Yazı (5 yazı tipi, 7 boy, kalın),
+  Taşı (seç, sürükle, büyüt/küçült, sil, renk/kalınlık/yazı değiştir), Silgi, Renk (16 renk + başka renk), Kalınlık
+  (7 basamak), Geri al / Yinele (Ctrl+Z / Ctrl+Y), Temizle, Yer (çubuğu alta/üste alır), Kapat. Son seçilen renk,
+  kalınlık ve yazı ayarı `localStorage.da_kalem`.
+- **Nesne modeli**: her çizgi/şekil/yazı ayrı nesne (`ciz`, `cok`, `elips`, `ok`, `yazi`), değiştirilmez, yenisi yapılır;
+  geçmiş nesne listelerinin sırasıdır (150 adım). Silgi elle çizilen çizginin yalnız dokunulan yerini, şekil ve yazıyı
+  bütün olarak siler. Alt tuval biten nesneler, üst tuval o an çizilen + seçim + silgi halkası.
+- **Düzgün çiz** (`tani`): parmak/kalem kalkınca çizgiyi 96 eşit noktaya böler; düz çizgi, kırık çizgi (L, Z), üçgen,
+  kare, dikdörtgen, eşkenar dörtgen, beşgen, altıgen, daire, elips olarak tanır; yataya/dikeye yakın kenarları oturtur.
+  Benzemeyeni yalnız yumuşatır. Düzeltme ayrı geçmiş adımıdır: Geri al'a bir kez basınca elle çizilen hâli gelir.
+- **Dokunma**: tek işaretçi çizer; ikinci parmak/avuç yok sayılır, kalem ucu gelince süren parmak çizgisi iptal olur;
+  kalemin silgi ucu silgi gibi çalışır. Düğmeler 46-58 px.
+- Hiçbir şey kaydedilmez: slayt değişince silinir (önceki kalem gibi). Kapat yalnız gizler, aynı slaytta yeniden açınca
+  çizim durur. Tam ekrana geçince çizim slaytla birlikte ölçeklenir.
+
 ### 6.19 Öğrenci oturum süresi: en çok 50 dakika (2026-12-20, `js/site.js`, `js/ogrenci.js`, 27)
 
 - **Giriş anı**: `ogrenci.js` PIN girişi başarılı olunca `localStorage.da_ogr_bas`
@@ -1721,6 +1742,11 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-22** · **Tahta kalemi yenilendi** (Fettah'ın isteği 2026-12-21; yeni `js/kalem.js`, `css/kalem.css`;
+  `js/site.js` `initTools`, `kaynak/build.py` `surum`): kalınlık, renk paleti, yazı (tip, boy), hazır şekiller, elle
+  çizileni otomatik düzeltme, taşıma, silgi, geri al (6.4.2). Deneme: düzeltme 14 biçim × 3 titreme × 200 örnek (az ve
+  orta titremede %90 ve üstü doğru), arayüz 32 kontrol (dokunma, kalem, fare olayları taklidi). Veritabanı değişmedi.
 
 - **2026-12-22** · **Altbilgi ve logo ayarı** (Fettah'ın isteği 2026-12-21; `supabase/32_altbilgi.sql` (canlıya onayla),
   `js/altbilgi.js`, `js/site.js` `daAltbilgi*`, `js/hesap.js` `bolumAltbilgi`, `css/site.css`, `kaynak/build.py`): yazılım
