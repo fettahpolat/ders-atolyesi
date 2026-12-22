@@ -1005,6 +1005,11 @@ yoksa Öğrenciler.
   tuvalde, sonuç 1 kat PNG; kuklada boş kenarlar merkezden eşit kırpılır (kukla yerinden kaymaz), dekor 480×360.
   Her çizgiden sonra kılığa yazılır (`boyaGuncelle`, `boyaSon` ile kendi yazdığını yeniden yüklemez). Kukla
   seçiminde "Kendin çiz" boş kuklayla Kılıklar sekmesini açar.
+- **Kütüphane (2026-12-22)**: `js/blok-varlik.js`'e 19 yeni kukla (Kedi, Köpek, Ayı, Tavşan, Kurbağa, Penguen,
+  Kelebek, Güvercin, Dinozor, Ali, Ece, Uzaylı, Hayalet, Ağaç, Bulut, Güneş, Ev, Elmas, Başla Düğmesi; hayvan ve
+  insanlar 2 kılıklı) ve 6 dekor (Oda, Orman, Şehir, Sınıf, Gece, Kış) eklendi; hepsi bizim çizimimiz. Kuklaların
+  `tur` alanı var (hayvan / insan / fantastik / nesne); kukla seçme penceresinde süzgeç ve arama (`modalSuz`).
+  Eski 12 kukla ve 7 dekor aynı sırada durur (kod `V.KUKLALAR[0]` ve `[10]`a bakar).
 - **Oynatıcı** (`blok.html?oynat=1`): yalnız sahne, bayrak ve durdur; tarayıcıya yazmaz (`OYNAT`), hazır olunca üst
   sayfada `daBlokOynatHazir(api)` çağrılır (öğrencinin proje sayfası, 6.22). `BlokAtolye.kapak()` sahnenin 200×150
   JPEG küçük resmini verir (portfolyo kapağı).

@@ -1272,9 +1272,12 @@
     var m = $('ba-modal'), ic = $('ba-modal-ic'), sahneMi = E.secili === SAHNE_HEDEF, l;
     if (tur === 'kukla') {
       $('ba-modal-baslik').textContent = 'Kukla seç';
-      l = V.KUKLALAR.map(function (k, i) { return '<button type="button" class="ba-sec" data-kukla-ekle="' + i + '">' + kilikOnizleme(k.kilikler[0].src) + '<span>' + hx(k.ad) + '</span></button>'; }).join('') +
+      l = '<div class="ba-modal-filtre"><input type="search" data-ara placeholder="Ara" aria-label="Kukla ara">' +
+        [['', 'Tümü'], ['hayvan', 'Hayvanlar'], ['insan', 'İnsanlar'], ['fantastik', 'Fantastik'], ['nesne', 'Nesneler']].map(function (f, i) {
+          return '<button type="button" class="ba-filtre' + (i ? '' : ' on') + '" data-filtre="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>' +
         '<button type="button" class="ba-sec" data-a="kukla-ciz"><b class="ba-buyukarti">🖌</b><span>Kendin çiz</span></button>' +
-        '<button type="button" class="ba-sec" data-a="kukla-yukle"><b class="ba-buyukarti">⤒</b><span>Resimden kukla</span></button>';
+        '<button type="button" class="ba-sec" data-a="kukla-yukle"><b class="ba-buyukarti">⤒</b><span>Resimden kukla</span></button>' +
+        V.KUKLALAR.map(function (k, i) { return '<button type="button" class="ba-sec" data-kukla-ekle="' + i + '" data-tur="' + hx(k.tur || 'nesne') + '" data-ad="' + hx(kucuk(k.ad)) + '">' + kilikOnizleme(k.kilikler[0].src) + '<span>' + hx(k.ad) + '</span></button>'; }).join('');
     } else if (sahneMi) {
       $('ba-modal-baslik').textContent = 'Dekor seç';
       l = V.DEKORLAR.map(function (d, i) { return '<button type="button" class="ba-sec genis" data-dekor-ekle="' + i + '">' + kilikOnizleme(d.src) + '<span>' + hx(d.ad) + '</span></button>'; }).join('');
@@ -1288,6 +1291,12 @@
     m.hidden = false;
   }
   function kutuphaneKapat() { $('ba-modal').hidden = true; }
+  function modalSuz() {
+    var f = document.querySelector('.ba-filtre.on'), tur = f ? f.dataset.filtre : '', a = document.querySelector('[data-ara]'), q = a ? kucuk(a.value) : '';
+    Array.prototype.forEach.call(document.querySelectorAll('#ba-modal-ic [data-kukla-ekle]'), function (b) {
+      b.hidden = (tur && b.dataset.tur !== tur) || (q && b.dataset.ad.indexOf(q) < 0);
+    });
+  }
 
   /* Bilgisayardan resim: büyükse küçültülür (proje dosyası şişmesin). */
   function resimOku(dosya) {
@@ -1419,7 +1428,7 @@
   function arayuzOlaylari() {
     var kok = $('ba');
     kok.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-a],[data-hedef],[data-kukla-sil],[data-kilik],[data-kilik-sil],[data-kukla-ekle],[data-kilik-ekle],[data-dekor-ekle]');
+      var t = e.target.closest('[data-a],[data-hedef],[data-kukla-sil],[data-kilik],[data-kilik-sil],[data-kukla-ekle],[data-kilik-ekle],[data-dekor-ekle],[data-filtre]');
       if (!t) { if (e.target === $('ba-modal')) kutuphaneKapat(); return; }
       var a = t.dataset.a, h = hedefBul(E.secili);
       if (t.dataset.kuklaSil) {
@@ -1444,6 +1453,10 @@
       if (t.dataset.kilik != null) {
         if (h === proje.sahne) h.dekor = Number(t.dataset.kilik); else h.kilik = Number(t.dataset.kilik);
         arayuz(); E.degisti(); return;
+      }
+      if (t.dataset.filtre != null) {
+        Array.prototype.forEach.call(document.querySelectorAll('.ba-filtre'), function (b) { b.classList.toggle('on', b === t); });
+        modalSuz(); return;
       }
       if (t.dataset.kuklaEkle != null) { kutuphaneKapat(); kuklaEkle(V.KUKLALAR[Number(t.dataset.kuklaEkle)]); return; }
       if (t.dataset.kilikEkle) {
@@ -1535,6 +1548,7 @@
       if (t.id === 'ba-k-gor') { h.gorunur = t.checked; E.degisti(); return; }
     });
     kok.addEventListener('input', function (e) {
+      if (e.target.hasAttribute && e.target.hasAttribute('data-ara')) { modalSuz(); return; }
       var t = e.target, h = hedefBul(E.secili); if (!h || h === proje.sahne || t.value === '' || isNaN(Number(t.value))) return;
       var v = Number(t.value);
       if (t.id === 'ba-k-x') R.git(h, v, h.y);

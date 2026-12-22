@@ -205,3 +205,10 @@ body.oynat .ba-sahne-kutu { width: min(100%, calc((100vh - 50px) * 4 / 3)); }
   .bb-arac { width: 36px; height: 36px; }
   .bb-grup input[type=range] { width: 64px; }
 }
+
+/* Kütüphane süzgeci */
+.ba-modal-filtre { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ba-modal-filtre input { padding: 6px 12px; border: 1px solid var(--cizgi2); border-radius: 16px; min-width: 150px; }
+.ba-filtre { border: 0; background: #fff; color: var(--yazi); border-radius: 16px; padding: 6px 14px; cursor: pointer; font-weight: 600; }
+.ba-filtre.on { background: var(--mavi); color: #fff; }
+.ba-sec[hidden] { display: none; }
