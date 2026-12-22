@@ -1892,6 +1892,7 @@ def build_scratch():
           <a id="sc-geri" class="btn" href="#" hidden>&larr; Oturuma dön</a>
           <button class="btn" type="button" id="sc-tam">⛶ Tam Ekran</button>
           <a class="btn" href="blok.html?k=ogt" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+          <a class="btn" href="scratch3/index.html" target="_blank" rel="noopener" title="Scratch Vakfı'nın açık kaynak düzenleyicisi; kedi ve logo çıkarıldı">Gerçek Scratch (deneme) ↗</a>
         </div>
       </div>
       <div id="sc-wrap" class="tw-wrap">

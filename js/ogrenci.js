@@ -125,6 +125,7 @@
     var qs = new URLSearchParams(location.search);
     var sb;
     var S = {
+      motor: (function () { try { return localStorage.getItem('da_motor') === 'scratch3' ? 'scratch3' : 'blok'; } catch (e) { return 'blok'; } })(),
       token: '',
       profil: null,
       kurumlar: [],
@@ -711,7 +712,13 @@
       '</div>';
 
       var devamBant = '';
-      if (S.devam && S.devam.blok) {
+      if (S.devam && S.devam.sc3) {
+        devamBant = '<div class="devam-bant">' +
+          '<b>▶ “' + hx(S.devam.baslik) + '” projene devam ediyorsun</b>' +
+          '<p style="margin:4px 0">Proje aşağıdaki Scratch düzenleyicisinde açıldı. Bitince <b>💾 Üstüne Kaydet</b>e bas; aynı projenin üstüne kaydedilir.</p>' +
+          '<div class="ad-duzen"><button class="btn" type="button" data-a="pr-indir" data-id="' + S.devam.id + '">⬇ Dosyayı indir</button>' +
+          '<button class="btn" type="button" data-a="devam-iptal">Vazgeç, yeni proje olarak kaydet</button></div></div>';
+      } else if (S.devam && S.devam.blok) {
         devamBant = '<div class="devam-bant">' +
           '<b>▶ “' + hx(S.devam.baslik) + '” projene devam ediyorsun</b>' +
           '<p style="margin:4px 0">Proje aşağıdaki atölyede açıldı. Bitince <b>💾 Üstüne Kaydet</b>e bas; aynı projenin üstüne kaydedilir.</p>' +
@@ -733,17 +740,24 @@
       return '<section class="pkart">' + hesapSerit + devamBant +
         '<div class="tw-head">' +
           '<div><h2 style="margin:0">Sitede Scratch Atölyesi' + (kodlamaDersi(P) ? '' : ' <span class="rozet ek">Ek öğrenme</span>') + '</h2>' +
-          '<p class="note" style="margin:2px 0 0">Blokları sürükle bırak, <b>▶ Başlat</b>a bas. Çalışman bu bilgisayarda kendiliğinden saklanır; bitince <b>💾 Portfolyoma Kaydet</b>e bas, öğretmenin görsün!</p></div>' +
+          '<div class="motor-sec" role="tablist" aria-label="Düzenleyici">' +
+            '<button type="button" role="tab" data-a="motor" data-m="blok"' + (S.motor === 'blok' ? ' class="on" aria-selected="true"' : '') + '>Blok Atölyesi</button>' +
+            '<button type="button" role="tab" data-a="motor" data-m="scratch3"' + (S.motor === 'scratch3' ? ' class="on" aria-selected="true"' : '') + '>Gerçek Scratch <small>deneme</small></button></div>' +
+          (S.motor === 'scratch3'
+            ? '<p class="note" style="margin:2px 0 0">Scratch\'in kendi düzenleyicisi. İlk açılış biraz sürebilir. Bitince <b>💾 Portfolyoma Kaydet</b>e bas; bu düzenleyici çalışmanı bilgisayarda kendiliğinden saklamaz. <span id="sc3-durum" role="status"></span></p></div>'
+            : '<p class="note" style="margin:2px 0 0">Blokları sürükle bırak, <b>▶ Başlat</b>a bas. Çalışman bu bilgisayarda kendiliğinden saklanır; bitince <b>💾 Portfolyoma Kaydet</b>e bas, öğretmenin görsün!</p></div>') +
           '<div class="ad-duzen">' + dersBtn +
-            '<button class="btn primary" type="button" data-a="kaydet-git">💾 Portfolyoma Kaydet</button>' +
+            '<button class="btn primary" type="button" data-a="kaydet-git">' + (S.devam && (S.devam.sc3 || S.devam.blok) ? '💾 Üstüne Kaydet' : '💾 Portfolyoma Kaydet') + '</button>' +
             '<button class="btn" type="button" data-a="tw-tam">⛶ Tam Ekran</button>' +
           '</div>' +
         '</div>' +
         '<div id="tw-wrap" class="tw-wrap' + (S.twTam ? ' full' : '') + '">' +
           '<div class="tw-fullbar"><b>Scratch Atölyesi · ' + hx(P.ogrenci.gorunen_ad) + '</b>' +
-            '<span><button class="btn primary" type="button" data-a="kaydet-git">💾 Portfolyoma Kaydet</button> ' +
+            '<span><button class="btn primary" type="button" data-a="kaydet-git">' + (S.devam && (S.devam.sc3 || S.devam.blok) ? '💾 Üstüne Kaydet' : '💾 Portfolyoma Kaydet') + '</button> ' +
             '<button class="btn" type="button" data-a="tw-tam">Tam Ekrandan Çık (ESC)</button></span></div>' +
-          '<iframe id="blok-frame" class="tw-frame blok-frame" src="blok.html?k=' + (S.gorunum ? 'gor-' : 'ogr-') + encodeURIComponent(P.ogrenci.id || 'x') + '" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone"></iframe>' +
+          (S.motor === 'scratch3'
+            ? '<iframe id="sc3-frame" class="tw-frame blok-frame" src="scratch3/index.html" title="Scratch düzenleyicisi (deneme)" allow="fullscreen; microphone; camera"></iframe>'
+            : '<iframe id="blok-frame" class="tw-frame blok-frame" src="blok.html?k=' + (S.gorunum ? 'gor-' : 'ogr-') + encodeURIComponent(P.ogrenci.id || 'x') + '" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone"></iframe>') +
         '</div>' +
         '<p class="note" style="margin-top:8px"><b>Başka yerde mi çalıştın?</b> Scratch sitesinde (scratch.mit.edu) ya da masaüstündeki <b>Scratch 3 Desktop</b> programında yaptığın <code>.sb3</code> dosyasını, 3D <code>.stl</code> dosyanı ya da proje bağlantını aşağıdan da portfolyona yükleyebilirsin.</p>' +
         '</section>' +
@@ -1168,6 +1182,67 @@
         return (guncelle ? '“' + baslik + '” üstüne kaydedildi ✓' : '“' + baslik + '” portfolyona kaydedildi ✓') + (ek ? ' (Ek öğrenme)' : '');
       });
     }
+    /* Gerçek Scratch (deneme, scratch3/): proje .sb3 olarak ogr_proje_kaydet ile saklanır. Sayfa yeniden çizilince
+       iframe yeniden yüklenir; çalışma kaybolmasın diye değişiklik varsa 10 saniyede bir bellekte yedeklenir. */
+    function sc3Api() {
+      var f = document.getElementById('sc3-frame');
+      try { return (f && f.contentWindow && f.contentWindow.Scratch3Api) || null; } catch (e) { return null; }
+    }
+    function blobBuf(blob) {
+      if (blob.arrayBuffer) return blob.arrayBuffer();
+      return new Promise(function (ok, red) { var fr = new FileReader(); fr.onload = function () { ok(fr.result); }; fr.onerror = red; fr.readAsArrayBuffer(blob); });
+    }
+    function sc3Durum(m) { var d = document.getElementById('sc3-durum'); if (d) d.textContent = m || ''; }
+    function sc3Kaydet() {
+      var api = sc3Api();
+      if (!api || !api.vm()) { alert('Scratch düzenleyicisi henüz yüklenmedi, birkaç saniye sonra tekrar dene.'); return; }
+      var guncelle = !!(S.devam && S.devam.sc3);
+      var baslik = guncelle ? S.devam.baslik : window.prompt('Proje başlığı (portfolyonda böyle görünür):', '');
+      if (baslik == null) return;
+      baslik = String(baslik).trim().slice(0, 120);
+      if (baslik.length < 2) { alert('Proje başlığı en az 2 harf olmalı.'); return; }
+      sc3Durum('Kaydediliyor…');
+      var ek = !kodlamaDersi(S.profil), buf;
+      api.kaydet().then(function (blob) {
+        if (blob.size > MAX_BOYUT) throw new Error('Proje 4 MB sınırını aşıyor; büyük sesleri ya da resimleri silip tekrar dene.');
+        return blobBuf(blob);
+      }).then(function (b) {
+        buf = b;
+        return daSb3Incele(buf.slice(0));
+      }).then(function (oz) {
+        var eskiOz = guncelle ? (((S.profil.projeler || []).find(function (x) { return x.id === S.devam.id; }) || {}).ozet || {}) : {};
+        var ozet = Object.assign({}, oz || {}, { uygulama: 'scratch3' });
+        ['talimat', 'notlar', 'ek_ogrenme'].forEach(function (k) { if (eskiOz[k] != null) ozet[k] = eskiOz[k]; });
+        if (ek) ozet.ek_ogrenme = true;
+        return rpc('ogr_proje_kaydet', {
+          p_token: S.token, p_oturum_kod: ek ? null : (S.oturumKod || null), p_baslik: baslik,
+          p_dosya_adi: baslik.replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) + '.sb3',
+          p_tur: 'sb3', p_boyut: buf.byteLength, p_ozet: ozet, p_icerik_b64: bufB64(buf), p_link: null,
+          p_proje_id: guncelle ? S.devam.id : null
+        });
+      }).then(function (r) {
+        if (r.error) throw new Error(hataMetni(r.error));
+        S.devam = { id: (r.data && r.data.id) || (S.devam && S.devam.id), baslik: baslik, sc3: true };
+        api.kaydedildi(); S.sc3Yedek = null;
+        rpc('ogr_profil', { p_token: S.token }).then(function (q) { if (!q.error && q.data) { S.profil = q.data; } });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-a="kaydet-git"]'), function (b) { b.textContent = '💾 Üstüne Kaydet'; });
+        sc3Durum((guncelle ? '“' + baslik + '” üstüne kaydedildi ✓' : '“' + baslik + '” portfolyona kaydedildi ✓') + (ek ? ' (Ek öğrenme)' : ''));
+      }).catch(function (er) { sc3Durum(''); alert('Kaydedilemedi: ' + (er && er.message ? er.message : hataMetni(er))); });
+    }
+    window.daScratch3Hazir = function (api) {
+      var ac = S.sc3Ac || S.sc3Yedek; S.sc3Ac = null;
+      if (ac) api.ac(ac.slice(0)).then(function () { sc3Durum(''); }, function () { alert('Proje açılamadı. Dosya bozuk olabilir.'); });
+    };
+    setInterval(function () {
+      if (S.motor !== 'scratch3' || S.sekme !== 'atolye' || document.hidden) return;
+      var api = sc3Api(); if (!api || !api.degistiMi()) return;
+      api.kaydet().then(blobBuf)
+        .then(function (b) { S.sc3Yedek = b; }, function () {});
+    }, 10000);
+    window.addEventListener('beforeunload', function (e) {
+      var api = S.motor === 'scratch3' ? sc3Api() : null;
+      if (api && api.degistiMi()) { e.preventDefault(); e.returnValue = ''; }
+    });
     window.daBlokHazir = function (api) {
       if (!S.gorunum) api.portfolyo(blokKaydet, S.devam && S.devam.blok ? '💾 Üstüne Kaydet' : '💾 Portfolyoma Kaydet');
       if (S.blokAc) { var m = S.blokAc; S.blokAc = null; try { api.ac(m); } catch (e) { alert('Proje açılamadı: ' + e.message); } }
@@ -1419,6 +1494,17 @@
         S.twTam = !S.twTam;
         var w = document.getElementById('tw-wrap');
         if (w) w.classList.toggle('full', S.twTam);
+      } else if (a === 'motor') {
+        var yeniM = b.dataset.m === 'scratch3' ? 'scratch3' : 'blok';
+        if (yeniM === S.motor) return;
+        var sa = sc3Api();
+        if (S.motor === 'scratch3' && sa && sa.degistiMi() && !confirm('Scratch düzenleyicisindeki kaydetmediğin çalışma kaybolabilir. Yine de geçilsin mi?')) return;
+        S.motor = yeniM; S.sc3Yedek = null;
+        if (S.devam && (S.devam.sc3 || S.devam.blok)) S.devam = null;
+        try { localStorage.setItem('da_motor', yeniM); } catch (er) {}
+        ciz();
+      } else if (a === 'kaydet-git' && S.motor === 'scratch3') {
+        sc3Kaydet();
       } else if (a === 'kaydet-git') {
         var api = blokApi();
         if (!api) { alert('Atölye henüz yüklenmedi, birkaç saniye sonra tekrar dene.'); return; }
@@ -1446,6 +1532,17 @@
             return;
           }
           var ad = r.data.dosya_adi || ((r.data.baslik || pd.baslik || 'proje') + '.sb3');
+          if (/\.sb3$/i.test(ad) && confirm('“' + (r.data.baslik || pd.baslik || 'Proje') + '” sitedeki Scratch düzenleyicisinde (deneme) açılsın mı?\n\nTamam: sitede aç · İptal: dosyayı bilgisayarına indir')) {
+            var bin = atob(r.data.icerik_b64), u8 = new Uint8Array(bin.length);
+            for (var bi = 0; bi < bin.length; bi++) u8[bi] = bin.charCodeAt(bi);
+            S.motor = 'scratch3'; try { localStorage.setItem('da_motor', 'scratch3'); } catch (er) {}
+            S.sc3Ac = u8.buffer; S.sc3Yedek = null;
+            S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', sc3: true };
+            if (pd.oturum_kod) S.oturumKod = pd.oturum_kod;
+            S.modal = null; S.sekme = 'atolye'; S.hata = ''; S.mesaj = '';
+            ciz(); window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
           window.daB64Indir(r.data.icerik_b64, ad);
           S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', dosya_adi: ad };
           if (pd.oturum_kod) S.oturumKod = pd.oturum_kod;

@@ -66,6 +66,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
 | `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
 | `js/ogrenci.js` | Öğrenci portfolyosu (`portfolyo.html`), gömülü Scratch atölyesi (`blok.html`) ile portfolyo kaydı ve Devam et, `.sb3` inceleme |
+| `scratch3/` | Gerçek Scratch düzenleyicisi (deneme), Scratch Vakfı'nın derlenmiş düzenleyicisi + bizim kabuğumuz (6.6.0) |
 | `blok.html` | `build.py` çıktısı: kendi blok kodlama uygulamamız (Scratch benzeri), kendi kabuğu var; `scratch.html` ve portfolyo Atölye sekmesine iframe ile gömülür (6.6.1) |
 | `js/blok.js` | Blok Atölyesi: blok tanımları, araç kutusu, derleyici, çalıştırıcı (30 adım/sn), sahne çizimi, kukla/kılık/dekor arayüzü, kayıt (elle) |
 | `js/blok-varlik.js` | Blok Atölyesi'nin kendi çizdiğimiz kukla ve dekor kütüphanesi (SVG veri adresleri; Scratch'in görsellerinden alınmadı) |
@@ -975,6 +976,31 @@ yoksa Öğrenciler.
   (`localStorage` `da_ogretmen_scratch`) tutulur; şifre hiçbir yerde
   tutulmaz. Düğme profili yeni sekmede açar ve adı kopyalar (hazır `.sb3`
   dosyaları için). Veritabanı değişikliği yoktur.
+
+### 6.6.0 Gerçek Scratch düzenleyicisi (deneme, `scratch3/`)
+
+- **Neden (2026-12-22)**: Fettah "birebir gerçek Scratch gibi olsun" dedi ve bu yolu denemeyi seçti. Kendi atölyemiz
+  (6.6.1) olduğu gibi duruyor; öğrenci portfolyo Atölye sekmesinde **Blok Atölyesi / Gerçek Scratch (deneme)**
+  arasında geçer (`S.motor`, tarayıcıda `da_motor`). Öğretmen `scratch.html`'den yeni sekmede açar.
+- **Kaynak**: Scratch Vakfı'nın kendi derlediği düzenleyici, `scratchfoundation/scratch-editor` gh-pages dalı
+  `develop/scratch-gui` (npm bu ortamdan kapalı olduğu için kaynaktan derlenmedi). Lisans GNU AGPL-3.0: değiştirilmiş
+  hâlinin kodu herkese açık olmalı; depo açık. Ayrıntı `scratch3/OKU.md`.
+- **Değişiklikler** (`kaynak/scratch3_hazirla.py <kaynak klasör>` tekrar çalıştırılabilir; `scratch3/index.html` ve
+  `OKU.md` elle yazılmıştır, betik onlara dokunmaz): varsayılan projedeki kedi kılıkları Robi ile değişir
+  (`kaynak/scratch3_robi.json`, md5 kimlikleri yeniden hesaplanır); kukla/kılık kütüphanesinden kedi, Gobo, Pico,
+  Nano, Tera, Giga çıkar (41 kayıt); `onVmInit` içinde `window.daScratchVM` açılır; yalnız Türkçe/İngilizce eğitim
+  resimleri kalır. `index.html` menü logosunu bizimkiyle değiştirir (MutationObserver), logoya tıklamayı durdurur,
+  `window.Scratch3Api` (kaydet → sb3 Blob, ac(ArrayBuffer), degistiMi, kaydedildi) verir ve üst sayfada
+  `daScratch3Hazir(api)` çağırır.
+- **Portfolyo** (`js/ogrenci.js`): `sc3Kaydet` projeyi `.sb3` (tür `sb3`, `ozet.uygulama = 'scratch3'`, Kodlama dersi
+  olmayanda `ek_ogrenme`) olarak `ogr_proje_kaydet` ile saklar; ilk kayıttan sonra düğme "Üstüne Kaydet" olur.
+  Sayfa yeniden çizilince iframe yeniden yüklendiği için değişiklik varsa 10 sn'de bir bellekte yedek (`S.sc3Yedek`)
+  alınır ve yeniden yüklenince açılır; kaydetmeden çıkarken tarayıcı uyarır. Galerideki `.sb3` projede "Devam et"
+  sorar: sitede düzenleyicide aç ya da indir.
+- **Bilinen sınırlar**: düzenleyici ~17 MB `gui.js` + parçalar (toplam ~70 MB klasör, ilk açılış yavaş); hazır
+  kukla/dekor/ses görselleri çalışırken `assets.scratch.mit.edu`'dan gelir (belediye ağında engellenirse kütüphane
+  boş görünür); çalışma tarayıcıda kendiliğinden saklanmaz; gerçek tarayıcıda ve telefonda henüz denenmedi.
+  Claude'daki kopyaya konmadı (yalnız GitHub Pages).
 
 ### 6.6.1 Blok Atölyesi: kendi Scratch benzeri uygulamamız (`blok.html`, `js/blok.js`)
 

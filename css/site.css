@@ -1943,3 +1943,10 @@ tr.kaldirildi td{color:var(--mut)}
 .ab-oniz{border:1px dashed var(--line2);border-radius:8px;overflow:hidden}
 .ab-oniz .foot{margin:0}
 .ab-oniz .pbos{margin:0;padding:14px}
+
+/* Portfolyo atölyesi: Blok Atölyesi / Gerçek Scratch (deneme) seçimi */
+.motor-sec { display: inline-flex; gap: 2px; margin: 6px 0 2px; padding: 3px; border-radius: 10px; background: #e9eef6; }
+.motor-sec button { border: 0; background: transparent; color: #475569; font: inherit; font-weight: 600; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+.motor-sec button.on { background: #fff; color: #1d4ed8; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.motor-sec small { font-weight: 500; color: #b45309; margin-left: 3px; }
+#sc3-durum { font-weight: 600; color: #15803d; }
