@@ -1035,7 +1035,8 @@ yoksa Öğrenciler.
   eski puan kalır); `ogr_profil`, `ogt_ogrenci_profil`, `yon_ogrenci_detay` proje listesine `puan` koyar. Kod iki
   durumda da çalışır: `puan` sütunu okunabiliyorsa (`V.puanVar`) puan kendi alanına yazılır, not puansız kalır;
   okunamıyorsa (34 canlı değil) eski yol: puan notun başında. Kartlarda ve öğrencinin proje sayfasında
-  "Puan NN/100" rozeti görünür. 34 yerel Postgres 16'da iki kez çalıştı; canlıya Fettah'ın onayıyla uygulanacak.
+  "Puan NN/100" rozeti görünür. 34 yerel Postgres 16'da iki kez çalıştı ve Fettah'ın onayıyla **canlıya uygulandı** (2026-12-22 06:53 UTC, migration
+  34_proje_puani): 14 proje yerinde, puan alanı boş; RPC yalnız `authenticated`; üç liste işlevinin yetkileri aynı.
 - **Öğrenci proje sayfası** (`js/ogrenci.js`): `.sb3` projeler sayfada gerçek Scratch oynatıcısıyla oynar. Öğretmen
   öğrenci görünümündeyse altında sistemin değerlendirmesi özet olarak görünür (kaydetmez).
 - **Değerlendirici** (`ScDeg.analiz(json)`): tür tahmini (oyun, hikâye, bilgi yarışması, çizim, müzik, animasyon,
