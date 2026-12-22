@@ -985,7 +985,8 @@ yoksa Öğrenciler.
 
 - **Neden (2026-12-22)**: Fettah "birebir gerçek Scratch gibi olsun" dedi ve bu yolu denemeyi seçti. Kendi atölyemiz
   (6.6.1) olduğu gibi duruyor; öğrenci portfolyo Atölye sekmesinde **Blok Atölyesi / Gerçek Scratch (deneme)**
-  arasında geçer (`S.motor`, tarayıcıda `da_motor`). Öğretmen `scratch.html`'den yeni sekmede açar.
+  arasında geçer (`S.motor`, tarayıcıda `da_motor`). Öğretmen `scratch.html`'de de aynı seçimle aynı sayfada açar
+  (`initScratchOgretmen` → `motorSec`, tarayıcıda `da_motor_ogt`; Fettah'ın isteği: yeni sekmede değil sayfanın içinde).
 - **Kaynak**: Scratch Vakfı'nın kendi derlediği düzenleyici, `scratchfoundation/scratch-editor` gh-pages dalı
   `develop/scratch-gui` (npm bu ortamdan kapalı olduğu için kaynaktan derlenmedi). Lisans GNU AGPL-3.0: değiştirilmiş
   hâlinin kodu herkese açık olmalı; depo açık. Ayrıntı `scratch3/OKU.md`.

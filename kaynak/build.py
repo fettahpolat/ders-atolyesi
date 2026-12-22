@@ -1896,17 +1896,21 @@ def build_scratch():
     <section class="pkart">
       <div class="tw-head">
         <div><h2 style="margin:0">Scratch · Öğretmen</h2>
-          <p class="note" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Çalışman bu tarayıcıda kendiliğinden saklanır; <b>Bilgisayara Kaydet</b> ile <code>.blok</code> dosyası olarak da indirebilirsin.</p></div>
+          <div class="motor-sec" role="tablist" aria-label="Düzenleyici">
+            <button type="button" role="tab" data-motor="blok">Blok Atölyesi</button>
+            <button type="button" role="tab" data-motor="scratch3">Gerçek Scratch <small>deneme</small></button>
+          </div>
+          <p class="note" id="sc-not-blok" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Çalışman bu tarayıcıda kendiliğinden saklanır; <b>Bilgisayara Kaydet</b> ile <code>.blok</code> dosyası olarak da indirebilirsin.</p>
+          <p class="note" id="sc-not-sc3" style="margin:2px 0 0" hidden>Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı). İlk açılış biraz sürebilir. Çalışman kendiliğinden saklanmaz; <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p></div>
         <div class="ad-duzen">
           <a id="sc-geri" class="btn" href="#" hidden>&larr; Oturuma dön</a>
           <button class="btn" type="button" id="sc-tam">⛶ Tam Ekran</button>
-          <a class="btn" href="blok.html?k=ogt" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
-          <a class="btn" href="scratch3/index.html" target="_blank" rel="noopener" title="Scratch Vakfı'nın açık kaynak düzenleyicisi; kedi ve logo çıkarıldı">Gerçek Scratch (deneme) ↗</a>
+          <a class="btn" id="sc-yeni" href="blok.html?k=ogt" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
         </div>
       </div>
       <div id="sc-wrap" class="tw-wrap">
         <div class="tw-fullbar"><b>Scratch · Öğretmen</b><button class="btn" type="button" id="sc-tam2">Tam Ekrandan Çık (ESC)</button></div>
-        <iframe id="sc-frame" class="tw-frame blok-frame" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone"></iframe>
+        <iframe id="sc-frame" class="tw-frame blok-frame" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone; camera"></iframe>
       </div>
     </section>
     <section class="pkart">

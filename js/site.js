@@ -301,8 +301,26 @@ function initScratchOgretmen() {
   function kapali(metin) { km.textContent = metin; kb.hidden = false; }
   function ac() {
     kapi.hidden = true; ic.hidden = false;
+    /* Düzenleyici seçimi: kendi Blok Atölyemiz ya da gerçek Scratch (deneme, scratch3/); ikisi de bu sayfada açılır */
     var fr = document.getElementById('sc-frame');
-    if (fr && !fr.getAttribute('src')) fr.setAttribute('src', 'blok.html?k=ogt');
+    var ADRES = { blok: 'blok.html?k=ogt', scratch3: 'scratch3/index.html' };
+    function motorSec(m, ilk) {
+      m = m === 'scratch3' ? 'scratch3' : 'blok';
+      if (!ilk && fr && fr.getAttribute('src') === ADRES[m]) return;
+      if (!ilk && m !== 'scratch3' && fr && fr.getAttribute('src') === ADRES.scratch3) {
+        try { var a3 = fr.contentWindow.Scratch3Api; if (a3 && a3.degistiMi() && !confirm('Scratch düzenleyicisindeki kaydetmediğin çalışma kaybolabilir. Yine de geçilsin mi?')) return; } catch (e) {}
+      }
+      try { localStorage.setItem('da_motor_ogt', m); } catch (e) {}
+      if (fr) fr.setAttribute('src', ADRES[m]);
+      document.querySelectorAll('[data-motor]').forEach(function (b) {
+        var on = b.dataset.motor === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var nb = document.getElementById('sc-not-blok'), n3 = document.getElementById('sc-not-sc3'), yn = document.getElementById('sc-yeni');
+      if (nb) nb.hidden = m !== 'blok'; if (n3) n3.hidden = m !== 'scratch3'; if (yn) yn.setAttribute('href', ADRES[m]);
+    }
+    document.querySelectorAll('[data-motor]').forEach(function (b) { b.onclick = function () { motorSec(b.dataset.motor); }; });
+    var ilkMotor = 'blok'; try { ilkMotor = localStorage.getItem('da_motor_ogt') || 'blok'; } catch (e) {}
+    motorSec(ilkMotor, true);
     var m = location.search.match(/[?&]oturum=([a-z0-9-]+)/);
     var geri = document.getElementById('sc-geri');
     if (m && geri) { geri.href = m[1] + '.html'; geri.hidden = false; }
