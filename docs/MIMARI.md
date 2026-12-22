@@ -1171,11 +1171,14 @@ yoksa Öğrenciler.
   Animasyon: isimler hızlanıp yavaşlayarak döner, tık sesi, çıkan isim
   zıplar, konfeti ve tek bip. Her öğrenci bir kez çıkar; herkes çıkınca
   baştan (`sessionStorage kura-d-<şube>`).
-- **Kim görür (2026-12-20)**: Kura ve ✎ Kalem düğmeleri yalnız personelde
-  (`daPersonelGibi`; DA hazır olunca yeniden bakılır, `initTools` sonundaki
-  `personelAraclari`). Öğrenci ya da girişsiz ziyaretçi tahta (`tahta-*`),
-  öğrenci adım (`ogrenci-*`) ve PDF sunum sayfalarında bu iki düğmeyi görmez;
-  ⏱ Süre herkeste kalır.
+- **Kim görür (2026-12-22)**: ⏱ Süre, Kura ve ✎ Kalem yalnız personelde
+  (`daTahtaAracGorur`; `initTools` sonundaki `personelAraclari`). Oturum okunana
+  kadar hiçbiri görünmez. Öğrenci, girişsiz ziyaretçi, onay bekleyen hesap ve
+  **öğrenci görünümü / Şef'in Öğrenci rolü** (6.13) tahta (`tahta-*`), öğrenci adım
+  (`ogrenci-*`) ve PDF sunum sayfalarında bu üç düğmeyi görmez. Aynı tarayıcıda
+  öğrenci girişi (`da_ogr_token`) açıksa öğretmen oturumu olsa bile gizlidir (ortak
+  bilgisayar); öğrenci çıkınca ya da 50 dakikası dolunca geri gelir. Akıllı tahtada
+  araçlar için öğretmen girişi gerekir.
 - **Gizlilik**: isimler yalnızca öğretmenin kendi oturumunda, RLS ile
   okunur (kendi şubesi); hiçbir yere yazılmaz. Girişsiz ya da şubesiz
   açılışta eski numara kurası (elle mevcut) çalışır. Veritabanı
@@ -1690,6 +1693,11 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-22** · **Tahtada süre, kura ve kalem öğrencide hiç görünmez** (Fettah'ın isteği 2026-12-21; `js/site.js`
+  `daTahtaAracGorur`, `personelAraclari`): 6.4.1. Önceden süre herkesteydi; kura ve kalem de Şef'in Öğrenci rolünde,
+  ortak bilgisayarda öğretmen oturumu açık kalınca ve sayfa ilk açılırken görünebiliyordu. Deneme: 9 giriş durumu,
+  tahta ve adım sayfası (18 kontrol). Veritabanı değişmedi.
 
 - **2026-12-22** · **Altbilgi logosu ve belediye adı kaldırıldı** (Fettah'ın isteği 2026-12-21): altbilgide logo yok,
   yalnız `SITE["subtitle"]` ("Çocuk Üniversitesi ve Bilgi Evleri"); sol menünün üstünde yalnız "Ders Atölyesi". Belediyenin adı

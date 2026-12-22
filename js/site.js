@@ -252,6 +252,15 @@ function daPersonelGibi() {
   if (DA.hazir) return !!DA.ben;
   try { return localStorage.getItem('da_yan_ogt') === '1'; } catch (e) { return false; }
 }
+/* Tahta araçları (süre, kura, kalem) görünsün mü? Yalnız oturumu okunmuş, onaylı personel. Oturum okunana
+   kadar hayır (öğrenciye bir an bile görünmesin). Öğrenci görünümünde (6.13) ve aynı tarayıcıda öğrenci
+   girişi açıkken de hayır: ortak bilgisayarda öğretmenin oturumu açık kalmış olabilir. */
+function daTahtaAracGorur() {
+  if (!DA.hazir || !DA.ben || daGorunumAktif()) return false;
+  if (DA.profil && DA.profil.durum !== 'aktif') return false;
+  try { if (localStorage.getItem('da_ogr_token')) return false; } catch (e) {}
+  return true;
+}
 function daOgretmenMi() { return daHerhangi(DA.profil, ['ders_sec', 'katalog_duzenle', 'zumre_gor', 'tum_gor']); }
 
 function tOn() { return DA.t; }
@@ -1750,16 +1759,20 @@ function initTools() {
   document.addEventListener('slide', clearPen);
   window.addEventListener('resize', function () { if (!cv.hidden) fit(); });
 
-  /* Kura ve kalem yalnız personelde (2026-12-20): öğrenci ya da girişsiz ziyaretçi tahta ve adım
-     sayfalarında bu iki düğmeyi görmez; süre sayacı herkeste kalır. Karar daPersonelGibi'den,
-     DA hazır olunca yeniden. */
+  /* Süre, kura ve kalem yalnız personelde (2026-12-22): öğrenci, girişsiz ziyaretçi ve Şef'in Öğrenci
+     rolü (6.13) hiçbirini görmez. Karar daTahtaAracGorur'dan; oturum okununca yeniden bakılır. */
   function personelAraclari() {
-    var p = daPersonelGibi();
-    kb.hidden = pb.hidden = !p;
-    if (!p) { kp.hidden = true; if (!cv.hidden) { clearPen(); penOn(false); } }
+    var p = daTahtaAracGorur();
+    tb.hidden = kb.hidden = pb.hidden = !p;
+    if (p) return;
+    if (timer) { stopT(); left = total; paintT(); }
+    tp.hidden = kp.hidden = true; tp.classList.remove('big');
+    if (!cv.hidden) { clearPen(); penOn(false); }
   }
   personelAraclari();
   document.addEventListener('dahazir', personelAraclari);
+  /* Oturum hiç okunamazsa dahazir gelmez; DA.hazir olunca bir kez daha bakılır. */
+  (function bekle(n) { if (DA.hazir) personelAraclari(); else if (n) setTimeout(function () { bekle(n - 1); }, 250); })(60);
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
