@@ -132,7 +132,7 @@ body.oynat .ba-sahne-kutu { width: min(100%, calc((100vh - 50px) * 4 / 3)); }
 .blocklyToolboxSelected { background: #e9f1fc !important; }
 .blocklyTreeRowContentContainer { display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .blocklyToolboxCategoryIcon { display: block !important; width: 20px !important; height: 20px !important; border-radius: 50%; background: var(--kr, #ccc) !important;
-  border: 1px solid rgba(0,0,0,.15); background-image: none !important; margin: 0 !important; }
+  border: 1px solid rgba(0,0,0,.15); background-image: none !important; margin: 0 !important; visibility: visible !important; }
 .blocklyToolboxCategoryLabel { font-size: 11px !important; font-weight: 500 !important; color: var(--yazi) !important; padding: 0 2px !important; text-align: center; line-height: 1.1; white-space: normal; }
 .blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: var(--mavi) !important; }
 .blocklyFlyoutBackground { fill: #f9f9f9; fill-opacity: 1; }

@@ -1093,9 +1093,19 @@
   }
   /* Araç kutusundaki her kategoriye renkli daire (renk, Blockly'nin satıra koyduğu kenar renginden alınır) */
   function kategoriBoya() {
+    /* Blockly kategori simgesini "visibility:hidden" ile gizler ve rengi yalnız satırın kenarına koyar; kenarı
+       CSS ile kaldırdığımız için rengi araç kutusunun kendi kaydından alıp simgeye veriyoruz. */
+    var tb = E.ws && E.ws.getToolbox && E.ws.getToolbox();
+    var ogeler = (tb && tb.getToolboxItems) ? tb.getToolboxItems() : [];
+    ogeler.forEach(function (o) {
+      var div = o.getDiv && o.getDiv(); var renk = o.colour_ || (o.toolboxItemDef_ && o.toolboxItemDef_.colour);
+      if (!div || !renk) return;
+      div.style.setProperty('--kr', renk);
+      var ik = div.querySelector('.blocklyToolboxCategoryIcon'); if (ik) { ik.style.background = renk; ik.style.visibility = 'visible'; }
+    });
     Array.prototype.forEach.call(document.querySelectorAll('.blocklyToolboxCategory'), function (r) {
       var c = r.style.borderLeftColor || r.style.borderRightColor || '';
-      if (c) r.style.setProperty('--kr', c);
+      if (c && !r.style.getPropertyValue('--kr')) r.style.setProperty('--kr', c);
     });
   }
   function bilgiTazele(zorla) {
