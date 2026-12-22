@@ -58,7 +58,7 @@
             '<select id="sco-rz" aria-label="Rozet"><option value="">Rozet yok</option>' + ROZ.map(function (r) { return '<option' + (mev.rozet === r ? ' selected' : '') + '>' + hx(r) + '</option>'; }).join('') + '</select></div>' +
             '<label>Öğrenciye not<textarea id="sco-not" maxlength="500">' + hx(durum.not) + '</textarea></label>' +
             '<div class="satir"><button class="btn primary" type="button" id="sco-kaydet">Değerlendirmeyi Kaydet</button><span id="sco-msj" class="sco-uyari"></span></div>' +
-            '<p class="sco-uyari">Puan sistemin önerisidir; değiştirebilirsin. Kaydedince puan notun başına yazılır ve kazanım öğrencinin karnesine işlenir.</p>' +
+            '<p class="sco-uyari">Puan sistemin önerisidir; değiştirebilirsin. Kaydedince puan öğrencinin projesine ve kazanım karnesine işlenir.</p>' +
           '</div>'
         : '<p class="sco-uyari">Bu puan sistemin önerisidir. Değerlendirmeyi Sınıf sayfasındaki Projeler sekmesinden kaydedebilirsin.</p>');
   }
@@ -83,7 +83,7 @@
         var b = e.target, m = ort.querySelector('#sco-msj'); b.disabled = true; m.textContent = 'Kaydediliyor…';
         var p = Math.max(0, Math.min(100, parseInt(ort.querySelector('#sco-p').value, 10) || 0));
         var notMetni = ort.querySelector('#sco-not').value.replace(/^\s*Puan\s+\d+\s*\/\s*100\.?\s*/i, '').trim();
-        Promise.resolve(o.kaydet({ puan: p, seviye: parseInt(ort.querySelector('#sco-sv').value, 10), not: ('Puan ' + p + '/100. ' + notMetni).slice(0, 500), rozet: ort.querySelector('#sco-rz').value || null, analiz: a }))
+        Promise.resolve(o.kaydet({ puan: p, seviye: parseInt(ort.querySelector('#sco-sv').value, 10), not: ('Puan ' + p + '/100. ' + notMetni).slice(0, 500), notPuansiz: notMetni.slice(0, 500), rozet: ort.querySelector('#sco-rz').value || null, analiz: a }))
           .then(function () { m.textContent = 'Kaydedildi ✓'; b.disabled = false; })
           .catch(function (er) { m.textContent = 'Kaydedilemedi: ' + ((er && er.message) || er); b.disabled = false; });
       }
@@ -101,7 +101,8 @@
         try {
           a = ScDeg.analiz(apiH.json());
           var mev = o.mevcut || {};
-          durum = { puan: a.toplam, seviye: a.seviye, not: mev.not ? (/^\s*Puan\s+\d+\s*\/\s*100/i.test(mev.not) ? mev.not.replace(/^\s*Puan\s+\d+/i, 'Puan ' + a.toplam) : 'Puan ' + a.toplam + '/100. ' + mev.not) : a.not };
+          var onceki = mev.puan != null ? mev.puan : null;
+          durum = { puan: onceki != null ? onceki : a.toplam, seviye: onceki != null ? (mev.seviye || seviyeOf(onceki)) : a.seviye, not: mev.not ? (/^\s*Puan\s+\d+\s*\/\s*100/i.test(mev.not) ? mev.not.replace(/^\s*Puan\s+\d+/i, 'Puan ' + (onceki != null ? onceki : a.toplam)) : 'Puan ' + (onceki != null ? onceki : a.toplam) + '/100. ' + mev.not) : a.not.replace(/^Puan \d+/, 'Puan ' + (onceki != null ? onceki : a.toplam)) };
           sagCiz(sag, a, o, durum);
         } catch (er) { sag.innerHTML = '<p class="sco-yukle">Proje okunamadı: ' + hx(er.message || er) + '</p>'; }
       }).catch(function (er) { sag.innerHTML = '<p class="sco-yukle">Proje Scratch\'e yüklenemedi: ' + hx((er && er.message) || er) + '</p>'; });

@@ -1030,7 +1030,12 @@ yoksa Öğrenciler.
   sağda sistemin değerlendirmesi. Dosya `ogrenci_proje_dosya`'dan okunur. Kazanım yetkisi (`kazanim_gir`) olan
   puanı/kazanımı/rozeti/notu değiştirip **Değerlendirmeyi Kaydet** der: mevcut `ogretmen_proje_degerlendir` RPC'si,
   not `Puan NN/100. …` ile başlar, kazanım seviyesi puandan önerilir (70+ Biliyor, 40-69 Kısmen, altı Henüz değil).
-  Ayrı bir puan sütunu yok (veritabanı değişikliği yapılmadı); puan notun içinde öğrenciye görünür.
+  **Ayrı puan alanı (Fettah: "Ayrı alan olsun", 2026-12-22)**: `supabase/34_proje_puani.sql` `ogrenci_projeleri.puan`
+  (0-100) ve `puan_ayrinti` (sistem puanı, ölçüt dökümü, boyutlar) ekler; RPC'ye `p_puan`, `p_puan_ayrinti` (verilmezse
+  eski puan kalır); `ogr_profil`, `ogt_ogrenci_profil`, `yon_ogrenci_detay` proje listesine `puan` koyar. Kod iki
+  durumda da çalışır: `puan` sütunu okunabiliyorsa (`V.puanVar`) puan kendi alanına yazılır, not puansız kalır;
+  okunamıyorsa (34 canlı değil) eski yol: puan notun başında. Kartlarda ve öğrencinin proje sayfasında
+  "Puan NN/100" rozeti görünür. 34 yerel Postgres 16'da iki kez çalıştı; canlıya Fettah'ın onayıyla uygulanacak.
 - **Öğrenci proje sayfası** (`js/ogrenci.js`): `.sb3` projeler sayfada gerçek Scratch oynatıcısıyla oynar. Öğretmen
   öğrenci görünümündeyse altında sistemin değerlendirmesi özet olarak görünür (kaydetmez).
 - **Değerlendirici** (`ScDeg.analiz(json)`): tür tahmini (oyun, hikâye, bilgi yarışması, çizim, müzik, animasyon,

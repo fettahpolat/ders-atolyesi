@@ -349,7 +349,7 @@
     /* Öğrenciye not taslağı (öğretmen düzeltebilir, en çok 500 karakter) */
     function kucuk(x) { return x.charAt(0).toLocaleLowerCase('tr') + x.slice(1); }
     var not = (guclu.length ? 'Projende ' + liste(guclu.slice(0, 2).map(function (g) { return kucuk(g).replace(/kullanmış/, 'kullanman').replace(/bağlamış/, 'bağlaman').replace(/yapmış/, 'yapman').replace(/verdiriyor/, 'verdirmen').replace(/zengin$/, 'zengin olması'); })) + ' çok güzel. ' : 'Projeye başlaman güzel. ') +
-      (oneri.length ? 'Bir sonraki adımda: ' + oneri.slice(0, 2).join('; ').replace(/^./, function (c) { return c.toLowerCase(); }) + '.' : 'Böyle devam!');
+      (oneri.length ? 'Bir sonraki adımda: ' + oneri.slice(0, 2).map(kucuk).join('; ') + '.' : 'Böyle devam!');
     not = kirp('Puan ' + toplam + '/100. ' + not, 500);
 
     return {

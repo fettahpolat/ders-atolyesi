@@ -858,7 +858,7 @@
           '<label class="sc-alan"><b>Notlar ve Katkılar</b><small>Ne öğrendin, kimden fikir aldın, neyi geliştirmek istiyorsun?</small>' +
             '<textarea id="sc-notlar" maxlength="1000" rows="4"' + (yaz ? '' : ' readonly') + ' placeholder="Örnek: Döngüleri ve değişkenleri öğrendim. Bir sonraki adımda puan tablosu ekleyeceğim.">' + hx(oz.notlar || '') + '</textarea></label>' +
           (yaz ? '<div class="ad-duzen"><button class="btn primary" type="button" data-a="sc-not-kaydet" data-id="' + p.id + '">Kaydet</button><span class="note" id="sc-not-durum"></span></div>' : '') +
-          ((p.ogretmen_notu || p.rozet || sv) ? '<div class="sc-yorum"><b>Öğretmenimin yorumu</b>' + (p.rozet ? ' <span class="rozet" style="background:#fef3c7;color:#92400e">★ ' + hx(p.rozet) + '</span>' : '') +
+          ((p.ogretmen_notu || p.rozet || sv || p.puan != null) ? '<div class="sc-yorum"><b>Öğretmenimin yorumu</b>' + (p.puan != null ? ' <span class="rozet" style="background:#e0e7ff;color:#3730a3">Puan ' + p.puan + '/100</span>' : '') + (p.rozet ? ' <span class="rozet" style="background:#fef3c7;color:#92400e">★ ' + hx(p.rozet) + '</span>' : '') +
             (sv ? ' <span class="rozet">' + sv + '</span>' : '') + (p.ogretmen_notu ? '<p>' + hx(p.ogretmen_notu) + '</p>' : '') + '</div>' : '') +
         '</div></div></section>';
     }
@@ -935,6 +935,7 @@
           '<h3>' + hx(p.baslik) + '</h3>' +
           '<small style="color:var(--mut,#667)">' + trTarih(p.olusturma) + (p.dosya_adi ? ' · ' + hx(p.dosya_adi) : '') + '</small>' +
           stats +
+          (p.puan != null ? '<div class="pr-not"><b>Puan:</b> ' + p.puan + '/100</div>' : '') +
           (p.ogretmen_notu ? '<div class="pr-not"><b>Öğretmen notu:</b> ' + hx(p.ogretmen_notu) + '</div>' : '') +
           '<div class="pr-act">' +
             (p.tur === 'tinkercad' && p.link

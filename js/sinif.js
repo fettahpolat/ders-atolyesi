@@ -154,8 +154,14 @@ function initSinif() {
             })
         : [];
       var prjQ = sIds.length
-        ? sec(sb.from('ogrenci_projeleri').select('id, ogrenci_id, sube_id, oturum_id, baslik, dosya_adi, tur, boyut, ozet, link, seviye, ogretmen_notu, rozet, olusturma')
-            .in('sube_id', sIds).order('olusturma', { ascending: false })).catch(function () { return []; })
+        ? sec(sb.from('ogrenci_projeleri').select('id, ogrenci_id, sube_id, oturum_id, baslik, dosya_adi, tur, boyut, ozet, link, seviye, ogretmen_notu, rozet, puan, olusturma')
+            .in('sube_id', sIds).order('olusturma', { ascending: false }))
+            .then(function (r) { V.puanVar = true; return r; })
+            .catch(function () { // 34 canlı değilse puan sütunu yok: puansız oku
+              V.puanVar = false;
+              return sec(sb.from('ogrenci_projeleri').select('id, ogrenci_id, sube_id, oturum_id, baslik, dosya_adi, tur, boyut, ozet, link, seviye, ogretmen_notu, rozet, olusturma')
+                .in('sube_id', sIds).order('olusturma', { ascending: false })).catch(function () { return []; });
+            })
         : [];
       return Promise.all([
         dIds.length ? sec(sb.from('oturumlar').select('id, ders_id, kod, no, baslik').in('ders_id', dIds).order('no')) : [],
@@ -1017,7 +1023,8 @@ function initSinif() {
         '<div class="pr-meta"><span class="rozet">' + hx(ogrAd(o)) + '</span>' +
         (ot ? '<span class="pr-stat">Oturum ' + ot.no + '</span>' : '<span class="pr-stat">Serbest</span>') +
         (p.seviye === 3 ? '<span class="rozet ok">Biliyor ✓</span>' : p.seviye === 2 ? '<span class="rozet bek">Kısmen</span>' : p.seviye === 1 ? '<span class="rozet red">Henüz değil</span>' : '') +
-        (p.rozet ? '<span class="rozet" style="background:#fef3c7;color:#92400e">★ ' + hx(p.rozet) + '</span>' : '') + '</div>' +
+        (p.rozet ? '<span class="rozet" style="background:#fef3c7;color:#92400e">★ ' + hx(p.rozet) + '</span>' : '') +
+        (p.puan != null ? '<span class="rozet" style="background:#e0e7ff;color:#3730a3">Puan ' + p.puan + '/100</span>' : '') + '</div>' +
         '<h3>' + hx(p.baslik) + '</h3>' +
         '<small style="color:var(--mut,#667)">' + trTarih(String(p.olusturma || '').slice(0, 10)) + (p.dosya_adi ? ' · ' + hx(p.dosya_adi) : '') + '</small>' +
         stats + oynatBtn + degForm + '</article>';
@@ -1429,15 +1436,24 @@ function initSinif() {
       var ogO = (V.ogrenciler || []).find(function (x) { return x.id === po.ogrenci_id; });
       window.ScOynat.ac({
         baslik: po.baslik, ogrenci: ogO ? ogrAd(ogO) : '',
-        mevcut: { seviye: po.seviye, not: po.ogretmen_notu, rozet: po.rozet },
+        mevcut: { seviye: po.seviye, not: po.ogretmen_notu, rozet: po.rozet, puan: po.puan },
         getir: function () {
           return sb.from('ogrenci_proje_dosya').select('icerik_b64').eq('proje_id', id).maybeSingle()
             .then(function (r) { if (r.error) throw r.error; return r.data && r.data.icerik_b64; });
         },
         kaydet: daYetki(P, 'kazanim_gir') ? function (d) {
-          return sb.rpc('ogretmen_proje_degerlendir', { p_proje_id: id, p_seviye: d.seviye, p_not: d.not, p_rozet: d.rozet }).then(function (r) {
-            if (r.error) throw r.error;
-            po.seviye = d.seviye; po.ogretmen_notu = d.not; po.rozet = d.rozet; ciz();
+          /* 34 canlıysa puan kendi alanına yazılır (not puansız); değilse eski yol: puan notun başında */
+          var ayr = d.analiz ? { tur: d.analiz.tur, sistem: d.analiz.toplam, olcut: d.analiz.olcut.map(function (x) { return [x.ad, x.puan, x.en]; }), boyut: d.analiz.boyut } : null;
+          var yeni = V.puanVar
+            ? sb.rpc('ogretmen_proje_degerlendir', { p_proje_id: id, p_seviye: d.seviye, p_not: d.notPuansiz || null, p_rozet: d.rozet, p_puan: d.puan, p_puan_ayrinti: ayr })
+            : Promise.resolve({ error: { message: 'puan yok' } });
+          return yeni.then(function (r) {
+            if (!r.error) return { not: d.notPuansiz || null, puan: d.puan };
+            return sb.rpc('ogretmen_proje_degerlendir', { p_proje_id: id, p_seviye: d.seviye, p_not: d.not, p_rozet: d.rozet }).then(function (r2) {
+              if (r2.error) throw r2.error; return { not: d.not, puan: null };
+            });
+          }).then(function (s2) {
+            po.seviye = d.seviye; po.ogretmen_notu = s2.not; po.rozet = d.rozet; if (s2.puan != null) po.puan = s2.puan; ciz();
           });
         } : null
       });
