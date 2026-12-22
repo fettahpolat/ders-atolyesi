@@ -10,7 +10,7 @@
   /* Kategori renkleri: blok tabanlı kodlamada alışılmış renk düzeni (öğrenci Scratch'te gördüğü rengi burada da
      görsün diye, Fettah'ın isteği 2026-12-21). Logo, kedi ve adlar kullanılmaz. */
   var RENK = { hareket: '#4c97ff', gorunum: '#9966ff', ses: '#cf63cf', olay: '#ffbf00',
-    kontrol: '#ffab19', algi: '#5cb1d6', islem: '#59c059', degisken: '#ff8c1a' };
+    kontrol: '#ffab19', algi: '#5cb1d6', islem: '#59c059', degisken: '#ff8c1a', kalem: '#0fbd8c' };
   var OYNAT = /[?&]oynat=1(&|$)/.test(location.search);
   var SAHNE_HEDEF = 'sahne';
 
@@ -267,8 +267,25 @@
     B('dg_goster', d, '%1 sahnede görünsün', [{ type: 'field_variable', name: 'VAR', variable: null }]);
     B('dg_gizle', d, '%1 sahnede gizlensin', [{ type: 'field_variable', name: 'VAR', variable: null }]);
 
+    /* Kalem: kukla yürürken arkasında iz bırakır (renk seçici renkli dairelerden oluşur) */
+    var kl = RENK.kalem;
+    var RENKSEC = { type: 'field_dropdown', name: 'RENK', options: KALEM_RENKLERI.map(function (r) {
+      return [{ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"><circle cx="11" cy="11" r="9.5" fill="' + r[1] + '" stroke="rgba(0,0,0,.25)"/></svg>'),
+        width: 22, height: 22, alt: r[0] }, r[1]]; }) };
+    B('kl_temizle', kl, 'tümünü sil', [], { ipucu: 'Kalemin sahnede bıraktığı bütün izleri siler.' });
+    B('kl_damga', kl, 'damga bas', [], { ipucu: 'Kuklanın o anki görüntüsünü sahneye basar.' });
+    B('kl_bastir', kl, 'kalemi bastır', [], { ipucu: 'Bundan sonra kukla yürüdükçe iz bırakır.' });
+    B('kl_kaldir', kl, 'kalemi kaldır', []);
+    B('kl_renk_yap', kl, 'kalem rengini %1 yap', [RENKSEC]);
+    B('kl_renk_degistir', kl, 'kalem rengini %1 değiştir', [S('N')], { ipucu: 'Rengi gökkuşağı boyunca kaydırır (100 = bir tam tur).' });
+    B('kl_kalinlik_yap', kl, 'kalem kalınlığını %1 yap', [S('N')]);
+    B('kl_kalinlik_degistir', kl, 'kalem kalınlığını %1 değiştir', [S('N')]);
+
     Blockly.common.defineBlocksWithJsonArray(TUM);
   }
+  var KALEM_RENKLERI = [['mavi', '#4c97ff'], ['kırmızı', '#e6322b'], ['turuncu', '#ff8c1a'], ['sarı', '#ffd500'], ['yeşil', '#2fb54a'],
+    ['açık yeşil', '#8bd448'], ['turkuaz', '#1ec6c6'], ['lacivert', '#2c3e9e'], ['mor', '#9966ff'], ['pembe', '#ff66b3'],
+    ['kahverengi', '#8b5a2b'], ['siyah', '#000000'], ['gri', '#8c8c8c'], ['beyaz', '#ffffff']];
 
   /* Araç kutusu (blok paleti) */
   function b(type, girdiler, alanlar) {
@@ -299,6 +316,8 @@
       b('op_birlestir', { A: 'elma ', B: 'armut' }), b('op_harf', { A: 1, B: 'elma' }), b('op_uzunluk', { A: 'elma' }), b('op_icerir', { A: 'elma', B: 'e' }),
       b('op_mod', { A: '', B: '' }), b('op_yuvarla', { A: '' }), b('op_mat', { A: '' })] });
     c.push({ kind: 'category', name: 'Değişkenler', colour: RENK.degisken, contents: E.ws ? degiskenPaleti(E.ws) : [] });
+    c.push({ kind: 'category', name: 'Kalem', colour: RENK.kalem, contents: [b('kl_temizle')].concat(sahneMi ? [] : [b('kl_damga'), b('kl_bastir'), b('kl_kaldir'),
+      { kind: 'block', type: 'kl_renk_yap', fields: { RENK: '#4c97ff' } }, b('kl_renk_degistir', { N: 10 }), b('kl_kalinlik_yap', { N: 1 }), b('kl_kalinlik_degistir', { N: 1 })]) });
     return c;
   }
   /* Gerçek blok kodlama düzenindeki gibi tek, sürekli kayan blok paleti: bütün kategoriler alt alta, her birinin
@@ -497,6 +516,14 @@
       case 'dg_degistir': return 'R.degYap(' + J(degId(bl)) + ',R.say(R.degAl(' + J(degId(bl)) + '))+' + sy(bl, 'V') + ');';
       case 'dg_goster': return 'R.degGoster(' + J(degId(bl)) + ',true);';
       case 'dg_gizle': return 'R.degGoster(' + J(degId(bl)) + ',false);';
+      case 'kl_temizle': return 'R.kalemTemizle();';
+      case 'kl_damga': return 'R.damga(k);';
+      case 'kl_bastir': return 'R.kalemBastir(k,true);';
+      case 'kl_kaldir': return 'R.kalemBastir(k,false);';
+      case 'kl_renk_yap': return 'R.kalem(k).renk=' + J(/^#[0-9a-f]{6}$/i.test(String(alan(bl, 'RENK'))) ? String(alan(bl, 'RENK')) : '#4c97ff') + ';';
+      case 'kl_renk_degistir': return 'R.kalemRenkKaydir(k,' + sy(bl, 'N') + ');';
+      case 'kl_kalinlik_yap': return 'R.kalemKalinlik(k,' + sy(bl, 'N') + ',false);';
+      case 'kl_kalinlik_degistir': return 'R.kalemKalinlik(k,' + sy(bl, 'N') + ',true);';
       default: return '';
     }
   }
@@ -693,7 +720,43 @@
     k.x = Math.max(-240 - w + Math.min(p, w), Math.min(240 + w - Math.min(p, w), k.x));
     k.y = Math.max(-180 - h + Math.min(p, h), Math.min(180 + h - Math.min(p, h), k.y));
   }
-  R.git = function (k, x, y) { if (k === proje.sahne) return; k.x = R.say(x); k.y = R.say(y); sinirla(k); };
+  R.git = function (k, x, y) {
+    if (k === proje.sahne) return;
+    var x0 = k.x, y0 = k.y;
+    k.x = R.say(x); k.y = R.say(y); sinirla(k);
+    if (k.kalem && k.kalem.asagi) kalemCizgi(k, x0, y0, k.x, k.y);
+  };
+  /* ---- kalem katmanı: dekorun üstünde, kuklaların altında; 2 kat çözünürlük */
+  var kalemTuval = document.createElement('canvas'), kalemCtx = null;
+  kalemTuval.width = 960; kalemTuval.height = 720;
+  function kc() { if (!kalemCtx) { kalemCtx = kalemTuval.getContext('2d'); if (kalemCtx) { kalemCtx.setTransform(2, 0, 0, 2, 0, 0); kalemCtx.lineCap = 'round'; kalemCtx.lineJoin = 'round'; } } return kalemCtx; }
+  R.kalemVar = false;
+  R.kalem = function (k) { if (!k.kalem) k.kalem = { asagi: false, renk: '#4c97ff', kalinlik: 1 }; return k.kalem; };
+  function kalemCizgi(k, x0, y0, x1, y1) {
+    var c = kc(); if (!c) return;
+    c.strokeStyle = k.kalem.renk; c.fillStyle = k.kalem.renk; c.lineWidth = k.kalem.kalinlik;
+    if (x0 === x1 && y0 === y1) { c.beginPath(); c.arc(240 + x1, 180 - y1, Math.max(0.5, k.kalem.kalinlik / 2), 0, Math.PI * 2); c.fill(); }
+    else { c.beginPath(); c.moveTo(240 + x0, 180 - y0); c.lineTo(240 + x1, 180 - y1); c.stroke(); }
+    R.kalemVar = true;
+  }
+  R.kalemBastir = function (k, asagi) {
+    if (k === proje.sahne) return;
+    var p = R.kalem(k); p.asagi = !!asagi;
+    if (asagi) kalemCizgi(k, k.x, k.y, k.x, k.y);
+  };
+  R.kalemTemizle = function () { var c = kc(); if (c) c.clearRect(0, 0, 480, 360); R.kalemVar = false; };
+  R.damga = function (k) { var c = kc(); if (!c || k === proje.sahne) return; R.kuklaCiz(c, k, 0, 0, false); R.kalemVar = true; };
+  R.kalemKalinlik = function (k, n, ekle) { var p = R.kalem(k); p.kalinlik = Math.max(1, Math.min(200, (ekle ? p.kalinlik : 0) + R.say(n))); };
+  R.kalemRenkKaydir = function (k, n) {
+    var p = R.kalem(k), h = p.renk.replace('#', ''), r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, hu = 0, sa = 0;
+    if (d) { sa = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); hu = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hu /= 6; }
+    else { sa = 1; l = Math.min(0.5, Math.max(0.3, l)); }   // siyah/gri/beyazdan kaydırınca renk görünsün
+    hu = ((hu + R.say(n) / 100) % 1 + 1) % 1;
+    function f(t) { t = (t + 1) % 1; var q = l < 0.5 ? l * (1 + sa) : l + sa - l * sa, pp = 2 * l - q;
+      var v = t < 1 / 6 ? pp + (q - pp) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? pp + (q - pp) * (2 / 3 - t) * 6 : pp; return ('0' + Math.round(v * 255).toString(16)).slice(-2); }
+    p.renk = '#' + f(hu + 1 / 3) + f(hu) + f(hu - 1 / 3);
+  };
   R.adim = function (k, n) { if (k === proje.sahne) return; var r = (90 - k.yon) * Math.PI / 180; R.git(k, k.x + n * Math.cos(r), k.y + n * Math.sin(r)); };
   R.yonAyarla = function (k, d) {
     if (k === proje.sahne) return;
@@ -867,7 +930,7 @@
     if (R.katman.filter(function (x) { return x.klon; }).length >= 300) return;
     var asil = a.klon ? a.asil : a;
     var c = { klon: true, asil: asil, id: uid(), ad: asil.ad, kilikler: asil.kilikler, kilik: a.kilik, x: a.x, y: a.y, yon: a.yon,
-      boyut: a.boyut, gorunur: a.gorunur, donus: a.donus, efekt: kopya(a.efekt || { renk: 0, hayalet: 0, parlaklik: 0 }), balon: null };
+      boyut: a.boyut, gorunur: a.gorunur, donus: a.donus, efekt: kopya(a.efekt || { renk: 0, hayalet: 0, parlaklik: 0 }), balon: null, kalem: a.kalem ? kopya(a.kalem) : null };
     var i = R.katman.indexOf(a);
     R.katman.splice(i < 0 ? R.katman.length : i, 0, c);
     R.olay('klon', c);
@@ -967,6 +1030,7 @@
       if (s.efekt && s.efekt.hayalet) ctx.globalAlpha = 1 - s.efekt.hayalet / 100;
       ctx.drawImage(im, 0, 0, 480, 360); ctx.restore();
     }
+    if (R.kalemVar) ctx.drawImage(kalemTuval, 0, 0, 480, 360);
     R.katman.forEach(function (k) { R.kuklaCiz(ctx, k, 0, 0, false); });
     R.katman.forEach(function (k) { balonCiz(ctx, k); });
     gostergeCiz(ctx);
@@ -1037,7 +1101,7 @@
     arayuz();
   };
   E.yukleProje = function (p) {
-    R.durdur();
+    R.durdur(); R.kalemTemizle();
     proje = p;
     R.katman = proje.kuklalar.slice();
     R.katman.forEach(function (k) { k.balon = null; k.efekt = { renk: 0, hayalet: 0, parlaklik: 0 }; });

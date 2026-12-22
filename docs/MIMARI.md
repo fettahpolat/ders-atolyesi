@@ -976,11 +976,21 @@ yoksa Öğrenciler.
   uygulamamız aynı sitede çalışır, dış servise bağlanmaz.
 - **Görünüm (2026-12-21)**: Fettah "gerçek Scratch gibi görünsün" dedi. Düzen, öğrencinin alıştığı blok kodlama
   düzenine çekildi: üstte mavi menü çubuğu, solda **Kod / Kılıklar (sahne seçiliyken Dekorlar)** sekmeleri, renkli
-  daireli kategori sütunu (`kategoriBoya`: renk Blockly'nin satıra koyduğu kenar renginden `--kr` olarak alınır),
+  daireli kategori sütunu,
   ortada açık gri noktalı kod alanı, sağda yeşil bayrak ve kırmızı durdur simgeleri, sahne, altında kukla bilgisi
   (ad, x, y, göster, boyut, yön) ve kukla listesi, sağ sütunda sahne seçimi; seçili kukla mor çerçeve. Kategori
   renkleri alışılmış düzende (`RENK`). Logo, kedi, adlar ve kukla çizimleri yine bizim; Scratch'in logosu ve kedisi
   kullanılmaz. Kılıklar sekmesi `#ba-kilikler`i sol alana açar (`sekmeSec`). Stil `css/blok.css`, kabuk `build_blok`.
+- **Palet (2026-12-22)**: Fettah "renk paleti renkli değil" dedi; neden: Blockly kategori simgesini
+  `visibility:hidden` ile gizliyordu, renkli daireler hiç görünmüyordu. Artık Blockly'nin kategori araç kutusu
+  kullanılmıyor: `aracKutusu()` tek parça **flyoutToolbox** üretir (her kategorinin başında adı, `kategoriler()`
+  listesinden), solda kendi HTML sütunumuz `#ba-kat` (`katCiz`) renkli daire + ad gösterir; tıklanınca palet o
+  kategoriye kayar (`katGit`, `paletKaydir`), palet kaydıkça seçili daire değişir (`katIzle`, 250 ms). Değişken
+  eklenince/silinince palet yenilenir (`aracYenile`).
+- **Kalem (2026-12-22)**: `Kalem` kategorisi (`kl_*`): tümünü sil, damga bas, kalemi bastır/kaldır, kalem rengini
+  [renkli daire seçici] yap, rengi değiştir (gökkuşağında kaydırır), kalınlığı yap/değiştir. Kalem katmanı
+  `kalemTuval` (960×720) dekorun üstünde, kuklaların altında çizilir; `R.git` kalem aşağıdaysa çizgi çeker. Kalem
+  durumu çalışma anına aittir, projeye kaydedilmez; proje açılınca katman temizlenir; kopya kalemi devralır.
 - **Oynatıcı** (`blok.html?oynat=1`): yalnız sahne, bayrak ve durdur; tarayıcıya yazmaz (`OYNAT`), hazır olunca üst
   sayfada `daBlokOynatHazir(api)` çağrılır (öğrencinin proje sayfası, 6.22). `BlokAtolye.kapak()` sahnenin 200×150
   JPEG küçük resmini verir (portfolyo kapağı).
