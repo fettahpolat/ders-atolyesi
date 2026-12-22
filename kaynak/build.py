@@ -1884,7 +1884,7 @@ def build_portfolyo():
 
 def build_scratch():
     """Ogretmenin ogrenciden bagimsiz Scratch atolyesi (js/site.js initScratchOgretmen).
-    Icine kendi blok kodlama uygulamamiz blok.html gomulur (dis servise bagli degil)."""
+    Icine Scratch'in kendi duzenleyicisi scratch3/ gomulur (2026-12-22'den beri; blok.html yalniz eski .blok projeleri icin)."""
     body = f"""{header(0, [("Panel", "panel.html"), ("Scratch", None)])}
 <main class="wrap hesap">
   <section id="sc-kapi" class="pkart">
@@ -1896,16 +1896,11 @@ def build_scratch():
     <section class="pkart">
       <div class="tw-head">
         <div><h2 style="margin:0">Scratch · Öğretmen</h2>
-          <div class="motor-sec" role="tablist" aria-label="Düzenleyici">
-            <button type="button" role="tab" data-motor="blok">Blok Atölyesi</button>
-            <button type="button" role="tab" data-motor="scratch3">Gerçek Scratch <small>deneme</small></button>
-          </div>
-          <p class="note" id="sc-not-blok" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Çalışman bu tarayıcıda kendiliğinden saklanır; <b>Bilgisayara Kaydet</b> ile <code>.blok</code> dosyası olarak da indirebilirsin.</p>
-          <p class="note" id="sc-not-sc3" style="margin:2px 0 0" hidden>Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı). İlk açılış biraz sürebilir. Çalışman kendiliğinden saklanmaz; <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p></div>
+          <p class="note" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı); ilk açılış biraz sürebilir. Çalışman kendiliğinden saklanmaz: <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p></div>
         <div class="ad-duzen">
           <a id="sc-geri" class="btn" href="#" hidden>&larr; Oturuma dön</a>
           <button class="btn" type="button" id="sc-tam">⛶ Tam Ekran</button>
-          <a class="btn" id="sc-yeni" href="blok.html?k=ogt" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
+          <a class="btn" id="sc-yeni" href="scratch3/index.html" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
         </div>
       </div>
       <div id="sc-wrap" class="tw-wrap">

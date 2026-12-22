@@ -23,7 +23,6 @@
     var im = document.getElementById('logo_img');
     if (im && im.getAttribute('src') !== LOGO) { im.setAttribute('src', LOGO); im.setAttribute('alt', 'Ders Atölyesi'); }
   }
-  new MutationObserver(logoDegistir).observe(document.documentElement, { childList: true, subtree: true });
   /* Logoya tıklamak başka siteye götürmesin */
   document.addEventListener('click', function (e) {
     if (e.target && e.target.id === 'logo_img') { e.preventDefault(); e.stopPropagation(); }
@@ -50,6 +49,36 @@
       try { if (window.parent !== window && typeof window.parent.daScratch3Hazir === 'function') window.parent.daScratch3Hazir(api); } catch (e) { /* farklı köken */ }
     } else if (++n > 600) clearInterval(t);
   }, 100);
+  /* Portfolyoda: Dosya menüsündeki "Bilgisayarına kaydet" -> "Portfolyoma kaydet" (Ctrl+S de aynı) */
+  function ustKaydet() { try { return typeof window.parent.daScratch3Kaydet === 'function' && window.parent !== window ? window.parent.daScratch3Kaydet : null; } catch (e) { return null; } }
+  var KAYDET = /^(bilgisayar[ıi]na kaydet|save to your computer)$/i;
+  function menuDegistir() {
+    if (!ustKaydet()) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[class*="menu_menu-item"], [role="menuitem"]'), function (li) {
+      var t = (li.textContent || '').trim();
+      if (KAYDET.test(t)) {   /* React yazıyı yenilerse yeniden değiştir */
+        li.dataset.daKaydet = '1';
+        var sp = li.querySelector('span') || li; sp.textContent = '💾 Portfolyoma kaydet';
+      }
+    });
+  }
+  /* DOM değiştikçe (en çok karede bir) logo ve menü yazısı */
+  var bekliyor = false;
+  new MutationObserver(function () {
+    if (bekliyor) return; bekliyor = true;
+    requestAnimationFrame(function () { bekliyor = false; logoDegistir(); menuDegistir(); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('click', function (e) {
+    var li = e.target && e.target.closest && e.target.closest('[data-da-kaydet]'), fn = ustKaydet();
+    if (!li || !fn) return;
+    e.preventDefault(); e.stopPropagation();
+    document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));   // açık menüyü kapat
+    fn();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var fn = ustKaydet();
+    if (fn && (e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); e.stopPropagation(); fn(); }
+  }, true);
   window.addEventListener('beforeunload', function (e) {
     if (degisti && window.parent === window) { e.preventDefault(); e.returnValue = ''; }
   });

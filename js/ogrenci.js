@@ -1,4 +1,4 @@
-/* Ders Atölyesi · Öğrenci Profili, Gömülü Scratch Atölyesi (kendi uygulamamız blok.html) ve Portfolyo
+/* Ders Atölyesi · Öğrenci Profili, Gömülü Scratch Atölyesi (scratch3/: Scratch'in kendi düzenleyicisi) ve Portfolyo
    KVKK uyumlu giriş: Kurum > Sınıf Kodu > Ad + Soyad Baş Harfi > 4 Haneli PIN.
    Tüm veritabanı erişimi güvenli SECURITY DEFINER RPC'ler üzerinden yapılır. */
 
@@ -125,7 +125,7 @@
     var qs = new URLSearchParams(location.search);
     var sb;
     var S = {
-      motor: (function () { try { return localStorage.getItem('da_motor') === 'scratch3' ? 'scratch3' : 'blok'; } catch (e) { return 'blok'; } })(),
+      motor: 'scratch3',   // 2026-12-22: Blok Atölyesi kaldırıldı; yalnız eski .blok projesine devam ederken 'blok' olur
       token: '',
       profil: null,
       kurumlar: [],
@@ -740,11 +740,8 @@
       return '<section class="pkart">' + hesapSerit + devamBant +
         '<div class="tw-head">' +
           '<div><h2 style="margin:0">Sitede Scratch Atölyesi' + (kodlamaDersi(P) ? '' : ' <span class="rozet ek">Ek öğrenme</span>') + '</h2>' +
-          '<div class="motor-sec" role="tablist" aria-label="Düzenleyici">' +
-            '<button type="button" role="tab" data-a="motor" data-m="blok"' + (S.motor === 'blok' ? ' class="on" aria-selected="true"' : '') + '>Blok Atölyesi</button>' +
-            '<button type="button" role="tab" data-a="motor" data-m="scratch3"' + (S.motor === 'scratch3' ? ' class="on" aria-selected="true"' : '') + '>Gerçek Scratch <small>deneme</small></button></div>' +
           (S.motor === 'scratch3'
-            ? '<p class="note" style="margin:2px 0 0">Scratch\'in kendi düzenleyicisi. İlk açılış biraz sürebilir. Bitince <b>💾 Portfolyoma Kaydet</b>e bas; bu düzenleyici çalışmanı bilgisayarda kendiliğinden saklamaz. <span id="sc3-durum" role="status"></span></p></div>'
+            ? '<p class="note" style="margin:2px 0 0">İlk açılış biraz sürebilir. Bitince <b>💾 Portfolyoma Kaydet</b>e ya da Scratch\'te <b>Dosya → Portfolyoma kaydet</b>e bas; çalışman bilgisayarda kendiliğinden saklanmaz. <span id="sc3-durum" role="status"></span></p></div>'
             : '<p class="note" style="margin:2px 0 0">Blokları sürükle bırak, <b>▶ Başlat</b>a bas. Çalışman bu bilgisayarda kendiliğinden saklanır; bitince <b>💾 Portfolyoma Kaydet</b>e bas, öğretmenin görsün!</p></div>') +
           '<div class="ad-duzen">' + dersBtn +
             '<button class="btn primary" type="button" data-a="kaydet-git">' + (S.devam && (S.devam.sc3 || S.devam.blok) ? '💾 Üstüne Kaydet' : '💾 Portfolyoma Kaydet') + '</button>' +
@@ -840,7 +837,7 @@
           '<p class="note">Yeşil bayrağa bas, proje çalışsın. Kırmızı düğme durdurur.</p>'
         : link
           ? '<div class="sc-oyna sc-oyna-bos"><p>Bu proje Scratch sitesinde duruyor.</p><a class="btn primary" href="' + hx(p.link) + '" target="_blank" rel="noopener">Scratch\'te aç ↗</a></div>'
-          : '<div class="sc-oyna sc-oyna-bos"><p>Bu proje Scratch dosyası (.sb3). Sitede oynatılmaz; indirip Scratch\'te açabilirsin.</p>' +
+          : '<div class="sc-oyna sc-oyna-bos"><p>Bu proje Scratch dosyası (.sb3). <b>İçeriye bak</b> ile sitedeki Scratch\'te açabilir ya da indirebilirsin.</p>' +
             '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ Dosyayı indir</button></div>';
       return '<section class="pkart sc-sayfa">' +
         '<div class="sc-sayfa-ust"><button class="btn" type="button" data-a="sc-geri">← Scratch Sayfam</button>' +
@@ -1229,6 +1226,8 @@
         sc3Durum((guncelle ? '“' + baslik + '” üstüne kaydedildi ✓' : '“' + baslik + '” portfolyona kaydedildi ✓') + (ek ? ' (Ek öğrenme)' : ''));
       }).catch(function (er) { sc3Durum(''); alert('Kaydedilemedi: ' + (er && er.message ? er.message : hataMetni(er))); });
     }
+    /* Scratch'in Dosya menüsündeki "Bilgisayarına kaydet" portfolyoda "Portfolyoma kaydet" olur (scratch3/index.html) */
+    window.daScratch3Kaydet = function () { if (S.gorunum) return false; sc3Kaydet(); return true; };
     window.daScratch3Hazir = function (api) {
       var ac = S.sc3Ac || S.sc3Yedek; S.sc3Ac = null;
       if (ac) api.ac(ac.slice(0)).then(function () { sc3Durum(''); }, function () { alert('Proje açılamadı. Dosya bozuk olabilir.'); });
@@ -1494,15 +1493,6 @@
         S.twTam = !S.twTam;
         var w = document.getElementById('tw-wrap');
         if (w) w.classList.toggle('full', S.twTam);
-      } else if (a === 'motor') {
-        var yeniM = b.dataset.m === 'scratch3' ? 'scratch3' : 'blok';
-        if (yeniM === S.motor) return;
-        var sa = sc3Api();
-        if (S.motor === 'scratch3' && sa && sa.degistiMi() && !confirm('Scratch düzenleyicisindeki kaydetmediğin çalışma kaybolabilir. Yine de geçilsin mi?')) return;
-        S.motor = yeniM; S.sc3Yedek = null;
-        if (S.devam && (S.devam.sc3 || S.devam.blok)) S.devam = null;
-        try { localStorage.setItem('da_motor', yeniM); } catch (er) {}
-        ciz();
       } else if (a === 'kaydet-git' && S.motor === 'scratch3') {
         sc3Kaydet();
       } else if (a === 'kaydet-git') {
@@ -1510,7 +1500,7 @@
         if (!api) { alert('Atölye henüz yüklenmedi, birkaç saniye sonra tekrar dene.'); return; }
         api.portfolyoKaydet();
       } else if (a === 'devam-iptal') {
-        S.devam = null; ciz();
+        S.devam = null; S.motor = 'scratch3'; ciz();
       } else if (a === 'pr-devam') {
         var pd = (S.profil.projeler || []).find(function (x) { return x.id === b.dataset.id; }) || {};
         b.disabled = true;
@@ -1523,7 +1513,7 @@
             try { metin = decodeURIComponent(escape(atob(r.data.icerik_b64))); JSON.parse(metin); }
             catch (er) { alert('Bu proje dosyası açılamadı.'); return; }
             if (!confirm('“' + (r.data.baslik || pd.baslik || 'Proje') + '” atölyede açılacak. Atölyede kaydetmediğin bir çalışma varsa onun yerine geçer. Devam edilsin mi?')) return;
-            S.blokAc = metin;
+            S.blokAc = metin; S.motor = 'blok';
             S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', blok: true };
             if (pd.oturum_kod) S.oturumKod = pd.oturum_kod;
             S.modal = null; S.sekme = 'atolye'; S.hata = ''; S.mesaj = '';
@@ -1532,10 +1522,10 @@
             return;
           }
           var ad = r.data.dosya_adi || ((r.data.baslik || pd.baslik || 'proje') + '.sb3');
-          if (/\.sb3$/i.test(ad) && confirm('“' + (r.data.baslik || pd.baslik || 'Proje') + '” sitedeki Scratch düzenleyicisinde (deneme) açılsın mı?\n\nTamam: sitede aç · İptal: dosyayı bilgisayarına indir')) {
+          if (/\.sb3$/i.test(ad) || pd.tur === 'sb3') {
             var bin = atob(r.data.icerik_b64), u8 = new Uint8Array(bin.length);
             for (var bi = 0; bi < bin.length; bi++) u8[bi] = bin.charCodeAt(bi);
-            S.motor = 'scratch3'; try { localStorage.setItem('da_motor', 'scratch3'); } catch (er) {}
+            S.motor = 'scratch3';
             S.sc3Ac = u8.buffer; S.sc3Yedek = null;
             S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', sc3: true };
             if (pd.oturum_kod) S.oturumKod = pd.oturum_kod;

@@ -66,8 +66,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
 | `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
 | `js/ogrenci.js` | Öğrenci portfolyosu (`portfolyo.html`), gömülü Scratch atölyesi (`blok.html`) ile portfolyo kaydı ve Devam et, `.sb3` inceleme |
-| `scratch3/` | Gerçek Scratch düzenleyicisi (deneme), Scratch Vakfı'nın derlenmiş düzenleyicisi + bizim kabuğumuz (6.6.0) |
-| `blok.html` | `build.py` çıktısı: kendi blok kodlama uygulamamız (Scratch benzeri), kendi kabuğu var; `scratch.html` ve portfolyo Atölye sekmesine iframe ile gömülür (6.6.1) |
+| `scratch3/` | Gerçek Scratch düzenleyicisi (öğrenci ve öğretmen atölyesi), Scratch Vakfı'nın derlenmiş düzenleyicisi + bizim kabuğumuz (6.6.0) |
+| `blok.html` | `build.py` çıktısı: kendi blok kodlama uygulamamız (Scratch benzeri). 2026-12-22'den beri düzenleyici olarak kullanılmıyor, yalnız eski `.blok` projeleri oynatmak/devam ettirmek için duruyor (6.6.0, 6.6.1) |
 | `js/blok.js` | Blok Atölyesi: blok tanımları, araç kutusu, derleyici, çalıştırıcı (30 adım/sn), sahne çizimi, kukla/kılık/dekor arayüzü, kayıt (elle) |
 | `js/blok-varlik.js` | Blok Atölyesi'nin kendi çizdiğimiz kukla ve dekor kütüphanesi (SVG veri adresleri; Scratch'in görsellerinden alınmadı) |
 | `js/blockly/` | Blockly 12.5.1 (Apache-2.0, `LICENSE`, `KAYNAK.txt`); blok düzenleyici. Sitenin içinde, dış servise bağlı değil |
@@ -981,12 +981,13 @@ yoksa Öğrenciler.
   tutulmaz. Düğme profili yeni sekmede açar ve adı kopyalar (hazır `.sb3`
   dosyaları için). Veritabanı değişikliği yoktur.
 
-### 6.6.0 Gerçek Scratch düzenleyicisi (deneme, `scratch3/`)
+### 6.6.0 Gerçek Scratch düzenleyicisi (`scratch3/`)
 
-- **Neden (2026-12-22)**: Fettah "birebir gerçek Scratch gibi olsun" dedi ve bu yolu denemeyi seçti. Kendi atölyemiz
-  (6.6.1) olduğu gibi duruyor; öğrenci portfolyo Atölye sekmesinde **Blok Atölyesi / Gerçek Scratch (deneme)**
-  arasında geçer (`S.motor`, tarayıcıda `da_motor`). Öğretmen `scratch.html`'de de aynı seçimle aynı sayfada açar
-  (`initScratchOgretmen` → `motorSec`, tarayıcıda `da_motor_ogt`; Fettah'ın isteği: yeni sekmede değil sayfanın içinde).
+- **Neden (2026-12-22)**: Fettah "birebir gerçek Scratch gibi olsun" dedi, bu yolu denedi ve aynı gün "gerçek Scratch
+  blok atölyesi yerine geçsin, blok atölyesini kaldıralım" dedi. Artık öğrenci Atölye sekmesinde ve öğretmen
+  `scratch.html`'de yalnız gerçek Scratch açılır (sayfanın içinde, yeni sekmede değil); seçici kaldırıldı.
+  `blok.html` dosyası silinmedi: yalnız eski `.blok` projelerin oynatılması ve "Devam et"i için duruyor
+  (2026-12-22'de veritabanında 14 proje vardı, hepsi `.sb3`, `.blok` proje 0; hiçbir kayıt silinmedi).
 - **Kaynak**: Scratch Vakfı'nın kendi derlediği düzenleyici, `scratchfoundation/scratch-editor` gh-pages dalı
   `develop/scratch-gui` (npm bu ortamdan kapalı olduğu için kaynaktan derlenmedi). Lisans GNU AGPL-3.0: değiştirilmiş
   hâlinin kodu herkese açık olmalı; depo açık. Ayrıntı `scratch3/OKU.md`.
@@ -996,12 +997,14 @@ yoksa Öğrenciler.
   Nano, Tera, Giga çıkar (41 kayıt); `onVmInit` içinde `window.daScratchVM` açılır; yalnız Türkçe/İngilizce eğitim
   resimleri kalır. `index.html` menü logosunu bizimkiyle değiştirir (MutationObserver), logoya tıklamayı durdurur,
   `window.Scratch3Api` (kaydet → sb3 Blob, ac(ArrayBuffer), degistiMi, kaydedildi) verir ve üst sayfada
-  `daScratch3Hazir(api)` çağırır.
+  `daScratch3Hazir(api)` çağırır. Portfolyoda gömülüyken (üst sayfada `daScratch3Kaydet` varsa) Dosya menüsündeki
+  "Bilgisayarına kaydet" yazısı **💾 Portfolyoma kaydet** olur ve tıklayınca (ya da Ctrl/Cmd+S) proje doğrudan
+  portfolyoya/galeriye kaydedilir; öğretmen sayfasında menü olduğu gibi kalır (bilgisayara indirir).
 - **Portfolyo** (`js/ogrenci.js`): `sc3Kaydet` projeyi `.sb3` (tür `sb3`, `ozet.uygulama = 'scratch3'`, Kodlama dersi
   olmayanda `ek_ogrenme`) olarak `ogr_proje_kaydet` ile saklar; ilk kayıttan sonra düğme "Üstüne Kaydet" olur.
   Sayfa yeniden çizilince iframe yeniden yüklendiği için değişiklik varsa 10 sn'de bir bellekte yedek (`S.sc3Yedek`)
   alınır ve yeniden yüklenince açılır; kaydetmeden çıkarken tarayıcı uyarır. Galerideki `.sb3` projede "Devam et"
-  sorar: sitede düzenleyicide aç ya da indir.
+  sormadan sitedeki Scratch'te açar; sonraki kayıt aynı projenin üstüne yazar.
 - **Bilinen sınırlar**: düzenleyici ~17 MB `gui.js` + parçalar (toplam ~70 MB klasör, ilk açılış yavaş); hazır
   kukla/dekor/ses görselleri çalışırken `assets.scratch.mit.edu`'dan gelir (belediye ağında engellenirse kütüphane
   boş görünür); çalışma tarayıcıda kendiliğinden saklanmaz; gerçek tarayıcıda ve telefonda henüz denenmedi.
