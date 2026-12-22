@@ -1199,15 +1199,41 @@
       bilgiTazele(true);
     }
     var ks = $('ba-kilikler');
+    if (!$('ba-kl-liste')) ks.innerHTML = '<div class="ba-kl-liste" id="ba-kl-liste"></div><div class="ba-kl-duzen" id="ba-kl-duzen"></div>';
     var liste = sahneMi ? proje.sahne.dekorlar : h.kilikler, secIdx = sahneMi ? proje.sahne.dekor : h.kilik;
-    ks.innerHTML = '<b class="ba-kb">' + (sahneMi ? 'Dekorlar' : 'Kılıklar') + '</b>' + liste.map(function (c, i) {
+    $('ba-kl-liste').innerHTML = liste.map(function (c, i) {
       return '<div class="ba-kilik' + (i === secIdx ? ' on' : '') + '" data-kilik="' + i + '" role="button" tabindex="0" title="' + hx(c.ad) + '">' +
-        kilikOnizleme(c.src) + '<span>' + (i + 1) + '. ' + hx(c.ad) + '</span>' +
+        '<em>' + (i + 1) + '</em>' + kilikOnizleme(c.src) + '<span>' + hx(c.ad) + '</span>' +
         (liste.length > 1 ? '<button type="button" class="ba-sil" data-kilik-sil="' + i + '" aria-label="Sil">×</button>' : '') + '</div>';
     }).join('') +
-      '<button type="button" class="ba-kilik ba-ekle" data-a="kilik-ekle"><b>+</b><span>Kütüphane</span></button>' +
-      '<button type="button" class="ba-kilik ba-ekle" data-a="kilik-yukle"><b>⤒</b><span>Resim yükle</span></button>';
+      '<div class="ba-kl-ekle">' +
+      '<button type="button" class="ba-yuvarlak" data-a="kilik-ciz" title="' + (sahneMi ? 'Yeni dekor çiz' : 'Yeni kılık çiz') + '" aria-label="Çiz">🖌</button>' +
+      '<button type="button" class="ba-yuvarlak" data-a="kilik-ekle" title="Kütüphaneden seç" aria-label="Kütüphane">🔍</button>' +
+      '<button type="button" class="ba-yuvarlak" data-a="kilik-yukle" title="Bilgisayardan resim yükle" aria-label="Resim yükle">⤒</button></div>';
+    boyaGuncelle();
   }
+  /* Çizim düzenleyicisi (js/blok-boya.js): seçili kılığı ya da dekoru açar; çizildikçe kılığa yazar. */
+  var boya = null, boyaSon = null;
+  function boyaGuncelle() {
+    if (SEKME !== 'kilik' || !window.BlokBoya) return;
+    var h = hedefBul(E.secili); if (!h) return;
+    var sahneMi = h === proje.sahne, liste = sahneMi ? h.dekorlar : h.kilikler, idx = sahneMi ? h.dekor : h.kilik, c = liste[idx];
+    if (!c) return;
+    var anahtar = E.secili + ':' + idx;
+    if (boya && boya.anahtar === anahtar && boya.dekor === sahneMi && c.src === boyaSon) return;
+    boyaSon = c.src;
+    if (boya && boya.dekor === sahneMi) { boya.anahtar = anahtar; boya.hedef = E.secili; boya.idx = idx; boya.api.yukle(c.src); return; }
+    if (boya) boya.api.kapat();
+    boya = { anahtar: anahtar, dekor: sahneMi, hedef: E.secili, idx: idx };
+    boya.api = window.BlokBoya.ac({ kok: $('ba-kl-duzen'), src: c.src, dekor: sahneMi, degisti: function (png) {
+      var hh = hedefBul(boya.hedef); if (!hh) return;
+      var l = hh === proje.sahne ? hh.dekorlar : hh.kilikler; if (!l[boya.idx]) return;
+      l[boya.idx].src = png; boyaSon = png;
+      arayuz(); E.degisti();
+    } });
+  }
+  var BOS_KILIK = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"/>');
+  var BOS_DEKOR = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#fff"/></svg>');
   /* Kod / Kılıklar sekmesi: kılıklar sol alanı doldurur, kod gizlenir */
   var SEKME = 'kod';
   function sekmeSec(s) {
@@ -1218,6 +1244,7 @@
     var ka = $('ba-kilikler'); if (ka) ka.hidden = SEKME !== 'kilik';
     $('ba').classList.toggle('kilik-sekme', SEKME === 'kilik');
     if (SEKME === 'kod') setTimeout(function () { Blockly.svgResize(E.ws); }, 30);
+    else boyaGuncelle();
   }
   function bilgiTazele(zorla) {
     var h = hedefBul(E.secili); if (!h || h === proje.sahne) return;
@@ -1246,6 +1273,7 @@
     if (tur === 'kukla') {
       $('ba-modal-baslik').textContent = 'Kukla seç';
       l = V.KUKLALAR.map(function (k, i) { return '<button type="button" class="ba-sec" data-kukla-ekle="' + i + '">' + kilikOnizleme(k.kilikler[0].src) + '<span>' + hx(k.ad) + '</span></button>'; }).join('') +
+        '<button type="button" class="ba-sec" data-a="kukla-ciz"><b class="ba-buyukarti">🖌</b><span>Kendin çiz</span></button>' +
         '<button type="button" class="ba-sec" data-a="kukla-yukle"><b class="ba-buyukarti">⤒</b><span>Resimden kukla</span></button>';
     } else if (sahneMi) {
       $('ba-modal-baslik').textContent = 'Dekor seç';
@@ -1438,6 +1466,17 @@
         case 'kukla-yukle': kutuphaneKapat(); resimSec('kukla'); break;
         case 'kilik-ekle': kutuphane(E.secili === SAHNE_HEDEF ? 'dekor' : 'kilik'); break;
         case 'kilik-yukle': resimSec('kilik'); break;
+        case 'kilik-ciz': {
+          var sm = h === proje.sahne, l = sm ? h.dekorlar : h.kilikler;
+          l.push({ ad: benzersizAd(sm ? 'dekor' + (l.length + 1) : 'kılık' + (l.length + 1), l.map(function (x) { return x.ad; })), src: sm ? BOS_DEKOR : BOS_KILIK });
+          if (sm) h.dekor = l.length - 1; else h.kilik = l.length - 1;
+          arayuz(); E.degisti(); break;
+        }
+        case 'kukla-ciz': {
+          kutuphaneKapat();
+          kuklaEkle({ ad: 'Kukla', kilikler: [{ ad: 'kılık1', src: BOS_KILIK }] }, 'Çizimim');
+          sekmeSec('kilik'); break;
+        }
         case 'modal-kapat': kutuphaneKapat(); break;
         case 'kukla-cogalt': {
           E.kaydet();

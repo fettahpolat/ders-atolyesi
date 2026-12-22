@@ -1947,7 +1947,7 @@ def build_blok():
         <button type="button" class="on" role="tab" data-a="sekme" data-s="kod"><span class="ba-sk-ikon">⌨</span>Kod</button>
         <button type="button" role="tab" data-a="sekme" data-s="kilik" id="ba-sekme-kilik"><span class="ba-sk-ikon">🖌</span><span id="ba-sekme-kilik-ad">Kılıklar</span></button>
       </div>
-      <div class="ba-kod"><div class="ba-kat" id="ba-kat" role="tablist" aria-label="Blok kategorileri"></div><div id="ba-blockly"></div><div class="ba-kilik-alan ba-izgara" id="ba-kilikler" hidden></div></div>
+      <div class="ba-kod"><div class="ba-kat" id="ba-kat" role="tablist" aria-label="Blok kategorileri"></div><div id="ba-blockly"></div><div class="ba-kilik-alan" id="ba-kilikler" hidden></div></div>
     </div>
     <aside class="ba-sag">
       <div class="ba-sahne-ust">
@@ -1984,6 +1984,7 @@ def build_blok():
 <script src="js/blockly/blockly_compressed.js"></script>
 <script src="js/blockly/tr.js"></script>
 <script src="js/blok-varlik.js"></script>
+<script src="js/blok-boya.js"></script>
 <script src="js/blok.js"></script>
 </body>
 </html>
@@ -2487,7 +2488,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

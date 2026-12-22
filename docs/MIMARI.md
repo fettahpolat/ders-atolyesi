@@ -998,6 +998,13 @@ yoksa Öğrenciler.
   [renkli daire seçici] yap, rengi değiştir (gökkuşağında kaydırır), kalınlığı yap/değiştir. Kalem katmanı
   `kalemTuval` (960×720) dekorun üstünde, kuklaların altında çizilir; `R.git` kalem aşağıdaysa çizgi çeker. Kalem
   durumu çalışma anına aittir, projeye kaydedilmez; proje açılınca katman temizlenir; kopya kalemi devralır.
+- **Çizim düzenleyicisi (2026-12-22)**: istek kutusundaki "kendi karakterini tasarlama" önerisi için. Kılıklar
+  (sahnede Dekorlar) sekmesi solda kılık listesi (`#ba-kl-liste`; 🖌 çiz, 🔍 kütüphane, ⤒ resim yükle), sağda
+  `js/blok-boya.js` (`BlokBoya.ac`): fırça, silgi, doldur, çizgi, daire, dikdörtgen, yazı; dolgu/kenar rengi (hazır
+  renkler + renk/doygunluk/parlaklık kaydırıcıları, "renk yok"), kalınlık, geri/ileri al (Ctrl+Z). Çizim 960×720
+  tuvalde, sonuç 1 kat PNG; kuklada boş kenarlar merkezden eşit kırpılır (kukla yerinden kaymaz), dekor 480×360.
+  Her çizgiden sonra kılığa yazılır (`boyaGuncelle`, `boyaSon` ile kendi yazdığını yeniden yüklemez). Kukla
+  seçiminde "Kendin çiz" boş kuklayla Kılıklar sekmesini açar.
 - **Oynatıcı** (`blok.html?oynat=1`): yalnız sahne, bayrak ve durdur; tarayıcıya yazmaz (`OYNAT`), hazır olunca üst
   sayfada `daBlokOynatHazir(api)` çağrılır (öğrencinin proje sayfası, 6.22). `BlokAtolye.kapak()` sahnenin 200×150
   JPEG küçük resmini verir (portfolyo kapağı).
