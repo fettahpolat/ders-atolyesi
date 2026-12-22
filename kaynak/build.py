@@ -84,13 +84,9 @@ def header(depth=0, crumbs=None):
 </header>"""
 
 def foot(depth=0):
-    p = "../" * depth
-    logo = (f'<img class="flogo" src="{p}{SITE["logo"]}" alt="{esc(SITE["logo_alt"])}">'
-            if SITE.get("logo") else "")
+    """Altbilgi: logo yok, yalnız hazır yazı. Yazılım geliştirici panelden değiştirince
+    js/site.js daAltbilgi içeriği yerinde yeniler (docs/MIMARI.md 6.23)."""
     return f"""<footer class="foot">
-  {logo}
-  {f'<span class="fname">{esc(SITE["mayor"])}</span>' if SITE.get("mayor") else ""}
-  {f'<span class="ftitle">{esc(SITE["mayor_title"])}</span>' if SITE.get("mayor_title") else ""}
   <span class="fsub">{esc(SITE['subtitle'])}</span>
 </footer>"""
 

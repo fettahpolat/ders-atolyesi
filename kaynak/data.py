@@ -11,8 +11,9 @@ yalnizca Supabase girisiyle, veritabanindan okunur.
 SITE = {
     "title": "Ders Atölyesi",
     "owner": "Fettah Polat",      # sitede gorunmuyor, ic kayit
-    "subtitle": "Küçükçekmece Belediyesi · Çocuk Üniversitesi ve Bilgi Evleri",
-    "logo": "assets/cocuk-universitesi.png",
+    # Altbilginin hazır yazısı. Logo, yazı ve bağlantılar panelden gelir (Yazılım
+    # geliştirici > Altbilgi, docs/MIMARI.md 6.23); kayıt yoksa yalnız bu yazı görünür.
+    "subtitle": "Çocuk Üniversitesi ve Bilgi Evleri",
     "logo_mark": "assets/cocuk-universitesi-mark.png",
     "logo_color": "#004891",
     "logo_alt": "Çocuk Üniversitesi",

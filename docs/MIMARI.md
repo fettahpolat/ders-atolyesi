@@ -113,7 +113,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
 | `.github/workflows/yayin.yml` | Otomatik yayın ve haftalık bağlantı denetimi |
-| `assets/cocuk-universitesi.png`, `-mark.png` | Çocuk Üniversitesi logosu (altbilgi 240px, başlık 120px yükseklik; kaynak şeffaf PNG'den kırpılıp küçültüldü). Logo `data.py` SITE'tan gelir; başkan adı alanı boşsa altbilgide yazılmaz |
+| `assets/cocuk-universitesi.png`, `-mark.png` | Çocuk Üniversitesi logosu (240px ve 120px yükseklik; kaynak şeffaf PNG'den kırpılıp küçültüldü). `-mark` başlıkta, sol menüde ve yükleniyor ekranında (`data.py` SITE `logo_mark`); büyük olan 2026-12-22'den beri sayfada kullanılmaz (altbilgide logo yok) |
 | `assets/tasarim-12-video.mp4`, `assets/tasarim-12-tinkercad.mp4` | Tasarım Oturum 12 videoları (45 sn, 1280×720, sessiz, altyazılı; Türkçe seslendirme sunucusuna buradan erişilemediği için ses yok, altyazı öğretmen ya da öğrenci tarafından okunur) |
 | `assets/tasarim-NN-video.mp4`, `assets/tasarim-NN-tinkercad.mp4` (13+) | Tasarım 13 ve sonrası: hikâye videosu (tahtada) ve Tinkercad videosu (öğrenci sayfasında); 45 sn, 1280×720, sessiz, altyazılı |
 | `docs/MIMARI.md` | Bu belge |
@@ -1690,6 +1690,12 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-22** · **Altbilgi logosu ve belediye adı kaldırıldı** (Fettah'ın isteği 2026-12-21): altbilgide logo yok,
+  yalnız `SITE["subtitle"]` ("Çocuk Üniversitesi ve Bilgi Evleri"); sol menünün üstünde yalnız "Ders Atölyesi". Belediyenin adı
+  `kaynak/data.py`, `js/site.js`, `README.md` ve `16_tanitim.sql` başlangıç metninden çıkarıldı; yeni metinlere yazılmaz.
+  Üst çubuk ve menüdeki Çocuk Üniversitesi simgesi durur. Ders içeriğindeki ilçe adı (Tasarım 25) ve "belediye başkanı olsan"
+  sorusu (Tasarım 23) konunun parçasıdır, değişmedi.
 
 - **2026-12-21** · **Öğretmen müfredatı, konu kaynakları, öğretmen soruları, işledim tiki; Rolüm açılır menü ve Şef'in
   Öğrenci rolü** (Fettah'ın isteği 2026-12-21; `supabase/30_ogretmen_mufredati.sql` (canlıya onayla), `js/mufredat.js`,

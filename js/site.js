@@ -574,7 +574,7 @@ function daYanCiz() {
     document.body.classList.add('yanli');
   }
   yan.innerHTML = '<a class="yan-marka" href="' + kok + 'index.html">' + (logo && logo.querySelector('img') ? '<img src="' + logo.querySelector('img').getAttribute('src') + '" alt="">' : '') +
-    '<span><b>Ders Atölyesi</b><small>Küçükçekmece Belediyesi</small></span></a><nav class="yan-nav">' + h + '</nav>' + alt;
+    '<span><b>Ders Atölyesi</b></span></a><nav class="yan-nav">' + h + '</nav>' + alt;
   daYanSay(DA_YAN.sayac);
 }
 function kokYan() { return daKok(); }

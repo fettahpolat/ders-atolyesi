@@ -48,7 +48,7 @@ create table if not exists public.tanitim_bolumleri (
 
 insert into public.tanitim_bolumleri (kod, ad, aktif, sira, baslik, metin) values
   ('karsilama', 'Karşılama',          true,  10, 'Ders Atölyesi',
-   'Küçükçekmece Belediyesi bilgisayar atölyelerinde verilen derslerin sunumları, etkinlikleri ve öğrenci çalışmaları.'),
+   'Bilgisayar atölyelerinde verilen derslerin sunumları, etkinlikleri ve öğrenci çalışmaları.'),
   ('video',     'Tanıtım videosu',    false, 20, 'Atölyemizi tanıyın', null),
   ('gorseller', 'Görseller',          false, 30, 'Atölyeden kareler', null),
   ('basarilar', 'Başarılar',          false, 40, 'Başarılarımız', null),

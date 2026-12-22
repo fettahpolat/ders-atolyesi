@@ -2,7 +2,7 @@
 
 > Sistemin mimarisi, yetkiler, veritabanı ve yayın adımları: **[docs/MIMARI.md](docs/MIMARI.md)**
 
-Küçükçekmece Belediyesi Çocuk Üniversitesi ve Bilgi Evleri ders materyalleri.
+Çocuk Üniversitesi ve Bilgi Evleri ders materyalleri.
 
 ### Çocuk Üniversitesi Dersleri
 - **Tasarım Odaklı Düşünme** (5. sınıf) — 34 oturum

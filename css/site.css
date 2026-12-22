@@ -260,7 +260,7 @@ button.tlink.on{border-color:var(--ink);color:var(--ink);font-weight:600}
 .ftitle{font-size:14px;color:var(--ink2);margin-top:-4px}
 .foot .fsub{margin-top:5px;padding-top:9px;border-top:1px solid var(--line);min-width:230px;text-align:center}
 
-/* ---------- belediye logosu ---------- */
+/* ---------- logo ---------- */
 .hlogo{height:30px;width:auto;display:block}
 .foot .flogo{height:62px}
 .foot .fname{margin-top:4px}
