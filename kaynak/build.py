@@ -1058,6 +1058,15 @@ def anlama_kutu(skey):
 
 ANLAMA_JS = '<script src="js/anlama.js"></script><script>daAnlamaKur();</script>'
 
+# ------------------------------------------------------------------ KONU KAYNAKLARI (SQL 33, js/kaynak.js)
+
+def kaynak_panel(skey):
+    """Öğretmenin Müfredat'ta bu konuya eklediği kaynaklar. Boş ve gizli gelir; js/kaynak.js yalnız giriş yapmış
+    öğrenciye (kendi şubesinin öğretmeninin kaynakları) ya da öğrenci görünümündeki personele doldurup açar."""
+    return f'<section class="panel konu-kaynak" id="konu-kaynak" data-konu="{skey}" hidden></section>'
+
+KAYNAK_JS = '<script src="js/kaynak.js"></script><script>daKonuKaynak();</script>'
+
 # ------------------------------------------------------------------ KONU SINAVI (SQL 28, js/sinav.js)
 
 def sinav_kutu(skey):
@@ -1126,7 +1135,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -1160,7 +1169,7 @@ def build_session(skey):
     if skey in ANLAMA and skey not in STUDENT:
         extra_js += ANLAMA_JS
     return page(f"Oturum {d['no']} · {d['title']}", body,
-                script='<script>initLinks();initFlow();</script>' + extra_js)
+                script='<script>initLinks();initFlow();</script>' + KAYNAK_JS + extra_js)
 
 def slide_label(s):
     k = s["kind"]
@@ -2491,7 +2500,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/kaynak.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

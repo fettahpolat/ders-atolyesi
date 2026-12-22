@@ -1950,3 +1950,14 @@ tr.kaldirildi td{color:var(--mut)}
 .motor-sec button.on { background: #fff; color: #1d4ed8; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .motor-sec small { font-weight: 500; color: #b45309; margin-left: 3px; }
 #sc3-durum { font-weight: 600; color: #15803d; }
+
+/* ---------- Konu kaynakları: öğretmenin eklediği kaynaklar öğrencinin konu sayfasında (SQL 33, MIMARI 6.18.1) ---------- */
+.konu-kaynak .kk-liste{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.konu-kaynak .kk-liste>li{display:flex;gap:12px;align-items:baseline;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.konu-kaynak .kk-liste>li.kk-dosya{align-items:flex-start}
+.konu-kaynak .kk-tur{flex:0 0 auto;min-width:74px;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink2)}
+.konu-kaynak .kk-liste a{color:var(--ac,var(--ink));font-weight:600;text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+.konu-kaynak .kk-govde{flex:1;min-width:0}
+.konu-kaynak .kk-medya{margin-top:8px}
+.konu-kaynak .kk-medya img,.konu-kaynak .kk-medya video{display:block;max-width:100%;max-height:420px;border-radius:6px;border:1px solid var(--line);background:#f4f4f4}
+.konu-kaynak .kk-medya .note{margin:0}

@@ -113,6 +113,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `anlama.json` | `build.py` çıktısı: konu kontrolü içeriği ve her konunun kontrol adresi (öğretmen raporu ve portfolyo okur) |
 | `sinav.html` | `build.py` çıktısı: konu sınavı sayfası (`?k=<oturum kodu>`), içinde soru yok; sorular sınav sırasında RPC ile birer birer gelir |
 | `supabase/32_altbilgi.sql` | **Canlıda değil** (Fettah'ın onayını bekliyor). Altbilgi: tek satırlık `altbilgi` tablosu, herkese açık `altbilgi` logo kovası (1 MB, png/jpg/webp), `altbilgi_yoneticisi()` (yalnız `gelistirici` yetkisi), RPC `altbilgi_kaydet`, `altbilgi_sifirla`; tanıtım karşılama yazısından belediye adını çıkarır (yalnız başlangıç metni duruyorsa) (6.23). 31 başka işe ayrıldı |
+| `supabase/33_ogrenci_konu_kaynaklari.sql` | **Canlıda değil** (Fettah'ın onayını bekliyor). Öğretmenin konu kaynakları öğrencinin konu sayfasında: `ogr_konu_kaynaklari` (öğrenci jetonu), `ogt_ogrenci_konu_kaynaklari` (öğrenci görünümü), sunucu işlevi için `ogr_kaynak_dosya` / `ogt_kaynak_dosya`; iç `kaynak_ogrenciye_acik`, `konu_kaynaklari_ogrenci`. Tablo değişmez, yalnız işlev eklenir (6.18.1) |
+| `supabase/functions/mufredat-dosya/index.ts` | **Yayında değil** (33 ile birlikte onay bekliyor). Sunucu işlevi (Deno, `verify_jwt` kapalı): yüklenen resim/videoya 1 saatlik imzalı bağlantı; kuralı 33'teki RPC'ler denetler (6.18.1) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -550,8 +552,10 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` (31 başka işe ayrıldı).
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo), **canlıda değil**, Fettah'ın onayını bekliyor. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
+
+33 yazıldı (2026-12-22, öğretmenin konu kaynakları öğrencinin konu sayfasında), **canlıda değil**, sunucu işlevi `mufredat-dosya` ile birlikte Fettah'ın onayını bekliyor. Canlıda bu adlarda işlev yok, sunucu işlevi yok (kontrol 2026-12-22). Yerel Postgres 16'da 01–30 üstüne 33 iki kez çalıştı, 30'un 77 kontrollük denemesi 33'ten sonra da geçti. Deneme (28 kontrol, geri alınan işlemde): S1 öğrencisi kendi öğretmeninin 3 kaynağını görür, S2 öğrencisi yalnız kendi öğretmeninin kaynağını görür (S1 öğretmeninin "herkes" işaretli kaynağı dahil gelmez); dosya yolu öğrenciye gitmez; başka dersin konusu, kaynağı olmayan konu boş; süresi biten, uydurma ve boş jeton, pasif öğrencinin jetonu reddedilir; anon ve girişli öğretmen `ogr_kaynak_dosya`'yı çağıramaz, anon personel ve iç işlevleri çağıramaz; sunucu rolü kendi şubesinin öğrencisi için yolu alır, başka şubenin öğrencisi, dosyasız kaynak ve ek hafta kaynağı için alamaz; öğretmen kendi öğrencisinin görünümünde aynı listeyi ve dosyayı alır, başka şubenin öğrencisininkini alamaz, ilgisiz öğretmen göremez; modül kapalıyken liste boş ve dosya verilmez; silinen kaynak öğrenciden de kalkar. Sayfa (jsdom, 16 kontrol): girişsiz ziyaretçide istek yok, kutu gizli; jetonla liste, bağlantı yeni sekmede, başlık kaçışlı, http(s) olmayan bağlantı çizilmez; dosya sunucu işlevinden imzalı bağlantıyla resim/video olur, reddedilirse kısa not; jeton bitince ve liste boşken kutu gizli; öğrenci görünümünde personel oturumu bilinince personel RPC'si, dosya isteğinde jeton yok.
 30 yazıldı (2026-12-21, öğretmen müfredatı, kaynaklar, öğretmen soruları, işledim tiki) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-22 06:10 UTC civarı, migration 30_ogretmen_mufredati). Canlı kontrol: uygulamadan önce değiştirilen 11 işlevin gövdesi yerel 01–29 ile aynıydı (md5); sonra 25 işlevin gövdesi yereldeki 30 ile aynı; eski `mufredat_getir(uuid,uuid)` ve `mufredat_olustur(uuid,uuid,boolean)` kalktı; 10 şube, 132 öğrenci, 10 yoklama, 63 kazanım, 1033 soru aynen; 10 şubenin `takvim_durumu` çıktısı birebir aynı (md5); `mufredat` kovası özel, 50 MB, 3 depolama kuralı; yeni tablolarda RLS açık, anon ve authenticated doğrudan okuyamaz, anon yeni RPC'leri çağıramaz, `sinav_soru_ogrenciye` authenticated'a kapalı, öğrenci sınav işlevleri jetonla yine açık. Geri alınan canlı denemede gerçek bir öğretmen kendi müfredatını açtı (34 hafta, ana müfredattan), şubesi bu listeye geçti, plan haftaları ve tarihleri aynı kaldı (yalnız `mufredat`, `plan_sira` işaretleri eklendi), YouTube kaynağı, soru ve işledim tiki ekledi; kurum listesi olmadığından kurum listesine yazamadı; anon göremedi; sonra hiçbir deneme verisi, işlem kaydı ya da dosya kalmadı. Yerel Postgres 16'da 01–29 sırayla, 30 iki kez çalıştı; 30'dan önce ve sonra iki şubenin `takvim_durumu` çıktısı birebir aynı (md5, biri kurum müfredatlı, biri ek haftalı). Deneme (77 kontrol, geri alınan işlemde): öğretmen kendi müfredatını açar (kurum listesi kapalı ve ek haftasıyla kopyalanır), ikinci kez açamaz; kendi şubesi bu listeyle, başka öğretmenin şubesi eski listeyle ilerler; başka öğretmen, zümre başkanı ve koordinatör değiştiremez, silemez (yönetici salt okur, öğretmen göremez); dersi vermeyen açamaz, göremez; boş müfredat başlatılır; YouTube olmayan adres, http olmayan bağlantı, başka dersin oturumu, iki konu birden, başkasının klasöründeki dosya, site türüne dosya reddedilir; herkese açık olmayan kaynağı başka öğretmen görmez, açılınca görür, zümre başkanı hepsini görür; depoya yalnız kendi klasörüne yükler, başkasının dosyasını yalnız kaynağı görürse okur, anon okuyamaz; öğretmen sorusu 101. sırada, yalnız kendi şubesinin öğrencisinin sınavına girer (T1 öğrencisi 1 soruyla sınava girer, T2 öğrencisi giremez); tek şık, aralık dışı doğru, vermediği dersin konusu reddedilir; cevaplanmış soru değişince eskisi pasif olur, cevaplanmamış silinir; işledim tiki tek kayıt, başka dersin konusu ve olmayan ek hafta reddedilir, başka öğretmen kaldıramaz, koordinatör görür, ilgisiz öğretmen görmez; kendi müfredatı silinince plan ilk hâline döner; modül kapalıyken yazma durur ve plan ana müfredata döner; anon RPC'leri ve tabloları kullanamaz.
 29 yazıldı (2026-12-21) ve Fettah'ın onayıyla **canlıya uygulandı** (2026-12-21 22:05 UTC, migration 29_cevrimici_mesaj_guvenligi). Canlıda 18 fonksiyonun gövdesi yerelde denenen sürümle aynı (yorum satırları hariç md5 eşleşti); öğrenci, profil, takvim olayı ve arkadaş mesajı sayıları değişmedi; güvenlik denetimindeki iki arama yolu bulgusu kapandı. Yerel Postgres 16'da 01–28 sırayla, 29 üç kez çalıştı; deneme (60 kontrol, geri alınan işlemde): küfür filtresi (tam söz, 0/1/3/@ yazımı, aralıklı ve noktalı yazım, büyük İ/I) yakalar, "sıkıcı, sıktı, yaramaz, mal, it, amin" gibi normal sözlere takılmaz; Scratch/Tinkercad bağlantısı geçer, başka bağlantı ve arkadaşa telefon numarası engellenir; .exe'nin resim adıyla gönderilmesi, çift uzantı, JavaScript'li PDF, makrolu Word, sahte .sb3, bozuk base64 reddedilir, gerçek png/pdf/docx/sb3/txt geçer; nabız ve çevrimiçi (3 dk, çıkışta düşer); öğrenci yalnız kendi sınıfının çevrimiçisini görür; engellenen mesaj kaydedilir, gönderilmez; öğretmen öğrenciler arası mesajları ve engel kaydını göremez, zümre başkanı yalnız kendi zümresindekini görür ve kaldırır, koordinatör göremez; öğretmen kendi şubesinin, zümre başkanı zümresinin çevrimiçi listesini görür, koordinatör görmez; anon iç işlevleri, tabloyu ve personel işlevlerini kullanamaz; zümre başkanı takvim yöneticisidir.
 28 canlıda (2026-12-21, Fettah'ın onayıyla, "Uygula"). Yerel Postgres 16'da 01–27 sırayla, 28 iki kez çalıştı; deneme (36 kontrol, geri alınan işlemde): konu işlenmeden sınav açılmaz, işlenince açılır; 10 soru gelir, soruda doğru şık yok; sayfa yenilenince aynı soru ve süre; yarım deneme sürer; başkasının denemesi açılmaz; doğru cevap 500-1000 puan, yanlış ve süre bitti 0, ikinci cevap sonucu değiştirmez, gösterilmeyen soru cevaplanmaz, geç cevap (30 sn + 2,5 sn sonra) sayılmaz; 8/10 sonuç ve portfolyo özeti doğru; yeni deneme 2. olur; öğretmen kendi şubesini, soru istatistiğini ve önizlemeyi görür, başka şubeyi ve vermediği dersin sorularını göremez; anon ve authenticated tabloları okuyamaz, anon iç işlevleri ve personel işlevlerini çağıramaz; modül kapalıyken sınav açılmaz. Canlıda: işlevlerin tanımı yereldekiyle aynı (md5; `ogr_sinav_basla`'da yalnız bir yorum satırı eksik). Sorular: öğretmen notlarındaki Kahoot soruları sunucuda `ogretmen_notlari.icerik`ten kopyalandı (35 konu, yerel gizli dosyayla md5 aynı), ek sorular gizli dosyadan; toplam 73 konu, 1017 soru (aynı gün robotik ekiyle 1033), md5 gizli `28_sinav_sorulari.sql` ile aynı. Geri alınan canlı denemede gerçek bir öğrenciye geçici jetonla sınav başladı, 10 soru cevaplandı (soruda doğru şık yoktu), sonuç ve puan doğru; anon tabloyu, önizlemeyi ve iç işlevi kullanamadı; şubenin öğretmeni 14 öğrenciyi, soru istatistiğini ve önizlemeyi gördü, tabloyu doğrudan okuyamadı. Sonra deneme verisi ve jeton kalmadı; 132 öğrenci, 10 şube, 10 yoklama, 3 konu kontrolü kaydı aynen.
@@ -1265,6 +1269,25 @@ yoksa Öğrenciler.
 - Hiçbir şey kaydedilmez: slayt değişince silinir (önceki kalem gibi). Kapat yalnız gizler, aynı slaytta yeniden açınca
   çizim durur. Tam ekrana geçince çizim slaytla birlikte ölçeklenir.
 
+### 6.18.1 Konu kaynakları öğrencinin konu sayfasında (33, `js/kaynak.js`, sunucu işlevi `mufredat-dosya`)
+
+Fettah'ın isteği (2026-12-22): "Evet, öğrenci görsün". Öğretmenin Müfredat'ta bir konuya eklediği kaynaklar o öğretmenin
+şubesindeki öğrenci oturum sayfasını (`<kod>.html`) açınca "Öğretmeninin eklediği kaynaklar" kutusunda görünür. Tahta ve
+adım adım öğrenci sayfası bu işin dışında.
+
+- **Kural** (`kaynak_ogrenciye_acik`): kaynak bir oturuma bağlı, oturumun dersi öğrencinin şubesinin dersi, kaynağı ekleyen
+  o şubenin öğretmeni, öğrenci aktif, müfredat modülü açık. Öğretmenin "yalnız ben / herkes" işareti öğrenciyi etkilemez:
+  başka öğretmenin herkese açık kaynağı öğrenciye gelmez. Ek haftaya (oturumsuz) bağlı kaynak konu sayfasında yok.
+- **Sayfa**: `build.py` `kaynak_panel` boş ve gizli `<section id="konu-kaynak" data-konu="<kod>">` koyar, `js/kaynak.js`
+  `daKonuKaynak()` doldurur. Öğrenci (`da_ogr_token`) → `ogr_konu_kaynaklari`; öğrenci görünümündeki personel → `dahazir`
+  sonrası `ogt_ogrenci_konu_kaynaklari`; girişsiz ziyaretçi ve normal öğretmen için istek atılmaz, kutu gizli kalır.
+  Liste boşsa, jeton bitmişse ya da 33 yoksa kutu gizli kalır. Bağlantılar yeni sekmede (`noopener noreferrer`); yalnız
+  http(s). Görünüm kurumsal: tür etiketi (YouTube, Site …) ve bağlantı, emoji yok.
+- **Yüklenen dosya**: `mufredat` kovası özel, öğrencinin Supabase hesabı yok. Liste dosya yolunu vermez, yalnız `dosya: true`.
+  Sayfa `mufredat-dosya` sunucu işlevine `{token, kaynak}` (görünümde `{ogrenci, kaynak}` + personel oturumu) gönderir;
+  işlev `ogr_kaynak_dosya` / `ogt_kaynak_dosya` ile kuralı denetler, uygunsa 1 saatlik imzalı bağlantı döner. Resim `<img>`,
+  video `<video controls>` olarak gösterilir. `ogr_kaynak_dosya` yalnız `service_role`'e açık.
+
 ### 6.19 Öğrenci oturum süresi: en çok 50 dakika (2026-12-20, `js/site.js`, `js/ogrenci.js`, 27)
 
 - **Giriş anı**: `ogrenci.js` PIN girişi başarılı olunca `localStorage.da_ogr_bas`
@@ -1593,7 +1616,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   yalnız jpg/png/webp/gif/mp4/webm. Dosya imzalı bağlantıyla (1 saat) gösterilir. Kim ekler: `ders_icerik_ekler_mu` (dersi
   veren, zümrede mufredat_yonet / katalog_duzenle, tam yetkili). Kim görür: `kaynagi_gorur_mu` (ekleyen, tam yetkili,
   zümresini gören, `herkes` ise dersi veren öğretmenler). Silinen kaynağın dosyası başka kaynakta kullanılmıyorsa depodan da
-  silinir (`mufredat_kaynak_sil` → `dosya_sil`). Öğrenci şimdilik kaynakları görmez.
+  silinir (`mufredat_kaynak_sil` → `dosya_sil`). Öğrenci, konu sayfasında kendi şubesinin öğretmeninin kaynaklarını görür (6.18.1, 33).
 - **Sorularım** (30, 6.20): oturuma bağlı satırda **Sorularım (N)**: bankadaki soru sayısı, "Sınavı önizle", öğretmenin
   kendi soruları (cevap anahtarıyla, Düzenle / Sil) ve form (soru, 2-4 şık, doğru şık, açıklama; boş şıklar atılır, doğru
   şıkkın yeri korunur). Ek haftada konu sınavı olmadığı için yok.
@@ -1727,6 +1750,9 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   var (ana etkinlik `robotik_data.WEEKS` ve öğretmenin örnek projesi `robotik_ornekler_data`); öğrenci sayfası çoğunlukla yalnız ana
   etkinliği gösterir. Sınav sorularında sayı geçiyorsa oyunun adı yazılır (2026-12-21'de robotik-8, 10, 11, 13 böyle düzeltildi).
 
+- Konu kaynakları (33, 6.18.1): SQL 33 ve sunucu işlevi `mufredat-dosya` Fettah'ın onayını bekliyor; o zamana kadar
+  sayfadaki kutu gizli kalır (istek hata döner, sessizce geçilir). Gerçek öğrenci jetonuyla canlı deneme onaydan sonra.
+
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
   ana müfredatın oturum sayısıyla; ek haftaya konu kontrolü ve öğrenci sayfası yok.
 - Müfredat 30: konu kaynakları ve işledim tiki şimdilik yalnız Müfredat sayfasında; Ders planı (Derslerim), tahta ve öğrenci
@@ -1786,6 +1812,12 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-22** · **Konu kaynakları öğrencinin konu sayfasında** (Fettah'ın isteği "Evet, öğrenci görsün"; yeni
+  `supabase/33_ogrenci_konu_kaynaklari.sql` ve `supabase/functions/mufredat-dosya` (ikisi de canlıya onayla), yeni `js/kaynak.js`,
+  `kaynak/build.py` `kaynak_panel`, `css/site.css`): öğretmenin konuya eklediği video, resim, site ve uygulama bağlantıları kendi
+  şubesindeki öğrencinin oturum sayfasında görünür; başka şubenin öğrencisi ve girişsiz ziyaretçi görmez (6.18.1). Deneme: yerel
+  SQL 28 kontrol, sayfa 16 kontrol.
 
 - **2026-12-22** · **Tahta kalemi yenilendi** (Fettah'ın isteği 2026-12-21; yeni `js/kalem.js`, `css/kalem.css`;
   `js/site.js` `initTools`, `kaynak/build.py` `surum`): kalınlık, renk paleti, yazı (tip, boy), hazır şekiller, elle

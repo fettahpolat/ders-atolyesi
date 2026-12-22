@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oturum 30 · Mesafe Sensörü Kullanımı · Ders Atölyesi</title>
-<link rel="stylesheet" href="css/site.css?v=4db05884">
+<link rel="stylesheet" href="css/site.css?v=9718cdc0">
 
 </head>
 <body class="">
@@ -78,7 +78,7 @@
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
-  <section class="panel anl-panel" id="konu-kontrol">
+  <section class="panel konu-kaynak" id="konu-kaynak" data-konu="robotik-30" hidden></section><section class="panel anl-panel" id="konu-kontrol">
     <h3>Konuyu anladın mı?</h3>
     <p class="note">Konuyu inceledikten sonra her kısım için “Anladım” ya da “Anlamadım” de. Anlamadığın kısmı sana ayrıntılı anlatırız.</p>
     <div class="sbtns"><a class="btn primary" href="ogrenci-robotik-30.html#7">Konu kontrolünü aç</a></div>
@@ -179,7 +179,7 @@ void loop() {
 <script src="js/ayarlar.js?v=f292fde1"></script>
 <script src="js/site.js?v=81ac7c6c"></script>
 <script>initTeacherBar();</script>
-<script>initLinks();initFlow();</script><script>
+<script>initLinks();initFlow();</script><script src="js/kaynak.js?v=c6b47afe"></script><script>daKonuKaynak();</script><script>
 document.querySelectorAll('.ctabs button').forEach(function(b){
   b.addEventListener('click',function(){
     var p=b.closest('.panel'), w=p.querySelector('.cv-wrap'), m=b.dataset.cv;
