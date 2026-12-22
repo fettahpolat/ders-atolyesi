@@ -2078,7 +2078,19 @@ HESAP_CSS = """<style>
 .rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
 .rol-kart:hover{border-color:#0b4f8c;background:#f3f7fc}
 .rol-kart b{font-size:17px;color:#0b4f8c}.rol-kart small{color:#5b6b80}
-@media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px}.prol{border-right:0;padding-right:0}.pkatlar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.pkat{flex-wrap:nowrap}.psekme{top:58px}}
+/* masaüstü: kategoriler ince çizgiyle ayrılır */
+.pkat+.pkat{border-left:1px solid var(--line,#e2e8f0);padding-left:12px}
+/* telefon/tablet: tek satırda yana kaymak yerine kategori kartları ızgarası; her kartta başlık üstte, düğmeler alt alta sarılır */
+@media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px;padding:10px}.prol{border-right:0;padding-right:0}
+.prol select{flex:1;min-width:0}
+.pkatlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-items:stretch}
+.pkatlar>button{grid-column:1/-1;justify-self:start;border:1px solid #cbd5e1}
+.pkat{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:2px;border:1px solid var(--line,#e2e8f0);border-radius:8px;padding:6px;background:#f8fafc}
+.pkat+.pkat{border-left:1px solid var(--line,#e2e8f0);padding-left:6px}
+.pkat>b{padding:2px 4px 4px;font-size:10.5px}
+.pkat button{white-space:normal;text-align:left;padding:6px 8px;font-size:13.5px;line-height:1.25;background:#fff;border-color:#e2e8f0}
+.psekme{top:58px}}
+@media (max-width:360px){.pkatlar{grid-template-columns:1fr 1fr}}
 .kisiyetki{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 14px;margin:8px 0}
 .kisiyetki summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kisiyetki[open]{background:#fafcff}

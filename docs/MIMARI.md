@@ -697,6 +697,10 @@ rollerde yetkiler aynı kalır, çünkü zümre bölümleri panel listesinde olm
 yetkileri de kullanır. Bu yalnız ekrandır; asıl izni veritabanı denetler.
 Önizleme (6.2) açıkken rol uygulanmaz.
 
+**Telefonda (2026-12-22, Fettah: "tek satırda mobilde taşıyorlar")**: 820px altında bölüm düğmeleri yana kayan
+tek satır yerine kategori kartları ızgarasıdır (`.pkatlar` grid, her `.pkat` kartında başlık üstte, düğmeler alt
+alta ve satır kırabilir; 360px altında iki sütun). Masaüstünde kategoriler ince çizgiyle ayrılır. Stil `build.py`.
+
 **Sol, kategorili menü**: panel `.pduzen` = solda `.pmenu` (Rolüm + kategori
 başlıkları altında bölüm düğmeleri, `data-bolum`), sağda `.picerik` (bir
 anda bir bölüm; üçten çok bölümde "📋 Hepsi"). Seçim `sessionStorage
