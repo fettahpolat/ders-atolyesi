@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Scratch · Blok Atölyesi</title>
-<link rel="stylesheet" href="css/blok.css?v=ec497549">
+<link rel="stylesheet" href="css/blok.css?v=23b9ca6c">
 </head>
 <body>
 <div class="ba" id="ba">
@@ -20,6 +20,7 @@
     <span class="ba-bosluk"></span>
     <span class="ba-durum" id="ba-durum" role="status"></span>
     <input id="ba-dosya" type="file" accept=".blok,.json,application/json" hidden>
+    <input id="ba-ses-dosya" type="file" accept="audio/*" hidden>
     <input id="ba-resim" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden>
   </header>
   <div class="ba-govde">
@@ -27,8 +28,9 @@
       <div class="ba-sekmeler" role="tablist">
         <button type="button" class="on" role="tab" data-a="sekme" data-s="kod"><span class="ba-sk-ikon">⌨</span>Kod</button>
         <button type="button" role="tab" data-a="sekme" data-s="kilik" id="ba-sekme-kilik"><span class="ba-sk-ikon">🖌</span><span id="ba-sekme-kilik-ad">Kılıklar</span></button>
+        <button type="button" role="tab" data-a="sekme" data-s="ses"><span class="ba-sk-ikon">🔊</span>Sesler</button>
       </div>
-      <div class="ba-kod"><div class="ba-kat" id="ba-kat" role="tablist" aria-label="Blok kategorileri"></div><div id="ba-blockly"></div><div class="ba-kilik-alan" id="ba-kilikler" hidden></div></div>
+      <div class="ba-kod"><div class="ba-kat" id="ba-kat" role="tablist" aria-label="Blok kategorileri"></div><div id="ba-blockly"></div><div class="ba-kilik-alan" id="ba-kilikler" hidden></div><div class="ba-kilik-alan" id="ba-sesler" hidden></div></div>
     </div>
     <aside class="ba-sag">
       <div class="ba-sahne-ust">
@@ -66,6 +68,6 @@
 <script src="js/blockly/tr.js"></script>
 <script src="js/blok-varlik.js?v=51691420"></script>
 <script src="js/blok-boya.js?v=1d708172"></script>
-<script src="js/blok.js?v=0cd889e7"></script>
+<script src="js/blok.js?v=959f7a88"></script>
 </body>
 </html>

@@ -1896,7 +1896,7 @@ def build_scratch():
       </div>
       <div id="sc-wrap" class="tw-wrap">
         <div class="tw-fullbar"><b>Scratch · Öğretmen</b><button class="btn" type="button" id="sc-tam2">Tam Ekrandan Çık (ESC)</button></div>
-        <iframe id="sc-frame" class="tw-frame blok-frame" title="Scratch blok kodlama atölyesi" allow="fullscreen"></iframe>
+        <iframe id="sc-frame" class="tw-frame blok-frame" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone"></iframe>
       </div>
     </section>
     <section class="pkart">
@@ -1939,6 +1939,7 @@ def build_blok():
     <span class="ba-bosluk"></span>
     <span class="ba-durum" id="ba-durum" role="status"></span>
     <input id="ba-dosya" type="file" accept=".blok,.json,application/json" hidden>
+    <input id="ba-ses-dosya" type="file" accept="audio/*" hidden>
     <input id="ba-resim" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml" hidden>
   </header>
   <div class="ba-govde">
@@ -1946,8 +1947,9 @@ def build_blok():
       <div class="ba-sekmeler" role="tablist">
         <button type="button" class="on" role="tab" data-a="sekme" data-s="kod"><span class="ba-sk-ikon">⌨</span>Kod</button>
         <button type="button" role="tab" data-a="sekme" data-s="kilik" id="ba-sekme-kilik"><span class="ba-sk-ikon">🖌</span><span id="ba-sekme-kilik-ad">Kılıklar</span></button>
+        <button type="button" role="tab" data-a="sekme" data-s="ses"><span class="ba-sk-ikon">🔊</span>Sesler</button>
       </div>
-      <div class="ba-kod"><div class="ba-kat" id="ba-kat" role="tablist" aria-label="Blok kategorileri"></div><div id="ba-blockly"></div><div class="ba-kilik-alan" id="ba-kilikler" hidden></div></div>
+      <div class="ba-kod"><div class="ba-kat" id="ba-kat" role="tablist" aria-label="Blok kategorileri"></div><div id="ba-blockly"></div><div class="ba-kilik-alan" id="ba-kilikler" hidden></div><div class="ba-kilik-alan" id="ba-sesler" hidden></div></div>
     </div>
     <aside class="ba-sag">
       <div class="ba-sahne-ust">

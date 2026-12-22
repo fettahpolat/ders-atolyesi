@@ -212,3 +212,19 @@ body.oynat .ba-sahne-kutu { width: min(100%, calc((100vh - 50px) * 4 / 3)); }
 .ba-filtre { border: 0; background: #fff; color: var(--yazi); border-radius: 16px; padding: 6px 14px; cursor: pointer; font-weight: 600; }
 .ba-filtre.on { background: var(--mavi); color: #fff; }
 .ba-sec[hidden] { display: none; }
+
+/* Sesler sekmesi */
+.ba-ses .ba-ses-ikon { font-size: 30px; line-height: 56px; height: 56px; }
+.ba-ses-duzen { flex: 1; min-width: 0; overflow: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.ba-ses-bas { display: flex; align-items: center; gap: 12px; }
+.ba-ses-bas label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.ba-ses-bas input { padding: 6px 10px; border: 1px solid var(--cizgi2); border-radius: 16px; width: 200px; }
+.ba-cal { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #cf63cf; color: #fff; font-size: 18px; cursor: pointer; }
+.ba-cal:hover { background: #bd42bd; }
+.ba-ses-dalga { width: 100%; max-width: 600px; height: auto; border: 1px solid var(--cizgi); border-radius: 8px; background: #f9f9f9; }
+.ba-hazir-bas { margin: 6px 0 0; font-size: 13px; color: var(--yazi); }
+.ba-hazir-bas small { font-weight: 400; color: var(--soluk); margin-left: 6px; }
+.ba-hazir-ses { display: flex; flex-wrap: wrap; gap: 6px; }
+.ba-kayit { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: #fde8e8; color: #9b1c1c; font-weight: 600; }
+.ba-kayit i { width: 12px; height: 12px; border-radius: 50%; background: #e02424; animation: ba-yanip 1s infinite; }
+@keyframes ba-yanip { 50% { opacity: .2; } }

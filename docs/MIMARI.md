@@ -1010,6 +1010,12 @@ yoksa Öğrenciler.
   insanlar 2 kılıklı) ve 6 dekor (Oda, Orman, Şehir, Sınıf, Gece, Kış) eklendi; hepsi bizim çizimimiz. Kuklaların
   `tur` alanı var (hayvan / insan / fantastik / nesne); kukla seçme penceresinde süzgeç ve arama (`modalSuz`).
   Eski 12 kukla ve 7 dekor aynı sırada durur (kod `V.KUKLALAR[0]` ve `[10]`a bakar).
+- **Sesler (2026-12-22)**: üçüncü sekme **Sesler** (`#ba-sesler`, `sesCiz`): kuklanın (ya da sahnenin) kendi sesleri;
+  🎤 mikrofonla kayıt (MediaRecorder, en çok 10 sn; iframe'lere `allow="microphone"` eklendi), ⤒ dosya yükleme
+  (en çok 1,5 MB), ad değiştirme (bloklardaki ad da değişir), dalga görüntüsü, hazır seslerin önizlemesi. Projede
+  `sesler: [{ad, src: data:audio/...}]` (en çok 20; `sesleriDuzelt` yalnız data: ses adresi kabul eder). Bloklar:
+  "%1 sesini başlat" ve "%1 sesini sonuna kadar çal" (`DN('SES','ses')`: önce kendi sesleri, sonra hazır sesler;
+  eski projelerdeki bip/zil… değerleri aynen çalışır). Kendi sesi `R.sesCal` ile WebAudio'da çözülüp çalınır.
 - **Oynatıcı** (`blok.html?oynat=1`): yalnız sahne, bayrak ve durdur; tarayıcıya yazmaz (`OYNAT`), hazır olunca üst
   sayfada `daBlokOynatHazir(api)` çağrılır (öğrencinin proje sayfası, 6.22). `BlokAtolye.kapak()` sahnenin 200×150
   JPEG küçük resmini verir (portfolyo kapağı).

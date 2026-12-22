@@ -743,7 +743,7 @@
           '<div class="tw-fullbar"><b>Scratch Atölyesi · ' + hx(P.ogrenci.gorunen_ad) + '</b>' +
             '<span><button class="btn primary" type="button" data-a="kaydet-git">💾 Portfolyoma Kaydet</button> ' +
             '<button class="btn" type="button" data-a="tw-tam">Tam Ekrandan Çık (ESC)</button></span></div>' +
-          '<iframe id="blok-frame" class="tw-frame blok-frame" src="blok.html?k=' + (S.gorunum ? 'gor-' : 'ogr-') + encodeURIComponent(P.ogrenci.id || 'x') + '" title="Scratch blok kodlama atölyesi" allow="fullscreen"></iframe>' +
+          '<iframe id="blok-frame" class="tw-frame blok-frame" src="blok.html?k=' + (S.gorunum ? 'gor-' : 'ogr-') + encodeURIComponent(P.ogrenci.id || 'x') + '" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone"></iframe>' +
         '</div>' +
         '<p class="note" style="margin-top:8px"><b>Başka yerde mi çalıştın?</b> Scratch sitesinde (scratch.mit.edu) ya da masaüstündeki <b>Scratch 3 Desktop</b> programında yaptığın <code>.sb3</code> dosyasını, 3D <code>.stl</code> dosyanı ya da proje bağlantını aşağıdan da portfolyona yükleyebilirsin.</p>' +
         '</section>' +
