@@ -12,7 +12,8 @@ izinsiz kullanılamaz. Bu yüzden:
   * varsayılan projedeki kedi kılıkları bizim Robi kılıklarımızla değiştirilir,
   * kukla ve kılık kütüphanesinden bu karakterler çıkarılır,
   * menü logosu ve sekme simgesi scratch3/index.html'de bizimkiyle değiştirilir.
-Ek: portfolyoya kaydetmek için düzenleyicinin sanal makinesi window.daScratchVM olarak açılır.
+Ek: portfolyoya kaydetmek için düzenleyicinin sanal makinesi window.daScratchVM, oynatıcı görünümü için Redux deposu
+window.daScratchStore olarak açılır.
 
 Kullanım:
   git clone --depth 1 --branch gh-pages --filter=blob:none --no-checkout \\
@@ -115,6 +116,10 @@ def main(kaynak):
     k = 'this.props.onVmInit(this.props.vm)'
     assert gui.count(k) == 1
     gui = gui.replace(k, 'this.props.onVmInit(window.daScratchVM=this.props.vm)')
+    # 3b) Redux deposu da açılır: öğretmen oynatıcısı (oynat=1) sahne/kod görünümünü buradan değiştirir
+    k = 'this.store=(0,s.createStore)(d,i,o)}'
+    assert gui.count(k) == 1
+    gui = gui.replace(k, 'this.store=window.daScratchStore=(0,s.createStore)(d,i,o)}')
 
     # 4) Logoya tıklayınca scratch.mit.edu yerine hiçbir yere gitmesin (index.html de yakalar)
     if os.path.isdir(HEDEF):

@@ -1011,6 +1011,8 @@ function initSinif() {
             : '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ İndir (' + hx((p.tur || 'sb3').toUpperCase()) + ')</button>') +
           '</div></div>'
         : '';
+      var oynatBtn = (p.tur || 'sb3') === 'sb3'
+        ? '<div class="ad-duzen" style="margin-top:8px"><button class="btn primary" type="button" data-a="pr-oynat" data-id="' + p.id + '">▶ Oynat ve Değerlendir</button></div>' : '';
       return '<article class="pr-card">' +
         '<div class="pr-meta"><span class="rozet">' + hx(ogrAd(o)) + '</span>' +
         (ot ? '<span class="pr-stat">Oturum ' + ot.no + '</span>' : '<span class="pr-stat">Serbest</span>') +
@@ -1018,7 +1020,7 @@ function initSinif() {
         (p.rozet ? '<span class="rozet" style="background:#fef3c7;color:#92400e">★ ' + hx(p.rozet) + '</span>' : '') + '</div>' +
         '<h3>' + hx(p.baslik) + '</h3>' +
         '<small style="color:var(--mut,#667)">' + trTarih(String(p.olusturma || '').slice(0, 10)) + (p.dosya_adi ? ' · ' + hx(p.dosya_adi) : '') + '</small>' +
-        stats + degForm + '</article>';
+        stats + oynatBtn + degForm + '</article>';
     }).join('');
     return '<p class="note">Öğrencilerin portfolyolarına yüklediği Scratch (.sb3) ve Tinkercad projelerini burada inceleyebilir, indirebilir ve tek tıkla <b>Kazanım (1–3) + Rozet + Geri Bildirim</b> verebilirsin. Değerlendirdiğin oturum öğrencinin karnesine otomatik işlenir.</p>' +
       filtre + (kartlar ? '<div class="pr-grid">' + kartlar + '</div>' : '<p class="pbos">Bu filtreye uyan proje yok.</p>');
@@ -1419,6 +1421,26 @@ function initSinif() {
         if (!r.data || !r.data.icerik_b64) { alert('Bu projede indirilebilir dosya yok.'); return; }
         indirB64(r.data.icerik_b64, (pr && (pr.dosya_adi || (pr.baslik + '.sb3'))) || 'proje.sb3');
       }).catch(function (er) { b.disabled = false; hata(er); });
+      return;
+    } else if (a === 'pr-oynat') {
+      b.disabled = false;
+      var po = (V.projeler || []).find(function (x) { return x.id === id; });
+      if (!po || !window.ScOynat) return;
+      var ogO = (V.ogrenciler || []).find(function (x) { return x.id === po.ogrenci_id; });
+      window.ScOynat.ac({
+        baslik: po.baslik, ogrenci: ogO ? ogrAd(ogO) : '',
+        mevcut: { seviye: po.seviye, not: po.ogretmen_notu, rozet: po.rozet },
+        getir: function () {
+          return sb.from('ogrenci_proje_dosya').select('icerik_b64').eq('proje_id', id).maybeSingle()
+            .then(function (r) { if (r.error) throw r.error; return r.data && r.data.icerik_b64; });
+        },
+        kaydet: daYetki(P, 'kazanim_gir') ? function (d) {
+          return sb.rpc('ogretmen_proje_degerlendir', { p_proje_id: id, p_seviye: d.seviye, p_not: d.not, p_rozet: d.rozet }).then(function (r) {
+            if (r.error) throw r.error;
+            po.seviye = d.seviye; po.ogretmen_notu = d.not; po.rozet = d.rozet; ciz();
+          });
+        } : null
+      });
       return;
     } else if (a === 'pr-degerlendir') {
       var svEl = kok.querySelector('select[data-pr-sv="' + id + '"]');

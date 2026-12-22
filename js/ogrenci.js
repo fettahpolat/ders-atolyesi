@@ -837,8 +837,12 @@
           '<p class="note">Yeşil bayrağa bas, proje çalışsın. Kırmızı düğme durdurur.</p>'
         : link
           ? '<div class="sc-oyna sc-oyna-bos"><p>Bu proje Scratch sitesinde duruyor.</p><a class="btn primary" href="' + hx(p.link) + '" target="_blank" rel="noopener">Scratch\'te aç ↗</a></div>'
-          : '<div class="sc-oyna sc-oyna-bos"><p>Bu proje Scratch dosyası (.sb3). <b>İçeriye bak</b> ile sitedeki Scratch\'te açabilir ya da indirebilirsin.</p>' +
-            '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ Dosyayı indir</button></div>';
+          : (p.tur === 'sb3' || !p.tur)
+            ? '<div class="sc-oyna sc-oyna-sc3"><iframe id="sc3-oynat" src="scratch3/index.html?oynat=1" title="Projeyi oynat" allow="fullscreen; microphone; camera"></iframe></div>' +
+              '<p class="note">Yeşil bayrağa bas, proje çalışsın. <b>🔍 Kodlara bak</b> betikleri gösterir (buradaki değişiklik kaydedilmez; geliştirmek için <b>İçeriye bak</b>). ' +
+              '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '" style="padding:2px 8px">⬇ İndir</button></p>' +
+              (S.gorunum && window.ScDeg ? '<div id="sc3-deg" class="sc-yorum"><b>Sistemin değerlendirmesi</b><p class="note">Proje yüklenince burada görünür…</p></div>' : '')
+            : '<div class="sc-oyna sc-oyna-bos"><p>Bu projede oynatılacak dosya yok.</p></div>';
       return '<section class="pkart sc-sayfa">' +
         '<div class="sc-sayfa-ust"><button class="btn" type="button" data-a="sc-geri">← Scratch Sayfam</button>' +
           '<div class="sc-baslik"><span class="sc-avatar kucuk">' + hx(basHarfler(P.ogrenci.gorunen_ad)) + '</span><div><h2>' + hx(p.baslik) + '</h2>' +
@@ -865,6 +869,23 @@
         if (r.error || !r.data || !r.data.icerik_b64 || S.projeSayfa !== id) return;
         try { api.ac(decodeURIComponent(escape(atob(r.data.icerik_b64)))); } catch (e) {}
       }, function () {});
+    };
+    /* .sb3 proje sayfasında gerçek Scratch oynatıcısı (scratch3/index.html?oynat=1) hazır olunca projeyi yükle.
+       Öğretmen öğrenci görünümündeyse ScDeg ile sistemin değerlendirmesi de gösterilir (kaydetmez). */
+    window.daScratch3OynatHazir = function (api) {
+      var id = S.projeSayfa; if (!id) return;
+      rpc('ogr_proje_indir', { p_token: S.token, p_proje_id: id }).then(function (r) {
+        if (r.error || !r.data || !r.data.icerik_b64 || S.projeSayfa !== id) return;
+        var s = atob(r.data.icerik_b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+        return api.ac(u.buffer).then(function () {
+          var kutu = document.getElementById('sc3-deg'); if (!kutu || !window.ScDeg) return;
+          var a = window.ScDeg.analiz(api.json());
+          kutu.innerHTML = '<b>Sistemin değerlendirmesi: ' + a.toplam + '/100 · ' + hx(a.turAd) + '</b>' +
+            '<ul>' + a.senaryo.slice(0, 6).map(function (c) { return '<li>' + hx(c) + '</li>'; }).join('') + '</ul>' +
+            '<p class="note">' + a.olcut.map(function (o) { return hx(o.ad.split(' (')[0]) + ' ' + o.puan + '/' + o.en; }).join(' · ') + '</p>' +
+            '<p class="note">Kaydetmek için Sınıf sayfası → Projeler → ▶ Oynat ve Değerlendir.</p>';
+        });
+      }).catch(function () {});
     };
     /* Talimat ve notlar: proje içeriği aynen kalır, yalnız özet güncellenir (ogr_proje_kaydet, aynı proje) */
     function projeNotKaydet(id, dug) {

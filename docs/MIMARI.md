@@ -67,6 +67,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
 | `js/ogrenci.js` | Öğrenci portfolyosu (`portfolyo.html`), gömülü Scratch atölyesi (`blok.html`) ile portfolyo kaydı ve Devam et, `.sb3` inceleme |
 | `scratch3/` | Gerçek Scratch düzenleyicisi (öğrenci ve öğretmen atölyesi), Scratch Vakfı'nın derlenmiş düzenleyicisi + bizim kabuğumuz (6.6.0) |
+| `js/sc-degerlendir.js` | Scratch proje değerlendirici: project.json'dan tür/senaryo tahmini, kodlama boyutları (0-3), 100 üzerinden puan, öneri ve not taslağı (6.6.2) |
+| `js/sc-oynat.js` | Öğretmen için oynat ve değerlendir penceresi (Sınıf → Portfolyolar, 6.6.2) |
 | `blok.html` | `build.py` çıktısı: kendi blok kodlama uygulamamız (Scratch benzeri). 2026-12-22'den beri düzenleyici olarak kullanılmıyor, yalnız eski `.blok` projeleri oynatmak/devam ettirmek için duruyor (6.6.0, 6.6.1) |
 | `js/blok.js` | Blok Atölyesi: blok tanımları, araç kutusu, derleyici, çalıştırıcı (30 adım/sn), sahne çizimi, kukla/kılık/dekor arayüzü, kayıt (elle) |
 | `js/blok-varlik.js` | Blok Atölyesi'nin kendi çizdiğimiz kukla ve dekor kütüphanesi (SVG veri adresleri; Scratch'in görsellerinden alınmadı) |
@@ -1009,6 +1011,33 @@ yoksa Öğrenciler.
   kukla/dekor/ses görselleri çalışırken `assets.scratch.mit.edu`'dan gelir (belediye ağında engellenirse kütüphane
   boş görünür); çalışma tarayıcıda kendiliğinden saklanmaz; gerçek tarayıcıda ve telefonda henüz denenmedi.
   Claude'daki kopyaya konmadı (yalnız GitHub Pages).
+
+### 6.6.2 Oynat ve değerlendir (`js/sc-oynat.js`, `js/sc-degerlendir.js`)
+
+- **Neden (2026-12-22)**: Fettah "öğretmen portfolyodaki Scratch projesine tıklayınca oynatma sahnesi açılsın,
+  deneme yapabilsin; sistem senaryoyu anlayıp değişkenlere, kuklalara, dekorlara ve betiklere göre öğretmen gibi
+  puan versin, bu puan değerlendirme notu olsun" dedi.
+- **Oynatıcı**: `scratch3/index.html?oynat=1` düzenleyiciyi sahne tam boy (Redux `SET_PLAYER` + `SET_FULL_SCREEN`,
+  depo `window.daScratchStore`, `scratch3_hazirla.py` 3b) açar; sağ altta **🔍 Kodlara bak / ▶ Sahneye dön** düğmesi
+  var. Oynatıcıda yapılan değişiklik hiçbir yere kaydedilmez, Dosya menüsü portfolyoya bağlanmaz. Hazır olunca üst
+  sayfada `daScratch3OynatHazir(api)` çağrılır (düzenleyici `daScratch3Hazir`; ikisi karışmasın diye ayrı ad);
+  `api.json()` projenin JSON'unu verir.
+- **Öğretmen** (Sınıf → Portfolyolar): `.sb3` kartında **▶ Oynat ve Değerlendir** penceresi açılır: solda oynatıcı,
+  sağda sistemin değerlendirmesi. Dosya `ogrenci_proje_dosya`'dan okunur. Kazanım yetkisi (`kazanim_gir`) olan
+  puanı/kazanımı/rozeti/notu değiştirip **Değerlendirmeyi Kaydet** der: mevcut `ogretmen_proje_degerlendir` RPC'si,
+  not `Puan NN/100. …` ile başlar, kazanım seviyesi puandan önerilir (70+ Biliyor, 40-69 Kısmen, altı Henüz değil).
+  Ayrı bir puan sütunu yok (veritabanı değişikliği yapılmadı); puan notun içinde öğrenciye görünür.
+- **Öğrenci proje sayfası** (`js/ogrenci.js`): `.sb3` projeler sayfada gerçek Scratch oynatıcısıyla oynar. Öğretmen
+  öğrenci görünümündeyse altında sistemin değerlendirmesi özet olarak görünür (kaydetmez).
+- **Değerlendirici** (`ScDeg.analiz(json)`): tür tahmini (oyun, hikâye, bilgi yarışması, çizim, müzik, animasyon,
+  serbest, yeni başlanmış); senaryo cümleleri (kuklalar, dekorlar, hangi tuş hangi kuklayı yönetiyor, "X'e dokununca
+  puan artıyor", haber gelince ne oluyor, değişkenler, konuşmalar, bitiş). Kodlama boyutları 0-3: akış kontrolü,
+  veri, mantık, etkileşim, paralellik, eş zamanlama, soyutlama (toplam 21). Puan (100): kodlama becerisi 40,
+  kuklalar/dekorlar/sesler 15, değişkenler ve veri 10, senaryo bütünlüğü (türe göre) 20, düzen ve özen 15 (boşta
+  blok, kukla/değişken adları, açıklama notu, başlangıç ayarı, büyüklük). Güçlü yönler, öneriler ve 500 karakterlik
+  not taslağı üretir. Kurallar sezgiseldir; son karar öğretmenindir.
+- **Bilinen sınırlar**: değerlendirme betiklerin yapısına bakar, oyunu çalıştırıp denemez; gerçek tarayıcıda ve
+  belediye ağında henüz denenmedi.
 
 ### 6.6.1 Blok Atölyesi: kendi Scratch benzeri uygulamamız (`blok.html`, `js/blok.js`)
 

@@ -40,17 +40,38 @@
       try { var c = document.querySelector('canvas'); return c ? c.toDataURL('image/jpeg', 0.7) : null; } catch (e) { return null; }
     }
   };
+  /* Projenin JSON'u (değerlendirme için) */
+  api.json = function () { var vm = window.daScratchVM; return vm ? vm.toJSON() : null; };
+  /* Oynatıcı görünümü: ?oynat=1 ile sahne tam boy açılır; "Kodlara bak" ile düzenleyiciye geçilir (kaydetmez) */
+  var OYNAT = /[?&]oynat=1/.test(location.search);
+  function gorunum(oyna) {
+    var st = window.daScratchStore; if (!st) return;
+    st.dispatch({ type: 'scratch-gui/mode/SET_PLAYER', isPlayerOnly: !!oyna });
+    st.dispatch({ type: 'scratch-gui/mode/SET_FULL_SCREEN', isFullScreen: !!oyna });
+    var d = document.getElementById('da-gor'); if (d) d.textContent = oyna ? '🔍 Kodlara bak' : '▶ Sahneye dön';
+    if (d) d.dataset.oyna = oyna ? '1' : '';
+  }
+  api.gorunum = gorunum;
   window.Scratch3Api = api;
   var n = 0, t = setInterval(function () {
     var vm = window.daScratchVM;
     if (vm) {
       clearInterval(t);
       vm.on('PROJECT_CHANGED', function () { degisti = true; });
-      try { if (window.parent !== window && typeof window.parent.daScratch3Hazir === 'function') window.parent.daScratch3Hazir(api); } catch (e) { /* farklı köken */ }
+      if (OYNAT) {
+        gorunum(true);
+        var d = document.createElement('button'); d.id = 'da-gor'; d.type = 'button'; d.textContent = '🔍 Kodlara bak'; d.dataset.oyna = '1';
+        d.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:9999;padding:8px 14px;border:0;border-radius:20px;background:#855cd6;color:#fff;font:600 14px Helvetica,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer';
+        d.addEventListener('click', function () { gorunum(!d.dataset.oyna); });
+        document.body.appendChild(d);
+      }
+      /* Oynatıcı (oynat=1) üst sayfada daScratch3OynatHazir'i, düzenleyici daScratch3Hazir'i çağırır */
+      var cb = OYNAT ? 'daScratch3OynatHazir' : 'daScratch3Hazir';
+      try { if (window.parent !== window && typeof window.parent[cb] === 'function') window.parent[cb](api); } catch (e) { /* farklı köken */ }
     } else if (++n > 600) clearInterval(t);
   }, 100);
   /* Portfolyoda: Dosya menüsündeki "Bilgisayarına kaydet" -> "Portfolyoma kaydet" (Ctrl+S de aynı) */
-  function ustKaydet() { try { return typeof window.parent.daScratch3Kaydet === 'function' && window.parent !== window ? window.parent.daScratch3Kaydet : null; } catch (e) { return null; } }
+  function ustKaydet() { if (OYNAT) return null; try { return typeof window.parent.daScratch3Kaydet === 'function' && window.parent !== window ? window.parent.daScratch3Kaydet : null; } catch (e) { return null; } }
   var KAYDET = /^(bilgisayar[ıi]na kaydet|save to your computer)$/i;
   function menuDegistir() {
     if (!ustKaydet()) return;
