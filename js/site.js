@@ -985,6 +985,55 @@ function daHx(s) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
 }
+/* ---------- altbilgi (32, docs/MIMARI.md 6.23) ----------
+   Yazılım geliştiricinin panelden kaydettiği altbilgi (logo, yazı, bağlantılar) sayfadaki hazır altbilginin
+   yerine geçer. Kayıt yoksa, tablo yoksa ya da ağ yoksa sayfadaki hazır altbilgi (logosuz) kalır.
+   localStorage 'da_altbilgi' = {t, v}: sayfa açılınca hemen çizilir, 10 dakikada bir yeniden okunur.
+   Bütün değerler çizilirken yeniden denetlenir (daHx, dosya adı ve adres kalıbı); hiçbiri HTML sayılmaz. */
+var DA_ALTBILGI_HAZIR = 'Çocuk Üniversitesi ve Bilgi Evleri';
+var DA_ALTBILGI_SUTUN = 'goster,logo,logo_ad,logo_boy,logo_url,metin,baglantilar,guncellendi';
+function daAltbilgiAdres(u) {
+  return typeof u === 'string' && u.length <= 500 &&
+    (/^https:\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]{1,5})?([\/?#][^\s"<>\\]*)?$/.test(u) || /^[a-z0-9-]+\.html([?#][A-Za-z0-9=&_#-]*)?$/.test(u)) ? u : '';
+}
+function daAltbilgiHtml(v, oniz) {
+  if (!v) return '';
+  function bag(u, ic, sinif) {
+    var a = daAltbilgiAdres(u); if (!a) return ic;
+    var dis = /^https:/.test(a);
+    return '<a' + (sinif ? ' class="' + sinif + '"' : '') + ' href="' + daHx(dis ? a : daKok() + a) + '"' + (dis ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + ic + '</a>';
+  }
+  var h = '', src = /^blob:/.test(oniz || '') ? oniz : /^[0-9a-f-]{36}\.(png|jpg|webp)$/.test(v.logo || '') && window.DA_AYAR
+    ? DA_AYAR.url.replace(/\/$/, '') + '/storage/v1/object/public/altbilgi/' + v.logo : '';
+  if (src) h += bag(v.logo_url, '<img class="flogo fl-' + (/^(kucuk|orta|buyuk)$/.test(v.logo_boy) ? v.logo_boy : 'orta') + '" src="' + daHx(src) + '" alt="' + daHx(v.logo_ad || 'Logo') + '">');
+  if (String(v.metin || '').trim()) h += '<span class="fsub">' + daHx(String(v.metin).trim()).replace(/\n/g, '<br>') + '</span>';
+  var l = (Array.isArray(v.baglantilar) ? v.baglantilar : []).filter(function (b) { return b && b.ad && daAltbilgiAdres(b.url); }).slice(0, 6);
+  if (l.length) h += '<nav class="fbag" aria-label="Altbilgi bağlantıları">' + l.map(function (b) { return bag(b.url, daHx(b.ad)); }).join('') + '</nav>';
+  return h;
+}
+function daAltbilgiCiz(v) {
+  Array.prototype.forEach.call(document.querySelectorAll('footer.foot'), function (f) {
+    if (f._hazir == null) f._hazir = f.innerHTML;
+    var h = v ? (v.goster === false ? '' : daAltbilgiHtml(v)) : f._hazir;
+    f.innerHTML = h; f.hidden = !h;
+  });
+}
+function daAltbilgiYaz(v) {
+  try { localStorage.setItem('da_altbilgi', JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
+  daAltbilgiCiz(v);
+}
+function daAltbilgi() {
+  if (!document.querySelector('footer.foot') || !daAcik() || !window.fetch) return;
+  var o = null; try { o = JSON.parse(localStorage.getItem('da_altbilgi') || 'null'); } catch (e) {}
+  if (o && o.v) daAltbilgiCiz(o.v);
+  if (o && Date.now() - o.t < 600000 && Date.now() >= o.t) return;
+  fetch(DA_AYAR.url.replace(/\/$/, '') + '/rest/v1/altbilgi?select=' + DA_ALTBILGI_SUTUN, { headers: { apikey: DA_AYAR.key } })
+    .then(function (r) { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (l) { daAltbilgiYaz((Array.isArray(l) && l[0]) || null); })
+    .catch(function () { /* ağ yok: ekrandaki altbilgi kalır */ });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', daAltbilgi); else daAltbilgi();
+
 /* Ana sayfada ve ders sayfasinda "Bu hafta" kismini ogretmenin kendi subelerine gore cizer */
 function daHaftamCiz() {
   var hafta = document.querySelector('section.week'), kutu = document.querySelector('.whaftam');

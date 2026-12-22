@@ -73,6 +73,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `css/blok.css` | Blok Atölyesi stili (elle) |
 | `js/plan.js` | Ders planı sayfası (`dersplan.html`): sol menüdeki "Derslerim"den açılır; akademik takvime göre bu hafta, anlatma günü, gelecek hafta ve şubenin dönem takvimi; öğretmen burada kurumunu, dersini ve boş şubeyi seçip kendine alır (6.11, 4.5) |
 | `js/tanitim.js` | Tanıtım anasayfası: girişsiz ziyaretçiye `index.html`de açık bölümleri çizer (`daTanitimAnasayfa`); zümre panelinde "Tanıtım sayfası" yönetimi (`daTanitimYonet`) (6.12) |
+| `js/altbilgi.js` | Altbilgi (footer) ve logo ayarı: Yazılım geliştirici paneli › Altbilgi ve logo (`daAltbilgiYonet`); gösterim `js/site.js` `daAltbilgi` (6.23) |
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
@@ -109,6 +110,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/25_konu_anlama.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). Konu kontrolü: tablo `konu_anlama` (öğrenci × oturum × alt konu son durumu; yalnız RPC), modül `konu_anlama`; öğrenci `ogr_anlama`, `ogr_anlama_kaydet`, `ogr_anlamalarim`; personel `ogt_anlama_sube`, `ogt_ogrenci_anlama`; iç `anlama_kayitlari`. `kazanimlar`'a dokunmaz, hiçbir satır silinmez ya da değişmez (6.17) |
 | `anlama.json` | `build.py` çıktısı: konu kontrolü içeriği ve her konunun kontrol adresi (öğretmen raporu ve portfolyo okur) |
 | `sinav.html` | `build.py` çıktısı: konu sınavı sayfası (`?k=<oturum kodu>`), içinde soru yok; sorular sınav sırasında RPC ile birer birer gelir |
+| `supabase/32_altbilgi.sql` | **Canlıda değil** (Fettah'ın onayını bekliyor). Altbilgi: tek satırlık `altbilgi` tablosu, herkese açık `altbilgi` logo kovası (1 MB, png/jpg/webp), `altbilgi_yoneticisi()` (yalnız `gelistirici` yetkisi), RPC `altbilgi_kaydet`, `altbilgi_sifirla`; tanıtım karşılama yazısından belediye adını çıkarır (yalnız başlangıç metni duruyorsa) (6.23). 31 başka işe ayrıldı |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -357,6 +359,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
 | `yedek_ogrenciler` | Şubenin bekleme listesi (23): ad soyad, doğum, veli tel, not, durum bekliyor/alindi/vazgecti, alınınca `ogrenci_id`. Yalnız RPC |
 | `sinavlar`, `sinav_puanlari` | Şube sınavı (23): ad, tarih, en yüksek puan, isteğe bağlı konu (oturum), aktif; öğrenci × sınav puanı ya da `girmedi`. Yalnız RPC |
+| `altbilgi` | Altbilgi ayarı (32), tek satır (`id = 1`): `goster`, `logo` (kovadaki dosya adı), `logo_ad`, `logo_boy` (kucuk/orta/buyuk), `logo_url`, `metin` (≤600), `baglantilar` (en çok 6 `{ad, url}`), `guncelleyen` (dışarı verilmez), `guncellendi`. Satır yoksa hazır altbilgi. Herkes okur, yazma yalnız RPC |
 | `sistem_modulleri` | Modüller (13): ad, panel, gereken yetki, aktif, isteğe bağlı `https://` bağlantı, yerleşik. Kapalı modül sayfalarda gizlenir; `ogrenci_hesap` kapalıysa `ogrenci_hesaplari` yazımı tetikleyiciyle durur |
 
 ### 5.1 Yardımcı fonksiyonlar (security definer)
@@ -535,6 +538,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
   herkese okunur, anon okuyamaz.
 - Konu kontrolü (25): `konu_anlama` RLS açık, hiçbir role doğrudan izin yok; yazma yalnız öğrencinin jetonuyla
   `ogr_anlama_kaydet`, okuma öğrencinin kendisi ve şubeyi gören personel.
+- Altbilgi (32): okuma herkese (`guncelleyen` sütunu hariç); yazma yalnız `altbilgi_kaydet` / `altbilgi_sifirla`, ikisi de
+  `gelistirici` yetkisi ister (tam yetki tek başına yetmez). Kova `altbilgi`: herkes görür, yükleme/silme yalnız `gelistirici`.
 - Takip (23): `yedek_ogrenciler`, `sinavlar`, `sinav_puanlari` RLS açık, hiçbir role doğrudan izin
   yok; her erişim 23'teki RPC'lerle. Görme `subeyi_gorur_mu`, yazma yukarıdaki kurallar.
 - Kurum şubeleri (17): `sube_kurum_oku` (kurumda şube kurabilen kurumun
@@ -543,7 +548,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30`.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` (31 başka işe ayrıldı).
+32 yazıldı (2026-12-22, altbilgi ve logo), **canlıda değil**, Fettah'ın onayını bekliyor. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 30 yazıldı (2026-12-21, öğretmen müfredatı, kaynaklar, öğretmen soruları, işledim tiki), **canlıda değil**, Fettah'ın onayını bekliyor; Yerel Postgres 16'da 01–29 sırayla, 30 iki kez çalıştı; 30'dan önce ve sonra iki şubenin `takvim_durumu` çıktısı birebir aynı (md5, biri kurum müfredatlı, biri ek haftalı). Deneme (77 kontrol, geri alınan işlemde): öğretmen kendi müfredatını açar (kurum listesi kapalı ve ek haftasıyla kopyalanır), ikinci kez açamaz; kendi şubesi bu listeyle, başka öğretmenin şubesi eski listeyle ilerler; başka öğretmen, zümre başkanı ve koordinatör değiştiremez, silemez (yönetici salt okur, öğretmen göremez); dersi vermeyen açamaz, göremez; boş müfredat başlatılır; YouTube olmayan adres, http olmayan bağlantı, başka dersin oturumu, iki konu birden, başkasının klasöründeki dosya, site türüne dosya reddedilir; herkese açık olmayan kaynağı başka öğretmen görmez, açılınca görür, zümre başkanı hepsini görür; depoya yalnız kendi klasörüne yükler, başkasının dosyasını yalnız kaynağı görürse okur, anon okuyamaz; öğretmen sorusu 101. sırada, yalnız kendi şubesinin öğrencisinin sınavına girer (T1 öğrencisi 1 soruyla sınava girer, T2 öğrencisi giremez); tek şık, aralık dışı doğru, vermediği dersin konusu reddedilir; cevaplanmış soru değişince eskisi pasif olur, cevaplanmamış silinir; işledim tiki tek kayıt, başka dersin konusu ve olmayan ek hafta reddedilir, başka öğretmen kaldıramaz, koordinatör görür, ilgisiz öğretmen görmez; kendi müfredatı silinince plan ilk hâline döner; modül kapalıyken yazma durur ve plan ana müfredata döner; anon RPC'leri ve tabloları kullanamaz.
 29 yazıldı (2026-12-21) ve Fettah'ın onayıyla **canlıya uygulandı** (2026-12-21 22:05 UTC, migration 29_cevrimici_mesaj_guvenligi). Canlıda 18 fonksiyonun gövdesi yerelde denenen sürümle aynı (yorum satırları hariç md5 eşleşti); öğrenci, profil, takvim olayı ve arkadaş mesajı sayıları değişmedi; güvenlik denetimindeki iki arama yolu bulgusu kapandı. Yerel Postgres 16'da 01–28 sırayla, 29 üç kez çalıştı; deneme (60 kontrol, geri alınan işlemde): küfür filtresi (tam söz, 0/1/3/@ yazımı, aralıklı ve noktalı yazım, büyük İ/I) yakalar, "sıkıcı, sıktı, yaramaz, mal, it, amin" gibi normal sözlere takılmaz; Scratch/Tinkercad bağlantısı geçer, başka bağlantı ve arkadaşa telefon numarası engellenir; .exe'nin resim adıyla gönderilmesi, çift uzantı, JavaScript'li PDF, makrolu Word, sahte .sb3, bozuk base64 reddedilir, gerçek png/pdf/docx/sb3/txt geçer; nabız ve çevrimiçi (3 dk, çıkışta düşer); öğrenci yalnız kendi sınıfının çevrimiçisini görür; engellenen mesaj kaydedilir, gönderilmez; öğretmen öğrenciler arası mesajları ve engel kaydını göremez, zümre başkanı yalnız kendi zümresindekini görür ve kaldırır, koordinatör göremez; öğretmen kendi şubesinin, zümre başkanı zümresinin çevrimiçi listesini görür, koordinatör görmez; anon iç işlevleri, tabloyu ve personel işlevlerini kullanamaz; zümre başkanı takvim yöneticisidir.
 28 canlıda (2026-12-21, Fettah'ın onayıyla, "Uygula"). Yerel Postgres 16'da 01–27 sırayla, 28 iki kez çalıştı; deneme (36 kontrol, geri alınan işlemde): konu işlenmeden sınav açılmaz, işlenince açılır; 10 soru gelir, soruda doğru şık yok; sayfa yenilenince aynı soru ve süre; yarım deneme sürer; başkasının denemesi açılmaz; doğru cevap 500-1000 puan, yanlış ve süre bitti 0, ikinci cevap sonucu değiştirmez, gösterilmeyen soru cevaplanmaz, geç cevap (30 sn + 2,5 sn sonra) sayılmaz; 8/10 sonuç ve portfolyo özeti doğru; yeni deneme 2. olur; öğretmen kendi şubesini, soru istatistiğini ve önizlemeyi görür, başka şubeyi ve vermediği dersin sorularını göremez; anon ve authenticated tabloları okuyamaz, anon iç işlevleri ve personel işlevlerini çağıramaz; modül kapalıyken sınav açılmaz. Canlıda: işlevlerin tanımı yereldekiyle aynı (md5; `ogr_sinav_basla`'da yalnız bir yorum satırı eksik). Sorular: öğretmen notlarındaki Kahoot soruları sunucuda `ogretmen_notlari.icerik`ten kopyalandı (35 konu, yerel gizli dosyayla md5 aynı), ek sorular gizli dosyadan; toplam 73 konu, 1017 soru (aynı gün robotik ekiyle 1033), md5 gizli `28_sinav_sorulari.sql` ile aynı. Geri alınan canlı denemede gerçek bir öğrenciye geçici jetonla sınav başladı, 10 soru cevaplandı (soruda doğru şık yoktu), sonuç ve puan doğru; anon tabloyu, önizlemeyi ve iç işlevi kullanamadı; şubenin öğretmeni 14 öğrenciyi, soru istatistiğini ve önizlemeyi gördü, tabloyu doğrudan okuyamadı. Sonra deneme verisi ve jeton kalmadı; 132 öğrenci, 10 şube, 10 yoklama, 3 konu kontrolü kaydı aynen.
@@ -690,7 +696,7 @@ da_pbolum_<panel>`. Düğme adı bölümün ilk `<h2>`'sidir. `PANEL_BOLUM`
 öğeleri `['Kategori', html]`: Öğretmen: Bu hafta / Kurumlar ve şubeler /
 Dersler; Zümre: Onaylar / Öğretmenler / Kurumlar ve şubeler / Müfredat /
 Kişiler ve yetkiler / Takvim / Sistem; Kurum: Kurumum / Takvim; Koordinatör: Takvim /
-Genel bakış / Kayıtlar; Şef: Özet; Geliştirici: Önizleme / Modüller /
+Genel bakış / Kayıtlar; Şef: Özet; Geliştirici: Önizleme / Site görünümü / Modüller /
 Öneriler / Sistem; modül bağlantıları "Bağlantılar", öneri formu "Öneri ve
 istek", eski düzen "Bölümler". Dar ekranda menü üste gelir. Uyarı kutusu
 menünün üstünde kalır.
@@ -710,7 +716,7 @@ bölümleri (`PANEL_BOLUM`):
 - **Koordinatör** (`#koordinator`): Akademik takvim yönetimi, Genel bakış.
 - **Şef** (`#sef`): Kurumların özeti (öğretmen, şube, öğrenci, geride
   kalan şube, bu hafta ders olmayan şube).
-- **Yazılım geliştirici** (`#gelistirici`): Önizleme, Modüller, Öneriler,
+- **Yazılım geliştirici** (`#gelistirici`): Önizleme, Altbilgi ve logo (6.23), Modüller, Öneriler,
   Sistem.
 - Panelden tanımlanan yeni panellerde, o panele bağlanmış ve bağlantısı
   olan modüller düğme olarak görünür. `#yonetim` adresi `#zumre`ye gider.
@@ -1612,6 +1618,18 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   = true` ile ve oturumsuz saklanır, galeride ve Scratch Sayfam'da mor **Ek öğrenme** rozeti çıkar. Veritabanı
   değişikliği yoktur (özet serbest JSON). Tinkercad .stl yüklemeleri dersin oturumuna bağlanmaya devam eder.
 
+### 6.23 Altbilgi ve logo ayarı (32, `js/altbilgi.js`, `js/site.js` `daAltbilgi`)
+
+- **Hazır hâl**: `build.py` `foot()` her sayfaya logosuz altbilgi koyar (yalnız `SITE["subtitle"]`; aynı yazı `js/site.js`
+  `DA_ALTBILGI_HAZIR`, ikisi birlikte değişir). Belediyenin adı yazılmaz.
+- **Ayar yeri**: Panel › Yazılım geliştirici › Site görünümü › **Altbilgi ve logo** (yalnız `gelistirici` yetkisi). Göster/gizle,
+  logo (yükle, değiştir, kaldır, boy, adı, tıklanınca açılacak adres), yazı, en çok 6 bağlantı, canlı önizleme, "Hazır hâline dön".
+- **Gösterim**: `daAltbilgi` her sayfada `altbilgi` satırını okur (kütüphane yüklemeden, REST + herkese açık anahtar);
+  `localStorage.da_altbilgi` = `{t, v}` ile hemen çizer, 10 dakikada bir yeniler. Satır, tablo ya da ağ yoksa hazır altbilgi kalır.
+  Logo, yazı ve bağlantı yoksa altbilgi şeridi hiç görünmez. Üst çubuk ve menüdeki simge bu ayardan etkilenmez.
+- **Güvenilmeyen girdi**: logo tarayıcıda yeniden çizilip en çok 800×320 PNG olur (SVG alınmaz), dosya adı rastgele uuid;
+  yazı ve adlar `daHx` ile düz yazı; adres yalnız `https://…` ya da site sayfası (`ornek.html`). Aynı denetim veritabanında da var.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -1703,6 +1721,13 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-22** · **Altbilgi ve logo ayarı** (Fettah'ın isteği 2026-12-21; `supabase/32_altbilgi.sql` (canlıya onayla),
+  `js/altbilgi.js`, `js/site.js` `daAltbilgi*`, `js/hesap.js` `bolumAltbilgi`, `css/site.css`, `kaynak/build.py`): yazılım
+  geliştirici altbilgiye logo, yazı ve bağlantı koyar (6.23). 32 canlı değilken site hazır altbilgiyle çalışır, panelde
+  "henüz kurulmadı" yazar. Deneme: yerel Postgres 47/47 (5.4); Node'da küçük DOM taklidiyle 31/31 (hazır hâl, önbellek, ağ
+  yok, zararlı yazı/adres, logo yükleme/değiştirme/kaldırma, hata olunca geri alma, gizleme, sıfırlama). Gerçek tarayıcıda görsel
+  deneme yapılamadı (bu ortamda tarayıcı yok).
 
 - **2026-12-22** · **Tahtada süre, kura ve kalem öğrencide hiç görünmez** (Fettah'ın isteği 2026-12-21; `js/site.js`
   `daTahtaAracGorur`, `personelAraclari`): 6.4.1. Önceden süre herkesteydi; kura ve kalem de Şef'in Öğrenci rolünde,

@@ -519,7 +519,7 @@ function initHesapPanel() {
     kurum:       function () { return [['Kurumum', bolumKurumum()], ['Takvim', Y('takvim_yonet') && ROL !== 'kurum' ? '' : bolumTakvimYonet()]]; },
     koordinator: function () { return [['Takvim', bolumTakvimYonet()], ['Genel bakış', bolumGenel()], ['Kayıtlar', panelGorur('zumre') && !ROL ? '' : bolumKayit()]]; },
     sef:         function () { return [['Özet', bolumSefOzet()]]; },
-    gelistirici: function () { return [['Önizleme', bolumGelistirici()], ['Modüller', bolumModuller()], ['Öneriler', bolumOneriYonetim()], ['Sistem', bolumSistem()]]; }
+    gelistirici: function () { return [['Önizleme', bolumGelistirici()], ['Site görünümü', bolumAltbilgi()], ['Modüller', bolumModuller()], ['Öneriler', bolumOneriYonetim()], ['Sistem', bolumSistem()]]; }
   };
   function panelGorur(kod) { var p = (V.paneller || []).find(function (x) { return x.kod === kod; }); return !!(p && p.aktif && YH(p.yetkiler)); }
   function sekmeler() {
@@ -599,6 +599,7 @@ function initHesapPanel() {
           !el.hasAttribute('data-kurum-sec') && !el.hasAttribute('data-kurum-duzenle')) el.disabled = true;
     });
     if (!ONIZ && window.daTanitimYonet) kok.querySelectorAll('[data-tn-kok]').forEach(function (el) { daTanitimYonet(el, sb); });
+    if (!ONIZ && window.daAltbilgiYonet) kok.querySelectorAll('[data-ab-kok]').forEach(function (el) { daAltbilgiYonet(el, sb); });
     yuk.hidden = true; kok.hidden = false;
   }
   /* Sol menü: üstte rol seçimi (birden çok sayfa varsa), altında kategorilere ayrılmış bölümler.
@@ -1063,6 +1064,11 @@ function initHesapPanel() {
       'Başka hesaba girilmez, hiçbir şey kaydedilmez; bu bölümü yalnızca geliştirici yetkisi olanlar görür.</p><div class="ad-duzen">' +
       V.unvanlar.map(function (u) { return dugme(u.kod, u.ad); }).join('') + dugme('beklemede', 'Onay bekleyen') +
       (ONIZ ? '<button class="btn" type="button" data-oniz="">Kendi görünümüm</button>' : '') + '</div></section>';
+  }
+  /* Altbilgi (footer) ve logo (32, js/altbilgi.js): içerik ciz() sonunda daAltbilgiYonet ile dolar */
+  function bolumAltbilgi() {
+    if (!Y('gelistirici')) return '';
+    return '<section class="pkart"' + (ONIZ ? '' : ' data-ab-kok') + '><h2>Altbilgi ve logo</h2><p class="' + (ONIZ ? 'pbos">Önizlemede altbilgi ayarı gösterilmez.' : 'note">Yükleniyor…') + '</p></section>';
   }
   function bolumOneriYonetim() {
     if (!Y('oneri_yonet')) return '';
