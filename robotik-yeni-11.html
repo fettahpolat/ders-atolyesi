@@ -3,12 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🔒 Taslak Oturum 11 · Fareye Yönelme ve Çift İkiz Sistemi: Vampirsavar · Ders Atölyesi</title>
+<title>🔒 1. Seviye 11. hafta · Fareye Yönelme ve Çift İkiz Sistemi: Vampirsavar · Ders Atölyesi</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=fd52ef85">
-
+<meta name="robots" content="noindex"><style>
+.ya-basamak{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
+.ya-bas{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-top:6px solid var(--r);border-radius:14px;padding:20px}
+.ya-bas:nth-child(1){margin-top:56px}.ya-bas:nth-child(2){margin-top:28px}
+.ya-bas:hover{border-color:var(--r)}
+.ya-bas i{font-style:normal;font-weight:700;color:var(--r)}
+.ya-bas b{font-family:var(--serif);font-size:21px;line-height:1.25}
+.ya-bas span{color:var(--ink2);font-size:15px;line-height:1.5}
+.ya-bas small{color:var(--mut);font-size:14px}
+.ya-kay{overflow-x:auto}
+.ya-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ya-tab th,.ya-tab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ya-tab th{font-size:14px;color:var(--ink)}
+.ya-tab td{color:var(--ink2)}
+.ya-tab td:first-child{font-weight:700;color:var(--ink)}
+.ya-genis{min-width:680px}
+.ya-iki{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.ya-kart{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ya-kart b{display:block;margin-bottom:4px;color:var(--ink)}
+.ya-kart p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.ya-liste{margin:0;padding-left:20px;color:var(--ink2);line-height:1.6}
+.ya-akis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ya-mod{margin:0 0 14px;color:var(--ink2);line-height:1.55}
+.ya-mod b{color:var(--ink)}
+.ya-kod{color:var(--mut);font-size:13px}
+.ya-uyari{border-left:4px solid #dc2626}
+@media(max-width:760px){.ya-basamak,.ya-iki{grid-template-columns:1fr}
+  .ya-bas:nth-child(n){margin-top:0}}
+@media print{.top,.foot,.cextra,.snav,.actions,.cbtn,#ygate,.da-yan{display:none!important}
+  .ya-kart,.ya-bas,.sp-card,tr{break-inside:avoid}h2,h3,.ya-mod{break-after:avoid}.ya-tab{font-size:12px}
+  .ya-basamak{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.ya-iki{grid-template-columns:1fr 1fr}
+  .ya-basamak .ya-bas{margin-top:0}.panel{padding:14px;margin-bottom:14px}.slist td{padding:6px 8px}.module{margin-bottom:18px}.ya-kay{overflow:visible}.ya-genis{min-width:0}
+  .ya-plan{break-before:page}}
+</style>
 </head>
 <body class="">
 <header class="top">
@@ -20,7 +54,7 @@
     <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </span>
-  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Yeni Müfredat Taslağı</a><i>/</i><span>Taslak Oturum 11</span></nav>
+  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Robotik Akademisi</a><i>/</i><a href="robotik-yeni-s1.html">1. Seviye</a><i>/</i><span>11. hafta</span></nav>
   <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
   <div class="tctl">
     <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
@@ -28,33 +62,24 @@
     <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
   </div>
 </header>
-<main class="wrap" style="--ac:#7c3aed;--acs:#f3e8ff">
+<main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
   <section id="ygate" class="gate">
-    <span class="cgrade" style="background:#f3e8ff;color:#6d28d9">🔒 Sadece Öğretmenler · Geliştirme Taslağı</span>
-    <h1>Yeni 1. Seviye Müfredatı (Taslak V2)</h1>
-    <p>Bu sayfa <b>3 yıllık dikey yol haritasına</b> (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) göre geliştirilmekte olan yeni müfredat taslağıdır. Öğrencilere gizlidir; görüntülemek için öğretmen hesabınla giriş yap.</p>
-    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-11.html">Öğretmen Girişi Yap</a> <a class="btn" href="robotik.html">Aktif Resmî Müfredata Dön</a></p>
+    <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
+    <h1>Yeni Robotik Müfredatı</h1>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Yalnız zümre başkanı görür. Rolün birden çoksa menüdeki <b>Rolüm</b> bölümünden zümre başkanı rolüne geç.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-11.html">Giriş yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
   </section>
   <div id="yicerik" hidden>
     <section class="shead">
-      <span class="cgrade">🔒 Sadece Öğretmen · Taslak Oturum 11 · 1. Dönem</span>
-      <h1>Fareye Yönelme ve Çift İkiz Sistemi: Vampirsavar</h1>
-      <p class="aim">Fareye gitme ile fareye yönelme farkını kavramak; merkezden ateşlenen mermi ikizleri, 4 kenardan (`BolgeSecimi`) doğup kanat çırpan (`KanatCirp`) düşman ikizleriyle aksiyon oyunu kodlamak.</p>
-      <div class="actions">
-        <a class="btn" href="robotik-yeni.html">&larr; Tüm Taslak Liste</a>
-        <a class="btn" href="robotik-11.html">Aktif Oturum 11 ile Karşılaştır</a>
-      </div>
-    </section>
-
-    <section class="spiral">
-      <h3>3 Yıllık Dikey Bağlantı ve Referans Kaynak</h3>
-      <div class="sp-grid" style="grid-template-columns:1fr 1fr">
-        <div class="sp-item"><b>2. Seviye / 3. Yıl Dikey Köprüsü</b><span>Çoklu eşzamanlı aktör yönetimi, 4 bölgeli koordinat haritalama ve yönelim (orientation) fiziği — 3. Yıl otonom robot takibine temel!</span></div>
-        <div class="sp-item"><b>Referans Kaynak &amp; Araç</b><span>Referans PDF: Vampirsavar.pdf (Çift İkiz · Fareye Yönelme · 4 Kenar Doğma) · <b>Scratch 3.0</b></span></div>
-      </div>
-      <p class="code-note">Referans Vampirsavar.pdf: 'fare imlecine git' yerine 'fare imlecine doğru yönel' ayrımı ve iki kuklanın birbirinin ikizini yaratması üst düzey Scratch ustalığıdır!</p>
-    </section>
-
+      <span class="cgrade">🔒 Taslak · 1. Seviye · 11. hafta · 1. dönem</span>
+      <h1>Fareye Yönelme ve Çift İkiz Sistemi: Vampirsavar</h1><p class="aim">Fareye gitme ile fareye yönelme farkını kavramak; merkezden ateşlenen mermi ikizleri, 4 kenardan (BolgeSecimi) doğup kanat çırpan (KanatCirp) düşman ikizleriyle aksiyon oyunu kodlamak.</p>
+      <p class="ya-kod">Scratch 3.0 · RK1.1.3 · RK1.1.4</p>
+      <div class="actions"><a class="btn" href="robotik-yeni-s1.html">&larr; 1. Seviye</a> <a class="btn" href="robotik-11.html">Şu anki 11. oturum</a> <button class="btn" type="button" onclick="window.print()">Yazdır / PDF</button></div></section>
+    <section class="panel"><h3>Sarmal bağ</h3><div class="spiral-grid">
+      <div class="sp-card prev"><b>Nereden geliyor?</b><p>5. hafta ikizler, 7. hafta açı</p></div>
+      <div class="sp-card now"><b>Bu hafta</b><p>Fareye Yönelme ve Çift İkiz Sistemi: Vampirsavar</p></div>
+      <div class="sp-card next"><b>Neye hazırlıyor?</b><p>2. Seviye 13. hafta; 3. Seviye 14. hafta davranış önceliği</p></div></div></section>
+    <section class="panel"><h3>Ders akışı (3 × 40 dakika)</h3><div class="ya-akis"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Varlık yükleme (Vampir2'yi kostüm olarak ekleme!) + Tabak &amp; Sarımsak ateşleme mekaniği.</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>KanatCirp ve 4 kenarlı BolgeSecimi özel bloklarını tanımlama.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Vampir ikiz döngüsü, puan/bitiş kontrolü ve zorluk dengeleme.</p></div></div></section>
     <section class="panel" id="varliklar">
     <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
     <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları Scratch kütüphanesinden seçebilir ya da tek tıkla bilgisayarına indirip yükleyebilirsin.
@@ -102,43 +127,32 @@
       </div>
     </article></div>
   </section>
-<section class="panel">
-      <h3>Adım Adım Kukla Bazlı Kodlama Akışı (Referans Öğretmen PDF’inden)</h3>
-      <div class="sglist"><article class="sgcard">
+<section class="panel"><h3>Adım adım bloklar</h3><div class="sglist"><article class="sgcard">
       <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · Tabak (Fareye Yönel) ve Sarımsak (Mermi İkizi)</h4><span class="sgtarget">Kukla: Tabak &amp; Sarımsak</span></div></div>
-      <p class="sgdesc">Tabak merkeze yerleşir, fareye DÖNER (gitmez!) ve fare tuşuna basınca 0.2 sn arayla Sarımsak ikizi ateşler:</p>
-      <div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak  <span class="sb-tag">Tabak</span></div><div class="sb-blk sb-looks">boyutu <span class="sb-val">50</span> % yap · x: <span class="sb-val">0</span> y: <span class="sb-val">0</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-drop">fare imleci <em>▾</em></span> doğru yönel</div><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-sens">fareye basıldı mı?</span> ise → <span class="sb-drop">Sarımsak <em>▾</em></span> ikizini yarat · <span class="sb-val">0.2</span> sn bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-control sb-hat sb-newscript">ikiz olarak başladığımda  <span class="sb-tag">Sarımsak</span></div><div class="sb-blk sb-motion"><span class="sb-drop">Tabak <em>▾</em></span> konumuna git · göster · <span class="sb-drop">fare imleci <em>▾</em></span> doğru yönel</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-sens"><span class="sb-drop">kenar <em>▾</em></span> değiyor mu?</span> olana kadar tekrarla → <span class="sb-val">10</span> adım git</div><div class="sb-c-body"><div class="sb-c-slot"></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-control sb-cap">bu ikizi sil</div></div>
-    </article><article class="sgcard">
-      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Vampir (`KanatCirp` ve `BolgeSecimi` 1..4 Özel Blokları)</h4><span class="sgtarget">Kukla: Vampir</span></div></div>
-      <p class="sgdesc">`BolgeSecimi` 1–4 arası rastgele kenar seçer (1: üst, 2: sol, 3: alt, 4: sağ). Her ikiz Tabak'a yönelir, `KanatCirp` ile uçar; Sarımsak değerse +1 puan &amp; silinir, Tabak'a değerse oyun biter:</p>
-      <div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-myblocks sb-hat">tanımla <span class="sb-tag">KanatCirp</span></div><div class="sb-blk sb-control"><span class="sb-val">0.05</span> saniye bekle</div><div class="sb-blk sb-motion"><span class="sb-val">3</span> adım git</div><div class="sb-blk sb-looks">sonraki kostüm</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">tanımla <span class="sb-tag">BolgeSecimi</span></div><div class="sb-blk sb-variables"><span class="sb-drop">bolgeNo <em>▾</em></span> = <span class="sb-rep sb-rep-op"><span class="sb-val">1</span> ile <span class="sb-val">4</span> arasında rastgele sayı seç</span></div><div class="sb-blk sb-control">eğer bolgeNo=1 → y:177 · bolgeNo=2 → x:-240 · bolgeNo=3 → y:-177 · bolgeNo=4 → x:240</div><div class="sb-blk sb-control sb-hat sb-newscript">ikiz olarak başladığımda  <span class="sb-tag">Vampir</span></div><div class="sb-blk sb-myblocks sb-hat sb-newscript">BolgeSecimi</div><div class="sb-blk sb-looks">göster · <span class="sb-drop">Tabak <em>▾</em></span> doğru yönel</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-sens"><span class="sb-drop">Tabak <em>▾</em></span> değiyor mu?</span> olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-myblocks sb-hat">KanatCirp</div><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">Sarımsak <em>▾</em></span> değiyor mu?</span> ise → <span class="sb-rep sb-rep-var">puan</span> +1 · bu ikizi sil</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-looks">gizle · durdur <span class="sb-drop">tümü <em>▾</em></span></div></div>
-    </article></div>
-      <div class="sgfoot"><div class="sgbtns"> <button type="button" class="btn primary" data-ornek="vampirsavar.sb3" data-konu="">Referans .sb3 Dosyasını İndir</button></div></div>
-    </section><section class="panel">
-    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Varlık yükleme (Vampir2'yi kostüm olarak ekleme!) + Tabak &amp; Sarımsak ateşleme mekaniği.</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>KanatCirp ve 4 kenarlı BolgeSecimi özel bloklarını tanımlama.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Vampir ikiz döngüsü, puan/bitiş kontrolü ve zorluk dengeleme.</p></div></div>
-  </section>
-
-
-    <section class="panel">
-      <h3>Taslak Sınıf Defteri Metni</h3>
+      <p class="sgdesc">Tabak merkeze yerleşir, fareye DÖNER (gitmez!) ve fare tuşuna basınca 0.2 sn arayla Sarımsak ikizi ateşler:</p><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak  <span class="sb-tag">Tabak</span></div><div class="sb-blk sb-looks">boyutu <span class="sb-val">50</span> % yap · x: <span class="sb-val">0</span> y: <span class="sb-val">0</span> konumuna git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-drop">fare imleci <em>▾</em></span> doğru yönel</div><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-sens">fareye basıldı mı?</span> ise → <span class="sb-drop">Sarımsak <em>▾</em></span> ikizini yarat · <span class="sb-val">0.2</span> sn bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-control sb-hat sb-newscript">ikiz olarak başladığımda  <span class="sb-tag">Sarımsak</span></div><div class="sb-blk sb-motion"><span class="sb-drop">Tabak <em>▾</em></span> konumuna git · göster · <span class="sb-drop">fare imleci <em>▾</em></span> doğru yönel</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-sens"><span class="sb-drop">kenar <em>▾</em></span> değiyor mu?</span> olana kadar tekrarla → <span class="sb-val">10</span> adım git</div><div class="sb-c-body"><div class="sb-c-slot"></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-control sb-cap">bu ikizi sil</div></div></article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Vampir (KanatCirp ve BolgeSecimi 1..4 Özel Blokları)</h4><span class="sgtarget">Kukla: Vampir</span></div></div>
+      <p class="sgdesc">BolgeSecimi 1–4 arası rastgele kenar seçer (1: üst, 2: sol, 3: alt, 4: sağ). Her ikiz Tabak'a yönelir, KanatCirp ile uçar; Sarımsak değerse +1 puan &amp; silinir, Tabak'a değerse oyun biter:</p><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-myblocks sb-hat">tanımla <span class="sb-tag">KanatCirp</span></div><div class="sb-blk sb-control"><span class="sb-val">0.05</span> saniye bekle</div><div class="sb-blk sb-motion"><span class="sb-val">3</span> adım git</div><div class="sb-blk sb-looks">sonraki kostüm</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">tanımla <span class="sb-tag">BolgeSecimi</span></div><div class="sb-blk sb-variables"><span class="sb-drop">bolgeNo <em>▾</em></span> = <span class="sb-rep sb-rep-op"><span class="sb-val">1</span> ile <span class="sb-val">4</span> arasında rastgele sayı seç</span></div><div class="sb-blk sb-control">eğer bolgeNo=1 → y:177 · bolgeNo=2 → x:-240 · bolgeNo=3 → y:-177 · bolgeNo=4 → x:240</div><div class="sb-blk sb-control sb-hat sb-newscript">ikiz olarak başladığımda  <span class="sb-tag">Vampir</span></div><div class="sb-blk sb-myblocks sb-hat sb-newscript">BolgeSecimi</div><div class="sb-blk sb-looks">göster · <span class="sb-drop">Tabak <em>▾</em></span> doğru yönel</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-sens"><span class="sb-drop">Tabak <em>▾</em></span> değiyor mu?</span> olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-myblocks sb-hat">KanatCirp</div><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">Sarımsak <em>▾</em></span> değiyor mu?</span> ise → <span class="sb-rep sb-rep-var">puan</span> +1 · bu ikizi sil</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-looks">gizle · durdur <span class="sb-drop">tümü <em>▾</em></span></div></div></article></div></section><section class="panel"><h3>Örnek proje</h3><p><button type="button" class="btn primary" data-ornek="vampirsavar.sb3" data-konu="">Örnek .sb3 dosyasını indir</button></p></section><p class="code-note">'Fare imlecine git' konumu, 'fare imlecine doğru yönel' yalnız yönü değiştirir.</p>
+    <section class="panel"><h3>Herkes için bir yol</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Destekleme</b><p>Düşman tek kenardan gelir.</p></div><div class="ya-kart "><b>Zenginleştirme</b><p>Zorluğu puana göre artırır.</p></div></div></section>
+    <section class="panel"><h3>Öğrendiğini nasıl anlarım?</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Kanıt</b><p>Mermi ve hedefler takılmadan çalışır, ikizler silinir.</p></div><div class="ya-kart "><b>Evde</b><p>Aynı anda çalışan üç şeyi (trafik ışığı, araç…) yaz.</p></div></div></section>
+    <section class="panel ya-uyari"><h3>Güvenlik ve özen</h3><p>Tema korkutucu gelirse meyve ya da balon kullanılır.</p></section>
+    <section class="panel"><h3>Sınıf defteri</h3>
       <div class="copyrow"><label>Kazanım</label><div class="cbox"><p id="ykz">Fare yönelimi, çift ikiz (mermi + düşman) ve 4 bölgeli kenar doğma fonksiyonlarıyla aksiyon oyunu kodlar.</p><button class="cbtn" data-t="ykz">Kopyala</button></div></div>
-      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">Referans 'Vampirsavar' oyunu KanatCirp ve BolgeSecimi özel bloklarıyla geliştirildi.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div>
-    </section>
-
-    <nav class="snav"><a href="robotik-yeni-10.html">&larr; Taslak Oturum 10</a><a href="robotik-yeni-12.html">Taslak Oturum 12 &rarr;</a></nav>
+      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">'Vampirsavar' oyunu KanatCirp ve BolgeSecimi özel bloklarıyla geliştirildi.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div></section>
+    <nav class="snav"><a href="robotik-yeni-10.html">&larr; 10. hafta</a><a href="robotik-yeni-12.html">12. hafta &rarr;</a></nav>
   </div>
 </main>
 <footer class="foot">
   <span class="fsub">Ders Atölyesi</span>
 </footer>
 <script src="js/ayarlar.js?v=f292fde1"></script>
-<script src="js/site.js?v=d65c6464"></script>
+<script src="js/site.js?v=e8f8146d"></script>
 <script>initTeacherBar();</script>
 <script>
 (function(){
   function ac(){
-    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var ok = !!(window.DA && DA.ben && typeof daYeniMufGorur === 'function' && daYeniMufGorur());
     var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
     if (g) g.hidden = ok;
     if (ic) ic.hidden = !ok;

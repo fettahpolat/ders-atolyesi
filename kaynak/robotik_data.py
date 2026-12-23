@@ -1169,7 +1169,6 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
             ("Öğrenci Girişi · Sitede Scratch 3.0 & Portfolyom", "portfolyo.html"),
             ("Blok Sözlüğü ve Scratch ↔ Arduino Köprüsü", "blok-sozlugu.html"),
         ],
-        "teacher_draft_link": ("🔒 Yeni 3 Yıllık Uyumlu Taslak Müfredatı Aç (Yalnızca Öğretmen)", "robotik-yeni.html"),
         "modules": mods,
     }
 

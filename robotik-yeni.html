@@ -3,12 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🔒 Yeni Müfredat Taslağı (Öğretmen) · Ders Atölyesi</title>
+<title>🔒 Robotik Akademisi taslağı · Ders Atölyesi</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=fd52ef85">
-
+<meta name="robots" content="noindex"><style>
+.ya-basamak{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
+.ya-bas{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-top:6px solid var(--r);border-radius:14px;padding:20px}
+.ya-bas:nth-child(1){margin-top:56px}.ya-bas:nth-child(2){margin-top:28px}
+.ya-bas:hover{border-color:var(--r)}
+.ya-bas i{font-style:normal;font-weight:700;color:var(--r)}
+.ya-bas b{font-family:var(--serif);font-size:21px;line-height:1.25}
+.ya-bas span{color:var(--ink2);font-size:15px;line-height:1.5}
+.ya-bas small{color:var(--mut);font-size:14px}
+.ya-kay{overflow-x:auto}
+.ya-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ya-tab th,.ya-tab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ya-tab th{font-size:14px;color:var(--ink)}
+.ya-tab td{color:var(--ink2)}
+.ya-tab td:first-child{font-weight:700;color:var(--ink)}
+.ya-genis{min-width:680px}
+.ya-iki{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.ya-kart{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ya-kart b{display:block;margin-bottom:4px;color:var(--ink)}
+.ya-kart p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.ya-liste{margin:0;padding-left:20px;color:var(--ink2);line-height:1.6}
+.ya-akis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ya-mod{margin:0 0 14px;color:var(--ink2);line-height:1.55}
+.ya-mod b{color:var(--ink)}
+.ya-kod{color:var(--mut);font-size:13px}
+.ya-uyari{border-left:4px solid #dc2626}
+@media(max-width:760px){.ya-basamak,.ya-iki{grid-template-columns:1fr}
+  .ya-bas:nth-child(n){margin-top:0}}
+@media print{.top,.foot,.cextra,.snav,.actions,.cbtn,#ygate,.da-yan{display:none!important}
+  .ya-kart,.ya-bas,.sp-card,tr{break-inside:avoid}h2,h3,.ya-mod{break-after:avoid}.ya-tab{font-size:12px}
+  .ya-basamak{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.ya-iki{grid-template-columns:1fr 1fr}
+  .ya-basamak .ya-bas{margin-top:0}.panel{padding:14px;margin-bottom:14px}.slist td{padding:6px 8px}.module{margin-bottom:18px}.ya-kay{overflow:visible}.ya-genis{min-width:0}
+  .ya-plan{break-before:page}}
+</style>
 </head>
 <body class="">
 <header class="top">
@@ -20,7 +54,7 @@
     <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </span>
-  <nav class="crumbs"><a href="robotik.html">1. Seviye Robotik (Aktif)</a><i>/</i><span>🔒 Yeni Müfredat Taslağı V2</span></nav>
+  <nav class="crumbs"><span>🔒 Robotik Akademisi</span></nav>
   <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
   <div class="tctl">
     <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
@@ -30,223 +64,56 @@
 </header>
 <main class="wrap" style="--ac:#7c3aed;--acs:#f3e8ff">
   <section id="ygate" class="gate">
-    <span class="cgrade" style="background:#f3e8ff;color:#6d28d9">🔒 Sadece Öğretmenler · Geliştirme Taslağı</span>
-    <h1>Yeni 1. Seviye Müfredatı (Taslak V2)</h1>
-    <p>Bu sayfa <b>3 yıllık dikey yol haritasına</b> (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) göre geliştirilmekte olan yeni müfredat taslağıdır. Öğrencilere gizlidir; görüntülemek için öğretmen hesabınla giriş yap.</p>
-    <p><a class="btn primary" href="giris.html?geri=robotik-yeni.html">Öğretmen Girişi Yap</a> <a class="btn" href="robotik.html">Aktif Resmî Müfredata Dön</a></p>
+    <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
+    <h1>Yeni Robotik Müfredatı</h1>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Yalnız zümre başkanı görür. Rolün birden çoksa menüdeki <b>Rolüm</b> bölümünden zümre başkanı rolüne geç.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni.html">Giriş yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
   </section>
   <div id="yicerik" hidden>
     <section class="chead">
-      <span class="cgrade">🔒 Yalnızca Öğretmenler · Geliştirme Taslağı (V2 · 32 Hafta)</span>
-      <h1>1. Seviye Robotik ve Kodlamaya Giriş — Yeni Müfredat Taslağı</h1>
-      <p>Öğrencilerin <b>2. Seviye Robotik Kodlama (mBot2 + Gerçek Arduino)</b> ve <b>3. Seviye Robotik Mühendisliği (Ar-Ge &amp; Mühendislik Defteri)</b> yıllarına eksiksiz hazırlanması için referans öğretmen dokümanlarıyla sıfırdan kurgulanan sarmal taslak.</p>
+      <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
+      <h1>Robotik Akademisi: üç yıl, tek yol</h1>
+      <p>Çocuk birinci yıl keşfeder, ikinci yıl yapar, üçüncü yıl geliştirir. Her seviye bir öncekinin üstüne kurulur ve bir sonrakine hazırlar.</p>
     </section>
-    <div class="cextra">
-      <a class="btn" href="robotik.html">&larr; Aktif Resmî Müfredata (Öğrenci Görünümü) Dön</a>
-      <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+    <div class="ya-basamak"><a class="ya-bas" style="--r:#2563eb" href="robotik-yeni-s1.html">
+      <i>Keşfediyorum</i><b>1. Seviye: Robotik ve Kodlamaya Giriş</b><span>Algoritma, Scratch oyunları, ölçülü 3B tasarım ve Arduino simülasyonu. Hata yapmanın güvenli olduğu ekran dünyasında düşünme alışkanlığı kurulur.</span><small>4.–5. sınıf · 32 hafta · 3 × 40 dk</small></a><a class="ya-bas" style="--r:#0f766e" href="robotik-yeni-s2.html">
+      <i>Yapıyorum</i><b>2. Seviye: Robotik Kodlama</b><span>mBot2 ve gerçek Arduino. Ekrandaki fikirler masaya iner; bloktan C++'a geçilir; veri, motor, durum makinesi ve ilk yapay zekâ modeli gelir.</span><small>5.–6. sınıf · 32 hafta · 3 × 40 dk</small></a><a class="ya-bas" style="--r:#b45309" href="robotik-yeni-s3.html">
+      <i>Geliştiriyorum</i><b>3. Seviye: Robotik Mühendisliği</b><span>Dört tam mühendislik döngüsü. Her döngüde teknik derinlik artar, öğretmen yardımı azalır: rehberli, yarı rehberli, az rehberli, bağımsız.</span><small>6.–7. sınıf · 32 hafta · 4 × 40 dk</small></a></div>
+    <div class="cextra"><button class="btn" type="button" onclick="window.print()">Yazdır / PDF</button> <a class="btn" href="robotik.html">Şu anki müfredat</a></div>
+    <section class="panel"><h3>Sarmal harita: aynı fikir her yıl derinleşir</h3>
+      <div class="ya-kay"><table class="ya-tab ya-genis"><thead><tr><th scope="col">Öğrenme yolu</th><th scope="col">1. Seviye</th><th scope="col">2. Seviye</th><th scope="col">3. Seviye</th></tr></thead><tbody><tr><td>Algoritma ve kod</td><td>Akış şeması, koşul, döngü, özel blok</td><td>C++ fonksiyon, dizi, millis(), durum makinesi</td><td>Modüler kod, davranış önceliği, Python, güvenli durum</td></tr><tr><td>Elektronik</td><td>Simülasyonda LED, buton, sensör</td><td>Gerçek breadboard, sürücü, ayrı besleme</td><td>Güç bütçesi, devre şeması, bağlı cihaz</td></tr><tr><td>Robot hareketi</td><td>Koordinat, açı, hız (Scratch)</td><td>Encoder, engel, orantılı çizgi izleme</td><td>Konum hesabı, PD kontrol, otonom görev</td></tr><tr><td>3B tasarım ve mekanik</td><td>Ölçü, delik, sensör tutucu</td><td>Servo kolu, boşluk payı, proje kutusu</td><td>Sökülür gövde, teknik resim, şasi</td></tr><tr><td>Veri</td><td>Sensör değerini okuma, eşik</td><td>Ortalama, kalibrasyon, tablo ve grafik</td><td>Filtre, temizleme, istatistikle karar</td></tr><tr><td>Yapay zekâ</td><td>Kural mı, akıllı mı sorusu</td><td>Model eğitme, haksız veri, güven eşiği</td><td>Sınıflandırıcı yazma, cihaza taşıma, model kartı</td></tr><tr><td>Mühendislik süreci</td><td>Bir sayfalık mini defter</td><td>İki kısa proje, test tablosu</td><td>Dört tam döngü, maliyet, risk, teknik dosya</td></tr><tr><td>Etik ve güvenlik</td><td>Parola, izin, güvenli devre</td><td>Motor/pil güvenliği, yapay zekâ anlaşması</td><td>Veri planı, tehdit tablosu, sorumlu bildirim</td></tr><tr><td>Anlatma ve paylaşma</td><td>2 dakikalık oyun fuarı</td><td>Poster, kullanıcı gözlemi, sergi</td><td>Rapor, jüri görüşmesi, alt sınıfa öğretme</td></tr></tbody></table></div></section>
+    <section class="panel"><h3>Üç somut örnek</h3>
+      <div class="ya-kay"><table class="ya-tab ya-genis"><thead><tr><th scope="col">Fikir</th><th scope="col">1. Seviye</th><th scope="col">2. Seviye</th><th scope="col">3. Seviye</th></tr></thead><tbody><tr><td>Mesafe fikri</td><td>Scratch'te 'uzaklık &lt; 80 ise' (9. hafta), sonra park sensörü simülasyonu (27. hafta)</td><td>Gerçek sensörle ortanca alan fonksiyon ve sesli yardımcı (14. hafta)</td><td>Filtre gecikmesini ölçme (13. hafta) ve sensör bozulunca güvenli durma (30. hafta)</td></tr><tr><td>Durum fikri</td><td>atisYapiliyor = 0/1 bayrağı (7. hafta)</td><td>Dört durumlu alarm (24. hafta)</td><td>Ürün kodunun iskeleti ve davranış önceliği (4 ve 14. haftalar)</td></tr><tr><td>Sensör tutucu</td><td>Ölçülü 3B çizim (20. hafta)</td><td>Gerçek sensöre takma ve düzeltme (14. hafta)</td><td>Boşluk payı deneyi ve sökülür gövde (5. hafta)</td></tr></tbody></table></div></section>
+    <section class="panel"><h3>Dersleri nasıl kurdum?</h3>
+      <div class="ya-akis"><div class="ya-kart "><b>Önce problem, sonra parça</b><p>Ders 'bugün PIR sensörü' diye değil, 'odaya kimse girmediğinde ışık neden yanıyor?' diye başlar.</p></div><div class="ya-kart "><b>Her hafta tek yeni fikir</b><p>Bir derste ya kod ya devre ya da mekanik yenidir. Üçü birden yeni olursa çocuk nerede yanıldığını bulamaz.</p></div><div class="ya-kart "><b>Bilinen fikir, yeni derinlik</b><p>Aynı fikir her yıl geri gelir ama aynı proje geri gelmez.</p></div><div class="ya-kart "><b>Ölçmeden 'çalışıyor' yok</b><p>1. Seviyede üç, 2. Seviyede beş–on, 3. Seviyede on ve üzeri denemeyle kanıt toplanır.</p></div><div class="ya-kart "><b>Hata bir puandır</b><p>Hata günlüğü ayrı değerlendirilir. İyi yazılmış bir hata, çalışan ama anlatılamayan üründen değerlidir.</p></div><div class="ya-kart "><b>Destek yavaşça çekilir</b><p>Önce birlikte yaparız, sonra yanındayım, sonra sen yap ben sorayım.</p></div></div></section>
+    <section class="panel"><h3>Bir dersin akışı (3 × 40 dakika)</h3>
+      <div class="ya-akis"><div class="ya-kart "><b>Isınma ve merak (10 dk)</b><p>Bozuk örnek, kısa oyun ya da soru. Geçen haftadan iki hatırlama sorusu.</p></div><div class="ya-kart "><b>Tahmin et (5 dk)</b><p>Kod çalışmadan önce ne olacağını deftere yaz.</p></div><div class="ya-kart "><b>Yap ve değiştir (60–65 dk)</b><p>Çalışan küçük örneği çalıştır, incele, değiştir, sonra kendininkini yap. Eşler 15 dakikada bir yer değiştirir.</p></div><div class="ya-kart "><b>Dene ve kaydet (25 dk)</b><p>Test tablosu, hata günlüğü, fotoğraf ya da video.</p></div><div class="ya-kart "><b>Anlat ve topla (15 dk)</b><p>Bir dakikalık anlatım, çıkış sorusu, malzeme sayımı, portfolyo.</p></div></div>
+      <p class="ya-mod" style="margin-top:14px">3. Seviyede dördüncü ders üretime ve teste eklenir.</p></section>
+    <section class="panel"><h3>Değerlendirme: not yerine gelişim</h3>
+      <p class="ya-mod">Her modülün sonunda aynı tablo kullanılır. Öğrenci, arkadaşı ve öğretmen ayrı işaretler; fark birlikte konuşulur.</p>
+      <div class="ya-kay"><table class="ya-tab ya-genis"><thead><tr><th scope="col">Ölçüt</th><th scope="col">Başlıyor</th><th scope="col">Gelişiyor</th><th scope="col">Yeterli</th><th scope="col">İleri</th></tr></thead><tbody><tr><td>Düşünme ve plan</td><td>Adımları yardımla söyler</td><td>Akış şeması çizer</td><td>Şema ile ürünü birebir uyuşur</td><td>Seçenekleri karşılaştırıp kararını savunur</td></tr><tr><td>Ürün</td><td>Bir parçası çalışır</td><td>Temel işi yapar</td><td>Farklı durumlarda da çalışır</td><td>Hatalı durumda bile güvenli davranır</td></tr><tr><td>Test ve hata bulma</td><td>Hatayı fark eder</td><td>Yardımla düzeltir</td><td>Nedenini bulur ve yazar</td><td>Kanıtla iyileştirme gösterir</td></tr><tr><td>Takım ve anlatım</td><td>Kendi işini yapar</td><td>Yardımlaşır, ürününü tanıtır</td><td>Kararları birlikte alır, soruları cevaplar</td><td>Başkasına öğretir, sınırlarını açıkça söyler</td></tr></tbody></table></div></section>
+    <section class="panel"><h3>Maarif Modeli ile bağı</h3>
+      <p class="ya-mod">Üç seviyede de bilgi, beceri, değer ve eğilim birlikte işlenir. Her modül kısa bir ön değerlendirmeyle başlar; her haftada destekleme ve zenginleştirme seçeneği vardır.</p>
+      <div class="ya-kay"><table class="ya-tab ya-genis"><thead><tr><th scope="col">Program</th><th scope="col">Bizde</th><th scope="col">Nasıl kullanıldı</th></tr></thead><tbody><tr><td>Robotik Kodlama Dersi, Düzey I (RK1)</td><td>1. Seviye</td><td>Algoritma, blok tabanlı ortam, simülasyon, donanımla devre ve temel ürün çıktılarının tümü haftalara dağıtıldı.</td></tr><tr><td>Robotik Kodlama Dersi, Düzey II (RK2)</td><td>2. Seviye</td><td>Çevrim dışı kodlama, ileri ürün ve yapay zekâ destekli robotik çıktıların tümü haftalara dağıtıldı.</td></tr><tr><td>Yapay Zekâ Uygulamaları Dersi (YZU1, YZU2)</td><td>2. ve 3. Seviye</td><td>2. Seviye 25–28. haftalar YZU1; 3. Seviye 17–21. haftalar YZU2'nin seçilmiş çıktılarıyla ilişkilidir. Bulanık mantık (YZU2.1.2) alınmadı.</td></tr><tr><td>3. Seviye</td><td>Akademiye özgü</td><td>Robotik Kodlama programında üçüncü düzey yok. Bu yıl RK2 çıktılarını proje döngüleriyle derinleştirir; kod yazılan haftalar bunun işaretidir.</td></tr></tbody></table></div>
+      <p class="ya-mod" style="margin:14px 0 4px"><b>Kaynaklar</b></p><ul class="ya-liste"><li><a href="https://mufredat.meb.gov.tr/Dosyalar/202681492620545-Robotik%20Kodlama%20D%C3%96P.pdf" target="_blank" rel="noopener">MEB Ortaokul Robotik Kodlama Dersi Öğretim Programı</a></li><li><a href="https://mufredat.meb.gov.tr/Dosyalar/202681494042302-Yapay%20Zeka%20Uygulamalar%C4%B1%20D%C3%96P.pdf" target="_blank" rel="noopener">MEB Yapay Zekâ Uygulamaları Dersi Öğretim Programı</a></li><li><a href="https://tymm.meb.gov.tr/beceriler/kavramsal-beceriler" target="_blank" rel="noopener">Türkiye Yüzyılı Maarif Modeli: kavramsal beceriler</a></li></ul></section>
+    <section class="panel"><h3>Önceki kitapçıklara göre ne değişti?</h3>
+      <div class="ya-akis"><div class="ya-kart "><b>Tekrar azaldı</b><p>Trafik lambası, park sensörü, gece lambası gibi projeler iki seviyede aynı biçimde geçiyordu. Artık fikir geri gelir, proje büyür.</p></div><div class="ya-kart "><b>3. Seviyeye haftalık içerik geldi</b><p>Aynı 8 başlık dört kez tekrar ediyordu. Şimdi her döngünün kendi teması ve teknik dersi var.</p></div><div class="ya-kart "><b>Güvenli motor kullanımı</b><p>DC motor doğrudan karta bağlanmaz; sürücü, ayrı besleme ve ortak GND öğretilir. Lazer çıkarıldı.</p></div><div class="ya-kart "><b>Bloktan metne köprü</b><p>1. Seviyede blok ve metin yan yana okunur, 2. Seviyede C++ yazılır, 3. Seviyede Python eklenir.</p></div><div class="ya-kart "><b>Yapay zekâ yapılarak öğrenilir</b><p>Yalnız anlatım ve istem yazma değil; veri toplama, eğitme, ölçme, yanıldığını bulma ve sorumluluk.</p></div><div class="ya-kart "><b>Kodlar denendi</b><p>Sayfalardaki Arduino kodları derleyiciden geçti, Python programları çalıştırıldı. Gerçek devrede deneme öğretmen provasında yapılmalıdır.</p></div></div></section>
+    <div class="ya-iki">
+      <section class="panel"><h3>Malzeme</h3><p class="ya-mod"><b>1. Seviye:</b> Bilgisayar, Scratch, Tinkercad; öğretmen gösterimi için 1 Arduino seti; 2–3 öğrenciye 1 micro:bit; sınıfta 1 3B yazıcı.</p><p class="ya-mod"><b>2. Seviye:</b> 2 öğrenciye 1 mBot2; 2 öğrenciye 1 Arduino UNO seti (LED, direnç, buton, potansiyometre, LDR, HC-SR04, servo, DHT11, PIR, LCD, IR); 4 öğrenciye 1 motor sürücü, step motor, nem sensörü ve pompa.</p><p class="ya-mod"><b>3. Seviye:</b> Takım başına Arduino UNO, robot şasisi ya da mBot2, motor sürücü, yansıma sensörleri, ses sensörü; 1 ESP32 (yoksa CyberPi); sınıfta multimetre, kumpas, 3B yazıcı.</p></section>
+      <section class="panel ya-uyari"><h3>Güvenliğin altın kuralları</h3><ul class="ya-liste"><li>Devre kurulurken güç kapalıdır. Önce bağla, sonra denetlet, en son güç ver.</li><li>Şebeke elektriği (220V) hiçbir projede kullanılmaz.</li><li>Şarjlı lityum pili öğrenci bağlamaz ve şarj etmez.</li><li>Isınma, koku ya da duman varsa dokunma, gücü kes, öğretmene seslen.</li><li>Yüz, ses, ad ve okul bilgisi projeye ya da yapay zekâ aracına girmez.</li><li>Yapay zekâ araçları öğretmen hesabıyla ve yaş koşuluna uygun kullanılır.</li></ul></section>
     </div>
-
-    <section class="spiral">
-      <h3>3 Yıllık Dikey Yol Haritası (Bilgi Evleri Robotik Ekosistemi)</h3>
-      <div class="sp-grid"><div class="sp-item"><b>Yıl 1 · 1. Seviye (Bu Taslak) · 4.–5. Sınıf · 32 Hafta (3×40 dk)</b><span>Dijital disiplin + Bebras algoritmik düşünme + Fonksiyon/İkiz/Durum bayraklı Scratch 3.0 oyun mühendisliği + Robotik parça odaklı Tinkercad 3D + Tinkercad Circuits Arduino (Seri Port &amp; Analog Giriş dahil!) + Micro:bit + Mini Mühendislik Defteri.</span></div><div class="sp-item"><b>Yıl 2 · 2. Seviye Robotik Kodlama · 5.–6. Sınıf · 32 Hafta (3×40 dk)</b><span>Fiziksel mBot2 (Encoder motor, Quad RGB çizgi izleyen, Bluetooth, Engelden kaçan) + Gerçek Arduino UNO devresi (Seri Port, Potansiyometre, LDR, PIR, HC-SR04, LCD, DHT11, Step, Servo, IR) + Yapay Zekâ Prompt + 3D+Arduino fiziksel proje.</span></div><div class="sp-item"><b>Yıl 3 · Robotik Mühendisliği · 6.–7. Sınıf · 32 Hafta (4 saat/hf)</b><span>4 × 8 haftalık tam Ar-Ge döngüsü: Takım oluşturma, araştırma, maliyet analizi, fizibilite, Ek-1 Mühendislik Defteri, STEM/Maker özgün ürün geliştirme ve ulusal/uluslararası yarışmalar (TEKNOFEST vb.).</span></div></div>
-    </section>
-
-    <section class="panel">
-      <h3>Eski Müfredata Göre Sıfırdan Eklenen 4 Kritik Mühendislik Köprüsü</h3>
-      <div class="flow120" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div class="f120-card"><b>Özel Bloklar (Fonksiyonlar) ve Kod Parçalama</b><p>Eski müfredatta Scratch kodları tek uzun blok yığınıydı; yeni taslakta 8. haftadan itibaren her oyun (Aman Yumurtalar, Toz Avcıları, Vampirsavar) parametreli/parametresiz Özel Bloklar (Bloklarım) ile yazılır — 2. yıl Arduino fonksiyonlarına doğrudan zemin!</p></div><div class="f120-card"><b>Seri Monitör ve Analog Giriş (0–1023) Köprüsü</b><p>2. Seviye Oturum 4, 6, 7 ve 8'de birden Seri Port, Potansiyometre ve Işık Sensörü (0–1023 ölçekleme) geliyor. Yeni taslağın 25. haftasına 'Seri Monitör &amp; Analog Giriş (Potansiyometre + LDR)' dersi eklendi!</p></div><div class="f120-card"><b>Robotik Mekanik 3D Parça Tasarımı</b><p>Sadece anahtarlık/sandalye çizmek yerine 20. haftada milimetrik ölçülü 'HC-SR04 Sensör Tutucu / Robot Şasi Aparatı' tasarlanır — 2. ve 3. yıldaki gerçek robot kasalarına hazırlık!</p></div><div class="f120-card"><b>Bebras (Bilge Kunduz) &amp; Mini Mühendislik Defteri</b><p>3. haftada Bebras 'Yılanlar ve Merdivenler' (en kısa yol / graf düşüncesi) ve 13./30. haftalarda 1 sayfalık 'Mini Mühendislik Defteri' (Problem, Malzeme, Şema, Kod, Test) ile 3. yıl Ek-1 Mühendislik Defteri kültürü 1. yılda başlatılır!</p></div></div>
-    </section>
-
-    <section class="module">
-  <h2><span class="mi">Modül 1</span>1. Dönem · Modül 1: Dijital Disiplin, Dosya Yönetimi ve Bebras Algoritmik Düşünme</h2>
-  <table class="slist"><tbody><tr class="st-hazir">
-  <td class="num">1</td>
-  <td class="tt"><a href="robotik-yeni-1.html">Bilgisayarı Tanıma, Donanım–Yazılım ve Atölye Disiplini</a><br><small style="color:var(--mut,#667)">MEB TYMM · Temel Donanım/Yazılım</small></td>
-  <td class="tool">Bilgisayar + Atölye</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">2</td>
-  <td class="tt"><a href="robotik-yeni-2.html">Klavye Kısayolları, Dosya Uzantıları ve Görsel Arşivleme</a><br><small style="color:var(--mut,#667)">MEB Temel Bilişim</small></td>
-  <td class="tool">Klavye, Fare + Dosya Yönetimi</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">3</td>
-  <td class="tt"><a href="robotik-yeni-3.html">Bilgisayarla Düşünme: Algoritma ve En Kısa Yol (Bebras)</a><br><small style="color:var(--mut,#667)">Referans PDF: YilanlarVeMerdivenler.pdf (Bebras)</small></td>
-  <td class="tool">Kağıt-Kalem + Bebras Kartı</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">4</td>
-  <td class="tt"><a href="robotik-yeni-4.html">Scratch 3.0 Arayüzü, X–Y Koordinat Sahnesi ve Kukla/Dekor Yükleme</a><br><small style="color:var(--mut,#667)">Scratch 3.0 Koordinat &amp; Varlık Standardı</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr></tbody></table>
-</section><section class="module">
-  <h2><span class="mi">Modül 2</span>1. Dönem · Modül 2: Referans Oyunlarla Scratch 3.0 Yazılım Mühendisliği</h2>
-  <table class="slist"><tbody><tr class="st-hazir">
-  <td class="num">5</td>
-  <td class="tt"><a href="robotik-yeni-5.html">Katmanlar, Çoklu Kostüm ve İkizlerle Animasyon: Tren Yolculuğu</a><br><small style="color:var(--mut,#667)">Referans PDF: TrenYolculugu.pdf (3 Uzaklık Bölgesi · Paralaks)</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill ok">Referans PDF + .sb3</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">6</td>
-  <td class="tt"><a href="robotik-yeni-6.html">Klavye Kontrolü, Koşullar ve Renk Algılama: Akıllı Labirent</a><br><small style="color:var(--mut,#667)">Klavye Kontrolü &amp; Renk Çarpışması</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill ok">Referans PDF + .sb3</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">7</td>
-  <td class="tt"><a href="robotik-yeni-7.html">Açı Tarama, Kostüm Merkezi ve Durum Bayrağı: Enstrüman Topu</a><br><small style="color:var(--mut,#667)">Referans PDF: EnstrumanTopu.pdf (Açı Tarama · Durum Bayrağı 0/1)</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill ok">Referans PDF + .sb3</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">8</td>
-  <td class="tt"><a href="robotik-yeni-8.html">Özel Bloklar (Fonksiyonlar) ve Hızlanan Zorluk: Aman Yumurtalar Kırılmasın!</a><br><small style="color:var(--mut,#667)">Referans PDF: AmanYumurtalarKirilmasin.pdf (Özel Bloklar &amp; Matematiksel Hızlanma)</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill ok">Referans PDF + .sb3</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">9</td>
-  <td class="tt"><a href="robotik-yeni-9.html">Parametreli Özel Blok ve Mesafe Algılama: Toz Avcıları (Bölüm 1)</a><br><small style="color:var(--mut,#667)">Referans PDF: TozAvcilari.pdf (Parametreli Özel Blok · Mesafe &lt; 80 · Süre)</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill ok">Referans PDF + .sb3</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">10</td>
-  <td class="tt"><a href="robotik-yeni-10.html">Kod Yeniden Kullanımı ve Çift Kişilik Yarış: Toz Avcıları (Bölüm 2)</a><br><small style="color:var(--mut,#667)">Referans PDF: TozAvcilariCokOyunculu.pdf (Sarmal Geliştirme · 1P → 2P)</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill ok">Referans PDF + .sb3</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">11</td>
-  <td class="tt"><a href="robotik-yeni-11.html">Fareye Yönelme ve Çift İkiz Sistemi: Vampirsavar</a><br><small style="color:var(--mut,#667)">Referans PDF: Vampirsavar.pdf (Çift İkiz · Fareye Yönelme · 4 Kenar Doğma)</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill ok">Referans PDF + .sb3</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">12</td>
-  <td class="tt"><a href="robotik-yeni-12.html">Oyun Dengesi, Can Sistemi ve Remix / Debug Atölyesi</a><br><small style="color:var(--mut,#667)">Remix &amp; Hata Ayıklama (Debug Dedektifi)</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr></tbody></table>
-</section><section class="module">
-  <h2><span class="mi">Modül 3</span>1. Dönem · Modül 3: Mini Mühendislik Defteri, Bitirme Oyunu ve Fuar</h2>
-  <table class="slist"><tbody><tr class="st-hazir">
-  <td class="num">13</td>
-  <td class="tt"><a href="robotik-yeni-13.html">Mini Mühendislik Defteri: 1. Dönem Özgün Oyun Tasarımı</a><br><small style="color:var(--mut,#667)">3. Yıl Ek-1 Mühendislik Defteri (Basitleştirilmiş)</small></td>
-  <td class="tool">Mini Mühendislik Defteri + Scratch 3.0</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">14</td>
-  <td class="tt"><a href="robotik-yeni-14.html">1. Dönem Bitirme Projesi Kodlama I (Çekirdek Mekanik &amp; Özel Bloklar)</a><br><small style="color:var(--mut,#667)">Özgün Yazılım Geliştirme I</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">15</td>
-  <td class="tt"><a href="robotik-yeni-15.html">1. Dönem Bitirme Projesi Kodlama II (Cila, Ses ve Akran Testi)</a><br><small style="color:var(--mut,#667)">Özgün Yazılım Geliştirme II &amp; Akran Testi</small></td>
-  <td class="tool">Scratch 3.0</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">16</td>
-  <td class="tt"><a href="robotik-yeni-16.html">1. Dönem Oyun Fuarı, Sunum ve Portfolyo Değerlendirmesi</a><br><small style="color:var(--mut,#667)">1. Dönem Oyun Fuarı</small></td>
-  <td class="tool">Scratch 3.0 + Akıllı Tahta</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr></tbody></table>
-</section><section class="module">
-  <h2><span class="mi">Modül 4</span>2. Dönem · Modül 4: Tinkercad 3D ve Robotik Mekanik Parça Tasarımı</h2>
-  <table class="slist"><tbody><tr class="st-hazir">
-  <td class="num">17</td>
-  <td class="tt"><a href="robotik-yeni-17.html">2D'den 3D'ye Geçiş: Teknik Eskiz ve Ölçü Birimleri (mm–cm)</a><br><small style="color:var(--mut,#667)">2D Teknik Eskiz &amp; Ölçü Birimleri</small></td>
-  <td class="tool">Paint + Kâğıt Eskiz</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">18</td>
-  <td class="tt"><a href="robotik-yeni-18.html">Tinkercad 3D Temelleri: Izgara, Boyutlandırma ve 3 Eksen Döndürme</a><br><small style="color:var(--mut,#667)">Tinkercad 3D Arayüz &amp; Eksenler</small></td>
-  <td class="tool">Tinkercad 3D</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">19</td>
-  <td class="tt"><a href="robotik-yeni-19.html">Katı–Delik Birleştirme, Gruplandırma, Hizalama (L) ve Aynalama (M)</a><br><small style="color:var(--mut,#667)">Katı-Delik · Gruplama · Hizalama · Aynalama</small></td>
-  <td class="tool">Tinkercad 3D</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">20</td>
-  <td class="tt"><a href="robotik-yeni-20.html">Robotik Mekanik Tasarım: Ultrasonik Sensör Tutucu / Robot Aparatı</a><br><small style="color:var(--mut,#667)">YENİ KÖPRÜ · Robotik Mekanik Parça Tasarımı</small></td>
-  <td class="tool">Tinkercad 3D</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">21</td>
-  <td class="tt"><a href="robotik-yeni-21.html">3D Dosya Aktarımı (.STL), Dilimleme (Slicing) ve 3D Yazıcı Baskısı</a><br><small style="color:var(--mut,#667)">STL · Dilimleme · 3D Yazıcı Güvenliği</small></td>
-  <td class="tool">Tinkercad 3D + Dilimleyici</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr></tbody></table>
-</section><section class="module">
-  <h2><span class="mi">Modül 5</span>2. Dönem · Modül 5: 2. Yıla Köprü Elektronik, Arduino (Analog/Seri Port) ve Micro:bit</h2>
-  <table class="slist"><tbody><tr class="st-hazir">
-  <td class="num">22</td>
-  <td class="tt"><a href="robotik-yeni-22.html">Temel Elektrik, Direnç Güvenliği ve Breadboard İç Bağlantı Mantığı</a><br><small style="color:var(--mut,#667)">Elektronik Güvenliği &amp; Breadboard</small></td>
-  <td class="tool">Tinkercad Circuits</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">23</td>
-  <td class="tt"><a href="robotik-yeni-23.html">Arduino UNO Tanıma ve Dijital Çıkış: Trafik Lambası &amp; Karaşimşek</a><br><small style="color:var(--mut,#667)">Scratch ↔ Arduino Köprüsü · Dijital Çıkış</small></td>
-  <td class="tool">Tinkercad Circuits (Arduino)</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">24</td>
-  <td class="tt"><a href="robotik-yeni-24.html">Dijital Giriş ve Karar Yapıları: Buton ile LED &amp; Akıllı Kapı Zili</a><br><small style="color:var(--mut,#667)">Dijital Giriş (INPUT) &amp; if/else</small></td>
-  <td class="tool">Tinkercad Circuits (Arduino)</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">25</td>
-  <td class="tt"><a href="robotik-yeni-25.html">Seri Monitör (Serial Port) ve Analog Giriş: Potansiyometre &amp; Işık Sensörü (LDR)</a><br><small style="color:var(--mut,#667)">YENİ KRİTİK KÖPRÜ · 2. Yıl Oturum 4, 6, 7, 8 Hazırlığı!</small></td>
-  <td class="tool">Tinkercad Circuits (Arduino)</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">26</td>
-  <td class="tt"><a href="robotik-yeni-26.html">PIR Hareket Sensörü ve Buzzer ile Akıllı Hırsız Alarmı</a><br><small style="color:var(--mut,#667)">2. Yıl Oturum 9 (Hırsız Alarmı) Köprüsü</small></td>
-  <td class="tool">Tinkercad Circuits (Arduino)</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">27</td>
-  <td class="tt"><a href="robotik-yeni-27.html">Ultrasonik Mesafe Sensörü (HC-SR04) ve Kademeli Park Sensörü</a><br><small style="color:var(--mut,#667)">2. Yıl mBot2 Engelden Kaçan &amp; Park Sensörü Köprüsü</small></td>
-  <td class="tool">Tinkercad Circuits (Arduino)</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">28</td>
-  <td class="tt"><a href="robotik-yeni-28.html">DC Motor (PWM Hız) ve Servo Motor (Açı): Otomatik Bariyer Sistemi</a><br><small style="color:var(--mut,#667)">2. Yıl Oturum 10 (Otomatik Kapı) &amp; Oturum 24 Köprüsü</small></td>
-  <td class="tool">Tinkercad Circuits (Arduino)</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">29</td>
-  <td class="tt"><a href="robotik-yeni-29.html">Micro:bit Atölyesi: LED Ekran, Sıcaklık Uyarısı ve Mini Oyun Mantığı</a><br><small style="color:var(--mut,#667)">Referans PDF'ler: LedKontrolu.pdf · SicaklikUyariSistemi.pdf · ArabaIleSlalom.pdf</small></td>
-  <td class="tool">MakeCode / Tinkercad Micro:bit</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr></tbody></table>
-</section><section class="module">
-  <h2><span class="mi">Modül 6</span>2. Dönem · Modül 6: Bütünleşik Mini Mühendislik Projesi ve 2. Seviyeye Geçiş</h2>
-  <table class="slist"><tbody><tr class="st-hazir">
-  <td class="num">30</td>
-  <td class="tt"><a href="robotik-yeni-30.html">Bütünleşik Mini Mühendislik Projesi I: Problem, 3D Kasa ve Devre Planı</a><br><small style="color:var(--mut,#667)">3. Yıl Mühendislik Defteri Ön Hazırlık</small></td>
-  <td class="tool">Tinkercad 3D + Circuits + Defter</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">31</td>
-  <td class="tt"><a href="robotik-yeni-31.html">Bütünleşik Mini Mühendislik Projesi II: Kodlama, Seri Monitör Testi ve Revizyon</a><br><small style="color:var(--mut,#667)">Bütünleşik Sistem Kodlama &amp; Test</small></td>
-  <td class="tool">Tinkercad Circuits (Arduino)</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr><tr class="st-hazir">
-  <td class="num">32</td>
-  <td class="tt"><a href="robotik-yeni-32.html">1. Seviye Mezuniyet Sergisi ve 2. Seviye (mBot2 &amp; Gerçek Donanım) Köprüsü</a><br><small style="color:var(--mut,#667)">1. Seviye Mezuniyet → 2. Seviye mBot2 Geçiş</small></td>
-  <td class="tool">Sergi + Portfolyo + 2. Seviye Tanıtımı</td>
-  <td><span class="pill hazir">Taslak</span></td>
-</tr></tbody></table>
-</section>
   </div>
 </main>
 <footer class="foot">
   <span class="fsub">Ders Atölyesi</span>
 </footer>
 <script src="js/ayarlar.js?v=f292fde1"></script>
-<script src="js/site.js?v=d65c6464"></script>
+<script src="js/site.js?v=e8f8146d"></script>
 <script>initTeacherBar();</script>
 <script>
 (function(){
   function ac(){
-    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var ok = !!(window.DA && DA.ben && typeof daYeniMufGorur === 'function' && daYeniMufGorur());
     var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
     if (g) g.hidden = ok;
     if (ic) ic.hidden = !ok;

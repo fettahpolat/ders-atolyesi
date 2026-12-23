@@ -3,12 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🔒 Taslak Oturum 9 · Parametreli Özel Blok ve Mesafe Algılama: Toz Avcıları (Bölüm 1) · Ders Atölyesi</title>
+<title>🔒 1. Seviye 9. hafta · Parametreli Özel Blok ve Mesafe Algılama: Toz Avcıları (Bölüm 1) · Ders Atölyesi</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=fd52ef85">
-
+<meta name="robots" content="noindex"><style>
+.ya-basamak{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
+.ya-bas{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-top:6px solid var(--r);border-radius:14px;padding:20px}
+.ya-bas:nth-child(1){margin-top:56px}.ya-bas:nth-child(2){margin-top:28px}
+.ya-bas:hover{border-color:var(--r)}
+.ya-bas i{font-style:normal;font-weight:700;color:var(--r)}
+.ya-bas b{font-family:var(--serif);font-size:21px;line-height:1.25}
+.ya-bas span{color:var(--ink2);font-size:15px;line-height:1.5}
+.ya-bas small{color:var(--mut);font-size:14px}
+.ya-kay{overflow-x:auto}
+.ya-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ya-tab th,.ya-tab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ya-tab th{font-size:14px;color:var(--ink)}
+.ya-tab td{color:var(--ink2)}
+.ya-tab td:first-child{font-weight:700;color:var(--ink)}
+.ya-genis{min-width:680px}
+.ya-iki{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.ya-kart{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ya-kart b{display:block;margin-bottom:4px;color:var(--ink)}
+.ya-kart p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.ya-liste{margin:0;padding-left:20px;color:var(--ink2);line-height:1.6}
+.ya-akis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ya-mod{margin:0 0 14px;color:var(--ink2);line-height:1.55}
+.ya-mod b{color:var(--ink)}
+.ya-kod{color:var(--mut);font-size:13px}
+.ya-uyari{border-left:4px solid #dc2626}
+@media(max-width:760px){.ya-basamak,.ya-iki{grid-template-columns:1fr}
+  .ya-bas:nth-child(n){margin-top:0}}
+@media print{.top,.foot,.cextra,.snav,.actions,.cbtn,#ygate,.da-yan{display:none!important}
+  .ya-kart,.ya-bas,.sp-card,tr{break-inside:avoid}h2,h3,.ya-mod{break-after:avoid}.ya-tab{font-size:12px}
+  .ya-basamak{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.ya-iki{grid-template-columns:1fr 1fr}
+  .ya-basamak .ya-bas{margin-top:0}.panel{padding:14px;margin-bottom:14px}.slist td{padding:6px 8px}.module{margin-bottom:18px}.ya-kay{overflow:visible}.ya-genis{min-width:0}
+  .ya-plan{break-before:page}}
+</style>
 </head>
 <body class="">
 <header class="top">
@@ -20,7 +54,7 @@
     <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </span>
-  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Yeni Müfredat Taslağı</a><i>/</i><span>Taslak Oturum 9</span></nav>
+  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Robotik Akademisi</a><i>/</i><a href="robotik-yeni-s1.html">1. Seviye</a><i>/</i><span>9. hafta</span></nav>
   <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
   <div class="tctl">
     <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
@@ -28,33 +62,24 @@
     <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
   </div>
 </header>
-<main class="wrap" style="--ac:#7c3aed;--acs:#f3e8ff">
+<main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
   <section id="ygate" class="gate">
-    <span class="cgrade" style="background:#f3e8ff;color:#6d28d9">🔒 Sadece Öğretmenler · Geliştirme Taslağı</span>
-    <h1>Yeni 1. Seviye Müfredatı (Taslak V2)</h1>
-    <p>Bu sayfa <b>3 yıllık dikey yol haritasına</b> (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) göre geliştirilmekte olan yeni müfredat taslağıdır. Öğrencilere gizlidir; görüntülemek için öğretmen hesabınla giriş yap.</p>
-    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-9.html">Öğretmen Girişi Yap</a> <a class="btn" href="robotik.html">Aktif Resmî Müfredata Dön</a></p>
+    <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
+    <h1>Yeni Robotik Müfredatı</h1>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Yalnız zümre başkanı görür. Rolün birden çoksa menüdeki <b>Rolüm</b> bölümünden zümre başkanı rolüne geç.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-9.html">Giriş yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
   </section>
   <div id="yicerik" hidden>
     <section class="shead">
-      <span class="cgrade">🔒 Sadece Öğretmen · Taslak Oturum 9 · 1. Dönem</span>
-      <h1>Parametreli Özel Blok ve Mesafe Algılama: Toz Avcıları (Bölüm 1)</h1>
-      <p class="aim">`tozYerlestir(tozAdedi)` parametreli özel bloğu, üst üste binmeden rastgele yerleşim, mesafe sensörü (`&lt; 80` emiş çekimi) ve 10 saniyelik süreyle Robot Süpürge oyunu yapmak.</p>
-      <div class="actions">
-        <a class="btn" href="robotik-yeni.html">&larr; Tüm Taslak Liste</a>
-        <a class="btn" href="robotik-9.html">Aktif Oturum 9 ile Karşılaştır</a>
-      </div>
-    </section>
-
-    <section class="spiral">
-      <h3>3 Yıllık Dikey Bağlantı ve Referans Kaynak</h3>
-      <div class="sp-grid" style="grid-template-columns:1fr 1fr">
-        <div class="sp-item"><b>2. Seviye / 3. Yıl Dikey Köprüsü</b><span>Gerçek otonom robot süpürge algoritması + mesafe eşiği (`&lt; 80`) → 2. Yıl Ultrasonik mesafe sensörü ve parametreli fonksiyonlara birebir temel!</span></div>
-        <div class="sp-item"><b>Referans Kaynak &amp; Araç</b><span>Referans PDF: TozAvcilari.pdf (Parametreli Özel Blok · Mesafe &lt; 80 · Süre) · <b>Scratch 3.0</b></span></div>
-      </div>
-      <p class="code-note">Önemli: Haftaya (Oturum 10) sıfırdan başlamayacağız — bu projeyi açıp 2. oyuncuyu ekleyerek Çok Oyunculu Toz Avcıları'na dönüştüreceğiz!</p>
-    </section>
-
+      <span class="cgrade">🔒 Taslak · 1. Seviye · 9. hafta · 1. dönem</span>
+      <h1>Parametreli Özel Blok ve Mesafe Algılama: Toz Avcıları (Bölüm 1)</h1><p class="aim">tozYerlestir(tozAdedi) parametreli özel bloğu, üst üste binmeden rastgele yerleşim, mesafe sensörü (&lt; 80 emiş çekimi) ve 10 saniyelik süreyle Robot Süpürge oyunu yapmak.</p>
+      <p class="ya-kod">Scratch 3.0 · RK1.1.3 · RK1.1.4</p>
+      <div class="actions"><a class="btn" href="robotik-yeni-s1.html">&larr; 1. Seviye</a> <a class="btn" href="robotik-9.html">Şu anki 9. oturum</a> <button class="btn" type="button" onclick="window.print()">Yazdır / PDF</button></div></section>
+    <section class="panel"><h3>Sarmal bağ</h3><div class="spiral-grid">
+      <div class="sp-card prev"><b>Nereden geliyor?</b><p>8. hafta özel blok</p></div>
+      <div class="sp-card now"><b>Bu hafta</b><p>Parametreli Özel Blok ve Mesafe Algılama: Toz Avcıları (Bölüm 1)</p></div>
+      <div class="sp-card next"><b>Neye hazırlıyor?</b><p>2. Seviye 10 ve 14. haftalar: parametreli mesafe fonksiyonu</p></div></div></section>
+    <section class="panel"><h3>Ders akışı (3 × 40 dakika)</h3><div class="ya-akis"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Parametreli fonksiyon nedir? tozYerlestir(10) yerine tozYerlestir(21) çağırabilmenin gücü!</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>Toz yerleşimi + 80 birim emiş alanı + 10 sn geri sayım kodlaması.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Süpürge tek-tuş dön-ilerle mekaniği ve oyunBitti ikiz temizliği.</p></div></div></section>
     <section class="panel" id="varliklar">
     <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
     <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları Scratch kütüphanesinden seçebilir ya da tek tıkla bilgisayarına indirip yükleyebilirsin.
@@ -86,47 +111,34 @@
       </div>
     </article></div>
   </section>
-<section class="panel">
-      <h3>Adım Adım Kukla Bazlı Kodlama Akışı (Referans Öğretmen PDF’inden)</h3>
-      <div class="sglist"><article class="sgcard">
+<section class="panel"><h3>Adım adım bloklar</h3><div class="sglist"><article class="sgcard">
       <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · Sahne (10 Saniye Geri Sayım)</h4><span class="sgtarget">Sahne</span></div></div>
-      <p class="sgdesc">`kalanSure` değişkenini 10 yap ve 1'den büyük olduğu sürece 1 saniyede bir 1 azalt:</p>
-      <div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-variables"><span class="sb-drop">kalanSure <em>▾</em></span> değişkenini <span class="sb-val">10</span> yap</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-op"><span class="sb-drop">kalanSure <em>▾</em></span> &lt; <span class="sb-val">1</span></span> olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-variables"><span class="sb-drop">kalanSure <em>▾</em></span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div>
-    </article><article class="sgcard">
-      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Toz Kuklası (Parametreli `tozYerlestir` + Emiş Çekimi `&lt; 80`)</h4><span class="sgtarget">Kukla: Toz</span></div></div>
-      <p class="sgdesc">Tozlar süpürgeye 100 birimden uzak ve birbirine değmeyecek yerlerde doğar; süpürge 80 birimden fazla yaklaşınca ona yönelip çekilir!</p>
-      <div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-myblocks sb-hat">tanımla <span class="sb-tag">tozYerlestir (tozAdedi)</span></div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-rep sb-rep-var">tozAdedi</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-looks">göster</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-op">&lt;<span class="sb-drop">Supurge <em>▾</em></span> mesafesi &gt; <span class="sb-val">100</span></span> ve <span class="sb-bool sb-b-op">değil &lt;<span class="sb-drop">Toz <em>▾</em></span> değiyor mu?</span>&gt;&gt; olana kadar tekrarla → rastgele konuma git</div><div class="sb-c-body"><div class="sb-c-slot"></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-control"><span class="sb-drop">kendimin <em>▾</em></span> ikizini yarat</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-events sb-hat sb-newscript">⚑ yeşil bayrak → <span class="sb-drop">toplananTozSayisi <em>▾</em></span> = 0 · tozYerlestir<span class="sb-val">10</span> · <span class="sb-val">tozlarYerlestirildi</span> haberini sal</div><div class="sb-blk sb-control sb-hat sb-newscript">ikiz olarak başladığımda</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-sens"><span class="sb-drop">Supurge <em>▾</em></span> değiyor mu?</span> olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-op"><span class="sb-drop">Supurge <em>▾</em></span> mesafesi &lt; <span class="sb-val">80</span></span> ise → <span class="sb-drop">Supurge <em>▾</em></span> yönel · <span class="sb-val">1</span> adım git</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-variables"><span class="sb-drop">toplananTozSayisi <em>▾</em></span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-control sb-cap">bu ikizi sil</div><div class="sb-blk sb-events sb-hat sb-newscript"><span class="sb-drop">oyunBitti <em>▾</em></span> haberi gelince → bu ikizi sil</div></div>
-    </article><article class="sgcard">
+      <p class="sgdesc">kalanSure değişkenini 10 yap ve 1'den büyük olduğu sürece 1 saniyede bir 1 azalt:</p><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında</div><div class="sb-blk sb-variables"><span class="sb-drop">kalanSure <em>▾</em></span> değişkenini <span class="sb-val">10</span> yap</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-op"><span class="sb-drop">kalanSure <em>▾</em></span> &lt; <span class="sb-val">1</span></span> olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-variables"><span class="sb-drop">kalanSure <em>▾</em></span> değişkenini <span class="sb-val">-1</span> kadar değiştir</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></article><article class="sgcard">
+      <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Toz Kuklası (Parametreli tozYerlestir + Emiş Çekimi &lt; 80)</h4><span class="sgtarget">Kukla: Toz</span></div></div>
+      <p class="sgdesc">Tozlar süpürgeye 100 birimden uzak ve birbirine değmeyecek yerlerde doğar; süpürge 80 birimden fazla yaklaşınca ona yönelip çekilir!</p><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-myblocks sb-hat">tanımla <span class="sb-tag">tozYerlestir (tozAdedi)</span></div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-rep sb-rep-var">tozAdedi</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-looks">göster</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-op">&lt;<span class="sb-drop">Supurge <em>▾</em></span> mesafesi &gt; <span class="sb-val">100</span></span> ve <span class="sb-bool sb-b-op">değil &lt;<span class="sb-drop">Toz <em>▾</em></span> değiyor mu?</span>&gt;&gt; olana kadar tekrarla → rastgele konuma git</div><div class="sb-c-body"><div class="sb-c-slot"></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-control"><span class="sb-drop">kendimin <em>▾</em></span> ikizini yarat</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-looks">gizle</div><div class="sb-blk sb-events sb-hat sb-newscript">⚑ yeşil bayrak → <span class="sb-drop">toplananTozSayisi <em>▾</em></span> = 0 · tozYerlestir<span class="sb-val">10</span> · <span class="sb-val">tozlarYerlestirildi</span> haberini sal</div><div class="sb-blk sb-control sb-hat sb-newscript">ikiz olarak başladığımda</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-sens"><span class="sb-drop">Supurge <em>▾</em></span> değiyor mu?</span> olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-op"><span class="sb-drop">Supurge <em>▾</em></span> mesafesi &lt; <span class="sb-val">80</span></span> ise → <span class="sb-drop">Supurge <em>▾</em></span> yönel · <span class="sb-val">1</span> adım git</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-variables"><span class="sb-drop">toplananTozSayisi <em>▾</em></span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-control sb-cap">bu ikizi sil</div><div class="sb-blk sb-events sb-hat sb-newscript"><span class="sb-drop">oyunBitti <em>▾</em></span> haberi gelince → bu ikizi sil</div></div></article><article class="sgcard">
       <div class="sghead"><span class="sgno">3</span><div><h4>3. Adım · Robot Süpürge (Dön-İlerle Tek Tuş Kontrolü)</h4><span class="sgtarget">Kukla: Süpürge</span></div></div>
-      <p class="sgdesc">Yukarı ok basılıysa 5 adım ilerler, bırakılınca 8° dönerek nişan alır! 10 toz toplanınca veya süre bitince `oyunBitti` haberini salar:</p>
-      <div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak → x: <span class="sb-val">0</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-events sb-hat sb-newscript"><span class="sb-val">tozlarYerlestirildi</span> haberi gelince</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-op">&lt;<span class="sb-drop">toplananTozSayisi <em>▾</em></span> = <span class="sb-val">10</span></span> veya <span class="sb-bool sb-b-op"><span class="sb-drop">kalanSure <em>▾</em></span> &lt; <span class="sb-val">1</span></span>&gt; olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">yukarı ok <em>▾</em></span> tuşuna basıldı mı?</span> ise → <span class="sb-val">5</span> adım git · değilse → ↻ <span class="sb-val">8</span> derece dön</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-events sb-hat sb-newscript"><span class="sb-drop">oyunBitti <em>▾</em></span> haberini sal</div></div>
-    </article></div>
-      <div class="sgfoot"><div class="sgbtns"> <button type="button" class="btn primary" data-ornek="tozavcilari.sb3" data-konu="">Referans .sb3 Dosyasını İndir</button></div></div>
-    </section><section class="panel">
-    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Parametreli fonksiyon nedir? `tozYerlestir(10)` yerine `tozYerlestir(21)` çağırabilmenin gücü!</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>Toz yerleşimi + 80 birim emiş alanı + 10 sn geri sayım kodlaması.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Süpürge tek-tuş dön-ilerle mekaniği ve `oyunBitti` ikiz temizliği.</p></div></div>
-  </section>
-
-
-    <section class="panel">
-      <h3>Taslak Sınıf Defteri Metni</h3>
+      <p class="sgdesc">Yukarı ok basılıysa 5 adım ilerler, bırakılınca 8° dönerek nişan alır! 10 toz toplanınca veya süre bitince oyunBitti haberini salar:</p><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak → x: <span class="sb-val">0</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-events sb-hat sb-newscript"><span class="sb-val">tozlarYerlestirildi</span> haberi gelince</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-op">&lt;<span class="sb-drop">toplananTozSayisi <em>▾</em></span> = <span class="sb-val">10</span></span> veya <span class="sb-bool sb-b-op"><span class="sb-drop">kalanSure <em>▾</em></span> &lt; <span class="sb-val">1</span></span>&gt; olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">yukarı ok <em>▾</em></span> tuşuna basıldı mı?</span> ise → <span class="sb-val">5</span> adım git · değilse → ↻ <span class="sb-val">8</span> derece dön</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-events sb-hat sb-newscript"><span class="sb-drop">oyunBitti <em>▾</em></span> haberini sal</div></div></article></div></section><section class="panel"><h3>Örnek proje</h3><p><button type="button" class="btn primary" data-ornek="tozavcilari.sb3" data-konu="">Örnek .sb3 dosyasını indir</button></p></section><p class="code-note">Haftaya sıfırdan başlanmaz: Bu proje açılır ve ikinci oyuncu eklenir.</p>
+    <section class="panel"><h3>Herkes için bir yol</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Destekleme</b><p>Toz sayısı sabit başlar.</p></div><div class="ya-kart "><b>Zenginleştirme</b><p>Tozları birbirine değmeden yerleştirir.</p></div></div></section>
+    <section class="panel"><h3>Öğrendiğini nasıl anlarım?</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Kanıt</b><p>Aynı blok iki farklı sayıyla çalışır.</p></div><div class="ya-kart "><b>Evde</b><p>Robot süpürge evi nasıl geziyor, tahmin et ve çiz.</p></div></div></section>
+    <section class="panel ya-uyari"><h3>Güvenlik ve özen</h3><p>Mola ve oturma düzeni hatırlatılır.</p></section>
+    <section class="panel"><h3>Sınıf defteri</h3>
       <div class="copyrow"><label>Kazanım</label><div class="cbox"><p id="ykz">Parametreli özel blok, mesafe algılama eşiği ve olay haberleşmesiyle robot süpürge oyunu geliştirir.</p><button class="cbtn" data-t="ykz">Kopyala</button></div></div>
-      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">Referans 'Toz Avcıları (Bölüm 1)' oyunu parametreli özel blok ve ikiz emiş mekaniğiyle kodlandı.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div>
-    </section>
-
-    <nav class="snav"><a href="robotik-yeni-8.html">&larr; Taslak Oturum 8</a><a href="robotik-yeni-10.html">Taslak Oturum 10 &rarr;</a></nav>
+      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">'Toz Avcıları (Bölüm 1)' oyunu parametreli özel blok ve ikiz emiş mekaniğiyle kodlandı.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div></section>
+    <nav class="snav"><a href="robotik-yeni-8.html">&larr; 8. hafta</a><a href="robotik-yeni-10.html">10. hafta &rarr;</a></nav>
   </div>
 </main>
 <footer class="foot">
   <span class="fsub">Ders Atölyesi</span>
 </footer>
 <script src="js/ayarlar.js?v=f292fde1"></script>
-<script src="js/site.js?v=d65c6464"></script>
+<script src="js/site.js?v=e8f8146d"></script>
 <script>initTeacherBar();</script>
 <script>
 (function(){
   function ac(){
-    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var ok = !!(window.DA && DA.ben && typeof daYeniMufGorur === 'function' && daYeniMufGorur());
     var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
     if (g) g.hidden = ok;
     if (ic) ic.hidden = !ok;
