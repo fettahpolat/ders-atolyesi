@@ -163,19 +163,21 @@
     function sonra(f, ms) { var t = setTimeout(function () { if (!O.olu) f(); }, ms); O.zamanlar.push(t); }
     function temizle() {
       O.olu = true; O.zamanlar.forEach(clearTimeout); clearInterval(O.saat);
-      O.kapat.forEach(function (f) { f(); }); O.kapat = [];
+      O.kapat.forEach(function (f) { f(); }); O.kapat = []; kok.classList.remove('oy-dolu');
       try { speechSynthesis.cancel(); } catch (e) {}
     }
     function gecen() { return Math.round((Date.now() - O.bas) / 1000); }
     function sureYaz(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+    // Tarayıcı tam ekrana izin vermezse (iPhone, gömülü sayfa) oyun pencerenin tamamını kaplar.
+    function dolu(ac) { kok.classList[ac ? 'add' : 'remove']('oy-dolu'); var d = bolum.querySelector('[data-kabuk=tam]'); if (d) d.textContent = ac ? 'Küçült' : 'Tam ekran'; }
     function tamMi() { return document.fullscreenElement || document.webkitFullscreenElement; }
 
     kok.innerHTML = '<section class="oy-oyun oyun-' + hx(A.oyun) + '" aria-label="' + hx(DA_OYUNLAR[A.oyun].ad) + '">' +
       '<div class="oy-ust"><button type="button" class="btn" data-kabuk="cik">Çık</button>' +
-      '<div class="oy-ad"><b>' + hx(A.baslik) + '</b><small>' + hx(DA_OYUNLAR[A.oyun].ad) + '</small></div>' +
+      '<div class="oy-ad"><b>' + hx(A.baslik) + '</b> <small>' + hx(DA_OYUNLAR[A.oyun].ad) + '</small></div>' +
       '<span class="oy-say" data-say aria-live="polite"></span><span class="oy-say" data-saat>0:00</span>' +
       '<button type="button" class="btn" data-kabuk="ses" aria-pressed="' + sesAcik() + '">' + (sesAcik() ? 'Ses açık' : 'Ses kapalı') + '</button>' +
-      (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen ? '<button type="button" class="btn oy-tam" data-kabuk="tam">Tam ekran</button>' : '') +
+      '<button type="button" class="btn oy-tam" data-kabuk="tam">Tam ekran</button>' +
       '</div><div class="oy-yol"><i data-yol></i></div><div class="oy-alan" data-alan></div></section>';
     var bolum = kok.querySelector('.oy-oyun');
     alan = kok.querySelector('[data-alan]');
@@ -238,9 +240,14 @@
         b.textContent = ac ? 'Ses açık' : 'Ses kapalı'; b.setAttribute('aria-pressed', ac); if (ac) ses('dogru');
       } else if (k === 'tam') {
         if (tamMi()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-        else { var r = kok.requestFullscreen || kok.webkitRequestFullscreen; if (r) { var p = r.call(kok); if (p && p.catch) p.catch(function () {}); } }
+        else if (kok.classList.contains('oy-dolu')) dolu(false);
+        else {
+          var r = kok.requestFullscreen || kok.webkitRequestFullscreen, p = r && r.call(kok);
+          if (!r) dolu(true);
+          else { if (p && p.catch) p.catch(function () {}); sonra(function () { if (!tamMi()) dolu(true); }, 900); }
+        }
       } else if (k === 'kaydet') kaydet();
-      else if (k === 'yeniden') { temizle(); daOyunOyna(kok, A); }
+      else if (k === 'yeniden') { var gen = kok.classList.contains('oy-dolu'); temizle(); daOyunOyna(kok, A); if (gen) { kok.classList.add('oy-dolu'); kok.querySelector('[data-kabuk=tam]').textContent = 'Küçült'; } }
       else {
         temizle(); if (tamMi()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
         if (k === 'baska') A.baska(); else A.cik(O.bitti);
@@ -297,7 +304,7 @@
     kutu: function (K, set) {
       var l = karistir(sorular(set)).slice(0, EN_COK), kalan = l.length;
       K.kur(l.length);
-      K.alan.innerHTML = '<p class="oy-yonerge">Bir kutu seç.</p><div class="oy-kutular">' + l.map(function (q, n) {
+      K.alan.innerHTML = '<p class="oy-yonerge">Bir kutu seç.</p><div class="oy-kutular" style="--s:' + (l.length < 5 ? l.length : l.length < 7 ? 3 : l.length < 9 ? 4 : 5) + '">' + l.map(function (q, n) {
         return '<button type="button" class="oy-kutu r' + (n % 5) + '" data-kutu="' + n + '"><span>' + (n + 1) + '</span></button>'; }).join('') + '</div>' +
         '<div class="oy-pencere" data-pencere role="dialog" aria-label="Kutunun sorusu" hidden><div class="oy-pencere-ic"></div></div>';
       var p = K.alan.querySelector('[data-pencere]'), sec = null;

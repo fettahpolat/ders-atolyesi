@@ -139,7 +139,7 @@ function initOyunlar() {
   }
   function ogrListe() {
     var l = (S.ogr && !S.ogr.kapali && S.ogr.oyunlar) || [];
-    var h = '<section class="pkart"><h1>Oyunlar</h1>' + (S.kim === 'gorunum' ? '<p class="note">Öğrencinin gözüyle bakıyorsun; oynanmaz, hiçbir şey kaydedilmez.</p>' : '<p class="note">Bir konu seç, sonra hangi oyunla oynayacağına sen karar ver.</p>') + '</section>';
+    var h = '<section class="pkart"><div class="pbas"><h1>Oyunlar</h1></div>' + (S.kim === 'gorunum' ? '<p class="note">Öğrencinin gözüyle bakıyorsun; oynanmaz, hiçbir şey kaydedilmez.</p>' : '<p class="note">Bir konu seç, sonra hangi oyunla oynayacağına sen karar ver.</p>') + '</section>';
     if (S.ogr && !S.ogr.kapali) h += '<section class="pkart"><h2>Öğretmeninin verdiği oyunlar</h2>' + (l.length ? '<div class="oy-liste">' + l.map(function (x) {
       var o = Object.keys(x.sonuc || {}), en = o.filter(function (k) { return k !== 'hafiza'; }).map(function (k) { return x.sonuc[k].yuzde; });
       return kart({ baslik: x.baslik, tur: x.tur, madde: x.madde,
@@ -339,7 +339,7 @@ function initOyunlar() {
       var a = x.atamalar.filter(function (y) { return y.sube_id === s.id && y.aktif; })[0];
       return '<label><input type="checkbox" data-vs="' + s.id + '"' + (v.subeler.indexOf(s.id) >= 0 ? ' checked' : '') + '> <span><b>' + hx(s.ad) + '</b> <small>' + hx([s.ders, s.kurum, s.ogrenci + ' öğrenci'].filter(Boolean).join(' · ')) + '</small></span>' +
         (a ? ' <button type="button" class="btn" data-geri-al="' + a.id + '">Geri al</button>' : '') + '</label>'; }).join('') + '</fieldset>' +
-      '<fieldset class="oy-sec-alan yan"><legend>Öğrenci hangi oyunlarla oynasın?</legend>' + (v.uygun.length ? v.uygun.map(function (o) {
+      '<fieldset class="oy-sec-alan yana"><legend>Öğrenci hangi oyunlarla oynasın?</legend>' + (v.uygun.length ? v.uygun.map(function (o) {
         return '<label><input type="checkbox" data-vo="' + o + '"' + (v.oyunlar.indexOf(o) >= 0 ? ' checked' : '') + '> <span>' + hx(DA_OYUNLAR[o].ad) + '</span></label>'; }).join('') : '<span class="note">Yükleniyor…</span>') + '</fieldset>' +
       '<label class="oy-son"><span>Son gün (isteğe bağlı)</span><input type="date" id="oy-son" value="' + hx(v.son) + '"><small>Bu günden sonra oyun öğrencinin listesinden kalkar.</small></label>' +
       '<div class="ad-duzen"><button type="button" class="btn primary" data-vergonder>Öğrencilere ver</button><span class="note" id="oy-vnot" role="status"></span></div></section>';
@@ -368,7 +368,7 @@ function initOyunlar() {
     var h = '<section class="pkart"><div class="pbas"><h1>' + hx(r.baslik) + ' · ' + hx(r.sube) + '</h1><span style="flex:1"></span><button type="button" class="btn" data-geri>Oyunlara dön</button></div>' +
       '<p class="note">' + oynayan.length + ' / ' + r.ogrenciler.length + ' öğrenci oynadı. Yüzde, ilk denemede doğru yapılan maddelerdir. Oyun alıştırmadır; not vermek için konu sınavını kullan.</p>';
     if (!oynayan.length) return h + '<p class="pbos">Henüz oynayan yok. Öğrenciler giriş yapınca sol menüdeki <b>Oyunlar</b> sayfasında bulur.</p></section>';
-    if (r.zor.length) h += '<div class="oy-zor"><b>En çok zorlanılanlar</b><ul>' + r.zor.map(function (z) { var m = daOyunMadde(r.tur, r.icerik, z.i); return m ? '<li>' + hx(m[0]) + ' <strong>' + hx(m[1]) + '</strong> <span class="rozet red">' + z.kisi + ' öğrenci yanıldı</span></li>' : ''; }).join('') + '</ul></div>';
+    if (r.zor.length) h += '<div class="oy-zor"><b>En çok zorlanılan maddeler</b><ul>' + r.zor.map(function (z) { var m = daOyunMadde(r.tur, r.icerik, z.i); return m ? '<li>' + hx(m[0]) + ' <strong>' + hx(m[1]) + '</strong> <span class="rozet red">' + z.kisi + ' öğrenci yanıldı</span></li>' : ''; }).join('') + '</ul></div>';
     return h + '<div style="overflow-x:auto"><table class="ptab oy-tab"><thead><tr><th>Öğrenci</th>' + sut.map(function (o) { return '<th>' + hx(DA_OYUNLAR[o].ad) + '</th>'; }).join('') + '<th>Son oynama</th></tr></thead><tbody>' + r.ogrenciler.map(function (g) {
       return '<tr><td><b>' + hx(g.ad) + '</b></td>' + sut.map(function (o) {
         var x = g.oyunlar[o]; if (!x) return '<td class="pbos">—</td>';

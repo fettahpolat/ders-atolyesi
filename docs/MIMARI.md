@@ -122,7 +122,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), öğretmenin istek kutusu (`daIstekKutusu`, 37 de kullanır), `mesajlar.html` üstündeki örnek istekleri (`daOrnekIstekler`) |
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
-| `supabase/38_oyun_atolyesi.sql` | **Yazıldı, canlıda değil** (2026-12-23; Fettah'ın onayı bekleniyor). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
+| `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
@@ -1524,7 +1524,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - **Rol düzeni (sol menü, `js/site.js` `daYanCiz`)**: rol `localStorage.da_rol`'dan
   (`daRolOku`). Öğretmen rolünde (ya da rol seçilmemişken) menü öğretmenlik işleridir:
   Ana sayfa, Panel, Derslerim, Sınıflarım, Ödev ve sınav, Öğrenci mesajları, Raporlar, Sınıf
-  defteri, Scratch, Klavye oyunları, İletişim (Ekip mesajları, İstek ve öneri). Yönetim
+  defteri, Scratch, Oyunlar (6.27), Klavye oyunları, İletişim (Ekip mesajları, İstek ve öneri). Yönetim
   rollerinde (zumre, kurum, koordinator, sef, gelistirici) menü idari işlerdir: Ana sayfa,
   Yönetim paneli, Denetim (Ders takibi, Öğretmenler, Şubeler, Raporlar; yetkiye göre), İletişim.
   Birden çok rolü olana menünün altında **Rolüm** bölümü çıkar; tıklanan rol
@@ -1891,7 +1891,8 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
 
   3-40 madde; bir oyunda en çok 20'si (rastgele), hafızada 8 eş. `daOyunUygun` içeriğe yetmeyen oyunu gizler: Kelimeyi bul en
   az 3 tek kelimelik madde, Balon en çok 40 harflik şık, Hafıza en çok 60 harflik karşılık ister.
-- **Oynama** (`daOyunOyna`): üstte ilerleme, süre, ses aç/kapa, tam ekran. Dokun-dokun her cihazda; 900 px ve üstünde ayrıca
+- **Oynama** (`daOyunOyna`): üstte ilerleme, süre, ses aç/kapa, tam ekran (tarayıcı izin vermezse
+  `#oy.oy-dolu` ile pencereyi kaplar; 430 px altında düğme gizli). Dokun-dokun her cihazda; 900 px ve üstünde ayrıca
   sürükle bırak (telefonda sürükleme kapalı, sayfa kaysın diye). Klavye: şıklar 1-4, Kelimeyi bul harf tuşları. Sonuçta yıldız,
   "Bunlara bir daha bak" listesi. **Ölçü ilk denemedir**: maddede bir kez yanılan öğrenci sonra bulsa da o madde yanlış sayılır.
   Hafıza kartlarında yüzde yok, hamle sayısı var.
@@ -1913,6 +1914,11 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
 - Deneme (2026-12-23): yerel Postgres 16'da 01–37 üstüne 38 iki kez, 73 kontrol (başka öğretmen, başka şube, onaysız hesap,
   uydurma jeton, pasif öğrenci, kapalı modül, bozuk içerik, süre, geri alma, silme, sınır). Oyun motoru 19 paket × uygun
   oyunlar, hatasız ve bir hatalı oynanış (2792 kontrol). Sayfa, yerel veritabanıyla öğretmen ve öğrenci akışı (64 kontrol).
+  Gerçek tarayıcı (canlı site): sekiz oyun, öğretmen ve öğrenci ekranları uydurma veriyle 1440, 500 ve 360 px'te; sürükleme,
+  tam ekran, toplu yapıştırma. Gerçek öğretmen/öğrenci girişi, akıllı tahta ve telefonda ses henüz denenmedi.
+- **Canlı** (2026-12-23 15:40 UTC civarı, migration 38_oyun_atolyesi, Fettah "Canlıya al"): 18 işlevin gövdesi ve yetkileri
+  yereldekiyle aynı (md5); anon ve authenticated tabloları okuyamaz; 10 şube, 132 öğrenci aynen. Yalnız okuyan denemede şubesi olan
+  iki öğretmen de oyun hazırlayabiliyor ve şubelerini görüyor. Canlıda kayıt yazan deneme yapılmadı.
 
 ## 7. Test yöntemi
 
@@ -1939,7 +1945,7 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
 
 ## 8. Açık işler
 
-- Oyun atölyesi (38, 6.27): SQL Fettah'ın onayını bekliyor; o zamana kadar yalnız hazır oyunlar açık. Sonraki adaylar: kelime
+- Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
   avı, çengel bulmaca, resimli kartlar (resim yükleme), oyunu konu sayfasına ve ödeve bağlama, öğretmenler arası paylaşım,
   yöneticinin sonuçları görmesi.
 
@@ -2020,7 +2026,7 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
 ## 9. Değişiklik günlüğü
 
 - **2026-12-23** · **Oyun atölyesi** (Fettah'ın isteği; yeni `oyunlar.html`, `js/oyun.js`, `js/oyun-motor.js`, `css/oyun.css`,
-  `kaynak/oyun_data.py`, `oyunlar.json`, `supabase/38_oyun_atolyesi.sql` (onay bekliyor), `kaynak/build.py` `build_oyunlar`,
+  `kaynak/oyun_data.py`, `oyunlar.json`, `supabase/38_oyun_atolyesi.sql` (aynı gün canlıda), `kaynak/build.py` `build_oyunlar`,
   `js/site.js` sol menü "Oyunlar", `.github/workflows/yayin.yml`): bir içerik 8 oyunla oynanır; 19 hazır oyun herkese açık,
   öğretmenin kendi oyunları ve sonuçlar 38 ile (6.27).
 
