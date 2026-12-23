@@ -2072,7 +2072,7 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
   `kaynak/data.py`, `kaynak/tasarim_video.py`, `css/site.css`): 34 oturum denetlendi. Oturum 10'a öğrenci sayfası (13 adım), hikâye ve
   Tinkercad videosu, 4 yıllık yol ve uyarlama; 11 ve 12'ye eksik notlar; 21 yeni hazır oyunla her oturuma en az bir oyun (toplam 40);
   katalogdaki araç adı oturumda kullanılan araçla aynı. Öğrenci sayfalarında alttan kesilen çizimler düzeldi (`.sart`).
-  Tasarım 10-12 için 10'ar ek sınav sorusu ve Oturum 10 öğretmen notuna video sayfası gizli SQL'de, canlıya uygulanmadı (onay bekliyor).
+  Tasarım 10-12 için 10'ar ek sınav sorusu ve Oturum 10 öğretmen notuna video sayfası Fettah'ın onayıyla canlı veritabanına eklendi (2026-12-23; içerik depoda yok).
 
 - **2026-12-23** · **Klavye Kütüphanesi** (Fettah'ın isteği; `js/klavye.js`, `css/site.css`, `js/denetim.js`, `js/site.js`,
   `kaynak/build.py`, yeni `kaynak/klavye_data.py`, `klavye_konular.py`, `klavye_metin.json`, `klavye_uret.py`, `klavye.json`,
