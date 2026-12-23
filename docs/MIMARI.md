@@ -122,7 +122,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), öğretmenin istek kutusu (`daIstekKutusu`, 37 de kullanır), `mesajlar.html` üstündeki örnek istekleri (`daOrnekIstekler`) |
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
-| `supabase/38_oyun_atolyesi.sql` | **Yazıldı, canlıda değil** (2026-12-23; Fettah'ın onayı bekleniyor). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
+| `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
@@ -1916,6 +1916,9 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
   oyunlar, hatasız ve bir hatalı oynanış (2792 kontrol). Sayfa, yerel veritabanıyla öğretmen ve öğrenci akışı (64 kontrol).
   Gerçek tarayıcı (canlı site): sekiz oyun, öğretmen ve öğrenci ekranları uydurma veriyle 1440, 500 ve 360 px'te; sürükleme,
   tam ekran, toplu yapıştırma. Gerçek öğretmen/öğrenci girişi, akıllı tahta ve telefonda ses henüz denenmedi.
+- **Canlı** (2026-12-23 15:40 UTC civarı, migration 38_oyun_atolyesi, Fettah "Canlıya al"): 18 işlevin gövdesi ve yetkileri
+  yereldekiyle aynı (md5); anon ve authenticated tabloları okuyamaz; 10 şube, 132 öğrenci aynen. Yalnız okuyan denemede şubesi olan
+  iki öğretmen de oyun hazırlayabiliyor ve şubelerini görüyor. Canlıda kayıt yazan deneme yapılmadı.
 
 ## 7. Test yöntemi
 
@@ -1942,7 +1945,7 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
 
 ## 8. Açık işler
 
-- Oyun atölyesi (38, 6.27): SQL Fettah'ın onayını bekliyor; o zamana kadar yalnız hazır oyunlar açık. Sonraki adaylar: kelime
+- Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
   avı, çengel bulmaca, resimli kartlar (resim yükleme), oyunu konu sayfasına ve ödeve bağlama, öğretmenler arası paylaşım,
   yöneticinin sonuçları görmesi.
 
@@ -2023,7 +2026,7 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
 ## 9. Değişiklik günlüğü
 
 - **2026-12-23** · **Oyun atölyesi** (Fettah'ın isteği; yeni `oyunlar.html`, `js/oyun.js`, `js/oyun-motor.js`, `css/oyun.css`,
-  `kaynak/oyun_data.py`, `oyunlar.json`, `supabase/38_oyun_atolyesi.sql` (onay bekliyor), `kaynak/build.py` `build_oyunlar`,
+  `kaynak/oyun_data.py`, `oyunlar.json`, `supabase/38_oyun_atolyesi.sql` (aynı gün canlıda), `kaynak/build.py` `build_oyunlar`,
   `js/site.js` sol menü "Oyunlar", `.github/workflows/yayin.yml`): bir içerik 8 oyunla oynanır; 19 hazır oyun herkese açık,
   öğretmenin kendi oyunları ve sonuçlar 38 ile (6.27).
 
