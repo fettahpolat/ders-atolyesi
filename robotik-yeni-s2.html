@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔒 2. Seviye: Robotik Kodlama taslağı · Ders Atölyesi</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=fd52ef85">
+<meta name="robots" content="noindex"><style>
+.ya-basamak{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
+.ya-bas{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-top:6px solid var(--r);border-radius:14px;padding:20px}
+.ya-bas:nth-child(1){margin-top:56px}.ya-bas:nth-child(2){margin-top:28px}
+.ya-bas:hover{border-color:var(--r)}
+.ya-bas i{font-style:normal;font-weight:700;color:var(--r)}
+.ya-bas b{font-family:var(--serif);font-size:21px;line-height:1.25}
+.ya-bas span{color:var(--ink2);font-size:15px;line-height:1.5}
+.ya-bas small{color:var(--mut);font-size:14px}
+.ya-kay{overflow-x:auto}
+.ya-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ya-tab th,.ya-tab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ya-tab th{font-size:14px;color:var(--ink)}
+.ya-tab td{color:var(--ink2)}
+.ya-tab td:first-child{font-weight:700;color:var(--ink)}
+.ya-genis{min-width:680px}
+.ya-iki{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.ya-kart{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ya-kart b{display:block;margin-bottom:4px;color:var(--ink)}
+.ya-kart p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.ya-liste{margin:0;padding-left:20px;color:var(--ink2);line-height:1.6}
+.ya-akis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ya-mod{margin:0 0 14px;color:var(--ink2);line-height:1.55}
+.ya-mod b{color:var(--ink)}
+.ya-kod{color:var(--mut);font-size:13px}
+.ya-uyari{border-left:4px solid #dc2626}
+@media(max-width:760px){.ya-basamak,.ya-iki{grid-template-columns:1fr}
+  .ya-bas:nth-child(n){margin-top:0}}
+@media print{.top,.foot,.cextra,.snav,.actions,.cbtn,#ygate,.da-yan{display:none!important}
+  .ya-kart,.ya-bas,.sp-card,tr{break-inside:avoid}h2,h3,.ya-mod{break-after:avoid}.ya-tab{font-size:12px}
+  .ya-basamak{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.ya-iki{grid-template-columns:1fr 1fr}
+  .ya-basamak .ya-bas{margin-top:0}.panel{padding:14px;margin-bottom:14px}.slist td{padding:6px 8px}.module{margin-bottom:18px}.ya-kay{overflow:visible}.ya-genis{min-width:0}
+  .ya-plan{break-before:page}}
+</style>
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo/ders-atolyesi-simge.svg" data-koyu="assets/logo/ders-atolyesi-simge-acik.svg" alt="Ders Atölyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Robotik Akademisi</a><i>/</i><span>2. Seviye</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
+  </div>
+</header>
+<main class="wrap" style="--ac:#0f766e;--acs:#ccfbf1">
+  <section id="ygate" class="gate">
+    <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+    <h1>Yeni Robotik Müfredatı</h1>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Görmek için öğretmen hesabınla giriş yap.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-s2.html">Öğretmen girişi yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
+  </section>
+  <div id="yicerik" hidden>
+    <section class="chead">
+      <span class="cgrade">🔒 Taslak · 5.–6. sınıf · 32 hafta · 3 × 40 dk</span>
+      <h1>2. Seviye: Robotik Kodlama</h1><p>mBot2 ve gerçek Arduino. Ekrandaki fikirler masaya iner; bloktan C++'a geçilir; veri, motor, durum makinesi ve ilk yapay zekâ modeli gelir.</p></section>
+    <div class="cextra"><a class="btn" href="robotik-yeni.html">&larr; Akademi haritası</a> <a class="btn" href="robotik-yeni-s1.html">1. Seviye</a> <a class="btn" href="robotik-yeni-s3.html">3. Seviye</a> <button class="btn" type="button" onclick="window.print()">Yazdır / PDF</button></div>
+    <div class="ya-iki">
+      <section class="panel"><h3>Başlamak için</h3><ul class="ya-liste"><li>1. Seviye çıkış ölçütleri</li><li>Dışarıdan gelen için 1. hafta tanılama istasyonları ve iki haftalık destek kartları</li></ul></section>
+      <section class="panel"><h3>Yıl sonunda yapabilir</h3><ul class="ya-liste"><li>Gerçek breadboard devresini güvenle kurar</li><li>Fonksiyon, dizi ve millis() kullanan kod yazar</li><li>Eşiği ölçerek seçer ve verisini grafiğe döker</li><li>Motoru sürücü ve ayrı beslemeyle çalıştırır</li><li>Durum çizimini koda çevirir</li><li>Küçük bir model eğitir, yanıldığı yeri söyler</li></ul></section>
+    </div>
+    <section class="module">
+      <h2>1. Dönem · Modül 1: Programlanabilir Robot (mBot2)</h2>
+      <p class="ya-mod">1. Seviyede ekranda gezen kukla artık masada geziyor. Çocuk aynı mantığı gerçek dünyada kurar ve ilk büyük farkı görür: gerçek dünya her seferinde biraz farklı davranır, bu yüzden ölçmek gerekir.</p>
+      <p class="ya-mod"><b>Başlarken:</b> Dört istasyon: bir Scratch projesinde hata bulma, 3B parça ölçme, simülasyonda LED yakma, akış şeması okuma. Sonuca göre esnek gruplar kurulur.<br><b>Modül görevi:</b> Depo Robotu: robot çizgiyi izler, engelde durur, paketi doğru rafa bırakır.<br>
+      <b>Beceri:</b> BTYAB2 Bilgi İşlemsel Düşünme · BTYAB3 Yazılım Geliştirme<br><b>Eğilim, değer ve okuryazarlık:</b> E1.1 Merak · E3.7 Sistematiklik · SDB2.2 İş Birliği · D12 Sabır · OB7 Veri Okuryazarlığı</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">1</td>
+  <td class="tt"><a href="robotik-yeni-s2-1.html">Atölyeye Dönüş: Neyi Biliyorum, Robotum Kim?</a><br><span class="ya-kod">RK1.1.1 · RK1.1.2 (tekrar)</span></td>
+  <td class="tool">mBot2 + Mühendislik Defteri</td></tr><tr class="st-hazir"><td class="num">2</td>
+  <td class="tt"><a href="robotik-yeni-s2-2.html">Konuşan Robot: Ekran, Işık, Düğme ve Menü</a><br><span class="ya-kod">RK2.1.4</span></td>
+  <td class="tool">mBlock · CyberPi</td></tr><tr class="st-hazir"><td class="num">3</td>
+  <td class="tt"><a href="robotik-yeni-s2-3.html">Tam Yerine Git: Encoder ile Ölçülü Hareket</a><br><span class="ya-kod">RK2.1.3 hazırlığı · RK1.1.4 (tekrar)</span></td>
+  <td class="tool">mBlock · mBot2</td></tr><tr class="st-hazir"><td class="num">4</td>
+  <td class="tt"><a href="robotik-yeni-s2-4.html">Engel Var! Kendi Yolunu Bulan Robot</a><br><span class="ya-kod">RK2.1.3 hazırlığı · RK2.1.4</span></td>
+  <td class="tool">mBlock · mBot2 ultrasonik</td></tr><tr class="st-hazir"><td class="num">5</td>
+  <td class="tt"><a href="robotik-yeni-s2-5.html">Robot Zemini Nasıl Görür? Eşik ve Kenar Güvenliği</a><br><span class="ya-kod">RK2.1.4 · RK2.3.2 hazırlığı</span></td>
+  <td class="tool">mBlock · Quad RGB sensör</td></tr><tr class="st-hazir"><td class="num">6</td>
+  <td class="tt"><a href="robotik-yeni-s2-6.html">Çizgi İzleyen Robot: Zikzaktan Yumuşak Sürüşe</a><br><span class="ya-kod">RK2.1.3 hazırlığı · RK2.1.4</span></td>
+  <td class="tool">mBlock · Quad RGB</td></tr><tr class="st-hazir"><td class="num">7</td>
+  <td class="tt"><a href="robotik-yeni-s2-7.html">Büyük Görev: Depo Robotu</a><br><span class="ya-kod">RK1.4.1 (derinleştirme) · RK2.1.4</span></td>
+  <td class="tool">mBot2 + 3B parça</td></tr></tbody></table>
+    </section><section class="module">
+      <h2>1. Dönem · Modül 2: Bloktan Metne, Gerçek Arduino</h2>
+      <p class="ya-mod">Simülasyonda yakılan LED şimdi gerçek breadboard'da yanar. Kodda üç yeni güç gelir: fonksiyon, dizi ve millis(). Bunlar 3. Seviyedeki mühendislik kodunun temelidir.</p>
+      <p class="ya-mod"><b>Başlarken:</b> Yarım bırakılmış bir LED devresini tamamlama ve 6 satırlık bir kodu kendi cümlesiyle anlatma.<br><b>Modül görevi:</b> Sesli Mesafe Yardımcısı: önündeki engeli bipleyerek haber veren alet.<br>
+      <b>Beceri:</b> BTYAB3.1 Yazılım Geliştirme Ortamını Hazırlama · BTYAB3.3 Süreci Yönetme · BTYAB3.5 Test Etme-Hata Ayıklama<br><b>Eğilim, değer ve okuryazarlık:</b> E3.6 Analitiklik · E3.8 Soru Sorma · SDB1.2 Kendini Düzenleme · D16 Sorumluluk · OB1 Bilgi Okuryazarlığı</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">8</td>
+  <td class="tt"><a href="robotik-yeni-s2-8.html">Simülasyondan Masaya: Arduino IDE ve İlk Gerçek Devre</a><br><span class="ya-kod">RK2.2.1 · RK2.2.2</span></td>
+  <td class="tool">Arduino UNO + Arduino IDE</td></tr><tr class="st-hazir"><td class="num">9</td>
+  <td class="tt"><a href="robotik-yeni-s2-9.html">Bir Kere Bastım, Üç Kere Saydı! Buton Titremesi</a><br><span class="ya-kod">RK2.3.1 · RK2.3.2</span></td>
+  <td class="tool">Arduino IDE</td></tr><tr class="st-hazir"><td class="num">10</td>
+  <td class="tt"><a href="robotik-yeni-s2-10.html">Kısa Kod, Çok İş: Dizi, Döngü ve Fonksiyon</a><br><span class="ya-kod">RK2.2.2 · RK2.3.1</span></td>
+  <td class="tool">Arduino IDE</td></tr><tr class="st-hazir"><td class="num">11</td>
+  <td class="tt"><a href="robotik-yeni-s2-11.html">Sayılarla Konuş: Analog Okuma ve Işık Göstergesi</a><br><span class="ya-kod">RK2.2.2 · RK2.3.1</span></td>
+  <td class="tool">Arduino IDE · Seri Monitör</td></tr><tr class="st-hazir"><td class="num">12</td>
+  <td class="tt"><a href="robotik-yeni-s2-12.html">Kararsız Lamba: Kalibrasyon ve İki Eşik</a><br><span class="ya-kod">RK2.3.1 · RK2.3.2</span></td>
+  <td class="tool">Arduino IDE · LDR</td></tr><tr class="st-hazir"><td class="num">13</td>
+  <td class="tt"><a href="robotik-yeni-s2-13.html">Aynı Anda İki İş: delay() Yerine millis()</a><br><span class="ya-kod">RK2.3.1 · RK2.3.2</span></td>
+  <td class="tool">Arduino IDE</td></tr><tr class="st-hazir"><td class="num">14</td>
+  <td class="tt"><a href="robotik-yeni-s2-14.html">Sesli Mesafe Yardımcısı</a><br><span class="ya-kod">RK2.3.1 · RK2.3.2 · RK2.4.1</span></td>
+  <td class="tool">Arduino IDE · HC-SR04</td></tr></tbody></table>
+    </section><section class="module">
+      <h2>1. Dönem · Modül 3: Dönem Projesi</h2>
+      <p class="ya-mod">Parçalar ilk kez tek üründe birleşir. Ölçü şudur: ürün bir işe yarıyor mu ve çocuk nasıl çalıştığını anlatabiliyor mu?</p>
+      <p class="ya-mod"><b>Başlarken:</b> Proje fikrini tek cümlede söyleme: Kim için, hangi sorun, hangi çözüm?<br><b>Modül görevi:</b> Bir giriş, bir karar ve bir çıkış içeren özgün ürün.<br>
+      <b>Beceri:</b> BTYAB3.4 Robotik Ürün Ortaya Koyma<br><b>Eğilim, değer ve okuryazarlık:</b> E3.3 Yaratıcılık · E2.1 Empati · SDB2.1 İletişim · D20 Yardımseverlik</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">15</td>
+  <td class="tt"><a href="robotik-yeni-s2-15.html">Dönem Projesi 1: Fikirden Çalışan İlk Sürüme</a><br><span class="ya-kod">RK2.4.1 · RK2.3.1</span></td>
+  <td class="tool">Defter + Arduino/mBot2</td></tr><tr class="st-hazir"><td class="num">16</td>
+  <td class="tt"><a href="robotik-yeni-s2-16.html">Dönem Projesi 2: Test, Düzeltme ve Sınıf Sergisi</a><br><span class="ya-kod">RK2.3.2 · RK2.4.1</span></td>
+  <td class="tool">Defter + Sunum</td></tr></tbody></table>
+    </section><section class="module">
+      <h2>2. Dönem · Modül 4: Hareket, Mekanik ve Veri</h2>
+      <p class="ya-mod">Motorlar güç ister, sensörler veri verir. Çocuk motoru doğru sürmeyi, veriyi kaydedip grafiğe dökmeyi ve sistemi durumlara ayırmayı öğrenir.</p>
+      <p class="ya-mod"><b>Başlarken:</b> Üç motor (servo, DC, step) masaya konur: hangisi kapı, hangisi vantilatör, hangisi yazıcı için uygun? Gerekçesini söyler.<br><b>Modül görevi:</b> Dört durumlu akıllı alarm: kapalı, kuruluyor, nöbette, çalıyor.<br>
+      <b>Beceri:</b> BTYAB3.4 Robotik Ürün Ortaya Koyma · BTYAB4.4 Simülasyon/Model Geliştirme<br><b>Eğilim, değer ve okuryazarlık:</b> E3.6 Analitiklik · E3.7 Sistematiklik · SDB3.3 Sorumlu Karar Verme · D5 Duyarlılık (su ve enerji kullanımı)</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">17</td>
+  <td class="tt"><a href="robotik-yeni-s2-17.html">Servo ve 3B Kol: Dokunmadan Açılan Kapak</a><br><span class="ya-kod">RK2.4.1 · RK2.3.1</span></td>
+  <td class="tool">Arduino IDE + Tinkercad 3D</td></tr><tr class="st-hazir"><td class="num">18</td>
+  <td class="tt"><a href="robotik-yeni-s2-18.html">Motor Neden Arduino'ya Doğrudan Bağlanmaz? Sürücü ve PWM</a><br><span class="ya-kod">RK2.2.2 · RK2.3.1</span></td>
+  <td class="tool">Arduino IDE · motor sürücü</td></tr><tr class="st-hazir"><td class="num">19</td>
+  <td class="tt"><a href="robotik-yeni-s2-19.html">Adım Adım Kesinlik: Step Motorlu Döner Tepsi</a><br><span class="ya-kod">RK2.2.2 · RK2.3.1</span></td>
+  <td class="tool">Arduino IDE · 28BYJ-48 + ULN2003</td></tr><tr class="st-hazir"><td class="num">20</td>
+  <td class="tt"><a href="robotik-yeni-s2-20.html">Sınıfın Hava İstasyonu: DHT11 ve LCD Ekran</a><br><span class="ya-kod">RK2.2.2 · RK2.3.1</span></td>
+  <td class="tool">Arduino IDE · DHT11 + 16×2 LCD</td></tr><tr class="st-hazir"><td class="num">21</td>
+  <td class="tt"><a href="robotik-yeni-s2-21.html">Suyu Boşa Harcamayan Saksı</a><br><span class="ya-kod">RK2.4.1 · RK2.3.2</span></td>
+  <td class="tool">Arduino IDE · nem sensörü + pompa</td></tr><tr class="st-hazir"><td class="num">22</td>
+  <td class="tt"><a href="robotik-yeni-s2-22.html">Veri Dedektifi: Ölç, Kaydet, Grafiğe Dök</a><br><span class="ya-kod">RK2.3.1 · YZU1.3.1</span></td>
+  <td class="tool">Arduino + hesap tablosu</td></tr><tr class="st-hazir"><td class="num">23</td>
+  <td class="tt"><a href="robotik-yeni-s2-23.html">Görünmez Işıkla Konuşmak: Kızılötesi Kumanda</a><br><span class="ya-kod">RK2.2.2 · RK2.3.1</span></td>
+  <td class="tool">Arduino IDE · IR alıcı</td></tr><tr class="st-hazir"><td class="num">24</td>
+  <td class="tt"><a href="robotik-yeni-s2-24.html">Modül Görevi: Dört Durumlu Akıllı Alarm</a><br><span class="ya-kod">RK2.4.1 · RK2.3.1 · RK2.3.2</span></td>
+  <td class="tool">Arduino IDE · durum makinesi</td></tr></tbody></table>
+    </section><section class="module">
+      <h2>2. Dönem · Modül 5: Yapay Zekâ ile Çalışan Robot</h2>
+      <p class="ya-mod">Şimdiye kadar kuralı çocuk yazdı. Bu modülde kuralı veriden makine çıkarır. Çocuk modelin nasıl öğrendiğini, nerede yanıldığını ve kararın sorumluluğunun insanda kaldığını görür.</p>
+      <p class="ya-mod"><b>Başlarken:</b> Kartları ayırma: Hangisi yapay zekâ, hangisi sıradan otomasyon? (otomatik kapı, yüz tanıma, termostat, film önerisi…)<br><b>Modül görevi:</b> Kendi eğittiği modelle komut alan robot ve modelin zayıf yönlerini anlatan model kartı.<br>
+      <b>Beceri:</b> BTYAB1.1 Sınıflandırma · BTYAB6.1 Dijital Güvenlik Önlemleri Alma<br><b>Eğilim, değer ve okuryazarlık:</b> E3.10 Eleştirel Bakma · E3.5 Açık Fikirlilik · SDB3.3 Sorumlu Karar Verme · D1 Adalet · D8 Mahremiyet · OB7 Veri Okuryazarlığı</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">25</td>
+  <td class="tt"><a href="robotik-yeni-s2-25.html">Kural mı, Örnek mi? Makine Nasıl Öğrenir?</a><br><span class="ya-kod">RK2.1.1 · YZU1.1.1 · YZU1.1.2</span></td>
+  <td class="tool">Bilgisayarsız + Makineye Öğret</td></tr><tr class="st-hazir"><td class="num">26</td>
+  <td class="tt"><a href="robotik-yeni-s2-26.html">Kendi Modelini Eğit: Veri, Test ve Haksız Model</a><br><span class="ya-kod">YZU1.3.1 · YZU1.3.2 · RK2.1.2</span></td>
+  <td class="tool">Makine öğrenmesi aracı</td></tr><tr class="st-hazir"><td class="num">27</td>
+  <td class="tt"><a href="robotik-yeni-s2-27.html">Model Söyler, Robot Karar Verir</a><br><span class="ya-kod">RK2.1.3 · RK2.4.2 · YZU1.2.3</span></td>
+  <td class="tool">mBlock + mBot2 + model</td></tr><tr class="st-hazir"><td class="num">28</td>
+  <td class="tt"><a href="robotik-yeni-s2-28.html">Yapay Zekâya Doğru Soru Sormak ve Cevabı Sınamak</a><br><span class="ya-kod">RK2.1.2 · YZU1.1.3 · YZU1.2.1</span></td>
+  <td class="tool">Öğretmen yönetiminde sohbet aracı</td></tr></tbody></table>
+    </section><section class="module">
+      <h2>2. Dönem · Modül 6: Bitirme Projesi ve 3. Seviyeye Köprü</h2>
+      <p class="ya-mod">3. Seviyedeki 8 haftalık mühendislik döngüsünün 4 haftalık küçük provası. Aynı defter, aynı roller, aynı test tablosu kullanılır.</p>
+      <p class="ya-mod"><b>Başlarken:</b> Yıl boyunca biriken portfolyodan en güçlü ve en zayıf iki çalışmayı seçip nedenini yazma.<br><b>Modül görevi:</b> 3B parça, elektronik ve kodu birleştiren, gerçek bir kullanıcıya denetilmiş ürün.<br>
+      <b>Beceri:</b> BTYAB3.4 Robotik Ürün Ortaya Koyma · BTYAB3.5 Test Etme-Hata Ayıklama<br><b>Eğilim, değer ve okuryazarlık:</b> E3.3 Yaratıcılık · E2.1 Empati · SDB2.2 İş Birliği · D3 Çalışkanlık · D10 Mütevazılık</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">29</td>
+  <td class="tt"><a href="robotik-yeni-s2-29.html">Bitirme Projesi 1: Gerçek Kullanıcı, Gerçek Sorun</a><br><span class="ya-kod">RK2.4.1 · RK2.4.2</span></td>
+  <td class="tool">Mühendislik Defteri</td></tr><tr class="st-hazir"><td class="num">30</td>
+  <td class="tt"><a href="robotik-yeni-s2-30.html">Bitirme Projesi 2: Kutu, Devre ve Kod Bir Arada</a><br><span class="ya-kod">RK2.4.1 · RK2.3.1</span></td>
+  <td class="tool">Tinkercad 3D + Arduino/mBot2</td></tr><tr class="st-hazir"><td class="num">31</td>
+  <td class="tt"><a href="robotik-yeni-s2-31.html">Bitirme Projesi 3: Kullanıcı Denesin, Ben Susayım</a><br><span class="ya-kod">RK2.3.2 · RK2.4.2</span></td>
+  <td class="tool">Test tablosu</td></tr><tr class="st-hazir"><td class="num">32</td>
+  <td class="tt"><a href="robotik-yeni-s2-32.html">Mezuniyet Sergisi ve 3. Seviye Kapısı</a><br><span class="ya-kod">RK2.4.1 · RK2.4.2</span></td>
+  <td class="tool">Sergi + Portfolyo</td></tr></tbody></table>
+    </section>
+    <section class="panel ya-plan"><h3>Yıllık plan</h3><div class="ya-kay"><table class="ya-tab ya-genis"><thead><tr><th scope="col">Hafta</th><th scope="col">Konu</th><th scope="col">Öğrenme hedefi</th><th scope="col">Kanıt</th><th scope="col">Evde</th></tr></thead><tbody><tr><td>1</td><td>Atölyeye Dönüş: Neyi Biliyorum, Robotum Kim?</td><td>1. Seviye bilgilerini istasyonlarda gösterir; mBot2'nin giriş, işlem ve çıkış birimlerini sınıflandırır; atölye güvenlik kurallarını uygular.</td><td>En az 8 parçayı giriş–işlem–çıkış olarak doğru ayırır.</td><td>Evde bir alet seç; girişini, işlemini ve çıkışını yaz.</td></tr><tr><td>2</td><td>Konuşan Robot: Ekran, Işık, Düğme ve Menü</td><td>Değişken ve koşul kullanarak düğmelerle gezilen, ekran ve ışıkla geri bildirim veren bir menü hazırlar.</td><td>Üç mod da karışmadan çalışır; bir arkadaşı açıklama almadan kullanır.</td><td>Evdeki bir cihazın (mikrodalga, kumanda) menüsünü çiz.</td></tr><tr><td>3</td><td>Tam Yerine Git: Encoder ile Ölçülü Hareket</td><td>Encoder motorla istenen mesafeyi ve açıyı verir; ölçtüğü hatayı tabloya yazıp düzeltir.</td><td>Beş ölçümlü tablo ve düzeltmeden sonra küçülen hata.</td><td>Adımınla odanı ölç, sonra metreyle ölç; farkı yaz.</td></tr><tr><td>4</td><td>Engel Var! Kendi Yolunu Bulan Robot</td><td>Uzaklık verisine göre karar veren ve engelden kaçan robotu özel bloklarla programlar.</td><td>Aynı parkurda üç denemenin en az ikisini çarpmadan bitirir.</td><td>Park sensörü olan bir araçta sesin nasıl değiştiğini gözle, yaz.</td></tr><tr><td>5</td><td>Robot Zemini Nasıl Görür? Eşik ve Kenar Güvenliği</td><td>Yansıyan ışık değerlerini ölçüp eşik belirler ve robotun sınır dışına çıkmasını önler.</td><td>Eşiğini nasıl seçtiğini ölçümleriyle açıklar; robot 10 denemede sınırı geçmez.</td><td>Otomatik kapı ya da asansörde hangi sınır güvenlik için var, araştır.</td></tr><tr><td>6</td><td>Çizgi İzleyen Robot: Zikzaktan Yumuşak Sürüşe</td><td>Çizgiden sapma miktarını kullanarak motor hızını orantılı düzelten çizgi izleme algoritması geliştirir.</td><td>Katsayı tablosu ve seçiminin gerekçesi.</td><td>Fabrikalarda çizgi izleyen taşıma araçlarını araştır, bir örnek yaz.</td></tr><tr><td>7</td><td>Büyük Görev: Depo Robotu</td><td>Hareket, çizgi izleme ve engel algılamayı tek görevde birleştirir; takımla planlar ve test eder.</td><td>Birleşik kod, deneme tablosu ve bir dakikalık anlatım.</td><td>Depoda çalışan bir robotun insana nasıl yardım ettiğini üç cümleyle yaz.</td></tr><tr><td>8</td><td>Simülasyondan Masaya: Arduino IDE ve İlk Gerçek Devre</td><td>Çevrim dışı kodlama ortamını hazırlar; blok ile metin kodu eşleştirir; gerçek devrede LED'i dirençle güvenle yakar.</td><td>Kendi kurduğu devreyi çalıştırır; setup ve loop farkını söyler.</td><td>Kısa bir mesajı Mors koduyla yaz.</td></tr><tr><td>9</td><td>Bir Kere Bastım, Üç Kere Saydı! Buton Titremesi</td><td>Butonu dahili dirençle bağlar; basılma anını yakalar; titreme sorununu gözlemleyip çözer.</td><td>20 basışta en az 19 doğru sayım.</td><td>Evde bir düğme bul: basınca mı, bırakınca mı çalışıyor?</td></tr><tr><td>10</td><td>Kısa Kod, Çok İş: Dizi, Döngü ve Fonksiyon</td><td>Altı LED'i dizi ve for döngüsüyle yönetir; tekrar eden işi parametreli fonksiyona çevirir.</td><td>En az iki parametreli fonksiyon; kod ilk hâlinden kısadır.</td><td>Tekrar ettiğin bir günlük işi fonksiyon gibi yaz: adı, girdisi, adımları.</td></tr><tr><td>11</td><td>Sayılarla Konuş: Analog Okuma ve Işık Göstergesi</td><td>Potansiyometre değerini ortalama alarak okur, ölçekler ve LED göstergesine çevirir; ölçümünü tabloya yazar.</td><td>Ham ve ortalama değer tablosu; uç değerlerde doğru çalışan gösterge.</td><td>Evde değeri kademeli değişen üç şey yaz (ses, ışık…).</td></tr><tr><td>12</td><td>Kararsız Lamba: Kalibrasyon ve İki Eşik</td><td>Ortam ışığını ölçerek eşik belirler; iki eşik kullanarak lambanın titremesini önler.</td><td>Alacakaranlıkta titremeyen lamba ve eşik ölçüm tablosu.</td><td>Sokak lambaları ne zaman yanıyor? İki akşam saat ve hava durumunu yaz.</td></tr><tr><td>13</td><td>Aynı Anda İki İş: delay() Yerine millis()</td><td>Bekletmeden zaman tutar; iki LED'i farklı hızda yakarken butonu da okuyan kod yazar.</td><td>İki LED ve buton birbirini beklemeden çalışır; kalıbı kendi sözüyle açıklar.</td><td>Yemek yaparken aynı anda yürüyen işleri sırala.</td></tr><tr><td>14</td><td>Sesli Mesafe Yardımcısı</td><td>Mesafe ölçümünü güvenilir bir fonksiyona dönüştürür; yaklaştıkça sıklaşan sesle yardımcı alet yapar.</td><td>Ölçülen ve gerçek mesafe tablosu (en az 5 satır), hata payı.</td><td>Yaşadığın sokakta yürümeyi zorlaştıran iki engel bul.</td></tr><tr><td>15</td><td>Dönem Projesi 1: Fikirden Çalışan İlk Sürüme</td><td>Bir kullanıcı problemi seçer; blok şema, akış şeması ve malzeme listesi hazırlayıp çalışan en küçük sürümü yapar.</td><td>Dolu proje sayfası ve çalışan en küçük sürüm.</td><td>Evden bir kişiye fikrini anlat, sorduğu soruyu yaz.</td></tr><tr><td>16</td><td>Dönem Projesi 2: Test, Düzeltme ve Sınıf Sergisi</td><td>Ürününü test planıyla dener, bir önemli hatayı düzeltir ve iki dakikada anlatır.</td><td>Test tablosu, düzeltme kaydı ve rubrikle değerlendirme.</td><td>Tatilde bir ustayı ya da teknisyeni izle, kullandığı bir testi yaz.</td></tr><tr><td>17</td><td>Servo ve 3B Kol: Dokunmadan Açılan Kapak</td><td>Servo açısını yumuşak hareketle kontrol eder; servo koluna uyan 3B parçayı ölçerek tasarlar.</td><td>Yumuşak çalışan kapak ve ölçülü kol çizimi.</td><td>Evdeki menteşeli bir kapağın dönme noktasını çiz.</td></tr><tr><td>18</td><td>Motor Neden Arduino'ya Doğrudan Bağlanmaz? Sürücü ve PWM</td><td>DC motoru sürücü kartı ve ayrı besleme ile güvenli çalıştırır; hız ve yönü fonksiyonla ayarlar.</td><td>Çalışan üç kademe; ortak GND'nin nedenini açıklar.</td><td>Evde motorlu beş alet bul; hangisinde hız ayarı var?</td></tr><tr><td>19</td><td>Adım Adım Kesinlik: Step Motorlu Döner Tepsi</td><td>Step motorun adım sayısını açıya çevirir; konumu değişkende tutup istenen bölmeye gider.</td><td>Dört bölmenin her birine en çok 5 derece hatayla gider.</td><td>3B yazıcı ya da tarayıcıda neden step motor var, araştır.</td></tr><tr><td>20</td><td>Sınıfın Hava İstasyonu: DHT11 ve LCD Ekran</td><td>Kütüphane kullanarak sıcaklık ve nemi okur, LCD'de gösterir; hatalı okumayı fark edip bildirir.</td><td>Doğru ölçüm, hata mesajı ve üç noktalı ölçüm tablosu.</td><td>Üç gün evin sıcaklığını tahmin et, sonra ölç.</td></tr><tr><td>21</td><td>Suyu Boşa Harcamayan Saksı</td><td>Toprak nemini kalibre eder; pompayı süre sınırıyla çalıştırarak su israfını ve taşmayı önler.</td><td>Kalibrasyon tablosu; sensör çıkarılınca pompanın durduğunu gösterir.</td><td>Evde bir gün boyunca boşa akan suyu gözle, bir öneri yaz.</td></tr><tr><td>22</td><td>Veri Dedektifi: Ölç, Kaydet, Grafiğe Dök</td><td>Sensör verisini düzenli kaydeder, tabloya aktarır, grafik çizer ve veriden bir sonuç çıkarır.</td><td>Etiketli grafik ve veriye dayanan bir cümle.</td><td>Haberde gördüğün bir grafiğin eksenlerini oku.</td></tr><tr><td>23</td><td>Görünmez Işıkla Konuşmak: Kızılötesi Kumanda</td><td>Kumanda kodlarını okur, anlamlı isimlerle eşler ve RGB lambayı uzaktan kontrol eder.</td><td>Tuş–kod tablosu ve en az üç çalışan komut.</td><td>Evde kablosuz çalışan beş alet bul; ışık mı, radyo dalgası mı kullanıyor?</td></tr><tr><td>24</td><td>Modül Görevi: Dört Durumlu Akıllı Alarm</td><td>Bir sistemi durumlara ayırır, geçişleri çizer ve enum ile switch kullanarak kodlar.</td><td>Durum çizimi ile kod birebir uyuşur; bütün geçişler test edilmiştir.</td><td>Asansörün durumlarını ve geçişlerini çiz.</td></tr><tr><td>25</td><td>Kural mı, Örnek mi? Makine Nasıl Öğrenir?</td><td>Kurala dayalı program ile veriden öğrenen modeli ayırt eder; robotik sistemlerde yapay zekâ kullanımını sınıflandırır.</td><td>Kartları doğru ayırır ve iki örneğin gerekçesini söyler.</td><td>Bir uygulamanın sana neyi önerdiğini gözle; hangi veriye bakıyor olabilir?</td></tr><tr><td>26</td><td>Kendi Modelini Eğit: Veri, Test ve Haksız Model</td><td>Dengeli veri toplar, modeli eğitir, ayrılmış test örnekleriyle ölçer ve yanlılığı fark eder.</td><td>Test tablosu ve 'modelim şurada yanılıyor' cümlesi.</td><td>Senin sınıfını tanıyacak bir model için hangi örnekler eksik kalırdı?</td></tr><tr><td>27</td><td>Model Söyler, Robot Karar Verir</td><td>Model sonucunu güven eşiğiyle kullanarak robotu yönlendirir; model emin değilken güvenli davranış seçer.</td><td>20 denemelik tablo ve eşik seçiminin gerekçesi.</td><td>Yapay zekânın yanılmasının tehlikeli olacağı bir iş yaz; kim denetlemeli?</td></tr><tr><td>28</td><td>Yapay Zekâya Doğru Soru Sormak ve Cevabı Sınamak</td><td>Açık ve bağlamlı istem yazar; alınan kodu ve bilgiyi test ederek doğrular; gizlilik ve dürüstlük kurallarına uyar.</td><td>İyileştirilmiş istem ve bulduğu en az bir hata ya da eksik.</td><td>Büyüklerinden birine 'cevabı doğrulama' kuralını anlat.</td></tr><tr><td>29</td><td>Bitirme Projesi 1: Gerçek Kullanıcı, Gerçek Sorun</td><td>Bir kullanıcıyla konuşur, ölçülebilir üç hedef yazar ve çözüm fikrini seçer.</td><td>Görüşme notu, üç hedef ve karar tablosu.</td><td>Fikrini kullanıcıya bir çizimle göster, bir düzeltme al.</td></tr><tr><td>30</td><td>Bitirme Projesi 2: Kutu, Devre ve Kod Bir Arada</td><td>3B parça, devre ve kodu ayrı ayrı deneyip tek üründe birleştirir.</td><td>Çalışan bütünleşik sürüm ve etiketli bağlantı çizimi.</td><td>Bağlantı çizimini temize çek.</td></tr><tr><td>31</td><td>Bitirme Projesi 3: Kullanıcı Denesin, Ben Susayım</td><td>Ürünü hedeflerine göre ölçer, kullanıcı gözlemi yapar ve kanıta dayalı bir düzeltme uygular.</td><td>Hedef tablosu ve önce/sonra karşılaştırması.</td><td>Sunum konuşmanı iki dakikada bitecek şekilde prova et.</td></tr><tr><td>32</td><td>Mezuniyet Sergisi ve 3. Seviye Kapısı</td><td>Ürününü kanıtlarıyla sunar, gelişimini değerlendirir ve 3. Seviye için bir araştırma sorusu seçer.</td><td>Rubrik, portfolyo ve çıkış ölçütleri listesi.</td><td>Yazın bir problem günlüğü tut: haftada bir satır.</td></tr></tbody></table></div></section>
+  </div>
+</main>
+<footer class="foot">
+  <span class="fsub">Ders Atölyesi</span>
+</footer>
+<script src="js/ayarlar.js?v=f292fde1"></script>
+<script src="js/site.js?v=d65c6464"></script>
+<script>initTeacherBar();</script>
+<script>
+(function(){
+  function ac(){
+    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
+    if (g) g.hidden = ok;
+    if (ic) ic.hidden = !ok;
+  }
+  if (window.DA && DA.hazir) ac();
+  document.addEventListener('dahazir', ac);
+})();
+</script>
+</body>
+</html>

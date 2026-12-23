@@ -3,12 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>🔒 Taslak Oturum 8 · Özel Bloklar (Fonksiyonlar) ve Hızlanan Zorluk: Aman Yumurtalar Kırılmasın! · Ders Atölyesi</title>
+<title>🔒 1. Seviye 8. hafta · Özel Bloklar (Fonksiyonlar) ve Hızlanan Zorluk: Aman Yumurtalar Kırılmasın! · Ders Atölyesi</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=fd52ef85">
-
+<meta name="robots" content="noindex"><style>
+.ya-basamak{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
+.ya-bas{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-top:6px solid var(--r);border-radius:14px;padding:20px}
+.ya-bas:nth-child(1){margin-top:56px}.ya-bas:nth-child(2){margin-top:28px}
+.ya-bas:hover{border-color:var(--r)}
+.ya-bas i{font-style:normal;font-weight:700;color:var(--r)}
+.ya-bas b{font-family:var(--serif);font-size:21px;line-height:1.25}
+.ya-bas span{color:var(--ink2);font-size:15px;line-height:1.5}
+.ya-bas small{color:var(--mut);font-size:14px}
+.ya-kay{overflow-x:auto}
+.ya-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ya-tab th,.ya-tab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ya-tab th{font-size:14px;color:var(--ink)}
+.ya-tab td{color:var(--ink2)}
+.ya-tab td:first-child{font-weight:700;color:var(--ink)}
+.ya-genis{min-width:680px}
+.ya-iki{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.ya-kart{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ya-kart b{display:block;margin-bottom:4px;color:var(--ink)}
+.ya-kart p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.ya-liste{margin:0;padding-left:20px;color:var(--ink2);line-height:1.6}
+.ya-akis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ya-mod{margin:0 0 14px;color:var(--ink2);line-height:1.55}
+.ya-mod b{color:var(--ink)}
+.ya-kod{color:var(--mut);font-size:13px}
+.ya-uyari{border-left:4px solid #dc2626}
+@media(max-width:760px){.ya-basamak,.ya-iki{grid-template-columns:1fr}
+  .ya-bas:nth-child(n){margin-top:0}}
+@media print{.top,.foot,.cextra,.snav,.actions,.cbtn,#ygate,.da-yan{display:none!important}
+  .ya-kart,.ya-bas,.sp-card,tr{break-inside:avoid}h2,h3,.ya-mod{break-after:avoid}.ya-tab{font-size:12px}
+  .ya-basamak{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.ya-iki{grid-template-columns:1fr 1fr}
+  .ya-basamak .ya-bas{margin-top:0}.panel{padding:14px;margin-bottom:14px}.slist td{padding:6px 8px}.module{margin-bottom:18px}.ya-kay{overflow:visible}.ya-genis{min-width:0}
+  .ya-plan{break-before:page}}
+</style>
 </head>
 <body class="">
 <header class="top">
@@ -20,7 +54,7 @@
     <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </span>
-  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Yeni Müfredat Taslağı</a><i>/</i><span>Taslak Oturum 8</span></nav>
+  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Robotik Akademisi</a><i>/</i><a href="robotik-yeni-s1.html">1. Seviye</a><i>/</i><span>8. hafta</span></nav>
   <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
   <div class="tctl">
     <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
@@ -28,33 +62,24 @@
     <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
   </div>
 </header>
-<main class="wrap" style="--ac:#7c3aed;--acs:#f3e8ff">
+<main class="wrap" style="--ac:#2563eb;--acs:#dbeafe">
   <section id="ygate" class="gate">
-    <span class="cgrade" style="background:#f3e8ff;color:#6d28d9">🔒 Sadece Öğretmenler · Geliştirme Taslağı</span>
-    <h1>Yeni 1. Seviye Müfredatı (Taslak V2)</h1>
-    <p>Bu sayfa <b>3 yıllık dikey yol haritasına</b> (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) göre geliştirilmekte olan yeni müfredat taslağıdır. Öğrencilere gizlidir; görüntülemek için öğretmen hesabınla giriş yap.</p>
-    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-8.html">Öğretmen Girişi Yap</a> <a class="btn" href="robotik.html">Aktif Resmî Müfredata Dön</a></p>
+    <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+    <h1>Yeni Robotik Müfredatı</h1>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Görmek için öğretmen hesabınla giriş yap.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-8.html">Öğretmen girişi yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
   </section>
   <div id="yicerik" hidden>
     <section class="shead">
-      <span class="cgrade">🔒 Sadece Öğretmen · Taslak Oturum 8 · 1. Dönem</span>
-      <h1>Özel Bloklar (Fonksiyonlar) ve Hızlanan Zorluk: Aman Yumurtalar Kırılmasın!</h1>
-      <p class="aim">Kodu okunabilir alt görevlere (`yumurtaKonumAyarla`, `yumurtaMindereDegdiMi`, `yumurtaYereDegdiMi`) bölerek fare kontrollü ve her 3 puanda hızlanan yakalama oyunu kodlamak.</p>
-      <div class="actions">
-        <a class="btn" href="robotik-yeni.html">&larr; Tüm Taslak Liste</a>
-        <a class="btn" href="robotik-8.html">Aktif Oturum 8 ile Karşılaştır</a>
-      </div>
-    </section>
-
-    <section class="spiral">
-      <h3>3 Yıllık Dikey Bağlantı ve Referans Kaynak</h3>
-      <div class="sp-grid" style="grid-template-columns:1fr 1fr">
-        <div class="sp-item"><b>2. Seviye / 3. Yıl Dikey Köprüsü</b><span>Yazılım mühendisliğinde fonksiyonlara ayırma (decomposition) ve `hız = -30 - (puan / 3)` matematiksel ölçekleme (2. Yıl sensör ölçekleme köprüsü!).</span></div>
-        <div class="sp-item"><b>Referans Kaynak &amp; Araç</b><span>Referans PDF: AmanYumurtalarKirilmasin.pdf (Özel Bloklar &amp; Matematiksel Hızlanma) · <b>Scratch 3.0</b></span></div>
-      </div>
-      <p class="code-note">Referans AmanYumurtalarKirilmasin.pdf: Öğrenciler ilk kez bir oyunun tüm mantığını 3 adet anlamlı fonksiyon adına bölerek temiz kod yazma alışkanlığı kazanır!</p>
-    </section>
-
+      <span class="cgrade">🔒 Taslak · 1. Seviye · 8. hafta · 1. dönem</span>
+      <h1>Özel Bloklar (Fonksiyonlar) ve Hızlanan Zorluk: Aman Yumurtalar Kırılmasın!</h1><p class="aim">Kodu okunabilir alt görevlere (yumurtaKonumAyarla, yumurtaMindereDegdiMi, yumurtaYereDegdiMi) bölerek fare kontrollü ve her 3 puanda hızlanan yakalama oyunu kodlamak.</p>
+      <p class="ya-kod">Scratch 3.0 · RK1.1.3 · RK1.1.4</p>
+      <div class="actions"><a class="btn" href="robotik-yeni-s1.html">&larr; 1. Seviye</a> <a class="btn" href="robotik-8.html">Şu anki 8. oturum</a> <button class="btn" type="button" onclick="window.print()">Yazdır / PDF</button></div></section>
+    <section class="panel"><h3>Sarmal bağ</h3><div class="spiral-grid">
+      <div class="sp-card prev"><b>Nereden geliyor?</b><p>7. hafta değişken</p></div>
+      <div class="sp-card now"><b>Bu hafta</b><p>Özel Bloklar (Fonksiyonlar) ve Hızlanan Zorluk: Aman Yumurtalar Kırılmasın!</p></div>
+      <div class="sp-card next"><b>Neye hazırlıyor?</b><p>2. Seviye 10. hafta fonksiyon; 6. hafta orantılı hız</p></div></div></section>
+    <section class="panel"><h3>Ders akışı (3 × 40 dakika)</h3><div class="ya-akis"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Fonksiyon (Özel Blok) neden gerekir? Bir görevi 3 küçük parçaya bölme ve varlıkları yükleme.</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>3 özel bloğu tanımlama, ana döngüyü ve -30 - puan/3 hızlanma formülünü yazma.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Minder kuklasını bağlama, oyun dengesini test etme ve portfolyoya kaydetme.</p></div></div></section>
     <section class="panel" id="varliklar">
     <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
     <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları Scratch kütüphanesinden seçebilir ya da tek tıkla bilgisayarına indirip yükleyebilirsin.
@@ -86,31 +111,20 @@
       </div>
     </article></div>
   </section>
-<section class="panel">
-      <h3>Adım Adım Kukla Bazlı Kodlama Akışı (Referans Öğretmen PDF’inden)</h3>
-      <div class="sglist"><article class="sgcard">
+<section class="panel"><h3>Adım adım bloklar</h3><div class="sglist"><article class="sgcard">
       <div class="sghead"><span class="sgno">1</span><div><h4>1. Adım · 3 Özel Bloğu (Bloklarım) Yumurta Kuklasında Tanımla</h4><span class="sgtarget">Kukla: Yumurta (Bloklarım)</span></div></div>
-      <p class="sgdesc">Kodu spagetti yapmadan 3 temiz fonksiyona böl: `yumurtaKonumAyarla`, `yumurtaMindereDegdiMi`, `yumurtaYereDegdiMi`:</p>
-      <div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-myblocks sb-hat">tanımla <span class="sb-tag">yumurtaKonumAyarla</span></div><div class="sb-blk sb-motion">x: <span class="sb-rep sb-rep-op"><span class="sb-val">-200</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç</span> y: <span class="sb-val">150</span> konumuna git</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">tanımla <span class="sb-tag">yumurtaMindereDegdiMi</span></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">Minder <em>▾</em></span> değiyor mu?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-variables"><span class="sb-drop">puan <em>▾</em></span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">yumurtaKonumAyarla</div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-myblocks sb-hat sb-newscript">tanımla <span class="sb-tag">yumurtaYereDegdiMi</span></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">kenar <em>▾</em></span> değiyor mu?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks"><span class="sb-drop">oyun sonu <em>▾</em></span> dekoruna geç · gizle</div><div class="sb-blk sb-control sb-cap">durdur <span class="sb-drop">tümü <em>▾</em></span></div></div><div class="sb-c-foot"></div></div></div>
-    </article><article class="sgcard">
+      <p class="sgdesc">Kodu spagetti yapmadan 3 temiz fonksiyona böl: yumurtaKonumAyarla, yumurtaMindereDegdiMi, yumurtaYereDegdiMi:</p><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-myblocks sb-hat">tanımla <span class="sb-tag">yumurtaKonumAyarla</span></div><div class="sb-blk sb-motion">x: <span class="sb-rep sb-rep-op"><span class="sb-val">-200</span> ile <span class="sb-val">200</span> arasında rastgele sayı seç</span> y: <span class="sb-val">150</span> konumuna git</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">tanımla <span class="sb-tag">yumurtaMindereDegdiMi</span></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">Minder <em>▾</em></span> değiyor mu?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-variables"><span class="sb-drop">puan <em>▾</em></span> değişkenini <span class="sb-val">1</span> kadar değiştir</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">yumurtaKonumAyarla</div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-myblocks sb-hat sb-newscript">tanımla <span class="sb-tag">yumurtaYereDegdiMi</span></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">kenar <em>▾</em></span> değiyor mu?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks"><span class="sb-drop">oyun sonu <em>▾</em></span> dekoruna geç · gizle</div><div class="sb-blk sb-control sb-cap">durdur <span class="sb-drop">tümü <em>▾</em></span></div></div><div class="sb-c-foot"></div></div></div></article><article class="sgcard">
       <div class="sghead"><span class="sgno">2</span><div><h4>2. Adım · Yumurta Ana Döngüsü (Her 3 Puanda Hızlanma Formülü!)</h4><span class="sgtarget">Kukla: Yumurta + Minder</span></div></div>
-      <p class="sgdesc">Ana döngü özel bloklar sayesinde tertemizdir! Düşme hızı `(-30) - ((puan) / (3))` formülüyle puan arttıkça hızlanır:</p>
-      <div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında  <span class="sb-tag">Yumurta</span></div><div class="sb-blk sb-looks">göster · <span class="sb-drop">oyun ekrani <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-variables"><span class="sb-drop">puan <em>▾</em></span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">yumurtaKonumAyarla</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control"><span class="sb-val">0.5</span> saniye bekle</div><div class="sb-blk sb-motion">y konumunu <span class="sb-rep sb-rep-op"><span class="sb-val">-30</span> - <span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">puan</span> / <span class="sb-val">3</span></span></span> değiştir</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">yumurtaMindereDegdiMi</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">yumurtaYereDegdiMi</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-events sb-hat sb-newscript">⚑ yeşil bayrak tıklandığında  <span class="sb-tag">Minder</span></div><div class="sb-blk sb-motion">y konumunu <span class="sb-val">-150</span> yap</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla → x konumunu <span class="sb-rep sb-rep-sens">farenin x'i</span> yap</div><div class="sb-c-body"><div class="sb-c-slot"></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div>
-    </article></div>
-      <div class="sgfoot"><div class="sgbtns"> <button type="button" class="btn primary" data-ornek="amanyumurtalarkirilmasin.sb3" data-konu="">Referans .sb3 Dosyasını İndir</button></div></div>
-    </section><section class="panel">
-    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Fonksiyon (Özel Blok) neden gerekir? Bir görevi 3 küçük parçaya bölme ve varlıkları yükleme.</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>3 özel bloğu tanımlama, ana döngüyü ve `-30 - puan/3` hızlanma formülünü yazma.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Minder kuklasını bağlama, oyun dengesini test etme ve portfolyoya kaydetme.</p></div></div>
-  </section>
-
-
-    <section class="panel">
-      <h3>Taslak Sınıf Defteri Metni</h3>
+      <p class="sgdesc">Ana döngü özel bloklar sayesinde tertemizdir! Düşme hızı (-30) - ((puan) / (3)) formülüyle puan arttıkça hızlanır:</p><div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak tıklandığında  <span class="sb-tag">Yumurta</span></div><div class="sb-blk sb-looks">göster · <span class="sb-drop">oyun ekrani <em>▾</em></span> dekoruna geç</div><div class="sb-blk sb-variables"><span class="sb-drop">puan <em>▾</em></span> değişkenini <span class="sb-val">0</span> yap</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">yumurtaKonumAyarla</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control"><span class="sb-val">0.5</span> saniye bekle</div><div class="sb-blk sb-motion">y konumunu <span class="sb-rep sb-rep-op"><span class="sb-val">-30</span> - <span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">puan</span> / <span class="sb-val">3</span></span></span> değiştir</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">yumurtaMindereDegdiMi</div><div class="sb-blk sb-myblocks sb-hat sb-newscript">yumurtaYereDegdiMi</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-events sb-hat sb-newscript">⚑ yeşil bayrak tıklandığında  <span class="sb-tag">Minder</span></div><div class="sb-blk sb-motion">y konumunu <span class="sb-val">-150</span> yap</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla → x konumunu <span class="sb-rep sb-rep-sens">farenin x'i</span> yap</div><div class="sb-c-body"><div class="sb-c-slot"></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></article></div></section><section class="panel"><h3>Örnek proje</h3><p><button type="button" class="btn primary" data-ornek="amanyumurtalarkirilmasin.sb3" data-konu="">Örnek .sb3 dosyasını indir</button></p></section><p class="code-note">Oyunun mantığını üç anlamlı ada bölmek kodu okumayı ve düzeltmeyi kolaylaştırır.</p>
+    <section class="panel"><h3>Herkes için bir yol</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Destekleme</b><p>Üç özel bloktan biri hazır gelir.</p></div><div class="ya-kart "><b>Zenginleştirme</b><p>Zorluk artışını kendi formülüyle yapar.</p></div></div></section>
+    <section class="panel"><h3>Öğrendiğini nasıl anlarım?</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Kanıt</b><p>En az iki özel blok ve bunların görevini anlatma.</p></div><div class="ya-kart "><b>Evde</b><p>Bir yemek tarifini alt görevlere böl.</p></div></div></section>
+    <section class="panel ya-uyari"><h3>Güvenlik ve özen</h3><p>Arkadaş projesi izinsiz kopyalanmaz, kaynak yazılır.</p></section>
+    <section class="panel"><h3>Sınıf defteri</h3>
       <div class="copyrow"><label>Kazanım</label><div class="cbox"><p id="ykz">Özel bloklar (fonksiyonlar) ve matematiksel hızlanma formülüyle fare kontrollü yakalama oyunu geliştirir.</p><button class="cbtn" data-t="ykz">Kopyala</button></div></div>
-      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">Referans 'Aman Yumurtalar Kırılmasın!' oyunu 3 özel blok ile modüler biçimde kodlandı.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div>
-    </section>
-
-    <nav class="snav"><a href="robotik-yeni-7.html">&larr; Taslak Oturum 7</a><a href="robotik-yeni-9.html">Taslak Oturum 9 &rarr;</a></nav>
+      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">'Aman Yumurtalar Kırılmasın!' oyunu 3 özel blok ile modüler biçimde kodlandı.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div></section>
+    <nav class="snav"><a href="robotik-yeni-7.html">&larr; 7. hafta</a><a href="robotik-yeni-9.html">9. hafta &rarr;</a></nav>
   </div>
 </main>
 <footer class="foot">

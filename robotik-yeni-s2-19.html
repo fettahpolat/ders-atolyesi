@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔒 2. Seviye 19. hafta · Adım Adım Kesinlik: Step Motorlu Döner Tepsi · Ders Atölyesi</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=fd52ef85">
+<meta name="robots" content="noindex"><style>
+.ya-basamak{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
+.ya-bas{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-top:6px solid var(--r);border-radius:14px;padding:20px}
+.ya-bas:nth-child(1){margin-top:56px}.ya-bas:nth-child(2){margin-top:28px}
+.ya-bas:hover{border-color:var(--r)}
+.ya-bas i{font-style:normal;font-weight:700;color:var(--r)}
+.ya-bas b{font-family:var(--serif);font-size:21px;line-height:1.25}
+.ya-bas span{color:var(--ink2);font-size:15px;line-height:1.5}
+.ya-bas small{color:var(--mut);font-size:14px}
+.ya-kay{overflow-x:auto}
+.ya-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ya-tab th,.ya-tab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ya-tab th{font-size:14px;color:var(--ink)}
+.ya-tab td{color:var(--ink2)}
+.ya-tab td:first-child{font-weight:700;color:var(--ink)}
+.ya-genis{min-width:680px}
+.ya-iki{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.ya-kart{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ya-kart b{display:block;margin-bottom:4px;color:var(--ink)}
+.ya-kart p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.ya-liste{margin:0;padding-left:20px;color:var(--ink2);line-height:1.6}
+.ya-akis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ya-mod{margin:0 0 14px;color:var(--ink2);line-height:1.55}
+.ya-mod b{color:var(--ink)}
+.ya-kod{color:var(--mut);font-size:13px}
+.ya-uyari{border-left:4px solid #dc2626}
+@media(max-width:760px){.ya-basamak,.ya-iki{grid-template-columns:1fr}
+  .ya-bas:nth-child(n){margin-top:0}}
+@media print{.top,.foot,.cextra,.snav,.actions,.cbtn,#ygate,.da-yan{display:none!important}
+  .ya-kart,.ya-bas,.sp-card,tr{break-inside:avoid}h2,h3,.ya-mod{break-after:avoid}.ya-tab{font-size:12px}
+  .ya-basamak{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.ya-iki{grid-template-columns:1fr 1fr}
+  .ya-basamak .ya-bas{margin-top:0}.panel{padding:14px;margin-bottom:14px}.slist td{padding:6px 8px}.module{margin-bottom:18px}.ya-kay{overflow:visible}.ya-genis{min-width:0}
+  .ya-plan{break-before:page}}
+</style>
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo/ders-atolyesi-simge.svg" data-koyu="assets/logo/ders-atolyesi-simge-acik.svg" alt="Ders Atölyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Robotik Akademisi</a><i>/</i><a href="robotik-yeni-s2.html">2. Seviye</a><i>/</i><span>19. hafta</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
+  </div>
+</header>
+<main class="wrap" style="--ac:#0f766e;--acs:#ccfbf1">
+  <section id="ygate" class="gate">
+    <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+    <h1>Yeni Robotik Müfredatı</h1>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Görmek için öğretmen hesabınla giriş yap.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-s2-19.html">Öğretmen girişi yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
+  </section>
+  <div id="yicerik" hidden>
+    <section class="shead">
+      <span class="cgrade">🔒 Taslak · 2. Seviye · 19. hafta · 2. dönem</span>
+      <h1>Adım Adım Kesinlik: Step Motorlu Döner Tepsi</h1><p class="aim">Step motorun adım sayısını açıya çevirir; konumu değişkende tutup istenen bölmeye gider.</p>
+      <p class="ya-kod">Arduino IDE · 28BYJ-48 + ULN2003 · RK2.2.2 · RK2.3.1</p>
+      <div class="actions"><a class="btn" href="robotik-yeni-s2.html">&larr; 2. Seviye</a> <button class="btn" type="button" onclick="window.print()">Yazdır / PDF</button></div></section>
+    <section class="panel"><h3>Sarmal bağ</h3><div class="spiral-grid">
+      <div class="sp-card prev"><b>Nereden geliyor?</b><p>3. hafta encoder; 1. Seviye 7. hafta (açı)</p></div>
+      <div class="sp-card now"><b>Bu hafta</b><p>Adım Adım Kesinlik: Step Motorlu Döner Tepsi</p></div>
+      <div class="sp-card next"><b>Neye hazırlıyor?</b><p>3. Seviye 11. hafta konum hesabı</p></div></div></section>
+    <section class="panel"><h3>Ders akışı (3 × 40 dakika)</h3><p class="ya-mod"><b>Malzeme:</b> Arduino UNO, 28BYJ-48, ULN2003, karton tepsi, açıölçer</p><div class="ya-akis"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Üç motor karşılaştırma tablosu doldurulur: servo, DC, step. Hangisi konumunu bilir, hangisi güçlü, hangisi sürekli döner?</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>Bir tur 2048 adım: 90 derece kaç adımdır? Oran hesabı yapılır ve cetvelle doğrulanır.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Dört bölmeli ilaç/boncuk tepsisi modeli: '3. bölmeye git' komutu en kısa yönden döner.</p></div></div></section>
+    <section class="panel"><h3>Örnek kod</h3><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · UNO</span><button class="cbtn" type="button" data-t="yard19">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="yard19">// Hafta 19: Dört bölmeli döner tepsi. Seri Monitöre 1-4 yaz.
+#include &lt;Stepper.h&gt;
+const int TUR = 2048;                 // 28BYJ-48 için bir tur
+Stepper motor(TUR, 8, 10, 9, 11);     // ULN2003: IN1, IN3, IN2, IN4 sırası
+int bolme = 0;                        // 0..3, açılışta 1. bölmede kabul edilir
+
+void akimiKes() {                     // beklerken ısınmasın
+  for (int p = 8; p &lt;= 11; p++) digitalWrite(p, LOW);
+}
+
+void bolmeyeGit(int hedef) {
+  int fark = hedef - bolme;
+  if (fark &gt; 2) fark -= 4;            // en kısa yönü seç
+  if (fark &lt; -2) fark += 4;
+  motor.step(fark * (TUR / 4));
+  bolme = hedef;
+  akimiKes();
+}
+
+void setup() {
+  motor.setSpeed(10);                 // dakikada 10 tur
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c &gt;= '1' &amp;&amp; c &lt;= '4') {
+      bolmeyeGit(c - '1');
+      Serial.print("Bolme: ");
+      Serial.println(c);
+    }
+  }
+}</pre>
+</div></section>
+    <section class="panel"><h3>Herkes için bir yol</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Destekleme</b><p>Açı–adım tablosu hazır, eksikler doldurulur.</p></div><div class="ya-kart "><b>Zenginleştirme</b><p>Sekiz bölme ve geri dönüşte hata birikimini ölçer.</p></div></div></section>
+    <section class="panel"><h3>Öğrendiğini nasıl anlarım?</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Kanıt</b><p>Dört bölmenin her birine en çok 5 derece hatayla gider.</p></div><div class="ya-kart "><b>Evde</b><p>3B yazıcı ya da tarayıcıda neden step motor var, araştır.</p></div></div></section>
+    <section class="panel ya-uyari"><h3>Güvenlik ve özen</h3><p>Tepsi yalnız modeldir, gerçek ilaç konmaz. Step motor uzun beklerse ısınır; işi bitince akımı kesilir.</p></section>
+    <section class="panel"><h3>Sınıf defteri</h3>
+      <div class="copyrow"><label>Kazanım</label><div class="cbox"><p id="ykz">Step motorun adım sayısını açıya çevirir; konumu değişkende tutup istenen bölmeye gider.</p><button class="cbtn" data-t="ykz">Kopyala</button></div></div>
+      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">Step motorla adım–açı hesabı yapıldı, döner tepsi modeli kodlandı.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div></section>
+    <nav class="snav"><a href="robotik-yeni-s2-18.html">&larr; 18. hafta</a><a href="robotik-yeni-s2-20.html">20. hafta &rarr;</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <span class="fsub">Ders Atölyesi</span>
+</footer>
+<script src="js/ayarlar.js?v=f292fde1"></script>
+<script src="js/site.js?v=d65c6464"></script>
+<script>initTeacherBar();</script>
+<script>
+(function(){
+  function ac(){
+    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
+    if (g) g.hidden = ok;
+    if (ic) ic.hidden = !ok;
+  }
+  if (window.DA && DA.hazir) ac();
+  document.addEventListener('dahazir', ac);
+})();
+</script>
+</body>
+</html>

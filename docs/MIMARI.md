@@ -44,7 +44,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `kaynak/tasarim_video.py`, `kaynak/video_uret.py` | Tasarım 13+ videolarını üretir (`python3 tasarim_video.py 13`): her sahne SVG çizim + altyazı, cairosvg ile PNG, ffmpeg ile mp4. Gerekenler: `pip install cairosvg`, ffmpeg. Derlemenin (build.py) parçası değildir; video bir kez üretilip `assets/`e konur |
 | `kaynak/anlama_data.py` | Konu kontrolü içeriği (6.17): her oturum için 3 alt konu; soru, ayrıntılı açıklama, örnek, daha basit anlatım, kontrol sorusu, ilgili adımlar. Sıra veritabanındaki `parca` numarasıdır |
 | `kaynak/sinav_sql.py` | Konu sınavı soru bankasını veritabanına yükleyen SQL'i üretir (6.20): `python3 sinav_sql.py <gizli klasör> <çıktı.sql>`. Yalnız biçimi bilir; sorular ve cevap anahtarı gizli klasörden okunur (öğretmen notlarındaki Kahoot soruları + `sinav_ek/<kod>.json`), çıktı gizli kalır, depoya girmez |
-| `kaynak/robotik_yeni_data.py` | Yalnızca girişli öğretmenlere açık 3 yıllık dikey uyumlu Yeni Müfredat Taslağı V2 (`robotik-yeni*.html`) |
+| `kaynak/robotik_akademi_data.py` | Yeni robotik müfredat taslağının çatısı: seviyeler, sarmal harita, değerlendirme, Maarif bağı ve 1. Seviye haftalarının sarmal eki (6.43) |
+| `kaynak/robotik_yeni_data.py`, `kaynak/robotik_s2_data.py`, `kaynak/robotik_s3_data.py` | Taslağın 1., 2. ve 3. Seviye hafta içerikleri (32'şer hafta) |
 | `kaynak/build.py` | HTML üreticisi; sayfa iskeletleri ve panel CSS'i burada |
 | `kaynak/ogretmen_verisi.py` | Öğretmen notları (depoda **yok**, gitignore) |
 | `*.html` (kök) | `build.py` çıktısı; elle düzenlenmez |
@@ -655,7 +656,7 @@ kurum olayı girilir.
 | `mesajlar.html?sube=&ogr=` | sinif_yonet / yoklama_al / kazanim_gir | Yalnız öğrenci mesajlaşması: şube seç, öğrenci seç, yazış (6.7, `js/mesaj.js`) |
 | `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme ve öğrenci bazlı yüzdelik karne (katılım %, konu hakimiyeti %, portfolyo) |
 | `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
-| `robotik-yeni.html`, `robotik-yeni-1..32.html` | yalnızca girişli öğretmen (`#ygate` + `tonly`) | 3 yıllık dikey uyumlu (1. Seviye → 2. Seviye mBot2/Arduino → 3. Seviye Robotik Mühendisliği) ve referans öğretmen PDF'li yeni müfredat taslağı (öğrencilere gizli; katalog.json'a girmez) |
+| `robotik-yeni.html` (akademi), `robotik-yeni-s1/s2/s3.html` (seviye + yıllık plan), `robotik-yeni-1..32.html`, `robotik-yeni-s2-1..32.html`, `robotik-yeni-s3-1..32.html` | yalnızca girişli öğretmen (`#ygate` + `tonly`) | Birbirinin devamı üç seviyeli sarmal robotik müfredatı taslağı; öğrenciye ve kataloga kapalı (6.43) |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
 | `index.html` | herkes (müfredat girişliye) | Giriş yapmayana tanıtım sayfası (6.12; tablo okunamazsa yalnız giriş kapısı); öğretmen/personel her şeyi, öğrenci yalnız kendisine tanımlı dersi görür (6.0). Girişli öğretmene "Senin haftan" kutusu, üst çubukta öğrenci portfolyo rozeti |
 | `tasarim.html`, `dijital.html`, `robotik.html` … | girişli | Ders sayfası: müfredat kapının arkasında; öğrenci yalnız kendi dersini açar (6.0) |
@@ -1941,6 +1942,18 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
   yıldızı görünmez; giriş yoksa `localStorage.da_klavye`. Eski on dersin kodları korundu. Ders kodu değişirse eski yıldız kaybolur.
   Öğretmenler sayfasında sonuçlar kurs kurs toplanır (`js/denetim.js` `KAD`; yeni kurs eklenince oraya da yazılır).
 
+### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
+
+- Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
+  3. Seviye mühendislik (4 × 8 haftalık döngü). Her haftada `once` / `sonra` alanı sarmal bağı kurar.
+- Hafta alanları: `kod, once, sonra, flow_120, destek, zengin, kanit, guvenlik, odev, notebook, malzeme`; isteğe bağlı
+  `blocks`, `arduino_code`, `python_code`, `kart="esp32"`. 1. Seviyede bu ek alanlar `robotik_akademi_data._EK` içindedir.
+- MEB kodları (RK1, RK2, YZU) yalnız yayımlanmış programlardan alınır. 3. Seviyenin resmî düzeyi yoktur.
+- Kod değişirse UNO kodları `arduino-cli compile -b arduino:avr:uno`, ESP32 kodu `esp32:esp32:esp32` ile derlenir
+  (kütüphaneler: Servo, Stepper, LiquidCrystal, DHT sensor library, IRremote 4.x), Python kodları çalıştırılır.
+- Kapı yalnız tarayıcıdadır (HTML herkese açık depodadır): bu sayfalara kişisel ya da gizli bilgi, kitapçıklardan
+  aynen alınmış metin konmaz. Sayfalarda `noindex` vardır.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -2046,6 +2059,8 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-23** · Robotik Akademisi taslağı: birbirini hazırlayan üç seviye, 96 hafta, sarmal harita, yıllık planlar
+  (yalnız öğretmen, 6.43).
 - **2026-12-23** · **Oynat ve değerlendir düzeltmesi** (Fettah bildirdi; `scratch3/index.html`, `js/sc-oynat.js`, `js/ogrenci.js`):
   öğrenci projesi oynatıcıya yüklenmiyor, değerlendirme çıkmıyordu (6.6.2). Aynı düzeltme öğrencinin proje sayfası ve
   kaldığı yerden devam etmesi için de geçerli.
