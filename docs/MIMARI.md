@@ -1629,7 +1629,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 ### 6.17 Konu kontrolü: öğrenci öğrenene kadar (25, `js/anlama.js`, `kaynak/anlama_data.py`)
 
 - **Nerede**: öğrenci adım adım sayfasının (`ogrenci-<kod>.html`) son kartı "Son · Konu kontrolü"
-  (`#<adım sayısı + 2>`); öğrenci sayfası olmayan oturumlarda (dijital-10, dijital-11, tasarim-10) oturum
+  (`#<adım sayısı + 2>`); öğrenci sayfası olmayan oturumlarda (dijital-10, dijital-11) oturum
   sayfasında `#konu-kontrol` bölümü; diğer oturum sayfalarında "Konuyu anladın mı?" bölümü son karta götürür.
   Adres `build.py` `anlama_url`.
 - **Akış** (her konu 3 alt konu): her alt konu için **✓ Anladım** / **✗ Anlamadım**. Anladım: yeşil tik ve
@@ -2051,7 +2051,7 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
   `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-9 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
-  "sırada"; Fettah panelden Hazır yapar. Tasarım 1-9 işlendi ama sitede içeriği yok.
+  "sırada"; Fettah panelden Hazır yapar.
 
 - Konu kontrolü ileride `oturumlar` dışındaki yeni dersler
   (ör. Yeni Müfredat Taslağı) için de yazılabilir; `anlama_data.py`'de olmayan oturumda kontrol çıkmaz.
@@ -2111,6 +2111,12 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
 - **2026-12-23** · **Oynat ve değerlendir düzeltmesi** (Fettah bildirdi; `scratch3/index.html`, `js/sc-oynat.js`, `js/ogrenci.js`):
   öğrenci projesi oynatıcıya yüklenmiyor, değerlendirme çıkmıyordu (6.6.2). Aynı düzeltme öğrencinin proje sayfası ve
   kaldığı yerden devam etmesi için de geçerli.
+
+- **2026-12-23** · **Tasarım Odaklı Düşünme eksikleri** (Fettah'ın isteği; yeni `kaynak/tasarim10_data.py`, `kaynak/oyun_data.py`,
+  `kaynak/data.py`, `kaynak/tasarim_video.py`, `css/site.css`): 34 oturum denetlendi. Oturum 10'a öğrenci sayfası (13 adım), hikâye ve
+  Tinkercad videosu, 4 yıllık yol ve uyarlama; 11 ve 12'ye eksik notlar; 21 yeni hazır oyunla her oturuma en az bir oyun (toplam 40);
+  katalogdaki araç adı oturumda kullanılan araçla aynı. Öğrenci sayfalarında alttan kesilen çizimler düzeldi (`.sart`).
+  Tasarım 10-12 için 10'ar ek sınav sorusu ve Oturum 10 öğretmen notuna video sayfası Fettah'ın onayıyla canlı veritabanına eklendi (2026-12-23; içerik depoda yok).
 
 - **2026-12-23** · **Klavye Kütüphanesi** (Fettah'ın isteği; `js/klavye.js`, `css/site.css`, `js/denetim.js`, `js/site.js`,
   `kaynak/build.py`, yeni `kaynak/klavye_data.py`, `klavye_konular.py`, `klavye_metin.json`, `klavye_uret.py`, `klavye.json`,
