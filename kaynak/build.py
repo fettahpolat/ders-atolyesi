@@ -168,7 +168,6 @@ def build_index():
     for g in group_order:
         count = len(groups[g])
         extra_btn = ""
-        draft_card = ""
         if "Bilgi Evleri" in g:
             extra_btn = (
                 '<span class="cgbtns">'
@@ -176,15 +175,9 @@ def build_index():
                 '<a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a>'
                 '</span>'
             )
-            draft_card = """<a class="ccard tonly" href="robotik-yeni.html" hidden style="--ac:#7c3aed;--acs:#f3e8ff;border-style:dashed">
-  <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
-  <h2>Robotik Akademisi: 3 Seviyeli Yeni Müfredat</h2>
-  <p>Birbirinin devamı olan üç yıl: Scratch ve simülasyon, mBot2 ve gerçek Arduino, robotik mühendisliği.</p>
-  <span class="cmeta">3 × 32 hafta · Öğrenciler görmez</span>
-</a>"""
         sections.append(f"""  <section class="cgroup" data-kurum="{gkurum[g]}">
     <div class="cghead"><h2>{esc(g)}</h2><span>{count} ders</span>{extra_btn}</div>
-    <div class="cards">{''.join(groups[g])}{draft_card}</div>
+    <div class="cards">{''.join(groups[g])}</div>
   </section>""")
     body = f"""{header(0)}
 <main class="wrap">
@@ -267,10 +260,6 @@ def build_course(key):
     if c.get("extra_links"):
         btns = " ".join(f'<a class="btn primary" href="{esc(h)}">{esc(t)}</a>' for t, h in c["extra_links"])
         elinks = f'<div class="cextra">{btns}</div>'
-    tdraft = ""
-    if c.get("teacher_draft_link"):
-        dt, dh = c["teacher_draft_link"]
-        tdraft = f'<div class="wbanner tonly" hidden style="border-style:dashed;background:#f5f3ff;border-color:#c4b5fd"><span><b>Öğretmen Geliştirme Alanı:</b> Yeni 3 yıllık uyumlu taslak müfredat (öğrencilere gizli).</span><a class="btn primary" href="{esc(dh)}" style="background:#7c3aed;border-color:#7c3aed">{esc(dt)}</a></div>'
     body = f"""{header(0, [(c['title'], None)])}
 <main class="wrap" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <section class="chead">
@@ -287,7 +276,7 @@ def build_course(key):
     </div>
   </section>
   <div id="ana-icerik" data-ders="{key}" data-kurum="{kurum_of(key)}" hidden>
-  {elinks}{tdraft}{extra}
+  {elinks}{extra}
   {week_banner(key)}<div class="whaftam" data-ders="{key}" hidden></div>{''.join(mods)}
   </div>
 </main>
@@ -2335,7 +2324,7 @@ document.querySelectorAll('#bfilter button').forEach(function(b){
 TEACHER_GATE_JS = """<script>
 (function(){
   function ac(){
-    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var ok = !!(window.DA && DA.ben && typeof daYeniMufGorur === 'function' && daYeniMufGorur());
     var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
     if (g) g.hidden = ok;
     if (ic) ic.hidden = !ok;
@@ -2399,14 +2388,14 @@ def _yeni_adres(sv, no=None):
     return f"robotik-yeni-{sv['ek']}{no}.html"
 
 def _yeni_sayfa(sayfa, baslik, iz, icerik, renk="#7c3aed", acik="#f3e8ff", script=""):
-    """Taslak sayfa iskeleti: içerik yalnız girişli öğretmene açılır (TEACHER_GATE_JS)."""
+    """Taslak sayfa iskeleti: içerik yalnız zümre başkanına açılır (TEACHER_GATE_JS → daYeniMufGorur)."""
     body = f"""{header(0, iz)}
 <main class="wrap" style="--ac:{renk};--acs:{acik}">
   <section id="ygate" class="gate">
-    <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+    <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
     <h1>Yeni Robotik Müfredatı</h1>
-    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Görmek için öğretmen hesabınla giriş yap.</p>
-    <p><a class="btn primary" href="giris.html?geri={esc(sayfa)}">Öğretmen girişi yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Yalnız zümre başkanı görür. Rolün birden çoksa menüdeki <b>Rolüm</b> bölümünden zümre başkanı rolüne geç.</p>
+    <p><a class="btn primary" href="giris.html?geri={esc(sayfa)}">Giriş yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
   </section>
   <div id="yicerik" hidden>
 {icerik}
@@ -2423,7 +2412,7 @@ def build_robotik_yeni():
       <i>{esc(s['kisa'])}</i><b>{esc(s['ad'])}</b><span>{esc(s['ozet'])}</span><small>{esc(s['yas'])} · {esc(s['sure'])}</small></a>""" for s in rad.SEVIYELER)
     kay = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(a)}</a></li>' for a, u in rad.KAYNAKLAR)
     ic = f"""    <section class="chead">
-      <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+      <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
       <h1>Robotik Akademisi: üç yıl, tek yol</h1>
       <p>Çocuk birinci yıl keşfeder, ikinci yıl yapar, üçüncü yıl geliştirir. Her seviye bir öncekinin üstüne kurulur ve bir sonrakine hazırlar.</p>
     </section>
