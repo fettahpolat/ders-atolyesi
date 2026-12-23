@@ -508,6 +508,8 @@ function initHesapPanel() {
   var PANEL_BOLUM = {
     ogretmen:    function () { return [['Bu hafta', bolumKisayol()], ['Mesajlar', bolumMesajlar()], ['Mesajlar', bolumCevrimici('ogretmen')], ['Kurumlar ve şubeler', bolumKurumlarim()], ['Dersler', bolumDerslerim()]]; },
     zumre:       function () { return [['Onaylar', bolumBekleyen()], ['Onaylar', bolumSecimOnay()],
+                                       ['İdari işler', bolumIdari('ozet')], ['İdari işler', bolumIdari('kayit')], ['İdari işler', bolumIdari('grup')],
+                                       ['İdari işler', bolumIdari('kitapcik')], ['İdari işler', bolumIdari('toplanti')],
                                        ['Öğretmenler', bolumZumre()],
                                        ['Öğrenciler ve mesajlar', bolumCevrimici('zumre')], ['Öğrenciler ve mesajlar', bolumMesajDenetim()],
                                        ['Kurumlar ve şubeler', bolumSubeAtama()], ['Kurumlar ve şubeler', bolumKurumlar()],
@@ -599,6 +601,10 @@ function initHesapPanel() {
           !el.hasAttribute('data-kurum-sec') && !el.hasAttribute('data-kurum-duzenle')) el.disabled = true;
     });
     if (!ONIZ && window.daTanitimYonet) kok.querySelectorAll('[data-tn-kok]').forEach(function (el) { daTanitimYonet(el, sb); });
+    if (!ONIZ && window.daIdariYonet) daIdariYonet(kok, sb, {
+      zumre: P.zumre_id || (V.zumreler[0] || {}).id, zumreAd: zumreAd(P.zumre_id || (V.zumreler[0] || {}).id), donemler: V.donemler || [],
+      kurumlar: V.kurumlar.filter(function (k) { return k.aktif && k.tur === 'bilgi_evi'; })
+    });
     if (!ONIZ && window.daAltbilgiYonet) kok.querySelectorAll('[data-ab-kok]').forEach(function (el) { daAltbilgiYonet(el, sb); });
     yuk.hidden = true; kok.hidden = false;
   }
@@ -1349,6 +1355,11 @@ function initHesapPanel() {
       '<div class="tk-pbas"><h3>' + hx(tkUzun(t)) + '</h3><button type="button" class="btn" data-tk-kapat aria-label="Kapat">Kapat</button></div>' +
       durum + (kartlar || '<p class="pbos">Bu gün için takvimde olay yok.</p>') + ekle +
       (!yt.kapsamlar.length ? '<p class="note">Takvimi yalnız koordinatör, zümre başkanı ya da kurum yöneticisi değiştirir.</p>' : '') + '</div></div>';
+  }
+  /* İdari işler (39, js/idari.js): içerik ciz() sonunda daIdariYonet ile dolar */
+  function bolumIdari(kod) {
+    if (ONIZ || !window.daIdariBolum || !YH(['zumre_gor', 'yetki_yonet'])) return '';
+    return daIdariBolum(kod);
   }
   /* Tanıtım anasayfası yönetimi (16, js/tanitim.js): içerik ciz() sonunda daTanitimYonet ile dolar */
   function bolumTanitim() {

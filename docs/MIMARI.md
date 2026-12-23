@@ -77,6 +77,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `css/blok.css` | Blok Atölyesi stili (elle) |
 | `js/plan.js` | Ders planı sayfası (`dersplan.html`): sol menüdeki "Derslerim"den açılır; akademik takvime göre bu hafta, anlatma günü, gelecek hafta ve şubenin dönem takvimi; öğretmen burada kurumunu, dersini ve boş şubeyi seçip kendine alır (6.11, 4.5) |
 | `js/tanitim.js` | Tanıtım anasayfası: girişsiz ziyaretçiye `index.html`de açık bölümleri çizer (`daTanitimAnasayfa`); zümre panelinde "Tanıtım sayfası" yönetimi (`daTanitimYonet`) (6.12) |
+| `js/idari.js` | Zümre panelinde "İdari işler": kayıt ve sınav sayıları, gruplar, kitapçık, toplantı saatleri, PDF ve Excel raporu (6.30) |
 | `js/altbilgi.js` | Altbilgi (footer) ve logo ayarı: Yazılım geliştirici paneli › Altbilgi ve logo (`daAltbilgiYonet`); gösterim `js/site.js` `daAltbilgi` (6.23) |
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/kalem.js`, `css/kalem.css` | Tahta kalemi (6.4.2): çizim, otomatik düzeltme, şekil, yazı; yalnız personele `js/site.js` yükler (elle) |
@@ -124,6 +125,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
 | `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
+| `supabase/39_idari_isler.sql` | **Canlıda değil, onay bekliyor.** İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
@@ -1954,6 +1956,30 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 - **Yeniden üretmek**: `cd kaynak/kitap && python3 uret.py && node bas.js gecici gorsel && python3 sunum.py gecici`, sonra
   `gecici/kitap.pdf` ve `gecici/sunum.pptx` dosyalarını `assets/kitap/` içine kopyala. `bas.js` taşan sayfayı ve tanınmayan bloğu yazar.
 
+### 6.30 İdari işler (39, `js/idari.js`, zümre paneli)
+
+Fettah'ın isteği (2026-12-23): zümrenin Drive'da tuttuğu "Kayıt ve Sınava Giren Öğrenci Sayıları" tablosunun mantığı panele
+taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar bundan sonra sitede tutulur.
+
+- **Yer**: Zümre başkanı paneli › **İdari işler**: Genel durum, Kayıt ve sınavlar, Gruplar, Sınav kitapçığı, Toplantı saatleri.
+  Yalnız `zumre_gor` (kendi zümresi) ve tam yetkili görür; aynı kural veritabanındadır (`idari_yetkim`).
+- **İlke**: yalnız ham sayı saklanır. Toplam, yüzde, grup sayısı, kitapçık adedi `js/idari.js`'te hesaplanır; hesaplanan hiçbir
+  şey tabloya yazılmaz. Bir hücre değişince o hücre kaydedilir, bütün bölümler yenilenir.
+- **Programlar** (`PRG`): KRG, RK, RM, VEX = Bilişim Akademisi; ALG = İşlem Algoritma.
+- **Hesaplar**: ÖDS katılım = ÖDS / kayıt; KGS katılım = giren / kontenjan; RK doluluk = kayıt / kontenjan; RKS katılım = giren / kayıt;
+  devam = güncel / kayıt. Sınav toplamına yalnız sayısı girilmiş bilgi evleri, devam oranına iki sayısı da dolu gruplar katılır.
+- **Sınav kitapçığı**: kutu boşsa KGS için kontenjan, RKS için kayıt; yazılan sayı öncelikli.
+- **Kontrol edilecekler**: program kaydı ile grup toplamı tutmuyorsa, kontenjan aşılmışsa, güncel kayıttan fazlaysa, güncel kayıtın
+  %70'inin altındaysa ya da güncel boşsa satır çıkar.
+- **Toplantı**: `gunler` = `{"3":"09.30-15.30","1":"izin","6":"yok"}`. Her gün en çok kişinin birlikte uygun olduğu, en az 30 dakikalık
+  aralık bulunur; en iyi üç gün gösterilir.
+- **Rapor**: PDF (tarayıcının yazdırma penceresi) ve Excel (`js/excel.js`). Toplantı saatleri PDF'e girmez.
+- Bilgi evleri `kurumlar` tablosundan gelir (açık, türü `bilgi_evi`); yıl `donemler`den. Yeni yıl boş başlar.
+- **Depo herkese açıktır**: gerçek sayılar ve öğretmen adları SQL dosyasına, belgeye ya da koda yazılmaz.
+- 39 canlı değilse bölümler "tablolar henüz kurulmadı" der, panelin geri kalanı etkilenmez.
+- Yerel deneme: 39 iki kez çalıştı; zümre başkanı ve tam yetkili okur/yazar, öğretmen, başka zümrenin başkanı ve pasif hesap 0 satır
+  görür ve ekleyemez, anon okuyamaz. Panel tarayıcıda sahte veritabanıyla denendi (yazma, silme, hata dönüşü, odak, mobil).
+
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
@@ -2073,6 +2099,9 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **İdari işler** (Fettah'ın isteği; `js/idari.js`, `js/hesap.js`, `css/site.css`, `kaynak/build.py`,
+  `supabase/39_idari_isler.sql` canlıda değil): zümre panelinde kayıt, grup, sınav ve toplantı takibi (6.30).
 
 - **2026-12-23** · **“Sıfırdan Zirveye” kitabı ve sunumu** (Fettah'ın isteği; `kaynak/kitap/`, `assets/kitap/`): 6.29.
 
