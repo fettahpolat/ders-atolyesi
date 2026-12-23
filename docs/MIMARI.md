@@ -109,6 +109,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/24_yoklama_konu_arkadas_mesaj.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla; eski yoklamalara da işlendi). Derse gelmeyen öğrenciye o oturumda otomatik "henüz değil" (`kazanimlar.otomatik`, tetikleyiciler `yoklama_kayit_kazanim`, `yoklama_oturum_kazanim`, `kazanimlar_oto_bayrak`, iç işlev `yoklama_kazanim_esitle`); yoklama tekilliği şube + tarih + oturum (`yoklamalar_sube_tarih_oturum_key`, NULLS NOT DISTINCT; eski `yoklamalar_sube_id_tarih_key` kalkar) ve `ders_bitti` buna göre; öğrencinin konu geçmişi `ogr_konularim`, `ogt_ogrenci_konularim` (iç `konu_gecmisi`); öğrenciler arası mesaj: tablo `arkadas_mesajlar` (yalnız RPC), modül `arkadas_mesaj`, `ogr_arkadaslar`, `ogr_arkadas_okunmamis`, `ogr_arkadas_mesajlar`, `ogr_arkadas_mesaj_gonder`, `ogt_arkadas_mesajlar`, `ogt_arkadas_mesaj_kaldir`. Hiçbir satır silinmez ya da değişmez; eski yoklamalara otomatik işaret konmaz (6.3, 6.7.1, 6.16) |
 | `supabase/26_mufredat.sql` | Canlıda (2026-12-20, Fettah'ın onayıyla). Müfredat modülü: tablolar `mufredatlar` (kurum × ders) ve `mufredat_haftalari` (sıra, isteğe bağlı oturum, başlık, açıklama, kazanım, araç, aktif; yalnız RPC); yetkiler `mufredat_duzenle` (öğretmen) ve `mufredat_yonet` (zümre başkanı); modül `mufredat`; RPC `mufredat_kapsam`, `mufredat_getir`, `mufredat_olustur`, `mufredat_aciklama`, `mufredat_hafta_kaydet`, `mufredat_hafta_aktif`, `mufredat_hafta_sil`, `mufredat_sirala`, `mufredat_sil`; `takvim_durumu` ve `ders_bitti` kurum müfredatına göre (yoksa birebir eski çıktı). Mevcut satır silinmez (6.18) |
 | `supabase/27_ogrenci_oturum_50dk.sql` | Canlıda (2026-12-20, Fettah'ın onayıyla). Öğrenci oturum anahtarı en çok 50 dakika: `ogrenci_oturumlari.bitis` varsayılanı `now() + 50 dakika` (eskisi 14 gün); açık oturumların bitişi girişten 50 dakika sonrasına çekilir. Fonksiyon ya da başka satır değişmez (6.19) |
+| `supabase/35_ogrenci_sure_uzat.sql` | **Yazıldı, canlıya onayla.** Öğrenci oturumunu uyarıdan uzatır: `ogr_sure_ayar` (seçenekler 10/20/40, üst sınır 120 dk), `ogr_sure_durum`, `ogr_sure_uzat`. Tablo ve kayıt değişmez (6.19) |
 | `supabase/28_konu_sinavi.sql` | Canlıda (2026-12-21, Fettah'ın onayıyla). Konu sınavı: tablolar `sinav_sorulari` (soru bankası, cevap anahtarı yalnız burada), `konu_sinav_deneme`, `konu_sinav_cevap` (yalnız RPC); modül `konu_sinavi`; öğrenci `ogr_sinav_durum`, `ogr_sinav_basla`, `ogr_sinav_soru`, `ogr_sinav_cevap`, `ogr_sinavlarim`; personel `ogt_sinav_sube`, `ogt_ogrenci_sinav`, `ogt_sinav_onizle`, `ogt_sinav_var`; iç `sinav_bitmis`, `sinav_acik_mi`, `sinav_kapat`, `sinav_ozetleri`, `sinav_deneme_al`. Mevcut hiçbir satır değişmez (6.20). Sorular ayrı, gizli SQL ile yüklenir |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `supabase/25_konu_anlama.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). Konu kontrolü: tablo `konu_anlama` (öğrenci × oturum × alt konu son durumu; yalnız RPC), modül `konu_anlama`; öğrenci `ogr_anlama`, `ogr_anlama_kaydet`, `ogr_anlamalarim`; personel `ogt_anlama_sube`, `ogt_ogrenci_anlama`; iç `anlama_kayitlari`. `kazanimlar`'a dokunmaz, hiçbir satır silinmez ya da değişmez (6.17) |
@@ -413,7 +414,7 @@ kurum yöneticisini de kapsar.
   `ogr_sube_dogrula(p_sinif_kodu, p_kurum_id)` (sınıf kodu olmadan liste dönmez, PIN dönmez),
   `ogr_giris(p_ogrenci_id, p_pin)` (token üretir + günlük giriş kaydı ekler; 14 ile
   `ogr_giris(p_ogrenci_id, p_pin, p_kurum_id)` olur ve kurum şubenin kurumu değilse reddeder),
-  `ogr_cikis(p_token)`, `ogr_profil(p_token)` (katılım %, konu hakimiyeti %, projeler),
+  `ogr_cikis(p_token)`, `ogr_sure_durum(p_token)`, `ogr_sure_uzat(p_token, p_dk)` (35, 6.19), `ogr_profil(p_token)` (katılım %, konu hakimiyeti %, projeler),
   `ogr_proje_kaydet(...)`, `ogr_proje_indir(p_token, p_proje_id)`, `ogr_proje_sil(p_token, p_proje_id)`.
 - Öğretmen RPC'leri (`authenticated`): `sube_sinif_kodu_guncelle(p_sube_id, p_yeni_kod)`,
   `ogretmen_proje_degerlendir(p_proje_id, p_seviye, p_not, p_rozet)` (projeye not/rozet verir ve ilgili oturum kazanımını otomatik eşitler).
@@ -557,6 +558,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
+
+35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır), **canlıya onayla**. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
 
 33 yazıldı (2026-12-22, öğretmenin konu kaynakları öğrencinin konu sayfasında) ve Fettah'ın onayıyla ("Kaynakları canlıya al") **canlıya uygulandı** (2026-12-22 06:20 UTC civarı, migration 33_ogrenci_konu_kaynaklari); sunucu işlevi `mufredat-dosya` aynı anda yayınlandı (sürüm 1, `verify_jwt` kapalı). Canlı kontrol: 6 işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_konu_kaynaklari`'yı, authenticated ayrıca `ogt_*` ikisini, yalnız service_role `ogr_kaynak_dosya`'yı çağırabiliyor; iç işlevler kimseye açık değil. Canlı denemede (geçici iki jeton ve iki kaynak, sonra yalnız bunlar silindi) Dijital Dünya'da bir öğretmenin şubesindeki öğrenci 2 kaynağı gördü (dosya yolu gelmedi), başka öğretmenin şubesindeki öğrenci 0, başka konuda 0; jetonsuz istek, anonun dosya yolu, tablo ve personel işlevi reddedildi; sunucu rolü kendi şubesinin öğrencisi için yolu aldı, başka şubenin öğrencisi ve dosyasız kaynak için alamadı; öğretmen kendi öğrencisinin görünümünde 2 kaynak ve dosyayı aldı, başka öğretmenin öğrencisini göremedi, `ogr_kaynak_dosya`'yı çağıramadı. Sunucu işlevi GET isteğine "Yalnız POST" döndü (çalışıyor). Bu ortamdan Supabase'e doğrudan HTTP isteği atılamadığı için sunucu işlevinin POST ile imzalı bağlantı üretmesi canlıda denenmedi; ilk gerçek resim/video yüklendiğinde öğrenci sayfasında bakılmalı. Sonra 10 şube, 132 öğrenci, 10 yoklama, 0 kaynak, 0 dosya aynen. Yerel Postgres 16'da 01–30 üstüne 33 iki kez çalıştı, 30'un 77 kontrollük denemesi 33'ten sonra da geçti. Deneme (28 kontrol, geri alınan işlemde): S1 öğrencisi kendi öğretmeninin 3 kaynağını görür, S2 öğrencisi yalnız kendi öğretmeninin kaynağını görür (S1 öğretmeninin "herkes" işaretli kaynağı dahil gelmez); dosya yolu öğrenciye gitmez; başka dersin konusu, kaynağı olmayan konu boş; süresi biten, uydurma ve boş jeton, pasif öğrencinin jetonu reddedilir; anon ve girişli öğretmen `ogr_kaynak_dosya`'yı çağıramaz, anon personel ve iç işlevleri çağıramaz; sunucu rolü kendi şubesinin öğrencisi için yolu alır, başka şubenin öğrencisi, dosyasız kaynak ve ek hafta kaynağı için alamaz; öğretmen kendi öğrencisinin görünümünde aynı listeyi ve dosyayı alır, başka şubenin öğrencisininkini alamaz, ilgisiz öğretmen göremez; modül kapalıyken liste boş ve dosya verilmez; silinen kaynak öğrenciden de kalkar. Sayfa (jsdom, 16 kontrol): girişsiz ziyaretçide istek yok, kutu gizli; jetonla liste, bağlantı yeni sekmede, başlık kaçışlı, http(s) olmayan bağlantı çizilmez; dosya sunucu işlevinden imzalı bağlantıyla resim/video olur, reddedilirse kısa not; jeton bitince ve liste boşken kutu gizli; öğrenci görünümünde personel oturumu bilinince personel RPC'si, dosya isteğinde jeton yok.
 30 yazıldı (2026-12-21, öğretmen müfredatı, kaynaklar, öğretmen soruları, işledim tiki) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-22 06:10 UTC civarı, migration 30_ogretmen_mufredati). Canlı kontrol: uygulamadan önce değiştirilen 11 işlevin gövdesi yerel 01–29 ile aynıydı (md5); sonra 25 işlevin gövdesi yereldeki 30 ile aynı; eski `mufredat_getir(uuid,uuid)` ve `mufredat_olustur(uuid,uuid,boolean)` kalktı; 10 şube, 132 öğrenci, 10 yoklama, 63 kazanım, 1033 soru aynen; 10 şubenin `takvim_durumu` çıktısı birebir aynı (md5); `mufredat` kovası özel, 50 MB, 3 depolama kuralı; yeni tablolarda RLS açık, anon ve authenticated doğrudan okuyamaz, anon yeni RPC'leri çağıramaz, `sinav_soru_ogrenciye` authenticated'a kapalı, öğrenci sınav işlevleri jetonla yine açık. Geri alınan canlı denemede gerçek bir öğretmen kendi müfredatını açtı (34 hafta, ana müfredattan), şubesi bu listeye geçti, plan haftaları ve tarihleri aynı kaldı (yalnız `mufredat`, `plan_sira` işaretleri eklendi), YouTube kaynağı, soru ve işledim tiki ekledi; kurum listesi olmadığından kurum listesine yazamadı; anon göremedi; sonra hiçbir deneme verisi, işlem kaydı ya da dosya kalmadı. Yerel Postgres 16'da 01–29 sırayla, 30 iki kez çalıştı; 30'dan önce ve sonra iki şubenin `takvim_durumu` çıktısı birebir aynı (md5, biri kurum müfredatlı, biri ek haftalı). Deneme (77 kontrol, geri alınan işlemde): öğretmen kendi müfredatını açar (kurum listesi kapalı ve ek haftasıyla kopyalanır), ikinci kez açamaz; kendi şubesi bu listeyle, başka öğretmenin şubesi eski listeyle ilerler; başka öğretmen, zümre başkanı ve koordinatör değiştiremez, silemez (yönetici salt okur, öğretmen göremez); dersi vermeyen açamaz, göremez; boş müfredat başlatılır; YouTube olmayan adres, http olmayan bağlantı, başka dersin oturumu, iki konu birden, başkasının klasöründeki dosya, site türüne dosya reddedilir; herkese açık olmayan kaynağı başka öğretmen görmez, açılınca görür, zümre başkanı hepsini görür; depoya yalnız kendi klasörüne yükler, başkasının dosyasını yalnız kaynağı görürse okur, anon okuyamaz; öğretmen sorusu 101. sırada, yalnız kendi şubesinin öğrencisinin sınavına girer (T1 öğrencisi 1 soruyla sınava girer, T2 öğrencisi giremez); tek şık, aralık dışı doğru, vermediği dersin konusu reddedilir; cevaplanmış soru değişince eskisi pasif olur, cevaplanmamış silinir; işledim tiki tek kayıt, başka dersin konusu ve olmayan ek hafta reddedilir, başka öğretmen kaldıramaz, koordinatör görür, ilgisiz öğretmen görmez; kendi müfredatı silinince plan ilk hâline döner; modül kapalıyken yazma durur ve plan ana müfredata döner; anon RPC'leri ve tabloları kullanamaz.
@@ -1286,7 +1289,7 @@ yoksa Öğrenciler.
   **öğrenci görünümü / Şef'in Öğrenci rolü** (6.13) tahta (`tahta-*`), öğrenci adım
   (`ogrenci-*`) ve PDF sunum sayfalarında bu üç düğmeyi görmez. Aynı tarayıcıda
   öğrenci girişi (`da_ogr_token`) açıksa öğretmen oturumu olsa bile gizlidir (ortak
-  bilgisayar); öğrenci çıkınca ya da 50 dakikası dolunca geri gelir. Akıllı tahtada
+  bilgisayar); öğrenci çıkınca ya da süresi dolunca geri gelir. Akıllı tahtada
   araçlar için öğretmen girişi gerekir.
 - **Gizlilik**: isimler yalnızca öğretmenin kendi oturumunda, RLS ile
   okunur (kendi şubesi); hiçbir yere yazılmaz. Girişsiz ya da şubesiz
@@ -1332,24 +1335,36 @@ adım adım öğrenci sayfası bu işin dışında.
   işlev `ogr_kaynak_dosya` / `ogt_kaynak_dosya` ile kuralı denetler, uygunsa 1 saatlik imzalı bağlantı döner. Resim `<img>`,
   video `<video controls>` olarak gösterilir. `ogr_kaynak_dosya` yalnız `service_role`'e açık.
 
-### 6.19 Öğrenci oturum süresi: en çok 50 dakika (2026-12-20, `js/site.js`, `js/ogrenci.js`, 27)
+### 6.19 Öğrenci oturum süresi: 50 dakika, uyarıdan uzatılır (2026-12-20, uzatma 2026-12-23, `js/site.js`, `js/ogrenci.js`, 27, 35)
 
 - **Giriş anı**: `ogrenci.js` PIN girişi başarılı olunca `localStorage.da_ogr_bas`
-  (ms) yazar. Bu değişiklikten önce açılmış oturumda yoksa site ilk görüldüğü
-  anı yazar (o öğrenci en çok 50 dakika daha kalır).
+  (ms) yazar; yoksa site ilk görüldüğü anı yazar. Oturum `DA_OGR_SURE_DK` (50)
+  dakikayla başlar.
 - **Bekçi** (`daOgrSureKur` / `daOgrSureBak`, her sayfada `initTeacherBar`):
-  açılışta, 15 saniyede bir ve sekmeye dönünce bakar. 5 dakika kala bir kez
-  sarı uyarı: "Oturumun N dakika sonra kapanacak. Çalışmanı şimdi portfolyona
-  kaydet." (`da_ogr_uyari` = o girişin `bas` değeri). 50 dakika dolunca
-  (`daOgrSureDoldu`) `ogr_cikis` çağrılır, `da_ogr_token`, `da_ogr_ozet`,
-  `da_ogr_bas`, `da_ogr_uyari` silinir, `portfolyo.html?sure=1` açılır ve giriş
-  ekranında "Oturum süren (50 dakika) doldu" yazar. Süre `DA_OGR_SURE_DK`.
-- Öğretmenin öğrenci görünümünü (6.13) etkilemez; Blok Atölyesi iframe'i ana
+  açılışta, 15 saniyede bir ve sekmeye dönünce bakar.
+- **Uyarı ve uzatma** (`daOgrSureUyar`): 5 dakika kala "Oturumun N dakika sonra
+  kapanacak. Ne kadar uzatmak istersin?" ve düğmeler: **10, 20, 40 dakika**,
+  "Şimdi değil". Seçince `ogr_sure_uzat` çağrılır, yeni bitiş
+  `da_ogr_bitis` = `<bas>|<bitiş ms>` yazılır (başka girişten kalmışsa sayılmaz).
+  Uyarı, öğrenci cevap verene kadar her sayfada yeniden çıkar
+  (`da_ogr_uyari` = cevaplanan bitiş); uzatılan sürenin sonuna 5 dakika kala
+  yeniden gelir. Başka sekmede cevaplanınca buradaki de kapanır (`storage`).
+- **Üst sınır**: girişten en çok **120 dakika** (3 ders × 40 dk). Sınıra
+  yaklaşınca seçenekler kısalır (ör. 10, 20, 30); sınır dolunca uyarı bunu söyler,
+  öğrenci oturum kapanınca yeniden giriş yapar.
+- **Seçenekleri ya da üst sınırı değiştirmek**: yalnız veritabanındaki
+  `ogr_sure_ayar()` işlevi (35); site listeyi `ogr_sure_durum`'dan okur. Giriş
+  süresini (50) değiştirmek için `ogrenci_oturumlari.bitis` varsayılanı ve
+  `DA_OGR_SURE_DK` birlikte değişir.
+- **35 canlıda değilken** ya da ağ yokken uyarı seçeneksiz, eski hâliyle çıkar
+  ("Çalışmanı şimdi portfolyona kaydet", Tamam).
+- **Süre dolunca** (`daOgrSureDoldu`) `ogr_cikis` çağrılır, `da_ogr_*` anahtarları
+  silinir, `portfolyo.html?sure=1` açılır ve giriş ekranında "Oturum süren doldu" yazar.
+- Öğretmenin öğrenci görünümünü (6.13) etkilemez; Scratch iframe'i ana
   sayfanın bekçisine bağlıdır.
-- **Veritabanında** (27, canlıda 2026-12-20): oturum anahtarı da girişten 50
-  dakika sonra biter (`ogrenci_oturumlari.bitis` varsayılanı, `ogr_token_bul`
-  `bitis > now()`); saklanmış anahtar 50 dakikadan sonra hiçbir öğrenci RPC'sinde
-  işe yaramaz.
+- **Veritabanında**: asıl sınır `ogrenci_oturumlari.bitis`tir (`ogr_token_bul`
+  `bitis > now()`); saklanmış anahtar bitişten sonra hiçbir öğrenci RPC'sinde işe
+  yaramaz. `ogr_sure_uzat` yalnız açık oturumu ve yalnız listedeki süreyi kabul eder.
 
 ### 6.10 Kurumsal tema ve açılır kapanır sol menü
 
@@ -1803,6 +1818,9 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 
 ## 8. Açık işler
 
+- Öğrenci süre uzatma (35, 6.19): SQL canlıya uygulanana kadar uyarı seçeneksiz çıkar. Gerçek tarayıcıda öğrenci girişiyle
+  henüz denenmedi (sahte DOM ile 17 kontrol).
+
 - Konu sınavı (28): öğretmen notunda Kahoot'u sonradan yazılan dijital-11, dijital-12, tasarim-11, tasarim-12 için yerel gizli
   `ogretmen_verisi.py`'de soru yok, bu dört konu şimdilik 10'ar ek soruyla çalışıyor; gizli dosya güncellenince `sinav_sql.py`
   yeniden çalıştırılırsa Kahoot sorularına geçer. Ders takibi özet tablosunda konu sınavı ortalaması yok (yalnız şube ayrıntısında).
@@ -1873,6 +1891,10 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **Öğrenci oturum süresini uyarıdan seçerek uzatır** (Fettah'ın isteği; `js/site.js` `daOgrSureUyar`,
+  `js/ogrenci.js`, `css/site.css`, yeni `supabase/35_ogrenci_sure_uzat.sql`, canlıya onayla): 5 dakika kala çıkan uyarıda
+  10, 20, 40 dakika seçenekleri; girişten en çok 120 dakika (6.19).
 
 - **2026-12-23** · **Sol menü açılıp kapanır** (Fettah'ın isteği; `js/site.js` `daYanAcKapa`, `daYanDurum`, `css/site.css`):
   üst çubuktaki ☰ bilgisayarda da menüyü kapatıp açar, seçim tarayıcıda hatırlanır; Scratch sayfaları menü kapalıyken

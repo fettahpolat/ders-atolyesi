@@ -1717,7 +1717,13 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 
 /* Öğrenci oturum süresi uyarısı (site.js daOgrSureUyar) ve başka dersin sayfası (daDersKilidi), 2026-12-20 */
 .ogr-sure-uyari{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;max-width:min(560px,calc(100vw - 24px));padding:12px 16px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#78350f;font-size:16px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
-.ogr-sure-uyari button{flex:none;border:0;border-radius:8px;background:#b45309;color:#fff;font-weight:700;padding:8px 14px;cursor:pointer}
+.ogr-sure-uyari{flex-wrap:wrap;justify-content:center;width:max-content;box-sizing:border-box}
+.ogr-sure-uyari>span:first-child{flex:1 1 260px}
+.ogr-sure-uyari .osu-dug{display:flex;flex-wrap:wrap;gap:8px}
+.ogr-sure-uyari button{flex:none;min-height:44px;border:2px solid #b45309;border-radius:8px;background:#b45309;color:#fff;font:inherit;font-weight:700;padding:6px 14px;cursor:pointer}
+.ogr-sure-uyari button.osu-hayir{background:transparent;color:#78350f}
+.ogr-sure-uyari button:disabled{opacity:.55;cursor:default}
+.ogr-sure-uyari.oldu{background:#dcfce7;border-color:#16a34a;color:#14532d}
 .ders-kilit{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(248,247,244,.97)}
 .ders-kilit .pkart{max-width:460px;width:100%;text-align:center;background:#fff;border:1px solid #e5e2da;border-radius:16px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 body.ders-kilitli{overflow:hidden}

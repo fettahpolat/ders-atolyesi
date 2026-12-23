@@ -791,7 +791,7 @@ function daZilZamanla() {
 function daYanCikis(kim) {
   if (kim === 'gorunum') { daGorunumKapat(); return; }
   if (kim === 'ogrenci') {
-    var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
+    var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
     var git = function () { location.href = daKok() + 'portfolyo.html'; };
     if (!daAcik() || !tok) { git(); return; }
     daSupa().then(function (sb) { return sb.rpc('ogr_cikis', { p_token: tok }); }).then(git, git);
@@ -804,43 +804,105 @@ function daYanCikis(kim) {
   daSupa().then(function (sb) { return sb.auth.signOut(); }).then(function () { location.href = daKok() + 'giris.html'; }, function () { location.href = daKok() + 'giris.html'; });
 }
 
-/* ---------- Öğrenci oturum süresi (2026-12-20) ----------
-   Öğrenci girişi en çok DA_OGR_SURE_DK (50) dakika sürer. Giriş anı localStorage.da_ogr_bas (ms;
-   ogrenci.js girişte yazar; bu değişiklikten önce açılmış oturumda yoksa ilk görüldüğü an yazılır).
-   5 dakika kala bir kez uyarı çıkar (da_ogr_uyari = o girişin bas değeri). Süre dolunca ogr_cikis
+/* ---------- Öğrenci oturum süresi (2026-12-20, uzatma 2026-12-23) ----------
+   Öğrenci girişi DA_OGR_SURE_DK (50) dakikayla başlar. Giriş anı localStorage.da_ogr_bas (ms;
+   ogrenci.js girişte yazar; yoksa ilk görüldüğü an yazılır). Öğrenci süreyi uzatınca yeni bitiş
+   da_ogr_bitis = "<bas>|<bitiş ms>" (başka girişten kalmışsa sayılmaz).
+   5 dakika kala uyarı çıkar ve öğrenci kaç dakika uzatacağını seçer. Seçenekleri ve üst sınırı veritabanı
+   verir (supabase/35 ogr_sure_ayar); 35 yoksa ya da ağ yoksa uyarı seçeneksiz kalır. Uyarı, öğrenci cevap
+   verene kadar açılan her sayfada yeniden çıkar (da_ogr_uyari = cevaplanan bitiş). Süre dolunca ogr_cikis
    çağrılır, anahtarlar silinir ve portfolyo.html?sure=1 açılır. Her sayfada initTeacherBar kurar;
    15 saniyede bir ve sekmeye dönünce bakar. Öğretmenin öğrenci görünümünde çalışmaz.
-   Veritabanında da oturum anahtarı 50 dakikada biter (supabase/27, ogrenci_oturumlari.bitis). */
+   Asıl sınır veritabanındadır (ogrenci_oturumlari.bitis; 27 ve 35). */
 var DA_OGR_SURE_DK = 50;
 var DA_OGR_SURE = { zaman: null };
+function daOgrSureBitis(bas) {
+  var p = ''; try { p = localStorage.getItem('da_ogr_bitis') || ''; } catch (e) {}
+  p = p.split('|');
+  return p[0] === String(bas) && +p[1] ? +p[1] : bas + DA_OGR_SURE_DK * 60000;
+}
 function daOgrSureBak() {
   if (daGorunumAktif()) return;
-  var tok = '', bas = 0;
-  try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; } catch (e) { return; }
-  if (!tok) return;
+  var tok = '', bas = 0, uyari = '';
+  try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) { return; }
+  if (!tok) { daOgrSureKapat(); return; }
   if (!bas || bas > Date.now()) { bas = Date.now(); try { localStorage.setItem('da_ogr_bas', String(bas)); } catch (e) {} }
-  var kalan = bas + DA_OGR_SURE_DK * 60000 - Date.now();
+  var bitis = daOgrSureBitis(bas), kalan = bitis - Date.now();
   if (kalan <= 0) { daOgrSureDoldu(); return; }
-  var uyari = ''; try { uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) {}
-  if (kalan <= 5 * 60000 && uyari !== String(bas)) {
-    try { localStorage.setItem('da_ogr_uyari', String(bas)); } catch (e) {}
-    daOgrSureUyar(Math.max(1, Math.ceil(kalan / 60000)));
-  }
+  if (kalan <= 5 * 60000 && uyari !== String(bitis)) daOgrSureUyar(bas, bitis);
+  else daOgrSureKapat();
 }
-function daOgrSureUyar(dk) {
-  if (!document.body || document.getElementById('ogr-sure-uyari')) return;
-  var d = document.createElement('div');
+function daOgrSureKapat() {
+  var d = document.getElementById('ogr-sure-uyari');
+  if (d && !d.dataset.bitti) d.remove();
+}
+function daOgrSureUyar(bas, bitis) {
+  if (!document.body) return;
+  var dk = Math.max(1, Math.ceil((bitis - Date.now()) / 60000)) + ' dakika';
+  var d = document.getElementById('ogr-sure-uyari');
+  if (d && !d.dataset.bitti) { var b = d.querySelector('[data-kalan]'); if (b && b.textContent !== dk) b.textContent = dk; return; }
+  if (d) d.remove();
+  d = document.createElement('div');
   d.id = 'ogr-sure-uyari'; d.className = 'ogr-sure-uyari'; d.setAttribute('role', 'alert');
-  d.innerHTML = '<span>⏰ Oturumun <b>' + dk + ' dakika</b> sonra kapanacak. Çalışmanı şimdi portfolyona kaydet.</span>' +
-    '<button type="button" aria-label="Kapat">Tamam</button>';
-  d.querySelector('button').onclick = function () { d.remove(); };
+  d.innerHTML = '<span>⏰ Oturumun <b data-kalan>' + dk + '</b> sonra kapanacak. <span data-not>Çalışmanı şimdi portfolyona kaydet.</span></span>' +
+    '<span class="osu-dug"><button type="button" data-kapat>Tamam</button></span>';
+  var not = d.querySelector('[data-not]'), dug = d.querySelector('.osu-dug');
+  function kapatBagla() {
+    dug.querySelector('[data-kapat]').onclick = function () {
+      try { localStorage.setItem('da_ogr_uyari', String(bitis)); } catch (e) {}
+      d.remove();
+    };
+  }
+  kapatBagla();
   document.body.appendChild(d);
+  var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
+  if (!daAcik() || !tok) return;
+  function cagir(ad, arg) {
+    return daSupa().then(function (sb) { return sb.rpc(ad, arg); }).then(function (r) { if (r.error) throw r.error; return r.data; });
+  }
+  /* Bu arada çıkılmış ya da başka hesapla girilmişse gelen cevap yazılmaz */
+  function ayniGiris() { try { return localStorage.getItem('da_ogr_token') === tok; } catch (e) { return false; } }
+  function bitisYaz(sn) {
+    try { localStorage.setItem('da_ogr_bitis', bas + '|' + (Date.now() + sn * 1000)); } catch (e) {}
+  }
+  function secenekCiz(r) {
+    var s = (r && r.secenekler) || [];
+    if (!s.length) {
+      not.textContent = 'En uzun süreye (' + (+r.azami_dk) + ' dakika) ulaştın. Çalışmanı kaydet, kapanınca yeniden giriş yapabilirsin.';
+      return;
+    }
+    not.textContent = 'Ne kadar uzatmak istersin?';
+    dug.innerHTML = s.map(function (x) { return '<button type="button" data-uzat="' + (+x) + '">' + (+x) + ' dakika</button>'; }).join('') +
+      '<button type="button" class="osu-hayir" data-kapat>Şimdi değil</button>';
+    kapatBagla();
+    dug.querySelectorAll('[data-uzat]').forEach(function (b) { b.onclick = function () { uzat(+b.dataset.uzat); }; });
+  }
+  function uzat(n) {
+    dug.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    not.textContent = 'Uzatılıyor…';
+    cagir('ogr_sure_uzat', { p_token: tok, p_dk: n }).then(function (r) {
+      if (!ayniGiris()) { d.remove(); return; }
+      bitisYaz(r.kalan_sn);
+      d.dataset.bitti = '1'; d.classList.add('oldu');
+      d.innerHTML = '<span>✓ Oturumun <b>' + n + ' dakika</b> uzadı. ' + Math.round(r.kalan_sn / 60) + ' dakika sonra kapanacak.</span>';
+      setTimeout(function () { d.remove(); }, 6000);
+    }).catch(function () {
+      dug.querySelectorAll('button').forEach(function (b) { b.disabled = false; });
+      not.textContent = 'Uzatılamadı. İnternetini kontrol edip yeniden dene.';
+    });
+  }
+  cagir('ogr_sure_durum', { p_token: tok }).then(function (r) {
+    if (!r || !d.isConnected || !ayniGiris()) return;
+    /* Oturum başka sekmede uzatılmışsa buradaki süre de düzelir ve uyarı kapanır */
+    if (r.kalan_sn > 5 * 60 + 30) { bitisYaz(r.kalan_sn); d.remove(); return; }
+    secenekCiz(r);
+  }).catch(function () {});
 }
 function daOgrSureDoldu() {
   var tok = '';
   try {
     tok = localStorage.getItem('da_ogr_token') || '';
-    ['da_ogr_token', 'da_ogr_ozet', 'da_ogr_bas', 'da_ogr_uyari'].forEach(function (k) { localStorage.removeItem(k); });
+    ['da_ogr_token', 'da_ogr_ozet', 'da_ogr_bas', 'da_ogr_bitis', 'da_ogr_uyari'].forEach(function (k) { localStorage.removeItem(k); });
   } catch (e) {}
   if (DA_OGR_SURE.zaman) { clearInterval(DA_OGR_SURE.zaman); DA_OGR_SURE.zaman = null; }
   var git = function () { location.href = daKok() + 'portfolyo.html?sure=1'; };
@@ -854,6 +916,8 @@ function daOgrSureKur() {
   if (DA_OGR_SURE.zaman) return;
   DA_OGR_SURE.zaman = setInterval(daOgrSureBak, 15000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { daOgrSureBak(); daOgrNabiz(); } });
+  /* Başka sekmede uzatıldı ya da kapatıldıysa buradaki uyarı da kapansın */
+  window.addEventListener('storage', function (e) { if (e.key === 'da_ogr_bitis' || e.key === 'da_ogr_uyari') daOgrSureBak(); });
   daOgrNabiz();
   setInterval(daOgrNabiz, 60000);
 }
