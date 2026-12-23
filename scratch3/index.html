@@ -28,7 +28,7 @@
         /* Tanı: hataları ve kukla/dekor/ses eklemelerinin sonucunu ekranın altında göster */
         var kutu = null, yaz = function (m) {
           if (!kutu) { kutu = document.createElement('pre'); kutu.id = 'da-tani-kayit';
-            kutu.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;margin:0;padding:6px 10px;background:rgba(15,23,42,.88);color:#e2e8f0;font:12px/1.4 monospace;z-index:99999;white-space:pre-wrap';
+            kutu.style.cssText = 'position:fixed;left:0;width:42%;bottom:0;max-height:30vh;pointer-events:none;overflow:auto;margin:0;padding:6px 10px;background:rgba(15,23,42,.88);color:#e2e8f0;font:12px/1.4 monospace;z-index:99999;white-space:pre-wrap';
             (document.body || document.documentElement).appendChild(kutu); }
           kutu.textContent += new Date().toISOString().slice(11, 19) + ' ' + m + '\n';
         };
@@ -37,7 +37,8 @@
         window.addEventListener('unhandledrejection', function (e) { yaz('SÖZ HATASI ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });
         var ce = console.error, cw = console.warn;
         console.error = function () { try { yaz('console.error ' + Array.prototype.join.call(arguments, ' ').slice(0, 300)); } catch (x) {} return ce.apply(console, arguments); };
-        console.warn = function () { try { yaz('console.warn ' + Array.prototype.join.call(arguments, ' ').slice(0, 300)); } catch (x) {} return cw.apply(console, arguments); };
+        var GURULTU = /Keyboard shortcut named|flyoutinflater|Scroll position not recorded|no variable blocks/;
+        console.warn = function () { try { var m = Array.prototype.join.call(arguments, ' '); if (!GURULTU.test(m)) yaz('console.warn ' + m.slice(0, 300)); } catch (x) {} return cw.apply(console, arguments); };
         var bekle = setInterval(function () {
           var vm = window.daScratchVM; if (!vm) return; clearInterval(bekle);
           yaz('düzenleyici hazır');
