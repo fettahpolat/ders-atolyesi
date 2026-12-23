@@ -1024,17 +1024,29 @@ body.yanli{padding-left:248px}
 .yan-kim span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .yan-kim b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yan-kim small{font-size:11.5px;color:#9fb3c8}
-.yan-ac{display:none;background:none;border:1px solid var(--line2);border-radius:6px;width:38px;height:38px;padding:0;cursor:pointer;color:var(--ink);flex:none}
-.yan-ac svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block;margin:auto}
+.yan-ac{display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:14px;font-weight:600;background:none;border:1px solid var(--line2);border-radius:6px;width:38px;height:38px;padding:0;cursor:pointer;color:var(--ink);flex:none}
+.yan-ac svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block;flex:none}
+.yan-ac:hover{border-color:var(--marka);color:var(--marka)}
+.yan-ac span{display:none}
 .yan-ort{display:none}
 .yanli .top{position:sticky;top:0}
-@media (min-width:901px){.yanli .top .brand{display:none}}
+@media (min-width:901px){
+  .yanli .top .brand{display:none}
+  /* Menü kapalı (js/site.js daYanAcKapa): içerik boşalan yeri kullanır, Scratch sayfası bütün genişliğe yayılır */
+  body.yan-kapali{padding-left:0}
+  body.yan-kapali .yan{transform:translateX(-100%);visibility:hidden}
+  body.yan-gec .yan{transition:transform .2s ease,visibility .2s}
+  body.yan-kapali .top .brand{display:flex}
+  body.yan-kapali .yan-ac{width:auto;padding:0 12px 0 10px}
+  body.yan-kapali .yan-ac span{display:inline}
+  body.yan-kapali .wrap:has(.tw-frame){max-width:none}
+}
+@media (prefers-reduced-motion:reduce){body.yan-gec .yan{transition:none}}
 @media (max-width:900px){
   body.yanli{padding-left:0}
   .yan{transform:translateX(-100%);transition:transform .2s ease;box-shadow:none;width:272px}
   body.yan-acik .yan{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}
   body.yan-acik .yan-ort{display:block;position:fixed;inset:0;background:rgba(15,27,45,.45);z-index:39}
-  .yan-ac{display:block}
   .top{padding:0 12px;gap:10px}
   .yanli .top .bname{display:none}
   .wrap{padding:18px 14px 48px}

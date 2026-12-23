@@ -1351,7 +1351,7 @@ adım adım öğrenci sayfası bu işin dışında.
   `bitis > now()`); saklanmış anahtar 50 dakikadan sonra hiçbir öğrenci RPC'sinde
   işe yaramaz.
 
-### 6.10 Kurumsal tema ve sabit sol menü
+### 6.10 Kurumsal tema ve açılır kapanır sol menü
 
 - **Tema** (`css/site.css` `:root` + sondaki "Kurumsal tema" bloğu):
   lacivert ana renk (`--marka:#0b4f8c`, menü zemini `--yan:#0f2a47`),
@@ -1360,7 +1360,7 @@ adım adım öğrenci sayfası bu işin dışında.
   Yeni renk gerekiyorsa değişkenden al, sabit renk yazma.
 - **İçerik genişliği**: `.wrap` ve `.hesap` en fazla 1280 px (eskiden dar ve
   iki yanı boştu).
-- **Sabit sol menü** (`js/site.js` → `daYanCiz`): `header.top` olan ve
+- **Sol menü** (`js/site.js` → `daYanCiz`): `header.top` olan ve
   `body.boardpage` olmayan her sayfada `<aside id="da-yan">` çizilir,
   `body.yanli` eklenir. Kimin menüsü olduğu `daYanKim()` ile bulunur
   (öğretmen oturumu > öğrenci jetonu > ziyaretçi; oturum gelmeden önce
@@ -1383,6 +1383,12 @@ adım adım öğrenci sayfası bu işin dışında.
   Okunmamış mesaj sayısı `daYanSayGetir` ile (öğretmen `ogt_mesaj_ozet`,
   öğrenci `ogr_mesaj_okunmamis`); aynı sayı üst çubuktaki zilde (6.7). Çıkış menünün altındadır.
   Telefonda (≤900 px) menü gizlenir, üst çubuktaki ☰ ile kayarak açılır.
+- **Menüyü aç/kapat** (2026-12-23, Fettah: "sol menü açılıp kapanmayı da ekle"; `daYanAcKapa`, `daYanDurum`): üst çubuğun
+  solundaki ☰ artık bilgisayarda da var. Geniş ekranda (≥901 px) `body.yan-kapali` menüyü tamamen gizler; düğme
+  "☰ Menü" yazısıyla kalır, logo ve site adı üst çubuğa gelir, içerik boşalan yeri kullanır. Seçim bu tarayıcıda
+  `localStorage.da_yan_kapali = '1'` olarak saklanır ve menülü bütün sayfalarda geçerlidir; başlangıçta menü açıktır.
+  Menü kapalıyken içinde Scratch düzenleyicisi (`.tw-frame`) olan sayfada `.wrap` 1280 px sınırına takılmaz, bütün
+  genişliğe yayılır (`scratch.html`, portfolyo Atölye). Telefonda (≤900 px) `body.yan-acik` eskisi gibi çalışır, saklanmaz.
 - **Kural**: sayfanın genel gezinmesi yalnız sol menüde; sayfaya özel
   düğmeler üst çubukta ya da içeriğin üstünde/sağında durur. Panelin
   bölüm düğmeleri (Tümü, Sınıflarım, Mesajlar…) artık içeriğin üstünde
@@ -1867,6 +1873,10 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **Sol menü açılıp kapanır** (Fettah'ın isteği; `js/site.js` `daYanAcKapa`, `daYanDurum`, `css/site.css`):
+  üst çubuktaki ☰ bilgisayarda da menüyü kapatıp açar, seçim tarayıcıda hatırlanır; Scratch sayfaları menü kapalıyken
+  bütün genişliği kullanır (6.10).
 
 - **2026-12-23** · **Yeni logo ve sade altbilgi** (Fettah'ın isteği; yeni `assets/logo/`, `kaynak/data.py` SITE, `kaynak/build.py`
   `simge()` ve `header()`, `js/site.js` `daYanCiz` ve `DA_ALTBILGI_HAZIR`, `css/site.css`, `scratch3/index.html`): Çocuk

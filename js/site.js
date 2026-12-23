@@ -549,12 +549,12 @@ function daYanCiz() {
   if (!yan) {
     yan = document.createElement('aside'); yan.id = 'da-yan'; yan.className = 'yan'; yan.setAttribute('aria-label', 'Ana menü');
     document.body.insertBefore(yan, document.body.firstChild);
-    var ort = document.createElement('div'); ort.className = 'yan-ort'; ort.addEventListener('click', function () { document.body.classList.remove('yan-acik'); });
+    var ort = document.createElement('div'); ort.className = 'yan-ort'; ort.addEventListener('click', daYanMobilKapat);
     document.body.insertBefore(ort, yan.nextSibling);
     var top = document.querySelector('header.top');
-    var ac = document.createElement('button'); ac.type = 'button'; ac.className = 'yan-ac'; ac.setAttribute('aria-label', 'Menüyü aç');
-    ac.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-    ac.addEventListener('click', function () { document.body.classList.toggle('yan-acik'); });
+    var ac = document.createElement('button'); ac.type = 'button'; ac.className = 'yan-ac'; ac.setAttribute('aria-controls', 'da-yan');
+    ac.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span>';
+    ac.addEventListener('click', daYanAcKapa);
     top.insertBefore(ac, top.firstChild);
     // Rolüm menüsü: dışarı tıklayınca ya da Esc ile kapanır
     document.addEventListener('click', function (e) {
@@ -571,7 +571,7 @@ function daYanCiz() {
         if (rm) { rm.hidden = !rm.hidden; ra.setAttribute('aria-expanded', rm.hidden ? 'false' : 'true'); ra.classList.toggle('acik', !rm.hidden); if (!rm.hidden) rm.scrollIntoView({ block: 'nearest' }); }
         return;
       }
-      if (e.target.closest('[data-yan-ogrrol]')) { document.body.classList.remove('yan-acik'); daOgrRolSec(); return; }
+      if (e.target.closest('[data-yan-ogrrol]')) { daYanMobilKapat(); daOgrRolSec(); return; }
       var rb = e.target.closest('[data-yan-rol]');
       if (rb && DA.gercek) {
         daRolYaz(DA.gercek, rb.dataset.yanRol, rb.dataset.yanRolad);
@@ -579,15 +579,39 @@ function daYanCiz() {
         if (/panel\.html$/.test(location.pathname)) location.reload();
         return;
       }
-      if (e.target.closest('a.yan-oge')) document.body.classList.remove('yan-acik');
+      if (e.target.closest('a.yan-oge')) daYanMobilKapat();
     });
+    try { if (localStorage.getItem('da_yan_kapali') === '1') document.body.classList.add('yan-kapali'); } catch (e) {}
     document.body.classList.add('yanli');
+    window.addEventListener('resize', daYanDurum);
+    daYanDurum();
   }
   yan.innerHTML = '<a class="yan-marka" href="' + kok + 'index.html">' + (limg ? '<img src="' + daHx(limg.getAttribute('data-koyu') || limg.getAttribute('src')) + '" alt="">' : '') +
     '<span><b>Ders Atölyesi</b></span></a><nav class="yan-nav">' + h + '</nav>' + alt;
   daYanSay(DA_YAN.sayac);
 }
 function kokYan() { return daKok(); }
+/* Menüyü aç/kapat (2026-12-23, ☰): geniş ekranda (901 px ve üstü) body.yan-kapali menüyü tamamen gizler, içerik
+   boşalan yeri kullanır; seçim bu tarayıcıda saklanır (da_yan_kapali) ve bütün sayfalarda geçerlidir.
+   Telefonda (900 px ve altı) body.yan-acik menüyü üste açar; saklanmaz, her sayfa kapalı başlar. */
+function daYanDar() { return window.matchMedia('(max-width:900px)').matches; }
+function daYanMobilKapat() { document.body.classList.remove('yan-acik'); daYanDurum(); }
+function daYanAcKapa() {
+  var b = document.body;
+  if (daYanDar()) b.classList.toggle('yan-acik');
+  else {
+    b.classList.add('yan-gec');
+    var kapali = b.classList.toggle('yan-kapali');
+    try { if (kapali) localStorage.setItem('da_yan_kapali', '1'); else localStorage.removeItem('da_yan_kapali'); } catch (e) {}
+  }
+  daYanRolKapat(); daYanDurum();
+}
+function daYanDurum() {
+  var ac = document.querySelector('header.top .yan-ac'); if (!ac) return;
+  var acik = daYanDar() ? document.body.classList.contains('yan-acik') : !document.body.classList.contains('yan-kapali');
+  var ad = acik ? 'Menüyü kapat' : 'Menüyü aç';
+  ac.setAttribute('aria-expanded', acik ? 'true' : 'false'); ac.setAttribute('aria-label', ad); ac.title = ad;
+}
 function daYanRolKapat() {
   var rm = document.querySelector('#da-yan .yan-rol-menu'), ra = document.querySelector('#da-yan [data-yan-rolac]');
   if (rm) rm.hidden = true;
