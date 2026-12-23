@@ -120,7 +120,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/functions/mufredat-dosya/index.ts` | **Yayında** (2026-12-22, 33 ile birlikte, `verify_jwt` kapalı). Sunucu işlevi (Deno, `verify_jwt` kapalı): yüklenen resim/videoya 1 saatlik imzalı bağlantı; kuralı 33'teki RPC'ler denetler (6.18.1) |
 | `supabase/36_ornek_dosya_izni.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Örnek Scratch dosyası öğretmen izniyle iner: tablolar `ornek_dosyalar` (dosyanın kendisi), `ornek_konu` (hangi konunun dosyası), `ornek_izinleri` (öğrenci × konu), hepsi yalnız RPC; öğrenci `ogr_ornek_durum`, `ogr_ornek_iste`, `ogr_ornek_indir`; personel `ogt_ornek_sayi`, `ogt_ornek_istekler`, `ogt_ornek_yanitla`, `ogt_ornek_indir`; iç `ornek_oturum`. Dosyaları yükleyen SQL gizli klasörde (6.25) |
 | `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), öğretmenin istek kutusu (`daIstekKutusu`, 37 de kullanır), `mesajlar.html` üstündeki örnek istekleri (`daOrnekIstekler`) |
-| `supabase/37_proje_ortagi.sql` | Yazıldı (2026-12-23), **canlıya Fettah'ın onayıyla** uygulanır. Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
+| `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -1863,6 +1863,10 @@ seçip onay için öğretmene gönderir.
   projesi, uydurma ve süresi biten jeton, 7 gün sonrası, başka öğretmen, zümre başkanı, onaysız hesap reddedilir; onaysız
   indirme yok; ortak yazamaz, silemez; kazanım kuralları). Yerel veritabanına bağlı taklit sayfada öğrenci 26, öğretmen 13
   kontrol; örnek dosya kutusunun 23 kontrolü yeniden geçti. Gerçek tarayıcıda girişli denenmedi.
+- **Canlı** (2026-12-23 14:53 UTC civarı, migration 37_proje_ortagi, Fettah "Canlıya al"): 16 işlevin gövdesi ve yetkileri
+  yereldekiyle aynı (md5); anon tabloyu okuyamaz, authenticated tabloya yazamaz. Geri alınan canlı denemede öğrenci isteği
+  gönderdi, arkadaşı onaydan önce görmedi, başka personel görmedi, öğretmen onayladı, arkadaşı projeyi gördü ve indirdi.
+  132 öğrenci, 10 şube, 63 kazanım aynen; deneme verisi kalmadı.
 
 ## 7. Test yöntemi
 
@@ -1889,7 +1893,7 @@ seçip onay için öğretmene gönderir.
 
 ## 8. Açık işler
 
-- Arkadaşla yapılan proje (37, 6.26): SQL canlıya Fettah'ın onayını bekliyor. Gerçek tarayıcıda öğrenci ve öğretmen girişiyle denenmedi.
+- Arkadaşla yapılan proje (37, 6.26): canlıda. Gerçek tarayıcıda öğrenci ve öğretmen girişiyle denenmedi.
 
 - Öğrenci süre uzatma (35, 6.19): canlıda. Gerçek tarayıcıda öğrenci girişiyle henüz denenmedi (sahte DOM ile 17 kontrol,
   veritabanı işlevleri canlıda denendi).
@@ -1965,8 +1969,8 @@ seçip onay için öğretmene gönderir.
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-23** · **Arkadaşla yapılan proje, öğretmen onayıyla** (Fettah'ın isteği; yeni `supabase/37_proje_ortagi.sql` (canlıya
-  onayla), yeni `js/ortak.js`, `js/ogrenci.js`, `js/sinif.js`, `js/ornek.js` `daIstekKutusu`, `js/site.js` `DA_ZIL_ISTEK`,
+- **2026-12-23** · **Arkadaşla yapılan proje, öğretmen onayıyla** (Fettah'ın isteği; yeni `supabase/37_proje_ortagi.sql` (aynı gün
+  Fettah'ın onayıyla canlıda), yeni `js/ortak.js`, `js/ogrenci.js`, `js/sinif.js`, `js/ornek.js` `daIstekKutusu`, `js/site.js` `DA_ZIL_ISTEK`,
   `js/denetim.js`, `kaynak/build.py`, `css/site.css`): öğrenci projesini birlikte yaptığı arkadaşını seçer, öğretmen onaylarsa
   proje ikisinin olur (6.26).
 
