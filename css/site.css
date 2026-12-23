@@ -1998,3 +1998,12 @@ tr.kaldirildi td{color:var(--mut)}
 .oi-dug{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .oi-son{margin-top:12px}
 .oi-son summary{cursor:pointer;font-weight:600}
+
+/* ---------- Arkadaşla yapılan proje (js/ortak.js, MIMARI 6.26) */
+.ortak-kutu{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f7f8fa;font-size:14px}
+.ortak-kutu.sade{border:0;padding:0;background:none}
+.ortak-kutu.tamam{background:#eef6ff;border-color:#c5dcf5}
+.ortak-kutu label{display:flex;flex-direction:column;gap:4px;width:100%}
+.ortak-kutu select{width:100%;min-height:38px}
+.ortak-kutu .ornek-hata{margin:0}
+#ortak-yer:not(:empty){margin-bottom:12px}

@@ -54,6 +54,9 @@ document.addEventListener('click', function (e) {
 var ROZETLER = ['Yıldız Kodlayıcı', 'Yaratıcı Tasarım', 'Hata Avcısı', 'Süper Paylaşım', 'Takım Kaptanı'];
 var ONCEKI_SECENEK = ['İlk kez katılıyor', 'Scratch', 'Code.org', 'Tinkercad 3D', 'Arduino', 'mBot2', 'Micro:bit', 'Python'];
 function ogrTamAd(o) { return o ? (o.ad_soyad || o.gorunen_ad || o.etiket) : '?'; }
+/* Proje ortakları (37): proje → {id, ogrenci_id, durum}. ortagi: onaylı ortağın öğrenci kimliği ya da '' */
+function ortakHarita(l) { var m = {}; (l || []).forEach(function (x) { m[x.proje_id] = x; }); return m; }
+function ortagi(m, id) { var x = (m || {})[id]; return x && x.durum === 'onayli' ? x.ogrenci_id : ''; }
 function ogrAd(o) {
   if (!o) return '?';
   var ad = o.ad_soyad || o.gorunen_ad;
@@ -169,10 +172,11 @@ function initSinif() {
         sIds.length ? sec(sb.from('yoklamalar').select('id, sube_id, tarih, oturum_id, islendi').in('sube_id', sIds).order('tarih', { ascending: false })) : [],
         dIds.length ? sec(sb.from('sunumlar').select('id, ogretmen_id, ders_id, oturum_id, baslik, yol, boyut, sayfa, paylas, olusturma')
           .in('ders_id', dIds).order('olusturma', { ascending: false })).catch(function () { return []; }) : [],
-        prjQ
+        prjQ,
+        sIds.length ? sec(sb.from('proje_ortaklari').select('id, proje_id, ogrenci_id, durum').in('sube_id', sIds)).catch(function () { return []; }) : [] // 37
       ]);
     }).then(function (a) {
-      V.oturumlar = a[0]; V.ogrenciler = a[1]; V.yoklamalar = a[2]; V.sunumlar = a[3]; V.projeler = a[4];
+      V.oturumlar = a[0]; V.ogrenciler = a[1]; V.yoklamalar = a[2]; V.sunumlar = a[3]; V.projeler = a[4]; V.ortaklar = ortakHarita(a[5]);
       V.hesaplar = {}; V.hesapVar = false;
       var oIds = V.ogrenciler.map(function (o) { return o.id; });
       if (!oIds.length) return;
@@ -206,7 +210,7 @@ function initSinif() {
       if (!urlUygulandi) {
         urlUygulandi = true;
         var us = URLP.get('sube'), uk = URLP.get('sekme'), uo = URLP.get('ogr');
-        if (us && V.subeler.some(function (s) { return s.id === us; })) { S.sube = us; if (uk) S.sekme = uk; if (uk === 'mesaj' && uo) S.msjOgr = uo; }
+        if (us && V.subeler.some(function (s) { return s.id === us; })) { S.sube = us; if (uk) S.sekme = uk; if (uk === 'mesaj' && uo) S.msjOgr = uo; if (uk === 'portfolyo' && uo) S.prOgr = uo; }
       }
       if (S.sube && !V.subeler.some(function (s) { return s.id === S.sube; })) S.sube = null;
       if (!S.sube && V.subeler.length) {
@@ -977,7 +981,7 @@ function initSinif() {
     var kMap = {}; k.forEach(function (o) { kMap[o.id] = o; });
     var tum = (V.projeler || []).filter(function (p) { return p.sube_id === S.sube; });
     var liste = tum.filter(function (p) {
-      return (!S.prOgr || p.ogrenci_id === S.prOgr) && (!S.prOt || p.oturum_id === S.prOt);
+      return (!S.prOgr || p.ogrenci_id === S.prOgr || ortagi(V.ortaklar, p.id) === S.prOgr) && (!S.prOt || p.oturum_id === S.prOt);
     });
     var filtre = '<div class="ad-duzen" style="margin-bottom:12px">' +
       '<select id="pr-ogr" aria-label="Öğrenciye göre süz"><option value="">Bütün öğrenciler</option>' + ogr.map(function (o) {
@@ -1019,15 +1023,20 @@ function initSinif() {
         : '';
       var oynatBtn = (p.tur || 'sb3') === 'sb3'
         ? '<div class="ad-duzen" style="margin-top:8px"><button class="btn primary" type="button" data-a="pr-oynat" data-id="' + p.id + '">▶ Oynat ve Değerlendir</button></div>' : '';
+      var or = V.ortaklar[p.id], orAd = or && oMap[or.ogrenci_id] ? ogrAd(oMap[or.ogrenci_id]) : '';
+      var ortakH = orAd && or.durum === 'bekliyor'
+        ? '<div class="ortak-kutu"><b>Onayını bekliyor</b><span>' + hx(ogrAd(o)) + ' bu projeyi ' + hx(orAd) + ' ile yaptığını söylüyor.</span>' +
+          '<div class="ad-duzen"><button class="btn primary" type="button" data-a="ortak-yanit" data-izin="1" data-id="' + or.id + '">Onayla</button>' +
+          '<button class="btn" type="button" data-a="ortak-yanit" data-izin="0" data-id="' + or.id + '">Reddet</button></div></div>' : '';
       return '<article class="pr-card">' +
-        '<div class="pr-meta"><span class="rozet">' + hx(ogrAd(o)) + '</span>' +
+        '<div class="pr-meta"><span class="rozet">' + hx(ogrAd(o)) + '</span>' + (orAd && or.durum === 'onayli' ? '<span class="rozet" title="Ortak proje: değerlendirme ikisine de işlenir">+ ' + hx(orAd) + '</span>' : '') +
         (ot ? '<span class="pr-stat">Oturum ' + ot.no + '</span>' : '<span class="pr-stat">Serbest</span>') +
         (p.seviye === 3 ? '<span class="rozet ok">Biliyor ✓</span>' : p.seviye === 2 ? '<span class="rozet bek">Kısmen</span>' : p.seviye === 1 ? '<span class="rozet red">Henüz değil</span>' : '') +
         (p.rozet ? '<span class="rozet" style="background:#fef3c7;color:#92400e">★ ' + hx(p.rozet) + '</span>' : '') +
         (p.puan != null ? '<span class="rozet" style="background:#e0e7ff;color:#3730a3">Puan ' + p.puan + '/100</span>' : '') + '</div>' +
         '<h3>' + hx(p.baslik) + '</h3>' +
         '<small style="color:var(--mut,#667)">' + trTarih(String(p.olusturma || '').slice(0, 10)) + (p.dosya_adi ? ' · ' + hx(p.dosya_adi) : '') + '</small>' +
-        stats + oynatBtn + degForm + '</article>';
+        stats + ortakH + oynatBtn + degForm + '</article>';
     }).join('');
     return '<p class="note">Öğrencilerin portfolyolarına yüklediği Scratch (.sb3) ve Tinkercad projelerini burada inceleyebilir, indirebilir ve tek tıkla <b>Kazanım (1–3) + Rozet + Geri Bildirim</b> verebilirsin. Değerlendirdiğin oturum öğrencinin karnesine otomatik işlenir.</p>' +
       filtre + (kartlar ? '<div class="pr-grid">' + kartlar + '</div>' : '<p class="pbos">Bu filtreye uyan proje yok.</p>');
@@ -1434,8 +1443,9 @@ function initSinif() {
       var po = (V.projeler || []).find(function (x) { return x.id === id; });
       if (!po || !window.ScOynat) return;
       var ogO = (V.ogrenciler || []).find(function (x) { return x.id === po.ogrenci_id; });
+      var ogP = (V.ogrenciler || []).find(function (x) { return x.id === ortagi(V.ortaklar, po.id); });
       window.ScOynat.ac({
-        baslik: po.baslik, ogrenci: ogO ? ogrAd(ogO) : '',
+        baslik: po.baslik, ogrenci: (ogO ? ogrAd(ogO) : '') + (ogP ? ' ve ' + ogrAd(ogP) : ''),
         mevcut: { seviye: po.seviye, not: po.ogretmen_notu, rozet: po.rozet, puan: po.puan },
         getir: function () {
           return sb.from('ogrenci_proje_dosya').select('icerik_b64').eq('proje_id', id).maybeSingle()
@@ -1458,6 +1468,13 @@ function initSinif() {
         } : null
       });
       return;
+    } else if (a === 'ortak-yanit') {
+      var evet = b.dataset.izin === '1';
+      is = sb.rpc('ogt_ortak_yanitla', { p_idler: [id], p_onay: evet }).then(function (r) {
+        if (r.error) throw r.error;
+        mesaj = evet ? 'Onaylandı ✓ Proje artık iki öğrencinin.' : 'Reddedildi. Proje yalnız yükleyen öğrencinin.';
+        if (typeof daYanSayGetir === 'function') daYanSayGetir();
+      });
     } else if (a === 'pr-degerlendir') {
       var svEl = kok.querySelector('select[data-pr-sv="' + id + '"]');
       var rzEl = kok.querySelector('select[data-pr-rz="' + id + '"]');
@@ -1766,10 +1783,13 @@ function initRapor() {
         parca(sIds, function (p) { return sec(sb.from('yoklamalar').select('id, sube_id, tarih').in('sube_id', p)); }),
         parca(sIds, function (p) {
           return sec(sb.from('ogrenci_projeleri').select('id, ogrenci_id, sube_id, oturum_id, rozet').in('sube_id', p)).catch(function () { return []; });
+        }),
+        parca(sIds, function (p) {
+          return sec(sb.from('proje_ortaklari').select('id, proje_id, ogrenci_id, durum').in('sube_id', p)).catch(function () { return []; }); // 37
         })
       ]);
     }).then(function (a) {
-      V.ogrenciler = a[1]; V.yoklamalar = a[2]; V.projeler = a[3] || [];
+      V.ogrenciler = a[1]; V.yoklamalar = a[2]; V.projeler = a[3] || []; V.ortaklar = ortakHarita(a[4]);
       var yIds = V.yoklamalar.map(function (y) { return y.id; }), oIds = V.ogrenciler.map(function (o) { return o.id; });
       return Promise.all([
         parca(yIds, function (p) { return sec(sb.from('yoklama_kayit').select('yoklama_id, ogrenci_id, durum, katilim').in('yoklama_id', p)); }),
@@ -1822,6 +1842,8 @@ function initRapor() {
       var g = R.ogrenci[p.ogrenci_id]; if (!g) return;
       g.prj++; R.prj++;
       if (p.rozet) g.rozet++;
+      var h = R.ogrenci[ortagi(V.ortaklar, p.id)]; // onaylı ortak: onun karnesinde de sayılır, toplamda tek proje
+      if (h) { h.prj++; if (p.rozet) h.rozet++; }
     });
     return R;
   }

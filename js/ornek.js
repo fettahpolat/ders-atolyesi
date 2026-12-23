@@ -3,6 +3,7 @@
    üstünden izin verir ya da reddeder. İzin konu başınadır: o konunun bütün örnek dosyaları birlikte açılır.
    Kuralı veritabanı uygular; dosya öğrenciye yalnız ogr_ornek_indir ile, izin varsa gelir.
    - daOrnek():         konu sayfası ([data-ornek] düğmeleri, #ornek-durum kutusu)
+   - daIstekKutusu(ayar): öğretmenin istek kutusu (bekleyenler, son yanıtlananlar); js/ortak.js de kullanır
    - daOrnekIstekler(): mesajlar.html (#ornek-istek kutusu)
    SQL 36 yoksa sayfa eskisi gibi kalır (dosya bağlantıları olduğu gibi çalışır). */
 function daOrnekYok(e) { return !!e && (e.code === 'PGRST202' || /Could not find the function/i.test(e.message || '')); }
@@ -125,9 +126,11 @@ function daOrnek() {
   }, 10000);
 }
 
-/* ---------- Öğretmen: indirme izni istekleri (mesajlar.html üstü) */
-function daOrnekIstekler() {
-  var kok = document.getElementById('ornek-istek'); if (!kok) return;
+/* ---------- Öğretmen: istek kutusu (mesajlar.html üstü)
+   ayar: kutu (öğe id'si), liste / yanitla (RPC adları), yanitArg(idler, evet) → RPC girdisi, baslik, not, alt(x) → satırın
+   küçük yazısı, isteğe bağlı kim(x) (kalın yazı) ve bag(x) → {ad, href}, ver / hepsi / kaldir (düğmeler), verildi(x) / yok (son yanıtlananların durumu), zil(bekleyen sayısı) */
+function daIstekKutusu(ayar) {
+  var kok = document.getElementById(ayar.kutu); if (!kok) return;
   var V = { bekleyen: [], son: [] }, acik = false, mesgul = false, hata = '', son = '', dur = false;
 
   function zaman(z) {
@@ -136,7 +139,8 @@ function daOrnekIstekler() {
       d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
   }
   function satir(x, dugmeler) {
-    return '<li><span class="oi-kim"><b>' + daHx(x.ad) + '</b><small>' + daHx(x.no + '. hafta · ' + x.konu) + ' · ' + daHx(zaman(x.zaman)) + '</small></span>' + dugmeler + '</li>';
+    var l = ayar.bag && ayar.bag(x);
+    return '<li><span class="oi-kim"><b>' + daHx(ayar.kim ? ayar.kim(x) : x.ad) + '</b><small>' + daHx(ayar.alt(x)) + ' · ' + daHx(zaman(x.zaman)) + '</small></span>' + (l ? '<a class="btn" href="' + daHx(l.href) + '">' + l.ad + '</a>' : '') + dugmeler + '</li>';
   }
   function btn(id, izin, ad, ana) {
     return '<button type="button" class="btn' + (ana ? ' primary' : '') + '" data-oi="' + daHx(id) + '" data-izin="' + (izin ? 1 : 0) + '"' + (mesgul ? ' disabled' : '') + '>' + ad + '</button>';
@@ -147,42 +151,55 @@ function daOrnekIstekler() {
     if (kok.hidden) { kok.innerHTML = ''; return; }
     var subeler = [];
     B.forEach(function (x) { if (subeler.indexOf(x.sube_id) < 0) subeler.push(x.sube_id); });
-    kok.innerHTML = '<h2>Örnek dosya indirme istekleri' + (B.length ? ' <em class="oi-say">' + B.length + '</em>' : '') + '</h2>' +
-      (B.length ? '<p class="note">İzin verince öğrenci yalnız o haftanın Scratch örneklerini indirebilir.</p>' : '<p class="note">Bekleyen istek yok.</p>') +
+    kok.innerHTML = '<h2>' + ayar.baslik + (B.length ? ' <em class="oi-say">' + B.length + '</em>' : '') + '</h2>' +
+      (B.length ? '<p class="note">' + ayar.not + '</p>' : '<p class="note">Bekleyen istek yok.</p>') +
       subeler.map(function (id) {
         var l = B.filter(function (x) { return x.sube_id === id; });
         return '<div class="oi-sube"><div class="oi-ust"><b>' + daHx(l[0].sube_ad) + '</b>' +
-          (l.length > 1 ? btn(l.map(function (x) { return x.id; }).join(','), true, 'Hepsine izin ver (' + l.length + ')') : '') + '</div><ul class="oi-liste">' +
-          l.map(function (x) { return satir(x, '<span class="oi-dug">' + btn(x.id, true, 'İzin ver', true) + btn(x.id, false, 'Reddet') + '</span>'); }).join('') + '</ul></div>';
+          (l.length > 1 ? btn(l.map(function (x) { return x.id; }).join(','), true, ayar.hepsi + ' (' + l.length + ')') : '') + '</div><ul class="oi-liste">' +
+          l.map(function (x) { return satir(x, '<span class="oi-dug">' + btn(x.id, true, ayar.ver, true) + btn(x.id, false, 'Reddet') + '</span>'); }).join('') + '</ul></div>';
       }).join('') +
       (L.length ? '<details class="oi-son"' + (acik ? ' open' : '') + '><summary>Son yanıtladıkların (' + L.length + ')</summary><ul class="oi-liste">' +
         L.map(function (x) {
-          return satir(x, '<span class="oi-dug"><small class="oi-durum">' + (x.durum === 'izinli' ? (x.indirme ? 'İzin verildi, indirdi' : 'İzin verildi') : 'İzin yok') + '</small>' +
-            (x.durum === 'izinli' ? btn(x.id, false, 'İzni kaldır') : btn(x.id, true, 'İzin ver')) + '</span>');
+          return satir(x, '<span class="oi-dug"><small class="oi-durum">' + (x.durum === 'reddedildi' ? ayar.yok : ayar.verildi(x)) + '</small>' +
+            (x.durum === 'reddedildi' ? btn(x.id, true, ayar.ver) : btn(x.id, false, ayar.kaldir)) + '</span>');
         }).join('') + '</ul></details>' : '') +
       (hata ? '<p class="ornek-hata">' + daHx(hata) + '</p>' : '');
   }
   function getir(zorla) {
     if (dur || (mesgul && !zorla) || !(window.DA && DA.hazir && DA.ben) || (DA.profil && DA.profil._oniz)) return Promise.resolve();
-    return daSupa().then(function (sb) { return sb.rpc('ogt_ornek_istekler'); }).then(function (r) {
+    return daSupa().then(function (sb) { return sb.rpc(ayar.liste); }).then(function (r) {
       if (r.error) { if (daOrnekYok(r.error)) dur = true; return; }
       if (mesgul && !zorla) return;
       var iz = JSON.stringify(r.data);
       if (iz === son && !zorla) return;
       son = iz; V = { bekleyen: (r.data && r.data.bekleyen) || [], son: (r.data && r.data.son) || [] };
       ciz();
-      if (typeof daZilOrnek === 'function') daZilOrnek(V.bekleyen.length);
+      ayar.zil(V.bekleyen.length);
     }).catch(function () {});
   }
   kok.addEventListener('toggle', function (e) { if (e.target.classList.contains('oi-son')) acik = e.target.open; }, true);
   kok.addEventListener('click', function (e) {
     var b = e.target.closest('[data-oi]'); if (!b || mesgul) return;
     mesgul = true; hata = ''; ciz();
-    daSupa().then(function (sb) { return sb.rpc('ogt_ornek_yanitla', { p_idler: b.dataset.oi.split(','), p_izin: b.dataset.izin === '1' }); }).then(function (r) {
+    daSupa().then(function (sb) { return sb.rpc(ayar.yanitla, ayar.yanitArg(b.dataset.oi.split(','), b.dataset.izin === '1')); }).then(function (r) {
       if (r.error) throw r.error;
     }).catch(function (er) { hata = daOrnekHata(er); }).then(function () { return getir(true); }).then(function () { mesgul = false; ciz(); });
   });
   document.addEventListener('dahazir', function () { getir(); });
   getir();
   setInterval(function () { if (!document.hidden) getir(); }, 10000);
+}
+
+/* Örnek dosya indirme izni istekleri (SQL 36) */
+function daOrnekIstekler() {
+  daIstekKutusu({
+    kutu: 'ornek-istek', liste: 'ogt_ornek_istekler', yanitla: 'ogt_ornek_yanitla',
+    yanitArg: function (idler, evet) { return { p_idler: idler, p_izin: evet }; },
+    baslik: 'Örnek dosya indirme istekleri', not: 'İzin verince öğrenci yalnız o haftanın Scratch örneklerini indirebilir.',
+    alt: function (x) { return x.no + '. hafta · ' + x.konu; },
+    ver: 'İzin ver', hepsi: 'Hepsine izin ver', kaldir: 'İzni kaldır',
+    verildi: function (x) { return x.indirme ? 'İzin verildi, indirdi' : 'İzin verildi'; }, yok: 'İzin yok',
+    zil: function (n) { if (typeof daZilIstek === 'function') daZilIstek('ornek', n); }
+  });
 }

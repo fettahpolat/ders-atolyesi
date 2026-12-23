@@ -132,7 +132,7 @@ function initDenetim() {
     h += '<section class="pkart"><h3>Kazanımlar</h3>' + ((d.kazanimlar || []).length ? '<ul class="dn-liste">' + d.kazanimlar.map(function (k) {
       return '<li>' + k.oturum + '. ' + hx(k.baslik) + ' · <b>' + hx(SEV[k.seviye] || k.seviye) + '</b></li>'; }).join('') + '</ul>' : '<p class="pbos">Henüz kazanım girilmedi.</p>') + '</section>';
     h += '<section class="pkart"><h3>Projeler</h3>' + ((d.projeler || []).length ? '<ul class="dn-liste">' + d.projeler.map(function (p) {
-      return '<li><b>' + hx(p.baslik) + '</b>' + (p.tur ? ' · ' + hx(p.tur) : '') + (p.seviye ? ' · ' + hx(SEV[p.seviye] || '') : '') + (p.rozet ? ' · ' + hx(p.rozet) : '') +
+      return '<li><b>' + hx(p.baslik) + '</b>' + (p.ortak ? ' · arkadaşıyla (ortak proje)' : '') + (p.tur ? ' · ' + hx(p.tur) : '') + (p.seviye ? ' · ' + hx(SEV[p.seviye] || '') : '') + (p.rozet ? ' · ' + hx(p.rozet) : '') +
         (p.link && /^https?:\/\//.test(p.link) ? ' · <a href="' + hx(p.link) + '" target="_blank" rel="noopener">bağlantı</a>' : '') +
         (p.ogretmen_notu ? '<br><small class="note">Öğretmen notu: ' + hx(p.ogretmen_notu) + '</small>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="pbos">Proje yok.</p>') + '</section>';
     h += '<section class="pkart"><h3>Ödevler</h3>' + ((d.odevler || []).length ? '<ul class="dn-liste">' + d.odevler.map(function (o) {

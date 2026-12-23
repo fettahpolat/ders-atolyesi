@@ -119,7 +119,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/33_ogrenci_konu_kaynaklari.sql` | **Canlıda** (2026-12-22, Fettah'ın onayıyla). Öğretmenin konu kaynakları öğrencinin konu sayfasında: `ogr_konu_kaynaklari` (öğrenci jetonu), `ogt_ogrenci_konu_kaynaklari` (öğrenci görünümü), sunucu işlevi için `ogr_kaynak_dosya` / `ogt_kaynak_dosya`; iç `kaynak_ogrenciye_acik`, `konu_kaynaklari_ogrenci`. Tablo değişmez, yalnız işlev eklenir (6.18.1) |
 | `supabase/functions/mufredat-dosya/index.ts` | **Yayında** (2026-12-22, 33 ile birlikte, `verify_jwt` kapalı). Sunucu işlevi (Deno, `verify_jwt` kapalı): yüklenen resim/videoya 1 saatlik imzalı bağlantı; kuralı 33'teki RPC'ler denetler (6.18.1) |
 | `supabase/36_ornek_dosya_izni.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Örnek Scratch dosyası öğretmen izniyle iner: tablolar `ornek_dosyalar` (dosyanın kendisi), `ornek_konu` (hangi konunun dosyası), `ornek_izinleri` (öğrenci × konu), hepsi yalnız RPC; öğrenci `ogr_ornek_durum`, `ogr_ornek_iste`, `ogr_ornek_indir`; personel `ogt_ornek_sayi`, `ogt_ornek_istekler`, `ogt_ornek_yanitla`, `ogt_ornek_indir`; iç `ornek_oturum`. Dosyaları yükleyen SQL gizli klasörde (6.25) |
-| `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), `mesajlar.html` üstündeki istek kutusu (`daOrnekIstekler`) |
+| `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), öğretmenin istek kutusu (`daIstekKutusu`, 37 de kullanır), `mesajlar.html` üstündeki örnek istekleri (`daOrnekIstekler`) |
+| `supabase/37_proje_ortagi.sql` | Yazıldı (2026-12-23), **canlıya Fettah'ın onayıyla** uygulanır. Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
+| `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -367,6 +369,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `mufredat_kaynaklari` | Konu kaynağı (30): ders, konu (`oturum_id` ya da ek hafta için `hafta_anahtar`, ikisinden biri), `ekleyen`, `herkes`, `tur` (video/resim/site/uygulama/youtube), `baslik`, `url` (http/https) ya da `dosya_yolu` (`mufredat` kovasında `<ekleyen>/<uuid>.<uzantı>`), `dosya_tur`, `boyut`. Yalnız RPC |
 | `konu_islendi` | İşledim tiki (30): şube × konu (`oturum_id` ya da `hafta_anahtar`), `isaretleyen`, `zaman`; yoklama ve kazanımdan ayrı. Yalnız RPC |
 | `ornek_dosyalar`, `ornek_konu`, `ornek_izinleri` | Örnek Scratch dosyaları ve indirme izinleri (36): dosya adı + içerik + sha256; konu kodu × dosya; öğrenci × oturum tekil, durum bekliyor/izinli/reddedildi, istek ve yanıt zamanı, `yanitlayan`, `indirme` sayısı. Doğrudan erişim yok, yalnız RPC |
+| `proje_ortaklari` | Arkadaşla yapılan proje (37): proje (tekil) × seçilen arkadaş, `sube_id`, durum bekliyor/onayli/reddedildi, istek ve yanıt zamanı, `yanitlayan`. Personel yalnız okur (onaylıyı şubeyi gören, bekleyeni ve reddi şubenin öğretmeni); yazma yalnız RPC |
 | `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
 | `yedek_ogrenciler` | Şubenin bekleme listesi (23): ad soyad, doğum, veli tel, not, durum bekliyor/alindi/vazgecti, alınınca `ogrenci_id`. Yalnız RPC |
 | `sinavlar`, `sinav_puanlari` | Şube sınavı (23): ad, tarih, en yüksek puan, isteğe bağlı konu (oturum), aktif; öğrenci × sınav puanı ya da `girmedi`. Yalnız RPC |
@@ -559,7 +562,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `36` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -1833,6 +1836,34 @@ Fettah'ın isteği (2026-12-23): Kodlama ve Robotik'te öğrenci konunun örnek 
   10 şube, 132 öğrenci, 10 yoklama aynen. Geri alınan canlı denemede öğrenci izinsiz indiremedi, istek öğretmenine gitti, başka
   personel yanıtlayamadı, izinden sonra dosya birebir indi.
 
+### 6.26 Arkadaşla yapılan proje, öğretmen onayıyla (37, `js/ortak.js`, `js/ogrenci.js`, `js/sinif.js`)
+
+Fettah'ın isteği (2026-12-23): öğrenci aynı hafta içinde projeyi arkadaşıyla yapabilir; yüklediği projede arkadaşının ismini
+seçip onay için öğretmene gönderir.
+
+- **Öğrenci**: yükleme formunda "Bu projeyi kiminle yaptın?" (Tek başıma yaptım / arkadaş adı); Portfolyo Galerim kartında ve
+  proje sayfasında **Arkadaşımla yaptım**. Yalnız kendi şubesinin aktif öğrencilerinden **bir** arkadaş; liste Sınıf
+  Arkadaşlarım'daki adlardan fazlasını göstermez. Beklerken **Vazgeç**, reddedilince 5 dakika sonra **Yeniden gönder** (başka
+  arkadaşla da olur). "Aynı hafta" = projenin ilk kaydından sonra **7 gün**. Gün ve bekleme süresi yalnız SQL'deki
+  `proje_ortak_ayar()` işlevinden değişir. Sayfa beklerken 20 saniyede bir sorar; açık oynatıcı ve atölye yeniden yüklenmez.
+- **Onaya kadar** arkadaş hiçbir şey görmez, proje yalnız yükleyenindir. **Onaylanınca** proje arkadaşın galerisinde ve Scratch
+  Sayfam'da "Ortak" görünür: oynatır, indirir; değiştiremez, silemez, not yazamaz. Puan, öğretmen notu ve rozet projenindir,
+  ikisi de görür. Yükleyen projeyi silerse arkadaşından da silinir (silerken uyarılır).
+- **Kazanım**: projeye verilen seviye iki öğrenciye de işlenir (değerlendirme önceyse onay anında). Arkadaşın kendi aldığı daha
+  yüksek seviye düşmez; seviyesi projeden geldiyse projenin yeni seviyesini izler (`ortak_kazanim_isle`).
+- **Reddedilirse** proje olduğu gibi yalnız yükleyenin kalır. Öğretmen onayı sonradan kaldırabilir; proje arkadaştan gider,
+  o güne kadar işlenen kazanım kalır (Konu kazanımı ekranından düzeltilir).
+- **Öğretmen**: zil ve "Öğrenci mesajları" sayacı bekleyenleri sayar (`DA_ZIL_ISTEK`, site.js: yeni istek türü buraya bir satır
+  eklenir). `mesajlar.html` üstünde "Arkadaşla yapılan projeler" kutusu (6.25 ile aynı kutu, `daIstekKutusu`): Projeyi gör, Onayla,
+  Reddet, Hepsini onayla, Onayı kaldır. Portfolyolar kartında da Onayla / Reddet; onaylıda "+ arkadaş adı", öğrenci süzgeci
+  ortağı da bulur. Bekleyeni yalnız şubenin öğretmeni görür ve yanıtlar.
+- **Raporlar**: ortak proje iki öğrencinin karnesinde de sayılır, şube toplamında bir kez. Denetim ekranında "ortak proje" yazar.
+- **37 yokken** hiçbir yerde görünmez, sayfalar eskisi gibi çalışır.
+- Deneme (2026-12-23): yerel Postgres 16'da 01–36 üstüne 37 iki kez; 52 kontrol (başka sınıftan, pasif, kendisi, başkasının
+  projesi, uydurma ve süresi biten jeton, 7 gün sonrası, başka öğretmen, zümre başkanı, onaysız hesap reddedilir; onaysız
+  indirme yok; ortak yazamaz, silemez; kazanım kuralları). Yerel veritabanına bağlı taklit sayfada öğrenci 26, öğretmen 13
+  kontrol; örnek dosya kutusunun 23 kontrolü yeniden geçti. Gerçek tarayıcıda girişli denenmedi.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -1857,6 +1888,8 @@ Fettah'ın isteği (2026-12-23): Kodlama ve Robotik'te öğrenci konunun örnek 
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- Arkadaşla yapılan proje (37, 6.26): SQL canlıya Fettah'ın onayını bekliyor. Gerçek tarayıcıda öğrenci ve öğretmen girişiyle denenmedi.
 
 - Öğrenci süre uzatma (35, 6.19): canlıda. Gerçek tarayıcıda öğrenci girişiyle henüz denenmedi (sahte DOM ile 17 kontrol,
   veritabanı işlevleri canlıda denendi).
@@ -1931,6 +1964,11 @@ Fettah'ın isteği (2026-12-23): Kodlama ve Robotik'te öğrenci konunun örnek 
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **Arkadaşla yapılan proje, öğretmen onayıyla** (Fettah'ın isteği; yeni `supabase/37_proje_ortagi.sql` (canlıya
+  onayla), yeni `js/ortak.js`, `js/ogrenci.js`, `js/sinif.js`, `js/ornek.js` `daIstekKutusu`, `js/site.js` `DA_ZIL_ISTEK`,
+  `js/denetim.js`, `kaynak/build.py`, `css/site.css`): öğrenci projesini birlikte yaptığı arkadaşını seçer, öğretmen onaylarsa
+  proje ikisinin olur (6.26).
 
 - **2026-12-23** · **Örnek Scratch dosyası öğretmen izniyle iner** (Fettah'ın isteği; yeni `supabase/36_ornek_dosya_izni.sql`
   (canlıda), yeni `js/ornek.js`, `kaynak/build.py` `ornek_btn`, `ornek_panel`, `js/site.js` zil, `css/site.css`): öğrenci konu

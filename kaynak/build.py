@@ -1804,12 +1804,13 @@ def build_mesajlar():
     body = f"""{header(0, [("Panel", "panel.html"), ("Öğrenci mesajları", None)])}
 <main class="wrap hesap">
   {YUK('ms-yuk')}
+  <section class="pkart ornek-istek" id="ortak-istek" aria-live="polite" hidden></section>
   <section class="pkart ornek-istek" id="ornek-istek" aria-live="polite" hidden></section>
   <div id="ms" hidden></div>
 </main>
 {FOOT}"""
     return page("Öğrenci mesajları", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/mesaj.js"></script><script>initMesajlar();</script><script src="js/ornek.js"></script><script>daOrnekIstekler();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/mesaj.js"></script><script>initMesajlar();</script><script src="js/ornek.js"></script><script src="js/ortak.js"></script><script>daOrtakIstekler(); daOrnekIstekler();</script>')
 
 def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html="", ek_js=""):
     body = f"""{header(0, crumbs)}
@@ -1908,7 +1909,7 @@ def build_portfolyo():
 </main>
 {FOOT}"""
     return page("Öğrenci Profili & Scratch Portfolyosu", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/ogrenci.js"></script><script src="js/sc-degerlendir.js"></script><script>initOgrenci();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/ortak.js"></script><script src="js/ogrenci.js"></script><script src="js/sc-degerlendir.js"></script><script>initOgrenci();</script>')
 
 def build_scratch():
     """Ogretmenin ogrenciden bagimsiz Scratch atolyesi (js/site.js initScratchOgretmen).
@@ -2539,7 +2540,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/kaynak.js", "js/ornek.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
