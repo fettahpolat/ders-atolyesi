@@ -297,7 +297,7 @@
     kutu: function (K, set) {
       var l = karistir(sorular(set)).slice(0, EN_COK), kalan = l.length;
       K.kur(l.length);
-      K.alan.innerHTML = '<p class="oy-yonerge">Bir kutu seç.</p><div class="oy-kutular">' + l.map(function (q, n) {
+      K.alan.innerHTML = '<p class="oy-yonerge">Bir kutu seç.</p><div class="oy-kutular" style="--s:' + (l.length < 5 ? l.length : l.length < 7 ? 3 : l.length < 9 ? 4 : 5) + '">' + l.map(function (q, n) {
         return '<button type="button" class="oy-kutu r' + (n % 5) + '" data-kutu="' + n + '"><span>' + (n + 1) + '</span></button>'; }).join('') + '</div>' +
         '<div class="oy-pencere" data-pencere role="dialog" aria-label="Kutunun sorusu" hidden><div class="oy-pencere-ic"></div></div>';
       var p = K.alan.querySelector('[data-pencere]'), sec = null;
