@@ -76,6 +76,33 @@ def yol_duzelt(gui):
     return gui
 
 
+# Hiçbir dilde çevirisi olmayan (Scratch'in yeni eklediği) yazılar: Türkçe varsayılan
+TR_EKSIK = {
+    'gui.sharedMessages.loadFromComputerTitle': 'Bilgisayarından yükle',
+    'gui.sharedMessages.replaceProjectWarning': 'Şu anki projenin yerine bu dosya açılsın mı?',
+    'gui.aria.clearButton': 'Temizle',
+    'gui.aria.startProjectButton': 'Projeyi başlat',
+    'gui.aria.stopProjectButton': 'Projeyi durdur',
+    'gui.aria.aboutMenu': 'Hakkında menüsü',
+    'gui.aria.accountMenu': 'Hesap menüsü',
+    'gui.aria.editMenu': 'Düzenle menüsü',
+    'gui.aria.fileMenu': 'Dosya menüsü',
+    'gui.aria.languageMenu': 'Dil menüsü',
+    'gui.aria.modeMenu': 'Kip menüsü',
+    'gui.aria.settingsMenu': 'Ayarlar menüsü',
+}
+
+
+def turkce_eksik(gui):
+    n = 0
+    for k, tr in TR_EKSIK.items():
+        m = re.search(r'id:"%s",defaultMessage:"[^"]*"' % re.escape(k), gui)
+        if m:
+            gui = gui[:m.start()] + 'id:"%s",defaultMessage:%s' % (k, json.dumps(tr, ensure_ascii=False)) + gui[m.end():]
+            n += 1
+    return gui, n
+
+
 def kutuphaneden_cikar(s):
     """JSON.parse('[...]') kütüphanelerinden markalı kukla ve kılıkları çıkarır."""
     sil = []
@@ -125,6 +152,10 @@ def main(kaynak):
         n += bolge.count(eski)
         bolge = bolge.replace(eski, 'rotationCenterX:48,rotationCenterY:58')
     gui = gui[:a] + bolge + gui[b:]
+    # Varsayılan kuklanın adı (Türkçede çevirisi yok, "Sprite1" görünüyordu): Robi
+    k = 'name:t(n.sprite,{index:1})'
+    assert gui.count(k) == 1, 'varsayılan kukla adı bulunamadı'
+    gui = gui.replace(k, 'name:"Robi"')
     print('varsayılan proje: Robi kılıkları,', n, 'döndürme merkezi')
 
     # 2) Kütüphaneden markalı karakterler
@@ -143,6 +174,13 @@ def main(kaynak):
     # 3c) Kök yolları göreli (fetch-worker, mediapipe) + işçi yüklenemezse fetch'e düş
     gui = yol_duzelt(gui)
     print('yol düzeltmesi: fetch-worker ve mediapipe göreli')
+    # 3d) Çevirisi olmayan yazılar Türkçe
+    gui, n = turkce_eksik(gui)
+    print('Türkçe eksik yazı:', n)
+    # 3e) Sırt Çantası Scratch hesabı ister, bizde çalışmaz: gizle
+    k = 'canEditTitle:!0,backpackVisible:!0,'
+    assert gui.count(k) == 1, 'sırt çantası ayarı bulunamadı'
+    gui = gui.replace(k, 'canEditTitle:!0,backpackVisible:!1,')
 
     # 4) Logoya tıklayınca scratch.mit.edu yerine hiçbir yere gitmesin (index.html de yakalar)
     if os.path.isdir(HEDEF):

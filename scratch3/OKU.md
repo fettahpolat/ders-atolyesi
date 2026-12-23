@@ -28,3 +28,14 @@ Hazır kukla, dekor ve seslerin görselleri çalışırken Scratch'in kendi sunu
   dinleyicisi eklendi (`kaynak/scratch3_hazirla.py` → `yol_duzelt`). Yüz algılama eklentisinin mediapipe yolu da göreli.
 - `index.html`: dil adreste yoksa Türkçe (`?locale=tr`); Scratch sitesine bağlı Paylaş / Proje Sayfası / hesap
   düğmeleri gizli; `?tani=1` yalnız WebGL'i olmayan deneme tarayıcısı için uyarıyı gizler.
+
+## 2026-12-23 deneme oyunu sonrası
+- Sitede bir deneme oyunu kuruldu (kütüphaneden Elma kuklası, Mavi Gökyüzü dekoru, Coin sesi; yeşil bayrak + sürekli
+  tekrarla + adım git + dön + değişken). Bloklar sürüklenip birleşti, bayrakla çalıştı, değişken arttı, "Bilgisayarına
+  kaydet" dosyayı indirdi.
+- Hiçbir dilde çevirisi olmayan yazılar Türkçe yapıldı (`TR_EKSIK`): "Bilgisayarından yükle", proje değiştirme uyarısı
+  ve ekran okuyucu etiketleri.
+- Sırt Çantası (Scratch hesabı ister) kapatıldı (`backpackVisible:!1`).
+- Varsayılan kuklanın adı "Sprite1" yerine "Robi".
+- Not: WebGL'i olmayan deneme tarayıcısında çizici olmadığı için sürekli döngüler kare beklemeden çok hızlı döner
+  (Scratch'in kendi davranışı); WebGL'li normal bilgisayarda olmaz.

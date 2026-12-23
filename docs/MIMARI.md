@@ -1024,6 +1024,10 @@ yoksa Öğrenciler.
   (`scratch3_hazirla.py`) yolu göreli yapar ve işçi yüklenemezse işleri normal fetch'e düşürür. `index.html` dili
   Türkçe açar (`?locale=tr`), Paylaş / Proje Sayfası / hesap düğmelerini gizler; `?tani=1` deneme tarayıcısında
   WebGL uyarısını gizler (yalnız tanı için).
+- **2026-12-23 deneme oyunu**: sitede kütüphane kuklası + dekor + ses, sürüklenen bloklar, yeşil bayrak, değişken ve
+  "Bilgisayarına kaydet" denendi, çalıştı. Ardından: çevirisi hiç olmayan yazılar Türkçe (`TR_EKSIK`, ör. "Bilgisayarından
+  yükle"), Sırt Çantası kapalı (Scratch hesabı ister), varsayılan kukla adı "Robi". WebGL'siz tarayıcıda çizici yok,
+  sürekli döngüler kare beklemez (yalnız deneme ortamında). `gui.js?v=20261223b`.
 - **Bilinen sınırlar**: düzenleyici ~17 MB `gui.js` + parçalar (toplam ~70 MB klasör, ilk açılış yavaş); hazır
   kukla/dekor/ses görselleri çalışırken `assets.scratch.mit.edu`'dan gelir (belediye ağında engellenirse kütüphane
   boş görünür); çalışma tarayıcıda kendiliğinden saklanmaz; gerçek tarayıcıda ve telefonda henüz denenmedi.
