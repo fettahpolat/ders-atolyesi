@@ -13,10 +13,13 @@ SITE = {
     "owner": "Fettah Polat",      # sitede gorunmuyor, ic kayit
     # Altbilginin hazır yazısı. Logo, yazı ve bağlantılar panelden gelir (Yazılım
     # geliştirici > Altbilgi, docs/MIMARI.md 6.23); kayıt yoksa yalnız bu yazı görünür.
-    "subtitle": "Çocuk Üniversitesi ve Bilgi Evleri",
-    "logo_mark": "assets/cocuk-universitesi-mark.png",
-    "logo_color": "#004891",
-    "logo_alt": "Çocuk Üniversitesi",
+    # Kurum adı yazılmaz (Fettah, 2026-12-23). js/site.js DA_ALTBILGI_HAZIR ile aynı kalmalı.
+    "subtitle": "Ders Atölyesi",
+    # Sitenin kendi logosu (docs/MIMARI.md 6.24). Eskisine dönmek için iki satır da
+    # "assets/cocuk-universitesi-mark.png" yapılır.
+    "logo_mark": "assets/logo/ders-atolyesi-simge.svg",        # açık zemin
+    "logo_koyu": "assets/logo/ders-atolyesi-simge-acik.svg",   # koyu zemin (sol menü)
+    "logo_alt": "Ders Atölyesi",
     # Supabase baglantisi (ikisi de herkese acik bilgilerdir; gizli anahtar
     # buraya ASLA yazilmaz). Bos ise ogretmen girisi kapali kalir.
     "supabase_url": "https://ncinqbhxxrqsgsebanjm.supabase.co",

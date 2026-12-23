@@ -544,7 +544,7 @@ function daYanCiz() {
     (kim === 'ogretmen' ? (DA.profil && DA.profil._rolAd ? daHx(DA.profil._rolAd) : 'Öğretmen') : (ozet && ozet.kurum ? daHx(ozet.kurum) : 'Öğrenci')) +
     '</small></span>' + (kim === 'ogretmen' ? '</a>' : '</div>') + (gor ? '<button type="button" class="yan-oge yan-cik" data-yan-cikis="gorunum">' + daIkon('cikis') + '<span>Görünümü kapat</span></button></div>'
       : '<button type="button" class="yan-oge yan-cik" data-yan-cikis="' + kim + '">' + daIkon('cikis') + '<span>Çıkış yap</span></button></div>');
-  var logo = document.querySelector('header.top .brand');
+  var limg = document.querySelector('header.top .brand img');
   var yan = document.getElementById('da-yan');
   if (!yan) {
     yan = document.createElement('aside'); yan.id = 'da-yan'; yan.className = 'yan'; yan.setAttribute('aria-label', 'Ana menü');
@@ -583,7 +583,7 @@ function daYanCiz() {
     });
     document.body.classList.add('yanli');
   }
-  yan.innerHTML = '<a class="yan-marka" href="' + kok + 'index.html">' + (logo && logo.querySelector('img') ? '<img src="' + logo.querySelector('img').getAttribute('src') + '" alt="">' : '') +
+  yan.innerHTML = '<a class="yan-marka" href="' + kok + 'index.html">' + (limg ? '<img src="' + daHx(limg.getAttribute('data-koyu') || limg.getAttribute('src')) + '" alt="">' : '') +
     '<span><b>Ders Atölyesi</b></span></a><nav class="yan-nav">' + h + '</nav>' + alt;
   daYanSay(DA_YAN.sayac);
 }
@@ -991,7 +991,7 @@ function daHx(s) {
    yerine geçer. Kayıt yoksa, tablo yoksa ya da ağ yoksa sayfadaki hazır altbilgi (logosuz) kalır.
    localStorage 'da_altbilgi' = {t, v}: sayfa açılınca hemen çizilir, 10 dakikada bir yeniden okunur.
    Bütün değerler çizilirken yeniden denetlenir (daHx, dosya adı ve adres kalıbı); hiçbiri HTML sayılmaz. */
-var DA_ALTBILGI_HAZIR = 'Çocuk Üniversitesi ve Bilgi Evleri';
+var DA_ALTBILGI_HAZIR = 'Ders Atölyesi';
 var DA_ALTBILGI_SUTUN = 'goster,logo,logo_ad,logo_boy,logo_url,metin,baglantilar,guncellendi';
 function daAltbilgiAdres(u) {
   return typeof u === 'string' && u.length <= 500 &&

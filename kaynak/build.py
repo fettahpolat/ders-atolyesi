@@ -36,6 +36,13 @@ def slug(s):
 
 # ------------------------------------------------------------------ SAYFA KABI
 
+def simge(p=""):
+    """Sekme ve ana ekran simgesi (docs/MIMARI.md 6.24)."""
+    y = f"{p}assets/logo/ders-atolyesi"
+    return (f'<link rel="icon" type="image/svg+xml" href="{y}-karo.svg">\n'
+            f'<link rel="icon" type="image/png" sizes="32x32" href="{y}-32.png">\n'
+            f'<link rel="apple-touch-icon" href="{y}-180.png">')
+
 def page(title, body, css_depth=0, extra_head="", cls="", script=""):
     p = "../" * css_depth
     return f"""<!DOCTYPE html>
@@ -44,6 +51,7 @@ def page(title, body, css_depth=0, extra_head="", cls="", script=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · {esc(SITE['title'])}</title>
+{simge(p)}
 <link rel="stylesheet" href="{p}css/site.css">
 {extra_head}
 </head>
@@ -67,7 +75,7 @@ def header(depth=0, crumbs=None):
         trail = '<nav class="crumbs">' + '<i>/</i>'.join(parts) + '</nav>'
     return f"""<header class="top">
   <a class="brand" href="{p}index.html">
-    {f'<img class="hlogo" src="{p}{SITE["logo_mark"]}" alt="{esc(SITE["logo_alt"])}">' if SITE.get("logo_mark") else '<span class="mark">DA</span>'}
+    {f'<img class="hlogo" src="{p}{SITE["logo_mark"]}" data-koyu="{p}{SITE["logo_koyu"]}" alt="{esc(SITE["logo_alt"])}">' if SITE.get("logo_mark") else '<span class="mark">DA</span>'}
     <span class="bname">{esc(SITE['title'])}</span>
   </a>
   <span class="tgezin" aria-label="Sayfa geçmişi">
@@ -93,10 +101,10 @@ def foot(depth=0):
 FOOT = foot(0)
 
 def YUK(eid, metin="Yükleniyor…"):
-    """Yükleniyor ekranı: Çocuk Üniversitesi logosu etrafında dönen halkalar ve parıltı (css .da-yuk).
+    """Yükleniyor ekranı: Ders Atölyesi logosu etrafında dönen halkalar ve parıltı (css .da-yuk).
     JS hata yazınca (textContent) logo kalkar ve kutu düz yazıya döner (.da-yuk:not(:has(.da-yuk-y)))."""
     return (f'<div id="{eid}" class="note da-yuk" role="status" aria-live="polite"><span class="da-yuk-logo" aria-hidden="true">'
-            f'<i class="da-yuk-h1"></i><i class="da-yuk-h2"></i><i class="da-yuk-n"></i><img src="{SITE.get("logo_mark", "assets/cocuk-universitesi-mark.png")}" alt=""></span>'
+            f'<i class="da-yuk-h1"></i><i class="da-yuk-h2"></i><i class="da-yuk-n"></i><img src="{SITE["logo_mark"]}" alt=""></span>'
             f'<span class="da-yuk-y">{esc(metin)}</span></div>')
 
 # ------------------------------------------------------------------ ANA SAYFA

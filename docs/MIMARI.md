@@ -121,7 +121,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
 | `.github/workflows/yayin.yml` | Otomatik yayın ve haftalık bağlantı denetimi |
-| `assets/cocuk-universitesi.png`, `-mark.png` | Çocuk Üniversitesi logosu (240px ve 120px yükseklik; kaynak şeffaf PNG'den kırpılıp küçültüldü). `-mark` başlıkta, sol menüde ve yükleniyor ekranında (`data.py` SITE `logo_mark`); büyük olan 2026-12-22'den beri sayfada kullanılmaz (altbilgide logo yok) |
+| `assets/logo/` | Ders Atölyesi'nin kendi logosu (2026-12-23, 6.24): `-simge.svg` (açık zemin), `-simge-acik.svg` (koyu zemin), `-karo.svg` (sekme simgesi), `-yatay.svg` / `-yatay-acik.svg` (simge + yazı), `-32.png`, `-180.png` |
+| `assets/cocuk-universitesi.png`, `-mark.png` | Eski simge (Çocuk Üniversitesi logosu). 2026-12-23'ten beri hiçbir sayfada kullanılmaz; geri dönülebilsin diye duruyor (6.24) |
 | `assets/tasarim-12-video.mp4`, `assets/tasarim-12-tinkercad.mp4` | Tasarım Oturum 12 videoları (45 sn, 1280×720, sessiz, altyazılı; Türkçe seslendirme sunucusuna buradan erişilemediği için ses yok, altyazı öğretmen ya da öğrenci tarafından okunur) |
 | `assets/tasarim-NN-video.mp4`, `assets/tasarim-NN-tinkercad.mp4` (13+) | Tasarım 13 ve sonrası: hikâye videosu (tahtada) ve Tinkercad videosu (öğrenci sayfasında); 45 sn, 1280×720, sessiz, altyazılı |
 | `docs/MIMARI.md` | Bu belge |
@@ -1516,7 +1517,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   çekileni ilk sırada tekrar çıkmaz (`kura-ilk-*`); çekilenler listesi iki sütun.
 - **Tahta**: slayt içeriği sığmazsa `daSigdir` `--olcek` ile küçültür; görsel
   kutusu küçülmez, üst üste binme kalktı.
-- **Yükleniyor**: `kaynak/build.py` `YUK()`; Çocuk Üniversitesi logosu etrafında iki
+- **Yükleniyor**: `kaynak/build.py` `YUK()`; Ders Atölyesi logosu etrafında iki
   dönen halka ve parıltı (`.da-yuk`). Hata yazısı gelince düz yazıya döner.
 - **MEB takvimi**: tatiller MEB 2026-2027 çalışma takvimiyle zaten aynıydı; 21 ile
   "1. dönem sonu (22 Ocak)", "2. dönem başlangıcı (8 Şubat)" ve "Kurban Bayramı arifesi
@@ -1752,7 +1753,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 ### 6.23 Altbilgi ve logo ayarı (32, `js/altbilgi.js`, `js/site.js` `daAltbilgi`)
 
 - **Hazır hâl**: `build.py` `foot()` her sayfaya logosuz altbilgi koyar (yalnız `SITE["subtitle"]`; aynı yazı `js/site.js`
-  `DA_ALTBILGI_HAZIR`, ikisi birlikte değişir). Belediyenin adı yazılmaz.
+  `DA_ALTBILGI_HAZIR`, ikisi birlikte değişir): "Ders Atölyesi". Belediyenin ve kurumların (Çocuk Üniversitesi, Bilgi Evleri) adı yazılmaz.
 - **Ayar yeri**: Panel › Yazılım geliştirici › Site görünümü › **Altbilgi ve logo** (yalnız `gelistirici` yetkisi). Göster/gizle,
   logo (yükle, değiştir, kaldır, boy, adı, tıklanınca açılacak adres), yazı, en çok 6 bağlantı, canlı önizleme, "Hazır hâline dön".
 - **Gösterim**: `daAltbilgi` her sayfada `altbilgi` satırını okur (kütüphane yüklemeden, REST + herkese açık anahtar);
@@ -1760,6 +1761,16 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   Logo, yazı ve bağlantı yoksa altbilgi şeridi hiç görünmez. Üst çubuk ve menüdeki simge bu ayardan etkilenmez.
 - **Güvenilmeyen girdi**: logo tarayıcıda yeniden çizilip en çok 800×320 PNG olur (SVG alınmaz), dosya adı rastgele uuid;
   yazı ve adlar `daHx` ile düz yazı; adres yalnız `https://…` ya da site sayfası (`ornek.html`). Aynı denetim veritabanında da var.
+
+### 6.24 Ders Atölyesi logosu (2026-12-23, `assets/logo/`)
+
+- **Çizim**: 64'lük karede üç düz parça. Lacivert gövde **D**; içindeki boşluk **A** (tabana açılan atölye sehpası); ortadaki
+  sarı parça tahta/ışık. Renkler `--marka` #0b4f8c, sarı #f2a541, koyu zeminde beyaz. Geçiş, gölge ve maskot yok.
+- **Yatay hâl** (`-yatay*.svg`): simge + "Ders Atölyesi" (Inter Display kalın, eğriye çevrilmiş; yazı tipi gerekmez).
+- **Nerede**: üst çubuk ve yükleniyor ekranı `SITE["logo_mark"]`; sol menü `SITE["logo_koyu"]` (üst çubuktaki resmin
+  `data-koyu` özelliğinden okunur); sekme ve ana ekran simgesi `build.py` `simge()`; Scratch düzenleyicisinin menüsü ve sekmesi
+  `scratch3/index.html`. **Altbilgide logo yok** (Fettah'ın isteği).
+- **Eskiye dönüş**: `data.py`'de `logo_mark` ve `logo_koyu` = `assets/cocuk-universitesi-mark.png`, sonra derle.
 
 ## 7. Test yöntemi
 
@@ -1856,6 +1867,11 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **Yeni logo ve sade altbilgi** (Fettah'ın isteği; yeni `assets/logo/`, `kaynak/data.py` SITE, `kaynak/build.py`
+  `simge()` ve `header()`, `js/site.js` `daYanCiz` ve `DA_ALTBILGI_HAZIR`, `css/site.css`, `scratch3/index.html`): Çocuk
+  Üniversitesi simgesinin yerine Ders Atölyesi'nin kendi logosu, ilk kez sekme simgesi (6.24). Altbilgide yalnız "Ders Atölyesi"
+  yazar, kurum adları kalktı (6.23). Veritabanı değişmedi; 32 hâlâ canlıda değil.
 
 - **2026-12-22** · **Konu kaynakları öğrencinin konu sayfasında** (Fettah'ın isteği "Evet, öğrenci görsün"; yeni
   `supabase/33_ogrenci_konu_kaynaklari.sql` ve `supabase/functions/mufredat-dosya` (ikisi de canlıya onayla), yeni `js/kaynak.js`,

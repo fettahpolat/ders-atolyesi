@@ -1004,7 +1004,7 @@ body.yanli{padding-left:248px}
 .yan{position:fixed;left:0;top:0;bottom:0;width:248px;z-index:40;background:var(--yan);color:#d6e0ec;
   display:flex;flex-direction:column;border-right:1px solid #0a1f36;font-size:14.5px}
 .yan-marka{display:flex;align-items:center;gap:10px;padding:16px 18px;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.08);min-height:58px}
-.yan-marka img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.yan-marka img{width:30px;height:30px;object-fit:contain}
 .yan-marka span{display:flex;flex-direction:column;line-height:1.2}
 .yan-marka b{font-size:15.5px}
 .yan-marka small{font-size:11.5px;color:#9fb3c8}
@@ -1466,7 +1466,7 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 @media(max-width:640px){.tgez{width:30px;height:30px}.tlink.istekbtn{font-size:13px;padding:5px 9px}}
 @media print{.tgezin{display:none}}
 
-/* ---------- Yükleniyor: Çocuk Üniversitesi logosu etrafında dönen halkalar (Dec 18) ---------- */
+/* ---------- Yükleniyor: Ders Atölyesi logosu etrafında dönen halkalar (Dec 18) ---------- */
 .da-yuk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:46vh;margin:0;color:var(--mut);font-size:15px}
 .da-yuk-logo{position:relative;width:118px;height:118px;display:grid;place-items:center}
 .da-yuk-logo img{width:64px;height:64px;object-fit:contain;position:relative;z-index:2;animation:daYukNefes 1.8s ease-in-out infinite;
