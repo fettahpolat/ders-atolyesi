@@ -715,7 +715,10 @@ function daYanSayGetir() {
         var e = document.querySelector('#yan-pm .yan-say'), n = !r.error && typeof r.data === 'number' ? r.data : 0;
         if (e) { e.textContent = n > 99 ? '99+' : String(n || ''); e.hidden = !n; }
       }, function () {});
-      return sb.rpc('ogt_mesaj_ozet').then(function (r) {
+      return (DA_ZIL.ornekYok ? Promise.resolve() : sb.rpc('ogt_ornek_sayi').then(function (r) { // örnek dosya indirme istekleri (36)
+        DA_ZIL.ornek = !r.error && typeof r.data === 'number' ? r.data : 0;
+        if (r.error && r.error.code === 'PGRST202') DA_ZIL.ornekYok = true;
+      }, function () {})).then(function () { return sb.rpc('ogt_mesaj_ozet'); }).then(function (r) {
         if (!r.error) daZilGuncelle(r.data || []);
       });
     }
@@ -731,7 +734,7 @@ function daYanSayGetir() {
    o yazışma (mesajlar.html?sube=&ogr=) açılır, birden çoksa kısa liste, hiç yoksa Öğrenci mesajları.
    Öğrenci: öğretmenden gelen okunmamış mesaj; tıklayınca portfolyo.html?sekme=mesaj.
    Sayı 30 saniyede bir (sekme görünürken) yenilenir; mesajlar.html kendi yenilemesinde de günceller. */
-var DA_ZIL = { ozet: null, n: 0, baslik: '' };
+var DA_ZIL = { ozet: null, n: 0, baslik: '', ornek: 0, ornekYok: false };
 function daZilKur() {
   var kim = daYanKim(), z = document.getElementById('da-zil');
   if (!daYanUygun() || kim === 'ziyaretci' || daGorunumAktif()) { if (z) z.parentNode.removeChild(z); return null; }
@@ -757,19 +760,21 @@ function daZilTikla() {
   var z = document.getElementById('da-zil'); if (!z) return;
   if (z.dataset.kim === 'ogrenci') { location.href = daKok() + 'portfolyo.html?sekme=mesaj'; return; }
   var yeni = (DA_ZIL.ozet || []).filter(function (x) { return x.okunmamis; });
-  if (yeni.length === 1) { location.href = daZilBag(yeni[0]); return; }
+  if (yeni.length === 1 && !DA_ZIL.ornek) { location.href = daZilBag(yeni[0]); return; }
   if (!yeni.length) { location.href = daKok() + 'mesajlar.html'; return; }
   var pan = z.querySelector('.zil-pan');
   if (!pan.hidden) { daZilKapat(); return; }
-  pan.innerHTML = '<b class="zil-bas">Yeni mesajlar</b>' + yeni.slice(0, 8).map(function (x) {
+  pan.innerHTML = '<b class="zil-bas">Yeni mesajlar</b>' + (DA_ZIL.ornek ? '<a role="menuitem" href="' + daKok() + 'mesajlar.html"><span><b>Örnek dosya indirme isteği</b>' +
+    '<small>Öğrencilerin izin bekliyor</small></span><em class="zil-say">' + DA_ZIL.ornek + '</em></a>' : '') + yeni.slice(0, 8).map(function (x) {
     return '<a role="menuitem" href="' + daZilBag(x) + '"><span><b>' + daHx(x.ad) + '</b><small>' + daHx(x.sube_ad || '') + '</small>' +
       '<small class="zil-on">' + daHx(String(x.son_metin || '').slice(0, 70)) + '</small></span><em class="zil-say">' + x.okunmamis + '</em></a>';
   }).join('') + '<a class="zil-tum" href="' + daKok() + 'mesajlar.html">Tüm mesajlar</a>';
   pan.hidden = false; z.querySelector('.zil').setAttribute('aria-expanded', 'true');
 }
 function daZilGuncelle(ozet) {
-  daZilSay((ozet || []).reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0), ozet || []);
+  daZilSay((ozet || []).reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0) + (DA_ZIL.ornek || 0), ozet || []);
 }
+function daZilOrnek(n) { DA_ZIL.ornek = n || 0; if (DA_ZIL.ozet) daZilGuncelle(DA_ZIL.ozet); }
 function daZilSay(n, ozet) {
   DA_ZIL.n = n || 0; if (ozet) DA_ZIL.ozet = ozet;
   daYanSay(DA_ZIL.n);
@@ -779,7 +784,7 @@ function daZilSay(n, ozet) {
     var e = z.querySelector('.zil-say'), b = z.querySelector('.zil');
     e.textContent = n > 99 ? '99+' : String(n || ''); e.hidden = !n;
     b.classList.toggle('var', !!n);
-    b.title = n ? n + ' okunmamış mesaj' : 'Yeni mesaj yok';
+    b.title = !n ? 'Yeni mesaj yok' : DA_ZIL.ornek && ozet ? n + ' yeni bildirim' : n + ' okunmamış mesaj';
   }
   if (!DA_ZIL.baslik) DA_ZIL.baslik = document.title.replace(/^\(\d+\+?\) /, '');
   document.title = (n ? '(' + (n > 99 ? '99+' : n) + ') ' : '') + DA_ZIL.baslik;

@@ -730,6 +730,24 @@ def flow_html(skey, d):
   </div>
 </section>"""
 
+# ------------------------------------------------------------------ ÖRNEK SCRATCH DOSYALARI (SQL 36, js/ornek.js)
+ORNEK_KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+
+def ornek_btn(yol, metin, konu="", sinif="btn"):
+    """Örnek .sb2/.sb3 indirme düğmesi. Dosya depoda duruyorsa düz bağlantıdır; depodan kaldırılınca (dosyalar
+    veritabanında, SQL 36) adres sayfaya hiç yazılmaz. Öğrenci izin ister, öğretmen verir; js/ornek.js (6.25)."""
+    ad = os.path.basename(yol)
+    ortak = f'class="{sinif}" data-ornek="{esc(ad)}" data-konu="{esc(konu)}"'
+    if os.path.exists(os.path.join(ORNEK_KOK, yol)):
+        return f'<a {ortak} href="{esc(yol)}" download>{metin}</a>'
+    return f'<button type="button" {ortak}>{metin}</button>'
+
+def ornek_panel(skey, d):
+    """Öğrencinin izin durumu; boş ve gizli gelir, js/ornek.js yalnız girişli öğrenciye doldurur."""
+    return f'<section class="panel ornek-durum" id="ornek-durum" data-konu="{skey}" aria-live="polite" hidden></section>' if d.get("sb3_file") else ""
+
+ORNEK_JS = '<script src="js/ornek.js"></script><script>daOrnek();</script>'
+
 def student_corner(skey, d):
     links = []
     if skey in STUDENT:
@@ -743,9 +761,10 @@ def student_corner(skey, d):
     if not links:
         return ""
     btns = " ".join(
+        ornek_btn(h, esc(t), skey) if dl else
         f'<a class="btn{" primary" if i == 0 else ""}" href="{esc(h)}"'
         + (' target="_blank" rel="noopener"' if ext else "")
-        + (' download' if dl else "") + f">{esc(t)}</a>"
+        + f">{esc(t)}</a>"
         for i, (t, h, ext, dl) in enumerate(links))
     return f"""<section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
@@ -822,16 +841,16 @@ def _why_html(nedenler):
     lis = "".join(f'<li><b>{esc(k)}:</b> {esc(v)}</li>' for k, v in nedenler)
     return f'<div class="sg-why"><h5>💡 Neden Bu Komutları Ekledik?</h5><ul>{lis}</ul></div>'
 
-def _scenario_html(sc, sb_file):
+def _scenario_html(sc, sb_file, skey):
     if not sc:
         return ""
     ext = os.path.splitext(sb_file or "")[1].lower() or ".sb2"
-    dl_btn = f'<a class="btn" href="{esc(sb_file)}" download>⬇ Hazır Örnek Projeyi İndir ({esc(ext)})</a>' if sb_file else ""
+    dl_btn = ornek_btn(sb_file, f"⬇ Hazır Örnek Projeyi İndir ({esc(ext)})", skey) if sb_file else ""
     bonus_html = ""
     if sc.get("bonus"):
         brows = "".join(
             f'<div class="sc-bonus-row"><div><b>{esc(bt)}</b><p>{esc(bd)}</p></div>'
-            f'<a class="btn" href="{esc(bh)}" download>⬇ İndir ({esc(os.path.splitext(bh)[1].lower())})</a></div>'
+            + ornek_btn(bh, f"⬇ İndir ({esc(os.path.splitext(bh)[1].lower())})", skey) + '</div>'
             for bt, bh, bd in sc["bonus"]
         )
         bonus_html = f'<div class="sc-bonus"><h4>🎁 Ek / İleri Örnek Projeler (Aynı Hafta Arşivi)</h4>{brows}</div>'
@@ -853,7 +872,7 @@ def sprite_guides_html(skey, d):
     guides = d.get("sprite_guides")
     if not guides:
         return ""
-    sc_html = _scenario_html(d.get("game_scenario"), d.get("sb3_file"))
+    sc_html = _scenario_html(d.get("game_scenario"), d.get("sb3_file"), skey)
     # Adim adim ders akisi: 1) kuklalar hareket etsin 2) dekor + sahne 3) degiskenler
     degiskenler = [v["ad"] for g in guides for v in (g.get("degiskenler") or [])]
     def asama(cat, txt):
@@ -933,7 +952,7 @@ def sprite_guides_html(skey, d):
       {desc}{extra}
     </article>""")
     sb_ext = os.path.splitext(d.get("sb3_file") or "")[1].lower() or ".sb3"
-    sb3_btn = f' <a class="btn" href="{esc(d["sb3_file"])}" download>Hazır Örnek ({esc(sb_ext)}) İndir</a>' if d.get("sb3_file") else ""
+    sb3_btn = " " + ornek_btn(d["sb3_file"], f"Hazır Örnek ({esc(sb_ext)}) İndir", skey) if d.get("sb3_file") else ""
     return f"""<section class="panel" id="adim-kod">
     <h3>Oyunun Senaryosu ve Adım Adım Scratch 3.0 Kodlama Rehberi</h3>
     <p class="note">Önce senaryoyu oku. Sonra oyunu <b>adım adım</b> büyüt: <b>1)</b> kuklaları ekle ve hareket ettir, <b>2)</b> sahneyi ve dekorları kur{", <b>3)</b> değişkenleri ekle" if degiskenler else ""}. Her adımın sonunda yeşil bayrağa basıp dene. Her bloğun altında neden eklendiğini bulabilirsin!</p>
@@ -980,7 +999,7 @@ def code_panel_html(skey, d):
     note = f'<p class="code-note">{esc(d["code_note"])}</p>' if d.get("code_note") else ""
     sb3 = ""
     if d.get("sb3_file"):
-        sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch Aç &amp; Portfolyoma Kaydet</a> <a class="btn" href="{esc(d["sb3_file"])}" download>Örnek (.sb3) İndir</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>'
+        sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch Aç &amp; Portfolyoma Kaydet</a> {ornek_btn(d["sb3_file"], "Örnek (.sb3) İndir", skey)} <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>'
     elif d.get("course") == "robotik" and ("Scratch" in (d.get("tool") or "") or "Tinkercad" in (d.get("tool") or "")):
         sb3 = f'<p style="margin-top:12px"><a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Projemi Öğrenci Portfolyoma Kaydet</a> <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a></p>'
     title = "Örnek Kod Blokları ve Arduino C++ Karşılığı" if (has_b and has_a) else ("Örnek Scratch 3.0 Kod Blokları" if has_b else "Atölye Kod Notu")
@@ -1143,7 +1162,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -1177,7 +1196,7 @@ def build_session(skey):
     if skey in ANLAMA and skey not in STUDENT:
         extra_js += ANLAMA_JS
     return page(f"Oturum {d['no']} · {d['title']}", body,
-                script='<script>initLinks();initFlow();</script>' + KAYNAK_JS + extra_js)
+                script='<script>initLinks();initFlow();</script>' + KAYNAK_JS + (ORNEK_JS if d.get("sb3_file") else "") + extra_js)
 
 def slide_label(s):
     k = s["kind"]
@@ -1785,11 +1804,12 @@ def build_mesajlar():
     body = f"""{header(0, [("Panel", "panel.html"), ("Öğrenci mesajları", None)])}
 <main class="wrap hesap">
   {YUK('ms-yuk')}
+  <section class="pkart ornek-istek" id="ornek-istek" aria-live="polite" hidden></section>
   <div id="ms" hidden></div>
 </main>
 {FOOT}"""
     return page("Öğrenci mesajları", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/mesaj.js"></script><script>initMesajlar();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/mesaj.js"></script><script>initMesajlar();</script><script src="js/ornek.js"></script><script>daOrnekIstekler();</script>')
 
 def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html="", ek_js=""):
     body = f"""{header(0, crumbs)}
@@ -2396,7 +2416,7 @@ def build_robotik_yeni_session(w):
       <p class="sgdesc">{esc(g['aciklama'])}</p>
       {blk}
     </article>""")
-        sb3_btn = f' <a class="btn primary" href="{esc(w["sb3_file"])}" download>Referans .sb3 Dosyasını İndir</a>' if w.get("sb3_file") else ""
+        sb3_btn = " " + ornek_btn(w["sb3_file"], "Referans .sb3 Dosyasını İndir", sinif="btn primary") if w.get("sb3_file") else ""
         guides_h = f"""<section class="panel">
       <h3>Adım Adım Kukla Bazlı Kodlama Akışı (Referans Öğretmen PDF’inden)</h3>
       <div class="sglist">{''.join(items)}</div>
@@ -2409,10 +2429,10 @@ def build_robotik_yeni_session(w):
         inner = ""
         if w.get("blocks"): inner += render_blocks(w["blocks"])
         if w.get("arduino_code"): inner += '<div style="margin-top:12px">' + render_arduino(w["arduino_code"], cid) + '</div>'
-        sb3_b = f'<p style="margin-top:12px"><a class="btn primary" href="{esc(w["sb3_file"])}" download>Örnek .sb3 Dosyasını İndir</a></p>' if w.get("sb3_file") else ""
+        sb3_b = f'<p style="margin-top:12px">{ornek_btn(w["sb3_file"], "Örnek .sb3 Dosyasını İndir", sinif="btn primary")}</p>' if w.get("sb3_file") else ""
         code_h = f'<section class="panel"><h3>Örnek Kodlar</h3>{inner}{sb3_b}</section>'
     elif w.get("sb3_file") and not w.get("sprite_guides"):
-        code_h = f'<section class="panel"><h3>Referans Proje Dosyası</h3><p><a class="btn primary" href="{esc(w["sb3_file"])}" download>Referans .sb3 Dosyasını İndir</a></p></section>'
+        code_h = f'<section class="panel"><h3>Referans Proje Dosyası</h3><p>{ornek_btn(w["sb3_file"], "Referans .sb3 Dosyasını İndir", sinif="btn primary")}</p></section>'
 
     note_h = f'<p class="code-note">{esc(w["code_note"])}</p>' if w.get("code_note") else ""
     flow_h = flow120_html(w)
@@ -2454,7 +2474,7 @@ def build_robotik_yeni_session(w):
   </div>
 </main>
 {FOOT}"""
-    return page(f"🔒 Taslak Oturum {no} · {w['title']}", body, script=TEACHER_GATE_JS)
+    return page(f"🔒 Taslak Oturum {no} · {w['title']}", body, script=TEACHER_GATE_JS + (ORNEK_JS if w.get("sb3_file") else ""))
 
 # ------------------------------------------------------------------ URET
 
@@ -2519,7 +2539,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/kaynak.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/kaynak.js", "js/ornek.js", "js/klavye.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

@@ -118,6 +118,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/32_altbilgi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Altbilgi: tek satırlık `altbilgi` tablosu, herkese açık `altbilgi` logo kovası (1 MB, png/jpg/webp), `altbilgi_yoneticisi()` (yalnız `gelistirici` yetkisi), RPC `altbilgi_kaydet`, `altbilgi_sifirla`; tanıtım karşılama yazısından belediye adını çıkarır (yalnız başlangıç metni duruyorsa) (6.23). 31 başka işe ayrıldı |
 | `supabase/33_ogrenci_konu_kaynaklari.sql` | **Canlıda** (2026-12-22, Fettah'ın onayıyla). Öğretmenin konu kaynakları öğrencinin konu sayfasında: `ogr_konu_kaynaklari` (öğrenci jetonu), `ogt_ogrenci_konu_kaynaklari` (öğrenci görünümü), sunucu işlevi için `ogr_kaynak_dosya` / `ogt_kaynak_dosya`; iç `kaynak_ogrenciye_acik`, `konu_kaynaklari_ogrenci`. Tablo değişmez, yalnız işlev eklenir (6.18.1) |
 | `supabase/functions/mufredat-dosya/index.ts` | **Yayında** (2026-12-22, 33 ile birlikte, `verify_jwt` kapalı). Sunucu işlevi (Deno, `verify_jwt` kapalı): yüklenen resim/videoya 1 saatlik imzalı bağlantı; kuralı 33'teki RPC'ler denetler (6.18.1) |
+| `supabase/36_ornek_dosya_izni.sql` | Yazıldı (2026-12-23), **canlıya Fettah'ın onayıyla**. Örnek Scratch dosyası öğretmen izniyle iner: tablolar `ornek_dosyalar` (dosyanın kendisi), `ornek_konu` (hangi konunun dosyası), `ornek_izinleri` (öğrenci × konu), hepsi yalnız RPC; öğrenci `ogr_ornek_durum`, `ogr_ornek_iste`, `ogr_ornek_indir`; personel `ogt_ornek_sayi`, `ogt_ornek_istekler`, `ogt_ornek_yanitla`, `ogt_ornek_indir`; iç `ornek_oturum`. Dosyaları yükleyen SQL gizli klasörde (6.25) |
+| `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), `mesajlar.html` üstündeki istek kutusu (`daOrnekIstekler`) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -364,6 +366,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `mufredatlar`, `mufredat_haftalari` | Kurum müfredatı (26): kurum × ders tekil; haftalar `sira` (1..200, tekil, ertelenmiş denetim), `oturum_id` (boşsa ek hafta), `baslik` (1–160), `aciklama`, `kazanim`, `arac`, `aktif`. 30 ile `mufredatlar.ogretmen_id` (boş = kurum müfredatı, kurum × ders tekil; dolu = öğretmenin kendi müfredatı, kurum × ders × öğretmen tekil; iki kısmi tekil dizin) ve `mufredat_haftalari.kopya_kaynagi` (kopyalanan ek haftanın ilk haftası; hafta anahtarı). Doğrudan erişim yok, yalnız RPC |
 | `mufredat_kaynaklari` | Konu kaynağı (30): ders, konu (`oturum_id` ya da ek hafta için `hafta_anahtar`, ikisinden biri), `ekleyen`, `herkes`, `tur` (video/resim/site/uygulama/youtube), `baslik`, `url` (http/https) ya da `dosya_yolu` (`mufredat` kovasında `<ekleyen>/<uuid>.<uzantı>`), `dosya_tur`, `boyut`. Yalnız RPC |
 | `konu_islendi` | İşledim tiki (30): şube × konu (`oturum_id` ya da `hafta_anahtar`), `isaretleyen`, `zaman`; yoklama ve kazanımdan ayrı. Yalnız RPC |
+| `ornek_dosyalar`, `ornek_konu`, `ornek_izinleri` | Örnek Scratch dosyaları ve indirme izinleri (36): dosya adı + içerik + sha256; konu kodu × dosya; öğrenci × oturum tekil, durum bekliyor/izinli/reddedildi, istek ve yanıt zamanı, `yanitlayan`, `indirme` sayısı. Doğrudan erişim yok, yalnız RPC |
 | `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
 | `yedek_ogrenciler` | Şubenin bekleme listesi (23): ad soyad, doğum, veli tel, not, durum bekliyor/alindi/vazgecti, alınınca `ogrenci_id`. Yalnız RPC |
 | `sinavlar`, `sinav_puanlari` | Şube sınavı (23): ad, tarih, en yüksek puan, isteğe bağlı konu (oturum), aktif; öğrenci × sınav puanı ya da `girmedi`. Yalnız RPC |
@@ -556,7 +559,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `36` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır), **canlıya onayla**. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -1799,6 +1802,29 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   `scratch3/index.html`. **Altbilgide logo yok** (Fettah'ın isteği).
 - **Eskiye dönüş**: `data.py`'de `logo_mark` ve `logo_koyu` = `assets/cocuk-universitesi-mark.png`, sonra derle.
 
+### 6.25 Örnek Scratch dosyası öğretmen izniyle iner (36, `js/ornek.js`, `kaynak/build.py` `ornek_btn`)
+
+Fettah'ın isteği (2026-12-23): Kodlama ve Robotik'te öğrenci konunun örnek dosyasını indirmek için öğretmenine istek gönderir.
+
+- **Dosyalar**: 36 dosya (21 `.sb2`, Robotik 6–15 sayfalarında; 15 `.sb3`, Yeni Müfredat Taslağı ve kullanılmayan eski örnekler).
+- **Öğrenci**: konu sayfasındaki her örnek düğmesi "İndirme izni iste" olur; "Örnek Scratch dosyası" kutusunda durum yazar.
+  İzin **konu başınadır**: ana örnek ve o sayfadaki ek örnekler birlikte açılır, izin kaldırılana kadar sürer. Beklerken
+  sayfa 10 saniyede bir sorar, izin gelince düğmeler kendiliğinden açılır. Reddedilirse 5 dakika sonra yeniden isteyebilir.
+- **Öğretmen**: üst çubuktaki zil ve "Öğrenci mesajları" sayacı bekleyen istekleri de sayar. `mesajlar.html` üstünde
+  "Örnek dosya indirme istekleri": İzin ver, Reddet, şube şube "Hepsine izin ver", son 14 günde yanıtlananlarda "İzni kaldır".
+  İsteği yalnız öğrencinin şubesinin öğretmeni görür ve yanıtlar (zümre başkanı ve koordinatör görmez).
+- **Onaylı personel** örnekleri izinsiz indirir. Girişsiz ziyaretçi, dosya siteden kalkınca "İndirmek için giriş yap" görür.
+- **Dosyanın yeri**: 36 canlıya alınınca dosyalar veritabanındadır ve depodan silinir; `ornek_btn` dosya depoda yoksa adresi
+  sayfaya yazmaz. Dosya depoda durduğu sürece adresini bilen herkes indirebilir. **Sınır**: depo herkese açık olduğundan silinen
+  dosyalar eski sürüm geçmişinde kalır. İzinli öğrencinin indirdiği dosyayı arkadaşına vermesi engellenemez.
+- **Yükleme SQL'i** (`36_ornek_dosyalar_yukle.sql`) ve dosyaların yedeği gizli klasördedir (`ornek_dosyalar/`). Yeni örnek
+  eklemek: aynı kalıpla `ornek_dosyalar` ve `ornek_konu` satırı eklenir, `robotik_ornekler_data.py`'de yol yazılır (dosya depoya konmaz).
+- **36 yokken** sayfa eskisi gibi çalışır (düz bağlantı), öğretmende kutu çıkmaz.
+- Deneme (2026-12-23): yerel Postgres 16'da 01–34 üstüne 36 iki kez; 41 kontrol (izinsiz, beklerken, reddedilince, izin
+  kaldırılınca inmez; başka konu, başka dersin öğrencisi, pasif öğrenci, süresi biten jeton, başka öğretmen, zümre başkanı,
+  onaysız hesap reddedilir; inen dosya birebir aynı). `js/ornek.js` yerel veritabanına bağlı taklit sayfada 23 kontrol. Gerçek
+  tarayıcıda öğrenci ve öğretmen girişiyle henüz denenmedi.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -1897,6 +1923,10 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **Örnek Scratch dosyası öğretmen izniyle iner** (Fettah'ın isteği; yeni `supabase/36_ornek_dosya_izni.sql`
+  (canlıya onayla), yeni `js/ornek.js`, `kaynak/build.py` `ornek_btn`, `ornek_panel`, `js/site.js` zil, `css/site.css`): öğrenci konu
+  sayfasından izin ister, öğretmen Öğrenci mesajları'ndan verir (6.25).
 
 - **2026-12-23** · **Öğrenci oturum süresini uyarıdan seçerek uzatır** (Fettah'ın isteği; `js/site.js` `daOgrSureUyar`,
   `js/ogrenci.js`, `css/site.css`, yeni `supabase/35_ogrenci_sure_uzat.sql`, canlıya onayla): 5 dakika kala çıkan uyarıda

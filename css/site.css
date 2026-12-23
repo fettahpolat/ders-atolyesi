@@ -1980,3 +1980,21 @@ tr.kaldirildi td{color:var(--mut)}
 .konu-kaynak .kk-medya img,.konu-kaynak .kk-medya video{display:block;max-width:100%;max-height:420px;border-radius:6px;border:1px solid var(--line);background:#f4f4f4}
 .konu-kaynak .kk-medya .note{margin:0}
 .sc-oyna-sc3{aspect-ratio:4/3.35;background:#e9f1fc}
+
+/* ---------- Örnek Scratch dosyası indirme izni (js/ornek.js, MIMARI 6.25) */
+.btn.ornek-pasif{opacity:.62;cursor:default}
+.ornek-durum p{margin:0 0 10px}
+.ornek-durum p:last-child{margin-bottom:0}
+.ornek-hata{color:#b91c1c;font-weight:600;margin:8px 0 0}
+.ornek-istek{margin-bottom:16px}
+.ornek-istek h2{font-size:19px;margin:0 0 4px}
+.oi-say{font-style:normal;display:inline-block;min-width:22px;padding:0 7px;border-radius:11px;background:#dc2626;color:#fff;font:700 13px/22px var(--sans);text-align:center;vertical-align:2px}
+.oi-sube{margin-top:10px}
+.oi-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.oi-liste{list-style:none;margin:6px 0 0;padding:0}
+.oi-liste>li{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.oi-kim{display:flex;flex-direction:column;min-width:0;flex:1 1 200px}
+.oi-kim small,.oi-durum{color:var(--mut);font-size:13px}
+.oi-dug{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.oi-son{margin-top:12px}
+.oi-son summary{cursor:pointer;font-weight:600}
