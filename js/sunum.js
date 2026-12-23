@@ -94,17 +94,247 @@ function sunumSil(sb, s) {
   }).then(function (r) { if (r.error) throw r.error; });
 }
 
-/* ---------- sunum.html: tahtada göster ---------- */
+/* ---------- PDF ekranı: sunum.html (öğretmenin sunumu) ve oku.html (sitenin kitabı) ortak ----------
+   Sayfa çevirme (düğme, ok tuşu, parmakla kaydırma), yakınlaştırma (düğme, iki parmak, Ctrl + tekerlek),
+   indirme ve kaldığı sayfa. Kaldığı sayfa bu tarayıcıda, kişiye göre saklanır (docs/MIMARI.md 6.4). */
+var SUNUM_ENCOK = 4, SUNUM_PIKSEL = 12e6; // iOS tek tuvalde 16,7 milyon pikselden fazlasını çizmez
+
+/* Ortak bilgisayarda öğrenciler birbirinin sayfasından devam etmesin: anahtar kişiye bağlı. */
+function sunumKisi() {
+  if (window.DA && DA.ben && DA.ben.id) return 'p' + DA.ben.id;
+  try {
+    if (localStorage.getItem('da_ogr_token')) {
+      var o = JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null');
+      if (o) return 'o' + (o.id || [o.ad, o.kurum, o.sube, o.ders].join('.'));
+    }
+  } catch (e) {}
+  return 'z';
+}
+function sunumKaldi(ne, sayfa) {
+  var k = 'da_kaldi_' + ne + '_' + sunumKisi();
+  try {
+    if (sayfa === undefined) return parseInt(localStorage.getItem(k), 10) || 0;
+    localStorage.setItem(k, String(sayfa));
+  } catch (e) {}
+  return 0;
+}
+
+function sunumMesaj(m) {
+  var stage = document.querySelector('.stage'), cnt = document.getElementById('cnt');
+  stage.innerHTML = '<section class="slide on pdfmesaj"><div class="sl"><p class="lead">' + daHx(m) + '</p></div></section>';
+  if (cnt) cnt.textContent = '';
+}
+
+/* o: {ne: kayıt adı, buf: PDF baytları, indir: {url, ad} (yoksa PDF'in kendisi iner), ad: dosya adı} */
+function sunumEkrani(o) {
+  var stage = document.querySelector('.stage'), nav = document.querySelector('.bnav');
+  var blobUrl = URL.createObjectURL(new Blob([o.buf], { type: 'application/pdf' })); // pdf.js baytları devralır: önce kopya
+  return daPdfAc(o.buf).then(function (pdf) {
+    var n = pdf.numPages, simdiki = 0, zum = 1, zaman = null, durum = {}, h = [];
+    for (var i = 1; i <= n; i++) h.push('<section class="slide pdfslide" data-i="' + (i - 1) + '"><canvas aria-label="Sayfa ' + i + '"></canvas></section>');
+    stage.innerHTML = h.join('');
+    var bolum = Array.prototype.slice.call(stage.querySelectorAll('.pdfslide'));
+
+    function dugme(yazi, ad, is) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'zdug'; b.textContent = yazi; b.title = ad; b.setAttribute('aria-label', ad); b.onclick = is;
+      nav.insertBefore(b, document.getElementById('fs')); return b;
+    }
+    var eksi = dugme('−', 'Uzaklaştır (-)', function () { yakinlastir(zum / 1.25); });
+    var oran = dugme('%100', 'Sayfayı sığdır (0)', function () { yakinlastir(1); }); oran.classList.add('zoran');
+    var arti = dugme('+', 'Yakınlaştır (+)', function () { yakinlastir(zum * 1.25); });
+    var ind = document.createElement('a');
+    ind.className = 'zindir'; ind.href = o.indir ? o.indir.url : blobUrl; ind.download = o.indir ? o.indir.ad : o.ad;
+    ind.textContent = 'İndir'; nav.insertBefore(ind, document.getElementById('fs'));
+
+    /* --- çizim: yalnız açık sayfa ve komşuları bellekte durur --- */
+    function sigdir(v1) { return Math.min((stage.clientWidth - 24) / v1.width, (stage.clientHeight - 24) / v1.height); }
+    function boyla(i) {
+      var d = durum[i], cv = bolum[i].querySelector('canvas');
+      if (!d || !d.v1) return;
+      var k = sigdir(d.v1) * zum;
+      cv.style.width = Math.floor(d.v1.width * k) + 'px'; cv.style.height = Math.floor(d.v1.height * k) + 'px';
+    }
+    function ciz(i) {
+      if (i < 0 || i >= n || !stage.clientWidth) return;
+      var anahtar = stage.clientWidth + 'x' + stage.clientHeight + 'x' + zum;
+      var d = durum[i] = durum[i] || {};
+      if (d.anahtar === anahtar) return;
+      d.anahtar = anahtar;
+      if (d.is) { d.is.cancel(); d.is = null; }
+      pdf.getPage(i + 1).then(function (sayfa) {
+        if (durum[i] !== d || d.anahtar !== anahtar) return null;
+        d.v1 = sayfa.getViewport({ scale: 1 });
+        boyla(i);
+        var k = sigdir(d.v1) * zum * Math.min(window.devicePixelRatio || 1, 2.5);
+        k = Math.min(k, Math.sqrt(SUNUM_PIKSEL / (d.v1.width * d.v1.height)));
+        var v = sayfa.getViewport({ scale: k }), cv = document.createElement('canvas');
+        cv.width = Math.floor(v.width); cv.height = Math.floor(v.height);
+        cv.setAttribute('aria-label', 'Sayfa ' + (i + 1));
+        var is = d.is = sayfa.render({ canvasContext: cv.getContext('2d'), viewport: v });
+        return is.promise.then(function () {
+          if (durum[i] !== d || d.anahtar !== anahtar) return;
+          d.is = null;
+          var eski = bolum[i].querySelector('canvas');
+          bolum[i].replaceChild(cv, eski); eski.width = eski.height = 0; // çizilmiş tuvali tek seferde değiştir: ekran titremez
+          boyla(i);
+        });
+      }).catch(function () { if (d.anahtar === anahtar) d.anahtar = ''; });
+    }
+    function tazele() {
+      Object.keys(durum).forEach(function (k) {
+        if (Math.abs(k - simdiki) <= 1) return;
+        if (durum[k].is) durum[k].is.cancel();
+        var cv = bolum[k].querySelector('canvas'); cv.width = cv.height = 0;
+        delete durum[k];
+      });
+      ciz(simdiki);
+      if (zum === 1) { ciz(simdiki + 1); ciz(simdiki - 1); }
+    }
+    function sonra() { clearTimeout(zaman); zaman = setTimeout(tazele, 180); }
+
+    /* --- yakınlaştırma: (x, y) ekrandaki nokta yerinde kalır --- */
+    /* Kalem açıkken sayfa yerinde durur, yoksa çizim altındaki yazıdan kayar */
+    function ciziyor() { return document.body.classList.contains('drawing'); }
+    function yakinlastir(z, x, y) {
+      if (ciziyor()) return;
+      z = Math.max(1, Math.min(SUNUM_ENCOK, z)); if (z < 1.04) z = 1;
+      var s = bolum[simdiki], cv = s.querySelector('canvas'), r = s.getBoundingClientRect(), c = cv.getBoundingClientRect();
+      if (x === undefined) { x = r.left + r.width / 2; y = r.top + r.height / 2; }
+      var ox = (x - c.left) / (c.width || 1), oy = (y - c.top) / (c.height || 1);
+      zum = z; boyla(simdiki);
+      c = cv.getBoundingClientRect();
+      s.scrollLeft += c.left + ox * c.width - x; s.scrollTop += c.top + oy * c.height - y;
+      document.body.classList.toggle('yakin', zum > 1);
+      oran.textContent = '%' + Math.round(zum * 100);
+      eksi.disabled = zum <= 1; arti.disabled = zum >= SUNUM_ENCOK;
+      sonra();
+    }
+
+    /* --- sayfa değişimi --- */
+    document.addEventListener('slide', function (e) {
+      simdiki = e.detail;
+      bolum[simdiki].scrollLeft = bolum[simdiki].scrollTop = 0;
+      boyla(simdiki); tazele();
+      sunumKaldi(o.ne, simdiki + 1);
+    });
+    function cevir(yon) { document.getElementById(yon > 0 ? 'enext' : 'eprev').click(); }
+
+    /* --- dokunma: tek parmak sayfayı çevirir, iki parmak yakınlaştırır; yakındayken tek parmak sayfayı gezdirir --- */
+    var dok = null, kay = false;
+    function ara(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    function komsu(dx) {
+      bolum.forEach(function (s, k) {
+        var u = k - simdiki, yan = Math.abs(u) === 1 && dx !== null;
+        s.classList.toggle('komsu', yan);
+        s.style.transform = dx !== null && Math.abs(u) <= 1 ? 'translateX(calc(' + (u * 100) + '% + ' + dx + 'px))' : '';
+      });
+    }
+    stage.addEventListener('touchstart', function (e) {
+      if (kay || ciziyor()) return;
+      if (e.touches.length === 2) { komsu(null); dok = { iki: ara(e.touches), z: zum }; return; }
+      if (e.touches.length > 2) { dok = null; return; }
+      var t = e.touches[0], s = bolum[simdiki];
+      dok = { x: t.clientX, y: t.clientY, dx: 0, dy: 0, t: Date.now(), sol: s.scrollLeft <= 1, sag: s.scrollLeft + s.clientWidth >= s.scrollWidth - 1 };
+    }, { passive: true });
+    stage.addEventListener('touchmove', function (e) {
+      if (!dok) return;
+      if (dok.iki) {
+        if (e.touches.length < 2) return;
+        e.preventDefault();
+        yakinlastir(dok.z * ara(e.touches) / dok.iki, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
+        return;
+      }
+      dok.dx = e.touches[0].clientX - dok.x; dok.dy = e.touches[0].clientY - dok.y;
+      if (zum > 1) return;
+      e.preventDefault();
+      if (Math.abs(dok.dx) < 8 && !dok.oldu) return;
+      dok.oldu = true;
+      var son = dok.dx > 0 ? simdiki === 0 : simdiki === n - 1;
+      komsu(son ? dok.dx / 4 : dok.dx);
+    }, { passive: false });
+    function birak(e) {
+      var d = dok; if (!d) return;
+      if (d.iki) { if (!e.touches.length) dok = null; return; }
+      dok = null;
+      var yon = d.dx < 0 ? 1 : -1, yatay = Math.abs(d.dx) > Math.abs(d.dy) * 1.3;
+      var var_ = simdiki + yon >= 0 && simdiki + yon < n;
+      if (zum > 1) {
+        if (e.type === 'touchend' && yatay && Math.abs(d.dx) > 70 && var_ && (yon > 0 ? d.sag : d.sol)) cevir(yon);
+        return;
+      }
+      if (!d.oldu) return;
+      var hizli = Date.now() - d.t < 300 && Math.abs(d.dx) > 35;
+      var don = e.type === 'touchend' && yatay && var_ && (hizli || Math.abs(d.dx) > stage.clientWidth * .22);
+      kay = true; stage.classList.add('kayiyor');
+      komsu(don ? -yon * stage.clientWidth : 0);
+      setTimeout(function () {
+        stage.classList.remove('kayiyor');
+        komsu(null); kay = false;
+        if (don) cevir(yon);
+      }, 210);
+    }
+    stage.addEventListener('touchend', birak);
+    stage.addEventListener('touchcancel', birak);
+
+    /* --- fare: Ctrl + tekerlek yakınlaştırır, yakındayken sürükleyerek gezilir --- */
+    stage.addEventListener('wheel', function (e) {
+      if ((!e.ctrlKey && !e.metaKey) || ciziyor()) return;
+      e.preventDefault(); yakinlastir(zum * Math.exp(-e.deltaY / 300), e.clientX, e.clientY);
+    }, { passive: false });
+    var tut = null;
+    stage.addEventListener('mousedown', function (e) {
+      if (zum === 1 || e.button || !e.target.closest('.pdfslide')) return;
+      var s = bolum[simdiki]; e.preventDefault();
+      tut = { x: e.clientX, y: e.clientY, l: s.scrollLeft, t: s.scrollTop };
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!tut) return;
+      var s = bolum[simdiki]; s.scrollLeft = tut.l - (e.clientX - tut.x); s.scrollTop = tut.t - (e.clientY - tut.y);
+    });
+    window.addEventListener('mouseup', function () { tut = null; });
+    /* Yakındayken dokunmak/tıklamak sayfayı çevirmesin (initBoard yarım ekran tıklaması) */
+    stage.addEventListener('click', function (e) { if (zum > 1 && e.target.closest('.pdfslide')) e.stopImmediatePropagation(); }, true);
+    document.addEventListener('keydown', function (e) {
+      if (ciziyor() || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === '+' || e.key === '=') yakinlastir(zum * 1.25);
+      else if (e.key === '-') yakinlastir(zum / 1.25);
+      else if (e.key === '0') yakinlastir(1);
+      else if (e.key === 'ArrowDown') bolum[simdiki].scrollTop += 80;
+      else if (e.key === 'ArrowUp') bolum[simdiki].scrollTop -= 80;
+    });
+
+    window.addEventListener('resize', sonra);
+    document.addEventListener('fullscreenchange', sonra);
+
+    /* --- kaldığı yer: adreste sayfa yoksa son bakılan sayfa açılır --- */
+    var kaldi = sunumKaldi(o.ne);
+    if (!/^#\d+$/.test(location.hash) && kaldi > 1 && kaldi <= n) {
+      history.replaceState(null, '', '#' + kaldi);
+      var k = document.createElement('div'); k.className = 'kaldi'; k.setAttribute('role', 'status');
+      k.innerHTML = '<span>Kaldığın yer: sayfa ' + kaldi + '</span><button type="button">Baştan başla</button>';
+      k.querySelector('button').onclick = function () { k.remove(); location.hash = '#1'; };
+      document.querySelector('.board').appendChild(k);
+      setTimeout(function () { k.remove(); }, 6000);
+    }
+    yakinlastir(1);
+    initBoard();
+    /* Yazdırma: ekranda yalnız birkaç sayfa çizili olduğundan PDF'in kendisi açılır */
+    document.getElementById('pr').onclick = function () { window.open(blobUrl, '_blank'); };
+    if (!document.documentElement.requestFullscreen) document.getElementById('fs').hidden = true;
+  });
+}
+
+/* ---------- sunum.html: öğretmenin yüklediği PDF ---------- */
 function initSunum() {
-  var stage = document.querySelector('.stage'), baslik = document.querySelector('.btitle'), cnt = document.getElementById('cnt');
-  var arama = new URLSearchParams(location.search), id = arama.get('id') || '', geri = arama.get('geri') || 'sinif.html';
+  var baslik = document.querySelector('.btitle');
+  var arama = new URLSearchParams(location.search), id = arama.get('id') || '', geri = arama.get('geri') || 'sinif.html', ad = 'sunum';
   if (!/^[a-z]+\.html$/.test(geri)) geri = 'sinif.html';
   var gx = document.querySelector('.bx'); if (gx) gx.href = geri;
-  function mesaj(m) { stage.innerHTML = '<section class="slide on pdfmesaj"><div class="sl"><p class="lead">' + daHx(m) + '</p></div></section>'; if (cnt) cnt.textContent = ''; }
-  if (!daAcik()) { mesaj('Öğretmen girişi henüz kurulmadı.'); return; }
-  if (!/^[0-9a-f-]{36}$/.test(id)) { mesaj('Sunum adresi eksik. Sınıflarım > Sunumlar bölümünden aç.'); return; }
-  var sb, pdf, cizildi = {}, olcu = '';
-  mesaj('Sunum yükleniyor…');
+  if (!daAcik()) { sunumMesaj('Öğretmen girişi henüz kurulmadı.'); return; }
+  if (!/^[0-9a-f-]{36}$/.test(id)) { sunumMesaj('Sunum adresi eksik. Sınıflarım > Sunumlar bölümünden aç.'); return; }
+  var sb;
+  sunumMesaj('Sunum yükleniyor…');
   daSupa().then(function (s) { sb = s; return daBen(); }).then(function (r) {
     if (!r.ben) { location.replace('giris.html?geri=' + encodeURIComponent('sunum.html?id=' + id)); return null; }
     return sb.from('sunumlar').select('id, baslik, yol, sayfa').eq('id', id).maybeSingle();
@@ -112,8 +342,9 @@ function initSunum() {
     if (!r) return null;
     if (r.error) throw r.error;
     if (!r.data) throw new Error('Sunum bulunamadı ya da görme yetkin yok.');
-    document.title = r.data.baslik + ' · Tahta';
-    if (baslik) baslik.textContent = r.data.baslik;
+    ad = r.data.baslik;
+    document.title = ad + ' · Tahta';
+    if (baslik) baslik.textContent = ad;
     return sb.storage.from('sunumlar').download(r.data.yol);
   }).then(function (r) {
     if (!r) return null;
@@ -121,43 +352,36 @@ function initSunum() {
     return r.data.arrayBuffer();
   }).then(function (buf) {
     if (!buf) return null;
-    return daPdfAc(buf);
-  }).then(function (p) {
-    if (!p) return;
-    pdf = p;
-    var h = [];
-    for (var i = 1; i <= pdf.numPages; i++) h.push('<section class="slide pdfslide" data-i="' + (i - 1) + '"><canvas aria-label="Sayfa ' + i + '"></canvas></section>');
-    stage.innerHTML = h.join('');
-    document.addEventListener('slide', function (e) { goster(e.detail); });
-    window.addEventListener('resize', yenidenCiz);
-    document.addEventListener('fullscreenchange', function () { setTimeout(yenidenCiz, 150); });
-    initBoard();
-  }).catch(function (e) { mesaj(e && e.message ? e.message : 'Sunum açılamadı.'); });
+    return sunumEkrani({ ne: id, buf: buf, ad: ad.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.pdf' });
+  }).catch(function (e) { sunumMesaj(e && e.message ? e.message : 'Sunum açılamadı.'); });
+}
 
-  var simdiki = 0, zaman = null;
-  function goster(i) {
-    simdiki = i;
-    ciz(i); if (i + 1 < pdf.numPages) ciz(i + 1); if (i > 0) ciz(i - 1);
+/* ---------- oku.html: sitenin kendi kitabı ve sınıf sunumu ---------- */
+var OKU = {
+  kitap: { ad: 'Sıfırdan Zirveye', pdf: 'assets/kitap/sifirdan-zirveye.pdf' },
+  sunum: { ad: 'Sıfırdan Zirveye · Sınıf sunumu', pdf: 'assets/kitap/sifirdan-zirveye-sunum.pdf', indir: 'assets/kitap/sifirdan-zirveye-sunum.pptx' }
+};
+function initOku() {
+  var ne = new URLSearchParams(location.search).get('d') || 'kitap', d = Object.prototype.hasOwnProperty.call(OKU, ne) ? OKU[ne] : null;
+  if (!d) { sunumMesaj('Bu kitap bulunamadı.'); return; }
+  document.title = d.ad; document.querySelector('.btitle').textContent = d.ad;
+  sunumMesaj('Yükleniyor…');
+  /* Kaldığı sayfa kişiye bağlı: personel oturumu belli olana dek (en çok 3 sn) bekle */
+  var kim = new Promise(function (ok) {
+    if (!window.DA || DA.hazir || !daAcik()) { ok(); return; }
+    document.addEventListener('dahazir', ok, { once: true }); setTimeout(ok, 3000);
+  });
+  Promise.all([fetch(d.pdf).then(function (r) { if (!r.ok) throw new Error(); return r.arrayBuffer(); })
+    .catch(function () { throw new Error('Dosya indirilemedi. İnternet bağlantısını kontrol et.'); }), kim]).then(function (r) {
+    return sunumEkrani({ ne: ne, buf: r[0], ad: d.pdf.split('/').pop(), indir: d.indir ? { url: d.indir, ad: d.indir.split('/').pop() } : null });
+  }).catch(function (e) { sunumMesaj(e && e.message ? e.message : 'Açılamadı.'); });
+}
+
+/* kitap.html: "Kaldığın yerden devam et" */
+function initKitap() {
+  function yaz() {
+    var b = document.getElementById('kitap-devam'), k = sunumKaldi('kitap');
+    b.hidden = k < 2; b.textContent = 'Devam et: sayfa ' + k; b.href = 'oku.html?d=kitap#' + k;
   }
-  function yenidenCiz() {
-    clearTimeout(zaman);
-    zaman = setTimeout(function () { cizildi = {}; goster(simdiki); }, 200);
-  }
-  function ciz(i) {
-    var sec = stage.querySelector('.pdfslide[data-i="' + i + '"]');
-    if (!sec) return;
-    var w = stage.clientWidth, h = stage.clientHeight, anahtar = w + 'x' + h;
-    if (cizildi[i] === anahtar) return;
-    cizildi[i] = anahtar;
-    pdf.getPage(i + 1).then(function (sayfa) {
-      var v1 = sayfa.getViewport({ scale: 1 });
-      var olcek = Math.min((w - 24) / v1.width, (h - 24) / v1.height);
-      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      var v = sayfa.getViewport({ scale: olcek * dpr });
-      var cv = sec.querySelector('canvas'), ctx = cv.getContext('2d');
-      cv.width = Math.floor(v.width); cv.height = Math.floor(v.height);
-      cv.style.width = Math.floor(v.width / dpr) + 'px'; cv.style.height = Math.floor(v.height / dpr) + 'px';
-      return sayfa.render({ canvasContext: ctx, viewport: v }).promise;
-    }).catch(function () { cizildi[i] = ''; });
-  }
+  yaz(); document.addEventListener('dahazir', yaz); window.addEventListener('pageshow', yaz);
 }

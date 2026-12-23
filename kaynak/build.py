@@ -1845,7 +1845,7 @@ def build_klavye():
         '\n  <p class="note kl-dokun">Dersler ve oyunlar bilgisayar klavyesiyle yazılır.</p>')
 
 def build_kitap():
-    """“Sıfırdan Zirveye” kitabı: bölümler PDF'in ilgili sayfasını açar; sunum yalnız öğretmene görünür (6.29)."""
+    """“Sıfırdan Zirveye” kitabı: bölümler oku.html'de ilgili sayfayı açar; sunum yalnız öğretmene görünür (6.29)."""
     pdf = "assets/kitap/sifirdan-zirveye.pdf"
     bolumler = [
         (4, "#2563eb", "Bilgisayarı Tanıyalım", "Donanım, yazılım, RAM ile disk farkı, 0 ve 1."),
@@ -1855,24 +1855,25 @@ def build_kitap():
         (51, "#db2777", "Projeler: Zirveye Tırmanış", "Robi'yle tanışmadan kendi oyununa altı proje."),
         (62, "#0b4f8c", "Cevap Anahtarı", "Önce kendin dene, sonra bak."),
     ]
-    kart = "".join(f'''<a class="ccard" href="{pdf}#page={n}" target="_blank" rel="noopener" style="--ac:{r};--acs:#f1f5f9">
+    kart = "".join(f'''<a class="ccard" href="oku.html?d=kitap#{n}" style="--ac:{r};--acs:#f1f5f9">
   <span class="cgrade">Sayfa {n}</span><h2>{esc(a)}</h2><p>{esc(m)}</p></a>''' for n, r, a, m in bolumler)
     body = f"""{header(0, [("Sıfırdan Zirveye", None)])}
 <main class="wrap">
   <section class="kitap-ust">
-    <a href="{pdf}" target="_blank" rel="noopener"><img src="assets/kitap/kapak.jpg" width="620" height="877" alt="Sıfırdan Zirveye kitabının kapağı"></a>
+    <a href="oku.html?d=kitap"><img src="assets/kitap/kapak.jpg" width="620" height="877" alt="Sıfırdan Zirveye kitabının kapağı"></a>
     <div>
       <h1>Sıfırdan Zirveye</h1>
       <p>Bilgisayarın içinden kendi oyununa: bilgisayar, algoritma ve Scratch, resimlerle ve örneklerle. 63 sayfa.</p>
-      <p class="kitap-dug"><a class="btn primary" href="{pdf}" target="_blank" rel="noopener">Kitabı oku</a>
+      <p class="kitap-dug"><a class="btn primary" href="oku.html?d=kitap#1">Kitabı oku</a>
+      <a class="btn" id="kitap-devam" href="oku.html?d=kitap" hidden>Devam et</a>
       <a class="btn" href="{pdf}" download>Kitabı indir (PDF)</a>
-      <a class="btn tonly" href="assets/kitap/sifirdan-zirveye-sunum.pptx" download hidden>Sınıf sunumunu indir (PPTX)</a></p>
+      <a class="btn tonly" href="oku.html?d=sunum" hidden>Sınıf sunumunu aç</a></p>
     </div>
   </section>
   <section class="cgroup"><div class="cghead"><h2>Bölümler</h2></div><div class="cards">{kart}</div></section>
 </main>
 {FOOT}"""
-    return page("Sıfırdan Zirveye", body)
+    return page("Sıfırdan Zirveye", body, script='<script src="js/sunum.js"></script><script>initKitap();</script>')
 
 def build_oyunlar():
     """Oyun atölyesi: hazır oyunlar herkese, öğretmenin oyunları ve sonuçlar SQL 38 ile (js/oyun.js, js/oyun-motor.js, 6.27)."""
@@ -1890,12 +1891,12 @@ def build_dersplan():
     return page("Ders planı", body, extra_head=HESAP_CSS,
                 script='<script src="js/plan.js"></script><script>initDersPlan();</script>')
 
-def build_sunum():
-    """Ogretmenin yukledigi PDF'i tahta sunumu olarak gosterir (js/sunum.js)."""
+def _pdf_ekrani(baslik, geri, geri_ad, kur):
+    """PDF ekranı: sunum.html ve oku.html (js/sunum.js, 6.4)."""
     body = """<div class="board" style="--ac:#2f6fdf;--acs:#e6eefc">
   <div class="bbar">
-    <a class="bx" href="sinif.html">&larr; Sınıflarım</a>
-    <span class="btitle">Sunum</span>
+    <a class="bx" href="GERI">&larr; GAD</a>
+    <span class="btitle">BASLIK</span>
     <span class="bnav">
       <span id="cnt"></span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
@@ -1914,9 +1915,17 @@ def build_sunum():
             stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <div class="prog"><span id="pbar"></span></div>
-</div>"""
-    return page("Sunum", body, cls="boardpage",
-                script='<script src="js/sunum.js"></script><script>initSunum();</script>')
+</div>""".replace("GERI", geri).replace("GAD", geri_ad).replace("BASLIK", baslik)
+    return page(baslik, body, cls="boardpage pdfekran",
+                script='<script src="js/sunum.js"></script><script>' + kur + '();</script>')
+
+def build_sunum():
+    """Öğretmenin yüklediği PDF'i tahta sunumu olarak gösterir."""
+    return _pdf_ekrani("Sunum", "sinif.html", "Sınıflarım", "initSunum")
+
+def build_oku():
+    """Sitenin kitabı ve sınıf sunumu: oku.html?d=kitap#16, oku.html?d=sunum."""
+    return _pdf_ekrani("Sıfırdan Zirveye", "kitap.html", "Kitap", "initOku")
 
 def build_rapor():
     body = f"""{header(0, [("Panel", "panel.html"), ("Raporlar", None)])}
@@ -2605,6 +2614,7 @@ def main():
     files["rapor.html"] = build_rapor()
     files["portfolyo.html"] = build_portfolyo()
     files["sunum.html"] = build_sunum()
+    files["oku.html"] = build_oku()
     files["scratch.html"] = build_scratch()
     files["blok.html"] = build_blok()
     files["js/ayarlar.js"] = build_ayarlar()
