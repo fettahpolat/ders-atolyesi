@@ -122,6 +122,11 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), öğretmenin istek kutusu (`daIstekKutusu`, 37 de kullanır), `mesajlar.html` üstündeki örnek istekleri (`daOrnekIstekler`) |
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
+| `supabase/38_oyun_atolyesi.sql` | **Yazıldı, canlıda değil** (2026-12-23; Fettah'ın onayı bekleniyor). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
+| `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
+| `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
+| `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
+| `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
@@ -155,7 +160,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   gönderilince; her pazartesi 03.00 UTC (06.00 TR); elle "Run workflow".
 - **Ne yapar:** `build.py`'yi çalıştırır (öğretmen notları olmadan; notlar
   zaten HTML'e girmez, çıktı aynıdır), çıkan `*.html`, `js/ayarlar.js`,
-  `supabase/02_katalog.sql`, `katalog.json`, `anlama.json` değiştiyse depoya yazar ve
+  `supabase/02_katalog.sql`, `katalog.json`, `anlama.json`, `oyunlar.json` değiştiyse depoya yazar ve
   Pages yayınını tetikler. Zamanlı ve elle çalıştırmada bağlantı bekçisini
   de çalıştırıp `durum/baglantilar.json` yazar.
 - **Anahtar:** yalnızca GitHub'ın kendi geçici `GITHUB_TOKEN`'ı; depoya
@@ -370,6 +375,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `konu_islendi` | İşledim tiki (30): şube × konu (`oturum_id` ya da `hafta_anahtar`), `isaretleyen`, `zaman`; yoklama ve kazanımdan ayrı. Yalnız RPC |
 | `ornek_dosyalar`, `ornek_konu`, `ornek_izinleri` | Örnek Scratch dosyaları ve indirme izinleri (36): dosya adı + içerik + sha256; konu kodu × dosya; öğrenci × oturum tekil, durum bekliyor/izinli/reddedildi, istek ve yanıt zamanı, `yanitlayan`, `indirme` sayısı. Doğrudan erişim yok, yalnız RPC |
 | `proje_ortaklari` | Arkadaşla yapılan proje (37): proje (tekil) × seçilen arkadaş, `sube_id`, durum bekliyor/onayli/reddedildi, istek ve yanıt zamanı, `yanitlayan`. Personel yalnız okur (onaylıyı şubeyi gören, bekleyeni ve reddi şubenin öğretmeni); yazma yalnız RPC |
+| `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` | Oyun atölyesi (38): öğretmenin içeriği (`tur` cift/soru/grup/sira, `icerik` JSON, `surum` içerik değişince artar, `aktif` false = silindi); içerik × şube (tekil; açık oyunlar, son gün, aktif); öğrencinin her oynayışı (oyun, ilk denemede doğru, toplam, süre, yanlış maddelerin sırası, hafızada hamle). Doğrudan erişim yok, yalnız RPC |
 | `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
 | `yedek_ogrenciler` | Şubenin bekleme listesi (23): ad soyad, doğum, veli tel, not, durum bekliyor/alindi/vazgecti, alınınca `ogrenci_id`. Yalnız RPC |
 | `sinavlar`, `sinav_puanlari` | Şube sınavı (23): ad, tarih, en yüksek puan, isteğe bağlı konu (oturum), aktif; öğrenci × sınav puanı ya da `girmedi`. Yalnız RPC |
@@ -562,7 +568,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -662,6 +668,7 @@ kurum olayı girilir.
 | `mufredat.html?kurum=&ders=` | mufredat_duzenle / mufredat_yonet / görebilen yönetici | Müfredat modülü: kurum seç, ders seç, kurumun haftalık müfredatı; yetkiliye oluştur / hafta ekle / düzenle / sil / sırala / aç-kapat (6.18, `js/mufredat.js`) |
 | `takip.html?kurum=&sube=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Ders takibi: kurumun şubeleri (öğretmen, ders, işlenen ders ve saat, konu, plan geride/ileride, katılım, öğrenci/kontenjan, yedek, ödev, sınav); şube ayrıntısı (konular ve kazanımlar, öğrenciler, ödevler, sınavlar, yedek liste) (6.15) |
 | `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
+| `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
 | `klavye.html` | herkes | On parmak klavye dersleri ve oyunları; öğrenci girişliyse sonuç kaydedilir (6.14) |
 | `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
@@ -1868,6 +1875,45 @@ seçip onay için öğretmene gönderir.
   gönderdi, arkadaşı onaydan önce görmedi, başka personel görmedi, öğretmen onayladı, arkadaşı projeyi gördü ve indirdi.
   132 öğrenci, 10 şube, 63 kazanım aynen; deneme verisi kalmadı.
 
+### 6.27 Oyun atölyesi: bir içerik, birçok oyun (38, `oyunlar.html`, `js/oyun.js`, `js/oyun-motor.js`)
+
+Fettah'ın isteği (2026-12-23): "wordwall.net gibi bir sistemi kendi sitemize çocuklar için kuralım". Mantığı alındı (öğretmen
+içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, ses ve kod bizimdir, dış servis yok.
+
+- **İçerik türleri ve oyunlar** (`DA_OYUN_TUR`; SQL'de `oyun_uygun`, ikisi birlikte değişir):
+
+| Tür | İçerik | Oyunlar |
+|---|---|---|
+| `cift` Kelime ve anlamı | `{maddeler:[{a, b}]}` | Eşleştir, Soru yarışı, Balon patlat, Hafıza kartları, Kelimeyi bul, Kutuyu aç |
+| `soru` Şıklı soru | `{maddeler:[{s, c:[2-4 şık], d}]}` | Soru yarışı, Balon patlat, Kutuyu aç |
+| `grup` Gruplara ayırma | `{gruplar:[2-5], maddeler:[{m, g}]}` | Gruplara ayır, Soru yarışı, Balon patlat, Kutuyu aç |
+| `sira` Adımları sıralama | `{maddeler:[{m}]}` (doğru sırayla) | Sıraya diz, Soru yarışı |
+
+  3-40 madde; bir oyunda en çok 20'si (rastgele), hafızada 8 eş. `daOyunUygun` içeriğe yetmeyen oyunu gizler: Kelimeyi bul en
+  az 3 tek kelimelik madde, Balon en çok 40 harflik şık, Hafıza en çok 60 harflik karşılık ister.
+- **Oynama** (`daOyunOyna`): üstte ilerleme, süre, ses aç/kapa, tam ekran. Dokun-dokun her cihazda; 900 px ve üstünde ayrıca
+  sürükle bırak (telefonda sürükleme kapalı, sayfa kaysın diye). Klavye: şıklar 1-4, Kelimeyi bul harf tuşları. Sonuçta yıldız,
+  "Bunlara bir daha bak" listesi. **Ölçü ilk denemedir**: maddede bir kez yanılan öğrenci sonra bulsa da o madde yanlış sayılır.
+  Hafıza kartlarında yüzde yok, hamle sayısı var.
+- **Hazır oyunlar** (`kaynak/oyun_data.py` → `oyunlar.json`): 19 paket; `dersler` öğrencide süzer (`genel` herkese). Sonuç
+  kaydedilmez. `?hazir=<kod>&oyun=<oyun>` doğrudan açar. Konu sınavı soruları buraya yazılmaz (cevap anahtarı gizli).
+- **Öğretmen**: Yeni oyun (tür seç, satır satır yaz; **Toplu yapıştır** Excel'den ya da `kelime = karşılık`; soru türünde
+  **Konunun sorularından al**: `anlama.json` konu kontrolü soruları ve `ogt_sinav_onizle`; sınav soruları işaretsiz gelir ve
+  uyarı yazar, çünkü önce oyunda görülen soru konu sınavının ilk deneme ölçüsünü bozar), **Dene** (kaydetmeden), Kaydet. Yarım
+  kalan çalışma `localStorage.da_oyun_taslak_<kisi>`'de saklanır. **Sınıfa ver**: şubeler, açık oyunlar, isteğe bağlı son gün;
+  yeniden verince aynı atama güncellenir. Hazır oyun "Sınıfa ver" denince öğretmenin listesine kopyalanır (aynı adla varsa o
+  kullanılır). Sonuç: öğrenci × oyun ilk yüzde, en iyi, kaç kez; en çok zorlanılan 5 madde (içeriğin son `surum`'üyle).
+- **Öğrenci**: yalnız kendi şubesine o şubenin öğretmeninin verdiği, geri alınmamış, son günü geçmemiş oyunlar
+  (`oyun_acik_mi`). Kendi en iyisini görür; **öğrenciler arasında sıralama yoktur**, başkasının sonucu gösterilmez.
+- **Güven sınırı**: içerik (cevaplarıyla) tarayıcıya gelir ve doğru sayısı orada hesaplanır; oyun alıştırmadır, not değildir.
+  `kazanimlar`, `konu_anlama` ve konu sınavına yazmaz. Not için konu sınavı (6.20). Günde öğrenci başına en çok 300 kayıt.
+- **Görünüm** (6.13): öğrenci görünümünde liste salt okunur (`ogt_ogrenci_oyunlar`).
+- **38 yokken** ya da modül `oyun` kapalıyken sayfa yalnız hazır oyunlarla çalışır, hazırlama düğmeleri görünmez.
+- **Yeni oyun eklemek**: `DA_OYUNLAR`, `DA_OYUN_TUR`, `KUR` (oyun-motor.js) ve yeni bir SQL dosyasıyla `oyun_uygun`.
+- Deneme (2026-12-23): yerel Postgres 16'da 01–37 üstüne 38 iki kez, 73 kontrol (başka öğretmen, başka şube, onaysız hesap,
+  uydurma jeton, pasif öğrenci, kapalı modül, bozuk içerik, süre, geri alma, silme, sınır). Oyun motoru 19 paket × uygun
+  oyunlar, hatasız ve bir hatalı oynanış (2792 kontrol). Sayfa, yerel veritabanıyla öğretmen ve öğrenci akışı (64 kontrol).
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -1892,6 +1938,10 @@ seçip onay için öğretmene gönderir.
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- Oyun atölyesi (38, 6.27): SQL Fettah'ın onayını bekliyor; o zamana kadar yalnız hazır oyunlar açık. Sonraki adaylar: kelime
+  avı, çengel bulmaca, resimli kartlar (resim yükleme), oyunu konu sayfasına ve ödeve bağlama, öğretmenler arası paylaşım,
+  yöneticinin sonuçları görmesi.
 
 - Arkadaşla yapılan proje (37, 6.26): canlıda. Gerçek tarayıcıda öğrenci ve öğretmen girişiyle denenmedi.
 
@@ -1968,6 +2018,11 @@ seçip onay için öğretmene gönderir.
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **Oyun atölyesi** (Fettah'ın isteği; yeni `oyunlar.html`, `js/oyun.js`, `js/oyun-motor.js`, `css/oyun.css`,
+  `kaynak/oyun_data.py`, `oyunlar.json`, `supabase/38_oyun_atolyesi.sql` (onay bekliyor), `kaynak/build.py` `build_oyunlar`,
+  `js/site.js` sol menü "Oyunlar", `.github/workflows/yayin.yml`): bir içerik 8 oyunla oynanır; 19 hazır oyun herkese açık,
+  öğretmenin kendi oyunları ve sonuçlar 38 ile (6.27).
 
 - **2026-12-23** · **Arkadaşla yapılan proje, öğretmen onayıyla** (Fettah'ın isteği; yeni `supabase/37_proje_ortagi.sql` (aynı gün
   Fettah'ın onayıyla canlıda), yeni `js/ortak.js`, `js/ogrenci.js`, `js/sinif.js`, `js/ornek.js` `daIstekKutusu`, `js/site.js` `DA_ZIL_ISTEK`,
