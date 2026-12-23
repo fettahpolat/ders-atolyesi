@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
-<link rel="stylesheet" href="css/site.css?v=dba2a21d">
+<link rel="stylesheet" href="css/site.css?v=0018c406">
 
 </head>
 <body class="">
@@ -101,7 +101,7 @@
       <p class="sgdesc">Yukarı ok basılıysa 5 adım ilerler, bırakılınca 8° dönerek nişan alır! 10 toz toplanınca veya süre bitince `oyunBitti` haberini salar:</p>
       <div class="sb-stack" aria-label="Scratch 3.0 kod blokları"><div class="sb-blk sb-events sb-hat">⚑ yeşil bayrak → x: <span class="sb-val">0</span> y: <span class="sb-val">-140</span> konumuna git</div><div class="sb-blk sb-events sb-hat sb-newscript"><span class="sb-val">tozlarYerlestirildi</span> haberi gelince</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-op">&lt;<span class="sb-drop">toplananTozSayisi <em>▾</em></span> = <span class="sb-val">10</span></span> veya <span class="sb-bool sb-b-op"><span class="sb-drop">kalanSure <em>▾</em></span> &lt; <span class="sb-val">1</span></span>&gt; olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">yukarı ok <em>▾</em></span> tuşuna basıldı mı?</span> ise → <span class="sb-val">5</span> adım git · değilse → ↻ <span class="sb-val">8</span> derece dön</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-events sb-hat sb-newscript"><span class="sb-drop">oyunBitti <em>▾</em></span> haberini sal</div></div>
     </article></div>
-      <div class="sgfoot"><div class="sgbtns"> <a class="btn primary" href="assets/robotik-yeni/h09_toz_avcilari/tozavcilari.sb3" download>Referans .sb3 Dosyasını İndir</a></div></div>
+      <div class="sgfoot"><div class="sgbtns"> <a class="btn primary" data-ornek="tozavcilari.sb3" data-konu="" href="assets/robotik-yeni/h09_toz_avcilari/tozavcilari.sb3" download>Referans .sb3 Dosyasını İndir</a></div></div>
     </section><section class="panel">
     <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
     <div class="flow120"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Parametreli fonksiyon nedir? `tozYerlestir(10)` yerine `tozYerlestir(21)` çağırabilmenin gücü!</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>Toz yerleşimi + 80 birim emiş alanı + 10 sn geri sayım kodlaması.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Süpürge tek-tuş dön-ilerle mekaniği ve `oyunBitti` ikiz temizliği.</p></div></div>
@@ -121,7 +121,7 @@
   <span class="fsub">Ders Atölyesi</span>
 </footer>
 <script src="js/ayarlar.js?v=f292fde1"></script>
-<script src="js/site.js?v=16b901b0"></script>
+<script src="js/site.js?v=058201c2"></script>
 <script>initTeacherBar();</script>
 <script>
 (function(){
@@ -134,6 +134,6 @@
   if (window.DA && DA.hazir) ac();
   document.addEventListener('dahazir', ac);
 })();
-</script>
+</script><script src="js/ornek.js?v=9965dade"></script><script>daOrnek();</script>
 </body>
 </html>
