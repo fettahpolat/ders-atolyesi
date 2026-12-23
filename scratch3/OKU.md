@@ -20,3 +20,11 @@ Hepsi `kaynak/scratch3_hazirla.py` ile yapılır ve bu depoda herkese açıktır
 Scratch Vakfı tarafından onaylanmış ya da desteklenmiş değildir.
 
 Hazır kukla, dekor ve seslerin görselleri çalışırken Scratch'in kendi sunucusundan (assets.scratch.mit.edu) gelir.
+
+## 2026-12-23 yol düzeltmesi
+- `gui.js` içindeki varlık indirme işçisi (scratch-storage fetch-worker) kök yoldan (`/chunks/...`) yükleniyordu. Site
+  `/ders-atolyesi/scratch3/` altında olduğu için işçi 404 alıyor, kütüphaneden seçilen kukla, dekor, kılık ve ses hiç
+  inmiyordu (eklenmiyordu). Yol göreli yapıldı ve işçi yüklenemezse bekleyen işlerin normal fetch'e düşmesi için hata
+  dinleyicisi eklendi (`kaynak/scratch3_hazirla.py` → `yol_duzelt`). Yüz algılama eklentisinin mediapipe yolu da göreli.
+- `index.html`: dil adreste yoksa Türkçe (`?locale=tr`); Scratch sitesine bağlı Paylaş / Proje Sayfası / hesap
+  düğmeleri gizli; `?tani=1` yalnız WebGL'i olmayan deneme tarayıcısı için uyarıyı gizler.

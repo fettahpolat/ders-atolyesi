@@ -57,6 +57,25 @@ def nesne_sonu(s, i):
     raise ValueError('nesne sonu bulunamadı')
 
 
+def yol_duzelt(gui):
+    """Site alt klasörde (/ders-atolyesi/scratch3/) çalıştığı için kök ("/") yolları göreli yap.
+    scratch-storage'ın varlık indirme işçisi (fetch-worker) publicPath "/" ile kurulmuştu: işçi
+    /chunks/... adresinden (sitenin kökünden) yüklenmeye çalışıyor, 404 alıyor ve indirme sözleri hiç
+    bitmiyordu -> kütüphaneden kukla/dekor/ses/kılık eklenmiyordu. Ayrıca işçi yüklenemezse bekleyen işleri
+    reddedip ana iş parçacığındaki fetch'e düşsün diye hata dinleyicisi eklenir."""
+    n = len(re.findall(r'(__nested_webpack_require_\d+__)\.p="/"', gui))
+    assert n >= 1, 'fetch-worker publicPath bulunamadı'
+    gui = re.sub(r'(__nested_webpack_require_\d+__)\.p="/"', r'\1.p=""', gui)
+    k = 'e.addEventListener("message",({data:e})=>{if(e.support)this._workerSupport=e.support;'
+    assert gui.count(k) == 1, 'fetch-worker dinleyicisi bulunamadı'
+    gui = gui.replace(k, 'e.addEventListener("error",t=>{this._supportError=new Error("fetch-worker yüklenemedi");this.worker=null;'
+                         'for(const o of Object.keys(this.jobs)){this.jobs[o].reject(this._supportError);delete this.jobs[o]}}),' + k)
+    k = 'solutionPath:"/chunks/mediapipe/face_detection"'
+    if k in gui:
+        gui = gui.replace(k, 'solutionPath:"chunks/mediapipe/face_detection"')
+    return gui
+
+
 def kutuphaneden_cikar(s):
     """JSON.parse('[...]') kütüphanelerinden markalı kukla ve kılıkları çıkarır."""
     sil = []
@@ -120,6 +139,10 @@ def main(kaynak):
     k = 'this.store=(0,s.createStore)(d,i,o)}'
     assert gui.count(k) == 1
     gui = gui.replace(k, 'this.store=window.daScratchStore=(0,s.createStore)(d,i,o)}')
+
+    # 3c) Kök yolları göreli (fetch-worker, mediapipe) + işçi yüklenemezse fetch'e düş
+    gui = yol_duzelt(gui)
+    print('yol düzeltmesi: fetch-worker ve mediapipe göreli')
 
     # 4) Logoya tıklayınca scratch.mit.edu yerine hiçbir yere gitmesin (index.html de yakalar)
     if os.path.isdir(HEDEF):

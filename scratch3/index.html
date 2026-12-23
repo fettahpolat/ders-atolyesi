@@ -11,7 +11,22 @@
   /* Ders Atölyesi: gerçek blok kodlama düzenleyicisi (Scratch Vakfı'nın açık kaynak düzenleyicisi, scratch3/OKU.md).
      Scratch adı, logosu ve kedisi kullanılmaz; logo aşağıdaki betikle bizimkiyle değiştirilir. */
   #logo_img { cursor: default !important; }
+  /* Scratch sitesine bağlı, burada işe yaramayan düğmeler: paylaş, proje sayfası, hesap, Eşyalarım */
+  [class*="menu-bar_account-info-group"], [class*="menu-bar_mystuff"], [class*="share-button_share-button"],
+  [class*="community-button_community-button"], [class*="menu-bar_feedback"] { display: none !important; }
+  /* Tanı kipi (?tani=1): WebGL'i olmayan deneme tarayıcısında uyarıyı gizler, düzenleyici yine kullanılabilir */
+  html.da-tani .ReactModal__Overlay:has([class*="webgl-modal"]) { display: none !important; }
 </style>
+<script>
+  /* Dil: adreste locale yoksa Türkçe açılır (düzenleyici ?locale=tr okur) */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (!q.get('locale') && !q.get('lang')) { q.set('locale', 'tr'); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); }
+      if (q.get('tani') === '1') document.documentElement.classList.add('da-tani');
+    } catch (e) { /* eski tarayıcı */ }
+  })();
+</script>
 <script>
 (function () {
   'use strict';

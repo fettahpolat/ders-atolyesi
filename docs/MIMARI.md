@@ -1015,6 +1015,12 @@ yoksa Öğrenciler.
   Sayfa yeniden çizilince iframe yeniden yüklendiği için değişiklik varsa 10 sn'de bir bellekte yedek (`S.sc3Yedek`)
   alınır ve yeniden yüklenince açılır; kaydetmeden çıkarken tarayıcı uyarır. Galerideki `.sb3` projede "Devam et"
   sormadan sitedeki Scratch'te açar; sonraki kayıt aynı projenin üstüne yazar.
+- **2026-12-23 kütüphane hatası (Fettah: "kütüphaneden seçilen kukla eklenmiyor")**: varlık indirme işçisi
+  (fetch-worker) kök yoldan `/chunks/...` yüklenmeye çalışıp 404 alıyordu; indirme sözleri hiç bitmediği için kütüphane
+  kuklası/dekoru/kılığı/sesi eklenmiyordu (önizleme resimleri `<img>` ile geldiği için görünüyordu). `yol_duzelt`
+  (`scratch3_hazirla.py`) yolu göreli yapar ve işçi yüklenemezse işleri normal fetch'e düşürür. `index.html` dili
+  Türkçe açar (`?locale=tr`), Paylaş / Proje Sayfası / hesap düğmelerini gizler; `?tani=1` deneme tarayıcısında
+  WebGL uyarısını gizler (yalnız tanı için).
 - **Bilinen sınırlar**: düzenleyici ~17 MB `gui.js` + parçalar (toplam ~70 MB klasör, ilk açılış yavaş); hazır
   kukla/dekor/ses görselleri çalışırken `assets.scratch.mit.edu`'dan gelir (belediye ağında engellenirse kütüphane
   boş görünür); çalışma tarayıcıda kendiliğinden saklanmaz; gerçek tarayıcıda ve telefonda henüz denenmedi.
