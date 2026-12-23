@@ -1891,7 +1891,8 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
 
   3-40 madde; bir oyunda en çok 20'si (rastgele), hafızada 8 eş. `daOyunUygun` içeriğe yetmeyen oyunu gizler: Kelimeyi bul en
   az 3 tek kelimelik madde, Balon en çok 40 harflik şık, Hafıza en çok 60 harflik karşılık ister.
-- **Oynama** (`daOyunOyna`): üstte ilerleme, süre, ses aç/kapa, tam ekran. Dokun-dokun her cihazda; 900 px ve üstünde ayrıca
+- **Oynama** (`daOyunOyna`): üstte ilerleme, süre, ses aç/kapa, tam ekran (tarayıcı izin vermezse
+  `#oy.oy-dolu` ile pencereyi kaplar; 430 px altında düğme gizli). Dokun-dokun her cihazda; 900 px ve üstünde ayrıca
   sürükle bırak (telefonda sürükleme kapalı, sayfa kaysın diye). Klavye: şıklar 1-4, Kelimeyi bul harf tuşları. Sonuçta yıldız,
   "Bunlara bir daha bak" listesi. **Ölçü ilk denemedir**: maddede bir kez yanılan öğrenci sonra bulsa da o madde yanlış sayılır.
   Hafıza kartlarında yüzde yok, hamle sayısı var.

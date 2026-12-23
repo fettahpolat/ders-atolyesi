@@ -59,6 +59,7 @@
 #oy:fullscreen{background:#eef3f8;overflow:auto}#oy:-webkit-full-screen{background:#eef3f8;overflow:auto}
 #oy:fullscreen .oy-oyun{margin:0;min-height:100vh;border:0;border-radius:0}#oy:-webkit-full-screen .oy-oyun{margin:0;min-height:100vh;border:0;border-radius:0}
 #oy:fullscreen .oy-alan{padding:26px 4vw}
+#oy.oy-dolu{position:fixed;inset:0;z-index:1000;max-width:none;width:auto;margin:0;padding:0;background:#eef3f8;overflow:auto}#oy.oy-dolu .oy-oyun{margin:0;min-height:100%;border:0;border-radius:0}
 
 .oy-soru{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 60px;text-align:center;display:grid;place-content:center;min-height:120px}
 .oy-soru small{color:var(--mut);font-weight:600;font-size:15px}
