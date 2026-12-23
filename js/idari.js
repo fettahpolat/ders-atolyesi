@@ -1,0 +1,414 @@
+/* Ders Atölyesi · İdari işler (39_idari_isler.sql, docs/MIMARI.md 6.30)
+   Zümre panelinin "İdari işler" bölümleri: genel durum, kayıt ve sınavlar, gruplar, sınav kitapçığı,
+   toplantı saatleri. Yalnız ham sayı yazılır; toplam, yüzde, grup sayısı ve kitapçık adedi buradan
+   hesaplanır. Bir hücre değişince kaydedilir ve bütün bölümler birlikte yenilenir.
+   daIdariYonet(kok, sb, ayar): kok içindeki [data-idr-kok] kutularını doldurur. */
+(function () {
+  var PRG = [
+    { kod: 'KRG', ad: 'Kodlama ve Robotiğe Giriş', kisa: 'Kodlama' },
+    { kod: 'RK', ad: 'Robotik Kodlama', kisa: 'Robotik Kod.' },
+    { kod: 'RM', ad: 'Robotik Mühendisliği', kisa: 'Robotik Müh.' },
+    { kod: 'VEX', ad: 'VEX', kisa: 'VEX' },
+    { kod: 'ALG', ad: 'İşlem Algoritma', kisa: 'Algoritma' }
+  ];
+  /* Sınav kitapçığı: adet boş bırakılırsa bu alandan gelir */
+  var SINAV = [
+    { ad: 'KGS 1', p: 'KRG', alan: 'kitapcik1', kaynak: 'kontenjan' }, { ad: 'KGS 2', p: 'KRG', alan: 'kitapcik2', kaynak: 'kontenjan' },
+    { ad: 'RKS 1', p: 'RK', alan: 'kitapcik1', kaynak: 'kayit' }, { ad: 'RKS 2', p: 'RK', alan: 'kitapcik2', kaynak: 'kayit' }
+  ];
+  var GUN = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+  var BOLUM = { ozet: 'Genel durum', kayit: 'Kayıt ve sınavlar', grup: 'Gruplar', kitapcik: 'Sınav kitapçığı', toplanti: 'Toplantı saatleri' };
+  var S = { donem: '', ev: '', veri: null, yuk: null, hata: '', bilgi: '' }, A = null, SB = null, KOK = null, SIRA = Promise.resolve();
+
+  function h(s) { return daHx(s == null ? '' : String(s)); }
+  function sec(q) { return q.then(function (r) { if (r.error) throw r.error; return r.data || []; }); }
+  function evAd(k) { return k.ad.replace(/\s*b[iİıI]lg[iİıI]\s*ev[iİıI]\s*$/i, ''); }
+  function say(n) { return n == null ? '–' : Number(n).toLocaleString('tr-TR'); }
+  function yuzde(a, b) { return a == null || !b ? null : Math.round(a / b * 1000) / 10; }
+  function yz(v) { return v == null ? '–' : '%' + String(v).replace('.', ','); }
+  function top(l, f) { return l.reduce(function (t, x) { return t + (f(x) || 0); }, 0); }
+  /* Hiç sayı yoksa 0 değil "–" */
+  function topB(l, f) { return l.some(function (x) { return f(x) != null; }) ? top(l, f) : null; }
+  function prg(k) { return PRG.find(function (p) { return p.kod === k; }) || { kod: k, ad: k, kisa: k }; }
+  function grAnahtar(a, b) {
+    var s = function (g) { return PRG.findIndex(function (p) { return p.kod === g.program; }); };
+    return s(a) - s(b) || a.ad.localeCompare(b.ad, 'tr', { numeric: true });
+  }
+
+  /* ---------- Veri */
+  function yukle() {
+    var d = S.donem, z = A.zumre;
+    var q = function (t, a) { return sec(SB.from(t).select(a).eq('donem_id', d).eq('zumre_id', z)); };
+    return Promise.all([
+      q('idari_sayilar', 'kurum_id, program, alan, deger'),
+      q('idari_gruplar', 'id, kurum_id, program, ad, ogretmen, kayit, guncel'),
+      sec(SB.from('idari_musait').select('id, ad, gunler, olusturma').eq('donem_id', d).eq('zumre_id', z).order('olusturma'))
+    ]).then(function (a) {
+      if (d !== S.donem) return; // bu arada başka yıl seçildi
+      var m = {};
+      a[0].forEach(function (x) { m[x.kurum_id + '|' + x.program + '|' + x.alan] = x.deger; });
+      S.veri = { say: m, grup: a[1].sort(grAnahtar), musait: a[2] };
+    });
+  }
+  function al(k, p, alan) { var v = S.veri.say[k + '|' + p + '|' + alan]; return v == null ? null : v; }
+  function gruplar(k, p) { return S.veri.grup.filter(function (g) { return (!k || g.kurum_id === k) && (!p || (Array.isArray(p) ? p.indexOf(g.program) >= 0 : g.program === p)); }); }
+  function ozet(l) {
+    var c = l.filter(function (g) { return g.kayit != null && g.guncel != null; });
+    return { n: l.length, kayit: top(l, function (g) { return g.kayit; }), guncel: topB(l, function (g) { return g.guncel; }),
+      devam: yuzde(top(c, function (g) { return g.guncel; }), top(c, function (g) { return g.kayit; })), eksik: l.length - c.length };
+  }
+
+  /* Yazmalar sırayla gider; hata olursa ekran veritabanındaki hâline döner */
+  function yaz(is) {
+    S.hata = ''; S.bilgi = 'Kaydediliyor…'; durumYaz();
+    SIRA = SIRA.then(is).then(function (r) {
+      if (r && r.error) throw r.error;
+      S.bilgi = 'Kaydedildi'; durumYaz(); return r;
+    }).catch(function (e) {
+      S.bilgi = ''; S.hata = 'Kaydedilemedi: ' + ((e && e.message) || e);
+      return yukle().catch(function () {}).then(ciz);
+    });
+    return SIRA;
+  }
+  function durumYaz() {
+    KOK.querySelectorAll('.idr-durum').forEach(function (el) { el.textContent = S.hata || S.bilgi; el.classList.toggle('hata', !!S.hata); });
+  }
+
+  /* ---------- Ortak parçalar */
+  function ust(kod, not) {
+    var y = A.donemler.length > 1 ? '<label class="idr-yil">Eğitim yılı <select data-idr-yil>' + A.donemler.map(function (d) {
+      return '<option value="' + h(d.id) + '"' + (d.id === S.donem ? ' selected' : '') + '>' + h(d.ad) + '</option>'; }).join('') + '</select></label>'
+      : '<span class="rozet">' + h((A.donemler[0] || {}).ad) + '</span>';
+    return '<div class="idr-ust"><h2>' + BOLUM[kod] + '</h2>' + y + '<span class="idr-durum' + (S.hata ? ' hata' : '') + '" role="status">' + h(S.hata || S.bilgi) + '</span></div>' +
+      (not ? '<p class="note">' + not + '</p>' : '');
+  }
+  function sayiKutu(anahtar, v, etiket, yer) {
+    return '<input class="idr-say" type="text" inputmode="numeric" autocomplete="off" maxlength="5" data-idr="' + h(anahtar) + '" value="' + (v == null ? '' : v) + '"' +
+      (yer != null ? ' placeholder="' + h(yer) + '"' : '') + ' aria-label="' + h(etiket) + '">';
+  }
+  function cubuk(v) {
+    if (v == null) return '<span class="idr-yok">–</span>';
+    return '<span class="idr-cub"><i style="width:' + Math.min(100, v) + '%"></i></span><span class="idr-yz">' + yz(v) + '</span>';
+  }
+  function tablo(bas, govde, alt, sinif) {
+    return '<div class="tablo-kay"><table class="ptab idr-tab ' + (sinif || '') + '"><thead><tr>' + bas.map(function (b) { return '<th scope="col">' + b + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      govde.join('') + '</tbody>' + (alt ? '<tfoot><tr>' + alt.map(function (b) { return '<td>' + b + '</td>'; }).join('') + '</tr></tfoot>' : '') + '</table></div>';
+  }
+
+  /* ---------- 1. Genel durum */
+  function dikkat() {
+    var L = [];
+    A.kurumlar.forEach(function (k) {
+      var ad = '<b>' + h(evAd(k)) + '</b>: ';
+      ['RK', 'RM'].forEach(function (p) {
+        var g = gruplar(k.id, p), t = ozet(g).kayit, v = al(k.id, p, 'kayit');
+        if (v != null && g.length && v !== t) L.push(ad + prg(p).ad + ' kaydı ' + v + ' yazılmış, grupların toplamı ' + t + '.');
+      });
+      ['KRG', 'RK'].forEach(function (p) {
+        var t = ozet(gruplar(k.id, p)).kayit, v = al(k.id, p, 'kontenjan');
+        if (v != null && t > v) L.push(ad + prg(p).ad + ' gruplarında ' + t + ' kayıt var, kontenjan ' + v + '.');
+      });
+      gruplar(k.id).forEach(function (g) {
+        if (g.kayit != null && g.guncel != null && g.guncel > g.kayit) L.push(ad + h(g.ad) + ' grubunda güncel sayı (' + g.guncel + ') kayıttan (' + g.kayit + ') fazla.');
+      });
+      var az = gruplar(k.id).filter(function (g) { return g.kayit && g.guncel != null && g.guncel / g.kayit < 0.7; });
+      if (az.length) L.push(ad + 'öğrencinin üçte birine yakını ya da fazlası gelmiyor: ' + az.map(function (g) { return h(g.ad) + ' (' + g.kayit + ' → ' + g.guncel + ')'; }).join(', ') + '.');
+      var bos = gruplar(k.id).filter(function (g) { return g.guncel == null; });
+      if (bos.length) L.push(ad + bos.map(function (g) { return h(g.ad); }).join(', ') + ' için güncel sayı girilmemiş.');
+    });
+    return L;
+  }
+  function ozetHtml() {
+    var t = ozet(S.veri.grup), AK = ['KRG', 'RK', 'RM', 'VEX'];
+    if (!t.n) return ust('ozet') + '<p class="pbos">Bu yıl için henüz grup girilmedi. <b>Gruplar</b> bölümünden ekleyince özet burada oluşur.</p>';
+    var kart = function (b, a) { return '<div><b>' + b + '</b>' + a + '</div>'; };
+    var hucre = function (o) { return '<td class="s">' + (o.n || '–') + '</td><td class="s">' + (o.n ? say(o.kayit) : '–') + '</td><td class="s">' + (o.n ? say(o.guncel) : '–') + '</td>'; };
+    var satir = A.kurumlar.map(function (k) {
+      return '<tr><th scope="row">' + h(evAd(k)) + '</th>' + hucre(ozet(gruplar(k.id, AK))) + hucre(ozet(gruplar(k.id, 'ALG'))) + hucre(ozet(gruplar(k.id))) + '<td class="c">' + cubuk(ozet(gruplar(k.id)).devam) + '</td></tr>';
+    });
+    var ogr = {};
+    S.veri.grup.forEach(function (g) { var a = (g.ogretmen || '').trim() || 'Öğretmeni yazılmamış'; (ogr[a] = ogr[a] || []).push(g); });
+    var ogrS = Object.keys(ogr).sort(function (a, b) { return ogr[b].length - ogr[a].length || a.localeCompare(b, 'tr'); }).map(function (a) {
+      var o = ozet(ogr[a]), ev = A.kurumlar.filter(function (k) { return ogr[a].some(function (g) { return g.kurum_id === k.id; }); }).map(evAd);
+      return '<tr><th scope="row">' + h(a) + '</th><td class="s">' + o.n + '</td><td class="s">' + say(o.kayit) + '</td><td class="s">' + say(o.guncel) + '</td><td>' + h(ev.join(', ')) + '</td></tr>';
+    });
+    var D = dikkat();
+    return ust('ozet', 'Sayılar öbür bölümlere yazdıklarından kendiliğinden hesaplanır.') +
+      '<div class="psay">' + kart(say(t.kayit), 'kayıtlı öğrenci') + kart(say(t.guncel), 'güncel öğrenci') + kart(t.n, 'grup') + kart(yz(t.devam), 'devam oranı') + '</div>' +
+      (t.eksik ? '<p class="note">Devam oranına güncel ya da kayıt sayısı boş olan ' + t.eksik + ' grup katılmaz.</p>' : '') +
+      '<div class="ad-duzen idr-dug"><button type="button" class="btn primary" data-idr-is="pdf">PDF raporu</button><button type="button" class="btn" data-idr-is="excel">Excel indir</button></div>' +
+      '<h3>Bilgi evlerine göre</h3><div class="tablo-kay"><table class="ptab idr-tab"><thead><tr><th rowspan="2" scope="col">Bilgi evi</th><th colspan="3" scope="colgroup">Bilişim Akademisi</th><th colspan="3" scope="colgroup">İşlem Algoritma</th><th colspan="3" scope="colgroup">Toplam</th><th rowspan="2" scope="col">Devam</th></tr><tr>' +
+      ['', '', ''].map(function () { return '<th scope="col">Grup</th><th scope="col">Kayıt</th><th scope="col">Güncel</th>'; }).join('') + '</tr></thead><tbody>' + satir.join('') + '</tbody><tfoot><tr><th scope="row">Toplam</th>' +
+      hucre(ozet(gruplar(null, AK))) + hucre(ozet(gruplar(null, 'ALG'))) + hucre(t) + '<td class="c">' + cubuk(t.devam) + '</td></tr></tfoot></table></div>' +
+      (D.length ? '<details class="idr-dikkat" open><summary>Kontrol edilecekler (' + D.length + ')</summary><ul class="uyari">' + D.map(function (x) { return '<li class="turuncu">' + x + '</li>'; }).join('') + '</ul></details>' : '') +
+      '<h3>Öğretmenlere göre</h3>' + tablo(['Öğretmen', 'Grup', 'Kayıt', 'Güncel', 'Bilgi evi'], ogrS, null, 'idr-ogretmen');
+  }
+
+  /* ---------- 2. Kayıt ve sınavlar. Sütun: [alan] yazılır, {f} hesaplanır */
+  var KSUTUN = {
+    KRG: [['online', 'Online başvuru'], ['kayit', 'Kayıt'], ['ods', 'ÖDS’ye giren'], { ad: 'ÖDS katılım', a: 'ods', b: 'kayit' }, ['kontenjan', 'Kontenjan'], { ad: 'Grup', grup: 1 },
+      ['sinav1', 'KGS 1'], { ad: 'Katılım', a: 'sinav1', b: 'kontenjan' }, ['sinav2', 'KGS 2'], { ad: 'Katılım', a: 'sinav2', b: 'kontenjan' }],
+    RK: [{ ad: 'Grup', grup: 1 }, ['kayit', 'Kayıt'], ['kontenjan', 'Kontenjan'], { ad: 'Doluluk', a: 'kayit', b: 'kontenjan' },
+      ['sinav1', 'RKS 1'], { ad: 'Katılım', a: 'sinav1', b: 'kayit' }, ['sinav2', 'RKS 2'], { ad: 'Katılım', a: 'sinav2', b: 'kayit' }],
+    RM: [{ ad: 'Grup', grup: 1 }, ['kayit', 'Kayıt'], ['mezun', 'Mezun']]
+  };
+  /* Toplam yüzdesine yalnız sınavı yapmış (payı girilmiş) bilgi evleri katılır */
+  function topYuzde(p, s) {
+    var l = A.kurumlar.filter(function (k) { return al(k.id, p, s.a) != null && al(k.id, p, s.b) != null; });
+    return yuzde(topB(l, function (k) { return al(k.id, p, s.a); }), top(l, function (k) { return al(k.id, p, s.b); }));
+  }
+  function kayitHtml() {
+    return ust('kayit', 'Yalnız kutulara sayı yaz; yüzdeler, grup sayıları ve toplamlar kendiliğinden çıkar. Kutudan çıkınca kaydedilir. Sınav katılımının toplamına yalnız sayısı girilmiş bilgi evleri katılır.') +
+      Object.keys(KSUTUN).map(function (p) {
+        var st = KSUTUN[p];
+        var govde = A.kurumlar.map(function (k) {
+          return '<tr><th scope="row">' + h(evAd(k)) + '</th>' + st.map(function (s) {
+            if (Array.isArray(s)) return '<td class="s">' + sayiKutu('s|' + k.id + '|' + p + '|' + s[0], al(k.id, p, s[0]), evAd(k) + ', ' + s[1]) + '</td>';
+            if (s.grup) return '<td class="s">' + (gruplar(k.id, p).length || '–') + '</td>';
+            return '<td class="c">' + cubuk(yuzde(al(k.id, p, s.a), al(k.id, p, s.b))) + '</td>';
+          }).join('') + '</tr>';
+        });
+        var alt = ['Toplam'].concat(st.map(function (s) {
+          if (Array.isArray(s)) return say(topB(A.kurumlar, function (k) { return al(k.id, p, s[0]); }));
+          return s.grup ? gruplar(null, p).length || '–' : cubuk(topYuzde(p, s));
+        }));
+        return '<h3>' + prg(p).ad + '</h3>' + tablo(['Bilgi evi'].concat(st.map(function (s) { return Array.isArray(s) ? s[1] : s.ad; })), govde, alt, 'idr-genis');
+      }).join('');
+  }
+
+  /* ---------- 3. Gruplar */
+  function prgSec(v, ek) {
+    return '<select ' + ek + ' aria-label="Program">' + PRG.map(function (p) { return '<option value="' + p.kod + '"' + (p.kod === v ? ' selected' : '') + '>' + p.kisa + '</option>'; }).join('') + '</select>';
+  }
+  function grupHtml() {
+    var ev = A.kurumlar.find(function (k) { return k.id === S.ev; }) || A.kurumlar[0], l = gruplar(ev.id), t = ozet(l);
+    var adlar = [];
+    S.veri.grup.concat(S.veri.musait.map(function (m) { return { ogretmen: m.ad }; })).forEach(function (g) { if (g.ogretmen && adlar.indexOf(g.ogretmen) < 0) adlar.push(g.ogretmen); });
+    var govde = [];
+    PRG.forEach(function (p) {
+      var pl = l.filter(function (g) { return g.program === p.kod; }); if (!pl.length) return;
+      var o = ozet(pl);
+      govde.push('<tr class="grup"><td colspan="2"><b>' + p.ad + '</b> <small>' + o.n + ' grup</small></td><td class="s"><b>' + say(o.kayit) + '</b></td><td class="s"><b>' + say(o.guncel) + '</b></td><td class="c">' + cubuk(o.devam) + '</td><td></td></tr>');
+      pl.forEach(function (g) {
+        var a = 'g|' + g.id + '|';
+        govde.push('<tr><td><input type="text" maxlength="40" data-idr="' + a + 'ad" value="' + h(g.ad) + '" aria-label="Grup adı"></td>' +
+          '<td><input type="text" maxlength="60" list="idr-ogr" data-idr="' + a + 'ogretmen" value="' + h(g.ogretmen) + '" aria-label="' + h(g.ad) + ' öğretmeni"></td>' +
+          '<td class="s">' + sayiKutu(a + 'kayit', g.kayit, g.ad + ' kayıt') + '</td><td class="s">' + sayiKutu(a + 'guncel', g.guncel, g.ad + ' güncel') + '</td>' +
+          '<td class="c">' + cubuk(yuzde(g.guncel, g.kayit)) + '</td><td class="act"><button type="button" class="btn" data-idr-is="grup-sil" data-id="' + g.id + '" aria-label="' + h(g.ad) + ' grubunu sil">Sil</button></td></tr>');
+      });
+    });
+    return ust('grup', 'Önce bilgi evini seç. Kayıt: dönem başında yazılan öğrenci. Güncel: şu an derse gelen öğrenci.') +
+      '<div class="idr-evler" role="group" aria-label="Bilgi evi">' + A.kurumlar.map(function (k) {
+        return '<button type="button" data-idr-ev="' + k.id + '" aria-pressed="' + (k.id === ev.id) + '">' + h(evAd(k)) + ' <small>' + gruplar(k.id).length + '</small></button>'; }).join('') + '</div>' +
+      '<datalist id="idr-ogr">' + adlar.sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (a) { return '<option value="' + h(a) + '">'; }).join('') + '</datalist>' +
+      (l.length ? tablo(['Grup', 'Öğretmen', 'Kayıt', 'Güncel', 'Devam', ''], govde, ['Toplam', t.n + ' grup', say(t.kayit), say(t.guncel), cubuk(t.devam), ''], 'idr-gruplar')
+        : '<p class="pbos">' + h(evAd(ev)) + ' için henüz grup yok.</p>') +
+      '<form class="ekle-kutu idr-ekle" data-idr-form="grup" data-ev="' + ev.id + '"><b>Grup ekle</b>' + prgSec('KRG', 'name="program"') +
+      '<input type="text" name="ad" maxlength="40" required placeholder="Grup adı (KRG-1)" aria-label="Grup adı">' +
+      '<input type="text" name="ogretmen" maxlength="60" list="idr-ogr" placeholder="Öğretmen" aria-label="Öğretmen">' +
+      '<input class="idr-say" type="text" inputmode="numeric" name="kayit" maxlength="3" placeholder="Kayıt" aria-label="Kayıt"><button class="btn primary" type="submit">Ekle</button></form>';
+  }
+
+  /* ---------- 4. Sınav kitapçığı */
+  function kitAdet(k, s) { var v = al(k, s.p, s.alan); return v == null ? al(k, s.p, s.kaynak) : v; }
+  function kitapcikHtml() {
+    return ust('kitapcik', 'Basılacak kitapçık sayısı. Boş kutudaki soluk sayı kendiliğinden gelir: KGS için kontenjan, RKS için kayıt. Yedek istersen üstüne kendi sayını yaz; silersen yine otomatik sayıya döner.') +
+      tablo(['Bilgi evi'].concat(SINAV.map(function (s) { return s.ad; })), A.kurumlar.map(function (k) {
+        return '<tr><th scope="row">' + h(evAd(k)) + '</th>' + SINAV.map(function (s) {
+          var o = al(k.id, s.p, s.kaynak);
+          return '<td class="s">' + sayiKutu('s|' + k.id + '|' + s.p + '|' + s.alan, al(k.id, s.p, s.alan), evAd(k) + ', ' + s.ad, o == null ? '' : o) + '</td>'; }).join('') + '</tr>';
+      }), ['Toplam'].concat(SINAV.map(function (s) { return say(topB(A.kurumlar, function (k) { return kitAdet(k.id, s); })); })));
+  }
+
+  /* ---------- 5. Toplantı saatleri */
+  function dk(s) { var m = /^(\d{1,2})(?:[.:](\d{2}))?$/.exec(s); if (!m) return null; var v = +m[1] * 60 + +(m[2] || 0); return +m[1] < 24 && +(m[2] || 0) < 60 ? v : null; }
+  function ss(v) { return ('0' + Math.floor(v / 60)).slice(-2) + '.' + ('0' + v % 60).slice(-2); }
+  /* "09.30-15.30" → {bas,bit}; "izin", "yok" ve boş → uygun değil; başka yazı → hatalı */
+  function saatCoz(y) {
+    y = String(y || '').trim().toLocaleLowerCase('tr');
+    if (!y || y === 'izin' || y === 'yok') return { y: y };
+    var p = y.split(/\s*[-–]\s*/), a = p.length === 2 ? dk(p[0]) : null, b = p.length === 2 ? dk(p[1]) : null;
+    if (a == null || b == null || b <= a) return { y: y, hatali: true };
+    return { y: ss(a) + '-' + ss(b), bas: a, bit: b };
+  }
+  /* Bir günde en çok kişinin birlikte uygun olduğu, en az 30 dakikalık en uzun aralık */
+  function enUygun(gun) {
+    var l = S.veri.musait.map(function (m) { var c = saatCoz(m.gunler[gun]); return { ad: m.ad, bas: c.bas, bit: c.bit }; }), en = null;
+    l.forEach(function (x) { if (x.bas == null) return;
+      l.forEach(function (z) {
+        if (z.bit == null || z.bit - x.bas < 30) return;
+        var v = l.filter(function (w) { return w.bas != null && w.bas <= x.bas && w.bit >= z.bit; });
+        if (v.length && (!en || v.length > en.kisi.length || (v.length === en.kisi.length && z.bit - x.bas > en.bit - en.bas))) en = { gun: gun, bas: x.bas, bit: z.bit, kisi: v };
+      }); });
+    if (en) en.yok = l.filter(function (w) { return en.kisi.indexOf(w) < 0; }).map(function (w) { return w.ad; });
+    return en;
+  }
+  function onerilen() {
+    return [1, 2, 3, 4, 5, 6, 7].map(enUygun).filter(function (x) { return x && x.kisi.length > 1; })
+      .sort(function (a, b) { return b.kisi.length - a.kisi.length || (b.bit - b.bas) - (a.bit - a.bas); }).slice(0, 3);
+  }
+  function toplantiHtml() {
+    var M = S.veri.musait, O = onerilen();
+    return ust('toplanti', 'Saati <b>09.30-15.30</b> gibi yaz. İzin günü için <b>izin</b>, uygun değilse <b>yok</b> yaz.') +
+      (O.length ? '<div class="idr-oneri">' + O.map(function (o, i) {
+        return '<div' + (i ? '' : ' class="ilk"') + '><small>' + (i ? 'Diğer seçenek' : 'En uygun zaman') + '</small><b>' + GUN[o.gun - 1] + ' ' + ss(o.bas) + '–' + ss(o.bit) + '</b><span>' + M.length + ' kişiden ' + o.kisi.length + ' kişi uygun' +
+          (o.yok.length ? '<br>Uygun olmayan: ' + h(o.yok.join(', ')) : '') + '</span></div>'; }).join('') + '</div>' : '') +
+      (M.length ? tablo(['Öğretmen'].concat(GUN, ['']), M.map(function (m) {
+        return '<tr><td><input type="text" class="idr-ad" maxlength="60" data-idr="m|' + m.id + '|ad" value="' + h(m.ad) + '" aria-label="Ad soyad"></td>' + GUN.map(function (g, i) {
+          var c = saatCoz(m.gunler[i + 1]);
+          return '<td><input type="text" maxlength="20" class="idr-saat ' + (c.hatali ? 'hatali' : c.bas != null ? 'var' : 'yok') + '" data-idr="m|' + m.id + '|' + (i + 1) + '" value="' + h(c.y) + '"' +
+            (c.hatali ? ' aria-invalid="true" title="Anlaşılmadı. Örnek: 09.30-15.30"' : '') + ' aria-label="' + h(m.ad + ', ' + g) + '"></td>'; }).join('') +
+          '<td class="act"><button type="button" class="btn" data-idr-is="musait-sil" data-id="' + m.id + '" aria-label="' + h(m.ad) + ' satırını sil">Sil</button></td></tr>';
+      }), null, 'idr-saatler') : '<p class="pbos">Henüz kimse eklenmedi.</p>') +
+      '<form class="ekle-kutu idr-ekle" data-idr-form="musait"><b>Öğretmen ekle</b><input type="text" name="ad" maxlength="60" required placeholder="Ad soyad" aria-label="Ad soyad"><button class="btn primary" type="submit">Ekle</button></form>';
+  }
+
+  /* ---------- Çizim: imleç ve yazılmakta olan kutu korunur */
+  var HTML = { ozet: ozetHtml, kayit: kayitHtml, grup: grupHtml, kitapcik: kitapcikHtml, toplanti: toplantiHtml };
+  function ciz() {
+    var a = document.activeElement, an = a && a.getAttribute && KOK.contains(a) ? a.getAttribute('data-idr') : null;
+    var kutu = an && a.closest('[data-idr-kok]').getAttribute('data-idr-kok'), v = an && a.value, sb = an && a.selectionStart, sn = an && a.selectionEnd;
+    KOK.querySelectorAll('[data-idr-kok]').forEach(function (el) {
+      var k = el.getAttribute('data-idr-kok'), kay = Array.prototype.map.call(el.querySelectorAll('.tablo-kay'), function (t) { return t.scrollLeft; });
+      if (S.yuk === 'yok') { el.innerHTML = '<h2>' + BOLUM[k] + '</h2><p class="pbos">' + h(S.hata) + '</p>'; return; }
+      if (!S.veri) { el.innerHTML = '<h2>' + BOLUM[k] + '</h2><p class="note">Yükleniyor…</p>'; return; }
+      el.innerHTML = HTML[k]();
+      el.querySelectorAll('.tablo-kay').forEach(function (t, i) { t.scrollLeft = kay[i] || 0; });
+    });
+    if (!an) return;
+    var y = Array.prototype.find.call(KOK.querySelectorAll('[data-idr-kok="' + kutu + '"] [data-idr]'), function (x) { return x.getAttribute('data-idr') === an; });
+    if (y) { y.focus({ preventScroll: true }); if (y.value !== v) y.dataset.idrEski = y.value; y.value = v; try { y.setSelectionRange(sb, sn); } catch (e) {} }
+  }
+
+  /* ---------- Yazma */
+  function sayi(y) { y = String(y).trim(); return y === '' ? null : /^\d{1,5}$/.test(y) ? +y : NaN; }
+  function degisti(el) {
+    var p = el.getAttribute('data-idr').split('|'), n;
+    if (p[0] === 's') {
+      n = sayi(el.value);
+      if (n !== n) return red('Yalnız sayı yaz.');
+      var anahtar = p.slice(1).join('|'), satir = { donem_id: S.donem, zumre_id: A.zumre, kurum_id: p[1], program: p[2], alan: p[3] };
+      if (n === al(p[1], p[2], p[3])) return ciz();
+      if (n == null) delete S.veri.say[anahtar]; else S.veri.say[anahtar] = n;
+      yaz(function () {
+        if (n == null) return SB.from('idari_sayilar').delete().match(satir);
+        return SB.from('idari_sayilar').upsert(Object.assign({ deger: n }, satir), { onConflict: 'donem_id,zumre_id,kurum_id,program,alan' });
+      });
+    } else if (p[0] === 'g') {
+      var g = S.veri.grup.find(function (x) { return x.id === p[1]; }), v = el.value.trim();
+      if (p[2] === 'kayit' || p[2] === 'guncel') { v = sayi(v); if (v !== v || v > 999) return red('0 ile 999 arasında bir sayı yaz.'); }
+      else if (p[2] === 'ad' && !v) return red('Grup adı boş olamaz.');
+      else v = v || null;
+      if (g[p[2]] === v) return ciz();
+      g[p[2]] = v; S.veri.grup.sort(grAnahtar);
+      var d = {}; d[p[2]] = v;
+      yaz(function () { return SB.from('idari_gruplar').update(d).eq('id', p[1]); });
+    } else {
+      var m = S.veri.musait.find(function (x) { return x.id === p[1]; }), e = {};
+      if (p[2] === 'ad') { if (!el.value.trim()) return red('Ad boş olamaz.'); m.ad = e.ad = el.value.trim(); }
+      else { m.gunler = Object.assign({}, m.gunler); var c = saatCoz(el.value).y; if (c) m.gunler[p[2]] = c; else delete m.gunler[p[2]]; e.gunler = m.gunler; }
+      yaz(function () { return SB.from('idari_musait').update(e).eq('id', p[1]); });
+    }
+    ciz();
+  }
+  function red(m) { S.hata = m; S.bilgi = ''; ciz(); }
+  function ekle(f) {
+    var tur = f.getAttribute('data-idr-form'), ad = f.elements.ad.value.trim(), t = 'idari_gruplar', satir;
+    if (!ad) return;
+    satir = { donem_id: S.donem, zumre_id: A.zumre, ad: ad };
+    if (tur === 'grup') {
+      var n = sayi(f.elements.kayit.value); if (n !== n || n > 999) { S.hata = 'Kayıt için 0 ile 999 arasında bir sayı yaz.'; return durumYaz(); }
+      if (gruplar(f.dataset.ev).some(function (g) { return g.ad.toLocaleLowerCase('tr') === ad.toLocaleLowerCase('tr'); })) { S.hata = ad + ' bu bilgi evinde zaten var.'; return durumYaz(); }
+      Object.assign(satir, { kurum_id: f.dataset.ev, program: f.elements.program.value, ogretmen: f.elements.ogretmen.value.trim() || null, kayit: n });
+    } else { t = 'idari_musait'; satir.gunler = {}; }
+    f.querySelector('button').disabled = true;
+    yaz(function () { return SB.from(t).insert(satir).then(function (r) { if (r.error) throw r.error; return yukle().then(ciz); }); });
+  }
+  function sil(tablo, id) {
+    var l = tablo === 'idari_gruplar' ? S.veri.grup : S.veri.musait, x = l.find(function (y) { return y.id === id; });
+    if (!x || !confirm(x.ad + ' silinsin mi? Bu işlem geri alınamaz.')) return;
+    l.splice(l.indexOf(x), 1); ciz();
+    yaz(function () { return SB.from(tablo).delete().eq('id', id); });
+  }
+
+  /* ---------- Rapor: PDF (tarayıcının yazdırma penceresi) ve Excel */
+  function raporTablolari() {
+    var ev = A.kurumlar, T = [];
+    T.push({ ad: 'Gruplar ve öğrenciler', bas: ['Bilgi evi', 'Program', 'Grup', 'Kayıt', 'Güncel', 'Devam'], satir: [].concat.apply([], ev.map(function (k) {
+      return PRG.map(function (p) { var o = ozet(gruplar(k.id, p.kod)); return o.n ? [evAd(k), p.ad, o.n, o.kayit, say(o.guncel), yz(o.devam)] : null; }).filter(Boolean); })) });
+    var t = ozet(S.veri.grup); T[0].alt = ['Toplam', '', t.n, t.kayit, t.guncel, yz(t.devam)];
+    Object.keys(KSUTUN).forEach(function (p) {
+      T.push({ ad: prg(p).ad, bas: ['Bilgi evi'].concat(KSUTUN[p].map(function (s) { return Array.isArray(s) ? s[1] : s.ad; })), satir: ev.map(function (k) {
+        return [evAd(k)].concat(KSUTUN[p].map(function (s) { return Array.isArray(s) ? say(al(k.id, p, s[0])) : s.grup ? gruplar(k.id, p).length || '–' : yz(yuzde(al(k.id, p, s.a), al(k.id, p, s.b))); })); }),
+        alt: ['Toplam'].concat(KSUTUN[p].map(function (s) { return Array.isArray(s) ? say(topB(ev, function (k) { return al(k.id, p, s[0]); })) : s.grup ? gruplar(null, p).length || '–' : yz(topYuzde(p, s)); })) });
+    });
+    T.push({ ad: 'Sınav kitapçığı', bas: ['Bilgi evi'].concat(SINAV.map(function (s) { return s.ad; })), satir: ev.map(function (k) { return [evAd(k)].concat(SINAV.map(function (s) { return say(kitAdet(k.id, s)); })); }),
+      alt: ['Toplam'].concat(SINAV.map(function (s) { return say(topB(ev, function (k) { return kitAdet(k.id, s); })); })) });
+    return T;
+  }
+  function donemAd() { return (A.donemler.find(function (d) { return d.id === S.donem; }) || {}).ad || ''; }
+  function excel() {
+    var L = raporTablolari().map(function (t) { return { name: t.ad, widths: t.bas.map(function (_, i) { return i ? 14 : 22; }), rows: [t.bas].concat(t.satir, [t.alt]) }; });
+    L.splice(1, 0, { name: 'Grup listesi', widths: [22, 26, 18, 22, 10, 10], rows: [['Bilgi evi', 'Program', 'Grup', 'Öğretmen', 'Kayıt', 'Güncel']].concat([].concat.apply([], A.kurumlar.map(function (k) {
+      return gruplar(k.id).map(function (g) { return [evAd(k), prg(g.program).ad, g.ad, g.ogretmen || '', g.kayit == null ? '' : g.kayit, g.guncel == null ? '' : g.guncel]; }); }))) });
+    L.push({ name: 'Toplantı saatleri', widths: [24, 14, 14, 14, 14, 14, 14, 14], rows: [['Öğretmen'].concat(GUN)].concat(S.veri.musait.map(function (m) { return [m.ad].concat(GUN.map(function (_, i) { return m.gunler[i + 1] || ''; })); })) });
+    daExcelIndir('idari-isler-' + donemAd() + '.xlsx', L);
+  }
+  function pdf() {
+    var w = window.open('', '_blank');
+    if (!w) { S.hata = 'Rapor penceresi açılamadı. Tarayıcıda açılır pencereye izin ver.'; return durumYaz(); }
+    var t = ozet(S.veri.grup), hz = function (r, e) { return '<tr>' + r.map(function (c, i) { return '<' + e + (i ? '' : ' class="i"') + '>' + h(c) + '</' + e + '>'; }).join('') + '</tr>'; };
+    w.document.write('<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Zümre idari raporu ' + h(donemAd()) + '</title><style>' +
+      '@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font:11px/1.45 "Segoe UI",Roboto,Arial,sans-serif;color:#0f1b2d;margin:0 auto;max-width:182mm;padding:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      'header{background:#0b4f8c;color:#fff;border-radius:8px;padding:16px 20px;margin-bottom:12px}h1{font-size:22px;margin:0}header p{margin:4px 0 0}' +
+      '.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.k div{background:#e8f0f9;border-radius:8px;padding:10px 12px}.k b{display:block;font-size:22px;color:#0b4f8c}' +
+      'section{break-inside:avoid;margin-top:18px}section:first-of-type{break-inside:auto}h2{font-size:14px;margin:0 0 6px;color:#0b4f8c}table{width:100%;border-collapse:collapse}tr{break-inside:avoid}' +
+      'th,td{padding:4px 6px;text-align:right;border-bottom:1px solid #e2e8f0;font-variant-numeric:tabular-nums}thead th{background:#f1f5f9;font-size:10px;vertical-align:bottom}.i,section:first-of-type :is(th,td):nth-child(2){text-align:left}tfoot td{font-weight:700;border-top:2px solid #0b4f8c}' +
+      '</style></head><body><header><h1>Zümre idari raporu</h1><p>' + h([A.zumreAd && A.zumreAd + ' zümresi', donemAd() + ' eğitim yılı', new Date().toLocaleDateString('tr-TR')].filter(Boolean).join(' · ')) + '</p></header>' +
+      '<div class="k"><div><b>' + say(t.kayit) + '</b>kayıtlı öğrenci</div><div><b>' + say(t.guncel) + '</b>güncel öğrenci</div><div><b>' + t.n + '</b>grup</div><div><b>' + yz(t.devam) + '</b>devam oranı</div></div>' +
+      raporTablolari().map(function (x) { return '<section><h2>' + h(x.ad) + '</h2><table><thead>' + hz(x.bas, 'th') + '</thead><tbody>' + x.satir.map(function (r) { return hz(r, 'td'); }).join('') + '</tbody><tfoot>' + hz(x.alt, 'td') + '</tfoot></table></section>'; }).join('') +
+      '</body></html>');
+    w.document.close(); w.focus(); setTimeout(function () { w.print(); }, 300);
+  }
+
+  /* ---------- Olaylar */
+  function bagla(el) {
+    el.addEventListener('focusin', function (e) { if (e.target.hasAttribute('data-idr')) delete e.target.dataset.idrEski; });
+    el.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.hasAttribute('data-idr')) return setTimeout(function () { t.isConnected && degisti(t); }, 0); // odak yeni kutuya geçsin
+      if (t.hasAttribute('data-idr-yil')) { S.donem = t.value; S.veri = null; S.hata = S.bilgi = ''; ciz(); getir(); }
+    });
+    /* Yeniden çizimde değeri elle geri konan kutu 'change' üretmez; çıkarken denetlenir */
+    el.addEventListener('focusout', function (e) {
+      var t = e.target;
+      if (t.dataset && t.dataset.idrEski != null && t.value !== t.dataset.idrEski) { delete t.dataset.idrEski; setTimeout(function () { t.isConnected && degisti(t); }, 0); }
+    });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.hasAttribute('data-idr')) e.target.blur(); });
+    el.addEventListener('submit', function (e) { if (e.target.hasAttribute('data-idr-form')) { e.preventDefault(); ekle(e.target); } });
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-idr-ev],[data-idr-is]'); if (!b) return;
+      if (b.dataset.idrEv) { S.ev = b.dataset.idrEv; ciz(); var y = el.querySelector('[data-idr-ev="' + S.ev + '"]'); if (y) y.focus(); return; }
+      ({ pdf: pdf, excel: excel, 'grup-sil': function () { sil('idari_gruplar', b.dataset.id); }, 'musait-sil': function () { sil('idari_musait', b.dataset.id); } })[b.dataset.idrIs]();
+    });
+  }
+  function getir() {
+    return yukle().then(function () { S.yuk = 'tamam'; ciz(); }, function (e) {
+      var m = String((e && e.message) || e);
+      S.yuk = 'yok'; S.hata = /idari_/.test(m) ? 'İdari işler tabloları henüz kurulmadı (39. SQL dosyası).' : m; ciz();
+    });
+  }
+
+  window.daIdariYonet = function (kok, sb, ayar) {
+    var l = kok.querySelectorAll('[data-idr-kok]'); if (!l.length) return;
+    KOK = kok; SB = sb; A = ayar;
+    if (!A.donemler.some(function (d) { return d.id === S.donem; })) S.donem = (A.donemler.find(function (d) { return d.aktif; }) || A.donemler[0] || {}).id || '';
+    l.forEach(bagla);
+    if (!A.zumre || !S.donem || !A.kurumlar.length) {
+      S.yuk = 'yok'; S.hata = !S.donem ? 'Önce Takvim bölümünden eğitim yılını ekle.' : !A.zumre ? 'Hesabın bir zümreye bağlı değil.' : 'Açık bilgi evi yok.'; return ciz();
+    }
+    ciz();
+    if (!S.veri) getir();
+  };
+  window.daIdariBolum = function (kod) { return '<section class="pkart idr" data-idr-kok="' + kod + '"><h2>' + BOLUM[kod] + '</h2><p class="note">Yükleniyor…</p></section>'; };
+})();
