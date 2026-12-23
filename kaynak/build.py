@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import os, re, hashlib, html, base64, json, shutil, unicodedata
 import data
+import klavye_data
 import oyun_data
 import robotik_yeni_data as ryd
 from data import SITE, COURSES, STATUS, SESSIONS, STUDENT
@@ -1849,9 +1850,9 @@ def build_mufredat():
     return _hesap_sayfa("Müfredat", [("Panel", "panel.html"), ("Müfredat", None)], "mf", "mufredat.js", "initMufredat")
 
 def build_klavye():
-    """On parmak klavye dersleri ve oyunları (js/klavye.js, SQL 21 sonuç kaydı)."""
-    return _hesap_sayfa("Klavye oyunları", [("Klavye oyunları", None)], "kl", "klavye.js", "initKlavye",
-        '\n  <p class="note kl-dokun">Klavye oyunları bilgisayar klavyesiyle oynanır.</p>')
+    """Klavye Kütüphanesi: kurslar, dersler ve oyunlar (js/klavye.js, klavye.json, 6.28; SQL 21 sonuç kaydı)."""
+    return _hesap_sayfa("Klavye Kütüphanesi", [("Klavye Kütüphanesi", None)], "kl", "klavye.js", "initKlavye",
+        '\n  <p class="note kl-dokun">Dersler ve oyunlar bilgisayar klavyesiyle yazılır.</p>')
 
 def build_oyunlar():
     """Oyun atölyesi: hazır oyunlar herkese, öğretmenin oyunları ve sonuçlar SQL 38 ile (js/oyun.js, js/oyun-motor.js, 6.27)."""
@@ -2522,6 +2523,7 @@ def main():
     files["sinav.html"] = build_sinav()
     files["mufredat.html"] = build_mufredat()
     files["klavye.html"] = build_klavye()
+    files["klavye.json"] = json.dumps(klavye_data.kutuphane(), ensure_ascii=False, separators=(",", ":"))
     files["oyunlar.html"] = build_oyunlar()
     files["oyunlar.json"] = json.dumps(oyun_data.oyunlar(), ensure_ascii=False, separators=(",", ":"))
     files["subeler.html"] = build_subeler()

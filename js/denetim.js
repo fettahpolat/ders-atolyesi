@@ -138,8 +138,20 @@ function initDenetim() {
     h += '<section class="pkart"><h3>Ödevler</h3>' + ((d.odevler || []).length ? '<ul class="dn-liste">' + d.odevler.map(function (o) {
       return '<li><b>' + hx(o.baslik) + '</b> · ' + (o.durum ? hx({ teslim: 'teslim etti', tamam: 'tamamlandı', tekrar: 'tekrar yapacak' }[o.durum]) : 'teslim etmedi') +
         (o.ogretmen_notu ? '<br><small class="note">' + hx(o.ogretmen_notu) + '</small>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="pbos">Ödev yok.</p>') + '</section>';
-    if ((d.klavye || []).length) h += '<section class="pkart"><h3>Klavye oyunları</h3><ul class="dn-liste">' + d.klavye.map(function (k) {
-      return '<li>' + hx(k.ders) + ' · en iyi ' + k.en_iyi_wpm + ' kelime/dk, %' + k.en_iyi_dogruluk + ' doğruluk · ' + k.deneme + ' deneme</li>'; }).join('') + '</ul></section>';
+    /* Klavye Kütüphanesi: ders kodları kurs kurs toplanır (kod başı: kaynak/klavye_data.py KURSLAR) */
+    if ((d.klavye || []).length) {
+      var kurs = {}, KAD = { tus: 'Tuş Atölyesi', isaret: 'Rakam ve İşaretler', 'oyku-isik': 'Pırıl\'ın Işığı', 'oyku-ruzgar': 'Rüzgâr Haritası', guvenli: 'Güvenli İnternet',
+        robot: 'Robot ve Kod', duygu: 'Duygular ve Arkadaşlık', harclik: 'Akıllı Harçlık', kelime: 'Kelime Hazinesi', merak: 'Merak Köşesi', ingilizce: 'First English Lines' };
+      d.klavye.forEach(function (k) {
+        var m = /^(.+?)-\d+-(\d+|b)$/.exec(k.ders), ad = m ? KAD[m[1]] || m[1] : k.ders === 'balon' || k.ders === 'hiz' ? 'Serbest oyunlar' : 'On Adımda Klavye';
+        var x = kurs[ad] = kurs[ad] || { ders: 0, deneme: 0, wpm: 0, dog: 0 };
+        x.ders++; x.deneme += Number(k.deneme) || 0;
+        if (!(m && m[2] === 'b') && k.ders !== 'balon') { x.wpm = Math.max(x.wpm, k.en_iyi_wpm); x.dog = Math.max(x.dog, k.en_iyi_dogruluk); }
+      });
+      h += '<section class="pkart"><h3>Klavye Kütüphanesi</h3><ul class="dn-liste">' + Object.keys(kurs).map(function (ad) {
+        var x = kurs[ad];
+        return '<li><b>' + hx(ad) + '</b> · ' + x.ders + ' ders denedi · ' + x.deneme + ' deneme' + (x.wpm ? ' · en iyi ' + x.wpm + ' kelime/dk, %' + x.dog + ' doğruluk' : '') + '</li>'; }).join('') + '</ul></section>';
+    }
     return h;
   }
   kok.addEventListener('click', function (e) {
