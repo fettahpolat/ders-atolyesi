@@ -172,7 +172,7 @@
 
     kok.innerHTML = '<section class="oy-oyun oyun-' + hx(A.oyun) + '" aria-label="' + hx(DA_OYUNLAR[A.oyun].ad) + '">' +
       '<div class="oy-ust"><button type="button" class="btn" data-kabuk="cik">Çık</button>' +
-      '<div class="oy-ad"><b>' + hx(A.baslik) + '</b><small>' + hx(DA_OYUNLAR[A.oyun].ad) + '</small></div>' +
+      '<div class="oy-ad"><b>' + hx(A.baslik) + '</b> <small>' + hx(DA_OYUNLAR[A.oyun].ad) + '</small></div>' +
       '<span class="oy-say" data-say aria-live="polite"></span><span class="oy-say" data-saat>0:00</span>' +
       '<button type="button" class="btn" data-kabuk="ses" aria-pressed="' + sesAcik() + '">' + (sesAcik() ? 'Ses açık' : 'Ses kapalı') + '</button>' +
       (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen ? '<button type="button" class="btn oy-tam" data-kabuk="tam">Tam ekran</button>' : '') +

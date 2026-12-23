@@ -438,6 +438,7 @@ var DA_IKON = {
   takvim: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3',
   kurum: 'M4 20V8l8-4 8 4v12M4 20h16M9 20v-5h6v5M8 11h2M14 11h2',
   odev: 'M9 4h6l1 2h3v15H5V6h3zM9 12l2 2 4-4',
+  oyun: 'M7 8h10a5 5 0 0 1 4.6 7l-.6 1.6a2.2 2.2 0 0 1-3.8.5L15.5 15h-7l-1.7 2.1a2.2 2.2 0 0 1-3.8-.5L2.4 15A5 5 0 0 1 7 8zM7.5 10v3M6 11.5h3M15.5 10.5h.5M17 12.5h.5',
   klavye: 'M3 7h18v10H3zM6 10h1M9 10h1M12 10h1M15 10h1M18 10h1M7 14h10',
   ekip: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M17 14a5 5 0 0 1 4 6',
   istek: 'M12 3a6 6 0 0 1 4 10.5V16H8v-2.5A6 6 0 0 1 12 3zM9 19h6M10 22h4',
@@ -520,7 +521,7 @@ function daYanCiz() {
           { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ },
           { href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ },
           { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' },
-          { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, { href: 'klavye.html', ad: 'Klavye oyunları', ik: 'klavye', esle: /^klavye\.html/ }]) +
+          { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye oyunları', ik: 'klavye', esle: /^klavye\.html/ }]) +
         iletisim + rolOge;
     }
   } else if (kim === 'ogrenci') {
@@ -530,7 +531,7 @@ function daYanCiz() {
         { href: 'portfolyo.html?sekme=odev', ad: 'Ödevlerim', ik: 'odev', esle: /^portfolyo\.html.*sekme=odev/ },
         { href: 'portfolyo.html?sekme=atolye', ad: 'Scratch', ik: 'kod', esle: /^portfolyo\.html.*sekme=atolye/ },
         { href: 'portfolyo.html?sekme=scratch', ad: 'Scratch Sayfam', ik: 'kisi', esle: /^portfolyo\.html.*sekme=scratch/ },
-        { href: 'klavye.html', ad: 'Klavye oyunları', ik: 'klavye', esle: /^klavye\.html/ },
+        { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye oyunları', ik: 'klavye', esle: /^klavye\.html/ },
         { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ }]) +
       grup('Dersim', dersOge.filter(function (d) { return !ozet || !ozet.ders || d.href.indexOf(ozet.ders) === 0; }));
   } else {

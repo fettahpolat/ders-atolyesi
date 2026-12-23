@@ -1524,7 +1524,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - **Rol düzeni (sol menü, `js/site.js` `daYanCiz`)**: rol `localStorage.da_rol`'dan
   (`daRolOku`). Öğretmen rolünde (ya da rol seçilmemişken) menü öğretmenlik işleridir:
   Ana sayfa, Panel, Derslerim, Sınıflarım, Ödev ve sınav, Öğrenci mesajları, Raporlar, Sınıf
-  defteri, Scratch, Klavye oyunları, İletişim (Ekip mesajları, İstek ve öneri). Yönetim
+  defteri, Scratch, Oyunlar (6.27), Klavye oyunları, İletişim (Ekip mesajları, İstek ve öneri). Yönetim
   rollerinde (zumre, kurum, koordinator, sef, gelistirici) menü idari işlerdir: Ana sayfa,
   Yönetim paneli, Denetim (Ders takibi, Öğretmenler, Şubeler, Raporlar; yetkiye göre), İletişim.
   Birden çok rolü olana menünün altında **Rolüm** bölümü çıkar; tıklanan rol
