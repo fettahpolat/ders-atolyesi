@@ -656,7 +656,7 @@ kurum olayı girilir.
 | `mesajlar.html?sube=&ogr=` | sinif_yonet / yoklama_al / kazanim_gir | Yalnız öğrenci mesajlaşması: şube seç, öğrenci seç, yazış (6.7, `js/mesaj.js`) |
 | `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme ve öğrenci bazlı yüzdelik karne (katılım %, konu hakimiyeti %, portfolyo) |
 | `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
-| `robotik-yeni.html` (akademi), `robotik-yeni-s1/s2/s3.html` (seviye + yıllık plan), `robotik-yeni-1..32.html`, `robotik-yeni-s2-1..32.html`, `robotik-yeni-s3-1..32.html` | yalnızca girişli öğretmen (`#ygate` + `tonly`) | Birbirinin devamı üç seviyeli sarmal robotik müfredatı taslağı; öğrenciye ve kataloga kapalı (6.43) |
+| `robotik-yeni.html` (akademi), `robotik-yeni-s1/s2/s3.html` (seviye + yıllık plan), `robotik-yeni-1..32.html`, `robotik-yeni-s2-1..32.html`, `robotik-yeni-s3-1..32.html` | yalnız zümre başkanı (`#ygate`, `daYeniMufGorur`) | Birbirinin devamı üç seviyeli sarmal robotik müfredatı taslağı; öğretmene, öğrenciye ve kataloga kapalı (6.43) |
 | `ogretmen.html` | dersi onaylı veren | Öğretmen notları |
 | `index.html` | herkes (müfredat girişliye) | Giriş yapmayana tanıtım sayfası (6.12; tablo okunamazsa yalnız giriş kapısı); öğretmen/personel her şeyi, öğrenci yalnız kendisine tanımlı dersi görür (6.0). Girişli öğretmene "Senin haftan" kutusu, üst çubukta öğrenci portfolyo rozeti |
 | `tasarim.html`, `dijital.html`, `robotik.html` … | girişli | Ders sayfası: müfredat kapının arkasında; öğrenci yalnız kendi dersini açar (6.0) |
@@ -1946,8 +1946,9 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
   3. Seviye mühendislik (4 × 8 haftalık döngü). Her haftada `once` / `sonra` alanı sarmal bağı kurar.
-- Açılış yerleri (öğretmen): sol menü › **Yeni müfredat** (`js/site.js` `yeniMuf`), `mufredat.html` üstündeki üç seviye
-  düğmesi (`js/mufredat.js`), ana sayfa kartı ve 1. Seviye ders sayfası. Hepsi `daOgretmenMi()` koşuluna bağlıdır.
+- Yalnız zümre başkanı görür (Fettah'ın isteği, 2026-12-23): `daYeniMufGorur()` (`js/site.js`; `zumre_gor` yetkisi ve seçili rol
+  zümre başkanı ya da rol seçilmemiş). Tek açılış yeri sol menü › **Müfredat** başlığı › **Yeni müfredat**. Öğretmende ne menüde
+  ne sayfada açılır; ana sayfa, robotik ders sayfası ve `mufredat.html` içinde bağlantı yoktur.
 - Hafta alanları: `kod, once, sonra, flow_120, destek, zengin, kanit, guvenlik, odev, notebook, malzeme`; isteğe bağlı
   `blocks`, `arduino_code`, `python_code`, `kart="esp32"`. 1. Seviyede bu ek alanlar `robotik_akademi_data._EK` içindedir.
 - MEB kodları (RK1, RK2, YZU) yalnız yayımlanmış programlardan alınır. 3. Seviyenin resmî düzeyi yoktur.
@@ -2062,7 +2063,7 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 ## 9. Değişiklik günlüğü
 
 - **2026-12-23** · Robotik Akademisi taslağı: birbirini hazırlayan üç seviye, 96 hafta, sarmal harita, yıllık planlar
-  (yalnız öğretmen, 6.43).
+  (yalnız zümre başkanı, 6.43).
 - **2026-12-23** · **Oynat ve değerlendir düzeltmesi** (Fettah bildirdi; `scratch3/index.html`, `js/sc-oynat.js`, `js/ogrenci.js`):
   öğrenci projesi oynatıcıya yüklenmiyor, değerlendirme çıkmıyordu (6.6.2). Aynı düzeltme öğrencinin proje sayfası ve
   kaldığı yerden devam etmesi için de geçerli.
