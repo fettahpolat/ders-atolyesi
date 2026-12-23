@@ -23,7 +23,35 @@
     try {
       var q = new URLSearchParams(location.search);
       if (!q.get('locale') && !q.get('lang')) { q.set('locale', 'tr'); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); }
-      if (q.get('tani') === '1') document.documentElement.classList.add('da-tani');
+      if (q.get('tani') === '1') {
+        document.documentElement.classList.add('da-tani');
+        /* Tanı: hataları ve kukla/dekor/ses eklemelerinin sonucunu ekranın altında göster */
+        var kutu = null, yaz = function (m) {
+          if (!kutu) { kutu = document.createElement('pre'); kutu.id = 'da-tani-kayit';
+            kutu.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;margin:0;padding:6px 10px;background:rgba(15,23,42,.88);color:#e2e8f0;font:12px/1.4 monospace;z-index:99999;white-space:pre-wrap';
+            (document.body || document.documentElement).appendChild(kutu); }
+          kutu.textContent += new Date().toISOString().slice(11, 19) + ' ' + m + '\n';
+        };
+        window.daTaniYaz = yaz;
+        window.addEventListener('error', function (e) { yaz('HATA ' + (e.message || e) + (e.filename ? ' @' + e.filename.split('/').pop() + ':' + e.lineno : '')); }, true);
+        window.addEventListener('unhandledrejection', function (e) { yaz('SÖZ HATASI ' + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)); });
+        var ce = console.error, cw = console.warn;
+        console.error = function () { try { yaz('console.error ' + Array.prototype.join.call(arguments, ' ').slice(0, 300)); } catch (x) {} return ce.apply(console, arguments); };
+        console.warn = function () { try { yaz('console.warn ' + Array.prototype.join.call(arguments, ' ').slice(0, 300)); } catch (x) {} return cw.apply(console, arguments); };
+        var bekle = setInterval(function () {
+          var vm = window.daScratchVM; if (!vm) return; clearInterval(bekle);
+          yaz('düzenleyici hazır');
+          ['addSprite', 'addBackdrop', 'addCostume', 'addSound'].forEach(function (ad) {
+            var asil = vm[ad]; if (typeof asil !== 'function') return;
+            vm[ad] = function () {
+              yaz(ad + ' başladı');
+              var p = asil.apply(vm, arguments);
+              if (p && p.then) p.then(function () { yaz(ad + ' tamam'); }, function (er) { yaz(ad + ' HATA ' + ((er && (er.stack || er.message)) || er)); });
+              return p;
+            };
+          });
+        }, 200);
+      }
     } catch (e) { /* eski tarayıcı */ }
   })();
 </script>
@@ -120,7 +148,7 @@
   });
 })();
 </script>
-<script defer="defer" src="gui.js"></script>
+<script defer="defer" src="gui.js?v=20261223a"></script>
 </head>
 <body></body>
 </html>
