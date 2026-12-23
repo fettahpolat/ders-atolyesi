@@ -499,10 +499,12 @@ function daYanCiz() {
     var subeYetki = daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']);
     var iletisim = grup('İletişim', [{ href: 'ekip.html', ad: 'Ekip mesajları', ik: 'ekip', id: 'yan-pm', say: 1, esle: /^ekip\.html/ },
         { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ }]);
+    // Yeni müfredat taslağı (robotik-yeni*.html, 6.43): sayfa kapısı ile aynı koşul
+    var yeniMuf = daOgretmenMi() ? [{ href: 'robotik-yeni.html', ad: 'Yeni müfredat', ek: '3 seviye · taslak', ik: 'ders', esle: /^robotik-yeni/ }] : [];
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: /^panel\.html/ }]) +
-        grup('Müfredat', daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ?
-          [{ href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ }] : []) +
+        grup('Müfredat', (daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ?
+          [{ href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ }] : []).concat(yeniMuf)) +
         grup('Denetim', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'takip.html', ad: 'Ders takibi', ik: 'takip', esle: /^takip\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],
@@ -515,7 +517,7 @@ function daYanCiz() {
       // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' },
           { href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }].concat(
-          daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [{ href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ }] : [])) +
+          daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [{ href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ }] : [], yeniMuf)) +
         grup('Kurum', subeYetki && !rol ? [{ href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }] : []) +
         grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ },
           { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ },

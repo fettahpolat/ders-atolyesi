@@ -127,6 +127,12 @@ function initMufredat() {
       (S.K && S.K.modul === false ? '<p class="mf-uyari">Müfredat modülü şu an kapalı. Liste görünür ama değiştirilemez; ders planı ana müfredatla hesaplanır.</p>' : '') +
       (!S.v30 ? '<p class="mf-uyari">Kendi müfredatın, konu kaynakları, öğretmen soruları ve işledim tiki veritabanı güncellemesinden (30) sonra açılır.</p>' : '') +
       '</section>';
+    // Yeni üç seviyeli müfredat taslağına kapı (robotik-yeni*.html, 6.43)
+    if (daOgretmenMi()) h += '<section class="pkart mf-yeni"><h2>Yeni müfredat <span class="rozet">Taslak</span></h2>' +
+      '<p class="note">Birbirinin devamı olan üç robotik seviyesi. Öğrenciler görmez.</p><div class="mf-yeni-s">' +
+      [['s1', '#2563eb', '1. Seviye', 'Robotik ve Kodlamaya Giriş'], ['s2', '#0f766e', '2. Seviye', 'Robotik Kodlama'], ['s3', '#b45309', '3. Seviye', 'Robotik Mühendisliği']].map(function (s) {
+        return '<a class="mf-ders" style="--ac:' + s[1] + '" href="robotik-yeni-' + s[0] + '.html"><b>' + s[2] + '</b><small>' + s[3] + ' · 32 hafta</small></a>';
+      }).join('') + '</div><p><a class="btn" href="robotik-yeni.html">Üç yılın haritasını aç</a></p></section>';
     h += '<p class="hmsg mf-mesaj' + (S.hata ? ' hata' : '') + '"' + (S.mesaj ? '' : ' hidden') + ' role="status">' + hx(S.mesaj) + '</p>';
     if (!ks.length) {
       h += '<section class="pkart"><p class="pbos">Müfredatını görebileceğin bir kurum yok. Bir kuruma öğretmen olarak eklenince ve dersin onaylanınca burada görünür.</p></section>';
