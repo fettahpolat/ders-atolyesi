@@ -1073,6 +1073,10 @@ yoksa Öğrenciler.
   kuklalar/dekorlar/sesler 15, değişkenler ve veri 10, senaryo bütünlüğü (türe göre) 20, düzen ve özen 15 (boşta
   blok, kukla/değişken adları, açıklama notu, başlangıç ayarı, büyüklük). Güçlü yönler, öneriler ve 500 karakterlik
   not taslağı üretir. Kurallar sezgiseldir; son karar öğretmenindir.
+- **Pencereler arası dosya (2026-12-23)**: üst sayfanın `ArrayBuffer`'ı iframe'de başka türdür, Scratch "Non-ascii character in
+  FixedAsciiString" deyip açmazdı. `scratch3/index.html` `yerelBuf` baytları kendi penceresine kopyalar. "Hazır" çağrısı da
+  düzenleyicinin kendi boş projesi yüklendikten sonra yapılır (`acilisBitti`); yoksa boş proje öğrencininkinin üstüne yazardı.
+  Hatalarda neden yazılır ve **Yeniden dene** çıkar; Scratch 75 saniyede açılmazsa uyarır.
 - **Bilinen sınırlar**: değerlendirme betiklerin yapısına bakar, oyunu çalıştırıp denemez; gerçek tarayıcıda ve
   belediye ağında henüz denenmedi.
 
@@ -2041,6 +2045,10 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **Oynat ve değerlendir düzeltmesi** (Fettah bildirdi; `scratch3/index.html`, `js/sc-oynat.js`, `js/ogrenci.js`):
+  öğrenci projesi oynatıcıya yüklenmiyor, değerlendirme çıkmıyordu (6.6.2). Aynı düzeltme öğrencinin proje sayfası ve
+  kaldığı yerden devam etmesi için de geçerli.
 
 - **2026-12-23** · **Klavye Kütüphanesi** (Fettah'ın isteği; `js/klavye.js`, `css/site.css`, `js/denetim.js`, `js/site.js`,
   `kaynak/build.py`, yeni `kaynak/klavye_data.py`, `klavye_konular.py`, `klavye_metin.json`, `klavye_uret.py`, `klavye.json`,

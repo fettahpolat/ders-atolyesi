@@ -74,10 +74,21 @@
 
   /* Üst sayfa (portfolyo) ile köprü: düzenleyici hazır olunca window.parent.daScratch3Hazir(api) çağrılır. */
   var degisti = false;
+  /* Üst sayfadan gelen ArrayBuffer başka pencerenin türüdür; düzenleyici onu tanımaz ("Non-ascii character…").
+     Baytlar bu pencerenin ArrayBuffer'ına kopyalanır. Metin (JSON) olduğu gibi geçer. */
+  function yerelBuf(b) {
+    if (!b || typeof b === 'string') return b;
+    var u = b.buffer && b.byteLength != null ? new Uint8Array(b.buffer, b.byteOffset, b.byteLength) : new Uint8Array(b);
+    var k = new Uint8Array(u.length); k.set(u); return k.buffer;
+  }
+  /* Düzenleyici açılışta kendi boş projesini yükler; o bitmeden açılan öğrenci projesinin üstüne yazardı. */
+  function acilisBitti() {
+    try { return /^SHOWING/.test(window.daScratchStore.getState().scratchGui.projectState.loadingState); } catch (e) { return false; }
+  }
   var api = {
     vm: function () { return window.daScratchVM || null; },
     kaydet: function () { var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.')); return vm.saveProjectSb3(); },
-    ac: function (buf) { var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.')); return vm.loadProject(buf).then(function () { degisti = false; }); },
+    ac: function (buf) { var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.')); return vm.loadProject(yerelBuf(buf)).then(function () { degisti = false; }); },
     kaydedildi: function () { degisti = false; },
     degistiMi: function () { return degisti; },
     kapak: function () {
@@ -99,7 +110,7 @@
   window.Scratch3Api = api;
   var n = 0, t = setInterval(function () {
     var vm = window.daScratchVM;
-    if (vm) {
+    if (vm && (acilisBitti() || n > 300)) {
       clearInterval(t);
       vm.on('PROJECT_CHANGED', function () { degisti = true; });
       if (OYNAT) {

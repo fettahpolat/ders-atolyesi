@@ -929,7 +929,11 @@
             '<p class="note">' + a.olcut.map(function (o) { return hx(o.ad.split(' (')[0]) + ' ' + o.puan + '/' + o.en; }).join(' · ') + '</p>' +
             '<p class="note">Kaydetmek için Sınıf sayfası → Projeler → ▶ Oynat ve Değerlendir.</p>';
         });
-      }).catch(function () {});
+      }).catch(function (er) {
+        var kutu = document.getElementById('sc3-deg'), sah = document.querySelector('.sc-oyna-sc3');
+        var m = '<p class="note" role="alert">Proje oynatıcıya yüklenemedi. Sayfayı yenileyip yeniden dene. (' + hx(String((er && er.message) || er).slice(0, 160)) + ')</p>';
+        if (kutu) kutu.innerHTML = m; else if (sah) sah.insertAdjacentHTML('afterend', m);
+      });
     };
     /* Talimat ve notlar: proje içeriği aynen kalır, yalnız özet güncellenir (ogr_proje_kaydet, aynı proje) */
     function projeNotKaydet(id, dug) {

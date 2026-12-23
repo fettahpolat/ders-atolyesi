@@ -74,11 +74,14 @@
       '<div class="sco-sag"><p class="sco-yukle">Scratch açılıyor ve proje yükleniyor… (ilk açılış biraz sürebilir)</p></div></div></div>';
     document.body.appendChild(ort);
     var sag = ort.querySelector('.sco-sag'), a = null, durum = null, buf = null, apiH = null;
-    function kapat() { window.daScratch3OynatHazir = null; ort.remove(); document.removeEventListener('keydown', tus); }
+    function sorun(m) { sag.innerHTML = '<p class="sco-yukle" role="alert">' + hx(m) + '</p><button class="btn primary" type="button" data-sco="tekrar">Yeniden dene</button>'; }
+    var sure = setTimeout(function () { if (!apiH) sorun('Scratch açılamadı. İnternet bağlantısı yavaş olabilir ya da ağ dosyaları engelliyor olabilir.'); }, 75000);
+    function kapat() { clearTimeout(sure); window.daScratch3OynatHazir = null; ort.remove(); document.removeEventListener('keydown', tus); }
     function tus(e) { if (e.key === 'Escape') kapat(); }
     document.addEventListener('keydown', tus);
     ort.addEventListener('click', function (e) {
       if (e.target === ort || (e.target.closest && e.target.closest('[data-sco="kapat"]'))) { kapat(); return; }
+      if (e.target.closest && e.target.closest('[data-sco="tekrar"]')) { kapat(); ac(o); return; }
       if (e.target.id === 'sco-kaydet') {
         var b = e.target, m = ort.querySelector('#sco-msj'); b.disabled = true; m.textContent = 'Kaydediliyor…';
         var p = Math.max(0, Math.min(100, parseInt(ort.querySelector('#sco-p').value, 10) || 0));
@@ -104,14 +107,14 @@
           var onceki = mev.puan != null ? mev.puan : null;
           durum = { puan: onceki != null ? onceki : a.toplam, seviye: onceki != null ? (mev.seviye || seviyeOf(onceki)) : a.seviye, not: mev.not ? (/^\s*Puan\s+\d+\s*\/\s*100/i.test(mev.not) ? mev.not.replace(/^\s*Puan\s+\d+/i, 'Puan ' + (onceki != null ? onceki : a.toplam)) : 'Puan ' + (onceki != null ? onceki : a.toplam) + '/100. ' + mev.not) : a.not.replace(/^Puan \d+/, 'Puan ' + (onceki != null ? onceki : a.toplam)) };
           sagCiz(sag, a, o, durum);
-        } catch (er) { sag.innerHTML = '<p class="sco-yukle">Proje okunamadı: ' + hx(er.message || er) + '</p>'; }
-      }).catch(function (er) { sag.innerHTML = '<p class="sco-yukle">Proje Scratch\'e yüklenemedi: ' + hx((er && er.message) || er) + '</p>'; });
+        } catch (er) { sorun('Proje oynatılıyor ama değerlendirme çıkarılamadı: ' + (er.message || er)); }
+      }).catch(function (er) { sorun('Proje Scratch\'e yüklenemedi. Dosya bozuk ya da .sb3 olmayabilir. (' + ((er && er.message) || String(er)).slice(0, 160) + ')'); });
     }
     window.daScratch3OynatHazir = function (api) { apiH = api; degerlendir(); };
     Promise.resolve(o.getir()).then(function (b64) {
       if (!b64) throw new Error('Bu projede dosya yok.');
       buf = b64Buf(b64); degerlendir();
-    }).catch(function (er) { sag.innerHTML = '<p class="sco-yukle">' + hx((er && er.message) || er) + '</p>'; });
+    }).catch(function (er) { sorun('Proje dosyası alınamadı: ' + ((er && er.message) || er)); });
     return { kapat: kapat };
   }
 
