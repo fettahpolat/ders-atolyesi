@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- *.html js/ayarlar.js supabase/02_katalog.sql katalog.json anlama.json oyunlar.json
+          git add -- *.html js/ayarlar.js supabase/02_katalog.sql katalog.json anlama.json oyunlar.json klavye.json
           [ -d durum ] && git add -- durum
           if git diff --cached --quiet; then
             echo "Değişiklik yok."

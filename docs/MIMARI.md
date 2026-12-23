@@ -61,7 +61,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/sinav.js` | Konu sınavı (6.20): `sinav.html` Kahoot gibi sınav ekranı (`daSinavSayfa`; öğrenci jetonla, girişli öğretmen önizleme/tahtada oynatma), şube raporu (`daSinavRapor`), portfolyo kartı (`daSinavOgrenciKart`) |
 | `js/mufredat.js` | Müfredat modülü (`mufredat.html`): kurum seç → ders → kurumun haftalık müfredatı; oluştur, hafta ekle/düzenle/sil, sırala, aç/kapat, not, değişiklik geçmişi (6.18) |
 | `js/takip.js` | Ders takibi (`takip.html`): koordinatör, kurum yöneticisi, zümre başkanı için kurumun şubeleri tek tabloda; şube ayrıntısında konular/kazanım/devamsızlık, öğrenciler, ödevler, sınavlar, yedek liste; kontenjan ve yedek yazma (6.15) |
-| `js/klavye.js` | Klavye oyunları (`klavye.html`): on parmak dersleri, Balon patlat, Hız yarışı (6.14) |
+| `js/klavye.js` | Klavye Kütüphanesi (`klavye.html`): kurslar, dersler, Balon patlat, Hız yarışı (6.28) |
 | `js/subeler.js` | Şubeler sayfası (`subeler.html`): kurum seç; şube aç, adını/gününü değiştir, sil; öğrenci ekle (tek tek, liste, Excel, toplu kod), düzenle (kod, PIN, doğum, veli tel, notlar), çıkar/geri al, Excel'e indir, giriş kartları, sınıf kodu. Ders/öğretmen atamaz (4.5) |
 | `js/sinif.js` | Sınıflarım (şube, tam öğrenci kartı, Excel aktarım, yoklama, kazanım, portfolyo inceleme, sunumlar) ve Raporlar |
 | `js/excel.js` | Çevrimdışı `.xlsx` / `.csv` Excel şablon üretici, okuyucu ve akıllı Türkçe öğrenci sütun eşleştirici (CDN gerektirmez) |
@@ -669,7 +669,7 @@ kurum olayı girilir.
 | `takip.html?kurum=&sube=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Ders takibi: kurumun şubeleri (öğretmen, ders, işlenen ders ve saat, konu, plan geride/ileride, katılım, öğrenci/kontenjan, yedek, ödev, sınav); şube ayrıntısı (konular ve kazanımlar, öğrenciler, ödevler, sınavlar, yedek liste) (6.15) |
 | `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
 | `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
-| `klavye.html` | herkes | On parmak klavye dersleri ve oyunları; öğrenci girişliyse sonuç kaydedilir (6.14) |
+| `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
 | `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
 
@@ -1920,6 +1920,23 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
   yereldekiyle aynı (md5); anon ve authenticated tabloları okuyamaz; 10 şube, 132 öğrenci aynen. Yalnız okuyan denemede şubesi olan
   iki öğretmen de oyun hazırlayabiliyor ve şubelerini görüyor. Canlıda kayıt yazan deneme yapılmadı.
 
+### 6.28 Klavye Kütüphanesi (`klavye.html`, `js/klavye.js`, `klavye.json`)
+
+Fettah'ın isteği (2026-12-23): çocuklar için kurs kurs ilerleyen bir klavye kütüphanesi. Kurs adları, metinler, hikâyeler,
+simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya konmaz.
+
+- **İçerik**: 12 kurs, 302 ders. `kaynak/klavye_data.py` → `klavye.json`. Tuş alıştırmaları kuralla üretilir (hep aynı çıktı,
+  uygunsuz öbek süzülür); konu metinleri `kaynak/klavye_metin.json`, ana fikirleri `kaynak/klavye_konular.py`.
+  `denetle()` ders kodunu, tekrarı ve klavyede olmayan karakteri derlemede yakalar.
+- **Yeni ünite**: ana fikirleri `klavye_konular.py`'ye yaz, yerel Ollama ile `klavye_uret.py` taslak çıkarır. Taslak yayımlanmaz:
+  okunup düzeltilir, `klavye_metin.json`'a yazılır (ilk üretimde metinlerin çoğu elle yeniden yazıldı).
+- **Adres**: `#kurs=guvenli`, `#ders=guvenli-1-2`. Ödeve bağlantı olarak konabilir.
+- **Ekran**: sıradaki tuş, Shift (harfin karşı eli) ve parmak gösterilir; Caps Lock açıksa uyarır.
+- **Yıldız**: 1: %80 doğruluk; 2: 15 kelime/dk ve %90; 3: 25 kelime/dk ve %95. Balonda 4, 10, 20 balon. Bütün dersler açıktır.
+- **Sonuç**: SQL değişmedi (21). Öğrenci girişliyse ilerleme `ogr_klavye_sonuclarim`'dan okunur, ortak bilgisayarda başkasının
+  yıldızı görünmez; giriş yoksa `localStorage.da_klavye`. Eski on dersin kodları korundu. Ders kodu değişirse eski yıldız kaybolur.
+  Öğretmenler sayfasında sonuçlar kurs kurs toplanır (`js/denetim.js` `KAD`; yeni kurs eklenince oraya da yazılır).
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -2024,6 +2041,10 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **Klavye Kütüphanesi** (Fettah'ın isteği; `js/klavye.js`, `css/site.css`, `js/denetim.js`, `js/site.js`,
+  `kaynak/build.py`, yeni `kaynak/klavye_data.py`, `klavye_konular.py`, `klavye_metin.json`, `klavye_uret.py`, `klavye.json`,
+  `.github/workflows/yayin.yml`): klavye oyunları sayfası 12 kursluk kütüphaneye dönüştü (6.28).
 
 - **2026-12-23** · **Oyun atölyesi** (Fettah'ın isteği; yeni `oyunlar.html`, `js/oyun.js`, `js/oyun-motor.js`, `css/oyun.css`,
   `kaynak/oyun_data.py`, `oyunlar.json`, `supabase/38_oyun_atolyesi.sql` (aynı gün canlıda), `kaynak/build.py` `build_oyunlar`,
