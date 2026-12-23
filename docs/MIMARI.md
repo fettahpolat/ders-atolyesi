@@ -1946,6 +1946,8 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
   3. Seviye mühendislik (4 × 8 haftalık döngü). Her haftada `once` / `sonra` alanı sarmal bağı kurar.
+- Açılış yerleri (öğretmen): sol menü › **Yeni müfredat** (`js/site.js` `yeniMuf`), `mufredat.html` üstündeki üç seviye
+  düğmesi (`js/mufredat.js`), ana sayfa kartı ve 1. Seviye ders sayfası. Hepsi `daOgretmenMi()` koşuluna bağlıdır.
 - Hafta alanları: `kod, once, sonra, flow_120, destek, zengin, kanit, guvenlik, odev, notebook, malzeme`; isteğe bağlı
   `blocks`, `arduino_code`, `python_code`, `kart="esp32"`. 1. Seviyede bu ek alanlar `robotik_akademi_data._EK` içindedir.
 - MEB kodları (RK1, RK2, YZU) yalnız yayımlanmış programlardan alınır. 3. Seviyenin resmî düzeyi yoktur.
