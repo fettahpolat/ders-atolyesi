@@ -32,8 +32,8 @@ ogretmen.html           öğretmen notları (girişli öğretmenler)
 defter.html             tüm oturumların sınıf defteri metinleri
 makineye-ogret.html     Dijital Dünya 11 için yedek sınıf oyunu
 cizimi-tahmin.html      Dijital Dünya 11 çizim tahmin oyunu (internet gerekmez)
-assets/robotik/         aktif müfredat .sb3 projeleri ve varliklar/hafta05..13 SVG dekor/kukla paketleri
-assets/robotik-yeni/    yeni taslak referans öğretmen PDF oyunlarının PNG ve .sb3 varlıkları
+assets/robotik/         aktif müfredat varliklar (örnek .sb2/.sb3 dosyaları veritabanında, MIMARI 6.25): varliklar/hafta05..13 SVG dekor/kukla paketleri
+assets/robotik-yeni/    yeni taslak referans öğretmen PDF oyunlarının PNG varlıkları
 assets/                 logo, videolar, sesler
 css/ js/                stil ve betikler
 ```

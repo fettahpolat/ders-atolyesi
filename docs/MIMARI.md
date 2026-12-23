@@ -118,7 +118,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/32_altbilgi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Altbilgi: tek satırlık `altbilgi` tablosu, herkese açık `altbilgi` logo kovası (1 MB, png/jpg/webp), `altbilgi_yoneticisi()` (yalnız `gelistirici` yetkisi), RPC `altbilgi_kaydet`, `altbilgi_sifirla`; tanıtım karşılama yazısından belediye adını çıkarır (yalnız başlangıç metni duruyorsa) (6.23). 31 başka işe ayrıldı |
 | `supabase/33_ogrenci_konu_kaynaklari.sql` | **Canlıda** (2026-12-22, Fettah'ın onayıyla). Öğretmenin konu kaynakları öğrencinin konu sayfasında: `ogr_konu_kaynaklari` (öğrenci jetonu), `ogt_ogrenci_konu_kaynaklari` (öğrenci görünümü), sunucu işlevi için `ogr_kaynak_dosya` / `ogt_kaynak_dosya`; iç `kaynak_ogrenciye_acik`, `konu_kaynaklari_ogrenci`. Tablo değişmez, yalnız işlev eklenir (6.18.1) |
 | `supabase/functions/mufredat-dosya/index.ts` | **Yayında** (2026-12-22, 33 ile birlikte, `verify_jwt` kapalı). Sunucu işlevi (Deno, `verify_jwt` kapalı): yüklenen resim/videoya 1 saatlik imzalı bağlantı; kuralı 33'teki RPC'ler denetler (6.18.1) |
-| `supabase/36_ornek_dosya_izni.sql` | Yazıldı (2026-12-23), **canlıya Fettah'ın onayıyla**. Örnek Scratch dosyası öğretmen izniyle iner: tablolar `ornek_dosyalar` (dosyanın kendisi), `ornek_konu` (hangi konunun dosyası), `ornek_izinleri` (öğrenci × konu), hepsi yalnız RPC; öğrenci `ogr_ornek_durum`, `ogr_ornek_iste`, `ogr_ornek_indir`; personel `ogt_ornek_sayi`, `ogt_ornek_istekler`, `ogt_ornek_yanitla`, `ogt_ornek_indir`; iç `ornek_oturum`. Dosyaları yükleyen SQL gizli klasörde (6.25) |
+| `supabase/36_ornek_dosya_izni.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Örnek Scratch dosyası öğretmen izniyle iner: tablolar `ornek_dosyalar` (dosyanın kendisi), `ornek_konu` (hangi konunun dosyası), `ornek_izinleri` (öğrenci × konu), hepsi yalnız RPC; öğrenci `ogr_ornek_durum`, `ogr_ornek_iste`, `ogr_ornek_indir`; personel `ogt_ornek_sayi`, `ogt_ornek_istekler`, `ogt_ornek_yanitla`, `ogt_ornek_indir`; iç `ornek_oturum`. Dosyaları yükleyen SQL gizli klasörde (6.25) |
 | `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), `mesajlar.html` üstündeki istek kutusu (`daOrnekIstekler`) |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
@@ -1818,8 +1818,8 @@ Fettah'ın isteği (2026-12-23): Kodlama ve Robotik'te öğrenci konunun örnek 
   "Örnek dosya indirme istekleri": İzin ver, Reddet, şube şube "Hepsine izin ver", son 14 günde yanıtlananlarda "İzni kaldır".
   İsteği yalnız öğrencinin şubesinin öğretmeni görür ve yanıtlar (zümre başkanı ve koordinatör görmez).
 - **Onaylı personel** örnekleri izinsiz indirir. Girişsiz ziyaretçi, dosya siteden kalkınca "İndirmek için giriş yap" görür.
-- **Dosyanın yeri**: 36 canlıya alınınca dosyalar veritabanındadır ve depodan silinir; `ornek_btn` dosya depoda yoksa adresi
-  sayfaya yazmaz. Dosya depoda durduğu sürece adresini bilen herkes indirebilir. **Sınır**: depo herkese açık olduğundan silinen
+- **Dosyanın yeri**: dosyalar veritabanındadır, 2026-12-23'te depodan ve siteden silindi; `ornek_btn` dosya depoda yoksa adresi
+  sayfaya yazmaz. Depoya yeniden konan örnek dosya herkese açık olur. **Sınır**: depo herkese açık olduğundan silinen
   dosyalar eski sürüm geçmişinde kalır. İzinli öğrencinin indirdiği dosyayı arkadaşına vermesi engellenemez.
 - **Yükleme SQL'i** (`36_ornek_dosyalar_yukle.sql`) ve dosyaların yedeği gizli klasördedir (`ornek_dosyalar/`). Yeni örnek
   eklemek: aynı kalıpla `ornek_dosyalar` ve `ornek_konu` satırı eklenir, `robotik_ornekler_data.py`'de yol yazılır (dosya depoya konmaz).
@@ -1828,6 +1828,10 @@ Fettah'ın isteği (2026-12-23): Kodlama ve Robotik'te öğrenci konunun örnek 
   kaldırılınca inmez; başka konu, başka dersin öğrencisi, pasif öğrenci, süresi biten jeton, başka öğretmen, zümre başkanı,
   onaysız hesap reddedilir; inen dosya birebir aynı). `js/ornek.js` yerel veritabanına bağlı taklit sayfada 23 kontrol. Gerçek
   tarayıcıda öğrenci ve öğretmen girişiyle henüz denenmedi.
+- **Canlı** (2026-12-23 14:36 UTC civarı, migration 36_ornek_dosya_izni, Fettah "Canlıya al", "Tekrar dene"): 36 dosya, sha256'ların hepsi
+  doğru, 21 konu satırı; 8 işlevin gövdesi yereldekiyle aynı (md5); anon ve authenticated tabloları okuyamaz; http eklentisi kaldırıldı;
+  10 şube, 132 öğrenci, 10 yoklama aynen. Geri alınan canlı denemede öğrenci izinsiz indiremedi, istek öğretmenine gitti, başka
+  personel yanıtlayamadı, izinden sonra dosya birebir indi.
 
 ## 7. Test yöntemi
 
@@ -1929,8 +1933,8 @@ Fettah'ın isteği (2026-12-23): Kodlama ve Robotik'te öğrenci konunun örnek 
 ## 9. Değişiklik günlüğü
 
 - **2026-12-23** · **Örnek Scratch dosyası öğretmen izniyle iner** (Fettah'ın isteği; yeni `supabase/36_ornek_dosya_izni.sql`
-  (canlıya onayla), yeni `js/ornek.js`, `kaynak/build.py` `ornek_btn`, `ornek_panel`, `js/site.js` zil, `css/site.css`): öğrenci konu
-  sayfasından izin ister, öğretmen Öğrenci mesajları'ndan verir (6.25).
+  (canlıda), yeni `js/ornek.js`, `kaynak/build.py` `ornek_btn`, `ornek_panel`, `js/site.js` zil, `css/site.css`): öğrenci konu
+  sayfasından izin ister, öğretmen Öğrenci mesajları'ndan verir; 36 örnek dosya siteden silindi, veritabanında durur (6.25).
 
 - **2026-12-23** · **Öğrenci oturum süresini uyarıdan seçerek uzatır** (Fettah'ın isteği; `js/site.js` `daOgrSureUyar`,
   `js/ogrenci.js`, `css/site.css`, yeni `supabase/35_ogrenci_sure_uzat.sql`, aynı gün Fettah'ın onayıyla canlıda): 5 dakika kala çıkan uyarıda
