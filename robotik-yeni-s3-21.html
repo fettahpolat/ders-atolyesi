@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔒 3. Seviye 21. hafta · Modeli Cihaza Taşı: Küçük Karar Ağacı · Ders Atölyesi</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=fd52ef85">
+<meta name="robots" content="noindex"><style>
+.ya-basamak{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
+.ya-bas{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-top:6px solid var(--r);border-radius:14px;padding:20px}
+.ya-bas:nth-child(1){margin-top:56px}.ya-bas:nth-child(2){margin-top:28px}
+.ya-bas:hover{border-color:var(--r)}
+.ya-bas i{font-style:normal;font-weight:700;color:var(--r)}
+.ya-bas b{font-family:var(--serif);font-size:21px;line-height:1.25}
+.ya-bas span{color:var(--ink2);font-size:15px;line-height:1.5}
+.ya-bas small{color:var(--mut);font-size:14px}
+.ya-kay{overflow-x:auto}
+.ya-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ya-tab th,.ya-tab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ya-tab th{font-size:14px;color:var(--ink)}
+.ya-tab td{color:var(--ink2)}
+.ya-tab td:first-child{font-weight:700;color:var(--ink)}
+.ya-genis{min-width:680px}
+.ya-iki{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.ya-kart{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ya-kart b{display:block;margin-bottom:4px;color:var(--ink)}
+.ya-kart p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.ya-liste{margin:0;padding-left:20px;color:var(--ink2);line-height:1.6}
+.ya-akis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ya-mod{margin:0 0 14px;color:var(--ink2);line-height:1.55}
+.ya-mod b{color:var(--ink)}
+.ya-kod{color:var(--mut);font-size:13px}
+.ya-uyari{border-left:4px solid #dc2626}
+@media(max-width:760px){.ya-basamak,.ya-iki{grid-template-columns:1fr}
+  .ya-bas:nth-child(n){margin-top:0}}
+@media print{.top,.foot,.cextra,.snav,.actions,.cbtn,#ygate,.da-yan{display:none!important}
+  .ya-kart,.ya-bas,.sp-card,tr{break-inside:avoid}h2,h3,.ya-mod{break-after:avoid}.ya-tab{font-size:12px}
+  .ya-basamak{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.ya-iki{grid-template-columns:1fr 1fr}
+  .ya-basamak .ya-bas{margin-top:0}.panel{padding:14px;margin-bottom:14px}.slist td{padding:6px 8px}.module{margin-bottom:18px}.ya-kay{overflow:visible}.ya-genis{min-width:0}
+  .ya-plan{break-before:page}}
+</style>
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo/ders-atolyesi-simge.svg" data-koyu="assets/logo/ders-atolyesi-simge-acik.svg" alt="Ders Atölyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Robotik Akademisi</a><i>/</i><a href="robotik-yeni-s3.html">3. Seviye</a><i>/</i><span>21. hafta</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
+  </div>
+</header>
+<main class="wrap" style="--ac:#b45309;--acs:#fef3c7">
+  <section id="ygate" class="gate">
+    <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+    <h1>Yeni Robotik Müfredatı</h1>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Görmek için öğretmen hesabınla giriş yap.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-s3-21.html">Öğretmen girişi yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
+  </section>
+  <div id="yicerik" hidden>
+    <section class="shead">
+      <span class="cgrade">🔒 Taslak · 3. Seviye · 21. hafta · 2. dönem</span>
+      <h1>Modeli Cihaza Taşı: Küçük Karar Ağacı</h1><p class="aim">Veriden çıkardığı karar ağacını karta aktarır; emin olmadığında güvenli davranan ürün yapar.</p>
+      <p class="ya-kod">Python → Arduino · RK2.1.3 · RK2.4.2 · YZU2.3.2</p>
+      <div class="actions"><a class="btn" href="robotik-yeni-s3.html">&larr; 3. Seviye</a> <button class="btn" type="button" onclick="window.print()">Yazdır / PDF</button></div></section>
+    <section class="panel"><h3>Sarmal bağ</h3><div class="spiral-grid">
+      <div class="sp-card prev"><b>Nereden geliyor?</b><p>20. hafta; 2. Seviye 27. hafta güven eşiği; 14. hafta öncelik</p></div>
+      <div class="sp-card now"><b>Bu hafta</b><p>Modeli Cihaza Taşı: Küçük Karar Ağacı</p></div>
+      <div class="sp-card next"><b>Neye hazırlıyor?</b><p>23. hafta birleştirme</p></div></div></section>
+    <section class="panel"><h3>Ders akışı (4 × 40 dakika)</h3><p class="ya-mod"><b>Malzeme:</b> Arduino UNO, LDR, ses düzeyi sensörü</p><div class="ya-akis"><div class="f120-card"><b>1. Ders (40 dk)</b><p>Küçük kartta 1000 örnek saklanmaz. Örneklerden iki üç soruluk karar ağacı çıkarılır (20 soru oyunu gibi).</p></div><div class="f120-card"><b>2. Ders (40 dk)</b><p>Eşikler veriden bulunur, sınıra yakın bölge 'emin değilim' sayılır.</p></div><div class="f120-card"><b>3. Ders (40 dk)</b><p>Kod karta yüklenir. Ekranda sonuç ve neden birlikte görünür: 'Boş: ışık düşük'.</p></div><div class="f120-card"><b>4. Ders (40 dk)</b><p>Kartın sonucu gerçek durumla 20 kez karşılaştırılır. Model hangi saatte yanılıyor?</p></div></div></section>
+    <section class="panel"><h3>Örnek kod</h3><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · UNO</span><button class="cbtn" type="button" data-t="yard21">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="yard21">// Hafta 21: Veriden çıkan küçük karar ağacı. Eşikler sınıfın kendi verisinden gelir.
+enum Sonuc { BOS, DERS, TENEFFUS, EMIN_DEGIL };
+const int ISIK_ESIK = 400, SES_ESIK = 600;
+const int PAY = 40;                    // eşiğe bu kadar yakınsa emin değiliz
+
+int tepeSes() {                        // 50 ms içindeki en büyük ve en küçük farkı
+  unsigned long bas = millis();
+  int enAz = 1023, enCok = 0;
+  while (millis() - bas &lt; 50) {
+    int s = analogRead(A1);
+    enAz = min(enAz, s);
+    enCok = max(enCok, s);
+  }
+  return enCok - enAz;
+}
+
+Sonuc siniflandir(int isik, int ses) {
+  if (abs(isik - ISIK_ESIK) &lt; PAY) return EMIN_DEGIL;
+  if (isik &lt; ISIK_ESIK) return BOS;
+  if (abs(ses - SES_ESIK) &lt; PAY) return EMIN_DEGIL;
+  return ses &gt; SES_ESIK ? TENEFFUS : DERS;
+}
+
+void setup() { Serial.begin(9600); }
+
+void loop() {
+  int isik = analogRead(A0);
+  int ses = tepeSes();
+  switch (siniflandir(isik, ses)) {
+    case BOS:        Serial.print("Bos (isik dusuk) ");         break;
+    case DERS:       Serial.print("Ders (isik var, sakin) ");   break;
+    case TENEFFUS:   Serial.print("Teneffus (ses yuksek) ");    break;
+    case EMIN_DEGIL: Serial.print("Emin degilim ");             break;
+  }
+  Serial.print(isik);
+  Serial.print(" / ");
+  Serial.println(ses);
+  delay(1000);
+}</pre>
+</div></section>
+    <section class="panel"><h3>Herkes için bir yol</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Destekleme</b><p>İki sınıf ve tek eşikle çalışır.</p></div><div class="ya-kart "><b>Zenginleştirme</b><p>Üst üste üç aynı sonuç kuralı ekleyip kararlılığı ölçer.</p></div></div></section>
+    <section class="panel"><h3>Öğrendiğini nasıl anlarım?</h3><div class="ya-iki">
+      <div class="ya-kart "><b>Kanıt</b><p>20 satırlık saha tablosu; 'emin değilim' davranışı çalışır.</p></div><div class="ya-kart "><b>Evde</b><p>Bir doktorun 'emin değilim' demesi neden iyidir, yaz.</p></div></div></section>
+    <section class="panel ya-uyari"><h3>Güvenlik ve özen</h3><p>Model hiçbir zaman güvenlik için tek başına karar vermez.</p></section>
+    <section class="panel"><h3>Sınıf defteri</h3>
+      <div class="copyrow"><label>Kazanım</label><div class="cbox"><p id="ykz">Veriden çıkardığı karar ağacını karta aktarır; emin olmadığında güvenli davranan ürün yapar.</p><button class="cbtn" data-t="ykz">Kopyala</button></div></div>
+      <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">Karar ağacı veriden çıkarıldı, karta aktarıldı ve sahada ölçüldü.</p><button class="cbtn" data-t="yet">Kopyala</button></div></div></section>
+    <nav class="snav"><a href="robotik-yeni-s3-20.html">&larr; 20. hafta</a><a href="robotik-yeni-s3-22.html">22. hafta &rarr;</a></nav>
+  </div>
+</main>
+<footer class="foot">
+  <span class="fsub">Ders Atölyesi</span>
+</footer>
+<script src="js/ayarlar.js?v=f292fde1"></script>
+<script src="js/site.js?v=d65c6464"></script>
+<script>initTeacherBar();</script>
+<script>
+(function(){
+  function ac(){
+    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
+    if (g) g.hidden = ok;
+    if (ic) ic.hidden = !ok;
+  }
+  if (window.DA && DA.hazir) ac();
+  document.addEventListener('dahazir', ac);
+})();
+</script>
+</body>
+</html>

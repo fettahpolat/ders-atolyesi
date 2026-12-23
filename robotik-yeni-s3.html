@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔒 3. Seviye: Robotik Mühendisliği taslağı · Ders Atölyesi</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=fd52ef85">
+<meta name="robots" content="noindex"><style>
+.ya-basamak{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
+.ya-bas{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--line);border-top:6px solid var(--r);border-radius:14px;padding:20px}
+.ya-bas:nth-child(1){margin-top:56px}.ya-bas:nth-child(2){margin-top:28px}
+.ya-bas:hover{border-color:var(--r)}
+.ya-bas i{font-style:normal;font-weight:700;color:var(--r)}
+.ya-bas b{font-family:var(--serif);font-size:21px;line-height:1.25}
+.ya-bas span{color:var(--ink2);font-size:15px;line-height:1.5}
+.ya-bas small{color:var(--mut);font-size:14px}
+.ya-kay{overflow-x:auto}
+.ya-tab{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ya-tab th,.ya-tab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ya-tab th{font-size:14px;color:var(--ink)}
+.ya-tab td{color:var(--ink2)}
+.ya-tab td:first-child{font-weight:700;color:var(--ink)}
+.ya-genis{min-width:680px}
+.ya-iki{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.ya-kart{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ya-kart b{display:block;margin-bottom:4px;color:var(--ink)}
+.ya-kart p{margin:0;font-size:15px;line-height:1.5;color:var(--ink2)}
+.ya-liste{margin:0;padding-left:20px;color:var(--ink2);line-height:1.6}
+.ya-akis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ya-mod{margin:0 0 14px;color:var(--ink2);line-height:1.55}
+.ya-mod b{color:var(--ink)}
+.ya-kod{color:var(--mut);font-size:13px}
+.ya-uyari{border-left:4px solid #dc2626}
+@media(max-width:760px){.ya-basamak,.ya-iki{grid-template-columns:1fr}
+  .ya-bas:nth-child(n){margin-top:0}}
+@media print{.top,.foot,.cextra,.snav,.actions,.cbtn,#ygate,.da-yan{display:none!important}
+  .ya-kart,.ya-bas,.sp-card,tr{break-inside:avoid}h2,h3,.ya-mod{break-after:avoid}.ya-tab{font-size:12px}
+  .ya-basamak{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.ya-iki{grid-template-columns:1fr 1fr}
+  .ya-basamak .ya-bas{margin-top:0}.panel{padding:14px;margin-bottom:14px}.slist td{padding:6px 8px}.module{margin-bottom:18px}.ya-kay{overflow:visible}.ya-genis{min-width:0}
+  .ya-plan{break-before:page}}
+</style>
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo/ders-atolyesi-simge.svg" data-koyu="assets/logo/ders-atolyesi-simge-acik.svg" alt="Ders Atölyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+  <nav class="crumbs"><a href="robotik-yeni.html">🔒 Robotik Akademisi</a><i>/</i><span>3. Seviye</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
+  </div>
+</header>
+<main class="wrap" style="--ac:#b45309;--acs:#fef3c7">
+  <section id="ygate" class="gate">
+    <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+    <h1>Yeni Robotik Müfredatı</h1>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Görmek için öğretmen hesabınla giriş yap.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-s3.html">Öğretmen girişi yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
+  </section>
+  <div id="yicerik" hidden>
+    <section class="chead">
+      <span class="cgrade">🔒 Taslak · 6.–7. sınıf · 32 hafta · 4 × 40 dk</span>
+      <h1>3. Seviye: Robotik Mühendisliği</h1><p>Dört tam mühendislik döngüsü. Her döngüde teknik derinlik artar, öğretmen yardımı azalır: rehberli, yarı rehberli, az rehberli, bağımsız.</p></section>
+    <div class="cextra"><a class="btn" href="robotik-yeni.html">&larr; Akademi haritası</a> <a class="btn" href="robotik-yeni-s1.html">1. Seviye</a> <a class="btn" href="robotik-yeni-s2.html">2. Seviye</a> <button class="btn" type="button" onclick="window.print()">Yazdır / PDF</button></div>
+    <div class="ya-iki">
+      <section class="panel"><h3>Başlamak için</h3><ul class="ya-liste"><li>2. Seviye çıkış ölçütleri</li><li>Bir bitirme projesi ve mühendislik defteri</li></ul></section>
+      <section class="panel"><h3>Yıl sonunda yapabilir</h3><ul class="ya-liste"><li>Kullanıcı ihtiyacını ölçülebilir gereksinime çevirir</li><li>Modüler, güvenli duran ve sürümlü kod yazar</li><li>Test verisiyle karar verir ve kök neden bulur</li><li>Maliyet, takvim ve risk planı yapar</li><li>Yapay zekâ modelini sınırlarıyla birlikte sunar</li><li>Alt seviyeden bir öğrenciye beceri öğretir</li></ul></section>
+    </div>
+    <section class="module">
+      <h2>1. Dönem · Modül 1: Erişilebilir Yaşam (Rehberli Döngü)</h2>
+      <p class="ya-mod">Mühendislik döngüsü ilk kez baştan sona yaşanır. Tema ortaktır: okulu ya da mahalleyi herkes için kolaylaştırmak. Yol haritasını öğretmen verir, çözümü takım bulur.</p>
+      <p class="ya-mod"><b>Başlarken:</b> Bozuk bir akıllı alarm: 30 dakikada hatayı bul, düzelt, durum çizimini yap.<br><b>Modül görevi:</b> Bir kullanıcının gerçek ihtiyacına cevap veren, ölçülmüş prototip.<br>
+      <b>Beceri:</b> KB3 karar verme ve problem çözme · BTYAB3.4 Robotik Ürün Ortaya Koyma<br><b>Eğilim, değer ve okuryazarlık:</b> E2.1 Empati · E3.7 Sistematiklik · SDB2.2 İş Birliği · D20 Yardımseverlik · OB1 Bilgi Okuryazarlığı</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">1</td>
+  <td class="tt"><a href="robotik-yeni-s3-1.html">Takım Kuruluyor: Roller, Sözleşme ve Problem Avı</a><br><span class="ya-kod">RK2.4.1 (hazırlık)</span></td>
+  <td class="tool">Defter + saha gözlemi</td></tr><tr class="st-hazir"><td class="num">2</td>
+  <td class="tt"><a href="robotik-yeni-s3-2.html">Kullanıcıyı Dinle, Hedefi Sayıya Çevir</a><br><span class="ya-kod">RK2.4.1 (hazırlık)</span></td>
+  <td class="tool">Görüşme + kaynak tarama</td></tr><tr class="st-hazir"><td class="num">3</td>
+  <td class="tt"><a href="robotik-yeni-s3-3.html">Çok Fikir, Tek Karar: Karar Matrisi ve Blok Şema</a><br><span class="ya-kod">RK2.1.3 · RK2.4.1</span></td>
+  <td class="tool">Eskiz + blok şema</td></tr><tr class="st-hazir"><td class="num">4</td>
+  <td class="tt"><a href="robotik-yeni-s3-4.html">Teknik Atölye: Herkesin Okuyabildiği Kod</a><br><span class="ya-kod">RK2.3.1 · RK2.3.2</span></td>
+  <td class="tool">Arduino IDE</td></tr><tr class="st-hazir"><td class="num">5</td>
+  <td class="tt"><a href="robotik-yeni-s3-5.html">Teknik Atölye: Birbirine Geçen Parçalar</a><br><span class="ya-kod">RK2.4.1</span></td>
+  <td class="tool">Tinkercad 3D (isteyen parametrik CAD)</td></tr><tr class="st-hazir"><td class="num">6</td>
+  <td class="tt"><a href="robotik-yeni-s3-6.html">İlk Prototip ve Güç Bütçesi</a><br><span class="ya-kod">RK2.4.1 · RK2.3.1</span></td>
+  <td class="tool">Arduino + montaj</td></tr><tr class="st-hazir"><td class="num">7</td>
+  <td class="tt"><a href="robotik-yeni-s3-7.html">Ölçmeden 'Çalışıyor' Deme: Doğrulama Testi</a><br><span class="ya-kod">RK2.3.2 · RK2.1.4</span></td>
+  <td class="tool">Test tablosu</td></tr><tr class="st-hazir"><td class="num">8</td>
+  <td class="tt"><a href="robotik-yeni-s3-8.html">Demo Günü 1: Göster, Dinle, Öğren</a><br><span class="ya-kod">RK2.4.1</span></td>
+  <td class="tool">Sunum + geriye bakış</td></tr></tbody></table>
+    </section><section class="module">
+      <h2>1. Dönem · Modül 2: Otonom Robot (Yarı Rehberli Döngü)</h2>
+      <p class="ya-mod">Robotun her seferinde aynı işi doğru yapması istenir. Çocuk ölçer, grafiğe bakar, ayar yapar. Sınıf ligi bu döngünün sınavıdır.</p>
+      <p class="ya-mod"><b>Başlarken:</b> 2. Seviyedeki çizgi izleyeni çalıştır, üç tur süresini ölç, ne kadar değiştiğini açıkla.<br><b>Modül görevi:</b> Sınıf ligi: üç denemenin ortalaması ve tutarlılığıyla puanlanan otonom görev.<br>
+      <b>Beceri:</b> BTYAB2.1 Algoritmik Düşünme · BTYAB3.5 Test Etme-Hata Ayıklama<br><b>Eğilim, değer ve okuryazarlık:</b> E3.6 Analitiklik · D12 Sabır · D3 Çalışkanlık · SDB3.1 Uyum · OB7 Veri Okuryazarlığı</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">9</td>
+  <td class="tt"><a href="robotik-yeni-s3-9.html">Görevi Parçala: Yarışma Kuralını Okumak</a><br><span class="ya-kod">RK2.1.3</span></td>
+  <td class="tool">Görev kartı + strateji</td></tr><tr class="st-hazir"><td class="num">10</td>
+  <td class="tt"><a href="robotik-yeni-s3-10.html">Kendi Şasin: Ağırlık, Teker ve Denge</a><br><span class="ya-kod">RK2.4.1</span></td>
+  <td class="tool">CAD + mBot2 ya da motorlu şasi</td></tr><tr class="st-hazir"><td class="num">11</td>
+  <td class="tt"><a href="robotik-yeni-s3-11.html">Neredeyim? Tekerden Konum Hesabı</a><br><span class="ya-kod">RK2.1.3 · RK2.3.1</span></td>
+  <td class="tool">mBlock Python / defter</td></tr><tr class="st-hazir"><td class="num">12</td>
+  <td class="tt"><a href="robotik-yeni-s3-12.html">Titremeden Hızlan: PD Kontrol</a><br><span class="ya-kod">RK2.3.1 · RK2.3.2</span></td>
+  <td class="tool">Arduino IDE ya da mBlock</td></tr><tr class="st-hazir"><td class="num">13</td>
+  <td class="tt"><a href="robotik-yeni-s3-13.html">Sensör Yalan Söyler mi? Gürültü ve Filtre</a><br><span class="ya-kod">RK2.3.1 · RK2.3.2</span></td>
+  <td class="tool">Arduino IDE + grafik</td></tr><tr class="st-hazir"><td class="num">14</td>
+  <td class="tt"><a href="robotik-yeni-s3-14.html">Önce Güvenlik, Sonra Görev: Davranış Önceliği</a><br><span class="ya-kod">RK2.1.3 · RK2.3.1</span></td>
+  <td class="tool">Arduino IDE ya da mBlock</td></tr><tr class="st-hazir"><td class="num">15</td>
+  <td class="tt"><a href="robotik-yeni-s3-15.html">Prova: On Koşu, Bir Karar</a><br><span class="ya-kod">RK2.3.2</span></td>
+  <td class="tool">Parkur + istatistik</td></tr><tr class="st-hazir"><td class="num">16</td>
+  <td class="tt"><a href="robotik-yeni-s3-16.html">Sınıf Ligi ve Dönem Sonu</a><br><span class="ya-kod">RK2.4.1 · RK2.3.2</span></td>
+  <td class="tool">Lig + sunum</td></tr></tbody></table>
+    </section><section class="module">
+      <h2>2. Dönem · Modül 3: Bağlı ve Akıllı Ürün (Az Rehberli Döngü)</h2>
+      <p class="ya-mod">Ürün veri toplar, yerel ağda gösterir ve veriden öğrenir. Metin tabanlı Python ve yapay zekâ modeli bu döngüde girer. Her takım 'Bu veriyi toplamaya hakkım var mı?' sorusunu da cevaplar.</p>
+      <p class="ya-mod"><b>Başlarken:</b> Bir sensör tablosunu yorumlama: ortalama, uç değer, eksik veri ve grafikten çıkan sonuç.<br><b>Modül görevi:</b> Sınıf ortamını izleyen, uyarı veren ve model kartı olan bağlı ürün.<br>
+      <b>Beceri:</b> BTYAB3.3 Süreci Yönetme · BTYAB6.1 Dijital Güvenlik Önlemleri Alma<br><b>Eğilim, değer ve okuryazarlık:</b> E3.10 Eleştirel Bakma · D8 Mahremiyet · D1 Adalet · SDB3.3 Sorumlu Karar Verme · OB2 Dijital Okuryazarlık · OB7 Veri Okuryazarlığı</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">17</td>
+  <td class="tt"><a href="robotik-yeni-s3-17.html">Hangi Veri, Kimin İçin? Bağlı Ürün Problemi</a><br><span class="ya-kod">RK2.1.2 · YZU1.1.3 · YZU2.3.1</span></td>
+  <td class="tool">Defter + veri planı</td></tr><tr class="st-hazir"><td class="num">18</td>
+  <td class="tt"><a href="robotik-yeni-s3-18.html">Kablosuz Pano: Kendi Yerel Ağın</a><br><span class="ya-kod">RK2.2.1 · RK2.2.2 · RK2.3.1</span></td>
+  <td class="tool">ESP32 (yoksa CyberPi yerel ağ)</td></tr><tr class="st-hazir"><td class="num">19</td>
+  <td class="tt"><a href="robotik-yeni-s3-19.html">Python ile Veriyi Temizle ve Anla</a><br><span class="ya-kod">YZU2.2.1 · YZU2.2.2 · YZU2.3.1</span></td>
+  <td class="tool">Python (Thonny)</td></tr><tr class="st-hazir"><td class="num">20</td>
+  <td class="tt"><a href="robotik-yeni-s3-20.html">Makine Öğrenmesinin İçini Aç: En Yakın Komşu</a><br><span class="ya-kod">YZU2.1.1 · YZU2.1.3 · YZU2.3.2</span></td>
+  <td class="tool">Python</td></tr><tr class="st-hazir"><td class="num">21</td>
+  <td class="tt"><a href="robotik-yeni-s3-21.html">Modeli Cihaza Taşı: Küçük Karar Ağacı</a><br><span class="ya-kod">RK2.1.3 · RK2.4.2 · YZU2.3.2</span></td>
+  <td class="tool">Python → Arduino</td></tr><tr class="st-hazir"><td class="num">22</td>
+  <td class="tt"><a href="robotik-yeni-s3-22.html">Güvenli Tasarım: Kendi Ürününe Saldırgan Gözüyle Bak</a><br><span class="ya-kod">RK2.1.2 · YZU1.1.3</span></td>
+  <td class="tool">Tehdit tablosu</td></tr><tr class="st-hazir"><td class="num">23</td>
+  <td class="tt"><a href="robotik-yeni-s3-23.html">Birleştir ve Sahaya Çık</a><br><span class="ya-kod">RK2.4.2 · RK2.3.2</span></td>
+  <td class="tool">Tam sistem</td></tr><tr class="st-hazir"><td class="num">24</td>
+  <td class="tt"><a href="robotik-yeni-s3-24.html">Demo Günü 3: Model Kartı ve Dürüst Sunum</a><br><span class="ya-kod">RK2.4.2 · RK2.1.2</span></td>
+  <td class="tool">Sunum + model kartı</td></tr></tbody></table>
+    </section><section class="module">
+      <h2>2. Dönem · Modül 4: Kendi Ürünüm (Bağımsız Döngü)</h2>
+      <p class="ya-mod">Problemi, planı ve yöntemi takım seçer; öğretmen danışman mühendis gibi çalışır. Çıkan ürün yarışma başvurusu, sergi ya da okulda kullanım için hazır hâle gelir.</p>
+      <p class="ya-mod"><b>Başlarken:</b> Üç eski projenin defterinden en çok zaman kaybettiren hatayı bulup bu kez nasıl önleyeceğini yazma.<br><b>Modül görevi:</b> Test kanıtı, teknik dosyası ve tanıtımı olan özgün ürün.<br>
+      <b>Beceri:</b> KB3 eleştirel düşünme · BTYAB3.4 Robotik Ürün Ortaya Koyma<br><b>Eğilim, değer ve okuryazarlık:</b> E3.3 Yaratıcılık · E3.5 Açık Fikirlilik · SDB2.1 İletişim · D16 Sorumluluk · D6 Dürüstlük · D19 Vatanseverlik · OB3 Finansal Okuryazarlık</p>
+      <table class="slist"><tbody><tr class="st-hazir"><td class="num">25</td>
+  <td class="tt"><a href="robotik-yeni-s3-25.html">Benim Problemim: Proje Seçimi ve Hedef</a><br><span class="ya-kod">RK2.4.1 · RK2.4.2</span></td>
+  <td class="tool">Portfolyo + defter</td></tr><tr class="st-hazir"><td class="num">26</td>
+  <td class="tt"><a href="robotik-yeni-s3-26.html">Yapabilir miyiz? Maliyet, Zaman ve Risk</a><br><span class="ya-kod">RK2.4.1</span></td>
+  <td class="tool">Hesap tablosu</td></tr><tr class="st-hazir"><td class="num">27</td>
+  <td class="tt"><a href="robotik-yeni-s3-27.html">Tasarım Dosyası: Çizmeden Kesme</a><br><span class="ya-kod">RK2.4.1 · RK2.1.3</span></td>
+  <td class="tool">CAD + devre şeması</td></tr><tr class="st-hazir"><td class="num">28</td>
+  <td class="tt"><a href="robotik-yeni-s3-28.html">Üretim Haftası 1: En Riskli Parça Önce</a><br><span class="ya-kod">RK2.4.1 · RK2.3.1</span></td>
+  <td class="tool">Atölye</td></tr><tr class="st-hazir"><td class="num">29</td>
+  <td class="tt"><a href="robotik-yeni-s3-29.html">Üretim Haftası 2: Kullanıcıya Götür</a><br><span class="ya-kod">RK2.4.2 · RK2.3.2</span></td>
+  <td class="tool">Atölye + kullanıcı testi</td></tr><tr class="st-hazir"><td class="num">30</td>
+  <td class="tt"><a href="robotik-yeni-s3-30.html">Sağlam, Güvenli, Tamir Edilebilir</a><br><span class="ya-kod">RK2.3.2 · RK2.4.2</span></td>
+  <td class="tool">Dayanıklılık testi + teknik dosya</td></tr><tr class="st-hazir"><td class="num">31</td>
+  <td class="tt"><a href="robotik-yeni-s3-31.html">Anlat ki Anlasınlar: Dosya, Tanıtım ve Jüri Provası</a><br><span class="ya-kod">RK2.4.1</span></td>
+  <td class="tool">Sunum + video + rapor</td></tr><tr class="st-hazir"><td class="num">32</td>
+  <td class="tt"><a href="robotik-yeni-s3-32.html">Büyük Final: Fuar, Mezuniyet ve Usta–Çırak Günü</a><br><span class="ya-kod">RK2.4.1 · RK2.4.2</span></td>
+  <td class="tool">Fuar + portfolyo</td></tr></tbody></table>
+    </section>
+    <section class="panel ya-plan"><h3>Yıllık plan</h3><div class="ya-kay"><table class="ya-tab ya-genis"><thead><tr><th scope="col">Hafta</th><th scope="col">Konu</th><th scope="col">Öğrenme hedefi</th><th scope="col">Kanıt</th><th scope="col">Evde</th></tr></thead><tbody><tr><td>1</td><td>Takım Kuruluyor: Roller, Sözleşme ve Problem Avı</td><td>Takım rollerini ve çalışma kurallarını belirler; çevresinde gözlemle en az beş gerçek problem bulur.</td><td>İmzalı sözleşme ve en az beş gözlem.</td><td>Seçtiğin problemi yaşayan biriyle konuş, bir cümlesini yaz.</td></tr><tr><td>2</td><td>Kullanıcıyı Dinle, Hedefi Sayıya Çevir</td><td>Kullanıcı görüşmesi yapar, güvenilir kaynak tarar ve ölçülebilir gereksinim listesi yazar.</td><td>En az beş ölçülebilir gereksinim ve üç kaynak.</td><td>Bir benzer ürünün iyi ve zayıf yanını yaz.</td></tr><tr><td>3</td><td>Çok Fikir, Tek Karar: Karar Matrisi ve Blok Şema</td><td>En az altı fikir üretir, ağırlıklı karar matrisiyle birini seçer ve sistemin blok şemasını çizer.</td><td>Dolu matris, blok şema ve risk notu.</td><td>Şemanı mühendislik bilmeyen birine anlat, takıldığı yeri düzelt.</td></tr><tr><td>4</td><td>Teknik Atölye: Herkesin Okuyabildiği Kod</td><td>struct ve fonksiyonla modüler kod yazar; durum makinesini zamanlayıcıyla birleştirir; kodu sürümler.</td><td>delay kullanmayan iskelet kod ve üç satırlık sürüm notu.</td><td>Eski bir projendeki üç değişkene daha iyi ad ver.</td></tr><tr><td>5</td><td>Teknik Atölye: Birbirine Geçen Parçalar</td><td>Kumpasla ölçer, boşluk payı deneyi yapar ve sökülüp takılabilen iki parçalı bir gövde tasarlar.</td><td>Boşluk deneyi tablosu ve ölçülü teknik resim.</td><td>Evdeki geçmeli bir kapağı incele, nasıl tutunduğunu çiz.</td></tr><tr><td>6</td><td>İlk Prototip ve Güç Bütçesi</td><td>Sistemin akım ihtiyacını hesaplar, uygun güç kaynağı seçer ve ilk çalışan prototipi kurar.</td><td>Güç bütçesi tablosu ve temel işi yapan prototip.</td><td>Bir el fenerinin pil süresini hesapla.</td></tr><tr><td>7</td><td>Ölçmeden 'Çalışıyor' Deme: Doğrulama Testi</td><td>Her gereksinim için test yazar, sonuçları kaydeder ve kök nedeni bularak düzeltir.</td><td>Test tablosu ve en az bir kök neden kaydı.</td><td>Evde bozulan bir şey için beş kez neden sor.</td></tr><tr><td>8</td><td>Demo Günü 1: Göster, Dinle, Öğren</td><td>Ürününü kanıtlarıyla sunar, soruları cevaplar ve takım çalışmasını değerlendirir.</td><td>Rubrik ve geriye bakış notundan bir somut karar.</td><td>Bir robot yarışması videosu izle, robotun ilk işini yaz.</td></tr><tr><td>9</td><td>Görevi Parçala: Yarışma Kuralını Okumak</td><td>Görev kurallarını çözümler, puan–risk hesabı yapar ve takım stratejisi kurar.</td><td>Strateji tablosu ve haftalık plan.</td><td>Bir spor dalında puan–risk kararına örnek yaz.</td></tr><tr><td>10</td><td>Kendi Şasin: Ağırlık, Teker ve Denge</td><td>Ağırlık merkezi, teker yerleşimi ve sensör konumunun sürüşe etkisini deneyle bulur ve şasiyi iyileştirir.</td><td>Deney tablosu ve gerekçeli tasarım kararı.</td><td>Bir iş makinesinin ağırlığı neden altta, açıkla.</td></tr><tr><td>11</td><td>Neredeyim? Tekerden Konum Hesabı</td><td>Teker dönüşünden aldığı yolu ve yönü hesaplar; hatanın nasıl biriktiğini gösterir.</td><td>Hesaplanan ve ölçülen konum tablosu.</td><td>Gözün kapalı 10 adım at, dön, geri gel; ne kadar şaştın?</td></tr><tr><td>12</td><td>Titremeden Hızlan: PD Kontrol</td><td>Hatayı ve hatanın değişimini kullanan kontrol yazar; katsayıları deney ve grafikle ayarlar.</td><td>Altı satırlık ayar tablosu ve hata grafiği.</td><td>Bisiklette dengeyi nasıl düzelttiğini P ve D ile anlat.</td></tr><tr><td>13</td><td>Sensör Yalan Söyler mi? Gürültü ve Filtre</td><td>Gürültülü veriyi hareketli ortalama ve ortanca ile temizler; gecikme bedelini ölçer.</td><td>Ham ve süzülmüş veri grafiği; seçimin gerekçesi.</td><td>Kilonu ya da boyunu üç kez ölç, sonuçlar aynı mı?</td></tr><tr><td>14</td><td>Önce Güvenlik, Sonra Görev: Davranış Önceliği</td><td>Robotun davranışlarını öncelik sırasına koyar ve çakışan kararları tek yerden yönetir.</td><td>Davranış tablosunda bütün birleşimler denenmiştir.</td><td>Trafikte kuralların öncelik sırasını yaz.</td></tr><tr><td>15</td><td>Prova: On Koşu, Bir Karar</td><td>Tekrarlı koşularla ortalama ve yayılımı hesaplar; hız ile güvenilirlik arasında kanıta dayalı seçim yapar.</td><td>On koşuluk tablo ve kararın gerekçesi.</td><td>Beş kez kâğıt topu sepete at, tutarlılığını hesapla.</td></tr><tr><td>16</td><td>Sınıf Ligi ve Dönem Sonu</td><td>Robotunu yarıştırır, teknik kararlarını savunur ve rakiplerinden öğrendiğini kaydeder.</td><td>Lig tablosu, defter ve teknik görüşme rubriği.</td><td>Tatilde evin bir ortamını (ışık, ısı) üç gün gözle.</td></tr><tr><td>17</td><td>Hangi Veri, Kimin İçin? Bağlı Ürün Problemi</td><td>Veriyle çözülebilecek bir problem seçer; ne ölçeceğini, neden ölçeceğini ve neyi asla toplamayacağını yazar.</td><td>Tam veri planı ve toplanmayacaklar listesi.</td><td>Bir uygulamanın istediği izinlerden gereksiz olanı bul.</td></tr><tr><td>18</td><td>Kablosuz Pano: Kendi Yerel Ağın</td><td>Kartı yerel ağ yayını yapacak şekilde programlar ve sensör değerini tarayıcıda gösterir.</td><td>Tarayıcıda çalışan pano ve kapsama tablosu.</td><td>Evdeki bağlı cihazları say, hangisine internet şart?</td></tr><tr><td>19</td><td>Python ile Veriyi Temizle ve Anla</td><td>Sensör dosyasını Python ile okur, bozuk satırları ayırır ve özet istatistik çıkarır.</td><td>Çalışan program, bozuk satır sayısı ve iki yorum cümlesi.</td><td>Üç günlük bir gözlemini tabloya yaz.</td></tr><tr><td>20</td><td>Makine Öğrenmesinin İçini Aç: En Yakın Komşu</td><td>Özellik ve etiket kavramlarıyla küçük bir sınıflandırıcı yazar; eğitim ve test verisini ayırarak ölçer.</td><td>Karışıklık tablosu ve komşu sayısı seçiminin gerekçesi.</td><td>Arkadaşlarını tanımadan iki özellikle gruplamak neden haksız olabilir, yaz.</td></tr><tr><td>21</td><td>Modeli Cihaza Taşı: Küçük Karar Ağacı</td><td>Veriden çıkardığı karar ağacını karta aktarır; emin olmadığında güvenli davranan ürün yapar.</td><td>20 satırlık saha tablosu; 'emin değilim' davranışı çalışır.</td><td>Bir doktorun 'emin değilim' demesi neden iyidir, yaz.</td></tr><tr><td>22</td><td>Güvenli Tasarım: Kendi Ürününe Saldırgan Gözüyle Bak</td><td>Ürünün gizlilik ve güvenlik risklerini sıralar, en önemlilerine önlem ekler.</td><td>Risk tablosu ve uygulanmış en az iki önlem.</td><td>Evdeki bir hesabın parola gücünü (parolayı yazmadan) değerlendir.</td></tr><tr><td>23</td><td>Birleştir ve Sahaya Çık</td><td>Sensör, kod, pano ve gövdeyi birleştirir; gerçek ortamda kesintisiz çalıştırıp kayıt tutar.</td><td>Kesintisiz çalışma kaydı ve iki düzeltme.</td><td>Evde bir cihazın yanlış uyarı verdiği anı yaz.</td></tr><tr><td>24</td><td>Demo Günü 3: Model Kartı ve Dürüst Sunum</td><td>Ürününü ve modelinin sınırlarını açıkça anlatır; etik soruları kanıtla cevaplar.</td><td>Model kartı, sunum rubriği ve veri silme kaydı.</td><td>Son projen için üç aday problem yaz.</td></tr><tr><td>25</td><td>Benim Problemim: Proje Seçimi ve Hedef</td><td>Geçmiş çalışmalarını değerlendirerek özgün bir problem seçer ve başarı ölçütlerini kendisi belirler.</td><td>Problem cümlesi, ölçütler ve plan.</td><td>Bir kullanıcıyla görüş.</td></tr><tr><td>26</td><td>Yapabilir miyiz? Maliyet, Zaman ve Risk</td><td>Malzeme maliyeti, iş takvimi ve risk tablosuyla projenin yapılabilir olduğunu gösterir.</td><td>Maliyet tablosu, takvim ve kurul kararı.</td><td>Evde bir ürünün fiyatını oluşturan parçaları düşün.</td></tr><tr><td>27</td><td>Tasarım Dosyası: Çizmeden Kesme</td><td>Mekanik çizim, devre şeması ve yazılım planından oluşan tasarım dosyasını hazırlar ve gözden geçirmeden geçirir.</td><td>Üç bölümü tam, sürüm numaralı dosya.</td><td>Bir oyuncağın kurulum kılavuzundaki en iyi çizimi bul.</td></tr><tr><td>28</td><td>Üretim Haftası 1: En Riskli Parça Önce</td><td>Belirsizliği en yüksek parçayı önce yapıp dener; günlük kısa toplantıyla işi yönetir.</td><td>Riskli parçanın test sonucu ve güncel iş panosu.</td><td>Yarının ilk işini tek cümleyle yaz.</td></tr><tr><td>29</td><td>Üretim Haftası 2: Kullanıcıya Götür</td><td>Çalışan sürümü en az üç kullanıcıya denetir, bulguları önem sırasına koyar ve iyileştirir.</td><td>Üç gözlem formu ve önce/sonra sonucu.</td><td>Bir uygulamada seni yoran bir adımı çiz ve düzelt.</td></tr><tr><td>30</td><td>Sağlam, Güvenli, Tamir Edilebilir</td><td>Uzun süreli ve hatalı durum testleri yapar; arızada güvenli duran kod ve kullanım kılavuzu hazırlar.</td><td>Arıza tablosu, dayanıklılık kaydı ve iki sayfalık kılavuz.</td><td>Evdeki bir kılavuzun en anlaşılmaz cümlesini düzelt.</td></tr><tr><td>31</td><td>Anlat ki Anlasınlar: Dosya, Tanıtım ve Jüri Provası</td><td>Teknik raporunu, posterini ve kısa tanıtımını hazırlar; jüri sorularını kanıtla cevaplar.</td><td>Rapor, poster ve prova rubriği.</td><td>Sunumu ailene yap, anlaşılmayan yeri not et.</td></tr><tr><td>32</td><td>Büyük Final: Fuar, Mezuniyet ve Usta–Çırak Günü</td><td>Ürününü halka sunar, üç yıllık gelişimini anlatır ve alt seviyelere bir beceri öğretir.</td><td>Final rubriği, üç yıllık portfolyo ve öğretme gözlemi.</td><td>Gelecek yıl başlayacak bir öğrenciye üç öğüt yaz.</td></tr></tbody></table></div></section>
+  </div>
+</main>
+<footer class="foot">
+  <span class="fsub">Ders Atölyesi</span>
+</footer>
+<script src="js/ayarlar.js?v=f292fde1"></script>
+<script src="js/site.js?v=d65c6464"></script>
+<script>initTeacherBar();</script>
+<script>
+(function(){
+  function ac(){
+    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
+    if (g) g.hidden = ok;
+    if (ic) ic.hidden = !ok;
+  }
+  if (window.DA && DA.hazir) ac();
+  document.addEventListener('dahazir', ac);
+})();
+</script>
+</body>
+</html>
