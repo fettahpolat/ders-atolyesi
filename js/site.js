@@ -528,7 +528,7 @@ function daYanCiz() {
           { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ },
           { href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ },
           { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' },
-          { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ }]) +
+          { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ }, { href: 'kitap.html', ad: 'Sıfırdan Zirveye', ek: 'Kitap', ik: 'defter', esle: /^kitap\.html/ }]) +
         iletisim + rolOge;
     }
   } else if (kim === 'ogrenci') {
@@ -538,7 +538,7 @@ function daYanCiz() {
         { href: 'portfolyo.html?sekme=odev', ad: 'Ödevlerim', ik: 'odev', esle: /^portfolyo\.html.*sekme=odev/ },
         { href: 'portfolyo.html?sekme=atolye', ad: 'Scratch', ik: 'kod', esle: /^portfolyo\.html.*sekme=atolye/ },
         { href: 'portfolyo.html?sekme=scratch', ad: 'Scratch Sayfam', ik: 'kisi', esle: /^portfolyo\.html.*sekme=scratch/ },
-        { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ },
+        { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ }, { href: 'kitap.html', ad: 'Sıfırdan Zirveye', ek: 'Kitap', ik: 'defter', esle: /^kitap\.html/ },
         { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ }]) +
       grup('Dersim', dersOge.filter(function (d) { return !ozet || !ozet.ders || d.href.indexOf(ozet.ders) === 0; }));
   } else {
