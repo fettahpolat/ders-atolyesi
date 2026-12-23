@@ -360,7 +360,9 @@ button.tlink.on{border-color:var(--ink);color:var(--ink);font-weight:600}
   letter-spacing:-1px;margin:0;color:var(--ink)}
 .slead{font-size:min(2.5vw,3.2vh);line-height:1.32;margin:0;color:var(--ink2);max-width:46ch}
 .sart{display:grid;place-items:center;min-height:0;flex:1 1 auto;width:100%;overflow:hidden}
-.sart svg{max-height:100%;max-width:100%;width:auto;height:auto}
+/* satır yüksekliği belirli olmalı; yoksa max-height:100% işlemez ve çizimin altı kesilir */
+.sart{grid-template-rows:minmax(0,1fr)}
+.sart svg{max-height:100%;max-width:100%;width:100%;height:100%}
 .say{display:inline-flex;align-items:center;gap:.5em;font-family:inherit;cursor:pointer;
   font-size:min(2.2vw,2.8vh);font-weight:600;padding:.5em 1.3em;border-radius:999px;
   border:2px solid var(--ac);background:#fff;color:var(--ac);flex:none}
