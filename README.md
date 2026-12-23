@@ -28,6 +28,7 @@ blok-sozlugu.html       Scratch 3.0 & Arduino Blok Sözlüğü (etkileşimli fil
 <ders>-<no>.html        oturum sayfası (dekor/kukla paketi, adım adım kod rehberi, Arduino kod, 3×40 dk plan)
 tahta-<ders>-<no>.html  tahta sunumu (akıllı tahta, tam ekran)
 ogrenci-<ders>-<no>.html öğrenci adım adım sayfası
+kitap.html              “Sıfırdan Zirveye” kitabı (bilgisayar, algoritma, Scratch)
 ogretmen.html           öğretmen notları (girişli öğretmenler)
 defter.html             tüm oturumların sınıf defteri metinleri
 makineye-ogret.html     Dijital Dünya 11 için yedek sınıf oyunu

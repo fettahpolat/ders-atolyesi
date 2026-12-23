@@ -1945,7 +1945,10 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 ### 6.29 “Sıfırdan Zirveye” kitabı ve sunumu (`kaynak/kitap/`, `assets/kitap/`)
 
 - **Ne**: bilgisayar, donanım, algoritma, akış şeması, temel kavramlar, Scratch'in bütün komutları ve altı proje. 63 sayfalık PDF
-  ve öğretmen notlu 56 slaytlık PPTX. Sitede henüz bağlantısı yok.
+  ve öğretmen notlu 56 slaytlık PPTX.
+  Sayfası `kitap.html` (`build.py` `build_kitap`): öğrenci ve öğretmen menüsünde, ana sayfada Bilgi Evleri başlığında.
+  Bölüm kartları PDF'in sayfa numarasını açar; kitap sayfaları kayarsa `bolumler` listesi de değişir. Sunum düğmesi yalnız öğretmene
+  görünür (dosya yine herkese açık depodadır).
 - **Kaynak**: `uret.py` (sayfalar), `bloklar.py` (komut tablosu), `cizim.py` (özgün SVG çizimler), `kitap.css`, `sunum.py` (slaytlar).
   Bloklar `lib/scratchblocks` (MIT) ile çizilir; metinleri `scratch3/` ile aynıdır.
 - **Yeniden üretmek**: `cd kaynak/kitap && python3 uret.py && node bas.js gecici gorsel && python3 sunum.py gecici`, sonra

@@ -172,7 +172,8 @@ def build_index():
             extra_btn = (
                 '<span class="cgbtns">'
                 '<a class="btn primary" href="portfolyo.html" style="font-size:14px;padding:7px 14px">Öğrenci Girişi &amp; Portfolyo</a> '
-                '<a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a>'
+                '<a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a> '
+                '<a class="btn" href="kitap.html" style="font-size:14px;padding:7px 14px">Kitap: Sıfırdan Zirveye</a>'
                 '</span>'
             )
         sections.append(f"""  <section class="cgroup" data-kurum="{gkurum[g]}">
@@ -1843,6 +1844,36 @@ def build_klavye():
     return _hesap_sayfa("Klavye Kütüphanesi", [("Klavye Kütüphanesi", None)], "kl", "klavye.js", "initKlavye",
         '\n  <p class="note kl-dokun">Dersler ve oyunlar bilgisayar klavyesiyle yazılır.</p>')
 
+def build_kitap():
+    """“Sıfırdan Zirveye” kitabı: bölümler PDF'in ilgili sayfasını açar; sunum yalnız öğretmene görünür (6.29)."""
+    pdf = "assets/kitap/sifirdan-zirveye.pdf"
+    bolumler = [
+        (4, "#2563eb", "Bilgisayarı Tanıyalım", "Donanım, yazılım, RAM ile disk farkı, 0 ve 1."),
+        (16, "#059669", "Algoritma ve Akış Şeması", "Adım adım düşünme; sıralı, kararlı ve döngülü akış."),
+        (24, "#ea580c", "Kodlamanın Temel Fikirleri", "Değişken, döngü, koşul, fonksiyon ve parametre."),
+        (33, "#7c4dcc", "Scratch'in Bütün Komutları", "Her blok ne işe yarar, onunla neler yapılır?"),
+        (51, "#db2777", "Projeler: Zirveye Tırmanış", "Robi'yle tanışmadan kendi oyununa altı proje."),
+        (62, "#0b4f8c", "Cevap Anahtarı", "Önce kendin dene, sonra bak."),
+    ]
+    kart = "".join(f'''<a class="ccard" href="{pdf}#page={n}" target="_blank" rel="noopener" style="--ac:{r};--acs:#f1f5f9">
+  <span class="cgrade">Sayfa {n}</span><h2>{esc(a)}</h2><p>{esc(m)}</p></a>''' for n, r, a, m in bolumler)
+    body = f"""{header(0, [("Sıfırdan Zirveye", None)])}
+<main class="wrap">
+  <section class="kitap-ust">
+    <a href="{pdf}" target="_blank" rel="noopener"><img src="assets/kitap/kapak.jpg" width="620" height="877" alt="Sıfırdan Zirveye kitabının kapağı"></a>
+    <div>
+      <h1>Sıfırdan Zirveye</h1>
+      <p>Bilgisayarın içinden kendi oyununa: bilgisayar, algoritma ve Scratch, resimlerle ve örneklerle. 63 sayfa.</p>
+      <p class="kitap-dug"><a class="btn primary" href="{pdf}" target="_blank" rel="noopener">Kitabı oku</a>
+      <a class="btn" href="{pdf}" download>Kitabı indir (PDF)</a>
+      <a class="btn tonly" href="assets/kitap/sifirdan-zirveye-sunum.pptx" download hidden>Sınıf sunumunu indir (PPTX)</a></p>
+    </div>
+  </section>
+  <section class="cgroup"><div class="cghead"><h2>Bölümler</h2></div><div class="cards">{kart}</div></section>
+</main>
+{FOOT}"""
+    return page("Sıfırdan Zirveye", body)
+
 def build_oyunlar():
     """Oyun atölyesi: hazır oyunlar herkese, öğretmenin oyunları ve sonuçlar SQL 38 ile (js/oyun.js, js/oyun-motor.js, 6.27)."""
     return _hesap_sayfa("Oyun atölyesi", [("Oyunlar", None)], "oy", "oyun.js", "initOyunlar",
@@ -2565,6 +2596,7 @@ def main():
     files["sinav.html"] = build_sinav()
     files["mufredat.html"] = build_mufredat()
     files["klavye.html"] = build_klavye()
+    files["kitap.html"] = build_kitap()
     files["klavye.json"] = json.dumps(klavye_data.kutuphane(), ensure_ascii=False, separators=(",", ":"))
     files["oyunlar.html"] = build_oyunlar()
     files["oyunlar.json"] = json.dumps(oyun_data.oyunlar(), ensure_ascii=False, separators=(",", ":"))
