@@ -125,7 +125,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
 | `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
-| `supabase/39_idari_isler.sql` | **Canlıda değil, onay bekliyor.** İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
+| `supabase/39_idari_isler.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
@@ -1976,6 +1976,8 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
 - **Rapor**: PDF (tarayıcının yazdırma penceresi) ve Excel (`js/excel.js`). Toplantı saatleri PDF'e girmez.
 - Bilgi evleri `kurumlar` tablosundan gelir (açık, türü `bilgi_evi`); yıl `donemler`den. Yeni yıl boş başlar.
 - **Depo herkese açıktır**: gerçek sayılar ve öğretmen adları SQL dosyasına, belgeye ya da koda yazılmaz.
+- **Canlı** (2026-12-23, migration 39_idari_isler, Fettah "Canlıya al"): 2026-2027 verisi Drive tablosundan bir kez aktarıldı
+  (kaynakla özet karşılaştırması aynı). Zümre başkanı bütün satırları, öğretmen 0 satır görür; anon okuyamaz.
 - 39 canlı değilse bölümler "tablolar henüz kurulmadı" der, panelin geri kalanı etkilenmez.
 - Yerel deneme: 39 iki kez çalıştı; zümre başkanı ve tam yetkili okur/yazar, öğretmen, başka zümrenin başkanı ve pasif hesap 0 satır
   görür ve ekleyemez, anon okuyamaz. Panel tarayıcıda sahte veritabanıyla denendi (yazma, silme, hata dönüşü, odak, mobil).
@@ -2101,7 +2103,7 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
 ## 9. Değişiklik günlüğü
 
 - **2026-12-23** · **İdari işler** (Fettah'ın isteği; `js/idari.js`, `js/hesap.js`, `css/site.css`, `kaynak/build.py`,
-  `supabase/39_idari_isler.sql` canlıda değil): zümre panelinde kayıt, grup, sınav ve toplantı takibi (6.30).
+  `supabase/39_idari_isler.sql` aynı gün canlıda): zümre panelinde kayıt, grup, sınav ve toplantı takibi (6.30).
 
 - **2026-12-23** · **“Sıfırdan Zirveye” kitabı ve sunumu** (Fettah'ın isteği; `kaynak/kitap/`, `assets/kitap/`): 6.29.
 
