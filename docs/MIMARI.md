@@ -1941,6 +1941,15 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
   yıldızı görünmez; giriş yoksa `localStorage.da_klavye`. Eski on dersin kodları korundu. Ders kodu değişirse eski yıldız kaybolur.
   Öğretmenler sayfasında sonuçlar kurs kurs toplanır (`js/denetim.js` `KAD`; yeni kurs eklenince oraya da yazılır).
 
+### 6.29 “Sıfırdan Zirveye” kitabı ve sunumu (`kaynak/kitap/`, `assets/kitap/`)
+
+- **Ne**: bilgisayar, donanım, algoritma, akış şeması, temel kavramlar, Scratch'in bütün komutları ve altı proje. 63 sayfalık PDF
+  ve öğretmen notlu 56 slaytlık PPTX. Sitede henüz bağlantısı yok.
+- **Kaynak**: `uret.py` (sayfalar), `bloklar.py` (komut tablosu), `cizim.py` (özgün SVG çizimler), `kitap.css`, `sunum.py` (slaytlar).
+  Bloklar `lib/scratchblocks` (MIT) ile çizilir; metinleri `scratch3/` ile aynıdır.
+- **Yeniden üretmek**: `cd kaynak/kitap && python3 uret.py && node bas.js gecici gorsel && python3 sunum.py gecici`, sonra
+  `gecici/kitap.pdf` ve `gecici/sunum.pptx` dosyalarını `assets/kitap/` içine kopyala. `bas.js` taşan sayfayı ve tanınmayan bloğu yazar.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -2045,6 +2054,8 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-23** · **“Sıfırdan Zirveye” kitabı ve sunumu** (Fettah'ın isteği; `kaynak/kitap/`, `assets/kitap/`): 6.29.
 
 - **2026-12-23** · **Oynat ve değerlendir düzeltmesi** (Fettah bildirdi; `scratch3/index.html`, `js/sc-oynat.js`, `js/ogrenci.js`):
   öğrenci projesi oynatıcıya yüklenmiyor, değerlendirme çıkmıyordu (6.6.2). Aynı düzeltme öğrencinin proje sayfası ve

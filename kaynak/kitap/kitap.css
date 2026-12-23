@@ -1,0 +1,97 @@
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:500 11.3pt/1.42 'Nunito';color:#1e293b;background:#fff}
+.ic>*{flex-shrink:0}
+.s{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;page-break-after:always;break-inside:avoid}
+.ic{position:absolute;top:13mm;left:15mm;right:15mm;bottom:18mm;display:flex;flex-direction:column;gap:3.4mm;justify-content:space-between}
+h1,h2,h3{font-family:'Baloo 2';font-weight:800;line-height:1.12}
+h1{font-size:27pt;color:var(--f)}
+h2{font-size:15.5pt;color:var(--f);margin-top:1mm}
+h3{font-size:12.8pt;font-weight:800;margin-bottom:.6mm}
+b,strong{font-weight:800}
+.giris{font-size:13pt;line-height:1.4;margin-top:-1.6mm}
+.ilk{top:32mm}.kose{font:600 9.5pt 'Baloo 2';color:var(--f);position:absolute;top:6mm;right:15mm}
+.bant{position:absolute;top:0;left:0;right:0;height:27mm;padding:2mm 15mm 0;background:var(--f);color:#fff;font:800 20pt/1 'Baloo 2';display:flex;align-items:center;gap:5mm}
+.bant i{font-style:normal;background:#fff;color:var(--f);width:14mm;height:14mm;border-radius:50%;display:grid;place-items:center;font-size:25pt;padding-top:1.5mm}
+footer{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;align-items:center;font:600 9.5pt 'Baloo 2';color:#64748b}
+footer b{background:var(--f);color:#fff;min-width:9mm;height:7mm;border-radius:3.5mm;display:grid;place-items:center;font-size:11pt;padding-top:.7mm}
+svg{display:block;max-width:100%}
+.genis{width:100%;height:auto}
+.iki{display:grid;gap:6mm}.iki>div{display:flex;flex-direction:column;gap:2.4mm;min-width:0}
+.orta{align-items:center}.esit>div>.k{height:100%}
+.ortala{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5mm}
+.iz{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3.5mm}
+.k{background:var(--s);border-radius:4mm;padding:3mm 3.6mm}.k .sbs{margin:1.6mm 0}
+.k .ikon{width:34mm;margin:0 auto 1mm}
+.dort .k{padding:2.6mm 3mm}.dort p{font-size:10.6pt;line-height:1.32}
+.ur{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--s);border-radius:4mm;padding:2.5mm}.ur .ikon{height:25mm}.ur b{font:800 12.5pt 'Baloo 2'}.ur span{font-size:10.6pt}
+table{width:100%;border-collapse:collapse;font-size:10.8pt;line-height:1.3}
+th{background:var(--f);color:#fff;font:600 11.3pt 'Baloo 2';text-align:left;padding:1.2mm 3mm .8mm}
+td{padding:1.5mm 3mm;border-bottom:.35mm solid #cbd5e1;vertical-align:middle}
+.bos td{height:7.6mm}.bos td+td{border-left:.35mm solid #cbd5e1}.dy td:last-child{width:22mm}.tas td{height:13mm}.tas td:first-child{width:38mm;font-weight:800}
+.semb td{padding:1mm 3mm}.sembol{width:37mm}.semb td:first-child{width:42mm}
+.dt td,.dt th{text-align:center}.dg{color:#15803d;font-weight:800}.yn{color:#b91c1c;font-weight:800}
+.dene{border:.7mm dashed var(--f);border-radius:4mm;padding:2.6mm 4mm;display:block}
+.dene>b{font:800 12.5pt/1.1 'Baloo 2';color:var(--f)}
+.robi-der{display:flex;gap:4mm;align-items:center;background:#e0f2fe;border-radius:4mm;padding:2mm 4mm}
+.robi-der .robi{height:19mm;flex:none}.robi-der b:first-child{color:#075985}.robi-der>div>b{font-family:'Baloo 2'}
+.uyari{background:#fee2e2;border-radius:4mm;padding:3mm 4mm}.uyari>b{color:#b91c1c}.mavi{background:#dbeafe}.mavi>b{color:#1d4ed8}
+.buyukrobi .robi{height:38mm}
+ol.ad{list-style:none;counter-reset:a;display:flex;flex-direction:column;gap:1.5mm}
+ol.ad>li{min-height:6.4mm;counter-increment:a;padding-left:9mm;position:relative}
+ol.ad>li:before{content:counter(a);position:absolute;left:0;top:0;width:6.2mm;height:6.2mm;border-radius:50%;background:var(--f);color:#fff;font:600 10.5pt/6.8mm 'Baloo 2';text-align:center}
+ul{padding-left:5.5mm;display:flex;flex-direction:column;gap:1mm}
+.k ol,.mini-alg ol{padding-left:5.5mm}
+.mini-alg{background:var(--s);border-radius:4mm;padding:3mm 3.6mm;font-size:10.8pt}
+.yanlis{background:#fee2e2}.yanlis h3{color:#b91c1c}.dogru{background:#dcfce7}.dogru h3{color:#15803d}
+.zaman{display:flex;flex-direction:column;gap:2.6mm}.zaman>div{display:grid;grid-template-columns:36mm 1fr;gap:5mm;align-items:center}
+.zaman i{font:800 14pt/1.05 'Baloo 2';color:#fff;background:var(--f);border-radius:4mm;padding:3mm 2mm 2mm;text-align:center}
+.zaman section{border-bottom:.35mm solid #cbd5e1;padding-bottom:2mm}
+.liste-no{display:grid;grid-template-columns:1fr 1fr;gap:1.7mm 6mm}.liste-no>div{display:flex;gap:2.5mm;align-items:flex-start}
+.liste-no i{flex:none;width:6.6mm;height:6.6mm;border-radius:50%;background:#e11d48;color:#fff;font:600 11pt/7.2mm 'Baloo 2';text-align:center}
+.grup{border-radius:5mm;background:color-mix(in srgb,var(--g) 8%,#fff);padding:3mm 4mm 3.5mm}.grup h2{color:var(--g);margin:0 0 1.5mm}.grup small{font:500 11pt 'Nunito';color:#475569}
+.dkz{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2mm}.dk{background:#fff;border-radius:3mm;padding:2mm;text-align:center;display:flex;flex-direction:column;align-items:center}.dk .ikon{height:19mm}.dk b{font:800 11.5pt/1.1 'Baloo 2';margin-top:1mm}.dk span{font-size:9.8pt;line-height:1.2}
+.ickz{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}.ick{display:flex;gap:3mm;align-items:center;background:var(--s);border-radius:4mm;padding:3mm}.ick .ikon{width:33mm;flex:none}.ick em{font:600 11.5pt 'Baloo 2';color:#c2410c}.ick p{font-size:10.7pt;line-height:1.32}
+.merdiven{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm;align-items:end}.merdiven div{height:var(--h);background:var(--f);color:#fff;border-radius:3mm 3mm 0 0;text-align:center;padding:2mm 1mm;display:flex;flex-direction:column;font-size:10.2pt;line-height:1.2}.merdiven b{font:800 15pt 'Baloo 2'}.merdiven i{font-style:normal;margin-top:auto}
+.yol{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}.yol>div{background:var(--s);border-radius:4mm;padding:2.5mm 3mm}.yol .ikon{height:21mm;margin:0 auto}.yol p{font-size:10.6pt;line-height:1.3}
+.kap{height:auto}.kapz{display:flex;flex-wrap:wrap;gap:3mm;justify-content:center}.kapz .kap{width:21mm}.kapz.dort{margin-top:2mm;justify-content:space-between}.kapz.dort>span{display:flex;flex-direction:column;align-items:center}.kapz.dort .kap{width:29mm}.kapz small{font-size:9pt}
+.kap-yan .kap{width:26mm}
+.akis{width:100%;max-height:132mm}
+.komut .giris{margin-bottom:0}
+.sirala{display:grid;grid-template-columns:1fr 1fr;gap:2mm 5mm}.sirala div{display:flex;gap:3mm;align-items:center}.sirala i{width:9mm;height:9mm;border:.6mm solid var(--f);border-radius:2mm;flex:none}
+.cizalan{border:.6mm dashed #94a3b8;border-radius:4mm;height:50mm}.cizalan.uzun{height:108mm}
+.kutular{display:flex;flex-direction:row!important;gap:4mm}.kutu{width:33mm}
+.buyuk{font:800 17pt/1.1 'Baloo 2';color:var(--f)}
+.kucuk{font-size:10pt;color:#475569}
+.sbs{max-width:100%}
+.ks{display:grid;grid-template-columns:67mm 1fr 1fr;gap:3.5mm;align-items:center;border-bottom:.3mm solid #cbd5e1;padding-bottom:1.5mm;font-size:10.2pt;line-height:1.27}
+.komut .ic{gap:1.55mm}.komut h2{margin-top:2mm}.komut .iz,.komut .dene{margin-top:1mm}.komut .giris{font-size:12.4pt}
+.komut h1{color:#1e293b}.komut h1:before{content:'';display:inline-block;width:8mm;height:8mm;border-radius:50%;background:var(--f);margin-right:3mm;vertical-align:-.5mm}
+.komut h2,.komut .kose,.komut .dene>b{color:#1e293b}.komut footer b{color:#1e293b}
+.kb{border:0;background:var(--f);color:#1e293b;font:600 11pt/1 'Baloo 2';padding:1.6mm 2mm 1mm;border-radius:2mm}
+.or{color:#475569}.kb .or{color:#1e293b}
+.benzet{background:color-mix(in srgb,var(--f) 14%,#fff);border-radius:3mm;padding:1.6mm 3.5mm;margin-bottom:1mm}
+.mini{background:#f1f5f9;border-radius:4mm;padding:2.6mm 3.4mm;display:flex;flex-direction:column;gap:1.4mm}.mini p{font-size:10.4pt;line-height:1.3}
+.sekz{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}.sekz>div{background:var(--s);border-radius:4mm;padding:3mm;display:flex;flex-direction:column;gap:1mm}.sekz .sbs{margin-bottom:auto}.sekz b{font:800 13pt 'Baloo 2'}.sekz p{font-size:10.6pt;line-height:1.3}
+.renkz{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6mm}.renkz>div{border:.7mm solid var(--r);border-radius:3.5mm;overflow:hidden}.renkz b{display:block;background:var(--r);padding:1.4mm 3mm .6mm;font:800 12.5pt 'Baloo 2'}.renkz span{display:block;padding:1.4mm 3mm;font-size:10.4pt;line-height:1.28}
+.sahne{width:100%;height:auto}
+.zor{display:flex;gap:1.4mm;align-items:center;font:600 11pt 'Baloo 2'}.zor i{width:4.4mm;height:4.4mm;border-radius:50%;background:#e2e8f0}.zor i:first-of-type{margin-left:1.5mm}.zor .d{background:var(--f)}
+.kodz{gap:4mm}.kod{background:#f1f5f9;border-radius:4mm;padding:2.5mm 3.5mm}.kodz>.kod{gap:1mm}
+.ustalik{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 6mm}.ustalik label{display:flex;gap:3mm;align-items:center}.ustalik i{width:6mm;height:6mm;border:.6mm solid var(--f);border-radius:1.5mm;flex:none}
+.soz{columns:2;column-gap:8mm}.soz p{break-inside:avoid;border-bottom:.3mm solid #cbd5e1;padding:2.1mm 0}.soz b{display:block;font:800 12.8pt/1.1 'Baloo 2';color:var(--f)}
+.cevap{display:flex;flex-direction:column;gap:2.4mm;font-size:10.9pt}
+.harita .icb h2{display:flex;align-items:center;gap:3mm;font-size:17pt;margin-bottom:1mm}.icb h2 i{font-style:normal;background:var(--f);color:#fff;width:9mm;height:9mm;border-radius:50%;display:grid;place-items:center;font-size:15pt;padding-top:.8mm}
+.icb{background:var(--s);border-radius:4mm;padding:3mm 5mm 3.4mm}.icb a{display:flex;color:inherit;text-decoration:none;align-items:baseline;gap:2mm;line-height:1.36}.icb a i{flex:1;border-bottom:.4mm dotted #94a3b8}
+.kapak{background:#7dd3fc}.kapak .ic{inset:0;justify-content:flex-start;gap:0;align-items:center;text-align:center}
+.kust{margin-top:14mm;background:#0b4f8c;border-radius:5mm;padding:3mm 6mm}.kust img{height:11mm;display:block}
+.kapak h1{font-size:74pt;line-height:.9;color:#0b4f8c;margin-top:12mm}.kapak h2{font-size:23pt;color:#1e293b;margin-top:3mm}.kapak p{font-size:14.5pt;margin-top:2mm}
+.kapak-dag{width:210mm;max-width:none;position:absolute;bottom:0;left:0}.yazar{position:absolute;bottom:8mm;left:0;right:0;font:800 17pt 'Baloo 2';color:#fff}
+.kapak:after{content:none}
+.son{background:#0b4f8c;color:#fff}.son .ic{align-items:center;justify-content:center;text-align:center;gap:6mm}.son .robi{height:70mm}.son h1{color:#fde68a;font-size:50pt}.son p{font-size:16pt}.son small{position:absolute;bottom:6mm;font-size:9.5pt;opacity:.85}
+.yat{display:grid;grid-template-columns:1fr auto;gap:5mm;align-items:center}.yat .sbs{margin:0}
+.gorgenis .sahne{width:118mm;margin:0 auto}
+.ortala .kap{width:46mm}.ortala .kap[data-img=kap-kareler]{width:80mm}.ortala .kap[data-img=sahne-cicek]{width:58mm}
+.iki>div>.kap{width:58mm;margin:0 auto}
+.sbs{height:auto}.ust .ic{justify-content:flex-start;gap:6mm}
+.iki .iki td,.iki td{padding-left:2mm;padding-right:2mm}
