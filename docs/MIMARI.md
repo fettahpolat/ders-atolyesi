@@ -1914,6 +1914,8 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
 - Deneme (2026-12-23): yerel Postgres 16'da 01–37 üstüne 38 iki kez, 73 kontrol (başka öğretmen, başka şube, onaysız hesap,
   uydurma jeton, pasif öğrenci, kapalı modül, bozuk içerik, süre, geri alma, silme, sınır). Oyun motoru 19 paket × uygun
   oyunlar, hatasız ve bir hatalı oynanış (2792 kontrol). Sayfa, yerel veritabanıyla öğretmen ve öğrenci akışı (64 kontrol).
+  Gerçek tarayıcı (canlı site): sekiz oyun, öğretmen ve öğrenci ekranları uydurma veriyle 1440, 500 ve 360 px'te; sürükleme,
+  tam ekran, toplu yapıştırma. Gerçek öğretmen/öğrenci girişi, akıllı tahta ve telefonda ses henüz denenmedi.
 
 ## 7. Test yöntemi
 
