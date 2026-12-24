@@ -719,7 +719,6 @@ function initHesapPanel() {
   function bolumKisayol() {
     var sinif = Y('sinif_yonet'), rapor = Y('rapor_kendi');
     if (!sinif && !rapor) return '';
-    var hazir = window.DA_HAZIR || [];
     var hafta = sinif ? V.subeler.map(function (s) {
       var k = V.oturumlar.filter(function (o) { return o.ders_id === s.ders_id; });
       var go = k.find(function (o) { return o.id === s.guncel_oturum_id; });
@@ -728,7 +727,7 @@ function initHesapPanel() {
         (s.kurum_id && kurumlarim('ogretmen').length > 1 ? ' · ' + hx(kurum(s.kurum_id).ad) : '') + '</small></td><td>' +
         (go ? 'Oturum ' + go.no + ': ' + hx(go.baslik) : '<span class="pbos">oturum seçilmedi</span>') +
         (gec && gec !== 'planla aynı' ? '<br><small>' + gec + '</small>' : '') + '</td><td class="act">' +
-        (go && hazir.indexOf(go.kod) >= 0 ? '<a class="btn primary" href="tahta-' + hx(go.kod) + '.html">Tahta</a>' : '') + '</td></tr>';
+        (go && daMateryalVar(go.kod) ? '<a class="btn primary" href="' + daTahta(go.kod) + '">Tahta</a>' : '') + '</td></tr>';
     }).join('') : '';
     var km = kurumlarim('ogretmen');
     var kurumNot = !sinif ? '' : km.length
@@ -750,7 +749,7 @@ function initHesapPanel() {
       var d = ders(s.ders_id);
       var ars = dersArsivMi(d);
       var linkler = s.durum === 'onaylandi'
-        ? '<a class="btn" href="' + hx(d.kod) + '.html">Derse git</a> <a class="btn" href="ogretmen.html">Öğretmen notları</a>'
+        ? '<a class="btn" href="' + daSayfa(d.kod) + '">Derse git</a> <a class="btn" href="ogretmen.html">Öğretmen notları</a>'
         : (s.durum === 'beklemede' ? '<button class="btn" data-a="secim-geri" data-id="' + s.id + '" type="button">Vazgeç</button>' : '');
       return '<tr' + (ars ? ' class="pasif"' : '') + '><td><b>' + hx(d.ad) + '</b> ' + (ars ? rozet('Arşivde', 'bek') : '') + '<br><small>' + hx(d.sinif) + '</small></td><td>' +
         rozet(DURUM_AD[s.durum], DURUM_SINIF[s.durum]) + '</td><td class="act">' + linkler + '</td></tr>';
@@ -1044,8 +1043,10 @@ function initHesapPanel() {
   /* Müfredatlar ve Arşiv: aktif müfredatı arşive alma veya arşivden geri çıkarma */
   function bolumMufredatArsiv() {
     if (!YH(['katalog_duzenle', 'yetki_yonet'])) return '';
-    var aktifler = V.dersler.filter(function (d) { return !dersArsivMi(d); });
-    var arsivler = V.dersler.filter(function (d) { return dersArsivMi(d); });
+    // Panelden eklenen ve henüz yayınlanmamış ders (48) arşivde değil, taslaktır
+    function taslak(d) { return daOzelDers(d.kod) && d.aktif === false && !d.arsiv; }
+    var aktifler = V.dersler.filter(function (d) { return !dersArsivMi(d) || taslak(d); });
+    var arsivler = V.dersler.filter(function (d) { return dersArsivMi(d) && !taslak(d); });
 
     function satirYap(d, arsivde) {
       var ogSay = V.secimler.filter(function (s) { return s.ders_id === d.id && s.durum === 'onaylandi'; }).length;
@@ -1055,12 +1056,12 @@ function initHesapPanel() {
         ? '<br><small class="pbos">' + (d.arsiv_tarihi ? 'Arşiv: ' + tarih(d.arsiv_tarihi) : 'Arşivde') + (d.arsiv_notu ? ' · ' + hx(d.arsiv_notu) : '') + '</small>'
         : '';
       return '<tr' + (arsivde ? ' class="pasif"' : '') + '><td><b>' + hx(d.ad) + '</b> ' +
-        (arsivde ? rozet('Arşivde', 'bek') : rozet('Aktif', 'ok')) +
+        (arsivde ? rozet('Arşivde', 'bek') : taslak(d) ? rozet('Taslak', 'bek') : rozet('Aktif', 'ok')) +
         '<br><small>' + hx(d.sinif) + ' · <code>' + hx(d.kod) + '</code></small>' + arsBilgi + '</td>' +
         '<td><small>' + meta + '</small></td>' +
-        '<td class="act">' +
-          '<a class="btn" href="' + hx(d.kod) + '.html">Müfredatı Aç</a> ' +
-          (arsivde
+        '<td class="act">' + (daOzelDers(d.kod) ? '<a class="btn" href="mufredat.html?yap=' + d.id + '">Düzenle</a> ' : '') +
+          '<a class="btn" href="' + daSayfa(d.kod) + '">Müfredatı Aç</a> ' +
+          (taslak(d) ? '' : arsivde
             ? '<button class="btn primary" type="button" data-a="ders-arsiv" data-id="' + d.id + '" data-arsiv="0" data-ad="' + hx(d.ad) + '">♻ Arşivden Çıkar</button>'
             : '<button class="btn" type="button" data-a="ders-arsiv" data-id="' + d.id + '" data-arsiv="1" data-ad="' + hx(d.ad) + '">📦 Arşive Al</button>') +
         '</td></tr>';
@@ -1072,6 +1073,7 @@ function initHesapPanel() {
     return '<section class="pkart" id="mufredat-arsiv"><h2>📚 Müfredatlar ve Arşiv</h2>' +
       '<p class="note">Var olan bir müfredatı arşive aldığında yeni ders seçimi ve yeni şube açma ekranlarında gizlenir; ' +
       '<b>eski şubeler, yoklama kayıtları, kazanımlar ve öğrenci portfolyoları silinmez, eksiksiz korunur.</b> İstediğin zaman arşivden geri çıkarabilirsin.</p>' +
+      (YH(['mufredat_yonet', 'yetki_yonet']) ? '<p><a class="btn primary" href="mufredat.html?yap=yeni">Yeni ders ekle</a></p>' : '') +
       '<h3 style="margin:12px 0 6px">Aktif Müfredatlar (' + aktifler.length + ')</h3>' +
       (aktifSatir ? '<table class="ptab"><tr><th>Müfredat</th><th>Kullanım</th><th></th></tr>' + aktifSatir + '</table>' : '<p class="pbos">Aktif müfredat yok.</p>') +
       '<h3 style="margin:16px 0 6px">Arşivdeki Müfredatlar (' + arsivler.length + ')</h3>' +
@@ -1142,6 +1144,8 @@ function initHesapPanel() {
       kurum_kaydet: 'Bilgi evi kaydedildi', kurum_sil: 'Bilgi evi çıkarıldı', kuruma_ekle: 'Bilgi evine eklendi', kurumdan_cikar: 'Bilgi evinden çıkarıldı',
       ogretmen_ekle: 'Yeni öğretmen eklendi', ogretmen_cikar: 'Öğretmen çıkarıldı', ogretmen_guncelle: 'Öğretmen düzenlendi', ogretmen_sil: 'Öğretmen hesabı silindi',
       ders_arsivle: 'Müfredat arşive alındı', ders_arsiv_cikar: 'Müfredat arşivden çıkarıldı',
+      ders_ekle: 'Yeni ders eklendi', ders_degistir: 'Ders bilgisi değişti', ders_yayinla: 'Ders yayına alındı', ders_taslak: 'Ders taslağa alındı', ders_sil: 'Ders silindi', ders_ogretmen_ata: 'Dersin öğretmenleri değişti',
+      ders_konu_ekle: 'Derse konu eklendi', ders_konu_toplu: 'Derse toplu konu eklendi', ders_konu_degistir: 'Konu düzenlendi', ders_konu_sil: 'Konu silindi', ders_konu_sirala: 'Konuların sırası değişti',
       kurum_tur: 'Kurum türü değişti', sube_yonet: 'Şube düzenlendi', yetki_dagit: 'Zümrede yetki değişti', yetki_tanimla: 'Yeni yetki tanımlandı',
       yetki_sil: 'Yetki silindi', panel_kaydet: 'Panel kaydedildi', panel_sil: 'Panel silindi', modul_kaydet: 'Modül kaydedildi', modul_sil: 'Modül silindi' };
     var adlar = function (l) { return (l || []).map(function (c) { return hx(yetki(c).ad); }).join(', '); };
@@ -1158,6 +1162,7 @@ function initHesapPanel() {
       else if (r.ne === 'unvan_kaydet' || r.ne === 'kurum_kaydet' || r.ne === 'kurum_sil') ayr = hx(a.ad || r.hedef);
       else if (/^ogretmen_(ekle|cikar|guncelle|sil)$/.test(r.ne)) ayr = hx(a.ad || a.eposta || r.hedef);
       else if (r.ne === 'ders_arsivle' || r.ne === 'ders_arsiv_cikar') ayr = hx(a.ad || a.kod || r.hedef) + (a.not ? ' · ' + hx(a.not) : '');
+      else if (/^ders_(ekle|degistir|yayinla|taslak|sil|ogretmen_ata|konu_)/.test(r.ne)) ayr = hx(a.ad || a.baslik || ders(r.hedef).ad);
       else if (r.ne === 'ders_secimi_karar') ayr = kisiAd(kisi(a.ogretmen)) + ' · ' + hx(ders(a.ders).ad) + ' · ' + (a.onay ? 'onaylandı' : 'reddedildi');
       return '<tr><td><small>' + new Date(r.zaman).toLocaleString('tr-TR') + '</small></td><td>' + kim + '</td><td>' + hx(NE[r.ne] || r.ne) + '</td><td>' + ayr + '</td></tr>';
     }).join('');

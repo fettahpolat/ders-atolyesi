@@ -357,10 +357,10 @@ function initSinif() {
       (son ? ' · son ders ' + trTarih(son.tarih) : '') + '</span>';
   }
   function buHaftaDugmeleri(s) {
-    var go = V.oturumlar.find(function (o) { return o.id === s.guncel_oturum_id; }), hazir = window.DA_HAZIR || [];
+    var go = V.oturumlar.find(function (o) { return o.id === s.guncel_oturum_id; });
     if (!go) return '';
     var l = oturumSunumlari(go.id);
-    return (hazir.indexOf(go.kod) >= 0 ? '<a class="btn" href="tahta-' + hx(go.kod) + '.html?sube=' + encodeURIComponent(s.id) + '">Tahta sunumu</a>' : '') +
+    return (daMateryalVar(go.kod) ? '<a class="btn" href="' + daTahta(go.kod, s.id) + '">Tahta sunumu</a>' : '') +
       l.slice(0, 2).map(function (x) {
         return '<a class="btn" href="sunum.html?id=' + x.id + '" title="' + hx(x.baslik) + '">' + (x.ogretmen_id === P.id ? 'Sunumum' : 'Paylaşılan sunum') + '</a>';
       }).join('');
@@ -475,7 +475,6 @@ function initSinif() {
     var k = konularSirali(), go = konular().find(function (o) { return o.id === s.guncel_oturum_id; });
     var tk = (V.takvim || {})[s.id];
     var plan = daPlanTakvim(V.takvim, s, k.length), gec = go ? daGecikme(plan, go.no) : '';
-    var hazir = window.DA_HAZIR || [];
     var bilgi = !s.baslangic ? 'Başlangıç tarihini girersen plana göre ne kadar geride ya da önde olduğun hesaplanır.'
       : tk ? daTakvimMetin(tk, go ? go.no : null) + ' <button class="btn" type="button" data-a="sekme" data-s="takvim">Takvim planı</button>'
       : 'Plana göre bu hafta Oturum ' + plan + ' olmalıydı' + (gec ? ': <b>' + gec + '</b>.' : '.');
@@ -504,7 +503,7 @@ function initSinif() {
         return '<option value="' + o.id + '"' + (o.id === s.guncel_oturum_id ? ' selected' : '') + '>' + konuEtiket(o) + '</option>';
       }).join('') + (go && !k.some(function (o) { return o.id === go.id; }) ? '<option value="' + go.id + '" selected>Oturum ' + go.no + ': ' + hx(go.baslik) + ' (müfredatta kapalı)</option>' : '') + '</select>' +
       '<button class="btn" type="button" data-a="ilerle" data-y="1" title="Bir oturum ileri">İleri ▶</button>' +
-      (go && hazir.indexOf(go.kod) >= 0 ? '<a class="btn primary" href="tahta-' + hx(go.kod) + '.html?sube=' + encodeURIComponent(s.id) + '">Tahta sunumu</a>' : '') +
+      (go && daMateryalVar(go.kod) ? '<a class="btn primary" href="' + daTahta(go.kod, s.id) + '">Tahta sunumu</a>' : '') +
       (go ? oturumSunumlari(go.id).slice(0, 3).map(function (x) {
         return '<a class="btn primary" href="sunum.html?id=' + x.id + '" title="' + hx(x.baslik) + '">' + (x.ogretmen_id === P.id ? 'Sunumum' : 'Paylaşılan sunum') +
           (oturumSunumlari(go.id).length > 1 ? ': ' + hx(x.baslik.slice(0, 24)) : '') + '</a>';

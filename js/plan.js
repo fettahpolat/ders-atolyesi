@@ -156,13 +156,12 @@ function initDersPlan() {
       var d = D[0];
       if (!d) { bilgi('Ders planı', 'Ders bulunamadı.'); return; }
       return sec(sb.from('oturumlar').select('no, kod, baslik').eq('ders_id', d.id).order('no')).then(function (O) {
-        var hazir = window.DA_HAZIR || [];
         kok.innerHTML = '<section class="pkart dp-bas"><div><span class="dp-ust">' + hx(d.sinif || '') + '</span><h1>' + hx(d.ad) + '</h1>' +
           '<p class="note">Bu ders için henüz şuben yok. Derslerim sayfasında kurumunu seçip bu derse şube alınca haftalık plan akademik takvime göre hesaplanır.</p></div>' +
-          '<div class="dp-dug"><a class="btn primary" href="dersplan.html">Şube al</a> <a class="btn" href="' + hx(d.kod) + '.html">Ders sayfası</a></div></section>' +
+          '<div class="dp-dug"><a class="btn primary" href="dersplan.html">Şube al</a> <a class="btn" href="' + daSayfa(d.kod) + '">Ders sayfası</a></div></section>' +
           '<section class="pkart"><h2>Oturumlar</h2><table class="dp-tab"><thead><tr><th>Oturum</th><th>Konu</th></tr></thead><tbody>' +
           O.map(function (o) {
-            return '<tr><td class="dp-no">' + o.no + '</td><td>' + (hazir.indexOf(o.kod) >= 0 ? '<a href="' + hx(o.kod) + '.html">' + hx(o.baslik) + '</a>' : hx(o.baslik)) + '</td></tr>';
+            return '<tr><td class="dp-no">' + o.no + '</td><td>' + (daMateryalVar(o.kod) ? '<a href="' + daSayfa(o.kod) + '">' + hx(o.baslik) + '</a>' : hx(o.baslik)) + '</td></tr>';
           }).join('') + '</tbody></table></section>';
         yuk.hidden = true; kok.hidden = false;
       });
@@ -219,13 +218,13 @@ function initDersPlan() {
   }
   function konuHtml(o, bag) {
     if (!o) return '';
-    var hazir = (window.DA_HAZIR || []).indexOf(o.kod) >= 0;
-    return bag && hazir ? '<a href="' + hx(o.kod) + '.html">' + hx(o.baslik) + '</a>' : hx(o.baslik);
+    var hazir = daMateryalVar(o.kod);
+    return bag && hazir ? '<a href="' + daSayfa(o.kod) + '">' + hx(o.baslik) + '</a>' : hx(o.baslik);
   }
   function oturumDugme(o) {
     if (!o) return '';
-    var hazir = (window.DA_HAZIR || []).indexOf(o.kod) >= 0;
-    return hazir ? '<a class="btn primary" href="tahta-' + hx(o.kod) + '.html">Tahta sunumu</a> <a class="btn" href="' + hx(o.kod) + '.html">Oturum sayfası</a>'
+    var hazir = daMateryalVar(o.kod);
+    return hazir ? '<a class="btn primary" href="' + daTahta(o.kod) + '">Tahta sunumu</a> <a class="btn" href="' + daSayfa(o.kod) + '">Oturum sayfası</a>'
       : '<span class="dp-yok">Bu oturumun materyali henüz hazır değil.</span>';
   }
 
@@ -238,7 +237,7 @@ function initDersPlan() {
       '<p class="note">' + (gun ? 'Ders günü: <b>' + DA_GUN[gun] + '</b>' : 'Ders günü girilmedi') +
       (s.baslangic ? ' · Derse başlama: ' + tarihUzun(s.baslangic) : '') + (V.donem ? ' · Dönem ' + hx(V.donem.ad) : '') + '</p></div>' +
       '<div class="dp-dug"><a class="btn" href="dersplan.html?kurum=' + encodeURIComponent(s.kurum_id || '-') + '">‹ Derslerim</a> <a class="btn" href="sinif.html?sube=' + hx(s.id) + '&amp;sekme=bitti">Ders bitti / yoklama</a> ' +
-      '<a class="btn" href="' + hx(d.kod) + '.html">Ders sayfası</a> <button class="btn" type="button" onclick="window.print()">Yazdır</button></div></section>';
+      '<a class="btn" href="' + daSayfa(d.kod) + '">Ders sayfası</a> <button class="btn" type="button" onclick="window.print()">Yazdır</button></div></section>';
 
     if (!T || T.baslangic_yok) {
       kok.innerHTML = ust + '<section class="pkart"><h2>Haftalık plan</h2><p class="note">' +
