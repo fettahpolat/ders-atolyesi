@@ -132,7 +132,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `supabase/44_ortak_proje_hemen.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak proje onay beklerken de arkadaşın portfolyosunda görünür: `proje_ortagi_mi`, `ortak_bilgisi` (6.26) |
 | `supabase/45_ortak_duzenle_sil.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak projeyi iki öğrenci de düzenler; silmek öğretmen izniyle: `proje_silme_istekleri` tablosu ve RPC'leri, `ogrenci_projeleri.surum` ve `duzenleyen` (6.26). 09, 37 ya da 44 yeniden çalışırsa ardından bu da çalışmalı |
-| `supabase/47_sohbet_ses_oturum.sql` | **Henüz canlıda değil** (Fettah'ın onayını bekliyor). Açık oturumu kapatma, sesli mesaj ve arama, küfür filtresi, sohbet yasağı (6.33). 14, 24 ya da 29 yeniden çalışırsa ardından 47 de çalışmalı |
+| `supabase/47_sohbet_ses_oturum.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Açık oturumu kapatma, sesli mesaj ve arama, küfür filtresi, sohbet yasağı (6.33). 14, 24 ya da 29 yeniden çalışırsa ardından 47 de çalışmalı |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
