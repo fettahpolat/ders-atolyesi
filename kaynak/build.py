@@ -107,7 +107,7 @@ def foot(depth=0):
     """Altbilgi: logo yok, yalnız hazır yazı. Yazılım geliştirici panelden değiştirince
     js/site.js daAltbilgi içeriği yerinde yeniler (docs/MIMARI.md 6.23)."""
     return f"""<footer class="foot">
-  <span class="fsub">{esc(SITE['subtitle'])}</span>
+  <span class="fsub">{esc(SITE['subtitle'])} · <a href="{'../' * depth}lisanslar.html">Lisanslar</a></span>
 </footer>"""
 
 FOOT = foot(0)
@@ -1836,6 +1836,50 @@ def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html="", ek_js=""):
     return page(baslik, body, extra_head=HESAP_CSS,
                 script=f'<script src="js/hesap.js"></script>{ek_js}<script src="js/{js}"></script><script>{init}();</script>')
 
+def build_lisanslar():
+    """Lisanslar (6.34): kendi hak notumuz ve hazır parçaların listesi. Girişsiz açılır. Yeni hazır parça eklenince buraya da yazılır."""
+    G = "https://github.com/fettahpolat/ders-atolyesi/blob/main/"
+    P = [  # ad, ne işe yarar, lisans adı, lisans metni, kaynak
+        ("Scratch düzenleyicisi (değiştirilmiş)", "Scratch atölyesi", "GNU AGPL-3.0", "scratch3/LICENSE", "https://github.com/scratchfoundation/scratch-editor"),
+        ("MediaPipe Face Detection", "Scratch'in yüz algılama eklentisi", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google-ai-edge/mediapipe"),
+        ("Blockly 12.5.1", "Eski blok projelerini açar", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google/blockly"),
+        ("PDF.js 3.11.174", "PDF sunumları gösterir", "Apache-2.0", "js/pdfjs/LICENSE", "https://github.com/mozilla/pdf.js"),
+        ("supabase-js 2.120.0", "Giriş ve veri bağlantısı", "MIT", "js/supabase.LICENSE.txt", "https://github.com/supabase/supabase-js"),
+        ("scratchblocks 3.7.2", "Kitaptaki blok resimleri", "MIT", G + "kaynak/kitap/lib/scratchblocks-LICENSE", "https://github.com/scratchblocks/scratchblocks"),
+        ("Nunito", "Kitabın yazı tipi", "SIL OFL 1.1", G + "kaynak/kitap/lib/nunito-OFL.txt", "https://github.com/googlefonts/nunito"),
+        ("Baloo 2", "Kitabın yazı tipi", "SIL OFL 1.1", G + "kaynak/kitap/lib/baloo-2-OFL.txt", "https://github.com/EkType/Baloo2"),
+    ]
+    dis = ' target="_blank" rel="noopener"'
+    sat = "".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(n)}</td><td><a href="{m}"{dis}>{esc(l)}</a></td><td><a href="{k}"{dis}>Kaynak kodu</a></td></tr>' for a, n, l, m, k in P)
+    body = f"""{header(0, [("Lisanslar", None)])}
+<main class="wrap hesap lisans">
+  <section class="pkart">
+    <h1>Lisanslar</h1>
+    <h2>Ders Atölyesi içerikleri</h2>
+    <p>© 2026 Ders Atölyesi. Tüm hakları saklıdır. Siteyi kullanabilir, derste gösterebilir, sayfalara bağlantı verebilirsin.
+      Kopyalamak, başka yerde yayımlamak ya da satmak için yazılı izin gerekir. <a href="{G}LICENSE"{dis}>Hak notunun tamamı</a></p>
+  </section>
+  <section class="pkart" id="scratch">
+    <h2>Scratch düzenleyicisi</h2>
+    <p>Atölyedeki düzenleyici, Scratch Vakfı'nın açık kaynak düzenleyicisinin değiştirilmiş hâlidir ve GNU AGPL-3.0 ile sunulur.
+      Kodunu alabilir, aynı lisansla kullanabilir, değiştirebilir ve paylaşabilirsin.</p>
+    <div class="ad-duzen"><a class="btn" href="https://github.com/scratchfoundation/scratch-editor"{dis}>Asıl kaynak kodu</a>
+      <a class="btn" href="https://github.com/fettahpolat/ders-atolyesi/tree/main/scratch3"{dis}>Değiştirilmiş hâli</a>
+      <a class="btn" href="{G}scratch3/OKU.md"{dis}>Neleri değiştirdik</a>
+      <a class="btn" href="{G}kaynak/scratch3_hazirla.py"{dis}>Değiştiren betik</a>
+      <a class="btn" href="scratch3/LICENSE"{dis}>Lisans metni</a></div>
+    <p class="note">Scratch adı, logosu ve karakterleri sahiplerinin markasıdır. Bu site Scratch Vakfı tarafından onaylanmış ya da desteklenmiş değildir.
+      Hazır kukla, dekor ve sesler Scratch'in kendi sunucusundan gelir ve onun koşullarına bağlıdır.</p>
+  </section>
+  <section class="pkart">
+    <h2>Kullandığımız hazır parçalar</h2>
+    <div class="tablo-kap"><table class="tablo"><thead><tr><th>Parça</th><th>Ne işe yarar</th><th>Lisans</th><th>Kaynak</th></tr></thead><tbody>{sat}</tbody></table></div>
+    <p class="note">Tinkercad, Arduino, micro:bit ve sitede adı geçen diğer ürünlerin adları, kurum logoları ve başka kişilerin hazırladığı görseller sahiplerinindir.</p>
+  </section>
+</main>
+{FOOT}"""
+    return page("Lisanslar", body, extra_head=HESAP_CSS)
+
 def build_istek():
     """İstek ve öneri: personel ve öğrenci gönderir, oneri_yonet yanıtlar (js/istek.js, SQL 21)."""
     return _hesap_sayfa("İstek ve öneri", [("İstek ve öneri", None)], "is", "istek.js", "initIstek")
@@ -1994,6 +2038,7 @@ def build_scratch():
         <div class="tw-fullbar"><b>Scratch · Öğretmen</b><button class="btn" type="button" id="sc-tam2">Tam Ekrandan Çık (ESC)</button></div>
         <iframe id="sc-frame" class="tw-frame blok-frame" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone; camera"></iframe>
       </div>
+      <p class="note" style="margin-top:8px">Düzenleyici, Scratch Vakfı'nın açık kaynak kodunun değiştirilmiş hâlidir (AGPL-3.0). <a href="lisanslar.html#scratch" target="_blank" rel="noopener">Kaynak kodu ve lisans</a></p>
     </section>
     <section class="pkart">
       <h2 style="margin:0 0 6px">Kendi scratch.mit.edu hesabım</h2>
@@ -2713,6 +2758,7 @@ def main():
     files["profil.html"] = build_profil()
     files["mesajlar.html"] = build_mesajlar()
     files["istek.html"] = build_istek()
+    files["lisanslar.html"] = build_lisanslar()
     files["ekip.html"] = build_ekip()
     files["odevler.html"] = build_odevler()
     files["ogretmenler.html"] = build_ogretmenler()

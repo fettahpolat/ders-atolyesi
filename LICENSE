@@ -1,0 +1,31 @@
+Ders Atölyesi
+© 2026 Ders Atölyesi. Tüm hakları saklıdır.
+
+Bu depo herkese açıktır; bu, içindekilerin serbestçe kullanılabileceği anlamına gelmez.
+
+1. Bu bildirim neyi kapsar
+   Ders Atölyesi için hazırlanan kodu, ders içeriklerini, kitabı, videoları, çizimleri ve Ders Atölyesi logosunu.
+   Hakları hazırlayanlarına ve varsa ilgili kurumlara aittir.
+
+2. İzin gerekmeden yapılabilenler
+   Siteyi açmak, kullanmak, derste göstermek ve sayfalara bağlantı vermek. GitHub'ın kullanım koşullarının herkese
+   açık depolar için tanıdığı görüntüleme ve çatallama (fork) hakkı ile yasaların tanıdığı haklar saklıdır.
+
+3. Yazılı izin gerekenler
+   Kopyalamak, değiştirerek ya da değiştirmeden başka yerde yayımlamak, dağıtmak ve satmak.
+   İzin için sitedeki "İstek ve öneri" sayfasından ya da bu depodan yazılabilir.
+
+4. Bu bildirimin dışında kalanlar
+   Başkalarının hazırladığı parçalar kendi lisanslarıyla kullanılır; bu bildirim o lisansların verdiği hakları
+   kısıtlamaz. Liste: lisanslar.html
+   - scratch3/ klasörünün tamamı, kaynak/scratch3_hazirla.py ve kaynak/scratch3_robi.json: GNU AGPL-3.0 (scratch3/LICENSE)
+   - js/blockly/, js/pdfjs/, js/supabase.js, kaynak/kitap/lib/: kendi lisansları
+   - Kurum logoları ve başka kişilerin hazırladığı görseller, örnek projeler: sahiplerinindir.
+
+5. Sorumluluk
+   İçerik olduğu gibi sunulur; yasaların izin verdiği ölçüde garanti verilmez.
+
+--
+English summary: All rights reserved, except third-party components, which remain under their own licenses
+(see lisanslar.html). The whole scratch3/ directory, kaynak/scratch3_hazirla.py and kaynak/scratch3_robi.json are
+licensed under GNU AGPL-3.0.

@@ -2239,3 +2239,5 @@ audio.ses-cal{display:block;width:240px;max-width:100%;height:40px;margin:4px 0}
 .cv-kapat:hover{background:#fde8e6}
 #msj-yon .note{margin:10px 0}
 @media (max-width:640px){#msj-yon thead{display:none}#msj-yon table,#msj-yon tbody{display:block}#msj-yon tr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}#msj-yon td{border:0;padding:2px 0}#msj-yon td:last-child{flex:1 1 100%}}
+.lisans .note{margin-top:12px}
+@media (max-width:640px){.lisans .tablo th:nth-child(2),.lisans .tablo td:nth-child(2){display:none}}

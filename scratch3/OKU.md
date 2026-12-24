@@ -4,7 +4,9 @@ Bu klasördeki düzenleyici (`gui.js`, `chunks/`, `static/`), Scratch Vakfı'nı
 düzenleyicisinin kendi yayınladığı derlenmiş sürümüdür:
 
 - Kaynak: https://github.com/scratchfoundation/scratch-editor (gh-pages dalı, `develop/scratch-gui`)
-- Lisans: GNU AGPL-3.0 (https://scratchfoundation.org/open-source-license). Lisans metinleri `gui.js.LICENSE.txt`.
+- Lisans: GNU AGPL-3.0 (https://scratchfoundation.org/open-source-license). Tam metin bu klasördeki `LICENSE`; düzenleyicinin içindeki
+  diğer kütüphanelerin notları `gui.js.LICENSE.txt`. 2026-12-22'de alındı. Bu klasörün tamamı, `kaynak/scratch3_hazirla.py` ve
+  `kaynak/scratch3_robi.json` aynı lisansla (AGPL-3.0) sunulur.
 
 ## Bizim yaptığımız değişiklikler
 
