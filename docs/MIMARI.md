@@ -151,6 +151,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `js/satranc.js`, `css/satranc.css` | Satranç sayfası (`satranc.html`): kural motoru `daSatranc`, iki ekranda canlı oyun, aynı ekranda iki kişi, öğretmenin izlemesi (6.44) |
+| `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
@@ -2160,10 +2161,16 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
   sayfadaki öğrenciye `ogr_nabiz` ile duyurulur (`daSatrancCagri`, en geç 1 dakikada).
 - **Güven sınırı**: kuralı sunucu denetler (`satranc_oyna`): hamle, sıra, rok, geçerken alma, terfi, mat, pat, üç tekrar,
   50 hamle, yetersiz taş. Tarayıcıdaki `daSatranc` yalnız gösterim içindir; ikisi birlikte değişir. Tablolar dışarı kapalıdır.
-- **Eşleşme**: yoklamayla (rakip sırasında 1,8 sn, kendi sırasında 4 sn, salonda 3,5 sn). Sekme arkadayken durur. Aynı `surum`
-  gelirse sunucu yalnız `rakip_burada` döner.
+- **Eşleşme** (2026-12-24, ikinci sürüm): Supabase Realtime yayını, kanal `satranc:<oyun id>` (çağrının id'si oyunun da id'sidir).
+  Kanaldan yalnız `h` ("yeni hal var") ve `s` ("rakip bu taşı eline aldı", yalnız görüntü) gider; tahta her zaman RPC'den
+  okunur, yani kanala yazan biri oyunu değiştiremez. Kanal açıkken 7 sn'de bir, kapalıyken 1,5-4 sn'de bir yoklama sürer
+  (sayfada olma bilgisi de bundan gelir). Bağlantı kopunca oyun sunucuda kalır, dönünce sürer. Sekme arkadayken durur.
+- **3 boyutlu tahta** (`daSatranc3B`): dokunarak ya da sürükleyerek oynanır, boş yerden sürükleyince bakış döner. Yalnız hareket
+  varken çizer. Yavaş bilgisayarda önce kalite düşer, sonra düz tahtaya geçilir (öğrenci 3 boyutu kendisi seçtiyse geçilmez).
+  WebGL yoksa düz tahta açılır. Seçimler: `localStorage.da_satranc_gor` (`3b`/`2b`), `da_satranc_ses` (`0` kapalı).
+  Klavye ve ekran okuyucu için düz tahta kullanılır.
 - Sıralama, puan, yazışma yok. Öğretmen (`subeyi_gorur_mu`) son 24 saatin oyunlarını izler. Modül `satranc` panelden kapatılır.
-- **Aynı ekranda iki kişi**: girişsiz, `localStorage.da_satranc_yerel`; hamle geri alınabilir.
+- **Çevrim dışı, aynı bilgisayarda iki kişi**: girişsiz, sayfa açıldıktan sonra internetsiz; `localStorage.da_satranc_yerel`; hamle geri alınabilir.
 - Deneme: SQL ve JS motoru python-chess ile 2075 konum ve 80 tam oyunda aynı; RPC akışı 40 kontrol (yerel Postgres, temel
   tablolar taklit); iki tarayıcıyla uçtan uca oyun. Gerçek öğrenci hesabıyla denenmedi.
 
@@ -2272,6 +2279,8 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Satranç 3 boyutlu ve anlık** (Fettah'ın isteği; `js/satranc3b.js`, `js/satranc.js`): gerçekçi tahta, taş
+  hareketleri ve sesler; hamle Realtime yayınıyla karşıya hemen geçer; çevrim içi ve çevrim dışı oyun ayrıldı (6.44). Veritabanı değişmedi.
 - **2026-12-24** · **Öğretmen kurumunu kendi seçer** (Fettah'ın isteği; `supabase/50_ogretmen_kurum.sql` canlıda, `js/site.js`, `js/hesap.js`):
   ilk girişte kurum sorusu, zümre başkanı onayı, sol menüde tek kurum seçici (6.35).
 - **2026-12-24** · **Satranç ve açılır sol menü** (Fettah'ın isteği; `supabase/49_satranc.sql`, `js/satranc.js`, `js/site.js`): aynı
