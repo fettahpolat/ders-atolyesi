@@ -1255,7 +1255,7 @@ yoksa Öğrenciler.
   ekranı aşmaz.
 - 2026-12-21 (Fettah: "mobil görünüm menüler taşmasın"): 640px altında üst çubuk iki satır (ekmek kırıntısı alt
   satırda), "İstek ve öneri" yalnız 💡 simgesi, öğretmenin "🧩 Scratch" kısayolu gizli (sol menüde var), 380px altında
-  geri/ileri okları gizli. Portfolyo sekmeleri yana kayan tek şerit. Mesajlar üst çubuğunda şube seçici tam satır.
+  geri/ileri okları gizli. Portfolyo sekmeleri ikişerli dizilir. Mesajlar üst çubuğunda şube seçici tam satır.
   Takvim penceresi telefonda daha dar kenar boşluklu, form iki sütun (380px altında tek). Blok Atölyesi 900px altında
   menü çubuğu sarılır.
 
@@ -2151,6 +2151,7 @@ adı bu listeden seçtirir (`js/idari.js` `ogretmenler`), elle ad yazılmaz.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Telefonda öğrenci sekmeleri** (`css/site.css`): sıkışıp okunmayan üst sekmeler ikişerli dizilir (`.psekme`, 640 px ve altı).
 - **2026-12-24** · **Ortak proje hemen iki portfolyoda** (Fettah'ın isteği; `supabase/44_ortak_proje_hemen.sql`, `js/ortak.js`): öğretmen onayı artık yalnız
   puan, not, rozet ve kazanımın arkadaşa geçmesi için gerekir (6.26).
 - **2026-12-24** · **Konuyu işlendi yap düğmesi** (Fettah'ın isteği, `js/sinif.js`): yoklamayı kaydetmek şubeyi artık sonraki konuya geçirmez; öğretmen konu bitince
