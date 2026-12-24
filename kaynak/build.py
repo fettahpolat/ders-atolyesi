@@ -2204,8 +2204,6 @@ HESAP_CSS = """<style>
 .uyari li{padding:8px 12px;border-radius:10px;font-size:15px;background:#eef4fb;border-left:4px solid #0b4f8c}
 .uyari li.kirmizi{background:#fdecea;border-left-color:#b42318}.uyari li.turuncu{background:#fff4e0;border-left-color:#c9822b}
 .uyari .git{margin-left:6px;font-weight:700;white-space:nowrap}
-.islendi{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;padding:10px 12px;border-radius:10px;background:#e6f5ee;font-size:15px;cursor:pointer}
-.islendi input{width:20px;height:20px;margin-top:2px;flex:none}
 .dfbas{margin:20px 0 6px;font-size:16px}
 .dfkutu{display:grid;gap:8px}
 .dfsat{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:start;padding:8px 10px;border:1px solid var(--line,#e2e2e2);border-radius:10px;background:#fbfbfa}

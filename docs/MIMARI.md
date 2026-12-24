@@ -898,9 +898,12 @@ yoksa Öğrenciler.
 
 - **Ders bitti**: tarih + oturum (varsayılan şubenin şu anki oturumu; o
   tarihte kayıt varsa onun oturumu). Her öğrenci için yoklama ve katılım
-  (yoklama_al), konu kazanımı (kazanim_gir). "Oturum N işlendi" kutusu
-  (varsayılan işaretli; sinif_yonet varsa şube sonraki oturuma geçer).
-  "Dersi bitir ve kaydet" → `ders_bitti` RPC. Altında o oturumun sınıf
+  (yoklama_al), konu kazanımı (kazanim_gir). **Yoklamayı kaydet** → `ders_bitti` RPC
+  (`p_islendi: false`; şube aynı konuda kalır). Kayıttan sonra altta **Konuyu işlendi yap**
+  düğmesi çıkar (`islendiKutu`, işlem `konu-islendi`): kaydı işlendi yapar, sinif_yonet varsa
+  şube sonraki konuya geçer; ekrandaki son işaretler de kaydedilir. Aynı düğme Yoklama
+  bölümünde de vardır (konusuz kayıtta önce konu seçtirir). Unutulursa sonraki derste sarı
+  kutuda yine çıkar. Altında o oturumun sınıf
   defteri metni ve Kopyala düğmeleri. Oturum değiştirilince girilen
   yoklama korunur.
 - **Öğrenciler**, **Yoklama**, **Konu kazanımı**: ayrı ayrı düzenleme
@@ -2148,6 +2151,8 @@ adı bu listeden seçtirir (`js/idari.js` `ogretmenler`), elle ad yazılmaz.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Konuyu işlendi yap düğmesi** (Fettah'ın isteği, `js/sinif.js`): yoklamayı kaydetmek şubeyi artık sonraki konuya geçirmez; öğretmen konu bitince
+  düğmeye basar. Yoklama bölümünde şubenin şu anki konusu hazır seçili gelir.
 - **2026-12-24** · **Öğretmenin çalışma şekli** (Fettah'ın isteği; `supabase/43_calisma_sekli.sql`): tam zamanlı ya da part time seçilir ve gösterilir (6.31).
 - **2026-12-24** · **Tek öğretmen listesi** (Fettah'ın isteği; `supabase/42_tek_ogretmen_listesi.sql`, `js/hesap.js`, `js/idari.js`): site hesapları ile
   idari işlerdeki öğretmenler tek yerden yönetilir; gruplar ve toplantı saatleri adı listeden seçer (6.31).

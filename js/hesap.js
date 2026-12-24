@@ -723,7 +723,7 @@ function initHesapPanel() {
       : '<p class="note"><b>Henüz bir kuruma eklenmedin.</b> Şube açabilmen için zümre başkanının seni ders verdiğin kuruma eklemesi gerekiyor.</p>';
     return '<section class="pkart"><h2>Sınıflarım</h2>' + kurumNot +
       (hafta ? '<h3 style="margin:6px 0">Bu haftam</h3><table class="ptab">' + hafta + '</table><p class="note" style="margin-top:8px">Bir hafta geciktiysen Sınıflarım sayfasından oturumunu geri alabilirsin.</p>' : '') +
-      '<p class="note">' + (sinif ? 'Ders bitince Sınıflarım’da “Ders bitti” ekranını doldur: yoklama, kazanım ve işlendi işareti tek kayıtta; şube sonraki oturuma geçer, sınıf defteri metni hazır olur.' : 'Şubelerinin katılım ve kazanım raporları.') +
+      '<p class="note">' + (sinif ? 'Ders bitince Sınıflarım’da “Ders bitti” ekranını doldur: yoklama ve kazanım tek kayıtta. Konu bitince “Konuyu işlendi yap” düğmesine bas; şube sonraki konuya o zaman geçer.' : 'Şubelerinin katılım ve kazanım raporları.') +
       '</p><div class="ad-duzen">' + (sinif ? '<a class="btn primary" href="sinif.html">Sınıflarım</a>' : '') +
       (rapor ? '<a class="btn' + (sinif ? '' : ' primary') + '" href="rapor.html">Raporlarım</a>' : '') + '</div></section>';
   }
