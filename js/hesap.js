@@ -403,7 +403,7 @@ function initHesapPanel() {
     if (P.durum !== 'aktif') return '';
     var L = uyarilar(), sira = { kirmizi: 0, turuncu: 1, mavi: 2 };
     var ilgili = YH(['sinif_yonet', 'yoklama_al', 'zumre_gor', 'tum_gor', 'uye_onayla', 'ders_onayla', 'oneri_yonet', 'gelistirici', 'katalog_duzenle']);
-    if (!L.length) return ilgili ? '<section class="pkart uyarikutu bos"><b>Dikkat edilecekler:</b> şu an bir şey yok.</section>' : '';
+    if (!L.length) return ilgili ? 'yok' : '';
     L.sort(function (a, b) { return sira[a.tur] - sira[b.tur]; });
     return '<section class="pkart uyarikutu"><h2>Dikkat edilecekler</h2><ul class="uyari">' + L.map(function (u) {
       return '<li class="' + u.tur + '">' + u.metin + (u.link ? ' <a class="git" href="' + u.link + '"' +
@@ -509,15 +509,13 @@ function initHesapPanel() {
     ogretmen:    function () { return [['Bu hafta', bolumKisayol()], ['Mesajlar', bolumMesajlar()], ['Mesajlar', bolumCevrimici('ogretmen')], ['Kurumlar ve şubeler', bolumKurumlarim()], ['Dersler', bolumDerslerim()]]; },
     zumre:       function () { return [['Onaylar', bolumBekleyen()], ['Onaylar', bolumSecimOnay()],
                                        ['İdari işler', bolumIdari('ozet')], ['İdari işler', bolumIdari('kayit')], ['İdari işler', bolumIdari('grup')],
-                                       ['İdari işler', bolumIdari('kitapcik')], ['İdari işler', bolumIdari('toplanti')],
-                                       ['Öğretmenler', bolumZumre()],
-                                       ['Öğrenciler ve mesajlar', bolumCevrimici('zumre')], ['Öğrenciler ve mesajlar', bolumMesajDenetim()],
+                                       ['İdari işler', bolumIdari('kitapcik')], ['İdari işler', bolumIdari('toplanti')], ['İdari işler', bolumIdari('ayar')],
+                                       ['Öğretmenler ve yetkiler', bolumZumre()], ['Öğretmenler ve yetkiler', bolumYetkiDagit()],
+                                       ['Öğretmenler ve yetkiler', bolumKisiler()], ['Öğretmenler ve yetkiler', bolumUnvanlar()],
+                                       ['Öğrenciler', bolumCevrimici('zumre')], ['Öğrenciler', bolumMesajDenetim()],
                                        ['Kurumlar ve şubeler', bolumSubeAtama()], ['Kurumlar ve şubeler', bolumKurumlar()],
-                                       ['Müfredat', bolumMufredatArsiv()],
-                                       ['Kişiler ve yetkiler', bolumYetkiDagit()], ['Kişiler ve yetkiler', bolumKisiler()], ['Kişiler ve yetkiler', bolumUnvanlar()],
-                                       ['Takvim', bolumTakvimYonet()],
-                                       ['Tanıtım sayfası', bolumTanitim()],
-                                       ['Sistem', bolumModuller()], ['Sistem', bolumKayit()]]; },
+                                       ['Müfredat ve takvim', bolumMufredatArsiv()], ['Müfredat ve takvim', bolumTakvimYonet()],
+                                       ['Site', bolumTanitim()], ['Site', bolumModuller()], ['Site', bolumKayit()]]; },
     kurum:       function () { return [['Kurumum', bolumKurumum()], ['Takvim', Y('takvim_yonet') && ROL !== 'kurum' ? '' : bolumTakvimYonet()]]; },
     koordinator: function () { return [['Takvim', bolumTakvimYonet()], ['Genel bakış', bolumGenel()], ['Kayıtlar', panelGorur('zumre') && !ROL ? '' : bolumKayit()]]; },
     sef:         function () { return [['Özet', bolumSefOzet()]]; },
@@ -564,15 +562,17 @@ function initHesapPanel() {
     if (ONIZ) h.push('<section class="pkart oniz"><b>Önizleme:</b> ' + hx(P._oniz) + ' gözüyle görüyorsun. ' +
       'Kendi hesabının verileriyle gösterilir; düğmeler kapalı, hiçbir şey kaydedilmez. ' +
       '<button class="btn" type="button" data-oniz="">Kendi görünümüme dön</button></section>');
-    h.push('<section class="pkart"><div class="pbas"><h1>Merhaba, ' + hx(P.ad_soyad || ben.email) + '</h1>' +
+    /* Çıkış ve şu anki rol sol menüde; uyarı yoksa ayrı kutu yerine başlıkta küçük rozet */
+    var rolEkrani = !ONIZ && P.durum === 'aktif' && ROLLER.length > 1 && (!ROL || ROLSEC);
+    var uyari = rolEkrani ? '' : bolumUyari();
+    h.push('<section class="pkart pkarsi"><div class="pbas"><h1>Merhaba, ' + hx(P.ad_soyad || ben.email) + '</h1>' +
       (P.durum !== 'aktif' ? durumRozet(P.durum) : (P.unvan ? rozet(unvanAd(P.unvan)) : '')) +
       (Y('yetki_yonet') ? ' ' + rozet('Tam yetkili') : '') +
       (P.zumre_id && P.durum === 'aktif' ? ' ' + rozet(zumreAd(P.zumre_id) + ' zümresi') : '') +
-      (ROL && ROLLER.length > 1 ? ' ' + rozet('Şu an: ' + rolAd(ROL) + ' rolü', 'ok') : '') +
-      '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button></div>' +
+      (uyari === 'yok' ? '<span style="flex:1"></span>' + rozet('Derslerde uyarı yok', 'ok') : '') +
+      (P.durum !== 'aktif' ? '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button>' : '') + '</div>' +
       '</section>');
-    var rolEkrani = !ONIZ && P.durum === 'aktif' && ROLLER.length > 1 && (!ROL || ROLSEC);
-    if (!rolEkrani) h.push(bolumUyari());
+    if (uyari && uyari !== 'yok') h.push(uyari);
 
     if (rolEkrani) {
       h.push(rolSecimHtml());
@@ -603,13 +603,23 @@ function initHesapPanel() {
     if (!ONIZ && window.daTanitimYonet) kok.querySelectorAll('[data-tn-kok]').forEach(function (el) { daTanitimYonet(el, sb); });
     if (!ONIZ && window.daIdariYonet) daIdariYonet(kok, sb, {
       zumre: P.zumre_id || (V.zumreler[0] || {}).id, zumreAd: zumreAd(P.zumre_id || (V.zumreler[0] || {}).id), donemler: V.donemler || [],
-      kurumlar: V.kurumlar.filter(function (k) { return k.aktif && k.tur === 'bilgi_evi'; })
+      kurumlar: V.kurumlar.filter(function (k) { return k.aktif && k.tur === 'bilgi_evi'; }),
+      ac: function (kod) {
+        var el = kok.querySelector('[data-idr-kok="' + kod + '"]'), b = el && el.closest('.pbolum');
+        if (b) { bolumAc(b.dataset.sayfaB, b.dataset.bid); window.scrollTo({ top: Math.max(0, kok.querySelector('.pmenu').offsetTop - 80) }); }
+      }
     });
     if (!ONIZ && window.daAltbilgiYonet) kok.querySelectorAll('[data-ab-kok]').forEach(function (el) { daAltbilgiYonet(el, sb); });
     yuk.hidden = true; kok.hidden = false;
   }
-  /* Sol menü: üstte rol seçimi (birden çok sayfa varsa), altında kategorilere ayrılmış bölümler.
-     Bir anda bir bölüm görünür; "Hepsi" tümünü alt alta açar. */
+  /* Panel menüsü iki sıra: üstte ana başlıklar (kategori), altında yalnız seçili başlığın bölümleri.
+     Bir anda bir bölüm görünür; "Tümü" hepsini alt alta açar. Bölüm kimliği "panel-kategori.bolum" yazısındandır,
+     adreste ?bolum=kategori.bolum (ya da yalnız kategori) olarak durur: sol menüden doğrudan açılır, yenileyince korunur. */
+  function kisaAd(t) {
+    var m = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i' };
+    return String(t).replace(/\([^)]*\)|\d+/g, '').toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g, function (c) { return m[c]; }).replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') || 'bolum';
+  }
+  function adresBolum() { return new URLSearchParams(location.search).get('bolum') || ''; }
   function panelDuzen(s) {
     var menu = [], icerik = [];
     if (s.length > 1) {
@@ -617,25 +627,32 @@ function initHesapPanel() {
         return '<option value="' + hx(x.id) + '"' + (x.id === SEKME ? ' selected' : '') + '>' + hx(x.ad) + '</option>';
       }).join('') + '</select></label>');
     } else if (s[0]) {
-      menu.push('<div class="prol"><span>Panel</span><b>' + hx(s[0].ad) + '</b></div>');
+      if (s[0].html.length < 2) menu.push('<div class="prol"><b>' + hx(s[0].ad) + '</b></div>');
     }
     s.forEach(function (x) {
-      var kats = [], gruplar = {};
-      x.html.forEach(function (b, i) {
-        var id = x.id + '-' + i;
-        if (!gruplar[b.kat]) { gruplar[b.kat] = []; kats.push(b.kat); }
-        gruplar[b.kat].push({ id: id, ad: bolumBaslik(b.html, b.kat) });
-        icerik.push('<div class="pbolum" data-sayfa-b="' + x.id + '" data-bid="' + id + '">' + b.html + '</div>');
+      var kats = [], gruplar = {}, idler = {}, ilk = '';
+      x.html.forEach(function (b) {
+        var kk = kisaAd(b.kat), ad = bolumBaslik(b.html, b.kat), id = x.id + '-' + kk + '.' + kisaAd(ad), n = 1;
+        while (idler[id]) id = id.replace(/~\d+$/, '') + '~' + (++n);
+        idler[id] = kk; if (!ilk) ilk = id;
+        if (!gruplar[kk]) { gruplar[kk] = { ad: b.kat, l: [] }; kats.push(kk); }
+        gruplar[kk].l.push({ id: id, ad: ad });
+        icerik.push('<div class="pbolum" data-sayfa-b="' + x.id + '" data-kat="' + kk + '" data-bid="' + id + '">' + b.html + '</div>');
       });
-      var sec = BOLUM[x.id];
-      try { if (!sec) sec = sessionStorage.getItem('da_pbolum_' + x.id) || ''; } catch (e) {}
-      if (sec !== 'hepsi' && !x.html.some(function (b, i) { return x.id + '-' + i === sec; })) sec = x.id + '-0';
+      /* Önce bu oturumda açık olan, sonra adresteki, sonra son bakılan, yoksa ilk bölüm */
+      var sec = BOLUM[x.id], adr = adresBolum(), son = '';
+      try { son = sessionStorage.getItem('da_pbolum_' + x.id) || ''; } catch (e) {}
+      if (!sec && adr) sec = adr === 'hepsi' ? adr : idler[x.id + '-' + adr] ? x.id + '-' + adr : idler[son] === adr ? son : gruplar[adr] ? gruplar[adr].l[0].id : '';
+      if (!sec) sec = son;
+      if (sec !== 'hepsi' && !idler[sec]) sec = ilk;
       BOLUM[x.id] = sec;
-      menu.push('<nav class="pkatlar" data-sayfa-m="' + x.id + '"' + (x.id === SEKME ? '' : ' hidden') + '>' +
-        (x.html.length > 2 ? '<button type="button" data-bolum="hepsi" data-sayfa="' + x.id + '"' + (sec === 'hepsi' ? ' class="on"' : '') + '>Tümü</button>' : '') +
+      menu.push('<nav class="pkatlar" aria-label="Panel bölümleri" data-sayfa-m="' + x.id + '"' + (x.id === SEKME ? '' : ' hidden') + '><div class="psira">' +
+        (kats.length > 1 ? kats.map(function (k) {
+          return '<button type="button" data-bolum="' + gruplar[k].l[0].id + '" data-kat="' + k + '" data-sayfa="' + x.id + '">' + hx(gruplar[k].ad) + '</button>';
+        }).join('') + (x.html.length > 2 ? '<button type="button" class="phepsi" data-bolum="hepsi" data-kat="hepsi" data-sayfa="' + x.id + '">Tümü</button>' : '') : '') + '</div>' +
         kats.map(function (k) {
-          return '<div class="pkat"><b>' + hx(k) + '</b>' + gruplar[k].map(function (g) {
-            return '<button type="button" data-bolum="' + g.id + '" data-sayfa="' + x.id + '"' + (sec === g.id ? ' class="on"' : '') + '>' + hx(g.ad) + '</button>';
+          return gruplar[k].l.length < 2 ? '' : '<div class="palt" data-alt="' + k + '" hidden>' + gruplar[k].l.map(function (g) {
+            return '<button type="button" data-bolum="' + g.id + '" data-sayfa="' + x.id + '">' + hx(g.ad) + '</button>';
           }).join('') + '</div>';
         }).join('') + '</nav>');
     });
@@ -649,7 +666,17 @@ function initHesapPanel() {
       d.hidden = d.dataset.sayfaB !== SEKME || (sec !== 'hepsi' && d.dataset.bid !== sec);
     });
     kok.querySelectorAll('.pkatlar').forEach(function (n) { n.hidden = n.dataset.sayfaM !== SEKME; });
-    kok.querySelectorAll('[data-bolum]').forEach(function (b) { b.classList.toggle('on', b.dataset.sayfa === SEKME && b.dataset.bolum === sec); });
+    var ac = sec === 'hepsi' ? null : Array.prototype.find.call(kok.querySelectorAll('.pbolum'), function (d) { return d.dataset.bid === sec; }), kat = sec === 'hepsi' ? 'hepsi' : ac ? ac.dataset.kat : '';
+    kok.querySelectorAll('[data-bolum]').forEach(function (b) {
+      var on = b.dataset.sayfa === SEKME && (b.dataset.kat ? b.dataset.kat === kat : b.dataset.bolum === sec);
+      b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+    kok.querySelectorAll('.palt').forEach(function (d) { d.hidden = d.dataset.alt !== kat; });
+    if (!SEKME || !kok.querySelector('.pbolum')) return;
+    var yeni = sec === 'hepsi' ? sec : sec.slice(SEKME.length + 1);
+    if (yeni === adresBolum()) return;
+    try { history.replaceState(null, '', location.pathname + '?bolum=' + yeni + location.hash); } catch (e) { return; }
+    if (window.daYanCiz) daYanCiz(); // sol menüde açık olan satır
   }
   function bolumAc(sayfa, id) {
     BOLUM[sayfa] = id;

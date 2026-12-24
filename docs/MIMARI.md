@@ -133,6 +133,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
 | `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
 | `supabase/39_idari_isler.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
+| `supabase/40_idari_ayar.sql` | **Canlıda değil, onay bekliyor.** `idari_ayar` (zümre başına ayar JSON'u); 39'daki sabit program/alan listesi biçim denetimine döner. Satır değişmez (6.30) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
@@ -724,22 +725,17 @@ rollerde yetkiler aynı kalır, çünkü zümre bölümleri panel listesinde olm
 yetkileri de kullanır. Bu yalnız ekrandır; asıl izni veritabanı denetler.
 Önizleme (6.2) açıkken rol uygulanmaz.
 
-**Telefonda (2026-12-22, Fettah: "tek satırda mobilde taşıyorlar")**: 820px altında bölüm düğmeleri yana kayan
-tek satır yerine kategori kartları ızgarasıdır (`.pkatlar` grid, her `.pkat` kartında başlık üstte, düğmeler alt
-alta ve satır kırabilir; 360px altında iki sütun). Masaüstünde kategoriler ince çizgiyle ayrılır. Stil `build.py`.
+**Panel menüsü iki sıradır (2026-12-24, Fettah: "hangi buton nerede olmalı")**: üst sıra ana başlıklar (kategori, `.psira`), alt sıra
+yalnız seçili başlığın bölümleri (`.palt`); sağda "Tümü". Bir anda bir bölüm görünür. Telefonda ana başlıklar iki sütun, bölümler
+sarılır, yana kayma yoktur. Bölüm kimliği `panel-kategori.bolum` yazısından gelir (`kisaAd`); adreste `?bolum=kategori.bolum` ya da
+yalnız `?bolum=kategori` durur, böylece doğrudan bağlantı verilebilir ve yenileyince korunur. Son bakılan `sessionStorage
+da_pbolum_<panel>`. Düğme adı bölümün ilk `<h2>`'sidir. `PANEL_BOLUM` öğeleri `['Kategori', html]`; Zümre: Onaylar / İdari işler /
+Öğretmenler ve yetkiler / Öğrenciler / Kurumlar ve şubeler / Müfredat ve takvim / Site.
 
-**Sol, kategorili menü**: panel `.pduzen` = solda `.pmenu` (Rolüm + kategori
-başlıkları altında bölüm düğmeleri, `data-bolum`), sağda `.picerik` (bir
-anda bir bölüm; üçten çok bölümde "📋 Hepsi"). Seçim `sessionStorage
-da_pbolum_<panel>`. Düğme adı bölümün ilk `<h2>`'sidir. `PANEL_BOLUM`
-öğeleri `['Kategori', html]`: Öğretmen: Bu hafta / Kurumlar ve şubeler /
-Dersler; Zümre: Onaylar / Öğretmenler / Kurumlar ve şubeler / Müfredat /
-Kişiler ve yetkiler / Takvim / Sistem; Kurum: Kurumum / Takvim; Koordinatör: Takvim /
-Genel bakış / Kayıtlar; Şef: Özet; Geliştirici: Önizleme / Site görünümü / Modüller /
-Öneriler / Sistem; modül bağlantıları "Bağlantılar", öneri formu "Öneri ve
-istek", eski düzen "Bölümler". Dar ekranda menü üste gelir. Uyarı kutusu
-menünün üstünde kalır.
-
+**Düğme yerleşimi kuralları**: genel gezinme ve Çıkış yalnız sol menüde (panel başlığında ikinci Çıkış yok; onay bekleyen hesapta durur).
+Bölümün ana işi (Grup ekle, PDF raporu) bölüm başlığının sağında, dolu renkli tek düğme; ikincil işler yanında çerçeveli. Silme satırın
+sonunda, kırmızı yazılı. Dikkat edilecek bir şey yoksa ayrı kutu yerine başlıkta rozet. Öğretmen menüsünde "Sınıf" günlük işler,
+"Uygulamalar" Scratch, Oyunlar, Klavye ve Kitap.
 
 **13'ten sonra** sekmeler `paneller` tablosundan gelir: panel açıksa ve
 kişinin panelin yetkilerinden biri varsa görünür. Yerleşik paneller ve
@@ -821,7 +817,7 @@ Adres sonuna `#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açıl
   - Sunum dosyaları 1 GB'ın %80'ini geçince turuncu, %95'ini geçince kırmızı
     (gelistirici / tam).
   - Kurum yöneticisi kendi kurumunun şubeleri için aynı uyarıları görür.
-  - Uyarı yoksa "şu an bir şey yok" satırı (ilgili yetkisi olana).
+  - Uyarı yoksa başlıkta "Derslerde uyarı yok" rozeti (ilgili yetkisi olana).
 
 ### 6.2 Önizleme
 
@@ -1976,20 +1972,27 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 Fettah'ın isteği (2026-12-23): zümrenin Drive'da tuttuğu "Kayıt ve Sınava Giren Öğrenci Sayıları" tablosunun mantığı panele
 taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar bundan sonra sitede tutulur.
 
-- **Yer**: Zümre başkanı paneli › **İdari işler**: Genel durum, Kayıt ve sınavlar, Gruplar, Sınav kitapçığı, Toplantı saatleri.
+- **Yer**: Zümre başkanı paneli › **İdari işler**: Genel durum, Kayıt ve sınavlar, Gruplar, Sınav kitapçığı, Toplantı saatleri, Ayarlar.
+  Sol menüde doğrudan **İdari işler** bağlantısı vardır (`panel.html?bolum=idari-isler`, zümre başkanı rolü).
   Yalnız `zumre_gor` (kendi zümresi) ve tam yetkili görür; aynı kural veritabanındadır (`idari_yetkim`).
 - **İlke**: yalnız ham sayı saklanır. Toplam, yüzde, grup sayısı, kitapçık adedi `js/idari.js`'te hesaplanır; hesaplanan hiçbir
   şey tabloya yazılmaz. Bir hücre değişince o hücre kaydedilir, bütün bölümler yenilenir.
-- **Programlar** (`PRG`): KRG, RK, RM, VEX = Bilişim Akademisi; ALG = İşlem Algoritma.
+- **Ayarlar** (40, `idari_ayar.ayar`, varsayılanı `VARSAYILAN`): programlar (ad, kısa ad, genel durumdaki başlık, sıra, gizle), sütunlar
+  (yazılan sayı `s`, yüzde `y` = a ÷ b, grup sayısı `g`), sınav kitapçıkları, bilgi evi sırası ve gizleme, devam uyarı sınırı (`esik`),
+  en kısa toplantı (`sure`), genel durum kutuları, PDF başlığı ve bölümleri. Bütün yıllarda geçerlidir. Gizlenen toplamlara katılmaz,
+  verisi durur. Herhangi bir yılda sayısı/grubu olan program ve sütun silinemez, yalnız gizlenir. Yeni kodlar rastgeledir (`P…`, `x…`, `k…`).
+  40 canlı değilse varsayılan düzen çalışır, Ayarlar bölümü bunu yazar.
+- Varsayılan programlar: KRG, RK, RM, VEX = Bilişim Akademisi; ALG = İşlem Algoritma.
+- **Yeni yıl**: grup yoksa Gruplar'da "önceki yılın gruplarını kopyala" çıkar (ad, öğretmen, program; sayılar boş).
 - **Hesaplar**: ÖDS katılım = ÖDS / kayıt; KGS katılım = giren / kontenjan; RK doluluk = kayıt / kontenjan; RKS katılım = giren / kayıt;
   devam = güncel / kayıt. Sınav toplamına yalnız sayısı girilmiş bilgi evleri, devam oranına iki sayısı da dolu gruplar katılır.
 - **Sınav kitapçığı**: kutu boşsa KGS için kontenjan, RKS için kayıt; yazılan sayı öncelikli.
 - **Kontrol edilecekler**: program kaydı ile grup toplamı tutmuyorsa, kontenjan aşılmışsa, güncel kayıttan fazlaysa, güncel kayıtın
-  %70'inin altındaysa ya da güncel boşsa satır çıkar.
+  ayardaki sınırın (varsayılan %70) altındaysa ya da güncel boşsa satır çıkar.
 - **Toplantı**: `gunler` = `{"3":"09.30-15.30","1":"izin","6":"yok"}`. Her gün en çok kişinin birlikte uygun olduğu, en az 30 dakikalık
   aralık bulunur; en iyi üç gün gösterilir.
 - **Rapor**: PDF (tarayıcının yazdırma penceresi) ve Excel (`js/excel.js`). Toplantı saatleri PDF'e girmez.
-- Bilgi evleri `kurumlar` tablosundan gelir (açık, türü `bilgi_evi`); yıl `donemler`den. Yeni yıl boş başlar.
+- Bilgi evleri `kurumlar` tablosundan gelir (açık, türü `bilgi_evi`); yıl `donemler`den.
 - **Depo herkese açıktır**: gerçek sayılar ve öğretmen adları SQL dosyasına, belgeye ya da koda yazılmaz.
 - **Canlı** (2026-12-23, migration 39_idari_isler, Fettah "Canlıya al"): 2026-2027 verisi Drive tablosundan bir kez aktarıldı
   (kaynakla özet karşılaştırması aynı). Zümre başkanı bütün satırları, öğretmen 0 satır görür; anon okuyamaz.
@@ -2117,6 +2120,9 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **İdari işler ayarlanabilir oldu, panel menüsü sadeleşti** (Fettah'ın isteği; `js/idari.js`, `js/hesap.js`, `js/site.js`,
+  `supabase/40_idari_ayar.sql` canlıda değil): Ayarlar bölümü, bütün bilgi evleri bir arada, grubun programını değiştirme, önceki yıldan
+  kopyalama, uyarıdan düzeltme yerine gitme; iki sıralı panel menüsü, sol menüde İdari işler (6.0, 6.30).
 - **2026-12-24** · **Dijital Dünya 101'in eksik 27 oturumu tamamlandı (1-9 ve 17-34)** (Fettah'ın isteği): her oturumda
   tahta sunumu (10 slayt), video, öğrenci sayfası, sitede çalışan atölye, konu kontrolü, defter metni, 60 dakikalık
   plan ve Oyun Atölyesi'nde hazır oyun. 34 oturumun tartışma soruları eklendi. Öğretmen notları ile sınav soruları depoda değildir; gizli dosyadan
