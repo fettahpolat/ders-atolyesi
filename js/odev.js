@@ -27,11 +27,11 @@ function initOdevler() {
       sec(sb.from('subeler').select('id, ad, ders_id, kurum_id').eq('ogretmen_id', P.id).order('ad')),
       sec(sb.from('dersler').select('id, ad')).catch(function () { return []; }),
       sec(sb.from('kurumlar').select('id, ad')).catch(function () { return []; }),
-      daModuller(sb)
+      daModuller(sb), daKurumGetir(P)
     ]).then(function (a) {
-      V.subeler = a[0]; V.dersler = a[1]; V.kurumlar = a[2];
+      V.subeler = daKurumSuz(a[4], P, a[0], S.sube); // sol menüdeki kurum (50) V.dersler = a[1]; V.kurumlar = a[2];
       if (!daModulAcik(a[3], 'odev')) { bilgi('Ödev modülü şu an kapalı (panelden açılabilir).'); return; }
-      if (!V.subeler.length) { bilgi('Henüz şuben yok. Şube alınca öğrencilerine buradan ödev verebilirsin.'); return; }
+      if (!V.subeler.length) { bilgi(a[4].id ? 'Bu kurumda henüz şuben yok. Başka kurumunu sol menüden seçebilirsin.' : 'Henüz şuben yok. Şube alınca öğrencilerine buradan ödev verebilirsin.'); return; }
       if (!V.subeler.some(function (x) { return x.id === S.sube; })) S.sube = V.subeler[0].id;
       return yukle();
     });

@@ -140,9 +140,11 @@ function initSinif() {
       sec(sb.from('ogretmen_ders').select('ders_id, durum').eq('ogretmen_id', P.id).eq('durum', 'onaylandi')),
       subQ,
       sec(sb.from('kurumlar').select('id, ad, aktif').order('ad')).catch(function () { return []; }),
-      sec(sb.from('kurum_uyeleri').select('kurum_id').eq('kisi_id', P.id).eq('gorev', 'ogretmen')).catch(function () { return []; })
+      sec(sb.from('kurum_uyeleri').select('kurum_id').eq('kisi_id', P.id).eq('gorev', 'ogretmen')).catch(function () { return []; }),
+      daKurumGetir(P) // sol menüdeki kurum (50)
     ]).then(function (a) {
-      V.dersler = a[0]; V.benimDers = a[1].map(function (x) { return x.ders_id; }); V.subeler = a[2];
+      a[2] = daKurumSuz(a[5], P, a[2], urlUygulandi ? '' : URLP.get('sube'));
+      V.kurumSec = a[5].id; V.dersler = a[0]; V.benimDers = a[1].map(function (x) { return x.ders_id; }); V.subeler = a[2];
       V.kurumlar = a[3]; V.benimKurum = a[4].map(function (x) { return x.kurum_id; }).filter(function (x, i, l) { return l.indexOf(x) === i; });
       var dIds = V.benimDers.slice();
       V.subeler.forEach(function (s) { if (dIds.indexOf(s.ders_id) < 0) dIds.push(s.ders_id); });
@@ -280,6 +282,7 @@ function initSinif() {
   function ders(id) { return V.dersler.find(function (d) { return d.id === id; }) || { ad: '?', sinif: '' }; }
   function kurumAd(id) { var k = V.kurumlar.find(function (x) { return x.id === id; }); return k ? k.ad : ''; }
   function cokKurumlu() {
+    if (V.kurumSec) return false; // kurum üstteki satırda yazıyor
     var l = V.benimKurum.slice();
     V.subeler.forEach(function (s) { if (s.kurum_id && l.indexOf(s.kurum_id) < 0) l.push(s.kurum_id); });
     return l.length > 1;
@@ -453,7 +456,7 @@ function initSinif() {
         (s ? subeOzet(s) : '') + '<span class="sb-bosluk"></span>' + (s ? buHaftaDugmeleri(s) : '') + islemMenusu() + '</div></section>');
     }
     if (!V.subeler.length || (S.sekme === 'yeni' && !s)) {
-      h.push('<section class="pkart"><h2>Şubelerim</h2>' + (!V.subeler.length ? '<p class="pbos">Henüz sana atanmış şube yok.</p>' : '') + yeniSubeFormu(acik) + '</section>');
+      h.push('<section class="pkart"><h2>Şubelerim</h2>' + (!V.subeler.length ? '<p class="pbos">' + (V.kurumSec ? hx(kurumAd(V.kurumSec)) + ' kurumunda henüz şuben yok. Başka kurumunu sol menüden seçebilirsin.' : 'Henüz sana atanmış şube yok.') + '</p>' : '') + yeniSubeFormu(acik) + '</section>');
     } else if (s) {
       var sekL = sekmeListesi();
       if (!sekL.some(function (t) { return t[0] === S.sekme; })) S.sekme = 'ogr';
@@ -1782,8 +1785,11 @@ function initRapor() {
       sec(sb.from('subeler').select('id, ders_id, ogretmen_id, ad, guncel_oturum_id, baslangic, kurum_id').order('ad')),
       sec(sb.from('profiller').select('id, ad_soyad, eposta')),
       sec(sb.from('kurumlar').select('id, ad').order('ad')).catch(function () { return []; }),
-      sec(sb.from('kurum_uyeleri').select('kurum_id, gorev').eq('kisi_id', GERCEK.id).eq('gorev', 'yonetici')).catch(function () { return []; })
+      sec(sb.from('kurum_uyeleri').select('kurum_id, gorev').eq('kisi_id', GERCEK.id).eq('gorev', 'yonetici')).catch(function () { return []; }),
+      daKurumGetir(P)
     ]).then(function (a) {
+      a[2] = daKurumSuz(a[6], P, a[2]); // öğretmende sol menüdeki kurum (50)
+      V.kurumSec = a[6].id;
       V.dersler = a[0]; V.oturumlar = a[1]; V.kisiler = a[3]; V.kurumlar = a[4];
       var yk = oniz && daYetki(GERCEK, 'yetki_yonet') ? V.kurumlar.map(function (k) { return k.id; }) : a[5].map(function (u) { return u.kurum_id; });
       var subeler = a[2].filter(function (s) { return s.ders_id && s.ogretmen_id; }); // atanmamış şube raporda yok
@@ -1957,7 +1963,7 @@ function initRapor() {
       (V.subeler.length ? '<div class="ad-duzen">' + filtre + '</div>' : '') + '</section>');
 
     if (!V.subeler.length) {
-      h.push('<section class="pkart"><p class="pbos">Henüz şube yok. Öğretmenler “Sınıflarım” sayfasından şube açıp yoklama aldıkça burası dolar.</p></section>');
+      h.push('<section class="pkart"><p class="pbos">' + (V.kurumSec ? 'Bu kurumda henüz şuben yok. Başka kurumunu sol menüden seçebilirsin.' : 'Henüz şube yok. Öğretmenler “Sınıflarım” sayfasından şube açıp yoklama aldıkça burası dolar.') + '</p></section>');
     } else {
       var kp = yuzde(R.var, R.isaret), bp = yuzde(R.bil, R.deg);
       h.push('<section class="pkart"><div class="psay">' +
