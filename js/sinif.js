@@ -982,7 +982,7 @@ function initSinif() {
     var kMap = {}; k.forEach(function (o) { kMap[o.id] = o; });
     var tum = (V.projeler || []).filter(function (p) { return p.sube_id === S.sube; });
     var liste = tum.filter(function (p) {
-      return (!S.prOgr || p.ogrenci_id === S.prOgr || ortagi(V.ortaklar, p.id) === S.prOgr) && (!S.prOt || p.oturum_id === S.prOt);
+      return (!S.prOgr || p.ogrenci_id === S.prOgr || ((V.ortaklar[p.id] || {}).durum !== 'reddedildi' && (V.ortaklar[p.id] || {}).ogrenci_id === S.prOgr)) && (!S.prOt || p.oturum_id === S.prOt);
     });
     var filtre = '<div class="ad-duzen" style="margin-bottom:12px">' +
       '<select id="pr-ogr" aria-label="Öğrenciye göre süz"><option value="">Bütün öğrenciler</option>' + ogr.map(function (o) {
