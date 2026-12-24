@@ -1453,11 +1453,11 @@ adım adım öğrenci sayfası bu işin dışında.
   yetkisi olana görünür, `subeler.html`'e gider (4.5).
   Okunmamış mesaj sayısı `daYanSayGetir` ile (öğretmen `ogt_mesaj_ozet`,
   öğrenci `ogr_mesaj_okunmamis`); aynı sayı üst çubuktaki zilde (6.7). Çıkış menünün altındadır.
-  Telefonda (≤900 px) menü gizlenir, üst çubuktaki ☰ ile kayarak açılır.
+  Telefonda (≤900 px) menü gizlenir, üst çubuktaki ⋮ ile kayarak açılır.
 - **Menüyü aç/kapat** (2026-12-23, Fettah: "sol menü açılıp kapanmayı da ekle"; `daYanAcKapa`, `daYanDurum`): üst çubuğun
-  solundaki ☰ artık bilgisayarda da var. Geniş ekranda (≥901 px) `body.yan-kapali` menüyü tamamen gizler; düğme
-  "☰ Menü" yazısıyla kalır, logo ve site adı üst çubuğa gelir, içerik boşalan yeri kullanır. Seçim bu tarayıcıda
-  `localStorage.da_yan_kapali = '1'` olarak saklanır ve menülü bütün sayfalarda geçerlidir; başlangıçta menü açıktır.
+  solundaki ⋮ bilgisayarda da var. Geniş ekranda (≥901 px) `body.yan-kapali` menüyü tamamen gizler; düğme
+  "⋮ Menü" yazısıyla kalır, logo ve site adı üst çubuğa gelir, içerik boşalan yeri kullanır. **Her sayfa menü kapalı
+  başlar** (2026-12-24), seçim saklanmaz.
   Menü kapalıyken içinde Scratch düzenleyicisi (`.tw-frame`) olan sayfada `.wrap` 1280 px sınırına takılmaz, bütün
   genişliğe yayılır (`scratch.html`, portfolyo Atölye). Telefonda (≤900 px) `body.yan-acik` eskisi gibi çalışır, saklanmaz.
 - **Kural**: sayfanın genel gezinmesi yalnız sol menüde; sayfaya özel
@@ -2192,6 +2192,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Sol menü kapalı başlar, düğmesi üç nokta** (Fettah'ın isteği; `js/site.js`, `css/site.css`, `js/ogrenci.js`):
+  her sayfada menü ⋮ ile açılır (6.10). Öğrenci giriş ekranından "KVKK Korumalı" yazısı kalktı.
 - **2026-12-24** · **Açık oturum kapatma, sesli mesaj ve arama, filtre, sohbet yasağı** (Fettah'ın isteği; `supabase/47_sohbet_ses_oturum.sql`, `js/ses.js`):
   öğretmen açık kalan oturumu kapatır, arkadaş sohbetini şube şube ve öğrenci öğrenci açıp kapatır (6.33).
 - **2026-12-24** · **Öğrencinin Profilim sekmesi** (Fettah'ın isteği; `supabase/46_ogrenci_profilim.sql`, `js/ogrenci.js`, `js/kirp.js`): fotoğraf yükler,

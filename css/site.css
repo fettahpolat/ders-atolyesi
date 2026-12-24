@@ -1026,6 +1026,7 @@ body.yanli{padding-left:248px}
 .yan-kim small{font-size:11.5px;color:#9fb3c8}
 .yan-ac{display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:14px;font-weight:600;background:none;border:1px solid var(--line2);border-radius:6px;width:38px;height:38px;padding:0;cursor:pointer;color:var(--ink);flex:none}
 .yan-ac svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block;flex:none}
+.yan-ac svg{stroke-width:4}
 .yan-ac:hover{border-color:var(--marka);color:var(--marka)}
 .yan-ac span{display:none}
 .yan-ort{display:none}
