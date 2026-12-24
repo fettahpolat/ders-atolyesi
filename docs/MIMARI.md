@@ -132,6 +132,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `supabase/44_ortak_proje_hemen.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak proje onay beklerken de arkadaşın portfolyosunda görünür: `proje_ortagi_mi`, `ortak_bilgisi` (6.26) |
 | `supabase/45_ortak_duzenle_sil.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak projeyi iki öğrenci de düzenler; silmek öğretmen izniyle: `proje_silme_istekleri` tablosu ve RPC'leri, `ogrenci_projeleri.surum` ve `duzenleyen` (6.26). 09, 37 ya da 44 yeniden çalışırsa ardından bu da çalışmalı |
+| `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
+| `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
 | `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
 | `supabase/39_idari_isler.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
@@ -391,6 +393,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `konu_islendi` | İşledim tiki (30): şube × konu (`oturum_id` ya da `hafta_anahtar`), `isaretleyen`, `zaman`; yoklama ve kazanımdan ayrı. Yalnız RPC |
 | `ornek_dosyalar`, `ornek_konu`, `ornek_izinleri` | Örnek Scratch dosyaları ve indirme izinleri (36): dosya adı + içerik + sha256; konu kodu × dosya; öğrenci × oturum tekil, durum bekliyor/izinli/reddedildi, istek ve yanıt zamanı, `yanitlayan`, `indirme` sayısı. Doğrudan erişim yok, yalnız RPC |
 | `proje_silme_istekleri` | Ortak projeyi silme izni (45): proje (tekil), isteyen öğrenci, durum bekliyor/onayli/reddedildi. Yalnız RPC'lerle okunur ve yazılır; ortaklık biterse satır silinir |
+| `ogrenci_foto` | Öğrencinin profil fotoğrafı (46): 256x256 data URL, en çok 200 KB. Yalnız RPC'lerle; öğrencinin kendisi ve şubenin öğretmeni görür |
 | `proje_ortaklari` | Arkadaşla yapılan proje (37): proje (tekil) × seçilen arkadaş, `sube_id`, durum bekliyor/onayli/reddedildi, istek ve yanıt zamanı, `yanitlayan`. Personel yalnız okur (onaylıyı şubeyi gören, bekleyeni ve reddi şubenin öğretmeni); yazma yalnız RPC |
 | `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` | Oyun atölyesi (38): öğretmenin içeriği (`tur` cift/soru/grup/sira, `icerik` JSON, `surum` içerik değişince artar, `aktif` false = silindi); içerik × şube (tekil; açık oyunlar, son gün, aktif); öğrencinin her oynayışı (oyun, ilk denemede doğru, toplam, süre, yanlış maddelerin sırası, hafızada hamle). Doğrudan erişim yok, yalnız RPC |
 | `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
@@ -2039,6 +2042,17 @@ adı bu listeden seçtirir (`js/idari.js` `ogretmenler`), elle ad yazılmaz.
   çalıştırılırsa ardından 41 de çalıştırılmalıdır.
 - Yerel deneme: 01–41 sırayla kuruldu, 41 iki kez çalıştı; yetki, engel, birleştirme ve silme kuralları denendi, anon çağıramaz.
 
+### 6.32 Öğrencinin Profilim sekmesi (46, `js/ogrenci.js`, `js/kirp.js`)
+
+Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf kodu ve PIN görünsün; yalnız fotoğrafını ve PIN'ini değiştirsin.
+
+- `portfolyo.html?sekme=profil`: "👤 Profilim" sekmesi ve sol menünün altındaki ad kutusu açar. Ad soyad ve sınıf kodu salt okunurdur,
+  yazan bir RPC yoktur. PIN gizli gelir, **Göster** ile açılır.
+- **PIN**: tam 4 rakam; dördü aynı olan, 0123, 1234 ve 4321 kabul edilmez. Değişince öğrencinin başka bilgisayarlardaki oturumları kapanır.
+  Öğretmen yeni PIN'i Sınıflarım'da ve Şubeler'de görür, değiştirebilir; basılmış giriş kartı eski PIN'i gösterir.
+- **Fotoğraf**: tarayıcıda kırpılıp 256x256 JPEG olur. Profilim'de ve Scratch Sayfam'da görünür; arkadaşları görmez. Öğretmen "Profilini aç"
+  görünümünde Profilim'den fotoğrafı kaldırabilir (bu görünümde yazan tek işlem budur).
+
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
@@ -2159,6 +2173,8 @@ adı bu listeden seçtirir (`js/idari.js` `ogretmenler`), elle ad yazılmaz.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Öğrencinin Profilim sekmesi** (Fettah'ın isteği; `supabase/46_ogrenci_profilim.sql`, `js/ogrenci.js`, `js/kirp.js`): fotoğraf yükler,
+  PIN'ini değiştirir; ad soyad ve sınıf kodu salt okunur (6.32).
 - **2026-12-24** · **Ortak projede iki öğrenci de düzenler, silmek izinle** (Fettah'ın isteği; `supabase/45_ortak_duzenle_sil.sql`, `js/ortak.js`,
   `js/ogrenci.js`, `js/site.js`): aynı anda çalışırlarsa kimse diğerinin işini ezmez (6.26).
 - **2026-12-24** · **Telefonda öğrenci sekmeleri** (`css/site.css`): sıkışıp okunmayan üst sekmeler ikişerli dizilir (`.psekme`, 640 px ve altı).

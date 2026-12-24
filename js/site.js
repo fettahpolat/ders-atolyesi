@@ -534,7 +534,7 @@ function daYanCiz() {
     }
   } else if (kim === 'ogrenci') {
     h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' },
-        { href: 'portfolyo.html', ad: 'Portfolyom', ik: 'kisi', esle: /^portfolyo\.html(?!.*sekme=(mesaj|atolye|odev|scratch))/ },
+        { href: 'portfolyo.html', ad: 'Portfolyom', ik: 'kisi', esle: /^portfolyo\.html(?!.*sekme=(mesaj|atolye|odev|scratch|profil))/ },
         { href: 'portfolyo.html?sekme=mesaj', ad: 'Öğretmenime yaz', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^portfolyo\.html.*sekme=mesaj/ },
         { href: 'portfolyo.html?sekme=odev', ad: 'Ödevlerim', ik: 'odev', esle: /^portfolyo\.html.*sekme=odev/ },
         { href: 'portfolyo.html?sekme=atolye', ad: 'Scratch', ik: 'kod', esle: /^portfolyo\.html.*sekme=atolye/ },
@@ -549,9 +549,9 @@ function daYanCiz() {
   var kimAd = kim === 'ogretmen' ? ((DA.gercek && DA.gercek.ad_soyad) || (DA.ben && DA.ben.email) || 'Öğretmen')
     : kim === 'ogrenci' ? ((ozet && ozet.ad) || 'Öğrenci') : '';
   var foto = kim === 'ogretmen' && DA.gercek && /^data:image\/(jpeg|png|webp);base64,/.test(DA.gercek.foto || '') ? '<img class="yan-foto" src="' + DA.gercek.foto + '" alt="">' : daIkon('kisi');
-  var alt = kim === 'ziyaretci' ? '' : '<div class="yan-alt">' + (kim === 'ogretmen' ? '<a class="yan-kim" href="' + kok + 'profil.html" title="Profilim">' : '<div class="yan-kim">') + foto + '<span><b>' + daHx(kimAd) + '</b><small>' +
+  var alt = kim === 'ziyaretci' ? '' : '<div class="yan-alt">' + (kim === 'ogretmen' ? '<a class="yan-kim" href="' + kok + 'profil.html" title="Profilim">' : kim === 'ogrenci' ? '<a class="yan-kim" href="' + kok + 'portfolyo.html?sekme=profil" title="Profilim">' : '<div class="yan-kim">') + foto + '<span><b>' + daHx(kimAd) + '</b><small>' +
     (kim === 'ogretmen' ? (DA.profil && DA.profil._rolAd ? daHx(DA.profil._rolAd) : 'Öğretmen') : (ozet && ozet.kurum ? daHx(ozet.kurum) : 'Öğrenci')) +
-    '</small></span>' + (kim === 'ogretmen' ? '</a>' : '</div>') + (gor ? '<button type="button" class="yan-oge yan-cik" data-yan-cikis="gorunum">' + daIkon('cikis') + '<span>Görünümü kapat</span></button></div>'
+    '</small></span>' + (kim === 'ogretmen' || kim === 'ogrenci' ? '</a>' : '</div>') + (gor ? '<button type="button" class="yan-oge yan-cik" data-yan-cikis="gorunum">' + daIkon('cikis') + '<span>Görünümü kapat</span></button></div>'
       : '<button type="button" class="yan-oge yan-cik" data-yan-cikis="' + kim + '">' + daIkon('cikis') + '<span>Çıkış yap</span></button></div>');
   var limg = document.querySelector('header.top .brand img');
   var yan = document.getElementById('da-yan');
