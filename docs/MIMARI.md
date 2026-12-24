@@ -132,6 +132,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `supabase/44_ortak_proje_hemen.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak proje onay beklerken de arkadaşın portfolyosunda görünür: `proje_ortagi_mi`, `ortak_bilgisi` (6.26) |
 | `supabase/45_ortak_duzenle_sil.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak projeyi iki öğrenci de düzenler; silmek öğretmen izniyle: `proje_silme_istekleri` tablosu ve RPC'leri, `ogrenci_projeleri.surum` ve `duzenleyen` (6.26). 09, 37 ya da 44 yeniden çalışırsa ardından bu da çalışmalı |
+| `supabase/47_sohbet_ses_oturum.sql` | **Henüz canlıda değil** (Fettah'ın onayını bekliyor). Açık oturumu kapatma, sesli mesaj ve arama, küfür filtresi, sohbet yasağı (6.33). 14, 24 ya da 29 yeniden çalışırsa ardından 47 de çalışmalı |
+| `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
@@ -393,6 +395,8 @@ kurum_gor ve kurum_yonet eklendi).
 | `konu_islendi` | İşledim tiki (30): şube × konu (`oturum_id` ya da `hafta_anahtar`), `isaretleyen`, `zaman`; yoklama ve kazanımdan ayrı. Yalnız RPC |
 | `ornek_dosyalar`, `ornek_konu`, `ornek_izinleri` | Örnek Scratch dosyaları ve indirme izinleri (36): dosya adı + içerik + sha256; konu kodu × dosya; öğrenci × oturum tekil, durum bekliyor/izinli/reddedildi, istek ve yanıt zamanı, `yanitlayan`, `indirme` sayısı. Doğrudan erişim yok, yalnız RPC |
 | `proje_silme_istekleri` | Ortak projeyi silme izni (45): proje (tekil), isteyen öğrenci, durum bekliyor/onayli/reddedildi. Yalnız RPC'lerle okunur ve yazılır; ortaklık biterse satır silinir |
+| `sohbet_ayar`, `sohbet_yasaklari` | Şubenin arkadaş sohbeti izinleri; öğrencinin sohbet yasağı (47). Yalnız RPC'lerle |
+| `arkadas_ses`, `sesli_aramalar` | Arkadaşa giden ses kaydı (30 gün); arama kaydı (ses tutulmaz) (47). Yalnız RPC'lerle |
 | `ogrenci_foto` | Öğrencinin profil fotoğrafı (46): 256x256 data URL, en çok 200 KB. Yalnız RPC'lerle; öğrencinin kendisi ve şubenin öğretmeni görür |
 | `proje_ortaklari` | Arkadaşla yapılan proje (37): proje (tekil) × seçilen arkadaş, `sube_id`, durum bekliyor/onayli/reddedildi, istek ve yanıt zamanı, `yanitlayan`. Personel yalnız okur (onaylıyı şubeyi gören, bekleyeni ve reddi şubenin öğretmeni); yazma yalnız RPC |
 | `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` | Oyun atölyesi (38): öğretmenin içeriği (`tur` cift/soru/grup/sira, `icerik` JSON, `surum` içerik değişince artar, `aktif` false = silindi); içerik × şube (tekil; açık oyunlar, son gün, aktif); öğrencinin her oynayışı (oyun, ilk denemede doğru, toplam, süre, yanlış maddelerin sırası, hafızada hamle). Doğrudan erişim yok, yalnız RPC |
@@ -2053,6 +2057,21 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - **Fotoğraf**: tarayıcıda kırpılıp 256x256 JPEG olur. Profilim'de ve Scratch Sayfam'da görünür; arkadaşları görmez. Öğretmen "Profilini aç"
   görünümünde Profilim'den fotoğrafı kaldırabilir (bu görünümde yazan tek işlem budur).
 
+### 6.33 Açık oturum, sesli sohbet, filtre ve yasak (47, `js/ses.js`, `js/ogrenci.js`, `js/mesaj.js`, `js/hesap.js`)
+
+- **Açık oturumlar**: panelde Mesajlar → "Oturumu açık öğrenciler" (`ogt_acik_oturumlar`). Yeşil sitede, gri sayfayı kapatmış ama çıkmamış.
+  ✕ bir öğrencinin, "Hepsini kapat" şubenin oturumlarını siler (`ogt_oturum_kapat`). Öğrencinin sayfası bir sonraki nabızda
+  (en geç bir dakika) `ok: false` alır ve `portfolyo.html?kapandi=1`e gider. Kapsam 29'daki çevrimiçi listesiyle aynı.
+- **Sohbet yönetimi** (`mesajlar.html?yonet=1`): şubenin öğretmeni ve zümre başkanı yazışma, sesli mesaj ve sesli aramayı ayrı ayrı açar.
+  **Ses ve arama kapalı başlar**, çünkü konuşulan söz süzülemez. Buradan yasak konur, kaldırılır, süren arama bitirilir.
+- **Yasak**: yalnız arkadaş sohbetini kapatır, öğretmene yazma açık kalır. 24 saatte 3 kaba söz denemesi 24 saat kendiliğinden yasaklar (sayı ayarlanır, 0 kapalı).
+- **Filtre**: 29'daki liste genişledi; `s*k`, `amk!` gibi yazımlar ve şubeye özel sözler de yakalanır. `metin_sade` hızlandı (boşluksuz 2000 harf 7 saniye sürüyordu, şimdi birkaç milisaniye).
+- **Sesli mesaj**: en çok 60 saniye, günde 30. Arkadaşa giden 30 gün sonra dinlenemez ve silinir. Öğretmenle yazışmada dosya olarak gider (`sesli-mesaj-12sn.webm`).
+- **Sesli arama**: WebRTC, iki tarayıcı arasında doğrudan; kaydedilmez. Bağlantı bilgisi `ogr_arama_*` ile taşınır, arama bitince silinir. En çok 10 dakika,
+  yalnız aynı şube. Yalnız STUN var (`stun.cloudflare.com`), aktarma (TURN) sunucusu yok: bazı kısıtlı ağlarda arama kurulamaz.
+  Gelen arama yalnız `portfolyo.html` açıkken çalar.
+- **Bildirme**: öğrenci gelen mesajı öğretmenine bildirir; öğretmen yalnız bildirilen mesajı görür, dinler, kaldırır. Diğerlerini yine yalnız zümre başkanı görür.
+
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
@@ -2173,6 +2192,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Açık oturum kapatma, sesli mesaj ve arama, filtre, sohbet yasağı** (Fettah'ın isteği; `supabase/47_sohbet_ses_oturum.sql`, `js/ses.js`):
+  öğretmen açık kalan oturumu kapatır, arkadaş sohbetini şube şube ve öğrenci öğrenci açıp kapatır (6.33).
 - **2026-12-24** · **Öğrencinin Profilim sekmesi** (Fettah'ın isteği; `supabase/46_ogrenci_profilim.sql`, `js/ogrenci.js`, `js/kirp.js`): fotoğraf yükler,
   PIN'ini değiştirir; ad soyad ve sınıf kodu salt okunur (6.32).
 - **2026-12-24** · **Ortak projede iki öğrenci de düzenler, silmek izinle** (Fettah'ın isteği; `supabase/45_ortak_duzenle_sil.sql`, `js/ortak.js`,
