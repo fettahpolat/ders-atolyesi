@@ -3,6 +3,7 @@
 Herkese açık depodadır: konu sınavı (Kahoot) sorusu ya da öğretmen notundan alınmış soru buraya yazılmaz.
 Her paket: kod, başlık, dersler (ders kodları; "genel" her derste görünür), ilgili oturumlar, tür ve içerik.
 Biçim js/oyun-motor.js ve SQL 38 oyun_icerik ile aynıdır; denetle() derlemede aynı kuralları uygular."""
+import dd_kur
 
 
 def cift(*l):
@@ -287,7 +288,17 @@ PAKETLER = [
         ("Aynı adımı birçok kez yapmaya ne denir?", "Tekrar (döngü)", "Silme", "Kopya", "Yazdırma"),
         ("\"Yağmur yağıyorsa şemsiye al\" cümlesi neyi gösterir?", "Koşulu", "Tekrarı", "Sesi", "Rengi"),
     )),
+    # ---------------------------------------------------------------- Dijital Dünya 12-14 (diğerleri dd_kur.oyun_paketleri)
+    ("yz-ile-uretmek", "Yapay zekâ ile resim ve hikâye", ["dijital"], ["dijital-12", "dijital-13", "dijital-14"], cift(
+        ("Öneri sistemi", "Beğendiklerine bakıp sana yeni video önerir"),
+        ("Komut", "Yapay zekâya ne istediğini anlatan yazı"),
+        ("Ayrıntı", "Resmin aklındakine benzemesini sağlar"),
+        ("Taslak", "Üzerinde değişiklik yapacağın ilk hâl"),
+        ("Yazar", "Hikâyeye son kararı veren kişi"),
+        ("Etiket", "Resmin neyle yapıldığını dürüstçe söyler"),
+    )),
 ]
+PAKETLER += dd_kur.oyun_paketleri()
 
 
 def denetle():

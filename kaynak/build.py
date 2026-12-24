@@ -6,6 +6,7 @@ import oyun_data
 import robotik_akademi_data as rad
 from data import SITE, COURSES, STATUS, SESSIONS, STUDENT
 from anlama_data import ANLAMA
+from dd_kur import DD
 
 OUT = "out"
 # Ogretmen notlarinin SQL dosyasi buraya yazilir (herkese acik depoya girmez).
@@ -357,7 +358,7 @@ def slide_html(s):
 </div>"""
     if s["kind"] == "gunluk":
         return f"""<div class="sl sl-gunluk">
-  <span class="kno">Tasarım Günlüğü</span>
+  <span class="kno">{esc(s.get("ad", "Tasarım Günlüğü"))}</span>
   <p class="qbig">{esc(s['question'])}</p>
   <p class="note">{esc(s['closing'])}</p>
 </div>"""
@@ -1012,6 +1013,17 @@ def flow120_html(d):
   </section>
 """
 
+def plan60_html(d):
+    """Dijital Dünya: müfredatın dört aşamalı 60 dakikalık düzeni (dd_kur.plan60)."""
+    if not d.get("plan60"):
+        return ""
+    cards = "".join(f'<div class="f120-card"><b>{esc(st)}</b><p>{esc(ds)}</p></div>' for st, ds in d["plan60"])
+    return f"""<section class="panel">
+    <h3>60 dakikalık ders planı</h3>
+    <div class="flow120 dort">{cards}</div>
+  </section>
+"""
+
 def extra_boxes_html(d):
     out = ""
     if d.get("challenge") or d.get("debug_tip"):
@@ -1154,7 +1166,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{plan60_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -1198,7 +1210,7 @@ def slide_label(s):
     if k == "gorev": return f"Görev {s['no']}: {s['title']}"
     if k == "video": return "Video: " + s["title"]
     if k == "kontrol": return "Kontrol listesi"
-    if k == "gunluk": return "Tasarım günlüğü"
+    if k == "gunluk": return s.get("ad", "Tasarım günlüğü")
     return k
 
 # ------------------------------------------------------------------ OGRENCI ADIM ADIM
@@ -2566,6 +2578,94 @@ def build_robotik_yeni_session(sv, w):
 
 # ------------------------------------------------------------------ URET
 
+# --- Dijital Dünya 1-9 ve 17-34 atölyeleri: tek motor (js/dd-atolye.js), içerik dijital_*_data.py "oyun" ---
+DD_CSS = """
+<style>
+.dd-sek{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dd-sek button{font:inherit;font-size:17px;font-weight:700;padding:10px 16px 10px 10px;border-radius:999px;border:2px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.dd-sek i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:15px}
+.dd-sek .on{border-color:var(--ac);background:var(--acs)}
+.dd-sek .ok i{background:#16a34a;color:#fff}
+.dd-soru{font-size:21px;font-weight:700;margin:0 0 16px}
+.dd-kart{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:22px 18px;font-size:24px;font-weight:700;line-height:1.35;margin:0 auto 18px;max-width:600px}
+.dd-raf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px;text-align:left}
+.dd-raf>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dd-raf b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.dd-et{display:inline-block;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:2px 8px;margin:2px;font-size:14px}
+.dd-sira{text-align:left;max-width:560px;margin:0 auto 14px;padding-left:28px;font-size:19px}
+.dd-sira li{background:#dcfce7;border-radius:10px;padding:8px 12px;margin:6px 0}
+.dd-d{color:#16a34a;font-weight:700}.dd-y{color:#dc2626;font-weight:700}
+.dd-yaz{margin:16px 0 6px}
+.dd-yaz p{margin:4px 0;overflow-wrap:anywhere}
+.dd-dolu{background:var(--acs);border-radius:6px;padding:0 6px;font-weight:700}
+.dd-bos{color:var(--mut)}
+.dd-liste{list-style:none;padding:0;margin:0 auto 12px;max-width:600px;text-align:left}
+.dd-liste label{display:flex;gap:12px;align-items:center;font-size:19px;background:#fff;border:2px solid var(--line2);border-radius:12px;padding:11px 14px;margin:8px 0;cursor:pointer}
+.dd-liste input{width:24px;height:24px;flex:none;accent-color:#16a34a}
+.dd-lab{display:grid;max-width:620px;margin:0 auto;border:3px solid var(--ink);border-radius:10px;overflow:hidden;touch-action:none;user-select:none;cursor:crosshair}
+.dd-lab i{aspect-ratio:1;display:grid;place-items:center;font-style:normal;font-size:22px;background:#fff}
+.dd-lab .d{background:#334155}.dd-lab .s{background:#16a34a}.dd-lab .e{background:#fecaca}.dd-lab .g{background:#bbf7d0}
+.dd-lab.acik .s{box-shadow:inset 0 0 0 4px #fff}
+.dd-gok{position:relative;height:340px;background:linear-gradient(#e0f2fe,#fff);border:3px solid var(--ink);border-radius:14px;overflow:hidden;margin:10px 0 16px}
+.dd-harf{position:absolute;font-size:44px;line-height:1;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 14px}
+.dd-harf.yan{border-color:#dc2626;color:#dc2626}
+.dd-orta{text-align:center}
+.dd-olc{list-style:none;padding:0;margin:12px auto;max-width:600px;text-align:left;font-size:18px}
+.dd-olc li{padding:7px 12px;border-radius:10px;margin:6px 0;background:#f3f4f6}
+.dd-olc .v{background:#dcfce7}.dd-olc .yk{background:#fee2e2}
+.dd-say>div{display:flex;align-items:center;gap:10px;font-size:19px;background:#f0fdf4;border-radius:12px;padding:8px 12px;margin:6px 0;text-align:left}
+.dd-say>.ek{background:#eef2ff}
+.dd-say span{flex:1}.dd-say b{width:76px;text-align:center}
+.dd-say button{font:inherit;font-size:24px;font-weight:800;line-height:1;width:46px;height:46px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer}
+.dd-iki{display:flex;height:42px;border-radius:12px;overflow:hidden;margin:14px 0;font-weight:700;font-size:16px;line-height:42px;border:2px solid var(--ink)}
+.dd-iki span{background:#c7d2fe;overflow:hidden;white-space:nowrap}.dd-iki i{background:#bbf7d0;font-style:normal;overflow:hidden;white-space:nowrap}
+.dd-tah{width:100%;max-width:600px}
+.dd-tas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.dd-tas .rrow{grid-template-columns:1fr;gap:4px;margin:0 0 10px}
+.dd-tas .rchip{font-size:16px;padding:6px 11px}
+.dd-onz{border:4px solid var(--ink);border-radius:8px;aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;overflow:hidden;box-sizing:border-box;width:100%}
+.dd-onz.af{aspect-ratio:3/4}
+.dd-kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.dd-syf{position:relative;border:3px solid var(--ink);border-radius:6px 14px 14px 6px;aspect-ratio:3/4;padding:14px 12px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;overflow:hidden}
+.dd-syf .r{font-size:64px;line-height:1.1}
+.dd-syf p{margin:0;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.dd-syf .kp{font-size:21px;font-weight:800;font-family:var(--serif)}
+.dd-syf small{position:absolute;bottom:6px;font-size:13px;opacity:.7}
+.dd-tek{max-width:250px;margin:0 auto 14px}
+.dd-emo .rchip{font-size:24px;padding:4px 10px}
+.dd-renk{width:46px;height:40px}
+.dd-per{background:#111;color:#fff;border-radius:14px;padding:24px 12px;margin-bottom:14px;min-height:150px}
+.dd-per span{font-size:72px;line-height:1.1}.dd-per p{margin:8px 0 0;font-size:20px}
+.dd-zc{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px}
+.dd-zc button{font:inherit;min-width:86px;border:2px solid var(--ink);border-radius:8px;background:#e0f2fe;padding:8px 4px;cursor:pointer}
+.dd-zc span{font-size:28px;display:block}.dd-zc small{font-size:13px;line-height:1.25;display:block}
+.dd-zc .kes{background:#fee2e2;border-style:dashed;opacity:.6;text-decoration:line-through}
+.dd-son{text-align:center}
+.mstage a.btn{align-self:center}
+@media (max-width:640px){.dd-tas{grid-template-columns:1fr}.mstage{padding:18px 14px}.dd-kart{font-size:20px}}
+@media print{.dd-sek,.dd-soru,.rrow,.rnote,textarea,.mstage input{display:none!important}}
+</style>"""
+
+def build_dd_atolye(no):
+    """Dijital Dünya oturum atölyesi. Bölümler #dd-veri JSON'undan çizilir; sunucuya bir şey gitmez."""
+    c = COURSES["dijital"]
+    d = DD[no]
+    ad = d["atolye"]
+    veri = json.dumps(d["oyun"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    body = f"""{header(0, [(c['title'], 'dijital.html'), (f"Oturum {no}", f'dijital-{no}.html'), (ad, None)])}
+<main class="wrap mo" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+  <span class="cgrade">{esc(c['grade'])} · Oturum {no} · Atölye</span>
+  <h1>{esc(ad)}</h1>
+  <p class="lead">{esc(d['ogrenci'][1])}</p>
+  <div id="dd"></div>
+  <script type="application/json" id="dd-veri">{veri}</script>
+</main>
+{FOOT}"""
+    return page(ad, body, extra_head=search_meta(
+        f"4. sınıf Dijital Dünya {no}. oturum atölyesi: " + ", ".join(b["b"] for b in d["oyun"]) +
+        ". Tarayıcıda çalışır, hesap gerekmez, yazılanlar kaydedilmez.")
+        + "\n" + MAKINE_CSS + "\n" + OYUN12_CSS + YZ_CSS + DD_CSS, script='<script src="js/dd-atolye.js"></script>')
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     files = {"index.html": build_index()}
@@ -2592,6 +2692,8 @@ def main():
     files["komut-ustasi.html"] = build_komut()
     files["dogru-mu.html"] = build_dogru()
     files["yz-avi.html"] = build_avi()
+    for no in DD:
+        files[f"atolye-dijital-{no}.html"] = build_dd_atolye(no)
     files["giris.html"] = build_giris()
     files["panel.html"] = build_panel()
     files["sinif.html"] = build_sinif()
@@ -2634,7 +2736,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

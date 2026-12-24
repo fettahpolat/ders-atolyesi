@@ -3559,3 +3559,6 @@ ANLAMA["tasarim-9"] = [
         "n": "Detay da denir."},
   "adim": [7, 8, 9, 10]},
 ]
+
+from dd_kur import anlama_ekle  # Dijital Dünya 1-9 ve 17-34 (dijital_*_data.py, "anlama")
+anlama_ekle(ANLAMA)

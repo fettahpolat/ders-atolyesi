@@ -2044,6 +2044,11 @@ tr.kaldirildi td{color:var(--mut)}
 .ortak-kutu .ornek-hata{margin:0}
 #ortak-yer:not(:empty){margin-bottom:12px}
 
+/* Resimsiz görev slaydı: adımlar dar sütuna sıkışmaz */
+.sl-gorev .krow.one{max-width:min(100%,1000px)}
+/* 60 dakikalık plan: dört aşama yan yana */
+@media(min-width:1000px){.flow120.dort{grid-template-columns:repeat(4,1fr)}}
+
 /* Sıfırdan Zirveye kitabı (kitap.html, 6.29) */
 .kitap-ust{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:32px;align-items:center;margin:24px 0 36px}
 .kitap-ust img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #cbd5e1}

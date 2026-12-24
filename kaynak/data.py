@@ -1577,6 +1577,9 @@ register_robotik(COURSES, SESSIONS, STUDENT)
 from dijital_yz_data import register_dijital_yz
 register_dijital_yz(SESSIONS, STUDENT, _ekran)
 
+from dd_kur import register_dijital  # Dijital Dünya 1-9 ve 17-34 + bütün oturumların tartışma soruları
+register_dijital(SESSIONS, STUDENT, COURSES)
+
 from tasarim_data import register_tasarim
 register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust)
 

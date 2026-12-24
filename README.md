@@ -31,6 +31,7 @@ ogrenci-<ders>-<no>.html öğrenci adım adım sayfası
 kitap.html              “Sıfırdan Zirveye” kitabı (bilgisayar, algoritma, Scratch)
 ogretmen.html           öğretmen notları (girişli öğretmenler)
 defter.html             tüm oturumların sınıf defteri metinleri
+atolye-dijital-<no>.html Dijital Dünya atölye sayfaları (1-9 ve 17-34; hesap ve internet servisi gerekmez)
 makineye-ogret.html     Dijital Dünya 11 için yedek sınıf oyunu
 cizimi-tahmin.html      Dijital Dünya 11 çizim tahmin oyunu (internet gerekmez)
 assets/robotik/         aktif müfredat varlıkları (örnek .sb2/.sb3 dosyaları veritabanında, MIMARI 6.25); varliklar/hafta05..13 SVG dekor/kukla paketleri

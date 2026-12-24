@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sözleşme Masası · Ders Atölyesi</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=a57c6d58">
+<meta name="claude:search" content="4. sınıf Dijital Dünya 29. oturum atölyesi: Yıldan Hatırla, İyi Madde mi?, Maddem. Tarayıcıda çalışır, hesap gerekmez, yazılanlar kaydedilmez.">
+<style>
+.mo{max-width:760px;margin:0 auto}
+.mo h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,42px);margin:6px 0 8px;letter-spacing:-.5px}
+.mo .lead{font-size:19px;color:var(--ink2);margin:0 0 22px}
+.mstage{background:var(--card);border:2px solid var(--ac);border-radius:18px;padding:26px;text-align:center}
+.mstep{font-size:14px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ac)}
+.memo{font-size:min(26vh,150px);line-height:1.1;margin:8px 0 2px}
+.mname{font-size:24px;font-weight:700;margin-bottom:18px}
+.mq{font-size:20px;margin:0 0 16px}
+.mbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mbtns button{font:inherit;font-size:21px;font-weight:700;padding:14px 26px;border-radius:14px;border:2px solid var(--ink);background:#fff;cursor:pointer;min-width:190px}
+.mbtns button.yes{background:#dcfce7;border-color:#16a34a}
+.mbtns button.no{background:#fee2e2;border-color:#dc2626}
+.mbtns button.go{background:var(--ink);color:#fff}
+.mguess{display:inline-block;font-size:24px;font-weight:800;padding:10px 20px;border-radius:12px;background:var(--acs);margin:0 0 16px}
+.mbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:18px 0 0}
+.mbar span{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;text-align:left}
+.mcol{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:62px}
+.mcol b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.mcol div{font-size:30px;letter-spacing:4px}
+.mscore{font-size:min(14vh,84px);font-weight:800;color:var(--ac);line-height:1;margin:6px 0}
+.mtip{font-size:18px;color:var(--ink2);margin:14px auto 20px;max-width:560px}
+</style>
+<style>
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 4px}
+.ov{font:inherit;text-align:left;background:#fff;border:2px solid var(--line2);border-radius:14px;padding:0;cursor:pointer;overflow:hidden;position:relative}
+.ov .ok{display:block;font-size:46px;line-height:1;text-align:center;padding:18px 0 12px;background:var(--paper)}
+.ov .ot{display:block;font-size:15px;font-weight:700;padding:8px 10px 10px;line-height:1.25;color:var(--ink)}
+.ov.izl{border-color:var(--ac);background:var(--acs)}
+.ov.izl::after{content:"izledin";position:absolute;top:6px;right:6px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.ov.oner{border-color:#16a34a;border-width:3px}
+.ov:disabled{cursor:default;opacity:.55}
+.ovcount{font-size:20px;font-weight:700;margin:4px 0 0}
+.ovwhy{background:var(--acs);border-radius:14px;padding:14px 16px;font-size:19px;margin:14px 0 6px;text-align:left}
+.ovbars{max-width:460px;margin:14px auto 0;text-align:left}
+.ovbar{display:grid;grid-template-columns:120px 1fr 28px;gap:10px;align-items:center;font-size:17px;margin:6px 0}
+.ovbar .mbar{margin:0}
+.ovbar b{text-align:right}
+.ovnote{font-size:18px;color:#b45309;font-weight:700;margin:12px 0 0}
+.avfb{border-radius:14px;padding:14px 16px;font-size:19px;margin:6px auto 16px;max-width:560px;text-align:left}
+.avfb.d{background:#dcfce7}
+.avfb.y{background:#fee2e2}
+.avlist{text-align:left;max-width:560px;margin:16px auto 0;font-size:18px}
+.avlist li{margin:4px 0}
+.avpaper{border:2px dashed var(--ac);border-radius:14px;padding:12px 16px;max-width:560px;margin:18px auto 0;text-align:left;font-size:18px}
+</style>
+<style>
+.rrow{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;text-align:left;margin:8px 0}
+.rrow>b{font-size:15px;color:var(--ac);letter-spacing:.4px}
+.rchips{display:flex;flex-wrap:wrap;gap:8px}
+.rchip{font:inherit;font-size:18px;font-weight:700;padding:9px 16px;border-radius:12px;border:2px solid var(--line2);background:#fff;cursor:pointer}
+.rchip.on{border-color:var(--ac);background:var(--acs)}
+.rnote{font-size:16px;color:var(--mut);margin:10px 0}
+.rtarif{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:19px;text-align:left;margin:8px 0 12px}
+.rtarif .rtl{font-size:14px;color:var(--mut);font-weight:700}
+.rtarif .s{font-weight:700}
+.rtarif .m{font-weight:700;color:#c2410c}
+.rtarif small{font-size:15px;color:var(--mut)}
+.rcanvas svg{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.hstory{text-align:left;font-size:21px;line-height:1.7;background:#fff;border:2px solid var(--line2);border-radius:14px;padding:16px 18px;margin:6px 0 14px}
+.hs{cursor:pointer;border-radius:6px;padding:1px 2px}
+.hs:hover,.hs:focus{background:var(--acs);outline:none}
+.hs.bad{background:#fee2e2;text-decoration:line-through;text-decoration-color:#dc2626}
+.hs.fixed{background:#dcfce7}
+.hlab{display:block;text-align:left;font-weight:700;font-size:17px;margin:12px 0 6px}
+.mstage textarea,.mstage input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:19px;padding:10px 12px;border:2px solid var(--line2);border-radius:12px}
+.hfinal{text-align:left;background:#fff;border:2px solid var(--ac);border-radius:14px;padding:18px 20px;font-size:20px;line-height:1.7}
+.hfinal h2{font-family:var(--serif);margin:0 0 8px}
+.hnot{font-size:16px;color:var(--mut);font-style:italic}
+.kistek{background:var(--acs);border-radius:14px;padding:14px 16px;font-size:21px;font-weight:700;margin:6px 0 12px}
+.kopts{display:grid;gap:10px}
+.kopt{font:inherit;font-size:19px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line2);background:#fff;cursor:pointer}
+.kopt:hover{border-color:var(--ac)}
+.kans{text-align:left;border:2px solid var(--line2);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.kans.iyi{border-color:#16a34a;background:#f0fdf4}
+.kans.sen{box-shadow:0 0 0 3px var(--acs)}
+.kans b{font-size:18px}
+.kcev{font-size:18px;margin:6px 0;color:var(--ink2)}
+.knot{font-size:16px;margin:4px 0 0;color:var(--mut)}
+.ketk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ketk span{background:#fff;border:2px solid #16a34a;border-radius:999px;padding:3px 10px;font-size:15px}
+.ketk i{font-style:normal;font-weight:800;color:#16a34a}
+.kyildiz{font-size:46px;color:#f59e0b;letter-spacing:6px;margin:12px 0 4px}
+.kkomut{font-size:21px;font-weight:700;background:#fff;border:2px dashed var(--ac);border-radius:14px;padding:14px 16px;margin:8px 0}
+.dsoru{font-size:20px;font-weight:700;margin:6px 0 12px}
+.dsoru span{display:block;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.dbalon{display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px 16px;margin:0 auto 14px;max-width:600px}
+.dbot{font-size:46px;line-height:1}
+.dbalon small{font-size:13px;font-weight:700;color:var(--mut)}
+.dbalon p{font-size:21px;margin:2px 0 0}
+.dkaynak{background:var(--acs);border-radius:14px;padding:12px 16px;font-size:18px;text-align:left;margin:0 auto 16px;max-width:600px}
+@media (max-width:560px){.rrow{grid-template-columns:1fr}}
+@media print{header,footer,.mbtns,.avpaper,.cgrade,.lead,.mo h1{display:none!important}.mstage{border:0}}
+</style>
+<style>
+.dd-sek{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dd-sek button{font:inherit;font-size:17px;font-weight:700;padding:10px 16px 10px 10px;border-radius:999px;border:2px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.dd-sek i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:15px}
+.dd-sek .on{border-color:var(--ac);background:var(--acs)}
+.dd-sek .ok i{background:#16a34a;color:#fff}
+.dd-soru{font-size:21px;font-weight:700;margin:0 0 16px}
+.dd-kart{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:22px 18px;font-size:24px;font-weight:700;line-height:1.35;margin:0 auto 18px;max-width:600px}
+.dd-raf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px;text-align:left}
+.dd-raf>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dd-raf b{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.dd-et{display:inline-block;background:#fff;border:1px solid var(--line2);border-radius:8px;padding:2px 8px;margin:2px;font-size:14px}
+.dd-sira{text-align:left;max-width:560px;margin:0 auto 14px;padding-left:28px;font-size:19px}
+.dd-sira li{background:#dcfce7;border-radius:10px;padding:8px 12px;margin:6px 0}
+.dd-d{color:#16a34a;font-weight:700}.dd-y{color:#dc2626;font-weight:700}
+.dd-yaz{margin:16px 0 6px}
+.dd-yaz p{margin:4px 0;overflow-wrap:anywhere}
+.dd-dolu{background:var(--acs);border-radius:6px;padding:0 6px;font-weight:700}
+.dd-bos{color:var(--mut)}
+.dd-liste{list-style:none;padding:0;margin:0 auto 12px;max-width:600px;text-align:left}
+.dd-liste label{display:flex;gap:12px;align-items:center;font-size:19px;background:#fff;border:2px solid var(--line2);border-radius:12px;padding:11px 14px;margin:8px 0;cursor:pointer}
+.dd-liste input{width:24px;height:24px;flex:none;accent-color:#16a34a}
+.dd-lab{display:grid;max-width:620px;margin:0 auto;border:3px solid var(--ink);border-radius:10px;overflow:hidden;touch-action:none;user-select:none;cursor:crosshair}
+.dd-lab i{aspect-ratio:1;display:grid;place-items:center;font-style:normal;font-size:22px;background:#fff}
+.dd-lab .d{background:#334155}.dd-lab .s{background:#16a34a}.dd-lab .e{background:#fecaca}.dd-lab .g{background:#bbf7d0}
+.dd-lab.acik .s{box-shadow:inset 0 0 0 4px #fff}
+.dd-gok{position:relative;height:340px;background:linear-gradient(#e0f2fe,#fff);border:3px solid var(--ink);border-radius:14px;overflow:hidden;margin:10px 0 16px}
+.dd-harf{position:absolute;font-size:44px;line-height:1;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 14px}
+.dd-harf.yan{border-color:#dc2626;color:#dc2626}
+.dd-orta{text-align:center}
+.dd-olc{list-style:none;padding:0;margin:12px auto;max-width:600px;text-align:left;font-size:18px}
+.dd-olc li{padding:7px 12px;border-radius:10px;margin:6px 0;background:#f3f4f6}
+.dd-olc .v{background:#dcfce7}.dd-olc .yk{background:#fee2e2}
+.dd-say>div{display:flex;align-items:center;gap:10px;font-size:19px;background:#f0fdf4;border-radius:12px;padding:8px 12px;margin:6px 0;text-align:left}
+.dd-say>.ek{background:#eef2ff}
+.dd-say span{flex:1}.dd-say b{width:76px;text-align:center}
+.dd-say button{font:inherit;font-size:24px;font-weight:800;line-height:1;width:46px;height:46px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer}
+.dd-iki{display:flex;height:42px;border-radius:12px;overflow:hidden;margin:14px 0;font-weight:700;font-size:16px;line-height:42px;border:2px solid var(--ink)}
+.dd-iki span{background:#c7d2fe;overflow:hidden;white-space:nowrap}.dd-iki i{background:#bbf7d0;font-style:normal;overflow:hidden;white-space:nowrap}
+.dd-tah{width:100%;max-width:600px}
+.dd-tas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.dd-tas .rrow{grid-template-columns:1fr;gap:4px;margin:0 0 10px}
+.dd-tas .rchip{font-size:16px;padding:6px 11px}
+.dd-onz{border:4px solid var(--ink);border-radius:8px;aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;overflow:hidden;box-sizing:border-box;width:100%}
+.dd-onz.af{aspect-ratio:3/4}
+.dd-kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.dd-syf{position:relative;border:3px solid var(--ink);border-radius:6px 14px 14px 6px;aspect-ratio:3/4;padding:14px 12px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;overflow:hidden}
+.dd-syf .r{font-size:64px;line-height:1.1}
+.dd-syf p{margin:0;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.dd-syf .kp{font-size:21px;font-weight:800;font-family:var(--serif)}
+.dd-syf small{position:absolute;bottom:6px;font-size:13px;opacity:.7}
+.dd-tek{max-width:250px;margin:0 auto 14px}
+.dd-emo .rchip{font-size:24px;padding:4px 10px}
+.dd-renk{width:46px;height:40px}
+.dd-per{background:#111;color:#fff;border-radius:14px;padding:24px 12px;margin-bottom:14px;min-height:150px}
+.dd-per span{font-size:72px;line-height:1.1}.dd-per p{margin:8px 0 0;font-size:20px}
+.dd-zc{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px}
+.dd-zc button{font:inherit;min-width:86px;border:2px solid var(--ink);border-radius:8px;background:#e0f2fe;padding:8px 4px;cursor:pointer}
+.dd-zc span{font-size:28px;display:block}.dd-zc small{font-size:13px;line-height:1.25;display:block}
+.dd-zc .kes{background:#fee2e2;border-style:dashed;opacity:.6;text-decoration:line-through}
+.dd-son{text-align:center}
+.mstage a.btn{align-self:center}
+@media (max-width:640px){.dd-tas{grid-template-columns:1fr}.mstage{padding:18px 14px}.dd-kart{font-size:20px}}
+@media print{.dd-sek,.dd-soru,.rrow,.rnote,textarea,.mstage input{display:none!important}}
+</style>
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo/ders-atolyesi-simge.svg" data-koyu="assets/logo/ders-atolyesi-simge-acik.svg" alt="Ders Atölyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+  <nav class="crumbs"><a href="dijital.html">Dijital Dünya 101</a><i>/</i><a href="dijital-29.html">Oturum 29</a><i>/</i><span>Sözleşme Masası</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
+  </div>
+</header>
+<main class="wrap mo" style="--ac:#0e7490;--acs:#cffafe">
+  <span class="cgrade">4. sınıf · Oturum 29 · Atölye</span>
+  <h1>Sözleşme Masası</h1>
+  <p class="lead">Yıl boyunca çok şey öğrendin. Bugün onları sınıfın ortak sözüne çeviriyoruz.</p>
+  <div id="dd"></div>
+  <script type="application/json" id="dd-veri">[{"t":"sec","b":"Yıldan Hatırla","soru":"Bu durumda hangi kural işe yarar?","kart":[["Arkadaşın oyun şifreni istiyor.",["Şifremi paylaşmam","Kaynak yazarım","Mola veririm"],0,"5. hafta: şifre arkadaşla paylaşılmaz."],["Şaşırtıcı bir haber geldi.",["Hemen yayarım","Kim, ne zaman, başka kaynak?","Beğenirim"],1,"9. haftanın üç sorusu."],["Sınıf grubunda birine kötü söz yazılıyor.",["Seyirci kalmam, destek olur ve büyüğe söylerim","Gülen yüz koyarım","Gruptan çıkarım"],0,"8. hafta: seyirci kalma."],["Afişinde internetten bir görsel var.",["Kimse bilmez","Kendi adımı yazarım","Sahibinin izin verdiğine bakar, adını yazarım"],2,"26. hafta: beğendiysen sor, kullandıysan yaz."],["Ödevindeki resmi yapay zekâ üretti.",["Etiketini yazarım","Ben çizdim derim","Silerim"],0,"19. hafta: dürüstlük etiketi."],["İki saattir video izliyorsun.",["Bir tane daha","Durur, kavanozdan bir fikir çekerim","Sesi açarım"],1,"27. ve 28. hafta: tuzak ve denge."]]},{"t":"sinifla","b":"İyi Madde mi?","soru":"Kısa, olumlu, uygulanabilir mi?","sepet":["İyi madde","Düzeltilmeli"],"kart":[["Yazmadan önce bir kez daha okuruz.",0,"Ne yapacağımız belli."],["Kötü olma!",1,"Ne yapılacağını söylemiyor."],["Fotoğraf paylaşmadan önce izin alırız.",0,"Açık ve uygulanabilir."],["Her zaman her konuda çok dikkatli olunmalıdır.",1,"Neye dikkat? Ölçülemez."],["Haberi iki kaynaktan kontrol ederiz.",0,"Yapıldığı görülebilir."],["Kural bozan bir daha hiç konuşamaz.",1,"Adil değil; düzeltme şansı vermiyor."],["Üzülen arkadaşımıza “Yanındayım” deriz.",0,"Olumlu ve kolay."],["Yemekte telefonları kaldırırız.",0,"Zamanı ve işi belli."]]},{"t":"kur","b":"Maddem","soru":"Sözleşmeye önereceğin maddeyi kur.","alan":[{"ad":"KONU","sec":["Güvenlik","Saygı","Doğru bilgi","Emek ve telif","Denge"]},{"ad":"BİZ NE YAPARIZ?","yaz":"Örnek: yazmadan önce bir kez daha okuruz"},{"ad":"ÇÜNKÜ","yaz":"Örnek: yazdığımız söz silinmeyebilir"},{"ad":"TAKMA ADIN","yaz":"Örnek: MeraklıPusula"}],"cikti":"Biz Dijital Kaşiflerin Sözleşmesi","kalip":[["Konu","{0}"],["Madde","Biz {1}, çünkü {2}."],["Öneren","{3}"]],"not":"Maddeni kâğıda geçir, ekibinle konuş, sonra tahtaya asın."}]</script>
+</main>
+<footer class="foot">
+  <span class="fsub">Ders Atölyesi</span>
+</footer>
+<script src="js/ayarlar.js?v=551057ae"></script>
+<script src="js/site.js?v=80d36716"></script>
+<script>initTeacherBar();</script>
+<script src="js/dd-atolye.js?v=7b01488b"></script>
+</body>
+</html>
