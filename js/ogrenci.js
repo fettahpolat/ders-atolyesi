@@ -171,7 +171,7 @@
        oturumuyla salt okunur ogt_ogrenci_* RPC'lerini çağırır; öğrencinin token'ı ve PIN'i kullanılmaz,
        localStorage'a dokunulmaz, hiçbir yazma çağrısı gönderilmez. */
     S.gorunum = (typeof daGorunum === 'function' && daGorunum()) ? daGorunum().id : '';
-    var GOR_YAZMA = /^ogr_(giris|cikis|proje_kaydet|proje_sil|mesaj_gonder|hesap_kaydet|sube_dogrula|kurumlar|odev_teslim|istek_gonder|klavye_kaydet|arkadas_mesaj_gonder|arkadas_mesajlar|ortak_iste|ortak_vazgec|silme_iste|silme_vazgec)$/;
+    var GOR_YAZMA = /^ogr_(giris|cikis|proje_kaydet|proje_sil|mesaj_gonder|hesap_kaydet|sube_dogrula|kurumlar|odev_teslim|istek_gonder|klavye_kaydet|arkadas_mesaj_gonder|arkadas_mesajlar|ortak_iste|ortak_vazgec|silme_iste|silme_vazgec|pin_degistir|foto_kaydet)$/;
     function rpc(ad, args) {
       if (!S.gorunum) return sb.rpc(ad, args);
       if (GOR_YAZMA.test(ad)) return Promise.resolve({ data: null, error: new Error('Öğrenci görünümü salt okunurdur; burada hiçbir şey kaydedilmez.') });
@@ -182,6 +182,7 @@
       if (ad === 'ogr_mesaj_dosya') return sb.rpc('ogt_mesaj_dosya', { p_mesaj_id: args.p_mesaj_id });
       if (ad === 'ogr_proje_indir') return sb.rpc('ogt_ogrenci_proje_indir', { p_ogrenci_id: g, p_proje_id: args.p_proje_id });
       if (ad === 'ogr_ortaklarim') return sb.rpc('ogt_ogrenci_ortaklar', { p_ogrenci_id: g });
+      if (ad === 'ogr_profilim') return sb.rpc('ogt_ogrenci_profilim', { p_ogrenci_id: g });
       if (ad === 'ogr_konularim') return sb.rpc('ogt_ogrenci_konularim', { p_ogrenci_id: g });
       if (ad === 'ogr_anlamalarim') return sb.rpc('ogt_ogrenci_anlama', { p_ogrenci: g });
       if (ad === 'ogr_sinavlarim') return sb.rpc('ogt_ogrenci_sinav', { p_ogrenci: g });
@@ -191,7 +192,7 @@
     if (!S.gorunum) { try { S.token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {} }
 
     function oturumuTemizle() {
-      S.token = ''; S.profil = null; S.ort = null; S.yukOrtak = '';
+      S.token = ''; S.profil = null; S.prof = null; S.pinGor = false; S.ort = null; S.yukOrtak = '';
       if (S.gorunum) return;
       try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(OZET_KEY); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
       if (typeof paintStudentBar === 'function') paintStudentBar();
@@ -222,6 +223,59 @@
       if (typeof paintStudentBar === 'function') paintStudentBar();
     }
 
+    /* ---------- PROFİLİM (SQL 46, MIMARI 6.32): ad soyad ve sınıf kodu salt okunur; öğrenci yalnız fotoğrafını ve PIN'ini değiştirir */
+    S.prof = null; S.pinGor = false;
+    function profilimGetir() {
+      var kim = S.token;
+      return Promise.resolve(rpc('ogr_profilim', { p_token: S.token })).then(function (r) {
+        if (S.token !== kim) return;
+        if (r.error) { if (S.sekme === 'profil' && !S.prof) { S.prof = { hata: hataMetni(r.error) }; ciz(); S.prof = null; } return; }
+        S.prof = r.data; avatarTazele();
+        if (S.sekme === 'profil') ciz();
+      }, function () {});
+    }
+    /* Fotoğraf varsa o, yoksa baş harfler. Sonradan gelen fotoğraf sayfa yeniden çizilmeden yerine konur. */
+    function avatarHtml(sinif) {
+      var f = S.prof && S.prof.foto;
+      return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(f || '')
+        ? '<img class="' + sinif + '" data-avatar="' + sinif + '" src="' + f + '" alt="Profil fotoğrafı">'
+        : '<span class="' + sinif + '" data-avatar="' + sinif + '" aria-hidden="true">' + hx(basHarfler(S.profil.ogrenci.gorunen_ad)) + '</span>';
+    }
+    function avatarTazele() {
+      if (S.profil) Array.prototype.forEach.call(document.querySelectorAll('[data-avatar]'), function (e) { e.outerHTML = avatarHtml(e.dataset.avatar); });
+    }
+    function sekmeProfil() {
+      var p = S.prof, g = !!S.gorunum;
+      if (!p || p.hata) return '<section class="pkart"><h2>Profilim</h2><p class="note">' + (p ? hx(p.hata) : 'Yükleniyor…') + '</p></section>';
+      return '<div class="pf-duzen">' +
+        '<section class="pkart pf-sol"><h2>Fotoğraf</h2><div class="pf-av">' + avatarHtml('pf-foto buyuk') + '</div>' +
+          (g ? (p.foto ? '<button class="btn" type="button" data-a="foto-ogt-kaldir">Fotoğrafı kaldır</button>' : '<p class="note">Fotoğraf yüklememiş.</p>')
+            : '<input type="file" id="og-foto" accept="image/jpeg,image/png,image/webp" hidden>' +
+              '<div class="ad-duzen" style="justify-content:center"><button class="btn primary" type="button" data-a="foto-sec">' + (p.foto ? 'Fotoğrafı değiştir' : 'Fotoğraf yükle') + '</button>' +
+              (p.foto ? '<button class="btn" type="button" data-a="foto-sil">Kaldır</button>' : '') + '</div>' +
+              '<p class="note">Fotoğrafını yalnız sen ve öğretmenin görür.</p>') +
+          '<p class="pf-msg" id="og-msg-foto" role="status" hidden></p></section>' +
+        '<div class="pf-sag"><section class="pkart"><h2>Bilgilerim</h2><dl class="og-bilgi">' +
+          '<div><dt>Ad soyad</dt><dd>' + hx(p.ad) + '</dd></div>' +
+          '<div><dt>Sınıf kodu</dt><dd><code>' + hx(p.sinif_kodu || '—') + '</code></dd></div>' +
+          '<div><dt>PIN</dt><dd><code>' + (S.pinGor ? hx(p.pin) : '••••') + '</code> <button class="btn" type="button" data-a="pin-gor" aria-pressed="' + !!S.pinGor + '">' + (S.pinGor ? 'Gizle' : 'Göster') + '</button></dd></div>' +
+          '</dl>' + (g ? '' : '<p class="note">Adında ya da sınıf kodunda yanlışlık varsa öğretmenine söyle.</p>') + '</section>' +
+        (g ? '' : '<section class="pkart"><h2>PIN değiştir</h2><form id="og-pin-degis"><div class="ogr-grid pf-form">' +
+          '<label>Yeni PIN (4 rakam)<input id="pd-1" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label>' +
+          '<label>Yeni PIN (tekrar)<input id="pd-2" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label></div>' +
+          '<p class="note">Kolay tahmin edilen bir PIN seçme (1111 ya da 1234 gibi) ve kimseye söyleme. Unutursan öğretmenin bakabilir.</p>' +
+          '<button class="btn primary" type="submit">PIN\'imi değiştir</button></form><p class="pf-msg" id="og-msg-pin" role="status" hidden></p></section>') +
+        '</div></div>';
+    }
+    function pfMesaj(id, metin, iyi) { var e = document.getElementById(id); if (e) { e.textContent = metin; e.className = 'pf-msg ' + (iyi ? 'ok' : 'hata'); e.hidden = !metin; } }
+    /* Kaydeden işlev güncel profili döner */
+    function profilimYaz(ad, arg, yer, tamam) {
+      return Promise.resolve(rpc(ad, Object.assign({ p_token: S.token }, arg))).then(function (r) {
+        if (r.error) throw new Error(hataMetni(r.error));
+        S.prof = r.data; ciz(); pfMesaj(yer, tamam, true);
+      });
+    }
+
     function profilGetir() {
       return Promise.all([rpc('ogr_profil', { p_token: S.token }), ortakGetir()]).then(function (a) {
         var r = a[0];
@@ -231,7 +285,7 @@
           S.oturumKod = r.data.sube.guncel_kod;
         }
         ciz();
-        okunmamisGetir(); arkOkunmamis();
+        okunmamisGetir(); arkOkunmamis(); if (!S.prof) profilimGetir();
       });
     }
 
@@ -882,7 +936,7 @@
       var sc = (P.hesap || {}).scratch_kullanici || '';
       var kod = kodlamaDersi(P);
       return '<section class="pkart sc-profil">' +
-        '<div class="sc-ust"><span class="sc-avatar">' + hx(basHarfler(P.ogrenci.gorunen_ad)) + '</span>' +
+        '<div class="sc-ust">' + avatarHtml('sc-avatar') +
           '<div class="sc-kim"><h2>' + hx(P.ogrenci.gorunen_ad) + '</h2><p class="note">' + hx((P.sube.kurum_ad ? P.sube.kurum_ad + ' · ' : '') + P.sube.ad) +
           (kod ? ' · Kodlama öğreniyorum' : ' · Scratch\'i ek öğrenme olarak öğreniyorum') + '</p></div>' +
           '<div class="sc-dug">' + (sc ? '<button class="btn" type="button" data-a="sc-hizli">🌐 scratch.mit.edu profilim ↗</button>' : '') +
@@ -911,7 +965,7 @@
             : '<div class="sc-oyna sc-oyna-bos"><p>Bu projede oynatılacak dosya yok.</p></div>';
       return '<section class="pkart sc-sayfa">' +
         '<div class="sc-sayfa-ust"><button class="btn" type="button" data-a="sc-geri">← Scratch Sayfam</button>' +
-          '<div class="sc-baslik"><span class="sc-avatar kucuk">' + hx(basHarfler(P.ogrenci.gorunen_ad)) + '</span><div><h2>' + hx(p.baslik) + '</h2>' +
+          '<div class="sc-baslik">' + avatarHtml('sc-avatar kucuk') + '<div><h2>' + hx(p.baslik) + '</h2>' +
           '<small>' + hx(P.ogrenci.gorunen_ad) + ' · ' + trTarih(p.olusturma) + (oz.ek_ogrenme ? ' · <span class="rozet ek">Ek öğrenme</span>' : (p.oturum_no ? ' · Oturum ' + p.oturum_no : '')) + '</small></div></div>' +
           '<span style="flex:1"></span>' +
           (blok || p.tur === 'sb3' || !p.tur ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + p.id + '">İçeriye bak</button>' : '') + '</div>' +
@@ -1221,7 +1275,7 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', '📚 Ders & Konu Takibim'], ['odev', '📝 Ödevlerim'], ['mesaj', '💬 Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', '👥 Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', '🧩 Scratch Atölyesi & Yükle'], ['scratch', '⭐ Scratch Sayfam'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)']].filter(function (t) {
+        [['dersler', '📚 Ders & Konu Takibim'], ['odev', '📝 Ödevlerim'], ['mesaj', '💬 Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', '👥 Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', '🧩 Scratch Atölyesi & Yükle'], ['scratch', '⭐ Scratch Sayfam'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)'], ['profil', '👤 Profilim']].filter(function (t) {
           if (t[0] === 'mesaj') return daModulAcik(S.moduller, 'mesaj');
           if (t[0] === 'arkadas') return daModulAcik(S.moduller, 'arkadas_mesaj') && !S.gorunum && !S.ark.yok;
           if (t[0] === 'odev') return daModulAcik(S.moduller, 'odev') && !S.gorunum;
@@ -1235,7 +1289,7 @@
       if ((S.sekme === 'mesaj' && !daModulAcik(S.moduller, 'mesaj')) || (S.sekme === 'hesaplar' && !daModulAcik(S.moduller, 'ogrenci_hesap')) || ((S.sekme === 'projeler' || S.sekme === 'scratch') && !daModulAcik(S.moduller, 'portfolyo'))) S.sekme = 'dersler';
       if (S.sekme === 'odev' && (!daModulAcik(S.moduller, 'odev') || S.gorunum)) S.sekme = 'dersler';
       if (S.sekme === 'arkadas' && (!daModulAcik(S.moduller, 'arkadas_mesaj') || S.gorunum)) S.sekme = 'dersler';
-      var icerik = S.sekme === 'odev' ? sekmeOdev(P) : S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'scratch' ? sekmeScratch(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : S.sekme === 'mesaj' ? sekmeMesaj(P) : S.sekme === 'arkadas' ? sekmeArkadas() : sekmeDersler(P);
+      var icerik = S.sekme === 'odev' ? sekmeOdev(P) : S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'scratch' ? sekmeScratch(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : S.sekme === 'profil' ? sekmeProfil() : S.sekme === 'mesaj' ? sekmeMesaj(P) : S.sekme === 'arkadas' ? sekmeArkadas() : sekmeDersler(P);
       return baslik + sekmeler + icerik + modalHtml();
     }
 
@@ -1448,6 +1502,14 @@
           var ta = document.getElementById('ark-metin'); if (ta) ta.focus();
           arkListeGetir(true);
         }).catch(function (er) { S.ark.gonderiyor = false; S.ark.hata = hataMetni(er); ciz(); });
+      } else if (f.id === 'og-pin-degis') {
+        e.preventDefault();
+        var p1 = document.getElementById('pd-1').value.trim(), p2 = document.getElementById('pd-2').value.trim(), pb = f.querySelector('[type=submit]');
+        if (!/^[0-9]{4}$/.test(p1)) { pfMesaj('og-msg-pin', 'PIN tam 4 rakam olmalı.'); return; }
+        if (p1 !== p2) { pfMesaj('og-msg-pin', 'İki PIN aynı değil. Yeniden yaz.'); return; }
+        pb.disabled = true;
+        profilimYaz('ogr_pin_degistir', { p_pin: p1 }, 'og-msg-pin', 'PIN\'in değişti. Bir sonraki girişte yeni PIN\'ini kullan.')
+          .catch(function (er) { pb.disabled = false; pfMesaj('og-msg-pin', er.message); });
       } else if (f.id === 'og-pin-form') {
         e.preventDefault();
         S.hata = '';
@@ -1462,7 +1524,7 @@
           if (!S.oturumKod && r.data.profil.sube && r.data.profil.sube.guncel_kod) {
             S.oturumKod = r.data.profil.sube.guncel_kod;
           }
-          return ortakGetir().then(function () { daOrtakBirlestir(S.profil, S.ort); ciz(); okunmamisGetir(); arkOkunmamis(); });
+          return ortakGetir().then(function () { daOrtakBirlestir(S.profil, S.ort); ciz(); okunmamisGetir(); arkOkunmamis(); profilimGetir(); });
         }).catch(function (er) { S.hata = hataMetni(er); ciz(); });
       } else if (f.id === 'og-yukle-form') {
         e.preventDefault();
@@ -1546,6 +1608,11 @@
         S.secKurum = e.target.value; S.dogrulanmis = null; S.secOgrId = ''; S.hata = ''; ciz(); return;
       }
       var t = e.target;
+      if (t.id === 'og-foto') {
+        var ff = t.files && t.files[0]; t.value = '';
+        if (ff) daFotoKirp(ff, function (veri) { return profilimYaz('ogr_foto_kaydet', { p_foto: veri }, 'og-msg-foto', 'Fotoğrafın kaydedildi.'); }, function (m) { pfMesaj('og-msg-foto', m); });
+        return;
+      }
       if (t.id === 'pr-ortak') { S.yukOrtak = t.value; return; }
       if (t.hasAttribute('data-ortak-sec')) { S.ortD.sec = t.value; ortakCiz(); return; }
       if (t.id === 'pr-tur') {
@@ -1570,6 +1637,8 @@
         S.sekme = b.dataset.s; S.hata = ''; S.mesaj = ''; S.projeSayfa = null;
         if (S.sekme === 'mesaj') { S.msj.yuklendi = false; S.msj.hata = ''; }
         if (S.sekme === 'odev') { S.odev.yuklendi = false; }
+        S.pinGor = false;
+        if (S.sekme === 'profil' && !S.prof) profilimGetir();
         if (S.sekme === 'arkadas') { S.ark.yuklendi = false; S.ark.hata = ''; }
         if (S.sekme === 'dersler') { S.konuG.yuklendi = false; S.konuG.hata = ''; }
         ciz();
@@ -1657,6 +1726,17 @@
         S.ortD.acik = ''; S.ortD.hata = null; ortakCiz();
       } else if (a === 'ortak-gonder') {
         if (S.ortD.sec) ortakIslem('ogr_ortak_iste', b.dataset.id, { p_arkadas: S.ortD.sec });
+      } else if (a === 'pin-gor') {
+        S.pinGor = !S.pinGor; ciz();
+      } else if (a === 'foto-sec') {
+        document.getElementById('og-foto').click();
+      } else if (a === 'foto-sil') {
+        if (confirm('Fotoğrafın kaldırılsın mı?')) profilimYaz('ogr_foto_kaydet', { p_foto: null }, 'og-msg-foto', 'Fotoğrafın kaldırıldı.').catch(function (er) { pfMesaj('og-msg-foto', er.message); });
+      } else if (a === 'foto-ogt-kaldir') {
+        if (confirm('Öğrencinin fotoğrafı kaldırılsın mı?')) sb.rpc('ogt_ogrenci_foto_kaldir', { p_ogrenci_id: S.gorunum }).then(function (r) {
+          if (r.error) throw r.error;
+          S.prof = r.data; ciz(); pfMesaj('og-msg-foto', 'Fotoğraf kaldırıldı.', true);
+        }).catch(function (er) { pfMesaj('og-msg-foto', hataMetni(er)); });
       } else if (a === 'silme-vazgec') {
         ortakIslem('ogr_silme_vazgec', b.dataset.id);
       } else if (a === 'ortak-vazgec') {
