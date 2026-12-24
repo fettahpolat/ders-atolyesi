@@ -1808,6 +1808,11 @@ def build_yarismalar():
     """Yarışmalar: yarışma ekle, takım kur, takıma öğrenci seç (js/yarisma.js, SQL 51, 6.36)."""
     return _hesap_sayfa("Yarışmalar", [("Panel", "panel.html"), ("Yarışmalar", None)], "yr", "yarisma.js", "initYarismalar", ek_js='<script src="js/excel.js"></script>')
 
+def build_yarisma_takvimi():
+    """Yarışma takvimi: yaklaşanlar, ay görünümü, bütün yarışmalar (js/yarisma-takvim.js, js/yarisma-katalog.js, SQL 52, 6.37)."""
+    return _hesap_sayfa("Yarışma takvimi", [("Panel", "panel.html"), ("Yarışma takvimi", None)], "yt", "yarisma-takvim.js", "initYarismaTakvimi",
+                        ek_js='<script src="js/yarisma-katalog.js"></script><script src="js/yarisma.js"></script>')
+
 def build_subeler():
     """Kurum şubeleri (js/subeler.js): kurum seç, şube aç, öğrenci listesi ekle, ders + öğretmen ata."""
     body = f"""{header(0, [("Panel", "panel.html"), ("Şubeler", None)])}
@@ -2793,6 +2798,7 @@ def main():
     files["subeler.html"] = build_subeler()
     files["ogrenciler.html"] = build_ogrenciler()
     files["yarismalar.html"] = build_yarismalar()
+    files["yarisma-takvimi.html"] = build_yarisma_takvimi()
     files["dersplan.html"] = build_dersplan()
     files["rapor.html"] = build_rapor()
     files["portfolyo.html"] = build_portfolyo()
@@ -2817,7 +2823,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/yarisma.js", "css/satranc.css", "js/satranc.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-takvim.js", "css/satranc.css", "js/satranc.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
