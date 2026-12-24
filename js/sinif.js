@@ -95,7 +95,7 @@ function yeniSinifKodu() {
 function initSinif() {
   var kok = document.getElementById('sn'), yuk = document.getElementById('sn-yuk');
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
-  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {}, giris: {}, pinKart: false, duzenOgr: null, prOgr: '', prOt: '', excelOniz: null, excelHata: '', yeniKurum: '', yeniDers: '', msjOgr: '', msjListe: [], msjTaslak: '', msjDosya: null, msjB64: '', msjHata: '', msjGonder: false };
+  var sb, P, V = {}, S = { sube: null, sekme: '', tarih: bugun(), konu: '', yoklama: null, kayit: {}, kaz: {}, dsay: {}, giris: {}, duzenOgr: null, prOgr: '', prOt: '', excelOniz: null, excelHata: '', yeniKurum: '', yeniDers: '', msjOgr: '', msjListe: [], msjTaslak: '', msjDosya: null, msjB64: '', msjHata: '', msjGonder: false };
   var oniz = '';
   /* Panelden gelen bağlantı: sinif.html?sube=ID&sekme=mesaj&ogr=OGRID (yalnız ilk yüklemede) */
   var URLP = (function () { try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; } })();
@@ -237,7 +237,7 @@ function initSinif() {
   /* Sekmeler: ilk sekme "Ders bitti" (yetkisi olana) */
   function sekmeListesi() {
     var prSay = (V.projeler || []).filter(function (p) { return p.sube_id === S.sube; }).length;
-    return [['bitti', 'Ders bitti', ['yoklama_al', 'kazanim_gir']], ['ogr', 'Öğrenciler', null],
+    return [['bitti', 'Ders bitti', ['yoklama_al', 'kazanim_gir']], ['ogr', 'Öğrenciler', null], ['kart', 'Giriş kartları', ['sinif_yonet']],
       ['tinkercad', 'Tinkercad bilgileri', ['sinif_yonet']], ['anlama', 'Konu kontrolü', null], ['ksinav', 'Konu sınavı', null],
       ['mesaj', 'Mesajlar' + (msjOkunmamis(S.sube) ? ' <span class="msj-say">' + msjOkunmamis(S.sube) + '</span>' : ''), null],
       ['yok', 'Yoklama', ['yoklama_al']], ['kaz', 'Konu kazanımı', ['kazanim_gir']],
@@ -248,6 +248,7 @@ function initSinif() {
       .filter(function (t) {
         var m = { portfolyo: 'portfolyo', sunum: 'sunumlar', takvim: 'takvim' }[t[0]];
         if (t[0] === 'takvim' && V.olaylar == null) return false;
+        if (t[0] === 'kart') return kartVar();
         if (t[0] === 'mesaj') return V.msjOzet != null && daModulAcik(V.moduller, 'mesaj');
         if (t[0] === 'tinkercad') return V.hesapVar && V.tkSubeVar && daModulAcik(V.moduller, 'ogrenci_hesap');
         if (t[0] === 'anlama') return typeof daAnlamaRapor === 'function' && daModulAcik(V.moduller, 'konu_anlama');
@@ -348,7 +349,7 @@ function initSinif() {
   }
   function subeyiAc(id) {
     S.sube = id; S.tarih = sonDersTarihi(sube()); S.sekme = ilkSekme(); S.konu = ''; S.konuBos = false;
-    S.prOgr = ''; S.prOt = ''; S.pinKart = false; S.duzenOgr = null; S.excelOniz = null; S.excelHata = '';
+    S.prOgr = ''; S.prOt = ''; S.duzenOgr = null; S.excelOniz = null; S.excelHata = '';
     S.msjOgr = ''; S.msjListe = [];
   }
   function subeOzet(s) {
@@ -368,19 +369,88 @@ function initSinif() {
         return '<a class="btn" href="sunum.html?id=' + x.id + '" title="' + hx(x.baslik) + '">' + (x.ogretmen_id === P.id ? 'Sunumum' : 'Paylaşılan sunum') + '</a>';
       }).join('');
   }
-  var MENU_GRUP = [['Ders', ['bitti', 'yok', 'kaz', 'defter', 'sunum']], ['Öğrenciler', ['ogr', 'anlama', 'ksinav', 'tinkercad', 'mesaj', 'portfolyo']], ['Şube', ['takvim', 'ayar', 'yeni']]];
+  var MENU_GRUP = [['Ders', ['bitti', 'yok', 'kaz', 'defter', 'sunum']], ['Öğrenciler', ['ogr', 'kart', 'mesaj', 'portfolyo', 'anlama', 'ksinav', 'tinkercad']], ['Şube', ['takvim', 'ayar', 'yeni']]];
+  /* İşlemler paneli: her işin simgesi ve ne işe yaradığı; şubenin durumu biliniyorsa açıklama yerine o yazar */
+  var MENU_IS = {
+    bitti: ['odev', 'Yoklama ve kazanımı tek kayıtta gir'], yok: ['ekip', ''], kaz: ['takip', 'Kim öğrendi, işaretle'],
+    defter: ['defter', 'İşlenen konular ve yoklama'], sunum: ['panel', 'PDF sunum yükle, tahtada aç'],
+    ogr: ['kisi', 'Ekle, düzenle, Excel ile aktar'], kart: ['giris', 'Sınıf kodu ve PIN; yazdır, kopyala'], mesaj: ['mesaj', 'Öğrencilerinle yazış'],
+    portfolyo: ['ders', 'Projeleri gör, puan ve rozet ver'], anlama: ['rapor', 'Konu sonu cevapları'], ksinav: ['odev', 'Konu sınavı sonuçları'],
+    tinkercad: ['uygulama', 'Tinkercad giriş bilgileri'], takvim: ['takvim', 'Haftalar ve tatiller'], ayar: ['mufredat', 'Oturum, ders günü, sınıf kodu'], yeni: ['kurum', 'Yeni şube nasıl alınır']
+  };
+  function menuAlt(k) {
+    if (k === 'yok') return V.yoklamalar.some(function (y) { return y.sube_id === S.sube && y.tarih === bugun(); }) ? 'Bugün alındı ✓' : 'Bugün henüz alınmadı';
+    if (k === 'ogr') { var n = subeOgr(true).length; return n ? n + ' öğrenci · ekle, düzenle' : 'Henüz öğrenci yok, ekle'; }
+    return (MENU_IS[k] || [])[1] || '';
+  }
   function islemMenusu() {
     var l = sekmeListesi();
     if (!sube()) l = l.filter(function (t) { return t[0] === 'yeni'; });
     var g = MENU_GRUP.map(function (gr) {
-      var ic = l.filter(function (t) { return gr[1].indexOf(t[0]) >= 0; }).map(function (t) {
-        return '<button type="button" role="menuitem" data-a="sekme" data-s="' + t[0] + '"' + (S.sekme === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>';
+      var ic = gr[1].map(function (k) { return l.find(function (t) { return t[0] === k; }); }).filter(Boolean).map(function (t) {
+        return '<button type="button" role="menuitem" data-a="sekme" data-s="' + t[0] + '"' + (S.sekme === t[0] ? ' class="on" aria-current="true"' : '') + '>' +
+          daIkon((MENU_IS[t[0]] || ['ders'])[0]) + '<span>' + t[1] + '<small>' + menuAlt(t[0]) + '</small></span></button>';
       }).join('');
-      return ic ? '<b>' + gr[0] + '</b>' + ic : '';
+      return ic ? '<div class="sb-mg" role="group" aria-label="' + gr[0] + '"><b>' + gr[0] + '</b>' + ic + '</div>' : '';
     }).join('');
-    return '<div class="sb-menu-kap"><button class="btn primary" type="button" data-a="menu" aria-haspopup="true" aria-expanded="false">İşlemler ▾</button>' +
+    return '<div class="sb-menu-kap"><button class="btn primary" type="button" data-a="menu" aria-haspopup="true" aria-expanded="false">Tüm işlemler ▾</button>' +
       '<div class="sb-menu" id="sb-menu" role="menu" hidden>' + g + '</div></div>';
   }
+  /* En sık yapılan işler menü açmadan, hep aynı yerde */
+  function hizliIsler() {
+    var l = sekmeListesi();
+    return '<nav class="sb-hizli" aria-label="Sık kullanılanlar">' + ['bitti', 'kart', 'ogr', 'mesaj'].map(function (k) {
+      var t = l.find(function (x) { return x[0] === k; });
+      return t ? '<button type="button" data-a="sekme" data-s="' + k + '"' + (S.sekme === k ? ' class="on" aria-current="true"' : '') + '>' + daIkon(MENU_IS[k][0]) + '<span>' + t[1] + '</span></button>' : '';
+    }).join('') + '</nav>';
+  }
+
+  /* ---------- Giriş kartları: kendi ekranı (sekme=kart). Bir öğrenciyi bul, kopyala ya da yazdır; hepsini kesilecek kart olarak bas */
+  function kartVar() {
+    var s = sube(); return !!s && ('sinif_kodu' in s || V.ogrenciler.some(function (o) { return 'pin' in o; }));
+  }
+  /* Aramada Türkçe harf farkı gözetilmez: "isik" de "Işık"ı bulur */
+  function araDuz(t) {
+    var h = { 'ı': 'i', 'ş': 's', 'ğ': 'g', 'ü': 'u', 'ö': 'o', 'ç': 'c', 'â': 'a', 'î': 'i' };
+    return String(t).toLocaleLowerCase('tr').replace(/[ışğüöçâî]/g, function (c) { return h[c]; });
+  }
+  function kartAdres() { return daKok() + 'portfolyo.html'; }
+  function kartMetni(o) {
+    return ogrTamAd(o) + '\nGiriş adresi: ' + kartAdres() + '\nSınıf kodu: ' + (sube().sinif_kodu || '-') + '\nPIN: ' + (o.pin || '-');
+  }
+  function bolumKart(s) {
+    var l = subeOgr(true).slice().sort(function (a, b) { return ogrTamAd(a).localeCompare(ogrTamAd(b), 'tr'); });
+    if (!l.length) return '<p class="pbos">Bu şubede öğrenci yok. Öğrenci ekleyince giriş kartları burada hazır olur.</p><button class="btn primary" type="button" data-a="sekme" data-s="ogr">Öğrenci ekle</button>';
+    return '<div class="gk-ust"><div class="gk-kod"><small>Sınıf kodu</small><b>' + hx(s.sinif_kodu || '—') + '</b>' +
+        (s.sinif_kodu ? '<button class="btn" type="button" data-a="kod-kopya">Kopyala</button>' : '') + '</div>' +
+      '<label class="gk-ara">Öğrenci bul<input type="search" id="gk-ara" placeholder="Adını yaz" autocomplete="off"></label>' +
+      '<button class="btn primary" type="button" data-a="kart-yazdir">Bütün kartları yazdır (' + l.length + ')</button></div>' +
+      '<p class="note">Kartlarda öğrencinin PIN\'i yazar; bu ekranı tahtaya yansıtma.</p>' +
+      '<div class="pin-kartlar">' + l.map(function (o) {
+        return '<div class="pin-kart" data-kart="' + o.id + '" data-ad="' + hx(araDuz(ogrTamAd(o) + ' ' + (o.etiket || ''))) + '"><small>' + hx(s.ad) + '</small><b>' + hx(ogrTamAd(o)) + '</b>' +
+          '<dl><div><dt>Sınıf kodu</dt><dd>' + hx(s.sinif_kodu || '—') + '</dd></div><div><dt>PIN</dt><dd class="pin">' + hx(o.pin || '----') + '</dd></div></dl>' +
+          '<small class="gk-adres">' + hx(kartAdres().replace(/^https?:\/\//, '')) + '</small>' +
+          '<div class="gk-dug"><button class="btn" type="button" data-a="kart-kopya" data-o="' + o.id + '" aria-label="' + hx(ogrTamAd(o)) + ' giriş bilgisini kopyala">Kopyala</button>' +
+          '<button class="btn" type="button" data-a="kart-yazdir" data-o="' + o.id + '" aria-label="' + hx(ogrTamAd(o)) + ' kartını yazdır">Yazdır</button></div></div>';
+      }).join('') + '</div><p class="pbos" id="gk-yok" hidden>Bu adla öğrenci yok.</p>';
+  }
+  /* Yalnız kartlar basılır: seçilenler gövdenin sonuna kopyalanır, sayfanın kalanı baskıda gizlenir (.kart-bas) */
+  function kartYazdir(id) {
+    var eski = document.getElementById('kart-baski'); if (eski) eski.parentNode.removeChild(eski);
+    var e = document.createElement('div'); e.id = 'kart-baski'; e.className = 'pin-kartlar';
+    kok.querySelectorAll('.pin-kart').forEach(function (k) { if (!id || k.dataset.kart === id) { var c = k.cloneNode(true); c.hidden = false; e.appendChild(c); } });
+    document.body.appendChild(e); document.body.classList.add('kart-bas');
+    window.addEventListener('afterprint', function bitti() {
+      window.removeEventListener('afterprint', bitti); document.body.classList.remove('kart-bas'); if (e.parentNode) e.parentNode.removeChild(e);
+    });
+    window.print();
+  }
+  kok.addEventListener('input', function (e) {
+    if (e.target.id !== 'gk-ara') return;
+    var q = araDuz(e.target.value.trim()), n = 0;
+    kok.querySelectorAll('.pin-kart').forEach(function (k) { k.hidden = k.dataset.ad.indexOf(q) < 0; if (!k.hidden) n++; });
+    document.getElementById('gk-yok').hidden = !!n;
+  });
   function menuKapat() {
     var m = document.getElementById('sb-menu'); if (!m || m.hidden) return;
     m.hidden = true; var b = kok.querySelector('button[data-a="menu"]'); if (b) b.setAttribute('aria-expanded', 'false');
@@ -405,7 +475,13 @@ function initSinif() {
     if (m && !m.hidden && b) menuKonumla(m, b);
   }, true);
   document.addEventListener('click', function (e) { if (!e.target.closest('.sb-menu-kap')) menuKapat(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menuKapat(); });
+  document.addEventListener('keydown', function (e) {
+    var m = document.getElementById('sb-menu'); if (!m || m.hidden) return;
+    if (e.key === 'Escape') { menuKapat(); var mb = kok.querySelector('button[data-a="menu"]'); if (mb) mb.focus(); return; }
+    var yon = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!yon) return;
+    var l = Array.prototype.slice.call(m.querySelectorAll('button')), i = l.indexOf(document.activeElement);
+    e.preventDefault(); l[(i + yon + l.length) % l.length].focus();
+  });
   function yeniSubeFormu(acik) {
     // Şubeleri kurum yetkilisi Şubeler sayfasında açar (17); öğretmen Derslerim'de kendine alır (19_ogretmen_sube_al.sql)
     if (daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']))
@@ -453,7 +529,7 @@ function initSinif() {
       }).join('');
       h.push('<section class="pkart sb-kart"><div class="sb-bar">' +
         '<label class="sb-sec"><span>Şube</span><select id="sube-sec" aria-label="Şube seç">' + secenek + '</select></label>' +
-        (s ? subeOzet(s) : '') + '<span class="sb-bosluk"></span>' + (s ? buHaftaDugmeleri(s) : '') + islemMenusu() + '</div></section>');
+        (s ? subeOzet(s) : '') + '<span class="sb-bosluk"></span>' + (s ? buHaftaDugmeleri(s) : '') + islemMenusu() + '</div>' + (s ? hizliIsler() : '') + '</section>');
     }
     if (!V.subeler.length || (S.sekme === 'yeni' && !s)) {
       h.push('<section class="pkart"><h2>Şubelerim</h2>' + (!V.subeler.length ? '<p class="pbos">' + (V.kurumSec ? hx(kurumAd(V.kurumSec)) + ' kurumunda henüz şuben yok. Başka kurumunu sol menüden seçebilirsin.' : 'Henüz sana atanmış şube yok.') + '</p>' : '') + yeniSubeFormu(acik) + '</section>');
@@ -463,7 +539,7 @@ function initSinif() {
       var sAd = (sekL.find(function (t) { return t[0] === S.sekme; }) || [])[1] || '';
       h.push('<section class="pkart"><div class="pbas sb-bas"><h2>' + sAd + '</h2><small class="pbos">' + hx(s.ad) + ' · ' + hx(ders(s.ders_id).ad) +
         (cokKurumlu() && kurumAd(s.kurum_id) ? ' · ' + hx(kurumAd(s.kurum_id)) : '') + '</small></div>' +
-        (S.sekme === 'ogr' ? bolumOgr() : S.sekme === 'tinkercad' ? bolumTinkercad(s) : S.sekme === 'anlama' ? bolumAnlama(s) : S.sekme === 'ksinav' ? bolumSinav(s) : S.sekme === 'yok' ? bolumYok() : S.sekme === 'kaz' ? bolumKaz()
+        (S.sekme === 'ogr' ? bolumOgr() : S.sekme === 'kart' ? bolumKart(s) : S.sekme === 'tinkercad' ? bolumTinkercad(s) : S.sekme === 'anlama' ? bolumAnlama(s) : S.sekme === 'ksinav' ? bolumSinav(s) : S.sekme === 'yok' ? bolumYok() : S.sekme === 'kaz' ? bolumKaz()
           : S.sekme === 'bitti' ? bolumBitti() : S.sekme === 'portfolyo' ? bolumPortfolyo() : S.sekme === 'sunum' ? bolumSunum()
           : S.sekme === 'takvim' ? bolumTakvim() : S.sekme === 'mesaj' ? bolumMesaj() : S.sekme === 'ayar' ? bolumIlerleme(s)
           : S.sekme === 'yeni' ? yeniSubeFormu(acik) : bolumDefter()) + '</section>');
@@ -746,20 +822,6 @@ function initSinif() {
       ? '<p class="note">' + liste.filter(function (o) { return o.aktif; }).map(function (o) { return hx(ogrAd(o)); }).join(', ') + '</p>'
       : '<p class="pbos">Bu şubede öğrenci yok.</p>';
 
-    var kartHtml = '';
-    if (S.pinKart && pinVar && s) {
-      var aktifler = liste.filter(function (o) { return o.aktif; });
-      kartHtml = '<div class="ilerleme" style="margin-bottom:14px">' +
-        '<div class="pbas"><b>Öğrenci Giriş Kartları (' + hx(s.ad) + ')</b><span style="flex:1"></span>' +
-        '<button class="btn primary no-print" type="button" onclick="window.print()">⎙ Kartları Yazdır</button> ' +
-        '<button class="btn no-print" type="button" data-a="pin-kartlar">Kapat</button></div>' +
-        '<p class="note no-print" style="margin:4px 0 0">Bu kartları kesip öğrencilere dağıtabilirsin. Giriş adresi: <b>portfolyo.html</b></p>' +
-        '<div class="pin-kartlar">' + aktifler.map(function (o) {
-          return '<div class="pin-kart"><small>' + hx(s.ad) + '</small><b>' + hx(ogrTamAd(o)) + '</b>' +
-            '<small>Sınıf Kodu: <b>' + hx(s.sinif_kodu || '—') + '</b></small><br>PIN: <code>' + hx(o.pin || '----') + '</code></div>';
-        }).join('') + '</div></div>';
-    }
-
     var cipHtml = ONCEKI_SECENEK.map(function (c) {
       return '<button type="button" class="chip-btn" data-chip="' + hx(c) + '" data-hedef="ogr-onceki">+ ' + hx(c) + '</button>';
     }).join('');
@@ -804,7 +866,7 @@ function initSinif() {
     var ekleForm = excelKutu + (detayVar
       ? '<div class="ogr-form-kutu">' +
         '<div class="pbas" style="margin-bottom:10px"><b>Tek Öğrenci Ekle</b><span style="flex:1"></span>' +
-        (pinVar && liste.length ? '<button class="btn" data-a="pin-kartlar" type="button">🪪 Giriş Kartları</button>' : '') + '</div>' +
+        (liste.length && kartVar() ? '<button class="btn" data-a="sekme" data-s="kart" type="button">Giriş kartları</button>' : '') + '</div>' +
         '<div class="ogr-grid">' +
           '<label>Ad Soyad *<input type="text" id="ogr-adsoyad" maxlength="80" placeholder="Örn. Ahmet Yılmaz"></label>' +
           '<label>Tam Doğum Tarihi <span id="ogr-yas-oniz" class="rozet" style="margin-left:6px;display:none"></span>' +
@@ -890,7 +952,7 @@ function initSinif() {
           : '<button class="btn" data-a="ogr-geri" data-id="' + o.id + '" type="button">Geri al</button>') + '</td></tr>' + duzenSatir;
     }).join('');
 
-    return ekleForm + kartHtml +
+    return ekleForm +
       (satir ? '<div style="overflow-x:auto"><table class="ptab"><tr><th>Öğrenci</th><th>Doğum Tarihi / Yaş</th><th>Veli Telefon</th><th>Ön Bilgi &amp; Yarışmalar</th><th>PIN</th><th></th></tr>' + satir + '</table></div>'
         : '<p class="pbos">Bu şubede henüz öğrenci yok. Yukarıdaki formdan ilk öğrenciyi ekleyebilirsin.</p>') +
       '<p class="note">Her öğrencinin 4 haneli giriş PIN’i otomatik üretilir; “Düzenle” düğmesiyle tüm bilgilerini ve PIN’ini istediğin zaman güncelleyebilirsin.</p>';
@@ -1373,7 +1435,7 @@ function initSinif() {
     if (a === 'sekme') { S.sekme = b.dataset.s; S.duzenOgr = null; S.excelOniz = null; S.excelHata = ''; sekmeGetir().then(ciz).then(msjAltaKaydir).catch(hata); return; }
     if (a === 'msj-git') {
       S.sube = b.dataset.sube; S.sekme = 'mesaj'; S.msjOgr = id; S.msjListe = []; S.msjHata = ''; S.msjTaslak = ''; S.msjDosya = null; S.msjB64 = '';
-      S.prOgr = ''; S.prOt = ''; S.pinKart = false; S.duzenOgr = null; S.excelOniz = null; S.excelHata = '';
+      S.prOgr = ''; S.prOt = ''; S.duzenOgr = null; S.excelOniz = null; S.excelHata = '';
       sekmeGetir().then(ciz).then(function () {
         msjAltaKaydir(); var el = document.getElementById('msj-form'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
       }).catch(hata); return;
@@ -1391,7 +1453,9 @@ function initSinif() {
       return;
     }
     if (a === 'tarih') { S.tarih = b.dataset.t; if (b.dataset.o !== undefined) S.konu = b.dataset.o; if (S.sekme === 'bitti') S.kayit = {}; sekmeGetir().then(ciz).catch(hata); return; }
-    if (a === 'pin-kartlar') { S.pinKart = !S.pinKart; ciz(); return; }
+    if (a === 'kart-yazdir') { kartYazdir(b.dataset.o || ''); return; }
+    if (a === 'kart-kopya') { kopyala(kartMetni(V.ogrenciler.find(function (o) { return o.id === b.dataset.o; })), b); return; }
+    if (a === 'kod-kopya') { kopyala(sube().sinif_kodu, b); return; }
     if (a === 'ogr-duzen') { S.duzenOgr = S.duzenOgr === id ? null : id; ciz(); return; }
     if (a === 'ogr-duzen-kapat') { S.duzenOgr = null; ciz(); return; }
     if (a === 'excel-sablon') {

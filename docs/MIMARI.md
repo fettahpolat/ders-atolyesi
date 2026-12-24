@@ -908,6 +908,13 @@ Eski Yoklama ekranı aynı mantıkla tarih + konu kaydını açar ve `sube_id,ta
 değilse ekran eskisi gibi davranır. Tahta kurası bugünün bütün kayıtlarını okur (birinde var/geç
 olan burada sayılır).
 
+**Hızlı düğmeler, Tüm işlemler ve Giriş kartları** (2026-12-24): şube satırının altında hep görünen dört düğme vardır: Ders bitti,
+Giriş kartları, Öğrenciler, Mesajlar (`hizliIsler`). "Tüm işlemler ▾" üç sütunlu paneldir; her işin simgesi ve kısa açıklaması (`MENU_IS`),
+yoklamada bugün alınıp alınmadığı, öğrencilerde sayı yazar. Ok tuşlarıyla gezilir, Esc kapatır.
+Giriş kartları ayrı ekrandır (`sekme=kart`, `bolumKart`, izin `sinif_yonet`): sınıf kodu, ada göre arama (Türkçe harf farkı gözetilmez), öğrenci
+başına Kopyala ve Yazdır, hepsini yazdır. Baskıda yalnız kartlar çıkar (`kartYazdir`, `#kart-baski`, dikey A4, satırda üç kart). Panel › Bu haftam'da her
+şubenin yanında doğrudan bağlantısı vardır (`sinif.html?sube=ID&sekme=kart`).
+
 **İşlemler menüsünün konumu** (2026-12-18): menü `position:fixed`, açılırken
 `menuKonumla` düğmenin sağ kenarına hizalar; sol sabit menünün sağına ve
 ekran kenarına taşmaz, altta yer yoksa yukarı açılır, sığmazsa kaydırma
@@ -2279,6 +2286,8 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Sınıflarım: hızlı düğmeler ve Giriş kartları ekranı** (Fettah'ın isteği; `js/sinif.js`, `js/hesap.js`, `css/site.css`):
+  giriş kartları tek dokunuşta; açıklamalı Tüm işlemler paneli (6.3). Veritabanı değişmedi.
 - **2026-12-24** · **Satranç 3 boyutlu ve anlık** (Fettah'ın isteği; `js/satranc3b.js`, `js/satranc.js`): gerçekçi tahta, taş
   hareketleri ve sesler; hamle Realtime yayınıyla karşıya hemen geçer; çevrim içi ve çevrim dışı oyun ayrıldı (6.44). Veritabanı değişmedi.
 - **2026-12-24** · **Öğretmen kurumunu kendi seçer** (Fettah'ın isteği; `supabase/50_ogretmen_kurum.sql` canlıda, `js/site.js`, `js/hesap.js`):

@@ -741,7 +741,7 @@ function initHesapPanel() {
         (s.kurum_id && !V.kurumSec && kurumlarim('ogretmen').length > 1 ? ' · ' + hx(kurum(s.kurum_id).ad) : '') + '</small></td><td>' +
         (go ? 'Oturum ' + go.no + ': ' + hx(go.baslik) : '<span class="pbos">oturum seçilmedi</span>') +
         (gec && gec !== 'planla aynı' ? '<br><small>' + gec + '</small>' : '') + '</td><td class="act">' +
-        (go && daMateryalVar(go.kod) ? '<a class="btn primary" href="' + daTahta(go.kod) + '">Tahta</a>' : '') + '</td></tr>';
+        (go && daMateryalVar(go.kod) ? '<a class="btn primary" href="' + daTahta(go.kod) + '">Tahta</a> ' : '') + '<a class="btn" href="sinif.html?sube=' + s.id + '&amp;sekme=kart">Giriş kartları</a></td></tr>';
     }).join('') : '';
     var km = kurumlarim('ogretmen');
     var kurumNot = !sinif || V.kurumSec ? '' : km.length
