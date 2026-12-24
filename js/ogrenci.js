@@ -269,7 +269,7 @@
     }
     setInterval(function () {
       if (document.hidden || !S.profil || S.gorunum || !S.ort || S.ortD.acik) return;
-      if ((S.sekme === 'projeler' || S.sekme === 'scratch') && S.ort.projelerim.some(function (x) { return x.durum === 'bekliyor'; })) ortakTazele();
+      if ((S.sekme === 'projeler' || S.sekme === 'scratch') && (S.ort.projelerim.some(function (x) { return x.durum === 'bekliyor'; }) || S.ort.ortak.some(function (x) { return x.ortak_durum === 'bekliyor'; }))) ortakTazele();
     }, 20000);
 
     function kurumlarıGetir() {
@@ -826,7 +826,7 @@
               '</label>') +
           (S.ort && S.ort.arkadaslar.length && !(S.devam && !S.devam.blok)
             ? '<label>Bu projeyi kiminle yaptın?<select id="pr-ortak">' + daOrtakSec(S.ort, S.yukOrtak, 'Tek başıma yaptım') + '</select>' +
-              '<small>Arkadaşını seçersen öğretmenine onaya gider. Onaylayınca proje onun portfolyosunda da görünür.</small></label>' : '') +
+              '<small>Arkadaşını seçersen proje onun portfolyosunda da görünür. Öğretmenin onaylayınca puan ve not ikinizin olur.</small></label>' : '') +
           '<div class="ad-duzen"><button class="btn primary" id="pr-gonder" type="submit">' + (S.devam && !S.devam.blok ? 'Üstüne Kaydet' : 'Portfolyoma Kaydet') + '</button></div>' +
         '</form>' +
         '</section>';
@@ -840,7 +840,7 @@
     function scratchMi(p) { return !!p && (blokMu(p) || p.tur === 'sb3' || (p.tur === 'tinkercad' && !!scratchEditorLink(p.link || ''))); }
     function kapakSrc(p) { var k = p && p.ozet && p.ozet.kapak; return typeof k === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(k) && k.length < 60000 ? k : ''; }
     function basHarfler(ad) { var q = String(ad || '?').trim().split(/\s+/); return ((q[0] || '?').charAt(0) + (q.length > 1 ? q[q.length - 1].charAt(0) : '')).toLocaleUpperCase('tr-TR'); }
-    function ortakMi(p) { return !!p.sahip || daOrtakDurum(p, S.ort).durum === 'onayli'; }
+    function ortakMi(p) { return !!p.sahip || /onayli|bekliyor/.test(daOrtakDurum(p, S.ort).durum); }
     function projeKarti(p) {
       var k = kapakSrc(p), oz = p.ozet || {};
       return '<button type="button" class="sc-proje" data-a="sc-proje" data-id="' + p.id + '">' +
@@ -1467,8 +1467,8 @@
           var ark = !guncel && S.yukOrtak, pid = r.data && r.data.id;
           S.yukOrtak = '';
           return (ark && pid ? rpc('ogr_ortak_iste', { p_token: S.token, p_proje: pid, p_arkadas: ark }).then(function (q) {
-            S.mesaj += q.error ? ' Ama arkadaşın öğretmenine gönderilemedi (' + hataMetni(q.error) + '). Aşağıdan “Arkadaşımla yaptım” ile yeniden dene.'
-              : ' Arkadaşınla yaptığın öğretmenine onaya gitti.';
+            S.mesaj += q.error ? ' Ama arkadaşın eklenemedi (' + hataMetni(q.error) + '). Aşağıdan “Arkadaşımla yaptım” ile yeniden dene.'
+              : ' Arkadaşının portfolyosunda da görünüyor; öğretmenine onaya gitti.';
           }) : Promise.resolve()).then(profilGetir);
         }).catch(function (er) {
           S.hata = hataMetni(er);
@@ -1694,7 +1694,7 @@
         S.modal = null; S.sekme = 'atolye'; ciz();
       } else if (a === 'pr-sil') {
         var ob = daOrtakDurum({ id: b.dataset.id }, S.ort);
-        if (!confirm(ob.durum === 'onayli' ? 'Bu proje ' + ob.ortak + ' ile ortak. Silersen onun portfolyosundan da silinir. Silmek istiyor musun?' : 'Bu projeyi portfolyondan silmek istiyor musun?')) return;
+        if (!confirm(/onayli|bekliyor/.test(ob.durum) ? 'Bu proje ' + ob.ortak + ' ile ortak. Silersen onun portfolyosundan da silinir. Silmek istiyor musun?' : 'Bu projeyi portfolyondan silmek istiyor musun?')) return;
         rpc('ogr_proje_sil', { p_token: S.token, p_proje_id: b.dataset.id }).then(function (r) {
           if (r.error) throw r.error;
           S.mesaj = 'Proje silindi.';

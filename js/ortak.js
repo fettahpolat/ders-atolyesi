@@ -1,7 +1,7 @@
 /* Ders Atölyesi · Arkadaşla yapılan proje (SQL 37, docs/MIMARI.md 6.26)
-   Öğrenci yüklediği proje için "arkadaşımla yaptım" der, sınıfından bir arkadaş seçer; öğretmen onaylarsa proje
-   ikisinin de portfolyosunda görünür. Kuralı veritabanı uygular (kim, kaç gün içinde, kim onaylar).
-   - daOrtakBirlestir(profil, ort): onaylı ortak projeleri öğrencinin proje listesine ekler (js/ogrenci.js)
+   Öğrenci yüklediği proje için "arkadaşımla yaptım" der, sınıfından bir arkadaş seçer; proje hemen ikisinin de
+   portfolyosunda görünür (44). Puan, not, rozet ve kazanım arkadaşa öğretmen onaylayınca geçer; reddederse proje ondan kalkar. Kuralı veritabanı uygular (kim, kaç gün içinde, kim onaylar).
+   - daOrtakBirlestir(profil, ort): ortak projeleri (onaylı ve onay bekleyen) öğrencinin proje listesine ekler (js/ogrenci.js)
    - daOrtakKutusu(p, ort, durum):  proje kartındaki / proje sayfasındaki ortaklık kutusu
    - daOrtakSec(ort, sec):          "Bu projeyi kiminle yaptın?" listesi (yükleme formu)
    - daOrtakIstekler():             mesajlar.html (#ortak-istek kutusu; js/ornek.js daIstekKutusu)
@@ -30,12 +30,13 @@ function daOrtakSec(ort, sec, ilk) {
 /* d: {acik: seçim kutusu açık olan proje, sec: seçilen arkadaş, mesgul, hata: {id, metin}, salt: öğretmenin öğrenci görünümü} */
 function daOrtakKutusu(p, ort, d) {
   if (!ort) return '';
+  if (p.sahip && p.ortak_durum === 'bekliyor') return '<div class="ortak-kutu"><b>Ortak proje</b><span>' + daHx(p.sahip) + ' seninle birlikte yaptığını yazdı. Öğretmenin onaylayınca puan ve not da görünür.</span></div>';
   if (p.sahip) return '<div class="ortak-kutu tamam"><b>Ortak proje</b><span>' + daHx(p.sahip) + ' ile birlikte yaptın.</span></div>';
   var o = daOrtakDurum(p, ort), id = daHx(p.id), kapali = d.mesgul ? ' disabled' : '';
   var hata = d.hata && d.hata.id === p.id ? '<p class="ornek-hata">' + daHx(d.hata.metin) + '</p>' : '';
   if (o.durum === 'onayli') return '<div class="ortak-kutu tamam"><b>Ortak proje</b><span>' + daHx(o.ortak) + ' ile birlikte yaptın.</span></div>';
   if (o.durum === 'bekliyor') {
-    return '<div class="ortak-kutu"><b>Öğretmeninin onayı bekleniyor</b><span>' + daHx(o.ortak) + ' ile yaptığını yazdın.</span>' +
+    return '<div class="ortak-kutu"><b>Öğretmeninin onayı bekleniyor</b><span>' + daHx(o.ortak) + ' ile yaptığını yazdın. Proje onun portfolyosunda da görünüyor; puan ve not onaydan sonra ona da geçer.</span>' +
       (d.salt ? '' : '<button class="btn" type="button" data-a="ortak-vazgec" data-id="' + id + '"' + kapali + '>Vazgeç</button>') + hata + '</div>';
   }
   var ret = o.durum === 'reddedildi' ? '<b>Öğretmenin onaylamadı</b><span>' + daHx(o.ortak) + ' ortak olarak eklenmedi. Yanlışlık varsa öğretmeninle konuş.</span>' : '';
@@ -45,8 +46,8 @@ function daOrtakKutusu(p, ort, d) {
       '<button class="btn" type="button" data-a="ortak-ac" data-id="' + id + '">' + (ret ? 'Yeniden gönder' : 'Arkadaşımla yaptım') + '</button></div>';
   }
   return '<div class="ortak-kutu"><label><b>Hangi arkadaşınla yaptın?</b><select data-ortak-sec>' + daOrtakSec(ort, d.sec, 'Arkadaşını seç') + '</select></label>' +
-    '<span>Öğretmenin onaylayınca proje onun portfolyosunda da görünür; puan ve not ikinizin olur.</span>' +
-    '<div class="ad-duzen"><button class="btn primary" type="button" data-a="ortak-gonder" data-id="' + id + '"' + (d.mesgul || !d.sec ? ' disabled' : '') + '>Öğretmenime gönder</button>' +
+    '<span>Proje onun portfolyosunda da hemen görünür. Öğretmenin onaylayınca puan ve not ikinizin olur.</span>' +
+    '<div class="ad-duzen"><button class="btn primary" type="button" data-a="ortak-gonder" data-id="' + id + '"' + (d.mesgul || !d.sec ? ' disabled' : '') + '>Arkadaşımı ekle</button>' +
     '<button class="btn" type="button" data-a="ortak-kapat"' + kapali + '>Kapat</button></div>' + hata + '</div>';
 }
 
@@ -55,7 +56,7 @@ function daOrtakIstekler() {
     kutu: 'ortak-istek', liste: 'ogt_ortak_istekler', yanitla: 'ogt_ortak_yanitla',
     yanitArg: function (idler, evet) { return { p_idler: idler, p_onay: evet }; },
     baslik: 'Arkadaşla yapılan projeler',
-    not: 'İlk yazan öğrenci projeyi yükledi, yanındaki arkadaşıyla yaptığını söylüyor. Onaylarsan proje ikisinin de portfolyosunda görünür; puanın, notun ve rozetin ikisi için geçerli olur.',
+    not: 'İlk yazan öğrenci projeyi yükledi, yanındaki arkadaşıyla yaptığını söylüyor. Proje şimdiden ikisinin de portfolyosunda görünüyor. Onaylarsan puanın, notun ve rozetin ikisi için geçerli olur; reddedersen proje arkadaşından kalkar.',
     kim: function (x) { return x.ad + ' ve ' + x.ortak; },
     alt: function (x) { return x.baslik + (x.no ? ' · ' + x.no + '. hafta' : ''); },
     bag: function (x) { return { ad: 'Projeyi gör', href: 'sinif.html?sube=' + encodeURIComponent(x.sube_id) + '&sekme=portfolyo&ogr=' + encodeURIComponent(x.ogrenci_id) }; },

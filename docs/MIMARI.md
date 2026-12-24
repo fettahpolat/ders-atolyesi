@@ -130,6 +130,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/36_ornek_dosya_izni.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Örnek Scratch dosyası öğretmen izniyle iner: tablolar `ornek_dosyalar` (dosyanın kendisi), `ornek_konu` (hangi konunun dosyası), `ornek_izinleri` (öğrenci × konu), hepsi yalnız RPC; öğrenci `ogr_ornek_durum`, `ogr_ornek_iste`, `ogr_ornek_indir`; personel `ogt_ornek_sayi`, `ogt_ornek_istekler`, `ogt_ornek_yanitla`, `ogt_ornek_indir`; iç `ornek_oturum`. Dosyaları yükleyen SQL gizli klasörde (6.25) |
 | `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), öğretmenin istek kutusu (`daIstekKutusu`, 37 de kullanır), `mesajlar.html` üstündeki örnek istekleri (`daOrnekIstekler`) |
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
+| `supabase/44_ortak_proje_hemen.sql` | **Henüz canlıda değil** (Fettah'ın onayını bekliyor). Ortak proje onay beklerken de arkadaşın portfolyosunda görünür: `proje_ortagi_mi`, `ortak_bilgisi` (6.26) |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
 | `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
 | `supabase/39_idari_isler.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
@@ -1876,12 +1877,11 @@ seçip onay için öğretmene gönderir.
   Arkadaşlarım'daki adlardan fazlasını göstermez. Beklerken **Vazgeç**, reddedilince 5 dakika sonra **Yeniden gönder** (başka
   arkadaşla da olur). "Aynı hafta" = projenin ilk kaydından sonra **7 gün**. Gün ve bekleme süresi yalnız SQL'deki
   `proje_ortak_ayar()` işlevinden değişir. Sayfa beklerken 20 saniyede bir sorar; açık oynatıcı ve atölye yeniden yüklenmez.
-- **Onaya kadar** arkadaş hiçbir şey görmez, proje yalnız yükleyenindir. **Onaylanınca** proje arkadaşın galerisinde ve Scratch
-  Sayfam'da "Ortak" görünür: oynatır, indirir; değiştiremez, silemez, not yazamaz. Puan, öğretmen notu ve rozet projenindir,
-  ikisi de görür. Yükleyen projeyi silerse arkadaşından da silinir (silerken uyarılır).
+- **İstek gönderilince** (44, Fettah'ın isteği) proje hemen arkadaşın galerisinde ve Scratch Sayfam'da "Ortak" görünür: oynatır, indirir; değiştiremez, silemez, not yazamaz. **Onaya kadar** puan, not ve rozet arkadaşa gitmez
+  (`ortak_bilgisi` gizler), kazanımı ve karnesi değişmez; **onaylanınca** ikisi de görür. Yükleyen projeyi silerse arkadaşından da silinir (silerken uyarılır).
 - **Kazanım**: projeye verilen seviye iki öğrenciye de işlenir (değerlendirme önceyse onay anında). Arkadaşın kendi aldığı daha
   yüksek seviye düşmez; seviyesi projeden geldiyse projenin yeni seviyesini izler (`ortak_kazanim_isle`).
-- **Reddedilirse** proje olduğu gibi yalnız yükleyenin kalır. Öğretmen onayı sonradan kaldırabilir; proje arkadaştan gider,
+- **Reddedilirse** ya da yükleyen vazgeçerse proje arkadaştan kalkar, yalnız yükleyenin kalır. Öğretmen onayı sonradan kaldırabilir; proje arkadaştan gider,
   o güne kadar işlenen kazanım kalır (Konu kazanımı ekranından düzeltilir).
 - **Öğretmen**: zil ve "Öğrenci mesajları" sayacı bekleyenleri sayar (`DA_ZIL_ISTEK`, site.js: yeni istek türü buraya bir satır
   eklenir). `mesajlar.html` üstünde "Arkadaşla yapılan projeler" kutusu (6.25 ile aynı kutu, `daIstekKutusu`): Projeyi gör, Onayla,
@@ -2151,6 +2151,8 @@ adı bu listeden seçtirir (`js/idari.js` `ogretmenler`), elle ad yazılmaz.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Ortak proje hemen iki portfolyoda** (Fettah'ın isteği; `supabase/44_ortak_proje_hemen.sql`, `js/ortak.js`): öğretmen onayı artık yalnız
+  puan, not, rozet ve kazanımın arkadaşa geçmesi için gerekir (6.26).
 - **2026-12-24** · **Konuyu işlendi yap düğmesi** (Fettah'ın isteği, `js/sinif.js`): yoklamayı kaydetmek şubeyi artık sonraki konuya geçirmez; öğretmen konu bitince
   düğmeye basar. Yoklama bölümünde şubenin şu anki konusu hazır seçili gelir.
 - **2026-12-24** · **Öğretmenin çalışma şekli** (Fettah'ın isteği; `supabase/43_calisma_sekli.sql`): tam zamanlı ya da part time seçilir ve gösterilir (6.31).
