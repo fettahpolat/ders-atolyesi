@@ -131,6 +131,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), öğretmenin istek kutusu (`daIstekKutusu`, 37 de kullanır), `mesajlar.html` üstündeki örnek istekleri (`daOrnekIstekler`) |
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `supabase/44_ortak_proje_hemen.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak proje onay beklerken de arkadaşın portfolyosunda görünür: `proje_ortagi_mi`, `ortak_bilgisi` (6.26) |
+| `supabase/45_ortak_duzenle_sil.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak projeyi iki öğrenci de düzenler; silmek öğretmen izniyle: `proje_silme_istekleri` tablosu ve RPC'leri, `ogrenci_projeleri.surum` ve `duzenleyen` (6.26). 09, 37 ya da 44 yeniden çalışırsa ardından bu da çalışmalı |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
 | `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
 | `supabase/39_idari_isler.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
@@ -389,6 +390,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `mufredat_kaynaklari` | Konu kaynağı (30): ders, konu (`oturum_id` ya da ek hafta için `hafta_anahtar`, ikisinden biri), `ekleyen`, `herkes`, `tur` (video/resim/site/uygulama/youtube), `baslik`, `url` (http/https) ya da `dosya_yolu` (`mufredat` kovasında `<ekleyen>/<uuid>.<uzantı>`), `dosya_tur`, `boyut`. Yalnız RPC |
 | `konu_islendi` | İşledim tiki (30): şube × konu (`oturum_id` ya da `hafta_anahtar`), `isaretleyen`, `zaman`; yoklama ve kazanımdan ayrı. Yalnız RPC |
 | `ornek_dosyalar`, `ornek_konu`, `ornek_izinleri` | Örnek Scratch dosyaları ve indirme izinleri (36): dosya adı + içerik + sha256; konu kodu × dosya; öğrenci × oturum tekil, durum bekliyor/izinli/reddedildi, istek ve yanıt zamanı, `yanitlayan`, `indirme` sayısı. Doğrudan erişim yok, yalnız RPC |
+| `proje_silme_istekleri` | Ortak projeyi silme izni (45): proje (tekil), isteyen öğrenci, durum bekliyor/onayli/reddedildi. Yalnız RPC'lerle okunur ve yazılır; ortaklık biterse satır silinir |
 | `proje_ortaklari` | Arkadaşla yapılan proje (37): proje (tekil) × seçilen arkadaş, `sube_id`, durum bekliyor/onayli/reddedildi, istek ve yanıt zamanı, `yanitlayan`. Personel yalnız okur (onaylıyı şubeyi gören, bekleyeni ve reddi şubenin öğretmeni); yazma yalnız RPC |
 | `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` | Oyun atölyesi (38): öğretmenin içeriği (`tur` cift/soru/grup/sira, `icerik` JSON, `surum` içerik değişince artar, `aktif` false = silindi); içerik × şube (tekil; açık oyunlar, son gün, aktif); öğrencinin her oynayışı (oyun, ilk denemede doğru, toplam, süre, yanlış maddelerin sırası, hafızada hamle). Doğrudan erişim yok, yalnız RPC |
 | `paneller` | Panel sekmeleri (13): kod, ad, açıklama, hangi yetkilerle açıldığı, aktif, yerleşik |
@@ -1877,8 +1879,14 @@ seçip onay için öğretmene gönderir.
   Arkadaşlarım'daki adlardan fazlasını göstermez. Beklerken **Vazgeç**, reddedilince 5 dakika sonra **Yeniden gönder** (başka
   arkadaşla da olur). "Aynı hafta" = projenin ilk kaydından sonra **7 gün**. Gün ve bekleme süresi yalnız SQL'deki
   `proje_ortak_ayar()` işlevinden değişir. Sayfa beklerken 20 saniyede bir sorar; açık oynatıcı ve atölye yeniden yüklenmez.
-- **İstek gönderilince** (44, Fettah'ın isteği) proje hemen arkadaşın galerisinde ve Scratch Sayfam'da "Ortak" görünür: oynatır, indirir; değiştiremez, silemez, not yazamaz. **Onaya kadar** puan, not ve rozet arkadaşa gitmez
-  (`ortak_bilgisi` gizler), kazanımı ve karnesi değişmez; **onaylanınca** ikisi de görür. Yükleyen projeyi silerse arkadaşından da silinir (silerken uyarılır).
+- **İstek gönderilince** (44, Fettah'ın isteği) proje hemen arkadaşın galerisinde ve Scratch Sayfam'da "Ortak" görünür: oynatır, indirir ve **düzenler** (45). **Onaya kadar** puan, not ve rozet arkadaşa gitmez
+  (`ortak_bilgisi` gizler), kazanımı ve karnesi değişmez; **onaylanınca** ikisi de görür. 
+- **Birlikte düzenleme** (45): ikisi de Devam et / İçeriye bak ile aynı projenin üstüne kaydeder. Her kayıt `surum`u artırır; proje sen
+  açtıktan sonra değiştiyse kayıt `DA409` ile reddedilir ve sayfa çalışmanı ayrı proje olarak kaydetmeyi önerir (`projeKaydet`). Sürüm
+  `p_ozet._surum` ile gider, saklanmaz; göndermeyen eski sayfa eskisi gibi üstüne yazar.
+- **Silme** (45): ortak projede Sil, öğretmenden izin ister (zil, `mesajlar.html` "Ortak projeyi silme istekleri"). İzin çıkınca yalnız isteyen
+  siler, proje ikisinden de gider; silene kadar öğretmen izni kaldırabilir, öğrenci vazgeçebilir. Retten sonra 5 dakika beklenir. Ortak olmayan
+  proje izinsiz silinir. Arkadaşı çalışıp kaydettiyse yükleyen ortaklık isteğinden vazgeçemez.
 - **Kazanım**: projeye verilen seviye iki öğrenciye de işlenir (değerlendirme önceyse onay anında). Arkadaşın kendi aldığı daha
   yüksek seviye düşmez; seviyesi projeden geldiyse projenin yeni seviyesini izler (`ortak_kazanim_isle`).
 - **Reddedilirse** ya da yükleyen vazgeçerse proje arkadaştan kalkar, yalnız yükleyenin kalır. Öğretmen onayı sonradan kaldırabilir; proje arkadaştan gider,
@@ -2151,6 +2159,8 @@ adı bu listeden seçtirir (`js/idari.js` `ogretmenler`), elle ad yazılmaz.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Ortak projede iki öğrenci de düzenler, silmek izinle** (Fettah'ın isteği; `supabase/45_ortak_duzenle_sil.sql`, `js/ortak.js`,
+  `js/ogrenci.js`, `js/site.js`): aynı anda çalışırlarsa kimse diğerinin işini ezmez (6.26).
 - **2026-12-24** · **Telefonda öğrenci sekmeleri** (`css/site.css`): sıkışıp okunmayan üst sekmeler ikişerli dizilir (`.psekme`, 640 px ve altı).
 - **2026-12-24** · **Ortak proje hemen iki portfolyoda** (Fettah'ın isteği; `supabase/44_ortak_proje_hemen.sql`, `js/ortak.js`): öğretmen onayı artık yalnız
   puan, not, rozet ve kazanımın arkadaşa geçmesi için gerekir (6.26).

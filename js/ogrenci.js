@@ -171,7 +171,7 @@
        oturumuyla salt okunur ogt_ogrenci_* RPC'lerini çağırır; öğrencinin token'ı ve PIN'i kullanılmaz,
        localStorage'a dokunulmaz, hiçbir yazma çağrısı gönderilmez. */
     S.gorunum = (typeof daGorunum === 'function' && daGorunum()) ? daGorunum().id : '';
-    var GOR_YAZMA = /^ogr_(giris|cikis|proje_kaydet|proje_sil|mesaj_gonder|hesap_kaydet|sube_dogrula|kurumlar|odev_teslim|istek_gonder|klavye_kaydet|arkadas_mesaj_gonder|arkadas_mesajlar|ortak_iste|ortak_vazgec)$/;
+    var GOR_YAZMA = /^ogr_(giris|cikis|proje_kaydet|proje_sil|mesaj_gonder|hesap_kaydet|sube_dogrula|kurumlar|odev_teslim|istek_gonder|klavye_kaydet|arkadas_mesaj_gonder|arkadas_mesajlar|ortak_iste|ortak_vazgec|silme_iste|silme_vazgec)$/;
     function rpc(ad, args) {
       if (!S.gorunum) return sb.rpc(ad, args);
       if (GOR_YAZMA.test(ad)) return Promise.resolve({ data: null, error: new Error('Öğrenci görünümü salt okunurdur; burada hiçbir şey kaydedilmez.') });
@@ -248,6 +248,9 @@
       var eski = JSON.stringify(S.ort), kim = S.token;
       return ortakGetir().then(function () {
         if (!S.profil || S.token !== kim || S.ortD.mesgul || JSON.stringify(S.ort) === eski) return;
+        /* Arkadaşı izin alıp ortak projeyi sildiyse listeden de çıksın */
+        var var_ = ((S.ort || {}).projelerim || []).map(function (x) { return x.id; });
+        if (S.ort && (S.profil.projeler || []).some(function (x) { return !x.sahip && var_.indexOf(x.id) < 0; })) { S.projeSayfa = null; return profilGetir(); }
         ortakCiz();
       });
     }
@@ -269,7 +272,7 @@
     }
     setInterval(function () {
       if (document.hidden || !S.profil || S.gorunum || !S.ort || S.ortD.acik) return;
-      if ((S.sekme === 'projeler' || S.sekme === 'scratch') && (S.ort.projelerim.some(function (x) { return x.durum === 'bekliyor'; }) || S.ort.ortak.some(function (x) { return x.ortak_durum === 'bekliyor'; }))) ortakTazele();
+      if ((S.sekme === 'projeler' || S.sekme === 'scratch') && (S.ort.projelerim.some(function (x) { return x.durum === 'bekliyor'; }) || S.ort.ortak.some(function (x) { return x.ortak_durum === 'bekliyor'; }) || S.ort.projelerim.concat(S.ort.ortak).some(function (x) { return x.silme && x.silme.durum !== 'reddedildi'; }))) ortakTazele();
     }, 20000);
 
     function kurumlarıGetir() {
@@ -841,6 +844,25 @@
     function kapakSrc(p) { var k = p && p.ozet && p.ozet.kapak; return typeof k === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(k) && k.length < 60000 ? k : ''; }
     function basHarfler(ad) { var q = String(ad || '?').trim().split(/\s+/); return ((q[0] || '?').charAt(0) + (q.length > 1 ? q[q.length - 1].charAt(0) : '')).toLocaleUpperCase('tr-TR'); }
     function ortakMi(p) { return !!p.sahip || /onayli|bekliyor/.test(daOrtakDurum(p, S.ort).durum); }
+    /* Ortak projede "Sil" önce öğretmenden izin ister; izin yalnız isteyene verilir (45) */
+    function silDugme(p) {
+      var s = daOrtakSilme(p, S.ort);
+      if (s && s.durum !== 'reddedildi' && !(s.durum === 'onayli' && s.benim)) return '';
+      return '<button class="btn" type="button" data-a="pr-sil" data-id="' + p.id + '">Sil</button>';
+    }
+    /* Var olan projenin üstüne kayıt: açılan sürüm de gider. Bu arada arkadaşı kaydettiyse (DA409) onun işi ezilmez,
+       öğrenci isterse kendi çalışması ayrı proje olur. Döner: rpc yanıtı; kopya olduysa r.kopya = yeni başlık. */
+    function projeKaydet(arg) {
+      if (arg.p_proje_id && S.devam && S.devam.surum) arg.p_ozet = Object.assign({}, arg.p_ozet, { _surum: S.devam.surum });
+      return Promise.resolve(rpc('ogr_proje_kaydet', arg)).then(function (r) {
+        if (!r.error || r.error.code !== 'DA409') return r;
+        if (!confirm('Sen çalışırken bu ortak proje değişti; arkadaşın yeni hâlini kaydetmiş olabilir. Onun çalışması silinmesin diye üstüne yazılmadı.\n\nSenin çalışman ayrı bir proje olarak kaydedilsin mi?')) {
+          throw new Error('Kaydedilmedi. Çalışman açık duruyor; yeniden kaydedersen ayrı proje yapabilirsin.');
+        }
+        var ad = arg.p_baslik.slice(0, 105) + ' (benim kopyam)';
+        return Promise.resolve(rpc('ogr_proje_kaydet', Object.assign({}, arg, { p_proje_id: null, p_baslik: ad }))).then(function (q) { q.kopya = ad; return q; });
+      });
+    }
     function projeKarti(p) {
       var k = kapakSrc(p), oz = p.ozet || {};
       return '<button type="button" class="sc-proje" data-a="sc-proje" data-id="' + p.id + '">' +
@@ -874,7 +896,7 @@
     }
     function projeSayfaHtml(P, p) {
       var oz = p.ozet || {}, blok = blokMu(p), link = p.tur === 'tinkercad' ? scratchEditorLink(p.link || '') : '';
-      var yaz = !S.gorunum && !p.sahip; // arkadaşının yüklediği ortak proje salt okunur
+      var yaz = !S.gorunum; // ortak projeyi iki öğrenci de düzenler (45)
       var sv = p.seviye === 3 ? 'Biliyor ✓' : p.seviye === 2 ? 'Kısmen' : p.seviye === 1 ? 'Geliştirilmeli' : '';
       var oyun = blok
         ? '<div class="sc-oyna"><iframe id="blok-oynat" src="blok.html?oynat=1&k=oynat" title="Projeyi oynat" allow="fullscreen"></iframe></div>' +
@@ -883,7 +905,7 @@
           ? '<div class="sc-oyna sc-oyna-bos"><p>Bu proje Scratch sitesinde duruyor.</p><a class="btn primary" href="' + hx(p.link) + '" target="_blank" rel="noopener">Scratch\'te aç ↗</a></div>'
           : (p.tur === 'sb3' || !p.tur)
             ? '<div class="sc-oyna sc-oyna-sc3"><iframe id="sc3-oynat" src="scratch3/index.html?oynat=1" title="Projeyi oynat" allow="fullscreen; microphone; camera"></iframe></div>' +
-              '<p class="note">Yeşil bayrağa bas, proje çalışsın. <b>🔍 Kodlara bak</b> betikleri gösterir (buradaki değişiklik kaydedilmez' + (p.sahip ? '' : '; geliştirmek için <b>İçeriye bak</b>') + '). ' +
+              '<p class="note">Yeşil bayrağa bas, proje çalışsın. <b>🔍 Kodlara bak</b> betikleri gösterir (buradaki değişiklik kaydedilmez; geliştirmek için <b>İçeriye bak</b>). ' +
               '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '" style="padding:2px 8px">⬇ İndir</button></p>' +
               (S.gorunum && window.ScDeg ? '<div id="sc3-deg" class="sc-yorum"><b>Sistemin değerlendirmesi</b><p class="note">Proje yüklenince burada görünür…</p></div>' : '')
             : '<div class="sc-oyna sc-oyna-bos"><p>Bu projede oynatılacak dosya yok.</p></div>';
@@ -892,7 +914,7 @@
           '<div class="sc-baslik"><span class="sc-avatar kucuk">' + hx(basHarfler(P.ogrenci.gorunen_ad)) + '</span><div><h2>' + hx(p.baslik) + '</h2>' +
           '<small>' + hx(P.ogrenci.gorunen_ad) + ' · ' + trTarih(p.olusturma) + (oz.ek_ogrenme ? ' · <span class="rozet ek">Ek öğrenme</span>' : (p.oturum_no ? ' · Oturum ' + p.oturum_no : '')) + '</small></div></div>' +
           '<span style="flex:1"></span>' +
-          (!p.sahip && (blok || p.tur === 'sb3' || !p.tur) ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + p.id + '">İçeriye bak</button>' : '') + '</div>' +
+          (blok || p.tur === 'sb3' || !p.tur ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + p.id + '">İçeriye bak</button>' : '') + '</div>' +
         '<div class="sc-sayfa-govde"><div class="sc-sol">' + oyun +
           '<div class="pr-meta">' + (oz.kukla != null ? '<span class="pr-stat">🎭 ' + (oz.kukla || 0) + ' kukla</span><span class="pr-stat">🖼️ ' + (oz.dekor || 0) + ' dekor</span><span class="pr-stat">🧩 ' + (oz.blok || 0) + ' blok</span>' : '') +
             (oz.degisken ? '<span class="pr-stat">🔢 ' + oz.degisken + ' değişken</span>' : '') + '</div></div>' +
@@ -939,15 +961,22 @@
     function projeNotKaydet(id, dug) {
       var p = (S.profil.projeler || []).find(function (x) { return x.id === id; }); if (!p) return;
       var d = document.getElementById('sc-not-durum');
-      var oz = Object.assign({}, p.ozet || {}, { talimat: (document.getElementById('sc-talimat').value || '').trim().slice(0, 1000), notlar: (document.getElementById('sc-notlar').value || '').trim().slice(0, 1000) });
+      var yeni = { talimat: (document.getElementById('sc-talimat').value || '').trim().slice(0, 1000), notlar: (document.getElementById('sc-notlar').value || '').trim().slice(0, 1000) }, oz;
       dug.disabled = true; if (d) d.textContent = 'Kaydediliyor…';
-      var icerik = p.tur === 'tinkercad' ? Promise.resolve(null)
-        : rpc('ogr_proje_indir', { p_token: S.token, p_proje_id: id }).then(function (r) { if (r.error) throw r.error; return r.data && r.data.icerik_b64; });
-      icerik.then(function (b64) {
+      /* Ortak projede arkadaşı bu arada kaydetmiş olabilir: içerik ve özet en son hâlinden alınır, yalnız iki yazı değişir */
+      Promise.resolve(rpc('ogr_proje_indir', { p_token: S.token, p_proje_id: id })).then(function (r) {
+        if (r.error) throw r.error;
+        var son = r.data || {}, o0 = p.ozet || {}, o1 = son.ozet || {}, b64 = son.icerik_b64;
+        if (['talimat', 'notlar'].some(function (k) { return (o0[k] || '') !== (o1[k] || '') && (o1[k] || '') !== yeni[k]; })) {
+          p.ozet = o1; throw new Error('Arkadaşın bu yazıları az önce değiştirmiş: “' + [o1.talimat, o1.notlar].filter(Boolean).join(' / ').slice(0, 300) + '”. Kaydet\'e yeniden basarsan seninki geçerli olur.');
+        }
+        oz = Object.assign({}, o1, yeni);
+        if (S.devam && S.devam.id === id && S.devam.surum === son.surum) p._devam = true;
         return rpc('ogr_proje_kaydet', { p_token: S.token, p_oturum_kod: p.oturum_kod || null, p_baslik: p.baslik, p_dosya_adi: p.dosya_adi || null,
-          p_tur: p.tur || 'sb3', p_boyut: p.boyut || 0, p_ozet: oz, p_icerik_b64: b64 || null, p_link: p.link || null, p_proje_id: id });
+          p_tur: son.tur || p.tur || 'sb3', p_boyut: son.boyut || 0, p_ozet: Object.assign({ _surum: son.surum }, oz), p_icerik_b64: b64 || null, p_link: p.link || null, p_proje_id: id });
       }).then(function (r) {
         if (r.error) throw r.error;
+        if (p._devam) { S.devam.surum = r.data && r.data.surum; delete p._devam; }
         p.ozet = oz; dug.disabled = false; if (d) d.textContent = 'Kaydedildi ✓';
       }).catch(function (er) { dug.disabled = false; if (d) d.textContent = hataMetni(er); });
     }
@@ -992,10 +1021,10 @@
                   ? '<a class="btn primary" href="' + hx(scratchEditorLink(p.link)) + '" target="_blank" rel="noopener">▶ Devam et ↗</a>'
                   : '') +
                 '<a class="btn' + (scratchEditorLink(p.link) ? '' : ' primary') + '" href="' + hx(p.link) + '" target="_blank" rel="noopener">Projeyi Aç ↗</a>'
-              : (!p.sahip && (p.tur === 'sb3' || !p.tur || blokMu(p)) ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + p.id + '">▶ Devam et</button>' : '') +
+              : (p.tur === 'sb3' || !p.tur || blokMu(p) ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + p.id + '">▶ Devam et</button>' : '') +
                 (scratchMi(p) ? '<button class="btn" type="button" data-a="sc-proje" data-id="' + p.id + '">Proje sayfası</button>' : '<button class="btn" type="button" data-a="pr-incele" data-id="' + p.id + '">İncele / Çalıştır</button>') +
                 '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ İndir</button>') +
-            (p.sahip ? '' : '<button class="btn" type="button" data-a="pr-sil" data-id="' + p.id + '">Sil</button>') +
+            silDugme(p) +
           '</div>' +
         '</article>';
       }).join('');
@@ -1237,13 +1266,14 @@
       if (ek) ozet.ek_ogrenme = true;
       var api0 = blokApi(), kp = api0 && api0.kapak ? api0.kapak() : null;
       if (kp && kp.length < 60000) ozet.kapak = kp;
-      return rpc('ogr_proje_kaydet', {
+      return projeKaydet({
         p_token: S.token, p_oturum_kod: ek ? null : (S.oturumKod || null), p_baslik: baslik, p_dosya_adi: dosyaAdi,
         p_tur: 'diger', p_boyut: boyut, p_ozet: ozet, p_icerik_b64: b64, p_link: null,
         p_proje_id: guncelle ? S.devam.id : null
       }).then(function (r) {
         if (r.error) throw new Error(hataMetni(r.error));
-        S.devam = { id: (r.data && r.data.id) || (S.devam && S.devam.id), baslik: baslik, blok: true };
+        if (r.kopya) { baslik = r.kopya; guncelle = false; }
+        S.devam = { id: (r.data && r.data.id) || (S.devam && S.devam.id), baslik: baslik, blok: true, surum: r.data && r.data.surum };
         var api = blokApi(); if (api) api.portfolyo(blokKaydet, '💾 Üstüne Kaydet');
         /* Galeri sayısı güncellensin; atölye açıkken sayfa yeniden çizilmez. */
         rpc('ogr_profil', { p_token: S.token }).then(function (q) { if (!q.error && q.data) { S.profil = q.data; daOrtakBirlestir(S.profil, S.ort); } });
@@ -1282,7 +1312,7 @@
         var ozet = Object.assign({}, oz || {}, { uygulama: 'scratch3' });
         ['talimat', 'notlar', 'ek_ogrenme'].forEach(function (k) { if (eskiOz[k] != null) ozet[k] = eskiOz[k]; });
         if (ek) ozet.ek_ogrenme = true;
-        return rpc('ogr_proje_kaydet', {
+        return projeKaydet({
           p_token: S.token, p_oturum_kod: ek ? null : (S.oturumKod || null), p_baslik: baslik,
           p_dosya_adi: baslik.replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) + '.sb3',
           p_tur: 'sb3', p_boyut: buf.byteLength, p_ozet: ozet, p_icerik_b64: bufB64(buf), p_link: null,
@@ -1290,7 +1320,8 @@
         });
       }).then(function (r) {
         if (r.error) throw new Error(hataMetni(r.error));
-        S.devam = { id: (r.data && r.data.id) || (S.devam && S.devam.id), baslik: baslik, sc3: true };
+        if (r.kopya) { baslik = r.kopya; guncelle = false; }
+        S.devam = { id: (r.data && r.data.id) || (S.devam && S.devam.id), baslik: baslik, sc3: true, surum: r.data && r.data.surum };
         api.kaydedildi(); S.sc3Yedek = null;
         rpc('ogr_profil', { p_token: S.token }).then(function (q) { if (!q.error && q.data) { S.profil = q.data; daOrtakBirlestir(S.profil, S.ort); } });
         Array.prototype.forEach.call(document.querySelectorAll('[data-a="kaydet-git"]'), function (b) { b.textContent = '💾 Üstüne Kaydet'; });
@@ -1447,7 +1478,7 @@
         }
         var btn = document.getElementById('pr-gonder');
         if (btn) { btn.disabled = true; btn.textContent = 'Kaydediliyor…'; }
-        rpc('ogr_proje_kaydet', {
+        projeKaydet({
           p_token: S.token,
           p_oturum_kod: ot || null,
           p_baslik: baslik,
@@ -1460,9 +1491,9 @@
           p_proje_id: (S.devam && !S.devam.blok && tur === 'sb3') ? S.devam.id : null
         }).then(function (r) {
           if (r.error) throw r.error;
-          var guncel = !!(S.devam && !S.devam.blok && tur === 'sb3');
+          var guncel = !!(S.devam && !S.devam.blok && tur === 'sb3') && !r.kopya;
           S.secDosya = null; S.secB64 = ''; S.secOzet = null; if (!(S.devam && S.devam.blok)) S.devam = null;
-          S.mesaj = guncel ? 'Harika! Projenin yeni hâli kaydedildi ✓' : 'Harika! Projen portfolyona kaydedildi ✓';
+          S.mesaj = r.kopya ? '“' + r.kopya + '” ayrı proje olarak kaydedildi ✓' : guncel ? 'Harika! Projenin yeni hâli kaydedildi ✓' : 'Harika! Projen portfolyona kaydedildi ✓';
           S.sekme = 'projeler';
           var ark = !guncel && S.yukOrtak, pid = r.data && r.data.id;
           S.yukOrtak = '';
@@ -1593,7 +1624,7 @@
             catch (er) { alert('Bu proje dosyası açılamadı.'); return; }
             if (!confirm('“' + (r.data.baslik || pd.baslik || 'Proje') + '” atölyede açılacak. Atölyede kaydetmediğin bir çalışma varsa onun yerine geçer. Devam edilsin mi?')) return;
             S.blokAc = metin; S.motor = 'blok';
-            S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', blok: true };
+            S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', blok: true, surum: r.data.surum };
             if (pd.oturum_kod) S.oturumKod = pd.oturum_kod;
             S.modal = null; S.sekme = 'atolye'; S.hata = ''; S.mesaj = '';
             ciz();
@@ -1606,14 +1637,14 @@
             for (var bi = 0; bi < bin.length; bi++) u8[bi] = bin.charCodeAt(bi);
             S.motor = 'scratch3';
             S.sc3Ac = u8.buffer; S.sc3Yedek = null;
-            S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', sc3: true };
+            S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', sc3: true, surum: r.data.surum };
             if (pd.oturum_kod) S.oturumKod = pd.oturum_kod;
             S.modal = null; S.sekme = 'atolye'; S.hata = ''; S.mesaj = '';
             ciz(); window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
           }
           window.daB64Indir(r.data.icerik_b64, ad);
-          S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', dosya_adi: ad };
+          S.devam = { id: b.dataset.id, baslik: r.data.baslik || pd.baslik || 'Projem', dosya_adi: ad, surum: r.data.surum };
           if (pd.oturum_kod) S.oturumKod = pd.oturum_kod;
           S.modal = null; S.projeTur = 'sb3'; S.secDosya = null; S.secB64 = ''; S.secOzet = null;
           S.sekme = 'atolye'; S.hata = ''; S.mesaj = '';
@@ -1626,6 +1657,8 @@
         S.ortD.acik = ''; S.ortD.hata = null; ortakCiz();
       } else if (a === 'ortak-gonder') {
         if (S.ortD.sec) ortakIslem('ogr_ortak_iste', b.dataset.id, { p_arkadas: S.ortD.sec });
+      } else if (a === 'silme-vazgec') {
+        ortakIslem('ogr_silme_vazgec', b.dataset.id);
       } else if (a === 'ortak-vazgec') {
         ortakIslem('ogr_ortak_vazgec', b.dataset.id);
       } else if (a === 'sc-goster') {
@@ -1693,8 +1726,13 @@
       } else if (a === 'modal-atolye') {
         S.modal = null; S.sekme = 'atolye'; ciz();
       } else if (a === 'pr-sil') {
-        var ob = daOrtakDurum({ id: b.dataset.id }, S.ort);
-        if (!confirm(/onayli|bekliyor/.test(ob.durum) ? 'Bu proje ' + ob.ortak + ' ile ortak. Silersen onun portfolyosundan da silinir. Silmek istiyor musun?' : 'Bu projeyi portfolyondan silmek istiyor musun?')) return;
+        var sp = (S.profil.projeler || []).find(function (x) { return x.id === b.dataset.id; }) || { id: b.dataset.id };
+        var ortak = ortakMi(sp), si = daOrtakSilme(sp, S.ort), kim = sp.sahip || daOrtakDurum(sp, S.ort).ortak;
+        if (ortak && !(si && si.durum === 'onayli' && si.benim)) {
+          if (confirm('Bu proje ' + kim + ' ile ortak. Silmek için öğretmeninin izni gerekir. İzin istensin mi?')) ortakIslem('ogr_silme_iste', sp.id);
+          return;
+        }
+        if (!confirm(ortak ? 'Bu proje ' + kim + ' ile ortak. Silersen onun portfolyosundan da silinir ve geri gelmez. Silmek istiyor musun?' : 'Bu projeyi portfolyondan silmek istiyor musun?')) return;
         rpc('ogr_proje_sil', { p_token: S.token, p_proje_id: b.dataset.id }).then(function (r) {
           if (r.error) throw r.error;
           S.mesaj = 'Proje silindi.';

@@ -1818,6 +1818,7 @@ def build_mesajlar():
 <main class="wrap hesap">
   {YUK('ms-yuk')}
   <section class="pkart ornek-istek" id="ortak-istek" aria-live="polite" hidden></section>
+  <section class="pkart ornek-istek" id="silme-istek" aria-live="polite" hidden></section>
   <section class="pkart ornek-istek" id="ornek-istek" aria-live="polite" hidden></section>
   <div id="ms" hidden></div>
 </main>
