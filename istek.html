@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
-<link rel="stylesheet" href="css/site.css?v=a57c6d58">
+<link rel="stylesheet" href="css/site.css?v=40a654e5">
 <style>
 .hesap{max-width:1280px}
 .hkart,.pkart{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:10px;padding:20px 24px;margin:16px 0;box-shadow:0 1px 2px rgba(15,27,45,.04)}
@@ -68,36 +68,41 @@
 .psayfa[hidden]{display:none}
 /* panelin kendi bölüm menüsü: üstte yatay çubuk (sol menü her sayfada aynı kalır) */
 .pduzen{display:block}
-.pmenu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:8px 12px;margin:16px 0 0}
+.pmenu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:0 12px;margin:16px 0 0}
 .prol{display:flex;align-items:center;gap:8px;padding-right:16px;border-right:1px solid var(--line,#e2e8f0)}
 .prol span{font-size:11.5px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .prol select{padding:6px 8px;border-radius:6px;border:1px solid #cbd5e1;font:inherit;font-size:14px;background:#fff}
 .prol b{font-size:14px}
-.pkatlar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;flex:1;min-width:0}
-.pkat{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
-.pkat>b{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.05em;padding:0 4px 0 0;font-weight:700}
-.pkatlar>button,.pkat button{background:none;border:1px solid transparent;padding:5px 10px;border-radius:6px;font:inherit;font-size:14px;color:#1e293b;cursor:pointer;white-space:nowrap}
-.pkatlar>button:hover,.pkat button:hover{background:#eef3f9}
-.pkatlar button.on{background:#0b4f8c;color:#fff}
+.pkatlar{flex:1;min-width:0}
+/* üst sıra: ana başlıklar, seçili olanın altı çizili; alt sıra: yalnız o başlığın bölümleri */
+.psira,.palt{display:flex;flex-wrap:wrap;gap:2px}
+.psira button,.palt button{background:none;border:0;font:inherit;cursor:pointer;color:#334155}
+.psira button{padding:13px 12px 11px;font-size:15px;font-weight:600;border-bottom:3px solid transparent}
+.psira button:hover{color:#0b4f8c}
+.psira button.on{color:#0b4f8c;border-bottom-color:#0b4f8c}
+.psira .phepsi{margin-left:auto;font-weight:500;color:#64748b}
+.palt{gap:6px;padding:10px 0;border-top:1px solid var(--line,#e2e8f0)}
+.palt button{padding:7px 13px;font-size:14px;border-radius:7px;background:#f1f5f9}
+.palt button:hover{background:#e2ebf5}
+.palt button.on{background:#0b4f8c;color:#fff}
+.pkatlar button:focus-visible{outline:2px solid #0b4f8c;outline-offset:-2px}
 .picerik{min-width:0}
-.pbolum[hidden],.pkatlar[hidden]{display:none}
+.pbolum[hidden],.pkatlar[hidden],.palt[hidden]{display:none}
 .rolsec .rol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
 .rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
 .rol-kart:hover{border-color:#0b4f8c;background:#f3f7fc}
 .rol-kart b{font-size:17px;color:#0b4f8c}.rol-kart small{color:#5b6b80}
-/* masaüstü: kategoriler ince çizgiyle ayrılır */
-.pkat+.pkat{border-left:1px solid var(--line,#e2e8f0);padding-left:12px}
-/* telefon/tablet: tek satırda yana kaymak yerine kategori kartları ızgarası; her kartta başlık üstte, düğmeler alt alta sarılır */
-@media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px;padding:10px}.prol{border-right:0;padding-right:0}
+/* telefon: ana başlıklar iki sütun, bölümler sarılır; yana kayma yok */
+@media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px;padding:8px}.prol{border-right:0;padding-right:0}
 .prol select{flex:1;min-width:0}
-.pkatlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-items:stretch}
-.pkatlar>button{grid-column:1/-1;justify-self:start;border:1px solid #cbd5e1}
-.pkat{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:2px;border:1px solid var(--line,#e2e8f0);border-radius:8px;padding:6px;background:#f8fafc}
-.pkat+.pkat{border-left:1px solid var(--line,#e2e8f0);padding-left:6px}
-.pkat>b{padding:2px 4px 4px;font-size:10.5px}
-.pkat button{white-space:normal;text-align:left;padding:6px 8px;font-size:13.5px;line-height:1.25;background:#fff;border-color:#e2e8f0}
+.psira{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.psira:empty{display:none}
+.psira button{border:1px solid #dbe3ee;border-radius:8px;padding:9px 10px;font-size:14px;text-align:left;line-height:1.25}
+.psira button.on{background:#e8f0f9;border-color:#0b4f8c}
+.psira .phepsi{margin-left:0}
+.palt{margin-top:8px;padding:8px 0 2px}
+.palt button{padding:8px 11px}
 .psekme{top:58px}}
-@media (max-width:360px){.pkatlar{grid-template-columns:1fr 1fr}}
 .kisiyetki{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 14px;margin:8px 0}
 .kisiyetki summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kisiyetki[open]{background:#fafcff}
@@ -160,8 +165,8 @@
   <span class="fsub">Ders Atölyesi</span>
 </footer>
 <script src="js/ayarlar.js?v=551057ae"></script>
-<script src="js/site.js?v=80d36716"></script>
+<script src="js/site.js?v=e1649454"></script>
 <script>initTeacherBar();</script>
-<script src="js/hesap.js?v=1c2c81ba"></script><script src="js/istek.js?v=fab5e62f"></script><script>initIstek();</script>
+<script src="js/hesap.js?v=aead8a6b"></script><script src="js/istek.js?v=fab5e62f"></script><script>initIstek();</script>
 </body>
 </html>
