@@ -40,6 +40,11 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `kaynak/data.py` | Site ayarları, dersler, oturum içerikleri |
 | `kaynak/robotik_data.py`, `kaynak/robotik_ornekler_data.py` | Bilgi Evleri 1. Seviye aktif 32 oturum ve `SCRATCH ÖRNEKLERİ HAFTA` arşivinden adım adım senaryolu + gerekçeli Scratch rehberleri (`assets/robotik/ornekler/`) |
 | `kaynak/dijital_yz_data.py` | Dijital Dünya 13-16. oturumlar (yapay zekâ ile resim, hikâye, doğru soru, doğru bilgi): sunum, öğrenci sayfası, defter metni; `data.py` sonunda `register_dijital_yz` ile eklenir |
+| `kaynak/dijital_temel_data.py`, `dijital_uretim_data.py`, `dijital_vatandas_data.py` | Dijital Dünya 1-9, 17-25 ve 26-34. oturumların bütün içeriği tek yerde: sunum, iki görev, video sahneleri, öğrenci adımları, konu kontrolü, defter metni, atölye oyunları |
+| `kaynak/dijital_tartisma_data.py` | Dijital Dünya 1-34 tartışma soruları (müfredattan) |
+| `kaynak/dd_kur.py` | Yukarıdaki tarifleri oturum, öğrenci sayfası ve konu kontrolü verisine çevirir (`register_dijital`, `anlama_ekle`); 60 dakikalık dört aşamalı plan (`plan60`: Gündem 10, Atölye 15, Laboratuvar 30, Günlük 5) burada. Oturum durumlarına dokunmaz |
+| `kaynak/dd_cizim.py` | Dijital Dünya çizim kitaplığı: simgeler ve `Z` (zincir), `K` (karşılaştırma), `E` (öğrenci ekranı), `P` (kâğıt) |
+| `kaynak/dd_video.py` | Dijital Dünya 1-9 ve 17-34 videoları (`python3 dd_video.py 5`); sahneler veri dosyalarının `video` alanındadır. Derlemenin parçası değildir |
 | `kaynak/tasarim_data.py` | Tasarım Odaklı Düşünme 13. oturum ve sonrası: tahta akışı, öğrenci Tinkercad adım sayfası, defter metni, 4 yıllık yol, `uyarlama` (fiziksel malzeme yerine ne yapıldığı); `data.py` sonunda `register_tasarim` ile eklenir |
 | `kaynak/tasarim_video.py`, `kaynak/video_uret.py` | Tasarım 13+ videolarını üretir (`python3 tasarim_video.py 13`): her sahne SVG çizim + altyazı, cairosvg ile PNG, ffmpeg ile mp4. Gerekenler: `pip install cairosvg`, ffmpeg. Derlemenin (build.py) parçası değildir; video bir kez üretilip `assets/`e konur |
 | `kaynak/anlama_data.py` | Konu kontrolü içeriği (6.17): her oturum için 3 alt konu; soru, ayrıntılı açıklama, örnek, daha basit anlatım, kontrol sorusu, ilgili adımlar. Sıra veritabanındaki `parca` numarasıdır |
@@ -85,7 +90,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/supabase.js` | Supabase istemci kütüphanesi (dış kaynak, küçültülmüş) |
 | `js/avi.js, cizim.js, makine.js, oneri.js` | Sınıf oyunları |
 | `js/resim.js, hikaye.js, komut.js, dogru.js` | Dijital Dünya 13-16 sitede çalışan oyunlar: `resim-makinesi.html`, `hikaye-makinesi.html`, `komut-ustasi.html`, `dogru-mu.html` (dış servis yok, hiçbir şey kaydedilmez) |
+| `js/dd-atolye.js` | Dijital Dünya 1-9 ve 17-34 atölye sayfaları (`atolye-dijital-<no>.html`): her sayfada 3-4 bölüm. Türler: sinifla, sec, sirala, kur, liste, labirent, harf, sifre, ekran, terazi, tasarim, kitap, kurgu, ses. Hesap yok, dış servis yok, hiçbir şey kaydedilmez; ses kaydı yalnız o bilgisayarda kalır |
 | `assets/dijital-13..16-video.mp4` | Oturum 13-16 sessiz, altyazılı kısa videolar (~45 sn) |
+| `assets/dijital-1..9-video.mp4`, `assets/dijital-17..34-video.mp4` | Sessiz, altyazılı kısa hikâyeler (~45 sn), `kaynak/dd_video.py` üretir |
 | `supabase/01_sema.sql` | Temel şema: zümre, profil, katalog, öğretmen-ders, işlem kaydı |
 | `supabase/02_katalog.sql` | Ders/modül/oturum kataloğu verisi |
 | `supabase/04_ogrenci_yoklama.sql` | Şube, öğrenci, yoklama, kazanım, öneri tabloları |
@@ -1647,7 +1654,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   **Konu kontrolü** sekmesi. İkisi de `ogt_anlama_sube` + `daAnlamaRapor`: konu başına rozet (öğrenemedi /
   tekrar bakıyor / herkes anladı), alt konu başına öğrenci adları (yeşil anladı/öğrendi, sarı tekrar
   bakıyor, kırmızı öğrenemedi; `×N` tur, üstüne gelince yanlış sayısı). Öğrenemeyeni olan konu açık gelir.
-- **İçerik**: `kaynak/anlama_data.py` (42 oturum × 3 alt konu; çocuk diliyle elle yazıldı, oturum
+- **İçerik**: `kaynak/anlama_data.py` (ve `dd_kur.anlama_ekle`) (3 alt konu her oturumda; çocuk diliyle elle yazıldı, oturum
   verisindeki blok adları ve değerlerle uyumlu). Yapay zekâ servisi ya da gizli anahtar yok; her şey
   statik. Alt konunun sırası `parca` numarasıdır: anlamı değişen alt konu sona eklenir. Yeni oturum
   eklenince buraya da 3 alt konu eklenmeli, yoksa o konuda kontrol çıkmaz.
@@ -1998,7 +2005,7 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
   etkinliği gösterir. Sınav sorularında sayı geçiyorsa oyunun adı yazılır (2026-12-21'de robotik-8, 10, 11, 13 böyle düzeltildi).
 
 - Konu kaynakları (33, 6.18.1): canlıda. Sunucu işlevinin imzalı bağlantısı (yüklenen resim/video) gerçek tarayıcıda henüz
-  denenmedi. Konu sayfası olmayan oturumlarda (Dijital Dünya 1–9 ve 17–34, Robotik 33–34) kaynak öğrenciye görünmez;
+  denenmedi. Konu sayfası olmayan oturumlarda (Robotik 33–34) kaynak öğrenciye görünmez;
   o konuların sayfası yapılınca kutu kendiliğinden gelir.
 
 - Müfredat modülü (26): Ders takibi'nde "N / toplam konu"
@@ -2060,6 +2067,14 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 - Sunumlarda öğretmen başına kota (şimdilik yalnızca toplam izleniyor).
 
 ## 9. Değişiklik günlüğü
+
+- **2026-12-24** · **Dijital Dünya 101'in eksik 27 oturumu tamamlandı (1-9 ve 17-34)** (Fettah'ın isteği): her oturumda
+  tahta sunumu (10 slayt), video, öğrenci sayfası, sitede çalışan atölye, konu kontrolü, defter metni ve 60 dakikalık
+  plan. 34 oturumun tartışma soruları eklendi. Öğretmen notları ile sınav soruları depoda değildir; gizli dosyadan
+  veritabanına yüklenir. Oturum durumlarını (hazır / sırada) koordinatör panelden değiştirir.
+- **2026-12-24** · **Öğrenci adımında resim artık kesilmiyor** (`css/site.css`): alçak ekranlarda çizimin altı
+  taşıp görünmüyordu (bütün derslerde). Çizim kalan yere sığacak kadar küçülür. Resimsiz görev slaydında adımlar dar
+  sütun yerine geniş satıra yazılır.
 
 - **2026-12-23** · Robotik Akademisi taslağı: birbirini hazırlayan üç seviye, 96 hafta, sarmal harita, yıllık planlar
   (yalnız öğretmen, 6.43).

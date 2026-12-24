@@ -2043,3 +2043,13 @@ tr.kaldirildi td{color:var(--mut)}
 .ortak-kutu select{width:100%;min-height:38px}
 .ortak-kutu .ornek-hata{margin:0}
 #ortak-yer:not(:empty){margin-bottom:12px}
+
+/* Öğrenci adımı: çizim kalan yere sığar, altı kesilmez (ekranda; kâğıtta eski ölçü geçerli) */
+@media screen{
+  .sstep .sart:not(.sart-code):has(>svg){position:relative;min-height:26vh}
+  .sstep .sart:not(.sart-code)>svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+}
+/* Resimsiz görev slaydı: adımlar dar sütuna sıkışmaz */
+.sl-gorev .krow.one{max-width:min(100%,1000px)}
+/* 60 dakikalık plan: dört aşama yan yana */
+@media(min-width:1000px){.flow120.dort{grid-template-columns:repeat(4,1fr)}}
