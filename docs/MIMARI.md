@@ -135,7 +135,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/44_ortak_proje_hemen.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak proje onay beklerken de arkadaşın portfolyosunda görünür: `proje_ortagi_mi`, `ortak_bilgisi` (6.26) |
 | `supabase/45_ortak_duzenle_sil.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak projeyi iki öğrenci de düzenler; silmek öğretmen izniyle: `proje_silme_istekleri` tablosu ve RPC'leri, `ogrenci_projeleri.surum` ve `duzenleyen` (6.26). 09, 37 ya da 44 yeniden çalışırsa ardından bu da çalışmalı |
 | `supabase/47_sohbet_ses_oturum.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Açık oturumu kapatma, sesli mesaj ve arama, küfür filtresi, sohbet yasağı (6.33). 14, 24 ya da 29 yeniden çalışırsa ardından 47 de çalışmalı |
-| `supabase/48_yeni_ders.sql` | **Onay bekliyor.** Panelden yeni ders ve sıfırdan müfredat (6.18.2). `kaynak_ogrenciye_acik` (33) genişler; 33 yeniden çalışırsa ardından 48 de çalışmalı |
+| `supabase/48_yeni_ders.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Panelden yeni ders ve sıfırdan müfredat (6.18.2). `kaynak_ogrenciye_acik` (33) genişler; 33 yeniden çalışırsa ardından 48 de çalışmalı |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -2226,7 +2226,7 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-24** · **Panelden yeni ders ve sıfırdan müfredat** (Fettah'ın isteği; `supabase/48_yeni_ders.sql` onay bekliyor, `js/mufredat.js`, `js/ders.js`, `ders.html`):
+- **2026-12-24** · **Panelden yeni ders ve sıfırdan müfredat** (Fettah'ın isteği; `supabase/48_yeni_ders.sql` canlıda, `js/mufredat.js`, `js/ders.js`, `ders.html`):
   zümre başkanı ders ekler, konularını tek tek ya da toplu yazar, yayına alır, öğretmene verir (6.18.2).
 - **2026-12-24** · **Hak notu ve lisans listesi** (Fettah'ın isteği; `LICENSE`, `lisanslar.html`, `scratch3/LICENSE`): tüm hakları saklı notu,
   hazır parçaların listesi, eksik lisans metinleri, Scratch sayfalarında kaynak bağlantısı (6.34).
