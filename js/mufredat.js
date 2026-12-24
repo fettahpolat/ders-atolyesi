@@ -66,7 +66,13 @@ function initMufredat() {
     if (!r.profil || r.profil.durum !== 'aktif') { bilgi('Hesabın henüz onaylanmadı.'); return; }
     BEN = r.ben;
     adresOku();
-    return kapsamYukle().then(dersYukle);
+    var p = daRolProfil(r.profil);
+    return daKurumGetir(p).then(function (K) { // öğretmende sol menüdeki kurum (50); adresteki kurum seçimi değiştirir
+      S.KS = K;
+      if (K.cok && S.kurum && K.liste.some(function (x) { return x.id === S.kurum; }) && K.id && K.id !== S.kurum) { daKurumYaz(p.id, S.kurum); K.id = S.kurum; daYanCiz(); daKurumSerit(); }
+      if (K.id) S.kurum = K.id;
+      return kapsamYukle();
+    }).then(dersYukle);
   }).catch(function (e) { bilgi(hata(e)); });
 
   function kapsamYukle() {
@@ -146,7 +152,7 @@ function initMufredat() {
   }
   function kurumSecici(ks) {
     if (!ks.length) return '';
-    if (ks.length === 1) return '<span class="rozet">' + hx(ks[0].ad) + '</span>';
+    if (ks.length === 1 || (S.KS && S.KS.id && kurum() && kurum().id === S.KS.id)) return ks.length > 1 ? '' : '<span class="rozet">' + hx(ks[0].ad) + '</span>';
     return '<label class="msj-sube"><span>Kurum</span><select id="mf-kurum">' + ks.map(function (k) {
       return '<option value="' + k.id + '"' + (k.id === S.kurum ? ' selected' : '') + '>' + hx(k.ad) + '</option>'; }).join('') + '</select></label>';
   }
