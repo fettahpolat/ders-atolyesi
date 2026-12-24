@@ -1,0 +1,138 @@
+/* Ders Atölyesi · Panelden eklenen dersin sayfası (ders.html?k=<ders kodu> ya da <konu kodu>; SQL 48, docs/MIMARI.md 6.18.2)
+   Site derslerinin durağan sayfası vardır; "ozel" kodlu dersler buradan, veritabanından çizilir: ders sayfası (bölümler, konular),
+   konu sayfası (kazanım, etkinlik, malzeme, ödev, kaynaklar, sınav; öğretmene ders akışı ve özel not) ve &tahta=1 ile tahta sunumu.
+   Yazılar düz metindir, hepsi daHx ile kaçırılır. */
+function initDers() {
+  var kok = document.getElementById('dr'), yuk = document.getElementById('dr-yuk');
+  var u = new URLSearchParams(location.search), K = u.get('k') || '', tahta = u.get('tahta') === '1', sube = u.get('sube') || '';
+  var dk = K.replace(/-\d+$/, ''), konuMu = dk !== K, sb, basladi = false, D, L, M;
+  function hx(s) { return daHx(s == null ? '' : s); }
+  function goster(h) { kok.innerHTML = h; yuk.hidden = true; kok.hidden = false; }
+  function bilgi(b, t, dg) { goster('<section class="pkart"><h1>' + hx(b) + '</h1><p class="note">' + hx(t) + '</p>' + (dg ? '<div class="ad-duzen">' + dg + '</div>' : '') + '</section>'); }
+  function satirlar(t) { return String(t || '').split('\n').map(function (x) { return x.replace(/^\s*(?:[-*•]|\d{1,2}[.)])\s+/, '').trim(); }).filter(Boolean); }
+  function liste(t, sirali) { var s = satirlar(t); return s.length > 1 ? '<' + (sirali ? 'ol' : 'ul') + '>' + s.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + '</' + (sirali ? 'ol' : 'ul') + '>' : '<p>' + hx(s[0] || '') + '</p>'; }
+  if (!daAcik()) { yuk.textContent = 'Giriş sistemi bu kopyada kapalı.'; return; }
+  if (!daOzelDers(K)) { bilgi('Ders bulunamadı', 'Adres eksik ya da hatalı.', '<a class="btn" href="index.html">Ana sayfa</a>'); return; }
+
+  function kimim() {
+    if (daGorunumAktif()) return { ogr: true, ders: (daGorunum() || {}).ders };
+    if (DA.ben && DA.profil && DA.profil.durum === 'aktif') return { ogt: true };
+    try { var o = JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null'); if (o && localStorage.getItem('da_ogr_token')) return { ogr: true, ders: o.ders, tok: localStorage.getItem('da_ogr_token') }; } catch (e) {}
+    return null;
+  }
+  function basla() {
+    if (basladi) return; basladi = true;
+    var kim = kimim();
+    if (!kim) { bilgi('Derse girmek için giriş yap', 'Öğrenciysen sınıf kodun ve PIN\'inle, öğretmensen e-postanla giriş yap.', '<a class="btn primary" href="portfolyo.html">Öğrenci girişi</a> <a class="btn" href="giris.html?geri=' + encodeURIComponent('ders.html?k=' + K) + '">Öğretmen girişi</a>'); return; }
+    if (kim.ogr && kim.ders !== dk) { bilgi('Bu ders senin dersin değil', 'Kendi dersini ana sayfada ya da portfolyonda bulabilirsin.', '<a class="btn primary" href="index.html">Ana sayfa</a> <a class="btn" href="portfolyo.html">Portfolyom</a>'); return; }
+    daSupa().then(function (s) { sb = s; return sb.from('dersler').select('id, kod, ad, sinif, renk, renk_acik, tanitim, aktif, arsiv').eq('kod', dk).maybeSingle(); }).then(function (r) {
+      if (r.error) throw r.error;
+      D = r.data; if (!D) { bilgi('Ders bulunamadı', 'Bu ders silinmiş olabilir.', '<a class="btn" href="index.html">Ana sayfa</a>'); return; }
+      return Promise.all([sb.from('oturumlar').select('id, kod, no, baslik, arac, durum, modul_id').eq('ders_id', D.id).order('no'), sb.from('moduller').select('id, ad').eq('ders_id', D.id)]).then(function (a) {
+        if (a[0].error) throw a[0].error;
+        L = a[0].data || []; M = {}; (a[1].data || []).forEach(function (m) { M[m.id] = m.ad; });
+        kok.style.setProperty('--ac', D.renk); kok.style.setProperty('--acs', D.renk_acik);
+        if (!konuMu) { document.title = D.ad + ' · Ders Atölyesi'; dersCiz(kim); return; }
+        var o = L.find(function (x) { return x.kod === K; });
+        if (!o) { bilgi('Konu bulunamadı', 'Bu konu silinmiş olabilir.', '<a class="btn" href="' + daSayfa(dk) + '">Ders sayfası</a>'); return; }
+        if (kim.ogr && o.durum !== 'hazir') { bilgi(o.baslik, 'Bu konu henüz hazırlanıyor.', '<a class="btn" href="' + daSayfa(dk) + '">Ders sayfası</a>'); return; }
+        return sb.from('oturumlar').select('icerik').eq('id', o.id).maybeSingle().then(function (r2) {
+          if (r2.error) throw r2.error;
+          o.icerik = (r2.data && r2.data.icerik) || {}; document.title = o.baslik + ' · ' + D.ad;
+          if (tahta) tahtaCiz(o); else konuCiz(o, kim);
+        });
+      });
+    }).catch(function (e) { bilgi('Ders açılamadı', (e && e.message) || String(e), '<a class="btn" href="index.html">Ana sayfa</a>'); });
+  }
+
+  function dersCiz(kim) {
+    var son = null, h = '<section class="dr-bas"><span>' + hx(D.sinif) + '</span><h1>' + hx(D.ad) + '</h1>' + (D.tanitim ? '<p>' + hx(D.tanitim).replace(/\n/g, '<br>') + '</p>' : '') +
+      (kim.ogt && !D.aktif && !D.arsiv ? '<p class="mf-uyari">Bu ders taslak. Yayına alınınca öğretmenler ve şubeler kullanabilir.</p>' : '') +
+      (kim.ogt && daHerhangi(DA.profil, ['mufredat_yonet', 'yetki_yonet']) ? '<div class="ad-duzen"><a class="btn" href="mufredat.html?yap=' + D.id + '">Dersi düzenle</a></div>' : '') + '</section>';
+    if (!L.length) { goster(h + '<section class="pkart"><p class="pbos">Bu derse henüz konu eklenmedi.</p></section>'); return; }
+    h += '<section class="pkart dr-liste">';
+    L.forEach(function (o, i) {
+      if (i === 0 || o.modul_id !== son) { h += (i ? '</ol>' : '') + (M[o.modul_id] ? '<h2>' + hx(M[o.modul_id]) + '</h2>' : '') + '<ol>'; son = o.modul_id; }
+      var acik = o.durum === 'hazir' || kim.ogt;
+      h += '<li><b class="dr-no">' + o.no + '</b><span class="dr-ad">' + (acik ? '<a href="' + daSayfa(o.kod) + '">' + hx(o.baslik) + '</a>' : hx(o.baslik)) +
+        (o.arac ? '<small>' + hx(o.arac) + '</small>' : '') + '</span>' + (o.durum === 'hazir' ? '' : '<span class="rozet">Hazırlanıyor</span>') +
+        (kim.ogt ? '<a class="btn" href="' + daTahta(o.kod) + '">Tahta</a>' : '') + '</li>';
+    });
+    goster(h + '</ol></section>');
+  }
+
+  function kutu(b, ic, sinif) { return ic ? '<section class="pkart ' + (sinif || '') + '"><h2>' + b + '</h2>' + ic + '</section>' : ''; }
+  function konuCiz(o, kim) {
+    var c = o.icerik, i = L.indexOf(o), on = L[i - 1], so = L[i + 1], bos = !(c.aim || c.etkinlik || c.malzeme || c.odev);
+    if (kim.ogr && so && so.durum !== 'hazir') so = null; if (kim.ogr && on && on.durum !== 'hazir') on = null;
+    var h = '<section class="dr-bas"><span><a href="' + daSayfa(dk) + '">' + hx(D.ad) + '</a>' + (M[o.modul_id] ? ' · ' + hx(M[o.modul_id]) : '') + '</span><h1>Oturum ' + o.no + ': ' + hx(o.baslik) + '</h1>' +
+      (o.arac ? '<p>Araç: ' + hx(o.arac) + '</p>' : '') + (kim.ogt ? '<div class="ad-duzen"><a class="btn primary" href="' + daTahta(o.kod) + '">Tahta sunumunu aç</a> <a class="btn" href="sinav.html?k=' + encodeURIComponent(o.kod) + '">Konu sınavını önizle</a></div>' : '') + '</section>' +
+      (bos ? '<section class="pkart"><p class="pbos">Bu konunun açıklaması henüz yazılmadı.</p></section>' : '') +
+      kutu('Bu derste ne öğreneceğiz?', c.aim && liste(c.aim)) + kutu('Gerekenler', c.malzeme && liste(c.malzeme)) + kutu('Etkinlik: adım adım', c.etkinlik && liste(c.etkinlik, true)) +
+      kutu('Ödev', c.odev && liste(c.odev)) + '<section class="panel konu-kaynak" id="konu-kaynak" data-konu="' + hx(o.kod) + '" hidden></section>' +
+      (kim.ogr ? '<div id="dr-anl"></div><div id="dr-snv"></div>' : '') +
+      (kim.ogt ? kutu('Ders akışı <small class="note">(öğretmen için)</small>', c.akis && liste(c.akis), 'dr-ogt') + kutu('Sınıf defteri <small class="note">(öğretmen için)</small>', c.defter && '<p>' + hx(c.defter) + '</p>', 'dr-ogt') + '<div id="dr-kay"></div><div id="dr-not"></div>' : '') +
+      '<nav class="dr-gez">' + (on ? '<a class="btn" href="' + daSayfa(on.kod) + '">&larr; ' + hx(on.baslik) + '</a>' : '<span></span>') + (so ? '<a class="btn" href="' + daSayfa(so.kod) + '">' + hx(so.baslik) + ' &rarr;</a>' : '') + '</nav>';
+    goster(h);
+    if (typeof daKonuKaynak === 'function') daKonuKaynak();
+    if (kim.ogt) notGetir(o.kod).then(function (n) { if (n) document.getElementById('dr-not').innerHTML = kutu('Öğretmen notu <small class="note">(öğrenci görmez)</small>', n, 'dr-ogt'); });
+    if (kim.ogt) sb.rpc('ders_konu_kaynaklari', { p_oturum: o.id }).then(function (r) {
+      var l = (!r.error && r.data) || []; if (!l.length) return;
+      document.getElementById('dr-kay').innerHTML = kutu('Kaynaklar', '<ul>' + l.map(function (k) {
+        return '<li>' + (/^https?:\/\//i.test(k.url || '') ? '<a href="' + hx(k.url) + '" target="_blank" rel="noopener noreferrer">' + hx(k.baslik) + '</a>' : hx(k.baslik) + ' <small class="note">(dosya; <a href="mufredat.html">Müfredat</a> sayfasından açılır)</small>') + '</li>'; }).join('') + '</ul>');
+    }, function () {});
+    if (kim.tok) ogrenciKutulari(o, kim.tok);
+  }
+  function ogrenciKutulari(o, tok) {
+    var el = document.getElementById('dr-anl');
+    function ciz(durum, m) {
+      el.innerHTML = '<section class="pkart dr-anl"><h2>Konuyu anladın mı?</h2><div class="ad-duzen"><button type="button" class="btn' + (durum === 'anladi' || durum === 'ogrendi' ? ' primary' : '') + '" data-anl="anladi">Anladım</button>' +
+        '<button type="button" class="btn' + (durum === 'anlamadi' || durum === 'ogrenemedi' ? ' primary' : '') + '" data-anl="anlamadi">Anlamadım</button></div><p class="note" role="status">' + hx(m || 'Cevabını öğretmenin görür, sana yardım eder.') + '</p></section>';
+    }
+    sb.rpc('ogr_anlama', { p_token: tok, p_kod: o.kod }).then(function (r) {
+      if (r.error || (r.data && r.data.kapali)) return;
+      var l = (r.data && (r.data.parcalar || r.data.kayitlar)) || (Array.isArray(r.data) ? r.data : []), x = l.find(function (y) { return y.parca === 0; });
+      ciz(x && x.durum);
+      el.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-anl]'); if (!b) return; var d = b.dataset.anl; b.disabled = true;
+        sb.rpc('ogr_anlama_kaydet', { p_token: tok, p_kod: o.kod, p_parca: 0, p_durum: d, p_baslik: o.baslik.slice(0, 80) }).then(function (q) {
+          ciz(q.error ? null : d, q.error ? q.error.message : d === 'anladi' ? 'Harika, kaydedildi.' : 'Kaydedildi. Öğretmenine sorabilirsin.'); }, function () { ciz(null, 'Kaydedilemedi, tekrar dene.'); });
+      });
+    }, function () {});
+    sb.rpc('ogr_sinav_durum', { p_token: tok, p_kod: o.kod }).then(function (r) {
+      if (r.error || !r.data || r.data.kapali || !r.data.var) return;
+      document.getElementById('dr-snv').innerHTML = '<div class="ks-giris"><div><b>Konu sınavı</b><span>' + (r.data.acik ? 'Süreli kısa sınavla konuyu ne kadar anladığını gör. Sonucunu öğretmenin görür.' : 'Konu derste işlenince açılır.') + '</span></div>' +
+        (r.data.acik ? '<a class="btn primary" href="sinav.html?k=' + encodeURIComponent(o.kod) + '">Sınava gir</a>' : '') + '</div>';
+    }, function () {});
+  }
+
+  /* Tahta sunumu: konunun yazılarından büyük yazılı sayfalar; ok tuşları, tıklama, Esc */
+  function tahtaCiz(o) {
+    var c = o.icerik, P = [{ b: o.baslik, alt: D.ad + ' · Oturum ' + o.no, kapak: true }], n = 0;
+    function ekle(b, t, sirali) { var s = satirlar(t), i; for (i = 0; i < s.length; i += 4) P.push({ b: b, l: s.slice(i, i + 4), bas: sirali ? i + 1 : 0 }); }
+    ekle('Bugün ne öğreneceğiz?', c.aim); ekle('Gerekenler', c.malzeme); ekle('Etkinlik', c.etkinlik, true); ekle('Ödev', c.odev);
+    if (P.length === 1) P.push({ b: 'Bu konunun yazısı henüz eklenmedi', l: ['Müfredat sayfasından konuyu düzenleyip kazanım ve etkinlik yazabilirsin.'] });
+    var e = document.createElement('div'); e.className = 'dr-tahta'; e.style.setProperty('--ac', D.renk); e.style.setProperty('--acs', D.renk_acik);
+    document.body.appendChild(e); document.body.classList.add('dr-tahtada'); goster('');
+    function kapat() { if (document.fullscreenElement) document.exitFullscreen(); location.href = sube ? 'sinif.html?sube=' + encodeURIComponent(sube) : daSayfa(o.kod); }
+    function ciz() {
+      var p = P[n];
+      e.innerHTML = '<div class="dr-t-ust"><span>' + hx(D.ad) + '</span><span><button type="button" class="btn" data-t="tam">Tam ekran</button> <button type="button" class="btn" data-t="kapat">Kapat</button></span></div>' +
+        '<div class="dr-t-ic' + (p.kapak ? ' kapak' : '') + '"><h1>' + hx(p.b) + '</h1>' + (p.alt ? '<p>' + hx(p.alt) + '</p>' : '') +
+        (p.l ? (p.bas ? '<ol start="' + p.bas + '">' : '<ul>') + p.l.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + (p.bas ? '</ol>' : '</ul>') : '') + '</div>' +
+        '<div class="dr-t-alt"><button type="button" class="btn" data-t="geri"' + (n ? '' : ' disabled') + '>&larr; Geri</button><b>' + (n + 1) + ' / ' + P.length + '</b><button type="button" class="btn primary" data-t="ileri"' + (n < P.length - 1 ? '' : ' disabled') + '>İleri &rarr;</button></div>';
+    }
+    function git(y) { n = Math.max(0, Math.min(P.length - 1, n + y)); ciz(); }
+    e.addEventListener('click', function (x) {
+      var b = x.target.closest('[data-t]'); if (!b) return; var t = b.dataset.t;
+      if (t === 'geri') git(-1); else if (t === 'ileri') git(1); else if (t === 'kapat') kapat();
+      else if (document.fullscreenElement) document.exitFullscreen(); else if (e.requestFullscreen) e.requestFullscreen();
+    });
+    document.addEventListener('keydown', function (x) {
+      if (/^(ArrowRight|PageDown| )$/.test(x.key)) { x.preventDefault(); git(1); } else if (/^(ArrowLeft|PageUp)$/.test(x.key)) { x.preventDefault(); git(-1); } else if (x.key === 'Escape' && !document.fullscreenElement) kapat();
+    });
+    ciz();
+  }
+
+  if (DA.hazir) basla(); else { document.addEventListener('dahazir', basla); setTimeout(basla, 9000); }
+}

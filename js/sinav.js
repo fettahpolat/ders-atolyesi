@@ -20,7 +20,14 @@
   function icerik() {
     if (IC_P) return IC_P;
     var kok = typeof daKok === 'function' ? daKok() : '';
-    IC_P = fetch(kok + 'anlama.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    IC_P = fetch(kok + 'anlama.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (ic) {
+      // panelden eklenen derslerin konuları (48) dosyada yok, veritabanından eklenir
+      if (typeof daAcik !== 'function' || !daAcik() || typeof daSayfa !== 'function') return ic;
+      return daSupa().then(function (sb) { return sb.from('oturumlar').select('kod, no, baslik').like('kod', 'ozel%'); }).then(function (r) {
+        (r.data || []).forEach(function (o) { ic[o.kod] = { no: o.no, baslik: o.baslik, url: daSayfa(o.kod), parcalar: [{}] }; });
+        return ic;
+      }).catch(function () { return ic; });
+    });
     return IC_P;
   }
   window.daSinavIcerik = icerik;
@@ -42,7 +49,7 @@
     }
     function konuUrl() {
       var k = S.ic && S.ic[kod];
-      return k && k.url ? k.url : kod + '.html';
+      return k && k.url ? k.url : daSayfa(kod);
     }
     function kontrolUrl() { var k = S.ic && S.ic[kod]; return k && k.url ? k.url : ''; }
 

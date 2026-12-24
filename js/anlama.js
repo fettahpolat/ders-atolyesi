@@ -218,7 +218,7 @@
       var top = ic && ic[k.kod] ? ic[k.kod].parcalar.length : Object.keys(k.parcalar).length;
       var ok = 0; Object.keys(k.parcalar).forEach(function (i) { if (TAMAM[k.parcalar[i].durum]) ok++; });
       var bitti = ok >= top; if (bitti) tam++;
-      var url = ic && ic[k.kod] && ic[k.kod].url;
+      var url = (ic && ic[k.kod] && ic[k.kod].url) || (daOzelDers(k.kod) ? daSayfa(k.kod) : '');
       return '<li class="' + (bitti ? 'ok' : 'bek') + '"><span class="anl-l-tik">' + (bitti ? '✓' : '!') + '</span><div><b>Oturum ' + hx(k.no) + ' · ' + hx(k.konu) + '</b>' +
         '<span>' + (bitti ? 'Aferin, bu konuyu öğrendin.' : 'Tekrar bak, incele: ' + (top - ok) + ' kısım kaldı.') + '</span></div>' +
         (url && !bitti ? '<a class="btn" href="' + hx(url) + '">Tekrar incele</a>' : '') + '</li>';

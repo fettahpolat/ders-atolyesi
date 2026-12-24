@@ -66,6 +66,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/anlama.js` | Konu kontrolü (6.17): öğrencinin "Anladım / Anlamadım" bileşeni (`daAnlamaKur`), öğretmen/yönetici şube raporu (`daAnlamaRapor`), portfolyo kartı (`daAnlamaOgrenciKart`), içerik okuyucu (`daAnlamaIcerik`, `anlama.json`) |
 | `js/sinav.js` | Konu sınavı (6.20): `sinav.html` Kahoot gibi sınav ekranı (`daSinavSayfa`; öğrenci jetonla, girişli öğretmen önizleme/tahtada oynatma), şube raporu (`daSinavRapor`), portfolyo kartı (`daSinavOgrenciKart`) |
 | `js/mufredat.js` | Müfredat modülü (`mufredat.html`): kurum seç → ders → kurumun haftalık müfredatı; oluştur, hafta ekle/düzenle/sil, sırala, aç/kapat, not, değişiklik geçmişi (6.18) |
+| `js/ders.js` | Panelden eklenen dersin sayfası (`ders.html?k=`): ders, konu ve tahta sunumu veritabanından çizilir (6.18.2) |
 | `js/takip.js` | Ders takibi (`takip.html`): koordinatör, kurum yöneticisi, zümre başkanı için kurumun şubeleri tek tabloda; şube ayrıntısında konular/kazanım/devamsızlık, öğrenciler, ödevler, sınavlar, yedek liste; kontenjan ve yedek yazma (6.15) |
 | `js/klavye.js` | Klavye Kütüphanesi (`klavye.html`): kurslar, dersler, Balon patlat, Hız yarışı (6.28) |
 | `js/subeler.js` | Şubeler sayfası (`subeler.html`): kurum seç; şube aç, adını/gününü değiştir, sil; öğrenci ekle (tek tek, liste, Excel, toplu kod), düzenle (kod, PIN, doğum, veli tel, notlar), çıkar/geri al, Excel'e indir, giriş kartları, sınıf kodu. Ders/öğretmen atamaz (4.5) |
@@ -134,6 +135,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/44_ortak_proje_hemen.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak proje onay beklerken de arkadaşın portfolyosunda görünür: `proje_ortagi_mi`, `ortak_bilgisi` (6.26) |
 | `supabase/45_ortak_duzenle_sil.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak projeyi iki öğrenci de düzenler; silmek öğretmen izniyle: `proje_silme_istekleri` tablosu ve RPC'leri, `ogrenci_projeleri.surum` ve `duzenleyen` (6.26). 09, 37 ya da 44 yeniden çalışırsa ardından bu da çalışmalı |
 | `supabase/47_sohbet_ses_oturum.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Açık oturumu kapatma, sesli mesaj ve arama, küfür filtresi, sohbet yasağı (6.33). 14, 24 ya da 29 yeniden çalışırsa ardından 47 de çalışmalı |
+| `supabase/48_yeni_ders.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Panelden yeni ders ve sıfırdan müfredat (6.18.2). `kaynak_ogrenciye_acik` (33) genişler; 33 yeniden çalışırsa ardından 48 de çalışmalı |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -593,7 +595,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -691,6 +693,8 @@ kurum olayı girilir.
 | `ekip.html?kisi=` | aktif personel | Ekip mesajları: öğretmen ↔ öğretmen / yönetici, toplu mesaj (6.14) |
 | `odevler.html?sube=&sekme=sinav` | şube sahibi öğretmen | Ödev ve sınav: ödev ver, teslimleri gör ve değerlendir (6.14); Sınavlar sekmesi: sınav aç, puan ya da "girmedi" gir (6.15) |
 | `mufredat.html?kurum=&ders=` | mufredat_duzenle / mufredat_yonet / görebilen yönetici | Müfredat modülü: kurum seç, ders seç, kurumun haftalık müfredatı; yetkiliye oluştur / hafta ekle / düzenle / sil / sırala / aç-kapat (6.18, `js/mufredat.js`) |
+| `mufredat.html?yap=<ders id>` / `?yap=yeni` | mufredat_yonet (kendi zümresi) / tam yetkili | Yeni ders ekle; dersin konularını, sorularını, öğretmenlerini düzenle (6.18.2) |
+| `ders.html?k=<kod>` | personel, o dersin öğrencisi | Panelden eklenen dersin ders / konu sayfası; `&tahta=1` tahta sunumu (6.18.2) |
 | `takip.html?kurum=&sube=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Ders takibi: kurumun şubeleri (öğretmen, ders, işlenen ders ve saat, konu, plan geride/ileride, katılım, öğrenci/kontenjan, yedek, ödev, sınav); şube ayrıntısı (konular ve kazanımlar, öğrenciler, ödevler, sınavlar, yedek liste) (6.15) |
 | `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
 | `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
@@ -1749,6 +1753,25 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
 - 30 canlıda (2026-12-22). 30 olmayan bir kopyada sayfa eski imzaya (`mufredat_getir(kurum, ders)`) düşer, yeni bölümler gizlenir ve "veritabanı
   güncellemesinden (30) sonra açılır" yazar.
 
+### 6.18.2 Panelden yeni ders ve sıfırdan müfredat (48, `js/mufredat.js`, `js/ders.js`, `ders.html`)
+
+- **Mantık**: eklenen ders de `dersler`, konuları da `oturumlar` satırıdır; bu yüzden şube, yoklama, kazanım, takvim, konu sınavı,
+  kaynak ve portfolyo değişmeden çalışır. Fark: `dersler.panelden = true` ve kod `ozel` ile başlar (`ozel<ad>`, konu `ozel<ad>-N`;
+  N `konu_sayac`tan gelir ve sıra değişse de değişmez). Durağan sayfası yoktur, `ders.html` veritabanından çizer. `katalog_esitle` dokunmaz.
+- **Kim**: `ders_yonetir_mu(zümre)`: `mufredat_yonet` olan kendi zümresinde, tam yetkili her zümrede. Site dersleri (`panelden = false`)
+  bu işlevlerle değiştirilemez. Bütün yazmalar `ders_yazma_izni` denetiminden geçer ve `islem_kaydi`na yazılır.
+- **Adımlar** (ekranda beş adımlı rehber): ders bilgisi → konular → yayına al → öğretmen → şube. Yeni ders **taslak** açılır
+  (`aktif = false, arsiv = false`), yalnız yönetenlerin listesinde görünür. Yayına almak için en az bir konu gerekir.
+- **Konu**: başlık, bölüm (`moduller`; yazınca açılır, boşalınca silinir), araç, sıra, kazanım, etkinlik adımları, gerekenler, ödev, ders akışı,
+  defter yazısı, öğretmen notu (`ogretmen_notlari`, SQL'de kaçışlanır; öğrenciye gitmez), hazır mı (`durum` hazir/sirada). **Toplu ekle**: satır başına konu,
+  `#` bölüm, sütunlar sekme (Excel) ya da `|` ile "konu, araç, kazanım". En çok 200 konu.
+- `oturumlar.icerik` tablosu herkese açık okunur; **ders akışı ve defter yazısı gizli değildir**, gizli bilgi yalnız öğretmen notuna yazılır.
+- **Kaynak ve soru**: Müfredat'taki paneller kullanılır. Bu derste yönetenin "herkes" işaretli kaynağı bütün şubelerin öğrencisine açılır
+  (`kaynak_ogrenciye_acik`); sorular `kaynak = 'ek'` ile bütün şubelere sorulur (`ders_soru_kaydet`).
+- **Silme**: şubesi, kaydı, sunumu ya da yüklenmiş dosyası olan ders/konu silinmez; ders arşive alınır (`ders_arsivle`). Silinen konu bir şubenin
+  şu anki konusuysa şube sonraki konuya geçer.
+- **Bağlantılar**: konu ya da ders adresi elle yazılmaz: `daSayfa(kod)`, `daTahta(kod, şube)`, `daMateryalVar(kod)` (`js/site.js`).
+
 ### 6.20 Konu sınavı: Kahoot gibi, öğrenci konuyu ne kadar anladı (28, `js/sinav.js`, `sinav.html`)
 
 - **Nerede**: konu kontrolünün hemen altında mor "Konu sınavı" kutusu (`build.py` `sinav_kutu`): öğrenci adım adım sayfasının
@@ -2203,6 +2226,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Panelden yeni ders ve sıfırdan müfredat** (Fettah'ın isteği; `supabase/48_yeni_ders.sql` canlıda, `js/mufredat.js`, `js/ders.js`, `ders.html`):
+  zümre başkanı ders ekler, konularını tek tek ya da toplu yazar, yayına alır, öğretmene verir (6.18.2).
 - **2026-12-24** · **Hak notu ve lisans listesi** (Fettah'ın isteği; `LICENSE`, `lisanslar.html`, `scratch3/LICENSE`): tüm hakları saklı notu,
   hazır parçaların listesi, eksik lisans metinleri, Scratch sayfalarında kaynak bağlantısı (6.34).
 - **2026-12-24** · **Sol menü kapalı başlar, düğmesi üç nokta** (Fettah'ın isteği; `js/site.js`, `css/site.css`, `js/ogrenci.js`):

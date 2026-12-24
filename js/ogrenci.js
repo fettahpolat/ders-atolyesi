@@ -204,7 +204,7 @@
       if (S.konuG) S.konuG.yuklendi = false;
       if (S.ark) { S.ark.yuklendi = false; S.ark.sec = ''; S.ark.konusma = []; S.ark.okunmamis = 0; }
       if (S.gorunum) {
-        daGorunumYaz({ id: S.gorunum, ad: profil.ogrenci.gorunen_ad, sube: profil.sube.ad, ders: profil.ders.kod,
+        daGorunumYaz({ id: S.gorunum, ad: profil.ogrenci.gorunen_ad, sube: profil.sube.ad, ders: profil.ders.kod, dersAd: profil.ders.ad,
           kurum: (profil.sube && profil.sube.kurum_ad) || '' });
         if (typeof daGorunumSerit === 'function') daGorunumSerit();
         if (typeof daYanCiz === 'function') daYanCiz();
@@ -217,7 +217,7 @@
         localStorage.setItem(OZET_KEY, JSON.stringify({
           ad: profil.ogrenci.gorunen_ad,
           sube: profil.sube.ad,
-          ders: profil.ders.kod,
+          ders: profil.ders.kod, dersAd: profil.ders.ad,
           kurum: (profil.sube && profil.sube.kurum_ad) || ''
         }));
       } catch (e) {}
@@ -401,7 +401,7 @@
         var dr = k.durum === 'katildi' ? '<span class="rozet ok">Katıldın ✓</span>'
           : k.durum === 'kacirdi' ? '<span class="rozet red">Kaçırdın</span>' + (k.seviye === 1 ? '<br><small>Bu konuyu henüz bilmiyorsun</small>' : '')
           : '<span class="rozet bek">Sen gelmeden işlendi</span>';
-        var ac = k.durum === 'katildi' ? '' : '<a class="btn" href="' + hx(k.kod) + '.html">Dersi aç, kendin çalış</a>';
+        var ac = k.durum === 'katildi' ? '' : '<a class="btn" href="' + daSayfa(k.kod) + '">Dersi aç, kendin çalış</a>';
         return '<tr' + (k.durum === 'katildi' ? '' : ' class="kacan"') + '><td>' + t + '</td><td><b>Oturum ' + k.no + ':</b> ' + hx(k.baslik) + '</td><td>' + dr + '</td><td class="act">' + ac + '</td></tr>';
       }).join('');
       var kac = (d.kacirdi || 0) + L.filter(function (k) { return k.durum === 'kayit_yok'; }).length;
@@ -761,7 +761,7 @@
           '<br><small style="color:var(--mut,#667)">' + hx(k.arac || '') + '</small></td>' +
           '<td>' + pill + '</td>' +
           '<td class="act">' +
-            '<a class="btn" href="' + hx(k.kod) + '.html">Dersi Aç</a> ' +
+            '<a class="btn" href="' + daSayfa(k.kod) + '">Dersi Aç</a> ' +
             '<button class="btn primary" type="button" data-a="oturum-atolye" data-kod="' + hx(k.kod) + '">Atölyede Yap</button>' +
           '</td></tr>';
       }).join('');
@@ -794,8 +794,8 @@
           return '<option value="' + hx(k.kod) + '"' + (S.oturumKod === k.kod ? ' selected' : '') + '>Oturum ' + k.no + ': ' + hx(k.baslik) + '</option>';
         }).join('') + '</select>';
 
-      var dersBtn = secOturum
-        ? '<a class="btn" href="' + hx(secOturum.kod) + '.html#varliklar" target="_blank" rel="noopener">Dekor/Kukla &amp; Kod Rehberini Aç ↗</a>'
+      var dersBtn = secOturum && !daOzelDers(secOturum.kod)
+        ? '<a class="btn" href="' + daSayfa(secOturum.kod) + '#varliklar" target="_blank" rel="noopener">Dekor/Kukla &amp; Kod Rehberini Aç ↗</a>'
         : '';
 
       var ozetHtml = '';
@@ -1276,7 +1276,7 @@
           '<p class="note" style="margin:0">' + hx(P.sube.kurum_ad ? P.sube.kurum_ad + ' · ' : '') + hx(P.sube.ad) + ' · ' + hx(P.ders.ad) + '</p>' +
           (ogrEk.length ? '<div class="pr-meta" style="margin-top:8px">' + ogrEk.join('') + '</div>' : '') + '</div>' +
           '<span style="flex:1"></span>' +
-          (P.sube.guncel_kod ? '<a class="btn primary" href="' + hx(P.sube.guncel_kod) + '.html">Bu Haftanın Dersi (Oturum ' + P.sube.guncel_no + ')</a>' : '') +
+          (P.sube.guncel_kod ? '<a class="btn primary" href="' + daSayfa(P.sube.guncel_kod) + '">Bu Haftanın Dersi (Oturum ' + P.sube.guncel_no + ')</a>' : '') +
           (daModulAcik(S.moduller, 'mesaj') ? '<button class="btn msj-bas" type="button" data-a="sekme" data-s="mesaj" data-kaydir="1">💬 Öğretmenime Yaz' + msjRozetHtml() + '</button>' : '') +
           (tkVar && !tinkercadKart(P) ? '<button class="btn" type="button" data-a="tk-hizli">🧱 Tinkercad’e Gir ↗</button>' : '') +
           '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>' +
