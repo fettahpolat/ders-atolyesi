@@ -133,7 +133,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
 | `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
 | `supabase/39_idari_isler.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
-| `supabase/40_idari_ayar.sql` | **Canlıda değil, onay bekliyor.** `idari_ayar` (zümre başına ayar JSON'u); 39'daki sabit program/alan listesi biçim denetimine döner. Satır değişmez (6.30) |
+| `supabase/40_idari_ayar.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). `idari_ayar` (zümre başına ayar JSON'u); 39'daki sabit program/alan listesi biçim denetimine döner. Satır değişmez (6.30) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
@@ -2121,7 +2121,7 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
 ## 9. Değişiklik günlüğü
 
 - **2026-12-24** · **İdari işler ayarlanabilir oldu, panel menüsü sadeleşti** (Fettah'ın isteği; `js/idari.js`, `js/hesap.js`, `js/site.js`,
-  `supabase/40_idari_ayar.sql` canlıda değil): Ayarlar bölümü, bütün bilgi evleri bir arada, grubun programını değiştirme, önceki yıldan
+  `supabase/40_idari_ayar.sql` aynı gün canlıda): Ayarlar bölümü, bütün bilgi evleri bir arada, grubun programını değiştirme, önceki yıldan
   kopyalama, uyarıdan düzeltme yerine gitme; iki sıralı panel menüsü, sol menüde İdari işler (6.0, 6.30).
 - **2026-12-24** · **Dijital Dünya 101'in eksik 27 oturumu tamamlandı (1-9 ve 17-34)** (Fettah'ın isteği): her oturumda
   tahta sunumu (10 slayt), video, öğrenci sayfası, sitede çalışan atölye, konu kontrolü, defter metni, 60 dakikalık
