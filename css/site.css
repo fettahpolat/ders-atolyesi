@@ -2196,3 +2196,4 @@ tr.kaldirildi td{color:var(--mut)}
 @media (max-width:640px){.ogr-duz .ogr-form-kutu{position:sticky;left:0;width:calc(100vw - 80px)}}
 @media (max-width:640px){#ogretmenler .ptab,#ogretmenler .ptab tbody{display:block}#ogretmenler .ptab tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#ogretmenler .ptab tr:first-child{display:none}
 #ogretmenler .ptab td{display:block;border:0;padding:2px 0;text-align:left}#ogretmenler .ptab td.act{padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}.ogr-duz .ogr-form-kutu{position:static;width:auto}}
+.rozet.cal-tam{background:#e4f5ec;color:#17683f}.rozet.cal-part{background:#f1eafc;color:#5b2f9c}

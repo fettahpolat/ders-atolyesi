@@ -922,7 +922,7 @@ function initHesapPanel() {
   function idariCek() {
     var z = idariZumre(), d = (V.donemler || []).find(function (x) { return x.aktif; }) || (V.donemler || [])[0];
     if (ONIZ || !z || !d || !daHerhangi(GERCEK, ['zumre_gor', 'yetki_yonet'])) { V.idari = null; return Promise.resolve(); }
-    return Promise.all([sec(sb.from('idari_ogretmenler').select('ad, aciklama').eq('zumre_id', z)),
+    return Promise.all([sec(sb.from('idari_ogretmenler').select('ad, aciklama, calisma').eq('zumre_id', z)),
       sec(sb.from('idari_gruplar').select('ogretmen, kurum_id').eq('zumre_id', z).eq('donem_id', d.id)),
       sec(sb.from('idari_musait').select('ad').eq('zumre_id', z).eq('donem_id', d.id))
     ]).then(function (a) { V.idari = { donem: d, liste: a[0], grup: a[1], musait: a[2] }; }, function () { V.idari = null; });
@@ -942,7 +942,7 @@ function initHesapPanel() {
       return o;
     };
     if (V.idari) {
-      V.idari.liste.forEach(function (x) { var o = al(x.ad); o.not = o.not || x.aciklama || ''; o.kayitli = o.kayitli || x.ad; });
+      V.idari.liste.forEach(function (x) { var o = al(x.ad); o.not = o.not || x.aciklama || ''; o.calisma = o.calisma || x.calisma || ''; o.kayitli = o.kayitli || x.ad; });
       V.idari.grup.forEach(function (g) { var o = al(g.ogretmen); if (o) o.grup.push(g); });
       V.idari.musait.forEach(function (x) { var o = al(x.ad); if (o) o.musait = true; });
     }
@@ -958,10 +958,15 @@ function initHesapPanel() {
   function birlesSor(a, b) {
     return confirm('“' + a + '” ile “' + b + '” aynı kişi olarak birleştirilsin mi?\n\nGrupları ve toplantı saatleri tek kişide toplanır. Geri ayırmak için grupları tek tek düzeltmen gerekir.');
   }
+  var CALISMA = { tam: 'Tam zamanlı', part: 'Part time' }; // idari_ogretmenler.calisma (43)
+  function calismaSec(v, ek) {
+    return '<label>Çalışma şekli<select ' + ek + '><option value="">Seçilmedi</option>' + Object.keys(CALISMA).map(function (c) {
+      return '<option value="' + c + '"' + (c === v ? ' selected' : '') + '>' + CALISMA[c] + '</option>'; }).join('') + '</select></label>';
+  }
   function ogretmenDuzenForm(o) {
     var tam = Y('yetki_yonet'), k = o.hesap, ad = hx(o.ad), id = hx(o.id);
     var bas = '<div class="ogr-form-kutu" data-ogr-form="' + id + '"><h3>' + ad + '</h3><div class="ogr-grid"><label>Ad soyad<input type="text" data-od="ad" maxlength="60" value="' + hx(k ? k.ad_soyad : o.ad) + '"></label>' +
-      (V.idari && (!k || k.zumre_id === idariZumre()) ? '<label>Not (branş, görev)<input type="text" data-od="not" maxlength="120" value="' + hx(o.not) + '"></label>' : '') + '</div>';
+      (V.idari && (!k || k.zumre_id === idariZumre()) ? calismaSec(o.calisma, 'data-od="calisma"') + '<label>Not (branş, görev)<input type="text" data-od="not" maxlength="120" value="' + hx(o.not) + '"></label>' : '') + '</div>';
     var kaydet = '<div class="ad-duzen"><button class="btn primary" type="button" data-a="ogretmen-kaydet" data-id="' + id + '">Kaydet</button>';
     if (!k) return bas + '<p class="note">Aynı kişinin adını tam yazarsan iki satır birleşir.</p>' + kaydet + '</div><div class="ogr-ayril"><p class="note">Siteye giriş hesabı yok.' +
       (o.grup.length ? ' Silersen ' + hx(V.idari.donem.ad) + ' yılındaki ' + o.grup.length + ' grubunun öğretmeni boş kalır.' : '') + '</p>' +
@@ -994,7 +999,7 @@ function initHesapPanel() {
       var islem = (b ? '<button class="btn" data-a="ogretmen-birles" data-id="' + hx(o.id) + '" data-hedef="' + hx(b.id) + '" type="button">' + hx(b.ad) + ' ile birleştir</button> ' : '') +
         (izin ? '<button class="btn" data-a="ogretmen-duzenle" data-id="' + hx(o.id) + '" type="button" aria-expanded="' + acik + '">' + (acik ? 'Kapat' : 'Düzenle') + '</button> ' : '') +
         (k && izin && Y('uye_onayla') && k.id !== P.id ? '<button class="btn" data-a="durum" data-id="' + k.id + '" data-durum="' + (k.durum === 'pasif' ? 'aktif" type="button">Tekrar aktif yap' : 'pasif" type="button">Pasif yap') + '</button>' : '');
-      return '<tr' + (k && k.durum === 'pasif' ? ' class="pasif"' : '') + '><td><b>' + hx(o.ad) + '</b>' + (k ? '<br><small>' + hx(k.eposta) + '</small>' : '') + '</td><td>' +
+      return '<tr' + (k && k.durum === 'pasif' ? ' class="pasif"' : '') + '><td><b>' + hx(o.ad) + '</b>' + (o.calisma ? '<br>' + rozet(CALISMA[o.calisma], 'cal-' + o.calisma) : '') + (k ? '<br><small>' + hx(k.eposta) + '</small>' : '') + '</td><td>' +
         (!k ? '<span class="pbos">Hesabı yok</span>' : k.durum === 'aktif' ? rozet(unvanAd(k.unvan) || '—') : durumRozet(k.durum)) + '</td><td>' + (bilgi.join('<br>') || '–') + '</td><td class="act">' + islem + '</td></tr>' +
         (acik && izin ? '<tr class="ogr-duz"><td colspan="4">' + ogretmenDuzenForm(o) + '</td></tr>' : '');
     }).join('');
@@ -1007,7 +1012,7 @@ function initHesapPanel() {
       ekleKutu = '<div class="ogr-form-kutu" id="yo-kutu"><div class="pbas"><h3>Öğretmen ekle</h3><span style="flex:1"></span>' +
         (ekler ? '<button class="btn" type="button" data-a="davet-kopya" data-url="' + hx(kayitLink) + '">Kayıt bağlantısını kopyala</button>' : '') + '</div>' +
         '<div class="ogr-grid"><label>Ad soyad<input type="text" id="yo-ad" maxlength="60" placeholder="Örn. Ayşe Demir"></label>' +
-        (V.idari ? '<label>Not (isteğe bağlı)<input type="text" id="yo-not" maxlength="120" placeholder="Branş, görev"></label>' : '') + '</div>' +
+        (V.idari ? calismaSec('', 'id="yo-calisma"') + '<label>Not (isteğe bağlı)<input type="text" id="yo-not" maxlength="120" placeholder="Branş, görev"></label>' : '') + '</div>' +
         (ekler ? '<label class="idr-tik"' + (sade ? ' hidden' : '') + '><input type="checkbox" id="yo-hesap"' + (sade ? ' checked' : '') + '> Siteye giriş hesabı da aç</label>' +
           '<div id="yo-hesap-alan"' + (sade ? '' : ' hidden') + '><div class="ogr-grid"><label>E-posta<input type="email" id="yo-eposta" maxlength="120" placeholder="ornek@okul.edu.tr"></label>' +
           '<label>Geçici şifre (en az 8 karakter)<input type="text" id="yo-sifre" maxlength="64" placeholder="Örn. Bilgievi2026"></label>' +
@@ -1016,8 +1021,10 @@ function initHesapPanel() {
           (tam ? '<label>Unvan' + unvanSec('ogretmen', 'id="yo-unvan"') + '</label>' : '') + '</div></div>' : '') +
         '<div class="ad-duzen"><button class="btn primary" type="button" data-a="ogretmen-ekle">Öğretmeni ekle</button><span id="yo-durum" class="note" style="margin:0"></span></div></div>';
     }
+    var sayCal = function (c) { return liste.filter(function (o) { return (o.calisma || '') === c && !(o.hesap && o.hesap.durum === 'pasif'); }).length; };
     return '<section class="pkart" id="ogretmenler"><h2>' + (tam ? 'Öğretmenler' : 'Zümre öğretmenleri') + ' (' + liste.length + ')</h2>' +
-      '<p class="note">Bütün öğretmenler burada: siteye girenler de, yalnız gruplarda adı geçenler de. Ad burada değişince her yerde değişir.</p>' + ekleKutu +
+      '<p class="note">Bütün öğretmenler burada: siteye girenler de, yalnız gruplarda adı geçenler de. Ad burada değişince her yerde değişir.</p>' +
+      (V.idari ? '<p class="note"><b>' + sayCal('tam') + '</b> tam zamanlı, <b>' + sayCal('part') + '</b> part time' + (sayCal('') ? ', <b>' + sayCal('') + '</b> seçilmedi' : '') + '</p>' : '') + ekleKutu +
       (satir ? '<table class="ptab"><tr><th>Öğretmen</th><th>Site hesabı</th><th>Dersler, bilgi evleri ve gruplar</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Henüz öğretmen yok.</p>') + '</section>';
   }
 
@@ -1748,14 +1755,16 @@ function initHesapPanel() {
     }
     else if (a === 'ogretmen-kaydet') {
       var of = b.closest('[data-ogr-form]'), oal = function (x) { var e = of.querySelector('[data-od="' + x + '"]'); return e ? e.value.trim().replace(/\s+/g, ' ') : null; };
-      var oa = oal('ad'), on = oal('not'), ol = ogretmenListe(), ok = ol.find(function (x) { return x.id === id; });
+      var oa = oal('ad'), on = oal('not'), oc = oal('calisma'), ol = ogretmenListe(), ok = ol.find(function (x) { return x.id === id; });
       if (!ok || oa.length < 2) { alert('Öğretmenin adını ve soyadını yaz.'); b.disabled = false; return; }
       var ohd = adDuz(oa) !== ok.k && ol.find(function (x) { return x.k === adDuz(oa) && !(ok.hesap && x.hesap); });
       if (ohd && !birlesSor(ok.ad, ohd.ad)) { b.disabled = false; return; }
       if (ohd && ohd.hesap) oa = ohd.ad;
-      sonra(Promise.resolve(on != null && on !== ok.not ? sec(sb.from('idari_ogretmenler').upsert({ zumre_id: idariZumre(), ad: ok.kayitli || ok.ad, aciklama: on || null }, { onConflict: 'zumre_id,ad' }).select('id')) : null).then(function () {
+      sonra(Promise.resolve(on != null && (on !== ok.not || oc !== (ok.calisma || '')) ? sec(sb.from('idari_ogretmenler').upsert({ zumre_id: idariZumre(), ad: ok.kayitli || ok.ad, aciklama: on || null, calisma: oc || null }, { onConflict: 'zumre_id,ad' }).select('id')) : null).then(function () {
         if (ok.hesap) return rpc('ogretmen_guncelle', { p_kisi: id, p_ad: oa, p_kurumlar: isaretli(of, 'data-od="kurum"'), p_dersler: isaretli(of, 'data-od="ders"') });
         if (ohd || oa !== ok.ad) return idariAdDegis(ok, ohd, oa);
+      }).then(function () { // birleşmede öbür kişininki değil, formda seçilen kalsın
+        if (ohd && oc) return sec(sb.from('idari_ogretmenler').upsert({ zumre_id: idariZumre(), ad: oa, calisma: oc }, { onConflict: 'zumre_id,ad' }).select('id'));
       }).then(function () { OGRDUZ = ''; }));
     }
     else if (a === 'ogretmen-birles') {
@@ -1771,12 +1780,12 @@ function initHesapPanel() {
     }
     else if (a === 'ogretmen-ekle') {
       var yo = function (x) { var e = document.getElementById('yo-' + x); return e ? e.value.trim() : ''; };
-      var yAd = yo('ad').replace(/\s+/g, ' '), yEp = yo('eposta').toLowerCase(), ySf = yo('sifre'), yKr = yo('kurum'), yDr = yo('ders'), yUn = yo('unvan') || 'ogretmen', yNot = yo('not');
+      var yAd = yo('ad').replace(/\s+/g, ' '), yEp = yo('eposta').toLowerCase(), ySf = yo('sifre'), yKr = yo('kurum'), yDr = yo('ders'), yUn = yo('unvan') || 'ogretmen', yNot = yo('not'), yCal = yo('calisma');
       var yDur = document.getElementById('yo-durum'), yHe = document.getElementById('yo-hesap'), yl = ogretmenListe(), yVar = yl.find(function (x) { return x.k === adDuz(yAd); });
       var yEski = yl.find(function (x) { return x.id === document.getElementById('yo-kutu').dataset.eski; });
       if (yAd.length < 2) { alert('Öğretmenin adını ve soyadını yaz.'); b.disabled = false; return; }
       if (yVar && (yVar.hesap || !(yHe && yHe.checked))) { alert(yVar.ad + ' listede zaten var.' + (yVar.hesap ? ' Site hesabı da var.' : '')); b.disabled = false; return; }
-      var yNotYaz = function () { return V.idari ? sec(sb.from('idari_ogretmenler').upsert(Object.assign({ zumre_id: idariZumre(), ad: yVar && yVar.kayitli || yAd }, yNot ? { aciklama: yNot } : {}), { onConflict: 'zumre_id,ad' }).select('id')) : null; };
+      var yNotYaz = function () { return V.idari ? sec(sb.from('idari_ogretmenler').upsert(Object.assign({ zumre_id: idariZumre(), ad: yVar && yVar.kayitli || yAd }, yNot ? { aciklama: yNot } : {}, yCal ? { calisma: yCal } : {}), { onConflict: 'zumre_id,ad' }).select('id')) : null; };
       if (!(yHe && yHe.checked)) { sonra(yNotYaz()); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(yEp)) { alert('Geçerli bir e-posta adresi yaz.'); b.disabled = false; return; }
       if (ySf.length < 8) { alert('Geçici şifre en az 8 karakter olmalıdır.'); b.disabled = false; return; }
