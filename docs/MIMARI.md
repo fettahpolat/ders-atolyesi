@@ -137,6 +137,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/47_sohbet_ses_oturum.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Açık oturumu kapatma, sesli mesaj ve arama, küfür filtresi, sohbet yasağı (6.33). 14, 24 ya da 29 yeniden çalışırsa ardından 47 de çalışmalı |
 | `supabase/48_yeni_ders.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Panelden yeni ders ve sıfırdan müfredat (6.18.2). `kaynak_ogrenciye_acik` (33) genişler; 33 yeniden çalışırsa ardından 48 de çalışmalı |
 | `supabase/49_satranc.sql` | Canlıda (2026-12-24, iki parça: `49_satranc_1`, `49_satranc_2`). Satranç (6.44): `satranc_oyunlari`, `satranc_salon`, kural motoru, RPC'ler; `ogr_nabiz` (29) yanıtına `satranc` eklenir. 29 yeniden çalışırsa ardından 49 da çalışmalı |
+| `supabase/50_ogretmen_kurum.sql` | Canlıda (2026-12-24, migration `50_ogretmen_kurum`). Öğretmen kurumunu kendi seçer, zümre başkanı onaylar (6.35): `kurum_istekleri`, `kurumlarim`, `kurumlarimi_sec`, `kurum_istekleri_bekleyen`, `kurum_istek_sayi`, `kurum_istek_karar`; üyelik eklenince isteği kapatan tetikleyici. Var olan üyeliklere dokunmaz. |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -380,6 +381,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `subeler` | Öğretmenin şubesi; `guncel_oturum_id` ve `baslangic` ile kendi haftası; `kurum_id` (07); `sinif_kodu` (09); çoklu şube benzersizliği `(ogretmen_id, ders_id, kurum_id, ad)` (11); `tinkercad_sinif_kodu` (12); `kontenjan`, `ders_saati` (23, boş = girilmedi) |
 | `kurumlar` | Bilgi evi / kurum: `ad` (benzersiz), `aktif`; şubesiz ise `kurum_sil` ile kalıcı silinebilir (12) |
 | `kurum_uyeleri` | kurum × kişi × görev (`ogretmen` / `yonetici`) |
+| `kurum_istekleri` | öğretmenin seçtiği, onay bekleyen ya da reddedilen kurumlar (50) |
 | `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
 | `ogrenciler` | Veli KVKK onaylı öğrenci kaydı: kısa kod (`etiket`: Ö01), `ad_soyad`, `gorunen_ad`, `dogum_tarihi`, `veli_telefon`, `onceki_bilgiler`, `yarismalar` ve 4 haneli `pin` (09–10; `anon` erişemez) |
 | `ogrenci_hesaplari` | Öğrencinin kayıtlı Scratch (kullanıcı adı, şifre) ve Tinkercad (sınıf kodu, takma ad, e-posta, şifre) bilgileri; `anon` doğrudan okuyamaz, yalnızca öğrenci token RPC'leri (`ogr_profil`, `ogr_hesap_kaydet`) ve şube öğretmeni erişir (12) |
@@ -597,7 +599,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -2115,6 +2117,25 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
   Yeni parça eklenince ya da sürümü değişince `build_lisanslar` listesi de güncellenir.
 - Hazır altbilgide "Lisanslar" bağlantısı vardır. Altbilgi panelden özelleştirilirse (6.23) bağlantı `lisanslar.html` olarak oradan eklenir.
 
+### 6.35 Öğretmenin kurumu (50, `js/site.js` `daKurum…`, `js/hesap.js`)
+
+- **Mantık**: öğretmen hangi kurumlara gittiğini kendisi söyler, zümre başkanı onaylar. Üyelik yine `kurum_uyeleri`'nde durur;
+  bekleyen ya da reddedilen seçim `kurum_istekleri`'ndedir (tabloya doğrudan erişim yok).
+- **İlk giriş**: öğretmen rolündeki kişinin kurumu ve bekleyen isteği yoksa "Hangi kurumlarda ders veriyorsun?" penceresi açılır
+  (`daKurumSor`). "Sonra" denirse o oturumda yinelenmez. Sonradan sol menüdeki "Kurumlarımı düzenle" ile açılır. Hesabı onay bekleyen kişi de
+  panelden seçebilir; seçimi "Onay bekleyen hesaplar" satırında yazar ve kurum kutusunda hazır gelir.
+- **Kaydetme** (`kurumlarimi_sec`): yeni işaret istek açar; işareti kalkan istek geri çekilir; işareti kalkan kurumdan ayrılınır, o kurumda
+  şubesi varsa ayrılamaz. Seçen kişi zaten karar yetkisi olan kişiyse kurum hemen eklenir.
+- **Onay**: Panel › Onaylar › Kurum istekleri; "Dikkat edilecekler" ve zil sayısında da görünür. Karar yetkisi `kurum_uyelik` ile aynıdır
+  (tam yetkili, `kurum_yonet`, kendi zümresi için `uye_onayla`). Panelden, şube atamasından ya da öğretmen düzenlemeden eklenen kurum onay beklemez, varsa istek kapanır.
+- **Onaya kadar** kurumun boş şubeleri görünmez ve alınamaz (`ogretmen_sube_secenekleri`, `ogretmen_sube_al` yalnız üyeliğe bakar).
+- **Tek seçici**: sol menünün başında, birden çok kurumu olan öğretmende. Panel (Bu haftam, Kurumlarım), ana sayfadaki "Senin haftan", Derslerim, Müfredat,
+  Sınıflarım, Ödev ve sınav, Raporlar buna uyar (`daKurumGetir` + `daKurumSuz`). Menü kapalıyken seçili kurum üst çubuğun altındaki satırda yazar.
+  Mesajlar, zil, uyarılar, oyun verme ve tahtadaki kura bütün kurumlardandır.
+- **Kendiliğinden seçim**: elle seçilen kurum o gün geçerlidir; yeni günde bugün dersi olan kurum, yoksa son seçilen, o da yoksa "Tüm kurumlarım".
+  Adresteki şube ya da kurum başka kurumdansa seçim o kuruma geçer.
+- Zümre başkanı ve yönetim rollerinde seçici ve süzme yoktur. 50 canlı değilse öğretmende de çıkmaz, sayfalar eskisi gibi çalışır.
+
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
@@ -2251,6 +2272,8 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Öğretmen kurumunu kendi seçer** (Fettah'ın isteği; `supabase/50_ogretmen_kurum.sql` canlıda, `js/site.js`, `js/hesap.js`):
+  ilk girişte kurum sorusu, zümre başkanı onayı, sol menüde tek kurum seçici (6.35).
 - **2026-12-24** · **Satranç ve açılır sol menü** (Fettah'ın isteği; `supabase/49_satranc.sql`, `js/satranc.js`, `js/site.js`): aynı
   sınıftan iki öğrenci iki ekranda oynar (6.44); sol menü açılır başlıklarla düzenlendi (6.10).
 - **2026-12-24** · **Panelden yeni ders ve sıfırdan müfredat** (Fettah'ın isteği; `supabase/48_yeni_ders.sql` canlıda, `js/mufredat.js`, `js/ders.js`, `ders.html`):

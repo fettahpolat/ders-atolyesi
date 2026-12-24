@@ -41,8 +41,8 @@ function initDersPlan() {
     return liste();
   }).catch(function (e) { yuk.textContent = hataYaz(e); });
 
-  /* Parametre yoksa (menüdeki "Derslerim"): önce kurum, sonra o kurumdaki ders/şube seçilir.
-     ?kurum=ID ikinci adımı açar (geri tuşu birinci adıma döner). Tek kurum varsa doğrudan ikinci adım.
+  /* Parametre yoksa (menüdeki "Derslerim"): sol menüde seçili kurumun dersleri ve şubeleri (50). "Tüm kurumlarım" seçiliyse
+     önce kurum kartları çıkar; karta basınca ?kurum=ID ile o kurum açılır. Tek kurum varsa doğrudan ikinci adım.
      İkinci adımda öğretmen kendine şube alır: onaylı dersini ve kurumun boş şubesini seçer (SQL 19,
      ogretmen_sube_al). Yoklaması olmayan kendi şubesini bırakabilir (ogretmen_sube_birak). */
   function liste() {
@@ -52,9 +52,13 @@ function initDersPlan() {
       sec(sb.from('ogretmen_ders').select('ders_id').eq('ogretmen_id', P.id).eq('durum', 'onaylandi')).catch(function () { return []; }),
       sec(sb.from('kurumlar').select('id, ad')).catch(function () { return []; }),
       // SQL 19 canlıda değilse null döner; sayfa eskisi gibi çalışır
-      sb.rpc('ogretmen_sube_secenekleri').then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; })
+      sb.rpc('ogretmen_sube_secenekleri').then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; }),
+      daKurumGetir(P)
     ]).then(function (a) {
-      var S = a[0], OD = a[1], K = a[2], SEC = a[3];
+      var S = a[0], OD = a[1], K = a[2], SEC = a[3], KS = a[4];
+      // Karttan ya da eski bağlantıdan gelen kurum, sol menüdeki seçimi de değiştirir
+      if (kurumSec && KS.cok && kurumSec !== KS.id && KS.liste.some(function (x) { return x.id === kurumSec; })) { daKurumYaz(P.id, kurumSec); KS.id = kurumSec; daYanCiz(); daKurumSerit(); }
+      if (!kurumSec) kurumSec = KS.id;
       var ids = S.map(function (x) { return x.ders_id; }).concat(OD.map(function (x) { return x.ders_id; }))
         .filter(function (v, i, l) { return v && l.indexOf(v) === i; });
       if (!ids.length && !S.length) {
@@ -85,7 +89,10 @@ function initDersPlan() {
         var acik = verilen.filter(function (d) { return !S.some(function (s) { return s.ders_id === d.id; }); });
         var g = gruplar.find(function (x) { return x.id === kurumSec; }) || (gruplar.length === 1 ? gruplar[0] : null);
         var h = '';
-        if (!g) {
+        if (!g && !gruplar.length) {
+          h = '<section class="pkart"><h1>Derslerim</h1><p class="note">' + (daKurumBekleyen(KS) ? '<b>' + hx(daKurumBekleyen(KS)) + '</b> için onay bekleniyor. Zümre başkanın onaylayınca şubeler burada görünür.' : 'Henüz onaylı bir kurumun yok. Kurumunu seç; zümre başkanın onaylayınca şubeler burada görünür.') + '</p>' +
+            (KS.yok ? '' : '<button class="btn primary" type="button" data-kurum-sor="1">' + (daKurumBekleyen(KS) ? 'Kurumlarımı düzenle' : 'Kurumumu seç') + '</button>') + '</section>';
+        } else if (!g) {
           // 1. adım: kurum seç
           h = '<section class="pkart"><h1>Derslerim</h1><p class="note">Önce kurumu seç. Orada şubelerini açabilir ya da kendine yeni şube alabilirsin.</p><div class="dp-secim">' +
             gruplar.map(function (x) {
@@ -99,7 +106,7 @@ function initDersPlan() {
           }).join('') + '</div></section>';
         } else {
           // 2. adım: kurumdaki ders/şube seç, yeni şube al
-          h = '<section class="pkart"><div class="dp-tbas"><h1>' + hx(g.ad) + '</h1>' + (gruplar.length > 1 ? '<a class="btn" href="dersplan.html">‹ Kurumlar</a>' : '') + '</div>' +
+          h = '<section class="pkart"><div class="dp-tbas"><h1>' + hx(g.ad) + '</h1>' + (gruplar.length > 1 && !KS.cok ? '<a class="btn" href="dersplan.html">‹ Kurumlar</a>' : '') + '</div>' +
             (g.S.length ? '<p class="note">Haftalık planını ve akademik takvimini görmek istediğin dersi seç.</p><div class="dp-secim">' +
               g.S.map(function (s) {
                 var d = ders(s.ders_id);

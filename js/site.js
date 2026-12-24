@@ -642,7 +642,7 @@ function daYanCiz() {
     daYanDurum();
   }
   yan.innerHTML = '<a class="yan-marka" href="' + kok + 'index.html">' + (limg ? '<img src="' + daHx(limg.getAttribute('data-koyu') || limg.getAttribute('src')) + '" alt="">' : '') +
-    '<span><b>Ders Atölyesi</b></span></a><nav class="yan-nav">' + h + '</nav>' + alt;
+    '<span><b>Ders Atölyesi</b></span></a><nav class="yan-nav">' + (kim === 'ogretmen' ? daKurumYanHtml() : '') + h + '</nav>' + alt;
   daYanSay(DA_YAN.sayac);
 }
 function kokYan() { return daKok(); }
@@ -804,9 +804,11 @@ var DA_ZIL = { ozet: null, n: 0, baslik: '' };
 var DA_ZIL_ISTEK = [
   { kod: 'ornek', rpc: 'ogt_ornek_sayi', n: 0, ad: 'Örnek dosya indirme isteği', alt: 'Öğrencilerin izin bekliyor' },
   { kod: 'ortak', rpc: 'ogt_ortak_sayi', n: 0, ad: 'Arkadaşla yapılan proje', alt: 'Öğrencilerin onay bekliyor' },
-  { kod: 'silme', rpc: 'ogt_silme_sayi', n: 0, ad: 'Ortak projeyi silme isteği', alt: 'Öğrencilerin izin bekliyor' }
+  { kod: 'silme', rpc: 'ogt_silme_sayi', n: 0, ad: 'Ortak projeyi silme isteği', alt: 'Öğrencilerin izin bekliyor' },
+  { kod: 'kurum', rpc: 'kurum_istek_sayi', n: 0, ad: 'Kurum isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.kurum-istekleri#zumre' } // 50
 ];
 function daZilIstekSay() { return DA_ZIL_ISTEK.reduce(function (t, x) { return t + x.n; }, 0); }
+function daZilPanelSay() { return DA_ZIL_ISTEK.reduce(function (t, x) { return t + (x.panel ? x.n : 0); }, 0); } // mesajlar sayfasında değil panelde yanıtlananlar
 function daZilKur() {
   var kim = daYanKim(), z = document.getElementById('da-zil');
   if (!daYanUygun() || kim === 'ziyaretci' || daGorunumAktif()) { if (z) z.parentNode.removeChild(z); return null; }
@@ -819,7 +821,13 @@ function daZilKur() {
     '<em class="zil-say" hidden></em></button><div class="zil-pan" role="menu" hidden></div>';
   yer.insertBefore(z, yer.firstChild);
   z.querySelector('.zil').addEventListener('click', function (e) { e.stopPropagation(); daZilTikla(); });
-  document.addEventListener('click', function (e) { if (!e.target.closest('#da-zil')) daZilKapat(); });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#da-zil')) { daZilKapat(); return; }
+    // Panelde yanıtlanan istek: öğretmen rolündeyken tıklanırsa o panelin rolüne geçilir
+    var zp = e.target.closest('[data-zil-panel]'), r = zp && daYanRoller().find(function (x) { return x.id === zp.dataset.zilPanel; });
+    if (r && DA.gercek && DA.profil && DA.profil._rol !== r.id) daRolYaz(DA.gercek, r.id, r.ad);
+    if (zp && /panel\.html$/.test(location.pathname)) { e.preventDefault(); location.href = zp.href; location.reload(); }
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') daZilKapat(); });
   return z;
 }
@@ -833,11 +841,11 @@ function daZilTikla() {
   if (z.dataset.kim === 'ogrenci') { location.href = daKok() + 'portfolyo.html?sekme=mesaj'; return; }
   var yeni = (DA_ZIL.ozet || []).filter(function (x) { return x.okunmamis; });
   if (yeni.length === 1 && !daZilIstekSay()) { location.href = daZilBag(yeni[0]); return; }
-  if (!yeni.length) { location.href = daKok() + 'mesajlar.html'; return; }
+  if (!yeni.length && !daZilPanelSay()) { location.href = daKok() + 'mesajlar.html'; return; }
   var pan = z.querySelector('.zil-pan');
   if (!pan.hidden) { daZilKapat(); return; }
-  pan.innerHTML = '<b class="zil-bas">Yeni mesajlar</b>' + DA_ZIL_ISTEK.filter(function (t) { return t.n; }).map(function (t) {
-    return '<a role="menuitem" href="' + daKok() + 'mesajlar.html"><span><b>' + t.ad + '</b><small>' + t.alt + '</small></span><em class="zil-say">' + t.n + '</em></a>';
+  pan.innerHTML = '<b class="zil-bas">' + (yeni.length ? 'Yeni mesajlar' : 'Bildirimler') + '</b>' + DA_ZIL_ISTEK.filter(function (t) { return t.n; }).map(function (t) {
+    return '<a role="menuitem"' + (t.panel ? ' data-zil-panel="' + t.panel + '"' : '') + ' href="' + daKok() + (t.bag || 'mesajlar.html') + '"><span><b>' + t.ad + '</b><small>' + t.alt + '</small></span><em class="zil-say">' + t.n + '</em></a>';
   }).join('') + yeni.slice(0, 8).map(function (x) {
     return '<a role="menuitem" href="' + daZilBag(x) + '"><span><b>' + daHx(x.ad) + '</b><small>' + daHx(x.sube_ad || '') + '</small>' +
       '<small class="zil-on">' + daHx(String(x.son_metin || '').slice(0, 70)) + '</small></span><em class="zil-say">' + x.okunmamis + '</em></a>';
@@ -850,10 +858,10 @@ function daZilGuncelle(ozet) {
 function daZilIstek(kod, n) { DA_ZIL_ISTEK.forEach(function (t) { if (t.kod === kod) t.n = n || 0; }); if (DA_ZIL.ozet) daZilGuncelle(DA_ZIL.ozet); }
 function daZilSay(n, ozet) {
   DA_ZIL.n = n || 0; if (ozet) DA_ZIL.ozet = ozet;
-  daYanSay(DA_ZIL.n);
+  daYanSay(DA_ZIL.n - (ozet ? daZilPanelSay() : 0));
   var z = daZilKur();
   if (z) {
-    z.hidden = !!(ozet && !ozet.length); // öğrencisi olmayan (ör. ders vermeyen) hesapta zil çıkmaz
+    z.hidden = !!(ozet && !ozet.length && !daZilPanelSay()); // öğrencisi olmayan (ör. ders vermeyen) hesapta zil çıkmaz
     var e = z.querySelector('.zil-say'), b = z.querySelector('.zil');
     e.textContent = n > 99 ? '99+' : String(n || ''); e.hidden = !n;
     b.classList.toggle('var', !!n);
@@ -1092,11 +1100,155 @@ function initTeacherBar() {
     if (!DA.ben) daGorunumBitir();
     DA.t = daOgretmenMi() && !daGorunumAktif();
     try { if (DA.ben) localStorage.setItem('da_yan_ogt', '1'); else { localStorage.removeItem('da_yan_ogt'); localStorage.removeItem('da_yan_ders'); } } catch (e) {}
-    daYanCiz(); daYanSayGetir(); daZilZamanla(); daRollerGetir();
+    daYanCiz(); daYanSayGetir(); daZilZamanla(); daRollerGetir(); daKurumBaslat();
     paintTeacher(); paintStudentBar(); daGorunumSerit();
     document.dispatchEvent(new CustomEvent('dahazir'));
   }, function () { DA.hazir = true; daGorunumBitir(); daYanCiz(); paintTeacher(); paintStudentBar(); daGorunumSerit(); });
 }
+
+/* ---------- Öğretmenin kurumu (50, docs/MIMARI.md 6.35) ----------
+   Öğretmen ekranında tek kurum seçici sol menünün başındadır; Panel, Derslerim, Müfredat, Sınıflarım, Ödev ve Raporlar
+   seçili kuruma uyar. Mesajlar ve bildirimler hep bütün kurumlardan gelir. Kurumları öğretmen kendi işaretler, zümre
+   başkanı onaylar (kurumlarimi_sec). Seçim yalnız ekranı süzer; asıl izinler veritabanındadır.
+   localStorage 'da_kurum_ogt' = {kisi, id, gun}: elle seçilen kurum o gün geçerlidir ('' = bütün kurumlar). Yeni günde önce
+   o gün dersi olan kurum, yoksa son seçilen açılır. 50 canlı değilse seçici çıkmaz, sayfalar eskisi gibi çalışır. */
+var DA_KURUM = { hazir: null, k: null };
+function daKurumRolu(p) {
+  if (!p || p._oniz || p.durum !== 'aktif' || !daHerhangi(p, ['sinif_yonet', 'ders_sec'])) return false;
+  return p._rol ? p._rol === 'ogretmen' : !daHerhangi(p, ['zumre_gor', 'tum_gor', 'kurum_gor', 'kurum_yonet', 'yetki_yonet']);
+}
+function daKurumGun() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function daKurumYaz(kisi, id) {
+  try { localStorage.setItem('da_kurum_ogt', JSON.stringify({ kisi: kisi, id: id, gun: daKurumGun() })); } catch (e) {}
+  if (DA_KURUM.k) DA_KURUM.k.id = id;
+}
+/* {hepsi: veritabanındaki kurum listesi, liste: öğretmenin kurumları, id: seçili kurum ya da '', cok: birden çok mu} */
+function daKurumHesapla(hepsi, kisi) {
+  var l = (hepsi || []).filter(function (k) { return k.uye || k.sube > 0; }), son = null, id = '';
+  if (l.length > 1) {
+    try { son = JSON.parse(localStorage.getItem('da_kurum_ogt') || 'null'); } catch (e) {}
+    if (!son || son.kisi !== kisi || (son.id && !l.some(function (k) { return k.id === son.id; }))) son = null;
+    if (son && son.gun === daKurumGun()) id = son.id;
+    else {
+      var g = new Date().getDay() || 7, bugun = l.filter(function (k) { return (k.gunler || []).indexOf(g) >= 0; });
+      var ayni = son && bugun.find(function (k) { return k.id === son.id; });
+      id = ayni ? ayni.id : bugun[0] ? bugun[0].id : son ? son.id : '';
+    }
+  }
+  return { hepsi: hepsi || [], liste: l, id: id, cok: l.length > 1 };
+}
+/* Sayfalar şube listesini çizmeden önce bunu bekler. Öğretmen ekranı değilse id hep boştur (süzme yok). */
+function daKurumGetir(p) {
+  if (!daKurumRolu(p)) return Promise.resolve({ hepsi: [], liste: [], id: '', cok: false });
+  if (!DA_KURUM.hazir) DA_KURUM.hazir = daSupa().then(function (sb) { return sb.rpc('kurumlarim'); }).then(function (r) {
+    if (r.error) return { hepsi: [], liste: [], id: '', cok: false, yok: true };
+    return (DA_KURUM.k = daKurumHesapla(r.data, p.id));
+  }, function () { return { hepsi: [], liste: [], id: '', cok: false, yok: true }; });
+  return DA_KURUM.hazir;
+}
+/* Şubeleri seçili kuruma indirir. istek: adresteki şube (bildirimden, takvimden gelen bağlantı) başka kurumdaysa seçim o kuruma geçer. */
+function daKurumSuz(K, p, subeler, istek) {
+  var s = istek && K.id && subeler.find(function (x) { return x.id === istek; });
+  if (s && s.kurum_id && s.kurum_id !== K.id) { daKurumYaz(p.id, s.kurum_id); K.id = s.kurum_id; daYanCiz(); daKurumSerit(); }
+  return K.id ? subeler.filter(function (x) { return x.kurum_id === K.id; }) : subeler;
+}
+/* Onay bekleyen kurumların adları (öğretmene "seç" yerine "bekliyor" denir) */
+function daKurumBekleyen(K) { return ((K || {}).hepsi || []).filter(function (k) { return k.istek === 'beklemede'; }).map(function (k) { return k.ad; }).join(', '); }
+function daKurumAd(K) { var k = K && K.liste.find(function (x) { return x.id === K.id; }); return k ? k.ad : ''; }
+/* Seçim değişince sayfa yeni kurumla baştan açılır; eski kurumun şube/öğrenci adresi bırakılmaz. */
+function daKurumDegis(id) {
+  daKurumYaz(DA.profil.id, id);
+  var u = new URL(location.href);
+  ['sube', 'kurum', 'ogr'].forEach(function (x) { u.searchParams.delete(x); });
+  if (u.href === location.href) location.reload();
+  else { location.replace(u.href); }
+}
+function daKurumYanHtml() {
+  var K = DA_KURUM.k; if (!K || !daKurumRolu(DA.profil)) return '';
+  var bek = K.hepsi.filter(function (k) { return k.istek === 'beklemede'; }).length;
+  return '<div class="yan-kurum">' + (K.cok ? '<label for="yan-kurum">Kurumum</label><select id="yan-kurum"><option value="">Tüm kurumlarım</option>' + K.liste.map(function (k) {
+      return '<option value="' + daHx(k.id) + '"' + (k.id === K.id ? ' selected' : '') + '>' + daHx(k.ad) + '</option>'; }).join('') + '</select>'
+    : '<span class="yan-kurum-b">Kurumum</span><b>' + (K.liste[0] ? daHx(K.liste[0].ad) : 'Henüz yok') + '</b>') +
+    (bek ? '<small>' + bek + ' kurum onay bekliyor</small>' : '') +
+    '<button type="button" data-kurum-sor="1">' + (K.liste.length || bek ? 'Kurumlarımı düzenle' : 'Kurumumu seç') + '</button></div>';
+}
+/* Menü kapalıyken de hangi kurumda olduğu görünsün: kuruma uyan sayfalarda üst çubuğun altında ince satır */
+function daKurumSerit() {
+  var K = DA_KURUM.k, e = document.getElementById('da-kurum-serit'), top = document.querySelector('header.top');
+  var var1 = K && K.cok && top && daKurumRolu(DA.profil) && /^(panel|sinif|odevler|dersplan|rapor|mufredat|index)?(\.html)?$/.test(location.pathname.split('/').pop());
+  if (!var1) { if (e) e.parentNode.removeChild(e); return; }
+  if (!e) { e = document.createElement('div'); e.id = 'da-kurum-serit'; e.className = 'kurum-serit'; top.parentNode.insertBefore(e, top.nextSibling); }
+  e.innerHTML = '<span>Kurum: <b>' + daHx(daKurumAd(K) || 'Tüm kurumlarım') + '</b></span> <button type="button" data-kurum-ac="1">Değiştir</button>';
+}
+function daKurumBaslat() {
+  var p = DA.profil;
+  if (!daKurumRolu(p) || daGorunumAktif()) return;
+  daKurumGetir(p).then(function (K) {
+    if (K.yok) return;
+    daYanCiz(); daKurumSerit();
+    // İlk giriş: hiç kurumu ve bekleyen isteği yoksa sorulur; "Sonra" denirse bu oturumda bir daha sorulmaz
+    var sor = !K.liste.length && !K.hepsi.some(function (k) { return k.istek === 'beklemede'; }) && K.hepsi.length && daYanUygun();
+    try { if (sessionStorage.getItem('da_kurum_sonra')) sor = false; } catch (e) {}
+    if (sor) daKurumSor();
+  });
+}
+/* "Hangi kurumlarda ders veriyorsun?" penceresi. Onay bekleyen hesap da panelden açar. */
+function daKurumSor() {
+  var eski = document.getElementById('da-kurum-sor'); if (eski) eski.parentNode.removeChild(eski);
+  var d = document.createElement('div'); d.id = 'da-kurum-sor'; d.className = 'ogrrol-ort';
+  d.innerHTML = '<div class="ogrrol" role="dialog" aria-modal="true" aria-labelledby="ks-b"><div class="ogrrol-bas"><h2 id="ks-b" tabindex="-1">Hangi kurumlarda ders veriyorsun?</h2>' +
+    '<button type="button" class="ogrrol-x" data-ks-kapat="1" aria-label="Kapat">✕</button></div>' +
+    '<p class="note">Bir ya da birkaç kurum işaretle. Yeni seçtiğin kurum zümre başkanın onaylayınca açılır.</p>' +
+    '<div class="ks-liste"><p class="pbos">Yükleniyor…</p></div><p class="hmsg hata" id="ks-m" role="alert" hidden></p>' +
+    '<div class="ogrrol-dug"><button type="button" class="btn primary" id="ks-kaydet" disabled>Kaydet</button> <button type="button" class="btn" data-ks-kapat="1">Sonra</button></div></div>';
+  document.body.appendChild(d);
+  var once = document.activeElement, L = [], sb, kay = d.querySelector('#ks-kaydet'), m = d.querySelector('#ks-m');
+  function msj(t) { m.textContent = t || ''; m.hidden = !t; }
+  function kapat() {
+    try { sessionStorage.setItem('da_kurum_sonra', '1'); } catch (e) {}
+    if (d.parentNode) d.parentNode.removeChild(d); document.removeEventListener('keydown', tus);
+    if (once && once.focus) once.focus();
+  }
+  function tus(e) {
+    if (e.key === 'Escape') { kapat(); return; }
+    if (e.key !== 'Tab') return;
+    var o = d.querySelectorAll('button:not(:disabled),input:not(:disabled)'), i = o[0], s = o[o.length - 1];
+    if (!d.contains(document.activeElement)) { e.preventDefault(); i.focus(); }
+    else if (e.shiftKey && document.activeElement === i) { e.preventDefault(); s.focus(); }
+    else if (!e.shiftKey && document.activeElement === s) { e.preventDefault(); i.focus(); }
+  }
+  document.addEventListener('keydown', tus);
+  d.addEventListener('click', function (e) { if (e.target.closest('[data-ks-kapat]')) kapat(); });
+  d.querySelector('#ks-b').focus();
+  daSupa().then(function (s) { sb = s; return sb.rpc('kurumlarim'); }).then(function (r) {
+    if (r.error) throw r.error;
+    L = r.data || [];
+    d.querySelector('.ks-liste').innerHTML = L.map(function (k) {
+      var durum = k.sube ? k.sube + ' şuben var' : k.uye ? 'Kayıtlısın' : k.istek === 'beklemede' ? 'Onay bekliyor' : k.istek === 'reddedildi' ? 'Onaylanmadı' : '';
+      return '<label><input type="checkbox" value="' + daHx(k.id) + '"' + (k.uye || k.sube || k.istek === 'beklemede' ? ' checked' : '') + (k.sube || !k.aktif ? ' disabled' : '') + '> <span>' +
+        daHx(k.ad) + '</span>' + (durum ? '<small' + (k.istek && !k.uye ? ' class="' + k.istek + '"' : '') + '>' + durum + '</small>' : '') + '</label>';
+    }).join('') || '<p class="pbos">Açık kurum yok.</p>';
+    kay.disabled = !L.length;
+  }).catch(function (e) { d.querySelector('.ks-liste').innerHTML = ''; msj((e && e.message) || 'Kurumlar okunamadı.'); });
+  kay.addEventListener('click', function () {
+    var sec = Array.prototype.filter.call(d.querySelectorAll('.ks-liste input'), function (x) { return x.checked; }).map(function (x) { return x.value; });
+    var ayril = L.filter(function (k) { return k.uye && sec.indexOf(k.id) < 0; });
+    if (!sec.length && !ayril.length && !L.some(function (k) { return k.istek === 'beklemede'; })) { msj('En az bir kurum işaretle.'); return; }
+    if (ayril.length && !confirm(ayril.map(function (k) { return k.ad; }).join(', ') + ' listenden çıkarılsın mı? Yeniden eklemek için onay gerekir.')) return;
+    kay.disabled = true; msj('');
+    sb.rpc('kurumlarimi_sec', { p_kurumlar: sec }).then(function (r) { if (r.error) throw r.error; location.reload(); })
+      .catch(function (e) { kay.disabled = false; msj((e && e.message) || 'Kaydedilemedi.'); });
+  });
+}
+document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-kurum-sor]')) { daYanMobilKapat(); daKurumSor(); return; }
+  if (e.target.closest('[data-kurum-ac]')) {
+    var acik = daYanDar() ? document.body.classList.contains('yan-acik') : !document.body.classList.contains('yan-kapali');
+    if (!acik) daYanAcKapa();
+    var s = document.getElementById('yan-kurum'); if (s) s.focus();
+  }
+});
+document.addEventListener('change', function (e) { if (e.target.id === 'yan-kurum') daKurumDegis(e.target.value); });
 
 /* ---------- ogretmenin kendi haftasi ----------
    Her sube icin ogretmen "su an hangi oturumdayim" bilgisini kendisi ayarlar.
@@ -1231,9 +1383,9 @@ function daHaftamCiz() {
   var sb, kok = daKok();
   daSupa().then(function (s) {
     sb = s;
-    return sb.from('subeler').select('id, ad, ders_id, guncel_oturum_id, baslangic').eq('ogretmen_id', P.id).order('ad');
+    return Promise.all([sb.from('subeler').select('id, ad, ders_id, guncel_oturum_id, baslangic, kurum_id').eq('ogretmen_id', P.id).order('ad'), daKurumGetir(P)]);
   }).then(function (r) {
-    var sub = r.data || [];
+    var sub = daKurumSuz(r[1], P, r[0].data || []);
     if (!sub.length) return;
     var dIds = sub.map(function (x) { return x.ders_id; });
     return Promise.all([
