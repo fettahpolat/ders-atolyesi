@@ -129,7 +129,7 @@ var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: nul
    (yalnız şubenin kendi öğretmeni). Bu sekmede site öğrenci gibi görünür, hiçbir şey yazılmaz.
    Personel sayfası açılınca görünüm kendiliğinden biter. */
 var DA_GOR_ANAHTAR = 'da_gorunum';
-var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek)\.html$/;
+var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar)\.html$/;
 function daGorunum() {
   try { var g = JSON.parse(sessionStorage.getItem(DA_GOR_ANAHTAR) || 'null'); return g && g.id ? g : null; } catch (e) { return null; }
 }
@@ -477,6 +477,7 @@ var DA_IKON = {
   satranc: 'M9.5 20h5M7 20h10M8.500 17h7M10 17c.400-3 .600-5 .600-7M14 17c-.400-3-.600-5-.600-7M9 10h6M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   yazis: 'M4 5h12v8H9l-3 3v-3H4zM18 9h2v8h-2v3l-3-3h-5',
   uygulama: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  kupa: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 3M16 6h4v1a4 4 0 0 1-4 3M12 13v4M8 20h8M10 17h4v3h-4z',
   denetim: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11l2 2 4-4'
 };
 function daIkon(k) {
@@ -541,6 +542,7 @@ function daYanCiz() {
       '</div></div>' : '';
     var subeYetki = daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']);
     var ekipOge = { href: 'ekip.html', ad: 'Ekip mesajları', ik: 'ekip', id: 'yan-pm', say: 1, esle: /^ekip\.html/ }, istekOge = { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ };
+    var ogrOge = [{ href: 'ogrenciler.html', ad: 'Öğrenci listesi', ek: 'Yaşa ve sınıfa göre', ik: 'kisi', esle: /^ogrenciler\.html/ }, { href: 'yarismalar.html', ad: 'Yarışmalar', ek: 'Takımlar', ik: 'kupa', esle: /^yarismalar\.html/ }];
     var subeOge = { href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }, raporOge = { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, mufOge = { href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ };
     // Yeni müfredat taslağı (robotik-yeni*.html, 6.43): yalnız zümre başkanı, "Müfredat" başlığı altında
     var yeniMuf = daYeniMufGorur() ? [{ href: 'robotik-yeni.html', ad: 'Yeni müfredat', ek: '3 seviye · taslak', ik: 'ders', esle: /^robotik-yeni/ }] : [];
@@ -550,7 +552,7 @@ function daYanCiz() {
         grup('Müfredat', (daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ? [mufOge] : []).concat(yeniMuf), 'mufredat') +
         grup('Kurum ve kadro', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],
-          subeYetki ? [subeOge] : []), 'kurum') +
+          subeYetki ? [subeOge] : [], daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']) ? ogrOge : []), 'kurum') +
         grup('Takip', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'takip.html', ad: 'Ders takibi', ik: 'takip', esle: /^takip\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'ozet_gor', 'rapor_kendi']) ? [raporOge] : [],
@@ -562,8 +564,8 @@ function daYanCiz() {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' }]) +
         grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }].concat(
           daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [mufOge] : [], yeniMuf), 'mufredat') +
-        grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ },
-          { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' }, { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ }, raporOge].concat(subeYetki && !rol ? [subeOge] : []), 'sinif') +
+        grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ }].concat(ogrOge, [
+          { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' }, { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ }, raporOge], subeYetki && !rol ? [subeOge] : []), 'sinif') +
         grup('Uygulamalar', [{ href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, kitapOge], 'uygulama') + oyunGrup +
         grup('İletişim', [{ href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ }, ekipOge, istekOge], 'yazis') + rolOge;
     }

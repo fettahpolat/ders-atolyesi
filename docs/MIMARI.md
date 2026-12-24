@@ -138,6 +138,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/48_yeni_ders.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Panelden yeni ders ve sıfırdan müfredat (6.18.2). `kaynak_ogrenciye_acik` (33) genişler; 33 yeniden çalışırsa ardından 48 de çalışmalı |
 | `supabase/49_satranc.sql` | Canlıda (2026-12-24, iki parça: `49_satranc_1`, `49_satranc_2`). Satranç (6.44): `satranc_oyunlari`, `satranc_salon`, kural motoru, RPC'ler; `ogr_nabiz` (29) yanıtına `satranc` eklenir. 29 yeniden çalışırsa ardından 49 da çalışmalı |
 | `supabase/50_ogretmen_kurum.sql` | Canlıda (2026-12-24, migration `50_ogretmen_kurum`). Öğretmen kurumunu kendi seçer, zümre başkanı onaylar (6.35): `kurum_istekleri`, `kurumlarim`, `kurumlarimi_sec`, `kurum_istekleri_bekleyen`, `kurum_istek_sayi`, `kurum_istek_karar`; üyelik eklenince isteği kapatan tetikleyici. Var olan üyeliklere dokunmaz. |
+| `supabase/51_sinif_ve_yarisma.sql` | **Canlıda (2026-12-24).** `ogrenciler.okul_sinifi` sütunu; tablolar `yarismalar`, `yarisma_takimlari`, `yarisma_uyeleri`; işlevler `yarisma_acar_mi`, `yarisma_ogrencim_mi`, `takimi_yonetir_mi`, `takimda_ogrencim_var_mi`. Mevcut satır ve kural değişmez (6.36) |
+| `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`) ve Yarışmalar (`yarismalar.html`) (6.36) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -2144,6 +2146,18 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
   Adresteki şube ya da kurum başka kurumdansa seçim o kuruma geçer.
 - Zümre başkanı ve yönetim rollerinde seçici ve süzme yoktur. 50 canlı değilse öğretmende de çıkmaz, sayfalar eskisi gibi çalışır.
 
+### 6.36 Öğrenci listesi ve yarışmalar (51, `js/yarisma.js`)
+
+- **Öğrenci listesi** (`ogrenciler.html?g=yas|sinif|sube`): aynı öğrenciler yaşa, okul sınıfına ya da şubeye göre gruplanır; arama, kurum
+  süzgeci, Excel, yazdırma. Yaş, doğum tarihinden bugüne göre hesaplanır. Bilgisi eksik olanlar en sonda ayrı gruptadır.
+- **Okul sınıfı** (`ogrenciler.okul_sinifi`, 1-12) yalnız bu sayfada, tek tek ya da seçip toplu yazılır. Yeni öğretim yılında kendiliğinden artmaz.
+- **Yarışmalar** (`yarismalar.html?y=<id>`): yarışma (ad, düzenleyen, tarihler, takım boyu, durum, site, not) → takım → öğrenci, takımın sonucu, Excel.
+  Bir yarışmada takımı olan öğrenci seçicide kilitlidir; takım boyu yalnız uyarır.
+- **Yetki**: yarışmayı etkin her personel görür, ekleyen ve tam yetkili değiştirir. Takımı kuran yönetir; içindeki öğrenciyi yalnız o öğrenciyi
+  zaten görebilen kişi görür ve yalnız kendi görebildiği öğrenciyi ekler. Takımı olan yarışma silinmez. Öğrenci bu sayfaları görmez.
+- Öğretmen rolünde yalnız kendi şubeleri, yönetim rollerinde görme yetkisi olan bütün şubeler listelenir.
+- `ogrenciler.yarismalar` serbest metni değişmeden durur; listede takım kayıtlarıyla birlikte gösterilir.
+
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
@@ -2286,6 +2300,8 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Öğrenci listesi ve Yarışmalar** (Fettah'ın isteği; `supabase/51_sinif_ve_yarisma.sql`, `js/yarisma.js`): öğrenciler yaşa, okul
+  sınıfına, şubeye göre; yarışma, takım, öğrenci ekleme (6.36). `js/odev.js`: yorum satırına karışan ders ve kurum adları geri geldi.
 - **2026-12-24** · **Sınıflarım: hızlı düğmeler ve Giriş kartları ekranı** (Fettah'ın isteği; `js/sinif.js`, `js/hesap.js`, `css/site.css`):
   giriş kartları tek dokunuşta; açıklamalı Tüm işlemler paneli (6.3). Veritabanı değişmedi.
 - **2026-12-24** · **Satranç 3 boyutlu ve anlık** (Fettah'ın isteği; `js/satranc3b.js`, `js/satranc.js`): gerçekçi tahta, taş
