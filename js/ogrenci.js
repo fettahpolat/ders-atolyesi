@@ -682,7 +682,7 @@
       }
 
       return '<section class="pkart og-login">' +
-        '<span class="rozet">Öğrenci Girişi · KVKK Korumalı</span>' +
+        '<span class="rozet">Öğrenci Girişi</span>' +
         '<h1 style="margin:8px 0 4px;font-size:25px">Öğrenci Profili ve Portfolyo</h1>' +
         '<p class="note">Bilgi evini ve öğretmeninin tahtaya yazdığı <b>Sınıf Kodunu</b> gir, listeden adını soyadını seç ve 4 haneli PIN kodunla kendi ders profilini aç.</p>' +
         (S.hata ? '<p class="hmsg hata">' + hx(S.hata) + '</p>' : '') +

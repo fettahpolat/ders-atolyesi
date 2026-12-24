@@ -562,7 +562,7 @@ function daYanCiz() {
     document.body.insertBefore(ort, yan.nextSibling);
     var top = document.querySelector('header.top');
     var ac = document.createElement('button'); ac.type = 'button'; ac.className = 'yan-ac'; ac.setAttribute('aria-controls', 'da-yan');
-    ac.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menü</span>';
+    ac.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg><span>Menü</span>';
     ac.addEventListener('click', daYanAcKapa);
     top.insertBefore(ac, top.firstChild);
     // Rolüm menüsü: dışarı tıklayınca ya da Esc ile kapanır
@@ -590,8 +590,8 @@ function daYanCiz() {
       }
       if (e.target.closest('a.yan-oge')) daYanMobilKapat();
     });
-    try { if (localStorage.getItem('da_yan_kapali') === '1') document.body.classList.add('yan-kapali'); } catch (e) {}
-    document.body.classList.add('yanli');
+    document.body.classList.add('yanli', 'yan-kapali'); // her sayfa menü kapalı başlar
+    try { localStorage.removeItem('da_yan_kapali'); } catch (e) {}
     window.addEventListener('resize', daYanDurum);
     daYanDurum();
   }
@@ -600,9 +600,8 @@ function daYanCiz() {
   daYanSay(DA_YAN.sayac);
 }
 function kokYan() { return daKok(); }
-/* Menüyü aç/kapat (2026-12-23, ☰): geniş ekranda (901 px ve üstü) body.yan-kapali menüyü tamamen gizler, içerik
-   boşalan yeri kullanır; seçim bu tarayıcıda saklanır (da_yan_kapali) ve bütün sayfalarda geçerlidir.
-   Telefonda (900 px ve altı) body.yan-acik menüyü üste açar; saklanmaz, her sayfa kapalı başlar. */
+/* Menüyü aç/kapat (⋮): her sayfa menü kapalı başlar, seçim saklanmaz (2026-12-24). Geniş ekranda (901 px ve üstü)
+   body.yan-kapali menüyü tamamen gizler, içerik boşalan yeri kullanır; telefonda body.yan-acik menüyü üste açar. */
 function daYanDar() { return window.matchMedia('(max-width:900px)').matches; }
 function daYanMobilKapat() { document.body.classList.remove('yan-acik'); daYanDurum(); }
 function daYanAcKapa() {
@@ -610,8 +609,7 @@ function daYanAcKapa() {
   if (daYanDar()) b.classList.toggle('yan-acik');
   else {
     b.classList.add('yan-gec');
-    var kapali = b.classList.toggle('yan-kapali');
-    try { if (kapali) localStorage.setItem('da_yan_kapali', '1'); else localStorage.removeItem('da_yan_kapali'); } catch (e) {}
+    b.classList.toggle('yan-kapali');
   }
   daYanRolKapat(); daYanDurum();
 }
