@@ -35,12 +35,13 @@ function yrTemel(baslik, kid, sayfa) {
   T.secenek = function (l, secili) { return l.map(function (x) { return '<option value="' + T.hx(x[0]) + '"' + (String(x[0]) === String(secili) ? ' selected' : '') + '>' + T.hx(x[1]) + '</option>'; }).join(''); };
   T.siniflar = function (secili, bos) { var l = [['', bos]]; for (var i = 1; i <= 12; i++) l.push([i, i + '. sınıf']); return T.secenek(l, secili == null ? '' : secili); };
 
-  T.basla = function (is) {
+  T.basla = function (is, sade) { // sade: öğrenci ve şube okumayan sayfa (yarisma-takvimi.html)
     if (!daAcik()) { T.yuk.textContent = 'Giriş sistemi bu kopyada kapalı.'; return; }
     daSupa().then(function (s) { T.sb = s; return daBen(); }).then(function (r) {
       if (!r.ben) { location.replace('giris.html?geri=' + sayfa); return; }
       var P = T.P = daOnizProfil(r.profil) || daRolProfil(r.profil);
       if (!P || P.durum !== 'aktif') { T.bilgi('Hesabın onaylanınca bu sayfa açılır.'); return; }
+      if (sade) return is();
       if (P._oniz) { T.bilgi('Rol önizlemesinde öğrenci bilgisi gösterilmez.'); return; }
       T.ogretmen = daKurumRolu(P);
       return Promise.all([
@@ -209,7 +210,7 @@ function initYarismalar() {
     T.kok.innerHTML = '<p id="yr-msg" class="hmsg yr-msg" role="status" hidden></p>' + (y ? detay(y) : anaListe());
   }
   function anaListe() {
-    return '<section class="pkart"><div class="pbas"><h1>Yarışmalar</h1><span style="flex:1"></span>' + (T.acar && S.form !== 'yeni' ? '<button type="button" class="btn primary" data-a="yeni">Yarışma ekle</button>' : '') + '</div>' +
+    return '<section class="pkart"><div class="pbas"><h1>Yarışmalar</h1><span style="flex:1"></span>' + (T.acar && S.form !== 'yeni' ? '<button type="button" class="btn primary" data-a="yeni">Yarışma ekle</button>' : '') + '<a class="btn" href="yarisma-takvimi.html">Yarışma takvimi</a></div>' +
       '<p class="note" style="margin-top:8px">Yarışmayı ekle, içinde takım kur, takıma öğrencilerini seç. Takımdaki öğrencileri yalnız onların öğretmeni ve yöneticileri görür.</p></section>' +
       (S.form === 'yeni' ? form({}) : '') +
       (Y.length ? '<div class="yr-kartlar">' + Y.map(function (y) {

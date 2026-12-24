@@ -129,7 +129,7 @@ var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: nul
    (yalnız şubenin kendi öğretmeni). Bu sekmede site öğrenci gibi görünür, hiçbir şey yazılmaz.
    Personel sayfası açılınca görünüm kendiliğinden biter. */
 var DA_GOR_ANAHTAR = 'da_gorunum';
-var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar)\.html$/;
+var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|yarisma-takvimi)\.html$/;
 function daGorunum() {
   try { var g = JSON.parse(sessionStorage.getItem(DA_GOR_ANAHTAR) || 'null'); return g && g.id ? g : null; } catch (e) { return null; }
 }
@@ -542,7 +542,7 @@ function daYanCiz() {
       '</div></div>' : '';
     var subeYetki = daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']);
     var ekipOge = { href: 'ekip.html', ad: 'Ekip mesajları', ik: 'ekip', id: 'yan-pm', say: 1, esle: /^ekip\.html/ }, istekOge = { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ };
-    var ogrOge = [{ href: 'ogrenciler.html', ad: 'Öğrenci listesi', ek: 'Yaşa ve sınıfa göre', ik: 'kisi', esle: /^ogrenciler\.html/ }, { href: 'yarismalar.html', ad: 'Yarışmalar', ek: 'Takımlar', ik: 'kupa', esle: /^yarismalar\.html/ }];
+    var ogrOge = [{ href: 'ogrenciler.html', ad: 'Öğrenci listesi', ek: 'Yaşa ve sınıfa göre', ik: 'kisi', esle: /^ogrenciler\.html/ }, { href: 'yarismalar.html', ad: 'Yarışmalar', ek: 'Takımlar', ik: 'kupa', esle: /^yarismalar\.html/ }, { href: 'yarisma-takvimi.html', ad: 'Yarışma takvimi', ek: 'Son günler', ik: 'takvim', esle: /^yarisma-takvimi\.html/ }];
     var subeOge = { href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }, raporOge = { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, mufOge = { href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ };
     // Yeni müfredat taslağı (robotik-yeni*.html, 6.43): yalnız zümre başkanı, "Müfredat" başlığı altında
     var yeniMuf = daYeniMufGorur() ? [{ href: 'robotik-yeni.html', ad: 'Yeni müfredat', ek: '3 seviye · taslak', ik: 'ders', esle: /^robotik-yeni/ }] : [];
@@ -781,11 +781,11 @@ function daYanSayGetir() {
         daYanTopla();
       }, function () {});
       return Promise.all(DA_ZIL_ISTEK.map(function (t) { // onay bekleyen istekler (36 örnek dosya, 37 proje ortağı, 45 silme)
-        return t.yok ? null : sb.rpc(t.rpc).then(function (r) {
+        return t.yok || !t.rpc ? null : sb.rpc(t.rpc).then(function (r) {
           t.n = !r.error && typeof r.data === 'number' ? r.data : 0;
           if (r.error && r.error.code === 'PGRST202') t.yok = true;
         }, function () {});
-      })).then(function () { return sb.rpc('ogt_mesaj_ozet'); }).then(function (r) {
+      }).concat(daYarismaZil(sb))).then(function () { return sb.rpc('ogt_mesaj_ozet'); }).then(function (r) {
         if (!r.error) daZilGuncelle(r.data || []);
       });
     }
@@ -807,10 +807,35 @@ var DA_ZIL_ISTEK = [
   { kod: 'ornek', rpc: 'ogt_ornek_sayi', n: 0, ad: 'Örnek dosya indirme isteği', alt: 'Öğrencilerin izin bekliyor' },
   { kod: 'ortak', rpc: 'ogt_ortak_sayi', n: 0, ad: 'Arkadaşla yapılan proje', alt: 'Öğrencilerin onay bekliyor' },
   { kod: 'silme', rpc: 'ogt_silme_sayi', n: 0, ad: 'Ortak projeyi silme isteği', alt: 'Öğrencilerin izin bekliyor' },
-  { kod: 'kurum', rpc: 'kurum_istek_sayi', n: 0, ad: 'Kurum isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.kurum-istekleri#zumre' } // 50
+  { kod: 'kurum', rpc: 'kurum_istek_sayi', n: 0, ad: 'Kurum isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.kurum-istekleri#zumre' }, // 50
+  { kod: 'yarisma', n: 0, ad: 'Yaklaşan yarışma', alt: 'Son başvuru günü yakın', dis: 1, bag: 'yarisma-takvimi.html' } // 6.37, daYarismaZil
 ];
+/* Yaklaşan yarışmalar (6.37): günde bir kez katalog ve kişinin takip/gizle seçimi okunur, sonuç localStorage 'da_yr_zil' =
+   {gun, kisi, l: [{k, ad, olay, t}], gor: ['kod|gün']} içinde durur. Takvimi açınca görülmüş sayılır, sayı düşer. */
+function daYarismaOku() { try { return JSON.parse(localStorage.getItem('da_yr_zil') || 'null') || {}; } catch (e) { return {}; } }
+function daYarismaKoy(z) {
+  try { localStorage.setItem('da_yr_zil', JSON.stringify(z)); } catch (e) {}
+  var y = z.l.filter(function (x) { return z.gor.indexOf(x.k + '|' + x.t) < 0; }), t = DA_ZIL_ISTEK.find(function (x) { return x.kod === 'yarisma'; });
+  t.n = y.length;
+  if (y.length) t.alt = new Date(y[0].t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) + ' · ' + y[0].ad;
+}
+function daYarismaZilGordu(kisi, l) {
+  daYarismaKoy({ gun: daKurumGun(), kisi: kisi, l: l, gor: l.map(function (x) { return x.k + '|' + x.t; }) });
+  if (DA_ZIL.ozet) daZilGuncelle(DA_ZIL.ozet);
+}
+function daYarismaZil(sb) {
+  var P = DA.profil, z = daYarismaOku();
+  if (!P || P._oniz || !daHerhangi(P, ['sinif_yonet', 'zumre_gor', 'yetki_yonet'])) return Promise.resolve();
+  if (z.gun === daKurumGun() && z.kisi === P.id) { daYarismaKoy(z); return Promise.resolve(); }
+  return (window.YR_KATALOG ? Promise.resolve() : new Promise(function (ok, no) {
+    var el = document.createElement('script'); el.src = daKok() + 'js/yarisma-katalog.js?g=' + daKurumGun(); el.onload = ok; el.onerror = no; document.head.appendChild(el);
+  })).then(function () { return sb.from('yarisma_takip').select('kod, karar').eq('kisi', P.id); }).then(function (r) {
+    var t = {}; (r.error ? [] : r.data || []).forEach(function (x) { t[x.kod] = x.karar; });
+    daYarismaKoy({ gun: daKurumGun(), kisi: P.id, l: yrYaklasan(t), gor: z.kisi === P.id && z.gor || [] });
+  }).catch(function () {});
+}
 function daZilIstekSay() { return DA_ZIL_ISTEK.reduce(function (t, x) { return t + x.n; }, 0); }
-function daZilPanelSay() { return DA_ZIL_ISTEK.reduce(function (t, x) { return t + (x.panel ? x.n : 0); }, 0); } // mesajlar sayfasında değil panelde yanıtlananlar
+function daZilPanelSay() { return DA_ZIL_ISTEK.reduce(function (t, x) { return t + (x.panel || x.dis ? x.n : 0); }, 0); } // mesajlar sayfasında değil başka sayfada yanıtlananlar
 function daZilKur() {
   var kim = daYanKim(), z = document.getElementById('da-zil');
   if (!daYanUygun() || kim === 'ziyaretci' || daGorunumAktif()) { if (z) z.parentNode.removeChild(z); return null; }

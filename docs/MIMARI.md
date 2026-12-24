@@ -140,6 +140,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/50_ogretmen_kurum.sql` | Canlıda (2026-12-24, migration `50_ogretmen_kurum`). Öğretmen kurumunu kendi seçer, zümre başkanı onaylar (6.35): `kurum_istekleri`, `kurumlarim`, `kurumlarimi_sec`, `kurum_istekleri_bekleyen`, `kurum_istek_sayi`, `kurum_istek_karar`; üyelik eklenince isteği kapatan tetikleyici. Var olan üyeliklere dokunmaz. |
 | `supabase/51_sinif_ve_yarisma.sql` | **Canlıda (2026-12-24).** `ogrenciler.okul_sinifi` sütunu; tablolar `yarismalar`, `yarisma_takimlari`, `yarisma_uyeleri`; işlevler `yarisma_acar_mi`, `yarisma_ogrencim_mi`, `takimi_yonetir_mi`, `takimda_ogrencim_var_mi`. Mevcut satır ve kural değişmez (6.36) |
 | `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`) ve Yarışmalar (`yarismalar.html`) (6.36) |
+| `supabase/52_yarisma_takvimi.sql` | **Canlıda (2026-12-24).** Tablo `yarisma_takip` (kişinin takip ettiği ya da gizlediği yarışma), sütun `yarismalar.katalog_kod`. Mevcut satır ve kural değişmez (6.37) |
+| `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
+| `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -2158,6 +2161,21 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - Öğretmen rolünde yalnız kendi şubeleri, yönetim rollerinde görme yetkisi olan bütün şubeler listelenir.
 - `ogrenciler.yarismalar` serbest metni değişmeden durur; listede takım kayıtlarıyla birlikte gösterilir.
 
+### 6.37 Yarışma takvimi (52, `js/yarisma-takvim.js`, `js/yarisma-katalog.js`)
+
+- **Katalog** (`YR_KATALOG`): her satır bir yarışma. İlk içerik 2026-27 yarışma araştırması tablosundan, yeni olanlar (`yeni`) 2026-12-24 web taramasından.
+  Depo herkese açık: kişi adı, telefon, kurumun malzeme listesi ve bütçesi yazılmaz.
+- **Güncelleme**: satırı düzelt; o satırın kaynağına bakıldıysa `kon` (son kontrol günü), katalog değiştiyse `YR_KONTROL` yazılır; `build.py` çalıştırılır. `kod` değişmez (takip kayıtları ve takım bağı ona bakar).
+  `tarih`: `t` gün, `b` bitiş, `tur` `son` (son başvuru), `tes` (proje teslimi), `bas` (açılış), `gun` (yarışma günü), `ad`, `n` açıklama, `yer`.
+- **Uygunluk** (`uygun` + `neden`): `evet` girebiliriz, `sart` şartı var, `malzeme` malzeme gerekir, `teyit` önce sorulmalı, `kapali` bize kapalı (ör. yalnız başka ildekilere açık).
+- **Durum** elle yazılmaz, tarihten hesaplanır (`yrDurum`); `durum` alanı yalnız tarihi olmayan satırda kullanılır. Kaydı biten yarışmada "Gelecek sezon" yazar.
+- `boy` ([en az, en çok] kişi) yalnız kuralı bilinen yarışmada vardır; "Takım kur" bunu takım boyuna yazar.
+- **Sayfa** (`yarisma-takvimi.html?g=yaklasan|ay|hepsi`, `?k=<kod>`): yaklaşanlar, ay görünümü, bütün yarışmalar; süzgeçler; tek yarışma sayfası.
+  "Takım kur" Yarışmalar'da (6.36) `katalog_kod` bağlı kayıt açar.
+- **Bildirim**: zilde "Yaklaşan yarışma". `evet`/`sart` olanların son başvurusu, takip edilenlerin bütün günleri `YR_UYARI_GUN` (21) gün kala düşer; gizlenen düşmez.
+  Günde bir kez hesaplanır (localStorage `da_yr_zil`), takvim açılınca görülmüş sayılır.
+- 52 canlı değilse takvim ve bildirim çalışır; takip, gizleme ve takım düğmeleri çıkmaz. Öğrenci bu sayfayı görmez, ama katalog dosyası herkese açıktır.
+
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
@@ -2300,6 +2318,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · Yarışma takvimi sayfası, 67 yarışma, uygunluk, takip/gizle, zilde yaklaşan son günler (6.37, SQL 52).
 - **2026-12-24** · **Öğrenci listesi ve Yarışmalar** (Fettah'ın isteği; `supabase/51_sinif_ve_yarisma.sql`, `js/yarisma.js`): öğrenciler yaşa, okul
   sınıfına, şubeye göre; yarışma, takım, öğrenci ekleme (6.36). `js/odev.js`: yorum satırına karışan ders ve kurum adları geri geldi.
 - **2026-12-24** · **Sınıflarım: hızlı düğmeler ve Giriş kartları ekranı** (Fettah'ın isteği; `js/sinif.js`, `js/hesap.js`, `css/site.css`):
