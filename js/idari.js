@@ -1,5 +1,5 @@
-/* Ders Atölyesi · İdari işler (39_idari_isler.sql, 40_idari_ayar.sql, docs/MIMARI.md 6.30)
-   Zümre panelinin "İdari işler" bölümleri: genel durum, kayıt ve sınavlar, gruplar, sınav kitapçığı,
+/* Ders Atölyesi · İdari işler (39_idari_isler.sql, 40_idari_ayar.sql, 41_ogretmen_yonetimi.sql, docs/MIMARI.md 6.30, 6.31)
+   Zümre panelinin "İdari işler" bölümleri: genel durum, kayıt ve sınavlar, gruplar, öğretmenler, sınav kitapçığı,
    toplantı saatleri, ayarlar. Yalnız ham sayı yazılır; toplam, yüzde, grup sayısı ve kitapçık adedi buradan
    hesaplanır. Bir hücre değişince kaydedilir ve bütün bölümler birlikte yenilenir.
    daIdariYonet(kok, sb, ayar): kok içindeki [data-idr-kok] kutularını doldurur. */
@@ -31,7 +31,7 @@
     rapor: { baslik: 'Zümre idari raporu', grup: true, kayit: true, kitapcik: true, ogretmen: false, toplanti: false }
   };
   var GUN = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
-  var BOLUM = { ozet: 'Genel durum', kayit: 'Kayıt ve sınavlar', grup: 'Gruplar', kitapcik: 'Sınav kitapçığı', toplanti: 'Toplantı saatleri', ayar: 'Ayarlar' };
+  var BOLUM = { ozet: 'Genel durum', kayit: 'Kayıt ve sınavlar', grup: 'Gruplar', ogretmen: 'Öğretmenler', kitapcik: 'Sınav kitapçığı', toplanti: 'Toplantı saatleri', ayar: 'Ayarlar' };
   var S = { donem: '', ev: '', veri: null, yuk: null, hata: '', bilgi: '', ayar: null, ayarYok: false, acik: {}, grupEkle: false }, A = null, SB = null, KOK = null, SIRA = Promise.resolve();
 
   function h(s) { return daHx(s == null ? '' : String(s)); }
@@ -79,13 +79,18 @@
         if (!r.error) return { v: (r.data || [])[0] };
         if (/idari_ayar/.test(r.error.message || '')) return { yok: true }; // 40 henüz kurulmadı: varsayılan düzen
         throw r.error;
+      }),
+      SB.from('idari_ogretmenler').select('id, ad, aciklama').eq('zumre_id', z).then(function (r) {
+        if (!r.error) return r.data || [];
+        if (/idari_ogretmenler/.test(r.error.message || '')) return null; // 41 henüz kurulmadı
+        throw r.error;
       })
     ]).then(function (a) {
       if (d !== S.donem) return; // bu arada başka yıl seçildi
       S.ayarYok = !!a[3].yok; S.ayar = ayarBirlestir(a[3].v && a[3].v.ayar);
       var m = {};
       a[0].forEach(function (x) { m[x.kurum_id + '|' + x.program + '|' + x.alan] = x.deger; });
-      S.veri = { say: m, grup: a[1].sort(grAnahtar), musait: a[2] };
+      S.veri = { say: m, grup: a[1].sort(grAnahtar), musait: a[2], ogretmen: a[4] };
     });
   }
   function al(k, p, alan) { var v = S.veri.say[k + '|' + p + '|' + alan]; return v == null ? null : v; }
@@ -219,8 +224,7 @@
   function grupHtml() {
     var evler = EV(), hepsi = S.ev === 'hepsi', ev = evler.find(function (k) { return k.id === S.ev; }) || evler[0];
     if (!ev || !PRG().length) return ust('grup') + '<p class="pbos">Ayarlar bölümünde en az bir bilgi evi ve bir program açık olmalı.</p>';
-    var l = gruplar(hepsi ? null : ev.id), t = ozet(l), adlar = [];
-    S.veri.grup.concat(S.veri.musait.map(function (m) { return { ogretmen: m.ad }; })).forEach(function (g) { if (g.ogretmen && adlar.indexOf(g.ogretmen) < 0) adlar.push(g.ogretmen); });
+    var l = gruplar(hepsi ? null : ev.id), t = ozet(l);
     var govde = [];
     (hepsi ? evler : [ev]).forEach(function (k) {
       if (hepsi && gruplar(k.id).length) govde.push('<tr class="idr-evsat"><td colspan="7">' + h(evAd(k)) + '</td></tr>');
@@ -240,9 +244,9 @@
     var pil = function (id, ad, n, on) { return '<button type="button" data-idr-ev="' + id + '" aria-pressed="' + on + '">' + h(ad) + ' <small>' + n + '</small></button>'; };
     var once = !S.veri.grup.length && oncekiYil();
     return ust('grup', 'Önce bilgi evini seç. Kayıt: dönem başında yazılan öğrenci. Güncel: şu an derse gelen öğrenci.',
-      '<button type="button" class="btn primary" data-idr-is="ekle-ac" aria-expanded="' + S.grupEkle + '">' + (S.grupEkle ? 'Eklemeyi kapat' : 'Grup ekle') + '</button>') +
+      '<button type="button" class="btn" data-idr-git="ogretmen" data-ev="">Öğretmenleri düzenle</button><button type="button" class="btn primary" data-idr-is="ekle-ac" aria-expanded="' + S.grupEkle + '">' + (S.grupEkle ? 'Eklemeyi kapat' : 'Grup ekle') + '</button>') +
       '<div class="idr-evler" role="group" aria-label="Bilgi evi">' + evler.map(function (k) { return pil(k.id, evAd(k), gruplar(k.id).length, !hepsi && k.id === ev.id); }).join('') + pil('hepsi', 'Hepsi', gruplar().length, hepsi) + '</div>' +
-      '<datalist id="idr-ogr">' + adlar.sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (a) { return '<option value="' + h(a) + '">'; }).join('') + '</datalist>' +
+      adListesi('idr-ogr') +
       (S.grupEkle ? '<form class="ekle-kutu idr-ekle" data-idr-form="grup">' +
         (hepsi ? '<select name="ev" aria-label="Bilgi evi">' + evler.map(function (k) { return '<option value="' + k.id + '">' + h(evAd(k)) + '</option>'; }).join('') + '</select>' : '<b>' + h(evAd(ev)) + '</b><input type="hidden" name="ev" value="' + ev.id + '">') +
         prgSec('', 'name="program"') +
@@ -254,7 +258,70 @@
       (once ? '<div class="idr-kopya"><p><b>' + h(once.ad) + '</b> yılının grup adlarını ve öğretmenlerini buraya alabilirsin. Öğrenci sayıları boş gelir.</p><button type="button" class="btn" data-idr-is="yil-kopya">' + h(once.ad) + ' gruplarını kopyala</button></div>' : '');
   }
 
-  /* ---------- 4. Sınav kitapçığı */
+  /* ---------- 4. Öğretmenler: liste (idari_ogretmenler) + bu yılın gruplarında ve toplantı satırlarında geçen adlar.
+     Büyük/küçük harf farkı tek kişi sayılır; o.yazim adın geçen bütün yazılışlarıdır. */
+  function duz(a) { return String(a || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('tr'); }
+  function ogretmenler() {
+    var m = {}, al_ = function (ad) {
+      ad = String(ad || '').trim(); if (!ad) return null;
+      var o = m[duz(ad)] = m[duz(ad)] || { ad: ad, yazim: [], grup: [], musait: false, not: '' };
+      if (o.yazim.indexOf(ad) < 0) o.yazim.push(ad);
+      return o;
+    };
+    (S.veri.ogretmen || []).forEach(function (x) { var o = al_(x.ad); o.not = o.not || x.aciklama || ''; });
+    S.veri.grup.forEach(function (g) { var o = al_(g.ogretmen); if (o) o.grup.push(g); });
+    S.veri.musait.forEach(function (x) { var o = al_(x.ad); if (o) o.musait = true; });
+    return Object.keys(m).map(function (k) { m[k].k = k; return m[k]; }).sort(function (a, b) { return a.ad.localeCompare(b.ad, 'tr'); });
+  }
+  function ogrBul(k) { return ogretmenler().find(function (o) { return o.k === k; }); }
+  function adListesi(id) { return '<datalist id="' + id + '">' + ogretmenler().map(function (o) { return '<option value="' + h(o.ad) + '">'; }).join('') + '</datalist>'; }
+  function ogretmenHtml() {
+    if (!S.veri.ogretmen) return ust('ogretmen') + '<p class="pbos">Öğretmen listesi henüz kurulmadı (41. SQL dosyası).</p>';
+    var L = ogretmenler(), bosta = S.veri.grup.filter(function (g) { return !(g.ogretmen || '').trim(); }).length;
+    var hesap = {}; (A.kisiler || []).forEach(function (k) { hesap[duz(k.ad_soyad)] = k; });
+    return ust('ogretmen', 'Adı değiştirince bütün gruplarda ve toplantı saatlerinde de değişir. Aynı kişi iki adla yazılmışsa kısa adın yerine tam adını yaz: ikisi birleşir.',
+      '<a class="btn" href="panel.html?bolum=ogretmenler-ve-yetkiler">Site hesapları</a>') +
+      '<form class="ekle-kutu idr-ekle idr-ogrekle" data-idr-form="ogretmen"><b>Öğretmen ekle</b><input type="text" name="ad" maxlength="60" required placeholder="Ad soyad" aria-label="Ad soyad">' +
+      '<input type="text" name="not" maxlength="120" placeholder="Not (branş, görev)" aria-label="Not"><label class="idr-tik"><input type="checkbox" name="saat"> Toplantı saatlerine de ekle</label><button class="btn primary" type="submit">Ekle</button></form>' +
+      adListesi('idr-ogr2') +
+      (L.length ? tablo(['Ad soyad', 'Grup', 'Güncel öğrenci', 'Bilgi evi', 'Toplantı saati', 'Site hesabı', 'Not', ''], L.map(function (o) {
+        var ev = A.kurumlar.filter(function (k) { return o.grup.some(function (g) { return g.kurum_id === k.id; }); }).map(evAd), hs = hesap[o.k];
+        return '<tr><td><input type="text" class="idr-ad" maxlength="60" list="idr-ogr2" data-idr="o|' + h(o.k) + '|ad" value="' + h(o.ad) + '" aria-label="' + h(o.ad) + ', ad soyad"></td>' +
+          '<td class="s">' + (o.grup.length || '–') + '</td><td class="s">' + say(ozet(o.grup).guncel) + '</td><td>' + h(ev.join(', ') || '–') + '</td><td>' + (o.musait ? 'Yazıldı' : '–') + '</td>' +
+          '<td>' + (hs ? (hs.durum === 'aktif' ? 'Var' : 'Var, aktif değil') : 'Yok') + '</td>' +
+          '<td><input type="text" maxlength="120" data-idr="o|' + h(o.k) + '|not" value="' + h(o.not) + '" aria-label="' + h(o.ad) + ', not"></td>' +
+          '<td class="act"><button type="button" class="btn idr-sil" data-idr-is="ogretmen-sil" data-id="' + h(o.k) + '" aria-label="' + h(o.ad) + ' öğretmenini sil">Sil</button></td></tr>';
+      }), null, 'idr-ogrler') : '<p class="pbos">Henüz öğretmen yok.</p>') +
+      (bosta ? '<p class="note">' + bosta + ' grubun öğretmeni yazılmamış. <button type="button" class="idr-git" data-idr-git="grup" data-ev="hepsi">Gruplara git</button></p>' : '');
+  }
+  function rpcYenile(ad, d) {
+    yaz(function () { return SB.rpc(ad, d).then(function (r) { if (r.error) throw r.error; return yukle().then(ciz); }); });
+  }
+  function ogretmenDegisti(k, alan, v) {
+    var o = ogrBul(k); if (!o) return ciz();
+    v = v.trim().replace(/\s+/g, ' ');
+    if (alan === 'not') {
+      if (v === o.not) return ciz();
+      var kay = S.veri.ogretmen.find(function (x) { return duz(x.ad) === k; }), ad = kay ? kay.ad : o.ad, z = A.zumre;
+      if (kay) kay.aciklama = v; else S.veri.ogretmen.push({ ad: ad, aciklama: v });
+      ciz();
+      return yaz(function () { return SB.from('idari_ogretmenler').upsert({ zumre_id: z, ad: ad, aciklama: v || null }, { onConflict: 'zumre_id,ad' }); });
+    }
+    if (!v) return red('Ad boş olamaz.');
+    if (v === o.ad && o.yazim.length < 2) return ciz();
+    var b = duz(v) !== k && ogrBul(duz(v));
+    if (b && !confirm(o.ad + ' ile ' + b.ad + ' aynı kişi olarak birleştirilsin mi?\n\n' + o.ad + ' adına yazılı gruplar ' + b.ad + ' adına geçer. Geri ayırmak için grupları tek tek düzeltmen gerekir.')) return zorCiz();
+    rpcYenile('idari_ogretmen_adi', { p_zumre: A.zumre, p_eski: o.yazim.concat(b ? b.yazim : []), p_yeni: b ? b.ad : v });
+  }
+  /* Vazgeçilen yazı kutuda kalmasın: ciz() odaktaki kutunun yazısını korur */
+  function zorCiz() { if (document.activeElement && KOK.contains(document.activeElement)) document.activeElement.blur(); S.hata = S.bilgi = ''; ciz(); }
+  function ogretmenSil(k) {
+    var o = ogrBul(k); if (!o) return;
+    if (!confirm(o.ad + ' öğretmen listesinden silinsin mi?' + (o.grup.length ? '\n\n' + donemAd() + ' yılındaki ' + o.grup.length + ' grubunun öğretmeni boş kalır; gruplar ve öğrenci sayıları silinmez.' : '') + (o.musait ? '\nToplantı saatleri de silinir.' : ''))) return;
+    rpcYenile('idari_ogretmen_sil', { p_zumre: A.zumre, p_adlar: o.yazim, p_donem: S.donem });
+  }
+
+  /* ---------- 5. Sınav kitapçığı */
   function kitAdet(k, s) { var v = al(k, s.p, s.alan); return v == null && s.kaynak ? al(k, s.p, s.kaynak) : v; }
   function kitapcikHtml() {
     var L = SINAV();
@@ -266,7 +333,7 @@
       }), ['Toplam'].concat(L.map(function (s) { return say(topB(EV(), function (k) { return kitAdet(k.id, s); })); }))));
   }
 
-  /* ---------- 5. Toplantı saatleri */
+  /* ---------- 6. Toplantı saatleri */
   function dk(s) { var m = /^(\d{1,2})(?:[.:](\d{2}))?$/.exec(s); if (!m) return null; var v = +m[1] * 60 + +(m[2] || 0); return +m[1] < 24 && +(m[2] || 0) < 60 ? v : null; }
   function ss(v) { return ('0' + Math.floor(v / 60)).slice(-2) + '.' + ('0' + v % 60).slice(-2); }
   /* "09.30-15.30" → {bas,bit}; "izin", "yok" ve boş → uygun değil; başka yazı → hatalı */
@@ -306,10 +373,10 @@
             (c.hatali ? ' aria-invalid="true" title="Anlaşılmadı. Örnek: 09.30-15.30"' : '') + ' aria-label="' + h(m.ad + ', ' + g) + '"></td>'; }).join('') +
           '<td class="act"><button type="button" class="btn idr-sil" data-idr-is="musait-sil" data-id="' + m.id + '" aria-label="' + h(m.ad) + ' satırını sil">Sil</button></td></tr>';
       }), null, 'idr-saatler') : '<p class="pbos">Henüz kimse eklenmedi.</p>') +
-      '<form class="ekle-kutu idr-ekle" data-idr-form="musait"><b>Öğretmen ekle</b><input type="text" name="ad" maxlength="60" required placeholder="Ad soyad" aria-label="Ad soyad"><button class="btn primary" type="submit">Ekle</button></form>';
+      '<form class="ekle-kutu idr-ekle" data-idr-form="musait"><b>Öğretmen ekle</b><input type="text" name="ad" maxlength="60" list="idr-ogr3" required placeholder="Ad soyad" aria-label="Ad soyad"><button class="btn primary" type="submit">Ekle</button></form>' + adListesi('idr-ogr3');
   }
 
-  /* ---------- 6. Ayarlar. data-idr="a|yol": yol S.ayar içindeki yer (programlar.0.ad) */
+  /* ---------- 7. Ayarlar. data-idr="a|yol": yol S.ayar içindeki yer (programlar.0.ad) */
   function yolAl(y) { return y.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, S.ayar); }
   function ayMetin(y, etiket, en) { return '<input type="text" maxlength="' + (en || 60) + '" data-idr="a|' + y + '" value="' + h(yolAl(y)) + '" aria-label="' + h(etiket) + '">'; }
   function ayTik(y, etiket, ters) { return '<label class="idr-tik"><input type="checkbox" data-idr="a|' + y + '"' + (ters ? ' data-ters="1"' : '') + (!!yolAl(y) !== !!ters ? ' checked' : '') + '> ' + h(etiket) + '</label>'; }
@@ -405,7 +472,7 @@
   }
 
   /* ---------- Çizim: imleç ve yazılmakta olan kutu korunur */
-  var HTML = { ozet: ozetHtml, kayit: kayitHtml, grup: grupHtml, kitapcik: kitapcikHtml, toplanti: toplantiHtml, ayar: ayarHtml };
+  var HTML = { ozet: ozetHtml, kayit: kayitHtml, grup: grupHtml, ogretmen: ogretmenHtml, kitapcik: kitapcikHtml, toplanti: toplantiHtml, ayar: ayarHtml };
   function ciz() {
     var a = document.activeElement, an = a && a.getAttribute && KOK.contains(a) ? a.getAttribute('data-idr') : null;
     var kutu = an && a.closest('[data-idr-kok]').getAttribute('data-idr-kok'), v = an && a.value, metin = an && a.type === 'text', sb = metin && a.selectionStart, sn = metin && a.selectionEnd;
@@ -427,6 +494,7 @@
   function degisti(el) {
     var p = el.getAttribute('data-idr').split('|'), n;
     if (p[0] === 'a') return ayarDegisti(el, p[1]);
+    if (p[0] === 'o') return ogretmenDegisti(p[1], p[2], el.value);
     if (p[0] === 'e') { var el2 = evHepsi(); el2.find(function (x) { return x.k.id === p[1]; }).gizli = !el.checked; evSiraYaz(el2); return ayarKaydet(); }
     if (p[0] === 's') {
       n = sayi(el.value);
@@ -463,6 +531,16 @@
       var kod = yeniKod('P').toUpperCase(); S.acik['p-' + kod] = true;
       S.ayar.programlar.push({ kod: kod, ad: ad, kisa: ad.slice(0, 20), kume: AKADEMI, esit: true, sutun: [G_(), S_('kayit', 'Kayıt'), S_('kontenjan', 'Kontenjan'), Y_('Doluluk', 'kayit', 'kontenjan')], kitap: [] });
       return ayarKaydet();
+    }
+    if (tur === 'ogretmen') {
+      ad = ad.replace(/\s+/g, ' ');
+      if (ogrBul(duz(ad))) { S.bilgi = ''; S.hata = ad + ' listede zaten var.'; return durumYaz(); }
+      var yeni = { zumre_id: A.zumre, ad: ad, aciklama: f.elements.not.value.trim() || null }, saat = f.elements.saat.checked && { donem_id: S.donem, zumre_id: A.zumre, ad: ad, gunler: {} };
+      f.querySelector('button').disabled = true;
+      return yaz(function () {
+        return SB.from('idari_ogretmenler').insert(yeni).then(function (r) { if (r.error) throw r.error; return saat ? SB.from('idari_musait').insert(saat) : r; })
+          .then(function (r) { if (r.error) throw r.error; return yukle().then(ciz); });
+      });
     }
     satir = { donem_id: S.donem, zumre_id: A.zumre, ad: ad };
     if (tur === 'grup') {
@@ -558,7 +636,7 @@
       if (b.dataset.idrEv) { S.ev = b.dataset.idrEv; ciz(); var y = el.querySelector('[data-idr-ev="' + S.ev + '"]'); if (y) y.focus(); return; }
       ({ pdf: pdf, excel: excel, 'yil-kopya': yilKopya, tasi: function () { tasi(b); }, 'ay-ekle': function () { ayarEkle(b.dataset.tur, +b.dataset.i); }, 'ay-sil': function () { ayarSil(b.dataset.yol, +b.dataset.i); },
         'ekle-ac': function () { S.grupEkle = !S.grupEkle; ciz(); var y = el.querySelector(S.grupEkle ? '[data-idr-form] [name=ad]' : '[data-idr-is="ekle-ac"]'); if (y) y.focus(); },
-         'grup-sil': function () { sil('idari_gruplar', b.dataset.id); }, 'musait-sil': function () { sil('idari_musait', b.dataset.id); } })[b.dataset.idrIs]();
+         'ogretmen-sil': function () { ogretmenSil(b.dataset.id); }, 'grup-sil': function () { sil('idari_gruplar', b.dataset.id); }, 'musait-sil': function () { sil('idari_musait', b.dataset.id); } })[b.dataset.idrIs]();
     });
   }
   function getir() {

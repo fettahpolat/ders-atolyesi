@@ -134,6 +134,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
 | `supabase/39_idari_isler.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
 | `supabase/40_idari_ayar.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). `idari_ayar` (zümre başına ayar JSON'u); 39'daki sabit program/alan listesi biçim denetimine döner. Satır değişmez (6.30) |
+| `supabase/41_ogretmen_yonetimi.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğretmen ekle/düzenle/sil: `ogretmen_guncelle`, `ogretmen_sil`, tablo `idari_ogretmenler`, `idari_ogretmen_adi`, `idari_ogretmen_sil`; `ogretmen_kurum_ve_ders_ata` ve `sube_yonet`teki `on conflict` hatası düzelir. Satır değişmez (6.31) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
@@ -1972,7 +1973,7 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 Fettah'ın isteği (2026-12-23): zümrenin Drive'da tuttuğu "Kayıt ve Sınava Giren Öğrenci Sayıları" tablosunun mantığı panele
 taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar bundan sonra sitede tutulur.
 
-- **Yer**: Zümre başkanı paneli › **İdari işler**: Genel durum, Kayıt ve sınavlar, Gruplar, Sınav kitapçığı, Toplantı saatleri, Ayarlar.
+- **Yer**: Zümre başkanı paneli › **İdari işler**: Genel durum, Kayıt ve sınavlar, Gruplar, Öğretmenler (6.31), Sınav kitapçığı, Toplantı saatleri, Ayarlar.
   Sol menüde doğrudan **İdari işler** bağlantısı vardır (`panel.html?bolum=idari-isler`, zümre başkanı rolü).
   Yalnız `zumre_gor` (kendi zümresi) ve tam yetkili görür; aynı kural veritabanındadır (`idari_yetkim`).
 - **İlke**: yalnız ham sayı saklanır. Toplam, yüzde, grup sayısı, kitapçık adedi `js/idari.js`'te hesaplanır; hesaplanan hiçbir
@@ -1999,6 +2000,24 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
 - 39 canlı değilse bölümler "tablolar henüz kurulmadı" der, panelin geri kalanı etkilenmez.
 - Yerel deneme: 39 iki kez çalıştı; zümre başkanı ve tam yetkili okur/yazar, öğretmen, başka zümrenin başkanı ve pasif hesap 0 satır
   görür ve ekleyemez, anon okuyamaz. Panel tarayıcıda sahte veritabanıyla denendi (yazma, silme, hata dönüşü, odak, mobil).
+
+### 6.31 Öğretmen ekleme, düzenleme, silme (41, `js/idari.js`, `js/hesap.js`, `js/denetim.js`)
+
+İki ayrı liste vardır; biri öbürünü değiştirmez:
+
+- **İdari işler › Öğretmenler**: zümrenin idari listesi, site hesabı gerekmez. Liste = `idari_ogretmenler` + seçili yılın gruplarında ve
+  toplantı satırlarında geçen adlar (büyük/küçük harf farkı tek kişi). Ad değişince bütün yıllarda gruplar ve toplantı saatleri de değişir;
+  listedeki başka bir ad yazılırsa ikisi birleşir (onay sorulur, toplantı saatleri tek satırda toplanır). Silince yalnız seçili yılın
+  gruplarında öğretmen boşalır ve toplantı satırı silinir; grup ve sayılar kalır. "Site hesabı" sütunu ada göre eşleşir, yalnız bilgidir.
+- **Öğretmenler ve yetkiler › Öğretmenler**: giriş yapan hesaplar. Düzenle: ad, bilgi evleri, dersler (`ogretmen_guncelle`, tek işlem).
+  Şubesi olan bilgi evi ya da ders kaldırılamaz. Bilgi evlerinden çıkar: hesap pasif, kayıtlar kalır. Kalıcı sil (`ogretmen_sil`): giriş
+  hesabı silinir; şube, sunum, oyun, müfredat ya da konu kaynağı varsa reddedilir (şube silinirse öğrenciler de silinirdi).
+  E-posta buradan değişmez. Kural: tam yetkili herkesi, `uye_onayla` yalnız kendi zümresinin üst yetkisi olmayan öğretmenini; kendini kimse silemez.
+- `ogretmenler.html` ve Şubeler bölümü bu listeye bağlantı verir (`panel.html?bolum=ogretmenler-ve-yetkiler&ogretmen=<id>` düzenlemeyi açar).
+- **Düzelen hata**: `ogretmen_ders`in tekil anahtarı (öğretmen, ders, dönem) iken 12 ve 13'teki işlevler `on conflict (ogretmen_id, ders_id)`
+  yazıyordu; ders seçerek öğretmen eklemek ve şubenin öğretmenini değiştirmek her seferinde hata veriyordu. 12 ya da 13 yeniden
+  çalıştırılırsa ardından 41 de çalıştırılmalıdır.
+- Yerel deneme: 01–41 sırayla kuruldu, 41 iki kez çalıştı; yetki, engel, birleştirme ve silme kuralları denendi, anon çağıramaz.
 
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
@@ -2120,6 +2139,9 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Öğretmen ekleme, düzenleme, silme** (Fettah'ın isteği; `supabase/41_ogretmen_yonetimi.sql`, `js/idari.js`, `js/hesap.js`,
+  `js/denetim.js`): İdari işlerde öğretmen listesi ve ad birleştirme; site hesaplarında düzenleme ve kalıcı silme; ders seçerek ekleme ve
+  şube öğretmeni değiştirme hatası düzeldi (6.31).
 - **2026-12-24** · **İdari işler ayarlanabilir oldu, panel menüsü sadeleşti** (Fettah'ın isteği; `js/idari.js`, `js/hesap.js`, `js/site.js`,
   `supabase/40_idari_ayar.sql` aynı gün canlıda): Ayarlar bölümü, bütün bilgi evleri bir arada, grubun programını değiştirme, önceki yıldan
   kopyalama, uyarıdan düzeltme yerine gitme; iki sıralı panel menüsü, sol menüde İdari işler (6.0, 6.30).
