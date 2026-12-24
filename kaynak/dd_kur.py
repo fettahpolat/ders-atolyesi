@@ -78,3 +78,36 @@ def anlama_ekle(ANLAMA):
         ANLAMA[f"dijital-{no}"] = [
             {"b": b, "s": s, "a": a, "o": o, "k": k, "d": {"q": q[0], "c": q[1], "r": q[2], "n": q[3]}, "adim": adim}
             for b, s, a, o, k, q, adim in d["anlama"]]
+
+
+# Oyun Atölyesi (MIMARI 6.27): oyunu olmayan oturumlara atölye kartlarından bir oyun,
+# modüllere de kavram ve anlamından bir eşleştirme. Buradaki kartlar zaten herkese açık atölyededir.
+_SOZLUK = [("dd-guvenlik-sozlugu", "Güvenlik ve teyit sözlüğü", (5, 6, 7, 8, 9)),
+           ("dd-yz-ve-ben", "Yapay zekâ ile öğrenmek ve üretmek", (17, 18, 19, 20)),
+           ("dd-uretim-sozlugu", "Dijital üretim sözlüğü", (21, 22, 23, 24, 25)),
+           ("dd-vatandas-sozlugu", "Dijital vatandaş sözlüğü", (26, 27, 28, 29)),
+           ("dd-proje-sozlugu", "Proje sözlüğü", (30, 31, 32, 33, 34))]
+
+_OYUN_AD = {9: "Haber güvenilir mi, şüpheli mi?", 17: "Öğrenir miyim, kopya mı olur?", 18: "Yapay zekâ mı, insan mı?",
+            19: "Etik trafik lambası", 20: "Resim ile yazı uyumlu mu?", 21: "Slayt için en kısa anlatım",
+            22: "Afişe hangi renk uyar?", 23: "Kitabın sayfa sırası", 24: "Sahneye hangi müzik uyar?",
+            25: "Açık soru mu, kapalı soru mu?", 26: "İzinli mi, önce izin mi?", 27: "Hangi ekran tuzağı?",
+            30: "Proje dört haftada biter mi?", 31: "Projeye hangi araç uyar?", 32: "Ajansta bu kimin işi?",
+            33: "Geri bildirim yardım eder mi?", 34: "Dijital Dünya yıl yarışması"}
+
+
+def oyun_paketleri():
+    out = []
+    for kod, baslik, nolar in _SOZLUK:
+        m = [{"a": k[0], "b": k[1]} for no in nolar for k in DD[no]["kavram"] if len(k[1]) <= 160]
+        out.append((kod, baslik, ["dijital"], [f"dijital-{no}" for no in nolar], ("cift", {"maddeler": m})))
+    for no in [7, 8, 9] + list(range(17, 35)):
+        b = next(x for t in ("sinifla", "sec", "sirala") for x in DD[no]["oyun"] if x["t"] == t)
+        if b["t"] == "sinifla":
+            ic = ("grup", {"gruplar": list(b["sepet"]), "maddeler": [{"m": k[0], "g": k[1]} for k in b["kart"]]})
+        elif b["t"] == "sec":
+            ic = ("soru", {"maddeler": [{"s": k[0], "c": list(k[1]), "d": k[2]} for k in b["kart"]]})
+        else:
+            ic = ("sira", {"maddeler": [{"m": x} for x in b["adim"]]})
+        out.append((f"dd-{no}", _OYUN_AD.get(no, b["b"]), ["dijital"], [f"dijital-{no}"], ic))
+    return out

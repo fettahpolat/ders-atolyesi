@@ -1910,7 +1910,7 @@ içeriği bir kez girer, aynı içerik farklı oyunlarla oynanır); ad, çizim, 
   sürükle bırak (telefonda sürükleme kapalı, sayfa kaysın diye). Klavye: şıklar 1-4, Kelimeyi bul harf tuşları. Sonuçta yıldız,
   "Bunlara bir daha bak" listesi. **Ölçü ilk denemedir**: maddede bir kez yanılan öğrenci sonra bulsa da o madde yanlış sayılır.
   Hafıza kartlarında yüzde yok, hamle sayısı var.
-- **Hazır oyunlar** (`kaynak/oyun_data.py` → `oyunlar.json`): 19 paket; `dersler` öğrencide süzer (`genel` herkese). Sonuç
+- **Hazır oyunlar** (`kaynak/oyun_data.py` → `oyunlar.json`; Dijital Dünya 7-9 ve 17-34 ile beş kavram sözlüğü `dd_kur.oyun_paketleri`): 67 paket; `dersler` öğrencide süzer (`genel` herkese). Sonuç
   kaydedilmez. `?hazir=<kod>&oyun=<oyun>` doğrudan açar. Konu sınavı soruları buraya yazılmaz (cevap anahtarı gizli).
 - **Öğretmen**: Yeni oyun (tür seç, satır satır yaz; **Toplu yapıştır** Excel'den ya da `kelime = karşılık`; soru türünde
   **Konunun sorularından al**: `anlama.json` konu kontrolü soruları ve `ogt_sinav_onizle`; sınav soruları işaretsiz gelir ve
@@ -2110,11 +2110,10 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
 ## 9. Değişiklik günlüğü
 
 - **2026-12-24** · **Dijital Dünya 101'in eksik 27 oturumu tamamlandı (1-9 ve 17-34)** (Fettah'ın isteği): her oturumda
-  tahta sunumu (10 slayt), video, öğrenci sayfası, sitede çalışan atölye, konu kontrolü, defter metni ve 60 dakikalık
-  plan. 34 oturumun tartışma soruları eklendi. Öğretmen notları ile sınav soruları depoda değildir; gizli dosyadan
+  tahta sunumu (10 slayt), video, öğrenci sayfası, sitede çalışan atölye, konu kontrolü, defter metni, 60 dakikalık
+  plan ve Oyun Atölyesi'nde hazır oyun. 34 oturumun tartışma soruları eklendi. Öğretmen notları ile sınav soruları depoda değildir; gizli dosyadan
   veritabanına yüklenir. Oturum durumlarını (hazır / sırada) koordinatör panelden değiştirir.
-- **2026-12-24** · **Öğrenci adımında resim artık kesilmiyor** (`css/site.css`): alçak ekranlarda çizimin altı
-  taşıp görünmüyordu (bütün derslerde). Çizim kalan yere sığacak kadar küçülür. Resimsiz görev slaydında adımlar dar
+- **2026-12-24** · **Görev slaydı genişledi** (`css/site.css`): resimsiz görev slaydında adımlar dar
   sütun yerine geniş satıra yazılır.
 
 - **2026-12-23** · **İdari işler** (Fettah'ın isteği; `js/idari.js`, `js/hesap.js`, `css/site.css`, `kaynak/build.py`,
