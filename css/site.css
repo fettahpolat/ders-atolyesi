@@ -2333,3 +2333,50 @@ a.mf-cip{text-decoration:none}
 .ks-liste small{flex:none;color:var(--mut)}
 .ks-liste small.beklemede{color:#9a5b00}.ks-liste small.reddedildi{color:#b42318}
 @media print{.kurum-serit{display:none!important}}
+
+/* ---------- Öğrenci listesi ve Yarışmalar (js/yarisma.js, 6.36) ---------- */
+.yr-suz{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:4px}
+.yr-suz label,.yr-form label,.yr-takim-ekle label,.yr-sonuc label{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}
+.yr-suz input,.yr-suz select,.yr-form input,.yr-form select,.yr-form textarea,.yr-takim-ekle input,.yr-sonuc input{width:100%;min-width:0;font:inherit;font-weight:400;font-size:16px;
+  padding:9px 11px;border:1px solid var(--line2);border-radius:6px;background:#fff;color:var(--ink)}
+.yr-toplu{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+  padding:12px 16px;border:1px solid var(--marka);border-radius:10px;background:#fff;box-shadow:0 8px 24px rgba(15,27,45,.18)}
+.yr-msg{position:sticky;top:70px;z-index:6}
+.yr-ozet{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;font-size:14.5px}
+.yr-ozet a,.yr-ozet span{padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;text-decoration:none;color:var(--ink)}
+.yr-ozet span{border-color:transparent;background:none}
+.yr-ozet a:hover{border-color:var(--marka)}
+.yr-grup{scroll-margin-top:76px}
+.yr-grup h2,.yr-takim h2{margin:0 0 6px}
+.yr-tab select{font-size:15px;padding:6px 8px}
+.yr-sec{width:36px}.yr-sec input,.yr-aday input,.yr-hepsi input{width:20px;height:20px;flex:none}
+.yr-hepsi{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;margin-left:auto}
+.yr-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.yr-kart{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;font:inherit;font-size:15px;color:var(--ink2);padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.yr-kart:hover,.yr-kart:focus-visible{border-color:var(--marka)}
+.yr-kart b{font-size:19px;color:var(--ink)}.yr-kart small{margin-top:auto;font-size:14px;font-weight:600;color:var(--marka)}
+.yr-form{display:grid;gap:14px}
+.yr-bilgi{display:flex;flex-wrap:wrap;gap:12px 32px;margin:14px 0 0}.yr-bilgi dt{font-size:13px;color:var(--mut)}.yr-bilgi dd{margin:0;font-weight:600}
+.yr-takim-ekle,.yr-sonuc{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.yr-takim-ekle label,.yr-sonuc label{flex:0 1 360px}
+.yr-sonuc{margin-top:16px}
+.yr-uyeler{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.yr-uyeler li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
+.yr-uyeler small,.yr-aday small{display:block;color:var(--mut);font-size:13.5px}
+.yr-uyeler .btn{padding:6px 10px;font-size:14px}
+.yr-secici{display:grid;gap:12px;margin-top:14px;padding:14px;border-radius:8px;background:#f4f7fb}
+.yr-secici>.btn{justify-self:start}
+.yr-aday{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;max-height:360px;overflow:auto}
+.yr-aday label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;background:#fff;cursor:pointer}
+.yr-aday label.dolu{opacity:.65;cursor:default}
+@media(max-width:700px){
+  .yr-msg{top:104px}
+  .yr-tab thead{display:none}
+  .yr-tab .ptab,.yr-tab tbody{display:block}
+  .yr-tab tr{display:grid;gap:4px;position:relative;padding:12px 40px 12px 0;border-bottom:1px solid var(--line)}
+  .yr-tab .ptab td{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;padding:0;border:0;overflow-wrap:anywhere}
+  .yr-tab td::before{content:attr(data-b);font-size:13px;color:var(--mut)}
+  .yr-tab .ptab td.yr-sec{position:absolute;right:4px;top:12px;width:auto;display:block}.yr-tab td.yr-sec::before{content:none}
+  .yr-tab select{justify-self:start}
+}
+@media print{.yr-grup{break-inside:auto;box-shadow:none}.yr-grup tr{break-inside:avoid}.yr-grup select{border:0;appearance:none;background:none;padding:0}}
