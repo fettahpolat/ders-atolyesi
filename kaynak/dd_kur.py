@@ -104,7 +104,7 @@ def oyun_paketleri():
     for no in [7, 8, 9] + list(range(17, 35)):
         b = next(x for t in ("sinifla", "sec", "sirala") for x in DD[no]["oyun"] if x["t"] == t)
         if b["t"] == "sinifla":
-            ic = ("grup", {"gruplar": list(b["sepet"]), "maddeler": [{"m": k[0], "g": k[1]} for k in b["kart"]]})
+            ic = ("grup", {"gruplar": [g.split(": ")[-1].capitalize() if ": " in g else g for g in b["sepet"]], "maddeler": [{"m": k[0], "g": k[1]} for k in b["kart"]]})
         elif b["t"] == "sec":
             ic = ("soru", {"maddeler": [{"s": k[0], "c": list(k[1]), "d": k[2]} for k in b["kart"]]})
         else:
