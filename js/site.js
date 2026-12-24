@@ -261,6 +261,11 @@ function daTahtaAracGorur() {
   try { if (localStorage.getItem('da_ogr_token')) return false; } catch (e) {}
   return true;
 }
+/* Yeni müfredat taslağı (robotik-yeni*.html, 6.43): yalnız zümre başkanı. Birden çok rolü olan kişide
+   "Zümre başkanı" rolü seçiliyken açılır; öğretmen ve diğer rollerde, öğrenci görünümünde kapalıdır. */
+function daYeniMufGorur() {
+  return !!DA.ben && !daGorunumAktif() && daYetki(DA.profil, 'zumre_gor') && (!DA.profil._rol || DA.profil._rol === 'zumre');
+}
 function daOgretmenMi() { return daHerhangi(DA.profil, ['ders_sec', 'katalog_duzenle', 'zumre_gor', 'tum_gor']); }
 
 function tOn() { return DA.t; }
@@ -499,8 +504,8 @@ function daYanCiz() {
     var subeYetki = daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']);
     var iletisim = grup('İletişim', [{ href: 'ekip.html', ad: 'Ekip mesajları', ik: 'ekip', id: 'yan-pm', say: 1, esle: /^ekip\.html/ },
         { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ }]);
-    // Yeni müfredat taslağı (robotik-yeni*.html, 6.43): sayfa kapısı ile aynı koşul
-    var yeniMuf = daOgretmenMi() ? [{ href: 'robotik-yeni.html', ad: 'Yeni müfredat', ek: '3 seviye · taslak', ik: 'ders', esle: /^robotik-yeni/ }] : [];
+    // Yeni müfredat taslağı (robotik-yeni*.html, 6.43): yalnız zümre başkanı, "Müfredat" başlığı altında
+    var yeniMuf = daYeniMufGorur() ? [{ href: 'robotik-yeni.html', ad: 'Yeni müfredat', ek: '3 seviye · taslak', ik: 'ders', esle: /^robotik-yeni/ }] : [];
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: /^panel\.html/ }]) +
         grup('Müfredat', (daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ?
@@ -517,13 +522,13 @@ function daYanCiz() {
       // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' },
           { href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }].concat(
-          daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [{ href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ }] : [], yeniMuf)) +
+          daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [{ href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ }] : [])) + grup('Müfredat', yeniMuf) +
         grup('Kurum', subeYetki && !rol ? [{ href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }] : []) +
         grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ },
           { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ },
           { href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ },
           { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' },
-          { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ }]) +
+          { href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ }, { href: 'kitap.html', ad: 'Sıfırdan Zirveye', ek: 'Kitap', ik: 'defter', esle: /^kitap\.html/ }]) +
         iletisim + rolOge;
     }
   } else if (kim === 'ogrenci') {
@@ -533,7 +538,7 @@ function daYanCiz() {
         { href: 'portfolyo.html?sekme=odev', ad: 'Ödevlerim', ik: 'odev', esle: /^portfolyo\.html.*sekme=odev/ },
         { href: 'portfolyo.html?sekme=atolye', ad: 'Scratch', ik: 'kod', esle: /^portfolyo\.html.*sekme=atolye/ },
         { href: 'portfolyo.html?sekme=scratch', ad: 'Scratch Sayfam', ik: 'kisi', esle: /^portfolyo\.html.*sekme=scratch/ },
-        { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ },
+        { href: 'oyunlar.html', ad: 'Oyunlar', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ }, { href: 'kitap.html', ad: 'Sıfırdan Zirveye', ek: 'Kitap', ik: 'defter', esle: /^kitap\.html/ },
         { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ }]) +
       grup('Dersim', dersOge.filter(function (d) { return !ozet || !ozet.ders || d.href.indexOf(ozet.ders) === 0; }));
   } else {

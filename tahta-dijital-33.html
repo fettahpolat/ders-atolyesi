@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 33 · Ders Atölyesi</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=1b899cd1">
+
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0e7490;--acs:#cffafe">
+  <div class="bbar">
+    <a class="bx" href="dijital-33.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 33 · Proje Çalışması: Test, Düzenleme ve Çıktı Alma</span>
+    <span class="blinks tonly" data-sk="dijital-33" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 10</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Kendi yazım yanlışını neden göremezsin?</h2>
+  <p class="lead">On kez okudun, görmedin. Arkadaşın bir kez baktı: “Burada ‘şirfe’ yazıyor.”</p>
+  <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Başka bir göz"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="84" height="56" rx="3" fill="none"/><path d="M 50 68 v 12 M 50 78 L 32 94 M 50 78 L 68 94 M 20 26 h 34" fill="none"/><rect x="58" y="34" width="24" height="24" rx="0" fill="#cffafe"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">ürünün</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 6 50 Q 50 6 94 50 Q 50 94 6 50 z" fill="none"/><circle cx="50" cy="50" r="14" fill="#0e7490"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">arkadaşın</text><text x="235" y="173" text-anchor="middle" font-size="19" fill="#111">bakar</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 34 64 q -20 -14 -14 -36 a 31 27 0 0 1 60 0 q 6 22 -14 36 v 10 h -32 z M 38 84 h 24 M 42 94 h 16" fill="#fef3c7"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">eksiği bulur</text></g></svg></div>
+  <p class="qbig">Bir arkadaşının hatasını onu kırmadan nasıl söylersin?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Test Kullanıcısı</h2>
+  <p class="lead">Ürününü ilk kez gören ve sana ne anladığını söyleyen kişidir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Test"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="28" r="17" fill="none"/><path d="M 18 90 a 32 34 0 0 1 64 0" fill="none"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">dener</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 6 50 Q 50 6 94 50 Q 50 94 6 50 z" fill="none"/><circle cx="50" cy="50" r="14" fill="#0e7490"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">sen izlersin</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8" width="68" height="84" rx="4" fill="none"/><path d="M 26 28 l 5 6 l 9 -12 M 26 52 l 5 6 l 9 -12 M 26 76 l 5 6 l 9 -12" fill="none" stroke="#16a34a"/><path d="M 52 28 h 22 M 52 52 h 22 M 52 76 h 22" fill="none"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">not alırsın</text></g></svg></div>
+    <ul class="ex"><li>Sen açıklama yapmazsın, yalnız izlersin.</li><li>Takıldığı yer senin düzelteceğin yerdir.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Neden denerken yardım etmemelisin?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>2 Yıldız 1 Dilek</h2>
+  <p class="lead">İki güzel yan ve bir öneri söylemektir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Geri bildirim"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 8 L 62 38 L 94 40 L 69 60 L 78 92 L 50 74 L 22 92 L 31 60 L 6 40 L 38 38 z" fill="#fde68a"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">1. yıldız</text></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 8 L 62 38 L 94 40 L 69 60 L 78 92 L 50 74 L 22 92 L 31 60 L 6 40 L 38 38 z" fill="#fde68a"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">2. yıldız</text></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 34 64 q -20 -14 -14 -36 a 31 27 0 0 1 60 0 q 6 22 -14 36 v 10 h -32 z M 38 84 h 24 M 42 94 h 16" fill="#fef3c7"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">1 dilek</text></g></svg></div>
+    <ul class="ex"><li>Yıldız: “Başlığın hemen okunuyor.”</li><li>Dilek: “Keşke son sayfanın yazısı daha büyük olsa.”</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> “Güzel olmuş” demek neden yardım etmez?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-kavram">
+  <span class="kno">Kavram 3</span>
+  <h2>Dinle, Seç, Düzelt</h2>
+  <p class="lead">Her öneriyi dinler, işe yarayanı uygularsın.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Öneriyi kullan"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 8 16 h 84 v 50 h -46 l -20 20 v -20 h -18 z" fill="none"/><path d="M 24 34 h 52 M 24 48 h 34" fill="none"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">dinle</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><text x="50" y="82" text-anchor="middle" font-size="92" font-weight="700" fill="#0e7490" stroke="none">?</text></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">düşün</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 14 86 L 20 64 L 70 14 L 86 30 L 36 80 z M 60 24 L 76 40" fill="#fef3c7"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">düzelt</text></g></svg></div>
+    <ul class="ex"><li>“Teşekkür ederim” dersin, savunmaya geçmezsin.</li><li>Aynı şeyi iki kişi söylediyse mutlaka bak.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Bir öneriyi uygulamamaya nasıl karar verirsin?</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kavram">
+  <span class="kno">Kavram 4</span>
+  <h2>Son Çıktı</h2>
+  <p class="lead">Ürünün festivalde gösterilecek, değişmeyecek hâlidir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Çıktılar"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="36" width="80" height="36" rx="5" fill="none"/><rect x="26" y="10" width="48" height="26" rx="0" fill="none"/><rect x="26" y="60" width="48" height="32" rx="0" fill="#fff"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">kâğıt</text></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 24 8 h 38 l 18 18 v 66 h -56 z M 62 8 v 18 h 18" fill="none"/><path d="M 36 44 h 32 M 36 58 h 32 M 36 72 h 20" fill="none"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">PDF</text></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="84" height="60" rx="3" fill="none"/><path d="M 8 34 h 84 M 8 66 h 84 M 36 34 v 32 M 64 34 v 32 M 18 27 h 4 M 38 27 h 4 M 58 27 h 4 M 78 27 h 4 M 18 73 h 4 M 38 73 h 4 M 58 73 h 4 M 78 73 h 4" fill="none"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">video</text></g></svg></div>
+    <ul class="ex"><li>Afiş ve kitap: PDF ve kâğıt. Video: MP4. Podcast: ses dosyası.</li><li>Festival bilgisayarında bir kez açıp denersin.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Dosyan festivalde açılmazsa yedeğin nerede?</p>
+</div></section><section class="slide" data-i="5"><div class="sl sl-video">
+  <span class="kno">Video</span>
+  <h2>İki Yıldız, Bir Dilek</h2>
+  <video class="vid" src="assets/dijital-33-video.mp4" controls preload="metadata" playsinline></video>
+  <p class="note">İzlerken bakın: Can hangi sayfada takıldı?</p>
+  <p class="hand"><b>Parmak kaldır:</b> Ela üzüldü mü, yoksa ne yaptı?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>2 Yıldız 1 Dilek</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Test Merkezi sayfasını aç, “Yardım Eder mi?” kartlarını ayır.</li><li>Ürününü başka bir ekibe ver, açıklama yapma.</li><li>Onlar “Geri Bildirim Kartı”nı doldursun.</li><li>Sen de onların ürününü dene, kartını ver.</li><li>Gelen önerilerden ikisini seç.</li></ol>
+    
+  </div>
+  <p class="note">Dilek ürüne söylenir, kişiye değil. “Sen beceriksizsin” değil, “Bu yazı küçük kalmış” denir.</p>
+</div></section><section class="slide" data-i="7"><div class="sl sl-gorev">
+  <span class="kno">Görev 2</span>
+  <h2>Düzelt, Çıkar, Prova Yap</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Dosyanı yeni numarayla kaydet, iki öneriyi uygula.</li><li>“Son Kontrol” listesini bitir.</li><li>Çıktını al: PDF, video ya da ses dosyası.</li><li>Dosyayı öğretmenin festival klasörüne koy, açılıyor mu dene.</li><li>Bir dakikalık sunumunu iki kez prova et.</li></ol>
+    
+  </div>
+  <p class="note">Sunum sırası: sorun, kimin için, ürün, öğrendiğim şey. Son dakikada büyük değişiklik yapmayın.</p>
+</div></section><section class="slide" data-i="8"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Ürünümü en az bir kişi denedi.</li><li><span class="box"></span>İki öneriyi uyguladım.</li><li><span class="box"></span>Çıktımı aldım ve açıldığını gördüm.</li><li><span class="box"></span>Bir dakikalık sunumumu prova ettim.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Standın için küçük bir tabela yap: projenin adı, takma adın ve merak uyandıran bir soru.</p>
+</div></section><section class="slide" data-i="9"><div class="sl sl-gunluk">
+  <span class="kno">Dijital Günlük</span>
+  <p class="qbig">Projeye dışarıdan bakmak hangi eksikleri görmeni sağladı?</p>
+  <p class="note">Son söz: eleştiri hediyedir, paketini aç, işine yarayanı al.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=551057ae"></script>
+<script src="js/site.js?v=80d36716"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script>
+</body>
+</html>

@@ -360,7 +360,9 @@ button.tlink.on{border-color:var(--ink);color:var(--ink);font-weight:600}
   letter-spacing:-1px;margin:0;color:var(--ink)}
 .slead{font-size:min(2.5vw,3.2vh);line-height:1.32;margin:0;color:var(--ink2);max-width:46ch}
 .sart{display:grid;place-items:center;min-height:0;flex:1 1 auto;width:100%;overflow:hidden}
-.sart svg{max-height:100%;max-width:100%;width:auto;height:auto}
+/* satır yüksekliği belirli olmalı; yoksa max-height:100% işlemez ve çizimin altı kesilir */
+.sart{grid-template-rows:minmax(0,1fr)}
+.sart svg{max-height:100%;max-width:100%;width:100%;height:100%}
 .say{display:inline-flex;align-items:center;gap:.5em;font-family:inherit;cursor:pointer;
   font-size:min(2.2vw,2.8vh);font-weight:600;padding:.5em 1.3em;border-radius:999px;
   border:2px solid var(--ac);background:#fff;color:var(--ac);flex:none}
@@ -1701,8 +1703,6 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .mf-ders{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;font:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac,var(--marka));border-radius:8px;padding:10px 12px;color:var(--ink)}
 .mf-ders:hover{border-color:var(--marka);border-left-color:var(--ac,var(--marka))}
 .mf-ders.on{background:var(--acs);box-shadow:inset 0 0 0 1px var(--marka)}
-a.mf-ders{text-decoration:none;color:inherit}.mf-yeni h2{margin:0 0 4px}.mf-yeni-s{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
-@media(max-width:760px){.mf-yeni-s{grid-template-columns:1fr}}
 .mf-ders b{font-size:15.5px;line-height:1.3}.mf-ders small{color:var(--mut);font-size:13px}
 .mf-durum{font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:4px}
 .mf-durum.ozel{color:var(--marka)}
@@ -2053,3 +2053,62 @@ tr.kaldirildi td{color:var(--mut)}
 .sl-gorev .krow.one{max-width:min(100%,1000px)}
 /* 60 dakikalık plan: dört aşama yan yana */
 @media(min-width:1000px){.flow120.dort{grid-template-columns:repeat(4,1fr)}}
+
+/* Sıfırdan Zirveye kitabı (kitap.html, 6.29) */
+.kitap-ust{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:32px;align-items:center;margin:24px 0 36px}
+.kitap-ust img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #cbd5e1}
+.kitap-dug{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media (max-width:640px){.kitap-ust{grid-template-columns:1fr;gap:18px}.kitap-ust img{max-width:200px}}
+
+/* ---------- İdari işler (js/idari.js, MIMARI 6.30) */
+.idr h3{font-size:16px;margin:26px 0 8px}
+.idr-ust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.idr-ust h2{margin:0}
+.idr-yil{font-size:14px;color:var(--ink2)}
+.idr-durum{margin-left:auto;font-size:14px;color:#0f7b4f}
+.idr-durum.hata{color:#b42318;font-weight:600}
+.idr .tablo-kay{overflow-x:auto}
+.idr-dug{margin:12px 0 0}
+.idr-tab{font-variant-numeric:tabular-nums}
+.idr-tab thead th{vertical-align:bottom;line-height:1.25}
+.idr-tab thead th:not(:first-child):not([colspan]){text-align:right}
+.idr-tab thead th[colspan]{text-align:center;border-left:1px solid var(--line)}
+.idr-tab tbody th{padding:6px 8px;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:600;white-space:nowrap}
+.idr-tab td{padding:5px 8px}
+.idr-tab td.s{text-align:right}
+.idr-tab td.c{text-align:right;white-space:nowrap;min-width:112px}
+.idr-tab tfoot td,.idr-tab tfoot th{padding:8px;font-weight:700;text-align:right;font-size:15px;color:var(--ink);border-top:2px solid var(--line2);border-bottom:0}
+.idr-tab tfoot td:first-child,.idr-tab tfoot th:first-child{text-align:left}
+.idr-tab tfoot td{white-space:nowrap}
+.idr-tab tbody th,.idr-genis tfoot td:first-child{position:sticky;left:0;background:#fff;z-index:1}
+@media (max-width:640px){.pkart.idr .idr-gruplar input[data-idr$="|ad"]{min-width:78px}}
+.idr-gruplar thead th:nth-child(2):not([colspan]),.idr-gruplar tfoot td:nth-child(2),.idr-ogretmen thead th:last-child:not([colspan]){text-align:left}
+.idr-saatler thead th:not(:first-child):not([colspan]){text-align:left}
+.pkart.idr input[type=text]{width:100%;min-width:110px;padding:6px 8px;border:1px solid var(--line2);border-radius:6px;font-size:15px;background:#fff}
+.pkart.idr input.idr-say{width:68px;min-width:0;text-align:right;font-variant-numeric:tabular-nums}
+.pkart.idr input.idr-say::placeholder{color:#64748b;opacity:1}
+.pkart.idr input:focus-visible{outline:2px solid var(--marka);outline-offset:1px}
+.pkart.idr input.idr-ad{min-width:160px;font-weight:600}
+.pkart.idr input.idr-saat{min-width:108px;font-size:14px}
+.pkart.idr input.idr-saat.var{background:#e6f5ee;border-color:#a9d8c0}
+.pkart.idr input.idr-saat.yok{background:#f6f8fb;color:var(--mut)}
+.pkart.idr input.idr-saat.hatali{background:#fdecea;border-color:#b42318}
+.idr-cub{display:inline-block;width:44px;height:7px;border-radius:4px;background:#e2e8f0;overflow:hidden;vertical-align:middle;margin-right:8px}
+.idr-cub i{display:block;height:100%;background:var(--marka)}
+.idr-yz{display:inline-block;min-width:52px}
+.idr-yok{color:var(--mut)}
+.idr-dikkat{margin-top:20px}
+.idr-dikkat summary{cursor:pointer;font-weight:700;font-size:16px}
+.idr-evler{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.idr-evler button{padding:8px 14px;border:1px solid var(--line2);border-radius:8px;background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.idr-evler button small{color:var(--mut)}
+.idr-evler button[aria-pressed=true]{background:var(--marka);border-color:var(--marka);color:#fff}
+.idr-evler button[aria-pressed=true] small{color:#dbe8f5}
+.idr-ekle{margin:16px 0 0}
+.pkart.idr .idr-ekle input[type=text]{width:auto;flex:0 1 190px}
+.pkart.idr .idr-ekle input.idr-say{flex:0 0 80px}
+.idr-oneri{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}
+.idr-oneri div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.idr-oneri div.ilk{background:#e6f5ee;border-color:#a9d8c0}
+.idr-oneri small{display:block;color:var(--ink2)}
+.idr-oneri b{display:block;font-size:18px;margin:2px 0}

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tasarım Odaklı Düşünme videoları (Oturum 13 ve sonrası).
+"""Tasarım Odaklı Düşünme videoları (Oturum 1–10 ve 13 sonrası).
 
     cd kaynak && python3 tasarim_video.py 13        # assets/tasarim-13-*.mp4
     python3 tasarim_video.py 13 /tmp/onizleme      # + sahne önizleme PNG'leri
@@ -13,6 +13,90 @@ from tasarim_data import _b, _bu, _sise, _saksi, _bitki, _insan, _balon, _saat, 
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 S = 7.5
+
+
+# ---------------------------------------------------------------- 10
+
+def _kanca_on(x, y, k=1.0, kirik=False, kapak=False, col="#111", fill="#fef3c7"):
+    """Önden J kanca (boy 70k, en 40k)."""
+    p = lambda *n: " L ".join(f"{x + a * k:.1f} {y + b * k:.1f}" for a, b in n)
+    if kirik:
+        s = f'<path d="M {p((0, 0), (10, 0), (10, 42), (6, 47), (9, 51), (0, 56))} Z" '
+    else:
+        s = f'<path d="M {p((0, 0), (10, 0), (10, 60), (30, 60), (30, 35), (40, 35), (40, 70), (0, 70))} Z" '
+    s += f'fill="{fill}" stroke="{col}" stroke-width="7" stroke-linejoin="round"/>'
+    if kapak:
+        s += kutu(x + 10 * k, y + 35 * k, 20 * k, 5 * k, "#dc2626", 5, "#fee2e2")
+    return s
+
+
+def _canta_as(x, y):
+    """Askısının tepesi (x, y) olan çanta."""
+    return (f'<path d="M {x - 22} {y + 70} V {y + 12} Q {x} {y - 12} {x + 22} {y + 12} V {y + 70}" fill="none" '
+            'stroke="#1d4ed8" stroke-width="9"/>' + kutu(x - 65, y + 70, 130, 130, "#111", 7, "#dbeafe", rx=20) +
+            kutu(x - 40, y + 130, 80, 48, "#111", 5, "#fff", rx=8))
+
+
+def v10_hikaye():
+    duvar = kutu(470, 60, 340, 24, "#111", 6, "#e5e7eb")
+    zemin = cizgi(200, 500, 1080, 500, "#111", 6)
+    uc_fikir = [
+        _kanca_on(300, 170, 3) + tx(360, 430, "1. düz", 28),
+        _kanca_on(580, 170, 3, kapak=True) + tx(640, 430, "2. kapaklı", 28),
+        '<path d="M 870 170 H 890 V 340 H 980 V 360 H 870 Z" fill="#fef3c7" stroke="#111" stroke-width="7"/>' + tx(925, 430, "3. uçsuz", 28),
+    ]
+    return [
+        (S, [(0, baslik("Defne'nin", "Süper Kancası")), (1, _kanca_on(610, 370, 2))],
+         "Defne bugün sınıftaki bir sorunu çözecek."),
+        (S, [(0, duvar), (0, zemin), (0, _kanca_on(560, 84, 3.4, kirik=True)), (1.5, _canta_as(820, 298)),
+             (3, tx(330, 200, "kanca kırık", 32, "#dc2626", True)), (4.2, tx(1010, 420, "çanta yerde", 32, "#dc2626", True))],
+         "Sıranın kancası kırılmıştı.\nÇantalar yere düşüp kirleniyordu."),
+        (S, [(0, kutu(250, 90, 780, 380, "#111", 6, "#fff"))] +
+         [(0.6 + i * 1.6, tx(320, 190 + i * 100, a, 34, "#b45309", True, "start") + tx(560, 190 + i * 100, b, 34, "#111", False, "start"))
+          for i, (a, b) in enumerate((("Kim?", "öğrenciler"), ("Ne oluyor?", "çanta düşüyor"), ("Neden?", "çünkü kanca kırık")))],
+         "Defne önce sorunu tek cümleyle yazdı:\nÖğrencinin çantası düşüyor, çünkü kanca kırık."),
+        (S, [(0, tx(640, 50, "üç fikir", 36, "#111", True))] + [(0.5 + i * 1.1, f) for i, f in enumerate(uc_fikir)] +
+         [(4.6, '<ellipse cx="640" cy="285" rx="130" ry="190" fill="none" stroke="#dc2626" stroke-width="8"/>')],
+         "Üç fikir çizdi, hepsine baktı.\nEn sağlam ve yapılabilir olanı seçti."),
+        (S, [(0, duvar), (0, _kanca_on(560, 84, 4)), (1, _canta_as(640, 296)),
+             (3, _kanca_on(560, 84, 4, kapak=True)), (3.6, ok(900, 200, 700, 232, "#dc2626", 7)),
+             (3.6, tx(990, 195, "kapak", 34, "#dc2626", True))],
+         "İlk modelde askı kancanın ucundan kayabiliyordu.\nDefne bir kapak ekledi."),
+        (S, [(0, _kanca_on(180, 170, 4, kapak=True))] +
+         [(0.6 + i * 1.5, kutu(480, 90 + i * 125, 620, 95, "#16a34a", 6, "#fff", rx=16) + tx(790, 150 + i * 125, s, 30, "#111", True))
+          for i, s in enumerate(("Sorun: çantalar yere düşüyor.", "Çözüm: kapaklı bir kanca.", "Neden iyi: askı kayıp çıkamaz."))],
+         "Sonra fikrini üç cümleyle anlattı.\nSorun, çözüm, neden işe yarar."),
+    ]
+
+
+def v10_tinkercad():
+    G = kareli(400, 60, 480, 440, 40)
+    X, Y, b = 560, 140, 4   # 10 birim = 1 kare
+    kol = lambda c="#111", f="#fef3c7": kutu(X, Y, 10 * b, 60 * b, c, 7, f)
+    alt = lambda c="#111", f="#fef3c7": kutu(X, Y + 60 * b, 40 * b, 10 * b, c, 7, f)
+    uc = lambda c="#111", f="#fef3c7": kutu(X + 30 * b, Y + 35 * b, 10 * b, 25 * b, c, 7, f)
+    Ye, Yf = "#16a34a", "#dcfce7"
+    bas = lambda s: (0, tx(640, 42, s, 30, "#111", True))
+    return [
+        (S, [(0, baslik("Tinkercad'de", "Süper Kanca", "kol + alt + uç = J harfi"))],
+         "Üç kutudan bir kanca kuracağız.\nHepsinin yüksekliği 10."),
+        (S, [bas("1. KOL"), (0, G), (1, kol(Ye, Yf)), (2, tx(1020, 230, "10 × 60", 36, Ye, True)),
+             (3, tx(1020, 285, "yükseklik 10", 28, "#111"))],
+         "Yukarıdan bak: TOP. Box'ı zemine sürükle.\nUzunluk 10, genişlik 60, yükseklik 10."),
+        (S, [bas("2. ALT"), (0, G), (0, kol()), (1, alt(Ye, Yf)), (2, tx(1020, 400, "40 × 10", 36, Ye, True)),
+             (3.5, daire(X + 20, Y + 240, 34, "#dc2626", 6)), (3.5, tx(250, Y + 250, "burası değsin", 28, "#dc2626", True))],
+         "İkinci kutu: 40 × 10.\nKolun alt ucuna değdir."),
+        (S, [bas("3. UÇ"), (0, G), (0, kol() + alt()), (1, uc(Ye, Yf)), (2, tx(1020, 330, "10 × 25", 36, Ye, True)),
+             (4, tx(250, 250, "J harfi", 40, "#b45309", True))],
+         "Üçüncü kutu: 10 × 25.\nSağ ucun üstüne değdir. J harfi oldu."),
+        (S, [bas("4. GROUP"), (0, G), (0, kol() + alt() + uc()), (1, kutu(X - 26, Y - 26, 212, 332, "#0e7490", 5, "none", "14 10")),
+             (2.6, tx(1020, 270, "Group", 44, "#0e7490", True)), (4, _kanca_on(X, Y, b))],
+         "Üçünü birden seç, Group'a bas.\nArtık tek parça."),
+        (S, [bas("5. SENİN FİKRİN"), (0, G), (0, _kanca_on(X, Y, b)),
+             (1.2, kutu(X + 40, Y + 140, 80, 16, "#dc2626", 5, "#fee2e2")), (1.2, tx(1020, 200, "kapak 20 × 4", 32, "#dc2626", True)),
+             (3, tx(1020, 290, "ya da uzun uç", 30, "#111")), (4, tx(1020, 350, "ya da kalın kol", 30, "#111"))],
+         "Kancanı daha iyi yapan bir parça ekle.\nSonra arkadaşına üç cümleyle anlat."),
+    ]
 
 
 # ---------------------------------------------------------------- 13
@@ -2183,7 +2267,7 @@ def v9_paint():
     ]
 
 
-VIDEOLAR = {13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint), 5: (v5_hikaye, v5_paint), 6: (v6_hikaye, v6_paint), 7: (v7_hikaye, v7_paint), 8: (v8_hikaye, v8_paint), 9: (v9_hikaye, v9_paint)}
+VIDEOLAR = {10: (v10_hikaye, v10_tinkercad), 13: (v13_hikaye, v13_tinkercad), 14: (v14_hikaye, v14_tinkercad), 15: (v15_hikaye, v15_tinkercad), 16: (v16_hikaye, v16_tinkercad), 17: (v17_hikaye, v17_tinkercad), 18: (v18_hikaye, v18_tinkercad), 19: (v19_hikaye, v19_tinkercad), 20: (v20_hikaye, v20_tinkercad), 21: (v21_hikaye, v21_tinkercad), 22: (v22_hikaye, v22_tinkercad), 23: (v23_hikaye, v23_tinkercad), 24: (v24_hikaye, v24_tinkercad), 25: (v25_hikaye, v25_tinkercad), 26: (v26_hikaye, v26_tinkercad), 27: (v27_hikaye, v27_tinkercad), 28: (v28_hikaye, v28_tinkercad), 29: (v29_hikaye, v29_tinkercad), 30: (v30_hikaye, v30_tinkercad), 31: (v31_hikaye, v31_tinkercad), 32: (v32_hikaye, v32_tinkercad), 33: (v33_hikaye, v33_tinkercad), 34: (v34_hikaye, v34_tinkercad), 1: (v1_hikaye, v1_paint), 2: (v2_hikaye, v2_paint), 3: (v3_hikaye, v3_paint), 4: (v4_hikaye, v4_paint), 5: (v5_hikaye, v5_paint), 6: (v6_hikaye, v6_paint), 7: (v7_hikaye, v7_paint), 8: (v8_hikaye, v8_paint), 9: (v9_hikaye, v9_paint)}
 
 if __name__ == "__main__":
     no = int(sys.argv[1])

@@ -2543,7 +2543,7 @@ ANLAMA = {
     "r": 2,
     "n": "Bu cümle kim, ne oluyor ve neden sorularının üçüne de cevap veriyor."
    },
-   "adim": []
+   "adim": [1]
   },
   {
    "b": "Fikir üretme ve eskiz",
@@ -2561,7 +2561,7 @@ ANLAMA = {
     "r": 0,
     "n": "Eskiz tasarım dilidir; parçayı okla gösterip adını yazınca bakan herkes anlar."
    },
-   "adim": []
+   "adim": [4, 5, 6, 7, 8, 10, 12]
   },
   {
    "b": "Asansör konuşması",
@@ -2579,7 +2579,7 @@ ANLAMA = {
     "r": 1,
     "n": "Asansör konuşması sorunu, çözümü ve çözümün neden işe yaradığını kısaca anlatır."
    },
-   "adim": []
+   "adim": [13]
   }
  ],
  "tasarim-11": [

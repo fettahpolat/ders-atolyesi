@@ -169,23 +169,17 @@ def build_index():
     for g in group_order:
         count = len(groups[g])
         extra_btn = ""
-        draft_card = ""
         if "Bilgi Evleri" in g:
             extra_btn = (
                 '<span class="cgbtns">'
                 '<a class="btn primary" href="portfolyo.html" style="font-size:14px;padding:7px 14px">Öğrenci Girişi &amp; Portfolyo</a> '
-                '<a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a>'
+                '<a class="btn" href="blok-sozlugu.html" style="font-size:14px;padding:7px 14px">Scratch 3.0 &amp; Arduino Blok Sözlüğü</a> '
+                '<a class="btn" href="kitap.html" style="font-size:14px;padding:7px 14px">Kitap: Sıfırdan Zirveye</a>'
                 '</span>'
             )
-            draft_card = """<a class="ccard tonly" href="robotik-yeni.html" hidden style="--ac:#7c3aed;--acs:#f3e8ff;border-style:dashed">
-  <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
-  <h2>Robotik Akademisi: 3 Seviyeli Yeni Müfredat</h2>
-  <p>Birbirinin devamı olan üç yıl: Scratch ve simülasyon, mBot2 ve gerçek Arduino, robotik mühendisliği.</p>
-  <span class="cmeta">3 × 32 hafta · Öğrenciler görmez</span>
-</a>"""
         sections.append(f"""  <section class="cgroup" data-kurum="{gkurum[g]}">
     <div class="cghead"><h2>{esc(g)}</h2><span>{count} ders</span>{extra_btn}</div>
-    <div class="cards">{''.join(groups[g])}{draft_card}</div>
+    <div class="cards">{''.join(groups[g])}</div>
   </section>""")
     body = f"""{header(0)}
 <main class="wrap">
@@ -268,10 +262,6 @@ def build_course(key):
     if c.get("extra_links"):
         btns = " ".join(f'<a class="btn primary" href="{esc(h)}">{esc(t)}</a>' for t, h in c["extra_links"])
         elinks = f'<div class="cextra">{btns}</div>'
-    tdraft = ""
-    if c.get("teacher_draft_link"):
-        dt, dh = c["teacher_draft_link"]
-        tdraft = f'<div class="wbanner tonly" hidden style="border-style:dashed;background:#f5f3ff;border-color:#c4b5fd"><span><b>Öğretmen Geliştirme Alanı:</b> Yeni 3 yıllık uyumlu taslak müfredat (öğrencilere gizli).</span><a class="btn primary" href="{esc(dh)}" style="background:#7c3aed;border-color:#7c3aed">{esc(dt)}</a></div>'
     body = f"""{header(0, [(c['title'], None)])}
 <main class="wrap" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <section class="chead">
@@ -288,7 +278,7 @@ def build_course(key):
     </div>
   </section>
   <div id="ana-icerik" data-ders="{key}" data-kurum="{kurum_of(key)}" hidden>
-  {elinks}{tdraft}{extra}
+  {elinks}{extra}
   {week_banner(key)}<div class="whaftam" data-ders="{key}" hidden></div>{''.join(mods)}
   </div>
 </main>
@@ -1777,7 +1767,7 @@ def build_panel():
 </main>
 {FOOT}"""
     return page("Panel", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/tanitim.js"></script><script src="js/altbilgi.js"></script><script>initHesapPanel();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/tanitim.js"></script><script src="js/altbilgi.js"></script><script src="js/excel.js"></script><script src="js/idari.js"></script><script>initHesapPanel();</script>')
 
 def build_profil():
     """Profilim: kisi bilgileri, sifre, kirpilabilir fotograf (js/profil.js)."""
@@ -1865,6 +1855,36 @@ def build_klavye():
     """Klavye Kütüphanesi: kurslar, dersler ve oyunlar (js/klavye.js, klavye.json, 6.28; SQL 21 sonuç kaydı)."""
     return _hesap_sayfa("Klavye Kütüphanesi", [("Klavye Kütüphanesi", None)], "kl", "klavye.js", "initKlavye",
         '\n  <p class="note kl-dokun">Dersler ve oyunlar bilgisayar klavyesiyle yazılır.</p>')
+
+def build_kitap():
+    """“Sıfırdan Zirveye” kitabı: bölümler PDF'in ilgili sayfasını açar; sunum yalnız öğretmene görünür (6.29)."""
+    pdf = "assets/kitap/sifirdan-zirveye.pdf"
+    bolumler = [
+        (4, "#2563eb", "Bilgisayarı Tanıyalım", "Donanım, yazılım, RAM ile disk farkı, 0 ve 1."),
+        (16, "#059669", "Algoritma ve Akış Şeması", "Adım adım düşünme; sıralı, kararlı ve döngülü akış."),
+        (24, "#ea580c", "Kodlamanın Temel Fikirleri", "Değişken, döngü, koşul, fonksiyon ve parametre."),
+        (33, "#7c4dcc", "Scratch'in Bütün Komutları", "Her blok ne işe yarar, onunla neler yapılır?"),
+        (51, "#db2777", "Projeler: Zirveye Tırmanış", "Robi'yle tanışmadan kendi oyununa altı proje."),
+        (62, "#0b4f8c", "Cevap Anahtarı", "Önce kendin dene, sonra bak."),
+    ]
+    kart = "".join(f'''<a class="ccard" href="{pdf}#page={n}" target="_blank" rel="noopener" style="--ac:{r};--acs:#f1f5f9">
+  <span class="cgrade">Sayfa {n}</span><h2>{esc(a)}</h2><p>{esc(m)}</p></a>''' for n, r, a, m in bolumler)
+    body = f"""{header(0, [("Sıfırdan Zirveye", None)])}
+<main class="wrap">
+  <section class="kitap-ust">
+    <a href="{pdf}" target="_blank" rel="noopener"><img src="assets/kitap/kapak.jpg" width="620" height="877" alt="Sıfırdan Zirveye kitabının kapağı"></a>
+    <div>
+      <h1>Sıfırdan Zirveye</h1>
+      <p>Bilgisayarın içinden kendi oyununa: bilgisayar, algoritma ve Scratch, resimlerle ve örneklerle. 63 sayfa.</p>
+      <p class="kitap-dug"><a class="btn primary" href="{pdf}" target="_blank" rel="noopener">Kitabı oku</a>
+      <a class="btn" href="{pdf}" download>Kitabı indir (PDF)</a>
+      <a class="btn tonly" href="assets/kitap/sifirdan-zirveye-sunum.pptx" download hidden>Sınıf sunumunu indir (PPTX)</a></p>
+    </div>
+  </section>
+  <section class="cgroup"><div class="cghead"><h2>Bölümler</h2></div><div class="cards">{kart}</div></section>
+</main>
+{FOOT}"""
+    return page("Sıfırdan Zirveye", body)
 
 def build_oyunlar():
     """Oyun atölyesi: hazır oyunlar herkese, öğretmenin oyunları ve sonuçlar SQL 38 ile (js/oyun.js, js/oyun-motor.js, 6.27)."""
@@ -2347,7 +2367,7 @@ document.querySelectorAll('#bfilter button').forEach(function(b){
 TEACHER_GATE_JS = """<script>
 (function(){
   function ac(){
-    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var ok = !!(window.DA && DA.ben && typeof daYeniMufGorur === 'function' && daYeniMufGorur());
     var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
     if (g) g.hidden = ok;
     if (ic) ic.hidden = !ok;
@@ -2411,14 +2431,14 @@ def _yeni_adres(sv, no=None):
     return f"robotik-yeni-{sv['ek']}{no}.html"
 
 def _yeni_sayfa(sayfa, baslik, iz, icerik, renk="#7c3aed", acik="#f3e8ff", script=""):
-    """Taslak sayfa iskeleti: içerik yalnız girişli öğretmene açılır (TEACHER_GATE_JS)."""
+    """Taslak sayfa iskeleti: içerik yalnız zümre başkanına açılır (TEACHER_GATE_JS → daYeniMufGorur)."""
     body = f"""{header(0, iz)}
 <main class="wrap" style="--ac:{renk};--acs:{acik}">
   <section id="ygate" class="gate">
-    <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+    <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
     <h1>Yeni Robotik Müfredatı</h1>
-    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Görmek için öğretmen hesabınla giriş yap.</p>
-    <p><a class="btn primary" href="giris.html?geri={esc(sayfa)}">Öğretmen girişi yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Yalnız zümre başkanı görür. Rolün birden çoksa menüdeki <b>Rolüm</b> bölümünden zümre başkanı rolüne geç.</p>
+    <p><a class="btn primary" href="giris.html?geri={esc(sayfa)}">Giriş yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
   </section>
   <div id="yicerik" hidden>
 {icerik}
@@ -2435,7 +2455,7 @@ def build_robotik_yeni():
       <i>{esc(s['kisa'])}</i><b>{esc(s['ad'])}</b><span>{esc(s['ozet'])}</span><small>{esc(s['yas'])} · {esc(s['sure'])}</small></a>""" for s in rad.SEVIYELER)
     kay = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(a)}</a></li>' for a, u in rad.KAYNAKLAR)
     ic = f"""    <section class="chead">
-      <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+      <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
       <h1>Robotik Akademisi: üç yıl, tek yol</h1>
       <p>Çocuk birinci yıl keşfeder, ikinci yıl yapar, üçüncü yıl geliştirir. Her seviye bir öncekinin üstüne kurulur ve bir sonrakine hazırlar.</p>
     </section>
@@ -2678,6 +2698,7 @@ def main():
     files["sinav.html"] = build_sinav()
     files["mufredat.html"] = build_mufredat()
     files["klavye.html"] = build_klavye()
+    files["kitap.html"] = build_kitap()
     files["klavye.json"] = json.dumps(klavye_data.kutuphane(), ensure_ascii=False, separators=(",", ":"))
     files["oyunlar.html"] = build_oyunlar()
     files["oyunlar.json"] = json.dumps(oyun_data.oyunlar(), ensure_ascii=False, separators=(",", ":"))
@@ -2705,7 +2726,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/dd-atolye.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

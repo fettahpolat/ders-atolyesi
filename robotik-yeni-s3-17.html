@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
-<link rel="stylesheet" href="css/site.css?v=42cf5990">
+<link rel="stylesheet" href="css/site.css?v=1b899cd1">
 <meta name="robots" content="noindex"><style>
 .ya-basamak{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:0 0 36px}
 .ya-bas{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);
@@ -64,10 +64,10 @@
 </header>
 <main class="wrap" style="--ac:#b45309;--acs:#fef3c7">
   <section id="ygate" class="gate">
-    <span class="cgrade">🔒 Yalnız öğretmenler · Taslak</span>
+    <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
     <h1>Yeni Robotik Müfredatı</h1>
-    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Görmek için öğretmen hesabınla giriş yap.</p>
-    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-s3-17.html">Öğretmen girişi yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
+    <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Yalnız zümre başkanı görür. Rolün birden çoksa menüdeki <b>Rolüm</b> bölümünden zümre başkanı rolüne geç.</p>
+    <p><a class="btn primary" href="giris.html?geri=robotik-yeni-s3-17.html">Giriş yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
   </section>
   <div id="yicerik" hidden>
     <section class="shead">
@@ -95,13 +95,13 @@
 <footer class="foot">
   <span class="fsub">Ders Atölyesi</span>
 </footer>
-<script src="js/ayarlar.js?v=f292fde1"></script>
-<script src="js/site.js?v=ffd3c31d"></script>
+<script src="js/ayarlar.js?v=551057ae"></script>
+<script src="js/site.js?v=80d36716"></script>
 <script>initTeacherBar();</script>
 <script>
 (function(){
   function ac(){
-    var ok = !!(window.DA && DA.ben && typeof daOgretmenMi === 'function' && daOgretmenMi());
+    var ok = !!(window.DA && DA.ben && typeof daYeniMufGorur === 'function' && daYeniMufGorur());
     var g = document.getElementById('ygate'), ic = document.getElementById('yicerik');
     if (g) g.hidden = ok;
     if (ic) ic.hidden = !ok;

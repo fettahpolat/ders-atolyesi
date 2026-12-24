@@ -1582,3 +1582,12 @@ register_dijital(SESSIONS, STUDENT, COURSES)
 
 from tasarim_data import register_tasarim
 register_tasarim(SESSIONS, STUDENT, svg, box, grid, HANDLE, _ust)
+
+from tasarim10_data import register_tasarim10
+register_tasarim10(SESSIONS, STUDENT, svg, box, grid, _ust)
+
+# Katalogdaki araç adı oturumda gerçekten kullanılan araçla aynı olsun (yıllık plandaki
+# Canva, Padlet, Miro vb. yerine sınıfta Paint ve Tinkercad kullanılıyor).
+COURSES["tasarim"]["modules"] = [
+    (ad, [(no, baslik, SESSIONS[f"tasarim-{no}"]["tool"], durum) for no, baslik, _, durum in liste])
+    for ad, liste in COURSES["tasarim"]["modules"]]
