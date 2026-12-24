@@ -45,3 +45,8 @@ css/ js/                stil ve betikler
 Kaynak dosyalar `kaynak/` klasöründedir. `kaynak/data.py` içine oturumu
 ekleyip `python3 kaynak/build.py` çalıştırmak yeterlidir; HTML dosyaları
 yeniden üretilir.
+
+## Lisans
+
+© 2026 Ders Atölyesi. Tüm hakları saklıdır ([LICENSE](LICENSE)). `scratch3/` klasörü GNU AGPL-3.0'dır
+([scratch3/LICENSE](scratch3/LICENSE)); diğer hazır parçalar kendi lisanslarıyla kullanılır, liste `lisanslar.html` sayfasında.

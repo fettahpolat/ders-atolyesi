@@ -88,6 +88,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/kalem.js`, `css/kalem.css` | Tahta kalemi (6.4.2): çizim, otomatik düzeltme, şekil, yazı; yalnız personele `js/site.js` yükler (elle) |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
+| `LICENSE`, `lisanslar.html` | Hak notu (tüm hakları saklı) ve hazır parçaların lisans listesi; sayfayı `build.py` `build_lisanslar` üretir (6.34) |
 | `js/supabase.js` | Supabase istemci kütüphanesi (dış kaynak, küçültülmüş) |
 | `js/avi.js, cizim.js, makine.js, oneri.js` | Sınıf oyunları |
 | `js/resim.js, hikaye.js, komut.js, dogru.js` | Dijital Dünya 13-16 sitede çalışan oyunlar: `resim-makinesi.html`, `hikaye-makinesi.html`, `komut-ustasi.html`, `dogru-mu.html` (dış servis yok, hiçbir şey kaydedilmez) |
@@ -2072,6 +2073,16 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
   Gelen arama yalnız `portfolyo.html` açıkken çalar.
 - **Bildirme**: öğrenci gelen mesajı öğretmenine bildirir; öğretmen yalnız bildirilen mesajı görür, dinler, kaldırır. Diğerlerini yine yalnız zümre başkanı görür.
 
+### 6.34 Lisanslar (`LICENSE`, `lisanslar.html`)
+
+- **Kendi içeriğimiz**: tüm hakları saklı (`LICENSE`). MIT seçilmedi: verilen izin dağıtılmış kopyalar için geri alınamaz, sonradan açmak ise kolaydır.
+- **Scratch düzenleyicisi** AGPL-3.0'dır: `scratch3/` klasörü, `kaynak/scratch3_hazirla.py` ve `kaynak/scratch3_robi.json` herkese açık kalmalı.
+  Depo gizlenirse bu üçü ayrı, açık bir yerde yayımlanmalı ve bağlantılar güncellenmeli. `scratch.html` ve portfolyo Atölye'de
+  düzenleyicinin altında "Kaynak kodu ve lisans" bağlantısı durur, kaldırılmaz.
+- **Hazır parçalar**: lisans metni parçanın yanında durur (`js/supabase.LICENSE.txt`, `js/pdfjs/LICENSE`, `js/blockly/LICENSE`, `kaynak/kitap/lib/*`).
+  Yeni parça eklenince ya da sürümü değişince `build_lisanslar` listesi de güncellenir.
+- Hazır altbilgide "Lisanslar" bağlantısı vardır. Altbilgi panelden özelleştirilirse (6.23) bağlantı `lisanslar.html` olarak oradan eklenir.
+
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
@@ -2192,6 +2203,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Hak notu ve lisans listesi** (Fettah'ın isteği; `LICENSE`, `lisanslar.html`, `scratch3/LICENSE`): tüm hakları saklı notu,
+  hazır parçaların listesi, eksik lisans metinleri, Scratch sayfalarında kaynak bağlantısı (6.34).
 - **2026-12-24** · **Sol menü kapalı başlar, düğmesi üç nokta** (Fettah'ın isteği; `js/site.js`, `css/site.css`, `js/ogrenci.js`):
   her sayfada menü ⋮ ile açılır (6.10). Öğrenci giriş ekranından "KVKK Korumalı" yazısı kalktı.
 - **2026-12-24** · **Açık oturum kapatma, sesli mesaj ve arama, filtre, sohbet yasağı** (Fettah'ın isteği; `supabase/47_sohbet_ses_oturum.sql`, `js/ses.js`):
