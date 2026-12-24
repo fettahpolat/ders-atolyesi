@@ -33,7 +33,7 @@ end $$;
 create or replace function public.idari_ogretmen_adi(p_zumre uuid, p_eski text[], p_yeni text)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if not public.idari_yetkim(p_zumre) then raise exception 'Bu işlem için yetkin yok' using errcode = '42501'; end if;
+  if not coalesce(public.idari_yetkim(p_zumre), false) then raise exception 'Bu işlem için yetkin yok' using errcode = '42501'; end if;
   perform public.idari_ad_tasi(p_zumre, p_eski, p_yeni);
 end $$;
 

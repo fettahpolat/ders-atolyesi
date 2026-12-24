@@ -135,7 +135,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/39_idari_isler.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
 | `supabase/40_idari_ayar.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). `idari_ayar` (zümre başına ayar JSON'u); 39'daki sabit program/alan listesi biçim denetimine döner. Satır değişmez (6.30) |
 | `supabase/41_ogretmen_yonetimi.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğretmen ekle/düzenle/sil: `ogretmen_guncelle`, `ogretmen_sil`, tablo `idari_ogretmenler`, `idari_ogretmen_adi`, `idari_ogretmen_sil`; `ogretmen_kurum_ve_ders_ata` ve `sube_yonet`teki `on conflict` hatası düzelir. Satır değişmez (6.31) |
-| `supabase/42_tek_ogretmen_listesi.sql` | **Henüz canlıda değil** (Fettah'ın onayını bekliyor). Tek öğretmen listesi: `ad_duz`, iç işlev `idari_ad_tasi`, tetikleyici `profil_ad_idari` (hesap adı değişince idari kayıtlar da değişir). Satır değişmez (6.31) |
+| `supabase/42_tek_ogretmen_listesi.sql` | Canlıda (2026-12-24). Tek öğretmen listesi: `ad_duz`, iç işlev `idari_ad_tasi`, tetikleyici `profil_ad_idari` (hesap adı değişince idari kayıtlar da değişir). Satır değişmez (6.31) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
