@@ -136,6 +136,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/40_idari_ayar.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). `idari_ayar` (zümre başına ayar JSON'u); 39'daki sabit program/alan listesi biçim denetimine döner. Satır değişmez (6.30) |
 | `supabase/41_ogretmen_yonetimi.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğretmen ekle/düzenle/sil: `ogretmen_guncelle`, `ogretmen_sil`, tablo `idari_ogretmenler`, `idari_ogretmen_adi`, `idari_ogretmen_sil`; `ogretmen_kurum_ve_ders_ata` ve `sube_yonet`teki `on conflict` hatası düzelir. Satır değişmez (6.31) |
 | `supabase/42_tek_ogretmen_listesi.sql` | Canlıda (2026-12-24). Tek öğretmen listesi: `ad_duz`, iç işlev `idari_ad_tasi`, tetikleyici `profil_ad_idari` (hesap adı değişince idari kayıtlar da değişir). Satır değişmez (6.31) |
+| `supabase/43_calisma_sekli.sql` | **Henüz canlıda değil** (Fettah'ın onayını bekliyor). `idari_ogretmenler.calisma` (`tam`/`part`, boş = seçilmedi); `idari_ad_tasi` ad değişince ve birleşince korur (6.31) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
@@ -2002,7 +2003,7 @@ taşındı. Drive dosyası yalnız okundu; site ona bağlı değildir, sayılar 
 - Yerel deneme: 39 iki kez çalıştı; zümre başkanı ve tam yetkili okur/yazar, öğretmen, başka zümrenin başkanı ve pasif hesap 0 satır
   görür ve ekleyemez, anon okuyamaz. Panel tarayıcıda sahte veritabanıyla denendi (yazma, silme, hata dönüşü, odak, mobil).
 
-### 6.31 Öğretmen ekleme, düzenleme, silme (41, 42, `js/idari.js`, `js/hesap.js`, `js/denetim.js`)
+### 6.31 Öğretmen ekleme, düzenleme, silme (41, 42, 43, `js/idari.js`, `js/hesap.js`, `js/denetim.js`)
 
 **Tek liste** (Fettah'ın isteği, 42): Öğretmenler ve yetkiler › Öğretmenler. Siteye girenler (`profiller`) ile yalnız idari kayıtlarda adı
 geçenler (`idari_ogretmenler`, etkin yılın `idari_gruplar` ve `idari_musait` satırları) aynı tabloda durur. Eşleşme ada göredir; büyük/küçük
@@ -2013,6 +2014,8 @@ adı bu listeden seçtirir (`js/idari.js` `ogretmenler`), elle ad yazılmaz.
   "Site hesabı aç" aynı formu doldurur; ad tamamlanırsa kısa adla yazılı gruplar da yeni ada geçer.
 - **Düzenle**: hesabı olanda ad, not, bilgi evleri, dersler (`ogretmen_guncelle`); olmayanda ad ve not (`idari_ogretmen_adi`, bütün yıllar).
   Listedeki başka bir ad yazılırsa ikisi birleşir. Tek adla yazılmış kişi listede tek bir tam adla başlıyorsa "… ile birleştir" düğmesi çıkar.
+- **Çalışma şekli** (43): tam zamanlı ya da part time; ekleme ve düzenleme formunda seçilir, listede, sayı özetinde (pasifler sayılmaz) ve
+  Toplantı saatleri'nde adın altında görünür. Hesabı olsun olmasın `idari_ogretmenler.calisma`'da durur.
 - **Ad her yerde değişir**: hesap adı panelden ya da öğretmenin kendi profilinden değişince `profil_ad_idari` idari kayıtları da değiştirir.
   Öğretmen kendi adını başka birinin adına çevirirse idari kayıtlar değişmez (yalnız yetkili birleştirebilir).
 - **Sil**: hesabı olmayanda etkin yılın gruplarında öğretmen boşalır, toplantı satırı silinir; grup ve sayılar kalır. Hesabı olanda
@@ -2145,6 +2148,7 @@ adı bu listeden seçtirir (`js/idari.js` `ogretmenler`), elle ad yazılmaz.
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Öğretmenin çalışma şekli** (Fettah'ın isteği; `supabase/43_calisma_sekli.sql`): tam zamanlı ya da part time seçilir ve gösterilir (6.31).
 - **2026-12-24** · **Tek öğretmen listesi** (Fettah'ın isteği; `supabase/42_tek_ogretmen_listesi.sql`, `js/hesap.js`, `js/idari.js`): site hesapları ile
   idari işlerdeki öğretmenler tek yerden yönetilir; gruplar ve toplantı saatleri adı listeden seçer (6.31).
 - **2026-12-24** · **Öğretmen ekleme, düzenleme, silme** (Fettah'ın isteği; `supabase/41_ogretmen_yonetimi.sql`, `js/idari.js`, `js/hesap.js`,

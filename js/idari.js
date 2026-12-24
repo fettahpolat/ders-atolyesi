@@ -1,4 +1,4 @@
-/* Ders Atölyesi · İdari işler (39_idari_isler.sql, 40_idari_ayar.sql, 41, 42, docs/MIMARI.md 6.30, 6.31)
+/* Ders Atölyesi · İdari işler (39_idari_isler.sql, 40_idari_ayar.sql, 41-43, docs/MIMARI.md 6.30, 6.31)
    Zümre panelinin "İdari işler" bölümleri: genel durum, kayıt ve sınavlar, gruplar, sınav kitapçığı,
    toplantı saatleri, ayarlar. Yalnız ham sayı yazılır; toplam, yüzde, grup sayısı ve kitapçık adedi buradan
    hesaplanır. Bir hücre değişince kaydedilir ve bütün bölümler birlikte yenilenir.
@@ -80,7 +80,7 @@
         if (/idari_ayar/.test(r.error.message || '')) return { yok: true }; // 40 henüz kurulmadı: varsayılan düzen
         throw r.error;
       }),
-      SB.from('idari_ogretmenler').select('ad').eq('zumre_id', z).then(function (r) {
+      SB.from('idari_ogretmenler').select('ad, calisma').eq('zumre_id', z).then(function (r) {
         if (!r.error) return r.data || [];
         if (/idari_ogretmenler/.test(r.error.message || '')) return null; // 41 henüz kurulmadı
         throw r.error;
@@ -268,6 +268,10 @@
     S.veri.musait.forEach(function (x) { ek(x.ad); });
     return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return a.localeCompare(b, 'tr'); });
   }
+  function calisma(ad) {
+    var x = (S.veri.ogretmen || []).find(function (o) { return o.calisma && duz(o.ad) === duz(ad); });
+    return x ? '<br><span class="rozet cal-' + x.calisma + '">' + (x.calisma === 'part' ? 'Part time' : 'Tam zamanlı') + '</span>' : '';
+  }
   function ogrSec(v, ek, bos, liste) {
     return '<select ' + ek + '><option value="">' + bos + '</option>' + (liste || ogretmenler()).map(function (a) {
       return '<option value="' + h(a) + '"' + (v && duz(a) === duz(v) ? ' selected' : '') + '>' + h(a) + '</option>'; }).join('') + '</select>';
@@ -320,7 +324,7 @@
         return '<div' + (i ? '' : ' class="ilk"') + '><small>' + (i ? 'Diğer seçenek' : 'En uygun zaman') + '</small><b>' + GUN[o.gun - 1] + ' ' + ss(o.bas) + '–' + ss(o.bit) + '</b><span>' + M.length + ' kişiden ' + o.kisi.length + ' kişi uygun' +
           (o.yok.length ? '<br>Uygun olmayan: ' + h(o.yok.join(', ')) : '') + '</span></div>'; }).join('') + '</div>' : '') +
       (M.length ? tablo(['Öğretmen'].concat(GUN, ['']), M.map(function (m) {
-        return '<tr><th scope="row">' + h(ogretmenler().find(function (a) { return duz(a) === duz(m.ad); }) || m.ad) + '</th>' + GUN.map(function (g, i) {
+        return '<tr><th scope="row">' + h(ogretmenler().find(function (a) { return duz(a) === duz(m.ad); }) || m.ad) + calisma(m.ad) + '</th>' + GUN.map(function (g, i) {
           var c = saatCoz(m.gunler[i + 1]);
           return '<td><input type="text" maxlength="20" class="idr-saat ' + (c.hatali ? 'hatali' : c.bas != null ? 'var' : 'yok') + '" data-idr="m|' + m.id + '|' + (i + 1) + '" value="' + h(c.y) + '"' +
             (c.hatali ? ' aria-invalid="true" title="Anlaşılmadı. Örnek: 09.30-15.30"' : '') + ' aria-label="' + h(m.ad + ', ' + g) + '"></td>'; }).join('') +
