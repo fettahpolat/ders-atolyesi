@@ -1295,6 +1295,13 @@ yoksa Öğrenciler.
   Gezinme, kalem, süre sayacı `initBoard`/`initTools` (diğer tahta
   sunumlarıyla aynı). Süre sayacı 60 dakikadan sonra `s:dd:ss` gösterir
   (`.tpanel.uzun` yazıyı küçültür); "+1 dk" en çok 9:59:59'a kadar ekler.
+- **Ortak PDF ekranı** (`sunumEkrani`, 2026-12-24): `sunum.html` (öğretmenin yüklediği) ve `oku.html` (sitenin kitabı `?d=kitap#16`,
+  sınıf sunumu `?d=sunum`; liste `OKU`) aynı kodu kullanır. Parmakla kaydırma sayfayı çevirir; yakınlaştırma düğme, iki parmak,
+  Ctrl + tekerlek ve `+ - 0` tuşlarıyla %100-%400. Yakındayken tek parmak sayfayı gezdirir, kenardan kaydırınca sayfa çevrilir.
+  Kalem açıkken yakınlaştırma ve kaydırma kilitlidir. Tuval en çok 12 milyon piksel (iOS sınırı), uzaktaki sayfaların tuvali boşaltılır.
+  Yazdır düğmesi PDF'in kendisini açar.
+- **Kaldığı sayfa**: `localStorage` `da_kaldi_<kitap|sunum|sunum id>_<kişi>`; kişi personelde hesap id'si, öğrencide ad + kurum + şube +
+  ders, girişsizde `z`. Yalnız o tarayıcıda geçerlidir, cihazlar arasında taşınmaz. Adreste `#sayfa` varsa o açılır.
 - **Güvenlik**: pdf.js `isEvalSupported: false` ile açılır (PDF yazı
   tiplerinden kod üretimi kapalı). Kova gizlidir; bağlantıyı bilen ama
   yetkisi olmayan açamaz.
@@ -1956,7 +1963,8 @@ simgeler ve kod bizimdir; başka bir sitenin dersi, adı ya da çizimi buraya ko
 - **Ne**: bilgisayar, donanım, algoritma, akış şeması, temel kavramlar, Scratch'in bütün komutları ve altı proje. 63 sayfalık PDF
   ve öğretmen notlu 56 slaytlık PPTX.
   Sayfası `kitap.html` (`build.py` `build_kitap`): öğrenci ve öğretmen menüsünde, ana sayfada Bilgi Evleri başlığında.
-  Bölüm kartları PDF'in sayfa numarasını açar; kitap sayfaları kayarsa `bolumler` listesi de değişir. Sunum düğmesi yalnız öğretmene
+  Bölüm kartları PDF'in sayfa numarasını açar; kitap sayfaları kayarsa `bolumler` listesi de değişir. Bağlantılar `oku.html`'i açar (6.4). Sunumun
+  ekranda gösterilen kopyası `sifirdan-zirveye-sunum.pdf`; PPTX değişince yenilenir: `soffice --headless --convert-to pdf`. Sunum düğmesi yalnız öğretmene
   görünür (dosya yine herkese açık depodadır).
 - **Kaynak**: `uret.py` (sayfalar), `bloklar.py` (komut tablosu), `cizim.py` (özgün SVG çizimler), `kitap.css`, `sunum.py` (slaytlar).
   Bloklar `lib/scratchblocks` (MIT) ile çizilir; metinleri `scratch3/` ile aynıdır.

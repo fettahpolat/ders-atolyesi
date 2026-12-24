@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sıfırdan Zirveye · Ders Atölyesi</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=a57c6d58">
+
+</head>
+<body class="boardpage pdfekran">
+<div class="board" style="--ac:#2f6fdf;--acs:#e6eefc">
+  <div class="bbar">
+    <a class="bx" href="kitap.html">&larr; Kitap</a>
+    <span class="btitle">Sıfırdan Zirveye</span>
+    <span class="bnav">
+      <span id="cnt"></span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=551057ae"></script>
+<script src="js/site.js?v=80d36716"></script>
+<script>initTeacherBar();</script>
+<script src="js/sunum.js?v=da0e1648"></script><script>initOku();</script>
+</body>
+</html>

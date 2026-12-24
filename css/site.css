@@ -2055,6 +2055,49 @@ tr.kaldirildi td{color:var(--mut)}
 .kitap-dug{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 @media (max-width:640px){.kitap-ust{grid-template-columns:1fr;gap:18px}.kitap-ust img{max-width:200px}}
 
+/* ---------- PDF ekranı (sunum.html, oku.html; js/sunum.js, 6.4) ---------- */
+.pdfekran .board{height:100dvh;position:relative}
+.pdfekran .bnav button:disabled{opacity:.35;cursor:default}
+.pdfekran .bnav .zoran{width:auto;min-width:52px;font-size:13px;font-variant-numeric:tabular-nums}
+.pdfekran .zindir{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:7px;background:var(--ink);color:#fff;
+  font-size:13px;font-weight:600;text-decoration:none}
+.pdfekran .stage{background:#eef1f6;touch-action:none;min-height:0;overscroll-behavior:none}
+.pdfekran.yakin .stage,.pdfekran.yakin .pdfslide{touch-action:pan-x pan-y}
+.pdfekran.yakin .pdfslide{overflow:auto;cursor:grab;overscroll-behavior:none}
+.pdfekran .pdfslide canvas{margin:auto;flex:none}
+.pdfekran .pdfslide{align-items:flex-start;justify-content:flex-start}
+.pdfekran .pdfslide.komsu{display:flex}
+.pdfekran .stage.kayiyor .pdfslide{transition:transform .2s ease-out}
+.kaldi{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:12px;white-space:nowrap;
+  background:var(--ink);color:#fff;border-radius:10px;padding:8px 8px 8px 16px;font-size:15px}
+.kaldi button{font:inherit;font-weight:600;border:0;border-radius:7px;padding:7px 12px;background:#fff;color:var(--ink);cursor:pointer}
+@media(max-width:820px){
+  .pdfekran .bbar{flex-wrap:wrap;gap:6px 10px;padding:8px 10px}
+  .pdfekran .btitle{text-align:right;min-width:0}
+  .pdfekran .bnav{width:100%;flex-wrap:wrap}
+  .pdfekran #cnt{margin-right:auto;text-align:left}
+  .pdfekran .bnav button,.pdfekran .bnav .zindir{height:40px;min-width:40px}
+  .pdfekran #pr{display:none}
+  .pdfekran .tpanel{left:10px;right:10px;min-width:0}
+  .pdfekran .edge{top:auto;bottom:12px;transform:none;width:48px;height:48px}
+  .pdfekran .edge:hover,.pdfekran .edge:active,.pdfekran .edge:disabled:hover{transform:none}
+  .pdfekran .stage{margin-bottom:68px}
+  .kaldi{bottom:14px;font-size:13px;gap:8px;padding:6px 6px 6px 12px}
+}
+@media(prefers-reduced-motion:reduce){.pdfekran .stage.kayiyor .pdfslide{transition:none}}
+.pdfekran.drawing .zdug{opacity:.35;pointer-events:none}
+/* Yan çevrilmiş telefon: tek satır çubuk, oklar yanda; sayfaya en çok yer kalsın */
+@media(max-height:500px) and (orientation:landscape){
+  .pdfekran .bbar{padding:5px 10px}
+  .pdfekran .bnav button,.pdfekran .bnav .zindir{height:36px}
+  .pdfekran #pr{display:none}
+  .pdfekran .stage{margin-bottom:0}
+  .pdfekran .edge{top:50%;bottom:auto;width:48px;height:48px;margin-top:0}
+}
+@media(max-height:500px) and (min-width:640px) and (orientation:landscape){
+  .pdfekran .bbar{flex-wrap:nowrap}
+  .pdfekran .bnav{width:auto;flex-wrap:nowrap}
+}
 /* ---------- İdari işler (js/idari.js, MIMARI 6.30) */
 .idr h3{font-size:16px;margin:26px 0 8px}
 .idr-ust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
