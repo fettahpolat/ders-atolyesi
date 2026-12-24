@@ -2185,9 +2185,8 @@ tr.kaldirildi td{color:var(--mut)}
 .idr-oneri div.ilk{background:#e6f5ee;border-color:#a9d8c0}
 .idr-oneri small{display:block;color:var(--ink2)}
 .idr-oneri b{display:block;font-size:18px;margin:2px 0}
-.pkart.idr .idr-ogrler input.idr-ad{min-width:170px}.pkart.idr .idr-ogrler input[data-idr$="|not"]{min-width:140px}
-.idr-ogrler thead th:nth-child(n+4):not([colspan]){text-align:left}
-.idr-ogrekle{margin-bottom:16px}
+#yo-kutu .pbas{margin-bottom:10px}#yo-kutu h3{margin:0;font-size:17px}#yo-kutu .idr-tik,#yo-hesap-alan,#yo-kutu .ad-duzen{margin-top:12px}#yo-kutu .idr-tik[hidden]{display:none}
+.idr-gruplar td select{width:100%;min-width:130px}
 .ptab tr.ogr-duz>td{padding:0 0 12px}
 .ogr-duz .ogr-form-kutu{margin:0}.ogr-duz h3{margin:0 0 12px;font-size:17px}
 .ogr-duz fieldset{border:0;margin:16px 0 0;padding:0}.ogr-duz legend{padding:0;font-weight:700;font-size:15px}
@@ -2195,3 +2194,5 @@ tr.kaldirildi td{color:var(--mut)}
 .ogr-duz .ad-duzen{margin-top:16px}
 .ogr-ayril{margin-top:18px;padding-top:14px;border-top:1px solid var(--line2)}
 @media (max-width:640px){.ogr-duz .ogr-form-kutu{position:sticky;left:0;width:calc(100vw - 80px)}}
+@media (max-width:640px){#ogretmenler .ptab,#ogretmenler .ptab tbody{display:block}#ogretmenler .ptab tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}#ogretmenler .ptab tr:first-child{display:none}
+#ogretmenler .ptab td{display:block;border:0;padding:2px 0;text-align:left}#ogretmenler .ptab td.act{padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}.ogr-duz .ogr-form-kutu{position:static;width:auto}}
