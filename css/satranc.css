@@ -42,3 +42,13 @@
 .st-terfi button{font:inherit;font-size:15px;background:#dbe6f1;border:2px solid var(--line2);border-radius:10px;padding:6px 10px;cursor:pointer}.st-terfi button:hover{border-color:var(--marka)}
 .st-terfi svg{width:58px;height:58px;margin:auto}
 @media(max-width:900px){.st-oyun{grid-template-columns:1fr;gap:12px}.st-sol{width:100%;max-width:min(100%,calc(100dvh - 190px));margin:auto}}
+/* 3 boyutlu tahta (js/satranc3b.js) */
+.st-uc{height:max(400px,min(820px,calc(100dvh - 216px)));border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f4efe6 0,#d9d2c6 55%,#b3aca1 100%)}
+.st-3b{display:block;width:100%;height:100%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.st-oyun.uc{grid-template-columns:minmax(0,1fr) minmax(250px,310px)}.st-oyun.uc .st-sol{width:100%;max-width:none}
+.st-k.kayan{z-index:3}.st-k.rakip .st-tas{transform:translateY(-9%) scale(1.07);filter:drop-shadow(0 5px 3px rgba(0,0,0,.4))}
+.st-k .st-tas{transition:transform .12s}.st-k.sec .st-tas{transform:translateY(-7%) scale(1.06);filter:drop-shadow(0 5px 3px rgba(0,0,0,.35))}
+.st-bag{display:flex;align-items:center;gap:8px;margin:0;font-size:15px;color:var(--ink2)}.st-bag span{width:10px;height:10px;border-radius:50%;background:#d89e00}
+.st-bag.canli span{background:#15803d}.st-bag.yok span{background:#c0271d}.st-bag.yerel span{background:#5b7088}
+@media(max-width:900px){.st-oyun.uc{grid-template-columns:1fr}.st-uc{height:auto;aspect-ratio:1/.98}.st-oyun.uc .st-sol{max-width:min(100%,calc(100dvh - 190px))}}
+@media(prefers-reduced-motion:reduce){.st-k .st-tas{transition:none}}

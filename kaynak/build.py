@@ -1844,6 +1844,7 @@ def build_lisanslar():
         ("MediaPipe Face Detection", "Scratch'in yüz algılama eklentisi", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google-ai-edge/mediapipe"),
         ("Blockly 12.5.1", "Eski blok projelerini açar", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google/blockly"),
         ("PDF.js 3.11.174", "PDF sunumları gösterir", "Apache-2.0", "js/pdfjs/LICENSE", "https://github.com/mozilla/pdf.js"),
+        ("three.js 0.188.0", "3 boyutlu satranç tahtası", "MIT", "js/three/LICENSE", "https://github.com/mrdoob/three.js"),
         ("supabase-js 2.120.0", "Giriş ve veri bağlantısı", "MIT", "js/supabase.LICENSE.txt", "https://github.com/supabase/supabase-js"),
         ("scratchblocks 3.7.2", "Kitaptaki blok resimleri", "MIT", G + "kaynak/kitap/lib/scratchblocks-LICENSE", "https://github.com/scratchblocks/scratchblocks"),
         ("Nunito", "Kitabın yazı tipi", "SIL OFL 1.1", G + "kaynak/kitap/lib/nunito-OFL.txt", "https://github.com/googlefonts/nunito"),
@@ -1953,7 +1954,7 @@ def build_oyunlar():
 def build_satranc():
     """Satranç: aynı sınıftan iki öğrenci iki ekranda, ya da aynı ekranda iki kişi (js/satranc.js, SQL 49, 6.44)."""
     return _hesap_sayfa("Satranç", [("Oyunlar", "oyunlar.html"), ("Satranç", None)], "st", "satranc.js", "initSatranc").replace(
-        "</head>", '<link rel="stylesheet" href="css/satranc.css">\n</head>', 1)
+        "</head>", '<link rel="stylesheet" href="css/satranc.css">\n<script defer src="js/three/three.min.js"></script>\n<script defer src="js/satranc3b.js"></script>\n</head>', 1)
 
 def build_dersplan():
     """Ogretmenin dersi: akademik takvime gore bu hafta, anlatma gunu, gelecek hafta, donem takvimi (js/plan.js)."""
@@ -2806,7 +2807,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "css/satranc.css", "js/satranc.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "css/satranc.css", "js/satranc.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
