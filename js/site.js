@@ -954,7 +954,13 @@ function daOgrNabiz() {
   var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; } catch (e) { return; }
   if (!tok || Date.now() - DA_NABIZ_SON < 45000) return;
   DA_NABIZ_SON = Date.now();
-  daSupa().then(function (sb) { return sb.rpc('ogr_nabiz', { p_token: tok }); }).then(function () {}, function () {});
+  daSupa().then(function (sb) { return sb.rpc('ogr_nabiz', { p_token: tok }); }).then(function (r) {
+    /* 47: öğretmen oturumu kapattıysa öğrenci çıkarılır */
+    var simdi = ''; try { simdi = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
+    if (!r || r.error || !r.data || r.data.ok !== false || simdi !== tok) return;
+    try { ['da_ogr_token', 'da_ogr_ozet', 'da_ogr_bas', 'da_ogr_bitis', 'da_ogr_uyari'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+    location.href = daKok() + 'portfolyo.html?kapandi=1';
+  }, function () {});
 }
 
 /* ---------- Başka dersin sayfası (öğrenci) ----------

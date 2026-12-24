@@ -277,11 +277,11 @@ function initHesapPanel() {
     if (ONIZ || !V.subeler.length || !daModulAcik(V.moduller, 'mesaj')) return Promise.resolve();
     return sb.rpc('ogt_mesaj_ozet').then(function (r) { V.msjOzet = r.error ? null : (r.data || []); }, function () { V.msjOzet = null; });
   }
-  /* 29: şu an sitede olan öğrenciler. Öğretmen kendi şubelerini, zümre başkanı zümresini görür (veritabanı süzer). */
+  /* 47: oturumu açık öğrenciler (sitede olan ve sayfayı kapatıp çıkmayan). Öğretmen kendi şubelerini, zümre başkanı zümresini görür (veritabanı süzer). */
   function cevrimiciOzeti() {
     V.cv = null;
     if (ONIZ) return Promise.resolve();
-    return sb.rpc('cevrimici_ogrenciler').then(function (r) { V.cv = r.error ? null : (r.data || []); }, function () { V.cv = null; });
+    return sb.rpc('ogt_acik_oturumlar').then(function (r) { V.cv = r.error ? null : (r.data || []); }, function () { V.cv = null; });
   }
   function denetimOzeti() {
     V.zb = null;
@@ -296,12 +296,16 @@ function initHesapPanel() {
     l.forEach(function (x) { var g = gruplar.find(function (y) { return y.id === x.sube_id; }); if (!g) gruplar.push(g = { id: x.sube_id, x: x, l: [] }); g.l.push(x); });
     var tablo = gruplar.map(function (g) {
       return '<tr><td><b>' + hx(g.x.sube_ad) + '</b><br><small>' + hx([g.x.kurum_ad, g.x.ders_ad, kapsam === 'ogretmen' ? '' : g.x.ogretmen_ad].filter(Boolean).join(' · ')) + '</small></td>' +
-        '<td>' + g.l.map(function (x) { return '<span class="cv-cip"><span class="cv-nokta on"></span>' + hx(x.ad) + '</span>'; }).join(' ') + '</td>' +
-        '<td class="act">' + (g.x.kendi ? '<a class="btn" href="mesajlar.html?sube=' + encodeURIComponent(g.id) + '">Yaz</a>' : '') + '</td></tr>';
+        '<td>' + g.l.map(function (x) { return '<span class="cv-cip"><span class="cv-nokta' + (x.sitede ? ' on' : '') + '" title="' + (x.sitede ? 'Şu an sitede' : 'Oturumu açık, sitede değil') + '"></span>' + hx(x.ad) +
+          ' <small>' + saat(x.giris) + '</small><button type="button" class="cv-kapat" data-otr-kapat="' + x.id + '" data-ad="' + hx(x.ad) + '" title="Oturumu kapat" aria-label="' + hx(x.ad) + ' oturumunu kapat">✕</button></span>'; }).join(' ') + '</td>' +
+        '<td class="act">' + (g.x.kendi ? '<a class="btn" href="mesajlar.html?sube=' + encodeURIComponent(g.id) + '">Yaz</a> ' : '') +
+          '<button type="button" class="btn" data-otr-sube="' + g.id + '" data-ad="' + hx(g.x.sube_ad) + '" data-n="' + g.l.length + '">Hepsini kapat</button></td></tr>';
     }).join('');
-    return '<section class="pkart" data-cv-kok="' + kapsam + '"><h2>Şu an sistemde olan öğrenciler <span class="cv-say">' + l.length + '</span></h2>' +
-      (tablo ? '<div class="tablo-kay"><table class="ptab">' + tablo + '</table></div>' : '<p class="pbos">' + (kapsam === 'ogretmen' ? 'Şu an şubelerinden sitede öğrenci yok.' : 'Şu an zümrendeki şubelerden sitede öğrenci yok.') + '</p>') +
-      '<p class="note">Sitede bir sayfası açık olan öğrenci yeşil görünür; 3 dakika ses gelmezse ya da çıkış yaparsa listeden düşer. Liste dakikada bir kendiliğinden yenilenir.</p></section>';
+    var sitede = l.filter(function (x) { return x.sitede; }).length;
+    return '<section class="pkart" data-cv-kok="' + kapsam + '"><h2>Oturumu açık öğrenciler <span class="cv-say">' + l.length + '</span></h2>' +
+      (tablo ? '<div class="tablo-kay"><table class="ptab">' + tablo + '</table></div>' : '<p class="pbos">' + (kapsam === 'ogretmen' ? 'Şubelerinde açık oturum yok.' : 'Zümrendeki şubelerde açık oturum yok.') + '</p>') +
+      '<p class="note">Yeşil: şu an sitede (' + sitede + '). Gri: sayfayı kapatmış ama çıkış yapmamış. Yandaki saat giriş saatidir. ✕ o öğrencinin oturumunu kapatır; öğrenci en geç bir dakikada çıkarılır ve PIN\'iyle yeniden girebilir. Liste dakikada bir yenilenir.</p>' +
+      '<div class="ad-duzen"><a class="btn" href="mesajlar.html?yonet=1">Arkadaş sohbetini yönet</a></div></section>';
   }
   function bolumMesajDenetim() {
     if (V.zb == null) return '';
@@ -316,6 +320,15 @@ function initHesapPanel() {
       (satir ? '<table class="ptab">' + satir + '</table>' : '') +
       '<div class="ad-duzen"><a class="btn primary" href="mesajlar.html?denetim=1">Mesajları incele</a></div></section>';
   }
+  function saat(z) { return z ? new Date(z).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : ''; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-otr-kapat],[data-otr-sube]'); if (!b || ONIZ) return;
+    var tek = b.dataset.otrKapat;
+    if (!confirm((tek ? b.dataset.ad + ' adlı öğrencinin oturumu' : b.dataset.ad + ' şubesindeki ' + b.dataset.n + ' öğrencinin oturumu') + ' kapatılsın mı?\n\nKaydetmediği çalışma (örneğin Scratch) kaybolabilir.')) return;
+    b.disabled = true;
+    sb.rpc('ogt_oturum_kapat', tek ? { p_ogrenci: tek } : { p_sube: b.dataset.otrSube }).then(function (r) { if (r.error) throw r.error; cvYenile(); })
+      .catch(function (er) { b.disabled = false; alert(hataMetni(er)); });
+  });
   function cvYenile() {
     if (document.hidden || ONIZ || !kok || !kok.querySelector('[data-cv-kok]')) return;
     cevrimiciOzeti().then(function () {
@@ -333,7 +346,7 @@ function initHesapPanel() {
     var git = function (x) { return 'mesajlar.html?sube=' + encodeURIComponent(x.sube_id) + '&ogr=' + encodeURIComponent(x.ogrenci_id); };
     var satir = yazan.slice(0, 10).map(function (x) {
       return '<tr><td><b>' + hx(x.ad) + '</b>' + (x.okunmamis ? ' <span class="msj-say">' + x.okunmamis + ' yeni</span>' : '') +
-        '<br><small>' + hx(x.sube_ad || '') + '</small></td><td><small>' + (x.son_yon === 'ogt' ? 'Sen: ' : '') + hx(String(x.son_metin || '').slice(0, 70)) +
+        '<br><small>' + hx(x.sube_ad || '') + '</small></td><td><small>' + (x.son_yon === 'ogt' ? 'Sen: ' : '') + hx(String(x.son_metin || '').replace(/📎 sesli-mesaj-\d+sn\.\w+/, '🎤 Sesli mesaj').slice(0, 70)) +
         '</small></td><td class="act"><a class="btn' + (x.okunmamis ? ' primary' : '') + '" href="' + git(x) + '">Aç</a></td></tr>';
     }).join('');
     return '<section class="pkart"><h2>Öğrenci mesajları' + (top ? ' <span class="msj-say">' + top + ' yeni</span>' : '') + '</h2>' +
