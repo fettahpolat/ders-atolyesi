@@ -32,6 +32,15 @@ def esc(s): return html.escape(str(s), quote=False)
 def search_meta(text):
     return f'<meta name="claude:search" content="{html.escape(text)}">'
 
+SITE_KOK = "https://fettahpolat.dev/ders-atolyesi/"
+
+def standart_adres(ad, icerik):
+    """Google'a sayfanin asil adresini bildirir (canonical). noindex sayfalara eklenmez."""
+    if '<meta name="robots" content="noindex' in icerik:
+        return icerik
+    adres = SITE_KOK + ("" if ad == "index.html" else ad)
+    return icerik.replace("</title>", f'</title>\n<link rel="canonical" href="{adres}">', 1)
+
 def slug(s):
     s = s.lower()
     for a, b in zip("çğıöşü", "cgiosu"): s = s.replace(a, b)
@@ -2748,7 +2757,7 @@ def main():
         c = files[name]
         for v in varliklar:
             c = re.sub(r'((?:href|src)="(?:\.\./)*' + re.escape(v) + r')"', lambda m: m.group(1) + "?v=" + surum(v) + '"', c)
-        files[name] = c
+        files[name] = standart_adres(name, c)
     for name, content in files.items():
         os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
