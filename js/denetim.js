@@ -8,6 +8,7 @@
 
 function initDenetim() {
   var kok = document.getElementById('dn'), yuk = document.getElementById('dn-yuk');
+  var YON = false; // öğretmen ekleyip düzenleyebilir mi (düğmeler panele götürür)
   var sb, S = { kurum: '', ogretmen: '', ogrenci: '', kurumlar: [], ogretmenler: [], detay: null, ogr: null, sube: '' };
   var DURUM = { var: 'Var', yok: 'Yok', gec: 'Geç', izinli: 'İzinli' };
   var SEV = ['', 'Gelişiyor', 'Bildi', 'Çok iyi'];
@@ -35,6 +36,7 @@ function initDenetim() {
     if (!P || P.durum !== 'aktif' || !daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet'])) {
       bilgi('Bu sayfa zümre başkanı, kurum yöneticisi ve koordinatör içindir.'); return;
     }
+    YON = daHerhangi(P, ['uye_onayla', 'yetki_yonet']);
     return rpc('yon_kurumlar').then(function (k) {
       S.kurumlar = k || [];
       adresOku();
@@ -61,7 +63,7 @@ function initDenetim() {
     return '<nav class="dn-yol">' + p.join(' <span aria-hidden="true">›</span> ') + '</nav>';
   }
   function ciz() {
-    var h = '<section class="pkart"><h1>Öğretmenler</h1>' + yol() +
+    var h = '<section class="pkart"><div class="pbas"><h1>Öğretmenler</h1><span style="flex:1"></span>' + (YON ? '<a class="btn" href="panel.html?bolum=ogretmenler-ve-yetkiler">Öğretmen ekle, düzenle, sil</a>' : '') + '</div>' + yol() +
       '<p class="note">Salt okunur denetim. Öğrenci–öğretmen mesajları gizlidir; yalnız şubenin öğretmeni görür.</p></section>';
     if (S.ogr) h += ogrenciHtml(S.ogr);
     else if (S.detay) h += ogretmenHtml(S.detay);
@@ -87,7 +89,8 @@ function initDenetim() {
   }
   function ogretmenHtml(d) {
     var o = d.ogretmen || {}, sl = d.subeler || [];
-    var h = '<section class="pkart"><div class="pbas"><h2>' + hx(o.ad) + '</h2>' + (o.unvan ? '<span class="rozet">' + hx(o.unvan) + '</span>' : '') + '</div>' +
+    var h = '<section class="pkart"><div class="pbas"><h2>' + hx(o.ad) + '</h2>' + (o.unvan ? '<span class="rozet">' + hx(o.unvan) + '</span>' : '') +
+      (YON ? '<span style="flex:1"></span><a class="btn" href="panel.html?bolum=ogretmenler-ve-yetkiler&amp;ogretmen=' + encodeURIComponent(S.ogretmen) + '">Düzenle</a>' : '') + '</div>' +
       (d.ders_secimleri && d.ders_secimleri.length ? '<p class="note">Ders seçimleri: ' + d.ders_secimleri.map(function (x) {
         return hx(x.ders) + ' (' + hx(x.durum === 'onayli' ? 'onaylı' : x.durum) + ')'; }).join(', ') + '</p>' : '') +
       (sl.length > 1 ? '<div class="dn-sekmeler">' + sl.map(function (s) {
