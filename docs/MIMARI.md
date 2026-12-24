@@ -2318,7 +2318,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-24** · Yarışma takvimi sayfası, 65 yarışma, uygunluk, takip/gizle, zilde yaklaşan son günler (6.37, SQL 52).
+- **2026-12-24** · Yarışma takvimi sayfası, 67 yarışma, uygunluk, takip/gizle, zilde yaklaşan son günler (6.37, SQL 52).
 - **2026-12-24** · **Öğrenci listesi ve Yarışmalar** (Fettah'ın isteği; `supabase/51_sinif_ve_yarisma.sql`, `js/yarisma.js`): öğrenciler yaşa, okul
   sınıfına, şubeye göre; yarışma, takım, öğrenci ekleme (6.36). `js/odev.js`: yorum satırına karışan ders ve kurum adları geri geldi.
 - **2026-12-24** · **Sınıflarım: hızlı düğmeler ve Giriş kartları ekranı** (Fettah'ın isteği; `js/sinif.js`, `js/hesap.js`, `css/site.css`):
