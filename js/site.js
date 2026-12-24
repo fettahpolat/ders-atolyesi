@@ -724,7 +724,7 @@ function daYanSayGetir() {
         var e = document.querySelector('#yan-pm .yan-say'), n = !r.error && typeof r.data === 'number' ? r.data : 0;
         if (e) { e.textContent = n > 99 ? '99+' : String(n || ''); e.hidden = !n; }
       }, function () {});
-      return Promise.all(DA_ZIL_ISTEK.map(function (t) { // onay bekleyen istekler (36 örnek dosya, 37 proje ortağı)
+      return Promise.all(DA_ZIL_ISTEK.map(function (t) { // onay bekleyen istekler (36 örnek dosya, 37 proje ortağı, 45 silme)
         return t.yok ? null : sb.rpc(t.rpc).then(function (r) {
           t.n = !r.error && typeof r.data === 'number' ? r.data : 0;
           if (r.error && r.error.code === 'PGRST202') t.yok = true;
@@ -749,7 +749,8 @@ var DA_ZIL = { ozet: null, n: 0, baslik: '' };
 /* Mesaj dışında zile düşen, öğretmenin yanıtlayacağı istekler (mesajlar.html üstündeki kutular). yok: SQL'i canlı değil */
 var DA_ZIL_ISTEK = [
   { kod: 'ornek', rpc: 'ogt_ornek_sayi', n: 0, ad: 'Örnek dosya indirme isteği', alt: 'Öğrencilerin izin bekliyor' },
-  { kod: 'ortak', rpc: 'ogt_ortak_sayi', n: 0, ad: 'Arkadaşla yapılan proje', alt: 'Öğrencilerin onay bekliyor' }
+  { kod: 'ortak', rpc: 'ogt_ortak_sayi', n: 0, ad: 'Arkadaşla yapılan proje', alt: 'Öğrencilerin onay bekliyor' },
+  { kod: 'silme', rpc: 'ogt_silme_sayi', n: 0, ad: 'Ortak projeyi silme isteği', alt: 'Öğrencilerin izin bekliyor' }
 ];
 function daZilIstekSay() { return DA_ZIL_ISTEK.reduce(function (t, x) { return t + x.n; }, 0); }
 function daZilKur() {
