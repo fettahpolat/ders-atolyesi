@@ -1950,6 +1950,11 @@ def build_oyunlar():
     return _hesap_sayfa("Oyun atölyesi", [("Oyunlar", None)], "oy", "oyun.js", "initOyunlar",
         ek_js='<script src="js/oyun-motor.js"></script>').replace("</head>", '<link rel="stylesheet" href="css/oyun.css">\n</head>', 1)
 
+def build_satranc():
+    """Satranç: aynı sınıftan iki öğrenci iki ekranda, ya da aynı ekranda iki kişi (js/satranc.js, SQL 49, 6.44)."""
+    return _hesap_sayfa("Satranç", [("Oyunlar", "oyunlar.html"), ("Satranç", None)], "st", "satranc.js", "initSatranc").replace(
+        "</head>", '<link rel="stylesheet" href="css/satranc.css">\n</head>', 1)
+
 def build_dersplan():
     """Ogretmenin dersi: akademik takvime gore bu hafta, anlatma gunu, gelecek hafta, donem takvimi (js/plan.js)."""
     body = f"""{header(0, [("Derslerim", "dersplan.html"), ("Ders planı", None)])}
@@ -2774,6 +2779,7 @@ def main():
     files["kitap.html"] = build_kitap()
     files["klavye.json"] = json.dumps(klavye_data.kutuphane(), ensure_ascii=False, separators=(",", ":"))
     files["oyunlar.html"] = build_oyunlar()
+    files["satranc.html"] = build_satranc()
     files["oyunlar.json"] = json.dumps(oyun_data.oyunlar(), ensure_ascii=False, separators=(",", ":"))
     files["subeler.html"] = build_subeler()
     files["dersplan.html"] = build_dersplan()
@@ -2800,7 +2806,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "css/satranc.css", "js/satranc.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

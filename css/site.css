@@ -2270,3 +2270,16 @@ a.mf-cip{text-decoration:none}
 .dr-t-ic.kapak{text-align:center;background:var(--acs)}
 @media (max-width:640px){.dr-t-ust,.dr-t-alt{padding:10px 14px}.dr-liste li{gap:8px}}
 @media (max-width:640px){.mf-yap .mf-c-arac{display:none}}
+
+/* Sol menü: açılır başlıklar (js/site.js daYanCiz grup) */
+.yan-nav .yan-grup{margin-top:2px}
+.yan-bas{font-weight:600}
+.yan-bas .yan-ok{font-style:normal;font-size:12px;opacity:.8;transition:transform .15s}
+.yan-ak.acik .yan-ok{transform:rotate(180deg)}
+.yan-ak.icinde:not(.acik)>.yan-bas{background:rgba(255,255,255,.07);color:#fff}
+.yan-ic{margin:2px 0 8px 18px;padding-left:6px;border-left:2px solid rgba(255,255,255,.14)}
+.yan-bas:focus-visible,.yan-ic .yan-oge:focus-visible{outline:2px solid #8ec1f5;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.yan-bas .yan-ok{transition:none}}
+/* Satranç çağrısı haberi (js/site.js daSatrancCagri) */
+.st-haber{position:fixed;right:16px;bottom:16px;z-index:60;max-width:min(360px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line2);border-left:6px solid #15803d;border-radius:10px;box-shadow:0 8px 30px rgba(15,27,45,.22);padding:14px 16px;display:grid;gap:10px}
+@media print{.st-haber{display:none}}

@@ -136,6 +136,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/45_ortak_duzenle_sil.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak projeyi iki öğrenci de düzenler; silmek öğretmen izniyle: `proje_silme_istekleri` tablosu ve RPC'leri, `ogrenci_projeleri.surum` ve `duzenleyen` (6.26). 09, 37 ya da 44 yeniden çalışırsa ardından bu da çalışmalı |
 | `supabase/47_sohbet_ses_oturum.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Açık oturumu kapatma, sesli mesaj ve arama, küfür filtresi, sohbet yasağı (6.33). 14, 24 ya da 29 yeniden çalışırsa ardından 47 de çalışmalı |
 | `supabase/48_yeni_ders.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Panelden yeni ders ve sıfırdan müfredat (6.18.2). `kaynak_ogrenciye_acik` (33) genişler; 33 yeniden çalışırsa ardından 48 de çalışmalı |
+| `supabase/49_satranc.sql` | **Canlıda değil** (Fettah'ın onayını bekliyor). Satranç (6.44): `satranc_oyunlari`, `satranc_salon`, kural motoru, RPC'ler; `ogr_nabiz` (29) yanıtına `satranc` eklenir. 29 yeniden çalışırsa ardından 49 da çalışmalı |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -148,6 +149,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/43_calisma_sekli.sql` | Canlıda (2026-12-24). `idari_ogretmenler.calisma` (`tam`/`part`, boş = seçilmedi); `idari_ad_tasi` ad değişince ve birleşince korur (6.31) |
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
+| `js/satranc.js`, `css/satranc.css` | Satranç sayfası (`satranc.html`): kural motoru `daSatranc`, iki ekranda canlı oyun, aynı ekranda iki kişi, öğretmenin izlemesi (6.44) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
@@ -698,6 +700,7 @@ kurum olayı girilir.
 | `takip.html?kurum=&sube=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Ders takibi: kurumun şubeleri (öğretmen, ders, işlenen ders ve saat, konu, plan geride/ileride, katılım, öğrenci/kontenjan, yedek, ödev, sınav); şube ayrıntısı (konular ve kazanımlar, öğrenciler, ödevler, sınavlar, yedek liste) (6.15) |
 | `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
 | `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
+| `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla iki ekranda oynar; personel kendi gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44) |
 | `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
 | `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
@@ -1459,6 +1462,12 @@ adım adım öğrenci sayfası bu işin dışında.
   Okunmamış mesaj sayısı `daYanSayGetir` ile (öğretmen `ogt_mesaj_ozet`,
   öğrenci `ogr_mesaj_okunmamis`); aynı sayı üst çubuktaki zilde (6.7). Çıkış menünün altındadır.
   Telefonda (≤900 px) menü gizlenir, üst çubuktaki ⋮ ile kayarak açılır.
+- **Açılır başlıklar** (2026-12-24, Fettah: "sol menüde açılı menü yap"; `daYanCiz` `grup`): bağlantılar başlıkların içindedir, bir
+  anda tek başlık açık durur, bulunulan sayfanın başlığı açık gelir. Kapalı başlık içindeki okunmamış toplamını gösterir
+  (`daYanTopla`). İçinde tek bağlantı kalan başlık çizilmez, bağlantı doğrudan görünür. Bu düzen yukarıdaki eski sıraların yerine geçer:
+  - Öğretmen: Ana sayfa, Panel · Ders ve müfredat · Sınıf · Uygulamalar · Oyunlar · İletişim · Rolüm
+  - Yönetim: Ana sayfa, Yönetim paneli (zümre başkanında İdari işler) · Müfredat · Kurum ve kadro · Takip · İletişim · Rolüm
+  - Öğrenci: Ana sayfa · Derslerim · Çalışmalarım · Oyunlar · İletişim
 - **Menüyü aç/kapat** (2026-12-23, Fettah: "sol menü açılıp kapanmayı da ekle"; `daYanAcKapa`, `daYanDurum`): üst çubuğun
   solundaki ⋮ bilgisayarda da var. Geniş ekranda (≥901 px) `body.yan-kapali` menüyü tamamen gizler; düğme
   "⋮ Menü" yazısıyla kalır, logo ve site adı üst çubuğa gelir, içerik boşalan yeri kullanır. **Her sayfa menü kapalı
@@ -2121,6 +2130,22 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - Kapı yalnız tarayıcıdadır (HTML herkese açık depodadır): bu sayfalara kişisel ya da gizli bilgi, kitapçıklardan
   aynen alınmış metin konmaz. Sayfalarda `noindex` vardır.
 
+### 6.44 Satranç (49, `satranc.html`, `js/satranc.js`, 2026-12-24)
+
+Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
+
+- **Akış**: öğrenci sınıf arkadaşını çağırır (5 dakika geçerli), o kabul edince oyun başlar; renkler rastgeledir. Karşılıklı çağrı
+  oyunu hemen başlatır. Öğrencinin aynı anda tek oyunu olur; 45 dakika hamlesiz oyun yarıda kalmış sayılır. Çağrı başka
+  sayfadaki öğrenciye `ogr_nabiz` ile duyurulur (`daSatrancCagri`, en geç 1 dakikada).
+- **Güven sınırı**: kuralı sunucu denetler (`satranc_oyna`): hamle, sıra, rok, geçerken alma, terfi, mat, pat, üç tekrar,
+  50 hamle, yetersiz taş. Tarayıcıdaki `daSatranc` yalnız gösterim içindir; ikisi birlikte değişir. Tablolar dışarı kapalıdır.
+- **Eşleşme**: yoklamayla (rakip sırasında 1,8 sn, kendi sırasında 4 sn, salonda 3,5 sn). Sekme arkadayken durur. Aynı `surum`
+  gelirse sunucu yalnız `rakip_burada` döner.
+- Sıralama, puan, yazışma yok. Öğretmen (`subeyi_gorur_mu`) son 24 saatin oyunlarını izler. Modül `satranc` panelden kapatılır.
+- **Aynı ekranda iki kişi**: girişsiz, `localStorage.da_satranc_yerel`; hamle geri alınabilir.
+- Deneme: SQL ve JS motoru python-chess ile 2075 konum ve 80 tam oyunda aynı; RPC akışı 40 kontrol (yerel Postgres, temel
+  tablolar taklit); iki tarayıcıyla uçtan uca oyun. Gerçek öğrenci hesabıyla denenmedi.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -2226,6 +2251,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-24** · **Satranç ve açılır sol menü** (Fettah'ın isteği; `supabase/49_satranc.sql`, `js/satranc.js`, `js/site.js`): aynı
+  sınıftan iki öğrenci iki ekranda oynar (6.44); sol menü açılır başlıklarla düzenlendi (6.10).
 - **2026-12-24** · **Panelden yeni ders ve sıfırdan müfredat** (Fettah'ın isteği; `supabase/48_yeni_ders.sql` canlıda, `js/mufredat.js`, `js/ders.js`, `ders.html`):
   zümre başkanı ders ekler, konularını tek tek ya da toplu yazar, yayına alır, öğretmene verir (6.18.2).
 - **2026-12-24** · **Hak notu ve lisans listesi** (Fettah'ın isteği; `LICENSE`, `lisanslar.html`, `scratch3/LICENSE`): tüm hakları saklı notu,
