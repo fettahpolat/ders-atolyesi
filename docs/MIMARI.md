@@ -137,7 +137,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/47_sohbet_ses_oturum.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Açık oturumu kapatma, sesli mesaj ve arama, küfür filtresi, sohbet yasağı (6.33). 14, 24 ya da 29 yeniden çalışırsa ardından 47 de çalışmalı |
 | `supabase/48_yeni_ders.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Panelden yeni ders ve sıfırdan müfredat (6.18.2). `kaynak_ogrenciye_acik` (33) genişler; 33 yeniden çalışırsa ardından 48 de çalışmalı |
 | `supabase/49_satranc.sql` | Canlıda (2026-12-24, iki parça: `49_satranc_1`, `49_satranc_2`). Satranç (6.44): `satranc_oyunlari`, `satranc_salon`, kural motoru, RPC'ler; `ogr_nabiz` (29) yanıtına `satranc` eklenir. 29 yeniden çalışırsa ardından 49 da çalışmalı |
-| `supabase/50_ogretmen_kurum.sql` | **Onay bekliyor.** Öğretmen kurumunu kendi seçer, zümre başkanı onaylar (6.35): `kurum_istekleri`, `kurumlarim`, `kurumlarimi_sec`, `kurum_istekleri_bekleyen`, `kurum_istek_sayi`, `kurum_istek_karar`; üyelik eklenince isteği kapatan tetikleyici. Var olan üyeliklere dokunmaz. |
+| `supabase/50_ogretmen_kurum.sql` | Canlıda (2026-12-24, migration `50_ogretmen_kurum`). Öğretmen kurumunu kendi seçer, zümre başkanı onaylar (6.35): `kurum_istekleri`, `kurumlarim`, `kurumlarimi_sec`, `kurum_istekleri_bekleyen`, `kurum_istek_sayi`, `kurum_istek_karar`; üyelik eklenince isteği kapatan tetikleyici. Var olan üyeliklere dokunmaz. |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -2272,7 +2272,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-24** · **Öğretmen kurumunu kendi seçer** (Fettah'ın isteği; `supabase/50_ogretmen_kurum.sql` onay bekliyor, `js/site.js`, `js/hesap.js`):
+- **2026-12-24** · **Öğretmen kurumunu kendi seçer** (Fettah'ın isteği; `supabase/50_ogretmen_kurum.sql` canlıda, `js/site.js`, `js/hesap.js`):
   ilk girişte kurum sorusu, zümre başkanı onayı, sol menüde tek kurum seçici (6.35).
 - **2026-12-24** · **Satranç ve açılır sol menü** (Fettah'ın isteği; `supabase/49_satranc.sql`, `js/satranc.js`, `js/site.js`): aynı
   sınıftan iki öğrenci iki ekranda oynar (6.44); sol menü açılır başlıklarla düzenlendi (6.10).
