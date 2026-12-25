@@ -132,10 +132,11 @@ function initYarismaTakvimi() {
 
   /* ---------- Tek yarışma */
   function detay(y) {
-    var t = takip[y.kod], bil = [['Kimler katılır', y.kimler], ['Takım', y.takim], ['Ücret', y.ucret || 'Bulunamadı; başvurmadan önce sor'], ['Malzeme', y.malzeme], ['Kategoriler', y.kategori], ['Nasıl ilerliyor', y.surec], ['Ödül', y.odul], ['Düzenleyen', y.duzenleyen], ['Yer', [y.yer, y.kapsam].filter(Boolean).join(' · ')], ['Geçen sezon', y.gecen]].filter(function (x) { return x[1]; });
+    var t = takip[y.kod], bil = [['Kimler katılır', y.kimler], ['Takım', y.takim], ['Ücret', y.ucret || 'Bulunamadı; başvurmadan önce sor'], ['Malzeme', y.malzeme], ['Kategoriler', y.kategori], ['Nasıl ilerliyor', y.surec], ['Ödül', y.odul], ['Düzenleyen', y.duzenleyen], ['Ev sahibi', y.ev], ['Yer', [y.yer, y.kapsam].filter(Boolean).join(' · ')], ['Geçen sezon', y.gecen], ['Dikkat', y.dikkat], ['İletişim', y.ilet]].filter(function (x) { return x[1]; });
     var bag = (y.belge || []).slice(); if (y.bag && !bag.some(function (b) { return b[1] === y.bag; })) bag.unshift(['Yarışma sayfası', y.bag]);
     return '<p><button type="button" class="btn" data-a="geri">← Takvim</button></p><section class="pkart"><div class="yt-rz">' + uygunR(y) + '<span class="rozet">' + durumAd(y) + '</span>' + (y.bedava ? '<span class="rozet">Ücretsiz</span>' : '') + '</div><h1 class="yt-ad">' + hx(y.ad) + '</h1>' +
       '<p class="yt-neden ' + y.uygun + '"><b>' + UYGUN[y.uygun][0] + '.</b> ' + hx(y.neden) + '</p>' +
+      (y.sor ? '<div class="yt-sor"><b>Başvurmadan önce sor</b><ul>' + y.sor.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + '</ul></div>' : '') +
       '<div class="ad-duzen">' + (y.bag ? '<a class="btn primary" href="' + hx(y.bag) + '" target="_blank" rel="noopener noreferrer">Yarışmanın sayfasını aç</a>' : '') +
       (veri ? (bagli[y.kod] ? '<a class="btn" href="yarismalar.html?y=' + bagli[y.kod] + '">Takımlarımızı aç</a>' : T.acar && y.uygun !== 'kapali' ? '<button type="button" class="btn" data-a="takim">Takım kur</button>' : '') +
         '<button type="button" class="btn" data-karar="takip" aria-pressed="' + (t === 'takip') + '">' + (t === 'takip' ? 'Takibi bırak' : 'Takip et') + '</button><button type="button" class="btn" data-karar="gizle" aria-pressed="' + (t === 'gizle') + '">' + (t === 'gizle' ? 'Yeniden göster' : 'Gizle') + '</button>' : '') + '</div>' +
@@ -143,7 +144,7 @@ function initYarismaTakvimi() {
       '<section class="pkart"><h2 class="yt-b">Tarihler</h2>' + ((y.tarih || []).length ? '<ul class="yt-tarih">' + y.tarih.map(function (e) {
         var gec = (e.b || e.t) < BUGUN;
         return '<li' + (gec ? ' class="gec"' : '') + '><b>' + aralik(e) + '</b><span><em class="yt-tur ' + e.tur + '">' + hx(e.ad) + '</em>' + hx([e.n, e.yer].filter(Boolean).join(' · ')) + '</span><small>' + (gec ? 'geçti' : e.t <= BUGUN && e.b ? (e.tur === 'gun' ? 'sürüyor' : kalan(e.b)) : kalan(e.t)) + '</small></li>'; }).join('') + '</ul>' : '<p class="pbos">Bu sezonun tarihi açıklanmadı.</p>') + '</section>' +
-      '<section class="pkart"><h2 class="yt-b">Bilgiler</h2><dl class="yt-bilgi">' + bil.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + hx(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<section class="pkart"><h2 class="yt-b">Bilgiler</h2><dl class="yt-bilgi">' + bil.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + hx(x[1]).replace(/[\w.+-]+@[\w.-]+\w/g, '<a href="mailto:$&">$&</a>') + '</dd></div>'; }).join('') + '</dl>' +
       (bag.length ? '<h2 class="yt-b" style="margin-top:20px">Kaynaklar</h2><ul class="yt-bag">' + bag.map(function (b) { return '<li><a href="' + hx(b[1]) + '" target="_blank" rel="noopener noreferrer">' + hx(b[0]) + '</a></li>'; }).join('') + '</ul>' : '') +
       '<p class="note" style="margin:12px 0 0">' + KAYNAK[y.kaynak] + '. Son kontrol: ' + T.tarih(y.kon) + '.</p></section>';
   }
