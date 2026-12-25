@@ -1,0 +1,81 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Ek etkinlik kâğıtları</title>
+<!-- Müfredatta adı geçen ama kitapçıkta olmayan beş kâğıt. uret.js her .s bölümünün resmini çeker, data-* taşıyan ögelerin yerini okur:
+ data-k kart (data-ad, data-tip), data-y yapıştırma yeri (değeri: doğru kartların data-k'sı), data-t yazı (doğru cevap), data-m işaret (küme:doğru mu) -->
+<style>
+@font-face{font-family:Nun;font-weight:400 700;src:url(../kitap/lib/nunito-latin-500-normal.woff2);unicode-range:U+0-FF,U+2010-2027}@font-face{font-family:Nun;font-weight:400 700;src:url(../kitap/lib/nunito-latin-ext-500-normal.woff2);unicode-range:U+100-24F}@font-face{font-family:Nun;font-weight:800 900;src:url(../kitap/lib/nunito-latin-800-normal.woff2);unicode-range:U+0-FF,U+2010-2027}@font-face{font-family:Nun;font-weight:800 900;src:url(../kitap/lib/nunito-latin-ext-800-normal.woff2);unicode-range:U+100-24F}
+*{box-sizing:border-box;margin:0}body{font:11px/1.45 Nun,Nunito,"DejaVu Sans","Noto Color Emoji",sans-serif;color:#1e293b;background:#ccc}
+.s{width:595px;background:#fbfdff;padding:0 0 14px;position:relative;margin-bottom:20px}
+.ic{padding:0 26px}.b{background:var(--r);color:#fff;padding:16px 26px 14px;display:flex;justify-content:space-between;align-items:center}
+.b h1{font-size:20px;line-height:1.2}.b p{opacity:.9}.b i{background:#ffb020;color:#3a2200;border-radius:6px;padding:5px 9px;font-style:normal;font-weight:800;white-space:nowrap}
+.ad{display:flex;gap:14px;border:1.5px solid #dbe3ec;border-radius:8px;background:#fff;padding:8px 12px;margin:10px 0;font-weight:800;align-items:center}
+.ad span{border-bottom:1.5px dotted #8aa;height:14px;display:inline-block;margin-left:4px;vertical-align:-3px}
+.y{border-left:5px solid var(--r);background:var(--a);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0}
+h2{font-size:13px;color:var(--r);margin:12px 0 6px}.kutu{border:1.5px solid #cfd9e4;border-radius:10px;background:#fff;padding:10px 12px}
+.yer{border:2px dashed var(--r);border-radius:8px;background:var(--a);display:flex;align-items:center;justify-content:center;color:#7b8794;text-align:center}
+.kart{border:2px dashed #d0342c;border-radius:8px;background:#fff;text-align:center;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kes{border-top:2px dashed #d0342c;text-align:center;color:#d0342c;font-weight:800;margin:14px 0 8px;height:9px}.kes b{background:#fbfdff;position:relative;top:-9px;padding:0 8px}
+.ciz{border:2px dashed #9fb0c0;border-radius:8px;background:#fff}b,h1,h2{font-weight:800}.g{display:grid;gap:8px}.sat{border-bottom:1.5px dotted #8aa;height:17px}
+.h{display:inline-block;width:19px;height:22px;border:1.5px solid #9fb0c0;border-radius:4px;background:#fff;margin:0 1px;text-align:center;font-weight:800;line-height:19px}
+.kut{display:inline-block;width:10px;height:10px;border:1.6px solid #475569;border-radius:3px;vertical-align:-1px;margin-right:4px}
+</style>
+<section class="s" id="e2-2" data-kod="2-2" data-o="2" data-ad="Arkadaşına Çizdir" data-ipucu="Kapağı yalnız talimat veren açar. Çizen, resmi görmeden kalemle çizer." style="--r:#c2510c;--a:#fff4e8">
+<div class="b"><div><h1>🗣️ ARKADAŞINA ÇİZDİR</h1><p>Hassas talimat verme etkinliği</p></div><i>Süre: 25 dk</i></div><div class="ic">
+<div class="ad">Adı Soyadı:<span data-t data-tur="ad" style="width:170px"></span>Arkadaşım:<span data-t style="width:150px"></span></div>
+<div class="y"><b>Nasıl oynanır?</b> Sırt sırta oturun. <b>A oyuncusu</b> kendi kâğıdında kapağı kaldırır, resme bakar ve talimatları yazıp okur. <b>B oyuncusu</b> kapağı kaldırmaz, yalnız duyduğunu çizer. Sonra yer değiştirin.</div>
+<h2>1. A oyuncusu: talimatlarını sırayla yaz</h2><div class="kutu g" style="gap:5px">
+<div style="display:flex;gap:6px"><b>1.</b><div class="sat" data-t style="flex:1"></div></div><div style="display:flex;gap:6px"><b>2.</b><div class="sat" data-t style="flex:1"></div></div><div style="display:flex;gap:6px"><b>3.</b><div class="sat" data-t style="flex:1"></div></div><div style="display:flex;gap:6px"><b>4.</b><div class="sat" data-t style="flex:1"></div></div><div style="display:flex;gap:6px"><b>5.</b><div class="sat" data-t style="flex:1"></div></div><div style="display:flex;gap:6px"><b>6.</b><div class="sat" data-t style="flex:1"></div></div></div>
+<div class="g" style="grid-template-columns:1fr 1fr;margin-top:4px"><div><h2>2. B oyuncusu: duyduğunu çiz</h2><div class="ciz" style="height:200px"></div></div>
+<div><h2>3. Gizli resim</h2><div style="position:relative;height:200px;border:2px solid #c2510c;border-radius:8px;background:#fff"><svg viewBox="0 0 260 196" width="100%" height="100%"><g fill="none" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"><rect x="50" y="95" width="100" height="75"/><path d="M42 95 100 45l58 50z"/><rect x="90" y="125" width="24" height="45"/><rect x="60" y="108" width="20" height="20"/><circle cx="212" cy="45" r="20"/><path d="M212 12v8M212 70v8M179 45h8M237 45h8M20 170h220"/></g></svg><div data-k="kapak" data-tip="o" data-ad="Kapak: yalnız A oyuncusu kaldırır" style="position:absolute;inset:0"></div></div></div></div>
+<h2>4. Karşılaştırın</h2><div class="kutu">Hangi talimat eksik ya da belirsizdi?<div class="sat" data-t></div><div class="sat" data-t></div></div></div></section>
+
+<section class="s" id="e4-2" data-kod="4-2" data-o="4" data-ad="Süper Kahraman Görevde: Uzay Gemisi" data-ipucu="Büyük görevi 4 alt göreve ayır, kartları sıraya yapıştır, her birini iki küçük adıma böl." style="--r:#4338ca;--a:#eef0ff">
+<div class="b"><div><h1>🚀 SÜPER KAHRAMAN GÖREVDE</h1><p>Problemi parçalara bölme etkinliği</p></div><i>Süre: 25 dk</i></div><div class="ic">
+<div class="ad">Adı Soyadı:<span data-t data-tur="ad" style="width:200px"></span>Sınıfı:<span data-t style="width:70px"></span></div>
+<div class="y"><b>Ana görev: Bir uzay gemisi yapmak!</b> Tek başına çok büyük bir iş. Onu 4 alt göreve ayır, sonra her alt görevi 2 küçük adıma böl.</div>
+<h2>Alt görevler</h2><div class="g" style="grid-template-columns:repeat(4,1fr)">
+<div class="kutu" style="padding:8px"><div class="yer" data-y="govde" style="height:70px">1. alt görev<br>buraya yapıştır</div><div class="sat" data-t></div><div class="sat" data-t></div></div>
+<div class="kutu" style="padding:8px"><div class="yer" data-y="motor" style="height:70px">2. alt görev<br>buraya yapıştır</div><div class="sat" data-t></div><div class="sat" data-t></div></div>
+<div class="kutu" style="padding:8px"><div class="yer" data-y="yakit" style="height:70px">3. alt görev<br>buraya yapıştır</div><div class="sat" data-t></div><div class="sat" data-t></div></div>
+<div class="kutu" style="padding:8px"><div class="yer" data-y="test" style="height:70px">4. alt görev<br>buraya yapıştır</div><div class="sat" data-t></div><div class="sat" data-t></div></div></div>
+<h2>Uzay gemini çiz</h2><div class="ciz" style="height:190px"></div>
+<div class="kes"><b>✂️ BURADAN KES</b></div><div class="g" style="grid-template-columns:repeat(4,1fr)">
+<div class="kart" data-k="yakit" data-ad="Yakıt yükle" style="height:74px"><span style="font-size:26px;line-height:1.3">⛽</span>YAKIT YÜKLE</div><div class="kart" data-k="test" data-ad="Test et" style="height:74px"><span style="font-size:26px;line-height:1.3">🧪</span>TEST ET</div><div class="kart" data-k="govde" data-ad="Gövdeyi yap" style="height:74px"><span style="font-size:26px;line-height:1.3">🛠️</span>GÖVDEYİ YAP</div><div class="kart" data-k="motor" data-ad="Motoru tak" style="height:74px"><span style="font-size:26px;line-height:1.3">🔥</span>MOTORU TAK</div></div>
+<h2>Düşün</h2><div class="kutu">Önce test edip sonra motoru taksaydık ne olurdu?<div class="sat" data-t></div></div></div></section>
+
+<section class="s" id="e5-4" data-kod="5-4" data-o="5" data-ad="Hazine Avcısı Izgarada" data-ipucu="Okları kalemle haritada izle, geldiğin karedeki resmin adını yaz." style="--r:#0f766e;--a:#e9fbf7">
+<div class="b"><div><h1>🗺️ HAZİNE AVCISI IZGARADA</h1><p>Ok dizilimini takip etme etkinliği</p></div><i>Süre: 20 dk</i></div><div class="ic">
+<div class="ad">Adı Soyadı:<span data-t data-tur="ad" style="width:200px"></span>Sınıfı:<span data-t style="width:70px"></span></div>
+<div class="y"><b>Görev:</b> Her aramada <b>A1</b> karesinden başla. Her ok bir kare demek. Vardığın karede hangi resim var?</div>
+<div class="g" style="grid-template-columns:300px 1fr;gap:14px"><div id="harita" class="g" style="gap:0;align-content:start;grid-template-columns:repeat(6,50px)"></div><div class="g" id="aramalar" style="align-content:start"></div></div>
+<h2>Şimdi sen yaz</h2><div class="kutu">Bir hazine seç, A1’den oraya giden ok dizilimini yaz, arkadaşına ver:<div class="g" style="grid-template-columns:repeat(10,1fr);gap:5px;margin-top:6px" id="kendi"></div><div style="margin-top:8px">Arkadaşımın bulduğu hazine: <span data-t class="sat" style="display:inline-block;width:200px;vertical-align:-4px"></span></div></div></div></section>
+
+<section class="s" id="e30-1" data-kod="30-1" data-o="30" data-ad="Sezar Şifre Çarkı" data-ipucu="İç çarkı kes, dış çarkın ortasına yapıştır. Seçip “Döndür”e her basışın çarkı bir harf kaydırır." style="--r:#1d4ed8;--a:#eaf1ff">
+<div class="b"><div><h1>🔐 KENDİ ŞİFRE ÇARKINI YAP</h1><p>Sezar şifrelemesi etkinliği</p></div><i>Süre: 35 dk</i></div><div class="ic">
+<div class="ad">Ajan adı:<span data-t data-tur="ad" style="width:180px"></span>Kaydırma sayım: +<span data-t style="width:50px"></span></div>
+<div class="y"><b>Kural:</b> Çarkı kaydırma sayısı kadar döndür. Dıştaki harfi bul, içindeki harfi yaz. Alfabemiz 29 harfli: kaydırma <b>+3</b> ise <b>A yerine Ç</b>, <b>B yerine D</b> yazılır. Sona gelince başa dön: <b>Z yerine C</b>.</div>
+<div style="display:flex;gap:16px;justify-content:center"><div><h2 style="text-align:center">Dış çark (gerçek harf)</h2><svg id="dis" width="290" height="290" viewBox="-145 -145 290 290"></svg></div><div><h2 style="text-align:center">✂️ İç çark (şifreli harf)</h2><svg id="ic" width="206" height="206" viewBox="-103 -103 206 206"></svg><p style="width:206px;margin-top:8px" class="note">Ok işareti A harfini gösterir. Önce iki çarkın A harfleri üst üste gelir (+0). Her dönüş bir harf kaydırır.</p></div></div>
+<h2>Gizli kelimem</h2><div class="kutu"><div style="display:flex;align-items:center;gap:8px"><b style="width:80px">Gerçek:</b><span class="hs" data-n="12"></span></div><div style="display:flex;align-items:center;gap:8px;margin-top:6px"><b style="width:80px">Şifreli:</b><span class="hs" data-n="12"></span></div></div>
+<h2>Arkadaşımdan gelen şifre</h2><div class="kutu"><div style="display:flex;align-items:center;gap:8px"><b style="width:80px">Şifreli:</b><span class="hs" data-n="12"></span></div><div style="display:flex;align-items:center;gap:8px;margin-top:6px"><b style="width:80px">Çözülmüş:</b><span class="hs" data-n="12"></span></div></div></div></section>
+
+<section class="s" id="e30-2" data-kod="30-2" data-o="30" data-ad="Gizli Ajan Görevde" data-ipucu="Şifreyi çözerken alfabede geriye say: anahtar +3 ise 3 harf geri git." style="--r:#7e22ce;--a:#f7efff">
+<div class="b"><div><h1>🕵️ GİZLİ AJAN GÖREVDE</h1><p>Şifre çözme ve güçlü parola etkinliği</p></div><i>Süre: 25 dk</i></div><div class="ic">
+<div class="ad">Ajan adı:<span data-t data-tur="ad" style="width:200px"></span>Sınıfı:<span data-t style="width:70px"></span></div>
+<div class="y"><b>Görev:</b> Merkezden üç şifreli mesaj geldi. Şifreyi çözmek için alfabede anahtar sayısı kadar <b>geri</b> git.</div>
+<div class="kutu" id="alfa" style="text-align:center;padding:7px 4px"></div><div id="msj"></div>
+<h2>Parolanı koru</h2><div class="kutu"><b>En güçlü parola hangisi? İşaretle.</b><div style="display:flex;justify-content:space-between;margin:6px 0"><span><i class="kut" data-m="1:-"></i>123456</span><span><i class="kut" data-m="1:-"></i>ayse</span><span><i class="kut" data-m="1:+"></i>Kedi7*Bulut!Mavi</span><span><i class="kut" data-m="1:-"></i>parola</span></div>
+<b>Doğru olanları işaretle.</b><div style="margin-top:4px"><i class="kut" data-m="2:+"></i>Parolamı arkadaşımla paylaşmam.</div><div><i class="kut" data-m="3:-"></i>Her yerde aynı parolayı kullanırım.</div><div><i class="kut" data-m="4:+"></i>Tanımadığım bir bağlantıya basmadan büyüklerime sorarım.</div>
+<div style="margin-top:6px">Güçlü bir parola için kendi kuralımı yazıyorum:<div class="sat" data-t></div></div></div></div></section>
+<script>
+var A='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'.split(''),$=function(q){return document.querySelector(q)};
+var H=['🌳 ağaç','⭐ yıldız','🐟 balık','💎 elmas','🌵 kaktüs','🏝️ ada', '🐢 kaplumbağa','🍎 elma','🔑 anahtar','🌋 yanardağ','🐙 ahtapot','🎈 balon', '⚓ çapa','🍄 mantar','🦜 papağan','🪙 altın','🐚 deniz kabuğu','🌙 ay', '🍌 muz','🦀 yengeç','⛺ çadır','🐘 fil','🌈 gökkuşağı','🚤 tekne', '🐝 arı','🥥 hindistan cevizi','🔔 zil','🦋 kelebek','🍓 çilek','👑 taç', '🚩 başlangıç','🐌 salyangoz','🌻 ayçiçeği','🐸 kurbağa','🍉 karpuz','🎩 şapka'];
+H.forEach(function(h,i){var d=document.createElement('div');d.style.cssText='height:50px;border:1px solid #94a3b8;background:#fff;text-align:center;font-size:22px;line-height:1.2;'+(i==30?'background:#dcfce7':'');d.innerHTML='<small style="display:block;font-size:7px;color:#94a3b8;text-align:left;padding-left:3px">'+'ABCDEF'[i%6]+(6-Math.floor(i/6))+'</small>'+h.split(' ')[0];$('#harita').appendChild(d)});
+['▶ ▶ ▲ ▶ ▼','▲ ▲ ▶ ▶ ▲','▶ ▲ ▲ ▲ ▲ ▶ ▶','▲ ▶ ▶ ▶ ▶ ▼ ▶','▶ ▶ ▶ ▲ ▲ ▲ ◀ ▼'].forEach(function(o,i){var x=0,y=5;o.split(' ').forEach(function(c){x+=c=='▶'?1:c=='◀'?-1:0;y+=c=='▼'?1:c=='▲'?-1:0});var s=H[y*6+x].split(' ').slice(1).join(' ');
+ $('#aramalar').innerHTML+='<div class="kutu" style="padding:6px 10px"><b>'+(i+1)+'. arama</b><div style="font-size:15px;color:#0f766e;letter-spacing:2px">'+o+'</div><div class="sat" data-t="'+s+'"></div></div>'});
+for(var i=0;i<10;i++)$('#kendi').innerHTML+='<div class="yer" data-t style="height:26px"></div>';
+function cark(q,r1,r2,rk,kes){var h='<circle r="'+r1+'" fill="'+(kes?'#fff7e6':'#eaf1ff')+'" stroke="'+(kes?'#d0342c':'#1d4ed8')+'" stroke-width="2" '+(kes?'stroke-dasharray="5 4"':'')+'/><circle r="'+r2+'" fill="#fff" stroke="#94a3b8"/>';A.forEach(function(c,i){var a=i*360/29;h+='<g transform="rotate('+a+')"><line y1="'+-r2+'" y2="'+-r1+'" x1="0" x2="0" transform="rotate('+180/29+')" stroke="#94a3b8"/><text y="'+-rk+'" text-anchor="middle" font-weight="800" font-size="'+(kes?13:15)+'" fill="'+(kes?'#b45309':'#1e3a8a')+'">'+c+'</text></g>'});h+=kes?'<path d="M0 -62l7 12h-14z" fill="#d0342c"/><circle r="4" fill="#475569"/>':'<circle r="4" fill="#94a3b8"/>';$(q).innerHTML=h}
+cark('#dis',143,103,117,0);cark('#ic',101,72,81,1);
+document.querySelectorAll('.hs').forEach(function(e){for(var i=0;i<+e.dataset.n;i++)e.innerHTML+='<span class="h" data-t style="width:31px;height:26px"></span>'});
+$('#alfa').innerHTML=A.map(function(c,i){return '<span style="display:inline-block;width:17.6px;font-weight:800">'+c+'<small style="display:block;font-size:6.5px;color:#64748b">'+(i+1)+'</small></span>'}).join('');
+[['ŞİFRENİ PAYLAŞMA',3],['GÜVENLİ OL',1],['KODU ÇÖZDÜN AJAN',5]].forEach(function(m,i){var g=m[0].split(''),h='<h2>'+(i+1)+'. mesaj <span style="background:#7e22ce;color:#fff;border-radius:6px;padding:1px 7px">Anahtar +'+m[1]+'</span></h2><div class="kutu"><div>';
+ g.forEach(function(c){h+=c==' '?'<span style="display:inline-block;width:12px"></span>':'<span class="h" style="width:26px;background:#f7efff">'+A[(A.indexOf(c)+m[1])%29]+'</span>'});h+='</div><div style="margin-top:5px">';g.forEach(function(c){h+=c==' '?'<span style="display:inline-block;width:12px"></span>':'<span class="h" style="width:26px" data-t="'+c+'"></span>'});$('#msj').innerHTML+=h+'</div></div>'});
+</script></html>

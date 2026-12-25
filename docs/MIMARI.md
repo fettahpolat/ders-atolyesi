@@ -142,6 +142,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`) ve Yarışmalar (`yarismalar.html`) (6.36) |
 | `supabase/52_yarisma_takvimi.sql` | **Canlıda (2026-12-24).** Tablo `yarisma_takip` (kişinin takip ettiği ya da gizlediği yarışma), sütun `yarismalar.katalog_kod`. Mevcut satır ve kural değişmez (6.37) |
 | `supabase/53_ders_kurum_turu.sql` | **Canlıda (2026-12-25).** `dersler.kurum_turu`; işlevler `ders_turu_uyar`, `ders_bana_acik`, `ders_turu_ayarla`; `ders_oku`, `oturum_oku`, `modul_oku`, `secim_ekle` kuralları ve `mufredat_kapsam`, `dersi_veriyor_mu` daralır; şube ve kurum müfredatında ders/kurum türü denetimi. Kayıt silmez (6.38) |
+| `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders taslak kalır. Kayıt silmez (6.39) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
@@ -2201,6 +2202,17 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - Durağan "Bu hafta" kartları (`week_cards`, `week_banner`) girişli kişide gizlenir; bir şubeye bağlı değildirler.
 - Deneme (2026-12-25): yerel Postgres 16'da 01–53, 53 iki kez; beş öğretmen türü ve ziyaretçi. Ekranda sahte veriyle 1366 ve 360 px: Bilgi Evi, Çocuk Üniversitesi, iki kurum, kurumsuz öğretmen, zümre başkanı, iki öğrenci, ziyaretçi. Gerçek hesapla denenmedi.
 
+### 6.39 İşlem ve Algoritma dersi ve ekranda yapılan çalışma kâğıtları (54, `js/etkinlik.js`)
+**Mantık.** Kâğıt tek resimdir. Üstüne aynı ölçüyle görünmez parçalar oturur: kart (K), yapıştırma yeri (Y), yazı (T), işaret (M), boya karesi (P), çizgi eşi (L), yön haritası (R). Öğrenci çıktıda ne yapıyorsa ekranda onu yapar.
+- **Sayfalar:** konu sayfasında (`ders.html`) "Çalışma kâğıtların" kutusu; kâğıt `etkinlik.html?k=<konu kodu>&e=<kâğıt>`. 32 oturum, 67 kâğıt: 62'si kitapçıktan, 5'i (2-2, 4-2, 5-4, 30-1, 30-2) kitapçıkta sayfası olmadığı için hazırlandı.
+- **Öğrenci:** kart kes (dokun ya da sürükle), yapıştır, döndür, çoğalt; kalem, düz çizgi, boya, silgi; yaz, işaretle; geri al; büyüt; yazdır. Kartın içine çizilen çizim kartla taşınır. "Kontrol et" doğru, yanlış ve boş yerleri gösterir; tek doğrusu olmayan yer sayılmaz. Yön kâğıtlarında "Çalıştır" piyonu yürütür.
+- **Kayıt:** her değişiklik önce tarayıcıya (`da_etk_…`), 3,5 saniye sonra sunucuya. İnternet yoksa çalışma tarayıcıda bekler. "Öğretmenime ver" teslim zamanını yazar.
+- **Öğretmen:** konu sayfasında şube seçer, kim başladı, kim verdi görür; öğrencinin kâğıdını salt okunur açar, not yazar.
+- **Sınır:** doğru cevaplar `js/etkinlik/algoritma.json` içinde, yani herkese açık; puan öğrencinin tarayıcısında hesaplanır. Not vermek için değil, kendini denemek içindir.
+- **Üretim:** kâğıt tanımı `kaynak/etkinlik/algoritma.py`, kendi kâğıtlarımız `ek_kagitlar.html`; `cd kaynak/etkinlik && python3 uret.py <kitapçık.pdf>`. Kitapçık depoda durmaz. Konu metinleri `mufredat.py`, `python3 uret_sql.py` 54'ü yazar (şablon `54_sablon.sql`).
+- Kitapçıktaki eksikler: 5-3'te 10 adım gerekir, 7 kutu vardı (3 eklendi); 6-2'de 13 gerekir, 12 vardı (2 eklendi); 6-1 ve 6-2'de kart yetmez ("Çoğalt"). 23-2'deki ek soru BATI değil BAPĞ verir, denetlenmez. Şifre kâğıtları 29 harfli alfabeyle: +3'te A→Ç.
+- Deneme (2026-12-25): yerel Postgres 16'da 54 iki kez, 24 izin ve sınır denetimi. Ekranda sahte veriyle 1366 ve 360 px: 67 kâğıdın hepsi doğru cevapla açıldı; kesme, sürükleme, çizim, eşleştirme, yazı, boya, silgi, teslim, öğretmen notu, baskı. Gerçek hesapla denenmedi.
+
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
@@ -2343,6 +2355,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · İşlem ve Algoritma dersi: 32 oturum ve ekranda kesilip yapıştırılan 67 çalışma kâğıdı (6.39, SQL 54).
 - **2026-12-25** · Bilgi Evi ve Çocuk Üniversitesi dersleri ayrıldı; panelde, ana sayfada ve öğrencide haftanın gerçek konusu (6.38, SQL 53).
 - **2026-12-25** · Yarışma takvimi: katılabilecek öğrenciler, "Öğrenciye göre" görünümü, malzeme listesi, her yarışmaya bağlantı; takım seçicisinde koşul süzgeci (6.36, 6.37). SQL yok.
 - **2026-12-25** · Yarışma takvimi 74 yarışma: 7 yeni (TÜBİTAK Ortaokul Bilgisayar, Başakşehir 13×13 gibi); belgelerin hepsi, iletişim, ev sahibi, ek not ve "Başvurmadan önce sor" (6.37).

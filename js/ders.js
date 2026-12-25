@@ -67,8 +67,8 @@ function initDers() {
     if (kim.ogr && so && so.durum !== 'hazir') so = null; if (kim.ogr && on && on.durum !== 'hazir') on = null;
     var h = '<section class="dr-bas"><span><a href="' + daSayfa(dk) + '">' + hx(D.ad) + '</a>' + (M[o.modul_id] ? ' · ' + hx(M[o.modul_id]) : '') + '</span><h1>Oturum ' + o.no + ': ' + hx(o.baslik) + '</h1>' +
       (o.arac ? '<p>Araç: ' + hx(o.arac) + '</p>' : '') + (kim.ogt ? '<div class="ad-duzen"><a class="btn primary" href="' + daTahta(o.kod) + '">Tahta sunumunu aç</a> <a class="btn" href="sinav.html?k=' + encodeURIComponent(o.kod) + '">Konu sınavını önizle</a></div>' : '') + '</section>' +
-      (bos ? '<section class="pkart"><p class="pbos">Bu konunun açıklaması henüz yazılmadı.</p></section>' : '') +
-      kutu('Bu derste ne öğreneceğiz?', c.aim && liste(c.aim)) + kutu('Gerekenler', c.malzeme && liste(c.malzeme)) + kutu('Etkinlik: adım adım', c.etkinlik && liste(c.etkinlik, true)) +
+      (bos && !kagitVar(o).length ? '<section class="pkart"><p class="pbos">Bu konunun açıklaması henüz yazılmadı.</p></section>' : '') +
+      kutu('Bu derste ne öğreneceğiz?', c.aim && liste(c.aim)) + kutu('Gerekenler', c.malzeme && liste(c.malzeme)) + kutu('Etkinlik: adım adım', c.etkinlik && liste(c.etkinlik, true)) + kagitlar(o, kim) +
       kutu('Ödev', c.odev && liste(c.odev)) + '<section class="panel konu-kaynak" id="konu-kaynak" data-konu="' + hx(o.kod) + '" hidden></section>' +
       (kim.ogr ? '<div id="dr-anl"></div><div id="dr-snv"></div>' : '') +
       (kim.ogt ? kutu('Ders akışı <small class="note">(öğretmen için)</small>', c.akis && liste(c.akis), 'dr-ogt') + kutu('Sınıf defteri <small class="note">(öğretmen için)</small>', c.defter && '<p>' + hx(c.defter) + '</p>', 'dr-ogt') + '<div id="dr-kay"></div><div id="dr-not"></div>' : '') +
@@ -82,7 +82,39 @@ function initDers() {
         return '<li>' + (/^https?:\/\//i.test(k.url || '') ? '<a href="' + hx(k.url) + '" target="_blank" rel="noopener noreferrer">' + hx(k.baslik) + '</a>' : hx(k.baslik) + ' <small class="note">(dosya; <a href="mufredat.html">Müfredat</a> sayfasından açılır)</small>') + '</li>'; }).join('') + '</ul>');
     }, function () {});
     if (kim.tok) ogrenciKutulari(o, kim.tok);
+    if (kagitVar(o).length) kagitDurum(o, kim);
   }
+  /* Çalışma kâğıtları (6.39): konu kodunun sonundaki sayı kâğıdın oturumudur, konunun sırası değişse de bozulmaz */
+  function kagitVar(o) { var d = typeof DA_ETKINLIK !== 'undefined' && DA_ETKINLIK[dk]; return (d && d.kagit[(o.kod.match(/-(\d+)$/) || [])[1]]) || []; }
+  function kagitAdres(o, k, ek) { return 'etkinlik.html?k=' + encodeURIComponent(o.kod) + '&e=' + k + (ek || ''); }
+  function kagitlar(o, kim) {
+    var l = kagitVar(o); if (!l.length) return '';
+    return kutu(kim.ogt ? 'Çalışma kâğıtları' : 'Çalışma kâğıtların', '<p class="note">' + (kim.ogt ? 'Tahtada açıp birlikte yapabilir, yazdırabilir ya da öğrencilere kendi ekranlarında yaptırabilirsin.' : 'Kâğıdı aç: kartları kes, yapıştır, çiz ve yaz. Yaptıkların kaydedilir.') + '</p><ul class="etk-liste">' + l.map(function (x) {
+      return '<li><a href="' + kagitAdres(o, x[0]) + '"><img src="assets/etkinlik/' + DA_ETKINLIK[dk].dosya + '/' + x[0] + '.webp" alt="" loading="lazy"><b>' + hx(x[1]) + '</b><small data-etk="' + x[0] + '">' + (x[2].indexOf('k') >= 0 ? 'Kes ve yapıştır' : x[2].indexOf('p') >= 0 ? 'Boya ve yaz' : 'Yaz ve çiz') + '</small></a></li>'; }).join('') + '</ul>' + (kim.ogt ? '<div id="dr-etk"></div>' : ''));
+  }
+  function kagitDurum(o, kim) {
+    function yaz(x) { return (x.teslim ? '✓ Verildi' : 'Başlandı') + (x.toplam ? ' · ' + x.puan + '/' + x.toplam : '') + (x.not ? ' · Not var' : ''); }
+    if (kim.tok) sb.rpc('ogr_etkinlik_liste', { p_token: kim.tok, p_kod: o.kod }).then(function (r) {
+      ((!r.error && r.data && r.data.kagitlar) || []).forEach(function (x) { var e = kok.querySelector('[data-etk="' + x.kagit + '"]'); if (e) { e.textContent = yaz(x); e.className = 'v'; } });
+    }, function () {});
+    if (!kim.ogt) return;
+    sb.from('subeler').select('id, ad').eq('ders_id', D.id).order('ad').then(function (r) {
+      var l = (!r.error && r.data) || [], e = document.getElementById('dr-etk'); if (!l.length) return;
+      e.innerHTML = '<h3>Öğrencilerin kâğıtları</h3><label>Şube <select class="uinp" id="dr-etk-s">' + l.map(function (x) { return '<option value="' + x.id + '"' + (x.id === sube ? ' selected' : '') + '>' + hx(x.ad) + '</option>'; }).join('') + '</select></label><div class="etk-tablo" id="dr-etk-t"></div>';
+      var s = document.getElementById('dr-etk-s'), t = document.getElementById('dr-etk-t'), K = kagitVar(o);
+      function getir() {
+        t.innerHTML = '<p class="note">Yükleniyor…</p>'; var bu = s.value;
+        sb.rpc('ogt_etkinlik_sube', { p_sube: bu, p_kod: o.kod }).then(function (q) {
+          if (s.value !== bu) return; if (q.error || !q.data) { t.innerHTML = '<p class="note">' + hx(q.error ? q.error.message : 'Açılamadı.') + '</p>'; return; }
+          var g = q.data.ogrenciler || [];
+          t.innerHTML = (q.data.kapali ? '<p class="mf-uyari">Çalışma kâğıdı kaydı kapalı.</p>' : '') + (!g.length ? '<p class="note">Bu şubede öğrenci yok.</p>' : '<table><thead><tr><th>Öğrenci</th>' + K.map(function (x) { return '<th>' + hx(x[1]) + '</th>'; }).join('') + '</tr></thead><tbody>' + g.map(function (a) {
+            return '<tr><td>' + hx(a.ad) + '</td>' + K.map(function (x) { var y = (a.kagitlar || []).find(function (z) { return z.kagit === x[0]; }); return '<td>' + (y ? '<a' + (y.teslim ? ' class="v"' : '') + ' href="' + kagitAdres(o, x[0], '&ogr=' + a.id) + '">' + hx(yaz(y)) + '</a>' : '<span class="note">Başlamadı</span>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>');
+        }, function () { t.innerHTML = '<p class="note">İnternet yok, tekrar dene.</p>'; });
+      }
+      s.addEventListener('change', getir); getir();
+    }, function () {});
+  }
+
   function ogrenciKutulari(o, tok) {
     var el = document.getElementById('dr-anl');
     function ciz(durum, m) {
