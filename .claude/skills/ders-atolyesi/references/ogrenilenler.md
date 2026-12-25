@@ -33,6 +33,11 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Birleştikten sonra dosyaların bir kısmı yeni, bir kısmı eski gelebilir. Yayın sürüyordur; bekle ve hepsini yeniden karşılaştır.
 - Aynı anda birkaç oturum çalışır; SQL numarası ve MIMARI bölüm numarası çakışabilir. Birleştirmeden hemen önce yeniden bak; canlıda uygulanmış SQL adlarına da (`list_migrations`), çünkü başka oturum dosyasını PR birleşmeden uygulamış olabilir.
 
+## Araştırma
+
+- **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.
+- BTK Akademi ve Turkcell sayfaları `curl` ile boş gelir, Playwright ile okunur. Udemy ve IIENSTITU otomatik erişimi engeller; aşmaya çalışma, arama sonucunu kullan ve bunu söyle.
+
 ## Fettah'ın tercihleri
 
 - Sık kullanılan düğme bir tıkla ulaşılır, estetik ve kolay anlaşılır olsun; ayarlar panelden değişebilsin.

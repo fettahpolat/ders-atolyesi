@@ -148,6 +148,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/56_ders_programi.sql` | **Canlıda (2026-12-25).** `program_gunleri`, `program_dersleri` (yalnız RPC); `programim`, `program_gun_kaydet/sil`, `program_ders_kaydet/sil`, `program_ekip`; `kurumlarim` günlerine programdaki günler eklenir; `subeler_program_ayril` tetikleyicisi. Kayıt silmez (6.41) |
 | `supabase/57_ucretsiz_egitimler.sql` | **Canlıda (2026-12-25).** `egitimler` tablosu (yalnız RPC); `egitim_listesi`, `egitim_kaydet`, `egitim_sil`; boş tabloya 12 başlangıç eğitimi (6.42) |
 | `supabase/58_toplanti_akisi.sql` | **Canlıda (2026-12-25).** `toplantilar`, `toplanti_kararlari` (yalnız RPC); `toplanti_listesi`, `toplanti_veri`, `toplanti_kaydet/sil`, `toplanti_karar_kaydet/sil`. Mevcut kayıtlara dokunmaz (6.45) |
+| `supabase/59_egitim_kurumlari.sql` | **Yazıldı, canlıda değil.** `egitimler.belge` için `ucretli`; 7 kurumdan 29 eğitim (6.42). 57'den sonra |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
@@ -2285,7 +2286,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
   Sol menüdeki "Kurumum" o gün gidilen kurumla açılır.
 - Yeni eğitim yılında program boş başlar; eski yılınki durur.
 
-### 6.42 Ücretsiz eğitimler (57, `egitimler.html`, `js/egitim.js`)
+### 6.42 Ücretsiz eğitimler (57, 59, `egitimler.html`, `js/egitim.js`)
 
 - Öğretmenler için ücretsiz eğitimlerin ortak listesi. Etkin her personel görür ve ekler; eklenen hemen herkese görünür, onay beklemez.
 - **Alanlar**: bağlantı, ad, konu, dil, belge; isteğe bağlı veren kurum, süre, son başvuru günü, kısa bilgi. Kartta ekleyenin adı yazar.
@@ -2293,6 +2294,9 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 - **Aynı bağlantı** iki kez eklenmez: `egitim_adres_ozu` http/https, www, alan adının harfi, sondaki / ve `utm_` farkını yok sayar; yolun büyük küçük harfi fark sayılır.
 - Son başvurusu geçen eğitim silinmez, alttaki "Başvurusu bitenler" bölümüne iner. Kişi başı günde en çok 40 ekleme.
 - **Başlangıç listesi** (12 eğitim, 2026-12-25'te kaynakların sitesinden bakıldı) yalnız tablo boşken eklenir; silinen geri gelmez. Belgesi doğrulanamayanda etiket çıkmaz.
+- **Kurumlar** (59): BTK Akademi, Enstitü İstanbul İSMEK, Boğaziçi Enstitüsü (Boenstitü), Udemy, Turkcell, ATADEMİX, Cisco'dan 29 eğitim. Yalnız dosya ilk çalıştığında eklenir; silinen geri gelmez, listede olan bağlantı atlanır.
+- **Belgesi ücretli** (`ucretli`): dersi ücretsiz, belgesi parayla olan (Boenstitü 2026-12-25'te 990-1.290 TL). "Belge verenler" süzgecine girmez.
+- Udemy otomatik erişime kapalı olduğundan kursları arama sonucundan alındı; ücretsiz kurslarında bitirme belgesi yok.
 - Menüde öğretmen ve yönetim rollerinde ilk grupta. Site bağlantının gerçekten ücretsiz ya da açık olduğunu denetlemez.
 
 ### 6.45 Toplantı akışı (58, `toplanti.html`, `js/toplanti.js`)
@@ -2418,6 +2422,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Ücretsiz eğitimlere 7 kurumdan 29 eğitim ve "Belgesi ücretli" seçeneği (6.42, SQL 59).
 - **2026-12-25** · Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, sunumu, PDF’i ve karar takibi (6.45, SQL 58).
 - **2026-12-25** · Ücretsiz eğitimler: öğretmenlerin bulduğu eğitimleri eklediği ortak liste, 12 başlangıç eğitimi (6.42, SQL 57).
 - **2026-12-25** · Projeye özel skill ve kalıcı yerel deneme düzeneği (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.
