@@ -2165,6 +2165,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 
 - **Katalog** (`YR_KATALOG`): her satır bir yarışma. İlk içerik 2026-27 yarışma araştırması tablosundan, yeni olanlar (`yeni`) 2026-12-24 web taramasından.
   Depo herkese açık: kişi adı, telefon, kurumun malzeme listesi ve bütçesi yazılmaz.
+  Tablonun malzeme, fiyat, alım listesi ve karşılaştırma sayfaları bu yüzden sitede yoktur. `YR_DISI`: bakılıp alınmayanlar ve nedeni.
+- Ek alanlar: `ilet` düzenleyenin sitesi ya da kurum e-postası, `ev` ev sahibi, `dikkat` ek not, `sor` başvurmadan önce sorulacaklar (liste).
 - **Güncelleme**: satırı düzelt; o satırın kaynağına bakıldıysa `kon` (son kontrol günü), katalog değiştiyse `YR_KONTROL` yazılır; `build.py` çalıştırılır. `kod` değişmez (takip kayıtları ve takım bağı ona bakar).
   `tarih`: `t` gün, `b` bitiş, `tur` `son` (son başvuru), `tes` (proje teslimi), `bas` (açılış), `gun` (yarışma günü), `ad`, `n` açıklama, `yer`.
 - **Uygunluk** (`uygun` + `neden`): `evet` girebiliriz, `sart` şartı var, `malzeme` malzeme gerekir, `teyit` önce sorulmalı, `kapali` bize kapalı (ör. yalnız başka ildekilere açık).
@@ -2318,6 +2320,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Yarışma takvimi 74 yarışma: 7 yeni (TÜBİTAK Ortaokul Bilgisayar, Başakşehir 13×13 gibi); belgelerin hepsi, iletişim, ev sahibi, ek not ve "Başvurmadan önce sor" (6.37).
 - **2026-12-24** · Yarışma takvimi sayfası, 67 yarışma, uygunluk, takip/gizle, zilde yaklaşan son günler (6.37, SQL 52).
 - **2026-12-24** · **Öğrenci listesi ve Yarışmalar** (Fettah'ın isteği; `supabase/51_sinif_ve_yarisma.sql`, `js/yarisma.js`): öğrenciler yaşa, okul
   sınıfına, şubeye göre; yarışma, takım, öğrenci ekleme (6.36). `js/odev.js`: yorum satırına karışan ders ve kurum adları geri geldi.
