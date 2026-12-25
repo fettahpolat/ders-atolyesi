@@ -142,7 +142,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`) ve Yarışmalar (`yarismalar.html`) (6.36) |
 | `supabase/52_yarisma_takvimi.sql` | **Canlıda (2026-12-24).** Tablo `yarisma_takip` (kişinin takip ettiği ya da gizlediği yarışma), sütun `yarismalar.katalog_kod`. Mevcut satır ve kural değişmez (6.37) |
 | `supabase/53_ders_kurum_turu.sql` | **Canlıda (2026-12-25).** `dersler.kurum_turu`; işlevler `ders_turu_uyar`, `ders_bana_acik`, `ders_turu_ayarla`; `ders_oku`, `oturum_oku`, `modul_oku`, `secim_ekle` kuralları ve `mufredat_kapsam`, `dersi_veriyor_mu` daralır; şube ve kurum müfredatında ders/kurum türü denetimi. Kayıt silmez (6.38) |
-| `supabase/54_etkinlik_kagitlari.sql` | **Canlıda değil.** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders taslak kalır. Kayıt silmez (6.39) |
+| `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders taslak kalır. Kayıt silmez (6.39) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
