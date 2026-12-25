@@ -1,0 +1,17 @@
+do $$ begin create role anon; exception when others then null; end $$;
+do $$ begin create role authenticated; exception when others then null; end $$;
+do $$ begin create role service_role; exception when others then null; end $$;
+create schema auth; create schema storage; create schema extensions; grant usage on schema auth,storage,extensions to public;
+create extension pgcrypto with schema extensions;
+create table auth.users(id uuid primary key default gen_random_uuid(),email text,raw_user_meta_data jsonb default '{}',raw_app_meta_data jsonb default '{}',created_at timestamptz default now(),last_sign_in_at timestamptz,email_confirmed_at timestamptz);
+create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('t.uid',true),'')::uuid$$;
+create function auth.jwt() returns jsonb language sql stable as $$select '{}'::jsonb$$;
+create function auth.role() returns text language sql stable as $$select 'authenticated'$$;
+create table storage.buckets(id text primary key,name text,public boolean default false,file_size_limit bigint,allowed_mime_types text[]);
+create table storage.objects(id uuid primary key default gen_random_uuid(),bucket_id text,name text,owner uuid,metadata jsonb,created_at timestamptz default now());
+alter table storage.objects enable row level security;
+create function storage.foldername(n text) returns text[] language sql immutable as $$select (string_to_array(n,'/'))[1:array_length(string_to_array(n,'/'),1)-1]$$;
+create function storage.filename(n text) returns text language sql immutable as $$select split_part(n,'/',-1)$$;
+create function storage.extension(n text) returns text language sql immutable as $$select split_part(n,'.',-1)$$;
+create publication supabase_realtime;
+alter database deneme set search_path to public, extensions;

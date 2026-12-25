@@ -37,6 +37,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 
 | Yol | Ne |
 |---|---|
+| `.claude/skills/ders-atolyesi/` | Çalışma kılavuzu (kurallar, canlıya alma sırası, öğrenilenler) ve yerel deneme düzeneği (`scripts/kur.sh`, `tarayici.js`). Her işte öğrenilenle güncellenir |
 | `kaynak/data.py` | Site ayarları, dersler, oturum içerikleri |
 | `kaynak/robotik_data.py`, `kaynak/robotik_ornekler_data.py` | Bilgi Evleri 1. Seviye aktif 32 oturum ve `SCRATCH ÖRNEKLERİ HAFTA` arşivinden adım adım senaryolu + gerekçeli Scratch rehberleri (`assets/robotik/ornekler/`) |
 | `kaynak/dijital_yz_data.py` | Dijital Dünya 13-16. oturumlar (yapay zekâ ile resim, hikâye, doğru soru, doğru bilgi): sunum, öğrenci sayfası, defter metni; `data.py` sonunda `register_dijital_yz` ile eklenir |
@@ -2282,6 +2283,8 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 7. Test yöntemi
 
+Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
+
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
    (tekrar çalışabilirlik), 06 iki kez. Yetki testi (39 kontrol) ve otomasyon
    testi (21 kontrol: ders bitti, işlendi, ilerleme, başkasının şubesi,
@@ -2385,6 +2388,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Projeye özel skill ve kalıcı yerel deneme düzeneği (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.
 - **2026-12-25** · Ders programı: öğretmen gün, kurum ve saatini girer, şubesiyle eşleştirir; yönetim ekibin programını görür (6.41, SQL 56).
 - **2026-12-25** · Yeni şube eğitim öğretim yılına göre bu haftanın konusundan açılır (6.40, SQL 55).
 - **2026-12-25** · İşlem ve Algoritma dersi: 32 oturum ve ekranda kesilip yapıştırılan 67 çalışma kâğıdı (6.39, SQL 54).
