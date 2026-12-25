@@ -148,7 +148,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/56_ders_programi.sql` | **Canlıda (2026-12-25).** `program_gunleri`, `program_dersleri` (yalnız RPC); `programim`, `program_gun_kaydet/sil`, `program_ders_kaydet/sil`, `program_ekip`; `kurumlarim` günlerine programdaki günler eklenir; `subeler_program_ayril` tetikleyicisi. Kayıt silmez (6.41) |
 | `supabase/57_ucretsiz_egitimler.sql` | **Canlıda (2026-12-25).** `egitimler` tablosu (yalnız RPC); `egitim_listesi`, `egitim_kaydet`, `egitim_sil`; boş tabloya 12 başlangıç eğitimi (6.42) |
 | `supabase/58_toplanti_akisi.sql` | **Canlıda (2026-12-25).** `toplantilar`, `toplanti_kararlari` (yalnız RPC); `toplanti_listesi`, `toplanti_veri`, `toplanti_kaydet/sil`, `toplanti_karar_kaydet/sil`. Mevcut kayıtlara dokunmaz (6.45) |
-| `supabase/59_egitim_kurumlari.sql` | **Yazıldı, canlıda değil.** `egitimler.belge` için `ucretli`; 7 kurumdan 29 eğitim (6.42). 57'den sonra |
+| `supabase/59_egitim_kurumlari.sql` | **Canlıda (2026-12-25).** `egitimler.belge` için `ucretli`; 7 kurumdan 29 eğitim (6.42). 57'den sonra |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
