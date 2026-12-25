@@ -989,6 +989,7 @@ function daOgrSureBak() {
   var tok = '', bas = 0, uyari = '';
   try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) { return; }
   if (!tok) { daOgrSureKapat(); return; }
+  daCanliYukle();
   if (!bas || bas > Date.now()) { bas = Date.now(); try { localStorage.setItem('da_ogr_bas', String(bas)); } catch (e) {} }
   var bitis = daOgrSureBitis(bas), kalan = bitis - Date.now();
   if (kalan <= 0) { daOgrSureDoldu(); return; }
@@ -1168,8 +1169,38 @@ function daGezinKur() {
   });
 }
 
+/* ---------- Canlı ders (60, js/canli.js, docs/MIMARI.md 6.47) ----------
+   Öğrencinin ekranındaki sunum aynı tahta sayfasıdır, iframe içinde izle=1 ile açılır: orada süre, nabız ve ders dinleme çalışmaz. */
+function daIzle() { try { return window.self !== window.top && /[?&]izle=1(&|$)/.test(location.search); } catch (e) { return false; } }
+/* Bu sayfa hangi konunun tahtası? ('robotik-1' ya da '') */
+function daTahtaKodu() {
+  var m = location.pathname.match(/\/tahta-([a-z]+-\d+)\.html$/), u = new URLSearchParams(location.search);
+  return m ? m[1] : /\/ders\.html$/.test(location.pathname) && u.get('tahta') === '1' ? u.get('k') || '' : '';
+}
+var DA_CANLI = '';
+function daCanliDosya() {
+  /* ?v= eki site.js'ten alınır; build.py bu eki canli dosyalarından da hesaplar */
+  var sc = document.querySelector('script[src*="js/site.js"]'), kaynak = sc ? sc.src : daKok() + 'js/site.js';
+  if (!document.getElementById('cnl-css')) { var st = document.createElement('link'); st.id = 'cnl-css'; st.rel = 'stylesheet'; st.href = kaynak.replace('js/site.js', 'css/canli.css'); document.head.appendChild(st); }
+  return new Promise(function (ok, no) {
+    if (window.daCanli) return ok(window.daCanli);
+    var el = document.createElement('script'); el.src = kaynak.replace('js/site.js', 'js/canli.js');
+    el.onload = function () { ok(window.daCanli); }; el.onerror = function () { el.remove(); no(new Error('Canlı ders yüklenemedi')); }; document.head.appendChild(el);
+  });
+}
+function daCanliYukle() {
+  if (DA_CANLI || !daAcik() || daIzle() || daGorunumAktif()) return;
+  var ogr = '', ders = ''; try { ogr = localStorage.getItem('da_ogr_token') || ''; ders = localStorage.getItem('da_canli_ogt') || ''; } catch (e) { return; }
+  var kod = daTahtaKodu(), kim = ogr ? 'ogrenci' : daTahtaAracGorur() && (kod || ders) ? 'ogretmen' : '';
+  if (!kim) return;
+  DA_CANLI = kim;
+  daCanliDosya().then(function (c) { c[kim](kod); }, function () { DA_CANLI = ''; });
+}
+
 function initTeacherBar() {
-  daOgrSureKur();
+  if (daIzle()) { document.body.classList.add('izle'); daCanliDosya().catch(function () {}); }
+  else daOgrSureKur();
+  daCanliYukle();
   daDersKilidi();
   daYanCiz();
   var btn = document.getElementById('tbtn');
@@ -1191,6 +1222,7 @@ function initTeacherBar() {
     daYanCiz(); daYanSayGetir(); daZilZamanla(); daRollerGetir(); daKurumBaslat();
     paintTeacher(); paintStudentBar(); daGorunumSerit();
     document.dispatchEvent(new CustomEvent('dahazir'));
+    daCanliYukle();
   }, function () { DA.hazir = true; daGorunumBitir(); daYanCiz(); paintTeacher(); paintStudentBar(); daGorunumSerit(); });
 }
 

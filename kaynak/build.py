@@ -2964,8 +2964,8 @@ def main():
         else:
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
-        if yol == "js/site.js":  # kalem dosyalarini site.js kendi ?v= ekiyle yukler (6.4.2)
-            for ek in ("js/kalem.js", "css/kalem.css"):
+        if yol == "js/site.js":  # kalem ve canli ders dosyalarini site.js kendi ?v= ekiyle yukler (6.4.2, 6.47)
+            for ek in ("js/kalem.js", "css/kalem.css", "js/canli.js", "css/canli.css"):
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]

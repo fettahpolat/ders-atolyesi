@@ -1,0 +1,51 @@
+/* Canlı ders (js/canli.js, MIMARI 6.47): öğrencinin ders ekranı ve öğretmenin paneli */
+.cnl-var,.cnl-var body{overflow:hidden!important}
+.cnl{position:fixed;inset:0;z-index:10000;background:#fff}
+.cnl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.cnl-pil{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);box-sizing:border-box;padding:7px 14px;border-radius:99px;background:rgba(15,27,45,.86);color:#fff;font-size:14px;line-height:1.3}
+.cnl-pil i,.cnl-dug i,.cnl-nk{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ef4444;margin-right:8px;animation:cnl-yan 1.6s infinite}
+.cnl-pil .k{color:#fecaca}
+@keyframes cnl-yan{50%{opacity:.35}}
+.cnl-ort{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(15,27,45,.72)}
+.cnl-ort[hidden]{display:none}
+.cnl-kart{width:min(520px,100%);box-sizing:border-box;background:#fff;border-radius:18px;padding:30px 28px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.cnl-kart h2{margin:10px 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.2;overflow-wrap:anywhere}
+.cnl-kart p{margin:0 0 22px;font-size:18px;color:var(--ink2)}
+.cnl-kart .btn{font-size:20px;min-height:56px;padding:12px 34px}
+.cnl-ust{display:inline-block;padding:4px 12px;border-radius:99px;background:#dcfce7;color:#166534;font-weight:700;font-size:14px}
+.cnl-ust.k{background:#fee2e2;color:#991b1b}
+.cnl-bildiri{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:10001;box-sizing:border-box;max-width:calc(100vw - 32px);padding:12px 22px;border-radius:12px;background:#14532d;color:#fff;font-size:18px;font-weight:600;box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.cnl-bildiri.k{background:#b91c1c}
+
+.bnav button.cnl-dug,.cnl-dug{width:auto;min-height:32px;height:auto;padding:5px 13px;border-radius:8px;border:1px solid #15803d;background:#15803d;color:#fff;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;line-height:1.3}
+.bnav button.cnl-dug:hover,.cnl-dug:hover{background:#166534}
+.bnav button.cnl-dug.canli,.cnl-dug.canli{background:#fff;color:#14532d}
+.bnav button.cnl-dug.kirmizi,.cnl-dug.kirmizi{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.cnl-dug.kirmizi i{background:#fff}
+.cnl-pan{position:fixed;right:16px;top:58px;z-index:3100;width:min(370px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100vh - 80px);overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--line2);border-radius:14px;padding:16px;box-shadow:0 18px 50px rgba(15,27,45,.24);font-size:15px}
+.cnl-pan header{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px}
+.cnl-x{flex:none;width:44px;height:44px;margin:-8px -8px -8px 0;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mut)}
+.cnl-pan p{margin:10px 0;color:var(--ink2);line-height:1.45}
+.cnl-pan .cnl-hata{color:#991b1b;font-weight:600}
+.cnl-pan .cnl-uy{padding:10px 12px;border-radius:10px;background:#fffbeb;color:#78350f}
+.cnl-uy .btn{margin-top:8px}
+.cnl-sb{display:grid;gap:8px;margin:12px 0}
+.cnl-sb label{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border:1px solid var(--line2);border-radius:10px;cursor:pointer}
+.cnl-sb label:has(:checked){border-color:#15803d;background:#f0fdf4}
+.cnl-sb input{width:20px;height:20px;accent-color:#15803d}
+.cnl-sb b,.cnl-sb small{display:block}.cnl-sb small{color:var(--mut);font-size:13.5px}
+.cnl-gn{width:100%;min-height:46px;justify-content:center;text-align:center}
+.cnl-pan .bitir{border-color:#b91c1c;color:#b91c1c;font-weight:700}
+.cnl-pan ul{list-style:none;margin:12px 0;padding:0;max-height:46vh;overflow:auto}
+.cnl-pan li{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;border-left:5px solid var(--line2);margin-bottom:5px;background:#f8fafc}
+.cnl-pan li b{overflow-wrap:anywhere}.cnl-pan li span{flex:none;font-size:13.5px;color:var(--mut);align-self:center}
+.cnl-pan .katildi{border-color:#16a34a;background:#f0fdf4}
+.cnl-pan .kapatti,.cnl-pan .arka,.cnl-pan .pencere{border-color:#dc2626;background:#fef2f2}
+.cnl-pan .kapatti *,.cnl-pan .arka *,.cnl-pan .pencere *{color:#991b1b}
+.cnl-pan.serit{top:auto;bottom:16px;width:min(440px,calc(100vw - 32px));border-left:6px solid #dc2626;display:grid;gap:10px}
+.cnl-dz{display:flex;flex-wrap:wrap;gap:8px}.cnl-dz .btn{min-height:44px;display:inline-flex;align-items:center}
+/* Öğrencinin ekranındaki tahta: yalnız slayt görünür */
+body.izle .bbar,body.izle .edge,body.izle .dr-t-ust,body.izle .dr-t-alt{display:none!important}
+@media(max-width:640px){.cnl-dug{min-height:44px!important}}
+@media print{.cnl-pan,.cnl-dug,.cnl-bildiri{display:none!important}}
+@media(prefers-reduced-motion:reduce){.cnl-pil i,.cnl-dug i,.cnl-nk{animation:none}}

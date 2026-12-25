@@ -149,6 +149,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/57_ucretsiz_egitimler.sql` | **Canlıda (2026-12-25).** `egitimler` tablosu (yalnız RPC); `egitim_listesi`, `egitim_kaydet`, `egitim_sil`; boş tabloya 12 başlangıç eğitimi (6.42) |
 | `supabase/58_toplanti_akisi.sql` | **Canlıda (2026-12-25).** `toplantilar`, `toplanti_kararlari` (yalnız RPC); `toplanti_listesi`, `toplanti_veri`, `toplanti_kaydet/sil`, `toplanti_karar_kaydet/sil`. Mevcut kayıtlara dokunmaz (6.45) |
 | `supabase/59_egitim_kurumlari.sql` | **Canlıda (2026-12-25).** `egitimler.belge` için `ucretli`; 7 kurumdan 29 eğitim (6.42). 57'den sonra |
+| `supabase/60_canli_ders.sql` | **Yazıldı, canlıda değil.** Canlı ders (6.47): `canli_dersler`, `canli_katilim`, `ogt_canli_*`, `ogr_canli`, modül `canli_ders`. 49'dan sonra; sıra bağımlılığı yok |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
@@ -167,6 +168,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/oyun-motor.js` | Oyun motoru (6.27): aynı içeriği 8 oyunla oynatır (`daOyunOyna`), içeriğe uyan oyunlar (`daOyunUygun`) |
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `js/satranc.js`, `css/satranc.css` | Satranç sayfası (`satranc.html`): kural motoru `daSatranc`, iki ekranda canlı oyun, aynı ekranda iki kişi, öğretmenin izlemesi (6.44) |
+| `js/canli.js`, `css/canli.css` | Canlı ders: öğrencinin ekranını kaplayan ders ve öğretmenin tahta sayfasındaki paneli; `site.js` gerekince yükler (6.47) |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
@@ -616,7 +618,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `60` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -2330,6 +2332,30 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 - **`okuldan.html`**: sol menü › Müfredat › Ek etkinlikler (personel). Derse göre liste ve modül modül yerleşim; öğretmen kendi kurum türünün derslerini görür.
 - **Ders ayrımı**: `ek-` sayfaları `daDersKilidi`'ndedir; panelden eklenen dersin ek sayfaları başka dersin öğrencisine kapanır.
 
+### 6.47 Canlı ders (60, `js/canli.js`, `css/canli.css`, 2026-12-25)
+
+Fettah'ın isteği: öğretmen dersi başlatınca konu öğrencilerin ekranında açılsın, ders sürerken sitede başka bir şey yapamasınlar,
+tam ekranda kalsınlar. Bu bölüm çevrim içi moddur; yerel ağ modu yapılmadı.
+
+- **Öğretmen**: tahta sayfasında (`tahta-<konu>.html`, `ders.html?…&tahta=1`) "Dersi başlat". Şubesini seçer (`?sube=` ile gelirse seçili).
+  Sayfa ve video durumu kendiliğinden gider. Düğme "Derste 5/8" yazar; panelde herkesin durumu görünür, ayrılanın adı kırmızı çıkar.
+  Başka konunun tahtasında "Bu konuya geçir", sitenin öbür sayfalarında "Ders sürüyor · Tahtaya dön · Dersi bitir" şeridi çıkar
+  (`localStorage.da_canli_ogt`). Kalem çizimi, kura, süre ve PDF sunumlar öğrenciye gitmez.
+- **Öğrenci**: hangi sayfada olursa olsun ders katmanı açılır; altındaki sayfa kapanmaz, yazdığı kaybolmaz. "Derse katıl" bir kez basılır
+  (tarayıcı tam ekran için dokunuş ister). Sunum tahta sayfasının kendisidir: iframe, `izle=1` (`daIzle`), dokunulamaz. Video sessiz oynar.
+- **Kilidin sınırı**: site pencereyi kapatmayı ya da küçültmeyi yasaklayamaz. Yapılan: katman altı `inert`, tuşlar kapalı,
+  `navigator.keyboard.lock` (Chrome/Edge, tam ekranda), kapatırken soru, öğretmene haber. Kesin kilit Windows kiosk ayarıdır.
+- **Durumlar** (`canli_katilim.durum`): `katildi`, `pencere` (tam ekrandan çıktı), `arka` (başka pencere), `kapatti` (30 sn ses yok; arkadaysa 100 sn).
+  Kaydı olmayan: `bekliyor` (sitede) ya da `yok`. Yalnız son dersin kaydı durur; devam ve not yerine geçmez.
+- **Kilitli kalmama**: öğretmenden 3 dakika ses gelmezse ders biter; öğrenci 3 dakika sunucuya ulaşamazsa katman kalkar. Süren derste
+  öğrencinin oturumu en az 10 dakika uzar.
+- **Güven sınırı**: yalnız `sube_sahibi_mi` başlatır, ilerletir, bitirir. Realtime `ders:<şube id>` kanalında yalnız `h` ve `d` haberi vardır;
+  hal hep RPC'den okunur, kanala yazan biri dersi değiştiremez. Kanal oturumsuz istemciyle açılır. Yoklama (kanal açık/kapalı): derste
+  8 / 2,5 sn, ders yokken 20 / 10 sn; 60 sn arkada kalan boş sekme bağlantıyı bırakır.
+- SQL 60 canlı değilken ya da modül `canli_ders` kapalıyken düğme ve katman çıkmaz.
+- Deneme (yerel veritabanı, gerçek Realtime, iki öğrenci): ders 0,9 sn'de açıldı, sayfa 0,2-0,3 sn'de değişti, ayrılma 1,3 sn'de göründü.
+  Gerçek sınıfta, okul ağında ve gerçek Windows'ta Alt+Tab ile denenmedi.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2437,6 +2463,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Canlı ders: öğretmenin tahtası öğrencilerin ekranında tam ekran açılır ve birlikte ilerler (Fettah'ın isteği; 6.47, SQL 60). Panelden eklenen
+  derslerin tahta kapağında başlık beyaz üstüne beyaz çıkıyordu, düzeldi.
 - **2026-12-25** · Ek etkinlikler: okuldanogrendim.com.tr'nin 19 modülündeki 51 ders sadeleştirilip 65 etkinlik olarak oturumlara yerleşti (6.46, SQL yok).
 - **2026-12-25** · Ücretsiz eğitimlere 7 kurumdan 29 eğitim ve "Belgesi ücretli" seçeneği (6.42, SQL 59).
 - **2026-12-25** · Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, sunumu, PDF’i ve karar takibi (6.45, SQL 58).
