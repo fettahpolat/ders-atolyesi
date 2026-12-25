@@ -33,6 +33,13 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Birleştikten sonra dosyaların bir kısmı yeni, bir kısmı eski gelebilir. Yayın sürüyordur; bekle ve hepsini yeniden karşılaştır.
 - Aynı anda birkaç oturum çalışır; SQL numarası ve MIMARI bölüm numarası çakışabilir. Birleştirmeden hemen önce yeniden bak; canlıda uygulanmış SQL adlarına da (`list_migrations`), çünkü başka oturum dosyasını PR birleşmeden uygulamış olabilir.
 
+## Dışarıdan içerik
+
+- Önce lisansa bak. Uyarlanan içerik kendi veri dosyasında ve kendi sayfasında durur (örnek `kaynak/okuldan_*.py`, 6.46); oturum metnine karışırsa bütün oturumun lisansı tartışmalı olur.
+- Oturuma ek içerik `SESSIONS`'a yazılırsa katalog ve konu sınavı da değişir; ayrı sayfa bunları bozmaz.
+- Çocuk etkinliğinde suç, sağlık ya da yarış içeren tabloda gerçek ad kullanma (sınıfta o adda biri olabilir); "Bulut", "Şimşek" gibi takma ad yaz.
+- Cevabı olan soruda resim ya da başlık cevabı söylemesin; bütün oyunları doğru cevaplarla bitiren tarayıcı denemesi yazım ve sıra hatasını yakalar.
+
 ## Araştırma
 
 - **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.

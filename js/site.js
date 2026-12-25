@@ -129,7 +129,7 @@ var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: nul
    (yalnız şubenin kendi öğretmeni). Bu sekmede site öğrenci gibi görünür, hiçbir şey yazılmaz.
    Personel sayfası açılınca görünüm kendiliğinden biter. */
 var DA_GOR_ANAHTAR = 'da_gorunum';
-var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|yarisma-takvimi|program|toplanti|egitimler)\.html$/;
+var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|yarisma-takvimi|program|toplanti|egitimler|okuldan)\.html$/;
 function daGorunum() {
   try { var g = JSON.parse(sessionStorage.getItem(DA_GOR_ANAHTAR) || 'null'); return g && g.id ? g : null; } catch (e) { return null; }
 }
@@ -591,13 +591,14 @@ function daYanCiz() {
     var ekipOge = { href: 'ekip.html', ad: 'Ekip mesajları', ik: 'ekip', id: 'yan-pm', say: 1, esle: /^ekip\.html/ }, istekOge = { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ };
     var ogrOge = [{ href: 'ogrenciler.html', ad: 'Öğrenci listesi', ek: 'Yaşa ve sınıfa göre', ik: 'kisi', esle: /^ogrenciler\.html/ }, { href: 'yarismalar.html', ad: 'Yarışmalar', ek: 'Takımlar', ik: 'kupa', esle: /^yarismalar\.html/ }, { href: 'yarisma-takvimi.html', ad: 'Yarışma takvimi', ek: 'Son günler', ik: 'takvim', esle: /^yarisma-takvimi\.html/ }];
     var egitimOge = { href: 'egitimler.html', ad: 'Ücretsiz eğitimler', ek: 'Öğretmenler için', ik: 'egitim', esle: /^egitimler\.html/ }; // 6.42
+    var ekOge = { href: 'okuldan.html', ad: 'Ek etkinlikler', ek: 'Yapay zekâ, tasarım, kodlama', ik: 'egitim', esle: /^okuldan\.html/ }; // 6.46
     var subeOge = { href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }, raporOge = { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, mufOge = { href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ };
     // Yeni müfredat taslağı (robotik-yeni*.html, 6.43): yalnız zümre başkanı, "Müfredat" başlığı altında
     var yeniMuf = daYeniMufGorur() ? [{ href: 'robotik-yeni.html', ad: 'Yeni müfredat', ek: '3 seviye · taslak', ik: 'ders', esle: /^robotik-yeni/ }] : [];
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: rol === 'zumre' ? /^panel\.html(?!.*bolum=idari-isler)/ : /^panel\.html/ }].concat(
           rol === 'zumre' && daHerhangi(P, ['zumre_gor', 'yetki_yonet']) ? [{ href: 'panel.html?bolum=idari-isler', ad: 'İdari işler', ek: 'Kayıt, grup, sınav', ik: 'odev', esle: /^panel\.html.*bolum=idari-isler/ }, { href: 'toplanti.html', ad: 'Toplantı akışı', ek: 'Şef, koordinatör, danışman', ik: 'toplanti', esle: /^toplanti\.html/ }] : [], [egitimOge])) +
-        grup('Müfredat', (daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ? [mufOge] : []).concat(yeniMuf), 'mufredat') +
+        grup('Müfredat', (daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ? [mufOge] : []).concat(yeniMuf, [ekOge]), 'mufredat') +
         grup('Kurum ve kadro', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'program.html', ad: 'Ders programları', ek: 'Kim, hangi gün, nerede', ik: 'takvim', esle: /^program\.html/ }] : [],
@@ -612,7 +613,7 @@ function daYanCiz() {
       // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' }, egitimOge]) +
         grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }, { href: 'program.html', ad: 'Ders programım', ek: 'Gün, saat, şube', ik: 'takvim', esle: /^program\.html/ }].concat(
-          daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [mufOge] : [], yeniMuf), 'mufredat') +
+          daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [mufOge] : [], yeniMuf, [ekOge]), 'mufredat') +
         grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ }].concat(ogrOge, [
           { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' }, { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ }, raporOge], subeYetki && !rol ? [subeOge] : []), 'sinif') +
         grup('Uygulamalar', [{ href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, kitapOge], 'uygulama') + oyunGrup +
@@ -1118,7 +1119,7 @@ var DA_NABIZ_CAGRI = '';
    Öğretmende: ders verdiği kurum türünün dersi değilse aynı biçimde kapatılır (6.38).
    Öğrenci girişliyken (personel değil) başka bir dersin oturum, tahta ya da adım sayfası açılırsa
    içerik kapatılır: "Bu ders senin dersin değil". Ders adı dosya adından okunur
-   ((ogrenci-|tahta-|atolye-)?<ders>(-N)?.html, ders DA_DERS_KURUM'da olmalı) ya da DA_DERS_ARAC'tan. Ders listesi sayfaları
+   ((ogrenci-|tahta-|atolye-|ek-)?<ders>(-N)?.html, ders DA_DERS_KURUM'da olmalı) ya da DA_DERS_ARAC'tan. Ders listesi sayfaları
    (#ana-kapi) daMufredatKapisi ile ayrıca düzenlenir. Site durağandır: bu yalnız göstermeyi düzenler. */
 /* Tek bir dersin yardımcı sayfaları (adından dersi anlaşılmayanlar) */
 var DA_DERS_ARAC = { 'hikaye-makinesi': 'dijital', 'dogru-mu': 'dijital', 'cizimi-tahmin': 'dijital', 'yz-avi': 'dijital',
@@ -1126,9 +1127,9 @@ var DA_DERS_ARAC = { 'hikaye-makinesi': 'dijital', 'dogru-mu': 'dijital', 'cizim
 function daDersKilidi() {
   if (document.getElementById('ana-kapi')) return;
   var dosya = location.pathname.split('/').pop() || '';
-  var m = dosya.match(/^(?:ogrenci-|tahta-|atolye-)?([a-z]+)(?:-\d+)?\.html$/);
+  var m = dosya.match(/^(?:ogrenci-|tahta-|atolye-|ek-)?([a-z]+)(?:-\d+)?\.html$/);
   var km = window.DA_DERS_KURUM || {}, ders = DA_DERS_ARAC[dosya.replace(/\.html$/, '')] || (m && m[1]);
-  if (!ders || !Object.prototype.hasOwnProperty.call(km, ders)) return;
+  if (!ders || !(Object.prototype.hasOwnProperty.call(km, ders) || (daOzelDers(ders) && /^ek-/.test(dosya)))) return;
   var ogtKapali = false;
   function benimDersim() {
     if (daGorunumAktif()) return true;

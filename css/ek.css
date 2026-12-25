@@ -1,0 +1,52 @@
+/* Ek etkinlikler (MIMARI 6.46): ek-<oturum>.html ve okuldan.html */
+.ek h1{margin:12px 0 10px;overflow-wrap:anywhere}
+.ek h2{font-size:25px;margin:34px 0 12px}
+.ek .lead{font-size:21px;line-height:1.45;max-width:720px}
+.ek-bilgi{list-style:none;margin:16px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ek-bilgi li{background:var(--acs);border-radius:10px;padding:7px 13px;font-size:16px}
+.ek-bilgi b{color:var(--ac);margin-right:4px}
+.ek-ust{display:flex;flex-wrap:wrap;gap:10px}
+.ek-ust .btn{min-height:46px;display:inline-flex;align-items:center;font-family:inherit;cursor:pointer}
+.ek-resim{margin:22px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.ek-resim svg{width:100%;max-width:640px;max-height:320px}
+.ek-tablo{overflow-x:auto;margin-top:18px}
+.ek-tablo table{border-collapse:collapse;width:100%;background:#fff;font-size:18px}
+.ek-tablo th,.ek-tablo td{border:1px solid var(--line2);padding:9px 12px;text-align:left}
+.ek-tablo th{background:var(--acs)}
+.ek-adim{list-style:none;margin:0;padding:0;counter-reset:a;display:grid;gap:12px}
+.ek-adim li{counter-increment:a;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 68px;font-size:20px;line-height:1.45}
+.ek-adim li:before{content:counter(a);position:absolute;left:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;display:grid;place-items:center}
+.ek-soru{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ek-soru li{background:#fffbeb;border-left:5px solid #d97706;border-radius:10px;padding:12px 16px;font-size:19px}
+.ek-ipucu{margin-top:18px;background:#ecfdf5;border-left:5px solid #059669;border-radius:10px;padding:12px 16px}
+.ek-atif{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--mut)}
+.ek-atif a{text-decoration:underline}
+.ok-liste{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.ok-liste a{display:block;height:100%;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.ok-liste a:hover{border-color:var(--ac)}
+.ok-liste span,.ok-liste small{display:block;color:var(--mut);font-size:14px;line-height:1.4}
+.ok-liste b{display:block;font-size:17px;margin:2px 0}
+.ok-mod{border-top:1px solid var(--line)}
+.ok-mod summary{cursor:pointer;font-weight:700;padding:12px 2px;min-height:44px}
+.ok-mod summary small{color:var(--mut);font-weight:400;margin-left:8px}
+.ok-mod ul{list-style:none;margin:0;padding:0}
+.ok-mod li{padding:8px 0;border-top:1px dashed var(--line)}
+.ok-mod li b{display:block;font-size:16px}
+.ok-mod li small{display:block;color:var(--mut);font-size:14px}
+.ok-mod li:not(:has(.ok-yer:not([hidden]))){display:none}
+.ok-yerler{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.ok-yer{background:var(--acs);border-radius:8px;padding:9px 12px;font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:640px){.ek .lead{font-size:18px}.ek-adim li{font-size:18px;padding-left:62px}.ek-soru li{font-size:17px}.ek-tablo table{font-size:16px}.ek-tablo th,.ek-tablo td{padding:8px}}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  .ek h1,.ek .lead,.ek .cgrade{display:block!important;margin:0 0 8px}.ek h1{font-size:26px}.ek .lead{font-size:17px}.ek h2{margin:18px 0 8px;font-size:20px}
+  .ek-adim li:before{color:#000;background:none;border:2px solid #000;top:5px;width:30px;height:30px}
+  .ek-ust,.ek-dene,.ek .dd-sek,.ek-ipucu{display:none!important}
+  .ek{padding-top:0}.ek-adim li,.ek-soru li{break-inside:avoid;font-size:16px;padding-top:9px;padding-bottom:9px}
+  .ek,.ek-ders{padding:0!important;margin:0!important}.ek+*,.foot,footer{display:none!important}
+  .ek-resim{margin-top:10px;padding:4px}.ek-resim svg{max-height:135px}.ek-bilgi{margin:8px 0}
+  .ek-tablo{margin-top:10px}.ek-tablo table{font-size:14px}.ek-tablo th,.ek-tablo td{padding:4px 8px}
+  .ek-adim,.ek-soru{gap:6px}.ek-atif{margin-top:14px;padding-top:8px;font-size:11px}
+  .ek-yaz #dd{display:none!important}
+  .ek-kart .ek-ders{display:none!important}
+}
