@@ -2138,6 +2138,7 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
   düzenleyicinin altında "Kaynak kodu ve lisans" bağlantısı durur, kaldırılmaz.
 - **Hazır parçalar**: lisans metni parçanın yanında durur (`js/supabase.LICENSE.txt`, `js/pdfjs/LICENSE`, `js/blockly/LICENSE`, `kaynak/kitap/lib/*`).
   Yeni parça eklenince ya da sürümü değişince `build_lisanslar` listesi de güncellenir.
+- **Ek etkinlikler** CC BY-NC-SA 4.0'dır (6.46): `kaynak/okuldan_*.py`, `ek-*.html`, `okuldan.html`. Sayfa altındaki kaynak satırı kaldırılmaz, ticari kullanılmaz.
 - Hazır altbilgide "Lisanslar" bağlantısı vardır. Altbilgi panelden özelleştirilirse (6.23) bağlantı `lisanslar.html` olarak oradan eklenir.
 
 ### 6.35 Öğretmenin kurumu (50, `js/site.js` `daKurum…`, `js/hesap.js`)
@@ -2311,6 +2312,20 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 - **Sunum** tam ekran, ok tuşları ve kaydırma, madde süresi; **PDF** A4 dikey. Yazılmamış ihtiyaç ve boş karar maddesi ikisinde de çıkmaz.
 - 58 canlı değilse sayfa "Toplantı akışı henüz açılmadı." der.
 
+### 6.46 Ek etkinlikler (`ek-<oturum>.html`, `okuldan.html`, `css/ek.css`)
+
+- **Kaynak**: "Yapay Zekâyı Okuldan Öğrendim" (okuldanogrendim.com.tr; özgün içerik MIT, CC BY-NC-SA 4.0). 19 modül, 51 ders; hepsi yerleşti.
+  Metinler 5-8. sınıf düzeyinden 4-5. sınıfa sadeleştirilip yeniden yazıldı; fotoğraf, logo, video ve çalışma kâğıdı alınmadı.
+- **Yer**: 65 etkinlik: Dijital Dünya 28, Tasarım 20, Robotik 8, İşlem ve Algoritma 9. Oturumun planı, süresi, sınavı ve kataloğu değişmez;
+  etkinlik ayrı sayfadır. Oturum sayfasında başlıktaki "Ek etkinlik" düğmesi ve "Ek etkinlik" kutusu; panelden eklenen derste `js/ders.js` `ekKutu`
+  (`DA_EK`, derlemede `ders.html`'e yazılır, anahtar konu kodu).
+- **Veri**: `kaynak/okuldan_dijital.py`, `okuldan_diger.py` (etkinlikler), `okuldan_data.py` (modüller, `ALINMAYAN`, `kontrol()`). Eksik alan,
+  hatalı cevap sırası ya da yerleşmemiş ders derlemeyi durdurur. SQL gerekmez.
+- **Sayfa**: amaç, resim, tablo, dört adım, iki soru, öğretmene ipucu (`.tonly`), ekranda oyun (`js/dd-atolye.js`), kaynak ve lisans satırı.
+  Hiçbir şey kaydedilmez. İpucu gizli bilgi değildir (sayfa kaynağında durur). "Adımları yazdır" yalnız adımları tek A4 sayfaya basar (ipucu çıkmaz).
+- **`okuldan.html`**: sol menü › Müfredat › Ek etkinlikler (personel). Derse göre liste ve modül modül yerleşim; öğretmen kendi kurum türünün derslerini görür.
+- **Ders ayrımı**: `ek-` sayfaları `daDersKilidi`'ndedir; panelden eklenen dersin ek sayfaları başka dersin öğrencisine kapanır.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2418,6 +2433,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Ek etkinlikler: okuldanogrendim.com.tr'nin 19 modülündeki 51 ders sadeleştirilip 65 etkinlik olarak oturumlara yerleşti (6.46, SQL yok).
 - **2026-12-25** · Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, sunumu, PDF’i ve karar takibi (6.45, SQL 58).
 - **2026-12-25** · Ücretsiz eğitimler: öğretmenlerin bulduğu eğitimleri eklediği ortak liste, 12 başlangıç eğitimi (6.42, SQL 57).
 - **2026-12-25** · Projeye özel skill ve kalıcı yerel deneme düzeneği (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.

@@ -68,7 +68,7 @@ function initDers() {
     var h = '<section class="dr-bas"><span><a href="' + daSayfa(dk) + '">' + hx(D.ad) + '</a>' + (M[o.modul_id] ? ' · ' + hx(M[o.modul_id]) : '') + '</span><h1>Oturum ' + o.no + ': ' + hx(o.baslik) + '</h1>' +
       (o.arac ? '<p>Araç: ' + hx(o.arac) + '</p>' : '') + (kim.ogt ? '<div class="ad-duzen"><a class="btn primary" href="' + daTahta(o.kod) + '">Tahta sunumunu aç</a> <a class="btn" href="sinav.html?k=' + encodeURIComponent(o.kod) + '">Konu sınavını önizle</a></div>' : '') + '</section>' +
       (bos && !kagitVar(o).length ? '<section class="pkart"><p class="pbos">Bu konunun açıklaması henüz yazılmadı.</p></section>' : '') +
-      kutu('Bu derste ne öğreneceğiz?', c.aim && liste(c.aim)) + kutu('Gerekenler', c.malzeme && liste(c.malzeme)) + kutu('Etkinlik: adım adım', c.etkinlik && liste(c.etkinlik, true)) + kagitlar(o, kim) +
+      kutu('Bu derste ne öğreneceğiz?', c.aim && liste(c.aim)) + kutu('Gerekenler', c.malzeme && liste(c.malzeme)) + kutu('Etkinlik: adım adım', c.etkinlik && liste(c.etkinlik, true)) + kagitlar(o, kim) + ekKutu(o) +
       kutu('Ödev', c.odev && liste(c.odev)) + '<section class="panel konu-kaynak" id="konu-kaynak" data-konu="' + hx(o.kod) + '" hidden></section>' +
       (kim.ogr ? '<div id="dr-anl"></div><div id="dr-snv"></div>' : '') +
       (kim.ogt ? kutu('Ders akışı <small class="note">(öğretmen için)</small>', c.akis && liste(c.akis), 'dr-ogt') + kutu('Sınıf defteri <small class="note">(öğretmen için)</small>', c.defter && '<p>' + hx(c.defter) + '</p>', 'dr-ogt') + '<div id="dr-kay"></div><div id="dr-not"></div>' : '') +
@@ -86,6 +86,8 @@ function initDers() {
   }
   /* Çalışma kâğıtları (6.39): konu kodunun sonundaki sayı kâğıdın oturumudur, konunun sırası değişse de bozulmaz */
   function kagitVar(o) { var d = typeof DA_ETKINLIK !== 'undefined' && DA_ETKINLIK[dk]; return (d && d.kagit[(o.kod.match(/-(\d+)$/) || [])[1]]) || []; }
+  /* Ek etkinlik (6.46): DA_EK ders.html'e derlemede yazılır; anahtar konu kodudur */
+  function ekKutu(o) { var e = typeof DA_EK !== 'undefined' && DA_EK[o.kod]; return e ? kutu('Ek etkinlik: ' + hx(e[0]), '<p>' + hx(e[2]) + '</p><p class="note">Süre: ' + e[1] + ' dakika.</p><div class="ad-duzen"><a class="btn primary" href="ek-' + hx(o.kod) + '.html">Etkinliği aç</a></div>') : ''; }
   function kagitAdres(o, k, ek) { return 'etkinlik.html?k=' + encodeURIComponent(o.kod) + '&e=' + k + (ek || ''); }
   function kagitlar(o, kim) {
     var l = kagitVar(o); if (!l.length) return '';

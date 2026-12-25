@@ -7,6 +7,7 @@ import robotik_akademi_data as rad
 from data import SITE, COURSES, STATUS, SESSIONS, STUDENT
 from anlama_data import ANLAMA
 from dd_kur import DD
+import okuldan_data as okl
 
 OUT = "out"
 # Ogretmen notlarinin SQL dosyasi buraya yazilir (herkese acik depoya girmez).
@@ -1044,6 +1045,118 @@ def extra_boxes_html(d):
         out += f'<section class="panel"><h3>Tartışma soruları</h3><ul class="disc-list">{qs}</ul></section>'
     return out
 
+# ------------------------------------------------------------------ EK ETKİNLİK (6.46, okuldan_data.py)
+
+EK_CSS = '<link rel="stylesheet" href="css/ek.css">'
+
+def ek_dugme(skey):
+    return f'<a class="btn" href="ek-{skey}.html">Ek etkinlik</a>\n      ' if skey in okl.EK else ""
+
+def ek_panel(skey):
+    e = okl.EK.get(skey)
+    if not e:
+        return ""
+    return f"""<section class="panel" id="ek-etkinlik">
+    <h3>Ek etkinlik: {esc(e['ad'])}</h3>
+    <p>{esc(e['amac'])}</p>
+    <p class="note">Süre: {e['sure']} dakika. Gerekenler: {esc(e['mlz'])}. Dersin planı aynı kalır; ısınmada, Kahoot yerine ya da erken bitirenlerle yapılabilir.</p>
+    <div class="ad-duzen"><a class="btn primary" href="ek-{skey}.html">Etkinliği aç</a></div>
+  </section>
+
+  """
+
+def ek_kaynak(e):
+    """Lisansın istediği atıf: her etkinlik sayfasında durur, kaldırılmaz."""
+    dis = ' target="_blank" rel="noopener"'
+    l = "; ".join(f'<a href="{okl.modul_adres(m)}"{dis}>{esc(okl.MODUL[m][1])}</a>, {n}. ders “{esc(okl.MODUL[m][2][n - 1])}”' for m, n in e["kaynak"])
+    return f"""<p class="ek-atif"><b>Kaynak:</b> “Yapay Zekâyı Okuldan Öğrendim”: {l}. Özgün içeriğin hakları Massachusetts Institute of Technology'ye aittir.
+    Bu etkinlik oradan esinlenip 4 ve 5. sınıf için sadeleştirilerek yeniden yazıldı ve aynı lisansla paylaşılıyor:
+    <a href="{okl.CC}"{dis}>CC BY-NC-SA 4.0</a>. Program sahipleri bu siteyi onaylamış ya da desteklemiş değildir.</p>"""
+
+def build_ek(skey):
+    """Tek etkinlik: tahtadan okunur adımlar, resim, sorular, öğretmene ipucu ve ekranda oyun (js/dd-atolye.js). Hiçbir şey kaydedilmez."""
+    e = okl.EK[skey]
+    ders, no = okl.ders_no(skey)
+    if ders in COURSES:
+        c = COURSES[ders]
+        ac, acs, geri, dgeri = c["accent"], c["accent_soft"], f"{skey}.html", f"{ders}.html"
+        konu = next(t for _, ss in c["modules"] for n, t, *_ in ss if n == no)
+    else:
+        ac, acs, geri, dgeri, konu = "#0b4f8c", "#e8f0f9", f"ders.html?k={skey}", f"ders.html?k={ders}", okl.ALGO_KONU[no]
+    tablo = ""
+    if e.get("tablo"):
+        b, *g = e["tablo"]
+        tablo = ('<div class="ek-tablo"><table><thead><tr>' + "".join(f"<th>{esc(x)}</th>" for x in b) + "</tr></thead><tbody>"
+                 + "".join("<tr>" + "".join(f"<td>{esc(x)}</td>" for x in s) + "</tr>" for s in g) + "</tbody></table></div>")
+    # _sahne resimlerinin altındaki boşluğu kırp: yükseklik son yazı satırına göre
+    boy = max([float(y) for y in re.findall(r'<text x="[^"]+" y="([\d.]+)"', e["r"])] or [208]) + 12
+    resim = re.sub(r'viewBox="0 0 470 \d+"', f'viewBox="0 0 470 {boy:.0f}"', e["r"], count=1)
+    adim = "".join(f"<li>{esc(a)}</li>" for a in e["adim"])
+    soru = "".join(f"<li>{esc(a)}</li>" for a in e["soru"])
+    veri = json.dumps(e["oyun"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    body = f"""{header(0, [(okl.DERS[ders], dgeri), (f"Oturum {no}", geri), ("Ek etkinlik", None)])}
+<main class="wrap mo ek" style="--ac:{ac};--acs:{acs}">
+  <div class="ek-ders">
+    <span class="cgrade">Oturum {no} · {esc(konu)}</span>
+    <h1>{esc(e['ad'])}</h1>
+    <p class="lead">{esc(e['amac'])}</p>
+    <ul class="ek-bilgi"><li><b>Süre</b> {e['sure']} dakika</li><li><b>Gerekenler</b> {esc(e['mlz'])}</li></ul>
+    <div class="ek-ust"><a class="btn primary" href="#dd">Ekranda dene</a> <button type="button" class="btn" id="ek-yazdir">Adımları yazdır</button> <a class="btn" href="{geri}">Oturuma dön</a></div>
+    <figure class="ek-resim">{resim}</figure>
+    {tablo}
+    <h2>Nasıl yapıyoruz?</h2>
+    <ol class="ek-adim">{adim}</ol>
+    <h2>Birlikte konuşalım</h2>
+    <ul class="ek-soru">{soru}</ul>
+    <aside class="ek-ipucu tonly" hidden><b>Öğretmene ipucu:</b> {esc(e['ipucu'])}</aside>
+  </div>
+  <h2 class="ek-dene">Ekranda dene</h2>
+  <div id="dd"></div>
+  <script type="application/json" id="dd-veri">{veri}</script>
+  {ek_kaynak(e)}
+</main>
+{FOOT}"""
+    js = """<script src="js/dd-atolye.js"></script><script>document.getElementById('ek-yazdir').onclick=function(){document.body.classList.add('ek-yaz');window.print();document.body.classList.remove('ek-yaz');};
+document.getElementById('dd').addEventListener('click',function(e){if(e.target.closest('[data-a=yazdir]')){document.body.classList.add('ek-kart');setTimeout(function(){document.body.classList.remove('ek-kart');},0);}},true);</script>"""
+    return page(f"{e['ad']} · Ek etkinlik", body, extra_head=search_meta(f"{okl.DERS[ders]} {no}. oturum ek etkinliği: {e['ad']}. {e['amac']}")
+                + "\n" + MAKINE_CSS + "\n" + OYUN12_CSS + YZ_CSS + DD_CSS + EK_CSS, script=js)
+
+def build_okuldan():
+    """Ek etkinliklerin listesi: derse göre ve kaynak modüle göre. Personel sayfasıdır; öğretmen kendi kurumunun derslerini görür."""
+    dis = ' target="_blank" rel="noopener"'
+    def ad(k):
+        d, n = okl.ders_no(k)
+        return next(t for _, ss in COURSES[d]["modules"] for m, t, *_ in ss if m == n) if d in COURSES else okl.ALGO_KONU[n]
+    ders = "".join(f"""<section class="pkart ok-ders" id="{d}" data-ders="{d}"><h2>{esc(okl.DERS[d])}</h2><ul class="ok-liste">""" + "".join(
+        f'<li><a href="ek-{k}.html"><span>{okl.ders_no(k)[1]}. oturum · {esc(ad(k))}</span><b>{esc(e["ad"])}</b><small>{e["sure"]} dakika</small></a></li>'
+        for k, e in okl.EK.items() if okl.ders_no(k)[0] == d) + "</ul></section>" for d in okl.DERS)
+    mod = ""
+    for m, (_, mad, dersler) in okl.MODUL.items():
+        sat = ""
+        for n, dad in enumerate(dersler, 1):
+            yer = "".join(f'<a class="ok-yer" data-ders="{okl.ders_no(k)[0]}" href="ek-{k}.html">{esc(okl.DERS[okl.ders_no(k)[0]])} {okl.ders_no(k)[1]}</a>'
+                          for k, e in okl.EK.items() if (m, n) in e["kaynak"])
+            nt = okl.ALINMAYAN.get((m, n))
+            sat += f'<li><b>{n}. {esc(dad)}</b><span class="ok-yerler">{yer}</span>' + (f'<small>{esc(nt)}</small>' if nt else "") + "</li>"
+        mod += f'<details class="ok-mod"><summary>{esc(mad)}<small>{len(dersler)} ders</small></summary><ul>{sat}</ul><p><a href="{okl.modul_adres(m)}"{dis}>Modülü kaynağında aç</a></p></details>'
+    n_ders = sum(len(v[2]) for v in okl.MODUL.values())
+    body = f"""{header(0, [("Ek etkinlikler", None)])}
+<main class="wrap hesap ok">
+  <section class="pkart"><h1>Ek etkinlikler</h1>
+    <div id="ok-kapi"><p class="note" id="ok-yazi">Bu liste öğretmenler içindir.</p><div class="ad-duzen"><a class="btn primary" href="giris.html?geri=okuldan.html">Öğretmen girişi</a> <a class="btn" href="index.html">Ana sayfa</a></div></div>
+    <p id="ok-ozet" hidden>“Yapay Zekâyı Okuldan Öğrendim” programının {len(okl.MODUL)} modülündeki {n_ders} dersin hepsi incelendi ve konusu uyan oturumlarımıza {len(okl.EK)} etkinlik olarak yerleştirildi.
+      Dersin planı değişmedi; bunlar ısınmada, erken bitirenlerle ya da istediğin yerde kullanacağın eklerdir.</p>
+  </section>
+  <div id="ok-icerik" hidden>{ders}
+  <section class="pkart"><h2>Hangi modül nereye yerleşti?</h2>{mod}
+    <p class="ek-atif"><b>Lisans:</b> Özgün içeriğin hakları Massachusetts Institute of Technology'ye aittir ve <a href="{okl.CC}"{dis}>CC BY-NC-SA 4.0</a> ile sunulur.
+      Etkinlikler oradan esinlenip sadeleştirilerek yeniden yazıldı ve aynı lisansla paylaşılıyor. Fotoğraf, logo ve çalışma kâğıtları alınmadı.
+      Program sahipleri bu siteyi onaylamış ya da desteklemiş değildir. <a href="{okl.SITE}"{dis}>okuldanogrendim.com.tr</a></p></section></div>
+</main>
+{FOOT}"""
+    js = """<script>document.addEventListener('dahazir',function(){if(!DA.ben)return;document.getElementById('ok-kapi').hidden=true;document.getElementById('ok-ozet').hidden=false;document.getElementById('ok-icerik').hidden=false;daDersleriSuz('#ok-icerik [data-ders]');});</script>"""
+    return page("Ek etkinlikler", body, extra_head=HESAP_CSS + EK_CSS, script=js)
+
 def session_nav_html(d):
     course = d["course"]
     no = d["no"]
@@ -1168,14 +1281,14 @@ def build_session(skey):
     <p class="aim">{esc(d['aim'])}</p>
     <div class="actions">
       <a class="btn primary" href="tahta-{skey}.html">Tahta sunumunu aç</a>
-      <a class="btn tonly" href="ogretmen.html?o={skey}" hidden>Öğretmen notu</a>
+      {ek_dugme(skey)}<a class="btn tonly" href="ogretmen.html?o={skey}" hidden>Öğretmen notu</a>
       <span class="slinks tonly" hidden></span>
     </div>
   </section>
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{plan60_html(d)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{plan60_html(d)}{ek_panel(skey)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -1886,6 +1999,13 @@ def build_lisanslar():
     <p>© 2026 Ders Atölyesi. Tüm hakları saklıdır. Siteyi kullanabilir, derste gösterebilir, sayfalara bağlantı verebilirsin.
       Kopyalamak, başka yerde yayımlamak ya da satmak için yazılı izin gerekir. <a href="{G}LICENSE"{dis}>Hak notunun tamamı</a></p>
   </section>
+  <section class="pkart" id="ek-etkinlik">
+    <h2>Ek etkinlikler</h2>
+    <p>Oturumlardaki “Ek etkinlik” sayfaları, <a href="{okl.SITE}"{dis}>“Yapay Zekâyı Okuldan Öğrendim”</a> programından esinlenip 4 ve 5. sınıf için sadeleştirilerek yeniden yazıldı.
+      Özgün içeriğin hakları Massachusetts Institute of Technology'ye aittir. Kaynak <a href="{okl.CC}"{dis}>CC BY-NC-SA 4.0</a> ile sunulduğu için bu etkinliklerin metni ve soruları da aynı lisansla paylaşılır:
+      kaynağı yazarak, para kazanmadan ve aynı lisansla kopyalayıp değiştirebilirsin. Yukarıdaki “tüm hakları saklıdır” notu bu sayfaları kapsamaz.</p>
+    <p class="note">Program sahipleri bu siteyi onaylamış ya da desteklemiş değildir. Fotoğraf, logo ve çalışma kâğıtları alınmadı.</p>
+  </section>
   <section class="pkart" id="scratch">
     <h2>Scratch düzenleyicisi</h2>
     <p>Atölyedeki düzenleyici, Scratch Vakfı'nın açık kaynak düzenleyicisinin değiştirilmiş hâlidir ve GNU AGPL-3.0 ile sunulur.
@@ -1934,7 +2054,8 @@ def build_mufredat():
 
 def build_ders():
     """Panelden eklenen dersin sayfası: ders, konu ve tahta; veritabanından çizilir (js/ders.js, SQL 48, 6.18.2)."""
-    return _hesap_sayfa("Ders", [("Ders", None)], "dr", "ders.js", "initDers", ek_js='<link rel="stylesheet" href="css/etkinlik.css"><script src="js/kaynak.js"></script><script src="js/etkinlik-dizin.js"></script>')
+    return _hesap_sayfa("Ders", [("Ders", None)], "dr", "ders.js", "initDers", ek_js='<link rel="stylesheet" href="css/etkinlik.css"><script src="js/kaynak.js"></script><script src="js/etkinlik-dizin.js"></script>'
+        + "<script>var DA_EK=" + json.dumps({k: [e["ad"], e["sure"], e["amac"]] for k, e in okl.EK.items() if okl.ders_no(k)[0] not in COURSES}, ensure_ascii=False) + ";</script>")
 
 def build_etkinlik():
     """Ekranda yapılan çalışma kâğıdı: kes, yapıştır, çiz, yaz, kontrol et (js/etkinlik.js, SQL 54, 6.39)."""
@@ -2793,6 +2914,9 @@ def main():
     files["yz-avi.html"] = build_avi()
     for no in DD:
         files[f"atolye-dijital-{no}.html"] = build_dd_atolye(no)
+    for skey in okl.EK:
+        files[f"ek-{skey}.html"] = build_ek(skey)
+    files["okuldan.html"] = build_okuldan()
     files["giris.html"] = build_giris()
     files["panel.html"] = build_panel()
     files["sinif.html"] = build_sinif()
@@ -2845,7 +2969,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-takvim.js", "css/satranc.css", "js/satranc.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-takvim.js", "css/satranc.css", "js/satranc.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
