@@ -1402,7 +1402,7 @@ def build_teacher():
             f'<span class="pno">{SESSIONS[k]["no"]}</span>'
             f'<span class="ptt">{esc(SESSIONS[k]["title"])}</span></button></li>'
             for k in oturumlar)
-        kartlar.append(f"""<section class="pcourse" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+        kartlar.append(f"""<section class="pcourse" data-ders="{key}" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <h3><span class="cgrade">{esc(c['grade'])}</span>{esc(c['title'])}</h3>
   <ul class="plist">{lis}</ul>
 </section>""")
@@ -1486,7 +1486,7 @@ def build_defter():
                     continue
                 d = SESSIONS[skey]
                 k = skey.replace("-", "")
-                rows.append(f"""  <section class="panel" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+                rows.append(f"""  <section class="panel" data-ders="{key}" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
     <div class="dhead"><h3><span class="cgrade">{esc(c['grade'])} · {esc(c['title'])} · Oturum {d['no']}</span><br>{esc(d['title'])}</h3><a href="{skey}.html">Oturum sayfası</a></div>
     <div class="copyrow"><label>Kazanım</label>
       <div class="cbox"><p id="kz-{k}">{esc(d['notebook']['kazanim'])}</p><button class="cbtn" data-t="kz-{k}">Kopyala</button></div></div>

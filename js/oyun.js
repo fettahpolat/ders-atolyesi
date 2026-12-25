@@ -58,7 +58,7 @@ function initOyunlar() {
       if (!r.ben || !r.profil || r.profil.durum !== 'aktif') return;
       S.kisi = r.profil.id;
       if (gorunum()) { S.kim = 'gorunum'; return ogrGetir(); }
-      S.kim = 'ogretmen'; return ogtGetir();
+      S.kim = 'ogretmen'; return Promise.all([ogtGetir(), daKurumGetir(r.profil).then(function (K) { S.K = K; })]); // 6.38: yalnız kendi kurum türünün dersleri
     });
   }
   function ogrGetir() {
@@ -93,7 +93,7 @@ function initOyunlar() {
     kok.innerHTML = h;
   }
   function benimDersim(x) {
-    if (S.kim !== 'ogrenci' && S.kim !== 'gorunum') return true;
+    if (S.kim !== 'ogrenci' && S.kim !== 'gorunum') return x.dersler.some(function (d) { return d === 'genel' || daDersAcik(S.K, d, true); });
     var d = ''; try { d = (gorunum() || JSON.parse(localStorage.getItem('da_ogr_ozet') || '{}')).ders || ''; } catch (e) {}
     return !d || x.dersler.indexOf('genel') >= 0 || x.dersler.indexOf(d) >= 0;
   }
@@ -103,7 +103,7 @@ function initOyunlar() {
   function hazirHtml() {
     var l = S.hazir.filter(benimDersim), gr = {}, sira = Object.keys(dersAd).concat('genel');
     l.forEach(function (x) { // her paket bir kez: öğrencide kendi dersi, diğerlerinde ilk dersi
-      var d = x.dersler[0]; (gr[d] = gr[d] || []).push(x);
+      var d = x.dersler.filter(function (d) { return d === 'genel' || daDersAcik(S.K, d, true); })[0] || x.dersler[0]; (gr[d] = gr[d] || []).push(x);
     });
     var tek = S.kim === 'ogrenci' || S.kim === 'gorunum';
     function dizi(m) {
@@ -282,7 +282,7 @@ function initOyunlar() {
     fetch(daKok() + 'anlama.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (a) {
       if (!S.duzen || !S.duzen.konu) return; oku();
       S.duzen.konu.ic = a;
-      S.duzen.konu.liste = Object.keys(a).map(function (k) { var ders = k.replace(/-\d+$/, ''); return { kod: k, ders: ders, ad: (dersAd[ders] || ders) + ' · ' + a[k].no + '. ' + a[k].baslik }; });
+      S.duzen.konu.liste = Object.keys(a).map(function (k) { var ders = k.replace(/-\d+$/, ''); return { kod: k, ders: ders, ad: (dersAd[ders] || ders) + ' · ' + a[k].no + '. ' + a[k].baslik }; }).filter(function (x) { return daDersAcik(S.K, x.ders, true); });
       ciz();
     }).catch(function (e) { S.duzen.konu = null; S.hata = hata(e); ciz(); });
   }

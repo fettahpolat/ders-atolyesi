@@ -198,6 +198,7 @@
       try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(OZET_KEY); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
       if (typeof paintStudentBar === 'function') paintStudentBar();
     }
+    function haftaKonu(P) { var k = daOgrHafta(P); return (k && k.konular[k.konular.length - 1]) || null; }
     function oturumuKaydet(token, profil) {
       S.token = token; S.profil = profil;
       daOrtakBirlestir(profil, S.ort);
@@ -205,7 +206,7 @@
       if (S.ark) { S.ark.yuklendi = false; S.ark.sec = ''; S.ark.konusma = []; S.ark.okunmamis = 0; }
       if (S.gorunum) {
         daGorunumYaz({ id: S.gorunum, ad: profil.ogrenci.gorunen_ad, sube: profil.sube.ad, ders: profil.ders.kod, dersAd: profil.ders.ad,
-          kurum: (profil.sube && profil.sube.kurum_ad) || '' });
+          kurum: (profil.sube && profil.sube.kurum_ad) || '', renk: profil.ders.renk, hafta: daOgrHafta(profil) });
         if (typeof daGorunumSerit === 'function') daGorunumSerit();
         if (typeof daYanCiz === 'function') daYanCiz();
         if (typeof paintStudentBar === 'function') paintStudentBar();
@@ -218,7 +219,7 @@
           ad: profil.ogrenci.gorunen_ad,
           sube: profil.sube.ad,
           ders: profil.ders.kod, dersAd: profil.ders.ad,
-          kurum: (profil.sube && profil.sube.kurum_ad) || ''
+          kurum: (profil.sube && profil.sube.kurum_ad) || '', renk: profil.ders.renk, hafta: daOgrHafta(profil)
         }));
       } catch (e) {}
       if (typeof paintStudentBar === 'function') paintStudentBar();
@@ -282,9 +283,7 @@
         var r = a[0];
         if (r.error) throw r.error;
         oturumuKaydet(S.token, r.data);
-        if (!S.oturumKod && r.data.sube && r.data.sube.guncel_kod) {
-          S.oturumKod = r.data.sube.guncel_kod;
-        }
+        if (!S.oturumKod) S.oturumKod = (haftaKonu(r.data) || {}).kod || '';
         ciz();
         okunmamisGetir(); arkOkunmamis(); if (!S.prof) profilimGetir();
       });
@@ -747,7 +746,7 @@
     }
 
     function sekmeDersler(P) {
-      var konular = (P.kazanim && P.kazanim.konular) || [];
+      var konular = (P.kazanim && P.kazanim.konular) || [], hk = daOgrHafta(P) || { konular: [] };
       var rows = konular.map(function (k) {
         var sv = k.seviye;
         var pill = sv === 3 ? '<span class="rozet ok">Biliyor ✓</span>'
@@ -755,9 +754,9 @@
           : sv === 1 ? '<span class="rozet red">Tekrar Gerekli</span>'
           : '<span class="pbos">—</span>';
         var prj = k.proje_sayisi > 0 ? ' <span class="rozet" style="margin-left:4px">' + k.proje_sayisi + ' proje ✓</span>' : '';
-        var aktif = P.sube.guncel_kod === k.kod;
+        var aktif = hk.konular.some(function (o) { return o.kod === k.kod; }), sirada = !!hk.sonraki && hk.sonraki.kod === k.kod;
         return '<tr' + (aktif ? ' class="on"' : '') + '><td><b>' + k.no + '</b></td>' +
-          '<td><b>' + hx(k.baslik) + '</b>' + (aktif ? ' <span class="rozet">Bu hafta</span>' : '') + prj +
+          '<td><b>' + hx(k.baslik) + '</b>' + (aktif ? ' <span class="rozet">Bu hafta</span>' : sirada ? ' <span class="rozet bek">Sıradaki</span>' : '') + prj +
           '<br><small style="color:var(--mut,#667)">' + hx(k.arac || '') + '</small></td>' +
           '<td>' + pill + '</td>' +
           '<td class="act">' +
@@ -1276,7 +1275,7 @@
           '<p class="note" style="margin:0">' + hx(P.sube.kurum_ad ? P.sube.kurum_ad + ' · ' : '') + hx(P.sube.ad) + ' · ' + hx(P.ders.ad) + '</p>' +
           (ogrEk.length ? '<div class="pr-meta" style="margin-top:8px">' + ogrEk.join('') + '</div>' : '') + '</div>' +
           '<span style="flex:1"></span>' +
-          (P.sube.guncel_kod ? '<a class="btn primary" href="' + daSayfa(P.sube.guncel_kod) + '">Bu Haftanın Dersi (Oturum ' + P.sube.guncel_no + ')</a>' : '') +
+          (haftaKonu(P) ? '<a class="btn primary" href="' + daSayfa(haftaKonu(P).kod) + '" title="' + hx(haftaKonu(P).baslik) + '">Bu Haftanın Dersi (Oturum ' + haftaKonu(P).no + ')</a>' : '') +
           (daModulAcik(S.moduller, 'mesaj') ? '<button class="btn msj-bas" type="button" data-a="sekme" data-s="mesaj" data-kaydir="1">💬 Öğretmenime Yaz' + msjRozetHtml() + '</button>' : '') +
           (tkVar && !tinkercadKart(P) ? '<button class="btn" type="button" data-a="tk-hizli">🧱 Tinkercad’e Gir ↗</button>' : '') +
           '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>' +
@@ -1542,9 +1541,7 @@
           if (/[?&](sure|kapandi)=1/.test(location.search) && history.replaceState) history.replaceState(null, '', location.pathname);
           oturumuKaydet(r.data.token, r.data.profil);
           if (typeof daOgrSureKur === 'function') daOgrSureKur();
-          if (!S.oturumKod && r.data.profil.sube && r.data.profil.sube.guncel_kod) {
-            S.oturumKod = r.data.profil.sube.guncel_kod;
-          }
+          if (!S.oturumKod) S.oturumKod = (haftaKonu(r.data.profil) || {}).kod || '';
           return ortakGetir().then(function () { daOrtakBirlestir(S.profil, S.ort); ciz(); okunmamisGetir(); arkOkunmamis(); profilimGetir(); });
         }).catch(function (er) { S.hata = hataMetni(er); ciz(); });
       } else if (f.id === 'og-yukle-form') {
