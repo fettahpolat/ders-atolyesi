@@ -40,6 +40,11 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Çocuk etkinliğinde suç, sağlık ya da yarış içeren tabloda gerçek ad kullanma (sınıfta o adda biri olabilir); "Bulut", "Şimşek" gibi takma ad yaz.
 - Cevabı olan soruda resim ya da başlık cevabı söylemesin; bütün oyunları doğru cevaplarla bitiren tarayıcı denemesi yazım ve sıra hatasını yakalar.
 
+## Araştırma
+
+- **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.
+- BTK Akademi ve Turkcell sayfaları `curl` ile boş gelir, Playwright ile okunur. Udemy ve IIENSTITU otomatik erişimi engeller; aşmaya çalışma, arama sonucunu kullan ve bunu söyle.
+
 ## Fettah'ın tercihleri
 
 - Sık kullanılan düğme bir tıkla ulaşılır, estetik ve kolay anlaşılır olsun; ayarlar panelden değişebilsin.

@@ -1,4 +1,4 @@
-/* Ders Atölyesi · Ücretsiz eğitimler (egitimler.html) · SQL 57, docs/MIMARI.md 6.42
+/* Ders Atölyesi · Ücretsiz eğitimler (egitimler.html) · SQL 57 ve 59, docs/MIMARI.md 6.42
    Öğretmenler buldukları ücretsiz eğitimin bağlantısını ekler, hepsi aynı listeyi görür.
    Ekleyen ya da tam yetkili düzeltir ve siler; kuralı veritabanı uygular. Ortak iskelet: js/yarisma.js yrTemel. */
 function initEgitimler() {
@@ -6,7 +6,7 @@ function initEgitimler() {
   var KONU = [['genel', 'Her konudan'], ['kodlama', 'Kodlama ve robotik'], ['yz', 'Yapay zekâ'], ['dijital', 'Dijital beceriler'], ['ogretim', 'Öğretim ve sınıf'],
     ['ozel', 'Özel eğitim ve rehberlik'], ['dil', 'Yabancı dil'], ['sanat', 'Tasarım ve sanat'], ['kisisel', 'Kişisel gelişim']];
   var DIL = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['diger', 'Başka dil']];
-  var BELGE = [['bilinmiyor', 'Bilmiyorum'], ['var', 'Evet, belge veriyor'], ['bazi', 'Bazı eğitimlerinde'], ['yok', 'Hayır']];
+  var BELGE = [['bilinmiyor', 'Bilmiyorum'], ['var', 'Evet, belge veriyor'], ['bazi', 'Bazı eğitimlerinde'], ['ucretli', 'Belgesi ücretli'], ['yok', 'Hayır']];
   var L = [], S = { ara: '', konu: '', dil: '', belge: false, benim: false, form: '' }, mesgul = false, yeniId = '';
 
   T.basla(function () { return getir().then(function () { ciz(); T.goster(); }, function (e) { T.bilgi(hata(e)); }); }, true);
@@ -54,10 +54,10 @@ function initEgitimler() {
   }
   function kart(e) {
     if (S.form === e.id) return '<article class="eg-kart eg-duz" id="eg-' + e.id + '">' + form(e) + '</article>';
-    var belge = e.belge === 'var' ? 'Belge veriyor' : e.belge === 'bazi' ? 'Bazılarında belge var' : e.belge === 'yok' ? 'Belge yok' : '';
+    var belge = e.belge === 'var' ? 'Belge veriyor' : e.belge === 'bazi' ? 'Bazılarında belge var' : e.belge === 'ucretli' ? 'Belgesi ücretli' : e.belge === 'yok' ? 'Belge yok' : '';
     var bilgi = [e.veren, e.sure].filter(Boolean).map(hx).join(' · ');
     return '<article class="eg-kart' + (e.id === yeniId ? ' yeni' : '') + '" id="eg-' + e.id + '"><div class="yt-rz"><span class="eg-rz">' + hx(ad(KONU, e.konu)) + '</span>' +
-      (e.dil !== 'tr' ? '<span class="eg-rz">' + hx(ad(DIL, e.dil)) + '</span>' : '') + (belge ? '<span class="eg-rz' + (e.belge === 'yok' ? '' : ' belge') + '">' + belge + '</span>' : '') + '</div>' +
+      (e.dil !== 'tr' ? '<span class="eg-rz">' + hx(ad(DIL, e.dil)) + '</span>' : '') + (belge ? '<span class="eg-rz' + (e.belge === 'yok' || e.belge === 'ucretli' ? '' : ' belge') + '">' + belge + '</span>' : '') + '</div>' +
       '<h2>' + hx(e.ad) + '</h2>' + (bilgi ? '<p class="eg-veren">' + bilgi + '</p>' : '') + (e.aciklama ? '<p class="eg-ac">' + hx(e.aciklama) + '</p>' : '') +
       (e.son_gun ? '<p class="eg-son">' + (gecti(e) ? 'Başvuru bitti: ' : 'Son başvuru: ') + T.tarih(e.son_gun) + '</p>' : '') +
       '<div class="eg-alt"><a class="btn primary" href="' + hx(/^https?:\/\//i.test(e.adres) ? e.adres : '#') + '" target="_blank" rel="noopener noreferrer" aria-label="' + hx(e.ad) + ' eğitimine git, yeni sekmede açılır">Eğitime git</a>' +
