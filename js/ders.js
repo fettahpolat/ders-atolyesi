@@ -142,7 +142,7 @@ function initDers() {
 
   /* Tahta sunumu: konunun yazılarından büyük yazılı sayfalar; ok tuşları, tıklama, Esc */
   function tahtaCiz(o) {
-    var c = o.icerik, P = [{ b: o.baslik, alt: D.ad + ' · Oturum ' + o.no, kapak: true }], n = 0;
+    var c = o.icerik, P = [{ b: o.baslik, alt: D.ad + ' · Oturum ' + o.no, kapak: true }], n = (parseInt(location.hash.slice(1), 10) || 1) - 1;
     function ekle(b, t, sirali) { var s = satirlar(t), i; for (i = 0; i < s.length; i += 4) P.push({ b: b, l: s.slice(i, i + 4), bas: sirali ? i + 1 : 0 }); }
     ekle('Bugün ne öğreneceğiz?', c.aim); ekle('Gerekenler', c.malzeme); ekle('Etkinlik', c.etkinlik, true); ekle('Ödev', c.odev);
     if (P.length === 1) P.push({ b: 'Bu konunun yazısı henüz eklenmedi', l: ['Müfredat sayfasından konuyu düzenleyip kazanım ve etkinlik yazabilirsin.'] });
@@ -156,16 +156,22 @@ function initDers() {
         (p.l ? (p.bas ? '<ol start="' + p.bas + '">' : '<ul>') + p.l.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + (p.bas ? '</ol>' : '</ul>') : '') + '</div>' +
         '<div class="dr-t-alt"><button type="button" class="btn" data-t="geri"' + (n ? '' : ' disabled') + '>&larr; Geri</button><b>' + (n + 1) + ' / ' + P.length + '</b><button type="button" class="btn primary" data-t="ileri"' + (n < P.length - 1 ? '' : ' disabled') + '>İleri &rarr;</button></div>';
     }
-    function git(y) { n = Math.max(0, Math.min(P.length - 1, n + y)); ciz(); }
+    /* Adresteki #sayfa ve 'slide' olayı site tahtasındaki gibi: canlı ders (6.47) ikisini de bunlarla izler */
+    function git(y) {
+      n = Math.max(0, Math.min(P.length - 1, n + y)); ciz();
+      if (location.hash !== '#' + (n + 1)) history.replaceState(null, '', '#' + (n + 1));
+      document.dispatchEvent(new CustomEvent('slide', { detail: n }));
+    }
+    window.addEventListener('hashchange', function () { var y = parseInt(location.hash.slice(1), 10); if (y > 0 && y - 1 !== n) git(y - 1 - n); });
     e.addEventListener('click', function (x) {
       var b = x.target.closest('[data-t]'); if (!b) return; var t = b.dataset.t;
       if (t === 'geri') git(-1); else if (t === 'ileri') git(1); else if (t === 'kapat') kapat();
-      else if (document.fullscreenElement) document.exitFullscreen(); else if (e.requestFullscreen) e.requestFullscreen();
+      else if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
     });
     document.addEventListener('keydown', function (x) {
       if (/^(ArrowRight|PageDown| )$/.test(x.key)) { x.preventDefault(); git(1); } else if (/^(ArrowLeft|PageUp)$/.test(x.key)) { x.preventDefault(); git(-1); } else if (x.key === 'Escape' && !document.fullscreenElement) kapat();
     });
-    ciz();
+    git(0);
   }
 
   if (DA.hazir) basla(); else { document.addEventListener('dahazir', basla); setTimeout(basla, 9000); }
