@@ -129,7 +129,7 @@ var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: nul
    (yalnız şubenin kendi öğretmeni). Bu sekmede site öğrenci gibi görünür, hiçbir şey yazılmaz.
    Personel sayfası açılınca görünüm kendiliğinden biter. */
 var DA_GOR_ANAHTAR = 'da_gorunum';
-var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|yarisma-takvimi)\.html$/;
+var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|yarisma-takvimi|program)\.html$/;
 function daGorunum() {
   try { var g = JSON.parse(sessionStorage.getItem(DA_GOR_ANAHTAR) || 'null'); return g && g.id ? g : null; } catch (e) { return null; }
 }
@@ -597,6 +597,7 @@ function daYanCiz() {
         grup('Müfredat', (daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ? [mufOge] : []).concat(yeniMuf), 'mufredat') +
         grup('Kurum ve kadro', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],
+          daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'program.html', ad: 'Ders programları', ek: 'Kim, hangi gün, nerede', ik: 'takvim', esle: /^program\.html/ }] : [],
           subeYetki ? [subeOge] : [], daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']) ? ogrOge : []), 'kurum') +
         grup('Takip', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'takip.html', ad: 'Ders takibi', ik: 'takip', esle: /^takip\.html/ }] : [],
@@ -607,7 +608,7 @@ function daYanCiz() {
       // Derslerim tek bağlantı: dersplan.html önce kurum, sonra ders/şube seçtirir, sonra dersin haftalık planı açılır.
       // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' }]) +
-        grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }].concat(
+        grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'takvim', esle: /^dersplan\.html/ }, { href: 'program.html', ad: 'Ders programım', ek: 'Gün, saat, şube', ik: 'takvim', esle: /^program\.html/ }].concat(
           daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [mufOge] : [], yeniMuf), 'mufredat') +
         grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ }].concat(ogrOge, [
           { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' }, { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ }, raporOge], subeYetki && !rol ? [subeOge] : []), 'sinif') +
@@ -1455,6 +1456,27 @@ function daAltbilgi() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', daAltbilgi); else daAltbilgi();
 
+/* ---------- Ders programı (56, docs/MIMARI.md 6.41) ----------
+   Öğretmenin programındaki şubeler: {şube id: {gun, bas, metin: 'Perşembe 09.30–10.50'}}. 56 canlı değilse ya da program boşsa {}. */
+function daProgramGetir(P) {
+  if (!P || P._oniz || !daHerhangi(P, ['sinif_yonet', 'ders_sec'])) return Promise.resolve({});
+  if (!DA._prog) DA._prog = daSupa().then(function (sb) { return sb.rpc('programim'); }).then(function (r) {
+    var m = {};
+    (r.error || !r.data ? [] : r.data.gunler).forEach(function (g) { g.dersler.forEach(function (d) {
+      if (!d.sube_id) return;
+      var x = m[d.sube_id], a = (d.bas + '–' + d.bit).replace(/:/g, '.');
+      if (x) x.metin += ', ' + a; else m[d.sube_id] = { gun: g.gun, bas: d.bas, metin: DA_GUN[g.gun] + ' ' + a };
+    }); });
+    return m;
+  }, function () { return {}; });
+  return DA._prog;
+}
+/* Şubeleri programdaki gün ve saate göre dizer; programda olmayanlar sonda, eski sırasıyla */
+function daProgramSirala(l, M) {
+  function s(x) { var p = (M || {})[x.id]; return p ? p.gun + p.bas : '9'; }
+  return l.map(function (x, i) { return [s(x), i, x]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]; }).map(function (a) { return a[2]; });
+}
+
 /* ---------- Bu haftanın konusu (docs/MIMARI.md 6.38) ----------
    Hafta pazartesi başlar, pazar biter. Bu hafta ders kaydı (yoklama) varsa o kaydın konusu haftanın konusudur ve hafta bitene
    kadar kalır; "işlendi" denince şube sonraki konuya geçse de o konu "sıradaki" diye altta yazar. Kayıt yoksa şubenin şu anki konusu.
@@ -1523,9 +1545,9 @@ function daHaftamCiz() {
   daSupa().then(function (s) {
     sb = s;
     var q = sb.from('subeler').select('id, ad, ders_id, guncel_oturum_id, baslangic, kurum_id').order('ad');
-    return Promise.all([yonetim ? q.not('ders_id', 'is', null).not('ogretmen_id', 'is', null) : q.eq('ogretmen_id', P.id), daKurumGetir(P)]);
+    return Promise.all([yonetim ? q.not('ders_id', 'is', null).not('ogretmen_id', 'is', null) : q.eq('ogretmen_id', P.id), daKurumGetir(P), yonetim ? {} : daProgramGetir(P)]);
   }).then(function (r) {
-    var sub = daKurumSuz(r[1], P, r[0].data || []);
+    var PR = r[2], sub = daProgramSirala(daKurumSuz(r[1], P, r[0].data || []), PR);
     if (!sub.length) return;
     var dIds = sub.map(function (x) { return x.ders_id; }).filter(function (x, i, l) { return x && l.indexOf(x) === i; }), sIds = sub.map(function (x) { return x.id; }), h = daHaftaAralik();
     return Promise.all([
@@ -1547,7 +1569,7 @@ function daHaftamCiz() {
         var s = g.sube[0], son = g.k.konular[g.k.konular.length - 1] || g.k.sonraki;
         if (yonetim) return daHaftaKarti(g.d, daHx(g.d.ad), g.k, daHx(g.sube.map(function (x) { return x.ad; }).join(', ')) + '.', '');
         var gec = daHaftaGecikme(g.k, daPlanTakvim(T, s, g.n));
-        return daHaftaKarti(g.d, daHx(s.ad) + ' · ' + daHx(g.d.ad), g.k, (gec && gec !== 'planla aynı' ? '<b>' + gec.replace('hafta', 'oturum') + '.</b> ' : '') +
+        return daHaftaKarti(g.d, (PR[s.id] ? daHx(PR[s.id].metin) + ' · ' : '') + daHx(s.ad) + ' · ' + daHx(g.d.ad), g.k, (gec && gec !== 'planla aynı' ? '<b>' + gec.replace('hafta', 'oturum') + '.</b> ' : '') +
           (son && !daMateryalVar(son.kod) ? 'Bu oturumun materyali henüz hazır değil. ' : '') + '<a href="' + kok + 'sinif.html">Haftanı değiştir</a>', s.id);
       }).join('');
       if (!kart) return;

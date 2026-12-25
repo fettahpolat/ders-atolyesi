@@ -176,7 +176,7 @@ function initHesapPanel() {
             yetkiler: a[7], unvanlar: a[8], kurumlar: a[9], kuye: a[10], paneller: a[11], moduller: a[12] || [], olaylar: a[13],
             donemler: a[15] || [], turler: a[16], adlar: {}, oturumlar: [] };
       (a[14] || []).forEach(function (x) { var y = V.yetkiler.find(function (z) { return z.kod === x.kod; }); if (y) y.yerlesik = x.yerlesik; });
-      return Promise.all([idariCek(), kurumIstekGetir()]);
+      return Promise.all([idariCek(), kurumIstekGetir(), daProgramGetir(P).then(function (m) { V.program = m; })]);
     }).then(function () {
       var dIds = V.subeler.map(function (x) { return x.ders_id; });
       if (!dIds.length) return;
@@ -733,11 +733,12 @@ function initHesapPanel() {
   function bolumKisayol() {
     var sinif = Y('sinif_yonet'), rapor = Y('rapor_kendi');
     if (!sinif && !rapor) return '';
-    var hafta = sinif ? seciliSubeler().map(function (s) {
+    var hafta = sinif ? daProgramSirala(seciliSubeler(), V.program).map(function (s) {
+      var pr = (V.program || {})[s.id];
       var k = V.oturumlar.filter(function (o) { return o.ders_id === s.ders_id; });
       var hk = daHaftaKonusu(s, k, U.yoklamalar, U.takvim), ho = hk.konular[hk.konular.length - 1] || hk.sonraki;
       var gec = daHaftaGecikme(hk, daPlanTakvim(U.takvim, s, k.length));
-      return '<tr><td><b>' + hx(s.ad) + '</b><br><small>' + hx(ders(s.ders_id).ad) +
+      return '<tr><td><b>' + hx(s.ad) + '</b><br><small>' + (pr ? '<b>' + hx(pr.metin) + '</b><br>' : '') + hx(ders(s.ders_id).ad) +
         (s.kurum_id && !V.kurumSec && kurumlarim('ogretmen').length > 1 ? ' · ' + hx(kurum(s.kurum_id).ad) : '') + '</small></td><td>' +
         daHaftaHtml(hk) +
         (gec && gec !== 'planla aynı' ? '<br><small>' + gec + '</small>' : '') + '</td><td class="act">' +
@@ -751,7 +752,7 @@ function initHesapPanel() {
     return '<section class="pkart"><h2>Sınıflarım</h2>' + kurumNot +
       (hafta ? '<h3 style="margin:6px 0">Bu haftam</h3><table class="ptab">' + hafta + '</table><p class="note" style="margin-top:8px">Bu hafta ders kaydı girdiğin konu, pazar gününe kadar burada kalır. Bir hafta geciktiysen Sınıflarım sayfasından oturumunu geri alabilirsin.</p>' : '') +
       '<p class="note">' + (sinif ? 'Ders bitince Sınıflarım’da “Ders bitti” ekranını doldur: yoklama ve kazanım tek kayıtta. Konu bitince “Konuyu işlendi yap” düğmesine bas; şube sonraki konuya o zaman geçer.' : 'Şubelerinin katılım ve kazanım raporları.') +
-      '</p><div class="ad-duzen">' + (sinif ? '<a class="btn primary" href="sinif.html">Sınıflarım</a>' : '') +
+      '</p><div class="ad-duzen">' + (sinif ? '<a class="btn primary" href="sinif.html">Sınıflarım</a><a class="btn" href="program.html">' + (Object.keys(V.program || {}).length ? 'Ders programım' : 'Ders programını gir') + '</a>' : '') +
       (rapor ? '<a class="btn' + (sinif ? '' : ' primary') + '" href="rapor.html">Raporlarım</a>' : '') + '</div></section>';
   }
 
