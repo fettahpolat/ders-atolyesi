@@ -353,11 +353,12 @@ function initSinif() {
     S.msjOgr = ''; S.msjListe = [];
   }
   function subeOzet(s) {
-    var go = V.oturumlar.find(function (o) { return o.id === s.guncel_oturum_id; });
     var n = V.ogrenciler.filter(function (o) { return o.sube_id === s.id && o.aktif; }).length;
     var son = V.yoklamalar.filter(function (y) { return y.sube_id === s.id; })[0];
     var gunAd = DA_GUN[dersGunu(s)] || '';
-    return '<span class="sb-ozet">' + (gunAd ? gunAd + ' · ' : '') + (go ? 'Bu hafta Oturum ' + go.no : 'oturum seçilmedi') + ' · ' + n + ' öğrenci' +
+    var hk = daHaftaKonusu(s, V.oturumlar.filter(function (o) { return o.ders_id === s.ders_id; }), V.yoklamalar, V.takvim), no = hk.konular.map(function (o) { return o.no; }).join(' ve ');
+    return '<span class="sb-ozet">' + (gunAd ? gunAd + ' · ' : '') + (hk.tatil ? 'Bu hafta ders yok (' + hx(hk.tatil) + ')' : no ? 'Bu hafta Oturum ' + no + (hk.ders && !hk.suruyor ? ' işlendi' : '') : 'oturum seçilmedi') +
+      (hk.sonraki ? ' · sıradaki ' + hk.sonraki.no : '') + ' · ' + n + ' öğrenci' +
       (son ? ' · son ders ' + trTarih(son.tarih) : '') + '</span>';
   }
   function buHaftaDugmeleri(s) {
@@ -576,7 +577,7 @@ function initSinif() {
             (tkTemiz ? '<a class="btn" href="https://www.tinkercad.com/joinclass/' + encodeURIComponent(tkTemiz) + '" target="_blank" rel="noopener">Tinkercad Sınıfı ↗</a>' : '') +
             '<small class="pbos">Buraya yazdığın kod bu şubedeki tüm öğrencilerin paneline otomatik yansır. Öğrencilerin kullanıcı adları için: İşlemler › Tinkercad bilgileri.</small></div>'
           : '');
-    return '<div class="ilerleme"><div class="ad-duzen"><b>Bu hafta:</b> ' +
+    return '<div class="ilerleme"><div class="ad-duzen"><b>Şu anki konu:</b> ' +
       '<button class="btn" type="button" data-a="ilerle" data-y="-1" title="Bir oturum geri"' + (!go || konuSira(go) <= konuSira(k[0]) ? ' disabled' : '') + '>◀ Geri</button>' +
       '<select id="ilr-oturum" aria-label="Şu anki oturum"><option value="">Oturum seç</option>' + k.map(function (o) {
         return '<option value="' + o.id + '"' + (o.id === s.guncel_oturum_id ? ' selected' : '') + '>' + konuEtiket(o) + '</option>';
@@ -589,7 +590,7 @@ function initSinif() {
       }).join('') : '') + '</div>' +
       '<div class="ad-duzen" style="margin-top:8px"><label>Derse başlama tarihi <input type="date" id="ilr-bas" value="' + hx(s.baslangic || '') + '"></label>' + gunSec +
       '<button class="btn" type="button" data-a="ilerleme-kaydet">Kaydet</button></div><p class="note" style="margin:8px 0 0">' + bilgi +
-      ' Ana sayfadaki “Bu hafta” kısmı sana bu oturumu açar.</p>' + kodKutu + '</div>';
+      ' Konu işlenince şube sonraki oturuma geçer; panelde ve ana sayfada bu hafta işlediğin konu pazar gününe kadar görünür.</p>' + kodKutu + '</div>';
   }
 
   /* ---------- Takvim planı: hangi hafta hangi oturum, tatil / yağış haftaları (takvim_durumu) */

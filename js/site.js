@@ -344,8 +344,8 @@ function initScratchOgretmen() {
 }
 
 /* Müfredat kapısı (index ve ders sayfaları): giriş yapmayana müfredat gösterilmez.
-   Öğretmen/personel hepsini görür. Öğrenci yalnız kendi kurumunun derslerini görür
-   (kurum, öğrencinin dersinden bulunur: DA_DERS_KURUM, data.py'deki grup adından üretilir).
+   Öğretmen yalnız ders verdiği kurum türünün derslerini görür (daDersAcik, 6.38); yönetim rolleri hepsini.
+   Öğrenci yalnız kendi dersini görür (DA_DERS_KURUM, data.py'deki grup adından üretilir).
    Not: site durağan olduğu için oturum sayfaları doğrudan bağlantıyla yine açılır; kapı yalnız göstermeyi düzenler. */
 /* Panelden eklenen dersler (48, 6.18.2): kodu "ozel" ile başlar, durağan sayfası yoktur; ders.html veritabanından çizer. */
 function daOzelDers(kod) { return /^ozel[a-z]+(-\d+)?$/.test(kod || ''); }
@@ -355,6 +355,30 @@ function daTahta(kod, sube) {
     : 'tahta-' + daHx(kod) + '.html' + (sube ? '?sube=' + encodeURIComponent(sube) : '');
 }
 function daMateryalVar(kod) { return daOzelDers(kod) || (window.DA_HAZIR || []).indexOf(kod) >= 0; }
+/* ---------- Bilgi Evi ve Çocuk Üniversitesi dersleri ayrı (53, docs/MIMARI.md 6.38) ----------
+   Dersin kurum türü: veritabanındaki dersler.kurum_turu; o okunmadıysa DA_DERS_KURUM. Türü olmayan ders herkese açıktır.
+   K = daKurumGetir çıktısı. Yalnız öğretmen ekranı süzülür (K.ogt); yönetim rolleri, önizleme ve 50 canlı değilken herkes
+   hepsini görür. secili: true ise sol menüde seçili kuruma, değilse öğretmenin bütün kurumlarına bakılır. */
+function daDersTuru(d) {
+  var km = window.DA_DERS_KURUM || {};
+  if (d && typeof d === 'object') return d.kurum_turu !== undefined ? d.kurum_turu || '' : km[d.kod] || '';
+  return km[d] || '';
+}
+function daDersAcik(K, d, secili) {
+  var tur = daDersTuru(d);
+  if (!K || !K.ogt || !tur) return true;
+  return K.liste.some(function (k) { return (!secili || !K.id || k.id === K.id) && (k.tur === tur || ['bilgi_evi', 'cocuk_universitesi'].indexOf(k.tur) < 0); });
+}
+function daDersKapaliYazi(kod) {
+  return 'Bu bir ' + (KURUM_TUR[daDersTuru(kod)] || 'başka kurum') + ' dersi. Sen yalnız ders verdiğin kurumun derslerini görürsün.';
+}
+/* Sayfadaki [data-ders] öğelerinden öbür kurum türünün derslerini gizler (Öğretmen notları, Sınıf defteri) */
+function daDersleriSuz(secici) {
+  if (!DA.ben || !document.querySelector(secici)) return;
+  daKurumGetir(DA.profil).then(function (K) {
+    document.querySelectorAll(secici).forEach(function (e) { e.hidden = !daDersAcik(K, e.dataset.ders, true); });
+  });
+}
 function daOzelKartlar(ic, kod) {
   if (ic.querySelector('[data-ozel]')) return;
   var g = document.createElement('section'); g.className = 'cgroup'; g.dataset.ozel = '1'; g.hidden = true;
@@ -395,7 +419,7 @@ function daMufredatKapisi(tur) {
         var say = g.querySelector('.cghead > span:not(.cgbtns)');
         if (benim && say) say.textContent = 'Dersin';
       });
-      ic.querySelectorAll('.wcard').forEach(function (c) { c.hidden = c.dataset.ders !== o.ders; });
+      daHaftaOgrenci(o, ic.querySelector('section.week'));
       ic.querySelectorAll('.tonly-ana').forEach(function (x) { x.hidden = true; });
       bas.textContent = 'Merhaba ' + (o.ad || '') + '!';
       msj.textContent = (o.kurum ? o.kurum + ' öğrencisisin. ' : '') + 'Aşağıda kendi dersin var.';
@@ -404,15 +428,36 @@ function daMufredatKapisi(tur) {
       kapi.hidden = false; ic.hidden = false;
       return;
     }
-    if (ic.dataset.ders === o.ders) { ac(); return; }
+    if (ic.dataset.ders === o.ders) { ac(); daHaftaOgrenci(o, ic.querySelector('.whaftam')); return; }
     bas.textContent = 'Bu ders senin dersin değil';
     msj.textContent = 'Kendi derslerini ana sayfada ya da portfolyonda bulabilirsin.';
     dz.innerHTML = '<a class="btn primary" href="index.html">Ana sayfa</a> <a class="btn" href="portfolyo.html">Portfolyom</a>';
   }
+  function personelGoster(K) {
+    if (tur !== 'ana') {
+      if (daDersAcik(K, ic.dataset.ders)) { ac(); return; }
+      bas.textContent = 'Bu ders senin kurumunun dersi değil';
+      msj.textContent = daDersKapaliYazi(ic.dataset.ders);
+      dz.innerHTML = '<a class="btn primary" href="index.html">Ana sayfa</a> <a class="btn" href="panel.html">Panel</a>';
+      return;
+    }
+    var gorunen = 0;
+    ic.querySelectorAll('.cgroup:not([data-ozel])').forEach(function (g) {
+      var n = 0;
+      g.querySelectorAll('.cards > [data-ders]').forEach(function (c) { c.hidden = !daDersAcik(K, c.dataset.ders, true); if (!c.hidden) n++; });
+      g.hidden = !n; gorunen += n;
+    });
+    ac(); daOzelKartlar(ic);
+    if (gorunen) return;
+    kapi.hidden = false;
+    bas.textContent = K.liste.length ? 'Bu kurumda sana açık ders yok' : 'Dersler, kurumun onaylanınca açılır';
+    msj.textContent = K.liste.length ? 'Başka bir kurumunu sol menüden seçebilirsin.' : 'Ders verdiğin kurumu seç. Zümre başkanın onaylayınca o kurumun dersleri burada görünür.';
+    dz.innerHTML = K.liste.length ? '' : '<button type="button" class="btn primary" data-kurum-sor="1">Kurumlarım</button>';
+  }
   function bak() {
     var gor = daGorunumAktif() ? daGorunum() : null;
     if (gor && gor.ders) { ogrenciGoster(gor); return; }
-    if (DA.ben && DA.profil && DA.profil.durum === 'aktif') { ac(); if (tur === 'ana') daOzelKartlar(ic); return; }
+    if (DA.ben && DA.profil && DA.profil.durum === 'aktif') { daKurumGetir(DA.profil).then(personelGoster); return; }
     var o = ogrenci();
     if (o) { ogrenciGoster(o); return; }
     if (DA.ben) msj.textContent = 'Hesabın henüz onaylanmadı. Zümre başkanın onaylayınca müfredatı görürsün.';
@@ -1065,19 +1110,25 @@ function daSatrancCagri(ad) {
 }
 var DA_NABIZ_CAGRI = '';
 
-/* ---------- Başka dersin sayfası (öğrenci) ----------
+/* ---------- Başka dersin sayfası (öğrenci ve öğretmen) ----------
+   Öğretmende: ders verdiği kurum türünün dersi değilse aynı biçimde kapatılır (6.38).
    Öğrenci girişliyken (personel değil) başka bir dersin oturum, tahta ya da adım sayfası açılırsa
    içerik kapatılır: "Bu ders senin dersin değil". Ders adı dosya adından okunur
-   ((ogrenci-|tahta-)?<ders>(-N)?.html, ders DA_DERS_KURUM'da olmalı). Ders listesi sayfaları
+   ((ogrenci-|tahta-|atolye-)?<ders>(-N)?.html, ders DA_DERS_KURUM'da olmalı) ya da DA_DERS_ARAC'tan. Ders listesi sayfaları
    (#ana-kapi) daMufredatKapisi ile ayrıca düzenlenir. Site durağandır: bu yalnız göstermeyi düzenler. */
+/* Tek bir dersin yardımcı sayfaları (adından dersi anlaşılmayanlar) */
+var DA_DERS_ARAC = { 'hikaye-makinesi': 'dijital', 'dogru-mu': 'dijital', 'cizimi-tahmin': 'dijital', 'yz-avi': 'dijital',
+  'komut-ustasi': 'dijital', 'makineye-ogret': 'dijital', 'oneri-makinesi': 'dijital', 'resim-makinesi': 'dijital' };
 function daDersKilidi() {
   if (document.getElementById('ana-kapi')) return;
-  var m = (location.pathname.split('/').pop() || '').match(/^(?:ogrenci-|tahta-)?([a-z]+)(?:-\d+)?\.html$/);
-  var km = window.DA_DERS_KURUM || {};
-  if (!m || !Object.prototype.hasOwnProperty.call(km, m[1])) return;
-  var ders = m[1];
+  var dosya = location.pathname.split('/').pop() || '';
+  var m = dosya.match(/^(?:ogrenci-|tahta-|atolye-)?([a-z]+)(?:-\d+)?\.html$/);
+  var km = window.DA_DERS_KURUM || {}, ders = DA_DERS_ARAC[dosya.replace(/\.html$/, '')] || (m && m[1]);
+  if (!ders || !Object.prototype.hasOwnProperty.call(km, ders)) return;
+  var ogtKapali = false;
   function benimDersim() {
     if (daGorunumAktif()) return true;
+    if (ogtKapali) return false;
     var o = null; try { o = localStorage.getItem('da_ogr_token') ? JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null') : null; } catch (e) {}
     return !o || !o.ders || o.ders === ders || daPersonelGibi();
   }
@@ -1086,13 +1137,18 @@ function daDersKilidi() {
     if (benimDersim()) { if (k) k.remove(); document.body.classList.remove('ders-kilitli'); return; }
     if (k) return;
     k = document.createElement('div'); k.id = 'ders-kilit'; k.className = 'ders-kilit';
-    k.innerHTML = '<div class="pkart"><h2>Bu ders senin dersin değil</h2>' +
+    k.innerHTML = ogtKapali ? '<div class="pkart"><h2>Bu ders senin kurumunun dersi değil</h2><p class="note">' + daHx(daDersKapaliYazi(ders)) + '</p>' +
+      '<p><a class="btn primary" href="' + daKok() + 'index.html">Ana sayfa</a> <a class="btn" href="' + daKok() + 'panel.html">Panel</a></p></div>'
+      : '<div class="pkart"><h2>Bu ders senin dersin değil</h2>' +
       '<p class="note">Kendi dersini ana sayfada ya da portfolyonda bulabilirsin.</p>' +
       '<p><a class="btn primary" href="' + daKok() + 'index.html">Ana sayfa</a> <a class="btn" href="' + daKok() + 'portfolyo.html">Portfolyom</a></p></div>';
     document.body.appendChild(k); document.body.classList.add('ders-kilitli');
   }
   uygula();
-  document.addEventListener('dahazir', uygula);
+  document.addEventListener('dahazir', function () {
+    uygula();
+    if (DA.ben && !daGorunumAktif()) daKurumGetir(DA.profil).then(function (K) { ogtKapali = !daDersAcik(K, ders); uygula(); });
+  });
 }
 
 /* Üst çubukta geri / ileri (tarayıcı geçmişi). Geçmiş yoksa geri ana sayfaya gider. */
@@ -1149,7 +1205,7 @@ function daKurumYaz(kisi, id) {
   try { localStorage.setItem('da_kurum_ogt', JSON.stringify({ kisi: kisi, id: id, gun: daKurumGun() })); } catch (e) {}
   if (DA_KURUM.k) DA_KURUM.k.id = id;
 }
-/* {hepsi: veritabanındaki kurum listesi, liste: öğretmenin kurumları, id: seçili kurum ya da '', cok: birden çok mu} */
+/* {hepsi: veritabanındaki kurum listesi, liste: öğretmenin kurumları, id: seçili kurum ya da '', cok: birden çok mu, ogt: öğretmen ekranı (ders süzülür)} */
 function daKurumHesapla(hepsi, kisi) {
   var l = (hepsi || []).filter(function (k) { return k.uye || k.sube > 0; }), son = null, id = '';
   if (l.length > 1) {
@@ -1162,7 +1218,7 @@ function daKurumHesapla(hepsi, kisi) {
       id = ayni ? ayni.id : bugun[0] ? bugun[0].id : son ? son.id : '';
     }
   }
-  return { hepsi: hepsi || [], liste: l, id: id, cok: l.length > 1 };
+  return { hepsi: hepsi || [], liste: l, id: id, cok: l.length > 1, ogt: true };
 }
 /* Sayfalar şube listesini çizmeden önce bunu bekler. Öğretmen ekranı değilse id hep boştur (süzme yok). */
 function daKurumGetir(p) {
@@ -1399,58 +1455,115 @@ function daAltbilgi() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', daAltbilgi); else daAltbilgi();
 
-/* Ana sayfada ve ders sayfasinda "Bu hafta" kismini ogretmenin kendi subelerine gore cizer */
+/* ---------- Bu haftanın konusu (docs/MIMARI.md 6.38) ----------
+   Hafta pazartesi başlar, pazar biter. Bu hafta ders kaydı (yoklama) varsa o kaydın konusu haftanın konusudur ve hafta bitene
+   kadar kalır; "işlendi" denince şube sonraki konuya geçse de o konu "sıradaki" diye altta yazar. Kayıt yoksa şubenin şu anki konusu.
+   s: şube, O: oturumlar, Y: yoklamalar (sube_id, tarih, oturum_id), T: takvim_durumu */
+function daHaftaAralik(gun) {
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var d = gun ? new Date(gun + 'T12:00:00') : new Date(); d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); var bas = iso(d); d.setDate(d.getDate() + 6);
+  return [bas, iso(d)];
+}
+function daHaftaKonusu(s, O, Y, T) {
+  var h = daHaftaAralik(), t = T && T[s.id], simdi = O.find(function (o) { return o.id === s.guncel_oturum_id; }) || null;
+  var ids = (Y || []).filter(function (y) { return y.sube_id === s.id && y.oturum_id && y.tarih >= h[0] && y.tarih <= h[1]; }).map(function (y) { return y.oturum_id; });
+  var l = O.filter(function (o) { return ids.indexOf(o.id) >= 0; }).sort(function (a, b) { return a.no - b.no; });
+  var tatil = !l.length && t && t.bu_hafta && t.bu_hafta.durum === 'tatil' ? t.bu_hafta.neden || 'tatil' : '';
+  var suruyor = !!simdi && l.some(function (o) { return o.id === simdi.id; });
+  return { konular: l.length ? l : simdi && !tatil ? [simdi] : [], ders: l.length > 0, suruyor: suruyor, tatil: tatil,
+    sonraki: simdi && !suruyor && (l.length || tatil) ? simdi : null, simdi: simdi };
+}
+/* Plana göre durum: bu hafta ders yapıldıysa o derse, yapılmadıysa şubenin şu anki konusuna bakılır */
+function daHaftaGecikme(k, plan) {
+  var o = k.ders ? k.konular[k.konular.length - 1] : k.simdi;
+  return o ? daGecikme(plan, o.no) : '';
+}
+/* Tablo hücresi: haftanın konusu, durumu ve sıradaki konu (HTML) */
+function daHaftaHtml(k) {
+  if (!k.konular.length && !k.tatil) return '<span class="pbos">oturum seçilmedi</span>';
+  return (k.tatil ? '<b>Bu hafta ders yok:</b> ' + daHx(k.tatil) : k.konular.map(function (o) { return '<b>Oturum ' + o.no + ':</b> ' + daHx(o.baslik); }).join('<br>')) +
+    (k.ders ? ' <span class="rozet' + (k.suruyor ? '' : ' ok') + '">' + (k.suruyor ? 'Bu hafta derste' : 'Bu hafta işlendi') + '</span>' : '') +
+    (k.sonraki ? '<br><small>Sıradaki: Oturum ' + k.sonraki.no + ' · ' + daHx(k.sonraki.baslik) + '</small>' : '');
+}
+function daHaftaKarti(d, ust, k, ek, sube) {
+  var kok = daKok(), o = k.konular[k.konular.length - 1] || k.sonraki;
+  return '<div class="wcard" style="--ac:' + daHx(d.renk || '#0b4f8c') + ';--acs:' + daHx(d.renk_acik || '#e8f1fa') + '"><span class="cgrade">' + ust +
+    (o && !k.tatil ? ' · Oturum ' + o.no : '') + '</span><h3>' + (k.tatil ? 'Bu hafta ders yok: ' + daHx(k.tatil) : k.konular.length ? k.konular.map(function (x) { return daHx(x.baslik); }).join(' + ') : 'Oturum seçilmedi') + '</h3><p>' +
+    (k.ders && !k.suruyor ? '<b>Bu hafta işlendi.</b> ' : '') + (k.sonraki ? 'Sıradaki konu: Oturum ' + k.sonraki.no + ', ' + daHx(k.sonraki.baslik) + '. ' : '') + ek + '</p><div class="wbtns">' +
+    (o && daMateryalVar(o.kod) ? (sube === null ? '' : '<a class="btn primary" href="' + kok + daTahta(o.kod, sube) + '">Tahta sunumu</a> ') + '<a class="btn' + (sube === null ? ' primary' : '') + '" href="' + kok + daSayfa(o.kod) + '">Oturum sayfası</a>'
+      : '<a class="btn" href="' + kok + daSayfa(d.kod) + '">Ders sayfası</a>') + '</div></div>';
+}
+/* Öğrencinin haftası: ogr_profil çıktısından (kendi yoklama kayıtları ve şubesinin konusu) */
+function daOgrHafta(P) {
+  if (!P || !P.sube) return null;
+  var O = ((P.kazanim || {}).konular || []).map(function (k) { return { id: k.oturum_id || k.kod, no: k.no, kod: k.kod, baslik: k.baslik }; });
+  var g = O.find(function (o) { return o.kod === P.sube.guncel_kod; });
+  var Y = ((P.yoklama || {}).son_kayitlar || []).map(function (y) { var o = O.find(function (x) { return x.no === y.oturum_no; }); return { sube_id: 'b', tarih: y.tarih, oturum_id: o && o.id }; });
+  var k = daHaftaKonusu({ id: 'b', guncel_oturum_id: g && g.id }, O, Y, null); k.hafta = daHaftaAralik()[0];
+  return k;
+}
+/* Ana sayfa ve ders sayfası (öğrenci): portfolyonun son açılışta yazdığı haftalık konu (o.hafta). Bilgi yoksa ya da geçen haftadansa kart çıkmaz. */
+function daHaftaOgrenci(o, yer) {
+  var b = document.querySelector('.wbanner'); if (b) b.hidden = true;
+  if (!yer) return;
+  var k = o.hafta && o.hafta.hafta === daHaftaAralik()[0] ? o.hafta : null;
+  yer.hidden = !k || !k.konular.length; if (yer.hidden) return;
+  yer.innerHTML = '<h2>Bu hafta</h2><div class="wgrid">' + daHaftaKarti({ kod: o.ders, renk: o.renk }, daHx(o.dersAd || 'Dersin'), k, '', null) + '</div>';
+}
+/* Ana sayfada ve ders sayfasında "Bu hafta": öğretmende kendi şubeleri, yönetim rollerinde gördüğü bütün şubeler
+   (aynı ders ve aynı konu tek kartta). Durağan "Bu hafta" kartları girişli kişide gösterilmez; onlar bir şubeye bağlı değildir. */
 function daHaftamCiz() {
-  var hafta = document.querySelector('section.week'), kutu = document.querySelector('.whaftam');
-  if (!hafta && !kutu) return;
-  var P = DA.profil;
-  if (!daYetki(P, 'sinif_yonet')) return;
-  // "Senin haftan" öğretmenlik işidir: yönetim rolündeyken (zümre başkanı vb.) gösterilmez.
-  if (P._rol && P._rol !== 'ogretmen') return;
-  var sb, kok = daKok();
+  var hafta = document.querySelector('section.week'), kutu = document.querySelector('.whaftam'), P = DA.profil;
+  if ((!hafta && !kutu) || !DA.ben || !P || P.durum !== 'aktif' || daGorunumAktif()) return;
+  var yonetim = !!P._rol && P._rol !== 'ogretmen' || !daKurumRolu(P), eski = document.querySelector('.wbanner'), sb, kok = daKok();
+  if (hafta) hafta.hidden = true;
+  if (eski) eski.hidden = true;
+  if (yonetim ? !daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor']) : !daYetki(P, 'sinif_yonet')) return;
   daSupa().then(function (s) {
     sb = s;
-    return Promise.all([sb.from('subeler').select('id, ad, ders_id, guncel_oturum_id, baslangic, kurum_id').eq('ogretmen_id', P.id).order('ad'), daKurumGetir(P)]);
+    var q = sb.from('subeler').select('id, ad, ders_id, guncel_oturum_id, baslangic, kurum_id').order('ad');
+    return Promise.all([yonetim ? q.not('ders_id', 'is', null).not('ogretmen_id', 'is', null) : q.eq('ogretmen_id', P.id), daKurumGetir(P)]);
   }).then(function (r) {
     var sub = daKurumSuz(r[1], P, r[0].data || []);
     if (!sub.length) return;
-    var dIds = sub.map(function (x) { return x.ders_id; });
+    var dIds = sub.map(function (x) { return x.ders_id; }).filter(function (x, i, l) { return x && l.indexOf(x) === i; }), sIds = sub.map(function (x) { return x.id; }), h = daHaftaAralik();
     return Promise.all([
       sb.from('dersler').select('id, kod, ad, sinif, renk, renk_acik').in('id', dIds),
       sb.from('oturumlar').select('id, ders_id, kod, no, baslik').in('ders_id', dIds).order('no'),
-      daTakvim(sb, sub.map(function (x) { return x.id; }))
+      daTakvim(sb, sIds),
+      sb.from('yoklamalar').select('id, sube_id, tarih, oturum_id').in('sube_id', sIds).gte('tarih', h[0]).lte('tarih', h[1])
     ]).then(function (a) {
-      var D = a[0].data || [], O = a[1].data || [], T = a[2] || {};
-      var kart = sub.map(function (s) {
+      var D = a[0].data || [], O = a[1].data || [], T = a[2] || {}, Y = a[3].data || [], gr = [];
+      sub.forEach(function (s) {
         var d = D.find(function (x) { return x.id === s.ders_id; });
-        if (!d) return '';
-        if (kutu && kutu.dataset.ders !== d.kod) return '';
-        var dersO = O.filter(function (o) { return o.ders_id === d.id; });
-        var o = dersO.find(function (x) { return x.id === s.guncel_oturum_id; });
-        var plan = daPlanTakvim(T, s, dersO.length), gec = o ? daGecikme(plan, o.no) : '';
-        var tt = T[s.id], tatil = tt && tt.bu_hafta && tt.bu_hafta.durum === 'tatil' ? 'Bu hafta ders yok: ' + daHx(tt.bu_hafta.neden) + '. ' : '';
-        var btn = o && daMateryalVar(o.kod)
-          ? '<a class="btn primary" href="' + kok + daTahta(o.kod, s.id) + '">Tahta sunumu</a> <a class="btn" href="' + kok + daSayfa(o.kod) + '">Oturum sayfası</a>'
-          : '<a class="btn" href="' + kok + daSayfa(d.kod) + '">Ders sayfası</a>';
-        return '<div class="wcard" style="--ac:' + daHx(d.renk) + ';--acs:' + daHx(d.renk_acik) + '"><span class="cgrade">' + daHx(s.ad) + ' · ' + daHx(d.ad) +
-          (o ? ' · Oturum ' + o.no : '') + '</span><h3>' + (o ? daHx(o.baslik) : 'Oturum seçilmedi') + '</h3><p>' +
-          tatil + (gec && gec !== 'planla aynı' ? '<b>' + gec.replace('hafta', 'oturum') + '.</b> ' : '') + (o && !daMateryalVar(o.kod) ? 'Bu oturumun materyali henüz hazır değil. ' : '') +
-          '<a href="' + kok + 'sinif.html">Haftanı değiştir</a></p><div class="wbtns">' + btn + '</div></div>';
+        if (!d || (kutu && kutu.dataset.ders !== d.kod)) return;
+        var dersO = O.filter(function (o) { return o.ders_id === d.id; }), k = daHaftaKonusu(s, dersO, Y, T);
+        var anah = yonetim ? [d.id, k.tatil, k.ders, k.suruyor, k.konular.map(function (o) { return o.id; }), k.sonraki && k.sonraki.id].join('|') : s.id;
+        var g = gr.find(function (x) { return x.anah === anah; });
+        if (g) g.sube.push(s); else gr.push({ anah: anah, d: d, k: k, n: dersO.length, sube: [s] });
+      });
+      var kart = gr.map(function (g) {
+        var s = g.sube[0], son = g.k.konular[g.k.konular.length - 1] || g.k.sonraki;
+        if (yonetim) return daHaftaKarti(g.d, daHx(g.d.ad), g.k, daHx(g.sube.map(function (x) { return x.ad; }).join(', ')) + '.', '');
+        var gec = daHaftaGecikme(g.k, daPlanTakvim(T, s, g.n));
+        return daHaftaKarti(g.d, daHx(s.ad) + ' · ' + daHx(g.d.ad), g.k, (gec && gec !== 'planla aynı' ? '<b>' + gec.replace('hafta', 'oturum') + '.</b> ' : '') +
+          (son && !daMateryalVar(son.kod) ? 'Bu oturumun materyali henüz hazır değil. ' : '') + '<a href="' + kok + 'sinif.html">Haftanı değiştir</a>', s.id);
       }).join('');
       if (!kart) return;
       if (hafta) {
-        hafta.innerHTML = '<h2>Senin haftan</h2><div class="wgrid">' + kart + '</div>' +
-          '<p class="note" style="margin-top:8px">Şubelerinin şu anki oturumu. Bir hafta geciktiysen Sınıflarım sayfasından geri alabilirsin.</p>';
+        hafta.innerHTML = '<h2>' + (yonetim ? 'Şubeler bu hafta hangi konuda' : 'Senin haftan') + '</h2><div class="wgrid">' + kart + '</div>' +
+          '<p class="note" style="margin-top:8px">Bu hafta ders kaydı girilen konu, pazar gününe kadar burada kalır.' + (yonetim ? '' : ' Bir hafta geciktiysen Sınıflarım sayfasından geri alabilirsin.') + '</p>';
         hafta.hidden = false;
       } else {
         kutu.innerHTML = '<div class="wgrid">' + kart + '</div>';
         kutu.hidden = false;
-        var eski = document.querySelector('.wbanner'); if (eski) eski.hidden = true;
       }
     });
   }).catch(function () {});
 }
 document.addEventListener('dahazir', daHaftamCiz);
+document.addEventListener('dahazir', function () { daDersleriSuz('.dlist > .panel[data-ders]'); });
 
 /* Ogretmen notunu veritabanindan getirir. Yetki yoksa bos doner. */
 function notGetir(kod) {
@@ -1779,6 +1892,7 @@ function initPanel() {
   function render() {
     if (!tOn()) { gate.hidden = false; vault.hidden = true; return; }
     gate.hidden = true; vault.hidden = false;
+    daDersleriSuz('.pcourse[data-ders]');
     if (secili && meta[secili]) sec(secili);
   }
 

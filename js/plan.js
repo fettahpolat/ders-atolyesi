@@ -66,7 +66,7 @@ function initDersPlan() {
           '<div class="dp-dug"><a class="btn primary" href="panel.html">Panel</a></div>');
         return;
       }
-      return (ids.length ? sec(sb.from('dersler').select('id, kod, ad, sinif, renk, arsiv').in('id', ids)) : Promise.resolve([])).then(function (D) {
+      return (ids.length ? sec(sb.from('dersler').select('*').in('id', ids)) : Promise.resolve([])).then(function (D) {
         function ders(id) { return D.find(function (x) { return x.id === id; }) || {}; }
         function kurumAd(id) {
           var k = K.find(function (x) { return x.id === id; }) || (SEC || []).find(function (x) { return x.id === id; });
@@ -74,6 +74,8 @@ function initDersPlan() {
         }
         var verilen = D.filter(function (d) { return !d.arsiv && OD.some(function (o) { return o.ders_id === d.id; }); })
           .sort(function (x, y) { return (x.ad || '').localeCompare(y.ad || '', 'tr'); });
+        // Ders bu kurumun türüne uyuyor mu (6.38)
+        function kurumaUyar(id, d) { var k = KS.liste.filter(function (x) { return x.id === id; }); return !k.length || daDersAcik({ ogt: true, id: '', liste: k }, d); }
         var gruplar = [];
         function grup(id) {
           var anah = id || '-', g = gruplar.find(function (x) { return x.id === anah; });
@@ -115,10 +117,10 @@ function initDersPlan() {
               }).join('') + '</div>' : '<p class="note">Bu kurumda henüz şuben yok. Aşağıdan dersini ve şubeni seçip kendine al.</p>') + '</section>';
           if (SEC && g.uye) {
             h += '<section class="pkart" id="dp-al"><h2>Kendine şube al</h2>';
-            if (!verilen.length) h += '<p class="note">Onaylı dersin yok. Panelden dersini seç; zümre başkanın onaylayınca buradan şube alabilirsin.</p>';
+            if (!verilen.some(function (d) { return kurumaUyar(g.id, d); })) h += '<p class="note">Bu kurumda verebileceğin onaylı dersin yok. Panelden bu kurumun dersini seç; zümre başkanın onaylayınca buradan şube alabilirsin.</p>';
             else if (!g.bos.length) h += '<p class="note">Bu kurumda şu an boş şube yok. Kurum yetkilisi şube açınca burada görünür.</p>';
             else h += '<p class="note">Vereceğin dersi ve o dersi vereceğin şubeyi seç. Şube sana atanır, öğrenci listesi de seninle gelir.</p>' +
-              '<div class="dp-al-satir"><label>Ders<select id="al-ders">' + verilen.map(function (d) {
+              '<div class="dp-al-satir"><label>Ders<select id="al-ders">' + verilen.filter(function (d) { return kurumaUyar(g.id, d); }).map(function (d) {
                 return '<option value="' + hx(d.id) + '">' + hx(d.ad) + (d.sinif ? ' (' + hx(d.sinif) + ')' : '') + '</option>';
               }).join('') + '</select></label>' +
               '<label>Şube<select id="al-sube">' + g.bos.map(function (b) {

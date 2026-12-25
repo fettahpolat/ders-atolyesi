@@ -76,8 +76,10 @@ function initMufredat() {
   }).catch(function (e) { bilgi(hata(e)); });
 
   function kapsamYukle() {
-    return Promise.all([rpc('mufredat_kapsam'), rpc('ders_yonetim').catch(function () { return null; })]).then(function (a) {
-      S.K = a[0] || { kurumlar: [] }; S.Y = a[1];
+    return Promise.all([rpc('mufredat_kapsam'), rpc('ders_yonetim').catch(function () { return null; }),
+      sb.from('dersler').select('id, kurum_turu').then(function (r) { return r.error ? null : r.data; }, function () { return null; })]).then(function (a) {
+      S.K = a[0] || { kurumlar: [] }; S.Y = a[1]; S.tur = a[2]; // S.tur null: 53 canlı değil, kurum türü sorulmaz
+      S.K.kurumlar.forEach(function (k) { k.dersler = (k.dersler || []).filter(function (d) { return daDersAcik({ ogt: true, id: '', liste: [k] }, d); }); });
       var ks = S.K.kurumlar || [];
       if (!ks.some(function (x) { return x.id === S.kurum; })) {
         var ilk = ks.find(function (x) { return (x.dersler || []).some(function (d) { return d.verilen || d.mufredat || d.benim; }); }) || ks[0];
@@ -384,12 +386,15 @@ function initMufredat() {
       return '<button type="button" class="mf-ders' + (d.id === S.yap ? ' on' : '') + '" data-mf-yap="' + d.id + '" style="--ac:' + hx(d.renk) + '"><b>' + hx(d.ad) + '</b><small>' + hx(d.sinif) + '</small>' +
         '<span class="mf-durum' + (d.aktif ? ' benim' : '') + '">' + yDurum(d) + ' · ' + d.konu + ' konu' + (d.sube ? ' · ' + d.sube + ' şube' : '') + '</span></button>'; }).join('');
   }
+  function yTur(id) { return ((S.tur || []).find(function (x) { return x.id === id; }) || {}).kurum_turu || ''; }
   function yBilgiForm(d) {
     var z = (S.Y && S.Y.zumreler) || [];
     return '<section class="pkart mf-form-kart"><h2>' + (d.id ? 'Ders bilgisi' : 'Yeni ders') + '</h2>' + (d.id ? '' : '<p class="note">Ders önce taslak olarak açılır, yalnız yöneticiler görür. Konularını ekledikten sonra yayına alırsın.</p>') +
       '<form class="mf-form" data-mf-form="y-ders"><label class="mf-gen">Dersin adı <input type="text" id="y-ad" maxlength="100" required value="' + hx(d.ad) + '" placeholder="Örnek: Mobil Uygulama Atölyesi"></label>' +
       '<label>Sınıf / grup <input type="text" id="y-sinif" maxlength="80" value="' + hx(d.sinif) + '" placeholder="Örnek: 6. sınıf"></label>' +
       '<label>Renk <input type="color" id="y-renk" value="' + hx(d.renk || '#0b4f8c') + '"></label>' +
+      (S.tur ? '<label>Hangi kurumun dersi? <select id="y-tur">' + [['', 'İkisinde de verilir'], ['bilgi_evi', 'Bilgi Evi'], ['cocuk_universitesi', 'Çocuk Üniversitesi']].map(function (t) {
+        return '<option value="' + t[0] + '"' + (t[0] === yTur(d.id) ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>' : '') +
       (!d.id && z.length > 1 ? '<label>Zümre <select id="y-zumre">' + z.map(function (x) { return '<option value="' + x.id + '"' + (x.id === S.Y.zumrem ? ' selected' : '') + '>' + hx(x.ad) + '</option>'; }).join('') + '</select></label>' : '') +
       '<label class="mf-gen">Tanıtım <textarea id="y-tanitim" rows="2" maxlength="1000" placeholder="Öğrenci bu derste ne yapacak? Bir iki cümle.">' + hx(d.tanitim) + '</textarea></label>' +
       '<div class="mf-gen mf-form-dug"><button type="submit" class="btn primary">' + (d.id ? 'Kaydet' : 'Dersi oluştur') + '</button> <button type="button" class="btn" data-y="bilgi-kapat">Vazgeç</button></div></form></section>';
@@ -500,9 +505,10 @@ function initMufredat() {
   function yapimGonder(tur, f) {
     function v(id) { var e = f.querySelector('#' + id); return e ? e.value.trim() : ''; }
     if (tur === 'y-ders') {
-      var yeni = S.yap === 'yeni';
+      var yeni = S.yap === 'yeni', tur = v('y-tur'), turDegisti = !!S.tur && tur !== yTur(yeni ? '' : S.yap);
       yGonder(f, rpc('ders_kaydet', { p_id: yeni ? null : S.yap, p_ad: v('y-ad'), p_sinif: v('y-sinif'), p_tanitim: v('y-tanitim'), p_renk: v('y-renk'), p_zumre: v('y-zumre') || null }), function (id) {
-        S.bform = false; if (yeni) { S.yap = id; adresYaz(); } return yenile(yeni ? 'Ders oluşturuldu. Şimdi konularını ekle.' : 'Ders bilgisi kaydedildi.'); });
+        S.bform = false; if (yeni) { S.yap = id; adresYaz(); }
+        return (turDegisti ? rpc('ders_turu_ayarla', { p_ders: S.yap, p_tur: tur || null }) : Promise.resolve()).then(function () { return yenile(yeni ? 'Ders oluşturuldu. Şimdi konularını ekle.' : 'Ders bilgisi kaydedildi.'); }); });
     } else if (tur === 'y-konu') {
       var id = S.form.id, sira = parseInt(v('y-k-sira'), 10), p = { baslik: v('mf-f-baslik'), hazir: f.querySelector('#y-k-hazir').checked };
       ['bolum', 'arac', 'kazanim', 'etkinlik', 'malzeme', 'odev', 'akis', 'defter', 'not'].forEach(function (k) { p[k] = v('y-k-' + k); });

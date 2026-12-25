@@ -141,6 +141,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/51_sinif_ve_yarisma.sql` | **Canlıda (2026-12-24).** `ogrenciler.okul_sinifi` sütunu; tablolar `yarismalar`, `yarisma_takimlari`, `yarisma_uyeleri`; işlevler `yarisma_acar_mi`, `yarisma_ogrencim_mi`, `takimi_yonetir_mi`, `takimda_ogrencim_var_mi`. Mevcut satır ve kural değişmez (6.36) |
 | `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`) ve Yarışmalar (`yarismalar.html`) (6.36) |
 | `supabase/52_yarisma_takvimi.sql` | **Canlıda (2026-12-24).** Tablo `yarisma_takip` (kişinin takip ettiği ya da gizlediği yarışma), sütun `yarismalar.katalog_kod`. Mevcut satır ve kural değişmez (6.37) |
+| `supabase/53_ders_kurum_turu.sql` | **Canlıda değil, onay bekliyor.** `dersler.kurum_turu`; işlevler `ders_turu_uyar`, `ders_bana_acik`, `ders_turu_ayarla`; `ders_oku`, `oturum_oku`, `modul_oku`, `secim_ekle` kuralları ve `mufredat_kapsam`, `dersi_veriyor_mu` daralır; şube ve kurum müfredatında ders/kurum türü denetimi. Kayıt silmez (6.38) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
@@ -1595,7 +1596,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   içindeki "Rolüm" seçme kutusu kaldırıldı, panel başlığındaki "Profilim" düğmesi
   kaldırıldı (profil sol menünün altındaki ad/fotoğraf kutusunda). Yetki yine
   veritabanında; menü yalnız gösterimdir.
-- **"Senin haftan"** (`daHaftamCiz`) yalnız öğretmen rolünde (ya da rol yokken) çizilir.
+- **"Senin haftan"** (`daHaftamCiz`) öğretmen rolünde kendi şubeleri, yönetim rolünde gördüğü bütün şubeler için çizilir (6.38).
 - **Üst çubuk**: sağdaki "Öğretmen" düğmesi yerine **İstek ve öneri** (`istek.html`);
   solda logonun yanında **geri / ileri** düğmeleri (`daGezinKur`, geçmiş yoksa geri ana
   sayfaya gider).
@@ -2183,6 +2184,23 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
   Günde bir kez hesaplanır (localStorage `da_yr_zil`), takvim açılınca görülmüş sayılır.
 - 52 canlı değilse takvim ve bildirim çalışır; takip, gizleme ve takım düğmeleri çıkmaz. Öğrenci bu sayfayı görmez, ama katalog dosyası herkese açıktır.
 
+### 6.38 Bilgi Evi ve Çocuk Üniversitesi dersleri ayrı; haftanın konusu (53, `js/site.js`)
+**Ders ayrımı.** Dersin kurum türü `dersler.kurum_turu` (`bilgi_evi`, `cocuk_universitesi`, boş = ikisinde de). 53 canlı değilken ekran `DA_DERS_KURUM`'a bakar.
+- **Öğretmen**: yalnız ders verdiği kurum türünün derslerini görür. İki kurumda da çalışan ikisini görür; sol menüde bir kurum seçince listeler o kuruma iner, sayfa kilidi bütün kurumlarına bakar. Kurumu onaylanmamış öğretmen ders görmez.
+- **Yönetim rolleri** (zümre başkanı, koordinatör, kurum yöneticisi, şef, geliştirici) hepsini görür. **Öğrenci** yalnız kendi dersini (6.0).
+- Ortak kural `daDersAcik(K, ders, secili)`. Uyan yerler: ana sayfa ve ders sayfası (`daMufredatKapisi`), oturum/tahta/adım/atölye sayfaları ve dersin yardımcı araçları (`daDersKilidi`, `DA_DERS_ARAC`), panelde ders seçimi, Derslerim'de şube alma, Müfredat, Oyun atölyesi, Öğretmen notları, Sınıf defteri.
+- Yeni bir ders aracı sayfası eklenirse `DA_DERS_ARAC`'a yazılır. Kitap, blok sözlüğü, Scratch ve oyunlar ortaktır.
+- Panelden eklenen dersin türü Müfredat'taki ders formunda seçilir (`ders_turu_ayarla`). Öbür türde şubesi olan dersin türü değişmez.
+- Veritabanı: `ders_oku`, `oturum_oku`, `modul_oku` girişli öğretmene öbür türü vermez; girişsiz istek (tanıtım sayfası, öğrenci `anon`) hepsini okur. Şube ya da kurum müfredatına yanlış türde ders yazılamaz (tetikleyici). **Sınır:** durağan sayfalar herkese açık dosyalardır; kilit yalnız ekrandadır.
+
+**Haftanın konusu.** Eskiden panel `guncel_oturum_id`'yi gösterirdi; konu "işlendi" olunca şube sonraki konuya geçtiği için aynı hafta yanlış konu görünürdü.
+- `daHaftaKonusu(s, O, Y, T)`: bu hafta (pazartesi–pazar) ders kaydı varsa o kaydın konusu, hafta bitene kadar; altında "Sıradaki". Kayıt yoksa şubenin şu anki konusu. Hafta tatilse ve kayıt yoksa "Bu hafta ders yok: neden" ve sıradaki konu.
+- Plana göre geride/önde hesabı da bu hafta işlenen derse bakar (`daHaftaGecikme`).
+- Görüldüğü yerler: panelde "Bu haftam"; zümre başkanı ve koordinatörde yeni ilk bölüm "Bu hafta" (`bolumHafta`); Kurumum; ana sayfa ve ders sayfası; Sınıflarım şube özeti; öğrencide portfolyo ve ana sayfa.
+- Öğrencinin ana sayfası `da_ogr_ozet.hafta`'yı okur (portfolyo açılınca yazılır). Ana sayfa `ogr_profil` çağırmaz, çünkü o işlev öğrenciyi "bugün girdi" diye işaretler.
+- Durağan "Bu hafta" kartları (`week_cards`, `week_banner`) girişli kişide gizlenir; bir şubeye bağlı değildirler.
+- Deneme (2026-12-25): yerel Postgres 16'da 01–53, 53 iki kez; beş öğretmen türü ve ziyaretçi. Ekranda sahte veriyle 1366 ve 360 px: Bilgi Evi, Çocuk Üniversitesi, iki kurum, kurumsuz öğretmen, zümre başkanı, iki öğrenci, ziyaretçi. Gerçek hesapla denenmedi.
+
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
 
 - Sıra: 1. Seviye keşif (Scratch, 3B, simülasyon) → 2. Seviye yapım (mBot2, gerçek Arduino, ilk model) →
@@ -2325,6 +2343,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Bilgi Evi ve Çocuk Üniversitesi dersleri ayrıldı; panelde, ana sayfada ve öğrencide haftanın gerçek konusu (6.38, SQL 53).
 - **2026-12-25** · Yarışma takvimi: katılabilecek öğrenciler, "Öğrenciye göre" görünümü, malzeme listesi, her yarışmaya bağlantı; takım seçicisinde koşul süzgeci (6.36, 6.37). SQL yok.
 - **2026-12-25** · Yarışma takvimi 74 yarışma: 7 yeni (TÜBİTAK Ortaokul Bilgisayar, Başakşehir 13×13 gibi); belgelerin hepsi, iletişim, ev sahibi, ek not ve "Başvurmadan önce sor" (6.37).
 - **2026-12-24** · Yarışma takvimi sayfası, 67 yarışma, uygunluk, takip/gizle, zilde yaklaşan son günler (6.37, SQL 52).
