@@ -144,8 +144,10 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/53_ders_kurum_turu.sql` | **Canlıda (2026-12-25).** `dersler.kurum_turu`; işlevler `ders_turu_uyar`, `ders_bana_acik`, `ders_turu_ayarla`; `ders_oku`, `oturum_oku`, `modul_oku`, `secim_ekle` kuralları ve `mufredat_kapsam`, `dersi_veriyor_mu` daralır; şube ve kurum müfredatında ders/kurum türü denetimi. Kayıt silmez (6.38) |
 | `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders dosyada taslak kalır; 2026-12-25'te Fettah'ın onayıyla yayına açıldı. Kayıt silmez (6.39) |
 | `supabase/55_sube_yil_basi.sql` | **Canlıda (2026-12-25).** `subeler` tetikleyicileri `sube_yil_basi_once/sonra`, `egitim_yili_basi`; `ogretmen_sube_al` başlangıca artık bugünü yazmaz. Kayıt silmez, açık şubelere dokunmaz (6.40) |
+| `supabase/56_ders_programi.sql` | **Canlıda değil, onay bekliyor.** `program_gunleri`, `program_dersleri` (yalnız RPC); `programim`, `program_gun_kaydet/sil`, `program_ders_kaydet/sil`, `program_ekip`; `kurumlarim` günlerine programdaki günler eklenir; `subeler_program_ayril` tetikleyicisi. Kayıt silmez (6.41) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
+| `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -2261,6 +2263,23 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 - Şube nereden açılırsa açılsın (Derslerim, Sınıflarım, `sube_ata`) aynı kural geçerlidir. Açık şubelere dokunulmaz.
 - Geçen haftalar "yoklama yok" diye sayılır; bu, eylülde başlayan bütün şubelerle aynıdır.
 
+### 6.41 Ders programı (56, `program.html`, `js/program.js`)
+
+- **Yapı**: eğitim yılı → gün + kurum (`program_gunleri`) → ders saati (`program_dersleri`) → isteğe bağlı şube.
+- **Öğretmen** iki adımda girer: 1) hangi gün hangi kurumda (yalnız onaylı kurumları; aynı gün iki kurum olabilir),
+  2) o günün saatleri ve şubeleri. Şubesi olan günler öneri olarak gelir, saati yazılmamış şubeler kesik çizgili düğmedir.
+- **Eşleşme**: şube seçilince `subeler.ders_gunu` programdaki gün olur (gün farklıysa önce sorulur), akademik takvim ona göre
+  hesaplanır. Boş şube seçilirse `ogretmen_sube_al` ile öğretmene atanır, sonra eşleşir. Şubesiz ders de yazılabilir.
+- **Kurallar** (veritabanında): saatler kurumlar arasında da çakışamaz; plan şube başına tek gün olduğundan bir şube tek günde olabilir;
+  başka kurumun ya da başka öğretmenin şubesi eşleşmez. Gün ya da ders silmek şubeyi ve öğrencileri etkilemez.
+- Şube el değiştirir ya da silinirse eski programdaki satır adıyla kalır, bağ kopar.
+- Şubenin günü başka sayfadan değişirse programda "Şubede ders günü … yazıyor" uyarısı çıkar; program kendiliğinden değişmez.
+- **Yönetim** salt okunur görür (`program_ekip`): zümre başkanı zümresini, kurum yöneticisi yalnız kendi kurumundaki günleri; programını
+  girmeyenler ayrıca yazılır.
+- **Saat nerede görünür**: `daProgramGetir` ile Derslerim, ders planı, panel "Bu haftam" ve ana sayfa; şubeler gün ve saate göre dizilir.
+  Sol menüdeki "Kurumum" o gün gidilen kurumla açılır.
+- Yeni eğitim yılında program boş başlar; eski yılınki durur.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -2366,6 +2385,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Ders programı: öğretmen gün, kurum ve saatini girer, şubesiyle eşleştirir; yönetim ekibin programını görür (6.41, SQL 56).
 - **2026-12-25** · Yeni şube eğitim öğretim yılına göre bu haftanın konusundan açılır (6.40, SQL 55).
 - **2026-12-25** · İşlem ve Algoritma dersi: 32 oturum ve ekranda kesilip yapıştırılan 67 çalışma kâğıdı (6.39, SQL 54).
 - **2026-12-25** · Bilgi Evi ve Çocuk Üniversitesi dersleri ayrıldı; panelde, ana sayfada ve öğrencide haftanın gerçek konusu (6.38, SQL 53).

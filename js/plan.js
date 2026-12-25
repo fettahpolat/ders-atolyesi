@@ -53,9 +53,10 @@ function initDersPlan() {
       sec(sb.from('kurumlar').select('id, ad')).catch(function () { return []; }),
       // SQL 19 canlıda değilse null döner; sayfa eskisi gibi çalışır
       sb.rpc('ogretmen_sube_secenekleri').then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; }),
-      daKurumGetir(P)
+      daKurumGetir(P),
+      daProgramGetir(P)
     ]).then(function (a) {
-      var S = a[0], OD = a[1], K = a[2], SEC = a[3], KS = a[4];
+      var PR = a[5], S = daProgramSirala(a[0], PR), OD = a[1], K = a[2], SEC = a[3], KS = a[4];
       // Karttan ya da eski bağlantıdan gelen kurum, sol menüdeki seçimi de değiştirir
       if (kurumSec && KS.cok && kurumSec !== KS.id && KS.liste.some(function (x) { return x.id === kurumSec; })) { daKurumYaz(P.id, kurumSec); KS.id = kurumSec; daYanCiz(); daKurumSerit(); }
       if (!kurumSec) kurumSec = KS.id;
@@ -108,12 +109,12 @@ function initDersPlan() {
           }).join('') + '</div></section>';
         } else {
           // 2. adım: kurumdaki ders/şube seç, yeni şube al
-          h = '<section class="pkart"><div class="dp-tbas"><h1>' + hx(g.ad) + '</h1>' + (gruplar.length > 1 && !KS.cok ? '<a class="btn" href="dersplan.html">‹ Kurumlar</a>' : '') + '</div>' +
+          h = '<section class="pkart"><div class="dp-tbas"><h1>' + hx(g.ad) + '</h1><a class="btn" href="program.html">Ders programım</a>' + (gruplar.length > 1 && !KS.cok ? '<a class="btn" href="dersplan.html">‹ Kurumlar</a>' : '') + '</div>' +
             (g.S.length ? '<p class="note">Haftalık planını ve akademik takvimini görmek istediğin dersi seç.</p><div class="dp-secim">' +
               g.S.map(function (s) {
                 var d = ders(s.ders_id);
                 return '<a class="dp-sk" href="dersplan.html?sube=' + encodeURIComponent(s.id) + '" style="--ac:' + hx(d.renk || 'var(--marka)') + '"><b>' + hx(d.ad || 'Ders') + '</b><span>' +
-                  hx(s.ad) + (s.ders_gunu ? ' · ' + DA_GUN[s.ders_gunu] : '') + (d.sinif ? ' · ' + hx(d.sinif) : '') + '</span></a>';
+                  hx(s.ad) + (PR[s.id] ? ' · ' + hx(PR[s.id].metin) : s.ders_gunu ? ' · ' + DA_GUN[s.ders_gunu] : '') + (d.sinif ? ' · ' + hx(d.sinif) : '') + '</span></a>';
               }).join('') + '</div>' : '<p class="note">Bu kurumda henüz şuben yok. Aşağıdan dersini ve şubeni seçip kendine al.</p>') + '</section>';
           if (SEC && g.uye) {
             h += '<section class="pkart" id="dp-al"><h2>Kendine şube al</h2>';
@@ -194,9 +195,10 @@ function initDersPlan() {
           .catch(function () { return sec(sb.from('takvim_olaylari').select('id, baslangic, bitis, tur, ad, ders_yok, kurum_id, sube_id, aciklama')
             .or('kurum_id.is.null,kurum_id.eq.' + s.kurum_id).order('baslangic')); })
           .catch(function () { return null; }),
-        sec(sb.from('takvim_turleri').select('kod, ad')).catch(function () { return []; })
+        sec(sb.from('takvim_turleri').select('kod, ad')).catch(function () { return []; }),
+        daProgramGetir(P)
       ]).then(function (a) {
-        V.d = a[0][0] || {}; V.O = a[1]; V.k = a[2][0] || {};
+        V.pr = (a[7] || {})[s.id]; V.d = a[0][0] || {}; V.O = a[1]; V.k = a[2][0] || {};
         // Şubenin eğitim yılı, veritabanındaki sube_donem_id ile aynı sırayla: kendi yılı → başlangıcını kapsayan yıl → etkin yıl
         V.donem = a[3].find(function (x) { return x.id === s.donem_id; }) ||
           (s.baslangic && a[3].find(function (x) { return x.baslangic && x.bitis && x.baslangic <= s.baslangic && x.bitis >= s.baslangic; })) ||
@@ -243,7 +245,7 @@ function initDersPlan() {
     var gun = s.ders_gunu || (s.baslangic ? gunNo(s.baslangic) : null);
     var ust = '<section class="pkart dp-bas" ' + renk + '><div><span class="dp-ust">' + hx([d.sinif, V.k.ad].filter(Boolean).join(' · ')) + '</span>' +
       '<h1>' + hx(d.ad || 'Ders') + ' <small>' + hx(s.ad) + '</small></h1>' +
-      '<p class="note">' + (gun ? 'Ders günü: <b>' + DA_GUN[gun] + '</b>' : 'Ders günü girilmedi') +
+      '<p class="note">' + (gun ? 'Ders günü: <b>' + (V.pr && V.pr.gun === gun ? hx(V.pr.metin) : DA_GUN[gun]) + '</b>' : 'Ders günü girilmedi') +
       (s.baslangic ? ' · Derse başlama: ' + tarihUzun(s.baslangic) : '') + (V.donem ? ' · Dönem ' + hx(V.donem.ad) : '') + '</p></div>' +
       '<div class="dp-dug"><a class="btn" href="dersplan.html?kurum=' + encodeURIComponent(s.kurum_id || '-') + '">‹ Derslerim</a> <a class="btn" href="sinif.html?sube=' + hx(s.id) + '&amp;sekme=bitti">Ders bitti / yoklama</a> ' +
       '<a class="btn" href="' + daSayfa(d.kod) + '">Ders sayfası</a> <button class="btn" type="button" onclick="window.print()">Yazdır</button></div></section>';
