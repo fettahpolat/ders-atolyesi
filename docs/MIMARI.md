@@ -146,7 +146,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders dosyada taslak kalır; 2026-12-25'te Fettah'ın onayıyla yayına açıldı. Kayıt silmez (6.39) |
 | `supabase/55_sube_yil_basi.sql` | **Canlıda (2026-12-25).** `subeler` tetikleyicileri `sube_yil_basi_once/sonra`, `egitim_yili_basi`; `ogretmen_sube_al` başlangıca artık bugünü yazmaz. Kayıt silmez, açık şubelere dokunmaz (6.40) |
 | `supabase/56_ders_programi.sql` | **Canlıda (2026-12-25).** `program_gunleri`, `program_dersleri` (yalnız RPC); `programim`, `program_gun_kaydet/sil`, `program_ders_kaydet/sil`, `program_ekip`; `kurumlarim` günlerine programdaki günler eklenir; `subeler_program_ayril` tetikleyicisi. Kayıt silmez (6.41) |
-| `supabase/57_ucretsiz_egitimler.sql` | **Yazıldı, canlıda değil.** `egitimler` tablosu (yalnız RPC); `egitim_listesi`, `egitim_kaydet`, `egitim_sil`; boş tabloya 12 başlangıç eğitimi (6.42) |
+| `supabase/57_ucretsiz_egitimler.sql` | **Canlıda (2026-12-25).** `egitimler` tablosu (yalnız RPC); `egitim_listesi`, `egitim_kaydet`, `egitim_sil`; boş tabloya 12 başlangıç eğitimi (6.42) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
