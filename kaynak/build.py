@@ -1813,7 +1813,7 @@ def build_program():
     return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram")
 
 def build_toplanti():
-    """Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, kararları (js/toplanti.js, SQL 57, 6.45)."""
+    """Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, kararları (js/toplanti.js, SQL 58, 6.45)."""
     return _hesap_sayfa("Toplantı akışı", [("Panel", "panel.html"), ("Toplantı akışı", None)], "tpl", "toplanti.js", "initToplanti",
                         ek_js='<script src="js/excel.js"></script><script src="js/idari.js"></script><script src="js/yarisma-katalog.js"></script>')
 

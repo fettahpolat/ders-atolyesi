@@ -29,7 +29,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 ## Yayın
 
 - Birleştikten sonra dosyaların bir kısmı yeni, bir kısmı eski gelebilir. Yayın sürüyordur; bekle ve hepsini yeniden karşılaştır.
-- Aynı anda birkaç oturum çalışır; SQL numarası ve MIMARI bölüm numarası çakışabilir. Birleştirmeden hemen önce yeniden bak.
+- Aynı anda birkaç oturum çalışır; SQL numarası ve MIMARI bölüm numarası çakışabilir. Birleştirmeden hemen önce yeniden bak; canlıda uygulanmış SQL adlarına da (`list_migrations`), çünkü başka oturum dosyasını PR birleşmeden uygulamış olabilir.
 
 ## Fettah'ın tercihleri
 

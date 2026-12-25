@@ -1,4 +1,4 @@
-/* Ders Atölyesi · Toplantı akışı (toplanti.html, docs/MIMARI.md 6.45, SQL 57)
+/* Ders Atölyesi · Toplantı akışı (toplanti.html, docs/MIMARI.md 6.45, SQL 58)
    Zümre başkanı şef, koordinatör ve eğitim danışmanı toplantılarını buradan hazırlar. Her muhatabın kendi gündemi vardır;
    maddelerin verisi siteden kendiliğinden gelir (toplanti_veri, daIdariOzet, takvim_durumu, yarışma kataloğu).
    Aynı gündem sunum olarak açılır ve PDF olur. Kapanan toplantıda o günün verisi donar; sonraki toplantı onunla karşılaştırılır.

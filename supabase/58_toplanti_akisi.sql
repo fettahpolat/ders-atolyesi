@@ -1,4 +1,4 @@
--- 57 · Toplantı akışı: zümre başkanının şef, koordinatör ve eğitim danışmanıyla toplantıları (docs/MIMARI.md 6.45)
+-- 58 · Toplantı akışı: zümre başkanının şef, koordinatör ve eğitim danışmanıyla toplantıları (docs/MIMARI.md 6.45)
 --
 -- İki yeni tablo ve işlevlerini ekler; mevcut tablo, satır, kural ve işlevlere dokunmaz. Tekrar çalıştırılabilir.
 --   toplantilar           kiminle, ne zaman, gündem maddeleri (sıra, süre, not); kapanınca o günün verisi de saklanır
