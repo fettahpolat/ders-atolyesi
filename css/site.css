@@ -2481,6 +2481,6 @@ a.yr-kart{text-decoration:none}
 .eg-kim{color:var(--mut);font-size:13.5px}
 #eg .yr-suz label{align-content:start}.eg-form .yr-suz{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 #eg .yr-suz :is(input,select),#eg .eg-form :is(input,select){height:46px}#eg :is(select,textarea,input[type=date]){font-weight:400;font-size:16px}
-.eg-form{margin:6px 0 20px}.eg-form h2{margin:0;font-size:20px}.eg-duz .eg-form{margin:0}.eg-form p{margin:0}
+.eg-form{margin:6px 0 20px;scroll-margin-top:130px}.eg-form h2{margin:0;font-size:20px}.eg-duz .eg-form{margin:0}.eg-form p{margin:0}
 #eg .pkart>.eg-form{padding:18px;border-radius:10px;background:#f4f7fb}
 .eg-eski{margin-top:22px}.eg-eski summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}

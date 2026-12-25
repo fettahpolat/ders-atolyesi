@@ -79,7 +79,7 @@ function initEgitimler() {
       '<p class="hmsg hata" data-hata role="alert" hidden></p>' +
       '<div class="eg-alt"><button class="btn primary">' + (e.id ? 'Kaydet' : 'Listeye ekle') + '</button><button type="button" class="btn" data-a="vazgec">Vazgeç</button></div></form>';
   }
-  function odak() { var f = T.kok.querySelector('.eg-form'); if (f) { f.scrollIntoView({ block: 'nearest' }); f.elements.adres.focus(); } }
+  function odak() { var f = T.kok.querySelector('.eg-form'); if (f) { f.scrollIntoView({ block: 'start' }); f.elements.adres.focus({ preventScroll: true }); } }
 
   function suzgec(ev) {
     var k = ev.target.dataset && ev.target.dataset.s; if (!k) return;
