@@ -9,6 +9,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Önizleme kilidi**: başka rolü önizlerken düğmeler kapanır. Yalnız gezinme yapan yeni düğme `onizKilit` istisnasına eklenir (`js/sinif.js`).
 - **Açılır menü** `position:fixed` ile konumlanır; sol menünün altına girmesin diye `menuKonumla` kullanılır.
 - **Boş durum**: onay bekleyen kişiye "kurumunu seç" denmesi gibi yanlış yönlendirmeler çıkıyor. "Yok", "bekliyor" ve "yetkin yok" durumlarını ayrı yaz.
+- **Öğrenci okumayan yeni personel sayfası**: `yrTemel(...).basla(is, true)` girişi, onay durumunu ve mesajı hazır verir (`js/egitim.js` örnek).
 
 ## Veritabanı
 
@@ -22,6 +23,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - `tarayici.js` her sayfa açılışında `da_rol`'ü yeniden yazar; rol değişimi denenecekse değeri `sessionStorage`'da sakla.
 - Yetkili hesap paneli açınca katalog eşitlenir; ilk açılış yavaştır, 2,5 saniye bekle.
 - `window.print` ve pano denenirken `addInitScript` ile yerine kendi işlevini koy; baskıyı `page.pdf({ preferCSSPageSize: true })` ile gör.
+- Kimlik 09 (başka başkan) kurumsuz olduğundan sayfayı kurum seçme penceresi örter; tıklama denemesini 03 ile yap.
 - Realtime, Storage, sunucu işlevleri ve tabloya doğrudan yazma yerelde denenmez. Bunu PR'da yaz.
 
 ## Yayın

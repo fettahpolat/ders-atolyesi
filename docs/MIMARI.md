@@ -146,9 +146,11 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders dosyada taslak kalır; 2026-12-25'te Fettah'ın onayıyla yayına açıldı. Kayıt silmez (6.39) |
 | `supabase/55_sube_yil_basi.sql` | **Canlıda (2026-12-25).** `subeler` tetikleyicileri `sube_yil_basi_once/sonra`, `egitim_yili_basi`; `ogretmen_sube_al` başlangıca artık bugünü yazmaz. Kayıt silmez, açık şubelere dokunmaz (6.40) |
 | `supabase/56_ders_programi.sql` | **Canlıda (2026-12-25).** `program_gunleri`, `program_dersleri` (yalnız RPC); `programim`, `program_gun_kaydet/sil`, `program_ders_kaydet/sil`, `program_ekip`; `kurumlarim` günlerine programdaki günler eklenir; `subeler_program_ayril` tetikleyicisi. Kayıt silmez (6.41) |
+| `supabase/57_ucretsiz_egitimler.sql` | **Canlıda (2026-12-25).** `egitimler` tablosu (yalnız RPC); `egitim_listesi`, `egitim_kaydet`, `egitim_sil`; boş tabloya 12 başlangıç eğitimi (6.42) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
+| `js/egitim.js` | Ücretsiz eğitimler (`egitimler.html`): öğretmenlerin ortak bağlantı listesi (6.42) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -2281,6 +2283,16 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
   Sol menüdeki "Kurumum" o gün gidilen kurumla açılır.
 - Yeni eğitim yılında program boş başlar; eski yılınki durur.
 
+### 6.42 Ücretsiz eğitimler (57, `egitimler.html`, `js/egitim.js`)
+
+- Öğretmenler için ücretsiz eğitimlerin ortak listesi. Etkin her personel görür ve ekler; eklenen hemen herkese görünür, onay beklemez.
+- **Alanlar**: bağlantı, ad, konu, dil, belge; isteğe bağlı veren kurum, süre, son başvuru günü, kısa bilgi. Kartta ekleyenin adı yazar.
+- **Yetki**: ekleyen kendi eğitimini, tam yetkili hepsini düzeltir ve siler. Tabloya doğrudan erişim yok. Öğrenci ve ziyaretçi göremez.
+- **Aynı bağlantı** iki kez eklenmez: `egitim_adres_ozu` http/https, www, alan adının harfi, sondaki / ve `utm_` farkını yok sayar; yolun büyük küçük harfi fark sayılır.
+- Son başvurusu geçen eğitim silinmez, alttaki "Başvurusu bitenler" bölümüne iner. Kişi başı günde en çok 40 ekleme.
+- **Başlangıç listesi** (12 eğitim, 2026-12-25'te kaynakların sitesinden bakıldı) yalnız tablo boşken eklenir; silinen geri gelmez. Belgesi doğrulanamayanda etiket çıkmaz.
+- Menüde öğretmen ve yönetim rollerinde ilk grupta. Site bağlantının gerçekten ücretsiz ya da açık olduğunu denetlemez.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2388,6 +2400,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Ücretsiz eğitimler: öğretmenlerin bulduğu eğitimleri eklediği ortak liste, 12 başlangıç eğitimi (6.42, SQL 57).
 - **2026-12-25** · Projeye özel skill ve kalıcı yerel deneme düzeneği (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.
 - **2026-12-25** · Ders programı: öğretmen gün, kurum ve saatini girer, şubesiyle eşleştirir; yönetim ekibin programını görür (6.41, SQL 56).
 - **2026-12-25** · Yeni şube eğitim öğretim yılına göre bu haftanın konusundan açılır (6.40, SQL 55).
