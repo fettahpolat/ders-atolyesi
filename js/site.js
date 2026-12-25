@@ -129,7 +129,7 @@ var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: nul
    (yalnız şubenin kendi öğretmeni). Bu sekmede site öğrenci gibi görünür, hiçbir şey yazılmaz.
    Personel sayfası açılınca görünüm kendiliğinden biter. */
 var DA_GOR_ANAHTAR = 'da_gorunum';
-var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|yarisma-takvimi|program)\.html$/;
+var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|yarisma-takvimi|program|toplanti)\.html$/;
 function daGorunum() {
   try { var g = JSON.parse(sessionStorage.getItem(DA_GOR_ANAHTAR) || 'null'); return g && g.id ? g : null; } catch (e) { return null; }
 }
@@ -522,6 +522,7 @@ var DA_IKON = {
   satranc: 'M9.5 20h5M7 20h10M8.500 17h7M10 17c.400-3 .600-5 .600-7M14 17c-.400-3-.600-5-.600-7M9 10h6M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   yazis: 'M4 5h12v8H9l-3 3v-3H4zM18 9h2v8h-2v3l-3-3h-5',
   uygulama: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  toplanti: 'M3 4h18v11H3zM12 15v3M8 21l4-3 4 3M8 11l3-3 2 2 3-3',
   kupa: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 3M16 6h4v1a4 4 0 0 1-4 3M12 13v4M8 20h8M10 17h4v3h-4z',
   denetim: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11l2 2 4-4'
 };
@@ -593,7 +594,7 @@ function daYanCiz() {
     var yeniMuf = daYeniMufGorur() ? [{ href: 'robotik-yeni.html', ad: 'Yeni müfredat', ek: '3 seviye · taslak', ik: 'ders', esle: /^robotik-yeni/ }] : [];
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: rol === 'zumre' ? /^panel\.html(?!.*bolum=idari-isler)/ : /^panel\.html/ }].concat(
-          rol === 'zumre' && daHerhangi(P, ['zumre_gor', 'yetki_yonet']) ? [{ href: 'panel.html?bolum=idari-isler', ad: 'İdari işler', ek: 'Kayıt, grup, sınav', ik: 'odev', esle: /^panel\.html.*bolum=idari-isler/ }] : [])) +
+          rol === 'zumre' && daHerhangi(P, ['zumre_gor', 'yetki_yonet']) ? [{ href: 'panel.html?bolum=idari-isler', ad: 'İdari işler', ek: 'Kayıt, grup, sınav', ik: 'odev', esle: /^panel\.html.*bolum=idari-isler/ }, { href: 'toplanti.html', ad: 'Toplantı akışı', ek: 'Şef, koordinatör, danışman', ik: 'toplanti', esle: /^toplanti\.html/ }] : [])) +
         grup('Müfredat', (daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ? [mufOge] : []).concat(yeniMuf), 'mufredat') +
         grup('Kurum ve kadro', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],

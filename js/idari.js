@@ -602,6 +602,34 @@
     ciz();
     if (!S.veri) getir();
   };
+  /* Toplantı akışı (js/toplanti.js, 6.45): aynı hesaplar, ekrana çizmeden. Yalnız sayı, ad ve hazır uyarı satırları döner. */
+  window.daIdariOzet = function (sb, ayar) {
+    SB = sb; A = ayar;
+    S.donem = (A.donemler.find(function (d) { return d.aktif; }) || A.donemler[0] || {}).id || '';
+    if (!A.zumre || !S.donem || !A.kurumlar.length) return Promise.resolve(null);
+    return yukle().then(function () {
+      var hepsi = gruplar(), sade = function (ad, l) { var o = ozet(l); return { ad: ad, n: o.n, kayit: o.kayit, guncel: o.guncel, devam: o.devam }; };
+      var hesapli = {}, adsiz = function (g) { return !(g.ogretmen || '').trim(); };
+      (A.kisiler || []).forEach(function (k) { if (k.durum === 'aktif') hesapli[duz(k.ad_soyad)] = 1; });
+      var og = {}; hepsi.forEach(function (g) { if (!adsiz(g)) og[duz(g.ogretmen)] = g.ogretmen.trim(); });
+      return {
+        toplam: sade('Toplam', hepsi), esik: S.ayar.esik,
+        ev: EV().map(function (k) { var l = gruplar(k.id), o = sade(evAd(k), l); o.bos = l.filter(adsiz).length; return o; }).filter(function (o) { return o.n; }),
+        prg: PRG().map(function (p) {
+          var l = gruplar(null, p.kod), o = sade(p.ad, l); o.bos = l.filter(adsiz).length;
+          o.sutun = sutunlar(p).filter(function (s) { return s.t !== 'g'; }).map(function (s) {
+            return s.t === 's' ? { ad: s.ad, v: say(topB(EV(), function (k) { return al(k.id, p.kod, s.k); })) } : { ad: s.ad, v: yz(topYuzde(p.kod, s)), y: topYuzde(p.kod, s) }; })
+            .filter(function (s) { return s.v !== '–'; });
+          return o;
+        }).filter(function (o) { return o.n || o.sutun.length; }),
+        bosGrup: hepsi.filter(adsiz).map(function (g) { return { ev: evAd(EV().find(function (k) { return k.id === g.kurum_id; })), ad: g.ad, prg: prg(g.program).kisa || prg(g.program).ad, n: g.guncel == null ? g.kayit : g.guncel }; }),
+        az: hepsi.filter(function (g) { return g.kayit && g.guncel != null && g.guncel / g.kayit * 100 < S.ayar.esik; }).map(function (g) {
+          return { ev: evAd(EV().find(function (k) { return k.id === g.kurum_id; })), ad: g.ad, og: (g.ogretmen || '').trim(), kayit: g.kayit, guncel: g.guncel, devam: yuzde(g.guncel, g.kayit) }; }).sort(function (a, b) { return a.devam - b.devam; }),
+        eksikSayi: ozet(hepsi).eksik, dikkat: dikkat().length,
+        ogretmen: Object.keys(og).length, hesapsiz: Object.keys(og).filter(function (k) { return !hesapli[k]; }).length
+      };
+    });
+  };
   /* Öğretmen listesi panelden değişince: veri bir sonraki çizimde yeniden okunur */
   window.daIdariTazele = function () { S.veri = null; };
   window.daIdariBolum = function (kod) { return '<section class="pkart idr" data-idr-kok="' + kod + '"><h2>' + BOLUM[kod] + '</h2><p class="note">Yükleniyor…</p></section>'; };

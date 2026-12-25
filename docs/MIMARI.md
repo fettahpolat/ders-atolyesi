@@ -146,9 +146,11 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders dosyada taslak kalır; 2026-12-25'te Fettah'ın onayıyla yayına açıldı. Kayıt silmez (6.39) |
 | `supabase/55_sube_yil_basi.sql` | **Canlıda (2026-12-25).** `subeler` tetikleyicileri `sube_yil_basi_once/sonra`, `egitim_yili_basi`; `ogretmen_sube_al` başlangıca artık bugünü yazmaz. Kayıt silmez, açık şubelere dokunmaz (6.40) |
 | `supabase/56_ders_programi.sql` | **Canlıda (2026-12-25).** `program_gunleri`, `program_dersleri` (yalnız RPC); `programim`, `program_gun_kaydet/sil`, `program_ders_kaydet/sil`, `program_ekip`; `kurumlarim` günlerine programdaki günler eklenir; `subeler_program_ayril` tetikleyicisi. Kayıt silmez (6.41) |
+| `supabase/57_toplanti_akisi.sql` | **Canlıda değil, onay bekliyor.** `toplantilar`, `toplanti_kararlari` (yalnız RPC); `toplanti_listesi`, `toplanti_veri`, `toplanti_kaydet/sil`, `toplanti_karar_kaydet/sil`. Mevcut kayıtlara dokunmaz (6.45) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
+| `js/toplanti.js` | Toplantı akışı (`toplanti.html`): şef, koordinatör, eğitim danışmanı gündemi, sunum, PDF, karar takibi (6.45) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
@@ -2281,6 +2283,22 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
   Sol menüdeki "Kurumum" o gün gidilen kurumla açılır.
 - Yeni eğitim yılında program boş başlar; eski yılınki durur.
 
+### 6.45 Toplantı akışı (57, `toplanti.html`, `js/toplanti.js`)
+
+- **Yer**: zümre başkanı rolünde sol menü › Toplantı akışı. Yalnız `zumre_gor` (kendi zümresi) ve tam yetkili; kural veritabanında (`idari_yetkim`).
+- **Muhatap başına gündem** (`KIME`): şef = sonuç ve ihtiyaç (20 dk), koordinatör = işleyiş (40 dk), eğitim danışmanı = eğitim niteliği (40 dk).
+  Maddeler `MADDE`'dedir; sıra, süre, çıkarma, ekleme ve kendi maddesi ekrandan değişir. Yeni toplantı, aynı kişiyle yapılan son toplantının
+  düzenini alır (notlar gelmez).
+- **Veri**: kayıt, grup, devam, sınav `js/idari.js` `daIdariOzet`'ten (panelle aynı hesap); şube, yoklama, kazanım, zor konu, konu sınavı,
+  yarışma, takvim, onay sayıları `toplanti_veri`'den; plana göre fark `takvim_durumu`'ndan; yaklaşan yarışma katalogdan. Bu verilerin hiçbiri
+  elle yazılmaz; her maddenin altında düzeltileceği sayfanın bağlantısı vardır. **Öğrenci adı dönmez ve gösterilmez.**
+- **Toplantıdan önce tamamla**: zümre başkanının takip edeceği eksikler (boş sayı, öğretmensiz grup, hesabı olmayan öğretmen, yoklamasız ve geride
+  şube, girilmemiş program, bekleyen onay).
+- **Kararlar**: karar, sorumlu, son gün. Açık karar aynı kişiyle sonraki toplantının ilk maddesine gelir; ana ekranda hepsi durur.
+- **Toplantı yapıldı**: o günün verisi `toplantilar.veri`'de saklanır; sonraki toplantıda ▲▼ ile değişim görünür. Kapalı toplantı değişmez, yeniden açılabilir.
+- **Sunum** tam ekran, ok tuşları ve kaydırma, madde süresi; **PDF** A4 dikey. Yazılmamış ihtiyaç ve boş karar maddesi ikisinde de çıkmaz.
+- 57 canlı değilse sayfa "Toplantı akışı henüz açılmadı." der.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2388,6 +2406,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, sunumu, PDF’i ve karar takibi (6.45, SQL 57).
 - **2026-12-25** · Projeye özel skill ve kalıcı yerel deneme düzeneği (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.
 - **2026-12-25** · Ders programı: öğretmen gün, kurum ve saatini girer, şubesiyle eşleştirir; yönetim ekibin programını görür (6.41, SQL 56).
 - **2026-12-25** · Yeni şube eğitim öğretim yılına göre bu haftanın konusundan açılır (6.40, SQL 55).
