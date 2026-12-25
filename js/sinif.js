@@ -1615,7 +1615,7 @@ function initSinif() {
       if (!kId) { alert('Şubenin hangi kurumda olduğunu seç.'); b.disabled = false; return; }
       S.yeniKurum = kId; S.yeniDers = dId;
       var ilk = V.oturumlar.filter(function (o) { return o.ders_id === dId; })[0];
-      var payload = { ders_id: dId, ad: ad, ogretmen_id: P.id, kurum_id: kId, guncel_oturum_id: ilk ? ilk.id : null, baslangic: bugun() };
+      var payload = { ders_id: dId, ad: ad, ogretmen_id: P.id, kurum_id: kId, guncel_oturum_id: ilk ? ilk.id : null }; // başlangıcı ve bu haftanın konusunu 55. SQL yazar
       if (V.subeKodVar) payload.sinif_kodu = yeniSinifKodu();
       is = sec(sb.from('subeler').insert(payload).select('id'))
         .catch(function (err) {

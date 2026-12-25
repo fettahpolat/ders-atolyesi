@@ -151,7 +151,7 @@ function initDersPlan() {
             if (r.error) throw r.error;
             return liste().then(function () {
               var d2 = document.getElementById('dp-al-durum');
-              if (d2) d2.textContent = ne === 'al' ? 'Şube sana atandı.' : 'Şube bırakıldı.';
+              if (d2) d2.textContent = ne === 'al' ? 'Şube sana atandı; eğitim yılına göre bu haftanın konusundan açıldı.' : 'Şube bırakıldı.';
             });
           }).catch(function (er) { bt.disabled = false; if (durum) durum.textContent = hataYaz(er); });
         };

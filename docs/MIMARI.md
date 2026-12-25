@@ -142,7 +142,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`) ve Yarışmalar (`yarismalar.html`) (6.36) |
 | `supabase/52_yarisma_takvimi.sql` | **Canlıda (2026-12-24).** Tablo `yarisma_takip` (kişinin takip ettiği ya da gizlediği yarışma), sütun `yarismalar.katalog_kod`. Mevcut satır ve kural değişmez (6.37) |
 | `supabase/53_ders_kurum_turu.sql` | **Canlıda (2026-12-25).** `dersler.kurum_turu`; işlevler `ders_turu_uyar`, `ders_bana_acik`, `ders_turu_ayarla`; `ders_oku`, `oturum_oku`, `modul_oku`, `secim_ekle` kuralları ve `mufredat_kapsam`, `dersi_veriyor_mu` daralır; şube ve kurum müfredatında ders/kurum türü denetimi. Kayıt silmez (6.38) |
-| `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders taslak kalır. Kayıt silmez (6.39) |
+| `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders dosyada taslak kalır; 2026-12-25'te Fettah'ın onayıyla yayına açıldı. Kayıt silmez (6.39) |
+| `supabase/55_sube_yil_basi.sql` | **Canlıda (2026-12-25).** `subeler` tetikleyicileri `sube_yil_basi_once/sonra`, `egitim_yili_basi`; `ogretmen_sube_al` başlangıca artık bugünü yazmaz. Kayıt silmez, açık şubelere dokunmaz (6.40) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
@@ -2250,6 +2251,16 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 - Deneme: SQL ve JS motoru python-chess ile 2075 konum ve 80 tam oyunda aynı; RPC akışı 40 kontrol (yerel Postgres, temel
   tablolar taklit); iki tarayıcıyla uçtan uca oyun. Gerçek öğrenci hesabıyla denenmedi.
 
+### 6.40 Şube eğitim öğretim yılına göre açılır (55)
+
+- **Sorun**: şube alınınca başlangıç "bugün", konu "1" yazılıyordu; aralıkta açılan şube yılın başındaymış gibi görünüyordu.
+- **Kural**: şubeye ders ilk kez verildiğinde (ya da dersi değiştiğinde) `sube_yil_basi_once` başlangıcı eğitim yılının ilk
+  günü yapar, `sube_yil_basi_sonra` şu anki konuyu `takvim_durumu`nun bu haftaki `plan_no`'su yapar (tatiller düşülür).
+- Bu yılın içinde elle verilen başlangıç korunur; geçen yıldan kalan başlangıç yeni yılın başına çekilir.
+- Yıl: bugünü kapsayan yıl, yoksa sıradaki yıl (yazın açılan şube 1. konudan başlar), o da yoksa bugün.
+- Şube nereden açılırsa açılsın (Derslerim, Sınıflarım, `sube_ata`) aynı kural geçerlidir. Açık şubelere dokunulmaz.
+- Geçen haftalar "yoklama yok" diye sayılır; bu, eylülde başlayan bütün şubelerle aynıdır.
+
 ## 7. Test yöntemi
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
@@ -2355,6 +2366,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Yeni şube eğitim öğretim yılına göre bu haftanın konusundan açılır (6.40, SQL 55).
 - **2026-12-25** · İşlem ve Algoritma dersi: 32 oturum ve ekranda kesilip yapıştırılan 67 çalışma kâğıdı (6.39, SQL 54).
 - **2026-12-25** · Bilgi Evi ve Çocuk Üniversitesi dersleri ayrıldı; panelde, ana sayfada ve öğrencide haftanın gerçek konusu (6.38, SQL 53).
 - **2026-12-25** · Yarışma takvimi: katılabilecek öğrenciler, "Öğrenciye göre" görünümü, malzeme listesi, her yarışmaya bağlantı; takım seçicisinde koşul süzgeci (6.36, 6.37). SQL yok.
