@@ -2412,6 +2412,14 @@ a.yr-kart{text-decoration:none}
 .yt-bilgi div:first-child{border-top:0}.yt-bilgi dt{color:var(--mut)}.yt-bilgi dd{margin:0;overflow-wrap:anywhere}
 .yt-sor{margin:0 0 14px;padding:12px 16px;border:1px dashed var(--line);border-radius:8px}.yt-sor ul{margin:6px 0 0;padding-left:20px}
 .yt-bag{margin:0;padding-left:20px}.yt-bag a{overflow-wrap:anywhere}
+.yt-kk{display:flex;flex-direction:column;min-width:0}.yt-kk .yr-kart{flex:1;border-radius:10px 10px 0 0}
+.yt-site{display:block;padding:10px 20px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:#fff;color:var(--marka);font-size:14.5px;font-weight:600;text-decoration:none}.yt-site:hover{background:var(--acs)}
+.yt-h3{margin:16px 0 8px;font-size:17px}.yt-kosul{margin:0 0 10px;overflow-wrap:anywhere}
+.yt-ogr{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.yt-ogr li{padding:10px 14px;border:1px solid var(--line);border-radius:8px;min-width:0;overflow-wrap:anywhere}.yt-ogr .tk-link{font-size:16px;font-weight:600;text-align:left}
+.yt-ogr small{display:block;margin-top:3px;font-size:14px;color:var(--mut)}
+.yt-mlzl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.yt-mlz{padding:12px 16px;border:1px solid var(--line);border-radius:8px}.yt-mlz ul{margin:6px 0 0;padding-left:20px}.yt-mlz.ok{background:#e7f5ec}.yt-mlz.red{background:#fdecea}
 .yt-dis{margin-top:14px}.yt-dis summary{cursor:pointer;font-weight:600}
 @media(max-width:640px){
   .yt-ozet{grid-template-columns:1fr 1fr}

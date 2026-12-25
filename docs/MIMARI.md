@@ -2170,6 +2170,11 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - **Güncelleme**: satırı düzelt; o satırın kaynağına bakıldıysa `kon` (son kontrol günü), katalog değiştiyse `YR_KONTROL` yazılır; `build.py` çalıştırılır. `kod` değişmez (takip kayıtları ve takım bağı ona bakar).
   `tarih`: `t` gün, `b` bitiş, `tur` `son` (son başvuru), `tes` (proje teslimi), `bas` (açılış), `gun` (yarışma günü), `ad`, `n` açıklama, `yer`.
 - **Uygunluk** (`uygun` + `neden`): `evet` girebiliriz, `sart` şartı var, `malzeme` malzeme gerekir, `teyit` önce sorulmalı, `kapali` bize kapalı (ör. yalnız başka ildekilere açık).
+- **Katılabilecek öğrenciler**: `kur` kuralı (`s` sınıf, `y` yaş ve `g` hangi gün, `d` doğum tarihi aralığı, `ad` kategori; biri uyarsa yeter, boş kural herkese açık)
+  `yrUygunMu` ile öğrencinin doğum tarihi ve okul sınıfına bakar. Biri eksikse öbüründen tahmin edilir ve "Büyük olasılıkla uygun" yazar; ikisi de yoksa sayılmaz, söylenir.
+  Cinsiyet, okulun ili gibi sistemde olmayan koşul `ek` alanında uyarı olarak yazılır. Kişi yalnız zaten görebildiği öğrenciyi görür; rol önizlemesinde öğrenci çıkmaz.
+  "Öğrenciye göre" görünümü aynı hesabı tersinden yapar. Takvimden açılan yarışmada takım seçicisi uymayanı gizler ("Bütün öğrenciler" ile açılır).
+- **Malzeme**: `mlz` [[kategori, [getirilecekler]]], `ver` düzenleyenin verdikleri, `yasak`, `mbil` not. Bizde olup olmadığı ve fiyat yazılmaz. **Bağlantı**: `bag` yarışma sitesi; `hb: 1` ise haber sayfasıdır.
 - **Durum** elle yazılmaz, tarihten hesaplanır (`yrDurum`); `durum` alanı yalnız tarihi olmayan satırda kullanılır. Kaydı biten yarışmada "Gelecek sezon" yazar.
 - `boy` ([en az, en çok] kişi) yalnız kuralı bilinen yarışmada vardır; "Takım kur" bunu takım boyuna yazar.
 - **Sayfa** (`yarisma-takvimi.html?g=yaklasan|ay|hepsi`, `?k=<kod>`): yaklaşanlar, ay görünümü, bütün yarışmalar; süzgeçler; tek yarışma sayfası.
@@ -2320,6 +2325,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-25** · Yarışma takvimi: katılabilecek öğrenciler, "Öğrenciye göre" görünümü, malzeme listesi, her yarışmaya bağlantı; takım seçicisinde koşul süzgeci (6.36, 6.37). SQL yok.
 - **2026-12-25** · Yarışma takvimi 74 yarışma: 7 yeni (TÜBİTAK Ortaokul Bilgisayar, Başakşehir 13×13 gibi); belgelerin hepsi, iletişim, ev sahibi, ek not ve "Başvurmadan önce sor" (6.37).
 - **2026-12-24** · Yarışma takvimi sayfası, 67 yarışma, uygunluk, takip/gizle, zilde yaklaşan son günler (6.37, SQL 52).
 - **2026-12-24** · **Öğrenci listesi ve Yarışmalar** (Fettah'ın isteği; `supabase/51_sinif_ve_yarisma.sql`, `js/yarisma.js`): öğrenciler yaşa, okul

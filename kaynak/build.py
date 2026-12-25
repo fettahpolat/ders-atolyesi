@@ -1806,12 +1806,12 @@ def build_ogrenciler():
 
 def build_yarismalar():
     """Yarışmalar: yarışma ekle, takım kur, takıma öğrenci seç (js/yarisma.js, SQL 51, 6.36)."""
-    return _hesap_sayfa("Yarışmalar", [("Panel", "panel.html"), ("Yarışmalar", None)], "yr", "yarisma.js", "initYarismalar", ek_js='<script src="js/excel.js"></script>')
+    return _hesap_sayfa("Yarışmalar", [("Panel", "panel.html"), ("Yarışmalar", None)], "yr", "yarisma.js", "initYarismalar", ek_js='<script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
 
 def build_yarisma_takvimi():
     """Yarışma takvimi: yaklaşanlar, ay görünümü, bütün yarışmalar (js/yarisma-takvim.js, js/yarisma-katalog.js, SQL 52, 6.37)."""
     return _hesap_sayfa("Yarışma takvimi", [("Panel", "panel.html"), ("Yarışma takvimi", None)], "yt", "yarisma-takvim.js", "initYarismaTakvimi",
-                        ek_js='<script src="js/yarisma-katalog.js"></script><script src="js/yarisma.js"></script>')
+                        ek_js='<script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script><script src="js/yarisma.js"></script>')
 
 def build_subeler():
     """Kurum şubeleri (js/subeler.js): kurum seç, şube aç, öğrenci listesi ekle, ders + öğretmen ata."""
