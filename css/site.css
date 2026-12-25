@@ -2466,3 +2466,21 @@ a.yr-kart{text-decoration:none}
 .dpr-yok{padding:10px 14px;border-radius:8px;background:#fff8e6}
 @media(max-width:640px){.dpr-ks{padding:10px}.dpr-ks>div{flex-basis:100%;gap:4px}.dpr-g{font-size:13px}}
 @media print{.dpr-mat,.dpr-oneri,.dpr-suz,.dpr-ekle,.dpr-eksik,#dpr .btn,#dpr .note button{display:none}.dpr-gun{break-inside:avoid}}
+/* ücretsiz eğitimler (js/egitim.js, 6.42) */
+#eg .btn{font-family:inherit}
+.eg-tik{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px}
+.eg-tik label{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:15px;cursor:pointer}.eg-tik input{width:20px;height:20px;flex:none}
+.eg-say{margin:16px 2px 10px;color:var(--mut);font-size:14.5px}
+.eg-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.eg-kart{display:flex;flex-direction:column;gap:8px;min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow-wrap:anywhere;scroll-margin-top:84px}
+.eg-kart.yeni{border-color:var(--marka);box-shadow:0 0 0 2px var(--acs)}.eg-kart.eg-duz{grid-column:1/-1}
+.eg-kart>h2{margin:2px 0 0;font-size:19px;line-height:1.3}.eg-kart>p{margin:0}
+.eg-veren{font-size:14.5px;font-weight:600;color:var(--ink2)}.eg-ac{font-size:15px;color:var(--ink2);line-height:1.5}.eg-son{font-size:14.5px;font-weight:600;color:#8a4b00}
+.eg-rz{padding:3px 9px;border-radius:5px;background:#eef2f6;color:#334155;font-size:13px;font-weight:600}.eg-rz.belge{background:#e7f5ec;color:#1e6b3a}
+.eg-alt{display:flex;flex-wrap:wrap;gap:8px}.eg-kart>.eg-alt{margin-top:auto;padding-top:6px}.eg-alt .btn{min-height:44px;display:inline-flex;align-items:center}
+.eg-kim{color:var(--mut);font-size:13.5px}
+#eg .yr-suz label{align-content:start}.eg-form .yr-suz{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#eg .yr-suz :is(input,select),#eg .eg-form :is(input,select){height:46px}#eg :is(select,textarea,input[type=date]){font-weight:400;font-size:16px}
+.eg-form{margin:6px 0 20px}.eg-form h2{margin:0;font-size:20px}.eg-duz .eg-form{margin:0}.eg-form p{margin:0}
+#eg .pkart>.eg-form{padding:18px;border-radius:10px;background:#f4f7fb}
+.eg-eski{margin-top:22px}.eg-eski summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
