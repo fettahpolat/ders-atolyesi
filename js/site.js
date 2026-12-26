@@ -764,6 +764,8 @@ function daPencere(kim) {
   var son = cr.lastElementChild;
   if (o && son && son.localName === 'span' && o.href.split(/[?#]/)[0] === sayfa + '.html') son.textContent = o.ad;
   document.body.classList.add('pnc-var');
+  /* Üst çubuktaki Scratch kısayolu yalnız menüsünde Scratch olmayan rolde (yönetim) kalır */
+  document.body.classList.toggle('masa-sc', DA_YAN.model.some(function (x) { return x.liste.some(function (y) { return y.href === 'scratch.html'; }); }));
   /* Telefonda alt çubuk: ziyaretçide yoktur; menüde yeri olmayan (yetkisiz) sayfa çubuğa da girmez */
   var d = document.getElementById('da-dok');
   document.body.classList.toggle('dok-var', kim !== 'ziyaretci');

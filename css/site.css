@@ -2630,7 +2630,7 @@ main.hesap{padding-top:12px}
 .pnc-ik .yan-ik{width:19px;height:19px;opacity:1}
 .pnc-var .crumbs{gap:8px;font-size:14px}
 .pnc-var .crumbs>span:last-child{color:var(--ink);font-weight:700;font-size:16.5px}
-.pnc-var .top .tctl .tsc{display:none!important}
+.masa-sc .top .tctl .tsc{display:none!important}
 .zil,.yan-ac,.tgez,.top .tlink{border-radius:8px!important}
 .masa{margin:0 0 26px}
 .masa-ust{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:0 0 14px}
