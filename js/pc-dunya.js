@@ -213,7 +213,7 @@ var PC = (function () {
   }
   /* Çantadaki resim ve eldeki görünüş: iki blokluk eşya bir arada. Kutular 0-16 dışına taşabilir. */
   function sergi(b) {
-    var e = B[b], l = model(b, hava); function kay(k, y, z) { k = k.slice(); k[1] += y; k[4] += y; k[2] += z; k[5] += z; return k; }
+    if (B[b].es === 'kablo') return model(b, function (x, y, z) { return !y && (x || z) ? b : 0; }); var e = B[b], l = model(b, hava); function kay(k, y, z) { k = k.slice(); k[1] += y; k[4] += y; k[2] += z; k[5] += z; return k; }
     if (e.es === 'kapi' || e.es === 'buzdolabi') { l = l.concat(dondur(MODEL[e.es](b, function (x, y) { return y === -1 ? b : 0; }), yonu(b)).map(function (k) { return kay(k, 16, 0); })); } else if (e.es === 'yatak') l = l.map(function (k) { return kay(k, 0, 16); }).concat(model(b + 4, hava)); return l;
   }
   var CEVIR = { kapi: 1, citkapi: 1, ocak: 1, tv: 1 }; // sağ tıkla durumu değişenler
