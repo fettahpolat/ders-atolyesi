@@ -1,6 +1,7 @@
-/* Ders Atölyesi · Satranç (satranc.html, SQL 49, docs/MIMARI.md 6.44)
+/* Ders Atölyesi · Satranç (satranc.html, SQL 49 ve 62, docs/MIMARI.md 6.44)
    - Öğrenci (da_ogr_token): sınıf arkadaşını çağırır, iki ekranda canlı oynar. Hamleyi sunucu denetler (ogr_satranc_hamle).
-   - Personel: gördüğü şubelerin oyunlarını izler (ogt_satranc, ogt_satranc_bak), oynayamaz.
+   - Öğretmen (62): kendi şubesinde o an sitede olan öğrencisini çağırır, iki ekranda karşılıklı oynar (ogt_satranc_salon, _davet, _hamle…).
+   - Personel: gördüğü şubelerin oyunlarını izler (ogt_satranc, ogt_satranc_bak).
    - Herkes: çevrim dışı, aynı ekranda iki kişi (tahta, tek bilgisayar). Yalnız bu tarayıcıda durur, sunucuya gitmez.
    - Anlık haber: Supabase Realtime 'satranc:<oyun id>' kanalı. Kanaldan yalnız "yeni hal var" ve "rakip bu taşı eline aldı" gider;
      tahta her zaman sunucudan okunur. Kanal kurulamazsa yoklama sürer.
@@ -120,19 +121,23 @@ function daTasSvg(c) {
 
 function initSatranc() {
   var kok = document.getElementById('st'), yuk = document.getElementById('st-yuk'), YEREL = 'da_satranc_yerel';
-  var S = { ekran: 'salon', kim: 'ziyaretci', sb: null, tok: '', salon: null, izle: null, oyun: null, d: null, sec: null, terfi: null, cevir: false, hata: '', bagli: true, bekle: false, sor: null, rakip: -1, canli: false, gor: '3b', ses: true, uyari: '' };
+  var S = { ekran: 'salon', kim: 'ziyaretci', sb: null, tok: '', salon: null, ogt: null, cikti: '', izle: null, izleSon: 0, oyun: null, d: null, sec: null, terfi: null, cevir: false, hata: '', bagli: true, bekle: false, sor: null, rakip: -1, canli: false, gor: '3b', ses: true, uyari: '' };
   try { S.gor = localStorage.getItem('da_satranc_gor') || '3b'; S.ses = localStorage.getItem('da_satranc_ses') !== '0'; } catch (e) {}
   var SECTI = false; try { SECTI = localStorage.getItem('da_satranc_gor') === '3b'; } catch (e) {}
   var SEBEP = { mat: 'Şah mat.', pat: 'Pat: sıradaki oyuncunun oynayacak hamlesi yok.', tas: 'Mat edecek taş kalmadı.', tekrar: 'Aynı konum üç kez tekrarlandı.', elli: 'Uzun süre taş alınmadı.', teslim: 'Rakip teslim oldu.', anlasma: 'İki oyuncu anlaştı.', ayrildi: 'Oyunculardan biri ayrıldı.', sure: 'Uzun süre hamle yapılmadı.' };
   function hx(s) { return daHx(s); }
   function rpc(ad, a) { return S.sb.rpc(ad, a || {}).then(function (r) { if (r.error) throw r.error; return r.data; }); }
+  function oy(ad, a) { a = a || {}; if (S.kim === 'ogrenci') a.p_token = S.tok; return rpc((S.kim === 'ogrenci' ? 'ogr' : 'ogt') + '_satranc_' + ad, a); }
+  function yokMu(e) { return (e && e.code === 'PGRST202') || /Could not find the function/i.test((e && e.message) || ''); }
   function hata(e) {
     var m = (e && e.message) || String(e);
-    if ((e && e.code === 'PGRST202') || /Could not find the function/i.test(m)) return 'Sınıf arkadaşıyla oyun henüz açılmadı.';
+    if (yokMu(e)) return 'Sınıf arkadaşıyla oyun henüz açılmadı.';
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'İnternet bağlantısı yok. Yeniden deneniyor…';
     return m;
   }
   function kopuk(e) { return /Failed to fetch|NetworkError|Load failed/i.test((e && e.message) || ''); }
+  /* Karşıdaki kim: öğretmen öğrencisiyle, öğrenci arkadaşıyla ya da öğretmeniyle oynar */
+  function karsi(ek) { var k = S.kim === 'ogretmen' ? 'öğrencin' : S.oyun && S.oyun.ogretmen ? 'öğretmenin' : 'arkadaşın'; return ek === 'B' ? k.charAt(0).toLocaleUpperCase('tr') + k.slice(1) : ek === 'D' ? k + (k === 'arkadaşın' ? 'da' : 'de') : k; }
   function renkAd(r) { return r === 'w' ? 'Beyaz' : 'Siyah'; }
 
   /* ---------- açılış */
@@ -154,7 +159,7 @@ function initSatranc() {
     if (document.hidden || S.ekran === 'yerel') return;
     if (S.bekle) return sonra(700);
     var no = ++NO, ek = S.ekran;
-    var is = ek === 'oyun' ? bak() : S.kim === 'ogrenci' ? salonGetir() : ek === 'izle' ? izleBak() : rpc('ogt_satranc').then(function (r) { S.izle = r; });
+    var is = ek === 'oyun' ? bak() : S.kim === 'ogrenci' ? salonGetir() : ek === 'izle' ? izleBak() : ogtGetir();
     is.then(function () { if (no !== NO) return; S.bagli = true; S.hata = ''; }, function (e) {
       if (no !== NO) return;
       S.hata = hata(e); S.bagli = !kopuk(e);
@@ -164,13 +169,24 @@ function initSatranc() {
       ciz();
       var o = S.oyun;
       if (S.ekran === 'oyun' || S.ekran === 'izle') { if (o && o.durum === 'bitti') return; sonra(!S.bagli ? 3000 : S.canli ? 7000 : S.ekran === 'izle' ? 3000 : o && o.sira !== o.renk ? 1500 : 4000); }
-      else sonra(S.kim !== 'ogrenci' ? 8000 : S.salon && S.salon.arkadaslar.some(function (a) { return a.davet; }) ? 1500 : 3000);
+      else sonra(S.kim !== 'ogrenci' ? (!oynar() ? 8000 : S.ogt.ogrenciler.some(function (a) { return a.davet; }) ? 1500 : 4000) : S.salon && S.salon.arkadaslar.some(function (a) { return a.davet; }) ? 1500 : 3000);
     });
   }
   function salonGetir() {
-    return rpc('ogr_satranc_salon', { p_token: S.tok }).then(function (r) {
+    return oy('salon').then(function (r) {
       S.salon = r; if (r.oyun) return oyunaGir(r.oyun);
       r.arkadaslar.forEach(function (a) { if (a.davet && a.davet_benden) kanalAc(a.davet); }); // çağrının numarası oyunun da numarasıdır
+    });
+  }
+  /* Öğretmen: kendi öğrencileri (62) ve izleme listesi. 62 yoksa yalnız izleme kalır. Oyundan çıkıp izlemeye dönen öğretmen geri atılmaz (cikti). */
+  function oynar() { return !!S.ogt && (S.ogt.ogrenciler.length > 0 || S.ogt.sitede_yok > 0 || !!S.ogt.oyun); }
+  function ogtGetir() {
+    var is = [oy('salon').then(function (r) { S.ogt = r; }, function (e) { if (!yokMu(e) && !/kapalı/.test((e && e.message) || '')) throw e; S.ogt = null; })];
+    if (!S.izle || Date.now() - S.izleSon > 7000) is.push(rpc('ogt_satranc').then(function (r) { S.izle = r; S.izleSon = Date.now(); }));
+    return Promise.all(is).then(function () {
+      if (!S.ogt || S.ekran !== 'salon') return;
+      if (S.ogt.oyun && S.ogt.oyun !== S.cikti) return oyunaGir(S.ogt.oyun);
+      S.ogt.ogrenciler.forEach(function (a) { if (a.davet) kanalAc(a.davet); });
     });
   }
   /* ---------- anlık haber kanalı */
@@ -179,7 +195,7 @@ function initSatranc() {
     if (KAN && KAN.id === id) return; kanalKapat(); if (!S.sb || !S.sb.channel) return;
     var k = KAN = { id: id, bekleyen: false, acik: false };
     k.c = S.sb.channel('satranc:' + id, { config: { broadcast: { self: false } } });
-    k.c.on('broadcast', { event: 'h' }, function () { if (KAN === k && (S.ekran !== 'salon' || S.kim === 'ogrenci')) { clearTimeout(saat); saat = setTimeout(tur, 20); } })
+    k.c.on('broadcast', { event: 'h' }, function () { if (KAN === k) { clearTimeout(saat); saat = setTimeout(tur, 20); } })
       .on('broadcast', { event: 's' }, function (m) {
         var n = m && m.payload && m.payload.k; if (KAN !== k || !S.d || !S.oyun || S.oyun.id !== id || typeof n !== 'number') return;
         var c = S.d.t[n]; S.rakip = c && c !== '.' && (c === c.toUpperCase()) === (S.d.s === 'w') && S.d.s !== S.oyun.renk && !S.d.sonuc ? n : -1; ciz();
@@ -202,7 +218,7 @@ function initSatranc() {
     S.oyun = r;
     S.d = { t: r.tahta, s: r.sira, r: r.rok, e: r.gecerken, y: 0, h: r.hamleler, g: [], sonuc: r.sonuc, sebep: r.sebep };
   }
-  function bak() { var id = S.oyun.id; return rpc('ogr_satranc_bak', { p_token: S.tok, p_oyun: id, p_surum: S.oyun.surum }).then(function (r) { if (S.oyun && S.oyun.id === id && !S.bekle) yeniHal(r); }); }
+  function bak() { var id = S.oyun.id; return oy('bak', { p_oyun: id, p_surum: S.oyun.surum }).then(function (r) { if (S.oyun && S.oyun.id === id && !S.bekle) yeniHal(r); }); }
   function izleBak() { var id = S.oyun.id; return rpc('ogt_satranc_bak', { p_oyun: id, p_surum: S.oyun.surum }).then(function (r) { if (S.oyun && S.oyun.id === id) yeniHal(r); }); }
   function yap(p, sonuc) { // düğmeyle yapılan işlem
     if (S.bekle) return; S.bekle = true; S.hata = ''; ciz();
@@ -215,7 +231,7 @@ function initSatranc() {
     if (!n) return ciz();
     if (S.ekran === 'yerel') { S.d = n; yerelSakla(); return ciz(); }
     var es = S.d, o = S.oyun; S.d = n; S.bekle = true; S.hata = ''; ciz();
-    rpc('ogr_satranc_hamle', { p_token: S.tok, p_oyun: o.id, p_surum: o.surum, p_hamle: u }).then(function (r) { S.bekle = false; NO++; yeniHal(r); haber(); ciz(); sonra(r.durum === 'bitti' ? 1e9 : 1500); if (r.durum === 'bitti') clearTimeout(saat); },
+    oy('hamle', { p_oyun: o.id, p_surum: o.surum, p_hamle: u }).then(function (r) { S.bekle = false; NO++; yeniHal(r); haber(); ciz(); sonra(r.durum === 'bitti' ? 1e9 : 1500); if (r.durum === 'bitti') clearTimeout(saat); },
       function (e) { S.bekle = false; NO++; S.d = es; S.hata = hata(e); ciz(); o.surum = -1; sonra(2500); });
   }
   function oynayabilir() { return S.d && !S.d.sonuc && !S.bekle && (S.ekran === 'yerel' || (S.ekran === 'oyun' && S.oyun.durum === 'oyun' && S.oyun.renk === S.d.s)); }
@@ -236,7 +252,7 @@ function initSatranc() {
   function yerelOku() { try { var h = JSON.parse(localStorage.getItem(YEREL) || 'null'); if (!Array.isArray(h) || !h.length) return null; return h.reduce(function (d, u) { return d && daSatranc.oyna(d, u); }, daSatranc.bas()); } catch (e) { return null; } }
   function yerelSakla() { try { S.d.sonuc || !S.d.h.length ? localStorage.removeItem(YEREL) : localStorage.setItem(YEREL, JSON.stringify(S.d.h)); } catch (e) {} }
   function yerelAc(d) { clearTimeout(saat); NO++; S.ekran = 'yerel'; kanalKapat(); S.rakip = -1; S.oyun = null; S.d = d; S.sec = S.terfi = S.sor = null; S.hata = ''; S.cevir = false; ciz(); window.scrollTo(0, 0); }
-  function salonaDon() { NO++; kanalKapat(); S.ekran = 'salon'; S.oyun = S.d = S.sec = S.terfi = S.sor = null; S.hata = ''; ciz(); dongu(); }
+  function salonaDon() { NO++; kanalKapat(); S.izleSon = 0; if (S.ekran === 'oyun') S.cikti = S.oyun.id; S.ekran = 'salon'; S.oyun = S.d = S.sec = S.terfi = S.sor = null; S.hata = ''; ciz(); dongu(); }
 
   /* ---------- çizim */
   var SON = '';
@@ -315,30 +331,43 @@ function initSatranc() {
   }
   function salonHtml() {
     var h = '<section class="pkart"><h1>Satranç</h1><p class="note">' + (S.kim === 'ogrenci' ? 'Arkadaşınla iki ayrı bilgisayarda canlı ya da aynı bilgisayarda sırayla oyna.'
-      : S.kim === 'ogretmen' ? 'Aynı sınıftan iki öğrenci kendi ekranlarından karşılıklı oynar. Sen oyunları buradan izlersin.' : gorunum() ? 'Öğrenci burada sınıf arkadaşlarını görür ve oyuna çağırır.' : daYerel() ? 'Arkadaşınla aynı bilgisayarda sırayla oyna. İki ayrı bilgisayarda oynamak internet ister.' : 'Sınıf arkadaşınla iki ayrı ekranda oynamak için öğrenci girişi yap.') + '</p>' +
+      : oynar() ? 'Öğrencini çağır, ikiniz ayrı ekranlardan karşılıklı oynayın. Öğrencilerinin kendi aralarındaki oyunları da buradan izlersin.' : S.kim === 'ogretmen' ? 'Aynı sınıftan iki öğrenci kendi ekranlarından karşılıklı oynar. Sen oyunları buradan izlersin.' : gorunum() ? 'Öğrenci burada sınıf arkadaşlarını görür ve oyuna çağırır.' : daYerel() ? 'Arkadaşınla aynı bilgisayarda sırayla oyna. İki ayrı bilgisayarda oynamak internet ister.' : 'Sınıf arkadaşınla iki ayrı ekranda oynamak için öğrenci girişi yap.') + '</p>' +
       (S.kim === 'ziyaretci' && !gorunum() && !daYerel() ? '<p><a class="btn" href="portfolyo.html">Öğrenci girişi</a></p>' : '') + '</section>';
     if (S.kim === 'ogrenci' && S.salon) h += arkadasHtml();
+    if (S.kim === 'ogretmen' && oynar()) h += ogrenciHtml();
     if (S.kim === 'ogretmen' && S.izle) h += izleListe();
     return h + yerelKart();
   }
   function arkadasHtml() {
     var l = S.salon.arkadaslar, gelen = l.filter(function (a) { return a.davet && !a.davet_benden; }), dis = S.bekle ? ' disabled' : '';
+    if (S.salon.ogretmen) gelen.unshift({ ad: 'Öğretmenin ' + S.salon.ogretmen.ad, davet: S.salon.ogretmen.davet });
     var h = gelen.map(function (a) {
       return '<section class="pkart st-cagri" role="alert"><b>' + hx(a.ad) + ' seni satranca çağırıyor</b><div class="ad-duzen"><button type="button" class="btn primary" data-kabul="' + a.davet + '"' + dis + '>Kabul et</button><button type="button" class="btn" data-ret="' + a.davet + '"' + dis + '>Şimdi değil</button></div></section>';
     }).join('');
+    return h + '<section class="pkart"><h2>Çevrim içi: iki ayrı bilgisayar</h2><p class="note">Sınıf arkadaşını çağır. O kendi bilgisayarında kabul edince oyun başlar.</p>' + (l.length ? kisiler(l, dis) : '<p class="pbos">Sınıfında başka öğrenci görünmüyor.</p>') + '</section>';
+  }
+  /* Çağrılabilecek kişiler: satranç sayfasında, sitede, oyunda, sitede değil. Öğretmende a.sube de yazar; onun çağrısı hep kendisindendir. */
+  function kisiler(l, dis) {
+    var ogt = S.kim === 'ogretmen';
     function sira(a) { return a.oyunda ? 2 : a.burada ? 0 : a.sitede ? 1 : 3; }
-    l = l.slice().sort(function (a, b) { return sira(a) - sira(b); });
-    return h + '<section class="pkart"><h2>Çevrim içi: iki ayrı bilgisayar</h2><p class="note">Sınıf arkadaşını çağır. O kendi bilgisayarında kabul edince oyun başlar.</p>' + (l.length ? '<ul class="st-ark">' + l.map(function (a) {
+    return '<ul class="st-ark">' + l.slice().sort(function (a, b) { return sira(a) - sira(b); }).map(function (a) {
       var n = sira(a);
-      return '<li><span class="st-nokta d' + n + '"></span><span><b>' + hx(a.ad) + '</b><small>' + ['Satranç sayfasında', 'Sitede', 'Oyunda', 'Şu an sitede değil'][n] + '</small></span>' +
-        (a.davet && a.davet_benden ? '<em>Cevap bekleniyor</em><button type="button" class="btn" data-ret="' + a.davet + '"' + dis + '>Vazgeç</button>'
+      return '<li><span class="st-nokta d' + n + '"></span><span><b>' + hx(a.ad) + '</b><small>' + (a.sube ? hx(a.sube) + ' · ' : '') + ['Satranç sayfasında', 'Sitede', 'Oyunda', 'Şu an sitede değil'][n] + '</small></span>' +
+        (a.davet && (ogt || a.davet_benden) ? '<em>Cevap bekleniyor</em><button type="button" class="btn" data-ret="' + a.davet + '"' + dis + '>Vazgeç</button>'
           : n < 2 && !a.davet ? '<button type="button" class="btn primary" data-cagir="' + a.id + '"' + dis + '>Çağır</button>' : '') + '</li>';
-    }).join('') + '</ul>' : '<p class="pbos">Sınıfında başka öğrenci görünmüyor.</p>') + '</section>';
+    }).join('') + '</ul>';
+  }
+  function ogrenciHtml() {
+    var o = S.ogt, dis = S.bekle ? ' disabled' : '';
+    if (o.oyun) return '<section class="pkart st-cagri"><b>' + hx(o.rakip) + ' ile oyunun sürüyor</b><div class="ad-duzen"><button type="button" class="btn primary" data-is="oyuna-don">Oyuna dön</button></div></section>';
+    return '<section class="pkart"><h2>Öğrencinle oyna</h2><p class="note">Şu an sitede olan öğrencilerin burada görünür. Çağrın öğrencinin ekranına en geç bir dakikada düşer ve 5 dakika geçerlidir.</p>' +
+      (o.ogrenciler.length ? kisiler(o.ogrenciler, dis) : '<p class="pbos">Şu an sitede öğrencin yok. Öğrencin sınıf kodu ve PIN ile girince burada görünür.</p>') +
+      (o.ogrenciler.length && o.sitede_yok ? '<p class="note">' + o.sitede_yok + ' öğrencin şu an sitede değil.</p>' : '') + '</section>';
   }
   function sonucYaz(o) { return o.sonuc === 'yarida' ? 'Yarıda kaldı' : o.sonuc === 'berabere' ? 'Berabere' : (o.sonuc === 'w' ? o.beyaz : o.siyah) + ' kazandı'; }
   function izleListe() {
     if (S.izle.kapali) return '<section class="pkart"><p class="pbos">Satranç modülü kapalı. Yönetim panelindeki modüllerden açılır.</p></section>';
-    var l = S.izle.oyunlar;
+    var l = S.izle.oyunlar.filter(function (o) { return !(o.benim && o.suruyor); });
     return '<section class="pkart"><h2>Son 24 saatin oyunları</h2>' + (l.length ? '<ul class="st-ark">' + l.map(function (o) {
       return '<li><span class="st-nokta ' + (o.suruyor ? 'd0' : 'd3') + '"></span><span><b>' + hx(o.beyaz) + ' – ' + hx(o.siyah) + '</b><small>' + hx([o.sube, o.ders].filter(Boolean).join(' · ')) + ' · ' + (o.suruyor ? 'Sürüyor' : hx(o.sonuc ? sonucYaz(o) : 'Yarıda kaldı')) + ' · ' + o.hamle + ' hamle</small></span><button type="button" class="btn" data-izle="' + o.id + '">' + (o.suruyor ? 'İzle' : 'Tahtaya bak') + '</button></li>';
     }).join('') + '</ul>' : '<p class="pbos">Bugün oynanan oyun yok.</p>') + '</section>';
@@ -371,11 +400,11 @@ function initSatranc() {
   function durumYaz() {
     var d = S.d, o = S.oyun, ben = S.ekran === 'oyun' ? o.renk : null;
     if (d.sonuc) {
-      var b = d.sonuc === 'yarida' ? 'Oyun yarıda kaldı' : d.sonuc === 'berabere' ? 'Berabere' : ben ? (d.sonuc === ben ? 'Kazandın!' : 'Bu oyunu arkadaşın kazandı') : (o ? hx(d.sonuc === 'w' ? o.beyaz : o.siyah) : renkAd(d.sonuc)) + ' kazandı';
+      var b = d.sonuc === 'yarida' ? 'Oyun yarıda kaldı' : d.sonuc === 'berabere' ? 'Berabere' : ben ? (d.sonuc === ben ? 'Kazandın!' : 'Bu oyunu ' + karsi() + ' kazandı') : (o ? hx(d.sonuc === 'w' ? o.beyaz : o.siyah) : renkAd(d.sonuc)) + ' kazandı';
       return '<b>' + b + '</b><small>' + (d.sebep === 'teslim' && ben && d.sonuc !== ben ? 'Teslim oldun.' : SEBEP[d.sebep] || '') + '</small>';
     }
     var sah = daSatranc.sahta(d.t, d.s);
-    return '<b>' + (ben ? (d.s === ben ? 'Sıra sende' : 'Sıra arkadaşında') : 'Sıra: ' + (o ? hx(d.s === 'w' ? o.beyaz : o.siyah) : renkAd(d.s))) + '</b><small>' + (sah ? 'Şah! ' + (ben === d.s ? 'Şahını korumalısın.' : '') : ben === d.s && S.sec === null ? 'Oynayacağın taşa dokun.' : ben === d.s ? 'Gideceği kareye dokun.' : '&nbsp;') + '</small>';
+    return '<b>' + (ben ? (d.s === ben ? 'Sıra sende' : 'Sıra ' + karsi('D')) : 'Sıra: ' + (o ? hx(d.s === 'w' ? o.beyaz : o.siyah) : renkAd(d.s))) + '</b><small>' + (sah ? 'Şah! ' + (ben === d.s ? 'Şahını korumalısın.' : '') : ben === d.s && S.sec === null ? 'Oynayacağın taşa dokun.' : ben === d.s ? 'Gideceği kareye dokun.' : '&nbsp;') + '</small>';
   }
   function hamleListe() {
     if (!S.d.h.length) return '<p class="note">Henüz hamle yok.</p>';
@@ -386,13 +415,13 @@ function initSatranc() {
   function oyunHtml() {
     if (!S.d) return '<section class="pkart"><p class="note">Oyun açılıyor…</p></section>';
     var o = S.oyun, on = S.ekran === 'oyun', bitti = !!S.d.sonuc, tr = ters(), dis = S.bekle ? ' disabled' : '', dug = '';
-    if (S.sor) dug = '<p class="st-sor"><b>' + (S.sor === 'cekil' ? 'Teslim olursan arkadaşın kazanır. Emin misin?' : 'Bu oyun silinsin mi?') + '</b></p><button type="button" class="btn primary" data-is="sor-evet"' + dis + '>' + (S.sor === 'cekil' ? 'Teslim ol' : 'Yeni oyun aç') + '</button><button type="button" class="btn" data-is="sor-hayir">Oyuna dön</button>';
+    if (S.sor) dug = '<p class="st-sor"><b>' + (S.sor === 'cekil' ? 'Teslim olursan ' + karsi() + ' kazanır. Emin misin?' : 'Bu oyun silinsin mi?') + '</b></p><button type="button" class="btn primary" data-is="sor-evet"' + dis + '>' + (S.sor === 'cekil' ? 'Teslim ol' : 'Yeni oyun aç') + '</button><button type="button" class="btn" data-is="sor-hayir">Oyuna dön</button>';
     else if (on && !bitti) {
-      if (o.teklif === 'bana') dug = '<p class="st-sor" role="alert"><b>Arkadaşın berabere kalmayı teklif ediyor</b></p><button type="button" class="btn primary" data-islem="kabul"' + dis + '>Kabul et</button><button type="button" class="btn" data-islem="ret"' + dis + '>Oyuna devam</button>';
+      if (o.teklif === 'bana') dug = '<p class="st-sor" role="alert"><b>' + karsi('B') + ' berabere kalmayı teklif ediyor</b></p><button type="button" class="btn primary" data-islem="kabul"' + dis + '>Kabul et</button><button type="button" class="btn" data-islem="ret"' + dis + '>Oyuna devam</button>';
       else dug = (o.rakip_burada === false ? '<button type="button" class="btn" data-islem="birak"' + dis + '>Oyunu yarıda bitir</button>' : '') +
         '<button type="button" class="btn" data-islem="teklif"' + (o.teklif ? ' disabled' : dis) + '>' + (o.teklif ? 'Teklifin gitti' : 'Berabere teklif et') + '</button><button type="button" class="btn" data-is="cekil">Teslim ol</button>';
     } else if (S.ekran === 'yerel') dug = (S.d.h.length ? '<button type="button" class="btn" data-is="geri-al">Hamleyi geri al</button>' : '') + '<button type="button" class="btn" data-is="yeni">Yeni oyun</button>';
-    if (!S.sor) dug += '<button type="button" class="btn" data-is="cevir">Tahtayı çevir</button><button type="button" class="btn" data-is="gor">' + (ucVar() ? 'Düz tahta' : '3 boyutlu tahta') + '</button><button type="button" class="btn" data-is="ses" aria-pressed="' + S.ses + '">Ses: ' + (S.ses ? 'açık' : 'kapalı') + '</button>' + (!on || bitti ? '<button type="button" class="btn' + (bitti && on ? ' primary' : '') + '" data-is="salon">' + (on ? 'Yeni oyun için arkadaş seç' : 'Satranç sayfasına dön') + '</button>' : '');
+    if (!S.sor) dug += '<button type="button" class="btn" data-is="cevir">Tahtayı çevir</button><button type="button" class="btn" data-is="gor">' + (ucVar() ? 'Düz tahta' : '3 boyutlu tahta') + '</button><button type="button" class="btn" data-is="ses" aria-pressed="' + S.ses + '">Ses: ' + (S.ses ? 'açık' : 'kapalı') + '</button>' + (!on || bitti || S.kim === 'ogretmen' ? '<button type="button" class="btn' + (bitti && on ? ' primary' : '') + '" data-is="salon">' + (on && bitti ? 'Yeni oyun için ' + (S.kim === 'ogretmen' ? 'öğrenci' : 'arkadaş') + ' seç' : 'Satranç sayfasına dön') + '</button>' : '');
     return '<div class="st-oyun' + (ucVar() ? ' uc' : '') + '"><div class="st-sol">' + oyuncu(tr ? 'w' : 'b') + '<div class="st-cer">' + tahtaHtml() + terfiHtml() + '</div>' + oyuncu(tr ? 'b' : 'w') + '</div>' +
       '<aside class="pkart st-yan"><p class="st-durum' + (bitti ? ' bitti' : '') + '" role="status">' + durumYaz() + '</p><div class="st-dug">' + dug + '</div>' + baglanti() + '<div class="st-hamleler"><h2>Hamleler</h2>' + hamleListe() + '</div></aside></div>';
   }
@@ -412,10 +441,10 @@ function initSatranc() {
     var v = b.dataset;
     if (v.k !== undefined) return kareTik(+v.k);
     if (v.terfi) return hamleYap(S.terfi + v.terfi);
-    if (v.cagir) return yap(rpc('ogr_satranc_davet', { p_token: S.tok, p_arkadas: v.cagir }), function (r) { if (!r.oyun) return salonGetir(); var s = oyunaGir(r.oyun); haber(); return s; });
-    if (v.kabul) return yap(rpc('ogr_satranc_yanit', { p_token: S.tok, p_oyun: v.kabul, p_kabul: true }), function (r) { var s = oyunaGir(r.oyun); haber(); return s; });
-    if (v.ret) return yap(rpc('ogr_satranc_yanit', { p_token: S.tok, p_oyun: v.ret, p_kabul: false }), function () { kanalAc(v.ret); haber(); return salonGetir(); });
-    if (v.islem) return yap(rpc('ogr_satranc_islem', { p_token: S.tok, p_oyun: S.oyun.id, p_islem: v.islem }), function (r) { yeniHal(r); haber(); });
+    if (v.cagir) return yap(oy('davet', S.kim === 'ogretmen' ? { p_ogrenci: v.cagir } : { p_arkadas: v.cagir }), function (r) { if (!r.oyun) return S.kim === 'ogretmen' ? ogtGetir() : salonGetir(); var s = oyunaGir(r.oyun); haber(); return s; });
+    if (v.kabul) return yap(oy('yanit', { p_oyun: v.kabul, p_kabul: true }), function (r) { var s = oyunaGir(r.oyun); haber(); return s; });
+    if (v.ret) return yap(S.kim === 'ogretmen' ? oy('vazgec', { p_oyun: v.ret }) : oy('yanit', { p_oyun: v.ret, p_kabul: false }), function () { kanalAc(v.ret); haber(); return S.kim === 'ogretmen' ? ogtGetir() : salonGetir(); });
+    if (v.islem) return yap(oy('islem', { p_oyun: S.oyun.id, p_islem: v.islem }), function (r) { yeniHal(r); haber(); });
     if (v.izle) { S.ekran = 'izle'; S.oyun = { id: v.izle, surum: -1 }; S.d = null; S.cevir = false; S.rakip = -1; kanalAc(v.izle); ciz(); window.scrollTo(0, 0); return dongu(); }
     var is = v.is;
     if (is === 'yerel-devam') yerelAc(yerelOku() || daSatranc.bas());
@@ -426,12 +455,13 @@ function initSatranc() {
       try { localStorage.setItem('da_satranc_gor', S.gor); } catch (x) {}
     } else if (is === 'ses') { S.ses = !S.ses; try { localStorage.setItem('da_satranc_ses', S.ses ? '1' : '0'); } catch (x) {} ciz(); }
     else if (is === 'salon') salonaDon();
+    else if (is === 'oyuna-don') { S.cikti = ''; NO++; oyunaGir(S.ogt.oyun).then(null, function (x) { S.hata = hata(x); }).then(function () { ciz(); dongu(); }); }
     else if (is === 'cekil') { S.sor = 'cekil'; ciz(); }
     else if (is === 'yeni') { if (S.d.h.length && !S.d.sonuc) { S.sor = 'yeni'; ciz(); } else yerelAc(daSatranc.bas()); }
     else if (is === 'sor-hayir') { S.sor = null; ciz(); }
     else if (is === 'sor-evet') {
       if (S.sor === 'yeni') { S.sor = null; yerelAc(daSatranc.bas()); return yerelSakla(); }
-      S.sor = null; yap(rpc('ogr_satranc_islem', { p_token: S.tok, p_oyun: S.oyun.id, p_islem: 'cekil' }), function (r) { yeniHal(r); haber(); });
+      S.sor = null; yap(oy('islem', { p_oyun: S.oyun.id, p_islem: 'cekil' }), function (r) { yeniHal(r); haber(); });
     } else if (is === 'geri-al') { S.d = S.d.h.slice(0, -1).reduce(function (d, u) { return daSatranc.oyna(d, u); }, daSatranc.bas()); S.sec = S.terfi = null; yerelSakla(); ciz(); }
   });
   kok.addEventListener('keydown', function (e) { // ok tuşlarıyla kare kare gezinme
