@@ -1,0 +1,21 @@
+# GEÇİCİ: yalnız claude/sohbet-goruntu dalında; main'e girmez. Uydurma veriyle ekran görüntüsü alır.
+name: Goruntu
+on:
+  push:
+    branches: [claude/sohbet-goruntu]
+permissions: {contents: read}
+concurrency: {group: sohbet-goruntu, cancel-in-progress: true}
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash .claude/skills/ders-atolyesi/scripts/kur.sh && cp .claude/skills/ders-atolyesi/scripts/sohbet-grup.js /tmp/sg.js
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium >/dev/null
+      - run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node .claude/skills/ders-atolyesi/scripts/tarayici.js yalniz-grup.js
+      - if: always()
+        run: cd /tmp/da-deneme/resim && ls && tar cf - grup-*.png | base64 -w 6000 | sed 's/^/@@/'
