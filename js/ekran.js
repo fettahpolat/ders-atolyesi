@@ -229,9 +229,9 @@ function initEkran() {
 
   /* ------------------------------------------------------------ harita çizimi (izgara ve izle) */
   function haritaH(g, no, dugme) {
-    var h = EM.harita(g, no), o = '', r, c, s, z, hedef, ic, ad; for (r = 0; r < h.boy; r++) for (c = 0; c < h.en; c++) {
-      s = h.el(r, c); hedef = s === '*' || s === 'O'; ic = h.du[s] || (g.e || {})[s] || (s === 'G' ? g.h || '' : ''); z = ic && g.harf && s !== 'G' && !h.du[s] ? '<b>' + hx(ic) + '</b>' : ic ? Y(ic) : ''; ad = (r + 1) + '. satır ' + (c + 1) + '. kare' + (ic ? ' ' + ic : '');
-      o += '<' + (dugme ? 'button type="button" data-q="kare" data-f="h' + r + '_' + c + '" aria-label="' + hx(ad) + '"' : 'span') + ' class="ekr-kare' + (h.du[s] ? ' du' : '') + (s === 'S' || s === 'O' ? ' bas' : '') + (s === 'G' ? ' son' : '') + (hedef ? ' boya' : '') + '" data-rc="' + r + ',' + c + '">' + z + '</' + (dugme ? 'button' : 'span') + '>';
+    var h = EM.harita(g, no), o = '', r, c, s, z, hedef, ic, ad, bas; for (r = 0; r < h.boy; r++) for (c = 0; c < h.en; c++) {
+      s = h.el(r, c); hedef = s === '*' || s === 'O'; bas = r === h.bas[0] && c === h.bas[1]; ic = h.du[s] || (!bas && (g.e || {})[s]) || (s === 'G' ? g.h || '' : ''); z = ic && g.harf && s !== 'G' && !h.du[s] ? '<b>' + hx(ic) + '</b>' : ic ? Y(ic) : ''; ad = (r + 1) + '. satır ' + (c + 1) + '. kare' + (ic ? ' ' + ic : '');
+      o += '<' + (dugme ? 'button type="button" data-q="kare" data-f="h' + r + '_' + c + '" aria-label="' + hx(ad) + '"' : 'span') + ' class="ekr-kare' + (h.du[s] ? ' du' : '') + (bas ? ' bas' : '') + (s === 'G' ? ' son' : '') + (hedef ? ' boya' : '') + '" data-rc="' + r + ',' + c + '">' + z + '</' + (dugme ? 'button' : 'span') + '>';
     }
     return '<div class="ekr-harita' + (g.koor ? ' koor' : '') + '" style="--en:' + h.en + ';--boy:' + h.boy + '" data-no="' + (no || 0) + '">' + (g.koor ? '<div class="ekr-kx">' + 'ABCDEFGH'.slice(0, h.en).split('').map(function (x) { return '<b>' + x + '</b>'; }).join('') + '</div><div class="ekr-ky">' + h.s.map(function (_, i) { return '<b>' + (i + 1) + '</b>'; }).join('') + '</div>' : '') +
       '<div class="ekr-iz">' + o + '<span class="ekr-kisi" data-yon="' + (g.yon || '') + '" style="' + kisiYer(h, h.bas) + '">' + Y(g.b) + (g.yon ? '<u></u>' : '') + '</span></div></div>';
@@ -289,7 +289,7 @@ function initEkran() {
     h: function () {
       var n = st.n || 0, k = G.kod || [], es = k.length === G.yol.length;
       return '<div class="ekr-iki"><div class="ekr-haritalar">' + haritaH(G, 0, true) + '</div><div class="ekr-prog">' + (k.length ? '<h2>Kod</h2><ol class="ekr-kod oku">' + k.map(function (x, i) { return '<li><span class="ekr-kk' + (es && i === n ? ' calan' : '') + (es && i < n ? ' gecti' : '') + '"><em>' + (i + 1) + '</em>' + (OK[x] ? '<span class="ekr-r">' + Y(OK[x]) + '</span>' : '<span class="ekr-a kod">' + Y(x) + '</span>') + '</span></li>'; }).join('') + '</ol>' : '') +
-        '<p class="ekr-say"><b>' + n + '</b> / ' + G.yol.length + ' adım</p>' + (G.harf ? '<p class="ekr-harfler">' + G.yol.map(function (y, i) { return '<b>' + (i < n ? hx(G.m[y[0]][y[1]]) : '') + '</b>'; }).join('') + '</p>' : '') + '</div></div>';
+        '<p class="ekr-say"><b>' + n + '</b> / ' + G.yol.length + ' adım</p>' + (G.harf ? '<p class="ekr-harfler">' + G.yol.map(function (y, i) { var x = G.m[y[0]][y[1]]; return x === 'G' ? '' : '<b>' + (i < n ? hx(x) : '') + '</b>'; }).join('') + '</p>' : '') + '</div></div>';
     },
     son: function () { var i, k; for (i = 0; i < (st.n || 0); i++) { k = this.kare(G.yol[i]); k.classList.add('gecti'); } if (st.n) el.g.querySelector('.ekr-kisi').style.cssText = kisiYer(EM.harita(G), G.yol[st.n - 1]); },
     kare: function (y) { return el.g.querySelector('[data-rc="' + y + '"]'); },
