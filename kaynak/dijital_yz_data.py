@@ -402,7 +402,7 @@ def _yz_sessions():
              "question": "Makinenin yazdığı hikâyeyi neden okuyup düzeltmemiz gerekir?",
              "closing": "Son söz: makine taslak yazar, yazar sensin."},
         ],
-        "kahoot": {"title": "Oturum 14 - Yapay Zekâ ile Hikâye Oluşturma", "count": 20},
+        "kahoot": {"title": "Oturum 14 - Yapay Zekâ ile Hikâye Oluşturma", "count": 20, "url": "https://create.kahoot.it/creator/f6ad4bcf-9464-44a2-97d7-b6cdf848c9f2"},
         "video": "assets/dijital-14-video.mp4",
         "video_note": "45 saniye, sessiz, altyazılı. Altyazıları sen ya da gönüllü bir öğrenci sesli okur.",
         "yol": "Öğrenci makinenin önerisini olduğu gibi almayıp okur, düzeltir ve kendi fikrini ekler. "
@@ -488,7 +488,7 @@ def _yz_sessions():
              "question": "İyi bir komutta hangi dört parça olur?",
              "closing": "Son söz: açık sor, cevaba bak, gerekirse düzelt. Kişisel bilgin sende kalsın."},
         ],
-        "kahoot": {"title": "Oturum 15 - Yapay Zekâya Doğru Soru Sormak", "count": 20},
+        "kahoot": {"title": "Oturum 15 - Yapay Zekâya Doğru Soru Sormak", "count": 20, "url": "https://create.kahoot.it/creator/e05868b2-d2c8-4085-b91b-5aa06720cc47"},
         "video": "assets/dijital-15-video.mp4",
         "video_note": "45 saniye, sessiz, altyazılı. Altyazıları sen ya da gönüllü bir öğrenci sesli okur.",
         "yol": "Öğrenci ne istediğini parçalara ayırıp açıkça söylemeyi öğrenir. 2. yılda tasarım "
@@ -573,7 +573,7 @@ def _yz_sessions():
              "question": "Yapay zekâdan aldığın bir bilgiyi ödevine yazmadan önce ne yaparsın?",
              "closing": "Son söz: yapay zekâ cevap verir, doğruluğunu biz kontrol ederiz. İki kaynak, bir karar."},
         ],
-        "kahoot": {"title": "Oturum 16 - Yapay Zekâ Doğru Bilgi Verir mi?", "count": 20},
+        "kahoot": {"title": "Oturum 16 - Yapay Zekâ Doğru Bilgi Verir mi?", "count": 20, "url": "https://create.kahoot.it/creator/aee5ce74-c3fd-4d86-adda-fcbcca34ba0d"},
         "video": "assets/dijital-16-video.mp4",
         "video_note": "45 saniye, sessiz, altyazılı. Altyazıları sen ya da gönüllü bir öğrenci sesli okur.",
         "yol": "Öğrenci bilgiyi kaynağından kontrol etmeyi alışkanlık hâline getirir. 3. yılda "
