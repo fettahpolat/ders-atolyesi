@@ -3,9 +3,9 @@
 // Bakılanlar: sayfa hatası, yana taşma, boş sayfa, ekrana sızan "undefined / NaN / [object Object]". Doğruluğa değil açılışa bakar.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
-  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
-  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
-  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'polatcraft', 'scratch']],
+  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
+  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'yagmur-ormani', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
+  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'yagmur-ormani', 'polatcraft', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };
 // Masaüstü teması (6.50): simgeler menüyle aynı bağlantılar, telefonda alt çubuk hiçbir düğmenin üstünü kalıcı kapatmaz.
@@ -295,6 +295,46 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     } catch (e) { kusur.push('saha-' + ekran + ' | ' + e.message.split('\n')[0]); }
     await p.context().close();
   }
+  // Yağmur Ormanı (6.59): motor ve dil, bütün blokların Python'a çevrilip geri okunması, dersler, yapay zekâ, maç, rehber; iki ekran aynı anda
+  try { require('child_process').execFileSync('node', [require('path').join(__dirname, 'orman.js')], { stdio: 'pipe' }); n++; } catch (e) { kusur.push('orman motoru | ' + String(e.stdout || e.message).slice(0, 600)); }
+  await Promise.all([['masa'], ['tel', TEL]].map(async ([ekran, vp]) => {
+    const p = await ac(0, null, vp), bek = (ad, ok, ek) => { n++; if (!ok) kusur.push(`orman-${ekran} | ${ad}` + (ek === undefined ? '' : ' ' + JSON.stringify(ek))); };
+    p.on('pageerror', x => kusur.push('orman-' + ekran + ' | sayfa hatası: ' + x.message));
+    const D = () => p.evaluate(() => daOrmanDurum()), tamam = k => p.waitForFunction(k => daOrmanDurum().ok.includes(k), k, { timeout: 45000 }).then(() => true, () => false);
+    const ders = async k => { await p.click('[data-is="durdur"]', { timeout: 300 }).catch(() => {}); if (!await p.locator(`[data-ornek="${k}"]`).count()) await p.click(`[data-ders="${k}"]`); await p.click(`[data-ornek="${k}"]`); await p.click('[data-is="calistir"]'); };
+    try {
+      await git(p, 'yagmur-ormani.html', 1500); await foto(p, 'orman-bas-' + ekran);
+      await p.click('[data-is="calistir"]'); bek('ders: sıra', await tamam('sira'), await D());
+      for (const k of ['dongu', 'kosul']) { await ders(k); bek('ders: ' + k, await tamam(k), await p.innerText('#or-haber')); }
+      await ders('degisken'); await p.waitForFunction(() => /kapısı sana bakıyor/.test(document.getElementById('or-opnot').textContent), null, { timeout: 15000 });
+      for (let i = 0; i < 4; i++) { await p.click('[data-is="firlat"]'); await p.waitForTimeout(1600); }
+      bek('ders: değişken (elle atış, programla asansör)', await tamam('degisken'), await D()); await foto(p, 'orman-agac-' + ekran);
+      await p.click('[data-is="durdur"]'); await p.click('[data-sek="zeka"]'); await p.click('[data-is="zkart"]');
+      for (let i = 0; i < 24; i++) await p.click(`[data-et="${i}:${await p.evaluate(i => { const c = document.querySelectorAll('.or-c svg')[i]; return c.querySelectorAll('circle[r="2"]').length >= 5 ? 'ist' : 'yer'; }, i)}"]`);
+      await p.click('[data-is="zegit"]'); const y = +(await p.innerText('.or-buyuk')).match(/\d+/)[0]; bek('eğitilen model renkten iyi', y >= 80, y); bek('yapay zekâ yana taşma', await tas(p) <= 1); await foto(p, 'orman-zeka-' + ekran);
+      await p.click('[data-is="zgorev"]'); await ders('ai'); bek('ders: yapay zekâ', await tamam('ai'), await p.innerText('#or-haber')); await p.click('[data-is="durdur"]');
+      const c = await p.evaluate(() => { // her blok Python'a dönüyor, dil onu geri okuyor mu
+        const s = v => ({ shadow: { type: 'om_sayi', fields: { S: v } } }), b = (type, inputs, fields) => ({ block: { type, inputs, fields } }), G = b('om_bip'), K = b('om_rk', {}, { R: 'GREEN' });
+        const l = [['om_git', { N: s(2), V: s(50) }], ['om_gitsn', { N: s(1), V: s(50) }, { Y: '-1' }], ['om_don', { N: s(90), V: s(40) }], ['om_tank', { L: s(50), N: s(-50) }], ['om_tdur'], ['om_kol', { N: s(90), V: s(50) }], ['om_kolk', { N: s(-90), V: s(50) }], ['om_asn', { N: b('om_var', {}, { A: 'hiz' }), V: s(60) }], ['om_kapi', { N: s(90), V: s(50) }], ['om_isik', {}, { R: 'RED' }], ['om_bip'], ['om_bekle', { N: s(0.5) }],
+          ['om_bkadar', { K }], ['om_tekrar', { N: s(2), G: b('om_tekrar', { N: s(3), G }) }], ['om_hep', { G: b('om_kir') }], ['om_surece', { K: b('om_degil', { A: b('om_ai', {}, { S: 'bos' }) }), G }], ['om_eger', { K, G }], ['om_egerd', { K: b('om_ikisi', { A: K, B: b('om_kars', { A: s(1), B: b('om_islem', { A: s(4), B: s(2) }, { O: '/' }) }, { O: '<' }) }, { O: 'or' }), G, D: G }], ['om_ata', { N: s(3) }, { A: 'puan' }], ['om_art', { N: s(1) }, { A: 'puan' }], ['om_yaz', { N: b('om_metin', {}, { S: 'tırnak " ve \\' }) }]];
+        const tur = Object.keys(Blockly.Blocks).filter(t => /^om_/.test(t)), gor = JSON.stringify(l) + 'om_basla om_sayi'; let son; for (const [type, inputs, fields] of l.reverse()) son = { type, inputs, fields, next: son && { block: son } };
+        Blockly.serialization.workspaces.load({ blocks: { languageVersion: 0, blocks: [{ type: 'om_basla', next: { block: son } }] } }, Blockly.getMainWorkspace());
+        const kod = daOrmanDurum().kod; try { return { eksik: tur.filter(t => !gor.includes(t)), satir: kod.split('\n').length, ayni: daOrmanDil.yaz(daOrmanDil.coz(kod)) === kod, kod }; } catch (e) { return { hata: e.message, satir: e.satir, kod }; }
+      });
+      bek('blokların Python karşılığı', c.ayni && !c.eksik.length && c.satir > 30, c);
+      for (const g of ['simge', 'metin', 'kelime']) { await p.click(`[data-gor="${g}"]`); await p.waitForTimeout(150); bek(g + ' görünümü taşmıyor', await tas(p) <= 1); }
+      await p.click('[data-is="yenimetin"]'); await p.fill('#or-metin', 'taban.uc(5)'); await p.click('[data-is="calistir"]'); bek('metinde hata satırı', /1\. satır/.test(await p.innerText('#or-hata')), await p.innerText('#or-hata'));
+      await p.click('[data-sek="mac"]'); bek('kartsız maç başlamaz', await p.isDisabled('[data-is="macbasla"]')); await p.click('[data-is="kartoto"]'); await foto(p, 'orman-hazirlik-' + ekran); await p.click('[data-rol="surucu"]'); await p.click('[data-is="macbasla"]');
+      await p.waitForFunction(() => daOrmanDurum().mac === 'on'); const x0 = (await D()).robot; await p.keyboard.down('s'); await p.keyboard.down('ArrowDown'); await p.waitForTimeout(700); await p.keyboard.up('s'); await p.keyboard.up('ArrowDown'); const x1 = (await D()).robot; bek('klavyeyle sürüş', Math.hypot(x1.x - x0.x, x1.y - x0.y) > 1, [x0, x1]);
+      const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+      const h = await p.evaluate(() => new Promise(k => { const t0 = performance.now(), s0 = daOrmanDurum().t; let f = 0; const g = () => { f++; const t = performance.now() - t0; if (t < 2500) requestAnimationFrame(g); else k({ kare: Math.round(f / t * 1000), oran: +((daOrmanDurum().t - s0) / t * 1000).toFixed(2) }); }; g(); }));
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); console.log(`Yağmur Ormanı ${ekran}, 6 kat yavaş işlemci:`, JSON.stringify(h)); bek('yavaş bilgisayarda süre doğru akıyor', h.oran > 0.85, h);
+      await p.waitForTimeout(6000); await foto(p, 'orman-mac-' + ekran); await p.click('[data-is="macbitir"]'); bek('maç kaydı', /Maç bitti: \d+ puan/.test(await p.innerText('#or-alt')) && await p.evaluate(() => JSON.parse(localStorage.getItem('da_orman')).mac.length === 1)); await foto(p, 'orman-macsonu-' + ekran);
+      await p.click('[data-sek="rehber"]'); for (const r of await p.$$eval('[data-r]', l => l.map(x => x.dataset.r))) { await p.click(`[data-r="${r}"]`); bek('rehber ' + r, await tas(p) <= 1 && !/undefined|NaN/.test(await p.innerText('#or-rehber'))); }
+      await p.click('[data-r="juri"]'); await p.click('[data-j="basla"]'); await p.waitForTimeout(1300); bek('jüri sayacı', /^1:5\d$/.test(await p.innerText('#orj-s')), await p.innerText('#orj-s'));
+    } catch (e) { kusur.push('orman-' + ekran + ' | ' + e.message.split('\n')[0]); }
+    await p.context().close();
+  }));
   // Sıfırdan Turnuvaya (6.60): 17 adım, sorular, araçlar; sanal sahada 14 dersin hepsi çözümle biter
   await Promise.all([['masa'], ['tel', TEL]].map(async ([ekran, vp]) => {
     const p = await ac(0, null, vp), bek = (ad, ok, ek) => { n++; if (!ok) kusur.push(`turnuva-${ekran} | ${ad}` + (ek === undefined ? '' : ' ' + JSON.stringify(ek))); };
