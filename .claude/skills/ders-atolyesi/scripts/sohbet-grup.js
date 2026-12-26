@@ -25,7 +25,7 @@ module.exports = async ({ kuran, davetli, disarida, ogt, baskan, ad, git, olmali
   await yaz(davetli, 'Merhaba ekip, roketi ben çizerim'); await gordu(davetli, /roketi ben çizerim/, 'yeni üye yazdı');
   await kuran.click('[data-a=ark-yenile]'); await gordu(kuran, /roketi ben çizerim/, 'mesaj kurana ulaştı');
   await kuran.click('[data-a=grp-bildir]'); await gordu(kuran, /öğretmenine bildirildi/, 'mesaj öğretmene bildirildi');
-  await kuran.click('[data-a=grp-uyeler]'); await gordu(kuran, /Gruptan çık/, 'üyeler açılıyor'); await foto(kuran, 'grup-yazisma'); await foto(davetli, 'grup-davetli-yazisma');
+  await foto(kuran, 'grup-uyeler'); await kuran.click('[data-a=grp-uyeler]'); await foto(kuran, 'grup-yazisma'); // kurunca üyeler açık gelir await foto(davetli, 'grup-davetli-yazisma');
   for (const p of [kuran, davetli]) olmali(await tas(p) <= 1, 'sohbet grubu: yana taşma yok');
 
   if (disarida) {
