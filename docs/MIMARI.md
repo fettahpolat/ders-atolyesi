@@ -158,6 +158,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/62_satranc_ogretmen.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğretmen kendi öğrencisiyle satranç oynar (6.44): `satranc_oyunlari.ogretmen_id`, `satranc_ogretmen_salon`, `ogt_satranc_salon/davet/vazgec/hamle/islem`; 49'un `ogr_satranc_*`, `ogt_satranc*`, `ogr_nabiz` işlevlerini yeniler. 49 yeniden çalışırsa ardından 62 de çalışmalı |
 | `supabase/63_sohbet_gruplari.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğrencinin kendi sohbet grubu (6.55): `sohbet_gruplari`, `sohbet_grup_uyeleri`, `grup_mesajlari`, `ogr_grup*`, `ogt_sohbet_gruplar`, `ogt_grup_*`; `ogr_arkadas_okunmamis`, `zb_arkadas_subeler`, `zb_mesaj_engelleri` genişler. 24, 29 ya da 47 yeniden çalışırsa ardından bu da çalışmalı |
 | `supabase/65_polatcraft.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft (6.58): `pc_oyun`, `pc_dunya`, `pc_parca`, `pc_gunluk`, `pc_kisi`, `pc_kullanim`, `ogr_pc_*`, `ogt_pc_*`, `polatcraft` modülü. Var olan tablo ve işlevlere dokunmaz. Bağımlılık: 13, 35. 64 başka işe ayrıldı |
+| `supabase/66_polatcraft_bloklar.sql` | **Yazıldı, canlıda değil.** PolatCraft'ın yeni blokları (6.58): yalnız `pc_blok_olur` aralığı genişler (76'ya kadar). 65'ten sonra; 65 yeniden çalışırsa ardından bu da çalışmalı |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -2636,11 +2637,17 @@ Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem ya
 - **Tek başına**: girişsiz, o bilgisayarda (`da_pc_yerel_N`). Ayarlar ve karakter `da_pc_ayar`.
 - **Ölçülen** (2026-12-26, GitHub'daki geçici kopya; canlı Supabase değil): 22 taklit oyuncu 45 saniye, 990 istek, hata 0, yanıt süresi ortada 3 ms,
   %95'i 6 ms altında, 1935 blok. Yerel Postgres'te 40 oyuncu saniyede 533 istek (gereken 40).
-- **Deneme**: `scripts/polatcraft.sql` (43 izin ve kural denetimi), `scripts/polatcraft.js` (iki tarayıcı: aç, gir, karşılıklı blok, geri al, yeniden gir,
+- **Yapı araçları (66, `supabase/66_polatcraft_bloklar.sql`)**: kapı (iki blok; sağ tık açar, 70-73), yarım yükseklikte basamak (66-69, 76; yürüyerek
+  çıkılır, ikisi üst üste tam blok olur), kiremit, mermer. Dünya üretimi değişmedi. `PC.kutu(b)` çarpışma kutusudur; `T` 8 yarım, 9 kapalı, 10 açık kapı.
+  Geri al (Z, son 40 iş, yalnız kendi bloğu), Doldur (R, iki köşe, en çok 150 blok; sunucunun 10 saniyede 500 sınırı için sınıfta araya 4,5 saniye girer),
+  fotoğraf (C, PNG iner, adlar çıkmaz), "Ne yapsam?" 20 yapı fikri, menüden gündüz/gece (yalnız o ekranda). 66 canlıda değilken sınıf dünyası yeni blokları geri çevirir.
+- **Çıkış**: oyun kapanırken `loseContext` çağrılır; bu da `webglcontextlost` yollar. `M.yok` bunu ayırır (`kapandi`), yoksa oyun kendiliğinden yeniden açılır.
+  Çıkarken son bloklar gönderilir, internet yanıt vermezse 3 saniyede yine çıkılır.
+- **Deneme**: `scripts/polatcraft-tek.js` (tek başına: çıkış ve yapı araçları), `scripts/polatcraft.sql` (44 izin ve kural denetimi), `scripts/polatcraft.js` (iki tarayıcı: aç, gir, karşılıklı blok, geri al, yeniden gir,
   kapat; `duman.js` ve `gercek.js` çağırır). Sınama kancası `window.DA_DENE = 1` iken `DA_PC`.
 - **Denenmedi**: okuldaki eski HP'ler, akıllı tahta, gerçek telefon, belediye ağı, canlı sitede gerçek öğretmen ve öğrenci girişi, ses. Canlı veritabanında geri
   alınan denemede aç, gir, blok koy, geri al ve kapat çalıştı; başka şubenin öğrencisi giremedi.
-- **Bu sürümde yok**: malzeme toplayıp eşya yapma, açılan kapı, merdiven, araç, düşman, serbest sohbet.
+- **Bu sürümde yok**: malzeme toplayıp eşya yapma, araç, düşman, serbest sohbet.
 
 ## 7. Test yöntemi
 
@@ -2669,8 +2676,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Sonraki adaylar öğrenci isteklerine göre: kapı,
-  merdiven, yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
+- PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Sonraki adaylar öğrenci isteklerine göre:
+  yapı yarışması, sınıfın dünyasının resmini portfolyoya kaydetme.
 
 - Görev Sahası (6.56): öğrencinin puanını öğretmene gösterme (SQL gerekir), kalan 7 görev, yapay zekâ setiyle yapılan yeni sürüm, gerçek akıllı tahtada ve gerçek robotla karşılaştırma yapılmadı.
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
@@ -2754,6 +2761,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · PolatCraft: "Oyundan çık" deyince oyun yeniden açılıyordu, düzeldi (Fettah bildirdi). Kapı, basamak, kiremit, mermer, geri al, doldur, fotoğraf, yapı fikirleri, gündüz/gece (6.58, `supabase/66_polatcraft_bloklar.sql`; canlıya alınmadı).
 - **2026-12-26** · Yarışma takvimi 313 yarışma: Root (Rokodemi) ve bilişim dışındaki yarışmalarla 239 yeni satır, lise kademesi ve süzgeci; eski kayıtların yakın tarihleri kaynağından denetlendi, 8 kayıt düzeltildi. Öğrencide liste 12'şer açılır (Fettah'ın isteği; 6.37, 6.52, SQL yok). Yeni satırların 59'unda bilgi yalnız haber sitelerinden.
 - **2026-12-26** · PolatCraft: sınıfça oynanan blok dünyası, beş büyük dünya (öğrencilerin isteği, Fettah iletti; 6.58, `supabase/65_polatcraft.sql`; canlıda).
 - **2026-12-26** · Görev Sahası: FIRST LEGO League görevlerine çalışmak için sanal robot sahası, 8 görev, maç ve puan (Fettah'ın isteği; 6.56, SQL yok).

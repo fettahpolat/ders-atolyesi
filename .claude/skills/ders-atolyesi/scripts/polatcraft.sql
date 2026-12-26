@@ -38,6 +38,7 @@ insert into r values('c',ogr_pc_es('jeton2',(select (v->>'s')::bigint from r whe
 select pg_temp.ol('değişen yoksa boş',(select v->'d' from r where k='c')='[]'::jsonb and (select v->'k' from r where k='c')='[]'::jsonb);
 insert into r values('d',ogr_pc_es('jeton1',0,0,'0,400,0,1',0,array[0,38,0,0, 13,38,-14,48, 15,38,15,1, 15,39,15,42, 15,40,15,300, 15,41,15,255, 15,95,15,48, 15,0,15,48, 15,42,15,60]));
 select pg_temp.ol('meydan, öz taş, geçit, olmayan blok reddedilir',(select jsonb_array_length(v->'r')/4 from r where k='d')=6); reset role;
+select pg_temp.ol('yeni bloklar (66) konur, ötesi konmaz', pc_blok_olur(66) and pc_blok_olur(76) and not pc_blok_olur(77) and not pc_blok_olur(41) and not pc_blok_olur(47));
 select pg_temp.ol('yalnız geçerli olan yazıldı',(select count(*) from pc_gunluk where yeni=60)=1 and (select count(*) from pc_gunluk)=4); select pg_temp.kim('anon');
 insert into r values('e',ogr_pc_es('jeton1',0,0,'0,400,0,1',0,array[500,40,500,48])); select pg_temp.ol('uzağa blok konmaz',(select v->'r' from r where k='e')='[500,40,500,255]'::jsonb);
 insert into r values('e2',ogr_pc_es('jeton1',0,0,'zararlı''; drop',0,array[50,40,50,48])); select pg_temp.ol('bozuk yol: değişiklik yok',(select jsonb_array_length(v->'r') from r where k='e2')=4);

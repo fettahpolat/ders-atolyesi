@@ -8,6 +8,7 @@ var PC = (function () {
   var EN = 16, BOY = 96, KAT = 256, DENIZ = 32, YARI = 1024, KORU = 14, ORTA = 38, YILDIZ = 20;
 
   /* ---------- Bloklar. tur: k dolu · c delikli dolu (yaprak, cam) · s su · b buz · x bitki · g geçit · m sarmaşık
+     y yarım blok · d kapalı kapı · a açık kapı
      [no, ad, tür, üst doku, yan doku, alt doku, ışık (0-15), grup]; grup boşsa çantada çıkmaz */
   var B = [], AD = {};
   function blok(no, kod, ad, tur, ust, yan, alt, isik, grup) {
@@ -66,15 +67,30 @@ var PC = (function () {
   blok(63, 'saman', 'Saman', 'k', 'saman', 0, 0, 0, 'yapi');
   blok(64, 'cakil', 'Çakıl', 'k', 'cakil', 0, 0, 0, 'yapi');
   blok(65, 'disko', 'Renkli ışık', 'k', 'disko', 0, 0, 14, 'isik');
+  // 66 ve sonrası SQL 66 ister (pc_blok_olur). Kapı numaraları: çift = kapalı, bir fazlası = açık; 70 x boyunca, 72 z boyunca durur
+  blok(66, 'y_tahta', 'Tahta basamak', 'y', 'tahta', 0, 0, 0, 'yapi');
+  blok(67, 'y_kesme', 'Taş basamak', 'y', 'kesme', 0, 0, 0, 'yapi');
+  blok(68, 'y_tugla', 'Tuğla basamak', 'y', 'tugla', 0, 0, 0, 'yapi');
+  blok(69, 'y_kumtasi', 'Kum taşı basamak', 'y', 'kumtasi', 0, 0, 0, 'yapi');
+  blok(70, 'kapi', 'Kapı', 'd', 'kapi_ust', 'kapi_alt', 0, 0, 'yapi');
+  blok(71, 'kapi_xa', 'Kapı', 'a', 'kapi_ust', 'kapi_alt');
+  blok(72, 'kapi_z', 'Kapı', 'd', 'kapi_ust', 'kapi_alt');
+  blok(73, 'kapi_za', 'Kapı', 'a', 'kapi_ust', 'kapi_alt');
+  blok(74, 'kiremit', 'Kiremit', 'k', 'kiremit', 0, 0, 0, 'yapi');
+  blok(75, 'mermer', 'Mermer', 'k', 'mermer', 0, 0, 0, 'yapi');
+  blok(76, 'y_kiremit', 'Kiremit basamak', 'y', 'kiremit', 0, 0, 0, 'yapi');
   var DOKU = [], DNO = {};
   B.forEach(function (b) { if (b) b.d.forEach(function (d) { if (!(d in DNO)) { DNO[d] = DOKU.length; DOKU.push(d); } }); });
 
-  /* Hızlı tablolar: T tür (0 hava, 1 dolu, 2 delikli, 3 su, 4 buz, 5 bitki, 6 geçit, 7 sarmaşık), KAPAR ışığı keser */
-  var T = new Uint8Array(256), KAPAR = new Uint8Array(256), ISIK = new Uint8Array(256), D3 = new Uint8Array(256 * 3), TNO = { k: 1, c: 2, s: 3, b: 4, x: 5, g: 6, m: 7 };
+  /* Hızlı tablolar: T tür (0 hava, 1 dolu, 2 delikli, 3 su, 4 buz, 5 bitki, 6 geçit, 7 sarmaşık, 8 yarım, 9 kapalı kapı, 10 açık kapı), KAPAR ışığı keser */
+  var T = new Uint8Array(256), KAPAR = new Uint8Array(256), ISIK = new Uint8Array(256), D3 = new Uint8Array(256 * 3), TNO = { k: 1, c: 2, s: 3, b: 4, x: 5, g: 6, m: 7, y: 8, d: 9, a: 10 };
   B.forEach(function (b) { if (!b) return; T[b.no] = TNO[b.tur]; KAPAR[b.no] = b.tur === 'k' ? 1 : 0; ISIK[b.no] = b.isik; for (var i = 0; i < 3; i++) D3[b.no * 3 + i] = DNO[b.d[i]]; });
-  function dolu(b) { var t = T[b]; return t === 1 || t === 2 || t === 4; }
+  function dolu(b) { var t = T[b]; return t === 1 || t === 2 || t === 4 || t === 8 || t === 9; }
+  /* Çarpışma kutusu: blok içinde [x0, y0, z0, x1, y1, z1] */
+  var KTAM = [0, 0, 0, 1, 1, 1], KYARIM = [0, 0, 0, 1, 0.5, 1], KX = [0, 0, 0.4, 1, 1, 0.6], KZ = [0.4, 0, 0, 0.6, 1, 1];
+  function kutu(b) { var t = T[b]; return t === 8 ? KYARIM : t === 9 ? (b === 70 ? KX : KZ) : dolu(b) ? KTAM : null; }
   /* Öğrencinin koyabildiği bloklar; sunucudaki pc_blok_olur ile aynı */
-  function koyulur(b) { return b === 0 || (b >= 2 && b <= 65 && !(b >= 41 && b <= 47)); }
+  function koyulur(b) { return b === 0 || (b >= 2 && b <= 76 && !(b >= 41 && b <= 47)); }
 
   /* ---------- Gürültü (yalnız + - * ile; her bilgisayarda aynı sonuç) */
   function kar3(x, z, s) { var h = Math.imul(x, 374761393) + Math.imul(z, 668265263) + Math.imul(s, 2147483647 - 61) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return (h ^ (h >>> 16)) >>> 0; }
@@ -383,12 +399,14 @@ var PC = (function () {
     for (y = 0; y <= tavan; y++) for (z = 0; z < 16; z++) for (x = 0, q = y * PK + (z + 8) * P + 8; x < 16; x++, q++) {
       bl = vol[q]; if (!bl) continue; t = T[bl];
       if (t === 5) { bitki(x, y, z, bl, q); continue; }
+      if (t > 8) { kapi(x, y, z, bl, q); continue; }
       var hd = t === 1 ? tO : t === 3 || t === 4 || t === 6 ? tS : tK;
       for (var f = 0; f < 6; f++) {
         if (f === 3 && y === 0) continue;
         var Y = YUZ[f], n = q + Y.d, kb = f === 2 && y === BOY - 1 ? 0 : vol[n], kt = T[kb];
+        if (t === 8 && f === 2) { yuz(hd, x, y, z, f, Y, q, D3[bl * 3], 5); continue; } // yarım bloğun üstü hep görünür
         if (kt === 1) continue; if (t !== 1 && kb === bl) continue; if (t === 3 && kt === 4) continue;
-        var alc = t === 3 && f === 2 ? 1 : 0; // su yüzeyi biraz alçaktır
+        var alc = t === 8 ? (f === 3 ? 0 : 5) : t === 3 && f === 2 ? 1 : 0; // su yüzeyi biraz alçaktır
         yuz(hd, x, y, z, f, Y, n, D3[bl * 3 + (f === 2 ? 0 : f === 3 ? 2 : 1)], alc || (t === 3 && T[y < BOY - 1 ? vol[q + PK] : 0] !== 3 ? 2 : t === 2 && bl !== 19 ? 3 : 0));
       }
     }
@@ -417,6 +435,16 @@ var PC = (function () {
     for (var i = 0; i < 4; i++) {
       tK.yer(); var v = tK.v, w = tK.n, a = CAPRAZ[i][0], b = CAPRAZ[i][1];
       for (var k = 0; k < 4; k++) { var p = k === 0 || k === 3 ? a : b; v[w++] = x + p[0]; v[w++] = y + (k > 1 ? 1 : 0); v[w++] = z + p[1]; v[w++] = k | 6 << 2 | (bl === 41 ? 0 : 4 << 5); v[w++] = d; v[w++] = g; v[w++] = l; v[w++] = 3; }
+      tK.n = w;
+    }
+  }
+
+  /* Kapı: iki yüzlü ince kanat. Kapalıyken bloğun ortasında (bayrak 6 z'yi, 7 x'i yarım kaydırır), açıkken kenarda durur */
+  function kapi(x, y, z, bl, q) {
+    var bx = bl === 70 || bl === 73, g = gok[q] * 17, l = lam[q] * 17, d = D3[bl * 3 + (y > 0 && T[vol[q - PK]] > 8 ? 0 : 1)], bay = bl === 70 ? 6 : bl === 72 ? 7 : 0;
+    for (var i = 0; i < 2; i++) {
+      tK.yer(); var v = tK.v, w = tK.n;
+      for (var k = 0; k < 4; k++) { var u = (k === 0 || k === 3) === (i === 0) ? 0 : 1; v[w++] = x + (bx ? u : 0); v[w++] = y + (k > 1 ? 1 : 0); v[w++] = z + (bx ? 0 : u); v[w++] = k | 6 << 2 | bay << 5; v[w++] = d; v[w++] = g; v[w++] = l; v[w++] = 3; }
       tK.n = w;
     }
   }
@@ -463,7 +491,7 @@ var PC = (function () {
     };
   }
 
-  return { EN: EN, BOY: BOY, KAT: KAT, DENIZ: DENIZ, YARI: YARI, KORU: KORU, ORTA: ORTA, B: B, AD: AD, T: T, DOKU: DOKU, DNO: DNO, DUNYA: DUNYA, dolu: dolu, koyulur: koyulur, rnd: rnd, Uretici: Uretici, orgu: orgu, Isci: Isci };
+  return { EN: EN, BOY: BOY, KAT: KAT, DENIZ: DENIZ, YARI: YARI, KORU: KORU, ORTA: ORTA, B: B, AD: AD, T: T, DOKU: DOKU, DNO: DNO, DUNYA: DUNYA, dolu: dolu, kutu: kutu, koyulur: koyulur, rnd: rnd, Uretici: Uretici, orgu: orgu, Isci: Isci };
 })();
 if (typeof document === 'undefined' && typeof postMessage === 'function' && typeof self !== 'undefined') {
   var pcIs = PC.Isci(function (m, a) { postMessage(m, a); }); self.onmessage = function (e) { pcIs(e.data); };
