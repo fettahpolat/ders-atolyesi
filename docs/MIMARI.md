@@ -248,7 +248,16 @@ cd kaynak && python3 build.py && cp -r out/* ..
   masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`).
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
-- **Bakmadığı:** Storage, sunucu işlevleri, ses, gerçek şifreyle giriş, belediye ağı.
+- **Gerçek giriş** (`girisli` işi, `scripts/gercek.sh`, `gercek.sql`, `gercek.js`): GitHub makinesinde sitenin tek
+  kullanımlık Supabase kopyası kurulur (giriş, veritabanı, depolama, sunucu işlevi). Her unvandan bir geçici
+  personel hesabı, sınıfı olmayan ikinci bir öğretmen ve 2 uydurma öğrenci açılır. Robot giriş ekranını kendi
+  doldurur, her rolün sol menüsündeki bütün sayfaları gezer, sunucudan dönen her hatayı kusur sayar. Yanlış şifre ve
+  PIN, onaysız hesap, başka öğretmenin öğrencisi, öğrenciden öğretmene mesaj ve çıkış da denetlenir.
+- **Geçici hesapların ömrü:** şifreler her seferinde rastgele üretilir, günlüğe yazılmaz; hesaplar iş bitince kopyayla
+  birlikte silinir. Canlı projede hesap açılmaz. Durdurmak için: GitHub > Actions > Otomatik deneme > Disable workflow.
+- **Neden ayrı canlı proje değil:** ücretsiz planda en çok 2 etkin proje olur ve ikisi de dolu; canlıda deneme hesabı
+  ise gerçek öğrenci listesini görürdü.
+- **Bakmadığı:** dosya yükleme, ses, belediye ağı, canlı projenin kendi giriş ayarları.
 
 ## 4. Kullanıcılar: durum, unvan, yetki
 
@@ -1616,7 +1625,8 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   rollerinde (zumre, kurum, koordinator, sef, gelistirici) menü idari işlerdir: Ana sayfa,
   Yönetim paneli, Denetim (Ders takibi, Öğretmenler, Şubeler, Raporlar; yetkiye göre), İletişim.
   Birden çok rolü olana menünün altında **Rolüm** bölümü çıkar; tıklanan rol
-  `daRolYaz` ile yazılır ve `panel.html#rol` açılır. Rol listesi `paneller` tablosundan
+  `daRolYaz` ile yazılır ve `panel.html#rol` açılır. Tek rolü yönetim olanın rolünü panel
+  kendisi yazar (`rolKur`), yoksa ona öğretmen menüsü çıkardı. Rol listesi `paneller` tablosundan
   (`daRollerGetir`, `localStorage.da_yan_roller`; panel `rolKur` da yazar). Panelin
   içindeki "Rolüm" seçme kutusu kaldırıldı, panel başlığındaki "Profilim" düğmesi
   kaldırıldı (profil sol menünün altındaki ad/fotoğraf kutusunda). Yetki yine
@@ -2477,6 +2487,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Deneme robotu geçici hesaplarla her unvanda ve öğrenci olarak gerçekten giriş yapar (Fettah'ın isteği; 3.3). Robotun bulduğu hata düzeldi: tek rolü kurum yöneticisi olan kişi yönetim menüsü yerine öğretmen menüsünü görüyordu (6.14).
 - **2026-12-26** · Her PR'da otomatik deneme, giriş yapmadan ulaşılan kapıların listesi ve `CLAUDE.md` (Fettah'ın isteği; 3.3). Site ve veritabanı değişmedi.
 - **2026-12-26** · Öğretmende panelden eklenen ders de kuruma göre süzülür: ana sayfa, panelde Derslerim, Müfredat, Ek etkinlikler, `ders.html`, Blok Sözlüğü yolu (Fettah'ın isteği; 6.38, SQL yok).
   Yerelde bütün SQL'ler ve taklit tarayıcıyla denendi (yalnız ÇÜ, yalnız Bilgi Evi, iki kurumlu öğretmen, öğretmen rolündeki başkan); zümre başkanı, öğrenci ve ziyaretçi ekranı değişmedi. Gerçek tarayıcıda denenmedi.
