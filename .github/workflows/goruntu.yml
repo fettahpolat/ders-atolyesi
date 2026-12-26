@@ -1,0 +1,25 @@
+# GEÇİCİ: yalnız claude/goruntu-gecici dalında çalışır, main'e girmez. Uydurma veriyle ekran görüntüsü alır, günlüğe yazar.
+name: Goruntu
+on:
+  push:
+    branches: [claude/goruntu-gecici]
+permissions:
+  contents: read
+concurrency: {group: goruntu, cancel-in-progress: true}
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: {fail-fast: false, matrix: {parca: ['^(ziyaretci|ogrenci)-tel','^(ziyaretci|ogrenci)-masa','^ogretmen-tel','^ogretmen-masa','^(zumre|sef)-','^(kurum|koordinator|gelistirici)-']}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash .claude/skills/ders-atolyesi/scripts/kur.sh && psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f gecici/veri.sql
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0 sharp
+          npx playwright install --with-deps chromium >/dev/null
+      - name: cek
+        run: SEC="${{ matrix.parca }}" SEC2="$(cat gecici/sec.txt)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=1500000 node .claude/skills/ders-atolyesi/scripts/tarayici.js gecici/tara.js
+      - name: yaz
+        if: always()
+        run: cd /tmp/gor && ls | wc -l && tar cf - . | base64 -w 6000 | sed 's/^/@@/'

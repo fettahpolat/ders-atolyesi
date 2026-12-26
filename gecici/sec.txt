@@ -1,0 +1,1 @@
+(index|portfolyo|panel|sinif$|dersplan|mesajlar|robotik|mufredat|takip)
