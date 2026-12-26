@@ -390,7 +390,7 @@
         S.konuG.veri = r.data || {}; S.konuG.yuklendi = true; ciz();
       }).catch(function (er) { S.konuG.hata = hataMetni(er); S.konuG.yuklendi = true; ciz(); });
     }
-    /* Sana uygun yarışmalar (61, MIMARI 6.51): sayı ve en yakın son gün; sayfası yarismalarim.html */
+    /* Sana uygun yarışmalar (61, MIMARI 6.52): sayı ve en yakın son gün; sayfası yarismalarim.html */
     S.yarG = { kim: '', html: '' };
     function yarismaGetir() {
       function yukle(ad) { return new Promise(function (ok, no) { var el = document.createElement('script'); el.src = 'js/' + ad + '.js?g=' + daKurumGun(); el.onload = ok; el.onerror = no; document.head.appendChild(el); }); }

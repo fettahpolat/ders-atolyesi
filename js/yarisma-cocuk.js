@@ -1,4 +1,4 @@
-/* Yarışmaların öğrenciye anlatımı (yarismalarim.html, docs/MIMARI.md 6.51). Anahtar, js/yarisma-katalog.js'teki kod.
+/* Yarışmaların öğrenciye anlatımı (yarismalarim.html, docs/MIMARI.md 6.52). Anahtar, js/yarisma-katalog.js'teki kod.
    Kataloğa "evet" ya da "sart" bir yarışma eklenince buraya da satır yazılır; yoksa YC_ALAN'daki genel anlatım çıkar.
    ne = yarışmada ne yapılıyor, neden = neden katılmalı, sev = kime göre, kaz = ne kazandırır, yap = adım adım ne yapacak,
    od = ödül (yalnız bilinen), oz = öğrencinin bilmesi gereken özel şart. Dil: 4-5. sınıf. Kesin olmayan şey yazılmaz. */

@@ -1,4 +1,4 @@
-/* Ders Atölyesi · Öğrencinin yarışmaları (yarismalarim.html, SQL 61, docs/MIMARI.md 6.51)
+/* Ders Atölyesi · Öğrencinin yarışmaları (yarismalarim.html, SQL 61, docs/MIMARI.md 6.52)
    Yaşına ve okul sınıfına uyan, kaydı bitmemiş yarışmalar; her birinin çocuk diliyle anlatımı (js/yarisma-cocuk.js), hazır
    cevaplar ve katılma isteği. Uygunluk js/yarisma-katalog.js yrUygunMu ile burada hesaplanır; kaydı öğretmen yapar.
    ycUygunlar portfolyodaki kartta da kullanılır (js/ogrenci.js). */

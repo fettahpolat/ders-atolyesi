@@ -197,7 +197,7 @@ function initYarismalar() {
       T.sb.rpc('ogt_yarisma_istekleri').then(function (r) { return r.error ? null : r.data; }, function () { return null; })
     ]).then(function (a) { Y = a[0]; TK = a[1]; U = a[2]; IST = a[3]; ciz(); T.goster(); });
   }
-  /* ---------- Öğrencilerin katılma istekleri (61, 6.51) */
+  /* ---------- Öğrencilerin katılma istekleri (61, 6.52) */
   function istKat(k) { return typeof YR_KATALOG !== 'undefined' && YR_KATALOG.find(function (x) { return x.kod === k; }); }
   function istAd(k) { var y = istKat(k); return y ? yrKisaAd(y) : k; }
   function istBagli(k) { return Y.find(function (y) { return y.katalog_kod === k; }); }

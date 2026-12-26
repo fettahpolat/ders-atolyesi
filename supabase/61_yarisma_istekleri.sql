@@ -1,4 +1,4 @@
--- Ders Atölyesi · 61: Öğrencinin yarışmaları ve katılma isteği (docs/MIMARI.md 6.51)
+-- Ders Atölyesi · 61: Öğrencinin yarışmaları ve katılma isteği (docs/MIMARI.md 6.52)
 -- Fettah'ın isteği (2026-12-26): şartını sağlayan öğrenciye yarışmalar düşsün, öğrenci inceleyip katılma isteği göndersin.
 -- Kural:
 --   * Yarışma bilgisi js/yarisma-katalog.js'tedir; hangi öğrenciye uyduğunu sayfa hesaplar, son sözü öğretmen söyler.

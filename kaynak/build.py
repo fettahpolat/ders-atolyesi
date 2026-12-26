@@ -1950,7 +1950,7 @@ def build_yarismalar():
     return _hesap_sayfa("Yarışmalar", [("Panel", "panel.html"), ("Yarışmalar", None)], "yr", "yarisma.js", "initYarismalar", ek_js='<script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
 
 def build_yarismalarim():
-    """Öğrencinin yarışmaları: yaşına ve sınıfına uyanlar, katılma isteği (js/yarismalarim.js, SQL 61, 6.51)."""
+    """Öğrencinin yarışmaları: yaşına ve sınıfına uyanlar, katılma isteği (js/yarismalarim.js, SQL 61, 6.52)."""
     return _hesap_sayfa("Yarışmalar", [("Yarışmalar", None)], "yc", "yarismalarim.js", "initYarismalarim", ek_js='<script src="js/yarisma-katalog.js"></script><script src="js/yarisma-cocuk.js"></script>')
 
 def build_program():

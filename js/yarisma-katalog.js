@@ -3,7 +3,7 @@
    ilet = düzenleyenin sitesi ya da kurum e-postası, ev = ev sahibi, dikkat = ek not, sor = başvurmadan önce sorulacaklar.
    kur = katılım kuralı, biri uyarsa olur: s sınıf [en az, en çok], y yaş (g günündeki, yoksa bugünkü), d doğum tarihi aralığı, ad kategori; boş kural herkese açık.
    mlz = [kategori, [getirilecekler]], ver = düzenleyenin verdikleri, yasak, mbil = malzeme notu, ek = öğrenci seçerken bakılacak, hb = bağlantı haber sayfası.
-   Yeni bir evet/sart satırı eklenince js/yarisma-cocuk.js'e öğrenci anlatımı da yazılır (öğrenciler görür, 6.51).
+   Yeni bir evet/sart satırı eklenince js/yarisma-cocuk.js'e öğrenci anlatımı da yazılır (öğrenciler görür, 6.52).
    kon = o satırın kaynağından son kontrol edildiği gün. Bir satıra bakınca kon, kataloğu değiştirince YR_KONTROL güncellenir. */
 var YR_KONTROL = '2026-12-25';
 var YR_KATALOG = [
