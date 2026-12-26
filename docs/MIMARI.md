@@ -1521,8 +1521,8 @@ adım adım öğrenci sayfası bu işin dışında.
 - **Açılır başlıklar** (2026-12-24, Fettah: "sol menüde açılı menü yap"; `daYanCiz` `grup`): bağlantılar başlıkların içindedir, bir
   anda tek başlık açık durur, bulunulan sayfanın başlığı açık gelir. Kapalı başlık içindeki okunmamış toplamını gösterir
   (`daYanTopla`). İçinde tek bağlantı kalan başlık çizilmez, bağlantı doğrudan görünür. Bu düzen yukarıdaki eski sıraların yerine geçer:
-  - Öğretmen: Ana sayfa, Panel · Ders ve müfredat · Sınıf · Uygulamalar · Oyunlar · İletişim · Rolüm
-  - Yönetim: Ana sayfa, Yönetim paneli (zümre başkanında İdari işler) · Müfredat · Kurum ve kadro · Takip · İletişim · Rolüm
+  - Öğretmen: Ana sayfa, Panel · Ders ve müfredat · Sınıf · Yarışmalar · Uygulamalar · Oyunlar · İletişim · Rolüm
+  - Yönetim: Ana sayfa, Yönetim paneli (zümre başkanında İdari işler) · Müfredat · Kurum ve kadro · Yarışmalar · Takip · İletişim · Rolüm
   - Öğrenci: Ana sayfa · Derslerim · Çalışmalarım · Oyunlar · İletişim
 - **Menüyü aç/kapat** (2026-12-23, Fettah: "sol menü açılıp kapanmayı da ekle"; `daYanAcKapa`, `daYanDurum`): üst çubuğun
   solundaki ⋮ bilgisayarda da var. Geniş ekranda (≥901 px) `body.yan-kapali` menüyü tamamen gizler; düğme
@@ -2425,6 +2425,31 @@ verileceğini kendisi seçer; derleme hiçbir şubeye ve öğretmene bağlamaz.
   çıkmadı. Bu yüzden 23. oturumun bandı iki sıradır.
 - Yan etki: `_fmt_inline_tokens` artık iç içe `<…>` koşulunu da çizer; robotik-yeni 5 ve 9'daki üç blokta fazladan görünen `<` düzeldi.
 
+### 6.50 Masaüstü teması (`js/site.js` `daPencere`, `daMasaustu`; `css/site.css` sonundaki "Masaüstü teması", 2026-12-26)
+
+Fettah'ın isteği: "site aynı bir işletim sistemi temasında olmalı, kullanıcı çok rahat etmeli ve gezmeli". İki öneriden "Masaüstü"nü seçti.
+Hiçbir işletim sisteminin simgesi ya da logosu kullanılmaz; simgeler sitenin kendi çizgi simgeleridir (`DA_IKON`).
+
+- **Tek kaynak**: `daYanCiz` menüyü çizerken `DA_YAN.model` dizisini de doldurur (başlık, bağlantı, simge, aktif mi). Üst çubuk, ana sayfa ve
+  alt çubuk bu diziden çizilir. Menüye bağlantı eklemek yeterlidir; ayrıca masaüstüne eklenmez. Yetki kuralı da menüdekiyle aynıdır.
+- **Üst çubuk** (`daPencere`): her sayfada o sayfanın simgesi ve menüdeki adı (`.pnc-ik`, `.crumbs`). Renk başlıktan gelir (`DA_RENK`). Menüde
+  yeri olmayan sayfanın simgesi `DA_SAYFA_IK`. Telefonda logo ve geri/ileri düğmesi gizlenir; oturum sayfasında dersin sayfasına dönen ok durur.
+  Üst çubuktaki Scratch kısayolu yalnız menüsünde Scratch olmayan rollerde görünür (`body.masa-sc`).
+- **Ana sayfa** (`daMasaustu`): girişli kişide karşılama yerine başlık başlık simgeler (`#da-masa`). Altındaki "Senin haftan" ve dersler aynen durur.
+  Ziyaretçide tanıtım sayfası değişmez (6.12).
+- **Telefonda alt çubuk** (`#da-dok`, 640 px altı): en çok 5 yer (`DA_DOK`), yalnız menüde olanlar. Ziyaretçide, tahtada, öğrencinin adım
+  sayfasında ve sunumda yoktur; tam ekran Scratch ve oyunda altta kalır; yazı yazarken gizlenir (`body.yaziyor`). Sayfanın altına eklenen
+  sabit kutu `.dok-var :is(…)` listesine yazılır, yoksa çubuğun altında kalır.
+- **Okunmamış sayısı**: `.masa-say` öğesi (`data-yan-say="yan-msj"` ya da `yan-pm`) menüdeki sayıyı gösterir (`daYanTopla`).
+- **Sekmeler tek biçim**: panel (`.psira`), Sınıflarım (`.sb-hizli`) öğrenci sayfası (`.psekme`), takip, ödev ve oyun (`.dn-sekmeler`) aynı kutu, aynı seçili rengi, aynı simge boyu.
+  Panel başlığının simgesi `KAT_IK` (anahtar `kisaAd`).
+- **Emoji yerine çizgi simge**: arayüzde `daSg('kaydet')` gibi yazılır. `textContent` ile yazılan metne simge konmaz. Oyunların ve çocuk
+  etkinliklerinin içindeki resimler içeriktir, kalır.
+- **Menüde yer değiştirenler**: Yarışmalar ve Yarışma takvimi kendi başlığına çıktı ("Yarışmalar"); öğretmende Ücretsiz eğitimler "Ders ve müfredat"
+  altına indi. Adres değişmedi, hiçbir sayfa kalkmadı.
+- **Sohbet telefonda**: yazışma açıkken şube seçimi gizlenir, ekran yazışmaya kalır; ← ile listeye dönünce yine görünür.
+- **Deneme**: `duman.js` her PR'da menüdeki her bağlantının simgesi var mı, alt çubuk doğru yerlerde mi ve sayfa sonunu kapatıyor mu diye bakar.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2532,6 +2557,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Masaüstü teması: ana sayfada simgeler, üst çubukta sayfa simgesi, telefonda alt çubuk, tek biçim sekmeler, emoji yerine çizgi simge (Fettah'ın isteği ve seçimi; 6.50, SQL yok). Menüde Yarışmalar kendi başlığına çıktı.
 - **2026-12-26** · mBot ve mBot2 dersi: 24 oturum, 24 proje, iki robotun blok ve metin kodu, robot rehberi (Fettah'ın isteği; 6.49, SQL yok). Kodlar sanal robotta denendi, gerçek robotta denenmedi.
 - **2026-12-26** · Deneme robotu geçici hesaplarla her unvanda ve öğrenci olarak gerçekten giriş yapar (Fettah'ın isteği; 3.3). Robotun bulduğu hata düzeldi: tek rolü kurum yöneticisi olan kişi yönetim menüsü yerine öğretmen menüsünü görüyordu (6.14).
 - **2026-12-26** · Tek düzen, birinci parça: telefonda ve dar ekranda taşan kutu ve tablolar, kesilen yazılar, küçük düğmeler, panelde bölüm düğmelerini

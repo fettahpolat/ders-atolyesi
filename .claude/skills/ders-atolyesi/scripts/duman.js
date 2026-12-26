@@ -8,6 +8,22 @@ const ROLLER = {
   ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };
+// Masaüstü teması (6.50): simgeler menüyle aynı bağlantılar, telefonda alt çubuk hiçbir düğmenin üstünü kalıcı kapatmaz.
+const tema = ([ekran, rol, y]) => {
+  const h = [], d = document.querySelector('.dok'), acik = !!d && getComputedStyle(d).display !== 'none';
+  const olur = ekran === 'tel' && rol !== 'ziyaretci' && !!document.querySelector('header.top') && !document.body.classList.contains('boardpage');
+  if (acik !== olur) h.push('alt çubuk ' + (acik ? 'olmaması gereken yerde var' : 'yok'));
+  if (y === 'index' && rol !== 'ziyaretci') {
+    const m = [...document.querySelectorAll('.masa-i a')].map(a => a.href), eksik = [...document.querySelectorAll('.yan-nav a.yan-oge')].filter(a => !/index\.html$/.test(a.href) && !m.includes(a.href));
+    if (!m.length || eksik.length) h.push('ana sayfada simgesi olmayan menü: ' + eksik.map(a => a.textContent).join(', '));
+  }
+  if (acik) {
+    scrollTo(0, document.documentElement.scrollHeight);
+    const son = [...document.querySelectorAll('footer a')].pop(), b = son && son.getBoundingClientRect();
+    if (b && b.height && b.bottom > d.getBoundingClientRect().top + 1) h.push('sayfa sonu alt çubuğun altında kalıyor');
+  }
+  return h;
+};
 module.exports = async ({ ac, git, tas, foto }) => {
   const kusur = [];
   let n = 0;
@@ -27,6 +43,7 @@ module.exports = async ({ ac, git, tas, foto }) => {
         const sizan = yazi.match(/.{0,30}(\bundefined\b|\bNaN\b|\[object Object\]).{0,30}/);
         if (sizan) hata.push('ekranda ' + JSON.stringify(sizan[0]));
         await foto(p, ad);
+        hata.push(...await p.evaluate(tema, [ekran, rol, y]));
       } catch (e) { hata.push('açılmadı: ' + e.message.split('\n')[0]); }
       if (hata.length) kusur.push(ad + ' | ' + [...new Set(hata)].join(' | '));
     }

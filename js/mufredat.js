@@ -28,7 +28,7 @@ function initMufredat() {
     mufredat_hafta_kapat: 'Haftayı kapattı', mufredat_hafta_sil: 'Haftayı sildi', mufredat_sirala: 'Sırayı değiştirdi'
   };
   var TUR = { youtube: 'YouTube', video: 'Video', resim: 'Resim', site: 'Site', uygulama: 'Uygulama' };
-  var TIK = { youtube: '▶', video: '🎬', resim: '🖼', site: '🔗', uygulama: '🧩' };
+  var TIK = { youtube: 'oynat', video: 'video', resim: 'resim', site: 'baglanti', uygulama: 'uygulama' };
   function hx(s) { return daHx(s == null ? '' : s); }
   function hata(e) {
     var m = typeof hataMetni === 'function' ? hataMetni(e) : ((e && e.message) || String(e));
@@ -294,7 +294,7 @@ function initMufredat() {
       var onz = '';
       if (k.tur === 'resim' && adres) onz = '<a href="' + hx(adres) + '" target="_blank" rel="noopener"><img class="mf-onz" src="' + hx(adres) + '" alt="" loading="lazy"></a>';
       else if (k.tur === 'video' && yol && adres) onz = '<video class="mf-onz" src="' + hx(adres) + '" controls preload="metadata"></video>';
-      return '<li><span class="mf-k-tur" title="' + hx(TUR[k.tur] || k.tur) + '">' + (TIK[k.tur] || '•') + '</span><div class="mf-k-g">' +
+      return '<li><span class="mf-k-tur" title="' + hx(TUR[k.tur] || k.tur) + '">' + daSg(TIK[k.tur] || 'baglanti') + '</span><div class="mf-k-g">' +
         (adres ? '<a href="' + hx(adres) + '" target="_blank" rel="noopener"><b>' + hx(k.baslik) + '</b></a>' : '<b>' + hx(k.baslik) + '</b> <small class="note">(dosya açılıyor…)</small>') +
         '<small class="note">' + hx(TUR[k.tur] || k.tur) + (k.url ? ' · ' + hx(k.url.replace(/^https?:\/\//, '').slice(0, 60)) : (k.boyut ? ' · ' + (Math.round(k.boyut / 1024 / 102.4) / 10) + ' MB' : '')) +
         ' · ' + (k.benim ? (k.herkes ? 'herkes görür' : 'yalnız sen') : 'ekleyen: ' + hx(k.ekleyen)) + '</small>' + onz + '</div>' +
