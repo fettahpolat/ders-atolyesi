@@ -438,6 +438,7 @@
     function arkRozet() {
       Array.prototype.forEach.call(document.querySelectorAll('.ark-rozet'), function (t) { t.textContent = S.ark.okunmamis || ''; t.hidden = !S.ark.okunmamis; });
     }
+    function arkSay() { S.ark.okunmamis = S.ark.liste.reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0) + GRUP.okunmamis(); arkRozet(); }
     function arkListeGetir(sessiz) {
       if (!S.token || S.gorunum) return Promise.resolve();
       return Promise.all([rpc('ogr_arkadaslar', { p_token: S.token }), GRUP.getir()]).then(function (iki) {
@@ -449,7 +450,7 @@
         var d = r.data || {};
         S.ark.neden = d.neden || ''; S.ark.ses = !!d.ses; S.ark.arama = !!d.arama;
         var acikti = S.ark.acik; S.ark.acik = d.acik !== false; S.ark.liste = d.arkadaslar || []; S.ark.yuklendi = true;
-        S.ark.okunmamis = S.ark.liste.reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0) + GRUP.okunmamis();
+        arkSay();
         /* Öğretmen sohbeti açtı/kapattıysa yazma alanı da yenilensin */
         if (!sessiz || (acikti !== S.ark.acik && S.sekme === 'arkadas')) ciz(); else { arkUstCiz(); var sl = document.getElementById('ark-sol'); if (sl) sl.innerHTML = arkSolHtml(); arkRozet(); }
       }).catch(function (er) { if (!sessiz) { S.ark.hata = hataMetni(er); S.ark.yuklendi = true; ciz(); } });
@@ -509,7 +510,7 @@
     }
     /* Sohbet grupları (63, js/grup.js): aynı sekmede; grup açıkken sağ tarafı o çizer */
     var GRUP = daGrup({ rpc: rpc, token: function () { return S.token; }, arkadaslar: function () { return S.ark.liste; }, acik: function () { return S.ark.acik; },
-      hata: function (t) { S.ark.hata = t; }, ciz: ciz, zaman: msjZaman });
+      hata: function (t) { S.ark.hata = t; }, ciz: ciz, zaman: msjZaman, sayildi: function () { if (S.ark.yuklendi) arkSay(); } });
     var ARAMA = daArama({ rpc: rpc, token: function () { return S.gorunum || !S.profil ? '' : S.token; }, acik: function () { return S.ark.arama; } });
     function sekmeArkadas() {
       if (!S.ark.yuklendi) { setTimeout(function () { arkListeGetir(false); }, 0); return '<section class="pkart"><p class="pbos">Sınıf arkadaşların yükleniyor…</p></section>'; }

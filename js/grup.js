@@ -1,7 +1,7 @@
 /* Ders Atölyesi · Öğrencinin sohbet grupları (SQL 63, docs/MIMARI.md 6.55)
    Portfolyoda Sınıf Arkadaşlarım sekmesinin içinde: grup kur, arkadaş çağır, daveti kabul et, yaz, ayrıl.
    Kimin neyi göreceğine veritabanı karar verir; üye olmayan öğrenciye grubun adı bile gelmez.
-   o: {rpc, token(), arkadaslar(), acik(), hata(metin), ciz(), zaman(z)} → js/ogrenci.js çağırır. SQL 63 yoksa hiçbir şey görünmez. */
+   o: {rpc, token(), arkadaslar(), acik(), hata(metin), ciz(), zaman(z), sayildi()} → js/ogrenci.js çağırır. SQL 63 yoksa hiçbir şey görünmez. */
 function daGrup(o) {
   var G = { yok: true, liste: [], davetler: [], sec: '', yeni: false, uyeler: false, konusma: [], taslak: '', ad: '', isaret: [], mesgul: false };
   var AZ = 'Bu grubu sınıfında yalnız üyeleri görür. Zümre başkanı mesajları denetleyebilir; öğretmenin grubun adını ve üyelerini görür.';
@@ -22,6 +22,7 @@ function daGrup(o) {
     return rpc('ogr_gruplarim').then(function (d) {
       G.yok = false; G.liste = d.gruplar || []; G.davetler = d.davetler || [];
       if (G.sec && !bul(G.sec)) { G.sec = ''; G.uyeler = false; }
+      o.sayildi();
     }).catch(function (e) { if (e && e.code === 'PGRST202') G.kurulmadi = true; /* bağlantı koptuysa eldeki liste kalır */ });
   }
   function konusma(sessiz) {
