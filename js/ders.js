@@ -43,7 +43,7 @@ function initDers() {
         return sb.from('oturumlar').select('icerik').eq('id', o.id).maybeSingle().then(function (r2) {
           if (r2.error) throw r2.error;
           o.icerik = (r2.data && r2.data.icerik) || {}; document.title = o.baslik + ' · ' + D.ad;
-          if (tahta) tahtaCiz(o); else konuCiz(o, kim);
+          if (tahta) return tahtaVeri(o).then(function (v) { tahtaCiz(o, v); }); konuCiz(o, kim);
         });
       });
     }).catch(function (e) { bilgi('Ders açılamadı', (e && e.message) || String(e), '<a class="btn" href="index.html">Ana sayfa</a>'); });
@@ -92,9 +92,13 @@ function initDers() {
   function kagitVar(o) { var d = typeof DA_ETKINLIK !== 'undefined' && DA_ETKINLIK[dk]; return (d && d.kagit[(o.kod.match(/-(\d+)$/) || [])[1]]) || []; }
   /* Ek etkinlik (6.46): DA_EK ders.html'e derlemede yazılır; anahtar konu kodudur */
   function ekKutu(o) { var e = typeof DA_EK !== 'undefined' && DA_EK[o.kod]; return e ? kutu('Ek etkinlik: ' + hx(e[0]), '<p>' + hx(e[2]) + '</p><p class="note">Süre: ' + e[1] + ' dakika.</p><div class="ad-duzen"><a class="btn primary" href="ek-' + hx(o.kod) + '.html">Etkinliği aç</a></div>') : ''; }
-  function kagitAdres(o, k, ek) { return 'etkinlik.html?k=' + encodeURIComponent(o.kod) + '&e=' + k + (ek || ''); }
+  /* Bilgisayarda yapılan etkinlikler (6.61): dizinde ekran:1 olan derste kâğıt yerine ekran.html açılır, kutuda simge görünür */
+  function ekranMi() { return typeof DA_ETKINLIK !== 'undefined' && !!(DA_ETKINLIK[dk] || {}).ekran; }
+  function kagitAdres(o, k, ek) { return (ekranMi() ? 'ekran.html?k=' : 'etkinlik.html?k=') + encodeURIComponent(o.kod) + '&e=' + k + (ek || ''); }
   function kagitlar(o, kim) {
     var l = kagitVar(o); if (!l.length) return '';
+    if (ekranMi()) return kutu('Bilgisayar etkinlikleri', '<p class="note">' + (kim.ogt ? 'Tahtada açıp birlikte deneyebilir, sonra öğrencilere kendi bilgisayarlarında yaptırabilirsin. Ekran cevabı kendisi kontrol eder.' : 'Bir etkinlik seç ve başla. Yaptıkların kaydedilir.') + '</p><ul class="etk-liste">' + l.map(function (x) {
+      return '<li><a class="ekr-tas" href="' + kagitAdres(o, x[0]) + '"><span>' + daSimge(x[2], DA_ETKINLIK[dk].simge) + '</span><b>' + hx(x[1]) + '</b><small data-etk="' + x[0] + '">' + x[3] + ' görev</small></a></li>'; }).join('') + '</ul>' + (kim.ogt ? '<div id="dr-etk"></div>' : ''));
     return kutu(kim.ogt ? 'Çalışma kâğıtları' : 'Çalışma kâğıtların', '<p class="note">' + (kim.ogt ? 'Tahtada açıp birlikte yapabilir, yazdırabilir ya da öğrencilere kendi ekranlarında yaptırabilirsin.' : 'Kâğıdı aç: kartları kes, yapıştır, çiz ve yaz. Yaptıkların kaydedilir.') + '</p><ul class="etk-liste">' + l.map(function (x) {
       return '<li><a href="' + kagitAdres(o, x[0]) + '"><img src="assets/etkinlik/' + DA_ETKINLIK[dk].dosya + '/' + x[0] + '.webp" alt="" loading="lazy"><b>' + hx(x[1]) + '</b><small data-etk="' + x[0] + '">' + (x[2].indexOf('k') >= 0 ? 'Kes ve yapıştır' : x[2].indexOf('p') >= 0 ? 'Boya ve yaz' : 'Yaz ve çiz') + '</small></a></li>'; }).join('') + '</ul>' + (kim.ogt ? '<div id="dr-etk"></div>' : ''));
   }
@@ -106,7 +110,7 @@ function initDers() {
     if (!kim.ogt) return;
     sb.from('subeler').select('id, ad').eq('ders_id', D.id).order('ad').then(function (r) {
       var l = (!r.error && r.data) || [], e = document.getElementById('dr-etk'); if (!l.length) return;
-      e.innerHTML = '<h3>Öğrencilerin kâğıtları</h3><label>Şube <select class="uinp" id="dr-etk-s">' + l.map(function (x) { return '<option value="' + x.id + '"' + (x.id === sube ? ' selected' : '') + '>' + hx(x.ad) + '</option>'; }).join('') + '</select></label><div class="etk-tablo" id="dr-etk-t"></div>';
+      e.innerHTML = '<h3>' + (ekranMi() ? 'Öğrencilerin yaptıkları' : 'Öğrencilerin kâğıtları') + '</h3><label>Şube <select class="uinp" id="dr-etk-s">' + l.map(function (x) { return '<option value="' + x.id + '"' + (x.id === sube ? ' selected' : '') + '>' + hx(x.ad) + '</option>'; }).join('') + '</select></label><div class="etk-tablo" id="dr-etk-t"></div>';
       var s = document.getElementById('dr-etk-s'), t = document.getElementById('dr-etk-t'), K = kagitVar(o);
       function getir() {
         t.innerHTML = '<p class="note">Yükleniyor…</p>'; var bu = s.value;
@@ -144,11 +148,25 @@ function initDers() {
     }, function () {});
   }
 
+  /* Ekran etkinliği olan derste sunum zengindir (6.61): günün sözcüğü, sınıf oyunu, etkinlik düğmeleri, sorular. Dosya açılmazsa düz sunum gelir. */
+  function tahtaVeri(o) {
+    if (!ekranMi()) return Promise.resolve(null);
+    return fetch('js/etkinlik/' + DA_ETKINLIK[dk].dosya + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) { var n = (o.kod.match(/-(\d+)$/) || [])[1]; return v && v.tahta[n] ? { t: v.tahta[n], s: v.simge } : null; }, function () { return null; });
+  }
   /* Tahta sunumu: konunun yazılarından büyük yazılı sayfalar; ok tuşları, tıklama, Esc */
-  function tahtaCiz(o) {
+  function tahtaCiz(o, V) {
     var c = o.icerik, P = [{ b: o.baslik, alt: D.ad + ' · Oturum ' + o.no, kapak: true }], n = (parseInt(location.hash.slice(1), 10) || 1) - 1;
     function ekle(b, t, sirali) { var s = satirlar(t), i; for (i = 0; i < s.length; i += 4) P.push({ b: b, l: s.slice(i, i + 4), bas: sirali ? i + 1 : 0 }); }
-    ekle('Bugün ne öğreneceğiz?', c.aim); ekle('Gerekenler', c.malzeme); ekle('Etkinlik', c.etkinlik, true); ekle('Ödev', c.odev);
+    var rx = V && new RegExp(V.s.slice().sort(function (a, b) { return b.length - a.length; }).join('|'), 'g');
+    function yz(t) { return V ? hx(t).replace(rx, function (x) { return daSimge(V.s.indexOf(x), V.s.length); }) : hx(t); }
+    ekle('Bugün ne öğreneceğiz?', c.aim);
+    if (V) {
+      P[0].s = V.t.s; P.push({ b: V.t.kav[0], ust: 'Günün sözcüğü', h: '<p class="dr-t-kav">' + yz(V.t.kav[1]) + '</p><p class="dr-t-orn"><b>Örnek:</b> ' + yz(V.t.kav[2]) + '</p>' });
+      P.push({ b: V.t.oyun[0], ust: 'Sınıf oyunu', l: V.t.oyun[1], bas: 1 });
+      P.push({ b: 'Şimdi bilgisayar zamanı!', ust: 'Etkinlik', h: '<div class="dr-t-etk">' + kagitVar(o).map(function (x) { return '<a class="ekr-tas" target="_blank" rel="noopener" href="' + kagitAdres(o, x[0]) + '"><span>' + daSimge(x[2], V.s.length) + '</span><b>' + hx(x[1]) + '</b></a>'; }).join('') + '</div><p>Ders Atölyesi’nde konunu aç, sırayla yap.</p>' });
+      P.push({ b: 'Konuşalım', l: V.t.soru });
+    } else { ekle('Gerekenler', c.malzeme); ekle('Etkinlik', c.etkinlik, true); }
+    ekle('Ödev', c.odev);
     if (P.length === 1) P.push({ b: 'Bu konunun yazısı henüz eklenmedi', l: ['Müfredat sayfasından konuyu düzenleyip kazanım ve etkinlik yazabilirsin.'] });
     var e = document.createElement('div'); e.className = 'dr-tahta'; e.style.setProperty('--ac', D.renk); e.style.setProperty('--acs', D.renk_acik);
     document.body.appendChild(e); document.body.classList.add('dr-tahtada'); goster('');
@@ -156,8 +174,8 @@ function initDers() {
     function ciz() {
       var p = P[n];
       e.innerHTML = '<div class="dr-t-ust"><span>' + hx(D.ad) + '</span><span><button type="button" class="btn" data-t="tam">Tam ekran</button> <button type="button" class="btn" data-t="kapat">Kapat</button></span></div>' +
-        '<div class="dr-t-ic' + (p.kapak ? ' kapak' : '') + '"><h1>' + hx(p.b) + '</h1>' + (p.alt ? '<p>' + hx(p.alt) + '</p>' : '') +
-        (p.l ? (p.bas ? '<ol start="' + p.bas + '">' : '<ul>') + p.l.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + (p.bas ? '</ol>' : '</ul>') : '') + '</div>' +
+        '<div class="dr-t-ic' + (p.kapak ? ' kapak' : '') + '">' + (p.s ? '<div class="dr-t-s">' + yz(p.s) + '</div>' : '') + (p.ust ? '<span class="dr-t-et">' + hx(p.ust) + '</span>' : '') + '<h1>' + yz(p.b) + '</h1>' + (p.h || '') + (p.alt ? '<p>' + hx(p.alt) + '</p>' : '') +
+        (p.l ? (p.bas ? '<ol start="' + p.bas + '">' : '<ul>') + p.l.map(function (x) { return '<li>' + yz(x) + '</li>'; }).join('') + (p.bas ? '</ol>' : '</ul>') : '') + '</div>' +
         '<div class="dr-t-alt"><button type="button" class="btn" data-t="geri"' + (n ? '' : ' disabled') + '>&larr; Geri</button><b>' + (n + 1) + ' / ' + P.length + '</b><button type="button" class="btn primary" data-t="ileri"' + (n < P.length - 1 ? '' : ' disabled') + '>İleri &rarr;</button></div>';
     }
     /* Adresteki #sayfa ve 'slide' olayı site tahtasındaki gibi: canlı ders (6.47) ikisini de bunlarla izler */

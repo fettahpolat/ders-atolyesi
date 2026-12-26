@@ -335,6 +335,8 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     } catch (e) { kusur.push('orman-' + ekran + ' | ' + e.message.split('\n')[0]); }
     await p.context().close();
   }));
+  // İşlem ve Algoritma Atölyesi (6.61): bilgisayarda yapılan 64 etkinliğin her görevi, tahta sunumları, kayıt ve öğretmen notu.
+  { const r = await require('./ekran-tarayici.js')({ ac, git, tas, foto, sql }); n += r.n; kusur.push(...r.kusur); }
   console.log(`\n${n} ekran açıldı, ${kusur.length} tanesinde kusur var.`);
   kusur.forEach(k => console.log('KALDI ' + k));
   if (kusur.length) process.exitCode = 1;
