@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=67e3f724">
-<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
 </head>
 <body class="">
 <header class="top">
@@ -57,7 +57,7 @@
 </li><li class="fstep" data-k="arac" data-need="arac">
   <span class="fno">3</span>
   <span class="ftxt"><b>mBlock görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
-  <a class="fgo" href="https://ide.mblock.cc" target="_blank" rel="noopener" data-href="https://ide.mblock.cc">Aç</a>
+  <a class="fgo" href="mblock.html?oturum=9" target="_blank" rel="noopener" data-href="mblock.html?oturum=9">Aç</a>
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="defter" data-need="">
   <span class="fno">4</span>
@@ -73,7 +73,7 @@
 
   <section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-9.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://ide.mblock.cc" target="_blank" rel="noopener">mBlock'u aç</a> <a class="btn" href="mbot-rehber.html">Robot rehberi</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-9.html">Adım adım öğrenci sayfası</a> <a class="btn" href="mblock.html?oturum=9" target="_blank" rel="noopener">mBlock'u aç</a> <a class="btn" href="mbot-rehber.html">Robot rehberi</a></div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
@@ -90,10 +90,13 @@
     <ol class="rb-adim"><li><b>Doğru mu ölçüyor?</b><p>Kartonu 10, 20 ve 30 santimetreye koy. Sensörün yazdığıyla cetveli karşılaştır.</p><p class="rb-takil"><b>Takılırsan:</b> mBot2'de sayı ekranda yazar. mBot'ta canlı kipte değişken olarak göster.</p></li><li><b>Yakın bölgeyi yaz</b><p>10'dan küçükse kırmızı ışık ve kesintisiz ses.</p><p class="rb-takil"><b>Takılırsan:</b> Önce en yakın durumu sor, sonra uzaktakini.</p></li><li><b>Orta bölgeyi yaz</b><p>40'tan küçükse kısa bip ve uzaklıkla artan bir bekleme.</p><p class="rb-takil"><b>Takılırsan:</b> Bekleme = uzaklık × 0,012 saniye. 30 cm'de yaklaşık 0,4 saniye eder.</p></li><li><b>Uzak bölgeyi yaz</b><p>Hiçbiri değilse yeşil ışık ve sessizlik.</p><p class="rb-takil"><b>Takılırsan:</b> Bu bölüm 'değilse' içinde durur.</p></li><li><b>Göremediklerini bul</b><p>Sünger, bardak, eğik kitap dene. Tabloya yaz.</p><p class="rb-takil"><b>Takılırsan:</b> Eğik yüzey sesi başka yöne yollar.</p></li></ol>
   </section>
 
+  <section class="panel" id="basla"><div class="rb-sorular"><div class="rb-soru"><h4>Hatırla</h4><p>Değişkeni günlük hayattan neye benzetebilirsin?</p><details><summary>Cevabı göster</summary><p>Üstünde adı yazan kutuya. İçindeki sayı değişir, adı değişmez.</p></details></div>
+    <div class="rb-soru"><h4>Tahmin et</h4><p>Engel 5 santimetredeyken mi, 35 santimetredeyken mi daha sık bip duyulur?</p><p class="note">Kodu çalıştırmadan önce yaz, sonra karşılaştır.</p></div></div></section>
+
   <section class="panel" id="kodlar">
     <div class="rb-bas"><h3>Kod</h3><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
       <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div></div>
-    <div class="rk" data-gor="blok"><div class="rk-ust"><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">d, <span class="sb-rep sb-rep-sens">uzaklık sensörü port 3, cm</span> yap</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">d</span> &lt; <span class="sb-val">10</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">kırmızı</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">1000</span> Hz sesi <span class="sb-val">0.2</span> saniye çal</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">d</span> &lt; <span class="sb-val">40</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">turuncu</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">1000</span> Hz sesi <span class="sb-val">0.06</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">d</span> * <span class="sb-val">0.012</span></span> saniye bekle</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-control"><span class="sb-val">0.1</span> saniye bekle</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+    <div class="rk" data-gor="blok"><div class="rk-ust"><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-09.svg" width="590" height="780" style="--en:472px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-09.mblock" download="mbot-oturum-09.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-09">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">d, uzaklık sensörü port 3, cm yap</li><li style="--g:1">eğer d &lt; 10 ise</li><li style="--g:2">LED hepsi rengi kırmızı olsun</li><li style="--g:2">1000 Hz sesi 0.2 saniye çal</li><li style="--g:1">değilse</li><li style="--g:2">eğer d &lt; 40 ise</li><li style="--g:3">LED hepsi rengi turuncu olsun</li><li style="--g:3">1000 Hz sesi 0.06 saniye çal</li><li style="--g:3">d * 0.012 saniye bekle</li><li style="--g:2">değilse</li><li style="--g:3">LED hepsi rengi yeşil olsun</li><li style="--g:3">0.1 saniye bekle</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ot-mbot-0" data-dosya="oturum-09.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ot-mbot-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ot-mbot-0">#include &lt;MeMCore.h&gt;
 
@@ -127,7 +130,7 @@ void loop() {
     delay(100);
   }
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">CyberPi başlayınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">d, <span class="sb-rep sb-rep-sens">uzaklık sensörü 2, cm</span> yap</div><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-rep sb-rep-var">d</span> yaz</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">d</span> &lt; <span class="sb-val">10</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">kırmızı</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">1000</span> Hz sesi <span class="sb-val">0.2</span> saniye çal</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">d</span> &lt; <span class="sb-val">40</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">turuncu</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">1000</span> Hz sesi <span class="sb-val">0.06</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">d</span> * <span class="sb-val">0.012</span></span> saniye bekle</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-control"><span class="sb-val">0.1</span> saniye bekle</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-09.svg" width="687" height="828" style="--en:550px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-09.mblock" download="mbot2-oturum-09.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-09">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">CyberPi başlayınca</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">d, uzaklık sensörü 2, cm yap</li><li style="--g:1">ekranın ortasına d yaz</li><li style="--g:1">eğer d &lt; 10 ise</li><li style="--g:2">LED hepsi rengi kırmızı olsun</li><li style="--g:2">1000 Hz sesi 0.2 saniye çal</li><li style="--g:1">değilse</li><li style="--g:2">eğer d &lt; 40 ise</li><li style="--g:3">LED hepsi rengi turuncu olsun</li><li style="--g:3">1000 Hz sesi 0.06 saniye çal</li><li style="--g:3">d * 0.012 saniye bekle</li><li style="--g:2">değilse</li><li style="--g:3">LED hepsi rengi yeşil olsun</li><li style="--g:3">0.1 saniye bekle</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ot-mbot2-0" data-dosya="oturum-09.py">Dosya indir</button><button class="cbtn" type="button" data-t="ot-mbot2-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ot-mbot2-0">import cyberpi
 import time
@@ -146,19 +149,24 @@ while True:
     else:                                   # uzak: sessiz
         cyberpi.led.on(0, 255, 0)
         time.sleep(0.1)</pre>
-</div></div></div></div><p class="note rb-mbot"><b>Yükleme:</b> Blokları mBlock'ta mBot için dizip yükle. Metin kodu için Arduino IDE'de kartı Arduino Uno seç, Makeblock kütüphanesi kurulu olsun.</p><p class="note rb-mbot2"><b>Yükleme:</b> Blokları mBlock'ta CyberPi için dizip yükle. Metin kodu için mBlock-Python Editor'ü aç, yükleme kipini seç.</p>
+</div></div></div></div><p class="note rb-mbot"><b>Yükleme:</b> mBlock dosyasını indir, mBlock'ta <b>Dosya → Bilgisayarınızdan açın</b> ile aç, robotu bağla, yükle. Blokları kendin de dizebilirsin. Metin kodu için Arduino IDE'de kartı Arduino Uno seç, Makeblock kütüphanesi kurulu olsun.</p><p class="note rb-mbot2"><b>Yükleme:</b> mBlock dosyasını indir, mBlock'ta <b>Dosya → Bilgisayarınızdan açın</b> ile aç, CyberPi'yi bağla, yükle. mBlock bu robotun bazı bloklarını İngilizce gösterir; Türkçesi blokların altındadır. Metin kodu için mBlock-Python Editor'ü aç, yükleme kipini seç.</p>
     <h4>Kod ne yapıyor?</h4>
     <div class="rb-tablo"><table class="brtable"><tbody><tr><th scope="row"><code>d değişkeni</code></th><td>Uzaklığı bir kez okuyup saklarız. Böylece bütün sorular aynı sayıya bakar.</td></tr><tr><th scope="row"><code>bekleme uzaklıkla artar</code></th><td>Uzakken uzun, yakınken kısa bekler: bip sıklaşır.</td></tr><tr class="rb-mbot"><th scope="row"><code>float d</code></th><td>Virgüllü sayı tutan değişken: 12.4 gibi.</td></tr><tr class="rb-mbot"><th scope="row"><code>400</code></th><td>Yankı dönmezse sensör 400 yazar, yani önü boş.</td></tr><tr class="rb-mbot2"><th scope="row"><code>ultrasonic2.get(1)</code></th><td>3 ile 300 santimetre arasını ölçer.</td></tr><tr class="rb-mbot2"><th scope="row"><code>d * 0.012</code></th><td>30 santimetrede 0,36 saniye bekler.</td></tr></tbody></table></div>
     <h4>Ayarlar</h4>
     <p class="note">Her robot, pil ve zemin farklıdır. Robotun tam olmadıysa bir sayıyı değiştir, yeniden dene.</p>
     <div class="rb-tablo"><table class="brtable"><thead><tr><th>Koddaki sayı</th><th>Ne işe yarar</th><th>Dene</th></tr></thead><tbody><tr class="rb-mbot"><th scope="row"><code>10 ve 40</code></th><td>Bölge sınırları (cm)</td><td>oyuna göre</td></tr><tr class="rb-mbot"><th scope="row"><code>12</code></th><td>Bekleme çarpanı (ms)</td><td>6-20</td></tr><tr class="rb-mbot2"><th scope="row"><code>10 ve 40</code></th><td>Bölge sınırları (cm)</td><td>oyuna göre</td></tr><tr class="rb-mbot2"><th scope="row"><code>0.012</code></th><td>Bekleme çarpanı (sn)</td><td>0.006-0.02</td></tr></tbody></table></div>
-    <p class="note tonly" hidden><b>Öğretmene:</b> Bu kodlar bilgisayarda denetlendi ve sanal robotta denendi. Gerçek robotta henüz denenmedi; dersten önce kendi robotunda bir kez çalıştır.</p>
+    <p class="note tonly" hidden><b>Öğretmene:</b> Metin kodlarını ve mBlock dosyalarını sanal robotta denedim. Gerçek robotta henüz denenmedi; dersten önce kendi robotunda bir kez çalıştır.</p>
   </section>
 
   <section class="panel" id="dene">
     <h3>Dene ve düzelt</h3>
     <ul class="rb-dene"><li>Cetvelle sensör arasında en çok kaç santimetre fark var?</li><li>Kartonu yavaşça yaklaştır: bip gerçekten sıklaşıyor mu?</li><li>Hangi cismi göremedi?</li></ul>
     <div class="rb-tablo"><table class="brtable"><thead><tr><th>Ne oldu?</th><th>Ne yapmalı?</th></tr></thead><tbody><tr><th scope="row">Sayı hep 400 ya da 300</th><td>Önünde ölçülecek cisim yok ya da kablo çıkık. mBot'ta port 3'e bak.</td></tr><tr><th scope="row">Sayı çok oynuyor</th><td>Cisim eğik ya da yumuşak. Düz kartonla dene.</td></tr><tr><th scope="row">Bip gecikiyor</th><td>Bekleme uzun, 0.012 yerine 0.008 dene.</td></tr></tbody></table></div>
+    <div class="rb-soru"><h4>Hatayı bul</h4><p>Robot yaklaştıkça bipler yavaşlıyor. Bekleme bloğunda ne yanlış olabilir?</p><details><summary>Cevabı göster</summary><p>Süre uzaklıkla çarpılmamış, ters kurulmuş. Uzaklık azalınca bekleme de azalmalı.</p></details></div>
+  </section>
+  <section class="panel tonly" id="olcut" hidden><h3>Değerlendirme</h3>
+    <p class="note">Not için değil, sonraki derste kime ne vereceğini görmek için. Takıma bakıp işaretle.</p>
+    <div class="rb-tablo"><table class="brtable"><thead><tr><th>Düzey</th><th>Ne görürsün?</th></tr></thead><tbody><tr><th scope="row">Başlıyor</th><td>Hazır programı yükler, çalıştırır, yardımla ne yaptığını söyler.</td></tr><tr><th scope="row">Yapıyor</th><td>Uzaklık sensörünün çalışma ilkesini açıklar, birden çok eşikle kademeli uyarı sistemi yapar.</td></tr><tr><th scope="row">İleride</th><td>Yardımsız başarır: Dördüncü bölge ekle: 60 santimetreden yakınsa mavi ışık yansın, ses olmasın.</td></tr></tbody></table></div>
   </section>
 
   <div class="ext-grid"><div class="debug-box"><h4>Küçük görev</h4><p>Dördüncü bölge ekle: 60 santimetreden yakınsa mavi ışık yansın, ses olmasın.</p></div>
@@ -166,17 +174,17 @@ while True:
 <section class="panel konu-kaynak" id="konu-kaynak" data-konu="mbot-9" hidden></section><section class="panel anl-panel" id="konu-kontrol">
     <h3>Konuyu anladın mı?</h3>
     <p class="note">Konuyu inceledikten sonra her kısım için “Anladım” ya da “Anlamadım” de. Anlamadığın kısmı sana ayrıntılı anlatırız.</p>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-9.html#14">Konu kontrolünü aç</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-9.html#16">Konu kontrolünü aç</a></div>
     
   </section>
 
   <section class="panel">
     <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. ders · Anla</b><p>Arabanın arkasında göz yok, duvarı nasıl anlıyor? İki kavram, parkuru kurma, robotu bağlama.</p></div><div class="f120-card"><b>2. ders · Yap</b><p>Adımlar sırayla. İlk çalışan hâl bu dersin sonunda hazır olsun.</p></div><div class="f120-card"><b>3. ders · Geliştir</b><p>Ayar tablosuyla iyileştirme, küçük görev: Dördüncü bölge ekle: 60 santimetreden yakınsa mavi ışık yansın, ses olmasın.</p></div></div>
+    <div class="flow120"><div class="f120-card"><b>1. ders · Tahmin et</b><p>Hatırla sorusu, iki kavram, parkur. Kod okunur, herkes ne olacağını yazar. Arabanın arkasında göz yok, duvarı nasıl anlıyor?</p></div><div class="f120-card"><b>2. ders · Çalıştır ve incele</b><p>Hazır program yüklenir, tahminle karşılaştırılır. Hatayı bul sorusu ve ayar tablosu.</p></div><div class="f120-card"><b>3. ders · Değiştir ve kendin yap</b><p>Takım programı kendine göre değiştirir: Dördüncü bölge ekle: 60 santimetreden yakınsa mavi ışık yansın, ses olmasın.</p></div></div>
   </section>
 <section class="panel">
     <h3>60 dakikalık ders planı</h3>
-    <div class="flow120 dort"><div class="f120-card"><b>0-10 dk · Merak</b><p>Arabanın arkasında göz yok, duvarı nasıl anlıyor? Projeyi tahtada göster.</p></div><div class="f120-card"><b>10-20 dk · Fikir</b><p>Ses gider, yankı döner. Üç bölge.</p></div><div class="f120-card"><b>20-48 dk · Yap</b><p>Takımlar 2-3 kişi. Biri kod yazar, biri robotu tutar, biri ölçer; görevler değişir.</p></div><div class="f120-card"><b>48-60 dk · Dene ve paylaş</b><p>Her takım bir ölçümünü söyler. Defter, toparlama, robotları şarja koyma.</p></div></div>
+    <div class="flow120 dort"><div class="f120-card"><b>0-10 dk · Hatırla ve merak et</b><p>Geçen oturumdan bir soru. Arabanın arkasında göz yok, duvarı nasıl anlıyor? Projeyi tahtada göster.</p></div><div class="f120-card"><b>10-20 dk · Fikir ve tahmin</b><p>Ses gider, yankı döner. Üç bölge. Kod çalışmadan önce herkes tahminini yazar.</p></div><div class="f120-card"><b>20-48 dk · Çalıştır, incele, değiştir</b><p>Takımlar 2-3 kişi. Biri kod yazar, biri robotu tutar, biri ölçer; görevler değişir. Hatayı bul sorusunu takımca çözerler.</p></div><div class="f120-card"><b>48-60 dk · Dene ve paylaş</b><p>Her takım bir ölçümünü söyler. Defter, toparlama, robotları şarja koyma.</p></div></div>
   </section>
 <section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
@@ -210,8 +218,8 @@ while True:
   <span class="fsub">Ders Atölyesi · <a href="lisanslar.html">Lisanslar</a></span>
 </footer>
 <script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=04c83f47"></script>
+<script src="js/site.js?v=bf954a95"></script>
 <script>initTeacherBar();</script>
-<script>initLinks();initFlow();</script><script src="js/kaynak.js?v=c6b47afe"></script><script>daKonuKaynak();</script><script src="js/robot.js?v=ffa66785"></script>
+<script>initLinks();initFlow();</script><script src="js/kaynak.js?v=c6b47afe"></script><script>daKonuKaynak();</script><script src="js/robot.js?v=6e34019d"></script>
 </body>
 </html>

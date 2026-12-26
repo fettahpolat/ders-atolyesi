@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=67e3f724">
-<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
 </head>
 <body class="boardpage">
 <div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
@@ -58,7 +58,7 @@
   <span class="kno">Kod</span>
   <h2>Çakarlı devriye</h2>
   <div class="rk" data-gor="metin"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
-      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div></div><div class="rb-mbot rk-iki"><div class="rk-metin"><div class="ard-box">
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-19.svg" width="648" height="1236" style="--en:518px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-19.mblock" download="mbot-oturum-19.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-19">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">kart düğmesine basıldı mı? olana kadar bekle</li><li style="--g:0">zamanlayıcıyı sıfırla</li><li style="--g:0">cakma, 0 yap</li><li style="--g:0">kirmizi, 0 yap</li><li style="--g:0">donus, 0 yap</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">eğer zamanlayıcı - cakma &gt; 0.25 ise</li><li style="--g:2">cakma, zamanlayıcı yap</li><li style="--g:2">eğer kirmizi = 0 ise</li><li style="--g:3">kirmizi, 1 yap</li><li style="--g:3">LED hepsi rengi kırmızı olsun</li><li style="--g:2">değilse</li><li style="--g:3">kirmizi, 0 yap</li><li style="--g:3">LED hepsi rengi mavi olsun</li><li style="--g:1">eğer zamanlayıcı &lt; donus ise</li><li style="--g:2">sağa dön, güç %43</li><li style="--g:1">değilse</li><li style="--g:2">eğer uzaklık sensörü port 3, cm &lt; 25 ise</li><li style="--g:3">donus, zamanlayıcı + 0.5 yap</li><li style="--g:2">değilse</li><li style="--g:3">ileri git, güç %43</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-19.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
 
@@ -127,7 +127,7 @@ void loop() {       // iki iş sırayla, çok hızlı döner; aynı anda gibi g�
   cakar();
   devriye();
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-metin"><div class="ard-box">
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-19.svg" width="745" height="1188" style="--en:596px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-19.mblock" download="mbot2-oturum-19.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-19">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">A düğmesine basılınca</li><li style="--g:0">zamanlayıcıyı sıfırla</li><li style="--g:0">cakma, 0 yap</li><li style="--g:0">kirmizi, 0 yap</li><li style="--g:0">donus, 0 yap</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">eğer zamanlayıcı - cakma &gt; 0.25 ise</li><li style="--g:2">cakma, zamanlayıcı yap</li><li style="--g:2">eğer kirmizi = 0 ise</li><li style="--g:3">kirmizi, 1 yap</li><li style="--g:3">LED hepsi rengi kırmızı olsun</li><li style="--g:2">değilse</li><li style="--g:3">kirmizi, 0 yap</li><li style="--g:3">LED hepsi rengi mavi olsun</li><li style="--g:1">eğer zamanlayıcı &lt; donus ise</li><li style="--g:2">sağa 45 rpm hızla dön</li><li style="--g:1">değilse</li><li style="--g:2">eğer uzaklık sensörü 2, cm &lt; 25 ise</li><li style="--g:3">donus, zamanlayıcı + 0.5 yap</li><li style="--g:2">değilse</li><li style="--g:3">ileri 45 rpm hızla git</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-19.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
 import time
@@ -180,7 +180,7 @@ while True:              # iki iş sırayla, çok hızlı döner; aynı anda gib
 </div></div></div></div>
 </div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>Işık dönüş sırasında da çakıyor mu?</li><li><span class="box"></span>Hangi program daha az çarptı?</li></ul>
+  <ul class="check"><li><span class="box"></span>Işık dönüş sırasında da çakıyor mu?</li><li><span class="box"></span>Hangi program daha az çarptı?</li><li><span class="box"></span>Hatayı bul: Işık yanıp sönüyor ama robot engeli geç görüyor. Kodda hangi komut kalmış olabilir?</li></ul>
   <p class="note"><b>Erken bitirene:</b> Engel yaklaştıkça çakma hızlansın. İki işi birbirine bağla.</p>
 </div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
   <span class="kno">Robot günlüğü</span>
@@ -200,8 +200,8 @@ while True:              # iki iş sırayla, çok hızlı döner; aynı anda gib
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=04c83f47"></script>
+<script src="js/site.js?v=bf954a95"></script>
 <script>initTeacherBar();</script>
-<script>initBoard();initLinks();</script><script src="js/robot.js?v=ffa66785"></script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=6e34019d"></script>
 </body>
 </html>

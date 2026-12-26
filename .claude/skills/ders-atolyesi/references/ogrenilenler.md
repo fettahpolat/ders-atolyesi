@@ -43,6 +43,11 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
   `env -i LANG=C.UTF-8 HOME=/root PATH=$PATH WINEPREFIX=<klasör> wine DersAtolyesi.exe`. `env -i` olmadan Wine çöker, `LANG` olmadan "ö"lü kısayol yazılamaz;
   Wine ağ adreslerini vermediği için panelde adres boş görünür.
 
+- mBlock: ide.mblock.cc Playwright'ta açılır, program sayfanın kendi servisleriyle kurulur (`kaynak/robot/mblock/uret.js`). Blok adındaki `cw` mBot2'de sola döner;
+  mBot'ta ondalıklı `rastgele sayı` çalışmaz (kod tam sayıya yuvarlar, bekleme bir saniye uzar): `(35 ile 65) * 0.01` yaz. `/ 100` da olmaz, tam bölme 0 verir.
+  Yükleme kipi ancak gerçek "Yükle" düğmesiyle seçilirse başlangıç bloğu gri kalmaz.
+- Öğrencinin dersi (`da_ogr_ozet`) `portfolyo.html` açılınca saklanır; öğrenci denemesinde önce o sayfaya git.
+
 ## Yayın
 
 - Birleştikten sonra dosyaların bir kısmı yeni, bir kısmı eski gelebilir. Yayın sürüyordur; bekle ve hepsini yeniden karşılaştır.

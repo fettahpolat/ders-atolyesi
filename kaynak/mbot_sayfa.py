@@ -6,16 +6,23 @@ anlama_mbot    : konu kontrolü (anlama_data.py çağırır)
 oturum_html    : oturum sayfasındaki robot panelleri, slayt_html: tahtadaki kod sayfası, rehber_html: mbot-rehber.html
 İki robotun kodu ayrıdır: .rb-mbot ve .rb-mbot2 parçalarından seçilen robotunki görünür (js/robot.js, css/robot.css)."""
 import html
+import json
+import os
+import re
 
+import mblock_cevir
 import mbot_data as M
 from mbot_cizim import PROJE
+from mbot_ders import D
 from mbot_kontrol import KONTROL
 
 ROBOT = [("mbot", "mBot", 1, 3, "ino", "Arduino C++ · mBot"), ("mbot2", "mBot2", 2, 4, "py", "Python · mBot2")]
 DERS = "mbot"
 METIN_BASI = 18  # bu oturumdan sonra metin kodu önce açılır
-DEGISKEN = {"d", "hata", "hiz", "durum", "sayi", "siyahta", "donus", "yon", "komut", "yeni", "durak", "sira", "mod", "esik", "isik", "sayac", "i", "n", "aci", "toplam"}
-ALGI = ("uzaklık", "çizgi sensörü", "ışık sensörü", "ortam ışığı", "gelen kızılötesi", "hareket mesajının", "zamanlayıcı", "son şeritten", "rota uzunluğu", "rotanın")
+MB = {}  # gerçek mBlock görüntülerinin ölçüsü ve özeti (6.52)
+for _r in ("mbot", "mbot2"):
+    with open(os.path.join(M.KOK, "mblock", _r + ".json"), encoding="utf-8") as _f:
+        MB[_r] = json.load(_f)
 B = {}  # build.py'nin işlevleri (kur ile gelir)
 
 
@@ -37,8 +44,8 @@ def register_mbot(COURSES, SESSIONS, STUDENT):
         "grade": "5. sınıf ve üzeri",
         "accent": "#0f766e", "accent_soft": "#ccfbf1",
         "intro": "24 oturumda 24 robot projesi: ilk hareketten çizgi izleyen kuryeye, güvenlik robotundan mini sumoya. "
-                 "Her projenin mBot ve mBot2 kodu ayrı ayrı var, blok ve metin olarak.",
-        "extra_links": [("Robot rehberi: kurulum, bağlantılar, blok adları", "mbot-rehber.html")],
+                 "Bloklar mBlock'taki görünümüyle. Her projenin mBlock dosyası ve metin kodu iki robot için de iner.",
+        "extra_links": [("mBlock atölyesi: programı aç, projeleri indir", "mblock.html"), ("Robot rehberi: kurulum, bağlantılar, blok adları", "mbot-rehber.html")],
         "modules": [(ad, [(n, O[n]["baslik"], arac(n), "hazir") for n in range(a, b + 1)]) for ad, a, b in M.MODUL],
     }
     for n, o in O.items():
@@ -50,11 +57,11 @@ def register_mbot(COURSES, SESSIONS, STUDENT):
                        "svg": None, "note": o["guvenlik"]})
         for i, k in enumerate(o["kod"]):
             slides.append({"kind": "robotkod", "title": k[0], "oturum": n, "sira": i})
-        slides.append({"kind": "kontrol", "items": o["dene"], "extra": o["yildiz"]})
+        slides.append({"kind": "kontrol", "items": o["dene"] + ["Hatayı bul: " + D[n]["hata"][0]], "extra": o["yildiz"]})
         slides.append({"kind": "gunluk", "ad": "Robot günlüğü", "question": o["gunluk"], "closing": "Bugünkü ölçümünü ve değiştirdiğin sayıyı günlüğüne yaz."})
         SESSIONS[skey] = {
             "course": DERS, "no": n, "title": o["baslik"], "aim": o["amac"], "tool": arac(n), "tool_name": "mBlock",
-            "tool_url": "https://ide.mblock.cc", "tool_open": "mBlock'u aç",
+            "tool_url": f"mblock.html?oturum={n}", "tool_open": "mBlock'u aç",
             "backup": "İnternet yoksa bilgisayarda kurulu mBlock 5 kullanılır. Robot azsa takımlar sırayla dener, bekleyen takım kodu kâğıtta parmakla izler.",
             "student_links": [("Robot rehberi", "mbot-rehber.html")],
             "plan60": plan60(o), "flow_120": plan120(o),
@@ -68,10 +75,13 @@ def register_mbot(COURSES, SESSIONS, STUDENT):
             {"t": k2[0], "d": k2[1], "stuck": k2[3], "stuck_ad": "Sence?", "svg": k2[4]},
             {"t": "Hazırlan", "d": o["parkur"], "stuck": o["guvenlik"], "stuck_ad": "Güvenlik:", "liste": o["malzeme"]},
         ] + [{"t": t, "d": d, "stuck": s, "liste": None} for t, d, s in o["adim"]]
-        adimlar += [{"t": f"Kod: {k[0]}", "d": "Robotunu seç, kodu incele. İstersen kopyala.", "robotkod": (n, i),
+        d = D[n]
+        adimlar += [{"t": "Tahmin et", "d": d["tahmin"], "stuck": "Yanlış tahmin sorun değil. Yaz, çalıştırınca karşılaştır.", "stuck_ad": "İpucu:"}]
+        adimlar += [{"t": f"Kod: {k[0]}", "d": "Robotunu seç, kodu incele. Dosyayı indirip mBlock'ta açabilirsin.", "robotkod": (n, i),
                      "stuck": "Kodun ne yaptığı ve ayarlar oturum sayfasında yazıyor."} for i, k in enumerate(o["kod"])]
         adimlar += [{"t": "Dene ve ölç", "d": "Kodu yükle, robotu yere koy, cevapları günlüğüne yaz.", "liste": o["dene"],
                      "stuck": f"{o['takil'][0][0]}: {o['takil'][0][1]}"},
+                    {"t": "Hatayı bul", "d": d["hata"][0], "stuck": d["hata"][1], "stuck_ad": "Cevap:"},
                     {"t": "Sıra sende", "d": o["gorev"], "stuck": o["yildiz"], "stuck_ad": "Bitirdiysen:", "liste": None}]
         STUDENT[skey] = {"title": o["baslik"], "intro": "Adım adım ilerle. Her adımda önce oku, sonra robotunda yap.", "steps": adimlar}
 
@@ -81,16 +91,16 @@ def arac(n):
 
 
 def plan60(o):
-    return [("0-10 dk · Merak", f"{o['soru']} Projeyi tahtada göster."),
-            ("10-20 dk · Fikir", f"{o['kavram'][0][0]}. {o['kavram'][1][0]}."),
-            ("20-48 dk · Yap", "Takımlar 2-3 kişi. Biri kod yazar, biri robotu tutar, biri ölçer; görevler değişir."),
+    return [("0-10 dk · Hatırla ve merak et", f"Geçen oturumdan bir soru. {o['soru']} Projeyi tahtada göster."),
+            ("10-20 dk · Fikir ve tahmin", f"{o['kavram'][0][0]}. {o['kavram'][1][0]}. Kod çalışmadan önce herkes tahminini yazar."),
+            ("20-48 dk · Çalıştır, incele, değiştir", "Takımlar 2-3 kişi. Biri kod yazar, biri robotu tutar, biri ölçer; görevler değişir. Hatayı bul sorusunu takımca çözerler."),
             ("48-60 dk · Dene ve paylaş", "Her takım bir ölçümünü söyler. Defter, toparlama, robotları şarja koyma.")]
 
 
 def plan120(o):
-    return [("1. ders · Anla", f"{o['soru']} İki kavram, parkuru kurma, robotu bağlama."),
-            ("2. ders · Yap", "Adımlar sırayla. İlk çalışan hâl bu dersin sonunda hazır olsun."),
-            ("3. ders · Geliştir", f"Ayar tablosuyla iyileştirme, küçük görev: {o['gorev']}")]
+    return [("1. ders · Tahmin et", f"Hatırla sorusu, iki kavram, parkur. Kod okunur, herkes ne olacağını yazar. {o['soru']}"),
+            ("2. ders · Çalıştır ve incele", "Hazır program yüklenir, tahminle karşılaştırılır. Hatayı bul sorusu ve ayar tablosu."),
+            ("3. ders · Değiştir ve kendin yap", f"Takım programı kendine göre değiştirir: {o['gorev']}")]
 
 
 def anlama_mbot(ANLAMA):
@@ -111,25 +121,36 @@ SECICI = """<div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Ro
       <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div>"""
 
 
-def blok_html(metin):
-    B["_SB_EK"].update(degisken=DEGISKEN, algi=ALGI)
-    try:
-        return B["render_blocks"](M.blok(metin)).replace("Scratch 3.0 kod blokları", "mBlock blokları")
-    finally:
-        B["_SB_EK"].update(degisken=set(), algi=())
+def okunus(metin):
+    """Blokların düz Türkçe okunuşu: ekran okuyucu ve İngilizce kalan mBot2 blokları için."""
+    sat = []
+    for x in metin.strip("\n").replace("mBot (mCore)", "mBot").split("\n"):
+        g = len(x) - len(x.lstrip())
+        y = re.sub(r"[()\[\]]|<(?! )|(?<! )>(?! \()", "", x[g + 2:])
+        sat.append(f'<li style="--g:{g // 2}">{esc(y)}</li>')
+    return f'<details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul>{"".join(sat)}</ul></details>'
+
+
+def blok_html(robot, dosya, metin, ad):
+    m = MB[robot].get(dosya)
+    if not m or m["ozet"] != mblock_cevir.ozet(metin):
+        raise SystemExit(f"{robot} {dosya}: blok yazısı değişmiş, görüntüsü eski. Çalıştır: bash kaynak/robot/mblock/uret.sh")
+    yol = f"mblock/blok/{robot}-{dosya}.svg"
+    return (f'<div class="rk-resim" tabindex="0" role="region" aria-label="{esc(ad)} blokları"><img src="{yol}" width="{m["en"]}" height="{m["boy"]}" style="--en:{round(m["en"] * .8)}px" loading="lazy" '
+            f'alt="{esc(ad)} için mBlock blokları. Türkçe okunuşu altındadır."></div>'
+            f'<div class="rk-dugme"><a class="btn primary" href="mblock/proje/{robot}-{dosya}.mblock" download="{robot}-oturum-{dosya}.mblock">mBlock dosyasını indir</a>'
+            f'<a class="btn" href="mblock.html?p={robot}-{dosya}">mBlock\'ta aç</a></div>{okunus(metin)}')
 
 
 def kod_paneli(n, i, kimlik, slayt=False):
     """Bir programın iki robottaki blokları ve metni. data-gor: blok | metin | iki."""
     k = M.O[n]["kod"][i]
-    blokvar = bool(k[3])
-    gor = "metin" if (n >= METIN_BASI or not blokvar) else "blok"
-    sekme = "" if not blokvar else (
-        '<div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button>'
-        '<button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div>')
+    gor = "iki" if n == METIN_BASI else "metin" if n > METIN_BASI else "blok"  # ilk metin oturumunda ikisi yan yana
+    sekme = ('<div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button>'
+             '<button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div>')
     parca = ""
-    for kod, _, d, bl, uz, ad in ROBOT:
-        blok = f'<div class="rk-blok">{blok_html(k[bl])}</div>' if blokvar else ""
+    for kod, robot, d, bl, uz, ad in ROBOT:
+        blok = f'<div class="rk-blok">{blok_html(kod, k[d].rsplit(".", 1)[0], k[bl], robot)}</div>'
         cid = f"{kimlik}-{kod}-{i}"
         metin = B["render_arduino"](M.kod(kod, k[d]), cid, ad).replace(
             '<button class="cbtn"', f'<button class="cbtn rk-indir" type="button" data-kaynak="{cid}" data-dosya="oturum-{k[d]}">Dosya indir</button><button class="cbtn"', 1)
@@ -168,15 +189,15 @@ def oturum_html(skey):
     kodlar = ""
     for i, k in enumerate(o["kod"]):
         kodlar += (f"<h4>{esc(k[0])}</h4>" if len(o["kod"]) > 1 else "") + kod_paneli(n, i, "ot")
-        if not k[3]:
-            kodlar += '<p class="note">Bu program metin olarak yazılıyor, bloğu yok.</p>'
     a = o["anlat"]
     anlat = iki(a["ort"], a["mbot"], a["mbot2"], lambda l, c: "".join(f"<tr{c}><th scope=\"row\"><code>{esc(p)}</code></th><td>{esc(t)}</td></tr>" for p, t in l))
     ayar = iki([], o["ayar"]["mbot"], o["ayar"]["mbot2"], lambda l, c: "".join(f"<tr{c}><th scope=\"row\"><code>{esc(p)}</code></th><td>{esc(t)}</td><td>{esc(z)}</td></tr>" for p, t, z in l))
     takil = "".join(f"<tr><th scope=\"row\">{esc(b)}</th><td>{esc(c)}</td></tr>" for b, c in o["takil"])
     notu = f'<p class="code-note rb-mbot">{esc(o["not_"]["mbot"])}</p>' if o.get("not_") else ""
-    yukle = ('<p class="note rb-mbot"><b>Yükleme:</b> Blokları mBlock\'ta mBot için dizip yükle. Metin kodu için Arduino IDE\'de kartı Arduino Uno seç, Makeblock kütüphanesi kurulu olsun.</p>'
-             '<p class="note rb-mbot2"><b>Yükleme:</b> Blokları mBlock\'ta CyberPi için dizip yükle. Metin kodu için mBlock-Python Editor\'ü aç, yükleme kipini seç.</p>')
+    d = D[n]
+    acilir = lambda ad, soru, cevap: f'<div class="rb-soru"><h4>{ad}</h4><p>{esc(soru)}</p><details><summary>Cevabı göster</summary><p>{esc(cevap)}</p></details></div>'
+    yukle = ('<p class="note rb-mbot"><b>Yükleme:</b> mBlock dosyasını indir, mBlock\'ta <b>Dosya → Bilgisayarınızdan açın</b> ile aç, robotu bağla, yükle. Blokları kendin de dizebilirsin. Metin kodu için Arduino IDE\'de kartı Arduino Uno seç, Makeblock kütüphanesi kurulu olsun.</p>'
+             '<p class="note rb-mbot2"><b>Yükleme:</b> mBlock dosyasını indir, mBlock\'ta <b>Dosya → Bilgisayarınızdan açın</b> ile aç, CyberPi\'yi bağla, yükle. mBlock bu robotun bazı bloklarını İngilizce gösterir; Türkçesi blokların altındadır. Metin kodu için mBlock-Python Editor\'ü aç, yükleme kipini seç.</p>')
     return f"""<section class="panel rb-proje" id="proje">
     <h3>Bugünkü proje</h3>
     <div class="rb-ozet"><div class="rb-resim">{PROJE[n]}</div>
@@ -190,6 +211,9 @@ def oturum_html(skey):
     <ol class="rb-adim">{adim}</ol>
   </section>
 
+  <section class="panel" id="basla"><div class="rb-sorular">{acilir("Hatırla", *d["hatirla"])}
+    <div class="rb-soru"><h4>Tahmin et</h4><p>{esc(d["tahmin"])}</p><p class="note">Kodu çalıştırmadan önce yaz, sonra karşılaştır.</p></div></div></section>
+
   <section class="panel" id="kodlar">
     <div class="rb-bas"><h3>Kod</h3>{SECICI}</div>
     {kodlar}{notu}{yukle}
@@ -198,13 +222,18 @@ def oturum_html(skey):
     <h4>Ayarlar</h4>
     <p class="note">Her robot, pil ve zemin farklıdır. Robotun tam olmadıysa bir sayıyı değiştir, yeniden dene.</p>
     <div class="rb-tablo"><table class="brtable"><thead><tr><th>Koddaki sayı</th><th>Ne işe yarar</th><th>Dene</th></tr></thead><tbody>{ayar}</tbody></table></div>
-    <p class="note tonly" hidden><b>Öğretmene:</b> Bu kodlar bilgisayarda denetlendi ve sanal robotta denendi. Gerçek robotta henüz denenmedi; dersten önce kendi robotunda bir kez çalıştır.</p>
+    <p class="note tonly" hidden><b>Öğretmene:</b> Metin kodlarını ve mBlock dosyalarını sanal robotta denedim. Gerçek robotta henüz denenmedi; dersten önce kendi robotunda bir kez çalıştır.</p>
   </section>
 
   <section class="panel" id="dene">
     <h3>Dene ve düzelt</h3>
     <ul class="rb-dene">{li(o['dene'])}</ul>
     <div class="rb-tablo"><table class="brtable"><thead><tr><th>Ne oldu?</th><th>Ne yapmalı?</th></tr></thead><tbody>{takil}</tbody></table></div>
+    {acilir("Hatayı bul", *d["hata"])}
+  </section>
+  <section class="panel tonly" id="olcut" hidden><h3>Değerlendirme</h3>
+    <p class="note">Not için değil, sonraki derste kime ne vereceğini görmek için. Takıma bakıp işaretle.</p>
+    {tablo(["Düzey", "Ne görürsün?"], [("Başlıyor", "Hazır programı yükler, çalıştırır, yardımla ne yaptığını söyler."), ("Yapıyor", o["defter"][0]), ("İleride", "Yardımsız başarır: " + o["gorev"])])}
   </section>
 
   <div class="ext-grid"><div class="debug-box"><h4>Küçük görev</h4><p>{esc(o['gorev'])}</p></div>
@@ -226,19 +255,19 @@ FARK = [("Kart", "mCore (Arduino Uno uyumlu)", "CyberPi ve mBot2 kalkanı"),
 PORT = [("Sol motor", "M1", "EM1"), ("Sağ motor", "M2", "EM2"), ("Uzaklık sensörü", "3 numaralı port", "Sıralı bağlantı kablosu (mBuild)"),
         ("Çizgi sensörü", "2 numaralı port", "Sıralı bağlantı kablosu (mBuild)"), ("Işık sensörü", "Kartın üstünde", "CyberPi'nin içinde"),
         ("Düğme", "Kartın üstünde", "A, B ve kol")]
-SOZLUK = [("başlayınca", "when mBot(mCore) starts up", "when CyberPi starts up"),
-          ("ileri git, güç %", "move forward at power ( ) %", "moves forward at ( ) RPM"),
+SOZLUK = [("başlayınca", "mBot(mcore) başladığında", "CyberPi başladığında"),
+          ("ileri git", "ileri git ( ) % güçte", "moves forward at ( ) RPM"),
           ("50 cm git / 90° dön", "Yok, süreyle yapılır", "moves forward ( ) cm until done / turns right ( )° until done"),
-          ("sol ve sağ teker ayrı", "left wheel turns at power ( ) %, right wheel at power ( ) %", "encoder motor EM1 rotates at ( ) % power, encoder motor EM2 rotates at ( ) % power"),
-          ("dur", "stop moving", "stop encoder motor (all)"),
-          ("LED rengi", "LED (all) shows color ( )", "LED (all) displays ( )"),
-          ("Hz sesi", "play sound at frequency of ( ) Hz for ( ) secs", "play buzzer at ( ) Hz for ( ) secs"),
-          ("düğme", "when on-board button pressed ?", "button (A) pressed?"),
-          ("uzaklık sensörü", "ultrasonic sensor port3 distance (cm)", "ultrasonic 2 (1) distance to an object (cm)"),
-          ("çizgi sensörü", "line follower sensor port2 value", "quad rgb sensor (1) L1, R1's (line) status is ( ) ?"),
-          ("herhangi göz renk gördü mü", "Yok", "quad rgb sensor (1) probe (any) detected ( ) ?"),
-          ("mesaj gönder", "send IR message ( )", "broadcast message ( ) with value ( ) on LAN"),
-          ("zamanlayıcı", "timer / reset timer", "timer (s) / reset timer")]
+          ("sol ve sağ teker ayrı", "sol tekerlek ( ) % güçte, sağ tekerlek ( ) % güçte", "encoder motor EM1 rotates at ( ) % power, encoder motor EM2 rotates at ( ) % power"),
+          ("dur", "hareketi durdur", "stop encoder motor (hepsi)"),
+          ("ışığın rengi", "LED (hepsi) renk göster ( )", "LED (hepsi) displays ( )"),
+          ("ses", "( ) Hz frekansında ses çal ( ) saniye", "play sound at ( ) Hz for ( ) secs"),
+          ("düğme", "(basıldı) yerleşik düğme basıldığında?", "when button (A) pressed"),
+          ("uzaklık sensörü", "mesafe algılayıcı (giriş3) mesafe(cm)", "ultrasonik sensör 2 (1) bir nesneye uzaklık (cm)"),
+          ("çizgi sensörü", "çizgi algılayıcı (giriş2) değer", "quad rgb sensor (1) L1, R1's (çizgi) in status ( ) ?"),
+          ("herhangi göz renk gördü mü", "Yok", "quad rgb sensor (1) probe (rastgele) detects ( ) ?"),
+          ("ekrana yaz", "Yok", "show label (1) ( ) at center of screen by (büyük) pixel"),
+          ("zamanlayıcı", "zamanlayıcı / zamanlayıcıyı sıfırla", "zamanlayıcı(lar) / süre ölçeri sıfırla")]
 KAYNAK = [("CyberPi Python komutları", "https://education.makeblock.com/?p=62988"), ("mBot2 hareket komutları (Python)", "https://education.makeblock.com/?p=63773"),
           ("Sensör komutları (Python)", "https://education.makeblock.com/?p=63819"), ("mBot2 hareket blokları", "https://education.makeblock.com/?p=84147"),
           ("Dört gözlü renk sensörü blokları", "https://education.makeblock.com/?p=92356"), ("Uzaklık sensörü 2 blokları", "https://education.makeblock.com/?p=92176"),
@@ -264,7 +293,8 @@ def rehber_html(baslik_html, foot):
   <section class="panel"><h3>Kablolar nereye takılı olmalı?</h3><p>Derslerdeki kodlar bu yerleşime göre yazıldı. Robotun farklıysa önce kabloyu düzelt.</p>{tablo(["Parça", "mBot", "mBot2"], PORT)}</section>
   <section class="panel"><h3>Kurulum</h3>
     <h4>Bloklarla (iki robot)</h4>
-    <ol><li>mBlock 5'i bilgisayara kur ya da <a href="https://ide.mblock.cc" target="_blank" rel="noopener">mBlock'u tarayıcıda aç</a>. Tarayıcıda kullanınca mLink programı da gerekir.</li>
+    <ol><li><a href="mblock.html">mBlock atölyesini aç</a> ya da mBlock 5'i bilgisayara kur. Tarayıcı olarak Chrome ya da Edge kullan. Tarayıcı robotu görmezse mBlock'un mLink programını da kur.</li>
+      <li>Hazır projeyi indir, mBlock'ta <b>Dosya → Bilgisayarınızdan açın</b> ile aç. Baştan yazacaksan aşağıdaki iki adımla başla.</li>
       <li>Cihaz ekle: mBot için mBot, mBot2 için CyberPi.</li>
       <li>mBot2'de eklentilerden mBot2, Ultrasonic Sensor 2 ve Quad RGB Sensor'u ekle.</li>
       <li>Kabloyu tak, robotu aç, bağlan. Yükleme kipini seç, blokları diz, yükle.</li></ol>
@@ -276,9 +306,41 @@ def rehber_html(baslik_html, foot):
     <ol><li>mBlock'ta Python sekmesine geç ya da <a href="https://python.mblock.cc" target="_blank" rel="noopener">mBlock-Python Editor</a>'ü aç.</li>
       <li>CyberPi'yi bağla, yükleme kipini seç.</li><li>Kodu kopyala, yapıştır, yükle.</li></ol></section>
   <section class="panel"><h3>Bloklar mBlock'ta ne diye geçiyor?</h3>
-    <p>Derslerde blokları Türkçe ve kısa yazdık. mBlock sürümüne göre yazılış biraz değişebilir; rengi ve işi aynıdır.</p>{tablo(["Bizim yazdığımız", "mBot'ta", "mBot2'de"], SOZLUK)}</section>
+    <p>Derslerdeki bloklar mBlock'un Türkçe hâlindeki görünümüyle durur. mBot2 bloklarının bir kısmını mBlock Türkçeye çevirmemiş; karşılığı burada.</p>{tablo(["Ne yapar?", "mBot'ta", "mBot2'de"], SOZLUK)}</section>
   <section class="panel"><h3>Her derste</h3><ul class="rb-dene"><li>Robotlar şarjlı mı?</li><li>Bir önceki kodu silmeden önce sakladık mı?</li>
     <li>Robot yerde mi, masada mı? Tekerler dönecekse yere koy.</li><li>Aynı anda yalnız bir sayıyı değiştir.</li></ul></section>
   <section class="panel"><h3>Kaynaklar</h3><p>Komut adlarını, sınırları ve bağlantıları üreticinin belgelerinden kontrol ettim. Projeler, çizimler ve anlatım bu ders için hazırlandı.</p><ul>{kay}</ul></section>
+</main>
+{foot}"""
+
+
+# ------------------------------------------------------------------ mBLOCK ATÖLYESİ (6.52)
+
+def mblock_html(baslik_html, foot):
+    sec = ""
+    for kod, robot, d, *_ in ROBOT:
+        sec += f'<optgroup label="{robot}">' + "".join(
+            f'<option value="{kod}-{k[d].rsplit(".", 1)[0]}" data-o="{n}">{robot} · {n}. {esc(k[0])}</option>' for n, o in M.O.items() for k in o["kod"]) + "</optgroup>"
+    c = B["COURSES"][DERS]
+    return f"""{baslik_html}
+<main class="wrap mb-sayfa" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
+  <section class="panel">
+    <h1>mBlock atölyesi</h1>
+    <div class="mb-ust"><label for="mb-proje">Hazır proje</label><select id="mb-proje">{sec}</select>
+      <a class="btn primary" id="mb-indir" href="mblock/proje/mbot-01.mblock" download>Projeyi indir</a>
+      <a class="btn" id="mb-oturum" href="mbot-1.html">Oturuma git</a></div>
+    <ol class="mb-adim"><li>Projeyi indir.</li><li>Aşağıdaki mBlock'ta <b>Dosya → Bilgisayarınızdan açın</b> de, indirdiğin dosyayı seç.</li>
+      <li>Robotu kabloyla tak, <b>Serial</b> ile bağlan, <b>Yükle</b>'ye bas.</li></ol>
+  </section>
+  <div id="mb-wrap" class="tw-wrap">
+    <div class="tw-fullbar"><b>mBlock</b><button class="btn" type="button" id="mb-tam2">Tam ekrandan çık</button></div>
+    <iframe id="mb-frame" class="tw-frame blok-frame" title="mBlock blok kodlama programı" allow="serial; bluetooth; usb; hid; fullscreen; clipboard-read; clipboard-write; microphone; camera"></iframe>
+    <p id="mb-yok" class="mb-yok" hidden>mBlock internetten açılır, şu an bağlantı yok. Projeyi yine indirebilir, bilgisayarda kurulu mBlock 5 ile açabilirsin.</p>
+  </div>
+  <div class="mb-ust mb-alt"><button class="btn" type="button" id="mb-tam">Tam ekran</button>
+    <a class="btn" href="https://ide.mblock.cc" target="_blank" rel="noopener">Yeni sekmede aç ↗</a>
+    <a class="btn" href="mbot-rehber.html">Robot rehberi</a></div>
+  <p class="note">Robot burada bağlanmazsa mBlock'u yeni sekmede aç. İşini bitirince mBlock'ta <b>Dosya → Bilgisayarınıza kaydedin</b> ile sakla; bu sayfa çalışmanı saklamaz.</p>
+  <p class="note">mBlock, Makeblock firmasının programıdır ve kendi sitesinden açılır. <a href="lisanslar.html#mblock">Kaynak bilgisi</a></p>
 </main>
 {foot}"""

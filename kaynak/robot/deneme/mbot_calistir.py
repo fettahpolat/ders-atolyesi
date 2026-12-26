@@ -6,18 +6,18 @@ KOK = os.path.dirname(os.path.abspath(__file__))
 TUS = {0x40: "up", 0x19: "down", 0x07: "left", 0x09: "right", 0x45: "a"}
 
 
-def derle(yol):
+def derle(yol, uyari=True):
     cik = os.path.join(tempfile.gettempdir(), "ino_" + os.path.basename(yol) + ".bin")
     kod = open(yol, encoding="utf-8").read()
     with open(cik + ".cpp", "w", encoding="utf-8") as f:
         f.write(kod + "\nint main() { setup(); for (;;) { loop(); sor(\"tur\"); } }\n")
     r = subprocess.run(["g++", "-std=c++11", "-Wall", "-Wextra", "-Wno-unused-function", "-Wno-parentheses", "-I", KOK, "-o", cik, cik + ".cpp"], capture_output=True, text=True)
-    if r.returncode or "warning" in r.stderr: raise SystemExit(f"{yol} derlenmedi:\n{r.stderr}")
+    if r.returncode or (uyari and "warning" in r.stderr): raise SystemExit(f"{yol} derlenmedi:\n{r.stderr}")
     return cik
 
 
-def calistir(yol, D):
-    p = subprocess.Popen([derle(yol)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+def calistir(yol, D, uyari=True):
+    p = subprocess.Popen([derle(yol, uyari)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
     try:
         for satir in p.stdout:
             k = satir.split(); c, y = k[0], 1
@@ -39,7 +39,7 @@ def calistir(yol, D):
             elif c == "irloop": D.ilerle(0.002)
             elif c == "irtus": y = int(D.dugme(TUS[int(float(k[1]))]))
             elif c == "irgonder": D.yaz("IR gönderdi")
-            elif c == "iral": y = int(D.dugme("mesaj"))
+            elif c == "iral": D.ilerle(0.001); y = int(D.dugme("mesaj"))
             else: raise ValueError(satir)
             p.stdin.write(f"{y}\n"); p.stdin.flush()
     except Bitti:

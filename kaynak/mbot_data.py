@@ -442,15 +442,17 @@ k sürekli tekrarla
       v mod, (0) yap
     s (600) Hz sesi (0.1) saniye çal
     k <(A) düğmesi basılı mı? değil> olana kadar bekle
-  g ekranın ortasına (duygunun adı) yaz
   k eğer <(mod) = (0)> ise
+    g ekranın ortasına (uykulu) yaz
     g LED (hepsi) rengi [koyu mavi] olsun
     h encoder motorları durdur (hepsi)
   k eğer <(mod) = (1)> ise
+    g ekranın ortasına (neseli) yaz
     g LED (hepsi) rengi [yeşil] olsun
     h (sağa) (50) rpm hızla (0.15) saniye dön
     h (sola) (50) rpm hızla (0.15) saniye dön
   k eğer <(mod) = (2)> ise
+    g ekranın ortasına (kizgin) yaz
     g LED (hepsi) rengi [kırmızı] olsun
     h (ileri) (60) rpm hızla (0.1) saniye git
     h (geri) (60) rpm hızla (0.1) saniye git
@@ -550,7 +552,7 @@ k sürekli tekrarla
       h sağa dön, güç %(50)
     k değilse
       h sola dön, güç %(50)
-    k ((0.35) ile (0.65) arasında rastgele sayı) saniye bekle
+    k (((35) ile (65) arasında rastgele sayı) * (0.01)) saniye bekle
     h dur
   k değilse
     h ileri git, güç %(50)
@@ -668,7 +670,7 @@ k sürekli tekrarla
     k (0.1) saniye bekle
     h geri git, güç %(40), süre (0.5) saniye
     h sağa dön, güç %(40)
-    k ((0.5) ile (0.9) arasında rastgele sayı) saniye bekle
+    k (((50) ile (90) arasında rastgele sayı) * (0.01)) saniye bekle
 """, """
 o (A) düğmesine basılınca
 k sürekli tekrarla
@@ -1115,7 +1117,52 @@ oturum(19, baslik="Aynı Anda İki İş",
        ("Gezme işini yaz", "Dönmeye başlarken 'ne zamana kadar döneceğim' sayısını yaz.", "Süre dolana kadar dönmeyi sürdür."),
        ("İkisini döngüye koy", "Ana döngüde yalnız iki satır kalsın: çakar, devriye.", "Çok hızlı döndüğü için aynı anda gibi görünür."),
        ("Karşılaştır", "İki programın çarpma sayılarını yaz.", "Aynı alanda, aynı sürede dene.")],
- kod=[("Çakarlı devriye", "19.ino", "19.py", None, None)],
+ kod=[("Çakarlı devriye", "19.ino", "19.py", """
+o mBot (mCore) başlayınca
+k <kart düğmesine basıldı mı?> olana kadar bekle
+a zamanlayıcıyı sıfırla
+v cakma, (0) yap
+v kirmizi, (0) yap
+v donus, (0) yap
+k sürekli tekrarla
+  k eğer <((zamanlayıcı) - (cakma)) > (0.25)> ise
+    v cakma, (zamanlayıcı) yap
+    k eğer <(kirmizi) = (0)> ise
+      v kirmizi, (1) yap
+      g LED (hepsi) rengi [kırmızı] olsun
+    k değilse
+      v kirmizi, (0) yap
+      g LED (hepsi) rengi [mavi] olsun
+  k eğer <(zamanlayıcı) < (donus)> ise
+    h sağa dön, güç %(43)
+  k değilse
+    k eğer <(uzaklık sensörü port 3, cm) < (25)> ise
+      v donus, ((zamanlayıcı) + (0.5)) yap
+    k değilse
+      h ileri git, güç %(43)
+""", """
+o (A) düğmesine basılınca
+a zamanlayıcıyı sıfırla
+v cakma, (0) yap
+v kirmizi, (0) yap
+v donus, (0) yap
+k sürekli tekrarla
+  k eğer <((zamanlayıcı) - (cakma)) > (0.25)> ise
+    v cakma, (zamanlayıcı) yap
+    k eğer <(kirmizi) = (0)> ise
+      v kirmizi, (1) yap
+      g LED (hepsi) rengi [kırmızı] olsun
+    k değilse
+      v kirmizi, (0) yap
+      g LED (hepsi) rengi [mavi] olsun
+  k eğer <(zamanlayıcı) < (donus)> ise
+    h (sağa) (45) rpm hızla dön
+  k değilse
+    k eğer <(uzaklık sensörü 2, cm) < (25)> ise
+      v donus, ((zamanlayıcı) + (0.5)) yap
+    k değilse
+      h (ileri) (45) rpm hızla git
+""")],
  anlat=dict(ort=[("iki küçük iş", "Her işlev bakar, gerekiyorsa yapar, hemen çıkar. Hiçbiri beklemez.")],
             mbot=[("millis()", "Robot açıldığından beri geçen milisaniye."), ("kirmiziMi = !kirmiziMi", "Evet ise hayır, hayır ise evet yapar."), ("donusBitis = millis() + 500", "Dönüşün biteceği anı yazar.")],
             mbot2=[("cyberpi.timer.get()", "Saniye olarak geçen süre."), ("not kirmizi_mi", "Doğruyu yanlış, yanlışı doğru yapar."), ("global", "İşlevin dışındaki değişkeni değiştirmek için.")]),
@@ -1167,7 +1214,34 @@ k sürekli tekrarla
     h (ileri) (hiz) rpm hızla git
   k (0.03) saniye bekle
 """),
-      ("Yumuşak çizgi izleyen", "20b.ino", "20b.py", None, None)],
+      ("Yumuşak çizgi izleyen", "20b.ino", "20b.py", """
+o mBot (mCore) başlayınca
+k <kart düğmesine basıldı mı?> olana kadar bekle
+v yon, (0) yap
+a zamanlayıcıyı sıfırla
+k sürekli tekrarla
+  v durum, (çizgi sensörü port 2 değeri) yap
+  k eğer <(durum) < (3)> ise
+    k eğer <(durum) = (yon) değil> ise
+      v yon, (durum) yap
+      a zamanlayıcıyı sıfırla
+  v ic, (27) yap
+  k eğer <(zamanlayıcı) > (0.12)> ise
+    v ic, (-16) yap
+  k eğer <(yon) = (0)> ise
+    h sol teker %(51), sağ teker %(51) güçle dönsün
+  k eğer <(yon) = (1)> ise
+    h sol teker %(ic), sağ teker %(51) güçle dönsün
+  k eğer <(yon) = (2)> ise
+    h sol teker %(51), sağ teker %(ic) güçle dönsün
+""", """
+o (A) düğmesine basılınca
+k sürekli tekrarla
+  v duzeltme, ((çizgiden sapma, -100 ile 100) * (0.4)) yap
+  v sol, ((35) - (duzeltme)) yap
+  v sag, ((35) + (duzeltme)) yap
+  h encoder motor EM1 %(sol), EM2 %((0) - (sag)) güçle dönsün
+""")],
  anlat=dict(ort=[("hata * KP", "Hata iki katına çıkınca hız da iki katına çıkar."), ("en çok sınırı", "Hata çok büyüse de hız bu sayıyı geçmez.")],
             mbot=[("constrain(hiz, EN_AZ, EN_COK)", "Sayıyı iki sınırın arasında tutar. 60'ın altında motor dönmez."), ("SABIR = 120", "0,12 saniyede düzelmezse sert dönüşe geçer.")],
             mbot2=[("max(-EN_COK, min(EN_COK, hiz))", "Hızı -100 ile 100 arasında tutar."), ("get_offset_track(1)", "Çizgiden ne kadar kaydığını -100 ile 100 arasında verir.")]),
@@ -1193,7 +1267,101 @@ oturum(21, baslik="Güvenlik Robotu: Hâl Hâl Düşün",
        ("Dönüşü ekle", "Süre dolunca DONUS, dönüş bitince yine DEVRIYE.", "mBot'ta 180 derece için süreyi ölçerek bul."),
        ("Alarmı ekle", "Biri görününce dur, ışık ve ses ver.", "Alarm en az 3 saniye sürsün, yoksa açılıp kapanır."),
        ("Şemayla karşılaştır", "Robotu izle, yaptığı her geçişi şemada parmağınla göster.", "Şemada olmayan bir şey yapıyorsa kodda hata vardır.")],
- kod=[("Güvenlik robotu", "21.ino", "21.py", None, None)],
+ kod=[("Güvenlik robotu", "21.ino", "21.py", """
+o mBot (mCore) başlayınca
+v durum, (0) yap
+a zamanlayıcıyı sıfırla
+k sürekli tekrarla
+  k eğer <(durum) = (0)> ise
+    h dur
+    g LED (hepsi) rengi [koyu mavi] olsun
+    k eğer <kart düğmesine basıldı mı?> ise
+      k <kart düğmesine basıldı mı? değil> olana kadar bekle
+      v durum, (1) yap
+      a zamanlayıcıyı sıfırla
+  k eğer <(durum) = (1)> ise
+    h ileri git, güç %(39)
+    g LED (hepsi) rengi [yeşil] olsun
+    k eğer <(uzaklık sensörü port 3, cm) < (25)> ise
+      v durum, (3) yap
+      a zamanlayıcıyı sıfırla
+    k eğer <(zamanlayıcı) > (2.5)> ise
+      v durum, (2) yap
+      a zamanlayıcıyı sıfırla
+    k eğer <kart düğmesine basıldı mı?> ise
+      k <kart düğmesine basıldı mı? değil> olana kadar bekle
+      v durum, (0) yap
+      a zamanlayıcıyı sıfırla
+  k eğer <(durum) = (2)> ise
+    g LED (hepsi) rengi [turuncu] olsun
+    h sağa dön, güç %(39), süre (1.15) saniye
+    v durum, (1) yap
+    a zamanlayıcıyı sıfırla
+  k eğer <(durum) = (3)> ise
+    h dur
+    g LED (hepsi) rengi [kırmızı] olsun
+    s (900) Hz sesi (0.12) saniye çal
+    g LED (hepsi) rengi [siyah: kapalı] olsun
+    s (600) Hz sesi (0.12) saniye çal
+    k eğer <<(zamanlayıcı) > (3)> ve <(uzaklık sensörü port 3, cm) > (30)>> ise
+      v durum, (1) yap
+      a zamanlayıcıyı sıfırla
+    k eğer <kart düğmesine basıldı mı?> ise
+      k <kart düğmesine basıldı mı? değil> olana kadar bekle
+      v durum, (0) yap
+      a zamanlayıcıyı sıfırla
+""", """
+o CyberPi başlayınca
+v durum, (BEKLE) yap
+a zamanlayıcıyı sıfırla
+g ekranın ortasına (BEKLE) yaz
+k sürekli tekrarla
+  k eğer <(durum) = (BEKLE)> ise
+    h encoder motorları durdur (hepsi)
+    g LED (hepsi) rengi [koyu mavi] olsun
+    k eğer <(A) düğmesi basılı mı?> ise
+      k <(A) düğmesi basılı mı? değil> olana kadar bekle
+      v durum, (DEVRIYE) yap
+      a zamanlayıcıyı sıfırla
+      g ekranın ortasına (DEVRIYE) yaz
+  k eğer <(durum) = (DEVRIYE)> ise
+    h (ileri) (40) rpm hızla git
+    g LED (hepsi) rengi [yeşil] olsun
+    k eğer <(uzaklık sensörü 2, cm) < (25)> ise
+      v durum, (ALARM) yap
+      a zamanlayıcıyı sıfırla
+      g ekranın ortasına (ALARM) yaz
+    k eğer <(zamanlayıcı) > (2.5)> ise
+      v durum, (DONUS) yap
+      a zamanlayıcıyı sıfırla
+      g ekranın ortasına (DONUS) yaz
+    k eğer <(A) düğmesi basılı mı?> ise
+      k <(A) düğmesi basılı mı? değil> olana kadar bekle
+      v durum, (BEKLE) yap
+      a zamanlayıcıyı sıfırla
+      g ekranın ortasına (BEKLE) yaz
+  k eğer <(durum) = (DONUS)> ise
+    g LED (hepsi) rengi [turuncu] olsun
+    h (sağa) (180)° dön, bitene kadar bekle
+    v durum, (DEVRIYE) yap
+    a zamanlayıcıyı sıfırla
+    g ekranın ortasına (DEVRIYE) yaz
+  k eğer <(durum) = (ALARM)> ise
+    h encoder motorları durdur (hepsi)
+    g LED (hepsi) rengi [kırmızı] olsun
+    s (900) Hz sesi (0.12) saniye çal
+    g LED'leri söndür (hepsi)
+    s (600) Hz sesi (0.12) saniye çal
+    k eğer <<(zamanlayıcı) > (3)> ve <(uzaklık sensörü 2, cm) > (30)>> ise
+      v durum, (DEVRIYE) yap
+      a zamanlayıcıyı sıfırla
+      g ekranın ortasına (DEVRIYE) yaz
+    k eğer <(A) düğmesi basılı mı?> ise
+      k <(A) düğmesi basılı mı? değil> olana kadar bekle
+      v durum, (BEKLE) yap
+      a zamanlayıcıyı sıfırla
+      g ekranın ortasına (BEKLE) yaz
+""")],
  anlat=dict(ort=[("durum değişkeni", "Robotun şu anki hâlini tutar."), ("giris", "Bu hâle girdiği an. 'Kaç saniyedir böyle?' sorusu bununla yanıtlanır.")],
             mbot=[("enum Durum { ... }", "Hâllere ad verir, sayı ezberlemezsin."), ("switch (durum)", "O anki hâlin bölümüne gider. break yazmazsan alttaki bölüme de girer.")],
             mbot2=[("durum = \"BEKLE\"", "Hâl bir yazıyla tutulur. Yazım yanlışı yaparsan hiçbir bölüm çalışmaz."), ("gec(\"ALARM\")", "Hâli, anı ve ekrandaki yazıyı birlikte değiştirir.")]),
@@ -1290,7 +1458,7 @@ k eğer <((0) ile (1) arasında rastgele sayı) = (0)> ise
   h sağa dön, güç %(43)
 k değilse
   h sola dön, güç %(43)
-k ((0.45) ile (0.95) arasında rastgele sayı) saniye bekle
+k (((45) ile (95) arasında rastgele sayı) * (0.01)) saniye bekle
 v donus, (1) değiştir
 o mBot (mCore) başlayınca
 k sürekli tekrarla

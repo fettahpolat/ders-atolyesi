@@ -41,6 +41,7 @@ class MeDCMotor { uint8_t p; public: MeDCMotor(uint8_t port) : p(port) {}
 class MeRGBLed { public: MeRGBLed(uint8_t port, uint8_t adet) { if (port != PORT_7 || adet != 2) exit(4); }
   int k = 0, y = 0, m = 0;
   bool setColor(uint8_t, uint8_t r, uint8_t g, uint8_t b) { k = r; y = g; m = b; return true; }
+  void fillPixelsBak(uint8_t, uint8_t, uint8_t) {}
   void show() { sor("isik " + S(k) + " " + S(y) + " " + S(m)); } };
 class MeBuzzer { public: void tone(uint16_t f, uint32_t sure = 0) { if (!sure) exit(5); sor("ses " + S(f) + " " + S(sure)); } void noTone() {} };
 class MeUltrasonicSensor { public: MeUltrasonicSensor(uint8_t p) { if (p != PORT_3) exit(6); } double distanceCm(uint16_t = 400) { return sor("uzaklik"); } };

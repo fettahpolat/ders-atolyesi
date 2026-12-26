@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=67e3f724">
-<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
 </head>
 <body class="">
 <header class="top">
@@ -57,7 +57,7 @@
 </li><li class="fstep" data-k="arac" data-need="arac">
   <span class="fno">3</span>
   <span class="ftxt"><b>mBlock görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
-  <a class="fgo" href="https://ide.mblock.cc" target="_blank" rel="noopener" data-href="https://ide.mblock.cc">Aç</a>
+  <a class="fgo" href="mblock.html?oturum=6" target="_blank" rel="noopener" data-href="mblock.html?oturum=6">Aç</a>
   <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
 </li><li class="fstep" data-k="defter" data-need="">
   <span class="fno">4</span>
@@ -73,7 +73,7 @@
 
   <section class="panel spanel">
     <h3>Öğrenci köşesi</h3>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-6.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://ide.mblock.cc" target="_blank" rel="noopener">mBlock'u aç</a> <a class="btn" href="mbot-rehber.html">Robot rehberi</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-6.html">Adım adım öğrenci sayfası</a> <a class="btn" href="mblock.html?oturum=6" target="_blank" rel="noopener">mBlock'u aç</a> <a class="btn" href="mbot-rehber.html">Robot rehberi</a></div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
   </section>
 
@@ -90,10 +90,13 @@
     <ol class="rb-adim"><li><b>Geri sayımı yap</b><p>3 defa tekrarla: kırmızı ışık, kısa bip, bekle.</p><p class="rb-takil"><b>Takılırsan:</b> Işığı söndürmeyi unutma, yoksa yanıp sönmez.</p></li><li><b>Melodini yaz</b><p>Kâğıda DO, RE, MI, SOL ile 7 notalık bir sıra yaz.</p><p class="rb-takil"><b>Takılırsan:</b> Aynı notayı yan yana kullanabilirsin. Kendi melodin olsun, bilinen bir şarkı değil.</p></li><li><b>Notaları diz</b><p>Her nota için bir blok koy, süreleri ayarla.</p><p class="rb-takil"><b>Takılırsan:</b> 0.25 kısa, 0.5 uzun nota.</p></li><li><b>Dansı ekle</b><p>Melodinin başına sağa dön, ortasına sola dön, sonuna dur koy.</p><p class="rb-takil"><b>Takılırsan:</b> Nota çalarken teker dönmeye devam eder.</p></li><li><b>Sahneye çıkar</b><p>Takımlar sırayla gösteri yapsın.</p><p class="rb-takil"><b>Takılırsan:</b> Düğmeye aynı anda basarsanız koro olur.</p></li></ol>
   </section>
 
+  <section class="panel" id="basla"><div class="rb-sorular"><div class="rb-soru"><h4>Hatırla</h4><p>Motor çalışırken bekle bloğu gelirse robot ne yapar?</p><details><summary>Cevabı göster</summary><p>Son emri sürdürür, gitmeye devam eder.</p></details></div>
+    <div class="rb-soru"><h4>Tahmin et</h4><p>Geri sayımda kaç bip duyacaksın, sonuncusu diğerlerinden nasıl farklı olacak?</p><p class="note">Kodu çalıştırmadan önce yaz, sonra karşılaştır.</p></div></div></section>
+
   <section class="panel" id="kodlar">
     <div class="rb-bas"><h3>Kod</h3><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
       <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div></div>
-    <div class="rk" data-gor="blok"><div class="rk-ust"><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-val">3</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">kırmızı</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">440</span> Hz sesi <span class="sb-val">0.2</span> saniye çal</div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">siyah: kapalı</span> olsun</div><div class="sb-blk sb-control"><span class="sb-val">0.8</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">880</span> Hz sesi <span class="sb-val">0.6</span> saniye çal</div><div class="sb-blk sb-motion">sağa dön, güç %<span class="sb-val">50</span></div><div class="sb-blk sb-sound"><span class="sb-drop">C5 <em>▾</em></span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-drop">E5 <em>▾</em></span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-drop">G5 <em>▾</em></span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-drop">E5 <em>▾</em></span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-motion">sola dön, güç %<span class="sb-val">50</span></div><div class="sb-blk sb-sound"><span class="sb-drop">D5 <em>▾</em></span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-drop">E5 <em>▾</em></span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-drop">C5 <em>▾</em></span> notasını <span class="sb-val">0.5</span> vuruş çal</div><div class="sb-blk sb-motion">dur</div></div></div><div class="rk-metin"><div class="ard-box">
+    <div class="rk" data-gor="blok"><div class="rk-ust"><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-06.svg" width="635" height="972" style="--en:508px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-06.mblock" download="mbot-oturum-06.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-06">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">kart düğmesine basıldı mı? olana kadar bekle</li><li style="--g:0">3 defa tekrarla</li><li style="--g:1">LED hepsi rengi kırmızı olsun</li><li style="--g:1">440 Hz sesi 0.2 saniye çal</li><li style="--g:1">LED hepsi rengi siyah: kapalı olsun</li><li style="--g:1">0.8 saniye bekle</li><li style="--g:0">LED hepsi rengi yeşil olsun</li><li style="--g:0">880 Hz sesi 0.6 saniye çal</li><li style="--g:0">sağa dön, güç %50</li><li style="--g:0">C5 notasını 0.25 vuruş çal</li><li style="--g:0">E5 notasını 0.25 vuruş çal</li><li style="--g:0">G5 notasını 0.25 vuruş çal</li><li style="--g:0">E5 notasını 0.25 vuruş çal</li><li style="--g:0">sola dön, güç %50</li><li style="--g:0">D5 notasını 0.25 vuruş çal</li><li style="--g:0">E5 notasını 0.25 vuruş çal</li><li style="--g:0">C5 notasını 0.5 vuruş çal</li><li style="--g:0">dur</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ot-mbot-0" data-dosya="oturum-06.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ot-mbot-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ot-mbot-0">#include &lt;MeMCore.h&gt;
 
@@ -150,7 +153,7 @@ void setup() {
 
 void loop() {
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-blk sb-variables">sayac, <span class="sb-val">3</span> yap</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-val">3</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-rep sb-rep-var">sayac</span> yaz</div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">kırmızı</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">440</span> Hz sesi <span class="sb-val">0.2</span> saniye çal</div><div class="sb-blk sb-looks">LED'leri söndür <span class="sb-drop">hepsi <em>▾</em></span></div><div class="sb-blk sb-control"><span class="sb-val">0.8</span> saniye bekle</div><div class="sb-blk sb-variables">sayac, <span class="sb-val">-1</span> değiştir</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-drop">KALKIS <em>▾</em></span> yaz</div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">880</span> Hz sesi <span class="sb-val">0.6</span> saniye çal</div><div class="sb-blk sb-motion"><span class="sb-drop">sağa <em>▾</em></span> <span class="sb-val">60</span> rpm hızla dön</div><div class="sb-blk sb-sound"><span class="sb-val">72</span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-val">76</span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-val">79</span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-val">76</span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-motion"><span class="sb-drop">sola <em>▾</em></span> <span class="sb-val">60</span> rpm hızla dön</div><div class="sb-blk sb-sound"><span class="sb-val">74</span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-val">76</span> notasını <span class="sb-val">0.25</span> vuruş çal</div><div class="sb-blk sb-sound"><span class="sb-val">72</span> notasını <span class="sb-val">0.5</span> vuruş çal</div><div class="sb-blk sb-motion">encoder motorları durdur <span class="sb-drop">hepsi <em>▾</em></span></div></div></div><div class="rk-metin"><div class="ard-box">
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-06.svg" width="701" height="1116" style="--en:561px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-06.mblock" download="mbot2-oturum-06.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-06">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">A düğmesine basılınca</li><li style="--g:0">sayac, 3 yap</li><li style="--g:0">3 defa tekrarla</li><li style="--g:1">ekranın ortasına sayac yaz</li><li style="--g:1">LED hepsi rengi kırmızı olsun</li><li style="--g:1">440 Hz sesi 0.2 saniye çal</li><li style="--g:1">LED'leri söndür hepsi</li><li style="--g:1">0.8 saniye bekle</li><li style="--g:1">sayac, -1 değiştir</li><li style="--g:0">ekranın ortasına KALKIS yaz</li><li style="--g:0">LED hepsi rengi yeşil olsun</li><li style="--g:0">880 Hz sesi 0.6 saniye çal</li><li style="--g:0">sağa 60 rpm hızla dön</li><li style="--g:0">72 notasını 0.25 vuruş çal</li><li style="--g:0">76 notasını 0.25 vuruş çal</li><li style="--g:0">79 notasını 0.25 vuruş çal</li><li style="--g:0">76 notasını 0.25 vuruş çal</li><li style="--g:0">sola 60 rpm hızla dön</li><li style="--g:0">74 notasını 0.25 vuruş çal</li><li style="--g:0">76 notasını 0.25 vuruş çal</li><li style="--g:0">72 notasını 0.5 vuruş çal</li><li style="--g:0">encoder motorları durdur hepsi</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ot-mbot2-0" data-dosya="oturum-06.py">Dosya indir</button><button class="cbtn" type="button" data-t="ot-mbot2-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ot-mbot2-0">import cyberpi
 import time
@@ -184,19 +187,24 @@ for nota in [RE, MI]:
     cyberpi.audio.play_music(nota, 0.25)
 cyberpi.audio.play_music(DO, 0.5)
 cyberpi.mbot2.EM_stop("all")</pre>
-</div></div></div></div><p class="note rb-mbot"><b>Yükleme:</b> Blokları mBlock'ta mBot için dizip yükle. Metin kodu için Arduino IDE'de kartı Arduino Uno seç, Makeblock kütüphanesi kurulu olsun.</p><p class="note rb-mbot2"><b>Yükleme:</b> Blokları mBlock'ta CyberPi için dizip yükle. Metin kodu için mBlock-Python Editor'ü aç, yükleme kipini seç.</p>
+</div></div></div></div><p class="note rb-mbot"><b>Yükleme:</b> mBlock dosyasını indir, mBlock'ta <b>Dosya → Bilgisayarınızdan açın</b> ile aç, robotu bağla, yükle. Blokları kendin de dizebilirsin. Metin kodu için Arduino IDE'de kartı Arduino Uno seç, Makeblock kütüphanesi kurulu olsun.</p><p class="note rb-mbot2"><b>Yükleme:</b> mBlock dosyasını indir, mBlock'ta <b>Dosya → Bilgisayarınızdan açın</b> ile aç, CyberPi'yi bağla, yükle. mBlock bu robotun bazı bloklarını İngilizce gösterir; Türkçesi blokların altındadır. Metin kodu için mBlock-Python Editor'ü aç, yükleme kipini seç.</p>
     <h4>Kod ne yapıyor?</h4>
     <div class="rb-tablo"><table class="brtable"><tbody><tr><th scope="row"><code>dön, sonra nota çal</code></th><td>Dönme komutu süresizdir. Notalar çalarken teker dönmeyi sürdürür, böylece robot dans eder.</td></tr><tr class="rb-mbot"><th scope="row"><code>const int DO = 523</code></th><td>Sayıya isim verdik. Artık 523 yerine DO yazarız, okuması kolay olur.</td></tr><tr class="rb-mbot"><th scope="row"><code>ses.tone(DO, 250)</code></th><td>DO notasını 250 milisaniye çalar ve bitmesini bekler.</td></tr><tr class="rb-mbot2"><th scope="row"><code>range(3, 0, -1)</code></th><td>3, 2, 1 diye geri sayar.</td></tr><tr class="rb-mbot2"><th scope="row"><code>for nota in [DO, MI, SOL, MI]</code></th><td>Listedeki notaları sırayla çalar.</td></tr></tbody></table></div>
     <h4>Ayarlar</h4>
     <p class="note">Her robot, pil ve zemin farklıdır. Robotun tam olmadıysa bir sayıyı değiştir, yeniden dene.</p>
     <div class="rb-tablo"><table class="brtable"><thead><tr><th>Koddaki sayı</th><th>Ne işe yarar</th><th>Dene</th></tr></thead><tbody><tr class="rb-mbot"><th scope="row"><code>250 / 500</code></th><td>Nota süreleri (ms)</td><td>melodine göre</td></tr><tr class="rb-mbot"><th scope="row"><code>130</code></th><td>Dans dönüş gücü</td><td>100-180</td></tr><tr class="rb-mbot2"><th scope="row"><code>0.25 / 0.5</code></th><td>Nota süreleri (vuruş)</td><td>melodine göre</td></tr><tr class="rb-mbot2"><th scope="row"><code>60</code></th><td>Dans dönüş hızı (rpm)</td><td>40-100</td></tr></tbody></table></div>
-    <p class="note tonly" hidden><b>Öğretmene:</b> Bu kodlar bilgisayarda denetlendi ve sanal robotta denendi. Gerçek robotta henüz denenmedi; dersten önce kendi robotunda bir kez çalıştır.</p>
+    <p class="note tonly" hidden><b>Öğretmene:</b> Metin kodlarını ve mBlock dosyalarını sanal robotta denedim. Gerçek robotta henüz denenmedi; dersten önce kendi robotunda bir kez çalıştır.</p>
   </section>
 
   <section class="panel" id="dene">
     <h3>Dene ve düzelt</h3>
     <ul class="rb-dene"><li>Geri sayım tam üç bip mi?</li><li>Melodi ortasında robot yön değiştirdi mi?</li><li>Arkadaşın gözü kapalıyken hangi notanın ince olduğunu bilebiliyor mu?</li></ul>
     <div class="rb-tablo"><table class="brtable"><thead><tr><th>Ne oldu?</th><th>Ne yapmalı?</th></tr></thead><tbody><tr><th scope="row">Robot son notadan sonra dönmeye devam ediyor</th><td>En sona dur bloğu koy.</td></tr><tr><th scope="row">Notalar birbirine karışıyor</th><td>Araya 0.05 saniye bekleme koy.</td></tr><tr><th scope="row">Ses cızırtılı</th><td>Pil zayıfsa ses bozulur, şarj et.</td></tr></tbody></table></div>
+    <div class="rb-soru"><h4>Hatayı bul</h4><p>Melodi bitti ama robot hâlâ dönüyor. Ne eksik?</p><details><summary>Cevabı göster</summary><p>En sondaki dur bloğu.</p></details></div>
+  </section>
+  <section class="panel tonly" id="olcut" hidden><h3>Değerlendirme</h3>
+    <p class="note">Not için değil, sonraki derste kime ne vereceğini görmek için. Takıma bakıp işaretle.</p>
+    <div class="rb-tablo"><table class="brtable"><thead><tr><th>Düzey</th><th>Ne görürsün?</th></tr></thead><tbody><tr><th scope="row">Başlıyor</th><td>Hazır programı yükler, çalıştırır, yardımla ne yaptığını söyler.</td></tr><tr><th scope="row">Yapıyor</th><td>Nota ve süreleri sıralayarak melodi oluşturur, ses ile hareketi eşzamanlı kullanır.</td></tr><tr><th scope="row">İleride</th><td>Yardımsız başarır: Melodine üç nota daha ekle ve her notada ışığın rengi değişsin.</td></tr></tbody></table></div>
   </section>
 
   <div class="ext-grid"><div class="debug-box"><h4>Küçük görev</h4><p>Melodine üç nota daha ekle ve her notada ışığın rengi değişsin.</p></div>
@@ -204,17 +212,17 @@ cyberpi.mbot2.EM_stop("all")</pre>
 <section class="panel konu-kaynak" id="konu-kaynak" data-konu="mbot-6" hidden></section><section class="panel anl-panel" id="konu-kontrol">
     <h3>Konuyu anladın mı?</h3>
     <p class="note">Konuyu inceledikten sonra her kısım için “Anladım” ya da “Anlamadım” de. Anlamadığın kısmı sana ayrıntılı anlatırız.</p>
-    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-6.html#14">Konu kontrolünü aç</a></div>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-6.html#16">Konu kontrolünü aç</a></div>
     
   </section>
 
   <section class="panel">
     <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
-    <div class="flow120"><div class="f120-card"><b>1. ders · Anla</b><p>Robot müziği duymadan dans edebilir mi? İki kavram, parkuru kurma, robotu bağlama.</p></div><div class="f120-card"><b>2. ders · Yap</b><p>Adımlar sırayla. İlk çalışan hâl bu dersin sonunda hazır olsun.</p></div><div class="f120-card"><b>3. ders · Geliştir</b><p>Ayar tablosuyla iyileştirme, küçük görev: Melodine üç nota daha ekle ve her notada ışığın rengi değişsin.</p></div></div>
+    <div class="flow120"><div class="f120-card"><b>1. ders · Tahmin et</b><p>Hatırla sorusu, iki kavram, parkur. Kod okunur, herkes ne olacağını yazar. Robot müziği duymadan dans edebilir mi?</p></div><div class="f120-card"><b>2. ders · Çalıştır ve incele</b><p>Hazır program yüklenir, tahminle karşılaştırılır. Hatayı bul sorusu ve ayar tablosu.</p></div><div class="f120-card"><b>3. ders · Değiştir ve kendin yap</b><p>Takım programı kendine göre değiştirir: Melodine üç nota daha ekle ve her notada ışığın rengi değişsin.</p></div></div>
   </section>
 <section class="panel">
     <h3>60 dakikalık ders planı</h3>
-    <div class="flow120 dort"><div class="f120-card"><b>0-10 dk · Merak</b><p>Robot müziği duymadan dans edebilir mi? Projeyi tahtada göster.</p></div><div class="f120-card"><b>10-20 dk · Fikir</b><p>Nota ve frekans. Sayaçla geri sayım.</p></div><div class="f120-card"><b>20-48 dk · Yap</b><p>Takımlar 2-3 kişi. Biri kod yazar, biri robotu tutar, biri ölçer; görevler değişir.</p></div><div class="f120-card"><b>48-60 dk · Dene ve paylaş</b><p>Her takım bir ölçümünü söyler. Defter, toparlama, robotları şarja koyma.</p></div></div>
+    <div class="flow120 dort"><div class="f120-card"><b>0-10 dk · Hatırla ve merak et</b><p>Geçen oturumdan bir soru. Robot müziği duymadan dans edebilir mi? Projeyi tahtada göster.</p></div><div class="f120-card"><b>10-20 dk · Fikir ve tahmin</b><p>Nota ve frekans. Sayaçla geri sayım. Kod çalışmadan önce herkes tahminini yazar.</p></div><div class="f120-card"><b>20-48 dk · Çalıştır, incele, değiştir</b><p>Takımlar 2-3 kişi. Biri kod yazar, biri robotu tutar, biri ölçer; görevler değişir. Hatayı bul sorusunu takımca çözerler.</p></div><div class="f120-card"><b>48-60 dk · Dene ve paylaş</b><p>Her takım bir ölçümünü söyler. Defter, toparlama, robotları şarja koyma.</p></div></div>
   </section>
 <section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
@@ -248,8 +256,8 @@ cyberpi.mbot2.EM_stop("all")</pre>
   <span class="fsub">Ders Atölyesi · <a href="lisanslar.html">Lisanslar</a></span>
 </footer>
 <script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=04c83f47"></script>
+<script src="js/site.js?v=bf954a95"></script>
 <script>initTeacherBar();</script>
-<script>initLinks();initFlow();</script><script src="js/kaynak.js?v=c6b47afe"></script><script>daKonuKaynak();</script><script src="js/robot.js?v=ffa66785"></script>
+<script>initLinks();initFlow();</script><script src="js/kaynak.js?v=c6b47afe"></script><script>daKonuKaynak();</script><script src="js/robot.js?v=6e34019d"></script>
 </body>
 </html>

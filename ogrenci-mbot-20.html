@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=67e3f724">
-<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
 </head>
 <body class="boardpage">
 <div class="board student" style="--ac:#0f766e;--acs:#ccfbf1">
@@ -17,7 +17,7 @@
     <a class="bx" href="mbot-20.html">&larr; Oturum sayfası</a>
     <span class="btitle">Yumuşak Kontrol: Hata Kadar Düzelt</span>
     <span class="bnav">
-      <span id="cnt">1 / 15</span>
+      <span id="cnt">1 / 17</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -30,7 +30,7 @@
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 13</span>
+  <span class="sno">Adım 1 / 15</span>
   <h2>Bugünkü proje</h2>
   <p class="slead">13. oturumdaki robot zikzak çiziyordu, çünkü az kaysa da çok kaysa da aynı düzeltmeyi yapıyordu. Şimdi az kayınca az, çok kayınca çok düzeltecek.</p>
   <button class="say" type="button" data-tts="1">
@@ -38,7 +38,7 @@
   <div class="sart"><svg viewBox="0 0 640 320" role="img" aria-label="Hata ne kadar büyükse düzeltme o kadar büyük"><text x="110" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#111">hata</text><text x="260" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#111">düzeltme</text><line x1="150" y1="80" x2="210" y2="80" stroke="#16a34a" stroke-width="9"/><path d="M 225 80 L 198 90 L 198 70 z" fill="#16a34a"/><text x="110" y="87" text-anchor="middle" font-size="18" font-weight="700" fill="#111">az</text><line x1="150" y1="140" x2="290" y2="140" stroke="#f59e0b" stroke-width="9"/><path d="M 305 140 L 278 150 L 278 130 z" fill="#f59e0b"/><text x="110" y="147" text-anchor="middle" font-size="18" font-weight="700" fill="#111">orta</text><line x1="150" y1="200" x2="400" y2="200" stroke="#dc2626" stroke-width="9"/><path d="M 415 200 L 388 210 L 388 190 z" fill="#dc2626"/><text x="110" y="207" text-anchor="middle" font-size="18" font-weight="700" fill="#111">çok</text><path d="M 470 40 Q 520 150 470 290" fill="none" stroke="#111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(520 175) rotate(-88) scale(0.85)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><text x="300" y="280" text-anchor="middle" font-size="19" font-weight="700" fill="#0f766e">hata büyükse çok, küçükse az düzelt</text></svg></div>
   <p class="sstuck"><b>Düşün:</b> Bisikletle hafif kayınca direksiyonu sonuna kadar mı çevirirsin?</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 13</span>
+  <span class="sno">Adım 2 / 15</span>
   <h2>Hata = olan − istenen</h2>
   <p class="slead">Robot hedeften ne kadar uzakta olduğunu hesaplar.</p>
   <button class="say" type="button" data-tts="1">
@@ -46,7 +46,7 @@
   <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Hata"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40" fill="none"/><circle cx="50" cy="50" r="24" fill="#cffafe"/><circle cx="50" cy="50" r="7" fill="#dc2626"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">hedef 20</text></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 6 50 Q 50 6 94 50 Q 50 94 6 50 z" fill="none"/><circle cx="50" cy="50" r="14" fill="#0e7490"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">ölçüm 26</text></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 88 V 14 M 22 42 L 50 14 L 78 42" fill="none"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">hata 6</text></g></svg></div>
   <p class="sstuck"><b>Sence?</b> Ölçüm 20 ise robot ne yapmalı?</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 13</span>
+  <span class="sno">Adım 3 / 15</span>
   <h2>Katsayı</h2>
   <p class="slead">Hatayı bir sayıyla çarpıp hız buluruz. Bu sayıya KP denir.</p>
   <button class="say" type="button" data-tts="1">
@@ -54,7 +54,7 @@
   <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Oranlı kontrol"><g class="p"><g transform="translate(17.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 6 50 Q 50 6 94 50 Q 50 94 6 50 z" fill="none"/><circle cx="50" cy="50" r="14" fill="#0e7490"/></g><text x="59" y="142" text-anchor="middle" font-size="17" fill="#111">ölç</text><path d="M 104 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 118 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(134.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 40 L 34 88 H 66 z" fill="#cffafe"/><path d="M 6 48 L 94 32" fill="none" stroke-width="8"/><rect x="10" y="24" width="18" height="18" rx="0" fill="none"/><circle cx="82" cy="22" r="9" fill="none"/></g><text x="176" y="142" text-anchor="middle" font-size="17" fill="#111">hatayı bul</text><path d="M 222 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 236 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(252.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 10 V 90 H 92" fill="none"/><rect x="24" y="56" width="14" height="34" rx="2" fill="#cffafe"/><rect x="46" y="36" width="14" height="54" rx="2" fill="#fef3c7"/><rect x="68" y="20" width="14" height="70" rx="2" fill="#dcfce7"/></g><text x="294" y="142" text-anchor="middle" font-size="17" fill="#111">KP ile çarp</text><path d="M 340 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 354 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(369.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="411" y="142" text-anchor="middle" font-size="17" fill="#111">hızı ver</text></g></svg></div>
   <p class="sstuck"><b>Sence?</b> Duş sıcaklığını ayarlarken musluğu ne kadar çevirirsin?</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 13</span>
+  <span class="sno">Adım 4 / 15</span>
   <h2>Hazırlan</h2>
   <p class="slead">Birinci deneme için boş alan, ikinci deneme için çizgi yolu.</p>
   <button class="say" type="button" data-tts="1">
@@ -62,7 +62,7 @@
   <ul class="rb-liste"><li>Robot</li><li>Düz karton</li><li>13. oturumdaki çizgi yolu</li><li>Kronometre</li></ul>
   <p class="sstuck"><b>Güvenlik:</b> Hız artınca robotun önünden çekil.</p>
 </section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 13</span>
+  <span class="sno">Adım 5 / 15</span>
   <h2>Hatayı elle hesapla</h2>
   <p class="slead">Cetvelle üç uzaklık ölç, hatayı ve hızı defterde hesapla.</p>
   <button class="say" type="button" data-tts="1">
@@ -70,7 +70,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Eksi çıkarsa robot geri gider.</p>
 </section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 13</span>
+  <span class="sno">Adım 6 / 15</span>
   <h2>Mesafe tut</h2>
   <p class="slead">İlk programı yükle. Kartonu yaklaştırıp uzaklaştır, robot 20 santimetrede kalmaya çalışsın.</p>
   <button class="say" type="button" data-tts="1">
@@ -78,7 +78,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Kartonu düz tut.</p>
 </section><section class="sstep" data-i="7">
-  <span class="sno">Adım 7 / 13</span>
+  <span class="sno">Adım 7 / 15</span>
   <h2>KP'yi ayarla</h2>
   <p class="slead">KP'yi yarıya indir, sonra iki katına çıkar. Davranışı tabloya yaz.</p>
   <button class="say" type="button" data-tts="1">
@@ -86,7 +86,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Titremeye başladığı değerin biraz altı iyidir.</p>
 </section><section class="sstep" data-i="8">
-  <span class="sno">Adım 8 / 13</span>
+  <span class="sno">Adım 8 / 15</span>
   <h2>Çizgiye uygula</h2>
   <p class="slead">İkinci programı yükle. mBot2 çizgiden ne kadar kaydığını sayı olarak bilir. mBot bilmez, kayma uzarsa sertleşen iki kademe kullanır.</p>
   <button class="say" type="button" data-tts="1">
@@ -94,7 +94,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> mBot2'de sensöre çizgiyi yeniden öğretmen gerekebilir.</p>
 </section><section class="sstep" data-i="9">
-  <span class="sno">Adım 9 / 13</span>
+  <span class="sno">Adım 9 / 15</span>
   <h2>Süreleri karşılaştır</h2>
   <p class="slead">13. oturumdaki tur süresiyle bugünküyü yan yana yaz.</p>
   <button class="say" type="button" data-tts="1">
@@ -102,15 +102,23 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Üç turun ortalamasını al.</p>
 </section><section class="sstep" data-i="10">
-  <span class="sno">Adım 10 / 13</span>
+  <span class="sno">Adım 10 / 15</span>
+  <h2>Tahmin et</h2>
+  <p class="slead">Katsayıyı iki katına çıkarırsan robot hedefe daha mı sakin, daha mı sert gider?</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>İpucu:</b> Yanlış tahmin sorun değil. Yaz, çalıştırınca karşılaştır.</p>
+</section><section class="sstep" data-i="11">
+  <span class="sno">Adım 11 / 15</span>
   <h2>Kod: Mesafe tutan robot</h2>
-  <p class="slead">Robotunu seç, kodu incele. İstersen kopyala.</p>
+  <p class="slead">Robotunu seç, kodu incele. Dosyayı indirip mBlock'ta açabilirsin.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart-code sart-robot"><div class="rk" data-gor="metin"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
-      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">hata, <span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-sens">uzaklık sensörü port 3, cm</span> - <span class="sb-val">20</span></span> yap</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">hata</span> &gt; <span class="sb-val">60</span></span> veya <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">hata</span> mutlak değeri &lt; <span class="sb-val">1.5</span></span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">dur</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-variables">hiz, <span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">hata</span> * <span class="sb-val">3.5</span></span> yap</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">hiz</span> &gt; <span class="sb-val">70</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-variables">hiz, <span class="sb-val">70</span> yap</div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-motion">ileri git, güç %<span class="sb-rep sb-rep-var">hiz</span></div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-control"><span class="sb-val">0.03</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot-0" data-dosya="oturum-20a.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot-0">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st10-mbot-0">#include &lt;MeMCore.h&gt;
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-20a.svg" width="765" height="724" style="--en:612px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-20a.mblock" download="mbot-oturum-20a.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-20a">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">kart düğmesine basıldı mı? olana kadar bekle</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">hata, uzaklık sensörü port 3, cm - 20 yap</li><li style="--g:1">eğer hata &gt; 60 veya hata mutlak değeri &lt; 1.5 ise</li><li style="--g:2">dur</li><li style="--g:1">değilse</li><li style="--g:2">hiz, hata * 3.5 yap</li><li style="--g:2">eğer hiz &gt; 70 ise</li><li style="--g:3">hiz, 70 yap</li><li style="--g:2">ileri git, güç %hiz</li><li style="--g:1">0.03 saniye bekle</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st11-mbot-0" data-dosya="oturum-20a.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st11-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st11-mbot-0">#include &lt;MeMCore.h&gt;
 
 MeDCMotor solMotor(M1);
 MeDCMotor sagMotor(M2);
@@ -156,9 +164,9 @@ void loop() {
   }
   delay(30);
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">hata, <span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-sens">uzaklık sensörü 2, cm</span> - <span class="sb-val">20</span></span> yap</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">hata</span> &gt; <span class="sb-val">60</span></span> veya <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">hata</span> mutlak değeri &lt; <span class="sb-val">1</span></span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motorları durdur <span class="sb-drop">hepsi <em>▾</em></span></div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-variables">hiz, <span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">hata</span> * <span class="sb-val">5</span></span> yap</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">hiz</span> &gt; <span class="sb-val">100</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-variables">hiz, <span class="sb-val">100</span> yap</div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-rep sb-rep-var">hiz</span> rpm hızla git</div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-control"><span class="sb-val">0.03</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot2-0" data-dosya="oturum-20a.py">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot2-0">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st10-mbot2-0">import cyberpi
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-20a.svg" width="792" height="676" style="--en:634px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-20a.mblock" download="mbot2-oturum-20a.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-20a">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">A düğmesine basılınca</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">hata, uzaklık sensörü 2, cm - 20 yap</li><li style="--g:1">eğer hata &gt; 60 veya hata mutlak değeri &lt; 1 ise</li><li style="--g:2">encoder motorları durdur hepsi</li><li style="--g:1">değilse</li><li style="--g:2">hiz, hata * 5 yap</li><li style="--g:2">eğer hiz &gt; 100 ise</li><li style="--g:3">hiz, 100 yap</li><li style="--g:2">ileri hiz rpm hızla git</li><li style="--g:1">0.03 saniye bekle</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st11-mbot2-0" data-dosya="oturum-20a.py">Dosya indir</button><button class="cbtn" type="button" data-t="st11-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st11-mbot2-0">import cyberpi
 import time
 
 HEDEF = 20           # önündekiyle arasında kalsın istediğim uzaklık (cm)
@@ -186,16 +194,16 @@ while True:
     time.sleep(0.03)</pre>
 </div></div></div></div></div>
   <p class="sstuck"><b>Takılırsan:</b> Kodun ne yaptığı ve ayarlar oturum sayfasında yazıyor.</p>
-</section><section class="sstep" data-i="11">
-  <span class="sno">Adım 11 / 13</span>
+</section><section class="sstep" data-i="12">
+  <span class="sno">Adım 12 / 15</span>
   <h2>Kod: Yumuşak çizgi izleyen</h2>
-  <p class="slead">Robotunu seç, kodu incele. İstersen kopyala.</p>
+  <p class="slead">Robotunu seç, kodu incele. Dosyayı indirip mBlock'ta açabilirsin.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart-code sart-robot"><div class="rk" data-gor="metin"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
-      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div></div><div class="rb-mbot rk-iki"><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st11-mbot-1" data-dosya="oturum-20b.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st11-mbot-1">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st11-mbot-1">#include &lt;MeMCore.h&gt;
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-20b.svg" width="635" height="1212" style="--en:508px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-20b.mblock" download="mbot-oturum-20b.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-20b">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">kart düğmesine basıldı mı? olana kadar bekle</li><li style="--g:0">yon, 0 yap</li><li style="--g:0">zamanlayıcıyı sıfırla</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">durum, çizgi sensörü port 2 değeri yap</li><li style="--g:1">eğer durum &lt; 3 ise</li><li style="--g:2">eğer durum = yon değil ise</li><li style="--g:3">yon, durum yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:1">ic, 27 yap</li><li style="--g:1">eğer zamanlayıcı &gt; 0.12 ise</li><li style="--g:2">ic, -16 yap</li><li style="--g:1">eğer yon = 0 ise</li><li style="--g:2">sol teker %51, sağ teker %51 güçle dönsün</li><li style="--g:1">eğer yon = 1 ise</li><li style="--g:2">sol teker %ic, sağ teker %51 güçle dönsün</li><li style="--g:1">eğer yon = 2 ise</li><li style="--g:2">sol teker %51, sağ teker %ic güçle dönsün</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st12-mbot-1" data-dosya="oturum-20b.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st12-mbot-1">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st12-mbot-1">#include &lt;MeMCore.h&gt;
 
 MeDCMotor solMotor(M1);
 MeDCMotor sagMotor(M2);
@@ -256,9 +264,9 @@ void loop() {
     sur(HIZ, ic);
   }
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st11-mbot2-1" data-dosya="oturum-20b.py">Dosya indir</button><button class="cbtn" type="button" data-t="st11-mbot2-1">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st11-mbot2-1">import cyberpi
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-20b.svg" width="1024" height="372" style="--en:819px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-20b.mblock" download="mbot2-oturum-20b.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-20b">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">A düğmesine basılınca</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">duzeltme, çizgiden sapma, -100 ile 100 * 0.4 yap</li><li style="--g:1">sol, 35 - duzeltme yap</li><li style="--g:1">sag, 35 + duzeltme yap</li><li style="--g:1">encoder motor EM1 %sol, EM2 %0 - sag güçle dönsün</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st12-mbot2-1" data-dosya="oturum-20b.py">Dosya indir</button><button class="cbtn" type="button" data-t="st12-mbot2-1">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st12-mbot2-1">import cyberpi
 import time
 
 TABAN = 35           # düz giderken iki tekerin gücü (yüzde)
@@ -281,23 +289,31 @@ while True:
     cyberpi.mbot2.drive_power(int(sol), -int(sag))</pre>
 </div></div></div></div></div>
   <p class="sstuck"><b>Takılırsan:</b> Kodun ne yaptığı ve ayarlar oturum sayfasında yazıyor.</p>
-</section><section class="sstep" data-i="12">
-  <span class="sno">Adım 12 / 13</span>
+</section><section class="sstep" data-i="13">
+  <span class="sno">Adım 13 / 15</span>
   <h2>Dene ve ölç</h2>
   <p class="slead">Kodu yükle, robotu yere koy, cevapları günlüğüne yaz.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   <ul class="rb-liste"><li>Kartonla robot arasındaki uzaklık en çok kaç santimetre oynuyor?</li><li>Hangi KP'de titremeye başladı?</li><li>Tur süren kısaldı mı?</li></ul>
   <p class="sstuck"><b>Takılırsan:</b> Robot yerinde titriyor: KP büyük ya da durma payı dar.</p>
-</section><section class="sstep" data-i="13">
-  <span class="sno">Adım 13 / 13</span>
+</section><section class="sstep" data-i="14">
+  <span class="sno">Adım 14 / 15</span>
+  <h2>Hatayı bul</h2>
+  <p class="slead">Robot hedefin çevresinde sallanıp duruyor. Hangi sayıyı hangi yönde değiştirirsin?</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Cevap:</b> Katsayıyı azaltırım. Düzeltme çok güçlü olunca robot hedefi geçip geri döner.</p>
+</section><section class="sstep" data-i="15">
+  <span class="sno">Adım 15 / 15</span>
   <h2>Sıra sende</h2>
   <p class="slead">Hedefi 20'den 35 santimetreye çıkar. KP'yi değiştirmen gerekti mi?</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
   <p class="sstuck"><b>Bitirdiysen:</b> Çizgi izlerken önündeki robotla mesafesini de koru: iki kontrolü birleştir.</p>
-</section><section class="sstep anl-kart" data-i="14">
+</section><section class="sstep anl-kart" data-i="16">
   <span class="sno">Son · Konu kontrolü</span>
   <div class="anl" data-kod="mbot-20"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "mbot-20", "baslik": "Yumuşak Kontrol: Hata Kadar Düzelt", "parcalar": [{"b": "Hata = olan − istenen", "s": "“Hata = olan − istenen” kısmını anladın mı?", "a": "Robot hedeften ne kadar uzakta olduğunu hesaplar. Artı hata uzak kaldığını, eksi hata çok yaklaştığını gösterir. Hata sıfırsa düzeltme gerekmez.", "o": "Hedef 20 cm, ölçüm 26 cm: hata 6, ileri git. Hedef 20 cm, ölçüm 17 cm: hata −3, geri git.", "k": "Hedef 100 puan, sen 80 aldın. 20 puan eksiğin var.", "d": {"q": "Hedef 20 cm, ölçüm 32 cm. Hata kaç?", "c": ["−12", "12", "52"], "r": 1, "n": "32 eksi 20, 12 eder."}, "adim": [2]}, {"b": "Katsayı", "s": "“Katsayı” kısmını anladın mı?", "a": "Hatayı bir sayıyla çarpıp hız buluruz. Bu sayıya KP denir. Doğru sayıyı deneyerek buluruz. Az değiştir, dene, yaz.", "o": "KP küçükse robot tembel davranır. KP büyükse titrer.", "k": "Musluğu azıcık çevirince su yavaş ısınır, çok çevirince bir anda yakar.", "d": {"q": "Robot hedefin çevresinde titriyor. Ne yapmalı?", "c": ["Pili çıkar", "KP'yi büyüt", "KP'yi küçült"], "r": 2, "n": "Düzeltme fazla geliyor."}, "adim": [3]}]}</script>
   
@@ -315,8 +331,8 @@ while True:
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=04c83f47"></script>
+<script src="js/site.js?v=bf954a95"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=ffa66785"></script>
+<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=6e34019d"></script>
 </body>
 </html>

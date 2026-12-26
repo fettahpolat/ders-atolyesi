@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mBlock atölyesi · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/mblock.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=67e3f724">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo/ders-atolyesi-simge.svg" data-koyu="assets/logo/ders-atolyesi-simge-acik.svg" alt="Ders Atölyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+  <nav class="crumbs"><a href="mbot.html">mBot ve mBot2: Sıfırdan Zirveye Robotik</a><i>/</i><span>mBlock atölyesi</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a><a href="mbot.html" data-ders="mbot">mBot ve mBot2: Sıfırdan Zirveye Robotik</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">Scratch</a>
+    <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
+  </div>
+</header>
+<main class="wrap mb-sayfa" style="--ac:#0f766e;--acs:#ccfbf1">
+  <section class="panel">
+    <h1>mBlock atölyesi</h1>
+    <div class="mb-ust"><label for="mb-proje">Hazır proje</label><select id="mb-proje"><optgroup label="mBot"><option value="mbot-01" data-o="1">mBot · 1. Sağlık testi</option><option value="mbot-02" data-o="2">mBot · 2. İlk program</option><option value="mbot-03" data-o="3">mBot · 3. İleri ve geri</option><option value="mbot-04" data-o="4">mBot · 4. Kare çizen robot</option><option value="mbot-05" data-o="5">mBot · 5. Trafik ışığı</option><option value="mbot-06" data-o="6">mBot · 6. Kalkış melodisi</option><option value="mbot-07" data-o="7">mBot · 7. Otomatik far</option><option value="mbot-08" data-o="8">mBot · 8. Duygu robotu</option><option value="mbot-09" data-o="9">mBot · 9. Park sensörü</option><option value="mbot-10" data-o="10">mBot · 10. Gezgin robot</option><option value="mbot-11" data-o="11">mBot · 11. Takipçi robot</option><option value="mbot-12" data-o="12">mBot · 12. Adada yaşayan robot</option><option value="mbot-13" data-o="13">mBot · 13. Çizgi izleyen</option><option value="mbot-14" data-o="14">mBot · 14. Kod okuyucu</option><option value="mbot-15" data-o="15">mBot · 15. Kurye</option><option value="mbot-16" data-o="16">mBot · 16. Kumanda / rota kaydı</option><option value="mbot-17a" data-o="17">mBot · 17. Gönderen</option><option value="mbot-17b" data-o="17">mBot · 17. Alan</option><option value="mbot-18" data-o="18">mBot · 18. Dans listesi</option><option value="mbot-19" data-o="19">mBot · 19. Çakarlı devriye</option><option value="mbot-20a" data-o="20">mBot · 20. Mesafe tutan robot</option><option value="mbot-20b" data-o="20">mBot · 20. Yumuşak çizgi izleyen</option><option value="mbot-21" data-o="21">mBot · 21. Güvenlik robotu</option><option value="mbot-22" data-o="22">mBot · 22. Proje iskeleti</option><option value="mbot-23" data-o="23">mBot · 23. Temizlikçi robot</option><option value="mbot-24" data-o="24">mBot · 24. Mini sumo</option></optgroup><optgroup label="mBot2"><option value="mbot2-01" data-o="1">mBot2 · 1. Sağlık testi</option><option value="mbot2-02" data-o="2">mBot2 · 2. İlk program</option><option value="mbot2-03" data-o="3">mBot2 · 3. İleri ve geri</option><option value="mbot2-04" data-o="4">mBot2 · 4. Kare çizen robot</option><option value="mbot2-05" data-o="5">mBot2 · 5. Trafik ışığı</option><option value="mbot2-06" data-o="6">mBot2 · 6. Kalkış melodisi</option><option value="mbot2-07" data-o="7">mBot2 · 7. Otomatik far</option><option value="mbot2-08" data-o="8">mBot2 · 8. Duygu robotu</option><option value="mbot2-09" data-o="9">mBot2 · 9. Park sensörü</option><option value="mbot2-10" data-o="10">mBot2 · 10. Gezgin robot</option><option value="mbot2-11" data-o="11">mBot2 · 11. Takipçi robot</option><option value="mbot2-12" data-o="12">mBot2 · 12. Adada yaşayan robot</option><option value="mbot2-13" data-o="13">mBot2 · 13. Çizgi izleyen</option><option value="mbot2-14" data-o="14">mBot2 · 14. Kod okuyucu</option><option value="mbot2-15" data-o="15">mBot2 · 15. Kurye</option><option value="mbot2-16" data-o="16">mBot2 · 16. Kumanda / rota kaydı</option><option value="mbot2-17a" data-o="17">mBot2 · 17. Gönderen</option><option value="mbot2-17b" data-o="17">mBot2 · 17. Alan</option><option value="mbot2-18" data-o="18">mBot2 · 18. Dans listesi</option><option value="mbot2-19" data-o="19">mBot2 · 19. Çakarlı devriye</option><option value="mbot2-20a" data-o="20">mBot2 · 20. Mesafe tutan robot</option><option value="mbot2-20b" data-o="20">mBot2 · 20. Yumuşak çizgi izleyen</option><option value="mbot2-21" data-o="21">mBot2 · 21. Güvenlik robotu</option><option value="mbot2-22" data-o="22">mBot2 · 22. Proje iskeleti</option><option value="mbot2-23" data-o="23">mBot2 · 23. Temizlikçi robot</option><option value="mbot2-24" data-o="24">mBot2 · 24. Mini sumo</option></optgroup></select>
+      <a class="btn primary" id="mb-indir" href="mblock/proje/mbot-01.mblock" download>Projeyi indir</a>
+      <a class="btn" id="mb-oturum" href="mbot-1.html">Oturuma git</a></div>
+    <ol class="mb-adim"><li>Projeyi indir.</li><li>Aşağıdaki mBlock'ta <b>Dosya → Bilgisayarınızdan açın</b> de, indirdiğin dosyayı seç.</li>
+      <li>Robotu kabloyla tak, <b>Serial</b> ile bağlan, <b>Yükle</b>'ye bas.</li></ol>
+  </section>
+  <div id="mb-wrap" class="tw-wrap">
+    <div class="tw-fullbar"><b>mBlock</b><button class="btn" type="button" id="mb-tam2">Tam ekrandan çık</button></div>
+    <iframe id="mb-frame" class="tw-frame blok-frame" title="mBlock blok kodlama programı" allow="serial; bluetooth; usb; hid; fullscreen; clipboard-read; clipboard-write; microphone; camera"></iframe>
+    <p id="mb-yok" class="mb-yok" hidden>mBlock internetten açılır, şu an bağlantı yok. Projeyi yine indirebilir, bilgisayarda kurulu mBlock 5 ile açabilirsin.</p>
+  </div>
+  <div class="mb-ust mb-alt"><button class="btn" type="button" id="mb-tam">Tam ekran</button>
+    <a class="btn" href="https://ide.mblock.cc" target="_blank" rel="noopener">Yeni sekmede aç ↗</a>
+    <a class="btn" href="mbot-rehber.html">Robot rehberi</a></div>
+  <p class="note">Robot burada bağlanmazsa mBlock'u yeni sekmede aç. İşini bitirince mBlock'ta <b>Dosya → Bilgisayarınıza kaydedin</b> ile sakla; bu sayfa çalışmanı saklamaz.</p>
+  <p class="note">mBlock, Makeblock firmasının programıdır ve kendi sitesinden açılır. <a href="lisanslar.html#mblock">Kaynak bilgisi</a></p>
+</main>
+<footer class="foot">
+  <span class="fsub">Ders Atölyesi · <a href="lisanslar.html">Lisanslar</a></span>
+</footer>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=bf954a95"></script>
+<script>initTeacherBar();</script>
+<script src="js/robot.js?v=6e34019d"></script>
+</body>
+</html>

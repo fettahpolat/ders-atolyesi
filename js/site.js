@@ -378,6 +378,8 @@ function daDersAcik(K, d, secili) {
   if (!tur) return !(DA_DERS_TUR && typeof d === 'string' && daOzelDers(d) && DA_DERS_TUR[d] === undefined);
   return K.liste.some(function (k) { return (!secili || !K.id || k.id === K.id) && (k.tur === tur || ['bilgi_evi', 'cocuk_universitesi'].indexOf(k.tur) < 0); });
 }
+/* Ortak ders (mBot, 6.49): kurum türü boş yazılan derleme dersi. Her kurumun öğretmeni ve başka derse kayıtlı öğrenciler de açar. */
+function daOrtakDers(kod) { var km = window.DA_DERS_KURUM || {}; return Object.prototype.hasOwnProperty.call(km, kod) && !km[kod]; }
 function daDersKapaliYazi(kod) {
   return 'Bu bir ' + (KURUM_TUR[daDersTuru(kod)] || 'başka kurum') + ' dersi. Sen yalnız ders verdiğin kurumun derslerini görürsün.';
 }
@@ -422,11 +424,12 @@ function daMufredatKapisi(tur) {
       /* Öğrenci yalnız kendisine tanımlı dersi görür (2026-12-20): aynı kurumun öbür dersleri de gizlenir */
       ic.querySelectorAll('.cgroup').forEach(function (g) {
         var kartlar = g.querySelectorAll('.cards > *');
-        kartlar.forEach(function (c) { c.hidden = c.dataset.ders !== o.ders; });
+        var ortak = 0; // herkese açık ders kendi dersinin yanında durur
+        kartlar.forEach(function (c) { var ac = daOrtakDers(c.dataset.ders); if (ac) ortak++; c.hidden = c.dataset.ders !== o.ders && !ac; });
         var benim = !!g.querySelector('.cards > [data-ders="' + o.ders + '"]');
-        g.hidden = !benim;
+        g.hidden = !benim && !ortak;
         var say = g.querySelector('.cghead > span:not(.cgbtns)');
-        if (benim && say) say.textContent = 'Dersin';
+        if (say) say.textContent = benim ? 'Dersin' : 'Herkese açık ders';
       });
       daHaftaOgrenci(o, ic.querySelector('section.week'));
       ic.querySelectorAll('.tonly-ana').forEach(function (x) { x.hidden = true; });
@@ -437,6 +440,7 @@ function daMufredatKapisi(tur) {
       kapi.hidden = false; ic.hidden = false;
       return;
     }
+    if (daOrtakDers(ic.dataset.ders) && ic.dataset.ders !== o.ders) { ac(); return; }
     if (ic.dataset.ders === o.ders) { ac(); daHaftaOgrenci(o, ic.querySelector('.whaftam')); return; }
     bas.textContent = 'Bu ders senin dersin değil';
     msj.textContent = 'Kendi derslerini ana sayfada ya da portfolyonda bulabilirsin.';
@@ -1254,7 +1258,7 @@ function daDersKilidi() {
     if (daGorunumAktif()) return true;
     if (ogtKapali) return false;
     var o = null; try { o = localStorage.getItem('da_ogr_token') ? JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null') : null; } catch (e) {}
-    return !o || !o.ders || o.ders === ders || daPersonelGibi();
+    return !o || !o.ders || o.ders === ders || daOrtakDers(ders) || daPersonelGibi();
   }
   function uygula() {
     var k = document.getElementById('ders-kilit');
