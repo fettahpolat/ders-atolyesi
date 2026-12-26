@@ -15,7 +15,7 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   await gordu(ogr, ...yazi('Sınıfının dünyası açık'), 'öğrencide giriş kendiliğinden çıktı'); await foto(ogr, 'polatcraft-ogrenci-acik');
   await ogt.click('[data-is=ogt-gir]'); await ogr.click('[data-is=sinif][data-d="0"]');
   await gordu(ogt, hazir, null, 'öğretmenin dünyası yüklendi', 60000); await gordu(ogr, hazir, null, 'öğrencinin dünyası yüklendi', 60000);
-  await gordu(ogt, ...yazi(ad), 'öğretmen öğrencinin adını dünyada görüyor');
+  await gordu(ogt, ad => Object.values(DA_PC.kisiler).some(k => k.ad === ad), ad, 'öğretmen öğrenciyi adıyla dünyada görüyor');
   await gordu(ogt, () => /2 kişi/.test(document.querySelector('.pc-bilgi').innerText), null, 'içerideki sayı doğru');
   // öğrenci yapar, öğretmen görür; öğretmen kırar, öğrenci görür
   const y = await ogr.evaluate(() => { DA_PC.saatSabit = 300; const y = DA_PC.M.ur.yuzey(24, 24) + 1; DA_PC.git({ x: 21, y: y + 2, z: 27, yon: -0.7 }); return y; });

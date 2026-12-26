@@ -155,7 +155,7 @@ declare o public.pc_oyun; d public.pc_dunya; k public.pc_kisi; v_gor text := lef
 begin
   if p_no is null or p_no not between 0 and 4 then raise exception 'Böyle bir dünya yok.'; end if;
   select * into o from public.pc_oyun where id = p_oyun;
-  if o.bitis < now() then raise exception 'Dünya şu an kapalı.'; end if;
+  if o.bitis <= now() then raise exception 'Dünya şu an kapalı.'; end if;
   d := public.pc_dunyasi(p_oyun, p_no);
   perform pg_advisory_xact_lock(8265, p_oyun);           -- oyuncu numaraları çakışmasın
   if (select count(*) from public.pc_kisi where oyun_id = p_oyun and kisi <> p_kisi and son > now() - interval '15 seconds') >= 40 then raise exception 'Dünya dolu (40 kişi).'; end if;
@@ -194,7 +194,7 @@ declare o public.pc_oyun; k public.pc_kisi; d public.pc_dunya; v_ret int[] := '{
   v_x int; v_z int; v_kac int; v_yuk int;
 begin
   select * into o from public.pc_oyun where id = p_oyun;
-  if o.id is null or o.bitis < now() then return jsonb_build_object('kapali', true); end if;
+  if o.id is null or o.bitis <= now() then return jsonb_build_object('kapali', true); end if;
   select * into k from public.pc_kisi where oyun_id = p_oyun and kisi = p_kisi;
   if k.no is null then return jsonb_build_object('gir', true); end if;
   select * into d from public.pc_dunya where oyun_id = p_oyun and no = k.dunya;
