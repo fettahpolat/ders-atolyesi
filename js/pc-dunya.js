@@ -66,7 +66,7 @@ var PC = (function () {
   blok(63, 'saman', 'Saman', 'k', 'saman', 0, 0, 0, 'yapi');
   blok(64, 'cakil', 'Çakıl', 'k', 'cakil', 0, 0, 0, 'yapi');
   blok(65, 'disko', 'Renkli ışık', 'k', 'disko', 0, 0, 14, 'isik');
-  /* ---------- Ev eşyası: 66-202. Numara = ilk numara + yön (0-3) + durum. Yön 0'da ön yüz +z'ye bakar; koyan kişi -z'ye bakıyordur.
+  /* ---------- Ev eşyası: 66-203. Numara = ilk numara + yön (0-3) + durum. Yön 0'da ön yüz +z'ye bakar; koyan kişi -z'ye bakıyordur.
      Numaralar kayıtlı dünyalarda durur: değiştirme, sona ekle. Sunucudaki pc_blok_olur, pc_cevrilir, pc_kap_mi (SQL 66) ile aynı olmalı. */
   var ES = {}; // tür → {ilk, son}
   function esya(ilk, n, kod, ad, tur, doku, grup, isik) {
@@ -88,8 +88,8 @@ var PC = (function () {
   esya(164, 8, 'ocak', 'Ocak', 'ocak', 'metal', 'mutfak', yanik); esya(172, 4, 'tezgah', 'Tezgâh', 'tezgah', 'mermer', 'mutfak'); esya(176, 4, 'lavabo', 'Lavabo', 'lavabo', 'mermer', 'mutfak');
   esya(180, 4, 'buzdolabi', 'Buzdolabı', 'buzdolabi', 'dolap_b', 'mutfak'); esya(184, 8, 'tv', 'Televizyon', 'tv', 'r_siyah', 'ev', yanik);
   esya(192, 1, 'pizza', 'Pizza', 'yemek', 'pizza', 'mutfak'); esya(193, 1, 'pasta', 'Pasta', 'yemek', 'pasta_ust', 'mutfak'); esya(194, 1, 'corba', 'Çorba', 'yemek', 'corba', 'mutfak'); esya(195, 1, 'meyve', 'Meyve tabağı', 'yemek', 'r_kirmizi', 'mutfak'); esya(196, 1, 'ekmek', 'Ekmek', 'yemek', 'ekmek', 'mutfak');
-  esya(197, 1, 'caydanlik', 'Çaydanlık', 'caydanlik', 'metal', 'mutfak'); esya(198, 1, 'lamba', 'Ayaklı lamba', 'lamba', 'abajur', 'ev', 14); esya(199, 4, 'ust_dolap', 'Üst dolap', 'ustdolap', 'dolap_b', 'mutfak');
-  var SONB = 202;
+  esya(197, 1, 'caydanlik', 'Çaydanlık', 'caydanlik', 'metal', 'mutfak'); esya(198, 1, 'lamba', 'Ayaklı lamba', 'lamba', 'abajur', 'ev', 14); esya(199, 4, 'ust_dolap', 'Üst dolap', 'ustdolap', 'dolap_b', 'mutfak'); esya(203, 1, 'tencere', 'Tencere', 'tencere', 'r_kirmizi', 'mutfak');
+  var SONB = 203;
   /* Elde tutulan eşya: dünyaya konmaz, sandıkta durur. */
   var E = {};
   [['kazma', 'Kazma', 'Bir vuruşta 3×3 blok kırar.'], ['firca', 'Boya fırçası', 'Sağ tıkla: bloğun rengini değiştirir.'], ['durbun', 'Dürbün', 'Sağ tıkla: uzağı yakın gösterir.'], ['balon', 'Balon', 'Elindeyken yavaş düşersin.'], ['para', 'Altın para', ''], ['mucevher', 'Mücevher', ''], ['anahtar', 'Anahtar', ''], ['kitap', 'Kitap', ''], ['ayi', 'Oyuncak ayı', ''], ['kupa', 'Kupa', '']]
@@ -102,7 +102,7 @@ var PC = (function () {
   function ustParca(b, kom) { var n = 0; while (n < 12 && ayniTur(kom(0, -1 - n, 0), B[b].es) && B[kom(0, -1 - n, 0)].ana === B[b].ana) n++; return n % 2 === 1; } // iki blok boyundaki eşyanın üstü mü
   var MODEL = {
     kapi: function (b, kom) { var h = B[b].h, ad = (B[b].ana === 82 ? 'kapim_' : 'kapi_') + (ustParca(b, kom) ? 'ust' : 'alt'), t = B[b].d[0]; return h & 4 ? (h & 8 ? [[13, 0, 0, 16, 16, 16, t, { 0: ad, 1: ad }]] : [[0, 0, 0, 3, 16, 16, t, { 0: ad, 1: ad }]]) : [[0, 0, 13, 16, 16, 16, t, { 4: ad, 5: ad }]]; },
-    sandik: function () { return [[1, 0, 1, 15, 9, 15, 'sandik'], [1, 9, 1, 15, 14, 15, 'sandik', { 2: 'sandik_ust' }], [0, 8, 0, 16, 10, 16, 'r_kahve'], [6, 6, 15, 10, 12, 17, 'r_sari']]; },
+    sandik: function () { return [[1, 0, 1, 15, 8, 15, 'sandik'], [1, 10, 1, 15, 14, 15, 'sandik', { 2: 'sandik_ust' }], [0, 8, 0, 16, 10, 15, 'r_kahve'], [6, 6, 15, 10, 12, 16, 'r_sari']]; },
     basamak: function (b) { var t = B[b].d[0]; return [[0, 0, 0, 16, 8, 16, t], [0, 8, 0, 16, 16, 8, t]]; },
     yarim: function (b) { return [[0, 0, 0, 16, 8, 16, B[b].d[0]]]; },
     cit: function (b, kom) { var l = [[6, 0, 6, 10, 16, 10, 'govde']]; [[1, 0, [10, 16]], [-1, 0, [0, 6]], [0, 1, [10, 16]], [0, -1, [0, 6]]].forEach(function (k) { var n = kom(k[0], 0, k[1]); if (!(T[n] === 1 || ayniTur(n, 'cit') || ayniTur(n, 'citkapi'))) return; [[5, 8], [11, 14]].forEach(function (y) { l.push(k[0] ? [k[2][0], y[0], 7, k[2][1], y[1], 9, 'tahta'] : [7, y[0], k[2][0], 9, y[1], k[2][1], 'tahta']); }); }); return l; },
@@ -130,6 +130,7 @@ var PC = (function () {
       return [[2, 0, 3, 14, 1, 13, 'tahta'], [3, 1, 5, 13, 6, 11, 'ekmek']];
     },
     caydanlik: function () { return [[4, 0, 4, 12, 5, 12, 'metal'], [5, 5, 5, 11, 9, 11, 'metal'], [7, 9, 7, 9, 10, 9, 'r_siyah'], [12, 3, 7, 14, 5, 9, 'metal'], [13, 5, 7, 14, 6, 9, 'metal'], [2, 1, 7, 4, 4, 9, 'r_siyah'], [3, 6, 7, 5, 8, 9, 'r_siyah']]; },
+    tencere: function () { return [[4, 0, 4, 12, 6, 12, 'r_kirmizi'], [3, 6, 3, 13, 7, 13, 'metal'], [7, 7, 7, 9, 9, 9, 'r_siyah'], [2, 4, 6, 4, 5, 10, 'r_siyah'], [12, 4, 6, 14, 5, 10, 'r_siyah']]; },
     lamba: function () { return [[4, 0, 4, 12, 1, 12, 'metal'], [7, 1, 7, 9, 9, 9, 'metal'], [3, 8, 3, 13, 16, 13, 'abajur']]; },
     ustdolap: function () { return [[0, 2, 0, 16, 16, 8, 'dolap_b', { 4: 'dolap_on' }]]; }
   };
@@ -147,7 +148,7 @@ var PC = (function () {
     var e = B[b], h = e.h, l;
     if (e.es === 'kapi' || e.es === 'basamak' || e.es === 'yarim') return model(b, kom); if (e.es === 'mesale' || e.es === 'merdiven' || e.es === 'hali' || (e.es === 'citkapi' && h & 4)) return null;
     if (e.es === 'cit') return model(b, kom).map(function (k) { return [k[0], 0, k[2], k[3], 24, k[5]]; });
-    l = { citkapi: [0, 0, 6, 16, 24, 10], sandik: [1, 0, 1, 15, 14, 15], sandalye: [3, 0, 3, 13, 9, 13], yatak: [0, 0, 0, 16, 9, 16], bilgisayar: [1, 0, 4, 15, 14, 9], saksi: [4, 0, 4, 12, 16, 12], koltuk: [0, 0, 1, 16, 9, 15], buzdolabi: [1, 0, 1, 15, 16, 15], tv: [0, 0, 6, 16, 14, 10], yemek: [2, 0, 2, 14, 5, 14], caydanlik: [4, 0, 4, 12, 9, 12], lamba: [4, 0, 4, 12, 16, 12], ustdolap: [0, 2, 0, 16, 16, 8] }[e.es] || [0, 0, 0, 16, 16, 16];
+    l = { citkapi: [0, 0, 6, 16, 24, 10], sandik: [1, 0, 1, 15, 14, 15], sandalye: [3, 0, 3, 13, 9, 13], yatak: [0, 0, 0, 16, 9, 16], bilgisayar: [1, 0, 4, 15, 14, 9], saksi: [4, 0, 4, 12, 16, 12], koltuk: [0, 0, 1, 16, 9, 15], buzdolabi: [1, 0, 1, 15, 16, 15], tv: [0, 0, 6, 16, 14, 10], yemek: [2, 0, 2, 14, 5, 14], caydanlik: [4, 0, 4, 12, 9, 12], tencere: [3, 0, 3, 13, 7, 13], lamba: [4, 0, 4, 12, 16, 12], ustdolap: [0, 2, 0, 16, 16, 8] }[e.es] || [0, 0, 0, 16, 16, 16];
     return dondur([l], yonu(b));
   }
   /* Çantadaki resim ve eldeki görünüş: iki blokluk eşya bir arada. Kutular 0-16 dışına taşabilir. */

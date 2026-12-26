@@ -309,7 +309,7 @@ function initPolatcraft() {
       if (e === 'yemek') { O.guc = Date.now() + 20000; [0, 0.13, 0.26].forEach(function (t) { setTimeout(function () { hisir(900, 0.07, 0.25); }, t * 1000); }); nota(784, 0.42, 0.2, 0.08); return haber('Afiyet olsun! 20 saniye daha hızlı koşar, daha yükseğe zıplarsın.', 4); }
     }
     function dusenler(x, y, z, l) { // altı ya da arkası boşalan küçük eşya da kalkar
-      var u = M.blok(x, y + 1, z), e = tur8(u); if (PC.T[u] === 5 && u !== 41 || (e && /^(yemek|caydanlik|saksi|hali)$/.test(e)) || (e === 'mesale' && !PC.B[u].h)) l.push(x, y + 1, z, 0);
+      var u = M.blok(x, y + 1, z), e = tur8(u); if (PC.T[u] === 5 && u !== 41 || (e && /^(yemek|caydanlik|tencere|saksi|hali)$/.test(e)) || (e === 'mesale' && !PC.B[u].h)) l.push(x, y + 1, z, 0);
       for (var d = 0; d < 4; d++) { var v = PC.donV(0, 1, d), n = M.blok(x + v[0], y, z + v[1]), t = tur8(n); if ((t === 'merdiven' || (t === 'mesale' && PC.B[n].h)) && PC.yonu(n) === d) l.push(x + v[0], y, z + v[1], 0); }
     }
     function kir(h) {
@@ -338,11 +338,11 @@ function initPolatcraft() {
         var dv = -1; for (var i = 0; i < 4; i++) { var v = PC.donV(0, -1, i); if (h.n[1] === 0 ? v[0] === -h.n[0] && v[1] === -h.n[2] : i === d) dv = i; } var a = PC.donV(0, -1, dv), duvar = dv >= 0 && PC.dolu(M.blok(x + a[0], y, z + a[1]));
         if (e === 'mesale' && (h.n[1] !== 0 || !duvar)) return destek ? [x, y, z, b] : 'Meşale yere ya da duvara konur.'; if (!duvar) return e === 'merdiven' ? 'El merdiveni duvara asılır.' : e === 'ustdolap' ? 'Üst dolap duvara asılır.' : 'Meşale yere ya da duvara konur.'; return [x, y, z, b + dv + (e === 'mesale' ? 1 : 0)];
       }
-      if (/^(kapi|yatak|hali|yemek|caydanlik|saksi|bilgisayar|tv|lamba|sandalye|masa|buzdolabi)$/.test(e) && !destek) return 'Altında sağlam bir yer olmalı.';
+      if (/^(kapi|yatak|hali|yemek|caydanlik|tencere|saksi|bilgisayar|tv|lamba|sandalye|masa|buzdolabi)$/.test(e) && !destek) return 'Altında sağlam bir yer olmalı.';
       if (e === 'kapi') { if (!bos(x, y + 1, z)) return 'Kapı iki blok yüksek, üstü dolu.'; var s = PC.donV(-1, 0, d), n = M.blok(x + s[0], y, z + s[1]), t = b + d + (PC.T[n] === 8 && PC.B[n].es === 'kapi' && (PC.B[n].h & 11) === d ? 8 : 0); return [x, y, z, t, x, y + 1, z, t]; }
       if (e === 'buzdolabi') return bos(x, y + 1, z) ? [x, y, z, b + d, x, y + 1, z, b + d] : 'Buzdolabı iki blok yüksek, üstü dolu.';
       if (e === 'yatak') { var q_ = PC.donV(0, -1, d), X = x + q_[0], Z = z + q_[1]; return bos(X, y, Z) && !korunur(X, Z) ? [x, y, z, b + d, X, y, Z, b + d + 4] : 'Yatak iki blok uzun, önü dolu.'; }
-      return [x, y, z, /^(cit|masa|hali|yemek|caydanlik|saksi|lamba|yarim)$/.test(e) ? b : b + d];
+      return [x, y, z, /^(cit|masa|hali|yemek|caydanlik|tencere|saksi|lamba|yarim)$/.test(e) ? b : b + d];
     }
     function koy(h, tekrar) {
       O.elt = 0; var a = hayvanSec(h); if (a) return sev(a); var b = CUBUK[sec]; if (h && h.b === 41) return yildizAl(h);
