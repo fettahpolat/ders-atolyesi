@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derse gir · Ders Atölyesi</title>
+<link rel="icon" href="/assets/logo/ders-atolyesi-32.png">
+<style>
+:root{--m:#0b4a8f;--k:#0f1b2d;--s:#51607a;--c:#d9e0ea}*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--k);background:#eef3f9}
+h1,h2{line-height:1.2;margin:0}button,.d{font:inherit;font-weight:600;min-height:46px;padding:10px 20px;border:1px solid var(--c);border-radius:10px;background:#fff;color:var(--k);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.d:hover{border-color:var(--m)}.a{background:var(--m);border-color:var(--m);color:#fff}:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}[hidden]{display:none!important}
+body{min-height:100vh;display:grid;place-items:center;padding:16px}
+form{width:min(440px,100%);background:#fff;border-radius:20px;padding:34px 28px;box-shadow:0 20px 60px rgba(15,27,45,.13);text-align:center}
+img{height:70px}h1{font-size:30px;margin:12px 0 4px}p{color:var(--s);margin:0 0 20px}
+label{display:block;text-align:left;font-weight:600;margin-bottom:6px}input{width:100%;font:inherit;font-size:21px;padding:13px 16px;border:2px solid var(--c);border-radius:12px}
+button{width:100%;justify-content:center;font-size:20px;min-height:56px;margin-top:16px}#h{color:#b91c1c;font-weight:600;margin:12px 0 0}
+</style>
+</head>
+<body>
+<form>
+  <img src="/assets/logo/ders-atolyesi-180.png" alt="">
+  <h1>Hoş geldin!</h1>
+  <p>Adını yaz, ders atölyesine gir.</p>
+  <label for="ad">Adın ve soyadın</label>
+  <input id="ad" maxlength="40" autocomplete="off" autofocus required>
+  <button class="a">Gir</button>
+  <p id="h" role="alert" hidden></p>
+</form>
+<script>
+document.querySelector('form').addEventListener('submit', function (e) {
+  e.preventDefault(); var h = document.getElementById('h'), b = this.querySelector('button'); b.disabled = true; h.hidden = true;
+  fetch('/yerel/gir', { method: 'POST', body: JSON.stringify({ Ad: document.getElementById('ad').value }) }).then(function (r) { return r.json(); }).then(function (r) {
+    if (r.error) throw new Error(r.error);
+    var g = new URLSearchParams(location.search).get('git') || ''; location.href = '/' + (/^[a-z0-9-]+\.html$/.test(g) ? g : 'index.html');
+  }).catch(function (x) { b.disabled = false; h.hidden = false; h.textContent = x.message === 'Adını yaz.' ? x.message : 'Bağlanılamadı. Öğretmenine haber ver.'; });
+});
+</script>
+</body>
+</html>

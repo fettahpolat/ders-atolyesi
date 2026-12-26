@@ -12,12 +12,26 @@
   function oku(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function el(id) { return document.getElementById(id); }
   function adres(kod, sube) { return daKok() + daTahta(kod, sube).replace(/&amp;/g, '&'); }
-  function rpc(ad, arg) { return daSupa().then(function (s) { return s.rpc(ad, arg); }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
+  /* Yerel sınıf (6.51): aynı sorular öğretmenin bilgisayarındaki programa gider (yerel/ders.go); haber EventSource ile gelir */
+  var YEREL = daYerel();
+  function yerelRpc(ad, arg) {
+    return fetch('/yerel/rpc/' + ad, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Yerel': '1' }, body: JSON.stringify(arg) }).then(function (r) { return r.json(); })
+      .then(function (r) { if (r.error) throw new Error(r.error); return r.data; });
+  }
+  function rpc(ad, arg) { if (YEREL) return yerelRpc(ad, arg); return daSupa().then(function (s) { return s.rpc(ad, arg); }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
   /* SQL 60 canlıda değilse işlev bulunamaz */
   function yokMu(e) { return !!e && (e.code === 'PGRST202' || /could not find the function|does not exist/i.test(e.message || '')); }
 
   function kanalAc(sube, olay, is, durum) {
-    if (KAN && KAN.sube === sube) return; kanalKapat(); if (!window.supabase) return;
+    if (KAN && KAN.sube === sube) return; kanalKapat();
+    if (YEREL) {
+      var y = KAN = { sube: sube, acik: false }, es0 = y.es = new EventSource('/yerel/olay');
+      var hal = function (a) { if (KAN === y && y.acik !== a) { y.acik = a; durum(a); } };
+      es0.onopen = function () { hal(true); }; es0.onerror = function () { hal(false); };
+      es0.addEventListener(olay, function () { if (KAN === y) is(); });
+      return;
+    }
+    if (!window.supabase) return;
     /* Kanal ayrı ve oturumsuz istemciyle açılır: kişinin oturum anahtarı yenilenirken ya da süresi dolunca ders kopmaz */
     try { KC = KC || window.supabase.createClient(DA_AYAR.url, DA_AYAR.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'da-canli-kanal' } }); } catch (e) { return; }
     var k = KAN = { sube: sube, acik: false };
@@ -25,8 +39,8 @@
     k.c.on('broadcast', { event: olay }, function () { if (KAN === k) is(); })
       .subscribe(function (st) { if (KAN !== k) return; var es = k.acik; k.acik = st === 'SUBSCRIBED'; if (k.acik && k.bekleyen) { haber(k.bekleyen); k.bekleyen = ''; } if (es !== k.acik) durum(k.acik); });
   }
-  function kanalKapat() { if (KAN) { var c = KAN.c; KAN = null; try { KC.removeChannel(c); } catch (e) {} } }
-  function haber(ad) { if (!KAN) return; if (KAN.acik) KAN.c.send({ type: 'broadcast', event: ad, payload: {} }); else KAN.bekleyen = ad; }
+  function kanalKapat() { if (KAN) { var c = KAN.c, e0 = KAN.es; KAN = null; if (e0) { e0.close(); return; } try { KC.removeChannel(c); } catch (e) {} } }
+  function haber(ad) { if (!KAN || YEREL) return; /* yerelde haberi program verir */ if (KAN.acik) KAN.c.send({ type: 'broadcast', event: ad, payload: {} }); else KAN.bekleyen = ad; }
 
   /* ================================================================ ÖĞRENCİ */
   function ogrenci() {
@@ -34,7 +48,7 @@
     var kat = null, cer = null, cerHazir = false, benim = Math.random().toString(36).slice(2), zd = null, kapananlar = [];
     var tamVar = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
 
-    function tok() { return oku('da_ogr_token'); }
+    function tok() { return YEREL ? 'yerel' : oku('da_ogr_token'); }
     function sahip() { return oku('da_canli_sekme') === benim; }
     function durumum() {
       if (!katildi) return null;
@@ -154,7 +168,7 @@
     window.addEventListener('pagehide', function () {
       if (!D || !katildi || !sahip() || !tok()) return;
 /* Sayfa kapanırken de giden tek yol; form biçimi ön izin isteği (CORS) doğurmaz. Ulaşmazsa 30 saniyede sunucu fark eder. */
-      try { navigator.sendBeacon(DA_AYAR.url + '/rest/v1/rpc/ogr_canli?apikey=' + encodeURIComponent(DA_AYAR.key), new URLSearchParams({ p_token: tok(), p_durum: 'kapatti' })); } catch (e) {}
+      try { navigator.sendBeacon(YEREL ? '/yerel/rpc/ogr_canli' : DA_AYAR.url + '/rest/v1/rpc/ogr_canli?apikey=' + encodeURIComponent(DA_AYAR.key), new URLSearchParams({ p_token: tok(), p_durum: 'kapatti' })); } catch (e) {}
       haber('d');
     });
     bak();
