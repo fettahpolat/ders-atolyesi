@@ -154,7 +154,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/58_toplanti_akisi.sql` | **Canlıda (2026-12-25).** `toplantilar`, `toplanti_kararlari` (yalnız RPC); `toplanti_listesi`, `toplanti_veri`, `toplanti_kaydet/sil`, `toplanti_karar_kaydet/sil`. Mevcut kayıtlara dokunmaz (6.45) |
 | `supabase/59_egitim_kurumlari.sql` | **Canlıda (2026-12-25).** `egitimler.belge` için `ucretli`; 7 kurumdan 29 eğitim (6.42). 57'den sonra |
 | `supabase/60_canli_ders.sql` | **Canlıda (2026-12-25).** Canlı ders (6.47): `canli_dersler`, `canli_katilim`, `ogt_canli_*`, `ogr_canli`, modül `canli_ders`. 49'dan sonra; sıra bağımlılığı yok |
+| `supabase/61_yarisma_istekleri.sql` | **Canlıda (2026-12-26).** Öğrencinin yarışmaları ve katılma isteği (6.52): `yarisma_istekleri`, `ogr_yarismalarim/iste/vazgec`, `ogt_yarisma_istekleri/istek_sayi/istek_yanit`, `ogt_ogrenci_yarismalar`, modül `yarisma_istek`. 51 ve 52'den sonra |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
+| `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
 | `js/egitim.js` | Ücretsiz eğitimler (`egitimler.html`): öğretmenlerin ortak bağlantı listesi (6.42) |
@@ -645,7 +647,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `60` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `61` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -2415,7 +2417,7 @@ verileceğini kendisi seçer; derleme hiçbir şubeye ve öğretmene bağlamaz.
   sınavı kutusunu kapatır: sınav soruları ve öğretmen notu henüz yazılmadı. Sorular yüklenince `sinav` satırı silinir.
 - **İki robot, iki kod**: mBot (mCore, Arduino C++) ile mBot2'nin (CyberPi, Python) kodu ayrıdır. Sayfada ikisi de durur;
   `html[data-robot]` seçilmeyeni gizler, seçim tarayıcıda kalır (`da_robot`). 1-17. oturumda bloklar, 18'den sonra metin önce açılır.
-- **Blok yazımı** (`mbot_data.py`): satır = girinti (2 boşluk) + tür harfi + metin. Görüntüsü gerçek mBlock'tan gelir (6.52). Adların
+- **Blok yazımı** (`mbot_data.py`): satır = girinti (2 boşluk) + tür harfi + metin. Görüntüsü gerçek mBlock'tan gelir (6.53). Adların
   sözlüğü `mbot-rehber.html`'dedir.
 - **Ortak ders**: `DA_DERS_KURUM`'da kurumu boş yazılan ders (`daOrtakDers`) iki kurum türünün öğretmenine ve hangi derse kayıtlı olursa olsun bütün
   öğrencilere açıktır; ana sayfada öğrencinin kendi dersinin yanında "Herkese açık ders" olarak durur. Hiçbir şubenin dersini değiştirmez.
@@ -2482,7 +2484,27 @@ Fettah'ın isteği: internet olmayan yerde de site kullanılsın, masaüstünde 
   geçti, dışarıya istek gitmedi; 40 öğrenci taklidi yetişti. Windows sürümü Wine'da denendi (kurulum, kısayol, kapatma, üstüne kurma).
   Gerçek Windows'ta, okul ağında ve güvenlik duvarıyla denenmedi.
 
-### 6.52 Gerçek mBlock blokları ve mBlock atölyesi (`mblock.html`, `mblock/`, 2026-12-26)
+### 6.52 Öğrencinin yarışmaları ve katılma isteği (61, `js/yarismalarim.js`, `js/yarisma-cocuk.js`, 2026-12-26)
+
+Fettah'ın isteği: şartını sağlayan öğrenciye yarışmalar kendiliğinden düşsün; öğrenci şartları, neden katılması gerektiğini ve ne kazanacağını
+kendisi okusun, katılma isteği göndersin; öğretmen sürekli tanıtım yapmasın, aynı soruları yanıtlamasın.
+
+- **Kime ne düşer** (`ycUygunlar`): katalogda `evet` ya da `sart`, sezonu bitmemiş ve `yrUygunMu` sonucu evet/belki olanlar. Öğretmenin takvimde
+  gizlediği yarışma (52) kendi şubelerinin öğrencilerine çıkmaz, isteği sunucu da reddeder. Doğum tarihi de sınıfı da yazılı olmayan öğrenci
+  sınıfını kendisi seçer (`da_yr_sinif`); bu sınıf istekte "kendi yazdığı" diye öğretmene gider, öğrenci kaydını değiştirmez.
+- **Anlatım** (`YC`, anahtar katalogdaki `kod`): ne yapılır, neden, kime göre, üç kazanç, adımlar, ödül, özel şart. Kataloğa `evet`/`sart` satır
+  eklenince buraya da yazılır; yazılmazsa alana göre genel anlatım (`YC_ALAN`) çıkar. Hazır sorular katalog alanlarından üretilir (`sss`).
+  Yanıtı olmayan soru `ogr_mesaj_gonder` ile öğretmene mesaj olur.
+- **İstek**: neden, kiminle, ailesine söyledi mi. En çok 5 bekleyen istek; yanıtlanmadan vazgeçilebilir; yanıtlanan istek 180 gün sonra (yeni sezon)
+  yeniden gönderilebilir. Metin 21'deki söz denetiminden geçer. İstek kayıt değildir, sayfada açıkça yazar.
+- **Öğretmen**: `yarismalar.html` başındaki "Öğrencilerin katılma istekleri" (yarışmaya göre gruplu), zilde "Yarışmaya katılma isteği" (yalnız kendi
+  şubeleri). Şubenin öğretmeni ya da tam yetkili yanıtlar; yanıt öğrenciye mesaj olarak da gider. Takım kurarken isteyenler listede önde çıkar.
+  İsteği, öğrenciyi zaten görebilen personel okur (`yarisma_ogrencim_mi`).
+- Portfolyonun "Derslerim" sekmesinde kısa kart (`yarismaKarti`); katalog ancak o zaman yüklenir. Öğrenci görünümünde (6.13) salt okunur.
+- SQL 61 canlı değilken ya da modül `yarisma_istek` kapalıyken kart, zil ve istek bölümü çıkmaz; sayfa durumu yazar.
+- Uygunluk sayfada hesaplanır (katalog veritabanında değildir); sunucu yalnız kodun biçimine, gizlemeye ve sınıra bakar. Son söz öğretmenindir.
+
+### 6.53 Gerçek mBlock blokları ve mBlock atölyesi (`mblock.html`, `mblock/`, 2026-12-26)
 
 Fettah'ın isteği: mBot dersinin blokları mBlock'takiyle birebir aynı görünsün, mBlock sitenin içinde açılsın, kodlar insin.
 
@@ -2608,7 +2630,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-26** · mBot dersi: bloklar gerçek mBlock görüntüsü, 52 `.mblock` dosyası iner, mBlock sitenin içinde açılır; her oturuma hatırla, tahmin et, hatayı bul ve
-  değerlendirme eklendi; ders bütün kurumların öğretmen ve öğrencilerine açık (Fettah'ın isteği; 6.49, 6.52, SQL yok). Gerçek robotta denenmedi.
+  değerlendirme eklendi; ders bütün kurumların öğretmen ve öğrencilerine açık (Fettah'ın isteği; 6.49, 6.53, SQL yok). Gerçek robotta denenmedi.
+- **2026-12-26** · Öğrenciye uygun yarışmalar düşer, anlatımını okur, katılma isteği gönderir; öğretmen Yarışmalar sayfasında yanıtlar (Fettah'ın isteği; 6.52). SQL 61 canlıda.
 - **2026-12-26** · Yerel sınıf programı: site öğretmenin bilgisayarından internetsiz açılır, canlı ders aynı ağda çalışır, internet gelince GitHub'dan güncellenir (Fettah'ın isteği; 6.51, SQL yok). Çevrim içi site değişmedi; gerçek Windows'ta denenmedi.
 - **2026-12-26** · Tasarım 13-16: Kahoot bağlantıları eklendi (Fettah'ın isteği; başlıklar Kahoot'tan doğrulandı, SQL yok). Veritabanındaki katalog kopyası (`oturumlar.icerik`) panel açılınca `katalog_esitle` ile kendiliğinden güncellenir (3.1).
 - **2026-12-26** · Masaüstü teması: ana sayfada simgeler, üst çubukta sayfa simgesi, telefonda alt çubuk, tek biçim sekmeler, emoji yerine çizgi simge (Fettah'ın isteği ve seçimi; 6.50, SQL yok). Menüde Yarışmalar kendi başlığına çıktı.

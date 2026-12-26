@@ -19,7 +19,7 @@ from mbot_kontrol import KONTROL
 ROBOT = [("mbot", "mBot", 1, 3, "ino", "Arduino C++ · mBot"), ("mbot2", "mBot2", 2, 4, "py", "Python · mBot2")]
 DERS = "mbot"
 METIN_BASI = 18  # bu oturumdan sonra metin kodu önce açılır
-MB = {}  # gerçek mBlock görüntülerinin ölçüsü ve özeti (6.52)
+MB = {}  # gerçek mBlock görüntülerinin ölçüsü ve özeti (6.53)
 for _r in ("mbot", "mbot2"):
     with open(os.path.join(M.KOK, "mblock", _r + ".json"), encoding="utf-8") as _f:
         MB[_r] = json.load(_f)
@@ -314,7 +314,7 @@ def rehber_html(baslik_html, foot):
 {foot}"""
 
 
-# ------------------------------------------------------------------ mBLOCK ATÖLYESİ (6.52)
+# ------------------------------------------------------------------ mBLOCK ATÖLYESİ (6.53)
 
 def mblock_html(baslik_html, foot):
     sec = ""

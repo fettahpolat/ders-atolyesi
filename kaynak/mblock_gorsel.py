@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gerçek mBlock'tan alınan ham blok görüntülerini sade SVG dosyalarına çevirir (uret.sh çağırır; docs/MIMARI.md 6.52).
+"""Gerçek mBlock'tan alınan ham blok görüntülerini sade SVG dosyalarına çevirir (uret.sh çağırır; docs/MIMARI.md 6.53).
 
 Çıktı: mblock/blok/<robot>-<no>.svg ve robot/mblock/<robot>.json (yazının özeti, blok sayısı, ölçü, mBlock'un ürettiği kod)."""
 import base64, json, os, re, sys

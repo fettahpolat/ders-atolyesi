@@ -41,7 +41,7 @@
   document.querySelectorAll('.rk, .rb-sec').forEach(function (x) {
     x.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
   });
-  /* mBlock atölyesi (mblock.html, 6.52): seçilen projeyi indirme bağlantısına yazar, gerçek mBlock'u çerçevede açar */
+  /* mBlock atölyesi (mblock.html, 6.53): seçilen projeyi indirme bağlantısına yazar, gerçek mBlock'u çerçevede açar */
   function atolye(sec) {
     var fr = document.getElementById('mb-frame'), w = document.getElementById('mb-wrap'), q = new URLSearchParams(location.search), rb = 'mbot';
     try { rb = localStorage.getItem('da_robot') || rb; } catch (e) {}

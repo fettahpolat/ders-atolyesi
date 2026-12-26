@@ -186,6 +186,7 @@
       if (ad === 'ogr_profilim') return sb.rpc('ogt_ogrenci_profilim', { p_ogrenci_id: g });
       if (ad === 'ogr_konularim') return sb.rpc('ogt_ogrenci_konularim', { p_ogrenci_id: g });
       if (ad === 'ogr_anlamalarim') return sb.rpc('ogt_ogrenci_anlama', { p_ogrenci: g });
+      if (ad === 'ogr_yarismalarim') return sb.rpc('ogt_ogrenci_yarismalar', { p_ogrenci_id: g });
       if (ad === 'ogr_sinavlarim') return sb.rpc('ogt_ogrenci_sinav', { p_ogrenci: g });
       return Promise.resolve({ data: null, error: new Error('Bu işlem öğrenci görünümünde yok.') });
     }
@@ -388,6 +389,27 @@
         }
         S.konuG.veri = r.data || {}; S.konuG.yuklendi = true; ciz();
       }).catch(function (er) { S.konuG.hata = hataMetni(er); S.konuG.yuklendi = true; ciz(); });
+    }
+    /* Sana uygun yarışmalar (61, MIMARI 6.52): sayı ve en yakın son gün; sayfası yarismalarim.html */
+    S.yarG = { kim: '', html: '' };
+    function yarismaGetir() {
+      function yukle(ad) { return new Promise(function (ok, no) { var el = document.createElement('script'); el.src = 'js/' + ad + '.js?g=' + daKurumGun(); el.onload = ok; el.onerror = no; document.head.appendChild(el); }); }
+      var B, kim = S.gorunum || S.token;
+      rpc('ogr_yarismalarim', { p_token: S.token }).then(function (r) {
+        B = r.error ? null : r.data; if (!B) return;
+        return (window.YR_KATALOG ? Promise.resolve() : yukle('yarisma-katalog')).then(function () { return typeof ycUygunlar === 'function' ? null : yukle('yarismalarim'); }).then(function () {
+          if (kim !== (S.gorunum || S.token)) return;
+          var l = ycUygunlar(B, 0), a = l.find(function (y) { return y._d.k === 'acik' && y._d.son; }), cv = B.istekler.filter(function (i) { return i.durum === 'onay'; }).length, bilgisiz = !B.dogum_tarihi && !B.okul_sinifi;
+          if (!l.length && !bilgisiz && !B.istekler.length) return;
+          S.yarG.html = '<section class="pkart yc-tanit"><div><h2>' + (bilgisiz ? 'Yarışmalara katılmak ister misin?' : l.length ? 'Sana uygun ' + l.length + ' yarışma var' : 'Yarışmaların') + '</h2><p>' +
+            (cv ? 'Kabul edilen isteğin var, bak. ' : '') + (bilgisiz ? 'Sınıfını seç, girebileceklerini gör.' : a ? 'En yakını: ' + hx(yrKisaAd(a)) + ', son gün ' + new Date(a._d.son + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) + '.' : 'İncele, sevdiğine katılma isteği gönder.') + '</p></div><a class="btn primary" href="yarismalarim.html">Yarışmalara bak</a></section>';
+          ciz();
+        });
+      }).catch(function () {});
+    }
+    function yarismaKarti() {
+      var kim = S.gorunum || S.token; if (S.yarG.kim !== kim) { S.yarG = { kim: kim, html: '' }; setTimeout(yarismaGetir, 0); }
+      return S.yarG.html;
     }
     function konuKarti() {
       if (S.konuG.yok) return '';
@@ -772,7 +794,7 @@
           '<td>' + (y.oturum_no ? 'Oturum ' + y.oturum_no + ': ' + hx(y.oturum_baslik || '') : '—') + '</td></tr>';
       }).join('');
 
-      return '<section class="pkart">' +
+      return yarismaKarti() + '<section class="pkart">' +
         '<h2>' + hx(P.ders.ad) + ' · Konu ve Kazanım Takibim</h2>' +
         '<p class="note">Her hafta dersi buradan açıp kodlarını ve dekorlarını indirebilir, bitirdiğin projeyi Atölye sekmesinden portfolyona kaydedebilirsin.</p>' +
         (rows ? '<div style="overflow-x:auto"><table class="ptab"><tr><th>#</th><th>Oturum</th><th>Durumum</th><th></th></tr>' + rows + '</table></div>'

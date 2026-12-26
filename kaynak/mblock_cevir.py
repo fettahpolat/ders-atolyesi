@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""mbot_data.py'deki blok yazısını gerçek mBlock 5 bloklarına çevirir (docs/MIMARI.md 6.52).
+"""mbot_data.py'deki blok yazısını gerçek mBlock 5 bloklarına çevirir (docs/MIMARI.md 6.53).
 
 Çıktı: her program için blok ağacı: {op, f: alanlar, v: girdiler, s: içindeki bloklar}. Ağacı robot/mblock/uret.js gerçek mBlock'un
 içinde kurar; oradan .mblock dosyası ve blokların görüntüsü alınır. Tanınmayan bir satır hata verir.

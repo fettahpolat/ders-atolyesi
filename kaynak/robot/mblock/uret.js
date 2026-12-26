@@ -1,5 +1,5 @@
 /* Derslerin blok programlarını gerçek mBlock 5'in (ide.mblock.cc) içinde kurar; her program için .mblock dosyasını ve blokların
-   görüntüsünü (SVG) alır. Yalnız blok yazısı değişince çalıştırılır (docs/MIMARI.md 6.52), internet ister:
+   görüntüsünü (SVG) alır. Yalnız blok yazısı değişince çalıştırılır (docs/MIMARI.md 6.53), internet ister:
      bash kaynak/robot/mblock/uret.sh
    Çıktı: mblock/proje/<robot>-<no>.mblock ve ham görüntüler (mblock_gorsel.py bunları mblock/blok/*.svg yapar) */
 const fs = require('fs'), path = require('path');
