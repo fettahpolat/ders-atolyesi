@@ -156,7 +156,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/60_canli_ders.sql` | **Canlıda (2026-12-25).** Canlı ders (6.47): `canli_dersler`, `canli_katilim`, `ogt_canli_*`, `ogr_canli`, modül `canli_ders`. 49'dan sonra; sıra bağımlılığı yok |
 | `supabase/61_yarisma_istekleri.sql` | **Canlıda (2026-12-26).** Öğrencinin yarışmaları ve katılma isteği (6.52): `yarisma_istekleri`, `ogr_yarismalarim/iste/vazgec`, `ogt_yarisma_istekleri/istek_sayi/istek_yanit`, `ogt_ogrenci_yarismalar`, modül `yarisma_istek`. 51 ve 52'den sonra |
 | `supabase/62_satranc_ogretmen.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğretmen kendi öğrencisiyle satranç oynar (6.44): `satranc_oyunlari.ogretmen_id`, `satranc_ogretmen_salon`, `ogt_satranc_salon/davet/vazgec/hamle/islem`; 49'un `ogr_satranc_*`, `ogt_satranc*`, `ogr_nabiz` işlevlerini yeniler. 49 yeniden çalışırsa ardından 62 de çalışmalı |
-| `supabase/63_sohbet_gruplari.sql` | **Yazıldı, canlıda değil.** Öğrencinin kendi sohbet grubu (6.55): `sohbet_gruplari`, `sohbet_grup_uyeleri`, `grup_mesajlari`, `ogr_grup*`, `ogt_sohbet_gruplar`, `ogt_grup_*`; `ogr_arkadas_okunmamis`, `zb_arkadas_subeler`, `zb_mesaj_engelleri` genişler. 24, 29 ya da 47 yeniden çalışırsa ardından bu da çalışmalı |
+| `supabase/63_sohbet_gruplari.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğrencinin kendi sohbet grubu (6.55): `sohbet_gruplari`, `sohbet_grup_uyeleri`, `grup_mesajlari`, `ogr_grup*`, `ogt_sohbet_gruplar`, `ogt_grup_*`; `ogr_arkadas_okunmamis`, `zb_arkadas_subeler`, `zb_mesaj_engelleri` genişler. 24, 29 ya da 47 yeniden çalışırsa ardından bu da çalışmalı |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -679,6 +679,8 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 dosyayla (`31_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
+
+63 canlıda (2026-12-26 14:00 UTC civarı, Fettah'ın onayıyla, "Grupları canlıya al"). Kontrol: 21 işlevin gövdesi ve yetkisi yereldekiyle aynı (md5); üç tabloya anon ve authenticated doğrudan erişemez, RLS açık; 180 öğrenci, 11 şube, 728 arkadaş mesajı, 242 öğretmen mesajı aynen. Geri alınan denemede davetli ve üye olmayan öğrenci grubu okuyamadı, başka şubenin öğrencisine boş liste geldi, öğretmen grubu ve yalnız bildirilen mesajı gördü, grubu kapattı; deneme verisi kalmadı.
 
 ### 5.5 Akademik takvim çekirdeği (13)
 
@@ -2683,7 +2685,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-26** · Öğrenci sınıf arkadaşlarıyla kendi sohbet grubunu kurar; grubu yalnız üyeleri görür (Fettah'ın isteği; 6.55, `supabase/63_sohbet_gruplari.sql`, `js/grup.js`; canlıda değil). Yerelde 66 veritabanı denemesi geçti.
+- **2026-12-26** · Öğrenci sınıf arkadaşlarıyla kendi sohbet grubunu kurar; grubu yalnız üyeleri görür (Fettah'ın isteği; 6.55, `supabase/63_sohbet_gruplari.sql`, `js/grup.js`; canlıda). Yerelde 66 veritabanı denemesi, canlıda geri alınan deneme geçti; gerçek öğrenci girişiyle denenmedi.
 - **2026-12-26** · Paneldeki "Dikkat edilecekler" öğretmende yalnız seçili kurumun şubelerinden gelir, sayısı da öyle (Fettah'ın isteği; 6.1, 6.35, SQL yok). Yönetim rollerinde değişmedi.
 - **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıda).
 - **2026-12-26** · Öğrenci talepleri ayrı sayfada (`talepler.html`) ve sol menüde; yalnız seçili kurumun öğrencileri, bekleyen sayısı düğmede (Fettah'ın isteği; 6.54, SQL yok).
