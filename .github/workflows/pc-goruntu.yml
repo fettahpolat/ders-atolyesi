@@ -10,7 +10,7 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    strategy: {fail-fast: false, matrix: {is: [senaryo, galeri, esya]}}
+    strategy: {fail-fast: false, matrix: {is: [gorev]}}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
