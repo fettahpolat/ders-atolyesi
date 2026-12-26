@@ -76,11 +76,17 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 - WebGL'li sayfa (PolatCraft, 6.58) robotta yazılımla çizilir, yavaştır: `tarayici.js` ve `gercek.js` bunun için `swiftshader` ile açılır; hız ölçüsü sayılmaz. Scratch ve mBlock ekranı da bu yüzden ağırlaşır; ekran görüntüsünün süre sınırı 30 saniyedir (7 saniye yetmedi).
 - WebGL'i `loseContext()` ile bırakmak da `webglcontextlost` olayını yollar. Kendi kapattığımız işaretlenmezse "ekran kartı durdu" sanılıp sayfa yeniden açılır (PolatCraft'tan çıkılamıyordu). Kapanma denemesi 1 saniye sonra bir daha bakmalı; eski deneme hemen yeniden girdiği için yakalamamıştı.
+- Aynı işi başka bir oturum da yapıyor olabilir (PolatCraft'ın kapısı iki yerde yazıldı, SQL 66 iki kez kullanıldı): işe başlarken ve PR açmadan önce açık PR'lara ve canlıdaki `list_migrations`'a bak.
 - Çok kişinin sürekli veri yolladığı iş Realtime ile yapılmaz (ücretsizde saniyede 100 mesaj, her alıcı ayrı sayılır); saniyede tek toplu RPC yeter (6.58).
+
+- Rastgele kurulan bir görev her kurulumda **bitirilebilir** mi, Node'da çok tohumla ölç. Yağmur Ormanı'nda yapay zekâ dersinin %13'ünde aranan istilacı sahaya hiç gelmiyordu; tek deneme bunu göstermez.
+- Kısa sınıf adı (`.top`, `.on`) site biçimleriyle çakışabilir; yeni sayfanın sınıfına ön ek ver (`or-top`).
+- **Sayfanın yalnız bir bölümünü yazdırmak** için `visibility` numarası boş sayfa çıkarır. İçerik `body`'nin doğrudan altındaki ayrı bir kâğıda konur, ötekiler baskıda `display:none` olur (6.60, `kagit`). Site baskısı yataydır; dikey isteyen sayfa kendi `@page` satırını yazar.
+- **`.ptab` satır başlığı** (`th scope=row`) sitede küçük ve gri görünür; okunacak tabloda 16 px ve koyu yapılır (`css/turnuva.css`).
 
 ## Araştırma
 
-- FIRST/LEGO yarışma belgeleri `curl` ile inmez (adres kapalı), WebFetch ile okunur; çizim ve yerleşim metne gelmez. Görev puanını iki belgeden (kural kitabı ve güncellemeler) karşılaştır.
+- FIRST/LEGO yarışma belgeleri (assets.education.lego.com, firstinspires.blob.core.windows.net, bilimkahramanlari.org) `curl` ile iner, `pdftotext -layout` ile okunur; çizim ve yerleşim metne gelmez. Bilim Kahramanları alt sayfaları `.php` ile açılır. Görev puanını iki belgeden (kural kitabı ve güncellemeler) karşılaştır; aynı derneğin şartnamesi ile toplantı sunumu çelişebilir, çelişkiyi yaz ve "sor"a koy.
 - **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.
 - BTK Akademi ve Turkcell sayfaları `curl` ile boş gelir, Playwright ile okunur. Udemy ve IIENSTITU otomatik erişimi engeller; aşmaya çalışma, arama sonucunu kullan ve bunu söyle.
 

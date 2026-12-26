@@ -1,13 +1,14 @@
 /* Ders Atölyesi · Görev Sahası ekranı (gorev-sahasi.html, js/saha-motor.js, css/saha.css, docs/MIMARI.md 6.56)
    - Sol: saha (tuval), süre, puan, görev kartları. Sağ: bloklarla program (Blockly, js/blockly/).
    - Çalışma: süre sınırı yok, istenen kadar denenir. Maç: 2,5 dakika, 6 jeton, robot eve dönünce yeni program çıkar.
+   - Dersler (?ders=N): js/saha-ders.js'deki 14 küçük ders; hedefi program bitince kendisi denetler (6.60).
    - Programlar, düzen ve maç geçmişi yalnız bu tarayıcıda durur (localStorage.da_saha); dosyaya indirilip açılabilir. Sunucuya bir şey gitmez.
    - Saha çizimi ve yerleşim bizimdir. Resmî mat, görev modeli, logo ya da kural kitabı metni buraya konmaz (6.56). */
 function initSaha() {
   'use strict';
   var M = daSaha, kap = document.getElementById('sa'), yuk = document.getElementById('sa-yuk'), hx = daHx;
   if (!window.Blockly || !M) { yuk.textContent = 'Görev Sahası yüklenemedi. Sayfayı yenile.'; return; }
-  var ANAHTAR = 'da_saha', EN_COK = 8;
+  var ANAHTAR = 'da_saha', DERS_ANAHTAR = 'da_saha_ders', EN_COK = 8, DS = window.daSahaDers || { DERS: [] };
   var GRV = {}; M.GOREV.forEach(function (g) { GRV[g.kod] = g; });
   var YUKLER = [['', 'Boş'], ['tohum', '4 tohum'], ['bag', 'Destek bağı']], YONLER = [[-90, 'Yukarı'], [0, 'Sağa'], [90, 'Aşağı'], [180, 'Sola']];
 
@@ -77,6 +78,14 @@ function initSaha() {
   function zincir(l) { var ilk = null, son = null;
     l.forEach(function (a) { var o = { type: a[0], fields: {}, inputs: {} }; for (var i = 1; i < a.length; i += 2) { if (typeof a[i + 1] === 'number') o.inputs[a[i]] = golge(a[i + 1]); else o.fields[a[i]] = a[i + 1]; } if (son) son.next = { block: o }; else ilk = o; son = o; });
     var bas = { type: 'sh_basla', x: 30, y: 24, deletable: false }; if (ilk) bas.next = { block: ilk }; return { blocks: { languageVersion: 0, blocks: [bas] } }; }
+  /* Motor düğümleri -> Blockly kaydı (derslerin açılış programı ve çözümü) */
+  function degerBlok(v) { if (typeof v === 'number') return golge(v); return { block: { type: { mesafe: 'sh_mesafe', isik: 'sh_isik', yon: 'sh_yon', siyah: 'sh_siyah', yuklu: 'sh_yuklu' }[v.o] || 'sh_kars', fields: v.a === undefined ? {} : { O: v.o }, inputs: v.a === undefined ? {} : { A: degerBlok(v.a), B: degerBlok(v.b) } } }; }
+  function dugumBlok(l) { var ilk = null, son = null;
+    (l || []).forEach(function (n) { var o = { type: 'sh_' + n.t, fields: {}, inputs: {} }, v = n.cm;
+      if (n.t === 'ileri') { o.fields.Y = v < 0 ? '-1' : '1'; o.inputs.CM = golge(Math.abs(v)); } else if (n.t === 'don') { o.fields.Y = n.d < 0 ? '-1' : '1'; o.inputs.D = golge(Math.abs(n.d)); } else if (n.t === 'yonel') o.inputs.D = golge(n.d); else if (n.t === 'hiz') o.inputs.V = golge(n.v); else if (n.t === 'kol') o.fields.Y = n.y; else if (v !== undefined) o.inputs.CM = golge(v);
+      if (n.n) o.inputs.N = golge(n.n); if (n.k) o.inputs.K = degerBlok(n.k); if (n.g) o.inputs.G = { block: dugumBlok(n.g) };
+      if (son) son.next = { block: o }; else ilk = o; son = o; }); return ilk; }
+  function dersBlok(l) { var k = zincir([]), i = dugumBlok(l); if (i) k.blocks.blocks[0].next = { block: i }; return k; }
   function I(cm) { return ['sh_ileri', 'Y', cm < 0 ? '-1' : '1', 'CM', Math.abs(cm)]; }
   function D(d) { return ['sh_don', 'Y', d < 0 ? '-1' : '1', 'D', Math.abs(d)]; }
   function H(v) { return ['sh_hiz', 'V', v]; }
@@ -97,21 +106,26 @@ function initSaha() {
     if (!p.length) p = [{ ad: 'Kökü uzat', c: Object.assign({}, ORNEK.kok.c), b: zincir(ORNEK.kok.b) }];
     return { p: p, sec: Math.min(Math.max(0, k.sec | 0), p.length - 1), sapma: k.sapma === 0 || k.sapma === 2 ? k.sapma : 1, duzen: k.duzen ? M.duzenDuzelt(k.duzen) : null,
       mac: (Array.isArray(k.mac) ? k.mac : []).filter(function (m) { return m && isFinite(m.toplam) && isFinite(m.t); }).slice(-20).map(function (m) { return { t: +m.t, toplam: +m.toplam, gorev: m.gorev && typeof m.gorev === 'object' ? m.gorev : {}, jeton: +m.jeton || 0 }; }) }; }
-  var S; try { S = kayitDuzelt(JSON.parse(localStorage.getItem(ANAHTAR) || 'null')); } catch (e) { S = kayitDuzelt(null); }
-  function sakla() { try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
+  var S, G; try { S = kayitDuzelt(JSON.parse(localStorage.getItem(ANAHTAR) || 'null')); } catch (e) { S = kayitDuzelt(null); }
+  /* Dersler: bitenler ve ders içinde yazılan programlar */
+  var DK = { bitti: {}, b: {} }; try { var dk0 = JSON.parse(localStorage.getItem(DERS_ANAHTAR) || 'null'); if (dk0 && typeof dk0 === 'object') DK = { bitti: dk0.bitti && typeof dk0.bitti === 'object' ? dk0.bitti : {}, b: dk0.b && typeof dk0.b === 'object' ? dk0.b : {} }; } catch (e) {}
+  function dersSakla() { try { localStorage.setItem(DERS_ANAHTAR, JSON.stringify(DK)); } catch (e) {} }
+  function sakla() { if (G && G.mod === 'ders') { dersSakla(); return; } try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
   /* Bağlantıyla gelen düzen (#duzen=…): koçun kendi matına göre taşıdığı yerleşim */
   var gelen = (location.hash.match(/^#duzen=([\w.\-~]{10,600})$/) || [])[1];
   if (gelen) { try { var gd = {}; gelen.split('~').forEach(function (a) { var x = a.split('_'); if (x.length === 4) gd[x[0]] = { x: x[1], y: x[2], yon: x[3] }; }); S.duzen = M.duzenDuzelt(gd); sakla(); } catch (e) {} }
 
-  var G = { mod: 'calisma', W: null, pr: null, hiz: 1, sayac: false, birikim: 0, son: 0, izgara: false, cetvel: null, imlec: null, ses: '', acik: 'kok', sur: null, parca: '', ipucu: {}, not: 0 };
-  function yeniDunya() { G.W = M.dunya({ sapma: S.sapma, duzen: S.duzen || undefined }); G.pr = null; G.not = 0; G.sayac = false; }
+  var ilkDers = Math.min(DS.DERS.length, parseInt((location.search.match(/[?&]ders=(\d{1,2})/) || [])[1], 10) || 0);
+  G = { ders: Math.max(0, ilkDers - 1), dIpucu: 0, dSonuc: null, dP: null, mod: 'calisma', W: null, pr: null, hiz: 1, sayac: false, birikim: 0, son: 0, izgara: false, cetvel: null, imlec: null, ses: '', acik: 'kok', sur: null, parca: '', ipucu: {}, not: 0 };
+  function dersi() { return DS.DERS[G.ders]; }
+  function yeniDunya() { G.W = G.mod === 'ders' ? DS.dunya(dersi()) : M.dunya({ sapma: S.sapma, duzen: S.duzen || undefined }); G.pr = null; G.not = 0; G.sayac = false; }
   yeniDunya();
 
   /* ---------- Ekran iskeleti ---------- */
   kap.innerHTML =
-    '<div class="sa-ust"><div><h1>Görev Sahası</h1><p class="note">Sanal robotu bloklarla programla, görevleri dene, puanını gör. FIRST LEGO League Challenge 2026-27 yarışmasına hazırlananlar için bağımsız bir çalışma alanıdır.</p></div>' +
-    '<div class="dn-sekmeler" role="tablist" aria-label="Çalışma biçimi"><button type="button" role="tab" data-mod="calisma">Çalışma</button><button type="button" role="tab" data-mod="mac">Maç (2,5 dakika)</button><button type="button" role="tab" data-mod="duzen">Sahayı düzenle</button></div></div>' +
-    '<div class="sa-ana"><section class="sa-sol" aria-label="Saha"><div class="sa-gosterge"><div><small>Süre</small><b id="sa-sure"></b></div><div><small id="sa-puan-ad">Puan</small><b id="sa-puan"></b></div><div><small>Jeton</small><b id="sa-jeton" class="sa-jeton"></b></div><p id="sa-haber" role="status" aria-live="polite"></p></div>' +
+    '<div class="sa-ust"><div><h1>Görev Sahası</h1><p class="note">Sanal robotu bloklarla programla, görevleri dene, puanını gör. FIRST LEGO League Challenge 2026-27 yarışmasına hazırlananlar için bağımsız bir çalışma alanıdır. Yeni başlıyorsan <a href="sifirdan-turnuvaya.html">Sıfırdan Turnuvaya</a> yolunu izle.</p></div>' +
+    '<div class="dn-sekmeler" role="tablist" aria-label="Çalışma biçimi">' + (DS.DERS.length ? '<button type="button" role="tab" data-mod="ders">Dersler</button>' : '') + '<button type="button" role="tab" data-mod="calisma">Çalışma</button><button type="button" role="tab" data-mod="mac">Maç (2,5 dakika)</button><button type="button" role="tab" data-mod="duzen">Sahayı düzenle</button></div></div>' +
+    '<div id="sa-ders"></div><div class="sa-ana"><section class="sa-sol" aria-label="Saha"><div class="sa-gosterge"><div><small>Süre</small><b id="sa-sure"></b></div><div><small id="sa-puan-ad">Puan</small><b id="sa-puan"></b></div><div><small>Jeton</small><b id="sa-jeton" class="sa-jeton"></b></div><p id="sa-haber" role="status" aria-live="polite"></p></div>' +
     '<div class="sa-saha"><canvas id="sa-tuval" aria-label="Sanal görev sahası"></canvas><span id="sa-olcu" class="sa-olcu" hidden></span></div>' +
     '<div class="sa-tus" id="sa-tus"></div><div id="sa-alt"></div></section>' +
     '<section class="sa-sag" aria-label="Program"><div class="sa-prog" id="sa-prog"></div><div class="sa-cikis" id="sa-cikis"></div><div id="sa-blok"></div><div class="sa-dosya"><button type="button" class="btn" data-is="indir">' + daSg('kaydet') + 'Dosyaya kaydet</button><button type="button" class="btn" data-is="ac">Dosyadan aç</button><input type="file" id="sa-dosya" accept=".json,application/json" hidden><span class="note">Programların bu bilgisayarda durur. Başka bilgisayarda çalışacaksan dosyaya kaydet.</span></div></section></div>' +
@@ -121,9 +135,10 @@ function initSaha() {
   var tuval = $('tuval'), ctx = tuval.getContext('2d'), olcek = 1, zemin = null;
 
   /* ---------- Program sekmeleri ve çıkış ayarı ---------- */
-  function P() { return S.p[S.sec]; }
+  function P() { if (G.mod !== 'ders') return S.p[S.sec]; var d = dersi(); if (!G.dP || G.dP.kod !== d.kod) G.dP = { kod: d.kod, ad: d.ad, c: Object.assign({}, d.c), b: DK.b[d.kod] || dersBlok(d.b) }; return G.dP; }
   function calisiyor() { return !!(G.pr && !G.pr.bitti); }
   function progCiz() {
+    if (G.mod === 'ders') { $('prog').innerHTML = '<p class="sa-dprog"><b>Programın</b> <span class="note">Çıkış yeri bu derste hazır.</span> <button type="button" class="btn" data-is="dersbas">Bu programı baştan al</button></p>'; $('cikis').innerHTML = ''; return; }
     $('prog').innerHTML = '<div class="dn-sekmeler">' + S.p.map(function (p, i) { return '<button type="button" data-prog="' + i + '"' + (i === S.sec ? ' class="on" aria-current="true"' : '') + '>' + hx(p.ad) + '</button>'; }).join('') +
       (S.p.length < EN_COK ? '<button type="button" data-is="yeniprog" aria-label="Yeni program">+ Yeni</button>' : '') + '</div>';
     var c = P().c;
@@ -152,7 +167,7 @@ function initSaha() {
     var bas = ws.getBlocksByType('sh_basla'); if (!bas.length) { ws.clear(); Blockly.serialization.workspaces.load(zincir([]), ws); bas = ws.getBlocksByType('sh_basla'); }
     bas[0].setDeletable(false); ws.clearUndo(); setTimeout(function () { yukleniyor = false; Blockly.svgResize(ws); ws.scroll(16, 8); }, 0);
   }
-  ws.addChangeListener(function (e) { if (yukleniyor || e.isUiEvent) return; P().b = Blockly.serialization.workspaces.save(ws); clearTimeout(G.saklaT); G.saklaT = setTimeout(sakla, 400); });
+  ws.addChangeListener(function (e) { if (yukleniyor || e.isUiEvent) return; P().b = Blockly.serialization.workspaces.save(ws); if (G.mod === 'ders') DK.b[dersi().kod] = P().b; clearTimeout(G.saklaT); G.saklaT = setTimeout(sakla, 400); });
   if (window.ResizeObserver) new ResizeObserver(function () { Blockly.svgResize(ws); }).observe($('blok'));
   function programOku() { var bas = ws.getBlocksByType('sh_basla')[0]; return bas ? cevir(bas.getNextBlock()) : []; }
 
@@ -166,7 +181,7 @@ function initSaha() {
     else {
       h = (c ? '<button type="button" class="btn kirmizi" data-is="al">Robotu durdur ve al</button>' : '<button type="button" class="btn primary" data-is="calistir">' + daSg('oynat') + (G.mod === 'mac' ? hx(P().ad) + ' ile çık' : 'Çalıştır') + '</button>') +
         (!c && W.robot && !M.evde(W) ? '<button type="button" class="btn" data-is="al">Robotu eve al' + (G.mod === 'mac' ? ' (1 jeton)' : '') + '</button>' : '') +
-        (G.mod === 'calisma' ? '<button type="button" class="btn" data-is="bastan">Sahayı baştan kur</button><button type="button" class="btn" data-is="onkez" title="Aynı programı 10 kez, her seferinde küçük farklarla dener ve kaç kez tuttuğunu gösterir"' + (c ? ' disabled' : '') + '>10 kez dene</button>' : '<button type="button" class="btn" data-is="macbitir">Maçı bitir</button>');
+        (G.mod === 'ders' ? (!c && G.dSonuc && G.dSonuc.tamam && G.ders < DS.DERS.length - 1 ? '<button type="button" class="btn primary" data-ders="' + (G.ders + 1) + '">Sonraki ders</button>' : '') + '<label class="sa-sec">Hız<select data-a="hiz">' + [1, 2, 4].map(function (v) { return '<option' + (v === G.hiz ? ' selected' : '') + ' value="' + v + '">' + v + '×</option>'; }).join('') + '</select></label>' + izgaraKutu() : G.mod === 'calisma' ? '<button type="button" class="btn" data-is="bastan">Sahayı baştan kur</button><button type="button" class="btn" data-is="onkez" title="Aynı programı 10 kez, her seferinde küçük farklarla dener ve kaç kez tuttuğunu gösterir"' + (c ? ' disabled' : '') + '>10 kez dene</button>' : '<button type="button" class="btn" data-is="macbitir">Maçı bitir</button>');
       if (G.mod === 'calisma') h += '<label class="sa-sec">Hız<select data-a="hiz">' + [1, 2, 4].map(function (v) { return '<option' + (v === G.hiz ? ' selected' : '') + ' value="' + v + '">' + v + '×</option>'; }).join('') + '</select></label>' +
         '<label class="sa-sec" title="Gerçek robot her seferinde biraz farklı gider">Sapma<select data-a="sapma">' + [[0, 'Yok'], [1, 'Az'], [2, 'Çok']].map(function (v) { return '<option' + (v[0] === S.sapma ? ' selected' : '') + ' value="' + v[0] + '">' + v[1] + '</option>'; }).join('') + '</select></label>' + izgaraKutu();
     }
@@ -181,12 +196,14 @@ function initSaha() {
     if (G.mod === 'mac' && !G.sayac) return;
     var kaldi = G.mod === 'calisma' && G.W.robot && !M.evde(G.W);
     var l = programOku(); if (!l.length) { haber('Önce sağdaki "program başlayınca" bloğunun altına blok ekle.', true); return; }
-    if (kaldi) yeniDunya();
+    if (kaldi || G.mod === 'ders') yeniDunya(); if (G.mod === 'ders') { G.dProg = l; G.dSonuc = null; dersCiz(); }
     var h = M.cikis(G.W, P().c); if (h) { haber(h, true); return; }
-    G.pr = M.program(G.W, l); G.birikim = 0; haber(kaldi ? 'Robot sahada kalmıştı, saha baştan kuruldu. Robot yola çıktı.' : 'Robot yola çıktı.'); kirli(); tusCiz();
+    G.pr = M.program(G.W, l); G.birikim = 0; G.bildi = false; haber(kaldi ? 'Robot sahada kalmıştı, saha baştan kuruldu. Robot yola çıktı.' : 'Robot yola çıktı.'); kirli(); tusCiz();
   }
   function al() { var W = G.W; if (!W.robot) return; G.pr = null; ws.highlightBlock(null); if (M.al(W)) haber(G.mod === 'mac' ? 'Robot evin dışında alındı: 1 jeton gitti.' : 'Robot eve alındı. Maçta bu 1 jetona mal olurdu.', true); else haber('Robot evde. Yeni programla çıkabilirsin.'); kirli(); tusCiz(); altCiz(); }
-  function modAc(m) { if (G.sayac && !confirmMac()) return; G.mod = m; G.parca = ''; yeniDunya(); ws.highlightBlock(null); haber(m === 'mac' ? 'Maç 150 saniye sürer. Robot eve dönünce başka programla yeniden çıkarsın.' : m === 'duzen' ? 'Parçaları sürükleyerek kendi matındaki yerlerine taşı.' : 'Hazır. Programı çalıştır ya da bir görev seç.'); tusCiz(); altCiz(); kirli(); }
+  function modAc(m) { if (G.sayac && !confirmMac()) return; var ders = m === 'ders' || G.mod === 'ders'; clearTimeout(G.saklaT); sakla(); G.mod = m; G.parca = ''; kap.classList.toggle('sa-dmod', m === 'ders'); yeniDunya(); ws.highlightBlock(null); if (ders) { G.dSonuc = null; blokAc(); progCiz(); dersCiz(); }
+    if (m === 'ders') { haber('Hedef: ' + dersi().gorev); tusCiz(); altCiz(); kirli(); return; }
+    haber(m === 'mac' ? 'Maç 150 saniye sürer. Robot eve dönünce başka programla yeniden çıkarsın.' : m === 'duzen' ? 'Parçaları sürükleyerek kendi matındaki yerlerine taşı.' : 'Hazır. Programı çalıştır ya da bir görev seç.'); tusCiz(); altCiz(); kirli(); }
   function confirmMac() { return window.confirm('Maç sürüyor. Bitirmeden çıkarsan bu maç kaydedilmez. Çıkılsın mı?'); }
   function macBasla() { yeniDunya(); G.sayac = true; G.son = 0; G.birikim = 0; haber('Maç başladı. Programı seç ve robotu çıkar.'); tusCiz(); altCiz(); kirli(); }
   function macBitti() { var p = M.puan(G.W), g = {}; G.sayac = false; G.W.bitti = true; G.pr = null; ws.highlightBlock(null); for (var k in p.gorev) g[k] = p.gorev[k].p; S.mac.push({ t: Date.now(), toplam: p.toplam, gorev: g, jeton: p.jeton }); S.mac = S.mac.slice(-20); sakla(); haber('Maç bitti: ' + p.toplam + ' puan.'); tusCiz(); altCiz(); kirli(); }
@@ -205,10 +222,31 @@ function initSaha() {
     haber('10 deneme bitti, sonuç aşağıda.'); altCiz();
   }
 
+  /* ---------- Dersler ---------- */
+  function dersAc(i) { if (calisiyor()) { haber('Robot çalışırken ders değişmez.', true); return; } clearTimeout(G.saklaT); dersSakla(); G.ders = sinir(i, 0, DS.DERS.length - 1); G.dIpucu = 0; G.dSonuc = null; G.dP = null; yeniDunya(); ws.highlightBlock(null); blokAc(); progCiz(); dersCiz(); tusCiz(); altCiz(); kirli(); haber('Hedef: ' + dersi().gorev);
+    try { history.replaceState(null, '', location.pathname + '?ders=' + (G.ders + 1)); } catch (e) {} }
+  function dersCiz() {
+    var k = $('ders'); if (G.mod !== 'ders') { k.innerHTML = ''; return; }
+    var d = dersi(), s = G.dSonuc, bitti = !!DK.bitti[d.kod], n = DS.DERS.filter(function (a) { return DK.bitti[a.kod]; }).length, tamam = s && s.tamam, son = G.ders === DS.DERS.length - 1;
+    k.innerHTML = '<div class="sa-dno" role="group" aria-label="Dersler, ' + n + ' / ' + DS.DERS.length + ' bitti">' + DS.DERS.map(function (a, i) { return '<button type="button" data-ders="' + i + '" class="' + (DK.bitti[a.kod] ? 'bitti' : '') + (i === G.ders ? ' on' : '') + '"' + (i === G.ders ? ' aria-current="true"' : '') + ' aria-label="Ders ' + (i + 1) + ': ' + hx(a.ad) + (DK.bitti[a.kod] ? ', bitti' : '') + '" title="' + hx(a.ad) + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
+      '<div class="sa-dk pkart"><div><small>Ders ' + d.no + ' / ' + DS.DERS.length + ' · ' + hx(d.kavram) + (bitti ? ' · bitti' : '') + '</small><h2>' + hx(d.ad) + '</h2>' + d.ne.map(function (t) { return '<p>' + hx(t) + '</p>'; }).join('') + '</div>' +
+      '<div class="sa-dg"><p class="sa-dhedef"><b>Hedef:</b> ' + hx(d.gorev) + '</p><ul class="sa-dol">' + d.olcut.map(function (o, i) { var r = s ? s.l[i].ok : null; return '<li class="' + (r === null ? '' : r ? 'ok' : 'yok') + '">' + hx(o[0]) + (r === null ? '' : '<span class="sa-gizli">' + (r ? ', oldu' : ', olmadı') + '</span>') + '</li>'; }).join('') +
+        (d.onkez ? '<li class="' + (s && s.on !== undefined ? s.on >= d.onkez ? 'ok' : 'yok' : '') + '">10 denemenin en az ' + d.onkez + '’inde olsun' + (s && s.on !== undefined ? ': <b>' + s.on + ' / 10</b>' : '') + '</li>' : '') + '</ul>' +
+      (tamam ? '<p class="sa-dtamam" role="status"><b>Ders bitti.</b> ' + hx(d.neden) + '</p>' : '') + d.ipucu.slice(0, G.dIpucu).map(function (t, i) { return '<p class="sa-ip"><b>İpucu ' + (i + 1) + ':</b> ' + hx(t) + '</p>'; }).join('') +
+      '<div class="sa-gt">' + (tamam || bitti ? (son ? '<button type="button" class="btn primary" data-mod="calisma">Görevlere geç</button>' : '<button type="button" class="btn primary" data-ders="' + (G.ders + 1) + '">Sonraki ders</button>') : '') +
+        (tamam ? '' : G.dIpucu < d.ipucu.length ? '<button type="button" class="btn" data-is="dipucu">' + (G.dIpucu ? 'Bir ipucu daha' : 'İpucu ver') + '</button>' : '<button type="button" class="btn" data-is="dcoz">Çözümü aç</button>') + '<a class="btn" href="sifirdan-turnuvaya.html">Bütün yol</a></div></div></div>';
+  }
+  function dersBitti() { // program sonuna kadar gitti: ölçütlere bak
+    var d = dersi(), l = G.dProg || [], r = DS.denetle(d, G.W, l), ok = r.every(function (a) { return a.ok; }), s = { l: r, tamam: ok };
+    if (d.onkez && ok) { s.on = DS.onKez(d, l); s.tamam = s.on >= d.onkez; }
+    G.dSonuc = s; if (s.tamam) { DK.bitti[d.kod] = DK.bitti[d.kod] || Date.now(); dersSakla(); haber('Oldu! ' + d.ad + ' dersini bitirdin.'); } else haber(ok ? 'Bu kez oldu ama 10 denemede ' + s.on + ' kez tuttu. Daha sağlam yap.' : 'Henüz olmadı. Eksik olan: ' + r.filter(function (a) { return !a.ok; })[0].ad + '.', true);
+    dersCiz(); tusCiz();
+  }
+
   /* ---------- Alt bölüm: görev kartları, maç sonucu, düzen ---------- */
   function altCiz() {
     var p = M.puan(G.W), h = '';
-    if (G.mod === 'duzen') h = '<div class="pkart"><h2>Kendi sahana benzet</h2><p>Buradaki yerleşim bize aittir, yarışma matıyla aynı değildir. Kendi matında görevlerin yerini ölç, parçaları sürükle. İmlecin yeri cm olarak görünür.</p><p>Bağlantıyı öğrencilerinle paylaşırsan aynı düzen onlarda da açılır.</p></div>';
+    if (G.mod === 'ders') h = ''; else if (G.mod === 'duzen') h = '<div class="pkart"><h2>Kendi sahana benzet</h2><p>Buradaki yerleşim bize aittir, yarışma matıyla aynı değildir. Kendi matında görevlerin yerini ölç, parçaları sürükle. İmlecin yeri cm olarak görünür.</p><p>Bağlantıyı öğrencilerinle paylaşırsan aynı düzen onlarda da açılır.</p></div>';
     else {
       h = (G.onkez && G.mod === 'calisma' ? G.onkez : '') + (G.mod === 'mac' && G.W.bitti ? macSonuc(p) : '');
       h += '<div class="sa-grv">' + M.GOREV.map(function (g) { var a = p.gorev[g.kod], en = M.enCok(g), acik = G.acik === g.kod, ip = G.ipucu[g.kod] || 0;
@@ -276,14 +314,15 @@ function initSaha() {
     var an = S2.karinca; c.save(); c.translate(an.x, an.y); c.rotate(an.yon * Math.PI / 180); c.strokeStyle = '#3b1d0c'; c.lineWidth = 0.5; [-1.5, 0, 1.5].forEach(function (x) { c.beginPath(); c.moveTo(x, -3.4); c.lineTo(x, 3.4); c.stroke(); }); [[-2, 2], [0.4, 1.3], [2.6, 1.6]].forEach(function (a) { daire(c, a[0], 0, a[1]); c.fillStyle = '#5a2c12'; c.fill(); }); c.restore();
     W.yaprak.forEach(function (y, n) { if (y.ust) yaprak(c, an.x - Math.cos(an.yon * Math.PI / 180) * 1.1 + (n % 2 ? 1 : -1), an.y - Math.sin(an.yon * Math.PI / 180) * 1.1 + (n < 2 ? -1.1 : 1.1), 0.6); });
     // Kartı açık olan görevin yeri
-    if (G.mod !== 'duzen' && G.acik) Object.keys(M.PARCA).forEach(function (k) { if (M.PARCA[k][1] !== G.acik) return; var y = k === 'karinca' ? S2.karinca : D[k], o = k === 'kapak' ? M.nokta(D[k], -7) : y; daire(c, o.x, o.y, k === 'tohum' ? 20 : k === 'orumcek' || k === 'salyangoz' || k === 'karinca' ? 7 : 13); c.strokeStyle = 'rgba(234,150,20,.9)'; c.lineWidth = 1.1; c.stroke(); });
+    if (G.mod === 'ders' && dersi().hedef) { var he = dersi().hedef; daire(c, he.x, he.y, he.r + 1.5); c.fillStyle = 'rgba(21,128,61,.28)'; c.fill(); c.strokeStyle = '#15803d'; c.lineWidth = 0.9; c.stroke(); daire(c, he.x, he.y, 0.8); c.fillStyle = '#15803d'; c.fill(); }
+    if (G.mod !== 'duzen' && G.mod !== 'ders' && G.acik) Object.keys(M.PARCA).forEach(function (k) { if (M.PARCA[k][1] !== G.acik) return; var y = k === 'karinca' ? S2.karinca : D[k], o = k === 'kapak' ? M.nokta(D[k], -7) : y; daire(c, o.x, o.y, k === 'tohum' ? 20 : k === 'orumcek' || k === 'salyangoz' || k === 'karinca' ? 7 : 13); c.strokeStyle = 'rgba(234,150,20,.9)'; c.lineWidth = 1.1; c.stroke(); });
     // Görev numaraları
     [[5, D.kok, 0, 11, -10], [3, D.tas, 0, -11, 0], [7, D.mantar, -7, 12.5, 0], [11, D.kapak, -10, 14, 0], [12, D.baston, 0, -9, 0]].forEach(function (a) { var n = M.nokta({ x: a[1].x, y: a[1].y, yon: a[1].yon }, a[2], a[3]); etiket(c, a[0], sinir(n.x, 4, M.EN - 4), sinir(n.y, 4, M.BOY - 4)); });
     etiket(c, 6, W.yuva.x, W.yuva.y - 13.5); etiket(c, 6, D.karinca.x, D.karinca.y - 7.5); etiket(c, 10, D.orumcek.x + 7.5, D.orumcek.y + 1); etiket(c, 10, D.salyangoz.x + 7.5, D.salyangoz.y); etiket(c, 12, di.x - 9, di.y); etiket(c, 14, i.x + i.w / 2, i.y - 4);
     if (G.mod === 'duzen') Object.keys(D).forEach(function (a) { var s = G.parca === a; daire(c, D[a].x, D[a].y, s ? 5 : 3.4); c.strokeStyle = s ? '#dc2626' : '#0b4f8c'; c.lineWidth = s ? 1 : 0.6; c.stroke(); if (s) { var u = M.nokta(D[a], 9); c.beginPath(); c.moveTo(D[a].x, D[a].y); c.lineTo(u.x, u.y); c.stroke(); } });
     else {
       if (W.iz.length > 1) { c.strokeStyle = 'rgba(47,111,223,.55)'; c.lineWidth = 0.9; c.lineJoin = 'round'; c.beginPath(); W.iz.forEach(function (n, j) { if (j) c.lineTo(n.x, n.y); else c.moveTo(n.x, n.y); }); c.stroke(); }
-      if (W.robot && (calisiyor() || !M.evde(W))) robotCiz(c, W.robot, W, 1); else robotCiz(c, P().c, { kol: 'yukari', kolT: 0, yuk: P().c.yuk }, G.mod === 'mac' && !G.sayac ? 0.55 : 1);
+      if (W.robot && (calisiyor() || !M.evde(W) || (G.mod === 'ders' && G.dSonuc))) robotCiz(c, W.robot, W, 1); else robotCiz(c, P().c, { kol: 'yukari', kolT: 0, yuk: P().c.yuk }, G.mod === 'mac' && !G.sayac ? 0.55 : 1);
     }
     if (G.cetvel) { var q = G.cetvel; c.strokeStyle = '#dc2626'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(q.a.x, q.a.y); c.lineTo(q.b.x, q.b.y); c.stroke(); daire(c, q.a.x, q.a.y, 1.2); c.fillStyle = '#dc2626'; c.fill(); }
   }
@@ -316,7 +355,7 @@ function initSaha() {
     if (suruyor) { var gec = G.son ? Math.min(0.25, (t - G.son) / 1000) : 0; G.son = t; G.birikim += gec * (G.sayac ? 1 : G.hiz); while (G.birikim >= M.DT) { G.birikim -= M.DT; M.adim(W, G.pr, M.DT, G.sayac); } } else G.son = 0;
     if (G.blokId !== W.blok) { G.blokId = W.blok; ws.highlightBlock(calisiyor() ? W.blok : null); }
     if (W.olay.length !== G.not) { G.not = W.olay.length; if (G.not) haber(W.olay[G.not - 1].m, /takıldı|çarptı|gitti|düştü|oynadı|bulamadı|bulunamadı|çıktı\./.test(W.olay[G.not - 1].m)); }
-    if (G.pr && G.pr.bitti && !G.bildi) { G.bildi = true; ws.highlightBlock(null); if (!W.bitti && !W.olay.some(function (o) { return W.t - o.t < 0.5; })) haber(M.evde(W) ? 'Program bitti, robot evde.' : 'Program bitti, robot sahada kaldı.'); } else if (calisiyor()) G.bildi = false;
+    if (G.pr && G.pr.bitti && !G.bildi) { G.bildi = true; ws.highlightBlock(null); if (G.mod === 'ders') dersBitti(); else if (!W.bitti && !W.olay.some(function (o) { return W.t - o.t < 0.5; })) haber(M.evde(W) ? 'Program bitti, robot evde.' : 'Program bitti, robot sahada kaldı.'); } else if (calisiyor()) G.bildi = false;
     if (G.sayac && W.bitti) { G.sayac = false; macBitti(); }
     gosterge(); ciz(); if (tusHal() !== G.tusHal) tusCiz(); if (G.mod !== 'duzen' && altHal(M.puan(W)) !== G.altHal) altCiz();
     if (calisiyor() || G.sayac) kirli();
@@ -332,7 +371,7 @@ function initSaha() {
   tuval.addEventListener('pointerdown', function (e) {
     var n = yer(e), c = P().c; G.cetvel = null;
     if (G.mod === 'duzen') { var en = 7, ad = ''; Object.keys(G.W.duzen).forEach(function (k) { var d = Math.hypot(G.W.duzen[k].x - n.x, G.W.duzen[k].y - n.y); if (d < en) { en = d; ad = k; } }); G.parca = ad; if (ad) { G.sur = { t: 'parca', dx: G.W.duzen[ad].x - n.x, dy: G.W.duzen[ad].y - n.y }; haber(M.PARCA[ad][0] + ' seçildi.'); } tusCiz(); }
-    else if (!calisiyor() && Math.hypot(c.x - n.x, c.y - n.y) < 9 && !(G.W.robot && !M.evde(G.W))) G.sur = { t: 'robot', dx: c.x - n.x, dy: c.y - n.y };
+    else if (G.mod !== 'ders' && !calisiyor() && Math.hypot(c.x - n.x, c.y - n.y) < 9 && !(G.W.robot && !M.evde(G.W))) G.sur = { t: 'robot', dx: c.x - n.x, dy: c.y - n.y };
     else G.sur = { t: 'cetvel', a: { x: yarim(n.x), y: yarim(n.y) } };
     if (G.sur) { try { tuval.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); } kirli();
   });
@@ -350,14 +389,17 @@ function initSaha() {
   function sec(i) { S.sec = i; sakla(); blokAc(); progCiz(); tusCiz(); kirli(); }
   function ekle(p) { if (S.p.length >= EN_COK) { haber('En çok ' + EN_COK + ' program olur. Önce birini sil.', true); return false; } S.p.push(p); sec(S.p.length - 1); return true; }
   kap.addEventListener('click', function (e) {
-    var d = e.target.closest('[data-is],[data-mod],[data-prog],[data-grv],[data-ip],[data-orn]'); if (!d || d.disabled) return; var x = d.dataset;
+    var d = e.target.closest('[data-is],[data-mod],[data-prog],[data-grv],[data-ip],[data-orn],[data-ders]'); if (!d || d.disabled) return; var x = d.dataset;
     if (x.mod) { if (x.mod !== G.mod) modAc(x.mod); return; }
+    if (x.ders) { dersAc(+x.ders); var o = kap.querySelector('.sa-dno [data-ders="' + x.ders + '"]'); if (o) o.focus({ preventScroll: true }); return; }
     if (x.prog) { if (calisiyor()) { haber('Robot çalışırken program değişmez.', true); return; } sec(+x.prog); return; }
     if (x.grv) { G.acik = G.acik === x.grv ? '' : x.grv; altCiz(); kirli(); var g = kap.querySelector('[data-grv="' + x.grv + '"]'); if (g) g.focus({ preventScroll: true }); return; }
     if (x.ip) { G.ipucu[x.ip] = (G.ipucu[x.ip] || 0) + 1; altCiz(); return; }
     if (x.orn) { if (calisiyor()) return; if (S.duzen) haber('Örnek, ilk düzene göre yazıldı. Sahayı taşıdıysan sayıları değiştir.', true); else haber('Örnek açıldı. Çalıştır, sonra sayıları değiştirip ne olduğuna bak.'); ekle({ ad: GRV[x.orn].ad, c: Object.assign({}, ORNEK[x.orn].c), b: zincir(ORNEK[x.orn].b) }); return; }
     switch (x.is) {
       case 'calistir': calistir(); break; case 'al': al(); break; case 'bastan': G.onkez = ''; yeniDunya(); ws.highlightBlock(null); haber('Saha baştan kuruldu.'); tusCiz(); altCiz(); kirli(); break;
+      case 'dipucu': G.dIpucu++; dersCiz(); break;
+      case 'dersbas': case 'dcoz': if (calisiyor()) break; var dd = dersi(); DK.b[dd.kod] = dersBlok(x.is === 'dcoz' ? dd.coz : dd.b); G.dP = null; dersSakla(); G.dSonuc = null; yeniDunya(); blokAc(); dersCiz(); tusCiz(); kirli(); haber(x.is === 'dcoz' ? 'Çözüm açıldı. Çalıştır, sonra blokları sırayla oku.' : 'Program ilk hâline döndü.'); break;
       case 'onkez': onKez(); break; case 'macbasla': macBasla(); break; case 'macbitir': macBitti(); break;
       case 'yeniprog': if (!calisiyor()) ekle(yeniProgram(S.p.length + 1)); break;
       case 'silprog': if (!calisiyor() && window.confirm('"' + P().ad + '" silinsin mi?')) { S.p.splice(S.sec, 1); sec(Math.max(0, S.sec - 1)); } break;
@@ -375,6 +417,7 @@ function initSaha() {
   window.addEventListener('resize', boyut); if (window.ResizeObserver) new ResizeObserver(boyut).observe(tuval.parentNode);
   window.addEventListener('beforeunload', function () { sakla(); });
   /* Deneme robotu için: durumu okur, bir şeyi değiştirmez */
-  window.daSahaDurum = function () { return { mod: G.mod, sayac: G.sayac, calisiyor: calisiyor(), puan: M.puan(G.W), jeton: G.W.jeton, t: G.W.t, program: programOku() }; };
+  window.daSahaDurum = function () { return { mod: G.mod, sayac: G.sayac, calisiyor: calisiyor(), puan: M.puan(G.W), jeton: G.W.jeton, t: G.W.t, program: programOku(), ders: G.mod === 'ders' ? { no: G.ders + 1, sonuc: G.dSonuc } : null, bitenDers: Object.keys(DK.bitti) }; };
+  if (ilkDers && !gelen) { modAc('ders'); boyut(); return; }
   blokAc(); progCiz(); tusCiz(); altCiz(); haber(gelen ? 'Paylaşılan saha düzeni açıldı.' : 'Hazır. İlk program seni bekliyor: Çalıştır’a bas.'); boyut();
 }

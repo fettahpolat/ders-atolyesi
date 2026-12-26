@@ -159,7 +159,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/63_sohbet_gruplari.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğrencinin kendi sohbet grubu (6.55): `sohbet_gruplari`, `sohbet_grup_uyeleri`, `grup_mesajlari`, `ogr_grup*`, `ogt_sohbet_gruplar`, `ogt_grup_*`; `ogr_arkadas_okunmamis`, `zb_arkadas_subeler`, `zb_mesaj_engelleri` genişler. 24, 29 ya da 47 yeniden çalışırsa ardından bu da çalışmalı |
 | `supabase/65_polatcraft.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft (6.58): `pc_oyun`, `pc_dunya`, `pc_parca`, `pc_gunluk`, `pc_kisi`, `pc_kullanim`, `ogr_pc_*`, `ogt_pc_*`, `polatcraft` modülü. Var olan tablo ve işlevlere dokunmaz. Bağımlılık: 13, 35. 64 başka işe ayrıldı. 65 yeniden çalışırsa ardından 66 ve 67 de çalışmalı |
 | `supabase/66_polatcraft_bloklar.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft'ın yeni blokları (6.58): yalnız `pc_blok_olur` aralığı genişler (76'ya kadar). 65'ten sonra; 65 yeniden çalışırsa ardından bu da çalışmalı |
-| `supabase/67_polatcraft_esya.sql` | **Hazır, canlıya Fettah'ın onayıyla alınacak.** PolatCraft'a kapı, sandık ve ev eşyası (6.58.1): `pc_sandik`, `ogr_pc_sandik`, `ogt_pc_sandik`, `pc_sandik_is`, `pc_esya_olur`, `pc_kap_mi`, `pc_cevrilir`, `pc_oku`, `pc_hepsi_cevrilir`; 65'in `pc_blok_olur`, `pc_yaz`, `pc_es` işlevlerini aynı imzayla yeniler. 66'dan sonra. Canlıya alırken önce SQL, sonra site |
+| `supabase/67_polatcraft_esya.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft'a kapı, sandık ve ev eşyası (6.58.1): `pc_sandik`, `ogr_pc_sandik`, `ogt_pc_sandik`, `pc_sandik_is`, `pc_esya_olur`, `pc_kap_mi`, `pc_cevrilir`, `pc_oku`, `pc_hepsi_cevrilir`; 65'in `pc_blok_olur`, `pc_yaz`, `pc_es` işlevlerini aynı imzayla yeniler. 66'dan sonra. Canlıya alırken önce SQL, sonra site |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -184,6 +184,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/canli.js`, `css/canli.css` | Canlı ders: öğrencinin ekranını kaplayan ders ve öğretmenin tahta sayfasındaki paneli; `site.js` gerekince yükler (6.47) |
 | `yerel/` | Yerel sınıf programı (Go): siteyi öğretmenin bilgisayarından internetsiz dağıtır, GitHub'dan günceller (6.51). Siteye girmez |
 | `js/saha-motor.js`, `js/saha.js`, `css/saha.css` | Görev Sahası (`gorev-sahasi.html`): robot, saha ve puan motoru `daSaha` (ekransız, Node'da da çalışır); ekran, bloklar, maç, düzen (6.56) |
+| `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, `css/orman.css` | Yağmur Ormanı (`yagmur-ormani.html`): dört rollü saha motoru `daOrman`, Python benzeri dil `daOrmanDil` (ikisi de Node'da çalışır); ekran ve bloklar; başvuru ve hazırlık rehberi (6.59) |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `js/polatcraft.js`, `css/polatcraft.css` | PolatCraft sayfası (`polatcraft.html`): giriş ekranı, oyun, ağ, çanta, harita, öğretmenin yönetimi (6.58) |
 | `js/pc-dunya.js` | PolatCraft'ın blok tablosu, beş dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
@@ -766,6 +767,7 @@ kurum olayı girilir.
 | `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
 | `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
 | `gorev-sahasi.html` | herkes | Görev Sahası: robot yarışması görevlerine sanal sahada hazırlık. Sunucu kullanmaz (6.56) |
+| `yagmur-ormani.html` | herkes | Yağmur Ormanı: dört rollü robot takımı için sanal saha, yapay zekâ atölyesi, başvuru rehberi. Sunucu kullanmaz (6.59) |
 | `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla, öğretmen kendi öğrencisiyle iki ekranda oynar; personel gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44) |
 | `polatcraft.html` | herkes | PolatCraft: öğretmen sınıfının blok dünyasını açar, şube aynı dünyada birlikte yapar; tek başına oynamak girişsizdir (6.58) |
 | `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
@@ -2653,7 +2655,8 @@ Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem ya
 #### 6.58.1 Kapı, sandık ve ev eşyası (67, 2026-12-26)
 
 İstek (Fettah): "Oyunda kapı sandık eşyalar gibi şeyler yok"; öğrencisi ocak, tezgâh, mutfak eşyası, yemek ve koltuk istedi, "masa da ekle".
-**Durum: hazır, canlıya alınması Fettah'ın onayını bekliyor.**
+**Durum: canlıda (2026-12-26, Fettah'ın onayıyla).** Canlı veritabanında geri alınan denemeyle iki kişi arasında kapı ve sandık denendi; gerçek öğrenci girişi,
+eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 
 - **Blok numaraları 77-211** (`js/pc-dunya.js` `esya()`): numara = ilk numara + yön (0-3) + durum (4: açık). Çantada yalnız ilk numara görünür.
   Numaralar kayıtlı dünyalarda durur, değiştirilmez; yenisi 212'den sona eklenir. Var olan dünyaların üretimi değişmedi (parça özeti aynı).
@@ -2674,6 +2677,41 @@ Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem ya
 - **Dokunmatik**: kapıya, sandığa, koltuğa dokunmak Kır kipinde de kullanır; uzun basmak kırar.
 - **Deneme**: `scripts/polatcraft.sql` (69 denetim), `scripts/polatcraft.js` (iki ekranda kapı ve sandık), `scripts/polatcraft-esya.js` (tek başına, gerçek nişan alarak 20 adım).
 - **Denenmedi**: eski HP, akıllı tahta, gerçek telefon ve tablet, belediye ağı, canlı gerçek sınıf.
+
+### 6.59 Yağmur Ormanı: dört rollü takım, yapay zekâ seti ve rehber (`yagmur-ormani.html`, `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, 2026-12-26)
+
+Fettah'ın isteği: FLL'nin yapay zekâ setli yeni yarışmasının (Future Edition) başvurusu, rehberliği, teması, robotları ve kod ortamı sanala uyarlansın. SQL ve sunucu yoktur.
+6.56'daki **hak sınırı** aynen geçerlidir: yerleşim, model, ad ve anlatım bizimdir, resmî belgeye yalnız bağlantı verilir, altta bağımsızlık notu durur.
+
+- **Bölümler**: Çalışma (5 ders: sıra, döngü, koşul, değişken, yapay zekâ), Maç (150 sn), Yapay zekâ, Rehber ve başvuru. `#mac`, `#zeka`, `#rehber` ile doğrudan açılır.
+- **Motor** (`daOrman`): saha 236 × 114 cm, iki yarı 180° dönüktür; `cev` takımın kendi ölçüsünü alana çevirir. Sabit 1/60 sn adım. `YER` yerleşimi, `puan` puanı, `otoAc` sanal arkadaşı tutar.
+  Puan ve ceza 26.12.2026'da resmî kuraldan alındı; jeton sayısı ve ölçüler bizim. Kural değişirse `puan` ile rehberdeki "Oyunun özü" birlikte değişir.
+- **Roller**: Sürücü (iki kollu kumanda), Operatör (fırlatıcı), Teknisyen (tek motor, renk sensörü), Uzman (ağacın çift motoru). Maçta öteki roller ve ortak takım sanaldır; program bir aracı kullanınca o rolün sanal arkadaşı çekilir (`arkadas`).
+- **Kod**: blok üç görünümdedir (simge, kelime, Python). Blok da metin de `daOrmanDil` ağacına döner, `kos` adım adım yürütür, `eval` yoktur. Komut adları gerçek setin Python kitaplığıyla aynıdır;
+  `tasi` gerçek sete götürülecek dosyayı yazar. **Gerçek donanımda denenmedi**; dosyanın başında da yazar. `kamera` yalnız sanaldadır.
+- **Yapay zekâ**: öğrenci çizim canlıları yerli/istilacı diye etiketler, model en yakın üç örneğe bakar (`tahmin`), görmediği 60 canlıda sınanır. Renk sensörünün aldandığı "kılık değiştirmiş" istilacıyı kolun kamerası bu modelle ayırır.
+  Gerçek kamera açılmaz. Dersin sahası `kilik: 'hep'` ile kurulur; yoksa bazı kurulumlarda aranan istilacı hiç gelmez.
+- **Rehber** (`OR_BAKIS` son bakılan gün): başvuru, takvim, malzeme, roller, 16 buluşma, proje, jüri sayacı, turnuva günü, gelecek sezon. Program 2026-27'de ilk ve son kez uygulanıyor; sezon bitince Başvuru ve Takvim bölümü güncellenir ya da kaldırılır.
+  Yarışma takviminde `fll-future` ve `fll-future-ilkokul` kayıtları vardır (6.37); tarih değişirse iki yer birlikte düzeltilir.
+- **Saklama**: `localStorage.da_orman` (programlar, ders durumu, model örnekleri, son 20 maç, rehber işaretleri). Öğretmen öğrencinin sonucunu **görmez** (açık iş).
+- **Deneme**: `node .claude/skills/ders-atolyesi/scripts/orman.js` motoru ve dili; `duman.js` beş dersi, bütün blokların Python'a çevrilip geri okunmasını, maçı ve rehberi masaüstünde ve telefonda dener.
+
+### 6.60 Sıfırdan Turnuvaya: öğrenme yolu ve sanal saha dersleri (`sifirdan-turnuvaya.html`, `js/turnuva-yolu.js`, `js/turnuva-adim.js`, `js/saha-ders.js`, 2026-12-26)
+
+Fettah'ın isteği: "fll sıfırdan biri herşeyi her aşamayı burda öğrenmeli". Yarışmayı hiç bilmeyen öğrenci ya da koç, 17 adımda ilk günden turnuva sonrasına gider.
+FLL **Challenge** içindir; Future Edition'ın rehberi 6.59'dadır, ilk adım oraya bağlanır. SQL ve sunucu yoktur, girişsiz açılır.
+
+- **Adımlar** (`TY_ADIM`, altı grup): tanı, robotu kur, kodla, maça hazırlan, projeni yap, turnuvaya çık. Her adımda anlatım, somut örnek, sarı **Koç için** kutusu ve kısa sorular vardır.
+  Koç kutusu öğrencide kapalı, ötekilerde açık başlar; düğmesiyle değişir.
+- **Bitme kuralı** (`bitti`): bütün sorular doğru cevaplanınca; kod adımlarında bağlı sanal saha dersleri de bitince. Elle "bitti" denmez.
+- **Araçlar** (`ARAC`): robotun parçaları, teker hesabı, 15 görevin puan hesaplayıcısı ve çıkış planı, proje defteri (yazdırılır ya da PDF olur), 30 dakikalık jüri sayacı, soru kartı, kendini puanlama.
+  Ayrı sekmelerde 12 buluşmalık plan (turnuva seçilince geri sayım), sözlük ve resmî belgeler.
+- **Dersler** (`js/saha-ders.js`, `gorev-sahasi.html?ders=N`): 14 küçük ders. Her ders açılış programı, hedef, ipuçları, çözüm ve `olcut` denetimi taşır; program bitince kendisi denetlenir. `karar` ve `saglam` dersleri ayrıca
+  10 ayrı sapmayla denenir (en az 8). Ders kendi yerleşimini (`duzen`) kullanır, öğrencinin kendi programlarına ve düzenine dokunmaz.
+- **Saklama**: `localStorage.da_turnuva` (cevap, liste, puan, defter), `localStorage.da_saha_ders` (biten ders, ders programı). Öğretmen öğrencinin ilerlemesini **görmez** (açık iş).
+- **Yeni sezonda**: `TY_BAKIS`, `TY_KAYNAK`, `TY_TURNUVA`, `TY_GOREV` ve "katil", "malzeme", "sonra" adımları resmî belgeden yeniden okunur. Bilgiler 26.12.2026'da şartname, turnuva takvimi, kural kitabı, güncellemeler, jüri akışı ve değerlendirme formlarından alındı.
+- **Hak sınırı** 6.56 ile aynıdır: kitaptan cümle, resmî çizim, logo konmaz; altta bağımsızlık notu durur.
+- **Deneme**: `scripts/saha.js` her dersin çözümünün geçtiğine, açılıştaki hâlinin geçmediğine ve yol verisinin tutarlılığına bakar. `duman.js` 14 dersi ve 17 adımı masaüstü ve telefonda gerçekten bitirir.
 
 ## 7. Test yöntemi
 
@@ -2702,8 +2740,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) hazır,
-  onay bekliyor. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
+- PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) da
+  canlıda, aynı denemede bakılır. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
 
 - Görev Sahası (6.56): öğrencinin puanını öğretmene gösterme (SQL gerekir), kalan 7 görev, yapay zekâ setiyle yapılan yeni sürüm, gerçek akıllı tahtada ve gerçek robotla karşılaştırma yapılmadı.
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
@@ -2787,7 +2825,9 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-26** · PolatCraft'a kapı, sandık, ocak, tezgâh, mutfak eşyası, yemek, koltuk, masa ve eldeki eşyalar (öğrencilerin isteği, Fettah iletti; 6.58.1, `supabase/67_polatcraft_esya.sql`; onay bekliyor).
+- **2026-12-26** · Yağmur Ormanı: FLL'nin yapay zekâ setli programına sanal hazırlık; dört rol, 2,5 dakikalık maç, simge/kelime/Python kod, yapay zekâ atölyesi, başvuru rehberi (Fettah'ın isteği; 6.59, SQL yok). Yarışma takvimine Future Edition'ın iki kaydı eklendi (315 yarışma).
+- **2026-12-26** · Sıfırdan Turnuvaya: robot yarışmasını hiç bilmeyen için 17 adımlık öğrenme yolu ve Görev Sahası'nda 14 ders (Fettah'ın isteği; 6.60, SQL yok).
+- **2026-12-26** · PolatCraft'a kapı, sandık, ocak, tezgâh, mutfak eşyası, yemek, koltuk, masa ve eldeki eşyalar (öğrencilerin isteği, Fettah iletti; 6.58.1, `supabase/67_polatcraft_esya.sql`; canlıda).
 - **2026-12-26** · PolatCraft: "Oyundan çık" deyince oyun yeniden açılıyordu, düzeldi (Fettah bildirdi). Kapı, basamak, kiremit, mermer, geri al, doldur, fotoğraf, yapı fikirleri, gündüz/gece (6.58, `supabase/66_polatcraft_bloklar.sql`; canlıda).
 - **2026-12-26** · Yarışma takvimi 313 yarışma: Root (Rokodemi) ve bilişim dışındaki yarışmalarla 239 yeni satır, lise kademesi ve süzgeci; eski kayıtların yakın tarihleri kaynağından denetlendi, 8 kayıt düzeltildi. Öğrencide liste 12'şer açılır (Fettah'ın isteği; 6.37, 6.52, SQL yok). Yeni satırların 59'unda bilgi yalnız haber sitelerinden.
 - **2026-12-26** · PolatCraft: sınıfça oynanan blok dünyası, beş büyük dünya (öğrencilerin isteği, Fettah iletti; 6.58, `supabase/65_polatcraft.sql`; canlıda).
