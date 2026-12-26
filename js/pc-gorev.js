@@ -101,7 +101,7 @@ var PCGorevK = (function () {
       { soru: 'Lamba yanmadı. Sebebi ne?', c: ['Kol bozuk', 'Kablo bir yerde kopuk', 'Lamba çok uzakta kaldığı için'], d: 1, n: 'Elektrik boşluğu geçemez. Hatanın yerini buldun.' },
       { s: 'Düzelt: boşluğa kablo koy, lamba yansın.', ip: 'Kol kapalıysa yeniden aç.', f: olay('lamba_yan') },
       { s: 'Yeniden dene: kolu bir kapat, bir aç.', f: ve(olay('kol_kap'), olay('kol_ac')) }] },
-    { id: 'piksel', ad: 'Piksel gülen yüz', ne: 'Ekrandaki her resim küçük renkli karelerden oluşur. Her kare bir pikseldir.', konu: [[AT, 7], [A4, 22], ['robotik', 17], ['dijital', 22]], cubuk: [50, 59, 58, 48, 54, 52, 57, 49, 56], adim: [
+    { id: 'piksel', ad: 'Piksel gülen yüz', ne: 'Ekrandaki her resim küçük renkli karelerden oluşur. Her kare bir pikseldir.', konu: [[AT, 7], [A4, 22], ['robotik', 17]], cubuk: [50, 59, 58, 48, 54, 52, 57, 49, 56], adim: [
       { s: 'Sarı bloklarla 5 geniş, 5 yüksek bir duvar yap.', ip: 'Hızlı yolu: Doldur düğmesi. Bir köşeye, sonra karşı köşeye koy.', f: sek(resim(YUZ1, YUZ)) },
       { s: 'Gözler: üstten 2. sırada, soldan 2. ve 4. sarıyı kır, yerine siyah koy.', f: sek(resim(YUZ2, YUZ)) },
       { s: 'Ağız: alttan 2. sırada ortadaki 3 kareyi siyah yap.', f: sek(resim(YUZ3, YUZ)) },
@@ -280,7 +280,7 @@ var PCGorevK = (function () {
       { s: '2. çözüm: kayıkla 10 blok git.', ip: 'Kayık elindeyken suya sağ tıkla. Su yoksa haritadan göl bul.', f: olay('kayik', 10) },
       { s: '3. çözüm: yüksek bir yerden planörle 10 blok süzül.', ip: 'Planör elindeyken atla, havada Boşluğa bas.', f: olay('planor', 10) },
       { soru: 'Yanında ağır bir yük varsa hangi çözüm daha uygun?', c: ['Köprü', 'Planör'], d: 0, n: 'En iyi çözüm ihtiyaca göre değişir.' }] },
-    { id: 'parkur', ad: 'Kendi parkurunu tasarla', ne: 'Oyunun bir başlangıcı, kuralları ve bitişi olur.', konu: [[AT, 29, 30, 31, 32], [A4, 31, 32], ['robotik', 8, 14, 15], ['mbot', 22], ['tasarim', 26, 28]], cubuk: [52, 48, 66, 125, 31, 134, 50, 20, 16], adim: [
+    { id: 'parkur', ad: 'Kendi parkurunu tasarla', ne: 'Oyunun bir başlangıcı, kuralları ve bitişi olur.', konu: [[AT, 29, 30, 31, 32], [A4, 31, 32], ['robotik', 8, 14, 15], ['mbot', 22]], cubuk: [52, 48, 66, 125, 31, 134, 50, 20, 16], adim: [
       { s: 'Başlangıç için yeşil, bitiş için kırmızı blok koy. Arası uzak olsun.', ip: 'En az 10 adım uzakta.', f: function (c) { var a = bul(c, YES), b = bul(c, KIR), ok = a.some(function (p) { return b.some(function (q) { return Math.abs(p[0] - q[0]) + Math.abs(p[2] - q[2]) >= 10; }); }); return [ok ? 3 : (a.length ? 1 : 0) + (b.length ? 1 : 0), 3]; } },
       { s: 'Araya en az 8 engel koy: basamak, çit, tahta…', f: tane([66, 125, 134, 16, 67, 113], 8) },
       { s: 'Bir de sürpriz: zıplatan blok koy.', f: tane([31], 1) },
@@ -315,13 +315,16 @@ if (typeof module === 'object' && module.exports) module.exports = PCGorevK;
 function PCGorev(A) {
   'use strict';
   var K = PCGorevK, O = A.O, M = A.M, P = A.P, hx = A.hx, Z = {}, V = bosV(), anahtar = '', kutu = A.kap.querySelector('.pc-gorev'), taze = true, son = '', ss = 0, ipucu = false, yanlis = -1, dogru = false;
-  function bosV() { return { g: {}, ac: '' }; }
+  function bosV() { return { g: {}, ac: '', haf: null }; }
   function saklaHemen() { clearTimeout(ss); ss = 0; if (anahtar) A.sakla('da_pc_grv_' + anahtar, V); } function sakla() { if (!ss) ss = setTimeout(saklaHemen, 1000); }
   function sim() { return V.ac ? V.g[V.ac] : null; }
   function tanim() { return V.ac ? K.gorev(V.ac) : null; }
   function adim() { var g = tanim(), s = sim(); return g && s ? g.adim[s.i] : null; }
-  Z.yukle = function (k) { if (k === anahtar) return; saklaHemen(); anahtar = k; var v = A.oku('da_pc_grv_' + k); V = bosV(); if (v && v.g) { V.g = v.g; V.ac = v.ac && K.gorev(v.ac) && v.g[v.ac] ? v.ac : ''; } taze = true; if (V.ac && !A.X.acik) A.cubukVer(tanim().cubuk.slice()); ciz(); };
+  Z.yukle = function (k) { if (k === anahtar) return; saklaHemen(); anahtar = k; var v = A.oku('da_pc_grv_' + k); V = bosV(); if (v && v.g) { V.haf = v.haf || null; if (A.secmeli) A.hafta = secili(V.haf); V.g = v.g; V.ac = v.ac && K.gorev(v.ac) && v.g[v.ac] ? v.ac : ''; } taze = true; if (V.ac && !A.X.acik) A.cubukVer(tanim().cubuk.slice()); ciz(); };
   Z.kapat = function () { saklaHemen(); anahtar = ''; };
+  function ders(k) { return (typeof DA_HAFTA === 'undefined' ? [] : DA_HAFTA).filter(function (d) { return d.kod === k; })[0]; }
+  function secili(h) { var d = h && ders(h.d); return d && d.h[h.no - 1] ? { ders: h.d, no: +h.no, baslik: d.h[h.no - 1] } : null; }
+  function baslik() { return A.secmeli ? 'Haftanın görevi' : A.hafta && (A.hafta.tatil || A.hafta.eski) ? 'Son konunun görevi' : 'Bu haftanın görevi'; }
   Z.acik = function () { return V.ac; };
   Z.V = function () { return V; };
 
@@ -361,7 +364,7 @@ function PCGorev(A) {
       var n = a.f && sonuc && !taze && sonuc[1] > 1 ? Math.min(sonuc[0], sonuc[1]) : -1;
       h = '<b>' + hx(g.ad) + '</b><i>Adım ' + (s.i + 1) + ' / ' + g.adim.length + '</i><span>' + hx(a.soru ? 'Kısa bir soru var.' : a.s) + '</span>' + (n >= 0 ? '<u><em style="width:' + Math.round(n / sonuc[1] * 100) + '%"></em></u>' : '') +
         (ipucu && a.ip ? '<small>' + hx(a.ip) + '</small>' : '') + '<div><button type="button" data-g="ac">' + (a.soru ? 'Soruyu aç' : a.tamam ? hx(a.tamam) : 'Görevler') + ' <kbd>G</kbd></button>' + (a.ip && !ipucu ? '<button type="button" data-g="ip">İpucu <kbd>H</kbd></button>' : '') + '</div>';
-    } else if (A.hafta && haftalik().length && !O.gorevGor) h = '<b>Bu haftanın görevi</b><span>' + hx(haftalik()[0].ad) + '</span><div><button type="button" data-g="ac">Göreve bak <kbd>G</kbd></button></div>';
+    } else if (A.hafta && haftalik().length && !O.gorevGor) h = '<b>' + baslik() + '</b><span>' + hx(haftalik()[0].ad) + '</span><div><button type="button" data-g="ac">Göreve bak <kbd>G</kbd></button></div>';
     if (h === son) return; son = h; kutu.hidden = !h; kutu.innerHTML = h;
   }
   kutu.addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; if (b.dataset.g === 'ip') Z.ipucu(); else Z.ac(); });
@@ -374,12 +377,17 @@ function PCGorev(A) {
     var s = V.g[g.id], acik = V.ac === g.id, yarim = s && s.i > 0 && s.i < g.adim.length; return '<li class="' + (ust ? 'ust' : '') + (s && s.b ? ' ok' : '') + '"><div><b>' + hx(g.ad) + (s && s.b ? ' <i>Bitti</i>' : '') + '</b><small>' + hx(g.ne) + '</small>' + (yarim ? '<small>' + s.i + ' / ' + g.adim.length + ' adım yapıldı</small>' : '') + '</div>' +
       (acik ? '<button type="button" data-is="g-birak">Bırak</button>' : '<button type="button" class="' + (ust ? 'ana' : '') + '" data-is="g-basla" data-n="' + g.id + '">' + (yarim ? 'Sürdür' : s && s.b ? 'Yeniden yap' : 'Başla') + '</button>') + '</li>';
   }
+  function secHtml() { // öğretmen ve girişsiz kişi: ders ve hafta seçer
+    if (!A.secmeli || typeof DA_HAFTA === 'undefined') return ''; var d = ders(V.haf && V.haf.d); return '<div class="pc-hsec"><label>Ders<select data-hs="d"><option value="">Seç</option>' + DA_HAFTA.map(function (x) { return '<option value="' + hx(x.kod) + '"' + (x === d ? ' selected' : '') + '>' + hx(x.ad) + '</option>'; }).join('') + '</select></label>' +
+      (d ? '<label>Haftanın konusu<select data-hs="n"><option value="">Seç</option>' + d.h.map(function (b, i) { return '<option value="' + (i + 1) + '"' + (V.haf.no === i + 1 ? ' selected' : '') + '>' + (i + 1) + '. ' + hx(b) + (K.konudan(d.kod, i + 1).length ? '' : ' (serbest)') + '</option>'; }).join('') + '</select></label>' : '') + '</div>';
+  }
+  Z.sec = function (s) { var n = s.dataset.hs; if (!n) return false; if (n === 'd') V.haf = s.value ? { d: s.value, no: 0 } : null; else V.haf.no = +s.value; A.hafta = secili(V.haf); sakla(); ciz(); A.panel('gorev'); return true; };
   Z.panelAdi = { gorev: function () { return 'Görevler'; }, gorevsoru: function () { return tanim() ? tanim().ad : 'Soru'; }, gorevbitti: function () { return 'Görev bitti'; } };
   Z.panelHtml = {
     gorev: function () {
       var h = haftalik(), o = K.G.filter(function (g) { return h.indexOf(g) < 0; }), a = tanim();
       return (a ? '<p class="pc-not">Şu an: <b>' + hx(a.ad) + '</b>, adım ' + (sim().i + 1) + ' / ' + a.adim.length + '. ' + hx(adim().s || '') + '</p>' : '') +
-        (A.hafta ? '<h3>Bu haftanın görevi</h3>' + (A.hafta.baslik ? '<p class="pc-not">Konu: ' + hx(A.hafta.baslik) + '</p>' : '') + (h.length ? '<ul class="pc-grv">' + h.map(function (g) { return kart(g, true); }).join('') + '</ul>' : '<p class="pc-not">Bu haftanın konusuna uygun görev yok. Serbest oyna ya da aşağıdan bir görev seç.</p>') : '') +
+        secHtml() + (A.hafta ? '<h3>' + baslik() + '</h3>' + (A.hafta.baslik ? '<p class="pc-not">Konu: ' + hx(A.hafta.baslik) + '</p>' : '') + (h.length ? '<ul class="pc-grv">' + h.map(function (g) { return kart(g, true); }).join('') + '</ul>' : '<p class="pc-not">Bu haftanın konusuna uygun görev yok. Serbest oyna ya da aşağıdan bir görev seç.</p>') : '') +
         '<div class="pc-sekiz"><button type="button" data-is="kapat">' + (a ? 'Göreve dön' : 'Serbest oyna') + '</button></div><h3>' + (A.hafta ? 'Öbür görevler' : 'Bütün görevler') + '</h3><p class="pc-not">Görevler not değildir. İstediğini seç, istediğin zaman bırak.</p><ul class="pc-grv">' + o.map(function (g) { return kart(g); }).join('') + '</ul>';
     },
     gorevsoru: function () {
@@ -396,7 +404,7 @@ function PCGorev(A) {
     if (is === 'g-ileri') { A.panelKapat(); ilerle(); return true; } return false;
   };
   /* dünyaya ilk girişte: bu haftanın bitmemiş görevi varsa liste açılır */
-  Z.karsila = function () { if (O.gorevGor || V.ac || A.X.acik || !haftalik().some(function (g) { return !(V.g[g.id] && V.g[g.id].b); })) return false; O.gorevGor = true; return true; };
-  Z.haftaVer = function (h) { A.hafta = h; ciz(); };
+  Z.karsila = function () { if (A.secmeli || O.gorevGor || V.ac || A.X.acik || !haftalik().some(function (g) { return !(V.g[g.id] && V.g[g.id].b); })) return false; O.gorevGor = true; return true; };
+  Z.haftaVer = function (h) { A.secmeli = !h; A.hafta = h; ciz(); };
   return Z;
 }
