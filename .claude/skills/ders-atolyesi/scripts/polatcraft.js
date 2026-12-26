@@ -33,7 +33,7 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   await ogr.evaluate(y => { DA_PC.elde(192); DA_PC.kullan({ x: 30, y: y, z: 26, b: 98 }); }, y); await ogr.click('[data-is=s-adet][data-n="10"]'); await ogr.click('[data-is=s-koy][data-n="0"]'); await gordu(ogr, () => /10/.test((document.querySelector('[data-is=s-al]') || {}).innerText), null, 'öğrenci sandığa eşya koydu');
   await ogt.evaluate(y => DA_PC.kullan({ x: 30, y: y, z: 26, b: 98 }), y); await gordu(ogt, () => /10/.test((document.querySelector('[data-is=s-al]') || {}).innerText), null, 'öğretmen sandıkta aynı eşyayı görüyor'); await foto(ogt, 'polatcraft-sandik-ogretmen');
   await ogt.click('[data-is=s-al]'); await gordu(ogr, () => /9/.test((document.querySelector('[data-is=s-al]') || {}).innerText), null, 'öğretmenin aldığı, açık duran öğrenci ekranında azalıyor'); await foto(ogr, 'polatcraft-sandik-ogrenci');
-  for (const p of [ogr, ogt]) { await p.click('.pc-kutu [data-is=kapat]'); await p.waitForTimeout(300); await p.evaluate(() => document.exitPointerLock && document.exitPointerLock()); } // fare kilidi açık kalırsa düğmelere tıklanamaz
+  for (const p of [ogr, ogt]) await p.click('.pc-pan', { position: { x: 4, y: 4 } }); // Kapat düğmesi fareyi kilitler, sonra düğmelere tıklanamaz; boşluğa basılır
   await ogt.evaluate(y => DA_PC.kir({ x: 30, y: y, z: 26, n: [0, 0, 1], b: 98, u: 3 }), y); await ogt.waitForTimeout(1500); olmali(await ogt.evaluate(blok, [30, y, 26, 98]) && await ogr.evaluate(blok, [30, y, 26, 98]), 'polatcraft: dolu sandık sınıfta kırılmıyor');
   if (kop) {
     await kop(true); await gordu(ogr, () => /Bağlantı koptu/.test(document.querySelector('.pc-bilgi').innerText), null, 'öğrenci bağlantının koptuğunu görüyor');
