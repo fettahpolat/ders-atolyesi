@@ -10,13 +10,13 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy: {fail-fast: false, matrix: {is: [senaryo, galeri, esya]}}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
-      - run: git fetch -q --depth 1 origin main
       - run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium >/dev/null
-      - run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" timeout 400 node gecici/canli.js
+      - run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" timeout 420 node gecici/mac.js ${{ matrix.is }}
       - if: always()
         run: cd /tmp/r && tar cf - . | base64 -w 6000 | sed 's/^/@@/'
