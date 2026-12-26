@@ -8,7 +8,7 @@ const SOL = (x, y, yon, yuk) => ({ ev: 'sol', x, y, yon, yuk: yuk || '' });
 const COZUM = {
   kok: [[SOL(24, 97, -90), [H(60), I(56), I(-46)]]],
   tas: [[SOL(30, 86, 0), [H(50), I(16), D(-90), I(46), D(90), I(29), { t: 'yonel', d: -90 }, H(30), I(13), I(-9.5), K('asagi'), I(-9), K('yukari')]]],
-  karinca: [[SOL(30, 96, 0), [H(30), I(75), H(60), I(-70)]]],
+  karinca: [[SOL(30, 96, 0), [H(30), I(75), H(60), I(-75)]]],
   mantar: [[SOL(30, 86, 0), [H(50), I(16), D(-90), I(46), D(90), I(72), { t: 'yonel', d: -90 }, I(2.5), K('asagi'), H(30), I(-14), K('yukari')]]],
   yuva: [[SOL(24, 97, -90), [I(5)]]],
   kapak: [[{ ev: 'sag', x: 210, y: 96, yon: -90 }, [H(50), I(44), D(-90), I(44), { t: 'yonel', d: 0 }, H(30), CIZGI, I(14), K('asagi')]]],

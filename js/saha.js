@@ -83,7 +83,7 @@ function initSaha() {
   /* Üç örnek açık durur; ötekilerde öğrenci ipuçlarıyla kendi yolunu bulur. */
   var ORNEK = {
     kok: { c: { ev: 'sol', x: 24, y: 97, yon: -90, yuk: '' }, b: [H(60), I(56), I(-46)] },
-    karinca: { c: { ev: 'sol', x: 30, y: 96, yon: 0, yuk: '' }, b: [H(30), I(75), H(60), I(-70)] },
+    karinca: { c: { ev: 'sol', x: 30, y: 96, yon: 0, yuk: '' }, b: [H(30), I(75), H(60), I(-75)] },
     tohum: { c: { ev: 'sag', x: 214, y: 96, yon: 180, yuk: 'tohum' }, b: [H(50), I(38), ['sh_birak'], I(-38)] }
   };
   function yeniProgram(no) { return { ad: 'Program ' + no, c: { ev: 'sol', x: 24, y: 97, yon: -90, yuk: '' }, b: zincir([]) }; }
@@ -150,7 +150,7 @@ function initSaha() {
     yukleniyor = true;
     try { Blockly.serialization.workspaces.load(P().b, ws); } catch (e) { ws.clear(); }
     var bas = ws.getBlocksByType('sh_basla'); if (!bas.length) { ws.clear(); Blockly.serialization.workspaces.load(zincir([]), ws); bas = ws.getBlocksByType('sh_basla'); }
-    bas[0].setDeletable(false); ws.scrollCenter && ws.scroll(20, 10); ws.clearUndo(); setTimeout(function () { yukleniyor = false; }, 0);
+    bas[0].setDeletable(false); ws.clearUndo(); setTimeout(function () { yukleniyor = false; Blockly.svgResize(ws); ws.scroll(16, 8); }, 0);
   }
   ws.addChangeListener(function (e) { if (yukleniyor || e.isUiEvent) return; P().b = Blockly.serialization.workspaces.save(ws); clearTimeout(G.saklaT); G.saklaT = setTimeout(sakla, 400); });
   if (window.ResizeObserver) new ResizeObserver(function () { Blockly.svgResize(ws); }).observe($('blok'));
@@ -166,7 +166,7 @@ function initSaha() {
     else {
       h = (c ? '<button type="button" class="btn kirmizi" data-is="al">Robotu durdur ve al</button>' : '<button type="button" class="btn primary" data-is="calistir">' + daSg('oynat') + (G.mod === 'mac' ? hx(P().ad) + ' ile çık' : 'Çalıştır') + '</button>') +
         (!c && W.robot && !M.evde(W) ? '<button type="button" class="btn" data-is="al">Robotu eve al' + (G.mod === 'mac' ? ' (1 jeton)' : '') + '</button>' : '') +
-        (G.mod === 'calisma' ? '<button type="button" class="btn" data-is="bastan">Sahayı baştan kur</button><button type="button" class="btn" data-is="onkez"' + (c ? ' disabled' : '') + '>10 kez dene</button>' : '<button type="button" class="btn" data-is="macbitir">Maçı bitir</button>');
+        (G.mod === 'calisma' ? '<button type="button" class="btn" data-is="bastan">Sahayı baştan kur</button><button type="button" class="btn" data-is="onkez" title="Aynı programı 10 kez, her seferinde küçük farklarla dener ve kaç kez tuttuğunu gösterir"' + (c ? ' disabled' : '') + '>10 kez dene</button>' : '<button type="button" class="btn" data-is="macbitir">Maçı bitir</button>');
       if (G.mod === 'calisma') h += '<label class="sa-sec">Hız<select data-a="hiz">' + [1, 2, 4].map(function (v) { return '<option' + (v === G.hiz ? ' selected' : '') + ' value="' + v + '">' + v + '×</option>'; }).join('') + '</select></label>' +
         '<label class="sa-sec" title="Gerçek robot her seferinde biraz farklı gider">Sapma<select data-a="sapma">' + [[0, 'Yok'], [1, 'Az'], [2, 'Çok']].map(function (v) { return '<option' + (v[0] === S.sapma ? ' selected' : '') + ' value="' + v[0] + '">' + v[1] + '</option>'; }).join('') + '</select></label>' + izgaraKutu();
     }
@@ -179,10 +179,11 @@ function initSaha() {
 
   function calistir() {
     if (G.mod === 'mac' && !G.sayac) return;
-    if (G.mod === 'calisma' && G.W.robot && !M.evde(G.W)) yeniDunya();
+    var kaldi = G.mod === 'calisma' && G.W.robot && !M.evde(G.W);
     var l = programOku(); if (!l.length) { haber('Önce sağdaki "program başlayınca" bloğunun altına blok ekle.', true); return; }
+    if (kaldi) yeniDunya();
     var h = M.cikis(G.W, P().c); if (h) { haber(h, true); return; }
-    G.pr = M.program(G.W, l); G.birikim = 0; haber('Robot yola çıktı.'); kirli(); tusCiz();
+    G.pr = M.program(G.W, l); G.birikim = 0; haber(kaldi ? 'Robot sahada kalmıştı, saha baştan kuruldu. Robot yola çıktı.' : 'Robot yola çıktı.'); kirli(); tusCiz();
   }
   function al() { var W = G.W; if (!W.robot) return; G.pr = null; ws.highlightBlock(null); if (M.al(W)) haber(G.mod === 'mac' ? 'Robot evin dışında alındı: 1 jeton gitti.' : 'Robot eve alındı. Maçta bu 1 jetona mal olurdu.', true); else haber('Robot evde. Yeni programla çıkabilirsin.'); kirli(); tusCiz(); altCiz(); }
   function modAc(m) { if (G.sayac && !confirmMac()) return; G.mod = m; G.parca = ''; yeniDunya(); ws.highlightBlock(null); haber(m === 'mac' ? 'Maç 150 saniye sürer. Robot eve dönünce başka programla yeniden çıkarsın.' : m === 'duzen' ? 'Parçaları sürükleyerek kendi matındaki yerlerine taşı.' : 'Hazır. Programı çalıştır ya da bir görev seç.'); tusCiz(); altCiz(); kirli(); }
@@ -272,11 +273,13 @@ function initSaha() {
     // Küçük yuvalar
     evcik(c, S2.orumcek, '#475569', '8'); evcik(c, S2.salyangoz, '#b45309', '@');
     // Karınca
-    var an = S2.karinca; c.save(); c.translate(an.x, an.y); c.rotate(an.yon * Math.PI / 180); c.strokeStyle = '#3b1d0c'; c.lineWidth = 0.5; [-1.5, 0, 1.5].forEach(function (x) { c.beginPath(); c.moveTo(x, -3.4); c.lineTo(x, 3.4); c.stroke(); }); [[-1.9, 1.5], [0, 1.1], [1.8, 1.3]].forEach(function (a) { daire(c, a[0], 0, a[1]); c.fillStyle = '#5a2c12'; c.fill(); }); c.restore();
-    W.yaprak.forEach(function (y, n) { if (y.ust) yaprak(c, an.x + (n % 2 ? 1.4 : -1.4), an.y + (n < 2 ? -1.4 : 1.4), 0.75); });
+    var an = S2.karinca; c.save(); c.translate(an.x, an.y); c.rotate(an.yon * Math.PI / 180); c.strokeStyle = '#3b1d0c'; c.lineWidth = 0.5; [-1.5, 0, 1.5].forEach(function (x) { c.beginPath(); c.moveTo(x, -3.4); c.lineTo(x, 3.4); c.stroke(); }); [[-2, 2], [0.4, 1.3], [2.6, 1.6]].forEach(function (a) { daire(c, a[0], 0, a[1]); c.fillStyle = '#5a2c12'; c.fill(); }); c.restore();
+    W.yaprak.forEach(function (y, n) { if (y.ust) yaprak(c, an.x - Math.cos(an.yon * Math.PI / 180) * 1.1 + (n % 2 ? 1 : -1), an.y - Math.sin(an.yon * Math.PI / 180) * 1.1 + (n < 2 ? -1.1 : 1.1), 0.6); });
+    // Kartı açık olan görevin yeri
+    if (G.mod !== 'duzen' && G.acik) Object.keys(M.PARCA).forEach(function (k) { if (M.PARCA[k][1] !== G.acik) return; var y = k === 'karinca' ? S2.karinca : D[k], o = k === 'kapak' ? M.nokta(D[k], -7) : y; daire(c, o.x, o.y, k === 'tohum' ? 20 : k === 'orumcek' || k === 'salyangoz' || k === 'karinca' ? 7 : 13); c.strokeStyle = 'rgba(234,150,20,.9)'; c.lineWidth = 1.1; c.stroke(); });
     // Görev numaraları
     [[5, D.kok, 0, 11, -10], [3, D.tas, 0, -11, 0], [7, D.mantar, -7, 12.5, 0], [11, D.kapak, -10, 14, 0], [12, D.baston, 0, -9, 0]].forEach(function (a) { var n = M.nokta({ x: a[1].x, y: a[1].y, yon: a[1].yon }, a[2], a[3]); etiket(c, a[0], sinir(n.x, 4, M.EN - 4), sinir(n.y, 4, M.BOY - 4)); });
-    etiket(c, 6, W.yuva.x, W.yuva.y - 13.5); etiket(c, 10, D.orumcek.x + 7.5, D.orumcek.y + 1); etiket(c, 10, D.salyangoz.x + 7.5, D.salyangoz.y); etiket(c, 12, di.x - 9, di.y); etiket(c, 14, i.x + i.w / 2, i.y - 4);
+    etiket(c, 6, W.yuva.x, W.yuva.y - 13.5); etiket(c, 6, D.karinca.x, D.karinca.y - 7.5); etiket(c, 10, D.orumcek.x + 7.5, D.orumcek.y + 1); etiket(c, 10, D.salyangoz.x + 7.5, D.salyangoz.y); etiket(c, 12, di.x - 9, di.y); etiket(c, 14, i.x + i.w / 2, i.y - 4);
     if (G.mod === 'duzen') Object.keys(D).forEach(function (a) { var s = G.parca === a; daire(c, D[a].x, D[a].y, s ? 5 : 3.4); c.strokeStyle = s ? '#dc2626' : '#0b4f8c'; c.lineWidth = s ? 1 : 0.6; c.stroke(); if (s) { var u = M.nokta(D[a], 9); c.beginPath(); c.moveTo(D[a].x, D[a].y); c.lineTo(u.x, u.y); c.stroke(); } });
     else {
       if (W.iz.length > 1) { c.strokeStyle = 'rgba(47,111,223,.55)'; c.lineWidth = 0.9; c.lineJoin = 'round'; c.beginPath(); W.iz.forEach(function (n, j) { if (j) c.lineTo(n.x, n.y); else c.moveTo(n.x, n.y); }); c.stroke(); }
@@ -350,7 +353,7 @@ function initSaha() {
     var d = e.target.closest('[data-is],[data-mod],[data-prog],[data-grv],[data-ip],[data-orn]'); if (!d || d.disabled) return; var x = d.dataset;
     if (x.mod) { if (x.mod !== G.mod) modAc(x.mod); return; }
     if (x.prog) { if (calisiyor()) { haber('Robot çalışırken program değişmez.', true); return; } sec(+x.prog); return; }
-    if (x.grv) { G.acik = G.acik === x.grv ? '' : x.grv; altCiz(); var g = kap.querySelector('[data-grv="' + x.grv + '"]'); if (g) g.focus({ preventScroll: true }); return; }
+    if (x.grv) { G.acik = G.acik === x.grv ? '' : x.grv; altCiz(); kirli(); var g = kap.querySelector('[data-grv="' + x.grv + '"]'); if (g) g.focus({ preventScroll: true }); return; }
     if (x.ip) { G.ipucu[x.ip] = (G.ipucu[x.ip] || 0) + 1; altCiz(); return; }
     if (x.orn) { if (calisiyor()) return; if (S.duzen) haber('Örnek, ilk düzene göre yazıldı. Sahayı taşıdıysan sayıları değiştir.', true); else haber('Örnek açıldı. Çalıştır, sonra sayıları değiştirip ne olduğuna bak.'); ekle({ ad: GRV[x.orn].ad, c: Object.assign({}, ORNEK[x.orn].c), b: zincir(ORNEK[x.orn].b) }); return; }
     switch (x.is) {
