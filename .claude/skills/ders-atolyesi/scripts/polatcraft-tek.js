@@ -8,11 +8,11 @@ module.exports = async ({ p, git, olmali, foto }) => {
   // düz bir alan: zemin 60'ta, oyuncu üstünde
   const Y = 60, sag = h => p.evaluate(h => DA_PC.koyB(h), h);
   await p.evaluate(Y => { const l = []; DA_PC.gok = 300; for (let x = 20; x < 34; x++) for (let z = 20; z < 34; z++) for (let y = Y; y < Y + 5; y++) l.push(x, y, z, y === Y ? 18 : 0); DA_PC.koy(l); DA_PC.git({ x: 27.5, y: Y + 1.01, z: 31.5, yon: 0 }); }, Y);
-  await p.waitForTimeout(900); await p.evaluate(() => DA_PC.sec(70)); await sag({ x: 27, y: Y, z: 26, n: [0, 1, 0], b: 18 });
-  olmali(await blok(27, Y + 1, 26) === 70 && await blok(27, Y + 2, 26) === 70, 'polatcraft: kapı iki blok yüksek kondu');
+  await p.waitForTimeout(900); await p.evaluate(() => DA_PC.sec(77)); await sag({ x: 27, y: Y, z: 26, n: [0, 1, 0], b: 18 });
+  olmali(await blok(27, Y + 1, 26) === 77 && await blok(27, Y + 2, 26) === 77, 'polatcraft: kapı iki blok yüksek kondu');
   await p.evaluate(() => { DA_PC.P.egim = -0.1; DA_PC.tusVer('ileri', true); }); await p.waitForTimeout(2500);
   olmali(await p.evaluate(() => DA_PC.P.z > 26.5), 'polatcraft: kapalı kapıdan geçilmiyor'); await foto(p, 'polatcraft-kapi');
-  await sag({ x: 27, y: Y + 1, z: 26, n: [0, 0, 1], b: 70 }); olmali(await blok(27, Y + 2, 26) === 71, 'polatcraft: kapı iki yarısıyla açıldı');
+  await sag({ x: 27, y: Y + 1, z: 26, n: [0, 0, 1], b: 77 }); olmali(await blok(27, Y + 2, 26) === 81, 'polatcraft: kapı iki yarısıyla açıldı');
   olmali(await bekle(() => DA_PC.P.z < 25.5), 'polatcraft: açık kapıdan geçiliyor'); await p.evaluate(() => DA_PC.tusVer('ileri', false));
   // basamak: zıplamadan çıkılır
   await p.evaluate(Y => { DA_PC.koy([22, Y + 1, 28, 66, 22, Y + 1, 27, 16, 22, Y + 2, 26, 66, 22, Y + 1, 26, 16, 22, Y + 2, 25, 66, 22, Y + 1, 25, 16, 22, Y + 3, 24, 16, 22, Y + 4, 24, 16, 23, Y + 1, 27, 76, 24, Y + 1, 27, 74]); DA_PC.git({ x: 22.5, y: Y + 1.01, z: 31.5, yon: 0 }); DA_PC.tusVer('ileri', true); }, Y);
