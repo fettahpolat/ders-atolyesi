@@ -354,6 +354,7 @@ SESSIONS["tasarim-10"] = {
     "kahoot": {
         "title": "Oturum 10 - Süper Kanca",
         "count": 8,
+        "url": "https://create.kahoot.it/creator/6a0c26da-e54f-4294-b793-813f5900c2c7",
     },
 }
 
@@ -517,6 +518,7 @@ SESSIONS["dijital-10"] = {
     "kahoot": {
         "title": "Oturum 10 - Güvenli İnternet",
         "count": 5,
+        "url": "https://create.kahoot.it/creator/92b34573-4a6f-4453-a30e-68a3d7f5ed21",
     },
 }
 
