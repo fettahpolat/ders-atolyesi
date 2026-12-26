@@ -100,3 +100,4 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Aynı bilgi iki yerde yönetilmesin, tek yerden yönetilsin.
 - Öğrencinin silme gibi geri alınması zor işi öğretmen onayından geçsin.
 - Rapor önce estetik PDF, sonra sunum olarak alınabilsin.
+- Oyunlarda serbest mod kalsın, yanında o haftanın ders konusuna uygun adım adım görev olsun (2026-12-26; ortak parça `js/hafta-konu.js`, MIMARI 6.64). Konusu uymayan haftaya zorlama görev konmaz.
