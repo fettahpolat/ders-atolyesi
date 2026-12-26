@@ -190,6 +190,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/polatcraft.js`, `css/polatcraft.css` | PolatCraft sayfası (`polatcraft.html`): giriş ekranı, oyun, ağ, çanta, harita, öğretmenin yönetimi (6.58) |
 | `js/pc-dunya.js` | PolatCraft'ın blok tablosu, beş dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
 | `js/pc-motor.js` | PolatCraft'ın WebGL çizimi, dokuları (kodla çizilir), karakterleri ve hayvanları (6.58) |
+| `js/pc-macera.js` | PolatCraft'ın tarla, düzenek, taşıt, hayvan, hava ve macera işleri; kurallar `PCKural` (6.58.2) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
