@@ -2434,6 +2434,7 @@ Hiçbir işletim sisteminin simgesi ya da logosu kullanılmaz; simgeler sitenin 
   alt çubuk bu diziden çizilir. Menüye bağlantı eklemek yeterlidir; ayrıca masaüstüne eklenmez. Yetki kuralı da menüdekiyle aynıdır.
 - **Üst çubuk** (`daPencere`): her sayfada o sayfanın simgesi ve menüdeki adı (`.pnc-ik`, `.crumbs`). Renk başlıktan gelir (`DA_RENK`). Menüde
   yeri olmayan sayfanın simgesi `DA_SAYFA_IK`. Telefonda logo ve geri/ileri düğmesi gizlenir; oturum sayfasında dersin sayfasına dönen ok durur.
+  Üst çubuktaki Scratch kısayolu yalnız menüsünde Scratch olmayan rollerde görünür (`body.masa-sc`).
 - **Ana sayfa** (`daMasaustu`): girişli kişide karşılama yerine başlık başlık simgeler (`#da-masa`). Altındaki "Senin haftan" ve dersler aynen durur.
   Ziyaretçide tanıtım sayfası değişmez (6.12).
 - **Telefonda alt çubuk** (`#da-dok`, 640 px altı): en çok 5 yer (`DA_DOK`), yalnız menüde olanlar. Ziyaretçide, tahtada, öğrencinin adım

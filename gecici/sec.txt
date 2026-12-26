@@ -1,1 +1,1 @@
-ogrenci-.*index|zumre-.*index|ogretmen-.*index|oyunlar
+(zumre|ogretmen)-masa.*(index|panel|sinif)
