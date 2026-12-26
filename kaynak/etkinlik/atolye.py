@@ -177,7 +177,7 @@ e('11-2', 'Robot Dansı', '🤖',
 e('12-1', 'Labirentten Çıkış Kodu', '🧀',
   izgara('Fareyi 3 döngü kartıyla peynire ulaştır.', ['S.....', '#####.', '#G....'], '5r 4r 2d 4l 3l', b='🐭', h='🧀', enc=6, iyi=3, ip='Kareleri say: sağa 5, aşağı 2.'),
   izgara('Bu labirentte 4 kart yeter.', ['S...#.', '###.#.', 'G##...', '.....#'], '3r 3d 3l u d r', b='🐭', h='🧀', enc=9, iyi=4, ip='Sona doğru bir kez yukarı çıkman gerekir.'),
-  izgara('Zikzak yol. Tek kartla dener misin?', ['S.###', '#..##', '##..#', '###.G'], '4(rd) 3(rd) 3(dr) r d', b='🐭', h='🧀', enc=8, iyi=2, ip='3 basamaktan sonra bir adım daha var.', s='Döngü, uzun yolu tek karta sığdırdı.'))
+  izgara('Zikzak yol. 2 kartla ulaşabilir misin?', ['S.###', '#..##', '##..#', '###.G'], '4(rd) 3(rd) 3(dr) r d', b='🐭', h='🧀', enc=8, iyi=2, ip='3 basamaktan sonra bir adım daha var.', s='Döngü, uzun yolu iki karta sığdırdı.'))
 e('12-2', 'Döngü Matı', '🟦',
   izgara('Hedef 5 kare yukarıda. Tek kart kullan.', ['.G.', '...', '...', '...', '...', '.S.'], '5u 3u u 5r', b='🧒', h='🏁', enc=6, iyi=1),
   izgara('Köşeli mat: önce sağa, sonra aşağı.', ['S...', '##..', '...G'], '3r 2d 4l 2r d', b='🧒', h='🏁', enc=6, iyi=2),
@@ -342,7 +342,7 @@ e('28-1', 'Hazine Avı', '🗝️',
   esle('Fonksiyonu yaptığı işle eşleştir.', ('sağaGit()', '➡️'), ('aşağıGit()', '⬇️'), ('L_Hamlesi()', '➡️ ➡️ ⬇️')),
   izle('Ana kodu izle. Geçtiğin karelere sırayla dokun, harfleri topla.', ['SKODX', 'Ç#ELM', 'B#.AG', '.RS..'], '0,1 0,2 0,3 1,3 2,3 2,4', kod=['sağaGit()', 'L_Hamlesi()', 'aşağıGit()', 'sağaGit()'], e=KODE, b='🤖', h='🏆', du=TAS, ip='L_Hamlesi: 2 sağ, 1 aşağı.', harf=1),
   yer('Topladığın harflerle gizli sözcüğü yaz.', [('', '_K _O _D _L _A')], 'K=K|O=O|D=D|L=L|A=A|M=M|R=R', 'L M A K R D O', harf=1, s='Gizli sözcük: KODLA!'),
-  izgara('Şimdi sen çağır: hazineye 3 kartla ulaş.', ['S..#...', '##...#.', '#.##..G'], '$L r d', f={'L': ['r', 'r', 'd']}, ad={'$L': 'L_Hamlesi()'}, b='🤖', h='🏆', enc=6, iyi=4, ip='Aynı fonksiyonu birden çok kez çağırabilirsin.'))
+  izgara('Şimdi sen çağır: hazineye 4 kartla ulaş.', ['S..#...', '##...#.', '#.##..G'], '$L r d', f={'L': ['r', 'r', 'd']}, ad={'$L': 'L_Hamlesi()'}, b='🤖', h='🏆', enc=6, iyi=4, ip='Aynı fonksiyonu birden çok kez çağırabilirsin.'))
 e('28-2', 'Yıldız Çizme Oyunu', '⭐',
   yer('yıldızÇiz() paketini doldur: önce yıldız çiz, sonra sağa geç.', [('yıldızÇiz()', '_y _s')], 'y=⭐ Yıldız çiz|s=➡️ 1 sağa|a=⬇️ 1 aşağı', gen=1),
   izgara('Paketi çağırarak 3 yıldızlı deseni çiz.', ['O**.', '....'], '$Y * r d', f={'Y': ['*', 'r']}, ad={'$Y': 'yıldızÇiz()', '*': '⭐ Yıldız çiz'}, b='✏️', enc=8, iyi=3, desen=1),

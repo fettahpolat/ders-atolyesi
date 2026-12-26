@@ -54,7 +54,7 @@ module.exports = async ({ ac, git, tas, foto: cek, sql }) => {
           await p.click(`.ekr-adim [data-git="${i}"]`); await p.waitForTimeout(40);
           const b = await p.evaluate(() => { const k = document.getElementById('ekr-kart'), r = []; k.querySelectorAll('button, input').forEach(x => { const q = x.getBoundingClientRect(); if (q.width && !x.closest('.ekr-ps') && Math.min(q.width, q.height) < 43) r.push((x.dataset.q || x.dataset.a || x.className) + ' ' + Math.round(q.width) + 'x' + Math.round(q.height)); }); const y = k.innerText.match(/.{0,20}(undefined|NaN|\[object).{0,20}/); return { kucuk: [...new Set(r)], sizan: y && y[0], boy: Math.round(k.getBoundingClientRect().height), resim: getComputedStyle(document.querySelector('.ekr-s')).backgroundImage.includes('simge') }; });
           if (b.kucuk.length) hata.push(ad + ' küçük düğme: ' + b.kucuk.slice(0, 3).join(', ')); if (b.sizan) hata.push(ad + ' ekranda ' + b.sizan); if (!b.resim) hata.push(ad + ' simge yok');
-          if (await tas(p) > 1) hata.push(ad + ' yana taşma ' + await tas(p)); if (ekran === 'masa' && b.boy > 700) console.log('uzun ekran', ad, b.boy);
+          if (await tas(p) > 1) hata.push(ad + ' yana taşma ' + await tas(p)); if (ekran === 'masa' && b.boy > 720) console.log('uzun ekran', ad, b.boy);
           await foto(p, `atolye-${ekran}-${E.k}-${i + 1}a`);
           if (i === 0 && (await p.locator('[data-a="kontrol"]').count()) && !E.g[0].hz) { await p.click('[data-a="kontrol"]'); await p.waitForSelector('.ekr-m.yok', { timeout: 4000 }); }
           try { await coz(p, E, i); } catch (e) { hata.push(ad + ' çözülmedi: ' + e.message.split('\n')[0] + ' | ' + (await p.innerText('#ekr-m').catch(() => ''))); await foto(p, `atolye-kaldi-${ekran}-${E.k}-${i + 1}`); break; }
