@@ -27,6 +27,8 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   await gordu(ogr, blok, [26, y + 2, 24, 20], 'öğretmenin bloğu öğrencide'); olmali(await ogr.evaluate(blok, [25, y, 24, 0]), 'polatcraft: öğretmenin kırdığı öğrencide de kırıldı');
   await gordu(ogr, () => Object.values(DA_PC.kisiler).some(k => k.ogretmen && k.o.length && Math.abs(k.o[k.o.length - 1].x - 27.5) < 1.5), null, 'öğrenci öğretmeni yeni yerinde görüyor');
   await ogt.waitForTimeout(3500); await foto(ogt, 'polatcraft-birlikte-ogretmen'); await foto(ogr, 'polatcraft-birlikte-ogrenci');
+  await ogr.evaluate(y => DA_PC.koy([23, y, 26, 70, 23, y + 1, 26, 70, 22, y, 26, 66]), y); await gordu(ogt, ([y]) => DA_PC.M.blok(23, y + 1, 26) === 70 && DA_PC.M.blok(22, y, 26) === 66, [y], 'öğrencinin kapısı ve basamağı öğretmende');
+  await ogt.evaluate(y => DA_PC.koyB({ x: 23, y: y, z: 26, n: [0, 0, 1], b: 70 }), y); await gordu(ogr, blok, [23, y + 1, 26, 71], 'öğretmenin açtığı kapı öğrencide de açıldı');
   if (kop) {
     await kop(true); await gordu(ogr, () => /Bağlantı koptu/.test(document.querySelector('.pc-bilgi').innerText), null, 'öğrenci bağlantının koptuğunu görüyor');
     await ogr.evaluate(y => DA_PC.koy([22, y + 3, 24, 53]), y); await kop(false); await gordu(ogt, blok, [22, y + 3, 24, 53], 'koparken yapılan, bağlantı gelince öğretmende');
