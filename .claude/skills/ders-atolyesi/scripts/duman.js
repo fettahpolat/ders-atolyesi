@@ -110,6 +110,25 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     }
     await o.context().close();
   }
+  // Yarışma takvimi (6.37, 6.52): Root aranınca bulunur, Lise süzgeci liste getirir; öğrencide kalan yarışmalar düğmeyle açılır.
+  for (const [ekran, vp] of [['masa'], ['tel', TEL]]) {
+    const o = await ac(0, K + '08', vp), c = await ac(1, null, vp), bek = (ad, ok) => { n++; if (!ok) kusur.push(`yarışma-${ekran} | ${ad}`); };
+    for (const x of [o, c]) x.on('pageerror', e => kusur.push(`yarışma-${ekran} | sayfa hatası: ${e.message}`));
+    try {
+      await git(o, 'yarisma-takvimi.html', 2000);
+      await o.click('[data-kip="hepsi"]'); await o.fill('[data-s="q"]', 'root'); await o.waitForTimeout(500);
+      bek('Root bulunmuyor', await o.locator('.yr-kart[href$="k=root"]').count()); await foto(o, 'yarisma-root-' + ekran);
+      await o.fill('[data-s="q"]', ''); await o.selectOption('[data-s="kademe"]', 'l'); await o.waitForTimeout(500);
+      bek('Lise süzgeci boş', await o.locator('.yr-kart').count() > 20); await foto(o, 'yarisma-lise-' + ekran); bek('takvim yana taşıyor', await tas(o) <= 1);
+      await o.click('[data-kip="ay"]'); await o.waitForTimeout(500); await foto(o, 'yarisma-ay-' + ekran); bek('ay görünümü yana taşıyor', await tas(o) <= 1);
+      await git(o, 'yarisma-takvimi.html?k=root', 1500); await foto(o, 'yarisma-root-sayfa-' + ekran); bek('Root sayfası yana taşıyor', await tas(o) <= 1);
+      await git(c, 'yarismalarim.html', 2500); await foto(c, 'yarisma-ogrenci-' + ekran);
+      const once = await c.locator('.yc-kartlar .yc-kart:visible').count();
+      await c.click('[data-a="hepsi"]'); await c.waitForTimeout(500);
+      bek('daha göster açmıyor', once === 12 && await c.locator('.yc-kartlar .yc-kart:visible').count() > once); bek('öğrenci sayfası yana taşıyor', await tas(c) <= 1);
+    } catch (e) { bek('yarım kaldı: ' + e.message.split('\n')[0], false); }
+    for (const x of [o, c]) await x.context().close();
+  }
   // Öğretmen öğrencisiyle satranç oynar (6.44): biri masaüstünde, biri telefonda; üçüncü kişi yalnız "Oyunda" yazdığını görür.
   {
     const o = await ac(0, K + '03'), c = await ac(1, null, TEL), u = await ac(2, null), bek = (ok, ad) => { n++; if (!ok) kusur.push(ad); };
