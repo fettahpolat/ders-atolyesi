@@ -63,6 +63,7 @@ jobs:
         run: |
           psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/polatcraft.sql"
           node "$DUZENEK/polatcraft-kural.js"
+          node "$DUZENEK/polatcraft-gorev.js"
 
       - name: Tarayıcıyı hazırla
         run: |

@@ -25,6 +25,10 @@ module.exports = async ({ ac, git }) => {
     try { await require('./polatcraft-macera.js')({ p: m, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft macera yarım kaldı: ' + e.message.split('\n')[0]); }
     await m.context().close();
+    const g = await ac(0, null, { width: 1000, height: 640 }); g.on('pageerror', e => kusur.push('polatcraft görev | sayfa hatası: ' + e.message)); // haftanın görevi
+    try { await require('./polatcraft-gorev-ekran.js')({ p: g, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
+    catch (e) { kusur.push('polatcraft görev yarım kaldı: ' + e.message.split('\n')[0]); }
+    await g.context().close();
   }
   console.log(`\nPolatCraft: ${n} denetim yapıldı, ${kusur.length} kusur var.`);
   kusur.forEach(k => console.log('KALDI ' + k));
