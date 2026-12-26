@@ -10,13 +10,16 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    strategy: {fail-fast: false, matrix: {is: [gorev]}}
+    strategy: {fail-fast: false, matrix: {is: [canli-mac, canli-esya, gorev]}}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - run: git fetch -q --depth 1 https://github.com/fettahpolat/ders-atolyesi main
       - run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium >/dev/null
-      - run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" timeout 420 node gecici/mac.js ${{ matrix.is }}
+      - run: |
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          case ${{ matrix.is }} in canli-mac) timeout 420 node gecici/canli.js mac;; canli-esya) timeout 420 node gecici/canli.js esya;; *) timeout 420 node gecici/mac.js ${{ matrix.is }};; esac
       - if: always()
         run: cd /tmp/r && tar cf - . | base64 -w 6000 | sed 's/^/@@/'
