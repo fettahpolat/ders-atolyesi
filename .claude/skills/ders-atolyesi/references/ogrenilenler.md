@@ -74,6 +74,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Araştırma
 
+- FIRST/LEGO yarışma belgeleri `curl` ile inmez (adres kapalı), WebFetch ile okunur; çizim ve yerleşim metne gelmez. Görev puanını iki belgeden (kural kitabı ve güncellemeler) karşılaştır.
 - **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.
 - BTK Akademi ve Turkcell sayfaları `curl` ile boş gelir, Playwright ile okunur. Udemy ve IIENSTITU otomatik erişimi engeller; aşmaya çalışma, arama sonucunu kullan ve bunu söyle.
 

@@ -178,6 +178,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/satranc.js`, `css/satranc.css` | Satranç sayfası (`satranc.html`): kural motoru `daSatranc`, iki ekranda canlı oyun, aynı ekranda iki kişi, öğretmenin izlemesi (6.44) |
 | `js/canli.js`, `css/canli.css` | Canlı ders: öğrencinin ekranını kaplayan ders ve öğretmenin tahta sayfasındaki paneli; `site.js` gerekince yükler (6.47) |
 | `yerel/` | Yerel sınıf programı (Go): siteyi öğretmenin bilgisayarından internetsiz dağıtır, GitHub'dan günceller (6.51). Siteye girmez |
+| `js/saha-motor.js`, `js/saha.js`, `css/saha.css` | Görev Sahası (`gorev-sahasi.html`): robot, saha ve puan motoru `daSaha` (ekransız, Node'da da çalışır); ekran, bloklar, maç, düzen (6.56) |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
@@ -753,6 +754,7 @@ kurum olayı girilir.
 | `takip.html?kurum=&sube=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Ders takibi: kurumun şubeleri (öğretmen, ders, işlenen ders ve saat, konu, plan geride/ileride, katılım, öğrenci/kontenjan, yedek, ödev, sınav); şube ayrıntısı (konular ve kazanımlar, öğrenciler, ödevler, sınavlar, yedek liste) (6.15) |
 | `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
 | `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
+| `gorev-sahasi.html` | herkes | Görev Sahası: robot yarışması görevlerine sanal sahada hazırlık. Sunucu kullanmaz (6.56) |
 | `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla, öğretmen kendi öğrencisiyle iki ekranda oynar; personel gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44) |
 | `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
 | `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
@@ -2554,6 +2556,25 @@ kurumun öğrencileri gelsin, bekleyen talep sayısı düğmenin üzerinde gör�
 - **Kimde**: öğretmen menüsünde. Yönetim rolünde menüde yoktur; şubesi olan başkan zilden açar, süzme yoktur.
 - **Deneme**: `duman.js` iki kurumlu öğretmenle süzmeyi ve sayıyı, `gercek.js` gerçek girişle izin vermeyi dener.
 
+### 6.56 Görev Sahası: robot simülasyonu (`gorev-sahasi.html`, `js/saha-motor.js`, `js/saha.js`, 2026-12-26)
+
+Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem yapabiliyor muyuz". Öğrenci sanal robotu bloklarla programlar, görevleri dener,
+2,5 dakikalık maç yapar, puanını görür. SQL ve sunucu yoktur; hepsi tarayıcıda çalışır, iki boyutludur (eski okul bilgisayarı için).
+
+- **Hak sınırı**: FIRST'ün ad ve telif politikası (19.04.2025) mat, görev modeli, logo ve kural kitabı metninin değiştirilerek kullanılmasını da yasaklar;
+  kayıtlı takım olmayanın ad kullanımını izne bağlar. Bu yüzden saha yerleşimi, çizim, görev adı ve anlatımlar bizimdir; resmî belgeye yalnız bağlantı verilir;
+  sayfa adında marka yoktur, altta bağımsızlık notu durur. Resmî mat resmi, ölçülü yerleşimi, logo ya da kitaptan cümle **eklenmez**.
+- **Görevler** (`GOREV`): sezonun 15 görevinden 8'i (3, 5, 6, 7, 10, 11, 12, 14), en çok 220 puan; denetim 20, jeton 50/50/35/25/15/10/0. Puanlar 26.12.2026'da kural
+  kitabından bakıldı. Yeni sezonda ya da resmî güncellemede `GOREV`, `puan` ve sayfadaki "Kurallar için" metni birlikte değişir. Alınmayan ve sadeleşen kısımlar sayfada yazar.
+- **Motor** (`daSaha`): cm ve derece, sabit 1/60 sn adım. `dunya` sahayı kurar, `cikis` robotu evden çıkarır, `program` + `adim` yürütür, `puan` sayar. Program düğüm dizisidir
+  (`{t:'ileri',cm:20}`); bloklar `js/saha.js` `cevir` ile buna döner, `eval` yoktur. Parça türleri: `kayan` (itilir ya da kancayla çekilir), `serbest` (itilen daire), `sabit`, `sicak` (kolun etkilediği yer).
+- **Sapma**: her çıkışta ve harekette küçük rastgele hata (yok, az, çok). "10 kez dene" aynı programı ekransız 10 ayrı sapmayla koşturur ve görev başına kaç kez tuttuğunu gösterir. Gerçek robottan ölçülmedi, tahmindir.
+- **Maç**: süre durmaz, robot eve dönünce başka program çıkar, dışarıda elle almak 1 jeton götürür. Son 20 maç saklanır.
+- **Sahayı düzenle**: koç parçaları kendi matındaki yerlerine taşır; düzen `#duzen=…` bağlantısıyla paylaşılır (yalnız yer ve yön, `duzenDuzelt` denetler).
+- **Saklama**: `localStorage.da_saha` (programlar, düzen, maçlar); dosyaya kaydet / dosyadan aç. Ortak bilgisayarda herkes aynı kaydı görür, bu yüzden sayfa dosyaya kaydetmeyi söyler. Öğretmen öğrencinin puanını **görmez** (açık iş).
+- **Menü**: öğrenci, öğretmen ve yerel sınıfta Oyunlar altında; yönetim rollerinde Yarışmalar altında.
+- **Deneme**: `node .claude/skills/ders-atolyesi/scripts/saha.js` her görevi çözer, ters durumları ve rastgele programları dener (`AYRINTI=1` sapmayla başarı oranı). `duman.js` sayfayı gerçek tarayıcıda, 6 kat yavaşlatılmış işlemciyle de dener.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2581,6 +2602,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
+- Görev Sahası (6.56): öğrencinin puanını öğretmene gösterme (SQL gerekir), kalan 7 görev, yapay zekâ setiyle yapılan yeni sürüm, gerçek akıllı tahtada ve gerçek robotla karşılaştırma yapılmadı.
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
   avı, çengel bulmaca, resimli kartlar (resim yükleme), oyunu konu sayfasına ve ödeve bağlama, öğretmenler arası paylaşım,
   yöneticinin sonuçları görmesi.
@@ -2662,6 +2684,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Görev Sahası: FIRST LEGO League görevlerine çalışmak için sanal robot sahası, 8 görev, maç ve puan (Fettah'ın isteği; 6.56, SQL yok).
 - **2026-12-26** · Paneldeki "Dikkat edilecekler" öğretmende yalnız seçili kurumun şubelerinden gelir, sayısı da öyle (Fettah'ın isteği; 6.1, 6.35, SQL yok). Yönetim rollerinde değişmedi.
 - **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıda).
 - **2026-12-26** · Öğrenci talepleri ayrı sayfada (`talepler.html`) ve sol menüde; yalnız seçili kurumun öğrencileri, bekleyen sayısı düğmede (Fettah'ın isteği; 6.54, SQL yok).

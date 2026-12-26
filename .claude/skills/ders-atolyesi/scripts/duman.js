@@ -3,9 +3,9 @@
 // Bakılanlar: sayfa hatası, yana taşma, boş sayfa, ekrana sızan "undefined / NaN / [object Object]". Doğruluğa değil açılışa bakar.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
-  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
-  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
-  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'scratch']],
+  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
+  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
+  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };
 // Masaüstü teması (6.50): simgeler menüyle aynı bağlantılar, telefonda alt çubuk hiçbir düğmenin üstünü kalıcı kapatmaz.
@@ -205,6 +205,45 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
       if (rol === 'zumre' ? !(site && iki) : site) kusur.push(`uyarılar-başkan-${rol} | ${JSON.stringify(u)}`);
       await p.context().close();
     }
+  }
+  // Görev Sahası (6.56): motor, bloktan programa çeviri, örnekler, 10 deneme, maç, yavaş bilgisayar
+  try { require('child_process').execFileSync('node', [require('path').join(__dirname, 'saha.js')], { stdio: 'pipe' }); n++; } catch (e) { kusur.push('saha motoru | ' + String(e.stdout || e.message).slice(0, 600)); }
+  for (const [ekran, vp] of [['masa'], ['tel', TEL]]) {
+    const p = await ac(0, null, vp), bek = (ad, ok, ek) => { n++; if (!ok) kusur.push(`saha-${ekran} | ${ad}` + (ek === undefined ? '' : ' ' + JSON.stringify(ek))); };
+    p.on('pageerror', x => kusur.push('saha-' + ekran + ' | sayfa hatası: ' + x.message));
+    const D = () => p.evaluate(() => daSahaDurum()), bitsin = () => p.waitForFunction(() => !daSahaDurum().calisiyor, null, { timeout: 60000 });
+    try {
+      await git(p, 'gorev-sahasi.html', 1500); await foto(p, 'saha-bas-' + ekran);
+      await p.selectOption('[data-a="hiz"]', '4'); await p.click('[data-is="calistir"]'); await p.waitForTimeout(500); await foto(p, 'saha-giderken-' + ekran); await bitsin();
+      bek('ilk program kökü uzatır', (await D()).puan.gorev.kok.p === 20, (await D()).puan.gorev.kok);
+      for (const [kod, en] of [['karinca', 40], ['tohum', 40]]) {
+        await p.click(`[data-grv="${kod}"]`); await p.click(`[data-orn="${kod}"]`); await p.click('[data-is="calistir"]'); await p.waitForTimeout(200); await bitsin();
+        bek(kod + ' örneği tam puan', (await D()).puan.gorev[kod].p === en, (await D()).puan.gorev[kod]);
+      }
+      bek('üç görev bir arada', (await D()).puan.gorevTop === 120, (await D()).puan.gorevTop); await foto(p, 'saha-uc-' + ekran);
+      await p.click('[data-is="onkez"]'); await p.waitForTimeout(500); bek('10 deneme tablosu', /10 deneme/.test(await p.innerText('.sa-sonuc')) && /10 \/ 10/.test(await p.innerText('.sa-sonuc')), await p.innerText('.sa-sonuc').catch(() => 'yok'));
+      const c = await p.evaluate(() => { // her blok programa çevriliyor mu
+        const s = v => ({ shadow: { type: 'sh_sayi', fields: { S: v } } }), b = (type, inputs, fields) => ({ block: { type, inputs, fields } }), k = { G: b('sh_birak') };
+        const l = [['sh_ileri', { CM: s(5) }, { Y: '-1' }], ['sh_don', { D: s(90) }], ['sh_yonel', { D: s(0) }], ['sh_hiz', { V: b('sh_islem', { A: s(2), B: s(9) }, { O: '*' }) }], ['sh_kol', {}, { Y: 'yukari' }], ['sh_birak'], ['sh_cizgiye'], ['sh_izle', { CM: s(4) }], ['sh_mesafeye', { CM: s(9) }], ['sh_bekle', { S: s(1) }],
+          ['sh_tekrar', { N: s(2), ...k }], ['sh_eger', { K: b('sh_siyah'), ...k }], ['sh_egerd', { K: b('sh_kars', { A: b('sh_mesafe'), B: b('sh_isik') }, { O: '>' }), ...k, D: b('sh_dur') }], ['sh_surece', { K: b('sh_ikisi', { A: b('sh_yuklu'), B: b('sh_degil', { A: b('sh_siyah') }) }, { O: 'veya' }), ...k }], ['sh_ileri', { CM: b('sh_yon') }]];
+        let son; for (const [type, inputs, fields] of l.reverse()) son = { type, inputs, fields, next: son && { block: son } };
+        Blockly.serialization.workspaces.load({ blocks: { languageVersion: 0, blocks: [{ type: 'sh_basla', next: { block: son } }] } }, Blockly.getMainWorkspace());
+        return JSON.stringify(daSahaDurum().program, (a, v) => a === 'id' ? undefined : v);
+      });
+      bek('blokların çevirisi', c === '[{"t":"ileri","cm":{"o":"*","a":-1,"b":5}},{"t":"don","d":{"o":"*","a":1,"b":90}},{"t":"yonel","d":0},{"t":"hiz","v":{"o":"*","a":2,"b":9}},{"t":"kol","y":"yukari"},{"t":"birak"},{"t":"cizgiye"},{"t":"izle","cm":4},{"t":"mesafeye","cm":9},{"t":"bekle","sn":1},{"t":"tekrar","n":2,"g":[{"t":"birak"}]},{"t":"eger","k":{"o":"siyah"},"g":[{"t":"birak"}],"d":[]},{"t":"eger","k":{"o":">","a":{"o":"mesafe"},"b":{"o":"isik"}},"g":[{"t":"birak"}],"d":[{"t":"dur"}]},{"t":"surece","k":{"o":"veya","a":{"o":"yuklu"},"b":{"o":"degil","a":{"o":"siyah"}}},"g":[{"t":"birak"}]},{"t":"ileri","cm":{"o":"*","a":1,"b":{"o":"yon"}}}]', c);
+      await p.click('[data-mod="mac"]'); await p.click('[data-prog="0"]'); await p.click('[data-is="macbasla"]'); await p.click('[data-is="calistir"]');
+      const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+      const h = await p.evaluate(() => new Promise(k => { const t0 = performance.now(), s0 = daSahaDurum().t; let f = 0; const g = () => { f++; const t = performance.now() - t0; if (t < 2500) requestAnimationFrame(g); else k({ kare: Math.round(f / t * 1000), oran: +((daSahaDurum().t - s0) / t * 1000).toFixed(2) }); }; g(); }));
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); console.log(`Görev Sahası ${ekran}, 6 kat yavaş işlemci:`, JSON.stringify(h));
+      bek('yavaş bilgisayarda akıcı', h.kare >= 10 && h.oran > 0.85, h);
+      await bitsin(); await foto(p, 'saha-mac-' + ekran); await p.click('[data-is="macbitir"]'); await p.waitForTimeout(300);
+      bek('maç sonucu ve kaydı', /Maç sonucu: 110 puan/.test(await p.innerText('#sa-alt')) && await p.locator('.sa-gecmis tbody tr').count() === 1, await p.innerText('#sa-alt').then(t => t.slice(0, 200)));
+      await foto(p, 'saha-macsonu-' + ekran);
+      await p.goto('about:blank'); await git(p, 'gorev-sahasi.html#duzen=kok_60_50_0~tas_80_22_-90', 1200); await p.click('[data-mod="duzen"]');
+      bek('paylaşılan düzen açılıyor', await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('da_saha')); return d.duzen.kok.x === 60 && d.duzen.kok.yon === 0 && d.mac.length === 1; })); await foto(p, 'saha-duzen-' + ekran);
+      bek('yana taşma', await tas(p) <= 1);
+    } catch (e) { kusur.push('saha-' + ekran + ' | ' + e.message.split('\n')[0]); }
+    await p.context().close();
   }
   console.log(`\n${n} ekran açıldı, ${kusur.length} tanesinde kusur var.`);
   kusur.forEach(k => console.log('KALDI ' + k));
