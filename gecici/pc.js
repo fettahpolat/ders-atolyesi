@@ -1,6 +1,6 @@
 const K='00000000-0000-4000-8000-0000000000',TEL={width:390,height:844},P=process.env.PARCA;
 module.exports=async({ac,git,tas,foto,sql})=>{
- const f=(p,n)=>p.screenshot({path:(process.env.CIKTI)+'/'+n+'.png'});
+ const f=(p,n)=>p.screenshot({path:(process.env.CIKTI)+'/'+n+'.png',timeout:60000});
  const hazir=async(p,ms=60000)=>{for(const s=Date.now()+ms;Date.now()<s;await p.waitForTimeout(300)){const r=await p.evaluate(()=>window.DA_PC?[DA_PC.hazir,DA_PC.M.hazir,DA_PC.M.eksik,DA_PC.M.ms,DA_PC.M.R,DA_PC.M.olcek]:null);if(r&&r[0]&&r[2]===0)return console.log(' hazır',JSON.stringify(r))}console.log('HAZIR OLMADI',JSON.stringify(await p.evaluate(()=>window.DA_PC?[DA_PC.hazir,DA_PC.M.hazir,DA_PC.M.eksik]:document.body.innerText.slice(0,300))))};
  const yeni=async(rol,uid,vp)=>{const p=await ac(rol,uid,vp);p.on('console',m=>console.log('  KONSOL',m.type(),m.text().slice(0,400)));await p.addInitScript(()=>{window.DA_DENE=1;setInterval(()=>{if(window.DA_PC)DA_PC.saatSabit=330},50);try{localStorage.setItem('da_pc_ayar',JSON.stringify({kalite:1,gordu:1,gor:[0,0,3,3]}))}catch(e){}});return p};
  const kon=(p,x,y,z,yon,eg,uc=true)=>p.evaluate(([x,y,z,a,e,u])=>{DA_PC.git({x,y,z,yon:a,uc:u});DA_PC.P.egim=e},[x,y,z,yon,eg,uc]);

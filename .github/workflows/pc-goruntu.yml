@@ -32,3 +32,13 @@ jobs:
       - name: yaz
         if: always()
         run: cd /tmp/gor && for f in *.png; do NODE_PATH="$RUNNER_TEMP/pw/node_modules" node -e "const s=require('sharp');s('$f').jpeg({quality:82}).toFile('$f'.replace('.png','.jpg'))"; done; rm -f *.png; ls | wc -l && tar cf - . | base64 -w 6000 | sed 's/^/@@/'
+  kalabalik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: supabase/setup-cli@v3
+        with: {version: 3.8.0}
+      - run: bash .claude/skills/ders-atolyesi/scripts/gercek.sh
+      - run: N=22 SN=45 node gecici/kalabalik.js
