@@ -2421,6 +2421,7 @@ verileceğini kendisi seçer; derleme hiçbir şubeye ve öğretmene bağlamaz.
   sözlüğü `mbot-rehber.html`'dedir.
 - **Ortak ders**: `DA_DERS_KURUM`'da kurumu boş yazılan ders (`daOrtakDers`) iki kurum türünün öğretmenine ve hangi derse kayıtlı olursa olsun bütün
   öğrencilere açıktır; ana sayfada öğrencinin kendi dersinin yanında "Herkese açık ders" olarak durur. Hiçbir şubenin dersini değiştirmez.
+  Öğretmende sol menüde, panelin Dersler bölümünde ve Derslerim'de "Herkese açık dersler" kutusunda şubesiz ve onaysız görünür (`daOrtakKartlar`).
 - **Oturumun sırası** (`mbot_ders.py`): Hatırla, Tahmin et, Çalıştır, İncele, Hatayı bul, Değiştir, Kendin yap. 60 ve 120 dakikalık planlar bu sıraya göredir.
   Oturum sayfasında öğretmene üç düzeyli değerlendirme tablosu vardır (Başlıyor, Yapıyor, İleride).
 - **Kod değişirse** ikisi de denenir: `cd kaynak/robot/deneme && python3 deneme.py` (metin) ve `BLOK=1 python3 deneme.py` (blok), `BLOK=2` (mBlock'un ürettiği kod),
@@ -2630,6 +2631,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Herkese açık ders (mBot) öğretmenin sol menüsünde, panelinde ve Derslerim sayfasında da görünür; Derslerim yalnız şubesi olan dersi listelediği için çıkmıyordu (Fettah bildirdi; 6.49, SQL yok).
 - **2026-12-26** · mBot dersi: bloklar gerçek mBlock görüntüsü, 52 `.mblock` dosyası iner, mBlock sitenin içinde açılır; her oturuma hatırla, tahmin et, hatayı bul ve
   değerlendirme eklendi; ders bütün kurumların öğretmen ve öğrencilerine açık (Fettah'ın isteği; 6.49, 6.53, SQL yok). Gerçek robotta denenmedi.
 - **2026-12-26** · Dijital Dünya 14-34: 21 Kahoot, Fettah'ın Kahoot hesabında öğretmen notlarındaki hazır sorularla oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). Şıkların yerini Kahoot aracı kendisi karıştırır.

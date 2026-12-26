@@ -101,6 +101,14 @@ module.exports = async ({ ac, git, tas, foto }) => {
     await git(p, 'mblock.html?p=mbot2-15', 800);
     await dene('mBlock projesi inmiyor', () => p.evaluate(async () => { const a = document.getElementById('mb-indir'); return /mbot2-15\.mblock$/.test(a.href) && (await fetch(a.href)).ok; }));
     await p.context().close();
+    // Öğretmen herkese açık dersi menüde, panelde ve Derslerim'de bulur; şubesi ve onayı olmasa da.
+    const o = await ac(0, K + '03');
+    for (const y of ['panel.html#ogretmen', 'dersplan.html']) {
+      n++; await git(o, y, 1500); await o.waitForSelector('#ortak-dersler', { state: 'attached', timeout: 15000 }).catch(() => {});
+      await dene('öğretmende herkese açık ders yok: ' + y, () => o.evaluate(() => !!document.querySelector('#ortak-dersler a[href="mbot.html"]') && !!document.querySelector('.yan-nav a[href$="mbot.html"]') && (!document.querySelector('.ad-duzen a[href="sinif.html"]') || !!document.querySelector('a[data-ortak]'))));
+      await foto(o, 'ortak-' + y.replace(/\W+/g, '-'));
+    }
+    await o.context().close();
   }
   console.log(`\n${n} ekran açıldı, ${kusur.length} tanesinde kusur var.`);
   kusur.forEach(k => console.log('KALDI ' + k));
