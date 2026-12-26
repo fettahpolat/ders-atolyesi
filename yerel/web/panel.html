@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yerel sınıf · Ders Atölyesi</title>
+<link rel="icon" href="/assets/logo/ders-atolyesi-32.png">
+<style>
+:root{--m:#0b4a8f;--k:#0f1b2d;--s:#51607a;--c:#d9e0ea}*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--k);background:#eef3f9}
+h1,h2{line-height:1.2;margin:0}button,.d{font:inherit;font-weight:600;min-height:46px;padding:10px 20px;border:1px solid var(--c);border-radius:10px;background:#fff;color:var(--k);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.d:hover{border-color:var(--m)}.a{background:var(--m);border-color:var(--m);color:#fff}:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}[hidden]{display:none!important}
+main{max-width:1060px;margin:0 auto;padding:26px 16px 50px;display:grid;gap:18px;grid-template-columns:1.25fr 1fr}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}header img{height:46px}header h1{font-size:26px;flex:1}
+section{background:#fff;border:1px solid var(--c);border-radius:16px;padding:22px}h2{font-size:20px;margin-bottom:10px}p{margin:8px 0;color:var(--s)}
+.adr{background:var(--m);color:#fff;border-color:var(--m)}.adr p{color:#d7e6f7}.adr b{display:block;font-size:clamp(25px,4.4vw,46px);line-height:1.15;letter-spacing:.5px;overflow-wrap:anywhere;user-select:all}
+.adr small{font-size:15px;color:#d7e6f7}.dz{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:9px;background:#f5f8fc;border-left:5px solid var(--c)}
+li span{color:var(--s);font-size:15px;flex:none}li b{overflow-wrap:anywhere}li.var,li.katildi{border-color:#16a34a}li.kapatti,li.arka,li.pencere{border-color:#dc2626;background:#fef2f2}
+ol{margin:8px 0;padding-left:22px}details{margin-top:10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.cb{height:8px;border-radius:9px;background:var(--c);overflow:hidden;margin:10px 0}.cb i{display:block;height:100%;background:#16a34a}.ders{border:2px solid #dc2626}#yok{grid-column:1/-1;background:#7f1d1d;color:#fff}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header><img src="/assets/logo/ders-atolyesi-180.png" alt=""><h1>Yerel sınıf</h1><a class="d a" id="ac" href="/index.html">Dersleri aç</a><button id="kapat">Programı kapat</button></header>
+  <section id="yok" role="alert" hidden><h2>Program kapalı</h2>Masaüstündeki "Ders Atölyesi" kısayoluyla yeniden aç.</section>
+  <section class="adr"><p>Öğrenciler Chrome'a bu adresi yazar:</p><b id="adres">…</b><small id="diger"></small></section>
+  <section id="ders"></section>
+  <section><h2>Sınıftakiler <span id="say"></span></h2><ul id="liste"></ul></section>
+  <section><h2>Site sürümü</h2><div id="site"></div><div class="dz"><button id="gun">Şimdi güncelle</button></div>
+    <details><summary>Öğrenci bilgisayarına kısayol</summary><ol><li style="all:revert">Öğrenci bilgisayarında masaüstüne sağ tıkla: Yeni, Kısayol.</li><li style="all:revert">Konum olarak <b class="ka"></b> yaz, İleri'ye bas.</li><li style="all:revert">Adını "Ders Atölyesi" koy, Son'a bas.</li></ol></details>
+    <details><summary>Öğrenciler bağlanamıyorsa</summary><ol><li style="all:revert">Bu bilgisayar ve öğrenciler aynı ağda olmalı.</li><li style="all:revert">Windows ilk açılışta izin sorduysa "Erişime izin ver" denmeli. Sormadıysa ya da yönetici şifresi istediyse bilgi işlem, güvenlik duvarında DersAtolyesi.exe programına (kapı <span class="kp"></span>) izin vermeli.</li><li style="all:revert">Misafir Wi-Fi ağları bilgisayarları birbirinden ayırır; başka ağ dene.</li></ol></details></section>
+</main>
+<script>
+(function () {
+  var AD = { katildi: 'Derste', pencere: 'Tam ekrandan çıktı', arka: 'Başka pencerede', kapatti: 'Dersten ayrıldı', bekliyor: 'Bağlı', yok: 'Bağlantısı koptu' };
+  function $(i) { return document.getElementById(i); }
+  function hx(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML.replace(/"/g, '&quot;'); }
+  function yolla(y, v) { return fetch('/yerel/' + y, { method: 'POST', headers: { 'X-Yerel': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(v || {}) }); }
+  function koy(e, h) { if (e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; } }
+  var D = null, saat;
+  function site(s) {
+    var t = s.tarih ? new Date(s.tarih).toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    var m = { bakiliyor: 'Yeni sürüm var mı diye bakılıyor…', kuruluyor: 'Site hazırlanıyor…', indiriliyor: 'Yeni sürüm iniyor… ' + s.not, bekliyor: s.not, guncel: 'Site güncel.', internetyok: s.hazir ? 'İnternet yok. Eldeki sürümle çalışıyor, internet gelince güncellenecek.' : 'İnternet yok ve elde site paketi yok. Bir kez internete bağlan.', hata: s.not }[s.durum] || '';
+    return '<p>' + (s.hazir ? 'Eldeki sürüm: <b>' + hx(t) + '</b>' : 'Site henüz kurulmadı.') + '</p>' + (m ? '<p role="status">' + hx(m) + '</p>' : '') + (s.durum === 'indiriliyor' && s.yuzde ? '<div class="cb"><i style="width:' + (+s.yuzde) + '%"></i></div>' : '');
+  }
+  function bak() {
+    clearTimeout(saat);
+    fetch('/yerel/hal').then(function (r) { return r.json(); }).then(function (r) {
+      $('yok').hidden = true; D = r.ders; var ip = r.adresler[0], k = ':' + r.kapi;
+      koy($('adres'), ip ? hx(ip + k) : 'Ağ bağlantısı yok'); koy($('diger'), (ip ? 'ya da ' + hx(r.bilgisayar + k) : 'Kablo ya da Wi-Fi bağlantını kontrol et.') + (r.adresler.length > 1 ? ' · olmazsa: ' + hx(r.adresler.slice(1).map(function (a) { return a + k; }).join(', ')) : ''));
+      document.querySelectorAll('.ka').forEach(function (e) { koy(e, hx('http://' + r.bilgisayar + k)); }); document.querySelectorAll('.kp').forEach(function (e) { koy(e, String(r.kapi)); });
+      $('ders').className = D ? 'ders' : '';
+      koy($('ders'), D ? '<h2>Ders sürüyor</h2><p><b>' + hx(D.baslik) + '</b></p><div class="dz"><a class="d a" href="/tahta-' + hx(D.kod) + '.html#' + (D.slayt + 1) + '">Tahtaya dön</a><button data-bitir>Dersi bitir</button></div>'
+        : '<h2>Ders nasıl başlar?</h2><ol><li style="all:revert">"Dersleri aç" ile konunu bul, tahta sunumunu aç.</li><li style="all:revert">Üstteki yeşil "Dersi başlat" düğmesine bas.</li><li style="all:revert">Öğrenciler "Derse katıl" der, sen ilerledikçe onlar da ilerler.</li></ol>');
+      var l = r.ogrenciler; $('say').textContent = l.length ? '(' + l.length + ')' : '';
+      koy($('liste'), l.length ? l.map(function (o) { return '<li class="' + (o.durum === 'bekliyor' ? 'var' : hx(o.durum)) + '"><b>' + hx(o.ad) + '</b><span>' + (D && o.durum === 'bekliyor' ? 'Henüz katılmadı' : AD[o.durum] || '') + '</span></li>'; }).join('') : '<p>Henüz bağlanan yok.</p>');
+      koy($('site'), site(r.site)); $('ac').hidden = !r.site.hazir; $('gun').disabled = /^(bakiliyor|indiriliyor|kuruluyor|bekliyor)$/.test(r.site.durum);
+      saat = setTimeout(bak, 2500);
+    }, function () { $('yok').hidden = false; saat = setTimeout(bak, 3000); });
+  }
+  $('gun').onclick = function () { this.disabled = true; yolla('guncelle').then(function () { setTimeout(bak, 300); }, bak); };
+  $('kapat').onclick = function () { if (confirm('Program kapanınca öğrencilerin bağlantısı kesilir. Kapatılsın mı?')) yolla('kapat').then(function () { clearTimeout(saat); $('yok').hidden = false; }); };
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-bitir]') && D) yolla('rpc/ogt_canli_bitir', { p_ders: D.id }).then(bak); });
+  bak();
+})();
+</script>
+</body>
+</html>

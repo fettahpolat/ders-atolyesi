@@ -315,8 +315,8 @@ function initSatranc() {
   }
   function salonHtml() {
     var h = '<section class="pkart"><h1>Satranç</h1><p class="note">' + (S.kim === 'ogrenci' ? 'Arkadaşınla iki ayrı bilgisayarda canlı ya da aynı bilgisayarda sırayla oyna.'
-      : S.kim === 'ogretmen' ? 'Aynı sınıftan iki öğrenci kendi ekranlarından karşılıklı oynar. Sen oyunları buradan izlersin.' : gorunum() ? 'Öğrenci burada sınıf arkadaşlarını görür ve oyuna çağırır.' : 'Sınıf arkadaşınla iki ayrı ekranda oynamak için öğrenci girişi yap.') + '</p>' +
-      (S.kim === 'ziyaretci' && !gorunum() ? '<p><a class="btn" href="portfolyo.html">Öğrenci girişi</a></p>' : '') + '</section>';
+      : S.kim === 'ogretmen' ? 'Aynı sınıftan iki öğrenci kendi ekranlarından karşılıklı oynar. Sen oyunları buradan izlersin.' : gorunum() ? 'Öğrenci burada sınıf arkadaşlarını görür ve oyuna çağırır.' : daYerel() ? 'Arkadaşınla aynı bilgisayarda sırayla oyna. İki ayrı bilgisayarda oynamak internet ister.' : 'Sınıf arkadaşınla iki ayrı ekranda oynamak için öğrenci girişi yap.') + '</p>' +
+      (S.kim === 'ziyaretci' && !gorunum() && !daYerel() ? '<p><a class="btn" href="portfolyo.html">Öğrenci girişi</a></p>' : '') + '</section>';
     if (S.kim === 'ogrenci' && S.salon) h += arkadasHtml();
     if (S.kim === 'ogretmen' && S.izle) h += izleListe();
     return h + yerelKart();
