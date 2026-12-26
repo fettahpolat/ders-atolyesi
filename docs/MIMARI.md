@@ -156,6 +156,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/60_canli_ders.sql` | **Canlıda (2026-12-25).** Canlı ders (6.47): `canli_dersler`, `canli_katilim`, `ogt_canli_*`, `ogr_canli`, modül `canli_ders`. 49'dan sonra; sıra bağımlılığı yok |
 | `supabase/61_yarisma_istekleri.sql` | **Canlıda (2026-12-26).** Öğrencinin yarışmaları ve katılma isteği (6.52): `yarisma_istekleri`, `ogr_yarismalarim/iste/vazgec`, `ogt_yarisma_istekleri/istek_sayi/istek_yanit`, `ogt_ogrenci_yarismalar`, modül `yarisma_istek`. 51 ve 52'den sonra |
 | `supabase/62_satranc_ogretmen.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğretmen kendi öğrencisiyle satranç oynar (6.44): `satranc_oyunlari.ogretmen_id`, `satranc_ogretmen_salon`, `ogt_satranc_salon/davet/vazgec/hamle/islem`; 49'un `ogr_satranc_*`, `ogt_satranc*`, `ogr_nabiz` işlevlerini yeniler. 49 yeniden çalışırsa ardından 62 de çalışmalı |
+| `supabase/63_sohbet_gruplari.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğrencinin kendi sohbet grubu (6.55): `sohbet_gruplari`, `sohbet_grup_uyeleri`, `grup_mesajlari`, `ogr_grup*`, `ogt_sohbet_gruplar`, `ogt_grup_*`; `ogr_arkadas_okunmamis`, `zb_arkadas_subeler`, `zb_mesaj_engelleri` genişler. 24, 29 ya da 47 yeniden çalışırsa ardından bu da çalışmalı |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -163,6 +164,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/egitim.js` | Ücretsiz eğitimler (`egitimler.html`): öğretmenlerin ortak bağlantı listesi (6.42) |
 | `js/toplanti.js` | Toplantı akışı (`toplanti.html`): şef, koordinatör, eğitim danışmanı gündemi, sunum, PDF, karar takibi (6.45) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
+| `js/grup.js` | Öğrencinin sohbet grupları: kurma, davet, yazışma, ayrılma (Sınıf Arkadaşlarım sekmesinde, 6.55) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
 | `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `talepler.html`deki onay kutusu (`daOrtakIstekler`) |
@@ -453,6 +455,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `ornek_dosyalar`, `ornek_konu`, `ornek_izinleri` | Örnek Scratch dosyaları ve indirme izinleri (36): dosya adı + içerik + sha256; konu kodu × dosya; öğrenci × oturum tekil, durum bekliyor/izinli/reddedildi, istek ve yanıt zamanı, `yanitlayan`, `indirme` sayısı. Doğrudan erişim yok, yalnız RPC |
 | `proje_silme_istekleri` | Ortak projeyi silme izni (45): proje (tekil), isteyen öğrenci, durum bekliyor/onayli/reddedildi. Yalnız RPC'lerle okunur ve yazılır; ortaklık biterse satır silinir |
 | `sohbet_ayar`, `sohbet_yasaklari` | Şubenin arkadaş sohbeti izinleri; öğrencinin sohbet yasağı (47). Yalnız RPC'lerle |
+| `sohbet_gruplari`, `sohbet_grup_uyeleri`, `grup_mesajlari` | Öğrencinin kurduğu sohbet grubu, üyelik ve davet durumu, grup mesajları (63). Yalnız RPC'lerle |
 | `arkadas_ses`, `sesli_aramalar` | Arkadaşa giden ses kaydı (30 gün); arama kaydı (ses tutulmaz) (47). Yalnız RPC'lerle |
 | `ogrenci_foto` | Öğrencinin profil fotoğrafı (46): 256x256 data URL, en çok 200 KB. Yalnız RPC'lerle; öğrencinin kendisi ve şubenin öğretmeni görür |
 | `proje_ortaklari` | Arkadaşla yapılan proje (37): proje (tekil) × seçilen arkadaş, `sube_id`, durum bekliyor/onayli/reddedildi, istek ve yanıt zamanı, `yanitlayan`. Personel yalnız okur (onaylıyı şubeyi gören, bekleyeni ve reddi şubenin öğretmeni); yazma yalnız RPC |
@@ -649,7 +652,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `62` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -676,6 +679,8 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 dosyayla (`31_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
+
+63 canlıda (2026-12-26 14:00 UTC civarı, Fettah'ın onayıyla, "Grupları canlıya al"). Kontrol: 21 işlevin gövdesi ve yetkisi yereldekiyle aynı (md5); üç tabloya anon ve authenticated doğrudan erişemez, RLS açık; 180 öğrenci, 11 şube, 728 arkadaş mesajı, 242 öğretmen mesajı aynen. Geri alınan denemede davetli ve üye olmayan öğrenci grubu okuyamadı, başka şubenin öğrencisine boş liste geldi, öğretmen grubu ve yalnız bildirilen mesajı gördü, grubu kapattı; deneme verisi kalmadı.
 
 ### 5.5 Akademik takvim çekirdeği (13)
 
@@ -2554,6 +2559,24 @@ kurumun öğrencileri gelsin, bekleyen talep sayısı düğmenin üzerinde gör�
 - **Kimde**: öğretmen menüsünde. Yönetim rolünde menüde yoktur; şubesi olan başkan zilden açar, süzme yoktur.
 - **Deneme**: `duman.js` iki kurumlu öğretmenle süzmeyi ve sayıyı, `gercek.js` gerçek girişle izin vermeyi dener.
 
+### 6.55 Sohbet grupları (63, `js/grup.js`, `js/ogrenci.js`, `js/mesaj.js`, 2026-12-26)
+
+Fettah'ın isteği: "öğrenciler kendi sınıfı içinde mesajlaşmak için kendi grubunu kurup arkadaşlarını davet edebilsin; ilgili grup dışında başka
+öğrenci grubu görmesin." Yer: portfolyo › Sınıf Arkadaşlarım; gruplar ve davetler arkadaş listesinin üstünde.
+
+- **Kurma ve davet**: öğrenci ad yazar (2-30 harf), kendi şubesinden en az bir arkadaş seçer. Çağrılan "Katıl" demeden üye olmaz; istemeyen ya da
+  ayrılan 24 saat yeniden çağrılamaz. Yalnız grubu kuran çağırır; o ayrılırsa ya da şubeden giderse en eski üye (`grup_sahibi`, saklanmaz, hesaplanır).
+- **Kim görür**: grubun adını, üyelerini, mesajlarını yalnız üyeler. Davetli yalnız adı, çağıranı ve üye sayısını görür. Ötekilere hiçbir işlev iz
+  vermez; olmayan grupla üye olunmayan grubun hata sözü aynıdır. Üye yalnız katıldıktan sonraki mesajları görür. Kapı `grup_uyesi_mi`: üye + aktif
+  + hâlâ grubun şubesinde. Şube değiştirene grup kapanır, dönerse açılır; son üye çıkınca grup kapanır, davetler düşer.
+- **Denetim** arkadaş mesajıyla aynı (6.7.1, 6.21, 6.33): süzgeç, şubenin ek sözleri, kendiliğinden yasak, şube izni, modül. Grup adı da süzülür.
+  Zümre başkanı bütün grup mesajlarını `mesajlar.html?denetim=1`de okur ve kaldırır. Şubenin öğretmeni `?yonet=1`de grubun adını, üyelerini, mesaj
+  sayısını ve yalnız bildirilen mesajları görür; grubu kapatır, açar (işlem kaydına düşer). Öğrenciye bu, grup kurarken ve yazışmanın altında yazar.
+- **Sınırlar**: öğrencinin en çok 3 açık grubu, günde 5 yeni grup, grupta en çok 20 kişi (davetliler dahil), 1000 harf; hız sınırı arkadaş mesajıyla
+  ortak (10 dakikada 20, günde 200). Grupta yalnız yazı var; ses, arama ve dosya yok.
+- 63 canlı değilse öğrencide ve öğretmende grup bölümü görünmez, öbür yazışma aynen çalışır.
+- **Deneme**: `scripts/sohbet-grup.js` (kuran, davetli, dışarıdaki öğrenci, öğretmen, zümre başkanı); `duman.js` ve `gercek.js` kullanır.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2662,6 +2685,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Öğrenci sınıf arkadaşlarıyla kendi sohbet grubunu kurar; grubu yalnız üyeleri görür (Fettah'ın isteği; 6.55, `supabase/63_sohbet_gruplari.sql`, `js/grup.js`; canlıda). Yerelde 66 veritabanı denemesi, canlıda geri alınan deneme geçti; gerçek öğrenci girişiyle denenmedi.
 - **2026-12-26** · Paneldeki "Dikkat edilecekler" öğretmende yalnız seçili kurumun şubelerinden gelir, sayısı da öyle (Fettah'ın isteği; 6.1, 6.35, SQL yok). Yönetim rollerinde değişmedi.
 - **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıda).
 - **2026-12-26** · Öğrenci talepleri ayrı sayfada (`talepler.html`) ve sol menüde; yalnız seçili kurumun öğrencileri, bekleyen sayısı düğmede (Fettah'ın isteği; 6.54, SQL yok).
