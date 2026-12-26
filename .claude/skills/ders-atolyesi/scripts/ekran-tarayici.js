@@ -39,7 +39,7 @@ module.exports = async ({ ac, git, tas, foto: cek, sql }) => {
     else if (g.t === 'harita' || g.t === 'tahta') { const h = g.t === 'harita' ? c.h : c.t; for (const a in h) { if (!await p.locator(`[data-q="dam"][data-n="${h[a]}"].secili`).count()) await t(`[data-q="dam"][data-n="${h[a]}"]`); await t(`[data-q="kare"][data-n="${a}"]`); } await bas(); }
     else if (g.t === 'ciz') { await p.locator('#ekr-tuval').scrollIntoViewIfNeeded(); const b = await p.locator('#ekr-tuval').boundingBox(); await p.mouse.move(b.x + b.width * .2, b.y + b.height * .3); await p.mouse.down(); for (let k = 1; k < 9; k++) await p.mouse.move(b.x + b.width * (.2 + k * .07), b.y + b.height * (.3 + (k % 2) * .4)); await p.mouse.up(); if (g.yaz) await p.fill('#ekr-g [data-i="y"]', 'Deneme'); await bas(); }
     else if (g.t === 'form') { for (let k = 0; k < g.l.length; k++) if (g.l[k].o) await t(`[data-l="${k}"][data-n="0"]`); else await p.fill(`#ekr-g [data-i="${k}"]`, 'Deneme'); await bas(); }
-    else if (g.t === 'oyna') for (let k = 0; k < 90 && !await p.locator('.ekr-m.ok').count(); k++) { await p.waitForFunction(() => { const b = document.querySelector('#ekr-g [data-f="at"]'); return b && !b.disabled; }); await t('[data-f="at"]'); await p.waitForTimeout(60); }
+    else if (g.t === 'oyna') for (let k = 0; k < 90; k++) { await p.waitForFunction(() => { const b = document.querySelector('#ekr-g [data-f="at"]'); return (b && !b.disabled) || document.querySelector('.ekr-m.ok, .ekr-son'); }); if (await p.locator('.ekr-m.ok, .ekr-son').count()) break; await t('[data-f="at"]'); await p.waitForTimeout(60); }
     await p.waitForSelector('.ekr-m.ok, .ekr-son', { timeout: 6000 });
   };
 
