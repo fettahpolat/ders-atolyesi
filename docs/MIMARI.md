@@ -157,7 +157,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/61_yarisma_istekleri.sql` | **Canlıda (2026-12-26).** Öğrencinin yarışmaları ve katılma isteği (6.52): `yarisma_istekleri`, `ogr_yarismalarim/iste/vazgec`, `ogt_yarisma_istekleri/istek_sayi/istek_yanit`, `ogt_ogrenci_yarismalar`, modül `yarisma_istek`. 51 ve 52'den sonra |
 | `supabase/62_satranc_ogretmen.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğretmen kendi öğrencisiyle satranç oynar (6.44): `satranc_oyunlari.ogretmen_id`, `satranc_ogretmen_salon`, `ogt_satranc_salon/davet/vazgec/hamle/islem`; 49'un `ogr_satranc_*`, `ogt_satranc*`, `ogr_nabiz` işlevlerini yeniler. 49 yeniden çalışırsa ardından 62 de çalışmalı |
 | `supabase/63_sohbet_gruplari.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğrencinin kendi sohbet grubu (6.55): `sohbet_gruplari`, `sohbet_grup_uyeleri`, `grup_mesajlari`, `ogr_grup*`, `ogt_sohbet_gruplar`, `ogt_grup_*`; `ogr_arkadas_okunmamis`, `zb_arkadas_subeler`, `zb_mesaj_engelleri` genişler. 24, 29 ya da 47 yeniden çalışırsa ardından bu da çalışmalı |
-| `supabase/65_polatcraft.sql` | **Yazıldı, canlıda değil (Fettah'ın onayını bekliyor).** PolatCraft (6.58): `pc_oyun`, `pc_dunya`, `pc_parca`, `pc_gunluk`, `pc_kisi`, `pc_kullanim`, `ogr_pc_*`, `ogt_pc_*`, `polatcraft` modülü. Var olan tablo ve işlevlere dokunmaz. Bağımlılık: 13, 35. 64 başka işe ayrıldı |
+| `supabase/65_polatcraft.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft (6.58): `pc_oyun`, `pc_dunya`, `pc_parca`, `pc_gunluk`, `pc_kisi`, `pc_kullanim`, `ogr_pc_*`, `ogt_pc_*`, `polatcraft` modülü. Var olan tablo ve işlevlere dokunmaz. Bağımlılık: 13, 35. 64 başka işe ayrıldı |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -2585,7 +2585,7 @@ Fettah'ın isteği: "öğrenciler kendi sınıfı içinde mesajlaşmak için ken
 ### 6.58 PolatCraft: sınıfça oynanan blok dünyası (65, `polatcraft.html`, `js/polatcraft.js`, `js/pc-dunya.js`, `js/pc-motor.js`, 2026-12-26)
 
 İstek (Fettah, öğrencilerinin adına): adı PolatCraft olsun, haritası büyük olsun, bütün sınıf aynı haritada, birden çok dünya ve özellik.
-**Durum: canlıda değil.** Bu ilk sürüm; Minecraft'ın zenginliğinde değildir ve onunla bağı yoktur.
+**Durum: canlıda** (2026-12-26, Fettah "PolatCraft'ı al"). Bu ilk sürüm; Minecraft'ın zenginliğinde değildir ve onunla bağı yoktur.
 
 - **Özgünlük**: ad dışında hiçbir şey başka oyundan alınmaz. Dokular, sesler, karakterler, hayvanlar ve motor bizim kodumuzla çizilir; kitaplık yok,
   dışarıdan dosya yüklenmez. Bilinen oyunların karakteri, dokusu, yazı biçimi eklenmez.
@@ -2612,7 +2612,8 @@ Fettah'ın isteği: "öğrenciler kendi sınıfı içinde mesajlaşmak için ken
   %95'i 6 ms altında, 1935 blok. Yerel Postgres'te 40 oyuncu saniyede 533 istek (gereken 40).
 - **Deneme**: `scripts/polatcraft.sql` (43 izin ve kural denetimi), `scripts/polatcraft.js` (iki tarayıcı: aç, gir, karşılıklı blok, geri al, yeniden gir,
   kapat; `duman.js` ve `gercek.js` çağırır). Sınama kancası `window.DA_DENE = 1` iken `DA_PC`.
-- **Denenmedi**: okuldaki eski HP'ler, akıllı tahta, gerçek telefon, belediye ağı, canlı veritabanı, gerçek öğrenciler, ses.
+- **Denenmedi**: okuldaki eski HP'ler, akıllı tahta, gerçek telefon, belediye ağı, canlı sitede gerçek öğretmen ve öğrenci girişi, ses. Canlı veritabanında geri
+  alınan denemede aç, gir, blok koy, geri al ve kapat çalıştı; başka şubenin öğrencisi giremedi.
 - **Bu sürümde yok**: malzeme toplayıp eşya yapma, açılan kapı, merdiven, araç, düşman, serbest sohbet.
 
 ## 7. Test yöntemi
@@ -2642,7 +2643,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- PolatCraft (65, 6.58): **canlıda değil**, Fettah'ın onayı bekleniyor. Canlıya alınınca ilk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Sonraki adaylar öğrenci isteklerine göre: kapı,
+- PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Sonraki adaylar öğrenci isteklerine göre: kapı,
   merdiven, yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
 
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
@@ -2726,7 +2727,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-26** · PolatCraft: sınıfça oynanan blok dünyası, beş büyük dünya (öğrencilerin isteği, Fettah iletti; 6.58, `supabase/65_polatcraft.sql`). **Canlıda değil, onay bekliyor.**
+- **2026-12-26** · PolatCraft: sınıfça oynanan blok dünyası, beş büyük dünya (öğrencilerin isteği, Fettah iletti; 6.58, `supabase/65_polatcraft.sql`; canlıda).
 - **2026-12-26** · Öğrenci sınıf arkadaşlarıyla kendi sohbet grubunu kurar; grubu yalnız üyeleri görür (Fettah'ın isteği; 6.55, `supabase/63_sohbet_gruplari.sql`, `js/grup.js`; canlıda). Yerelde 66 veritabanı denemesi, canlıda geri alınan deneme geçti; gerçek öğrenci girişiyle denenmedi.
 - **2026-12-26** · Paneldeki "Dikkat edilecekler" öğretmende yalnız seçili kurumun şubelerinden gelir, sayısı da öyle (Fettah'ın isteği; 6.1, 6.35, SQL yok). Yönetim rollerinde değişmedi.
 - **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıda).
