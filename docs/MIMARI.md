@@ -160,7 +160,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/65_polatcraft.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft (6.58): `pc_oyun`, `pc_dunya`, `pc_parca`, `pc_gunluk`, `pc_kisi`, `pc_kullanim`, `ogr_pc_*`, `ogt_pc_*`, `polatcraft` modülü. Var olan tablo ve işlevlere dokunmaz. Bağımlılık: 13, 35. 64 başka işe ayrıldı. 65 yeniden çalışırsa ardından 66 ve 67 de çalışmalı |
 | `supabase/66_polatcraft_bloklar.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft'ın yeni blokları (6.58): yalnız `pc_blok_olur` aralığı genişler (76'ya kadar). 65'ten sonra; 65 yeniden çalışırsa ardından bu da çalışmalı |
 | `supabase/67_polatcraft_esya.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft'a kapı, sandık ve ev eşyası (6.58.1): `pc_sandik`, `ogr_pc_sandik`, `ogt_pc_sandik`, `pc_sandik_is`, `pc_esya_olur`, `pc_kap_mi`, `pc_cevrilir`, `pc_oku`, `pc_hepsi_cevrilir`; 65'in `pc_blok_olur`, `pc_yaz`, `pc_es` işlevlerini aynı imzayla yeniler. 66'dan sonra. Canlıya alırken önce SQL, sonra site |
-| `supabase/69_polatcraft_ozellik.sql` | **Hazır, canlıya Fettah'ın onayıyla alınacak.** PolatCraft'a tarla, düzenek, ray, asansör, tablo ve macera eşyası (6.58.2): 65 ve 67'nin `pc_blok_olur`, `pc_esya_olur`, `pc_cevrilir`, `pc_hepsi_cevrilir`, `pc_gir` işlevlerini aynı imzayla yeniler. Yeni tablo yok. 67'den sonra. Canlıya alırken önce SQL, sonra site |
+| `supabase/68_islem_algoritma_atolyesi.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Panelden açılan boş `ozelislemvealgoritmaatol` dersine 2 bölüm, 32 konu, öğretmen notları (6.61). Tablo ve işlev eklemez; derste konu varsa dokunmaz; ders taslak kalır |
+| `supabase/69_polatcraft_ozellik.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft'a tarla, düzenek, ray, asansör, tablo ve macera eşyası (6.58.2): 65 ve 67'nin `pc_blok_olur`, `pc_esya_olur`, `pc_cevrilir`, `pc_hepsi_cevrilir`, `pc_gir` işlevlerini aynı imzayla yeniler. Yeni tablo yok. 67'den sonra. Canlıya alırken önce SQL, sonra site |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -186,6 +187,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `yerel/` | Yerel sınıf programı (Go): siteyi öğretmenin bilgisayarından internetsiz dağıtır, GitHub'dan günceller (6.51). Siteye girmez |
 | `js/saha-motor.js`, `js/saha.js`, `css/saha.css` | Görev Sahası (`gorev-sahasi.html`): robot, saha ve puan motoru `daSaha` (ekransız, Node'da da çalışır); ekran, bloklar, maç, düzen (6.56) |
 | `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, `css/orman.css` | Yağmur Ormanı (`yagmur-ormani.html`): dört rollü saha motoru `daOrman`, Python benzeri dil `daOrmanDil` (ikisi de Node'da çalışır); ekran ve bloklar; başvuru ve hazırlık rehberi (6.59) |
+| `js/ekran-motor.js`, `js/ekran.js`, `css/ekran.css` | Bilgisayarda yapılan etkinlikler (`ekran.html`, 6.61): 16 görev türünün denetimi `EkranMotor` (ekransız, Node'da da çalışır); çizim, dokunma, sürükleme, kayıt |
+| `kaynak/etkinlik/atolye.py`, `atolye_mufredat.py`, `atolye_uret.py`, `atolye_sablon.sql`, `dizin.py` | İşlem ve Algoritma Atölyesi'nin etkinlikleri, 32 oturumun metni ve üretici: `js/etkinlik/atolye.json`, `js/etkinlik-dizin.js`, `assets/etkinlik/simge.webp`, `supabase/68_…sql` |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `js/polatcraft.js`, `css/polatcraft.css` | PolatCraft sayfası (`polatcraft.html`): giriş ekranı, oyun, ağ, çanta, harita, öğretmenin yönetimi (6.58) |
 | `js/pc-dunya.js` | PolatCraft'ın blok tablosu, beş dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
@@ -266,7 +269,8 @@ cd kaynak && python3 build.py && cp -r out/* ..
 - **Ne dener:** site derleniyor mu ve derlenmiş hâli depodakiyle aynı mı; bütün SQL'ler boş veritabanına
   kuruluyor mu; PR'daki SQL ikinci kez de çalışıyor mu; giriş yapmadan ulaşılan yeni bir işlev ya da tablo
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
-  masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`).
+  masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
+  208 görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
 - **Gerçek giriş** (`girisli` işi, `scripts/gercek.sh`, `gercek.sql`, `gercek.js`): GitHub makinesinde sitenin tek
@@ -662,7 +666,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `69` (64 ayrıldı; 68 İşlem ve Algoritma Atölyesi'ne ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -2682,7 +2686,7 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 
 #### 6.58.2 Tarla, düzenek, taşıt, hayvan, hava ve macera biçimi (69, `js/pc-macera.js`, 2026-12-26)
 
-İstek (Fettah): "minecrafta ne kadar özellik varsa ekle". **Durum: hazır, canlıya alınması Fettah'ın onayını bekliyor.** Canavar, dövüş, can ve ölüm okul için bilerek yok.
+İstek (Fettah): "minecrafta ne kadar özellik varsa ekle". **Durum: canlıda (Fettah "Canlıya al").** Canavar, dövüş, can ve ölüm okul için bilerek yok.
 Çizimler, adlar ve kurallar yine bizimdir; başka oyundan doku, ses, karakter ya da metin alınmaz.
 
 - **`js/pc-macera.js`** iki parçadır: `PCKural` (tarif, düşen eşya, düzenek hesabı, hava, alışveriş; sayfasız, Node'da denenir) ve `PCMacera(A)` (oyuna bağlanan işler).
@@ -2739,6 +2743,25 @@ FLL **Challenge** içindir; Future Edition'ın rehberi 6.59'dadır, ilk adım or
 - **Hak sınırı** 6.56 ile aynıdır: kitaptan cümle, resmî çizim, logo konmaz; altta bağımsızlık notu durur.
 - **Deneme**: `scripts/saha.js` her dersin çözümünün geçtiğine, açılıştaki hâlinin geçmediğine ve yol verisinin tutarlılığına bakar. `duman.js` 14 dersi ve 17 adımı masaüstü ve telefonda gerçekten bitirir.
 
+### 6.61 İşlem ve Algoritma Atölyesi: bilgisayarda yapılan etkinlikler (68, `ekran.html`, `js/ekran.js`, `js/ekran-motor.js`, 2026-12-26)
+
+- **Ders:** Fettah'ın panelden açtığı "İşlem ve Algoritma Atölyesi" (`ozelislemvealgoritmaatol`, 2. ve 3. sınıf, Bilgi Evi). 4. sınıfın dersi (`ozelislemvealgoritma`, 6.39) ayrıdır. 32 oturum; her oturumda
+  kısa anlatım, bilgisayarsız sınıf oyunu (öğretmen notunda ve tahtada) ve iki bilgisayar etkinliği. Metinler `atolye_mufredat.py`, veritabanına SQL 68 ile bir kez girer; sonra Müfredat sayfasından değişir.
+- **Etkinlik:** kâğıt resmi değil, gerçek ekran. 64 etkinlik 208 küçük görevdir; ekranda bir görev, bir kısa cümle, büyük düğmeler. Türler: `yer` (kartı yerine koy), `izgara` (komut kartlarını diz, çalıştır), `izle`
+  (kodu oku, kareye dokun), `sec`, `esle`, `piksel`, `sayi` (değişken), `sirala` (kabarcık), `agac` (evet/hayır), `zar` (kurala göre karakter), `harita` ve `tahta` (kendi haritanı kur), `ciz`, `form`, `oyna` (iki kişilik masa oyunu), `sertifika`.
+  Alanlar `atolye.py` yardımcılarında, denetim `js/ekran-motor.js`'tedir; **doğru mu kararı yalnız `EkranMotor.denet` verir**. Komut dili dosyanın başındadır (`3r`, `2(ru)`, `!r` engele kadar, `~Kr` K'ye kadar, `E` eğer/değilse, `$A` işlev).
+- **Birbirine bağlı görevler:** `kay` önceki görevde kurulan haritayı kullanır. 30-2'deki oyun tahtası ile 31-2'deki kurallar 31-2 ve 32-1'de oynanan oyunu oluşturur; öğrencide yoksa hazır tahta gelir. 8-1, 16-2, 24-1 bitince rozet, 32-2 sonunda yazdırılan sertifika.
+- **Kayıt:** SQL 54'ün tablosu ve işlevleri; yeni tablo yok. Etkinlik kodu kâğıt kodudur. `veri` = `{v, g: {görev: durum}, b: [biten görevler], d: {görev: yanlış deneme}}`, puan = biten görev, toplam = görev sayısı; son görev bitince kendiliğinden teslim olur.
+  Önce tarayıcıya (`da_ekr_*`), 3,5 saniye sonra sunucuya. Öğretmen konu sayfasındaki tablodan `&ogr=` ile salt okunur açar, not yazar.
+- **Dizin:** `js/etkinlik-dizin.js` iki dersi birlikte tutar; her üretici `dizin.py` ile yalnız kendi dersini yazar. `ekran: 1` olan derste `ders.js` kâğıt yerine `ekran.html` kutusunu konu sayfasının en üstüne koyar ve tahta sunumunu zenginleştirir (günün sözcüğü, sınıf oyunu, etkinlik düğmeleri, sorular; `atolye.json` `tahta`).
+- **Simgeler** `assets/etkinlik/simge.webp` resminden çizilir (Noto Color Emoji, SIL OFL 1.1): Windows'un eski sürümlerinde diş fırçası, atkı, robot kolu gibi yeni emojiler boş kutu çıkıyor. Yeni simge için `atolye_uret.py` yeniden çalıştırılır.
+- **Ses:** ritim ve dans kartları tarayıcıda üretilir (dosya yok); "Dinle" yalnız bilgisayarda Türkçe ses varsa görünür. Ses kapalıyken kart büyüyerek ritmi gösterir.
+- **Kitapçıktan farklar** (öğretmen notlarında da yazar): kedi-mama kodu kutuya çarpıyordu; orta ve zor labirentin çıkışı yoktu; 6, 8, 12, 19, 24, 28. haftaların harita ve kodlarında hata vardı; 20. oturumun planı 21'in aynısıydı, 1. etkinliği de 19'un. Hepsi çözülür hâle getirildi.
+  6 ve 16. haftada tek etkinlik vardı, sınıf oyununun ekran hâli eklendi. Kitapçık depoda durmaz.
+- **Sınır:** cevaplar `atolye.json` içinde, yani herkese açık; puan öğrencinin tarayıcısında hesaplanır. Not vermek için değildir.
+- **Deneme:** `node .claude/skills/ders-atolyesi/scripts/ekran.js` her görevin çözülebildiğini, en az kart sayılarını, yanlış cevabın kabul edilmediğini dener. `scripts/ekran-tarayici.js` (PR'da ayrı `atolye` işi) 208 görevi masaüstünde ve telefonda dokunarak çözer, tahta sunumlarını gezer, öğrenci kaydını ve öğretmen notunu dener.
+- **Değiştirmek için:** `atolye.py` / `atolye_mufredat.py` → `cd kaynak/etkinlik && python3 atolye_uret.py` → `ekran.js` denemesi → derleme.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2767,7 +2790,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 8. Açık işler
 
 - PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) da
-  canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) hazır, onay bekliyor. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
+  canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
 
 - Görev Sahası (6.56): öğrencinin puanını öğretmene gösterme (SQL gerekir), kalan 7 görev, yapay zekâ setiyle yapılan yeni sürüm, gerçek akıllı tahtada ve gerçek robotla karşılaştırma yapılmadı.
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
@@ -2851,9 +2874,10 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · İşlem ve Algoritma Atölyesi (2. ve 3. sınıf): 32 oturum ve bilgisayarda yapılan 64 etkinlik, tahta sunumu, öğretmen tablosu (Fettah'ın isteği; 6.61, `supabase/68_islem_algoritma_atolyesi.sql`, canlıda; ders taslak durur, yayına Fettah alır).
 - **2026-12-26** · Yağmur Ormanı: FLL'nin yapay zekâ setli programına sanal hazırlık; dört rol, 2,5 dakikalık maç, simge/kelime/Python kod, yapay zekâ atölyesi, başvuru rehberi (Fettah'ın isteği; 6.59, SQL yok). Yarışma takvimine Future Edition'ın iki kaydı eklendi (315 yarışma).
 - **2026-12-26** · Sıfırdan Turnuvaya: robot yarışmasını hiç bilmeyen için 17 adımlık öğrenme yolu ve Görev Sahası'nda 14 ders (Fettah'ın isteği; 6.60, SQL yok).
-- **2026-12-26** · PolatCraft'a tarla, düzenek (kol, kablo, VE, DEĞİL), kayık, vagon, at, planör, çiftlik hayvanları, yağmur ve kar, olta, köylüler, başarılar ve toplayıp yapılan macera biçimi (Fettah'ın isteği; 6.58.2, `supabase/69_polatcraft_ozellik.sql`, `js/pc-macera.js`; onay bekliyor).
+- **2026-12-26** · PolatCraft'a tarla, düzenek (kol, kablo, VE, DEĞİL), kayık, vagon, at, planör, çiftlik hayvanları, yağmur ve kar, olta, köylüler, başarılar ve toplayıp yapılan macera biçimi (Fettah'ın isteği; 6.58.2, `supabase/69_polatcraft_ozellik.sql`, `js/pc-macera.js`; canlıda).
 - **2026-12-26** · PolatCraft'a kapı, sandık, ocak, tezgâh, mutfak eşyası, yemek, koltuk, masa ve eldeki eşyalar (öğrencilerin isteği, Fettah iletti; 6.58.1, `supabase/67_polatcraft_esya.sql`; canlıda).
 - **2026-12-26** · PolatCraft: "Oyundan çık" deyince oyun yeniden açılıyordu, düzeldi (Fettah bildirdi). Kapı, basamak, kiremit, mermer, geri al, doldur, fotoğraf, yapı fikirleri, gündüz/gece (6.58, `supabase/66_polatcraft_bloklar.sql`; canlıda).
 - **2026-12-26** · Yarışma takvimi 313 yarışma: Root (Rokodemi) ve bilişim dışındaki yarışmalarla 239 yeni satır, lise kademesi ve süzgeci; eski kayıtların yakın tarihleri kaynağından denetlendi, 8 kayıt düzeltildi. Öğrencide liste 12'şer açılır (Fettah'ın isteği; 6.37, 6.52, SQL yok). Yeni satırların 59'unda bilgi yalnız haber sitelerinden.
