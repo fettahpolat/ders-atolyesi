@@ -43,7 +43,8 @@ function daSigdir() {
   if (el.classList.contains('anl-kart')) { el.style.setProperty('--olcek', '1'); return; } /* konu kontrolü kaydırılır, küçültülmez */
   var o = 1;
   el.style.setProperty('--olcek', '1');
-  for (var k = 0; k < 9 && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2); k++) {
+  /* Telefonda yazı okunur kalsın: en çok 0,85'e iner, sığmayan kısım kaydırılır (6.48) */
+  for (var k = 0, en = window.innerWidth <= 640 ? 3 : 9; k < en && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2); k++) {
     o -= 0.05; el.style.setProperty('--olcek', o.toFixed(2));
   }
 }
@@ -1517,8 +1518,15 @@ function daProgramGetir(P) {
     (r.error || !r.data ? [] : r.data.gunler).forEach(function (g) { g.dersler.forEach(function (d) {
       if (!d.sube_id) return;
       var x = m[d.sube_id], a = (d.bas + '–' + d.bit).replace(/:/g, '.');
-      if (x) x.metin += ', ' + a; else m[d.sube_id] = { gun: g.gun, bas: d.bas, metin: DA_GUN[g.gun] + ' ' + a };
+      /* Aynı gündeki saatler virgülle, başka gün kendi adıyla yazılır; ikiden çok gün varsa saatler Ders programı sayfasında */
+      if (!x) x = m[d.sube_id] = { gun: g.gun, bas: d.bas, g: [] };
+      var son = x.g[x.g.length - 1];
+      if (son && son[0] === g.gun) son[1].push(a); else x.g.push([g.gun, [a]]);
     }); });
+    Object.keys(m).forEach(function (k) {
+      var l = m[k].g;
+      m[k].metin = l.length > 2 ? l.map(function (y) { return DA_GUN[y[0]]; }).join(', ') : l.map(function (y) { return DA_GUN[y[0]] + ' ' + y[1].join(', '); }).join(' · ');
+    });
     return m;
   }, function () { return {}; });
   return DA._prog;
