@@ -168,6 +168,10 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     try { await require('./polatcraft.js')({ ogt: o, ogr: c, ad: 'Çınar Deneme', git: (q, y) => git(q, y, 1800), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft yarım kaldı: ' + e.message.split('\n')[0]); }
     for (const x of [o, c]) await x.context().close();
+    const t = await ac(0, null, { width: 800, height: 560 }); t.on('pageerror', e => kusur.push('polatcraft eşya | sayfa hatası: ' + e.message)); // tek başına: kapı, sandık, ev eşyası
+    try { await require('./polatcraft-esya.js')({ p: t, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
+    catch (e) { kusur.push('polatcraft eşya yarım kaldı: ' + e.message.split('\n')[0]); }
+    await t.context().close();
   }
   // Öğrenci talepleri (6.54): kendi sayfasında; yalnız seçili kurumun öğrencileri, menüdeki sayı da öyle. Öğretmene ikinci kurum eklenir, en sonda çalışır.
   {
