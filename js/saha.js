@@ -202,7 +202,7 @@ function initSaha() {
   }
   function al() { var W = G.W; if (!W.robot) return; G.pr = null; ws.highlightBlock(null); if (M.al(W)) haber(G.mod === 'mac' ? 'Robot evin dışında alındı: 1 jeton gitti.' : 'Robot eve alındı. Maçta bu 1 jetona mal olurdu.', true); else haber('Robot evde. Yeni programla çıkabilirsin.'); kirli(); tusCiz(); altCiz(); }
   function modAc(m) { if (G.sayac && !confirmMac()) return; var ders = m === 'ders' || G.mod === 'ders'; clearTimeout(G.saklaT); sakla(); G.mod = m; G.parca = ''; kap.classList.toggle('sa-dmod', m === 'ders'); yeniDunya(); ws.highlightBlock(null); if (ders) { G.dSonuc = null; blokAc(); progCiz(); dersCiz(); }
-    if (m === 'ders') { haber('Dersi oku, programı tamamla ve Çalıştır’a bas.'); tusCiz(); altCiz(); kirli(); return; }
+    if (m === 'ders') { haber('Hedef: ' + dersi().gorev); tusCiz(); altCiz(); kirli(); return; }
     haber(m === 'mac' ? 'Maç 150 saniye sürer. Robot eve dönünce başka programla yeniden çıkarsın.' : m === 'duzen' ? 'Parçaları sürükleyerek kendi matındaki yerlerine taşı.' : 'Hazır. Programı çalıştır ya da bir görev seç.'); tusCiz(); altCiz(); kirli(); }
   function confirmMac() { return window.confirm('Maç sürüyor. Bitirmeden çıkarsan bu maç kaydedilmez. Çıkılsın mı?'); }
   function macBasla() { yeniDunya(); G.sayac = true; G.son = 0; G.birikim = 0; haber('Maç başladı. Programı seç ve robotu çıkar.'); tusCiz(); altCiz(); kirli(); }
@@ -223,7 +223,7 @@ function initSaha() {
   }
 
   /* ---------- Dersler ---------- */
-  function dersAc(i) { if (calisiyor()) { haber('Robot çalışırken ders değişmez.', true); return; } clearTimeout(G.saklaT); dersSakla(); G.ders = sinir(i, 0, DS.DERS.length - 1); G.dIpucu = 0; G.dSonuc = null; G.dP = null; yeniDunya(); ws.highlightBlock(null); blokAc(); progCiz(); dersCiz(); tusCiz(); altCiz(); kirli(); haber('Ders ' + (G.ders + 1) + ': ' + dersi().ad);
+  function dersAc(i) { if (calisiyor()) { haber('Robot çalışırken ders değişmez.', true); return; } clearTimeout(G.saklaT); dersSakla(); G.ders = sinir(i, 0, DS.DERS.length - 1); G.dIpucu = 0; G.dSonuc = null; G.dP = null; yeniDunya(); ws.highlightBlock(null); blokAc(); progCiz(); dersCiz(); tusCiz(); altCiz(); kirli(); haber('Hedef: ' + dersi().gorev);
     try { history.replaceState(null, '', location.pathname + '?ders=' + (G.ders + 1)); } catch (e) {} }
   function dersCiz() {
     var k = $('ders'); if (G.mod !== 'ders') { k.innerHTML = ''; return; }
@@ -239,7 +239,7 @@ function initSaha() {
   function dersBitti() { // program sonuna kadar gitti: ölçütlere bak
     var d = dersi(), l = G.dProg || [], r = DS.denetle(d, G.W, l), ok = r.every(function (a) { return a.ok; }), s = { l: r, tamam: ok };
     if (d.onkez && ok) { s.on = DS.onKez(d, l); s.tamam = s.on >= d.onkez; }
-    G.dSonuc = s; if (s.tamam) { DK.bitti[d.kod] = DK.bitti[d.kod] || Date.now(); dersSakla(); haber('Oldu! ' + d.ad + ' dersini bitirdin.'); } else haber(ok ? 'Bu kez oldu ama 10 denemede ' + s.on + ' kez tuttu. Daha sağlam yap.' : 'Henüz olmadı: ' + r.filter(function (a) { return !a.ok; })[0].ad.toLocaleLowerCase('tr') + ' koşulu eksik.', true);
+    G.dSonuc = s; if (s.tamam) { DK.bitti[d.kod] = DK.bitti[d.kod] || Date.now(); dersSakla(); haber('Oldu! ' + d.ad + ' dersini bitirdin.'); } else haber(ok ? 'Bu kez oldu ama 10 denemede ' + s.on + ' kez tuttu. Daha sağlam yap.' : 'Henüz olmadı. Eksik olan: ' + r.filter(function (a) { return !a.ok; })[0].ad + '.', true);
     dersCiz(); tusCiz();
   }
 
@@ -322,7 +322,7 @@ function initSaha() {
     if (G.mod === 'duzen') Object.keys(D).forEach(function (a) { var s = G.parca === a; daire(c, D[a].x, D[a].y, s ? 5 : 3.4); c.strokeStyle = s ? '#dc2626' : '#0b4f8c'; c.lineWidth = s ? 1 : 0.6; c.stroke(); if (s) { var u = M.nokta(D[a], 9); c.beginPath(); c.moveTo(D[a].x, D[a].y); c.lineTo(u.x, u.y); c.stroke(); } });
     else {
       if (W.iz.length > 1) { c.strokeStyle = 'rgba(47,111,223,.55)'; c.lineWidth = 0.9; c.lineJoin = 'round'; c.beginPath(); W.iz.forEach(function (n, j) { if (j) c.lineTo(n.x, n.y); else c.moveTo(n.x, n.y); }); c.stroke(); }
-      if (W.robot && (calisiyor() || !M.evde(W))) robotCiz(c, W.robot, W, 1); else robotCiz(c, P().c, { kol: 'yukari', kolT: 0, yuk: P().c.yuk }, G.mod === 'mac' && !G.sayac ? 0.55 : 1);
+      if (W.robot && (calisiyor() || !M.evde(W) || (G.mod === 'ders' && G.dSonuc))) robotCiz(c, W.robot, W, 1); else robotCiz(c, P().c, { kol: 'yukari', kolT: 0, yuk: P().c.yuk }, G.mod === 'mac' && !G.sayac ? 0.55 : 1);
     }
     if (G.cetvel) { var q = G.cetvel; c.strokeStyle = '#dc2626'; c.lineWidth = 0.9; c.beginPath(); c.moveTo(q.a.x, q.a.y); c.lineTo(q.b.x, q.b.y); c.stroke(); daire(c, q.a.x, q.a.y, 1.2); c.fillStyle = '#dc2626'; c.fill(); }
   }
