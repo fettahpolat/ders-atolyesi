@@ -54,9 +54,10 @@ function initDersPlan() {
       // SQL 19 canlıda değilse null döner; sayfa eskisi gibi çalışır
       sb.rpc('ogretmen_sube_secenekleri').then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; }),
       daKurumGetir(P),
-      daProgramGetir(P)
+      daProgramGetir(P),
+      sec(sb.from('dersler').select('*').in('kod', Object.keys(window.DA_DERS_KURUM || {}).filter(daOrtakDers))).catch(function () { return []; })
     ]).then(function (a) {
-      var PR = a[5], S = daProgramSirala(a[0], PR), OD = a[1], K = a[2], SEC = a[3], KS = a[4];
+      var PR = a[5], S = daProgramSirala(a[0], PR), OD = a[1], K = a[2], SEC = a[3], KS = a[4], ortak = daOrtakKartlar(a[6]);
       // Karttan ya da eski bağlantıdan gelen kurum, sol menüdeki seçimi de değiştirir
       if (kurumSec && KS.cok && kurumSec !== KS.id && KS.liste.some(function (x) { return x.id === kurumSec; })) { daKurumYaz(P.id, kurumSec); KS.id = kurumSec; daYanCiz(); daKurumSerit(); }
       if (!kurumSec) kurumSec = KS.id;
@@ -64,7 +65,7 @@ function initDersPlan() {
         .filter(function (v, i, l) { return v && l.indexOf(v) === i; });
       if (!ids.length && !S.length) {
         bilgi('Derslerim', 'Henüz onaylı dersin yok. Panelden verdiğin dersleri seç; zümre başkanın onaylayınca burada kurumunu, dersini ve şubeni seçip kendine atayabilirsin.',
-          '<div class="dp-dug"><a class="btn primary" href="panel.html">Panel</a></div>');
+          '<div class="dp-dug"><a class="btn primary" href="panel.html">Panel</a></div>' + ortak);
         return;
       }
       return (ids.length ? sec(sb.from('dersler').select('*').in('id', ids)) : Promise.resolve([])).then(function (D) {
@@ -135,7 +136,7 @@ function initDersPlan() {
             h += '<p class="note" id="dp-al-durum" role="status"></p></section>';
           }
         }
-        kok.innerHTML = h; yuk.hidden = true; kok.hidden = false;
+        kok.innerHTML = h + ortak; yuk.hidden = true; kok.hidden = false;
         kok.onclick = function (e) {
           var bt = e.target.closest('button[data-dp]');
           if (!bt || bt.disabled) return;

@@ -762,7 +762,8 @@ function initHesapPanel() {
       (hafta ? '<h3 style="margin:6px 0">Bu haftam</h3><table class="ptab">' + hafta + '</table><p class="note" style="margin-top:8px">Bu hafta ders kaydı girdiğin konu, pazar gününe kadar burada kalır. Bir hafta geciktiysen Sınıflarım sayfasından oturumunu geri alabilirsin.</p>' : '') +
       '<p class="note">' + (sinif ? 'Ders bitince Sınıflarım’da “Ders bitti” ekranını doldur: yoklama ve kazanım tek kayıtta. Konu bitince “Konuyu işlendi yap” düğmesine bas; şube sonraki konuya o zaman geçer.' : 'Şubelerinin katılım ve kazanım raporları.') +
       '</p><div class="ad-duzen">' + (sinif ? '<a class="btn primary" href="sinif.html">Sınıflarım</a><a class="btn" href="program.html">' + (Object.keys(V.program || {}).length ? 'Ders programım' : 'Ders programını gir') + '</a>' : '') +
-      (rapor ? '<a class="btn' + (sinif ? '' : ' primary') + '" href="rapor.html">Raporlarım</a>' : '') + '</div></section>';
+      (rapor ? '<a class="btn' + (sinif ? '' : ' primary') + '" href="rapor.html">Raporlarım</a>' : '') +
+      V.dersler.filter(function (d) { return daOrtakDers(d.kod) && !dersArsivMi(d); }).map(function (d) { return '<a class="btn" data-ortak href="' + daSayfa(d.kod) + '">' + hx(d.ad.split(':')[0]) + ' dersi</a>'; }).join('') + '</div></section>';
   }
 
   function dersArsivMi(d) { return !!(d && (d.arsiv || d.aktif === false)); }
@@ -788,7 +789,7 @@ function initHesapPanel() {
       return '<div class="dk" style="--ac:' + hx(d.renk) + '"><b>' + hx(d.ad) + '</b><small>' + hx(d.sinif) + (KURUM_TUR[daDersTuru(d)] ? ' · ' + KURUM_TUR[daDersTuru(d)] : '') +
         '</small><button class="btn primary" data-a="sec" data-id="' + d.id + '" type="button">Bu dersi vereceğim</button></div>';
     }).join('');
-    return '<section class="pkart"><h2>Derslerim</h2><p class="note">Seçtiğin ders onaylanınca açılır; o dersin öğretmen notlarını görürsün.</p>' +
+    return daOrtakKartlar(V.dersler) + '<section class="pkart"><h2>Derslerim</h2><p class="note">Seçtiğin ders onaylanınca açılır; o dersin öğretmen notlarını görürsün.</p>' +
       (satir ? '<table class="ptab"><tr><th>Ders</th><th>Durum</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">' + (gizli ? 'Bu kurumda seçtiğin ders yok.' : 'Henüz ders seçmedin.') + '</p>') +
       (gizli && V.K && V.K.cok ? '<p class="note">Öbür kurumundaki derslerin için sol menüden kurumu değiştir.</p>' : '') +
       '</section><section class="pkart"><h2>Ders seç</h2><p class="note">Ders verdiğin kurumun aktif müfredatları. Vereceğin dersi seç.</p>' +
