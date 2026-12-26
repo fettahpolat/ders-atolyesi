@@ -72,3 +72,42 @@ jobs:
           path: /tmp/da-deneme/resim
           retention-days: 7
           if-no-files-found: ignore
+
+  # Sitenin tek kullanımlık kopyasında gerçek giriş: her unvandan geçici personel, sınıf kodu ve PIN ile öğrenci.
+  # Hesaplar bu makinede açılır, iş bitince makineyle birlikte silinir. Canlı projeye bağlanmaz, gizli anahtar yoktur.
+  girisli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: supabase/setup-cli@v3
+        with:
+          version: latest
+
+      - name: Kopyayı kur, geçici hesapları aç
+        run: supabase --version && bash "$DUZENEK/gercek.sh"
+
+      - name: Tarayıcıyı hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Her rolle giriş yap, menüdeki sayfaları aç
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$DUZENEK/gercek.js"
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekranlar-girisli
+          path: /tmp/da-deneme/resim
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Geçici hesapları ve kopyayı sil
+        if: always()
+        run: bash "$DUZENEK/gercek.sh" kapat
