@@ -377,7 +377,9 @@ function initHesapPanel() {
     function subeAdi(s) {
       return '<b>' + hx(s.ad) + '</b> <small>' + hx(ders(s.ders_id).ad) + (s.ogretmen_id !== P.id ? ' · ' + kisiAd(kisi(s.ogretmen_id)) : '') + '</small>';
     }
+    /* Öğretmen ekranında yalnız sol menüde seçili kurumun şubeleri (6.35); yönetim rollerinde kurumSec boştur, hepsi gelir */
     U.subeler.forEach(function (s) {
+      if (V.kurumSec && s.kurum_id !== V.kurumSec) return;
       var link = s.ogretmen_id === P.id ? 'sinif.html' : 'rapor.html';
       var ogr = U.ogrenciler.filter(function (o) { return o.sube_id === s.id && o.aktif; });
       var ys = U.yoklamalar.filter(function (y) { return y.sube_id === s.id; }).sort(function (a, b) { return a.tarih < b.tarih ? 1 : -1; });
@@ -420,10 +422,12 @@ function initHesapPanel() {
       var gun = V.baglanti.zaman ? Math.floor((Date.now() - new Date(V.baglanti.zaman).getTime()) / 864e5) : 99;
       if (gun > 9) ekle('mavi', 'Bağlantı denetimi ' + gun + ' gündür çalışmadı.', null);
     }
-    if (V.katalog && V.katalog.durum === 'hata') ekle('turuncu', 'Ders kataloğu veritabanına yazılamadı: ' + hx(V.katalog.mesaj), null);
-    if (V.katalog && V.katalog.durum === 'esitlendi') ekle('mavi', 'Ders kataloğu sitenin son hâline göre güncellendi.', null);
+    /* Site geneli iki uyarı (katalog, sunum alanı) sınıfla ilgili değildir: birden çok rolü olan kişi bunları yönetim rolünde görür */
+    var site = !(ROL === 'ogretmen' && ROLLER.length > 1);
+    if (site && V.katalog && V.katalog.durum === 'hata') ekle('turuncu', 'Ders kataloğu veritabanına yazılamadı: ' + hx(V.katalog.mesaj), null);
+    if (site && V.katalog && V.katalog.durum === 'esitlendi') ekle('mavi', 'Ders kataloğu sitenin son hâline göre güncellendi.', null);
     if (U.hata) ekle('mavi', 'Şube uyarıları okunamadı: ' + hx(U.hata), null);
-    if (V.alan && V.alan.bayt > 0.8 * V.alan.sinir)
+    if (site && V.alan && V.alan.bayt > 0.8 * V.alan.sinir)
       ekle(V.alan.bayt > 0.95 * V.alan.sinir ? 'kirmizi' : 'turuncu', 'Sunum dosyaları ' + mb(V.alan.bayt) + ' yer kaplıyor; ücretsiz planda sınır ' + mb(V.alan.sinir) +
         '. Eski sunumları sildirmek gerekebilir.', null);
     return L;
@@ -600,7 +604,7 @@ function initHesapPanel() {
       (P.durum !== 'aktif' ? durumRozet(P.durum) : (P.unvan ? rozet(unvanAd(P.unvan)) : '')) +
       (Y('yetki_yonet') ? ' ' + rozet('Tam yetkili') : '') +
       (P.zumre_id && P.durum === 'aktif' ? ' ' + rozet(zumreAd(P.zumre_id) + ' zümresi') : '') +
-      (uyari === 'yok' ? '<span style="flex:1"></span>' + rozet('Derslerde uyarı yok', 'ok')
+      (uyari === 'yok' ? '<span style="flex:1"></span>' + rozet(V.kurumSec ? 'Bu kurumda uyarı yok' : 'Derslerde uyarı yok', 'ok')
         : uyari ? '<span style="flex:1"></span><button type="button" class="uyari-ac" data-uyari="git" hidden>Dikkat: ' + uyari.match(/data-n="(\d+)"/)[1] + ' uyarı</button>' : '') +
       (P.durum !== 'aktif' ? '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button>' : '') + '</div>' +
       '</section>');
