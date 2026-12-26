@@ -7,7 +7,7 @@
 function initPolatcraft() {
   'use strict';
   var kok = document.getElementById('pc'), yuk = document.getElementById('pc-yuk'), YER = 'da_pc_yerel_', S = { kim: 'ziyaretci', sb: null, tok: '', durum: null, ogt: null, hata: '', yok: false };
-  var ISARET = ['', '👋 Selam!', '⭐ Süper oldu!', '🆘 Yardım eder misin?', '📍 Buraya gelin!', '💛 Teşekkürler', '😄 Çok güldüm'];
+  var ISARET = ['', 'Selam!', 'Süper oldu!', 'Yardım eder misin?', 'Buraya gelin!', 'Teşekkürler', 'Çok güldüm'];
   var AYAR = oku('da_pc_ayar') || {}, GOR = AYAR.gor || [Math.floor(Math.random() * 8), Math.floor(Math.random() * 7), 1 + Math.floor(Math.random() * 7), Math.floor(Math.random() * 7)];
   var CUBUK = AYAR.cubuk || [54, 16, 18, 17, 19, 20, 50, 48, 31];
   function oku(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -391,7 +391,7 @@ function initPolatcraft() {
       if (ts - sonOrnek > 250) { sonOrnek = ts; yol.push([Math.round(P.x * 10), Math.round(P.y * 10), Math.round(P.z * 10), Math.round(((P.yon % 6.2832) + 6.2832) % 6.2832 * 40.58)]); if (yol.length > 8) yol.shift(); if (panAd === 'harita') { var bn = pan.querySelector('.ben'); if (bn) { bn.style.left = yuzde(P.x); bn.style.top = yuzde(P.z); } } }
       if (ts - sonBilgi > 300) { sonBilgi = ts; bilgiYaz(); }
       var t = ts / 1000, sa = O.saatSabit || simdi() / 1000, v = [], bak = simdi() - ARA - 900; O.hayvan = M.dunya >= 0 && M.ur ? M.hayvanlar(P.x, P.z, sa % 86400) : [];
-      O.hayvan.forEach(function (a) { var sv = O.sevilen && O.sevilen.no === a.no && Date.now() - O.sevilen.an < 2500; v.push({ l: M.HAYVAN[a.tur](a.t, a.r, sv ? 1 : a.h), x: a.x, y: a.y, z: a.z, yon: sv ? Math.atan2(a.x - P.x, a.z - P.z) : a.yon, golge: a.tur === 'kus' || a.tur === 'isil' ? undefined : a.y }); if (sv) { O.kalp = O.kalp || { isaretli: true }; etiket(O.kalp, a.x, a.y + 1.3, a.z, '💛'); } }); if (O.kalp && O.kalp.et && Date.now() - O.sevilen.an > 2500) { O.kalp.et.remove(); O.kalp = null; }
+      O.hayvan.forEach(function (a) { var sv = O.sevilen && O.sevilen.no === a.no && Date.now() - O.sevilen.an < 2500; v.push({ l: M.HAYVAN[a.tur](a.t, a.r, sv ? 1 : a.h), x: a.x, y: a.y, z: a.z, yon: sv ? Math.atan2(a.x - P.x, a.z - P.z) : a.yon, golge: a.tur === 'kus' || a.tur === 'isil' ? undefined : a.y }); if (sv) { O.kalp = O.kalp || { isaretli: true }; etiket(O.kalp, a.x, a.y + 1.3, a.z, '♥'); } }); if (O.kalp && O.kalp.et && Date.now() - O.sevilen.an > 2500) { O.kalp.et.remove(); O.kalp = null; }
       Object.keys(O.kisiler).forEach(function (n) {
         var p = O.kisiler[n], y = yerAl(p, bak); if (!y) return; var hz = p.sy ? Math.hypot(y.x - p.sy.x, y.z - p.sy.z) / Math.max(0.001, dt) : 0; p.hz = (p.hz || 0) * 0.85 + Math.min(1.4, hz / 4.5) * 0.15; p.sy = { x: y.x, z: y.z };
         if (Math.hypot(y.x - P.x, y.z - P.z) < M.R * 16) v.push({ l: M.insan(p.gor, t + n * 1.7, p.hz, 0, p.ogretmen), x: y.x, y: y.y, z: y.z, yon: y.a, golge: PC.dolu(M.blok(Math.floor(y.x), Math.floor(y.y - 0.3), Math.floor(y.z))) ? y.y : undefined }); var im = p.isaret && Date.now() - p.isaretAn < 4500; p.isaretli = im; etiket(p, y.x, y.y + (p.ogretmen ? 2.05 : 1.75), y.z, im ? (p.ad.split(' ')[0] + ': ' + ISARET[p.isaret]) : p.ad || '…');
