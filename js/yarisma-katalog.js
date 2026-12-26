@@ -3,6 +3,7 @@
    ilet = düzenleyenin sitesi ya da kurum e-postası, ev = ev sahibi, dikkat = ek not, sor = başvurmadan önce sorulacaklar.
    kur = katılım kuralı, biri uyarsa olur: s sınıf [en az, en çok], y yaş (g günündeki, yoksa bugünkü), d doğum tarihi aralığı, ad kategori; boş kural herkese açık.
    mlz = [kategori, [getirilecekler]], ver = düzenleyenin verdikleri, yasak, mbil = malzeme notu, ek = öğrenci seçerken bakılacak, hb = bağlantı haber sayfası.
+   Yeni bir evet/sart satırı eklenince js/yarisma-cocuk.js'e öğrenci anlatımı da yazılır (öğrenciler görür, 6.51).
    kon = o satırın kaynağından son kontrol edildiği gün. Bir satıra bakınca kon, kataloğu değiştirince YR_KONTROL güncellenir. */
 var YR_KONTROL = '2026-12-25';
 var YR_KATALOG = [
@@ -86,6 +87,8 @@ var YR_DISI = [["Zekâ Oyunları Şampiyonası (TZV)", "Zekâ ve mantık oyunu; 
 /* ---------- Ortak hesap: takvim sayfası ve zil (js/site.js daYarismaZil) kullanır.
    Durum elle yazılana değil tarihe bakılarak bulunur; geçen gün kendiliğinden düşer. */
 var YR_UYARI_GUN = 21;
+/* Öğrenciye ve mesaja yazılan kısa ad: ayraç içindeki açıklama çıkar */
+function yrKisaAd(y) { return y.ad.replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)/g, '').trim(); }
 function yrBugun() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function yrGunFark(t, bugun) { return Math.round((Date.parse(t + 'T00:00:00Z') - Date.parse((bugun || yrBugun()) + 'T00:00:00Z')) / 864e5); }
 /* Olayın asıl günü: süren bir başvuruda kapanış günü */

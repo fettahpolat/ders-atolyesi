@@ -664,7 +664,8 @@ function daYanCiz() {
         [{ href: 'portfolyo.html?sekme=odev', ad: 'Ödevlerim', ik: 'odev', esle: /^portfolyo\.html.*sekme=odev/ }, kitapOge]), 'ders') +
       grup('Çalışmalarım', [{ href: 'portfolyo.html', ad: 'Portfolyom', ik: 'klasor', esle: /^portfolyo\.html(?!.*sekme=(mesaj|atolye|odev|scratch|profil))/ },
         { href: 'portfolyo.html?sekme=atolye', ad: 'Scratch', ik: 'kod', esle: /^portfolyo\.html.*sekme=atolye/ },
-        { href: 'portfolyo.html?sekme=scratch', ad: 'Scratch Sayfam', ik: 'uygulama', esle: /^portfolyo\.html.*sekme=scratch/ }], 'kod') + oyunGrup +
+        { href: 'portfolyo.html?sekme=scratch', ad: 'Scratch Sayfam', ik: 'uygulama', esle: /^portfolyo\.html.*sekme=scratch/ },
+        { href: 'yarismalarim.html', ad: 'Yarışmalar', ek: 'Sana uygun olanlar', ik: 'kupa', esle: /^yarismalarim\.html/ }], 'kod') + oyunGrup +
       grup('İletişim', [{ href: 'portfolyo.html?sekme=mesaj', ad: 'Öğretmenime yaz', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^portfolyo\.html.*sekme=mesaj/ },
         { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ }], 'yazis');
   } else {
@@ -963,7 +964,8 @@ var DA_ZIL_ISTEK = [
   { kod: 'ortak', rpc: 'ogt_ortak_sayi', n: 0, ad: 'Arkadaşla yapılan proje', alt: 'Öğrencilerin onay bekliyor' },
   { kod: 'silme', rpc: 'ogt_silme_sayi', n: 0, ad: 'Ortak projeyi silme isteği', alt: 'Öğrencilerin izin bekliyor' },
   { kod: 'kurum', rpc: 'kurum_istek_sayi', n: 0, ad: 'Kurum isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.kurum-istekleri#zumre' }, // 50
-  { kod: 'yarisma', n: 0, ad: 'Yaklaşan yarışma', alt: 'Son başvuru günü yakın', dis: 1, bag: 'yarisma-takvimi.html' } // 6.37, daYarismaZil
+  { kod: 'yarisma', n: 0, ad: 'Yaklaşan yarışma', alt: 'Son başvuru günü yakın', dis: 1, bag: 'yarisma-takvimi.html' }, // 6.37, daYarismaZil
+  { kod: 'yaristek', rpc: 'ogt_yarisma_istek_sayi', n: 0, ad: 'Yarışmaya katılma isteği', alt: 'Öğrencilerin yanıt bekliyor', dis: 1, bag: 'yarismalar.html#istekler' } // 6.51
 ];
 /* Yaklaşan yarışmalar (6.37): günde bir kez katalog ve kişinin takip/gizle seçimi okunur, sonuç localStorage 'da_yr_zil' =
    {gun, kisi, l: [{k, ad, olay, t}], gor: ['kod|gün']} içinde durur. Takvimi açınca görülmüş sayılır, sayı düşer. */
