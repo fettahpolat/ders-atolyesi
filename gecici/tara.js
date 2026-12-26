@@ -5,11 +5,11 @@ const D='/tmp/gor';fs.mkdirSync(D,{recursive:true});
 const SEC0=new RegExp(process.env.SEC||'.'),SEC2=new RegExp(process.env.SEC2||'.'),SEC={test:x=>SEC0.test(x)&&SEC2.test(x)};
 const OGT=K+'03',BAS=K+'08';
 const A1=K+'a1';
-const icerik=['dijital','robotik','tasarim','dijital-1','robotik-6','atolye-dijital-1','ek-dijital-10','ek-tasarim-14','klavye','lisanslar','oyunlar','satranc','etkinlik','blok-sozlugu','cizimi-tahmin','hikaye-makinesi','dogru-mu','komut-ustasi','makineye-ogret','oneri-makinesi','resim-makinesi','yz-avi','oku','okuldan','sinav'];
+const icerik=['dijital','robotik','tasarim','dijital-1','robotik-6','atolye-dijital-1','ek-dijital-10','ek-tasarim-14','klavye','lisanslar','oyunlar','satranc','etkinlik','blok-sozlugu','cizimi-tahmin','hikaye-makinesi','dogru-mu','komut-ustasi','makineye-ogret','oneri-makinesi','resim-makinesi','yz-avi','oku','okuldan','sinav','mbot','mbot-1','mbot-rehber','tahta-mbot-1','ogrenci-mbot-1'];
 const ROL={
  ziyaretci:[0,null,'',['index','giris','portfolyo',...icerik,'tahta-dijital-1','tahta-robotik-6','ogrenci-tasarim-1','kitap','istek']],
- ogrenci:[1,null,'',['index','index.html?sade=1','portfolyo','portfolyo.html?sekme=odev','portfolyo.html?sekme=mesaj','portfolyo.html?sekme=arkadas','portfolyo.html?sekme=atolye','portfolyo.html?sekme=scratch','portfolyo.html?sekme=projeler','portfolyo.html?sekme=hesaplar','portfolyo.html?sekme=profil','robotik','robotik-6','ogrenci-robotik-6','oyunlar','satranc','klavye','istek','kitap','sinav']],
- ogretmen:[0,OGT,'ogretmen',['index','index.html?sade=1','panel*','dersplan','program','mufredat','okuldan','sinif',...['ogr','kart','bitti','yok','kaz','defter','portfolyo','takvim','ayar','sunum','anlama','ksinav','tinkercad','yeni'].map(s=>'sinif.html?sube='+A1+'&sekme='+s),'ogrenciler','yarismalar','yarisma-takvimi','defter','odevler','odevler.html#sinav','rapor','scratch','kitap','oyunlar','klavye','satranc','mesajlar','mesajlar.html?sube='+A1+'&ogr='+K+'b1','ekip','istek','egitimler','profil','robotik','robotik-6','ogretmen','sunum','tahta-robotik-6','ders','etkinlik','takip']],
+ ogrenci:[1,null,'',['index','portfolyo','portfolyo.html?sekme=odev','portfolyo.html?sekme=mesaj','portfolyo.html?sekme=arkadas','portfolyo.html?sekme=atolye','portfolyo.html?sekme=scratch','portfolyo.html?sekme=projeler','portfolyo.html?sekme=hesaplar','portfolyo.html?sekme=profil','robotik','robotik-6','ogrenci-robotik-6','mbot','mbot-1','ogrenci-mbot-1','mbot-rehber','oyunlar','satranc','klavye','istek','kitap','sinav']],
+ ogretmen:[0,OGT,'ogretmen',['index','panel*','dersplan','program','mufredat','okuldan','sinif',...['ogr','kart','bitti','yok','kaz','defter','portfolyo','takvim','ayar','sunum','anlama','ksinav','tinkercad','yeni'].map(s=>'sinif.html?sube='+A1+'&sekme='+s),'ogrenciler','yarismalar','yarisma-takvimi','defter','odevler','odevler.html#sinav','rapor','scratch','kitap','oyunlar','klavye','satranc','mesajlar','mesajlar.html?sube='+A1+'&ogr='+K+'b1','ekip','istek','egitimler','profil','robotik','robotik-6','mbot','mbot-1','mbot-rehber','tahta-mbot-1','ogretmen','sunum','tahta-robotik-6','ders','etkinlik','takip']],
  zumre:[0,BAS,'zumre',['index','panel*','mufredat','robotik-yeni','robotik-yeni-1','okuldan','ogretmenler','program','subeler','ogrenciler','yarismalar','yarisma-takvimi','takip','rapor','mesajlar.html?denetim=1','ekip','istek','toplanti','egitimler','profil']],
  kurum:[0,BAS,'kurum',['panel*']],koordinator:[0,BAS,'koordinator',['panel*']],sef:[0,BAS,'sef',['panel*']],gelistirici:[0,BAS,'gelistirici',['panel*','panel.html?rolsec=1']]
 };
@@ -60,7 +60,23 @@ module.exports=async({ac,git})=>{
   try{const r=await p.evaluate(olc);J.push({ad,...r});}catch(e){J.push({ad,hata:e.message.slice(0,150)})}
   try{let b=await p.screenshot({type:'png',fullPage:true,timeout:15000});const m=await sharp(b).metadata();const h=Math.min(m.height,uzun||2400);await sharp(b).extract({left:0,top:0,width:m.width,height:h}).webp({quality:55}).toFile(path.join(D,ad+'.webp'));}catch(e){console.log('FOTO',ad,e.message.slice(0,100))}
  };
- const calis=async([rol,ek,vp,no,uid,kod,l])=>{
+ // telefonda en alta inince alt çubuğun altında kalan düğme/yazı var mı; açılan durumların ekran hâli
+const alt=async(p,ad)=>{
+ const r=await p.evaluate(()=>{const D=document.querySelector('.dok');const f=D&&getComputedStyle(D).display!=='none';scrollTo(0,1e6);if(!f)return{dok:0};const u=D.getBoundingClientRect().top,l=[];
+  document.querySelectorAll('main a,main button,main input,main select,main textarea,footer a,body>*:not(.dok):not(script):not(.yan):not(main):not(footer) button').forEach(e=>{const s=getComputedStyle(e),b=e.getBoundingClientRect();if(s.visibility==='hidden'||!b.width||!b.height)return;for(let q=e.parentElement;q;q=q.parentElement){if(/auto|scroll|hidden/.test(getComputedStyle(q).overflowY)&&q!==document.body&&q!==document.documentElement&&q.getBoundingClientRect().bottom<=u+1)return}if(b.bottom>u+1)l.push((e.className||e.tagName)+' '+e.textContent.trim().slice(0,30)+' '+Math.round(b.bottom-u))});
+  return{dok:D.querySelectorAll('a').length,alt:l.slice(0,6)}});
+ J.push({ad:ad+'#alt',...r});if(r.alt&&r.alt.length)await ekran(p,ad+'-ALT');
+};
+const ekran=async(p,ad)=>{try{const b=await p.screenshot({type:'png'});await sharp(b).webp({quality:62}).toFile(D+'/'+ad+'.webp')}catch(e){console.log('EKRAN',ad,e.message.split('\n')[0])}};
+const durum=async(p,ad,y)=>{const gz=()=>p.evaluate(()=>{const d=document.querySelector('.dok');if(!d)return'yok';const b=d.getBoundingClientRect();if(!b.height)return'gizli';const e=document.elementFromPoint(b.left+30,b.top+20);return e&&e.closest('.dok')?'gorunur':'ustu kapali'});
+ const yap=async(n,f)=>{try{await f();await p.waitForTimeout(900);J.push({ad:ad+'#'+n,cubuk:await gz()});await ekran(p,ad+'-'+n)}catch(e){console.log('DURUM',ad,n,e.message.split('\n')[0])}};
+ if(/^mesajlar.*ogr=/.test(y)){await p.evaluate(()=>scrollTo(0,0));await yap('SOHBET',()=>p.waitForTimeout(300));await yap('YAZARKEN',()=>p.focus('#msj-metin'))}
+ if(/atolye$/.test(y))await yap('TAM',()=>p.click('[data-a="tw-tam"]'));
+ if(y==='scratch')await yap('TAM',()=>p.click('#sc-tam'));
+ if(y==='oyunlar'){await yap('OYUN',async()=>{const a=await p.$('main .oy-kart button, main .oy-kart a, main a[href*="oyun="]');await a.click()});await yap('OYUNTAM',async()=>{const b=await p.$('#oy .oy-tam,[data-a="tam"],button[title*="am ekran"]');await b.click()})}
+ if(/^tahta|^ogrenci-/.test(y))await yap('EKRAN',()=>p.waitForTimeout(100));
+};
+const calis=async([rol,ek,vp,no,uid,kod,l])=>{
   if(!l.length)return;
   const p=await ac(no,uid,vp);
   if(kod)await p.context().addInitScript(([u,k,adi])=>{if(origin==='null')return;localStorage.setItem('da_rol',JSON.stringify({kisi:u,kod:k,ad:adi}))},[uid,kod,{zumre:'Zümre başkanı',kurum:'Kurum yöneticisi',koordinator:'Koordinatör',sef:'Şef',gelistirici:'Yazılım geliştirici'}[kod]||'Öğretmen']);
@@ -69,6 +85,7 @@ module.exports=async({ac,git})=>{
    const yild=y0.endsWith('*'),y=y0.replace('*',''),ad=(rol+'-'+ek+'-'+y.replace(/00000000-0000-4000-8000-0000000000/g,'').replace(/\.html/,'').replace(/[?&=#]+/g,'_')).replace(/[^\w-]/g,'');
    try{
     await git(p,y.includes('.html')?y:y+'.html',1500);await p.waitForFunction(()=>![...document.querySelectorAll('.da-yuk')].some(e=>e.offsetParent),null,{timeout:6000}).catch(()=>console.log('BEKLEDI',ad));await p.waitForTimeout(700);await cek(p,ad);
+    if(ek==='tel')await alt(p,ad);
     if(yild){
      const n=await p.evaluate(()=>document.querySelectorAll('.psira button').length);
      for(let i=0;i<n;i++){await p.evaluate(i=>{const b=document.querySelectorAll('.psira button')[i];b&&b.click()},i);await p.waitForTimeout(700);
@@ -77,6 +94,7 @@ module.exports=async({ac,git})=>{
       for(let j=0;j<m;j++){await p.evaluate(j=>{const a=[...document.querySelectorAll('.palt')].find(x=>!x.hidden);a.querySelectorAll('button')[j].click()},j);await p.waitForTimeout(600);await cek(p,ad+'-k'+i+'-'+j)}}
     }
     if(['index','panel','oyunlar'].includes(y)&&await p.$('.yan-ac')){await git(p,y+'.html',1500);await p.waitForFunction(()=>![...document.querySelectorAll('.da-yuk')].some(e=>e.offsetParent),null,{timeout:15000}).catch(()=>{});await p.waitForTimeout(500);await p.evaluate(()=>scrollTo(0,0));await p.click('.yan-ac');await p.waitForTimeout(500);await cek(p,ad+'-MENU',900)}
+    if(ek==='tel')await durum(p,ad,y);
    }catch(e){console.log('OLMADI',ad,e.message.split('\n')[0])}
   }
   await p.context().close();

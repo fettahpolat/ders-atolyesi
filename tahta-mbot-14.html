@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 14 · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/tahta-mbot-14.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=cda84181">
+<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
+  <div class="bbar">
+    <a class="bx" href="mbot-14.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 14 · Yerdeki Kodu Oku</span>
+    <span class="blinks tonly" data-sk="mbot-14" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Yerdeki Kodu Oku</h2>
+  <p class="lead">Robot kargo deposunda. Yerdeki işaret ona ne yapacağını söylüyor. İki robot aynı işi iki ayrı yolla yapıyor.</p>
+  <div class="art"><svg viewBox="0 0 640 320" role="img" aria-label="mBot şeritleri sayar, mBot2 renkleri okur"><rect x="30" y="35" width="580" height="265" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="4"/><rect x="250" y="45" width="15" height="90" fill="#111"/><rect x="285" y="45" width="15" height="90" fill="#111"/><rect x="250" y="195" width="52" height="74" rx="4" fill="#ef4444" stroke="#111" stroke-width="3"/><rect x="380" y="195" width="52" height="74" rx="4" fill="#3b82f6" stroke="#111" stroke-width="3"/><rect x="510" y="195" width="52" height="74" rx="4" fill="#22c55e" stroke="#111" stroke-width="3"/><g transform="translate(110 90) rotate(0) scale(0.85)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><g transform="translate(110 232) rotate(0) scale(0.85)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><text x="440" y="98" text-anchor="middle" font-size="19" font-weight="700" fill="#111">mBot: 2 şerit = sola dön</text><text x="180" y="160" text-anchor="middle" font-size="19" font-weight="700" fill="#111">mBot2: renk = komut</text><text x="276" y="288" text-anchor="middle" font-size="16" font-weight="700" fill="#111">dur</text><text x="406" y="288" text-anchor="middle" font-size="16" font-weight="700" fill="#111">sağa</text><text x="536" y="288" text-anchor="middle" font-size="16" font-weight="700" fill="#111">bitiş</text></svg></div>
+  <p class="qbig">Kasadaki bip sesi ürünün adını nereden biliyor?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>mBot: saymak</h2>
+  <p class="lead">Barkod, siyah ve beyaz çizgilerdir. mBot beyazdan siyaha her geçişi bir şerit sayar.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Şerit say"><g class="p"><g transform="translate(17.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 24 8 h 38 l 18 18 v 66 h -56 z M 62 8 v 18 h 18" fill="none"/></g><text x="59" y="142" text-anchor="middle" font-size="17" fill="#111">beyaz</text><path d="M 104 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 118 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(134.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="56" rx="4" fill="#374151"/><path d="M 50 70 v 16 M 28 88 h 44" fill="none"/><path d="M 50 28 v 16" fill="none" stroke="#fff"/><path d="M 38 34 a 16 16 0 1 0 24 0" fill="none" stroke="#fff"/></g><text x="176" y="142" text-anchor="middle" font-size="17" fill="#111">siyah: +1</text><path d="M 222 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 236 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(252.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 24 8 h 38 l 18 18 v 66 h -56 z M 62 8 v 18 h 18" fill="none"/></g><text x="294" y="142" text-anchor="middle" font-size="17" fill="#111">beyaz</text><path d="M 340 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 354 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(369.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="56" rx="4" fill="#374151"/><path d="M 50 70 v 16 M 28 88 h 44" fill="none"/><path d="M 50 28 v 16" fill="none" stroke="#fff"/><path d="M 38 34 a 16 16 0 1 0 24 0" fill="none" stroke="#fff"/></g><text x="411" y="142" text-anchor="middle" font-size="17" fill="#111">siyah: +1</text></g></svg></div>
+    <ul class="ex"><li>1 şerit: sağa dön, 2 şerit: sola dön.</li><li>Siyahın üstünde dururken yeniden saymaz.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Şerit üstünde kalırken sayaç neden artmamalı?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>mBot2: renk görmek</h2>
+  <p class="lead">mBot2'nin sensörü renkleri ayırt eder. Her renge bir komut veririz.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Renk komutları"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 32 8 h 36 l 24 24 v 36 l -24 24 h -36 l -24 -24 v -36 z" fill="#fee2e2" stroke="#dc2626"/><text x="50" y="60" text-anchor="middle" font-size="27" font-weight="700" fill="#dc2626" stroke="none">DUR</text></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">kırmızı</text></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 50 H 86 M 58 22 L 86 50 L 58 78" fill="none"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">mavi</text></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 14 52 L 40 78 L 88 22" fill="none" stroke="#16a34a" stroke-width="10"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">yeşil</text></g></svg></div>
+    <ul class="ex"><li>Kırmızı: 2 saniye dur. Mavi: sağa dön.</li><li>Yeşil: bitiş.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> mBot renkleri neden göremez?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Sırayla yapalım</h2>
+  <div class="krow one">
+    <ol class="steps"><li>İşaretleri hazırla: Kodunu yere kur: mBot için şeritler, mBot2 için renkli kartlar.</li><li>Tek işareti dene: mBot tek şeritte bir bip yapmalı. mBot2 kırmızıda durmalı.</li><li>Çift saymayı önle: mBot: yalnız beyazdan siyaha geçince say. mBot2: komuttan sonra kartın üstünden çık.</li><li>Komutları bağla: Her sayıya ya da renge bir iş ver.</li><li>Rota kur: Arkadaşın için gizli bir rota hazırla. Robotu nereye gidecek, önceden tahmin etsin.</li></ol>
+    
+  </div>
+  <p class="note">Kartların kenarı kalkmasın, teker takılır.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kod sl-robot">
+  <span class="kno">Kod</span>
+  <h2>Kod okuyucu</h2>
+  <div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-blk sb-variables">sayi, <span class="sb-val">0</span> yap</div><div class="sb-blk sb-variables">siyahta, <span class="sb-val">0</span> yap</div><div class="sb-blk sb-motion">ileri git, güç %<span class="sb-val">35</span></div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-bool sb-b-op"><span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">sayi</span> &gt; <span class="sb-val">0</span></span> ve <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-sens">zamanlayıcı</span> &gt; <span class="sb-val">1.5</span></span></span> olana kadar tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-sens">çizgi sensörü port 2 değeri</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">siyahta</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-variables">sayi, <span class="sb-val">1</span> değiştir</div><div class="sb-blk sb-sensing">zamanlayıcıyı sıfırla</div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-variables">siyahta, <span class="sb-val">1</span> yap</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-variables">siyahta, <span class="sb-val">0</span> yap</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-motion">dur</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-rep sb-rep-var">sayi</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-sound"><span class="sb-val">700</span> Hz sesi <span class="sb-val">0.15</span> saniye çal</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">sayi</span> = <span class="sb-val">1</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">sağa dön, güç %<span class="sb-val">35</span>, süre <span class="sb-val">0.64</span> saniye</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">sayi</span> = <span class="sb-val">2</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">sola dön, güç %<span class="sb-val">35</span>, süre <span class="sb-val">0.64</span> saniye</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-14.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeDCMotor solMotor(M1);
+MeDCMotor sagMotor(M2);
+MeRGBLed led(PORT_7, 2);
+MeBuzzer ses;
+MeLineFollower cizgi(PORT_2);
+
+const int HIZ = 90;
+const int DONUS = 640;              // bu hızda 90 derece dönüş süresi (ms)
+const unsigned long BITTI = 1500;   // bu kadar ms yeni şerit çıkmazsa sayma biter
+
+// Tekerlerin hızı: -255 ile 255 arası. Sol motor ters takılı, o yüzden eksi.
+void sur(int sol, int sag) {
+  solMotor.run(-sol);
+  sagMotor.run(sag);
+}
+
+// İki LED birden: kırmızı, yeşil, mavi (0 kapalı, 255 en parlak).
+void isik(int k, int y, int m) {
+  led.setColor(0, k, y, m);
+  led.show();
+}
+
+// Kartın üstündeki düğmeye basılana kadar bekle.
+void dugmeBekle() {
+  while (analogRead(A7) &gt; 10) {
+  }
+  delay(500);
+}
+
+// Şeritleri sayarak ilerler, kaç şerit geçtiğini söyler.
+int seritSay() {
+  int sayi = 0;
+  bool siyahta = false;
+  unsigned long sonSerit = millis();
+
+  sur(HIZ, HIZ);
+  while (sayi == 0 || millis() - sonSerit &lt; BITTI) {
+    bool siyah = (cizgi.readSensors() == 0);
+    if (siyah &amp;&amp; !siyahta) {        // beyazdan siyaha yeni geçti
+      sayi = sayi + 1;
+      sonSerit = millis();
+    }
+    siyahta = siyah;
+    delay(5);
+  }
+  sur(0, 0);
+  return sayi;
+}
+
+void setup() {
+  pinMode(A7, INPUT);
+}
+
+void loop() {
+  dugmeBekle();
+  int kod = seritSay();
+
+  for (int i = 0; i &lt; kod; i++) {   // kaç şerit saydıysa o kadar bip
+    ses.tone(700, 150);
+    delay(150);
+  }
+
+  if (kod == 1) {                   // 1 şerit: sağa dön
+    sur(HIZ, -HIZ);
+    delay(DONUS);
+  } else if (kod == 2) {            // 2 şerit: sola dön
+    sur(-HIZ, HIZ);
+    delay(DONUS);
+  } else {                          // 3 ve fazlası: yeşil ışık yak
+    isik(0, 100, 0);
+    delay(1000);
+    isik(0, 0, 0);
+  }
+  sur(0, 0);
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">35</span> rpm hızla git</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens">dört renkli sensör 1: <span class="sb-drop">herhangi <em>▾</em></span> göz <span class="sb-drop">kırmızı <em>▾</em></span> gördü mü?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motorları durdur <span class="sb-drop">hepsi <em>▾</em></span></div><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-drop">DUR <em>▾</em></span> yaz</div><div class="sb-blk sb-control"><span class="sb-val">2</span> saniye bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">8</span> cm git, bitene kadar bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">35</span> rpm hızla git</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens">dört renkli sensör 1: <span class="sb-drop">herhangi <em>▾</em></span> göz <span class="sb-rep sb-rep-var">mavi</span> gördü mü?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">8</span> cm git, bitene kadar bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">sağa <em>▾</em></span> <span class="sb-val">90</span>° dön, bitene kadar bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">35</span> rpm hızla git</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens">dört renkli sensör 1: <span class="sb-drop">herhangi <em>▾</em></span> göz <span class="sb-rep sb-rep-var">yeşil</span> gördü mü?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motorları durdur <span class="sb-drop">hepsi <em>▾</em></span></div><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-drop">BITTI <em>▾</em></span> yaz</div><div class="sb-blk sb-control sb-cap">durdur <span class="sb-drop">bu betiği <em>▾</em></span></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-14.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
+import time
+
+HIZ = 35
+
+# A düğmesine basılana kadar bekle.
+def dugme_bekle():
+    while not cyberpi.controller.is_press("a"):
+        time.sleep(0.05)
+    time.sleep(0.5)
+
+
+
+# Dört gözden biri bu rengi görüyor mu?
+def renk_mi(renk):
+    return cyberpi.quad_rgb_sensor.is_color(renk, "any", 1)
+
+
+def yaz(metin):
+    cyberpi.display.show_label(metin, 32, "center")
+
+
+dugme_bekle()
+yaz("YOL")
+cyberpi.mbot2.forward(HIZ)
+
+while True:
+    if renk_mi("red"):                  # kırmızı: 2 saniye dur, sonra geç
+        cyberpi.mbot2.EM_stop("all")
+        yaz("DUR")
+        cyberpi.led.on(255, 0, 0)
+        time.sleep(2)
+        cyberpi.led.off()
+        yaz("YOL")
+        cyberpi.mbot2.straight(8, HIZ)  # kartın üstünden çık
+        cyberpi.mbot2.forward(HIZ)
+    elif renk_mi("blue"):               # mavi: sağa dön
+        yaz("SAG")
+        cyberpi.mbot2.straight(8, HIZ)
+        cyberpi.mbot2.turn(90, HIZ)
+        yaz("YOL")
+        cyberpi.mbot2.forward(HIZ)
+    elif renk_mi("green"):              # yeşil: bitiş
+        cyberpi.mbot2.EM_stop("all")
+        yaz("BITTI")
+        cyberpi.led.on(0, 255, 0)
+        cyberpi.audio.play_tone(880, 0.5)
+        break
+    time.sleep(0.01)</pre>
+</div></div></div></div>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>On denemede kaç kez doğru okudu?</li><li><span class="box"></span>Şerit aralığını 1 santimetreye indirince ne oldu?</li><li><span class="box"></span>Arkadaşının gizli rotası tahminine uydu mu?</li></ul>
+  <p class="note"><b>Erken bitirene:</b> mBot ile mBot2'yi aynı masada yarıştır: hangisi aynı rotayı daha az hatayla bitiriyor? Nedenini yaz.</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Robot günlüğü</span>
+  <p class="qbig">Aynı işi iki ayrı sensörle yaptık. Hangisi hangi durumda daha iyi?</p>
+  <p class="note">Bugünkü ölçümünü ve değiştirdiğin sayıyı günlüğüne yaz.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=db08bef4"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=ffa66785"></script>
+</body>
+</html>

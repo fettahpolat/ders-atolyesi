@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 7 · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/tahta-mbot-7.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=cda84181">
+<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
+  <div class="bbar">
+    <a class="bx" href="mbot-7.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 7 · Karanlıkta Yanan Far</span>
+    <span class="blinks tonly" data-sk="mbot-7" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Karanlıkta Yanan Far</h2>
+  <p class="lead">Robot tünele giriyor. Kimse düğmeye basmıyor ama farları yanıyor. Bunu nasıl yaptı?</p>
+  <div class="art"><svg viewBox="0 0 640 320" role="img" aria-label="Karanlık olunca farı yanan robot"><rect x="0" y="0" width="330" height="320" fill="#fef9c3"/><rect x="330" y="0" width="310" height="320" fill="#1e293b"/><circle cx="70" cy="60" r="28" fill="#fde047" stroke="#111" stroke-width="4"/><path d="M 500 165 L 640 95 V 245 L 500 175 z" fill="#fef08a" opacity=".85"/><g transform="translate(150 170) rotate(0) scale(1.2)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><g transform="translate(440 170) rotate(0) scale(1.2)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fef08a"/><circle cx="8" cy="13" r="6" fill="#fef08a"/></g><text x="160" y="275" text-anchor="middle" font-size="20" font-weight="700" fill="#111">aydınlık: far kapalı</text><text x="480" y="285" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">karanlık: far açık</text></svg></div>
+  <p class="qbig">Sokak lambası akşam olduğunu nereden anlar?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Sensör sayı söyler</h2>
+  <p class="lead">Işık sensörü 'karanlık' demez, bir sayı verir. Aydınlıkta sayı büyür.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Işık değeri"><g class="p"><g transform="translate(63.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 34 64 q -20 -14 -14 -36 a 31 27 0 0 1 60 0 q 6 22 -14 36 v 10 h -32 z M 38 84 h 24 M 42 94 h 16" fill="#fef3c7"/></g><text x="118" y="166" text-anchor="middle" font-size="19" fill="#111">aydınlık: büyük sayı</text></g><g class="p"><g transform="translate(298.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 66 80 A 38 38 0 1 1 52 12 A 30 30 0 0 0 66 80 z" fill="#fde68a"/><text x="82" y="34" text-anchor="middle" font-size="32" font-weight="700" fill="#111" stroke="none">z</text><text x="66" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#111" stroke="none">z</text></g><text x="352" y="166" text-anchor="middle" font-size="19" fill="#111">karanlık: küçük sayı</text></g></svg></div>
+    <ul class="ex"><li>mBot 0 ile 1023 arası sayı verir.</li><li>mBot2 0 ile 100 arası sayı verir.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Elinle sensörü kapatınca sayı büyür mü, küçülür mü?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Eşik değer</h2>
+  <p class="lead">Karar verdiğimiz sınır sayısıdır. Altındaysa karanlık, üstündeyse aydınlık deriz.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Karar"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="28" fill="#cffafe"/><path d="M 62 62 L 90 90" fill="none" stroke-width="10"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">ölç</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 40 L 34 88 H 66 z" fill="#cffafe"/><path d="M 6 48 L 94 32" fill="none" stroke-width="8"/><rect x="10" y="24" width="18" height="18" rx="0" fill="none"/><circle cx="82" cy="22" r="9" fill="none"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">eşikle</text><text x="235" y="173" text-anchor="middle" font-size="19" fill="#111">karşılaştır</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 34 64 q -20 -14 -14 -36 a 31 27 0 0 1 60 0 q 6 22 -14 36 v 10 h -32 z M 38 84 h 24 M 42 94 h 16" fill="#fef3c7"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">yak ya da</text><text x="392" y="173" text-anchor="middle" font-size="19" fill="#111">söndür</text></g></svg></div>
+    <ul class="ex"><li>Oda 60 ise eşik 36 olabilir.</li><li>Eşiği kafadan yazma, ölç.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Perdeyi kapatınca eşik değişmeli mi?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Sırayla yapalım</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Sayıyı gör: Sensörün değerini oku: mBot2'de ekranda yazar, mBot'ta canlı kipte değişken olarak göster.</li><li>Üç ölçüm yap: Oda, gölge, elinle kapalı. Üç sayıyı yaz.</li><li>Eşiği seç: Oda ile karanlık arasında bir sayı seç. Program bunu kendisi de yapar: açılıştaki ışığın %60'ı.</li><li>Farı bağla: Değer eşikten küçükse farı yak, değilse söndür.</li></ol>
+    
+  </div>
+  <p class="note">Fenerin ve robotun ışığını kimsenin gözüne tutma.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kod sl-robot">
+  <span class="kno">Kod</span>
+  <h2>Otomatik far</h2>
+  <div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-variables">toplam, <span class="sb-val">0</span> yap</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-val">10</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">toplam, <span class="sb-rep sb-rep-sens">ışık sensörü</span> kadar değiştir</div><div class="sb-blk sb-control"><span class="sb-val">0.05</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-variables">esik, <span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">toplam</span> / <span class="sb-val">10</span> * <span class="sb-val">0.6</span></span> yap</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-sens">ışık sensörü</span> &lt; <span class="sb-rep sb-rep-var">esik</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">beyaz</span> olsun</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">siyah: kapalı</span> olsun</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-07.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeRGBLed led(PORT_7, 2);
+MeLightSensor isikSensoru(PORT_6);
+
+int esik;     // bu sayının altı "karanlık"
+
+// İki LED birden: kırmızı, yeşil, mavi (0 kapalı, 255 en parlak).
+void isik(int k, int y, int m) {
+  led.setColor(0, k, y, m);
+  led.show();
+}
+
+void setup() {
+  long toplam = 0;
+  for (int i = 0; i &lt; 10; i++) {        // açılışta odanın ışığını 10 kez ölç
+    toplam = toplam + isikSensoru.read();
+    delay(50);
+  }
+  esik = (toplam / 10) * 6 / 10;        // ortalamanın %60'ı
+  Serial.begin(115200);
+  Serial.print("Esik: ");
+  Serial.println(esik);
+}
+
+void loop() {
+  int deger = isikSensoru.read();       // 0 ile 1023 arası
+  Serial.println(deger);
+  if (deger &lt; esik) {
+    isik(150, 150, 150);                // karanlık: farı yak
+  } else {
+    isik(0, 0, 0);
+  }
+  delay(100);
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">CyberPi başlayınca</div><div class="sb-blk sb-variables">toplam, <span class="sb-val">0</span> yap</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-val">10</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">toplam, <span class="sb-rep sb-rep-sens">ortam ışığı</span> kadar değiştir</div><div class="sb-blk sb-control"><span class="sb-val">0.05</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div><div class="sb-blk sb-variables">esik, <span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">toplam</span> / <span class="sb-val">10</span> * <span class="sb-val">0.6</span></span> yap</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-rep sb-rep-sens">ortam ışığı</span> yaz</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-sens">ortam ışığı</span> &lt; <span class="sb-rep sb-rep-var">esik</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">beyaz</span> olsun</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED'leri söndür <span class="sb-drop">hepsi <em>▾</em></span></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-07.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
+import time
+
+toplam = 0
+for i in range(10):                     # açılışta odanın ışığını 10 kez ölç
+    toplam = toplam + cyberpi.get_bri()
+    time.sleep(0.05)
+esik = (toplam / 10) * 0.6              # ortalamanın %60'ı: altı "karanlık"
+
+while True:
+    deger = cyberpi.get_bri()           # 0 ile 100 arası
+    cyberpi.display.show_label("isik: " + str(deger), 24, "center")
+    if deger &lt; esik:
+        cyberpi.led.on(255, 255, 255)   # karanlık: farı yak
+    else:
+        cyberpi.led.off()
+    time.sleep(0.1)</pre>
+</div></div></div></div>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Elinle sensörü kapat: far yandı mı?</li><li><span class="box"></span>Elini çek: söndü mü?</li><li><span class="box"></span>Robotu pencere kenarında yeniden aç. Eşik değişti mi?</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Farın parlaklığı karanlıkla artsın: ne kadar karanlık, o kadar parlak.</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Robot günlüğü</span>
+  <p class="qbig">Evde kendiliğinden yanan ya da kapanan ne var? Hangi sensörü kullanıyor olabilir?</p>
+  <p class="note">Bugünkü ölçümünü ve değiştirdiğin sayıyı günlüğüne yaz.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=db08bef4"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=ffa66785"></script>
+</body>
+</html>

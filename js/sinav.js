@@ -129,7 +129,7 @@
       if (c) {
         var ok = c.dogru, sure = c.secim == null;
         h += '<div class="ks-geri ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Doğru! +' + c.puan + ' puan' : sure ? 'Süre bitti' : 'Yanlış') + '</b>' +
-          (ok && c.seri > 1 ? '<span class="ks-seri">🔥 ' + c.seri + ' doğru üst üste</span>' : '') +
+          (ok && c.seri > 1 ? '<span class="ks-seri">' + c.seri + ' doğru üst üste</span>' : '') +
           (c.aciklama ? '<p>' + (ok ? '' : 'Doğrusu: <b>' + hx(q.siklar[c.dogru_sik]) + '</b>. ') + hx(c.aciklama) + '</p>' : (ok ? '' : '<p>Doğrusu: <b>' + hx(q.siklar[c.dogru_sik]) + '</b>.</p>')) +
           '<button type="button" class="btn primary" data-is="sonraki">' + (c.son ? 'Sonucumu gör' : 'Sonraki soru') + '</button></div>';
       }

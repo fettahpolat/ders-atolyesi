@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 4 · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/tahta-mbot-4.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=cda84181">
+<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
+  <div class="bbar">
+    <a class="bx" href="mbot-4.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 4 · Dön ve Kare Çiz: Tekrarın Gücü</span>
+    <span class="blinks tonly" data-sk="mbot-4" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Dön ve Kare Çiz: Tekrarın Gücü</h2>
+  <p class="lead">Robot bahçenin çevresinde nöbet tutacak: dört kenar, dört köşe. Aynı işi dört kez yazmak yerine bir kez yazıp tekrarlatacağız.</p>
+  <div class="art"><svg viewBox="0 0 640 320" role="img" aria-label="Robot dört eşit kenar ve dört 90 derece dönüşle kare çizer"><rect x="30" y="35" width="580" height="250" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="4"/><path d="M 230 230 H 430 V 80 H 230 Z" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 11"/><g transform="translate(265 230) rotate(0) scale(1.0)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><text x="465" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">90°</text><text x="467" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">90°</text><text x="190" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">90°</text><text x="185" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">90°</text><text x="330" y="162" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">4 kere tekrarla</text></svg></div>
+  <p class="qbig">Kareyi en az kaç blokla çizebiliriz?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Yerinde dönüş</h2>
+  <p class="lead">Bir teker ileri, öteki geri dönerse robot olduğu yerde döner.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="İki dönüş"><g class="p"><g transform="translate(63.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 50 H 86 M 58 22 L 86 50 L 58 78" fill="none"/></g><text x="118" y="166" text-anchor="middle" font-size="19" fill="#111">sol ileri, sağ geri</text></g><g class="p"><g transform="translate(298.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 88 50 H 14 M 42 22 L 14 50 L 42 78" fill="none"/></g><text x="352" y="166" text-anchor="middle" font-size="19" fill="#111">sol geri, sağ ileri</text></g></svg></div>
+    <ul class="ex"><li>Sol ileri, sağ geri: robot sağa döner.</li><li>mBot'ta süreyle, mBot2'de dereceyle döneriz.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> İki teker de aynı yöne ama farklı hızda dönerse ne olur?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Tekrar (döngü)</h2>
+  <p class="lead">Aynı adımları yeniden yazmak yerine kaç kez yapılacağını söyleriz.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Tekrar"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 88 V 14 M 22 42 L 50 14 L 78 42" fill="none"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">ileri</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 50 H 86 M 58 22 L 86 50 L 58 78" fill="none"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">dön</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8" width="68" height="84" rx="4" fill="none"/><path d="M 26 28 l 5 6 l 9 -12 M 26 52 l 5 6 l 9 -12 M 26 76 l 5 6 l 9 -12" fill="none" stroke="#16a34a"/><path d="M 52 28 h 22 M 52 52 h 22 M 52 76 h 22" fill="none"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">4 kez</text></g></svg></div>
+    <ul class="ex"><li>Kare: 'ileri, dön' ikilisi 4 kez.</li><li>Üçgen: 3 kez, her köşede 120 derece.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Beşgen için kaç kez tekrar gerekir?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Sırayla yapalım</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Tek dönüşü ayarla: Önce yalnız dönüşü dene. Robot tam 90 derece dönüyor mu?</li><li>Kenarı ekle: İleri git ve dön bloklarını yan yana koy, bir kez çalıştır.</li><li>Dört kez tekrarla: İki bloğu tekrar bloğunun içine al.</li><li>Başladığın yere dön: Robot bitince başladığı köşeye ne kadar yakın? Ölç ve yaz.</li></ol>
+    
+  </div>
+  <p class="note">Dönüşte robotun arkası dışarı savrulur, çevresinde yarım metre boşluk bırak.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kod sl-robot">
+  <span class="kno">Kod</span>
+  <h2>Kare çizen robot</h2>
+  <div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-val">4</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-motion">ileri git, güç %<span class="sb-val">50</span>, süre <span class="sb-val">1.5</span> saniye</div><div class="sb-blk sb-control"><span class="sb-val">0.3</span> saniye bekle</div><div class="sb-blk sb-motion">sağa dön, güç %<span class="sb-val">50</span>, süre <span class="sb-val">0.48</span> saniye</div><div class="sb-blk sb-control"><span class="sb-val">0.3</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-04.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeDCMotor solMotor(M1);
+MeDCMotor sagMotor(M2);
+
+const int HIZ = 120;
+const int KENAR = 1500;   // kenar için ileri gitme süresi (ms)
+const int DONUS = 480;    // 90 derece dönüş süresi (ms): kendi robotuna göre ayarla
+
+// Tekerlerin hızı: -255 ile 255 arası. Sol motor ters takılı, o yüzden eksi.
+void sur(int sol, int sag) {
+  solMotor.run(-sol);
+  sagMotor.run(sag);
+}
+
+// Kartın üstündeki düğmeye basılana kadar bekle.
+void dugmeBekle() {
+  while (analogRead(A7) &gt; 10) {
+  }
+  delay(500);
+}
+
+void setup() {
+  pinMode(A7, INPUT);
+  dugmeBekle();
+
+  for (int i = 0; i &lt; 4; i++) {
+    sur(HIZ, HIZ);      // kenar
+    delay(KENAR);
+    sur(0, 0);
+    delay(300);
+    sur(HIZ, -HIZ);     // sağa dön
+    delay(DONUS);
+    sur(0, 0);
+    delay(300);
+  }
+}
+
+void loop() {
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-val">4</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">30</span> cm git, bitene kadar bekle</div><div class="sb-blk sb-control"><span class="sb-val">0.3</span> saniye bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">sağa <em>▾</em></span> <span class="sb-val">90</span>° dön, bitene kadar bekle</div><div class="sb-blk sb-control"><span class="sb-val">0.3</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-04.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
+import time
+
+HIZ = 50
+KENAR = 30       # santimetre
+
+# A düğmesine basılana kadar bekle.
+def dugme_bekle():
+    while not cyberpi.controller.is_press("a"):
+        time.sleep(0.05)
+    time.sleep(0.5)
+
+
+dugme_bekle()
+for i in range(4):
+    cyberpi.mbot2.straight(KENAR, HIZ)
+    time.sleep(0.3)
+    cyberpi.mbot2.turn(90, HIZ)         # artı: sağa, eksi: sola
+    time.sleep(0.3)</pre>
+</div></div></div></div>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Robot dört köşeyi de döndü mü?</li><li><span class="box"></span>Bitiş noktası başlangıca kaç santimetre uzak?</li><li><span class="box"></span>Kenarı iki katına çıkarınca hata da büyüdü mü?</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Üçgen ve altıgen çizdir. Kuralı bul: köşedeki dönüş = 360 ÷ kenar sayısı.</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Robot günlüğü</span>
+  <p class="qbig">Döngü kullanmasaydın kaç blok yazman gerekirdi?</p>
+  <p class="note">Bugünkü ölçümünü ve değiştirdiğin sayıyı günlüğüne yaz.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=db08bef4"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=ffa66785"></script>
+</body>
+</html>

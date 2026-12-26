@@ -1,1 +1,1 @@
-(tahta-robotik|ogrenci-robotik|sekme=yok|sekme=ayar|^zumre-masa-panel|koordinator-masa)
+.

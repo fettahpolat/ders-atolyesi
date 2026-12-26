@@ -478,7 +478,7 @@
       var k = S.ark.liste.find(function (x) { return x.id === S.ark.sec; });
       if (!k) return '';
       return '<small class="cv-durum' + (k.cevrimici ? ' on' : '') + '"><span class="cv-nokta' + (k.cevrimici ? ' on' : '') + '"></span>' + (k.cevrimici ? 'Şu an sitede' : 'Sitede değil') + '</small><span style="flex:1"></span>' +
-        (S.ark.arama ? '<button class="btn" type="button" data-a="ark-ara"' + (k.cevrimici ? '' : ' disabled title="Arkadaşın sitede olunca arayabilirsin"') + '>📞 Sesli ara</button>' : '');
+        (S.ark.arama ? '<button class="btn" type="button" data-a="ark-ara"' + (k.cevrimici ? '' : ' disabled title="Arkadaşın sitede olunca arayabilirsin"') + '>' + daSg('telefon') + 'Sesli ara</button>' : '');
     }
     function arkUstCiz() {
       var e = document.getElementById('ark-ust'); if (e) e.innerHTML = arkUstHtml();
@@ -487,10 +487,10 @@
     var ARAMA = daArama({ rpc: rpc, token: function () { return S.gorunum || !S.profil ? '' : S.token; }, acik: function () { return S.ark.arama; } });
     function sekmeArkadas() {
       if (!S.ark.yuklendi) { setTimeout(function () { arkListeGetir(false); }, 0); return '<section class="pkart"><p class="pbos">Sınıf arkadaşların yükleniyor…</p></section>'; }
-      if (S.ark.yok) return '<section class="pkart"><h2>👥 Sınıf Arkadaşlarım</h2><p class="pbos">Arkadaşlarla mesajlaşma çok yakında açılacak.</p></section>';
+      if (S.ark.yok) return '<section class="pkart"><h2>' + daSg('ekip') + 'Sınıf Arkadaşlarım</h2><p class="pbos">Arkadaşlarla mesajlaşma çok yakında açılacak.</p></section>';
       var kisi = S.ark.liste.find(function (x) { return x.id === S.ark.sec; });
       return '<section class="pkart msj-kutu">' +
-        '<div class="pbas"><h2 style="margin:0">👥 Sınıf Arkadaşlarım</h2><span style="flex:1"></span><button class="btn" type="button" data-a="ark-yenile">↻ Yenile</button></div>' +
+        '<div class="pbas"><h2 style="margin:0">' + daSg('ekip') + 'Sınıf Arkadaşlarım</h2><span style="flex:1"></span><button class="btn" type="button" data-a="ark-yenile">↻ Yenile</button></div>' +
         '<p class="note" style="margin:4px 0 10px">Yalnız kendi sınıfındaki arkadaşlarına yazabilirsin. <b>Bu mesajları zümre başkanı denetleyebilir.</b> Kaba sözler, bağlantılar ve telefon numaraları gönderilmez; kaba söz yazmayı sürdürenin sohbeti kapanır. Seni üzen bir mesajı öğretmenine bildir.</p>' +
         (S.ark.hata ? '<p class="hmsg hata">' + hx(S.ark.hata) + '</p>' : '') +
         '<div class="msj-ogt' + (kisi ? ' sohbet-acik' : '') + '"><div class="msj-sol" id="ark-sol">' + arkSolHtml() + '</div>' +
@@ -500,7 +500,7 @@
             '<div class="msj-liste" id="ark-liste">' + arkKonusmaHtml() + '</div>' +
             (S.ark.acik
               ? '<form id="ark-form" class="msj-form"><textarea id="ark-metin" maxlength="1000" rows="2" placeholder="Mesajını yaz…">' + hx(S.ark.taslak) + '</textarea>' +
-                '<div class="msj-alt"><button class="btn" type="button" id="ark-kayit" data-a="ark-kayit"' + (S.ark.ses ? '' : ' hidden') + '>🎤 Sesli mesaj</button><span style="flex:1"></span><button class="btn primary" type="submit"' + (S.ark.gonderiyor ? ' disabled' : '') + '>' + (S.ark.gonderiyor ? 'Gönderiliyor…' : 'Gönder ➤') + '</button></div></form>'
+                '<div class="msj-alt"><button class="btn" type="button" id="ark-kayit" data-a="ark-kayit"' + (S.ark.ses ? '' : ' hidden') + '>' + daSg('mikrofon') + 'Sesli mesaj</button><span style="flex:1"></span><button class="btn primary" type="submit"' + (S.ark.gonderiyor ? ' disabled' : '') + '>' + (S.ark.gonderiyor ? 'Gönderiliyor…' : 'Gönder ➤') + '</button></div></form>'
               : '<p class="hmsg hata">' + hx(S.ark.neden || 'Arkadaşlarla mesajlaşma şu an kapalı.') + '</p>')
           : '<p class="pbos" style="margin:30px 0;text-align:center">Soldan bir arkadaşını seç.</p>') + '</div></div>' +
         '<p class="kvkk" style="margin-top:10px">Kibar ol. Kimseyle alay etme, adres, telefon ya da şifre gibi kişisel bilgileri yazma. Rahatsız olduğun bir mesaj gelirse öğretmenine söyle.</p>' +
@@ -524,7 +524,7 @@
       var ben = m.yon === 'ogr';
       return '<div class="msj-b ' + (ben ? 'ben' : 'o') + '">' +
         (m.metin ? '<div class="msj-t">' + hx(m.metin).replace(/\n/g, '<br>') + '</div>' : '') +
-        (m.dosya_ad && daSesMi(m.dosya_ad) ? '<button type="button" class="msj-dosya" data-a="msj-indir" data-id="' + m.id + '">▶ ' + daSesMi(m.dosya_ad) + '</button>' : m.dosya_ad ? '<button type="button" class="msj-dosya" data-a="msj-indir" data-id="' + m.id + '">📎 ' + hx(m.dosya_ad) +
+        (m.dosya_ad && daSesMi(m.dosya_ad) ? '<button type="button" class="msj-dosya" data-a="msj-indir" data-id="' + m.id + '">▶ ' + daSesMi(m.dosya_ad) + '</button>' : m.dosya_ad ? '<button type="button" class="msj-dosya" data-a="msj-indir" data-id="' + m.id + '">' + daSg('atac') + hx(m.dosya_ad) +
           (m.dosya_boyut ? ' <small>(' + boyutYaz(m.dosya_boyut) + ')</small>' : '') + '</button>' : '') +
         '<small class="msj-z">' + msjZaman(m.zaman) + (ben && m.okundu ? ' · görüldü ✓' : '') + '</small></div>';
     }
@@ -577,12 +577,12 @@
 
     function sekmeMesaj(P) {
       if (!S.msj.yuklendi) { setTimeout(function () { mesajlariGetir(false); }, 0); return '<section class="pkart"><p class="pbos">Mesajlar yükleniyor…</p></section>'; }
-      if (S.msj.yok) return '<section class="pkart"><h2>💬 Öğretmenime Yaz</h2><p class="pbos">Mesajlaşma çok yakında açılacak.</p></section>';
-      if (S.msj.gizli) return '<section class="pkart"><h2>💬 Öğretmenime Yaz</h2><p class="pbos">Öğrenci ile öğretmeni arasındaki mesajlar gizlidir; yalnız şubenin öğretmeni görür.</p></section>';
+      if (S.msj.yok) return '<section class="pkart"><h2>' + daSg('mesaj') + 'Öğretmenime Yaz</h2><p class="pbos">Mesajlaşma çok yakında açılacak.</p></section>';
+      if (S.msj.gizli) return '<section class="pkart"><h2>' + daSg('mesaj') + 'Öğretmenime Yaz</h2><p class="pbos">Öğrenci ile öğretmeni arasındaki mesajlar gizlidir; yalnız şubenin öğretmeni görür.</p></section>';
       var ogt = S.msj.ogretmen || 'Öğretmenin';
-      var dosyaBilgi = S.msj.dosya ? '<span class="msj-ek">📎 ' + hx(S.msj.dosya.name) + ' (' + boyutYaz(S.msj.dosya.size) + ') <button type="button" class="btn" data-a="msj-dosya-kaldir">✕</button></span>' : '';
+      var dosyaBilgi = S.msj.dosya ? '<span class="msj-ek">' + daSg('atac') + hx(S.msj.dosya.name) + ' (' + boyutYaz(S.msj.dosya.size) + ') <button type="button" class="btn" data-a="msj-dosya-kaldir">✕</button></span>' : '';
       return '<section class="pkart msj-kutu">' +
-        '<div class="pbas"><h2 style="margin:0">💬 ' + hx(ogt) + ' ile mesajlarım</h2><span style="flex:1"></span>' +
+        '<div class="pbas"><h2 style="margin:0">' + daSg('mesaj') + hx(ogt) + ' ile mesajlarım</h2><span style="flex:1"></span>' +
         '<button class="btn" type="button" data-a="msj-yenile">↻ Yenile</button></div>' +
         '<p class="note" style="margin:4px 0 10px">Buraya yazdıklarını yalnızca kendi öğretmenin görür. Proje dosyanı (.sb3, .stl, PDF, resim) da gönderebilirsin, en çok 3 MB.</p>' +
         (S.msj.hata ? '<p class="hmsg hata">' + hx(S.msj.hata) + '</p>' : '') +
@@ -591,7 +591,7 @@
           ? '<form id="msj-form" class="msj-form">' +
               '<textarea id="msj-metin" maxlength="2000" rows="2" placeholder="Mesajını yaz…">' + hx(S.msj.taslak) + '</textarea>' +
               '<div class="msj-alt">' +
-                '<label class="btn msj-ekle">📎 Dosya ekle<input id="msj-dosya" type="file" accept=".' + MSJ_UZ.join(',.') + '" hidden></label><button class="btn" type="button" data-a="msj-kayit">🎤 Sesli mesaj</button>' +
+                '<label class="btn msj-ekle">' + daSg('atac') + 'Dosya ekle<input id="msj-dosya" type="file" accept=".' + MSJ_UZ.join(',.') + '" hidden></label><button class="btn" type="button" data-a="msj-kayit">' + daSg('mikrofon') + 'Sesli mesaj</button>' +
                 dosyaBilgi + '<span style="flex:1"></span>' +
                 '<button class="btn primary" type="submit"' + (S.msj.gonderiyor ? ' disabled' : '') + '>' + (S.msj.gonderiyor ? 'Gönderiliyor…' : 'Gönder ➤') + '</button>' +
               '</div></form>'
@@ -612,7 +612,7 @@
       if (!S.odev.yuklendi) { setTimeout(odevleriGetir, 0); return '<section class="pkart"><p class="pbos">Ödevler yükleniyor…</p></section>'; }
       var DUR = { teslim: ['Teslim ettin, öğretmenin bakacak', 'bek'], tamam: ['Tamamlandı', 'ok'], tekrar: ['Öğretmenin tekrar yapmanı istedi', 'red'] };
       var SV = ['', 'Gelişiyor', 'Bildi', 'Çok iyi'], bugun = new Date().toISOString().slice(0, 10);
-      return '<section class="pkart"><h2>📝 Ödevlerim</h2>' + (S.odev.hata ? '<p class="hmsg hata">' + hx(S.odev.hata) + '</p>' : '') +
+      return '<section class="pkart"><h2>' + daSg('odev') + 'Ödevlerim</h2>' + (S.odev.hata ? '<p class="hmsg hata">' + hx(S.odev.hata) + '</p>' : '') +
         (S.odev.liste.length ? S.odev.liste.map(function (o) {
           var t = o.teslim, d = t ? DUR[t.durum] : null, gec = o.son_tarih && o.son_tarih < bugun && !t;
           return '<div class="od-oge" data-odev="' + hx(o.id) + '"><div class="od-bas"><b>' + hx(o.baslik) + '</b>' +
@@ -803,10 +803,10 @@
           '<b>Seçilen dosya:</b> ' + hx(S.secDosya.name) + ' (' + boyutYaz(S.secDosya.size) + ')' +
           (S.secOzet
             ? '<div class="pr-meta" style="margin-top:6px">' +
-              '<span class="pr-stat">🐱 ' + S.secOzet.kukla + ' kukla</span>' +
-              '<span class="pr-stat">🖼️ ' + S.secOzet.dekor + ' dekor</span>' +
-              '<span class="pr-stat">🧩 ' + S.secOzet.blok + ' kod bloğu</span>' +
-              '<span class="pr-stat">🔢 ' + S.secOzet.degisken + ' değişken</span></div>'
+              '<span class="pr-stat">' + daSg('kisi') + S.secOzet.kukla + ' kukla</span>' +
+              '<span class="pr-stat">' + daSg('resim') + S.secOzet.dekor + ' dekor</span>' +
+              '<span class="pr-stat">' + daSg('blok') + S.secOzet.blok + ' kod bloğu</span>' +
+              '<span class="pr-stat">' + daSg('sayi') + S.secOzet.degisken + ' değişken</span></div>'
             : '') +
           '</div>';
       }
@@ -815,29 +815,29 @@
       var aScK = hsA.scratch_kullanici || '', aScS = hsA.scratch_sifre || '';
       var hesapSerit = !daModulAcik(S.moduller, 'ogrenci_hesap') ? '' : '<div class="sc-serit">' +
         (aScK
-          ? '<span>🧩 Scratch hesabın: <b>' + hx(aScK) + '</b></span>' +
-            '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(aScK) + '" data-etiket="Scratch kullanıcı adın">📋 Adı kopyala</button>' +
+          ? '<span>' + daSg('blok') + 'Scratch hesabın: <b>' + hx(aScK) + '</b></span>' +
+            '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(aScK) + '" data-etiket="Scratch kullanıcı adın">' + daSg('kopya') + 'Adı kopyala</button>' +
             (aScS
               ? '<span>Şifre: <b class="sifre-kod">' + (S.gosterSc ? hx(aScS) : '••••••••') + '</b></span>' +
-                '<button class="btn" type="button" data-a="sc-goster">' + (S.gosterSc ? '🙈 Gizle' : '👁 Göster') + '</button>' +
-                '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(aScS) + '" data-etiket="Scratch şifren">📋 Şifreyi kopyala</button>'
+                '<button class="btn" type="button" data-a="sc-goster">' + (S.gosterSc ? daSg('gozkapa') + 'Gizle' : daSg('goz') + 'Göster') + '</button>' +
+                '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(aScS) + '" data-etiket="Scratch şifren">' + daSg('kopya') + 'Şifreyi kopyala</button>'
               : '<span class="pbos">Şifren kayıtlı değil</span>') +
-            '<button class="btn" type="button" data-a="sc-hizli">🌐 scratch.mit.edu ↗</button>'
-          : '<span>🧩 Scratch kullanıcı adın ve şifren henüz kayıtlı değil.</span>') +
-        '<button class="btn" type="button" data-a="sekme" data-s="hesaplar">' + (aScK ? '✏️ Değiştir' : '➕ Kaydet') + '</button>' +
+            '<button class="btn" type="button" data-a="sc-hizli">' + daSg('dunya') + 'scratch.mit.edu ↗</button>'
+          : '<span>' + daSg('blok') + 'Scratch kullanıcı adın ve şifren henüz kayıtlı değil.</span>') +
+        '<button class="btn" type="button" data-a="sekme" data-s="hesaplar">' + (aScK ? daSg('kalem') + 'Değiştir' : daSg('arti') + 'Kaydet') + '</button>' +
       '</div>';
 
       var devamBant = '';
       if (S.devam && S.devam.sc3) {
         devamBant = '<div class="devam-bant">' +
           '<b>▶ “' + hx(S.devam.baslik) + '” projene devam ediyorsun</b>' +
-          '<p style="margin:4px 0">Proje aşağıdaki Scratch düzenleyicisinde açıldı. Bitince <b>💾 Üstüne Kaydet</b>e bas; aynı projenin üstüne kaydedilir.</p>' +
-          '<div class="ad-duzen"><button class="btn" type="button" data-a="pr-indir" data-id="' + S.devam.id + '">⬇ Dosyayı indir</button>' +
+          '<p style="margin:4px 0">Proje aşağıdaki Scratch düzenleyicisinde açıldı. Bitince <b>' + daSg('kaydet') + 'Üstüne Kaydet</b>e bas; aynı projenin üstüne kaydedilir.</p>' +
+          '<div class="ad-duzen"><button class="btn" type="button" data-a="pr-indir" data-id="' + S.devam.id + '">' + daSg('indir') + 'Dosyayı indir</button>' +
           '<button class="btn" type="button" data-a="devam-iptal">Vazgeç, yeni proje olarak kaydet</button></div></div>';
       } else if (S.devam && S.devam.blok) {
         devamBant = '<div class="devam-bant">' +
           '<b>▶ “' + hx(S.devam.baslik) + '” projene devam ediyorsun</b>' +
-          '<p style="margin:4px 0">Proje aşağıdaki atölyede açıldı. Bitince <b>💾 Üstüne Kaydet</b>e bas; aynı projenin üstüne kaydedilir.</p>' +
+          '<p style="margin:4px 0">Proje aşağıdaki atölyede açıldı. Bitince <b>' + daSg('kaydet') + 'Üstüne Kaydet</b>e bas; aynı projenin üstüne kaydedilir.</p>' +
           '<div class="ad-duzen"><button class="btn" type="button" data-a="devam-iptal">Vazgeç, yeni proje olarak kaydet</button></div></div>';
       } else if (S.devam) {
         devamBant = '<div class="devam-bant">' +
@@ -848,7 +848,7 @@
             '<li>Bitince <b>Dosya → Bilgisayarına Kaydet</b> yap ve yeni dosyayı aşağıdan yükle. Aynı projenin üstüne kaydedilir.</li>' +
           '</ol>' +
           '<div class="ad-duzen">' +
-            '<button class="btn" type="button" data-a="pr-indir" data-id="' + S.devam.id + '">⬇ Dosyayı yeniden indir</button>' +
+            '<button class="btn" type="button" data-a="pr-indir" data-id="' + S.devam.id + '">' + daSg('indir') + 'Dosyayı yeniden indir</button>' +
             '<button class="btn" type="button" data-a="devam-iptal">Vazgeç, yeni proje olarak kaydet</button>' +
           '</div></div>';
       }
@@ -857,16 +857,16 @@
         '<div class="tw-head">' +
           '<div><h2 style="margin:0">Sitede Scratch Atölyesi' + (kodlamaDersi(P) ? '' : ' <span class="rozet ek">Ek öğrenme</span>') + '</h2>' +
           (S.motor === 'scratch3'
-            ? '<p class="note" style="margin:2px 0 0">İlk açılış biraz sürebilir. Bitince <b>💾 Portfolyoma Kaydet</b>e ya da Scratch\'te <b>Dosya → Portfolyoma kaydet</b>e bas; çalışman bilgisayarda kendiliğinden saklanmaz. <span id="sc3-durum" role="status"></span></p></div>'
-            : '<p class="note" style="margin:2px 0 0">Blokları sürükle bırak, <b>▶ Başlat</b>a bas. Çalışman bu bilgisayarda kendiliğinden saklanır; bitince <b>💾 Portfolyoma Kaydet</b>e bas, öğretmenin görsün!</p></div>') +
+            ? '<p class="note" style="margin:2px 0 0">İlk açılış biraz sürebilir. Bitince <b>' + daSg('kaydet') + 'Portfolyoma Kaydet</b>e ya da Scratch\'te <b>Dosya → Portfolyoma kaydet</b>e bas; çalışman bilgisayarda kendiliğinden saklanmaz. <span id="sc3-durum" role="status"></span></p></div>'
+            : '<p class="note" style="margin:2px 0 0">Blokları sürükle bırak, <b>▶ Başlat</b>a bas. Çalışman bu bilgisayarda kendiliğinden saklanır; bitince <b>' + daSg('kaydet') + 'Portfolyoma Kaydet</b>e bas, öğretmenin görsün!</p></div>') +
           '<div class="ad-duzen">' + dersBtn +
-            '<button class="btn primary" type="button" data-a="kaydet-git">' + (S.devam && (S.devam.sc3 || S.devam.blok) ? '💾 Üstüne Kaydet' : '💾 Portfolyoma Kaydet') + '</button>' +
-            '<button class="btn" type="button" data-a="tw-tam">⛶ Tam Ekran</button>' +
+            '<button class="btn primary" type="button" data-a="kaydet-git">' + (S.devam && (S.devam.sc3 || S.devam.blok) ? daSg('kaydet') + 'Üstüne Kaydet' : daSg('kaydet') + 'Portfolyoma Kaydet') + '</button>' +
+            '<button class="btn" type="button" data-a="tw-tam">' + daSg('tamekran') + 'Tam Ekran</button>' +
           '</div>' +
         '</div>' +
         '<div id="tw-wrap" class="tw-wrap' + (S.twTam ? ' full' : '') + '">' +
           '<div class="tw-fullbar"><b>Scratch Atölyesi · ' + hx(P.ogrenci.gorunen_ad) + '</b>' +
-            '<span><button class="btn primary" type="button" data-a="kaydet-git">' + (S.devam && (S.devam.sc3 || S.devam.blok) ? '💾 Üstüne Kaydet' : '💾 Portfolyoma Kaydet') + '</button> ' +
+            '<span><button class="btn primary" type="button" data-a="kaydet-git">' + (S.devam && (S.devam.sc3 || S.devam.blok) ? daSg('kaydet') + 'Üstüne Kaydet' : daSg('kaydet') + 'Portfolyoma Kaydet') + '</button> ' +
             '<button class="btn" type="button" data-a="tw-tam">Tam Ekrandan Çık (ESC)</button></span></div>' +
           (S.motor === 'scratch3'
             ? '<iframe id="sc3-frame" class="tw-frame blok-frame" src="scratch3/index.html" title="Scratch düzenleyicisi (deneme)" allow="fullscreen; microphone; camera"></iframe>'
@@ -877,7 +877,7 @@
         '</section>' +
 
         '<section class="pkart" id="yukle-kutu">' +
-        '<h2>' + (S.devam && !S.devam.blok ? '💾 “' + hx(S.devam.baslik) + '” projesinin yeni hâlini kaydet' : 'Dosya ya da Bağlantı Yükle') + '</h2>' +
+        '<h2>' + (S.devam && !S.devam.blok ? daSg('kaydet') + '“' + hx(S.devam.baslik) + '” projesinin yeni hâlini kaydet' : 'Dosya ya da Bağlantı Yükle') + '</h2>' +
         '<p class="note">Scratch <code>.sb3</code> dosyanı, 3D tasarım <code>.stl</code> dosyanı veya Tinkercad proje bağlantını seçip kaydet; öğretmenin projelerini inceleyip rozet ve not verebilsin!</p>' +
         (S.hata ? '<p class="hmsg hata">' + hx(S.hata) + '</p>' : '') +
         (S.mesaj ? '<p class="hmsg">' + hx(S.mesaj) + '</p>' : '') +
@@ -897,7 +897,7 @@
             ? '<label>Proje bağlantısı (URL)<input id="pr-link" type="url" maxlength="400" placeholder="https://scratch.mit.edu/projects/... veya https://www.tinkercad.com/things/..." required></label>'
             : '<label class="dropz" id="pr-drop">' +
                 '<input id="pr-dosya" type="file" accept=".sb3,.sb2,.stl">' +
-                '<b>📁 Dosya seçmek için tıkla veya buraya sürükle-bırak</b><br>' +
+                '<b>' + daSg('klasor') + 'Dosya seçmek için tıkla veya buraya sürükle-bırak</b><br>' +
                 '<small>Desteklenen: .sb3 (Scratch) veya .stl (3D model) · En çok 4 MB</small>' +
                 ozetHtml +
               '</label>') +
@@ -959,13 +959,13 @@
         '<div class="sc-ust">' + avatarHtml('sc-avatar') +
           '<div class="sc-kim"><h2>' + hx(P.ogrenci.gorunen_ad) + '</h2><p class="note">' + hx((P.sube.kurum_ad ? P.sube.kurum_ad + ' · ' : '') + P.sube.ad) +
           (kod ? ' · Kodlama öğreniyorum' : ' · Scratch\'i ek öğrenme olarak öğreniyorum') + '</p></div>' +
-          '<div class="sc-dug">' + (sc ? '<button class="btn" type="button" data-a="sc-hizli">🌐 scratch.mit.edu profilim ↗</button>' : '') +
+          '<div class="sc-dug">' + (sc ? '<button class="btn" type="button" data-a="sc-hizli">' + daSg('dunya') + 'scratch.mit.edu profilim ↗</button>' : '') +
           '<button class="btn primary" type="button" data-a="sekme" data-s="atolye">+ Yeni proje</button></div></div>' +
         '<div class="sc-sayac"><div><b>' + tum.length + '</b>Proje</div><div><b>' + blok + '</b>Kod bloğu</div><div><b>' + roz + '</b>Rozet</div>' + (ek ? '<div><b>' + ek + '</b>Ek öğrenme</div>' : '') + '</div>' +
         (!kod ? '<p class="sc-ek-not">Kodlama ve Robotik dersin yok, ama Scratch\'i burada istediğin kadar öğrenebilirsin. Atölyede yaptığın projeler portfolyonda <b>Ek öğrenme</b> olarak saklanır; öğretmenin de görür.</p>' : '') +
         '<h3 class="sc-bas">Projelerim</h3>' +
         (tum.length ? '<div class="sc-izgara">' + tum.map(projeKarti).join('') + '</div>'
-          : '<p class="pbos">Henüz Scratch projen yok. <b>+ Yeni proje</b> ile atölyeyi aç, bitince <b>💾 Portfolyoma Kaydet</b>e bas.</p>') +
+          : '<p class="pbos">Henüz Scratch projen yok. <b>+ Yeni proje</b> ile atölyeyi aç, bitince <b>' + daSg('kaydet') + 'Portfolyoma Kaydet</b>e bas.</p>') +
         '</section>';
     }
     function projeSayfaHtml(P, p) {
@@ -980,7 +980,7 @@
           : (p.tur === 'sb3' || !p.tur)
             ? '<div class="sc-oyna sc-oyna-sc3"><iframe id="sc3-oynat" src="scratch3/index.html?oynat=1" title="Projeyi oynat" allow="fullscreen; microphone; camera"></iframe></div>' +
               '<p class="note">Yeşil bayrağa bas, proje çalışsın. <b>🔍 Kodlara bak</b> betikleri gösterir (buradaki değişiklik kaydedilmez; geliştirmek için <b>İçeriye bak</b>). ' +
-              '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '" style="padding:2px 8px">⬇ İndir</button></p>' +
+              '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '" style="padding:2px 8px">' + daSg('indir') + 'İndir</button></p>' +
               (S.gorunum && window.ScDeg ? '<div id="sc3-deg" class="sc-yorum"><b>Sistemin değerlendirmesi</b><p class="note">Proje yüklenince burada görünür…</p></div>' : '')
             : '<div class="sc-oyna sc-oyna-bos"><p>Bu projede oynatılacak dosya yok.</p></div>';
       return '<section class="pkart sc-sayfa">' +
@@ -990,8 +990,8 @@
           '<span style="flex:1"></span>' +
           (blok || p.tur === 'sb3' || !p.tur ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + p.id + '">İçeriye bak</button>' : '') + '</div>' +
         '<div class="sc-sayfa-govde"><div class="sc-sol">' + oyun +
-          '<div class="pr-meta">' + (oz.kukla != null ? '<span class="pr-stat">🎭 ' + (oz.kukla || 0) + ' kukla</span><span class="pr-stat">🖼️ ' + (oz.dekor || 0) + ' dekor</span><span class="pr-stat">🧩 ' + (oz.blok || 0) + ' blok</span>' : '') +
-            (oz.degisken ? '<span class="pr-stat">🔢 ' + oz.degisken + ' değişken</span>' : '') + '</div></div>' +
+          '<div class="pr-meta">' + (oz.kukla != null ? '<span class="pr-stat">' + daSg('kisi') + (oz.kukla || 0) + ' kukla</span><span class="pr-stat">' + daSg('resim') + (oz.dekor || 0) + ' dekor</span><span class="pr-stat">' + daSg('blok') + (oz.blok || 0) + ' blok</span>' : '') +
+            (oz.degisken ? '<span class="pr-stat">' + daSg('sayi') + oz.degisken + ' değişken</span>' : '') + '</div></div>' +
         '<div class="sc-sag"><div id="ortak-yer">' + ortakKutu(p) + '</div>' +
           '<label class="sc-alan"><b>Talimatlar</b><small>Projen nasıl oynanır? Hangi tuşlar ne yapar?</small>' +
             '<textarea id="sc-talimat" maxlength="1000" rows="4"' + (yaz ? '' : ' readonly') + ' placeholder="Örnek: Yeşil bayrağa bas. Ok tuşlarıyla robotu yürüt, yıldızları topla.">' + hx(oz.talimat || '') + '</textarea></label>' +
@@ -1071,10 +1071,10 @@
         var stats = '';
         if (oz.blok || oz.kukla) {
           stats = '<div class="pr-meta">' +
-            '<span class="pr-stat">🐱 ' + (oz.kukla || 0) + ' kukla</span>' +
-            '<span class="pr-stat">🖼️ ' + (oz.dekor || 0) + ' dekor</span>' +
-            '<span class="pr-stat">🧩 ' + (oz.blok || 0) + ' blok</span>' +
-            (oz.degisken ? '<span class="pr-stat">🔢 ' + oz.degisken + ' değişken</span>' : '') +
+            '<span class="pr-stat">' + daSg('kisi') + (oz.kukla || 0) + ' kukla</span>' +
+            '<span class="pr-stat">' + daSg('resim') + (oz.dekor || 0) + ' dekor</span>' +
+            '<span class="pr-stat">' + daSg('blok') + (oz.blok || 0) + ' blok</span>' +
+            (oz.degisken ? '<span class="pr-stat">' + daSg('sayi') + oz.degisken + ' değişken</span>' : '') +
             '</div>';
         }
         return '<article class="pr-card">' +
@@ -1097,7 +1097,7 @@
                 '<a class="btn' + (scratchEditorLink(p.link) ? '' : ' primary') + '" href="' + hx(p.link) + '" target="_blank" rel="noopener">Projeyi Aç ↗</a>'
               : (p.tur === 'sb3' || !p.tur || blokMu(p) ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + p.id + '">▶ Devam et</button>' : '') +
                 (scratchMi(p) ? '<button class="btn" type="button" data-a="sc-proje" data-id="' + p.id + '">Proje sayfası</button>' : '<button class="btn" type="button" data-a="pr-incele" data-id="' + p.id + '">İncele / Çalıştır</button>') +
-                '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ İndir</button>') +
+                '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">' + daSg('indir') + 'İndir</button>') +
             silDugme(p) +
           '</div>' +
         '</article>';
@@ -1135,13 +1135,13 @@
           ? '<div class="ilerleme" style="margin-top:14px"><b>Projeyi oynatmak veya geliştirmek için</b> <b>▶ Devam et</b>e bas; proje Scratch Atölyesi sekmesinde açılır.</div>' +
             '<div class="ad-duzen" style="margin-top:14px">' +
               '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + m.id + '">▶ Devam et</button>' +
-              '<button class="btn" type="button" data-a="pr-indir" data-id="' + m.id + '">⬇ Dosyayı İndir (.blok)</button>' +
+              '<button class="btn" type="button" data-a="pr-indir" data-id="' + m.id + '">' + daSg('indir') + 'Dosyayı İndir (.blok)</button>' +
             '</div>'
           : '<div class="ilerleme" style="margin-top:14px"><b>Projeyi canlı oynatmak veya geliştirmek için:</b><br>' +
             '1) Aşağıdaki <b>Dosyayı İndir (.sb3)</b> düğmesine bas.<br>' +
             '2) <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Scratch sitesinde ↗</a> <b>Dosya → Bilgisayarından Yükle</b> seçerek indirilen dosyayı aç ve yeşil bayrağa bas!</div>' +
             '<div class="ad-duzen" style="margin-top:14px">' +
-              '<button class="btn" type="button" data-a="pr-indir" data-id="' + m.id + '">⬇ Dosyayı İndir (.sb3)</button>' +
+              '<button class="btn" type="button" data-a="pr-indir" data-id="' + m.id + '">' + daSg('indir') + 'Dosyayı İndir (.sb3)</button>' +
               ((m.tur === 'sb3' || !m.tur) ? '<button class="btn primary" type="button" data-a="pr-devam" data-id="' + m.id + '">▶ Devam et</button>' : '') +
               '<button class="btn" type="button" data-a="modal-atolye">Scratch Atölyesine Git</button>' +
             '</div>') +
@@ -1164,45 +1164,45 @@
       var tkMask = tkS ? (S.gosterTk ? hx(tkS) : '••••••••') : '<span class="pbos">Kayıtlı değil</span>';
 
       return '<section class="pkart">' +
-        '<h2>🔑 Scratch &amp; Tinkercad Giriş Bilgilerim</h2>' +
+        '<h2>' + daSg('anahtar') + 'Scratch &amp; Tinkercad Giriş Bilgilerim</h2>' +
         '<p class="note">Scratch ve Tinkercad kullanıcı adı, takma ad ve şifrelerini buraya kaydet; unuttuğunda tek tıkla bakıp kopyalayabilir, doğrudan giriş ekranına gidebilirsin.</p>' +
         (S.hata ? '<p class="hmsg hata">' + hx(S.hata) + '</p>' : '') +
         (S.mesaj ? '<p class="hmsg">' + hx(S.mesaj) + '</p>' : '') +
 
         '<div class="hesap-grid">' +
           '<article class="hesap-kart sc">' +
-            '<div class="hesap-bas"><h3>🧩 Scratch Hesabım</h3>' +
+            '<div class="hesap-bas"><h3>' + daSg('blok') + 'Scratch Hesabım</h3>' +
               (scK ? '<span class="rozet ok">Kayıtlı ✓</span>' : '<span class="rozet bek">Henüz kayıtlı değil</span>') + '</div>' +
             '<div class="hesap-satir"><span>Kullanıcı Adı:</span><b>' + (scK ? hx(scK) : '<span class="pbos">Aşağıdan ekle</span>') + '</b>' +
-              (scK ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(scK) + '" data-etiket="Scratch kullanıcı adın">📋 Kopyala</button>' : '') + '</div>' +
+              (scK ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(scK) + '" data-etiket="Scratch kullanıcı adın">' + daSg('kopya') + 'Kopyala</button>' : '') + '</div>' +
             '<div class="hesap-satir"><span>Şifre:</span><b class="sifre-kod">' + scMask + '</b>' +
-              (scS ? '<button class="btn" type="button" data-a="sc-goster">' + (S.gosterSc ? '🙈 Gizle' : '👁 Göster') + '</button> ' +
-                     '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(scS) + '" data-etiket="Scratch şifren">📋 Kopyala</button>' : '') + '</div>' +
+              (scS ? '<button class="btn" type="button" data-a="sc-goster">' + (S.gosterSc ? daSg('gozkapa') + 'Gizle' : daSg('goz') + 'Göster') + '</button> ' +
+                     '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(scS) + '" data-etiket="Scratch şifren">' + daSg('kopya') + 'Kopyala</button>' : '') + '</div>' +
             '<div class="hesap-act">' +
-              '<button class="btn primary" type="button" data-a="sekme" data-s="atolye">🚀 Tek Tıkla Sitede Scratch Aç (Şifresiz)</button>' +
-              '<button class="btn" type="button" data-a="sc-hizli">🌐 scratch.mit.edu profilimi aç ↗</button>' +
+              '<button class="btn primary" type="button" data-a="sekme" data-s="atolye">' + daSg('ac') + 'Tek Tıkla Sitede Scratch Aç (Şifresiz)</button>' +
+              '<button class="btn" type="button" data-a="sc-hizli">' + daSg('dunya') + 'scratch.mit.edu profilimi aç ↗</button>' +
             '</div>' +
             '<p class="note" style="margin:6px 0 0">Düğmeye basınca yeni sekmede kendi Scratch profilin açılır ve kullanıcı adın kopyalanır. Giriş yapmamışsan sağ üstteki <b>Giriş Yap</b>a bas, kullanıcı adını yapıştır (Ctrl+V), şifreni buradan bakıp yaz. Scratch, başka bir sitenin seni kendiliğinden içeri almasına izin vermez; bu yüzden şifreyi bir kez senin yazman gerekir.</p>' +
           '</article>' +
 
           '<article class="hesap-kart tk">' +
-            '<div class="hesap-bas"><h3>🧱 Tinkercad Hesabım</h3>' +
+            '<div class="hesap-bas"><h3>' + daSg('kup') + 'Tinkercad Hesabım</h3>' +
               ((tkKod || tkEp) ? '<span class="rozet ok">Hazır ✓</span>' : '<span class="rozet bek">Henüz kayıtlı değil</span>') + '</div>' +
             '<div class="hesap-satir"><span>Sınıf Kodu:</span><b>' + (tkKod ? '<code>' + hx(tkKod) + '</code>' : '<span class="pbos">Kayıtlı değil</span>') + '</b>' +
               (subeTk && !tkKendiKod ? '<small class="rozet" title="Öğretmenin şubeye tanımladı">Şubeden otomatik ✓</small>' : '') +
-              (tkKod ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkKod) + '" data-etiket="Tinkercad sınıf kodu">📋 Kopyala</button>' : '') + '</div>' +
+              (tkKod ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkKod) + '" data-etiket="Tinkercad sınıf kodu">' + daSg('kopya') + 'Kopyala</button>' : '') + '</div>' +
             '<div class="hesap-satir"><span>Takma Ad (Nickname):</span><b>' + (tkTakma ? hx(tkTakma) : '<span class="pbos">Aşağıdan ekle</span>') + '</b>' +
-              (tkTakma ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkTakma) + '" data-etiket="Tinkercad takma adın">📋 Kopyala</button>' : '') + '</div>' +
+              (tkTakma ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkTakma) + '" data-etiket="Tinkercad takma adın">' + daSg('kopya') + 'Kopyala</button>' : '') + '</div>' +
             (tkEp || tkS
               ? '<div class="hesap-satir"><span>E-posta:</span><b>' + (tkEp ? hx(tkEp) : '<span class="pbos">—</span>') + '</b>' +
-                  (tkEp ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkEp) + '" data-etiket="Tinkercad e-postan">📋 Kopyala</button>' : '') + '</div>' +
+                  (tkEp ? '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkEp) + '" data-etiket="Tinkercad e-postan">' + daSg('kopya') + 'Kopyala</button>' : '') + '</div>' +
                 '<div class="hesap-satir"><span>Şifre:</span><b class="sifre-kod">' + tkMask + '</b>' +
-                  (tkS ? '<button class="btn" type="button" data-a="tk-goster">' + (S.gosterTk ? '🙈 Gizle' : '👁 Göster') + '</button> ' +
-                         '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkS) + '" data-etiket="Tinkercad şifren">📋 Kopyala</button>' : '') + '</div>'
+                  (tkS ? '<button class="btn" type="button" data-a="tk-goster">' + (S.gosterTk ? daSg('gozkapa') + 'Gizle' : daSg('goz') + 'Göster') + '</button> ' +
+                         '<button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(tkS) + '" data-etiket="Tinkercad şifren">' + daSg('kopya') + 'Kopyala</button>' : '') + '</div>'
               : '') +
             '<div class="hesap-act">' +
               '<button class="btn primary" type="button" data-a="tk-hizli">' +
-                (tkTemiz ? '🚀 Tek Tıkla Tinkercad Sınıfıma Gir ↗' : '🚀 Tinkercad Girişini Aç ↗') +
+                (tkTemiz ? daSg('ac') + 'Tek Tıkla Tinkercad Sınıfıma Gir ↗' : daSg('ac') + 'Tinkercad Girişini Aç ↗') +
               '</button>' +
             '</div>' +
             '<p class="note" style="margin:6px 0 0">' + (tkTemiz
@@ -1213,14 +1213,14 @@
       '</section>' +
 
       '<section class="pkart">' +
-        '<h2>✏️ Giriş Bilgilerimi Kaydet / Güncelle</h2>' +
+        '<h2>' + daSg('kalem') + 'Giriş Bilgilerimi Kaydet / Güncelle</h2>' +
         '<form id="og-hesap-form" class="ogr-form-kutu" style="margin:8px 0 0">' +
-          '<b style="font-size:14.5px;color:#0f172a">🧩 Scratch (scratch.mit.edu)</b>' +
+          '<b style="font-size:14.5px;color:#0f172a">' + daSg('blok') + 'Scratch (scratch.mit.edu)</b>' +
           '<div class="ogr-grid" style="margin-top:8px">' +
             '<label>Scratch Kullanıcı Adı<input type="text" id="hs-sc-k" maxlength="80" value="' + hx(scK) + '" placeholder="Örn. mert_kodcu4b"></label>' +
             '<label>Scratch Şifresi<input type="text" id="hs-sc-s" maxlength="120" value="' + hx(scS) + '" placeholder="Unuttuğunda buradan bakabilirsin"></label>' +
           '</div>' +
-          '<b style="display:block;margin-top:14px;font-size:14.5px;color:#0f172a">🧱 Tinkercad (3D Tasarım &amp; Devreler)</b>' +
+          '<b style="display:block;margin-top:14px;font-size:14.5px;color:#0f172a">' + daSg('kup') + 'Tinkercad (3D Tasarım &amp; Devreler)</b>' +
           '<div class="ogr-grid" style="margin-top:8px">' +
             '<label>Tinkercad Sınıf Kodu' + (subeTk ? ' <small class="pbos">(boş bırakırsan şubenin kodu ' + hx(subeTk) + ' kullanılır)</small>' : '') +
               '<input type="text" id="hs-tk-kod" maxlength="40" value="' + hx(tkKendiKod) + '" placeholder="' + hx(subeTk || 'Örn. ABCD-1234-EFGH') + '"></label>' +
@@ -1233,7 +1233,7 @@
             '</div>' +
           '</details>' +
           '<div class="ad-duzen" style="margin-top:14px">' +
-            '<button class="btn primary" id="hs-kaydet-btn" type="submit">💾 Giriş Bilgilerimi Kaydet</button>' +
+            '<button class="btn primary" id="hs-kaydet-btn" type="submit">' + daSg('kaydet') + 'Giriş Bilgilerimi Kaydet</button>' +
           '</div>' +
         '</form>' +
         '<p class="kvkk" style="margin-top:12px"><b>Güvenlik Notu:</b> Kaydettiğin bilgileri yalnızca senin PIN kodunla açılan kendi profilin ve kendi öğretmenin görebilir. Buraya yalnızca Scratch ve Tinkercad şifreni yaz; e-postanın ya da başka bir hesabın şifresini yazma. PIN kodunu kimseyle paylaşma. Tarayıcı güvenliği gereği başka sitelere otomatik şifre yazılamaz; bu yüzden düğmeler bilgini kopyalayıp doğru sayfayı yeni sekmede açar.</p>' +
@@ -1246,7 +1246,7 @@
       var hs = P.hesap || {}, kod = hs.tinkercad_sinif_kodu || (P.sube && P.sube.tinkercad_sinif_kodu) || '', ad = hs.tinkercad_takma_ad || '';
       if (!kod && !ad) return '';
       return '<div class="tk-kart">' +
-        '<b class="tk-bas">🧱 Tinkercad sınıfım</b>' +
+        '<b class="tk-bas">' + daSg('kup') + 'Tinkercad sınıfım</b>' +
         '<span class="tk-alan">Sınıf kodu: ' + (kod ? '<code>' + hx(kod) + '</code> <button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(kod) + '" data-etiket="Tinkercad sınıf kodu">Kopyala</button>' : '<span class="pbos">öğretmenin henüz girmedi</span>') + '</span>' +
         '<span class="tk-alan">Kullanıcı adım: ' + (ad ? '<code>' + hx(ad) + '</code> <button class="btn" type="button" data-a="kopya-metin" data-val="' + hx(ad) + '" data-etiket="Tinkercad kullanıcı adın">Kopyala</button>' : '<span class="pbos">öğretmenin henüz girmedi</span>') + '</span>' +
         (kod ? '<button class="btn primary" type="button" data-a="tk-hizli">Tinkercad\'e gir ↗</button>' : '') +
@@ -1262,8 +1262,8 @@
       var tkVar = !!((hs.tinkercad_sinif_kodu || (P.sube && P.sube.tinkercad_sinif_kodu) || hs.tinkercad_eposta));
 
       var ogrEk = [];
-      if (P.ogrenci.onceki_bilgiler) ogrEk.push('<span class="pr-stat">🎯 Ön bilgi: ' + hx(P.ogrenci.onceki_bilgiler) + '</span>');
-      if (P.ogrenci.yarismalar) ogrEk.push('<span class="pr-stat" style="background:#fef3c7;color:#92400e">🏆 Yarışmalarım: ' + hx(P.ogrenci.yarismalar) + '</span>');
+      if (P.ogrenci.onceki_bilgiler) ogrEk.push('<span class="pr-stat">' + daSg('hedef') + 'Ön bilgi: ' + hx(P.ogrenci.onceki_bilgiler) + '</span>');
+      if (P.ogrenci.yarismalar) ogrEk.push('<span class="pr-stat" style="background:#fef3c7;color:#92400e">' + daSg('kupa') + 'Yarışmalarım: ' + hx(P.ogrenci.yarismalar) + '</span>');
 
       if ((S.sekme === 'mesaj' && !daModulAcik(S.moduller, 'mesaj')) || (S.sekme === 'hesaplar' && !daModulAcik(S.moduller, 'ogrenci_hesap')) || ((S.sekme === 'projeler' || S.sekme === 'scratch') && !daModulAcik(S.moduller, 'portfolyo'))) S.sekme = 'dersler';
       if (S.sekme === 'odev' && (!daModulAcik(S.moduller, 'odev') || S.gorunum)) S.sekme = 'dersler';
@@ -1281,8 +1281,8 @@
           (ogrEk.length && !kisa ? '<div class="pr-meta" style="margin-top:8px">' + ogrEk.join('') + '</div>' : '') + '</div>' +
           '<span style="flex:1"></span>' +
           (haftaKonu(P) ? '<a class="btn primary" href="' + daSayfa(haftaKonu(P).kod) + '" title="' + hx(haftaKonu(P).baslik) + '">Bu Haftanın Dersi (Oturum ' + haftaKonu(P).no + ')</a>' : '') +
-          (!kisa && daModulAcik(S.moduller, 'mesaj') ? '<button class="btn msj-bas" type="button" data-a="sekme" data-s="mesaj" data-kaydir="1">💬 Öğretmenime Yaz' + msjRozetHtml() + '</button>' : '') +
-          (tkVar && !kisa && !tinkercadKart(P) ? '<button class="btn" type="button" data-a="tk-hizli">🧱 Tinkercad’e Gir ↗</button>' : '') +
+          (!kisa && daModulAcik(S.moduller, 'mesaj') ? '<button class="btn msj-bas" type="button" data-a="sekme" data-s="mesaj" data-kaydir="1">' + daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml() + '</button>' : '') +
+          (tkVar && !kisa && !tinkercadKart(P) ? '<button class="btn" type="button" data-a="tk-hizli">' + daSg('kup') + 'Tinkercad’e Gir ↗</button>' : '') +
           (kisa ? '' : '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>') +
         '</div>' +
         (kisa ? '' : '<div class="psay" style="margin-top:14px">' +
@@ -1300,7 +1300,7 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', '📚 Ders & Konu Takibim'], ['odev', '📝 Ödevlerim'], ['mesaj', '💬 Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', '👥 Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', '🧩 Scratch Atölyesi & Yükle'], ['scratch', '⭐ Scratch Sayfam'], ['projeler', '🏆 Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', '🔑 Hesaplarım (Scratch & Tinkercad)'], ['profil', '👤 Profilim']].filter(function (t) {
+        [['dersler', daSg('ders') + 'Ders & Konu Takibim'], ['odev', daSg('odev') + 'Ödevlerim'], ['mesaj', daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', daSg('ekip') + 'Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', daSg('blok') + 'Scratch Atölyesi & Yükle'], ['scratch', daSg('etkinlik') + 'Scratch Sayfam'], ['projeler', daSg('kupa') + 'Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', daSg('anahtar') + 'Hesaplarım (Scratch & Tinkercad)'], ['profil', daSg('kisi') + 'Profilim']].filter(function (t) {
           if (t[0] === 'mesaj') return daModulAcik(S.moduller, 'mesaj');
           if (t[0] === 'arkadas') return daModulAcik(S.moduller, 'arkadas_mesaj') && !S.gorunum && !S.ark.yok;
           if (t[0] === 'odev') return daModulAcik(S.moduller, 'odev') && !S.gorunum;
@@ -1350,7 +1350,7 @@
         if (r.error) throw new Error(hataMetni(r.error));
         if (r.kopya) { baslik = r.kopya; guncelle = false; }
         S.devam = { id: (r.data && r.data.id) || (S.devam && S.devam.id), baslik: baslik, blok: true, surum: r.data && r.data.surum };
-        var api = blokApi(); if (api) api.portfolyo(blokKaydet, '💾 Üstüne Kaydet');
+        var api = blokApi(); if (api) api.portfolyo(blokKaydet, 'Üstüne Kaydet');
         /* Galeri sayısı güncellensin; atölye açıkken sayfa yeniden çizilmez. */
         rpc('ogr_profil', { p_token: S.token }).then(function (q) { if (!q.error && q.data) { S.profil = q.data; daOrtakBirlestir(S.profil, S.ort); } });
         return (guncelle ? '“' + baslik + '” üstüne kaydedildi ✓' : '“' + baslik + '” portfolyona kaydedildi ✓') + (ek ? ' (Ek öğrenme)' : '');
@@ -1400,7 +1400,7 @@
         S.devam = { id: (r.data && r.data.id) || (S.devam && S.devam.id), baslik: baslik, sc3: true, surum: r.data && r.data.surum };
         api.kaydedildi(); S.sc3Yedek = null;
         rpc('ogr_profil', { p_token: S.token }).then(function (q) { if (!q.error && q.data) { S.profil = q.data; daOrtakBirlestir(S.profil, S.ort); } });
-        Array.prototype.forEach.call(document.querySelectorAll('[data-a="kaydet-git"]'), function (b) { b.textContent = '💾 Üstüne Kaydet'; });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-a="kaydet-git"]'), function (b) { b.innerHTML = daSg('kaydet') + 'Üstüne Kaydet'; });
         sc3Durum((guncelle ? '“' + baslik + '” üstüne kaydedildi ✓' : '“' + baslik + '” portfolyona kaydedildi ✓') + (ek ? ' (Ek öğrenme)' : '') +
           (!guncelle && S.ort && S.ort.arkadaslar.length ? ' Arkadaşınla yaptıysan Portfolyo Galerim\'de arkadaşını seç.' : ''));
       }).catch(function (er) { sc3Durum(''); alert('Kaydedilemedi: ' + (er && er.message ? er.message : hataMetni(er))); });
@@ -1422,7 +1422,7 @@
       if (api && api.degistiMi()) { e.preventDefault(); e.returnValue = ''; }
     });
     window.daBlokHazir = function (api) {
-      if (!S.gorunum) api.portfolyo(blokKaydet, S.devam && S.devam.blok ? '💾 Üstüne Kaydet' : '💾 Portfolyoma Kaydet');
+      if (!S.gorunum) api.portfolyo(blokKaydet, S.devam && S.devam.blok ? 'Üstüne Kaydet' : 'Portfolyoma Kaydet');
       if (S.blokAc) { var m = S.blokAc; S.blokAc = null; try { api.ac(m); } catch (e) { alert('Proje açılamadı: ' + e.message); } }
     };
 
@@ -1439,7 +1439,7 @@
       Array.prototype.forEach.call(kok.querySelectorAll('[data-a="cikis"], [data-a="pr-sil"], [data-a="kaydet-git"], [data-a="msj-dosya-kaldir"], [data-a="devam-iptal"]'), function (el) { el.hidden = true; });
       Array.prototype.forEach.call(kok.querySelectorAll('form'), function (f) {
         if (f.querySelector('.gor-not')) return;
-        var n = document.createElement('p'); n.className = 'note gor-not'; n.textContent = '👁 Öğrenci görünümü: burada gönderme ve kaydetme kapalı.';
+        var n = document.createElement('p'); n.className = 'note gor-not'; n.textContent = 'Öğrenci görünümü: burada gönderme ve kaydetme kapalı.';
         f.insertBefore(n, f.firstChild);
       });
     }

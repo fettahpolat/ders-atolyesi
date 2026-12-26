@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 3 · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/tahta-mbot-3.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=cda84181">
+<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
+  <div class="bbar">
+    <a class="bx" href="mbot-3.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 3 · İleri, Geri, Dur: Robotu Ölçerek Sür</span>
+    <span class="blinks tonly" data-sk="mbot-3" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>İleri, Geri, Dur: Robotu Ölçerek Sür</h2>
+  <p class="lead">Garajda yer dar. Robotun tam çizgide durması gerekiyor. Bugün önce tahmin edeceğiz, sonra metreyle ölçeceğiz.</p>
+  <div class="art"><svg viewBox="0 0 640 320" role="img" aria-label="Robot bant çizgisinden 50 cm ileri gidip geri gelir"><rect x="30" y="35" width="580" height="250" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="4"/><g transform="translate(130 130) rotate(0) scale(1.0)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><g transform="translate(480 130) rotate(0) scale(1.0)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#f1f5f9"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><line x1="190" y1="105" x2="395" y2="105" stroke="#0f766e" stroke-width="6"/><path d="M 410 105 L 383 115 L 383 95 z" fill="#0f766e"/><line x1="410" y1="160" x2="215" y2="160" stroke="#f59e0b" stroke-width="6"/><path d="M 200 160 L 227 150 L 227 170 z" fill="#f59e0b"/><line x1="80" y1="60" x2="80" y2="210" stroke="#dc2626" stroke-width="7"/><line x1="255.0" y1="245" x2="92" y2="245" stroke="#64748b" stroke-width="4"/><path d="M 77 245 L 104 235 L 104 255 z" fill="#64748b"/><line x1="255.0" y1="245" x2="418" y2="245" stroke="#64748b" stroke-width="4"/><path d="M 433 245 L 406 255 L 406 235 z" fill="#64748b"/><text x="255.0" y="233" text-anchor="middle" font-size="19" font-weight="700" fill="#64748b">50 cm</text><text x="80" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#dc2626">başla</text></svg></div>
+  <p class="qbig">Robota '50 santimetre git' desek tam 50 santimetre gider mi?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Güç ve süre</h2>
+  <p class="lead">mBot'a ne kadar güçle ve kaç saniye gideceğini söyleriz. Gittiği yol pile ve zemine göre değişir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Süreyle gitmek"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40" fill="none"/><path d="M 50 24 v 26 l 18 12" fill="none"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">2 saniye</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">gider</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><text x="50" y="82" text-anchor="middle" font-size="92" font-weight="700" fill="#0e7490" stroke="none">?</text></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">kaç cm?</text></g></svg></div>
+    <ul class="ex"><li>Aynı güçte 2 saniye, 1 saniyenin iki katı yol demektir.</li><li>Pil azalınca robot aynı sürede daha az yol gider.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Halıda mı daha uzağa gider, parkede mi?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Encoder: tekerini sayan motor</h2>
+  <p class="lead">mBot2'nin motoru kaç derece döndüğünü bilir. Bu yüzden ona doğrudan santimetre söyleyebiliriz.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Mesafeyle gitmek"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40" fill="none"/><circle cx="50" cy="50" r="24" fill="#cffafe"/><circle cx="50" cy="50" r="7" fill="#dc2626"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">50 cm</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">teker sayar</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 14 52 L 40 78 L 88 22" fill="none" stroke="#16a34a" stroke-width="10"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">durur</text></g></svg></div>
+    <ul class="ex"><li>'50 cm git' deyince tekeri sayıp durur.</li><li>Teker kayarsa o da yanılır, ölçmek yine gerekir.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Robotu havada tutsak, gittiğini sanır mı?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Sırayla yapalım</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Programı yükle: Kodu yükle, kabloyu çıkar, robotu başlangıç çizgisine koy.</li><li>Tahmin et: Robotun kaç santimetre gideceğini kâğıda yaz.</li><li>Çalıştır ve ölç: Düğmeye bas. İleri gidip durduğu yeri işaretle ve ölç.</li><li>Üç kez tekrarla: Aynı programı üç kez çalıştır, üç sonucu da yaz.</li><li>Hedefe ayarla: Bandı 40 santimetreye koy. Süreyi ya da mesafeyi değiştirerek robotu tam orada durdur.</li></ol>
+    
+  </div>
+  <p class="note">Robot yerde yürür. Düğmeye bastıktan sonra elini çek ve önünde durma.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kod sl-robot">
+  <span class="kno">Kod</span>
+  <h2>İleri ve geri</h2>
+  <div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-blk sb-motion">ileri git, güç %<span class="sb-val">50</span>, süre <span class="sb-val">2</span> saniye</div><div class="sb-blk sb-control"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-motion">geri git, güç %<span class="sb-val">50</span>, süre <span class="sb-val">2</span> saniye</div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-03.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeDCMotor solMotor(M1);
+MeDCMotor sagMotor(M2);
+
+const int HIZ = 120;      // 0 ile 255 arası
+const int SURE = 2000;    // milisaniye: 2000 = 2 saniye
+
+// Tekerlerin hızı: -255 ile 255 arası. Sol motor ters takılı, o yüzden eksi.
+void sur(int sol, int sag) {
+  solMotor.run(-sol);
+  sagMotor.run(sag);
+}
+
+// Kartın üstündeki düğmeye basılana kadar bekle.
+void dugmeBekle() {
+  while (analogRead(A7) &gt; 10) {
+  }
+  delay(500);
+}
+
+void setup() {
+  pinMode(A7, INPUT);
+  dugmeBekle();
+
+  sur(HIZ, HIZ);        // ileri
+  delay(SURE);
+  sur(0, 0);            // dur
+  delay(1000);
+  sur(-HIZ, -HIZ);      // geri
+  delay(SURE);
+  sur(0, 0);
+}
+
+void loop() {
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">50</span> cm git, bitene kadar bekle</div><div class="sb-blk sb-control"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">geri <em>▾</em></span> <span class="sb-val">50</span> cm git, bitene kadar bekle</div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-03.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
+import time
+
+HIZ = 50         # dakikadaki tur sayısı (rpm)
+MESAFE = 50      # santimetre
+
+# A düğmesine basılana kadar bekle.
+def dugme_bekle():
+    while not cyberpi.controller.is_press("a"):
+        time.sleep(0.05)
+    time.sleep(0.5)
+
+
+dugme_bekle()
+cyberpi.mbot2.straight(MESAFE, HIZ)     # ileri: mesafe bitene kadar bekler
+time.sleep(1)
+cyberpi.mbot2.straight(-MESAFE, HIZ)    # eksi mesafe: geri</pre>
+</div></div></div></div>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Üç denemede en uzun ve en kısa yol arasındaki fark kaç santimetre?</li><li><span class="box"></span>Robot başladığı yere dönebildi mi?</li><li><span class="box"></span>Hızı artırınca sonuç daha mı iyi, daha mı kötü?</li></ul>
+  <p class="note"><b>Erken bitirene:</b> 1 metrelik yol için gereken süreyi önce hesapla, sonra dene. Kaç santimetre saptın?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Robot günlüğü</span>
+  <p class="qbig">Aynı programı üç kez çalıştırdın, neden üç ayrı sonuç çıktı?</p>
+  <p class="note">Bugünkü ölçümünü ve değiştirdiğin sayıyı günlüğüne yaz.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=db08bef4"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=ffa66785"></script>
+</body>
+</html>
