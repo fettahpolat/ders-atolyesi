@@ -1,0 +1,471 @@
+/* Ders Atölyesi · PolatCraft dünya üretimi ve örgü (polatcraft.html, docs/MIMARI.md 6.58)
+   Bu dosya iki yerde çalışır: sayfada (blok listesi, çarpışma) ve Web Worker'da (üretim, ışık, örgü). Çizim js/pc-motor.js'te,
+   oyun ve sunucu js/polatcraft.js'te.
+   Dünya tohumdan üretilir; sunucuda yalnız değişen bloklar durur. Bu yüzden üretim kuralı değişirse eski dünyalar bozulur:
+   var olan dünyanın üretimini değiştirme, yeni dünya ekle. Üretimde Math.sin/pow kullanma (tarayıcıdan tarayıcıya değişebilir). */
+var PC = (function () {
+  'use strict';
+  var EN = 16, BOY = 96, KAT = 256, DENIZ = 32, YARI = 1024, KORU = 14, ORTA = 38, YILDIZ = 20;
+
+  /* ---------- Bloklar. tur: k dolu · c delikli dolu (yaprak, cam) · s su · b buz · x bitki · g geçit · m sarmaşık
+     [no, ad, tür, üst doku, yan doku, alt doku, ışık (0-15), grup]; grup boşsa çantada çıkmaz */
+  var B = [], AD = {};
+  function blok(no, kod, ad, tur, ust, yan, alt, isik, grup) {
+    B[no] = { no: no, kod: kod, ad: ad, tur: tur, d: [ust, yan || ust, alt || ust], isik: isik || 0, grup: grup || '' }; AD[kod] = no;
+  }
+  blok(1, 'oz', 'Öz taş', 'k', 'oz');
+  blok(2, 'tas', 'Taş', 'k', 'tas', 0, 0, 0, 'doga');
+  blok(3, 'toprak', 'Toprak', 'k', 'toprak', 0, 0, 0, 'doga');
+  blok(4, 'cimen', 'Çimen', 'k', 'cimen', 'cimen_yan', 'toprak', 0, 'doga');
+  blok(5, 'kum', 'Kum', 'k', 'kum', 0, 0, 0, 'doga');
+  blok(6, 'kumtasi', 'Kum taşı', 'k', 'kumtasi', 0, 0, 0, 'yapi');
+  blok(7, 'kar', 'Kar', 'k', 'kar', 0, 0, 0, 'doga');
+  blok(8, 'karli', 'Karlı toprak', 'k', 'kar', 'kar_yan', 'toprak', 0, 'doga');
+  blok(9, 'buz', 'Buz', 'b', 'buz', 0, 0, 0, 'doga');
+  blok(10, 'su', 'Su', 's', 'su', 0, 0, 0, 'doga');
+  blok(11, 'govde', 'Ağaç gövdesi', 'k', 'govde_ust', 'govde', 'govde_ust', 0, 'doga');
+  blok(12, 'yaprak', 'Yaprak', 'c', 'yaprak', 0, 0, 0, 'doga');
+  blok(13, 'pembe', 'Çiçekli yaprak', 'c', 'pembe', 0, 0, 0, 'doga');
+  blok(14, 'cam_yaprak', 'Çam yaprağı', 'c', 'cam_yaprak', 0, 0, 0, 'doga');
+  blok(15, 'palmiye', 'Palmiye gövdesi', 'k', 'palmiye_ust', 'palmiye', 'palmiye_ust', 0, 'doga');
+  blok(16, 'tahta', 'Tahta', 'k', 'tahta', 0, 0, 0, 'yapi');
+  blok(17, 'tugla', 'Tuğla', 'k', 'tugla', 0, 0, 0, 'yapi');
+  blok(18, 'kesme', 'Kesme taş', 'k', 'kesme', 0, 0, 0, 'yapi');
+  blok(19, 'cam', 'Cam', 'c', 'cam', 0, 0, 0, 'yapi');
+  blok(20, 'fener', 'Fener', 'k', 'fener_ust', 'fener', 'fener_ust', 15, 'isik');
+  blok(21, 'k_mavi', 'Mavi kristal', 'k', 'k_mavi', 0, 0, 11, 'isik');
+  blok(22, 'k_mor', 'Mor kristal', 'k', 'k_mor', 0, 0, 11, 'isik');
+  blok(23, 'k_yesil', 'Yeşil kristal', 'k', 'k_yesil', 0, 0, 11, 'isik');
+  blok(24, 'aytasi', 'Ay taşı', 'k', 'aytasi', 0, 0, 0, 'doga');
+  blok(25, 'aytozu', 'Ay tozu', 'k', 'aytozu', 0, 0, 0, 'doga');
+  blok(26, 'bulut', 'Bulut', 'k', 'bulut', 0, 0, 0, 'doga');
+  blok(27, 'kizil', 'Kızıl taş', 'k', 'kizil', 0, 0, 0, 'doga');
+  blok(28, 'turuncu', 'Turuncu taş', 'k', 'turuncu', 0, 0, 0, 'doga');
+  blok(29, 'metal', 'Metal levha', 'k', 'metal', 0, 0, 0, 'yapi');
+  blok(30, 'karo', 'Karo', 'k', 'karo', 0, 0, 0, 'yapi');
+  blok(31, 'zipzip', 'Zıplatan blok', 'k', 'zipzip', 'zipzip_yan', 'zipzip_yan', 0, 'ozel');
+  blok(32, 'hiz', 'Hız yolu', 'k', 'hiz', 'hiz_yan', 'hiz_yan', 0, 'ozel');
+  blok(33, 'nota', 'Nota taşı', 'k', 'nota', 0, 0, 0, 'ozel');
+  blok(34, 'sarmasik', 'Sarmaşık (tırmanılır)', 'm', 'sarmasik', 0, 0, 0, 'ozel');
+  blok(35, 'ot', 'Uzun ot', 'x', 'ot', 0, 0, 0, 'doga');
+  blok(36, 'c_kirmizi', 'Kırmızı çiçek', 'x', 'c_kirmizi', 0, 0, 0, 'doga');
+  blok(37, 'c_sari', 'Sarı çiçek', 'x', 'c_sari', 0, 0, 0, 'doga');
+  blok(38, 'c_mavi', 'Mavi çiçek', 'x', 'c_mavi', 0, 0, 0, 'doga');
+  blok(39, 'mantar', 'Işıklı mantar', 'x', 'mantar', 0, 0, 8, 'isik');
+  blok(40, 'diken', 'Dikenli bitki', 'x', 'diken', 0, 0, 0, 'doga');
+  blok(41, 'yildiz', 'Yıldız taşı', 'x', 'yildiz', 0, 0, 14);
+  blok(42, 'gecit0', 'Geçit', 'g', 'gecit0', 0, 0, 12);
+  blok(43, 'gecit1', 'Geçit', 'g', 'gecit1', 0, 0, 12);
+  blok(44, 'gecit2', 'Geçit', 'g', 'gecit2', 0, 0, 12);
+  blok(45, 'gecit3', 'Geçit', 'g', 'gecit3', 0, 0, 12);
+  blok(46, 'gecit4', 'Geçit', 'g', 'gecit4', 0, 0, 12);
+  [['r_kirmizi', 'Kırmızı'], ['r_turuncu', 'Turuncu'], ['r_sari', 'Sarı'], ['r_fistik', 'Fıstık yeşili'], ['r_yesil', 'Yeşil'], ['r_turkuaz', 'Turkuaz'], ['r_mavi', 'Mavi'],
+    ['r_lacivert', 'Lacivert'], ['r_mor', 'Mor'], ['r_pembe', 'Pembe'], ['r_beyaz', 'Beyaz'], ['r_siyah', 'Siyah'], ['r_kahve', 'Kahverengi'], ['r_gri', 'Gri']]
+    .forEach(function (r, i) { blok(48 + i, r[0], r[1] + ' blok', 'k', r[0], 0, 0, 0, 'renk'); });
+  blok(62, 'kitaplik', 'Kitaplık', 'k', 'tahta', 'kitaplik', 'tahta', 0, 'yapi');
+  blok(63, 'saman', 'Saman', 'k', 'saman', 0, 0, 0, 'yapi');
+  blok(64, 'cakil', 'Çakıl', 'k', 'cakil', 0, 0, 0, 'yapi');
+  blok(65, 'disko', 'Renkli ışık', 'k', 'disko', 0, 0, 14, 'isik');
+  var DOKU = [], DNO = {};
+  B.forEach(function (b) { if (b) b.d.forEach(function (d) { if (!(d in DNO)) { DNO[d] = DOKU.length; DOKU.push(d); } }); });
+
+  /* Hızlı tablolar: T tür (0 hava, 1 dolu, 2 delikli, 3 su, 4 buz, 5 bitki, 6 geçit, 7 sarmaşık), KAPAR ışığı keser */
+  var T = new Uint8Array(256), KAPAR = new Uint8Array(256), ISIK = new Uint8Array(256), D3 = new Uint8Array(256 * 3), TNO = { k: 1, c: 2, s: 3, b: 4, x: 5, g: 6, m: 7 };
+  B.forEach(function (b) { if (!b) return; T[b.no] = TNO[b.tur]; KAPAR[b.no] = b.tur === 'k' ? 1 : 0; ISIK[b.no] = b.isik; for (var i = 0; i < 3; i++) D3[b.no * 3 + i] = DNO[b.d[i]]; });
+  function dolu(b) { var t = T[b]; return t === 1 || t === 2 || t === 4; }
+  /* Öğrencinin koyabildiği bloklar; sunucudaki pc_blok_olur ile aynı */
+  function koyulur(b) { return b === 0 || (b >= 2 && b <= 65 && !(b >= 41 && b <= 47)); }
+
+  /* ---------- Gürültü (yalnız + - * ile; her bilgisayarda aynı sonuç) */
+  function kar3(x, z, s) { var h = Math.imul(x, 374761393) + Math.imul(z, 668265263) + Math.imul(s, 2147483647 - 61) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h = Math.imul(h ^ (h >>> 15), 2246822519); return (h ^ (h >>> 16)) >>> 0; }
+  function rnd(x, z, s) { return kar3(x, z, s) / 4294967296; }
+  function yum(t) { return t * t * (3 - 2 * t); }
+  function vn(x, z, s) {
+    var x0 = Math.floor(x), z0 = Math.floor(z), u = yum(x - x0), v = yum(z - z0);
+    var a = rnd(x0, z0, s), b = rnd(x0 + 1, z0, s), c = rnd(x0, z0 + 1, s), d = rnd(x0 + 1, z0 + 1, s);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function fbm(x, z, s, n) { var t = 0, g = 0.5, m = 0; for (var i = 0; i < n; i++) { t += vn(x, z, s + i * 101) * g; m += g; g *= 0.5; x = x * 2 + 17.3; z = z * 2 - 9.7; } return t / m; }
+  function ara(a, b, x) { x = (x - a) / (b - a); return x <= 0 ? 0 : x >= 1 ? 1 : yum(x); }
+  function kv3(x, y, z, s) { return rnd(Math.imul(x, 73) + Math.imul(y, 7919) | 0, Math.imul(z, 179) - Math.imul(y, 104729) | 0, s); }
+  function vn3(x, y, z, s) {
+    var x0 = Math.floor(x), y0 = Math.floor(y), z0 = Math.floor(z), u = yum(x - x0), v = yum(y - y0), w = yum(z - z0);
+    function k(a, b, c) { return kv3(x0 + a, y0 + b, z0 + c, s); }
+    var a = k(0, 0, 0) * (1 - u) + k(1, 0, 0) * u, b = k(0, 1, 0) * (1 - u) + k(1, 1, 0) * u, c = k(0, 0, 1) * (1 - u) + k(1, 0, 1) * u, d = k(0, 1, 1) * (1 - u) + k(1, 1, 1) * u;
+    return (a * (1 - v) + b * v) * (1 - w) + (c * (1 - v) + d * v) * w;
+  }
+
+  /* ---------- Dünyalar. gok: [üst, ufuk] gündüz renkleri */
+  var DUNYA = [
+    { ad: 'Yeşil Vadi', kisa: 'Vadi', renk: '#4aa564', soz: 'Tepeler, göller, çiçekli ormanlar', yer: 1, gok: ['#5aa9e6', '#d3ecf8'] },
+    { ad: 'Altın Çöl', kisa: 'Çöl', renk: '#d9962b', soz: 'Kumullar, renkli kayalar, piramitler', yer: 1, gok: ['#6cb2dd', '#f6e2b8'] },
+    { ad: 'Buz Ülkesi', kisa: 'Buz', renk: '#5ab3d6', soz: 'Donmuş göller, çamlar, buz kuleleri', yer: 1, gok: ['#7db6df', '#e8f2f8'] },
+    { ad: 'Bulut Adaları', kisa: 'Bulut', renk: '#b06fd0', soz: 'Havada duran adalar, gökkuşakları', yer: 0.75, gok: ['#7a8ff0', '#fbd9ec'] },
+    { ad: 'Ay Üssü', kisa: 'Ay', renk: '#7c86a5', soz: 'Az yer çekimi, kraterler, roketler', yer: 0.3, gok: ['#05070f', '#141a2e'], gece: true }
+  ];
+
+  function Uretici(no, tohum) {
+    var s = (tohum | 0) + no * 7717, onb = {};
+    /* Yüzeyin yüksekliği (en üst dolu blok) ve bitki örtüsü bilgisi */
+    function ham(x, z) {
+      var h, t = fbm(x / 74, z / 74, s, 4);
+      if (no === 0) {
+        var k = fbm(x / 380, z / 380, s + 11, 3), r = 1 - Math.abs(2 * vn(x / 118, z / 118, s + 23) - 1), m = ara(0.52, 0.72, k);
+        h = 37 + (t - 0.5) * 50 - ara(0.52, 0.34, k) * 8 + 1.5 + m * (r * r * 42 + (vn(x / 19, z / 19, s + 29) - 0.5) * 7);
+      } else if (no === 1) {
+        var d = 1 - Math.abs(2 * vn(x / 58 + z / 160, z / 90, s + 5) - 1), ms = ara(0.6, 0.64, fbm(x / 130, z / 130, s + 31, 3)), ms2 = ara(0.68, 0.71, fbm(x / 130, z / 130, s + 31, 3));
+        h = 35 + (t - 0.5) * 34 + d * d * 8; if (ms > 0) h += ms * 15 + ms2 * 14;
+      } else if (no === 2) {
+        var kb = ara(0.55, 0.78, fbm(x / 300, z / 300, s + 13, 3));
+        h = 35 + (t - 0.5) * 46 + kb * (14 + 26 * vn(x / 66, z / 66, s + 3));
+      } else if (no === 4) {
+        h = 40 + (t - 0.5) * 26;
+        var gx = Math.floor(x / 72), gz = Math.floor(z / 72);
+        for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) {
+          var qx = gx + a, qz = gz + b, R = 8 + rnd(qx, qz, s + 41) * 26; if (rnd(qx, qz, s + 42) < 0.25) continue;
+          var ox = (qx + 0.2 + 0.6 * rnd(qx, qz, s + 43)) * 72 - x, oz = (qz + 0.2 + 0.6 * rnd(qx, qz, s + 44)) * 72 - z, u = Math.sqrt(ox * ox + oz * oz) / R;
+          if (u < 1) h += (u * u - 0.86) * R * 0.42; else if (u < 1.35) h += (1.35 - u) * R * 0.17;
+        }
+      }
+      return h;
+    }
+    function uzak(x, z) { return Math.sqrt(x * x + z * z); }
+    function yuzey(x, z) {
+      if (no === 3) return ada(x, z)[0];
+      var u = uzak(x, z), h = ham(x, z);
+      if (u < 64) h = ORTA + (h - ORTA) * ara(17, 64, u);
+      return Math.max(4, Math.min(BOY - 8, Math.floor(h)));
+    }
+    /* Bulut Adaları: [üst, alt] ya da ada yoksa [-1, 0] */
+    function ada(x, z) {
+      var u = uzak(x, z), i = fbm(x / 62, z / 62, s + 7, 3);
+      if (u < 40) i = Math.max(i, 0.86 - u * 0.009);
+      var g = i - 0.55; if (g <= 0) return [-1, 0];
+      var y = 34 + vn(x / 230, z / 230, s + 9) * 26; if (u < 90) y = ORTA + (y - ORTA) * ara(24, 90, u);
+      var ust = Math.floor(y + Math.min(1, g * 6) * (vn(x / 27, z / 27, s + 15) * 9) * (u < 40 ? ara(17, 40, u) : 1));
+      return [Math.min(BOY - 14, ust), Math.max(3, Math.floor(ust - 2 - g * 95 * (0.6 + 0.8 * vn(x / 9, z / 9, s + 19))))];
+    }
+    function sicak(x, z) { return fbm(x / 210, z / 210, s + 51, 2); }
+
+    /* Ağaç ve yapılar: parça sınırını aşabildikleri için komşu hücreler de denenir */
+    function agaclar(cx, cz, koy) {
+      var G = 6, x0 = Math.floor((cx * 16 - 5) / G), x1 = Math.floor((cx * 16 + 21) / G), z0 = Math.floor((cz * 16 - 5) / G), z1 = Math.floor((cz * 16 + 21) / G);
+      for (var gx = x0; gx <= x1; gx++) for (var gz = z0; gz <= z1; gz++) {
+        var p = rnd(gx, gz, s + 61), x = gx * G + (kar3(gx, gz, s + 62) % G), z = gz * G + (kar3(gx, gz, s + 63) % G), u = uzak(x, z);
+        if (u < 22 || Math.abs(x) > YARI - 8 || Math.abs(z) > YARI - 8) continue;
+        var or = fbm(x / 95, z / 95, s + 71, 2), h, r = rnd(gx, gz, s + 64);
+        if (no === 0) {
+          if (p > (or > 0.52 ? 0.62 : or > 0.42 ? 0.16 : 0.03)) continue; h = yuzey(x, z); if (h <= DENIZ + 1 || h > 62) continue;
+          var sc = sicak(x, z); if (h > 54) camAgaci(koy, x, h, z, r); else yuvarlak(koy, x, h, z, r, sc > 0.6 ? AD.pembe : AD.yaprak);
+        } else if (no === 1) {
+          if (p > 0.05 && !(p < 0.5 && or > 0.45)) continue; h = yuzey(x, z); if (h <= DENIZ || h > DENIZ + 4) continue; palmiyeAgaci(koy, x, h, z, r);
+        } else if (no === 2) {
+          if (p > (or > 0.5 ? 0.5 : 0.07)) continue; h = yuzey(x, z); if (h <= DENIZ + 1 || h > 58) continue; camAgaci(koy, x, h, z, r);
+        } else if (no === 3) {
+          if (p > (or > 0.5 ? 0.4 : 0.1)) continue; h = yuzey(x, z); if (h < 0) continue; yuvarlak(koy, x, h, z, r, r > 0.45 ? AD.pembe : AD.yaprak);
+        } else if (p < 0.035) { // Ay: kristal öbeği
+          h = yuzey(x, z); var k = AD.k_mavi + (kar3(gx, gz, s + 65) % 3), n = 2 + Math.floor(r * 5);
+          for (var y = 1; y <= n; y++) koy(x, h + y, z, k); if (n > 3) { koy(x + 1, h + 1, z, k); koy(x, h + 1, z + 1, k); koy(x + 1, h + 2, z, k); }
+        }
+      }
+    }
+    function yuvarlak(koy, x, h, z, r, yap) { // yumuşak, yuvarlak taçlı ağaç
+      var n = 4 + Math.floor(r * 4), R = 2 + (r > 0.55 ? 1 : 0), m = h + n + 1;
+      for (var y = 1; y <= n; y++) koy(x, h + y, z, AD.govde);
+      for (var a = -R; a <= R; a++) for (var b = -R; b <= R; b++) for (var c = -R; c <= R; c++) if (a * a + b * b * 1.35 + c * c <= R * R + 0.9) koy(x + a, m + b, z + c, yap, true);
+    }
+    function camAgaci(koy, x, h, z, r) {
+      var n = 6 + Math.floor(r * 5);
+      for (var y = 1; y < n; y++) koy(x, h + y, z, AD.govde);
+      for (y = 3; y <= n + 1; y++) { var R = Math.min(3, ((n + 1 - y) >> 1) + ((n - y) % 2 === 0 ? 1 : 0)); for (var a = -R; a <= R; a++) for (var b = -R; b <= R; b++) if (Math.abs(a) + Math.abs(b) <= R + (R > 1 ? 1 : 0)) koy(x + a, h + y, z + b, AD.cam_yaprak, true); }
+    }
+    function palmiyeAgaci(koy, x, h, z, r) {
+      var n = 5 + Math.floor(r * 4), dx = r < 0.5 ? 1 : 0;
+      for (var y = 1; y <= n; y++) koy(x + (y > n / 2 ? dx : 0), h + y, z, AD.palmiye);
+      var X = x + dx, Y = h + n + 1; koy(X, Y, z, AD.yaprak, true);
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { for (var i = 1; i < 4; i++) koy(X + d[0] * i, Y - (i === 3 ? 1 : 0), z + d[1] * i, AD.yaprak, true); });
+      [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(function (d) { koy(X + d[0], Y, z + d[1], AD.yaprak, true); koy(X + 2 * d[0], Y - 1, z + 2 * d[1], AD.yaprak, true); });
+    }
+    /* Yapılar: 112 karede bir, en çok 9 blok yarıçap */
+    function yapilar(cx, cz, koy) {
+      var G = 112, gx0 = Math.floor((cx * 16 - 10) / G), gx1 = Math.floor((cx * 16 + 26) / G), gz0 = Math.floor((cz * 16 - 10) / G), gz1 = Math.floor((cz * 16 + 26) / G);
+      for (var gx = gx0; gx <= gx1; gx++) for (var gz = gz0; gz <= gz1; gz++) {
+        var p = rnd(gx, gz, s + 81); if (p > 0.72) continue;
+        var x = gx * G + 14 + (kar3(gx, gz, s + 82) % (G - 28)), z = gz * G + 14 + (kar3(gx, gz, s + 83) % (G - 28)), h = yuzey(x, z), u = uzak(x, z);
+        if (u < 34 || Math.abs(x) > YARI - 20 || Math.abs(z) > YARI - 20) continue;
+        if (no === 3 ? h < 0 : no !== 4 && h <= DENIZ) continue;
+        var ic = p / 0.72; ({ 0: ic < 0.5 ? kule : ev, 1: ic < 0.6 ? piramit : kule, 2: ic < 0.5 ? iglo : buzKule, 3: ic < 0.55 ? gokkusagi : ev, 4: ic < 0.5 ? roket : kubbe })[no](koy, x, h, z, rnd(gx, gz, s + 84));
+      }
+    }
+    function kutu(koy, x0, y0, z0, x1, y1, z1, b) { for (var y = y0; y <= y1; y++) for (var z = z0; z <= z1; z++) for (var x = x0; x <= x1; x++) koy(x, y, z, b); }
+    function kule(koy, x, h, z, r) {
+      var R = 4, n = 9 + Math.floor(r * 8), tas = no === 1 ? AD.kumtasi : AD.kesme;
+      for (var y = -3; y <= n; y++) for (var a = -R; a <= R; a++) for (var b = -R; b <= R; b++) {
+        var u = a * a + b * b; if (u > 18) continue;
+        if (u >= 10) { if (y > n - 5 && rnd(x + a, z + b, s + y) < (y - n + 5) * 0.17) continue; if (a === 0 && b === R && (y === 1 || y === 2)) koy(x + a, h + y, z + b, 0); else koy(x + a, h + y, z + b, y === 5 && (a === 0 || b === 0) ? AD.cam : tas); }
+        else koy(x + a, h + y, z + b, y <= 0 ? tas : 0);
+      }
+      for (y = 1; y < n - 3; y++) koy(x - 3, h + y, z, AD.sarmasik);
+      koy(x, h + 1, z, AD.fener);
+    }
+    function ev(koy, x, h, z, r) {
+      kutu(koy, x - 4, h - 3, z - 3, x + 4, h, z + 3, AD.kesme); kutu(koy, x - 4, h + 1, z - 3, x + 4, h + 4, z + 3, r < 0.5 ? AD.tahta : AD.r_beyaz); kutu(koy, x - 3, h + 1, z - 2, x + 3, h + 4, z + 2, 0);
+      [[-4, -3], [4, -3], [-4, 3], [4, 3]].forEach(function (k) { kutu(koy, x + k[0], h + 1, z + k[1], x + k[0], h + 4, z + k[1], AD.govde); });
+      kutu(koy, x, h + 1, z + 3, x, h + 2, z + 3, 0); [-2, 2].forEach(function (a) { koy(x + a, h + 2, z + 3, AD.cam); koy(x + a, h + 2, z - 3, AD.cam); });
+      for (var k = 0; k < 4; k++) kutu(koy, x - 5, h + 5 + k, z - 4 + k, x + 5, h + 5 + k, z + 4 - k, r < 0.35 ? AD.r_kirmizi : r < 0.7 ? AD.tugla : AD.r_mor);
+      koy(x - 3, h + 1, z - 2, AD.fener); koy(x + 3, h + 1, z - 2, AD.kitaplik); koy(x + 3, h + 2, z - 2, AD.kitaplik);
+    }
+    function piramit(koy, x, h, z) {
+      for (var k = -3; k < 9; k++) { var R = 8 - Math.max(0, k); kutu(koy, x - R, h + k, z - R, x + R, h + k, z + R, k === 8 ? AD.k_mavi : k % 3 === 2 ? AD.turuncu : AD.kumtasi); }
+      kutu(koy, x - 2, h + 1, z - 2, x + 2, h + 3, z + 2, 0); kutu(koy, x, h + 1, z + 2, x, h + 2, z + 8, 0); koy(x - 2, h + 1, z - 2, AD.fener); koy(x + 2, h + 1, z - 2, AD.k_mor);
+    }
+    function iglo(koy, x, h, z) {
+      for (var y = -2; y <= 4; y++) for (var a = -4; a <= 4; a++) for (var b = -4; b <= 4; b++) { var u = a * a + y * y * (y > 0 ? 1.1 : 0) + b * b; if (u <= 18) koy(x + a, h + y, z + b, y < 1 || u > 9.5 ? AD.kar : 0); }
+      kutu(koy, x, h + 1, z + 3, x, h + 2, z + 5, 0); kutu(koy, x - 1, h + 1, z + 5, x - 1, h + 2, z + 5, AD.kar); kutu(koy, x + 1, h + 1, z + 5, x + 1, h + 2, z + 5, AD.kar); koy(x - 2, h + 1, z - 1, AD.fener);
+    }
+    function buzKule(koy, x, h, z, r) {
+      var n = 12 + Math.floor(r * 14);
+      for (var y = -2; y <= n; y++) { var R = 3.4 * (1 - y / n) + 0.4; for (var a = -3; a <= 3; a++) for (var b = -3; b <= 3; b++) if (a * a + b * b <= R * R) koy(x + a, h + y, z + b, a === 0 && b === 0 && y % 4 === 0 ? AD.k_mavi : AD.buz); }
+    }
+    function gokkusagi(koy, x, h, z) {
+      var renk = [AD.r_kirmizi, AD.r_turuncu, AD.r_sari, AD.r_yesil, AD.r_mavi, AD.r_mor];
+      for (var a = -9; a <= 9; a++) for (var y = 0; y <= 9; y++) { var u = Math.sqrt(a * a + y * y), i = Math.floor(9.4 - u); if (i >= 0 && i < 6) koy(x + a, h + y, z, renk[i]); }
+    }
+    function roket(koy, x, h, z, r) {
+      var g = r < 0.5 ? AD.r_kirmizi : AD.r_mavi; kutu(koy, x - 4, h - 1, z - 4, x + 4, h, z + 4, AD.metal);
+      for (var y = 3; y <= 15; y++) for (var a = -2; a <= 2; a++) for (var b = -2; b <= 2; b++) { var u = a * a + b * b, R = y > 12 ? (16 - y) * (16 - y) * 0.55 : 5; if (u <= R) koy(x + a, h + y, z + b, y > 11 ? g : u >= 4 ? AD.r_beyaz : 0); }
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { kutu(koy, x + Math.min(3 * d[0], 3 * d[0]), h + 1, z + 3 * d[1], x + 3 * d[0], h + 5, z + 3 * d[1], g); koy(x + 2 * d[0], h + 9, z + 2 * d[1], AD.cam); });
+      kutu(koy, x, h + 4, z + 2, x, h + 5, z + 2, 0); kutu(koy, x, h + 1, z + 3, x, h + 3, z + 3, AD.sarmasik); kutu(koy, x, h + 4, z + 3, x, h + 5, z + 3, 0); koy(x, h + 3, z, AD.fener);
+    }
+    function kubbe(koy, x, h, z) {
+      for (var y = -2; y <= 6; y++) for (var a = -6; a <= 6; a++) for (var b = -6; b <= 6; b++) { var u = a * a + b * b + (y > 0 ? y * y : 0); if (u <= 40) koy(x + a, h + y, z + b, y < 1 ? AD.karo : u > 28 ? AD.cam : 0); }
+      kutu(koy, x, h + 1, z + 5, x, h + 2, z + 6, 0); koy(x - 3, h + 1, z - 2, AD.disko); koy(x + 3, h + 1, z - 2, AD.fener); koy(x, h + 1, z - 3, AD.nota); koy(x + 1, h + 1, z - 3, AD.nota);
+    }
+    /* Başlangıç meydanı: her dünyada aynı, beş dünyanın geçitleri. Korunur (KORU), sunucu da değiştirtmez. */
+    function meydan(cx, cz, koy) {
+      if (cx < -1 || cx > 0 || cz < -1 || cz > 0) return;
+      var h = ORTA, z2 = [AD.kesme, AD.kumtasi, AD.kesme, AD.r_beyaz, AD.metal][no], z3 = [AD.cakil, AD.turuncu, AD.buz, AD.bulut, AD.karo][no];
+      for (var x = -13; x <= 13; x++) for (var z = -13; z <= 13; z++) {
+        var u = x * x + z * z; if (u > 172) continue;
+        for (var y = 1; y < 12; y++) koy(x, h + y, z, 0);
+        koy(x, h, z, u > 150 ? z2 : (x === 0 || z === 0 || u < 8) ? z2 : z3); for (y = 1; y < 5; y++) koy(x, h - y, z, z2);
+      }
+      [[-9, -4], [-5, -9], [0, -11], [5, -9], [9, -4]].forEach(function (p, i) { gecit(koy, p[0], h, p[1], i); });
+      [[-8, 6], [8, 6], [-4, 10], [4, 10]].forEach(function (p) { kutu(koy, p[0], h + 1, p[1], p[0], h + 2, p[1], z2); koy(p[0], h + 3, p[1], AD.fener); });
+    }
+    function gecit(koy, x, h, z, i) {
+      var c = [AD.r_yesil, AD.r_turuncu, AD.r_turkuaz, AD.r_pembe, AD.r_lacivert][i];
+      kutu(koy, x - 2, h + 1, z, x - 2, h + 4, z, c); kutu(koy, x + 2, h + 1, z, x + 2, h + 4, z, c); kutu(koy, x - 1, h + 5, z, x + 1, h + 5, z, c); koy(x - 2, h + 5, z, AD.fener); koy(x + 2, h + 5, z, AD.fener);
+      kutu(koy, x - 1, h + 1, z, x + 1, h + 4, z, i === no ? AD.cam : AD.gecit0 + i);
+    }
+    /* Yıldız taşları: sınıfın birlikte topladığı 20 taş; yerleri tohumdan */
+    var yil = null;
+    function yildizlar() {
+      if (yil) return yil; yil = [];
+      for (var i = 0; i < YILDIZ; i++) for (var d = 0; d < 60; d++) {
+        var R = 90 + i * 42, x = Math.floor((rnd(i, d, s + 91) * 2 - 1) * R), z = Math.floor((rnd(i, d, s + 92) * 2 - 1) * R), u = uzak(x, z);
+        if (u < R * 0.55 || u < 60) continue; var h = yuzey(x, z); if (h < 0) continue;
+        yil.push([x, (no < 3 && h < DENIZ ? DENIZ : h) + 2, z]); break;
+      }
+      return yil;
+    }
+
+    function parca(cx, cz) {
+      var v = new Uint8Array(KAT * BOY), X0 = cx * 16, Z0 = cz * 16, x, z, y, i, h;
+      if (X0 < -YARI || X0 >= YARI || Z0 < -YARI || Z0 >= YARI) return v;
+      function koy(X, Y, Z, b, yumusak) { X -= X0; Z -= Z0; if (X < 0 || X > 15 || Z < 0 || Z > 15 || Y < 1 || Y >= BOY) return; var q = Y * KAT + Z * 16 + X; if (yumusak && v[q] !== 0) return; v[q] = b; }
+      for (z = 0; z < 16; z++) for (x = 0; x < 16; x++) {
+        var X = X0 + x, Z = Z0 + z, q = z * 16 + x, r = rnd(X, Z, s + 33), a = null, alt = 0;
+        if (no === 3) { a = ada(X, Z); h = a[0]; alt = a[1]; } else { h = yuzey(X, Z); v[q] = AD.oz; alt = 1; }
+        var sc = no === 0 ? sicak(X, Z) : 0, ust, ic, tb = AD.tas;
+        if (no === 0) { ust = h <= DENIZ ? AD.kum : h > 66 + (r * 4 | 0) ? AD.kar : h > 58 + (r * 4 | 0) ? AD.tas : AD.cimen; ic = h <= DENIZ ? AD.kum : ust === AD.kar || ust === AD.tas ? AD.tas : AD.toprak; }
+        else if (no === 1) { ust = h > 47 ? AD.turuncu : AD.kum; ic = AD.kum; }
+        else if (no === 2) { ust = h < DENIZ ? AD.cakil : h > 62 ? AD.kar : AD.karli; ic = h < DENIZ ? AD.cakil : AD.toprak; }
+        else if (no === 3) { ust = AD.cimen; ic = AD.toprak; }
+        else { ust = AD.aytozu; ic = AD.aytozu; tb = AD.aytasi; }
+        for (y = alt; y <= h; y++) {
+          var b = y === h ? ust : y > h - 4 ? ic : tb;
+          if (no === 1 && y > 41) b = [AD.kizil, AD.kizil, AD.turuncu, AD.kumtasi, AD.kizil, AD.turuncu, AD.kumtasi][(y + (vn(X / 40, Z / 40, s + 8) * 3 | 0)) % 7];
+          else if (no === 1 && y < h - 3 && y > 24) b = AD.kumtasi;
+          v[y * KAT + q] = b;
+        }
+        if (no < 3 && h < DENIZ) { for (y = h + 1; y <= DENIZ; y++) v[y * KAT + q] = AD.su; if (no === 2) v[DENIZ * KAT + q] = AD.buz; }
+        if (no === 3 && h < 0) { var bl = fbm(X / 34, Z / 34, s + 77, 3); if (bl > 0.6) { v[26 * KAT + q] = AD.bulut; if (bl > 0.66) v[27 * KAT + q] = AD.bulut; } }
+        // bitkiler
+        if (h > 0 && h < BOY - 12 && r < 0.2 && uzak(X, Z) > 15) {
+          var c = 0; r *= 5;
+          if (no === 0 && ust === AD.cimen) c = sc > 0.56 && r < 0.45 ? (r < 0.15 ? AD.c_kirmizi : r < 0.3 ? AD.c_sari : AD.c_mavi) : r < 0.05 ? AD.c_sari : r < 0.08 ? AD.c_kirmizi : r < 0.6 ? AD.ot : r > 0.99 ? AD.mantar : 0;
+          else if (no === 1 && ust === AD.kum && h > DENIZ) c = r < 0.05 ? AD.diken : 0;
+          else if (no === 3) c = r < 0.12 ? AD.c_mavi : r < 0.2 ? AD.c_sari : r < 0.5 ? AD.ot : r > 0.97 ? AD.mantar : 0;
+          if (c) v[(h + 1) * KAT + q] = c;
+        }
+      }
+      magara(v, X0, Z0);
+      agaclar(cx, cz, koy); yapilar(cx, cz, koy); meydan(cx, cz, koy);
+      yildizlar().forEach(function (p) { koy(p[0], p[1] - 1, p[2], AD.kesme); koy(p[0], p[1], p[2], AD.yildiz); koy(p[0], p[1] + 1, p[2], 0); });
+      return v;
+    }
+    /* Mağaralar ve yer altı kristalleri: 4 blokta bir örneklenir, arası doğrusal */
+    function magara(v, X0, Z0) {
+      if (no === 3) return;
+      var ny = 17, g = new Float32Array(5 * 5 * ny), i = 0, x, y, z;
+      for (y = 0; y < ny; y++) for (z = 0; z < 5; z++) for (x = 0; x < 5; x++) { // iki gürültü yüzeyinin kesişimi: uzun tüneller
+        var a = vn3((X0 + x * 4) / 26, y * 4 / 17, (Z0 + z * 4) / 26, s + 201) - 0.5, b = vn3((X0 + x * 4) / 26, y * 4 / 17, (Z0 + z * 4) / 26, s + 202) - 0.5; g[i++] = a * a + b * b;
+      }
+      for (y = 4; y < 62; y++) for (z = 0; z < 16; z++) for (x = 0; x < 16; x++) {
+        var q = y * KAT + z * 16 + x, bl = v[q]; if (T[bl] !== 1 || bl === AD.oz) continue;
+        var xi = x >> 2, yi = y >> 2, zi = z >> 2, u = (x & 3) / 4, w = (y & 3) / 4, t = (z & 3) / 4, o = yi * 25 + zi * 5 + xi;
+        var n = (g[o] * (1 - u) + g[o + 1] * u) * (1 - t) + (g[o + 5] * (1 - u) + g[o + 6] * u) * t, m = (g[o + 25] * (1 - u) + g[o + 26] * u) * (1 - t) + (g[o + 30] * (1 - u) + g[o + 31] * u) * t;
+        n = n * (1 - w) + m * w;
+        if (n < 0.0052) { var us = v[q + KAT], u2 = v[q + 2 * KAT]; if (T[us] !== 3 && T[u2] !== 3 && !(us === AD.kum && y < DENIZ + 3)) v[q] = 0; }
+        else if (n < 0.012 && y < 40 && kv3(X0 + x, y, Z0 + z, s + 203) < 0.018) v[q] = AD.k_mavi + (kar3(X0 >> 5, Z0 >> 5, s + 204) % 3);
+      }
+      for (z = 0; z < 16; z++) for (x = 0; x < 16; x++) for (y = 4; y < 60; y++) { q = y * KAT + z * 16 + x; if (T[v[q]] === 5 && v[q - KAT] === 0) v[q] = 0; } // havada kalan çiçek
+    }
+    /* Haritanın küçük resmi: adim blokta bir nokta */
+    function harita(n) {
+      var ad = YARI * 2 / n, r = new Uint8Array(n * n * 3), i = 0;
+      for (var b = 0; b < n; b++) for (var a = 0; a < n; a++) {
+        var x = Math.floor(-YARI + (a + 0.5) * ad), z = Math.floor(-YARI + (b + 0.5) * ad), h = yuzey(x, z), c;
+        if (no === 0) c = h < DENIZ ? [66, 135, 200] : h === DENIZ ? [226, 210, 150] : h > 66 ? [244, 248, 252] : h > 58 ? [140, 146, 155] : sicak(x, z) > 0.6 ? [150, 190, 110] : fbm(x / 95, z / 95, s + 71, 2) > 0.52 ? [58, 130, 72] : [98, 172, 92];
+        else if (no === 1) c = h < DENIZ ? [66, 150, 190] : h > 41 ? [196, 112, 66] : [232, 200, 130];
+        else if (no === 2) c = h < DENIZ ? [170, 214, 236] : h > 58 ? [255, 255, 255] : [222, 234, 242];
+        else if (no === 3) c = h < 0 ? [150, 170, 240] : [120, 190, 120];
+        else c = [118, 122, 138];
+        var g = h < 0 ? 1 : no < 3 && h < DENIZ ? 0.75 + h / DENIZ * 0.25 : 0.72 + (h - 20) / 90;
+        for (var k = 0; k < 3; k++) r[i++] = Math.max(0, Math.min(255, c[k] * g));
+      }
+      return r;
+    }
+    return { parca: parca, yuzey: yuzey, yildizlar: yildizlar, harita: harita };
+  }
+
+  /* ---------- Örgü: 3x3 parçadan ışık ve yüzler. Köşe 8 bayt: x, y, z, köşe|yüz<<2|bayrak<<5 · doku, gök, lamba, gölge */
+  var P = 32, PK = 1024, TOP = PK * BOY, vol = new Uint8Array(TOP + 2 * PK), gok = new Uint8Array(TOP + 2 * PK), lam = new Uint8Array(TOP + 2 * PK), kuy = new Int32Array(TOP * 2);
+  var YUZ = [ // köşeler (sol alt, sağ alt, sağ üst, sol üst), normal, düzlemdeki iki yön
+    { n: [1, 0, 0], k: [[1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1]] }, { n: [-1, 0, 0], k: [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]] },
+    { n: [0, 1, 0], k: [[0, 1, 1], [1, 1, 1], [1, 1, 0], [0, 1, 0]] }, { n: [0, -1, 0], k: [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]] },
+    { n: [0, 0, 1], k: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]] }, { n: [0, 0, -1], k: [[1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0]] }];
+  YUZ.forEach(function (y) {
+    var e = [0, 1, 2].filter(function (i) { return !y.n[i]; }), ad = [1, PK, P]; y.d = y.n[0] + y.n[1] * PK + y.n[2] * P;
+    y.kom = y.k.map(function (k) { var a = (k[e[0]] ? 1 : -1) * ad[e[0]], b = (k[e[1]] ? 1 : -1) * ad[e[1]]; return [a, b, a + b]; });
+  });
+  function Tampon() { this.v = new Uint8Array(1 << 16); this.n = 0; }
+  Tampon.prototype.yer = function () { if (this.n + 64 > this.v.length) { var y = new Uint8Array(this.v.length * 2); y.set(this.v); this.v = y; } };
+  var tO = new Tampon(), tK = new Tampon(), tS = new Tampon();
+
+  function isikYay(a, bas, son, tavan, su) { // genişlik öncelikli yayılma
+    while (bas < son) {
+      var q = kuy[bas++], d = a[q] - 2; if (d <= 0) continue; var x = q & 31, z = (q >> 5) & 31, y = q >> 10;
+      for (var i = 0; i < 6; i++) {
+        var n; if (i === 0) { if (x === 31) continue; n = q + 1; } else if (i === 1) { if (x === 0) continue; n = q - 1; } else if (i === 2) { if (z === 31) continue; n = q + P; } else if (i === 3) { if (z === 0) continue; n = q - P; } else if (i === 4) { if (y >= tavan) continue; n = q + PK; } else { if (y === 0) continue; n = q - PK; }
+        if (KAPAR[vol[n]]) continue; var g = su && T[vol[n]] ? d - 1 : d; if (g > a[n]) { a[n] = g; if (son < kuy.length) kuy[son++] = n; }
+      }
+    }
+  }
+  /* al(cx,cz) komşu parçanın bloklarını verir */
+  function orgu(cx, cz, al) {
+    var x, y, z, i, a, b, tavan = 0, q;
+    for (a = -1; a < 2; a++) for (b = -1; b < 2; b++) {
+      var c = al(cx + a, cz + b), sx = a < 0 ? 8 : 0, ex = a > 0 ? 8 : 16, sz = b < 0 ? 8 : 0, ez = b > 0 ? 8 : 16, tx = 8 + a * 16 + sx;
+      for (y = 0; y < BOY; y++) for (z = sz; z < ez; z++) { var o = y * KAT + z * 16, w = y * PK + (8 + b * 16 + z) * P + tx; for (x = sx; x < ex; x++) { var bl = c[o + x]; vol[w++] = bl; if (bl && y > tavan) tavan = y; } }
+    }
+    tavan = Math.min(BOY - 1, tavan + 1); var N = (tavan + 1) * PK;
+    gok.fill(0, 0, N); lam.fill(0, 0, N); gok.fill(15, N, N + PK); vol.fill(0, TOP, TOP + PK);
+    // gök ışığı: yukarıdan aşağı, sonra yanlara
+    for (z = 0; z < P; z++) for (x = 0; x < P; x++) { var g = 15; for (y = tavan, q = y * PK + z * P + x; y >= 0 && g > 0; y--, q -= PK) { bl = vol[q]; if (bl) { if (KAPAR[bl]) break; var t = T[bl]; if (t === 2) g -= bl === 19 ? 0 : 1; else if (t === 3 || t === 4) g -= 1; if (g < 0) g = 0; } gok[q] = g; } }
+    var son = 0;
+    for (y = 0; y <= tavan; y++) for (z = 1; z < P - 1; z++) for (x = 1, q = y * PK + z * P + 1; x < P - 1; x++, q++) { g = gok[q] - 2; if (g > 0 && ((gok[q + 1] < g && !KAPAR[vol[q + 1]]) || (gok[q - 1] < g && !KAPAR[vol[q - 1]]) || (gok[q + P] < g && !KAPAR[vol[q + P]]) || (gok[q - P] < g && !KAPAR[vol[q - P]]))) kuy[son++] = q; }
+    isikYay(gok, 0, son, tavan, true);
+    son = 0; for (q = 0; q < N; q++) if (ISIK[vol[q]]) { lam[q] = ISIK[vol[q]]; kuy[son++] = q; } if (son) isikYay(lam, 0, son, tavan, false);
+
+    tO.n = tK.n = tS.n = 0;
+    for (y = 0; y <= tavan; y++) for (z = 0; z < 16; z++) for (x = 0, q = y * PK + (z + 8) * P + 8; x < 16; x++, q++) {
+      bl = vol[q]; if (!bl) continue; t = T[bl];
+      if (t === 5) { bitki(x, y, z, bl, q); continue; }
+      var hd = t === 1 ? tO : t === 3 || t === 4 || t === 6 ? tS : tK;
+      for (var f = 0; f < 6; f++) {
+        if (f === 3 && y === 0) continue;
+        var Y = YUZ[f], n = q + Y.d, kb = f === 2 && y === BOY - 1 ? 0 : vol[n], kt = T[kb];
+        if (kt === 1) continue; if (t !== 1 && kb === bl) continue; if (t === 3 && kt === 4) continue;
+        var alc = t === 3 && f === 2 ? 1 : 0; // su yüzeyi biraz alçaktır
+        yuz(hd, x, y, z, f, Y, n, D3[bl * 3 + (f === 2 ? 0 : f === 3 ? 2 : 1)], alc || (t === 3 && T[y < BOY - 1 ? vol[q + PK] : 0] !== 3 ? 2 : t === 2 && bl !== 19 ? 3 : 0));
+      }
+    }
+    return { o: tO.v.slice(0, tO.n), k: tK.v.slice(0, tK.n), s: tS.v.slice(0, tS.n), ust: tavan };
+  }
+  var aoD = [0, 0, 0, 0], gD = [0, 0, 0, 0], lD = [0, 0, 0, 0];
+  function yuz(hd, x, y, z, f, Y, n, doku, bay) {
+    var i, i0; hd.yer(); var v = hd.v, w = hd.n;
+    for (i = 0; i < 4; i++) {
+      var k = Y.kom[i], a = n + k[0], b = n + k[1], c = n + k[2]; if (a < 0 || b < 0 || c < 0) { a = b = c = n; }
+      var ka = KAPAR[vol[a]], kb = KAPAR[vol[b]], kc = ka && kb ? 1 : KAPAR[vol[c]];
+      aoD[i] = ka && kb ? 0 : 3 - ka - kb - kc;
+      var g = gok[n], l = lam[n], m = 1; if (!ka) { g += gok[a]; l += lam[a]; m++; } if (!kb) { g += gok[b]; l += lam[b]; m++; } if (!kc) { g += gok[c]; l += lam[c]; m++; }
+      gD[i] = g * 17 / m; lD[i] = l * 17 / m;
+    }
+    i0 = aoD[0] + aoD[2] < aoD[1] + aoD[3] ? 1 : 0; // köşegen, gölge düzgün dursun diye döner
+    for (var j = 0; j < 4; j++) {
+      i = (j + i0) & 3; var p = Y.k[i];
+      v[w++] = x + p[0]; v[w++] = y + p[1]; v[w++] = z + p[2]; v[w++] = i | f << 2 | bay << 5; v[w++] = doku; v[w++] = gD[i]; v[w++] = lD[i]; v[w++] = aoD[i];
+    }
+    hd.n = w;
+  }
+  var CAPRAZ = [[[0, 0], [1, 1]], [[1, 1], [0, 0]], [[1, 0], [0, 1]], [[0, 1], [1, 0]]];
+  function bitki(x, y, z, bl, q) {
+    var g = gok[q] * 17, l = Math.max(lam[q], ISIK[bl]) * 17, d = D3[bl * 3];
+    for (var i = 0; i < 4; i++) {
+      tK.yer(); var v = tK.v, w = tK.n, a = CAPRAZ[i][0], b = CAPRAZ[i][1];
+      for (var k = 0; k < 4; k++) { var p = k === 0 || k === 3 ? a : b; v[w++] = x + p[0]; v[w++] = y + (k > 1 ? 1 : 0); v[w++] = z + p[1]; v[w++] = k | 6 << 2 | (bl === 41 ? 0 : 4 << 5); v[w++] = d; v[w++] = g; v[w++] = l; v[w++] = 3; }
+      tK.n = w;
+    }
+  }
+
+  /* ---------- Dünya deposu: üretilmiş parçalar + farklar. İşçide de sayfada da aynı kod çalışır. gonder(mesaj, aktarılacaklar) */
+  function Isci(gonder) {
+    var ur = null, par = new Map(), fark = new Map(), ver = new Map(), kir = new Set(), kuyruk = [], saat = 0, sonNo = 0, nesil = 0;
+    function an(cx, cz) { return (cx + 4096) * 8192 + cz + 4096; }
+    function al(cx, cz) {
+      var k = an(cx, cz), p = par.get(k); if (p) return p;
+      p = ur.parca(cx, cz); var f = fark.get(k); if (f) f.forEach(function (b, i) { p[i] = b; });
+      par.set(k, p); return p;
+    }
+    function yaz(x, y, z, b) { // b 255: doğal haline döner
+      var cx = x >> 4, cz = z >> 4, k = an(cx, cz), i = y * KAT + (z & 15) * 16 + (x & 15), f = fark.get(k), p = par.get(k);
+      if (b === 255) { if (f) f.delete(i); if (p) { var d = ur.parca(cx, cz)[i]; if (p[i] === d) return; p[i] = d; } }
+      else { if (!f) fark.set(k, f = new Map()); f.set(i, b); if (p) { if (p[i] === b) return; p[i] = b; } }
+      var lx = x & 15, lz = z & 15; // ışık 8 blok yayılır: yakın komşular da yenilenir
+      for (var a = lx < 8 ? -1 : 0; a <= (lx > 7 ? 1 : 0); a++) for (var c = lz < 8 ? -1 : 0; c <= (lz > 7 ? 1 : 0); c++) { var n = an(cx + a, cz + c); if (ver.has(n)) { if (a === 0 && c === 0) { kir.delete(n); kir = new Set([n].concat(Array.from(kir))); } else kir.add(n); } }
+    }
+    function cizVer(k, tam) {
+      var p = ver.get(k); if (!p) return; var o = orgu(p[0], p[1], al), m = { is: 'orgu', cx: p[0], cz: p[1], nesil: nesil, no: sonNo, o: o.o, k: o.k, s: o.s, ust: o.ust }, ak = [o.o.buffer, o.k.buffer, o.s.buffer];
+      if (tam || p[2]) { p[2] = false; m.blok = al(p[0], p[1]).slice(); ak.push(m.blok.buffer); } gonder(m, ak);
+    }
+    function calis() {
+      saat = 0; var t = Date.now();
+      while (Date.now() - t < 12) {
+        if (kir.size) { var k = kir.values().next().value; kir.delete(k); cizVer(k); }
+        else if (kuyruk.length) { var p = kuyruk.shift(), q = an(p[0], p[1]); if (!ver.has(q)) { ver.set(q, [p[0], p[1], true]); kir.delete(q); cizVer(q, true); } }
+        else return;
+      }
+      kur();
+    }
+    function kur() { if (!saat && (kir.size || kuyruk.length)) saat = setTimeout(calis, 0); }
+    return function (m) {
+      if (m.is === 'dunya') { ur = Uretici(m.dunya, m.tohum); nesil = m.nesil; par.clear(); fark.clear(); ver.clear(); kir.clear(); kuyruk = []; gonder({ is: 'hazir', nesil: nesil, yildiz: ur.yildizlar() }); }
+      else if (!ur || m.nesil !== nesil) return;
+      else if (m.is === 'iste') m.l.forEach(function (p) { kuyruk.push(p); });
+      else if (m.is === 'blok') { sonNo = m.no; for (var i = 0; i < m.d.length; i += 4) yaz(m.d[i], m.d[i + 1], m.d[i + 2], m.d[i + 3]); if (m.tam) kir.forEach(function (k) { var p = ver.get(k); if (p) p[2] = true; }); }
+      else if (m.is === 'birak') m.l.forEach(function (p) { var k = an(p[0], p[1]); ver.delete(k); kir.delete(k); });
+      if (m.is === 'birak') par.forEach(function (p, k) { var cx = Math.floor(k / 8192) - 4096, cz = k % 8192 - 4096; if (Math.max(Math.abs(cx - m.mer[0]), Math.abs(cz - m.mer[1])) > m.mer[2]) par.delete(k); });
+      else if (m.is === 'harita') { var h = ur.harita(m.n); gonder({ is: 'harita', nesil: nesil, n: m.n, r: h }, [h.buffer]); }
+      kur();
+    };
+  }
+
+  return { EN: EN, BOY: BOY, KAT: KAT, DENIZ: DENIZ, YARI: YARI, KORU: KORU, ORTA: ORTA, B: B, AD: AD, T: T, DOKU: DOKU, DNO: DNO, DUNYA: DUNYA, dolu: dolu, koyulur: koyulur, rnd: rnd, Uretici: Uretici, orgu: orgu, Isci: Isci };
+})();
+if (typeof document === 'undefined' && typeof postMessage === 'function' && typeof self !== 'undefined') {
+  var pcIs = PC.Isci(function (m, a) { postMessage(m, a); }); self.onmessage = function (e) { pcIs(e.data); };
+}
+if (typeof module === 'object' && module.exports) module.exports = PC;

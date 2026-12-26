@@ -3,9 +3,9 @@
 // Bakılanlar: sayfa hatası, yana taşma, boş sayfa, ekrana sızan "undefined / NaN / [object Object]". Doğruluğa değil açılışa bakar.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
-  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
-  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
-  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'scratch']],
+  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
+  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
+  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'polatcraft', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };
 // Masaüstü teması (6.50): simgeler menüyle aynı bağlantılar, telefonda alt çubuk hiçbir düğmenin üstünü kalıcı kapatmaz.
@@ -131,6 +131,14 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     try { await require('./sohbet-grup.js')({ kuran: ku, davetli: da, disarida: di, ogt: o, baskan: z, ad: 'İpek Örnek', git: (q, y) => git(q, y, 1800), olmali: bek, foto, tas }); }
     catch (e) { kusur.push('sohbet grubu yarım kaldı: ' + e.message.split('\n')[0]); }
     for (const x of [ku, da, di, o, z]) await x.context().close();
+  }
+  // PolatCraft (6.58): öğretmen dünyayı açar, öğrencisiyle aynı haritada kurar; yapım durur, geri alınır, kapanır.
+  {
+    const o = await ac(0, K + '03', { width: 900, height: 600 }), c = await ac(1, null, { width: 700, height: 500 }), bek = (ok, ad) => { n++; if (!ok) kusur.push(ad); };
+    for (const x of [o, c]) x.on('pageerror', e => kusur.push('polatcraft | sayfa hatası: ' + e.message));
+    try { await require('./polatcraft.js')({ ogt: o, ogr: c, ad: 'Çınar Deneme', git: (q, y) => git(q, y, 1800), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
+    catch (e) { kusur.push('polatcraft yarım kaldı: ' + e.message.split('\n')[0]); }
+    for (const x of [o, c]) await x.context().close();
   }
   // Öğrenci talepleri (6.54): kendi sayfasında; yalnız seçili kurumun öğrencileri, menüdeki sayı da öyle. Öğretmene ikinci kurum eklenir, en sonda çalışır.
   {
