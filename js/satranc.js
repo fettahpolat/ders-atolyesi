@@ -298,7 +298,7 @@ function initSatranc() {
   function duzOynat() { // düz tahta: taş eski karesinden kayarak gelir; araya çizim girerse kaldığı yerden sürer
     var t = kok.querySelector('.st-tahta'); if (!t || !S.d) { if (!S.d) AN = null; return; }
     var h = S.d.h, a = h.join(), u = h[h.length - 1];
-    if (!AN || AN.a !== a) { AN = { a: a, t: AN && h.length === AN.n + 1 ? performance.now() : 0, n: h.length }; if (AN.t) setTimeout(function () { kondu(dizi().alma); }, 260); }
+    if (!AN || AN.a !== a) { AN = { a: a, t: AN && h.length === AN.n + 1 ? performance.now() : 0, n: h.length }; if (AN.t) setTimeout(function () { if (S.d) kondu(dizi().alma); }, 260); }
     var g = performance.now() - AN.t; if (!AN.t || g > 280 || !t.animate) return;
     function kay(f, k) {
       var x = t.querySelector('[data-k="' + f + '"]'), y = t.querySelector('[data-k="' + k + '"]'), s = y && y.querySelector('svg'); if (!s) return;
