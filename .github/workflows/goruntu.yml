@@ -1,0 +1,16 @@
+# GEÇİCİ: yalnız claude/saha-goruntu dalında, main'e girmez. Uydurma veriyle ekran görüntüsü alır, günlüğe yazar.
+name: Goruntu
+on: {push: {branches: [claude/saha-goruntu]}}
+permissions: {contents: read}
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash .claude/skills/ders-atolyesi/scripts/kur.sh
+      - run: mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+      - run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=200000 node .claude/skills/ders-atolyesi/scripts/tarayici.js gecici/tara.js
+      - if: always()
+        run: cd /tmp/gor && tar cf - . | base64 -w 6000 | sed 's/^/@@/'
