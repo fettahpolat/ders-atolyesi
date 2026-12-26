@@ -34,7 +34,7 @@ module.exports=async({ac,git,tas,foto,sql})=>{
    DA_PC.koy(l);return y+1},[KX,KZ]);
   await p.waitForTimeout(500);const c=(n,x,y,z,yo,eg)=>kon(p,x+KX,Y+y,z+KZ,yo,eg).then(()=>p.waitForTimeout(700)).then(()=>hazir(p)).then(()=>p.waitForTimeout(500)).then(()=>f(p,n));
   await p.evaluate(()=>{document.querySelector('.pc-cubuk [data-c="3"]').click()});
-  await c('ev-dis',49,1.5,60.5,0,0.02);await c('ev-mutfak',46.5,1.2,46.5,0.5,-0.22);await c('ev-mutfak2',45.6,1,43.2,0.35,-0.3);await c('ev-salon',50.8,1.2,47.8,-0.42,-0.25);await c('ev-salon2',53.5,1.4,42.4,2.7,-0.35);await c('ev-yan',60,5,60,0.75,-0.25);await p.evaluate(()=>{});
+  await c('ev-dis',49,1.5,60.5,0,0.02);await c('ev-mutfak',46.5,1.2,46.5,0.5,-0.22);await c('ev-mutfak2',45.6,1,43.2,0.35,-0.3);await c('ev-salon',50.8,1.2,47.8,-0.42,-0.25);await c('ev-salon2',53.5,1.4,42.4,2.7,-0.35);await p.evaluate(()=>DA_PC.elde(310));await c('ev-mutfak3',47.5,1.2,47.5,0.62,-0.2);await c('ev-yan',60,5,60,0.75,-0.25);await p.evaluate(()=>{});
   for(const e of [66,98,164,160,192,301,309])await p.evaluate(e=>DA_PC.elde(e),e),await c('el-'+e,49,1.5,54,0,0);
   console.log('ms',await p.evaluate(()=>[DA_PC.M.ms,DA_PC.M.gorunen].join()));return}
  if(P==='birlikte'){const o=await ac(0,K+'03',{width:1100,height:680}),c=await ac(1,null,{width:900,height:600});for(const x of[o,c]){x.on('console',m=>console.log('  KONSOL',m.text().slice(0,300)))}
