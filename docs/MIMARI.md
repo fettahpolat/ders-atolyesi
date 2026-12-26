@@ -135,7 +135,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/33_ogrenci_konu_kaynaklari.sql` | **Canlıda** (2026-12-22, Fettah'ın onayıyla). Öğretmenin konu kaynakları öğrencinin konu sayfasında: `ogr_konu_kaynaklari` (öğrenci jetonu), `ogt_ogrenci_konu_kaynaklari` (öğrenci görünümü), sunucu işlevi için `ogr_kaynak_dosya` / `ogt_kaynak_dosya`; iç `kaynak_ogrenciye_acik`, `konu_kaynaklari_ogrenci`. Tablo değişmez, yalnız işlev eklenir (6.18.1) |
 | `supabase/functions/mufredat-dosya/index.ts` | **Yayında** (2026-12-22, 33 ile birlikte, `verify_jwt` kapalı). Sunucu işlevi (Deno, `verify_jwt` kapalı): yüklenen resim/videoya 1 saatlik imzalı bağlantı; kuralı 33'teki RPC'ler denetler (6.18.1) |
 | `supabase/36_ornek_dosya_izni.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Örnek Scratch dosyası öğretmen izniyle iner: tablolar `ornek_dosyalar` (dosyanın kendisi), `ornek_konu` (hangi konunun dosyası), `ornek_izinleri` (öğrenci × konu), hepsi yalnız RPC; öğrenci `ogr_ornek_durum`, `ogr_ornek_iste`, `ogr_ornek_indir`; personel `ogt_ornek_sayi`, `ogt_ornek_istekler`, `ogt_ornek_yanitla`, `ogt_ornek_indir`; iç `ornek_oturum`. Dosyaları yükleyen SQL gizli klasörde (6.25) |
-| `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), öğretmenin istek kutusu (`daIstekKutusu`, 37 de kullanır), `mesajlar.html` üstündeki örnek istekleri (`daOrnekIstekler`) |
+| `js/ornek.js` | Örnek Scratch dosyası izni (6.25): konu sayfasındaki düğmeler (`daOrnek`), öğretmenin istek kutusu (`daIstekKutusu`, 37 de kullanır), `talepler.html`deki örnek istekleri (`daOrnekIstekler`) |
 | `supabase/37_proje_ortagi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Arkadaşla yapılan proje: `proje_ortaklari` tablosu ve RPC'leri; `ogr_proje_indir`, `ogt_ogrenci_proje_indir`, `ogretmen_proje_degerlendir`, `yon_ogretmen_detay`, `yon_ogrenci_detay` onaylı ortağı da kapsar (6.26) |
 | `supabase/44_ortak_proje_hemen.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak proje onay beklerken de arkadaşın portfolyosunda görünür: `proje_ortagi_mi`, `ortak_bilgisi` (6.26) |
 | `supabase/45_ortak_duzenle_sil.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Ortak projeyi iki öğrenci de düzenler; silmek öğretmen izniyle: `proje_silme_istekleri` tablosu ve RPC'leri, `ogrenci_projeleri.surum` ve `duzenleyen` (6.26). 09, 37 ya da 44 yeniden çalışırsa ardından bu da çalışmalı |
@@ -165,7 +165,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
 | `js/kirp.js` | Fotoğraf kırpma penceresi (`daFotoKirp`); `js/profil.js` ve `js/ogrenci.js` ortak kullanır |
-| `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `mesajlar.html` üstündeki onay kutusu (`daOrtakIstekler`) |
+| `js/ortak.js` | Arkadaşla yapılan proje (6.26): ortaklık kutusu, arkadaş seçimi, ortak projeleri listeye katma, `talepler.html`deki onay kutusu (`daOrtakIstekler`) |
+| `js/talep.js` | Öğrenci talepleri sayfası (`talepler.html`): ortak proje, silme ve örnek dosya istekleri, yalnız seçili kurumdan (6.54) |
 | `supabase/38_oyun_atolyesi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Oyun atölyesi: tablolar `oyun_setleri`, `oyun_atamalari`, `oyun_sonuclari` (hepsi yalnız RPC), modül `oyun`; öğrenci `ogr_oyunlarim`, `ogr_oyun_ac`, `ogr_oyun_bitti`; öğretmen `ogt_oyunlar`, `ogt_oyun_getir`, `ogt_oyun_kaydet`, `ogt_oyun_sil`, `ogt_oyun_ver`, `ogt_oyun_geri_al`, `ogt_oyun_sonuc`, `ogt_ogrenci_oyunlar`. Mevcut tablo, satır ve işlev değişmez (6.27) |
 | `supabase/39_idari_isler.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). İdari işler: tablolar `idari_sayilar`, `idari_gruplar`, `idari_musait`, işlev `idari_yetkim`. Mevcut tablo, satır ve işlev değişmez (6.30) |
 | `supabase/40_idari_ayar.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). `idari_ayar` (zümre başına ayar JSON'u); 39'daki sabit program/alan listesi biçim denetimine döner. Satır değişmez (6.30) |
@@ -732,6 +733,7 @@ kurum olayı girilir.
 | `panel.html` | girişli | Yetkilere göre sekmeler (aşağıda) |
 | `sinif.html` | sinif_yonet / yoklama_al / kazanim_gir | Şubelerim, Sınıf Kodu, PIN/Giriş Kartları, Yoklama (otomatik giriş onayıyla), Portfolyo İnceleme ve Sınıf Defteri |
 | `subeler.html?kurum=&sube=` | sube_kur / sube_yonet / kurum_yonet / tam | Kurum şubeleri: şube aç/düzenle/sil ve öğrencinin bütün işleri; ders/öğretmen ataması yok (4.5, `js/subeler.js`) |
+| `talepler.html` | sinif_yonet / yoklama_al / kazanim_gir | Öğrenci talepleri: ortak proje onayı, silme izni, örnek dosya izni (6.54, `js/talep.js`) |
 | `mesajlar.html?sube=&ogr=` | sinif_yonet / yoklama_al / kazanim_gir | Yalnız öğrenci mesajlaşması: şube seç, öğrenci seç, yazış (6.7, `js/mesaj.js`) |
 | `rapor.html` | rapor_kendi / zumre_gor / tum_gor | Katılım, kazanım, plana göre gecikme ve öğrenci bazlı yüzdelik karne (katılım %, konu hakimiyeti %, portfolyo) |
 | `portfolyo.html` | öğrenci (Sınıf Kodu + PIN) | Öğrenci profili, ders/konu takibi, gömülü TurboWarp Scratch 3.0 editörü, `.sb3`/`.stl`/Tinkercad proje yükleme ve portfolyo galerisi (`js/ogrenci.js`) |
@@ -1525,7 +1527,7 @@ adım adım öğrenci sayfası bu işin dışında.
 - **Açılır başlıklar** (2026-12-24, Fettah: "sol menüde açılı menü yap"; `daYanCiz` `grup`): bağlantılar başlıkların içindedir, bir
   anda tek başlık açık durur, bulunulan sayfanın başlığı açık gelir. Kapalı başlık içindeki okunmamış toplamını gösterir
   (`daYanTopla`). İçinde tek bağlantı kalan başlık çizilmez, bağlantı doğrudan görünür. Bu düzen yukarıdaki eski sıraların yerine geçer:
-  - Öğretmen: Ana sayfa, Panel · Ders ve müfredat · Sınıf · Yarışmalar · Uygulamalar · Oyunlar · İletişim · Rolüm
+  - Öğretmen: Ana sayfa, Panel, Öğrenci talepleri (6.54) · Ders ve müfredat · Sınıf · Yarışmalar · Uygulamalar · Oyunlar · İletişim · Rolüm
   - Yönetim: Ana sayfa, Yönetim paneli (zümre başkanında İdari işler) · Müfredat · Kurum ve kadro · Yarışmalar · Takip · İletişim · Rolüm
   - Öğrenci: Ana sayfa · Derslerim · Çalışmalarım · Oyunlar · İletişim
 - **Menüyü aç/kapat** (2026-12-23, Fettah: "sol menü açılıp kapanmayı da ekle"; `daYanAcKapa`, `daYanDurum`): üst çubuğun
@@ -1951,7 +1953,7 @@ Fettah'ın isteği (2026-12-23): Kodlama ve Robotik'te öğrenci konunun örnek 
 - **Öğrenci**: konu sayfasındaki her örnek düğmesi "İndirme izni iste" olur; "Örnek Scratch dosyası" kutusunda durum yazar.
   İzin **konu başınadır**: ana örnek ve o sayfadaki ek örnekler birlikte açılır, izin kaldırılana kadar sürer. Beklerken
   sayfa 10 saniyede bir sorar, izin gelince düğmeler kendiliğinden açılır. Reddedilirse 5 dakika sonra yeniden isteyebilir.
-- **Öğretmen**: üst çubuktaki zil ve "Öğrenci mesajları" sayacı bekleyen istekleri de sayar. `mesajlar.html` üstünde
+- **Öğretmen**: üst çubuktaki zil ve sol menüdeki "Öğrenci talepleri" bekleyen istekleri sayar. `talepler.html`de (6.54)
   "Örnek dosya indirme istekleri": İzin ver, Reddet, şube şube "Hepsine izin ver", son 14 günde yanıtlananlarda "İzni kaldır".
   İsteği yalnız öğrencinin şubesinin öğretmeni görür ve yanıtlar (zümre başkanı ve koordinatör görmez).
 - **Onaylı personel** örnekleri izinsiz indirir. Girişsiz ziyaretçi, dosya siteden kalkınca "İndirmek için giriş yap" görür.
@@ -1985,15 +1987,15 @@ seçip onay için öğretmene gönderir.
 - **Birlikte düzenleme** (45): ikisi de Devam et / İçeriye bak ile aynı projenin üstüne kaydeder. Her kayıt `surum`u artırır; proje sen
   açtıktan sonra değiştiyse kayıt `DA409` ile reddedilir ve sayfa çalışmanı ayrı proje olarak kaydetmeyi önerir (`projeKaydet`). Sürüm
   `p_ozet._surum` ile gider, saklanmaz; göndermeyen eski sayfa eskisi gibi üstüne yazar.
-- **Silme** (45): ortak projede Sil, öğretmenden izin ister (zil, `mesajlar.html` "Ortak projeyi silme istekleri"). İzin çıkınca yalnız isteyen
+- **Silme** (45): ortak projede Sil, öğretmenden izin ister (zil, `talepler.html` "Ortak projeyi silme istekleri"). İzin çıkınca yalnız isteyen
   siler, proje ikisinden de gider; silene kadar öğretmen izni kaldırabilir, öğrenci vazgeçebilir. Retten sonra 5 dakika beklenir. Ortak olmayan
   proje izinsiz silinir. Arkadaşı çalışıp kaydettiyse yükleyen ortaklık isteğinden vazgeçemez.
 - **Kazanım**: projeye verilen seviye iki öğrenciye de işlenir (değerlendirme önceyse onay anında). Arkadaşın kendi aldığı daha
   yüksek seviye düşmez; seviyesi projeden geldiyse projenin yeni seviyesini izler (`ortak_kazanim_isle`).
 - **Reddedilirse** ya da yükleyen vazgeçerse proje arkadaştan kalkar, yalnız yükleyenin kalır. Öğretmen onayı sonradan kaldırabilir; proje arkadaştan gider,
   o güne kadar işlenen kazanım kalır (Konu kazanımı ekranından düzeltilir).
-- **Öğretmen**: zil ve "Öğrenci mesajları" sayacı bekleyenleri sayar (`DA_ZIL_ISTEK`, site.js: yeni istek türü buraya bir satır
-  eklenir). `mesajlar.html` üstünde "Arkadaşla yapılan projeler" kutusu (6.25 ile aynı kutu, `daIstekKutusu`): Projeyi gör, Onayla,
+- **Öğretmen**: zil ve sol menüdeki "Öğrenci talepleri" bekleyenleri sayar (`DA_ZIL_ISTEK`, site.js: yeni istek türü buraya bir satır
+  eklenir). `talepler.html`de (6.54) "Arkadaşla yapılan projeler" kutusu (6.25 ile aynı kutu, `daIstekKutusu`): Projeyi gör, Onayla,
   Reddet, Hepsini onayla, Onayı kaldır. Portfolyolar kartında da Onayla / Reddet; onaylıda "+ arkadaş adı", öğrenci süzgeci
   ortağı da bulur. Bekleyeni yalnız şubenin öğretmeni görür ve yanıtlar.
 - **Raporlar**: ortak proje iki öğrencinin karnesinde de sayılır, şube toplamında bir kez. Denetim ekranında "ortak proje" yazar.
@@ -2190,8 +2192,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
   (tam yetkili, `kurum_yonet`, kendi zümresi için `uye_onayla`). Panelden, şube atamasından ya da öğretmen düzenlemeden eklenen kurum onay beklemez, varsa istek kapanır.
 - **Onaya kadar** kurumun boş şubeleri görünmez ve alınamaz (`ogretmen_sube_secenekleri`, `ogretmen_sube_al` yalnız üyeliğe bakar).
 - **Tek seçici**: sol menünün başında, birden çok kurumu olan öğretmende. Panel (Bu haftam, Kurumlarım), ana sayfadaki "Senin haftan", Derslerim, Müfredat,
-  Sınıflarım, Ödev ve sınav, Raporlar buna uyar (`daKurumGetir` + `daKurumSuz`). Menü kapalıyken seçili kurum üst çubuğun altındaki satırda yazar.
-  Mesajlar, zil, uyarılar, oyun verme ve tahtadaki kura bütün kurumlardandır.
+  Sınıflarım, Ödev ve sınav, Raporlar buna uyar (`daKurumGetir` + `daKurumSuz`); Öğrenci talepleri ve sayısı da (`daTalepSuz`, 6.54). Menü kapalıyken seçili kurum üst çubuğun altındaki satırda yazar.
+  Mesajlar, zildeki öbür bildirimler, uyarılar, oyun verme ve tahtadaki kura bütün kurumlardandır.
 - **Kendiliğinden seçim**: elle seçilen kurum o gün geçerlidir; yeni günde bugün dersi olan kurum, yoksa son seçilen, o da yoksa "Tüm kurumlarım".
   Adresteki şube ya da kurum başka kurumdansa seçim o kuruma geçer.
 - Zümre başkanı ve yönetim rollerinde seçici ve süzme yoktur. 50 canlı değilse öğretmende de çıkmaz, sayfalar eskisi gibi çalışır.
@@ -2459,7 +2461,7 @@ Hiçbir işletim sisteminin simgesi ya da logosu kullanılmaz; simgeler sitenin 
 - **Telefonda alt çubuk** (`#da-dok`, 640 px altı): en çok 5 yer (`DA_DOK`), yalnız menüde olanlar. Ziyaretçide, tahtada, öğrencinin adım
   sayfasında ve sunumda yoktur; tam ekran Scratch ve oyunda altta kalır; yazı yazarken gizlenir (`body.yaziyor`). Sayfanın altına eklenen
   sabit kutu `.dok-var :is(…)` listesine yazılır, yoksa çubuğun altında kalır.
-- **Okunmamış sayısı**: `.masa-say` öğesi (`data-yan-say="yan-msj"` ya da `yan-pm`) menüdeki sayıyı gösterir (`daYanTopla`).
+- **Okunmamış sayısı**: `.masa-say` öğesi (`data-yan-say="yan-msj"`, `yan-talep` ya da `yan-pm`) menüdeki sayıyı gösterir (`daYanTopla`).
 - **Sekmeler tek biçim**: panel (`.psira`), Sınıflarım (`.sb-hizli`) öğrenci sayfası (`.psekme`), takip, ödev ve oyun (`.dn-sekmeler`) aynı kutu, aynı seçili rengi, aynı simge boyu.
   Panel başlığının simgesi `KAT_IK` (anahtar `kisaAd`).
 - **Emoji yerine çizgi simge**: arayüzde `daSg('kaydet')` gibi yazılır. `textContent` ile yazılan metne simge konmaz. Oyunların ve çocuk
@@ -2532,6 +2534,21 @@ Fettah'ın isteği: mBot dersinin blokları mBlock'takiyle birebir aynı görün
 - **Denenen**: 52 dosyanın hepsi mBlock'ta dosyadan açıldı, blok sayısı tuttu; bir proje gömülü mBlock'ta indirilip açıldı. **Denenmeyen**: gerçek robota
   bağlanma ve yükleme (çerçeveye `serial` izni verildi, olmazsa "Yeni sekmede aç" düğmesi var).
 - **Hak**: blok tasarımı ve adlar Makeblock'undur; `lisanslar.html#mblock` bunu yazar. Üreticinin program kodu depoda yoktur.
+
+### 6.54 Öğrenci talepleri (`talepler.html`, `js/talep.js`, `js/site.js` `daTalep…`, 2026-12-26)
+
+Fettah'ın isteği: arkadaşla yapılan projeler ve örnek dosya talepleri Mesajlar'dan ayrılsın, kendi sayfası sol menüde olsun; yalnız seçili
+kurumun öğrencileri gelsin, bekleyen talep sayısı düğmenin üzerinde görünsün.
+
+- **Sayfa**: üç kutu (arkadaşla yapılan proje 6.26, ortak projeyi silme 6.26, örnek dosya indirme 6.25). `mesajlar.html`de yalnız yazışma kaldı.
+- **Kurum**: liste işlevleri öğretmenin bütün şubelerini döndürür; `daTalepSuz` seçili kurumun şubelerine indirir ("Tüm kurumlarım"da hepsi). Bu bir
+  görünüm süzmesidir: talepler zaten öğretmenin kendi öğrencileridir, kimin yanıtlayacağına veritabanı karar verir. "Son yanıtladıkların" sunucudan
+  bütün kurumlar için en çok 40 satır gelir, sonra süzülür.
+- **Sayı**: sol menüdeki düğmede, ana sayfadaki simgede (`yan-talep`, `daTalepYaz`) ve zilde; hepsi seçili kuruma göre. Mesaj sayısına karışmaz.
+  Önce ucuz sayı işlevi sorulur, sıfır değilse ve kurum seçiliyse liste okunup süzülür. 30 saniyede bir, sayfa açıkken 10 saniyede bir yenilenir.
+- **Yeni talep türü** eklemek: `DA_ZIL_ISTEK`'e `liste` alanıyla bir satır, `build_talepler`e kutu, `initTalepler`de sayılan kutu sayısı (3).
+- **Kimde**: öğretmen menüsünde. Yönetim rolünde menüde yoktur; şubesi olan başkan zilden açar, süzme yoktur.
+- **Deneme**: `duman.js` iki kurumlu öğretmenle süzmeyi ve sayıyı, `gercek.js` gerçek girişle izin vermeyi dener.
 
 ## 7. Test yöntemi
 
@@ -2642,6 +2659,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıya alınmadı).
+- **2026-12-26** · Öğrenci talepleri ayrı sayfada (`talepler.html`) ve sol menüde; yalnız seçili kurumun öğrencileri, bekleyen sayısı düğmede (Fettah'ın isteği; 6.54, SQL yok).
 - **2026-12-26** · Dijital Dünya 1-10 ve 13, Tasarım 1-10 ve 17-34: 39 Kahoot, Fettah'ın Kahoot hesabında oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). İki derste bağlantısız oturum kalmadı. Gerçek öğretmen girişiyle açılması denenmedi.
 - **2026-12-26** · Herkese açık ders (mBot) öğretmenin sol menüsünde, panelinde ve Derslerim sayfasında da görünür; Derslerim yalnız şubesi olan dersi listelediği için çıkmıyordu (Fettah bildirdi; 6.49, SQL yok).
 - **2026-12-26** · mBot dersi: bloklar gerçek mBlock görüntüsü, 52 `.mblock` dosyası iner, mBlock sitenin içinde açılır; her oturuma hatırla, tahmin et, hatayı bul ve

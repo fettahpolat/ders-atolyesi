@@ -126,6 +126,13 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     await ogt.goto(SITE + 'panel.html?rolsec=1'); await ogt.waitForTimeout(1500);
     await ogt.goto(SITE + 'mesajlar.html?ogr=' + id); await ogt.waitForTimeout(3000);
     olmali((await ogt.evaluate(() => document.body.innerText)).includes('Robot deneme mesajı'), 'öğretmen öğrencinin mesajını okuyor');
+    // Öğrenci talepleri (6.54): istek kendi sayfasında görünür, menüde sayısı durur, izin verilince ikisi de değişir.
+    const izin = sql(`insert into ornek_izinleri(ogrenci_id, oturum_id) select '${id}', id from oturumlar where kod='robotik-6' returning id`).split('\n')[0];
+    const say = () => ogt.evaluate(() => { const e = document.querySelector('#yan-talep .yan-say'); return e ? (e.hidden ? '' : e.textContent) : 'yok'; });
+    ogt.hata = []; await ogt.goto(SITE + 'talepler.html'); await ogt.waitForTimeout(3000);
+    olmali((await say()) === '1' && (await ogt.evaluate(() => document.querySelector('main').innerText)).includes('Çınar Deneme'), 'öğretmen talebi kendi sayfasında, sayısını menüde görüyor');
+    await ogt.click('#ornek-istek [data-izin="1"]'); await ogt.waitForTimeout(2000);
+    olmali((await say()) === '' && sql(`select durum from ornek_izinleri where id='${izin}'`) === 'izinli' && !ogt.hata.length, 'öğretmen izin verince talep kapanıyor ' + ogt.hata.join(' '));
   }
   // Öğretmen ve öğrenci iki ayrı girişle karşılıklı satranç oynar (6.44); öğrenci bir kez kopar, bir kez oturumu bitip yeniden girer.
   if (ogt) try {
