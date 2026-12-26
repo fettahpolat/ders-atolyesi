@@ -5,7 +5,7 @@
 function ycUygunlar(B, sinif, bugun) {
   var g = bugun || yrBugun(), o = { dogum_tarihi: B.dogum_tarihi, okul_sinifi: B.okul_sinifi || sinif || null };
   return YR_KATALOG.filter(function (y) {
-    if (y.uygun !== 'evet' && y.uygun !== 'sart') return false;
+    if (y.uygun !== 'evet' && y.uygun !== 'sart' && y.uygun !== 'lise') return false; // lise olanı sınıf kuralı yalnız lise öğrencisine düşürür
     if ((B.secim || {})[y.kod] === 'gizle') return false;
     y._d = yrDurum(y, g); y._u = yrUygunMu(y, o, g);
     return ['acik', 'acilacak', 'bekleniyor', 'belirsiz'].indexOf(y._d.k) >= 0 && y._u && (y._u.k === 'evet' || y._u.k === 'belki');
@@ -24,7 +24,7 @@ function ycGorulen(kim, yaz) {
 function initYarismalarim() {
   var kok = document.getElementById('yc'), yuk = document.getElementById('yc-yuk'), hx = daHx, BUGUN = yrBugun();
   var gor = daGorunum(), tok = '', kim = '', sb, B, L = [], GORULEN = null, msjAcik = true;
-  var S = { k: '', alan: '', sinif: 0, hata: '', not: '', gonder: false, sorNot: '', f: { neden: '', kiminle: '', aile: false, okudum: false } };
+  var S = { k: '', alan: '', hepsi: false, sinif: 0, hata: '', not: '', gonder: false, sorNot: '', f: { neden: '', kiminle: '', aile: false, okudum: false } };
   var ISTEK = { bekliyor: ['Öğretmenin bakacak', 'bek'], onay: ['Kabul edildi', 'ok'], olmaz: ['Bu sefer olmadı', ''] };
   var IPUCU = ['Bu konuyu seviyorum', 'Yeni bir şey öğrenmek istiyorum', 'Arkadaşlarımla takım olmak istiyorum', 'Daha önce benzer bir proje yaptım'];
 
@@ -111,8 +111,10 @@ function initYarismalarim() {
     if (Object.keys(al).length > 1) h += '<div class="yc-alan" role="group" aria-label="Alan">' + [''].concat(Object.keys(al).sort(function (a, b) { return a.localeCompare(b, 'tr'); })).map(function (a) {
       return '<button type="button" class="btn' + (a === S.alan ? ' primary' : '') + '" data-alan="' + hx(a) + '" aria-pressed="' + (a === S.alan) + '">' + hx(a || 'Hepsi') + ' ' + (a ? al[a] : L.length) + '</button>'; }).join('') + '</div>';
     var l = L.filter(function (y) { return !S.alan || y.alan === S.alan; }), a = l.filter(function (y) { return y._d.k === 'acik'; }), s = l.filter(function (y) { return y._d.k !== 'acik'; });
-    if (a.length) h += '<h2 class="yc-b">Başvurusu açık</h2><div class="yc-kartlar">' + a.map(kart).join('') + '</div>';
-    if (s.length) h += '<h2 class="yc-b">Yakında</h2><p class="note">Tarihi belli olmayanlara da istek gönderebilirsin. Öğretmenin seni hazırlığa alabilir.</p><div class="yc-kartlar">' + s.map(kart).join('') + '</div>';
+    /* Liste uzun: önce günü en yakın 12 yarışma, gerisi düğmeyle; tarihi belli olmayanlar kapalı bölümde */
+    var ilk = S.hepsi ? a : a.slice(0, 12);
+    if (a.length) h += '<h2 class="yc-b">Başvurusu açık</h2><div class="yc-kartlar">' + ilk.map(kart).join('') + '</div>' + (a.length > ilk.length ? '<p class="yc-daha"><button type="button" class="btn" data-a="hepsi">' + (a.length - ilk.length) + ' yarışma daha göster</button></p>' : '');
+    if (s.length) h += '<details class="yc-yakin"' + (a.length ? '' : ' open') + '><summary>Yakında açılacak ' + s.length + ' yarışma</summary><p class="note">Tarihi belli olmayanlara da istek gönderebilirsin. Öğretmenin seni hazırlığa alabilir.</p><div class="yc-kartlar">' + s.map(kart).join('') + '</div></details>';
     return h + (l.length ? '' : '<section class="pkart"><p class="pbos">Şu an yaşına ve sınıfına uyan açık yarışma yok. Yenileri çıkınca burada göreceksin.</p></section>');
   }
 
@@ -183,7 +185,8 @@ function initYarismalarim() {
   kok.addEventListener('click', function (e) {
     var b = e.target.closest('button, a[data-git]'); if (!b || b.disabled) return; var d = b.dataset;
     if (d.git) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); git(d.git); }
-    else if (d.alan != null) { S.alan = d.alan; ciz(); }
+    else if (d.alan != null) { S.alan = d.alan; S.hepsi = false; ciz(); }
+    else if (d.a === 'hepsi') { S.hepsi = true; ciz(); var y13 = kok.querySelectorAll('.yc-kart')[12]; if (y13) y13.focus(); }
     else if (d.a === 'geri') git('');
     else if (d.a === 'iste') document.getElementById('yc-iste').scrollIntoView({ behavior: 'smooth' });
     else if (d.ipucu) { var n = document.getElementById('yc-neden'); if (n.value.indexOf(d.ipucu) < 0) n.value = (n.value.trim() ? n.value.trim().replace(/[.!?]?$/, '. ') : '') + d.ipucu + '. '; n.focus(); }

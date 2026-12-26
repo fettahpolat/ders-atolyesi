@@ -11,6 +11,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Kayıt, grup, devam, sınav sayısı** başka sayfada gerekiyorsa `js/idari.js` `daIdariOzet` kullanılır; hesap yeniden yazılmaz. Öğretmenlerin çoğunun site hesabı yoktur: `idari_gruplar` bütün zümreyi, `subeler` yalnız siteyi kullananları gösterir. Ekranda hangisi olduğu yazılır.
 - **Panelden eklenen ders** (`ozel…`) `DA_DERS_KURUM`'da yoktur, türü yalnız veritabanındadır. Ders listeleyen yeni yerde `daDersAcik` kullan ve listeyi `daKurumGetir` bittikten sonra çiz; denemeye bu dersi de ekle (`kisiler.sql`'de yoktur).
 - **Boş durum**: onay bekleyen kişiye "kurumunu seç" denmesi gibi yanlış yönlendirmeler çıkıyor. "Yok", "bekliyor" ve "yetkin yok" durumlarını ayrı yaz.
+- **Yarışma kataloğunu tararken**: yılı sayfadan doğrula (düzenleyen eski sezonun sayfasını yayında tutar), adı kısaltılmış yarışmayı da ara (Fettah'ın "root"u Rokodemi'nin ROOT turnuvasıydı). Final kaydı gibi yalnız geçenleri ilgilendiren günü `son` değil `tes` yaz.
 - **Yarışma kataloğuna satır** eklenince öğrenciler de görür: `js/yarisma-cocuk.js`'e çocuk diliyle anlatımı yaz. Düzenleyenin sayfasında olmayanı (ödül, dil, ücret) kesin gibi yazma.
 - **Öğrenci okumayan yeni personel sayfası**: `yrTemel(...).basla(is, true)` girişi, onay durumunu ve mesajı hazır verir (`js/egitim.js` örnek).
 
@@ -55,6 +56,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 ## Yayın
 
 - Birleştikten sonra dosyaların bir kısmı yeni, bir kısmı eski gelebilir. Yayın sürüyordur; bekle ve hepsini yeniden karşılaştır.
+- Main ile çakışan PR'da otomatik deneme hiç başlamaz, eski sonuç kalır. Yeni gönderimde koşu görünmüyorsa önce main'i birleştir.
 - Aynı anda birkaç oturum çalışır; SQL numarası ve MIMARI bölüm numarası çakışabilir. Birleştirmeden hemen önce yeniden bak; canlıda uygulanmış SQL adlarına da (`list_migrations`), çünkü başka oturum dosyasını PR birleşmeden uygulamış olabilir.
 
 ## Dışarıdan içerik
@@ -72,11 +74,12 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Menüye eklenen bağlantı ana sayfada simge olarak kendiliğinden çıkar (`DA_YAN.model`, 6.50); simgeyi `DA_IKON`'a ekle, emoji kullanma.
 - Telefonda altta sabit duran yeni kutu alt çubuğun altında kalır: `.dok-var :is(…)` listesine ekle.
 
-- WebGL'li sayfa (PolatCraft, 6.58) robotta yazılımla çizilir, yavaştır: `tarayici.js` ve `gercek.js` bunun için `swiftshader` ile açılır; hız ölçüsü sayılmaz. Ekran görüntüsünde süre sınırını uzat.
+- WebGL'li sayfa (PolatCraft, 6.58) robotta yazılımla çizilir, yavaştır: `tarayici.js` ve `gercek.js` bunun için `swiftshader` ile açılır; hız ölçüsü sayılmaz. Scratch ve mBlock ekranı da bu yüzden ağırlaşır; ekran görüntüsünün süre sınırı 30 saniyedir (7 saniye yetmedi).
 - Çok kişinin sürekli veri yolladığı iş Realtime ile yapılmaz (ücretsizde saniyede 100 mesaj, her alıcı ayrı sayılır); saniyede tek toplu RPC yeter (6.58).
 
 ## Araştırma
 
+- FIRST/LEGO yarışma belgeleri `curl` ile inmez (adres kapalı), WebFetch ile okunur; çizim ve yerleşim metne gelmez. Görev puanını iki belgeden (kural kitabı ve güncellemeler) karşılaştır.
 - **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.
 - BTK Akademi ve Turkcell sayfaları `curl` ile boş gelir, Playwright ile okunur. Udemy ve IIENSTITU otomatik erişimi engeller; aşmaya çalışma, arama sonucunu kullan ve bunu söyle.
 

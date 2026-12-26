@@ -2,7 +2,7 @@
    ve gizleme seçimi ile kurduğu takım bağı veritabanından (52) gelir. 52 canlı değilse takvim yine açılır, düğmeler çıkmaz. */
 function initYarismaTakvimi() {
   var T = yrTemel('Yarışma takvimi', 'yt', 'yarisma-takvimi.html'), hx = T.hx, BUGUN = yrBugun();
-  var UYGUN = { evet: ['Girebiliriz', 'ok'], sart: ['Şartı var', 'bek'], malzeme: ['Malzeme gerekir', 'mlz'], teyit: ['Önce sorulmalı', ''], kapali: ['Bize kapalı', 'red'] };
+  var UYGUN = { evet: ['Girebiliriz', 'ok'], sart: ['Şartı var', 'bek'], malzeme: ['Malzeme gerekir', 'mlz'], teyit: ['Önce sorulmalı', ''], lise: ['Lise için', ''], kapali: ['Bize kapalı', 'red'] };
   var DURUM = { acik: 'Başvuru açık', acilacak: 'Yakında açılıyor', kapandi: 'Kayıt bitti', sezon: 'Sezon sürüyor', bekleniyor: 'Duyuru bekleniyor', belirsiz: 'Başvurusu net değil', bitti: 'Bu sezon bitti' };
   var TUR = { son: 'Son başvuru', tes: 'Teslim', bas: 'Açılış', gun: 'Yarışma günü' };
   var KAYNAK = { resmi: 'Düzenleyenin sayfasından', kismen: 'Bir kısmı doğrulandı', ikincil: 'Resmî sayfadan doğrulanamadı' };
@@ -96,11 +96,11 @@ function initYarismaTakvimi() {
       if (S.ek === 'takip' && t !== 'takip') return false;
       if (S.ek === 'bedava' && !y.bedava) return false;
       if (S.ek === 'yeni' && !y.yeni) return false;
-      if (S.uygun === 'bizim' ? y.uygun !== 'evet' && y.uygun !== 'sart' && t !== 'takip' : S.uygun && y.uygun !== S.uygun) return false;
+      if (S.uygun === 'bizim' ? y.uygun !== 'evet' && y.uygun !== 'sart' && t !== 'takip' && !(S.kademe === 'l' && y.uygun === 'lise') : S.uygun && y.uygun !== S.uygun) return false;
       if (S.kademe && (y.kademe || '').indexOf(S.kademe) < 0) return false;
       if (S.alan && y.alan !== S.alan) return false;
       if (S.durum && y._d.k !== S.durum) return false;
-      return !q || duz([y.ad, y.duzenleyen, y.alan, y.yer, y.kategori].join(' ')).indexOf(q) >= 0;
+      return !q || duz([y.ad, y.duzenleyen, y.alan, y.yer, y.kategori, y.kod].join(' ')).indexOf(q) >= 0;
     });
   }
   function olaylar(l) {
@@ -112,9 +112,9 @@ function initYarismaTakvimi() {
   function kalan(t) { var n = yrGunFark(t, BUGUN); return n < 0 ? 'geçti' : n === 0 ? 'bugün' : n === 1 ? 'yarın' : n + ' gün kaldı'; }
   function bitmis(y) { return y._d.k === 'kapandi' || y._d.k === 'bitti'; }
   /* Kaydı biten yarışmada "Girebiliriz" yazmak yanıltır */
-  function uygunR(y) { if (bitmis(y) && y.uygun !== 'kapali' && y.uygun !== 'malzeme') return '<span class="rozet">Gelecek sezon</span>'; return '<span class="rozet ' + UYGUN[y.uygun][1] + '">' + UYGUN[y.uygun][0] + '</span>'; }
+  function uygunR(y) { if (bitmis(y) && y.uygun !== 'kapali' && y.uygun !== 'malzeme' && y.uygun !== 'lise') return '<span class="rozet">Gelecek sezon</span>'; return '<span class="rozet ' + UYGUN[y.uygun][1] + '">' + UYGUN[y.uygun][0] + '</span>'; }
   function durumAd(y) { return DURUM[y._d.k] + (y._d.k === 'acik' && !y._d.son ? ', son gün yazmıyor' : ''); }
-  function sinifR(y) { return { io: 'İlkokul ve ortaokul', i: 'İlkokul', o: 'Ortaokul' }[y.kademe] || ''; }
+  function sinifR(y) { var l = [['i', 'ilkokul'], ['o', 'ortaokul'], ['l', 'lise']].filter(function (x) { return (y.kademe || '').indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; }), a = l.length > 1 ? l.slice(0, -1).join(', ') + ' ve ' + l[l.length - 1] : l[0] || ''; return a && a.charAt(0).toLocaleUpperCase('tr') + a.slice(1); }
 
   function ciz() {
     var y = bul(S.k);
@@ -135,7 +135,7 @@ function initYarismaTakvimi() {
       '<section class="pkart"><div class="yt-kip" role="group" aria-label="Görünüm">' + Object.keys(KIP).map(function (k) { return '<button type="button" class="btn' + (S.kip === k ? ' primary' : '') + '" data-kip="' + k + '" aria-pressed="' + (S.kip === k) + '">' + KIP[k] + '</button>'; }).join('') + '</div>' +
       '<div class="yr-suz yt-suz"><label>Ara<input type="text" data-s="q" value="' + hx(S.q) + '" placeholder="Yarışma, kurum, alan" autocomplete="off"></label>' +
       sec('uygun', 'Bize uygun mu?', [['bizim', 'Evet ya da şartlı'], ['', 'Hepsi']].concat(Object.keys(UYGUN).map(function (k) { return [k, 'Yalnız: ' + UYGUN[k][0].toLocaleLowerCase('tr')]; }))) +
-      sec('kademe', 'Kademe', [['', 'Hepsi'], ['i', 'İlkokul'], ['o', 'Ortaokul']]) +
+      sec('kademe', 'Kademe', [['', 'Hepsi'], ['i', 'İlkokul'], ['o', 'Ortaokul'], ['l', 'Lise']]) +
       sec('alan', 'Alan', [['', 'Hepsi']].concat(Object.keys(alan).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (a) { return [a, a]; }))) +
       sec('durum', 'Durum', [['', 'Hepsi']].concat(Object.keys(DURUM).map(function (k) { return [k, DURUM[k]]; }))) +
       sec('ek', 'Göster', [['', 'Hepsi'], ['bedava', 'Ücretsiz olanlar'], ['yeni', 'Yeni eklenenler']].concat(veri ? [['takip', 'Takip ettiklerim'], ['gizli', 'Gizlediklerim']] : [])) + '</div></section><div id="yt-govde"></div>';

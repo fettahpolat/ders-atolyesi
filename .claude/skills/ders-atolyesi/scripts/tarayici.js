@@ -30,6 +30,6 @@ fs.mkdirSync(CIKTI,{recursive:true});
   }else if(rol)await c.addInitScript(n=>{if(origin==='null')return;localStorage.setItem('da_ogr_token','jeton'+n);localStorage.setItem('da_ogr_bas',String(Date.now()))},rol);
   return p}
  const git=async(p,y,ms)=>{await p.goto('http://localhost:'+(process.env.PORT||8175)+'/'+y);await p.waitForTimeout(ms||2200)},t=(p,x)=>p.waitForTimeout(x||1100),m=(p,x,n)=>p.$eval(x,e=>e.innerText.replace(/\s*\n+\s*/g,' / ')).then(s=>s.slice(0,n||400)).catch(()=>'-'),
-  tas=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),foto=(p,n)=>p.screenshot({path:path.join(CIKTI,n+'.png'),fullPage:true});
+  tas=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),foto=(p,n)=>p.screenshot({path:path.join(CIKTI,n+'.png'),fullPage:true,timeout:30000});
  await require(path.resolve(process.argv[2]))({ac,git,t,m,tas,foto,sql});
  clearTimeout(S0);await b.close();process.exit()})().catch(e=>{console.log('KOPTU',e.message.slice(0,500));process.exit(1)});

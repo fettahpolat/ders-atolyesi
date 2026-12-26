@@ -2258,6 +2258,28 @@ audio.ses-cal{display:block;width:240px;max-width:100%;height:40px;margin:4px 0}
 .arama audio{display:none}
 .ark-ust{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:8px}
 .msj-bildir{font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer}
+/* Öğrencinin sohbet grupları (6.55) */
+.grp-bas{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.grp-bas .btn{min-height:44px}
+.grp-davet{border:1px solid #e9c46a;background:#fff9e8;border-radius:10px;padding:10px;font-size:15px;overflow-wrap:anywhere}
+.grp-davet small{display:block;margin:2px 0 8px;color:var(--ink2)}
+.grp-davet div{display:flex;flex-wrap:wrap;gap:8px}
+.grp-davet .btn,.grp-form .btn,.grp-uyeler .btn{min-height:44px}
+.grp-kim{display:block;font-size:13px;color:var(--ink2)}
+.grp-form>label{display:block;font-weight:600;margin-bottom:4px}
+.grp-form input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px}
+.grp-sec{border:0;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:6px}
+.grp-sec legend{font-weight:600;margin-bottom:6px;padding:0}
+.grp-sec label{display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:8px 12px;border:1px solid var(--line2);border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
+.grp-sec label:has(:checked){border-color:#0b4f8c;background:#f0f6fd}
+.grp-sec input{width:20px;height:20px;flex:none;margin:0}
+.grp-sec span{min-width:0}
+.grp-uyeler{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.grp-ust{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grp-uyeler .cv-nokta{margin-right:8px}
+.grp-uyeler ul{flex:1 1 220px;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
+.grp-uyeler .bekler{color:var(--mut)}
+section.msj-kutu .msj-form textarea{border:1px solid var(--line2);background:#fff;padding:10px 12px;min-height:60px}
 .msj-mik{border:0;background:none;font-size:20px;min-width:40px}
 .yon-izinler{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .yon-izin{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line2);border-radius:10px;cursor:pointer}
@@ -2429,7 +2451,7 @@ a.yr-kart{text-decoration:none}
 .yc-yol li::before{content:counter(y);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--marka);color:#fff;font-weight:800;display:grid;place-items:center}
 .yc-istek{list-style:none;margin:8px 0 0;padding:0}.yc-istek li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line)}.yc-istek li:first-child{border-top:0}.yc-istek a{font-weight:700;display:inline-flex;align-items:center;min-height:44px}.yc-istek p{flex-basis:100%;margin:0;color:var(--ink2)}
 .yc-alan{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.yc-alan .btn{min-height:44px}
-.yc-b{margin:24px 0 10px}.yc-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.yc-b{margin:24px 0 10px}.yc-daha{margin:16px 0 0;text-align:center}.yc-daha .btn{min-height:44px}.yc-yakin{margin-top:24px}.yc-yakin summary{cursor:pointer;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center}.yc-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .yc-kart{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink2);text-decoration:none;font-size:15.5px;overflow-wrap:anywhere}
 .yc-kart:hover,.yc-kart:focus-visible{border-color:var(--marka)}.yc-kart b{font-size:19px;color:var(--ink);line-height:1.25}.yc-kart small{margin-top:auto;padding-top:4px;font-size:14.5px;font-weight:700;color:var(--marka)}
 .yc-kart small.acil,.yc-gun.acil{color:#b3261e}.rozet.yc-yeni{background:#5b2ea6;color:#fff}

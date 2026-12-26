@@ -78,7 +78,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     await Promise.all((roller.length ? roller : ['']).map(async r => {
       const q = r ? await ac(rol, durum) : p;
       if (r) { await q.goto(SITE + 'panel.html?rolsec=1'); await q.click(`.rol-kart[data-rol="${r}"]`); await q.waitForTimeout(2500); }
-      await q.screenshot({ path: path.join(CIKTI, dosya(`giris-${rol}-${r || 'tek'}`) + '.png') });
+      await q.screenshot({ path: path.join(CIKTI, dosya(`giris-${rol}-${r || 'tek'}`) + '.png'), timeout: 30000 });
       const l = await menu(q); if (!l.length) olmali(false, `${rol} ${r}: sol menü boş`);
       if (rol === 'kurum_yoneticisi') olmali(!l.includes('sinif.html') && l.includes('rapor.html'), 'tek rolü yönetim olan kişi yönetim menüsünü görüyor');
       for (const a of l) await bak(q, a, (r ? r + ' rolü · ' : '') + a);
@@ -152,6 +152,20 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(!ogt.hata.length && !c.hata.length, 'satranç: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
     await c.context().close();
   } catch (e) { olmali(false, 'satranç yarım kaldı: ' + e.message.split('\n')[0]); }
+  // İki öğrenci gerçek girişle grup kurar, yazışır; öğretmen kapatır (6.55)
+  if (ogt) try {
+    const gir = async i => {
+      const c = await ac('öğrenci ' + i);
+      await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
+      await c.click(`.og-pick >> nth=${i - 1}`); await c.fill('#og-pin', sql(`select pin from ogrenciler where etiket='Ö0${i}'`)); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500);
+      return c;
+    };
+    const [ku, da] = [await gir(1), await gir(2)]; ogt.hata = []; ku.hata = []; da.hata = [];
+    await require('./sohbet-grup.js')({ kuran: ku, davetli: da, ogt, ad: 'İpek Örnek', olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(1500); },
+      foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, 'giris-' + ad + '.png'), fullPage: true }), tas: p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth) });
+    olmali(![...ogt.hata, ...ku.hata, ...da.hata].length, 'sohbet grubu: ekranlarda hata yok ' + [...ogt.hata, ...ku.hata, ...da.hata].slice(0, 3).join(' | '));
+    await ku.context().close(); await da.context().close();
+  } catch (e) { olmali(false, 'sohbet grubu yarım kaldı: ' + e.message.split('\n')[0]); }
   // PolatCraft: aynı sınıf dünyasında iki ayrı giriş (6.58); öğrenci bir kez kopar, koparken yaptığı bağlantı gelince gider.
   if (ogt) try {
     const c = await ac('öğrenci');
