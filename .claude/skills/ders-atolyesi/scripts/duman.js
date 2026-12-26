@@ -122,6 +122,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
       await require('./satranc.js')({ ogt: o, ogr: c, ad: 'Çınar Deneme', git: (q, y) => git(q, y, 1800), olmali: bek, foto: ucuncu });
     } catch (e) { kusur.push('satranç yarım kaldı: ' + e.message.split('\n')[0]); }
     for (const x of [o, c, u]) await x.context().close();
+  }
   // Öğrenci talepleri (6.54): kendi sayfasında; yalnız seçili kurumun öğrencileri, menüdeki sayı da öyle. Öğretmene ikinci kurum eklenir, en sonda çalışır.
   {
     const [e] = await sql(`set session_replication_role=replica;
