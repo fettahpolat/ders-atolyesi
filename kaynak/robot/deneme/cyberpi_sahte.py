@@ -45,16 +45,7 @@ def kur(D, ag=None):
     def is_color(color="white", ch="any", index=1):
         assert color in ("red", "yellow", "green", "cyan", "blue", "purple", "white", "black"); isle(0.002)
         return any(D.goz_renk(YAN[c]) == color for c in _ch(ch))
-    D.son_sapma = 0
-    def get_offset_track(index=1):
-        """Artı: sensör çizginin sağında (belge: -100 çizginin solunda)."""
-        isle(0.002); top = n = 0
-        for i in range(-30, 31):
-            yan = i / 10
-            if D.siyah(*D.nokta(yan)): top += yan; n += 1
-        if n: D.son_sapma = max(-100, min(100, top / n / 3 * 100))
-        else: D.son_sapma = 100 if D.son_sapma > 0 else -100
-        return int(D.son_sapma)
+    get_offset_track = lambda index=1: D.sapma()
     cy.quad_rgb_sensor = ns(is_line=is_line, is_color=is_color, get_offset_track=get_offset_track)
     cy.get_bri = lambda: int(D.isik(D.t))
 

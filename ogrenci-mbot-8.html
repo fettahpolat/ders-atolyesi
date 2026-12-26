@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=5837ead2">
-<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
 </head>
 <body class="boardpage">
 <div class="board student" style="--ac:#0f766e;--acs:#ccfbf1">
@@ -17,7 +17,7 @@
     <a class="bx" href="mbot-8.html">&larr; Oturum sayfası</a>
     <span class="btitle">Proje: Duygu Robotu</span>
     <span class="bnav">
-      <span id="cnt">1 / 14</span>
+      <span id="cnt">1 / 16</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -30,7 +30,7 @@
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 12</span>
+  <span class="sno">Adım 1 / 14</span>
   <h2>Bugünkü proje</h2>
   <p class="slead">Robotun üç hâli var: uykulu, neşeli, kızgın. Düğmeye bastıkça huyu değişiyor. Her hâlin ışığı ve hareketi başka.</p>
   <button class="say" type="button" data-tts="1">
@@ -38,7 +38,7 @@
   <div class="sart"><svg viewBox="0 0 640 320" role="img" aria-label="Düğmeye basınca uykulu, neşeli, kızgın"><circle cx="110" cy="105" r="52" fill="#bfdbfe" stroke="#111" stroke-width="5"/><path d="M 88 92 h 16 M 116 92 h 16 M 96 122 h 28" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><text x="110" y="192" text-anchor="middle" font-size="22" font-weight="700" fill="#111">uykulu</text><circle cx="320" cy="105" r="52" fill="#bbf7d0" stroke="#111" stroke-width="5"/><path d="M 300 90 v 6 M 340 90 v 6 M 300 116 q 20 20 40 0" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><text x="320" y="192" text-anchor="middle" font-size="22" font-weight="700" fill="#111">neşeli</text><circle cx="530" cy="105" r="52" fill="#fecaca" stroke="#111" stroke-width="5"/><path d="M 502 82 l 18 10 M 558 82 l -18 10 M 512 126 q 18 -16 36 0" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><text x="530" y="192" text-anchor="middle" font-size="22" font-weight="700" fill="#111">kızgın</text><line x1="175" y1="105" x2="248" y2="105" stroke="#0f766e" stroke-width="6"/><path d="M 263 105 L 236 115 L 236 95 z" fill="#0f766e"/><line x1="385" y1="105" x2="458" y2="105" stroke="#0f766e" stroke-width="6"/><path d="M 473 105 L 446 115 L 446 95 z" fill="#0f766e"/><path d="M 530 210 V 262 H 110 V 215" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 11"/><text x="320" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#0f766e">düğmeye her basışta bir sonraki</text></svg></div>
   <p class="sstuck"><b>Düşün:</b> Yüzü olmayan bir robot mutlu olduğunu nasıl anlatır?</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 12</span>
+  <span class="sno">Adım 2 / 14</span>
   <h2>Değişken: robotun hafızası</h2>
   <p class="slead">Değişken, içinde bir değer duran etiketli kutudur. Robot hangi hâlde olduğunu orada saklar.</p>
   <button class="say" type="button" data-tts="1">
@@ -46,7 +46,7 @@
   <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="mod değişkeni"><g class="p"><g transform="translate(17.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="20" width="76" height="64" rx="4" fill="none"/><path d="M 12 42 h 76" fill="none"/></g><text x="59" y="142" text-anchor="middle" font-size="17" fill="#111">0</text><path d="M 104 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 118 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(134.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="20" width="76" height="64" rx="4" fill="none"/><path d="M 12 42 h 76" fill="none"/></g><text x="176" y="142" text-anchor="middle" font-size="17" fill="#111">1</text><path d="M 222 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 236 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(252.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="20" width="76" height="64" rx="4" fill="none"/><path d="M 12 42 h 76" fill="none"/></g><text x="294" y="142" text-anchor="middle" font-size="17" fill="#111">2</text><path d="M 340 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 354 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(369.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="20" width="76" height="64" rx="4" fill="none"/><path d="M 12 42 h 76" fill="none"/></g><text x="411" y="142" text-anchor="middle" font-size="17" fill="#111">0</text></g></svg></div>
   <p class="sstuck"><b>Sence?</b> mod 2 iken bir kez daha basarsak ne olmalı?</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 12</span>
+  <span class="sno">Adım 3 / 14</span>
   <h2>Bir basış bir kez sayılsın</h2>
   <p class="slead">Bilgisayar çok hızlıdır: parmağın düğmedeyken yüz kez bakabilir. Parmak kalkana kadar beklersek bir kez sayar.</p>
   <button class="say" type="button" data-tts="1">
@@ -54,7 +54,7 @@
   <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Basış"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 92 v -32 M 38 88 v -36 a 12 12 0 0 1 24 0 v 34 M 26 80 v -28 a 24 24 0 0 1 48 0 v 28 M 14 66 v -16 a 36 36 0 0 1 72 0 v 16" fill="none" stroke="#0e7490"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">bas</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8" width="68" height="84" rx="4" fill="none"/><path d="M 26 28 l 5 6 l 9 -12 M 26 52 l 5 6 l 9 -12 M 26 76 l 5 6 l 9 -12" fill="none" stroke="#16a34a"/><path d="M 52 28 h 22 M 52 52 h 22 M 52 76 h 22" fill="none"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">bir say</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40" fill="none"/><path d="M 50 24 v 26 l 18 12" fill="none"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">bırakılsın</text></g></svg></div>
   <p class="sstuck"><b>Sence?</b> Asansör düğmesi uzun basınca neden kat atlamaz?</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 12</span>
+  <span class="sno">Adım 4 / 14</span>
   <h2>Hazırlan</h2>
   <p class="slead">Boş zemin.</p>
   <button class="say" type="button" data-tts="1">
@@ -62,7 +62,7 @@
   <ul class="rb-liste"><li>Robot</li><li>Renkli karton, bant: robotuna yüz yap</li></ul>
   <p class="sstuck"><b>Güvenlik:</b> Karton parçaları tekere ve sensörlere değmesin.</p>
 </section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 12</span>
+  <span class="sno">Adım 5 / 14</span>
   <h2>Modu say</h2>
   <p class="slead">mod değişkenini oluştur, düğmeye basınca bir artır.</p>
   <button class="say" type="button" data-tts="1">
@@ -70,7 +70,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> mBot2'de A düğmesini kullan.</p>
 </section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 12</span>
+  <span class="sno">Adım 6 / 14</span>
   <h2>Başa döndür</h2>
   <p class="slead">mod 2'yi geçince 0 yap.</p>
   <button class="say" type="button" data-tts="1">
@@ -78,7 +78,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> 'mod &gt; 2 ise 0 yap' artırmadan hemen sonra gelsin.</p>
 </section><section class="sstep" data-i="7">
-  <span class="sno">Adım 7 / 12</span>
+  <span class="sno">Adım 7 / 14</span>
   <h2>Üç hâli yaz</h2>
   <p class="slead">Her mod için ışık ve hareket seç.</p>
   <button class="say" type="button" data-tts="1">
@@ -86,7 +86,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Önce yalnız ışıkla dene, sonra hareketi ekle.</p>
 </section><section class="sstep" data-i="8">
-  <span class="sno">Adım 8 / 12</span>
+  <span class="sno">Adım 8 / 14</span>
   <h2>Yüzünü yap</h2>
   <p class="slead">Kartondan yüz ya da kostüm ekle.</p>
   <button class="say" type="button" data-tts="1">
@@ -94,7 +94,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Uzaklık sensörünün önünü kapatma.</p>
 </section><section class="sstep" data-i="9">
-  <span class="sno">Adım 9 / 12</span>
+  <span class="sno">Adım 9 / 14</span>
   <h2>Tahmin oyunu</h2>
   <p class="slead">Başka takım robotuna baksın, hangi duygu olduğunu söylesin.</p>
   <button class="say" type="button" data-tts="1">
@@ -102,15 +102,23 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Bilemezlerse ışığı ya da hareketi değiştir.</p>
 </section><section class="sstep" data-i="10">
-  <span class="sno">Adım 10 / 12</span>
+  <span class="sno">Adım 10 / 14</span>
+  <h2>Tahmin et</h2>
+  <p class="slead">Düğmeye dört kez basarsan robot hangi duyguda olur?</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>İpucu:</b> Yanlış tahmin sorun değil. Yaz, çalıştırınca karşılaştır.</p>
+</section><section class="sstep" data-i="11">
+  <span class="sno">Adım 11 / 14</span>
   <h2>Kod: Duygu robotu</h2>
-  <p class="slead">Robotunu seç, kodu incele. İstersen kopyala.</p>
+  <p class="slead">Robotunu seç, kodu incele. Dosyayı indirip mBlock'ta açabilirsin.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart-code sart-robot"><div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
-      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-variables">mod, <span class="sb-val">0</span> yap</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-variables">mod, <span class="sb-val">1</span> değiştir</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">mod</span> &gt; <span class="sb-val">2</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-variables">mod, <span class="sb-val">0</span> yap</div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-sound"><span class="sb-val">600</span> Hz sesi <span class="sb-val">0.1</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-op">kart düğmesine basıldı mı? değil</span> olana kadar bekle</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">mod</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">koyu mavi</span> olsun</div><div class="sb-blk sb-motion">dur</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">mod</span> = <span class="sb-val">1</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-motion">sağa dön, güç %<span class="sb-val">45</span>, süre <span class="sb-val">0.15</span> saniye</div><div class="sb-blk sb-motion">sola dön, güç %<span class="sb-val">45</span>, süre <span class="sb-val">0.15</span> saniye</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">mod</span> = <span class="sb-val">2</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">kırmızı</span> olsun</div><div class="sb-blk sb-motion">ileri git, güç %<span class="sb-val">50</span>, süre <span class="sb-val">0.1</span> saniye</div><div class="sb-blk sb-motion">geri git, güç %<span class="sb-val">50</span>, süre <span class="sb-val">0.1</span> saniye</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot-0" data-dosya="oturum-08.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot-0">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st10-mbot-0">#include &lt;MeMCore.h&gt;
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-08.svg" width="743" height="1212" style="--en:594px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-08.mblock" download="mbot-oturum-08.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-08">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">mod, 0 yap</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">eğer kart düğmesine basıldı mı? ise</li><li style="--g:2">mod, 1 değiştir</li><li style="--g:2">eğer mod &gt; 2 ise</li><li style="--g:3">mod, 0 yap</li><li style="--g:2">600 Hz sesi 0.1 saniye çal</li><li style="--g:2">kart düğmesine basıldı mı? değil olana kadar bekle</li><li style="--g:1">eğer mod = 0 ise</li><li style="--g:2">LED hepsi rengi koyu mavi olsun</li><li style="--g:2">dur</li><li style="--g:1">eğer mod = 1 ise</li><li style="--g:2">LED hepsi rengi yeşil olsun</li><li style="--g:2">sağa dön, güç %45, süre 0.15 saniye</li><li style="--g:2">sola dön, güç %45, süre 0.15 saniye</li><li style="--g:1">eğer mod = 2 ise</li><li style="--g:2">LED hepsi rengi kırmızı olsun</li><li style="--g:2">ileri git, güç %50, süre 0.1 saniye</li><li style="--g:2">geri git, güç %50, süre 0.1 saniye</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st11-mbot-0" data-dosya="oturum-08.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st11-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st11-mbot-0">#include &lt;MeMCore.h&gt;
 
 MeDCMotor solMotor(M1);
 MeDCMotor sagMotor(M2);
@@ -164,9 +172,9 @@ void loop() {
     delay(100);
   }
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">CyberPi başlayınca</div><div class="sb-blk sb-variables">mod, <span class="sb-val">0</span> yap</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens"><span class="sb-drop">A <em>▾</em></span> düğmesi basılı mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-variables">mod, <span class="sb-val">1</span> değiştir</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">mod</span> &gt; <span class="sb-val">2</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-variables">mod, <span class="sb-val">0</span> yap</div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-sound"><span class="sb-val">600</span> Hz sesi <span class="sb-val">0.1</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-op"><span class="sb-drop">A <em>▾</em></span> düğmesi basılı mı? değil</span> olana kadar bekle</div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-drop">duygunun adı <em>▾</em></span> yaz</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">mod</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">koyu mavi</span> olsun</div><div class="sb-blk sb-motion">encoder motorları durdur <span class="sb-drop">hepsi <em>▾</em></span></div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">mod</span> = <span class="sb-val">1</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-motion"><span class="sb-drop">sağa <em>▾</em></span> <span class="sb-val">50</span> rpm hızla <span class="sb-val">0.15</span> saniye dön</div><div class="sb-blk sb-motion"><span class="sb-drop">sola <em>▾</em></span> <span class="sb-val">50</span> rpm hızla <span class="sb-val">0.15</span> saniye dön</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">mod</span> = <span class="sb-val">2</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">kırmızı</span> olsun</div><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">60</span> rpm hızla <span class="sb-val">0.1</span> saniye git</div><div class="sb-blk sb-motion"><span class="sb-drop">geri <em>▾</em></span> <span class="sb-val">60</span> rpm hızla <span class="sb-val">0.1</span> saniye git</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot2-0" data-dosya="oturum-08.py">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot2-0">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st10-mbot2-0">import cyberpi
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-08.svg" width="722" height="1356" style="--en:578px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-08.mblock" download="mbot2-oturum-08.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-08">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">CyberPi başlayınca</li><li style="--g:0">mod, 0 yap</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">eğer A düğmesi basılı mı? ise</li><li style="--g:2">mod, 1 değiştir</li><li style="--g:2">eğer mod &gt; 2 ise</li><li style="--g:3">mod, 0 yap</li><li style="--g:2">600 Hz sesi 0.1 saniye çal</li><li style="--g:2">A düğmesi basılı mı? değil olana kadar bekle</li><li style="--g:1">eğer mod = 0 ise</li><li style="--g:2">ekranın ortasına uykulu yaz</li><li style="--g:2">LED hepsi rengi koyu mavi olsun</li><li style="--g:2">encoder motorları durdur hepsi</li><li style="--g:1">eğer mod = 1 ise</li><li style="--g:2">ekranın ortasına neseli yaz</li><li style="--g:2">LED hepsi rengi yeşil olsun</li><li style="--g:2">sağa 50 rpm hızla 0.15 saniye dön</li><li style="--g:2">sola 50 rpm hızla 0.15 saniye dön</li><li style="--g:1">eğer mod = 2 ise</li><li style="--g:2">ekranın ortasına kizgin yaz</li><li style="--g:2">LED hepsi rengi kırmızı olsun</li><li style="--g:2">ileri 60 rpm hızla 0.1 saniye git</li><li style="--g:2">geri 60 rpm hızla 0.1 saniye git</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st11-mbot2-0" data-dosya="oturum-08.py">Dosya indir</button><button class="cbtn" type="button" data-t="st11-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st11-mbot2-0">import cyberpi
 import time
 
 ADLAR = ["uykulu", "neseli", "kizgin"]
@@ -197,23 +205,31 @@ while True:
         cyberpi.mbot2.backward(60, 0.1)</pre>
 </div></div></div></div></div>
   <p class="sstuck"><b>Takılırsan:</b> Kodun ne yaptığı ve ayarlar oturum sayfasında yazıyor.</p>
-</section><section class="sstep" data-i="11">
-  <span class="sno">Adım 11 / 12</span>
+</section><section class="sstep" data-i="12">
+  <span class="sno">Adım 12 / 14</span>
   <h2>Dene ve ölç</h2>
   <p class="slead">Kodu yükle, robotu yere koy, cevapları günlüğüne yaz.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   <ul class="rb-liste"><li>Üç basışta üç ayrı duygu geldi mi, dördüncüde başa döndü mü?</li><li>Düğmeye uzun basınca ne oluyor?</li><li>Başka takım duyguları bilebildi mi?</li></ul>
   <p class="sstuck"><b>Takılırsan:</b> Basınca mod bazen iki atlıyor: Parmak kalkana kadar bekleme bölümü eksik ya da çok kısa.</p>
-</section><section class="sstep" data-i="12">
-  <span class="sno">Adım 12 / 12</span>
+</section><section class="sstep" data-i="13">
+  <span class="sno">Adım 13 / 14</span>
+  <h2>Hatayı bul</h2>
+  <p class="slead">Düğmeye bir kez basınca robot birkaç duyguyu birden atlıyor. Ne eksik?</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Cevap:</b> Düğme bırakılana kadar bekle bloğu. O olmadan tek basış defalarca sayılır.</p>
+</section><section class="sstep" data-i="14">
+  <span class="sno">Adım 14 / 14</span>
   <h2>Sıra sende</h2>
   <p class="slead">Dördüncü bir duygu ekle: şaşkın. Işığını ve hareketini sen seç.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
   <p class="sstuck"><b>Bitirdiysen:</b> Neşeli hâldeyken kendi melodini de çalsın (6. oturum).</p>
-</section><section class="sstep anl-kart" data-i="13">
+</section><section class="sstep anl-kart" data-i="15">
   <span class="sno">Son · Konu kontrolü</span>
   <div class="anl" data-kod="mbot-8"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "mbot-8", "baslik": "Proje: Duygu Robotu", "parcalar": [{"b": "Değişken: robotun hafızası", "s": "“Değişken: robotun hafızası” kısmını anladın mı?", "a": "Değişken, içinde bir değer duran etiketli kutudur. Robot hangi hâlde olduğunu orada saklar. Değişken yeni değer alınca eskisini unutur. Robot kapanınca da değer silinir.", "o": "mod = 0 uykulu, 1 neşeli, 2 kızgın. Basınca mod bir artar.", "k": "Üstünde 'mod' yazan bir kutu düşün. İçindeki kâğıdı değiştirebilirsin.", "d": {"q": "mod 1 iken 1 artırırsak kaç olur?", "c": ["1", "2", "11"], "r": 1, "n": "1 artı 1, 2 eder."}, "adim": [2]}, {"b": "Bir basış bir kez sayılsın", "s": "“Bir basış bir kez sayılsın” kısmını anladın mı?", "a": "Bilgisayar çok hızlıdır: parmağın düğmedeyken yüz kez bakabilir. Parmak kalkana kadar beklersek bir kez sayar. Önce basıldığını görürüz, sonra bırakılmasını bekleriz. Saymayı bir kez yaparız.", "o": "Basıldı, say, bırakılmasını bekle. Beklemezsek mod rastgele değişir gibi görünür.", "k": "Zile basılı tutan misafiri bir kişi sayarsın, on kişi değil.", "d": {"q": "Bırakmayı beklemezsek ne olur?", "c": ["Düğme bozulur", "Işık söner", "Mod birden çok kez artar"], "r": 2, "n": "Parmak düğmedeyken program defalarca sayar."}, "adim": [3]}]}</script>
   
@@ -231,8 +247,8 @@ while True:
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=fa5804a1"></script>
+<script src="js/site.js?v=c3d439f9"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=ffa66785"></script>
+<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=7716e418"></script>
 </body>
 </html>

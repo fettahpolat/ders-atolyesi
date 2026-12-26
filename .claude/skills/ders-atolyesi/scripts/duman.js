@@ -3,8 +3,8 @@
 // Bakılanlar: sayfa hatası, yana taşma, boş sayfa, ekrana sızan "undefined / NaN / [object Object]". Doğruluğa değil açılışa bakar.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
-  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'lisanslar', 'mbot', 'mbot-rehber', 'mbot-1', 'mbot-17', 'mbot-20']],
-  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'ogrenci-robotik-1']],
+  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
+  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
   ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };
@@ -71,8 +71,9 @@ module.exports = async ({ ac, git, tas, foto }) => {
             const rk = e.querySelector('.rk');
             if (rk) for (const r of ['mbot', 'mbot2']) {
               e.querySelector(`button[data-rb="${r}"]`).click(); await bekle(10);
-              const acik = [...rk.querySelectorAll('pre, .sb-stack')].filter(x => x.offsetParent);
-              if (acik.length !== 1 || !acik[0].closest('.rb-' + r)) h.push(`${i + 1}. sayfada ${r} kodu görünmüyor`);
+              const acik = [...rk.querySelectorAll('pre, .rk-resim')].filter(x => x.offsetParent);
+              await Promise.all(acik.map(x => { const g = x.querySelector('img'); if (g) { g.loading = 'eager'; return g.decode().catch(() => h.push(`${i + 1}. sayfada ${r} blok görüntüsü açılmıyor`)); } }));
+              if (!acik.length || acik.some(x => !x.closest('.rb-' + r))) h.push(`${i + 1}. sayfada ${r} kodu görünmüyor`);
             }
             document.getElementById('enext').click();
           }
@@ -85,6 +86,22 @@ module.exports = async ({ ac, git, tas, foto }) => {
     await p.context().close();
   };
   await Promise.all([...[1, 2, 3, 4].map(k => robot(null, Array.from({ length: 6 }, (_, i) => i * 4 + k))), robot(TEL, [9, 17])]);
+  // Ortak ders (6.49): başka derse kayıtlı öğrenci mBot dersini görür, öbür dersler kapalı kalır. mBlock atölyesi (6.53): proje dosyası iner.
+  {
+    const p = await ac(1, null); n += 4;
+    const dene = async (ad, f) => { try { if (!await f()) kusur.push(ad); } catch (e) { kusur.push(ad + ' | ' + e.message.split('\n')[0]); } };
+    await git(p, 'portfolyo.html', 2500); // öğrencinin dersi girişte saklanır
+    await git(p, 'index.html', 2500);
+    await foto(p, 'ortak-ders');
+    await dene('öğrenci ana sayfada mBot dersini görmüyor', () => p.locator('.ccard[data-ders="mbot"]').isVisible());
+    await git(p, 'ogrenci-mbot-3.html', 1500);
+    await dene('öğrenciye mBot oturumu kapalı', async () => !await p.locator('#ders-kilit').count());
+    await git(p, 'tahta-tasarim-1.html', 1500);
+    await dene('öğrenciye başka ders açık kaldı', () => p.locator('#ders-kilit').count());
+    await git(p, 'mblock.html?p=mbot2-15', 800);
+    await dene('mBlock projesi inmiyor', () => p.evaluate(async () => { const a = document.getElementById('mb-indir'); return /mbot2-15\.mblock$/.test(a.href) && (await fetch(a.href)).ok; }));
+    await p.context().close();
+  }
   console.log(`\n${n} ekran açıldı, ${kusur.length} tanesinde kusur var.`);
   kusur.forEach(k => console.log('KALDI ' + k));
   if (kusur.length) process.exitCode = 1;

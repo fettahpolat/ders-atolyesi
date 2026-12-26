@@ -2031,6 +2031,11 @@ def build_lisanslar():
     <p>© 2026 Ders Atölyesi. Tüm hakları saklıdır. Siteyi kullanabilir, derste gösterebilir, sayfalara bağlantı verebilirsin.
       Kopyalamak, başka yerde yayımlamak ya da satmak için yazılı izin gerekir. <a href="{G}LICENSE"{dis}>Hak notunun tamamı</a></p>
   </section>
+  <section class="pkart" id="mblock">
+    <h2>mBlock blokları</h2>
+    <p>mBot dersindeki blok görüntüleri ve <code>.mblock</code> proje dosyaları, Makeblock'un mBlock 5 programında hazırlandı. Blok tasarımı, simgeler, mBlock ve mBot adları
+      Makeblock'a aittir; Ders Atölyesi'nin Makeblock ile bağlantısı yoktur. Programın kendisi <a href="https://ide.mblock.cc"{dis}>Makeblock'un sitesinden</a> açılır.</p>
+  </section>
   <section class="pkart" id="ek-etkinlik">
     <h2>Ek etkinlikler</h2>
     <p>Oturumlardaki “Ek etkinlik” sayfaları, <a href="{okl.SITE}"{dis}>“Yapay Zekâyı Okuldan Öğrendim”</a> programından esinlenip 4 ve 5. sınıf için sadeleştirilerek yeniden yazıldı.
@@ -2933,6 +2938,8 @@ def main():
         if skey in STUDENT:
             files[f"ogrenci-{skey}.html"] = build_student(skey)
     files["mbot-rehber.html"] = page("Robot rehberi", mbt.rehber_html(header(0, [(COURSES["mbot"]["title"], "mbot.html"), ("Robot rehberi", None)]), FOOT))
+    files["mblock.html"] = page("mBlock atölyesi", mbt.mblock_html(header(0, [(COURSES["mbot"]["title"], "mbot.html"), ("mBlock atölyesi", None)]), FOOT),
+                                extra_head='<link rel="stylesheet" href="css/robot.css">', script=ROBOT_JS)
     files["robotik-yeni.html"] = build_robotik_yeni()
     for sv in rad.SEVIYELER:
         files[_yeni_adres(sv)] = build_robotik_yeni_seviye(sv)

@@ -1,13 +1,15 @@
 """Bütün robot kodlarını sanal robotta çalıştırır ve beklenen davranışı denetler.
 
-Kullanım: python3 deneme.py [oturum no], blok programları için BLOK=1 python3 deneme.py      (g++ gerekir; sonuç satır satır yazılır, hata varsa çıkış kodu 1)
+Kullanım: python3 deneme.py [oturum no], blok programları için BLOK=1 python3 deneme.py,
+indirilen .mblock dosyalarının ürettiği kod için BLOK=2 python3 deneme.py      (g++ gerekir; sonuç satır satır yazılır, hata varsa çıkış kodu 1)
 Gerçek robotta denemenin yerini tutmaz: mantık, yazım ve işlev adlarını denetler."""
 import math, os, sys
 from dunya import Dunya
 import cyberpi_sahte, mbot_calistir
 
-BLOK = os.environ.get("BLOK") == "1"        # 1: metin kodu yerine derslerdeki blok programlarını dene (bloklar.py)
-if BLOK: import bloklar
+BLOK = int(os.environ.get("BLOK") or 0)     # 1: derslerdeki blok programları (bloklar.py), 2: gerçek mBlock'un o bloklardan ürettiği kod (mblock_kodu.py)
+if BLOK == 1: import bloklar
+if BLOK == 2: import mblock_kodu
 
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SONUC, IZLER = [], {}
@@ -18,7 +20,8 @@ def kos(robot, dosya, **k):
     ag = k.pop("ag", None)
     D = Dunya(robot, **k)
     D.basili = bas or {"dugme" if robot == "mbot" else "a": [(0.5, 0.8)]}
-    if BLOK and bloklar.var(robot, dosya): D.blok = bloklar.calistir(robot, dosya, D, ag)
+    if BLOK == 2: D.cy = mblock_kodu.calistir(robot, dosya, D, ag)
+    elif BLOK and bloklar.var(robot, dosya): D.blok = bloklar.calistir(robot, dosya, D, ag)
     elif robot == "mbot": mbot_calistir.calistir(os.path.join(KOK, "mbot", dosya + ".ino"), D)
     else: D.cy = cyberpi_sahte.calistir(os.path.join(KOK, "mbot2", dosya + ".py"), D, ag)
     IZLER[robot, dosya] = D
@@ -221,7 +224,8 @@ def d17():
     g = [n.split("=")[1] for _, n in D.kayit if n.startswith("gönderdi")]
     olmali("17 mbot2 kumanda: komut yalnız değişince gider", g == ["ileri", "dur", "sag", "dur"], str(g))
     D = kos("mbot2", "17b", sure=30, ag=ag)
-    if BLOK: gelen = lambda: D.blok.dizi(D.blok.betik[0][1])
+    if BLOK == 2: gelen = D.cy._gelen
+    elif BLOK: gelen = lambda: D.blok.dizi(D.blok.betik[0][1])
     else: D.cy._olay["start"](); gelen = D.cy._olay["hareket"]
     for k, s in (("ileri", 1), ("dur", .2), ("sag", .5), ("dur", .2)): ag["hareket"] = k; gelen(); D.ilerle(s)
     olmali("17 mbot2 robot: gelen komutu yapar", D.x > 12 and derece(D) < -30 and D.sol == 0, f"{D.x:.0f} cm, {derece(D):.0f}°")
@@ -256,8 +260,8 @@ def d20():
 def d21():
     for r in ("mbot", "mbot2"):
         d = "dugme" if r == "mbot" else "a"
-        D = kos(r, "21", sure=30, basili={d: [(1, 1.3), (26, 26.4)]}, olay=lambda q: q.engeller.__setitem__(slice(None), [(q.x + 25 * math.cos(q.aci), q.y + 25 * math.sin(q.aci), 4)] if 12 < q.t < 14 else q.engeller[:] if 14 <= q.t < 16 else []))
-        olmali(f"21 {r}: bekler, gezer, alarm verir, gezmeye döner, durur", var(D, "ışık: 0", "ışık: 60,30" if r == "mbot" else "ekran: DONUS", "ses: 900") and D.sol == 0 and max(i[0] for i in D.iz if i[1] != D.x) > 16 and D.carpma == 0, f"{len([1 for _, n in D.kayit if n == 'ses: 900 Hz'])} alarm sesi")
+        D = kos(r, "21", sure=30, basili={d: [(1, 1.3), (26, 27.6 if BLOK else 26.4)]}, olay=lambda q: q.engeller.__setitem__(slice(None), [(q.x + 25 * math.cos(q.aci), q.y + 25 * math.sin(q.aci), 4)] if 12 < q.t < 14 else q.engeller[:] if 14 <= q.t < 16 else []))
+        olmali(f"21 {r}: bekler, gezer, alarm verir, gezmeye döner, durur", var(D, "ışık: 0", ("ışık: 255,120" if BLOK else "ışık: 60,30") if r == "mbot" else "ekran: DONUS", "ses: 900") and D.sol == 0 and max(i[0] for i in D.iz if i[1] != D.x) > 16 and D.carpma == 0, f"{len([1 for _, n in D.kayit if n == 'ses: 900 Hz'])} alarm sesi")
 
 
 def d22():

@@ -85,6 +85,7 @@ class Kos:
         if m.endswith(" mutlak değeri"): return abs(s.deger(m[:-14]))
         if m.startswith("uzaklık"): D.ilerle(0.006); return float(D.uzaklik(400 if s.r == "mbot" else 300))
         if m == "çizgi sensörü port 2 değeri": D.ilerle(0.0004); return float((0 if D.goz_siyah(D.goz) else 2) + (0 if D.goz_siyah(-D.goz) else 1))
+        if m == "çizgiden sapma, -100 ile 100": return float(D.sapma())
         if m == "ışık sensörü": D.ilerle(0.0004); return float(int(D.isik(D.t) * 10))
         if m == "ortam ışığı": D.ilerle(0.004); return float(int(D.isik(D.t)))
         if m == "zamanlayıcı": return D.t - s.bas

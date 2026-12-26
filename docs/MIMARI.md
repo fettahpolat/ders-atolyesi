@@ -2417,9 +2417,13 @@ verileceğini kendisi seçer; derleme hiçbir şubeye ve öğretmene bağlamaz.
   sınavı kutusunu kapatır: sınav soruları ve öğretmen notu henüz yazılmadı. Sorular yüklenince `sinav` satırı silinir.
 - **İki robot, iki kod**: mBot (mCore, Arduino C++) ile mBot2'nin (CyberPi, Python) kodu ayrıdır. Sayfada ikisi de durur;
   `html[data-robot]` seçilmeyeni gizler, seçim tarayıcıda kalır (`da_robot`). 1-17. oturumda bloklar, 18'den sonra metin önce açılır.
-- **Blok yazımı** (`mbot_data.py`): satır = girinti (2 boşluk) + tür harfi + metin. Çizim `render_blocks`; derse özel değişken ve
-  algılayıcı adları `_SB_EK` ile verilir. mBlock'taki gerçek adların sözlüğü `mbot-rehber.html`'dedir.
-- **Kod değişirse** ikisi de denenir: `cd kaynak/robot/deneme && python3 deneme.py` (metin) ve `BLOK=1 python3 deneme.py` (blok),
+- **Blok yazımı** (`mbot_data.py`): satır = girinti (2 boşluk) + tür harfi + metin. Görüntüsü gerçek mBlock'tan gelir (6.53). Adların
+  sözlüğü `mbot-rehber.html`'dedir.
+- **Ortak ders**: `DA_DERS_KURUM`'da kurumu boş yazılan ders (`daOrtakDers`) iki kurum türünün öğretmenine ve hangi derse kayıtlı olursa olsun bütün
+  öğrencilere açıktır; ana sayfada öğrencinin kendi dersinin yanında "Herkese açık ders" olarak durur. Hiçbir şubenin dersini değiştirmez.
+- **Oturumun sırası** (`mbot_ders.py`): Hatırla, Tahmin et, Çalıştır, İncele, Hatayı bul, Değiştir, Kendin yap. 60 ve 120 dakikalık planlar bu sıraya göredir.
+  Oturum sayfasında öğretmene üç düzeyli değerlendirme tablosu vardır (Başlıyor, Yapıyor, İleride).
+- **Kod değişirse** ikisi de denenir: `cd kaynak/robot/deneme && python3 deneme.py` (metin) ve `BLOK=1 python3 deneme.py` (blok), `BLOK=2` (mBlock'un ürettiği kod),
   sonra `python3 belge_denetim.py` (mBot2'de belgede olmayan işlev var mı). `g++` gerekir. Oturum numarası verilirse yalnız onu dener.
 - **Denemenin sınırı**: sanal robot mantığı, sırayı ve sayıların makul olduğunu gösterir. mBot kodu gerçek kütüphaneyle değil,
   aynı işlev adlarını taşıyan `MeMCore.h` taklidiyle derlenir. Gerçek robotta denenmedi; hız, dönüş süresi ve eşikler robota,
@@ -2499,6 +2503,23 @@ kendisi okusun, katılma isteği göndersin; öğretmen sürekli tanıtım yapma
 - Portfolyonun "Derslerim" sekmesinde kısa kart (`yarismaKarti`); katalog ancak o zaman yüklenir. Öğrenci görünümünde (6.13) salt okunur.
 - SQL 61 canlı değilken ya da modül `yarisma_istek` kapalıyken kart, zil ve istek bölümü çıkmaz; sayfa durumu yazar.
 - Uygunluk sayfada hesaplanır (katalog veritabanında değildir); sunucu yalnız kodun biçimine, gizlemeye ve sınıra bakar. Son söz öğretmenindir.
+
+### 6.53 Gerçek mBlock blokları ve mBlock atölyesi (`mblock.html`, `mblock/`, 2026-12-26)
+
+Fettah'ın isteği: mBot dersinin blokları mBlock'takiyle birebir aynı görünsün, mBlock sitenin içinde açılsın, kodlar insin.
+
+- **Mantığı**: blokları biz çizmiyoruz. Dersin blok yazısı (`mbot_data.py`) gerçek mBlock 5'te kurulur; blok görüntüsü, `.mblock` dosyası ve mBlock'un
+  ürettiği kod oradan alınır. Bu yüzden sayfadaki görüntü ile inen dosya aynı programdır.
+- **Zincir**: `mblock_cevir.py` (yazı → mBlock blok adları) → `robot/mblock/uret.js` (Playwright ile ide.mblock.cc) → `mblock_gorsel.py` (sade SVG).
+  Hepsi: `bash kaynak/robot/mblock/uret.sh` (internet ister, ~30 sn). Çıktı: `mblock/proje/*.mblock`, `mblock/blok/*.svg`, `kaynak/robot/mblock/<robot>.json`.
+- **Blok yazısı değişirse** görüntü eskir: `build.py` özeti karşılaştırır, tutmazsa durur ve bu komutu söyler. Sonra `BLOK=1` ve `BLOK=2` denemesi koşulur
+  (`BLOK=2`: mBlock'un ürettiği kodu sanal robotta çalıştırır).
+- **Dil**: mBlock, CyberPi ve mBot2 bloklarının çoğunu Türkçeye çevirmemiş. Görüntü olduğu gibi kalır; altındaki "Türkçe oku" düz okunuşu verir.
+- **`mblock.html`**: gerçek mBlock çerçevede açılır, proje seçilip indirilir. mBlock'a adresten proje verilemez; kullanıcı Dosya → Bilgisayarınızdan açın der.
+  `?p=<robot>-<no>` projeyi, `?oturum=N` seçili robotun o oturumunu getirir. İnternet yoksa ve yerel sınıfta (6.51) çerçeve yerine açıklama durur, indirme çalışır.
+- **Denenen**: 52 dosyanın hepsi mBlock'ta dosyadan açıldı, blok sayısı tuttu; bir proje gömülü mBlock'ta indirilip açıldı. **Denenmeyen**: gerçek robota
+  bağlanma ve yükleme (çerçeveye `serial` izni verildi, olmazsa "Yeni sekmede aç" düğmesi var).
+- **Hak**: blok tasarımı ve adlar Makeblock'undur; `lisanslar.html#mblock` bunu yazar. Üreticinin program kodu depoda yoktur.
 
 ## 7. Test yöntemi
 
@@ -2609,6 +2630,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · mBot dersi: bloklar gerçek mBlock görüntüsü, 52 `.mblock` dosyası iner, mBlock sitenin içinde açılır; her oturuma hatırla, tahmin et, hatayı bul ve
+  değerlendirme eklendi; ders bütün kurumların öğretmen ve öğrencilerine açık (Fettah'ın isteği; 6.49, 6.53, SQL yok). Gerçek robotta denenmedi.
 - **2026-12-26** · Dijital Dünya 14-34: 21 Kahoot, Fettah'ın Kahoot hesabında öğretmen notlarındaki hazır sorularla oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). Şıkların yerini Kahoot aracı kendisi karıştırır.
 - **2026-12-26** · Öğrenciye uygun yarışmalar düşer, anlatımını okur, katılma isteği gönderir; öğretmen Yarışmalar sayfasında yanıtlar (Fettah'ın isteği; 6.52). SQL 61 canlıda.
 - **2026-12-26** · Yerel sınıf programı: site öğretmenin bilgisayarından internetsiz açılır, canlı ders aynı ağda çalışır, internet gelince GitHub'dan güncellenir (Fettah'ın isteği; 6.51, SQL yok). Çevrim içi site değişmedi; gerçek Windows'ta denenmedi.

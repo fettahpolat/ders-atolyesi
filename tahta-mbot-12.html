@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=5837ead2">
-<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
 </head>
 <body class="boardpage">
 <div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
@@ -58,7 +58,7 @@
   <span class="kno">Kod</span>
   <h2>Adada yaşayan robot</h2>
   <div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
-      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-sens">çizgi sensörü port 2 değeri</span> = <span class="sb-val">3</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">ileri git, güç %<span class="sb-val">40</span></div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-motion">dur</div><div class="sb-blk sb-control"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-motion">geri git, güç %<span class="sb-val">40</span>, süre <span class="sb-val">0.5</span> saniye</div><div class="sb-blk sb-motion">sağa dön, güç %<span class="sb-val">40</span></div><div class="sb-blk sb-control"><span class="sb-rep sb-rep-op"><span class="sb-val">0.5</span> ile <span class="sb-val">0.9</span> arasında rastgele sayı</span> saniye bekle</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-12.svg" width="635" height="612" style="--en:508px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-12.mblock" download="mbot-oturum-12.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-12">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">kart düğmesine basıldı mı? olana kadar bekle</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">eğer çizgi sensörü port 2 değeri = 3 ise</li><li style="--g:2">ileri git, güç %40</li><li style="--g:1">değilse</li><li style="--g:2">dur</li><li style="--g:2">0.1 saniye bekle</li><li style="--g:2">geri git, güç %40, süre 0.5 saniye</li><li style="--g:2">sağa dön, güç %40</li><li style="--g:2">50 ile 90 arasında rastgele sayı * 0.01 saniye bekle</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-12.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
 
@@ -99,7 +99,7 @@ void loop() {
     delay(random(500, 900));
   }
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-sens">dört renkli sensör 1: <span class="sb-drop">herhangi <em>▾</em></span> göz <span class="sb-drop">çizgi <em>▾</em></span> gördü mü?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motorları durdur <span class="sb-drop">hepsi <em>▾</em></span></div><div class="sb-blk sb-control"><span class="sb-val">0.1</span> saniye bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">geri <em>▾</em></span> <span class="sb-val">10</span> cm git, bitene kadar bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">sağa <em>▾</em></span> <span class="sb-rep sb-rep-op"><span class="sb-val">110</span> ile <span class="sb-val">180</span> arasında rastgele sayı</span>° dön, bitene kadar bekle</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">40</span> rpm hızla git</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-12.svg" width="744" height="500" style="--en:595px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-12.mblock" download="mbot2-oturum-12.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-12">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">A düğmesine basılınca</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">eğer dört renkli sensör 1: herhangi göz çizgi gördü mü? ise</li><li style="--g:2">encoder motorları durdur hepsi</li><li style="--g:2">0.1 saniye bekle</li><li style="--g:2">geri 10 cm git, bitene kadar bekle</li><li style="--g:2">sağa 110 ile 180 arasında rastgele sayı° dön, bitene kadar bekle</li><li style="--g:1">değilse</li><li style="--g:2">ileri 40 rpm hızla git</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-12.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
 import random
@@ -127,7 +127,7 @@ while True:
 </div></div></div></div>
 </div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>Bir dakikada kaç kez sınıra geldi, kaç kez çıktı?</li><li><span class="box"></span>Hızı artırınca hangi hızda ilk kez dışarı çıktı?</li><li><span class="box"></span>Perdeyi açınca sonuç değişti mi?</li></ul>
+  <ul class="check"><li><span class="box"></span>Bir dakikada kaç kez sınıra geldi, kaç kez çıktı?</li><li><span class="box"></span>Hızı artırınca hangi hızda ilk kez dışarı çıktı?</li><li><span class="box"></span>Perdeyi açınca sonuç değişti mi?</li><li><span class="box"></span>Hatayı bul: Robot çizgiyi görüyor, duruyor ama sonra çizginin üstünden dışarı çıkıyor. Hangi iş atlanmış?</li></ul>
   <p class="note"><b>Erken bitirene:</b> Alanın içine kutu koy, engelden kaçmayı da ekle (10. oturum). İki kural birlikte çalışsın.</p>
 </div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
   <span class="kno">Robot günlüğü</span>
@@ -147,8 +147,8 @@ while True:
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=fa5804a1"></script>
+<script src="js/site.js?v=c3d439f9"></script>
 <script>initTeacherBar();</script>
-<script>initBoard();initLinks();</script><script src="js/robot.js?v=ffa66785"></script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=7716e418"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=5837ead2">
-<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
 </head>
 <body class="boardpage">
 <div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
@@ -58,7 +58,7 @@
   <span class="kno">Kod</span>
   <h2>Güvenlik robotu</h2>
   <div class="rk" data-gor="metin"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
-      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div></div><div class="rb-mbot rk-iki"><div class="rk-metin"><div class="ard-box">
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-21.svg" width="969" height="2476" style="--en:775px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-21.mblock" download="mbot-oturum-21.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-21">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">durum, 0 yap</li><li style="--g:0">zamanlayıcıyı sıfırla</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">eğer durum = 0 ise</li><li style="--g:2">dur</li><li style="--g:2">LED hepsi rengi koyu mavi olsun</li><li style="--g:2">eğer kart düğmesine basıldı mı? ise</li><li style="--g:3">kart düğmesine basıldı mı? değil olana kadar bekle</li><li style="--g:3">durum, 1 yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:1">eğer durum = 1 ise</li><li style="--g:2">ileri git, güç %39</li><li style="--g:2">LED hepsi rengi yeşil olsun</li><li style="--g:2">eğer uzaklık sensörü port 3, cm &lt; 25 ise</li><li style="--g:3">durum, 3 yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:2">eğer zamanlayıcı &gt; 2.5 ise</li><li style="--g:3">durum, 2 yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:2">eğer kart düğmesine basıldı mı? ise</li><li style="--g:3">kart düğmesine basıldı mı? değil olana kadar bekle</li><li style="--g:3">durum, 0 yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:1">eğer durum = 2 ise</li><li style="--g:2">LED hepsi rengi turuncu olsun</li><li style="--g:2">sağa dön, güç %39, süre 1.15 saniye</li><li style="--g:2">durum, 1 yap</li><li style="--g:2">zamanlayıcıyı sıfırla</li><li style="--g:1">eğer durum = 3 ise</li><li style="--g:2">dur</li><li style="--g:2">LED hepsi rengi kırmızı olsun</li><li style="--g:2">900 Hz sesi 0.12 saniye çal</li><li style="--g:2">LED hepsi rengi siyah: kapalı olsun</li><li style="--g:2">600 Hz sesi 0.12 saniye çal</li><li style="--g:2">eğer zamanlayıcı &gt; 3 ve uzaklık sensörü port 3, cm &gt; 30 ise</li><li style="--g:3">durum, 1 yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:2">eğer kart düğmesine basıldı mı? ise</li><li style="--g:3">kart düğmesine basıldı mı? değil olana kadar bekle</li><li style="--g:3">durum, 0 yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-21.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
 
@@ -142,7 +142,7 @@ void loop() {
       break;
   }
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-metin"><div class="ard-box">
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-21.svg" width="1109" height="2860" style="--en:887px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-21.mblock" download="mbot2-oturum-21.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-21">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">CyberPi başlayınca</li><li style="--g:0">durum, BEKLE yap</li><li style="--g:0">zamanlayıcıyı sıfırla</li><li style="--g:0">ekranın ortasına BEKLE yaz</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">eğer durum = BEKLE ise</li><li style="--g:2">encoder motorları durdur hepsi</li><li style="--g:2">LED hepsi rengi koyu mavi olsun</li><li style="--g:2">eğer A düğmesi basılı mı? ise</li><li style="--g:3">A düğmesi basılı mı? değil olana kadar bekle</li><li style="--g:3">durum, DEVRIYE yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:3">ekranın ortasına DEVRIYE yaz</li><li style="--g:1">eğer durum = DEVRIYE ise</li><li style="--g:2">ileri 40 rpm hızla git</li><li style="--g:2">LED hepsi rengi yeşil olsun</li><li style="--g:2">eğer uzaklık sensörü 2, cm &lt; 25 ise</li><li style="--g:3">durum, ALARM yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:3">ekranın ortasına ALARM yaz</li><li style="--g:2">eğer zamanlayıcı &gt; 2.5 ise</li><li style="--g:3">durum, DONUS yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:3">ekranın ortasına DONUS yaz</li><li style="--g:2">eğer A düğmesi basılı mı? ise</li><li style="--g:3">A düğmesi basılı mı? değil olana kadar bekle</li><li style="--g:3">durum, BEKLE yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:3">ekranın ortasına BEKLE yaz</li><li style="--g:1">eğer durum = DONUS ise</li><li style="--g:2">LED hepsi rengi turuncu olsun</li><li style="--g:2">sağa 180° dön, bitene kadar bekle</li><li style="--g:2">durum, DEVRIYE yap</li><li style="--g:2">zamanlayıcıyı sıfırla</li><li style="--g:2">ekranın ortasına DEVRIYE yaz</li><li style="--g:1">eğer durum = ALARM ise</li><li style="--g:2">encoder motorları durdur hepsi</li><li style="--g:2">LED hepsi rengi kırmızı olsun</li><li style="--g:2">900 Hz sesi 0.12 saniye çal</li><li style="--g:2">LED'leri söndür hepsi</li><li style="--g:2">600 Hz sesi 0.12 saniye çal</li><li style="--g:2">eğer zamanlayıcı &gt; 3 ve uzaklık sensörü 2, cm &gt; 30 ise</li><li style="--g:3">durum, DEVRIYE yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:3">ekranın ortasına DEVRIYE yaz</li><li style="--g:2">eğer A düğmesi basılı mı? ise</li><li style="--g:3">A düğmesi basılı mı? değil olana kadar bekle</li><li style="--g:3">durum, BEKLE yap</li><li style="--g:3">zamanlayıcıyı sıfırla</li><li style="--g:3">ekranın ortasına BEKLE yaz</li></ul></details></div><div class="rk-metin"><div class="ard-box">
   <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-21.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
   <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
 import time
@@ -209,7 +209,7 @@ while True:
 </div></div></div></div>
 </div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
   <h2>Kontrol Listesi</h2>
-  <ul class="check"><li><span class="box"></span>Dört hâlin dördünü de gördün mü?</li><li><span class="box"></span>Alarm sırasında düğme çalışıyor mu?</li><li><span class="box"></span>Robot sıkışırsa hangi hâlde kalıyor?</li></ul>
+  <ul class="check"><li><span class="box"></span>Dört hâlin dördünü de gördün mü?</li><li><span class="box"></span>Alarm sırasında düğme çalışıyor mu?</li><li><span class="box"></span>Robot sıkışırsa hangi hâlde kalıyor?</li><li><span class="box"></span>Hatayı bul: Robot dönüş hâline geçiyor ve bir daha çıkmıyor. Şemada hangi ok unutulmuş?</li></ul>
   <p class="note"><b>Erken bitirene:</b> Alarmda şifre iste: düğmeye üç kez kısa basılınca sussun.</p>
 </div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
   <span class="kno">Robot günlüğü</span>
@@ -229,8 +229,8 @@ while True:
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=fa5804a1"></script>
+<script src="js/site.js?v=c3d439f9"></script>
 <script>initTeacherBar();</script>
-<script>initBoard();initLinks();</script><script src="js/robot.js?v=ffa66785"></script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=7716e418"></script>
 </body>
 </html>

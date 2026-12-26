@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=5837ead2">
-<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
 </head>
 <body class="boardpage">
 <div class="board student" style="--ac:#0f766e;--acs:#ccfbf1">
@@ -17,7 +17,7 @@
     <a class="bx" href="mbot-13.html">&larr; Oturum sayfası</a>
     <span class="btitle">Çizgi İzleyen Robot</span>
     <span class="bnav">
-      <span id="cnt">1 / 14</span>
+      <span id="cnt">1 / 16</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -30,7 +30,7 @@
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 12</span>
+  <span class="sno">Adım 1 / 14</span>
   <h2>Bugünkü proje</h2>
   <p class="slead">Fabrikada robotlar yerdeki çizgiyi izleyerek malzeme taşır. Direksiyonda kimse yoktur.</p>
   <button class="say" type="button" data-tts="1">
@@ -38,7 +38,7 @@
   <div class="sart"><svg viewBox="0 0 640 320" role="img" aria-label="Siyah bant çizgisini izleyen robot"><rect x="30" y="35" width="580" height="250" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="4"/><path d="M 150 240 H 470 Q 560 240 560 165 Q 560 85 470 85 H 370 Q 320 85 300 125 Q 280 165 230 165 H 150 Q 80 165 80 203 Q 80 240 150 240" fill="none" stroke="#111" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(330 240) rotate(0) scale(0.85)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g></svg></div>
   <p class="sstuck"><b>Düşün:</b> Karanlıkta duvara dokunarak nasıl yürürsün?</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 12</span>
+  <span class="sno">Adım 2 / 14</span>
   <h2>Dört durum, dört karar</h2>
   <p class="slead">İki göz siyahtaysa düz git. Yalnız sol göz siyahtaysa çizgi solda kalmış, sola dön. Sağ göz siyahtaysa sağa dön.</p>
   <button class="say" type="button" data-tts="1">
@@ -46,7 +46,7 @@
   <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Karar"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 88 50 H 14 M 42 22 L 14 50 L 42 78" fill="none"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">sol siyah</text></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 88 V 14 M 22 42 L 50 14 L 78 42" fill="none"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">ikisi siyah</text></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 50 H 86 M 58 22 L 86 50 L 58 78" fill="none"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">sağ siyah</text></g></svg></div>
   <p class="sstuck"><b>Sence?</b> Yalnız sağ göz siyah görüyorsa robot hangi yana kaymış?</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 12</span>
+  <span class="sno">Adım 3 / 14</span>
   <h2>Bir teker yavaş, öteki hızlı</h2>
   <p class="slead">Yerinde dönmek yerine bir tekeri durdurursak robot giderken döner.</p>
   <button class="say" type="button" data-tts="1">
@@ -54,7 +54,7 @@
   <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Zikzak"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 88 50 H 14 M 42 22 L 14 50 L 42 78" fill="none"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">düzelt</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 88 V 14 M 22 42 L 50 14 L 78 42" fill="none"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">git</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 50 H 86 M 58 22 L 86 50 L 58 78" fill="none"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">düzelt</text></g></svg></div>
   <p class="sstuck"><b>Sence?</b> Araba dönerken hangi tekeri daha çok yol gider?</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 12</span>
+  <span class="sno">Adım 4 / 14</span>
   <h2>Hazırlan</h2>
   <p class="slead">Bantla kapalı bir yol yap: düz kenarlar ve yumuşak dönüşler. Keskin köşe yapma, bandı küçük parçalarla kıvır. Yol kenardan 15 santimetre içeride olsun.</p>
   <button class="say" type="button" data-tts="1">
@@ -62,7 +62,7 @@
   <ul class="rb-liste"><li>Robot</li><li>Mat siyah bant (2 cm)</li><li>Beyaz zemin</li><li>Kronometre</li></ul>
   <p class="sstuck"><b>Güvenlik:</b> Yarışta robota yalnız bir kişi dokunur.</p>
 </section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 12</span>
+  <span class="sno">Adım 5 / 14</span>
   <h2>Tabloyu doldur</h2>
   <p class="slead">Dört durumu yaz: iki göz siyah, yalnız sol, yalnız sağ, ikisi beyaz. Yanına kararını yaz.</p>
   <button class="say" type="button" data-tts="1">
@@ -70,7 +70,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Robotu elinle çizgi üstünde gezdirip ışıklarına bak.</p>
 </section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 12</span>
+  <span class="sno">Adım 6 / 14</span>
   <h2>Düz gidişi yaz</h2>
   <p class="slead">İki göz siyahtaysa ileri.</p>
   <button class="say" type="button" data-tts="1">
@@ -78,7 +78,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Bant dar gelirse iki göz birlikte siyah görmez, iki bandı yan yana yapıştır.</p>
 </section><section class="sstep" data-i="7">
-  <span class="sno">Adım 7 / 12</span>
+  <span class="sno">Adım 7 / 14</span>
   <h2>Düzeltmeleri ekle</h2>
   <p class="slead">Sol siyahsa sola, sağ siyahsa sağa kıvrıl.</p>
   <button class="say" type="button" data-tts="1">
@@ -86,7 +86,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Ters yöne gidiyorsa iki kararın yerini değiştir.</p>
 </section><section class="sstep" data-i="8">
-  <span class="sno">Adım 8 / 12</span>
+  <span class="sno">Adım 8 / 14</span>
   <h2>Kaybolunca bekleme</h2>
   <p class="slead">İki göz beyazsa hiçbir şey yazma, son hareket sürer.</p>
   <button class="say" type="button" data-tts="1">
@@ -94,7 +94,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Dur yazarsan robot ilk virajda kalır.</p>
 </section><section class="sstep" data-i="9">
-  <span class="sno">Adım 9 / 12</span>
+  <span class="sno">Adım 9 / 14</span>
   <h2>Tur süresi</h2>
   <p class="slead">Üç tur ölç, en iyisini yaz.</p>
   <button class="say" type="button" data-tts="1">
@@ -102,15 +102,23 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Hızlandırınca virajdan çıkıyorsa hızı biraz düşür.</p>
 </section><section class="sstep" data-i="10">
-  <span class="sno">Adım 10 / 12</span>
+  <span class="sno">Adım 10 / 14</span>
+  <h2>Tahmin et</h2>
+  <p class="slead">Yalnız sol göz siyahtaysa robot hangi yana dönmeli?</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>İpucu:</b> Yanlış tahmin sorun değil. Yaz, çalıştırınca karşılaştır.</p>
+</section><section class="sstep" data-i="11">
+  <span class="sno">Adım 11 / 14</span>
   <h2>Kod: Çizgi izleyen</h2>
-  <p class="slead">Robotunu seç, kodu incele. İstersen kopyala.</p>
+  <p class="slead">Robotunu seç, kodu incele. Dosyayı indirip mBlock'ta açabilirsin.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart-code sart-robot"><div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
-      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">durum, <span class="sb-rep sb-rep-sens">çizgi sensörü port 2 değeri</span> yap</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">durum</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">sol teker %<span class="sb-val">35</span>, sağ teker %<span class="sb-val">35</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">durum</span> = <span class="sb-val">1</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">sol teker %<span class="sb-val">0</span>, sağ teker %<span class="sb-val">35</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">durum</span> = <span class="sb-val">2</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">sol teker %<span class="sb-val">35</span>, sağ teker %<span class="sb-val">0</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot-0" data-dosya="oturum-13.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot-0">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st10-mbot-0">#include &lt;MeMCore.h&gt;
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-13.svg" width="635" height="652" style="--en:508px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-13.mblock" download="mbot-oturum-13.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-13">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">kart düğmesine basıldı mı? olana kadar bekle</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">durum, çizgi sensörü port 2 değeri yap</li><li style="--g:1">eğer durum = 0 ise</li><li style="--g:2">sol teker %35, sağ teker %35 güçle dönsün</li><li style="--g:1">eğer durum = 1 ise</li><li style="--g:2">sol teker %0, sağ teker %35 güçle dönsün</li><li style="--g:1">eğer durum = 2 ise</li><li style="--g:2">sol teker %35, sağ teker %0 güçle dönsün</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st11-mbot-0" data-dosya="oturum-13.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st11-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st11-mbot-0">#include &lt;MeMCore.h&gt;
 
 MeDCMotor solMotor(M1);
 MeDCMotor sagMotor(M2);
@@ -149,9 +157,9 @@ void loop() {
   }
   // durum 3 ise çizgi kayboldu: son hareketi sürdür, dönerken çizgiyi yine bulur
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op">L1 ve R1 <span class="sb-drop">çizgi <em>▾</em></span> durumu <span class="sb-val">11</span> mi?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">30</span>, EM2 %<span class="sb-val">-30</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op">L1 ve R1 <span class="sb-drop">çizgi <em>▾</em></span> durumu <span class="sb-val">10</span> mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">0</span>, EM2 %<span class="sb-val">-30</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op">L1 ve R1 <span class="sb-drop">çizgi <em>▾</em></span> durumu <span class="sb-val">01</span> mi?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">30</span>, EM2 %<span class="sb-val">0</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot2-0" data-dosya="oturum-13.py">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot2-0">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st10-mbot2-0">import cyberpi
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-13.svg" width="963" height="532" style="--en:770px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-13.mblock" download="mbot2-oturum-13.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-13">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">A düğmesine basılınca</li><li style="--g:0">sürekli tekrarla</li><li style="--g:1">eğer L1 ve R1 çizgi durumu 11 mi? ise</li><li style="--g:2">encoder motor EM1 %30, EM2 %-30 güçle dönsün</li><li style="--g:1">eğer L1 ve R1 çizgi durumu 10 mı? ise</li><li style="--g:2">encoder motor EM1 %0, EM2 %-30 güçle dönsün</li><li style="--g:1">eğer L1 ve R1 çizgi durumu 01 mi? ise</li><li style="--g:2">encoder motor EM1 %30, EM2 %0 güçle dönsün</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st11-mbot2-0" data-dosya="oturum-13.py">Dosya indir</button><button class="cbtn" type="button" data-t="st11-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st11-mbot2-0">import cyberpi
 import time
 
 GUC = 30           # düz giderken (yüzde)
@@ -184,23 +192,31 @@ while True:
     # ikisi de değilse çizgi kayboldu: son hareketi sürdür, dönerken yine bulur</pre>
 </div></div></div></div></div>
   <p class="sstuck"><b>Takılırsan:</b> Kodun ne yaptığı ve ayarlar oturum sayfasında yazıyor.</p>
-</section><section class="sstep" data-i="11">
-  <span class="sno">Adım 11 / 12</span>
+</section><section class="sstep" data-i="12">
+  <span class="sno">Adım 12 / 14</span>
   <h2>Dene ve ölç</h2>
   <p class="slead">Kodu yükle, robotu yere koy, cevapları günlüğüne yaz.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   <ul class="rb-liste"><li>Üç tur üst üste çizgiden çıkmadan dönebildi mi?</li><li>En hızlı tur kaç saniye?</li><li>Robotu ters yönde koyunca da çalışıyor mu?</li></ul>
   <p class="sstuck"><b>Takılırsan:</b> Çizgiden kaçıyor: Sol ve sağ kararları ters. mBot'ta 1 ile 2'nin yerini, mBot2'de L1 ile R1'in yerini değiştir.</p>
-</section><section class="sstep" data-i="12">
-  <span class="sno">Adım 12 / 12</span>
+</section><section class="sstep" data-i="13">
+  <span class="sno">Adım 13 / 14</span>
+  <h2>Hatayı bul</h2>
+  <p class="slead">Robot çizgiden çıkınca çizgiden iyice uzaklaşıyor. İki koşulda ne karışmış?</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Cevap:</b> Sağ ve sol tekerin sayıları yer değiştirmiş. Robot çizginin olduğu yana dönmeli.</p>
+</section><section class="sstep" data-i="14">
+  <span class="sno">Adım 14 / 14</span>
   <h2>Sıra sende</h2>
   <p class="slead">Düz giderken yeşil, düzeltirken turuncu ışık yaksın.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
   <p class="sstuck"><b>Bitirdiysen:</b> Yolun içine 5 santimetrelik kesik koy. Robot boşluğu geçip yola devam edebiliyor mu?</p>
-</section><section class="sstep anl-kart" data-i="13">
+</section><section class="sstep anl-kart" data-i="15">
   <span class="sno">Son · Konu kontrolü</span>
   <div class="anl" data-kod="mbot-13"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "mbot-13", "baslik": "Çizgi İzleyen Robot", "parcalar": [{"b": "Dört durum, dört karar", "s": "“Dört durum, dört karar” kısmını anladın mı?", "a": "İki göz siyahtaysa düz git. Yalnız sol göz siyahtaysa çizgi solda kalmış, sola dön. Sağ göz siyahtaysa sağa dön. Robot hangi yana kaydıysa, çizgi öteki yanda kalır. Çizginin olduğu yana döneriz.", "o": "İkisi de beyazsa çizgi kayboldu. Kaybolunca son hareketi sürdürürse çoğu zaman bulur.", "k": "Elinle duvarı yoklayarak yürürken duvar uzaklaşınca o yana yaklaşırsın.", "d": {"q": "Yalnız sağ göz siyahta. Robot ne yapsın?", "c": ["Dursun", "Sola dönsün", "Sağa dönsün"], "r": 2, "n": "Çizgi sağda kalmış."}, "adim": [2]}, {"b": "Bir teker yavaş, öteki hızlı", "s": "“Bir teker yavaş, öteki hızlı” kısmını anladın mı?", "a": "Yerinde dönmek yerine bir tekeri durdurursak robot giderken döner. Duran teker dönüşün ortası olur. İki teker de ileri giderken biri yavaşsa dönüş yumuşar.", "o": "Sol teker durur, sağ gider: sola kıvrılır. Durmadan düzelttiği için zikzak yapar.", "k": "Kürek çekerken yalnız sağ küreği çekersen kayık sola döner.", "d": {"q": "Sol teker durdu, sağ teker gidiyor. Robot nereye kıvrılır?", "c": ["Sola", "Sağa", "Düz gider"], "r": 0, "n": "Sağ taraf ilerlediği için sola döner."}, "adim": [3]}]}</script>
   
@@ -218,8 +234,8 @@ while True:
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=fa5804a1"></script>
+<script src="js/site.js?v=c3d439f9"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=ffa66785"></script>
+<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=7716e418"></script>
 </body>
 </html>

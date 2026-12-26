@@ -63,7 +63,7 @@ class Dunya:
                     on = (e[0] * math.cos(self.aci) + e[1] * math.sin(self.aci)) * (1 if v >= 0 else -1) > 0.75
                     self.carpma += on; self.surtme += not on; self.yaz("çarpma" if on else "sürtme")
                 self._son_temas = self.t
-                if e[2] is self.rakip:                                       # rakibi iter, yavaşlar
+                if e[2] is not None and e[2] is self.rakip:                                      # rakibi iter, yavaşlar
                     self.rakip[0] += e[0] * abs(v) * dt * 0.6; self.rakip[1] += e[1] * abs(v) * dt * 0.6
                     self.x += (nx - self.x) * 0.6; self.y += (ny - self.y) * 0.6
                 else:                                                        # cisme dik gidemez, yanından kayar
@@ -116,6 +116,15 @@ class Dunya:
 
     def goz_siyah(self, yan): return bool(self.siyah(*self.nokta(yan)))
     def goz_renk(self, yan): return self.renk(*self.nokta(yan))
+
+    def sapma(self):
+        """mBot2'nin çizgiden sapma değeri. Artı: sensör çizginin sağında (belge: -100 çizginin solunda)."""
+        self.ilerle(0.002); top = n = 0
+        for i in range(-30, 31):
+            if self.siyah(*self.nokta(i / 10)): top += i / 10; n += 1
+        if n: self._sapma = max(-100, min(100, top / n / 3 * 100))
+        else: self._sapma = 100 if getattr(self, "_sapma", 0) > 0 else -100
+        return int(self._sapma)
 
     def dugme(self, ad):
         return any(a <= self.t < b for a, b in self.basili.get(ad, ()))

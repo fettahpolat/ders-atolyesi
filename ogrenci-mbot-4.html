@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
 <link rel="stylesheet" href="css/site.css?v=5837ead2">
-<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+<link rel="stylesheet" href="css/robot.css?v=bbe38961">
 </head>
 <body class="boardpage">
 <div class="board student" style="--ac:#0f766e;--acs:#ccfbf1">
@@ -17,7 +17,7 @@
     <a class="bx" href="mbot-4.html">&larr; Oturum sayfası</a>
     <span class="btitle">Dön ve Kare Çiz: Tekrarın Gücü</span>
     <span class="bnav">
-      <span id="cnt">1 / 13</span>
+      <span id="cnt">1 / 15</span>
       <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
       <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
     </span>
@@ -30,7 +30,7 @@
     <span class="sayi">▶</span> Dinle</button>
   
 </section><section class="sstep" data-i="1">
-  <span class="sno">Adım 1 / 11</span>
+  <span class="sno">Adım 1 / 13</span>
   <h2>Bugünkü proje</h2>
   <p class="slead">Robot bahçenin çevresinde nöbet tutacak: dört kenar, dört köşe. Aynı işi dört kez yazmak yerine bir kez yazıp tekrarlatacağız.</p>
   <button class="say" type="button" data-tts="1">
@@ -38,7 +38,7 @@
   <div class="sart"><svg viewBox="0 0 640 320" role="img" aria-label="Robot dört eşit kenar ve dört 90 derece dönüşle kare çizer"><rect x="30" y="35" width="580" height="250" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="4"/><path d="M 230 230 H 430 V 80 H 230 Z" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 11"/><g transform="translate(265 230) rotate(0) scale(1.0)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><text x="465" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">90°</text><text x="467" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">90°</text><text x="190" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">90°</text><text x="185" y="262" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">90°</text><text x="330" y="162" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">4 kere tekrarla</text></svg></div>
   <p class="sstuck"><b>Düşün:</b> Kareyi en az kaç blokla çizebiliriz?</p>
 </section><section class="sstep" data-i="2">
-  <span class="sno">Adım 2 / 11</span>
+  <span class="sno">Adım 2 / 13</span>
   <h2>Yerinde dönüş</h2>
   <p class="slead">Bir teker ileri, öteki geri dönerse robot olduğu yerde döner.</p>
   <button class="say" type="button" data-tts="1">
@@ -46,7 +46,7 @@
   <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="İki dönüş"><g class="p"><g transform="translate(63.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 50 H 86 M 58 22 L 86 50 L 58 78" fill="none"/></g><text x="118" y="166" text-anchor="middle" font-size="19" fill="#111">sol ileri, sağ geri</text></g><g class="p"><g transform="translate(298.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 88 50 H 14 M 42 22 L 14 50 L 42 78" fill="none"/></g><text x="352" y="166" text-anchor="middle" font-size="19" fill="#111">sol geri, sağ ileri</text></g></svg></div>
   <p class="sstuck"><b>Sence?</b> İki teker de aynı yöne ama farklı hızda dönerse ne olur?</p>
 </section><section class="sstep" data-i="3">
-  <span class="sno">Adım 3 / 11</span>
+  <span class="sno">Adım 3 / 13</span>
   <h2>Tekrar (döngü)</h2>
   <p class="slead">Aynı adımları yeniden yazmak yerine kaç kez yapılacağını söyleriz.</p>
   <button class="say" type="button" data-tts="1">
@@ -54,7 +54,7 @@
   <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Tekrar"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 88 V 14 M 22 42 L 50 14 L 78 42" fill="none"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">ileri</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 50 H 86 M 58 22 L 86 50 L 58 78" fill="none"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">dön</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8" width="68" height="84" rx="4" fill="none"/><path d="M 26 28 l 5 6 l 9 -12 M 26 52 l 5 6 l 9 -12 M 26 76 l 5 6 l 9 -12" fill="none" stroke="#16a34a"/><path d="M 52 28 h 22 M 52 52 h 22 M 52 76 h 22" fill="none"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">4 kez</text></g></svg></div>
   <p class="sstuck"><b>Sence?</b> Beşgen için kaç kez tekrar gerekir?</p>
 </section><section class="sstep" data-i="4">
-  <span class="sno">Adım 4 / 11</span>
+  <span class="sno">Adım 4 / 13</span>
   <h2>Hazırlan</h2>
   <p class="slead">Yere 30 santimetre kenarlı kareyi bantla çiz. Robotu bir köşeye, kenar boyunca bakacak şekilde koy.</p>
   <button class="say" type="button" data-tts="1">
@@ -62,7 +62,7 @@
   <ul class="rb-liste"><li>Robot</li><li>Bant, metre</li><li>İsteğe bağlı: robotun arkasına bağlanan keçeli kalem ve büyük kâğıt</li></ul>
   <p class="sstuck"><b>Güvenlik:</b> Dönüşte robotun arkası dışarı savrulur, çevresinde yarım metre boşluk bırak.</p>
 </section><section class="sstep" data-i="5">
-  <span class="sno">Adım 5 / 11</span>
+  <span class="sno">Adım 5 / 13</span>
   <h2>Tek dönüşü ayarla</h2>
   <p class="slead">Önce yalnız dönüşü dene. Robot tam 90 derece dönüyor mu?</p>
   <button class="say" type="button" data-tts="1">
@@ -70,7 +70,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> mBot'ta az döndüyse süreyi artır, çok döndüyse azalt. 20'şer 20'şer değiştir.</p>
 </section><section class="sstep" data-i="6">
-  <span class="sno">Adım 6 / 11</span>
+  <span class="sno">Adım 6 / 13</span>
   <h2>Kenarı ekle</h2>
   <p class="slead">İleri git ve dön bloklarını yan yana koy, bir kez çalıştır.</p>
   <button class="say" type="button" data-tts="1">
@@ -78,7 +78,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Aradaki kısa bekleme robotun savrulmasını önler.</p>
 </section><section class="sstep" data-i="7">
-  <span class="sno">Adım 7 / 11</span>
+  <span class="sno">Adım 7 / 13</span>
   <h2>Dört kez tekrarla</h2>
   <p class="slead">İki bloğu tekrar bloğunun içine al.</p>
   <button class="say" type="button" data-tts="1">
@@ -86,7 +86,7 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Dönüş bloğu da tekrarın içinde olmalı.</p>
 </section><section class="sstep" data-i="8">
-  <span class="sno">Adım 8 / 11</span>
+  <span class="sno">Adım 8 / 13</span>
   <h2>Başladığın yere dön</h2>
   <p class="slead">Robot bitince başladığı köşeye ne kadar yakın? Ölç ve yaz.</p>
   <button class="say" type="button" data-tts="1">
@@ -94,15 +94,23 @@
   
   <p class="sstuck"><b>Takılırsan:</b> Küçük dönüş hataları dört köşede birikir.</p>
 </section><section class="sstep" data-i="9">
-  <span class="sno">Adım 9 / 11</span>
+  <span class="sno">Adım 9 / 13</span>
+  <h2>Tahmin et</h2>
+  <p class="slead">Tekrar sayısını 3 yaparsan robot hangi şekli çizer?</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>İpucu:</b> Yanlış tahmin sorun değil. Yaz, çalıştırınca karşılaştır.</p>
+</section><section class="sstep" data-i="10">
+  <span class="sno">Adım 10 / 13</span>
   <h2>Kod: Kare çizen robot</h2>
-  <p class="slead">Robotunu seç, kodu incele. İstersen kopyala.</p>
+  <p class="slead">Robotunu seç, kodu incele. Dosyayı indirip mBlock'ta açabilirsin.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   <div class="sart-code sart-robot"><div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
-      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-val">4</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-motion">ileri git, güç %<span class="sb-val">50</span>, süre <span class="sb-val">1.5</span> saniye</div><div class="sb-blk sb-control"><span class="sb-val">0.3</span> saniye bekle</div><div class="sb-blk sb-motion">sağa dön, güç %<span class="sb-val">50</span>, süre <span class="sb-val">0.48</span> saniye</div><div class="sb-blk sb-control"><span class="sb-val">0.3</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st9-mbot-0" data-dosya="oturum-04.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st9-mbot-0">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st9-mbot-0">#include &lt;MeMCore.h&gt;
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot blokları"><img src="mblock/blok/mbot-04.svg" width="635" height="396" style="--en:508px" loading="lazy" alt="mBot için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot-04.mblock" download="mbot-oturum-04.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot-04">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">mBot başlayınca</li><li style="--g:0">kart düğmesine basıldı mı? olana kadar bekle</li><li style="--g:0">4 defa tekrarla</li><li style="--g:1">ileri git, güç %50, süre 1.5 saniye</li><li style="--g:1">0.3 saniye bekle</li><li style="--g:1">sağa dön, güç %50, süre 0.48 saniye</li><li style="--g:1">0.3 saniye bekle</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot-0" data-dosya="oturum-04.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st10-mbot-0">#include &lt;MeMCore.h&gt;
 
 MeDCMotor solMotor(M1);
 MeDCMotor sagMotor(M2);
@@ -142,9 +150,9 @@ void setup() {
 
 void loop() {
 }</pre>
-</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-c sb-control sb-loop"><div class="sb-c-head"><span class="sb-val">4</span> defa tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">30</span> cm git, bitene kadar bekle</div><div class="sb-blk sb-control"><span class="sb-val">0.3</span> saniye bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">sağa <em>▾</em></span> <span class="sb-val">90</span>° dön, bitene kadar bekle</div><div class="sb-blk sb-control"><span class="sb-val">0.3</span> saniye bekle</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
-  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st9-mbot2-0" data-dosya="oturum-04.py">Dosya indir</button><button class="cbtn" type="button" data-t="st9-mbot2-0">Kodu kopyala</button></div>
-  <pre class="ard-pre" id="st9-mbot2-0">import cyberpi
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="rk-resim" tabindex="0" role="region" aria-label="mBot2 blokları"><img src="mblock/blok/mbot2-04.svg" width="472" height="348" style="--en:378px" loading="lazy" alt="mBot2 için mBlock blokları. Türkçe okunuşu altındadır."></div><div class="rk-dugme"><a class="btn primary" href="mblock/proje/mbot2-04.mblock" download="mbot2-oturum-04.mblock">mBlock dosyasını indir</a><a class="btn" href="mblock.html?p=mbot2-04">mBlock'ta aç</a></div><details class="rk-oku"><summary>Bu bloklar ne diyor? Türkçe oku</summary><ul><li style="--g:0">A düğmesine basılınca</li><li style="--g:0">4 defa tekrarla</li><li style="--g:1">ileri 30 cm git, bitene kadar bekle</li><li style="--g:1">0.3 saniye bekle</li><li style="--g:1">sağa 90° dön, bitene kadar bekle</li><li style="--g:1">0.3 saniye bekle</li></ul></details></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot2-0" data-dosya="oturum-04.py">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st10-mbot2-0">import cyberpi
 import time
 
 HIZ = 50
@@ -165,23 +173,31 @@ for i in range(4):
     time.sleep(0.3)</pre>
 </div></div></div></div></div>
   <p class="sstuck"><b>Takılırsan:</b> Kodun ne yaptığı ve ayarlar oturum sayfasında yazıyor.</p>
-</section><section class="sstep" data-i="10">
-  <span class="sno">Adım 10 / 11</span>
+</section><section class="sstep" data-i="11">
+  <span class="sno">Adım 11 / 13</span>
   <h2>Dene ve ölç</h2>
   <p class="slead">Kodu yükle, robotu yere koy, cevapları günlüğüne yaz.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   <ul class="rb-liste"><li>Robot dört köşeyi de döndü mü?</li><li>Bitiş noktası başlangıca kaç santimetre uzak?</li><li>Kenarı iki katına çıkarınca hata da büyüdü mü?</li></ul>
   <p class="sstuck"><b>Takılırsan:</b> Kare kapanmıyor, açık kalıyor: Dönüş az. mBot'ta DONUS değerini büyüt.</p>
-</section><section class="sstep" data-i="11">
-  <span class="sno">Adım 11 / 11</span>
+</section><section class="sstep" data-i="12">
+  <span class="sno">Adım 12 / 13</span>
+  <h2>Hatayı bul</h2>
+  <p class="slead">Robot kare yerine üst üste binen bir yıldız çizdi. Kenarlar doğru. Ne yanlış?</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Cevap:</b> Dönüş 90 dereceden fazla. mBot'ta dönüş süresini, mBot2'de dereceyi azalt.</p>
+</section><section class="sstep" data-i="13">
+  <span class="sno">Adım 13 / 13</span>
   <h2>Sıra sende</h2>
   <p class="slead">Aynı programı bir sayı değiştirerek dikdörtgen çizecek hâle getir. İpucu: iki uzun, iki kısa kenar.</p>
   <button class="say" type="button" data-tts="1">
     <span class="sayi">▶</span> Dinle</button>
   
   <p class="sstuck"><b>Bitirdiysen:</b> Üçgen ve altıgen çizdir. Kuralı bul: köşedeki dönüş = 360 ÷ kenar sayısı.</p>
-</section><section class="sstep anl-kart" data-i="12">
+</section><section class="sstep anl-kart" data-i="14">
   <span class="sno">Son · Konu kontrolü</span>
   <div class="anl" data-kod="mbot-4"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "mbot-4", "baslik": "Dön ve Kare Çiz: Tekrarın Gücü", "parcalar": [{"b": "Yerinde dönüş", "s": "“Yerinde dönüş” kısmını anladın mı?", "a": "Bir teker ileri, öteki geri dönerse robot olduğu yerde döner. mBot'ta kaç saniye dönünce 90 derece ettiğini deneyerek buluruz. mBot2'de sayıyı doğrudan derece yazarız.", "o": "Sol ileri, sağ geri: robot sağa döner. mBot'ta süreyle, mBot2'de dereceyle döneriz.", "k": "Kollarını açıp olduğun yerde dönmek gibidir.", "d": {"q": "Robot sola dönsün istiyoruz. Hangisi doğru?", "c": ["Sol ileri, sağ geri", "İkisi ileri", "Sol geri, sağ ileri"], "r": 2, "n": "Sağ teker öne iterken robot sola döner."}, "adim": [2]}, {"b": "Tekrar (döngü)", "s": "“Tekrar (döngü)” kısmını anladın mı?", "a": "Aynı adımları yeniden yazmak yerine kaç kez yapılacağını söyleriz. Köşe sayısı değişince iki sayı değişir: tekrar sayısı ve dönüş açısı. Açı 360'ı köşe sayısına bölerek bulunur.", "o": "Kare: 'ileri, dön' ikilisi 4 kez. Üçgen: 3 kez, her köşede 120 derece.", "k": "Merdivende 'bir basamak çık' işini 10 kez yaparsın, 10 ayrı kural yazmazsın.", "d": {"q": "Altıgen için robot her köşede kaç derece döner?", "c": ["60", "90", "120"], "r": 0, "n": "360 bölü 6, 60 eder."}, "adim": [3]}]}</script>
   
@@ -199,8 +215,8 @@ for i in range(4):
   <div class="prog"><span id="pbar"></span></div>
 </div>
 <script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=fa5804a1"></script>
+<script src="js/site.js?v=c3d439f9"></script>
 <script>initTeacherBar();</script>
-<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=ffa66785"></script>
+<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=7716e418"></script>
 </body>
 </html>
