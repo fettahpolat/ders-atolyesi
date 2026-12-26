@@ -157,7 +157,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/61_yarisma_istekleri.sql` | **Canlıda (2026-12-26).** Öğrencinin yarışmaları ve katılma isteği (6.52): `yarisma_istekleri`, `ogr_yarismalarim/iste/vazgec`, `ogt_yarisma_istekleri/istek_sayi/istek_yanit`, `ogt_ogrenci_yarismalar`, modül `yarisma_istek`. 51 ve 52'den sonra |
 | `supabase/62_satranc_ogretmen.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğretmen kendi öğrencisiyle satranç oynar (6.44): `satranc_oyunlari.ogretmen_id`, `satranc_ogretmen_salon`, `ogt_satranc_salon/davet/vazgec/hamle/islem`; 49'un `ogr_satranc_*`, `ogt_satranc*`, `ogr_nabiz` işlevlerini yeniler. 49 yeniden çalışırsa ardından 62 de çalışmalı |
 | `supabase/63_sohbet_gruplari.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğrencinin kendi sohbet grubu (6.55): `sohbet_gruplari`, `sohbet_grup_uyeleri`, `grup_mesajlari`, `ogr_grup*`, `ogt_sohbet_gruplar`, `ogt_grup_*`; `ogr_arkadas_okunmamis`, `zb_arkadas_subeler`, `zb_mesaj_engelleri` genişler. 24, 29 ya da 47 yeniden çalışırsa ardından bu da çalışmalı |
-| `supabase/65_polatcraft.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft (6.58): `pc_oyun`, `pc_dunya`, `pc_parca`, `pc_gunluk`, `pc_kisi`, `pc_kullanim`, `ogr_pc_*`, `ogt_pc_*`, `polatcraft` modülü. Var olan tablo ve işlevlere dokunmaz. Bağımlılık: 13, 35. 64 başka işe ayrıldı |
+| `supabase/65_polatcraft.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft (6.58): `pc_oyun`, `pc_dunya`, `pc_parca`, `pc_gunluk`, `pc_kisi`, `pc_kullanim`, `ogr_pc_*`, `ogt_pc_*`, `polatcraft` modülü. Var olan tablo ve işlevlere dokunmaz. Bağımlılık: 13, 35. 64 başka işe ayrıldı. 65 yeniden çalışırsa ardından 66 da çalışmalı |
+| `supabase/66_polatcraft_esya.sql` | **Hazır, canlıya Fettah'ın onayıyla alınacak.** PolatCraft'a kapı, sandık ve ev eşyası (6.58.1): `pc_sandik`, `ogr_pc_sandik`, `ogt_pc_sandik`, `pc_sandik_is`, `pc_esya_olur`, `pc_kap_mi`, `pc_cevrilir`, `pc_oku`, `pc_hepsi_cevrilir`; 65'in `pc_blok_olur`, `pc_yaz`, `pc_es` işlevlerini aynı imzayla yeniler. Önce 66, sonra site |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -657,7 +658,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -2608,7 +2609,7 @@ Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem ya
 - **Menü**: öğrenci, öğretmen ve yerel sınıfta Oyunlar altında; yönetim rollerinde Yarışmalar altında.
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/saha.js` her görevi çözer, ters durumları ve rastgele programları dener (`AYRINTI=1` sapmayla başarı oranı). `duman.js` sayfayı gerçek tarayıcıda, 6 kat yavaşlatılmış işlemciyle de dener.
 
-### 6.58 PolatCraft: sınıfça oynanan blok dünyası (65, `polatcraft.html`, `js/polatcraft.js`, `js/pc-dunya.js`, `js/pc-motor.js`, 2026-12-26)
+### 6.58 PolatCraft: sınıfça oynanan blok dünyası (65, 66, `polatcraft.html`, `js/polatcraft.js`, `js/pc-dunya.js`, `js/pc-motor.js`, 2026-12-26)
 
 İstek (Fettah, öğrencilerinin adına): adı PolatCraft olsun, haritası büyük olsun, bütün sınıf aynı haritada, birden çok dünya ve özellik.
 **Durum: canlıda** (2026-12-26, Fettah "PolatCraft'ı al"). Bu ilk sürüm; Minecraft'ın zenginliğinde değildir ve onunla bağı yoktur.
@@ -2636,11 +2637,35 @@ Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem ya
 - **Tek başına**: girişsiz, o bilgisayarda (`da_pc_yerel_N`). Ayarlar ve karakter `da_pc_ayar`.
 - **Ölçülen** (2026-12-26, GitHub'daki geçici kopya; canlı Supabase değil): 22 taklit oyuncu 45 saniye, 990 istek, hata 0, yanıt süresi ortada 3 ms,
   %95'i 6 ms altında, 1935 blok. Yerel Postgres'te 40 oyuncu saniyede 533 istek (gereken 40).
-- **Deneme**: `scripts/polatcraft.sql` (43 izin ve kural denetimi), `scripts/polatcraft.js` (iki tarayıcı: aç, gir, karşılıklı blok, geri al, yeniden gir,
+- **Deneme**: `scripts/polatcraft.sql` (izin ve kural denetimi), `scripts/polatcraft.js` (iki tarayıcı: aç, gir, karşılıklı blok, geri al, yeniden gir,
   kapat; `duman.js` ve `gercek.js` çağırır). Sınama kancası `window.DA_DENE = 1` iken `DA_PC`.
 - **Denenmedi**: okuldaki eski HP'ler, akıllı tahta, gerçek telefon, belediye ağı, canlı sitede gerçek öğretmen ve öğrenci girişi, ses. Canlı veritabanında geri
   alınan denemede aç, gir, blok koy, geri al ve kapat çalıştı; başka şubenin öğrencisi giremedi.
-- **Bu sürümde yok**: malzeme toplayıp eşya yapma, açılan kapı, merdiven, araç, düşman, serbest sohbet.
+- **Yok**: malzeme toplayıp eşya yapma, araç, düşman, serbest sohbet.
+
+#### 6.58.1 Kapı, sandık ve ev eşyası (66, 2026-12-26)
+
+İstek (Fettah): "Oyunda kapı sandık eşyalar gibi şeyler yok"; öğrencisi ocak, tezgâh, mutfak eşyası, yemek ve koltuk istedi, "masa da ekle".
+**Durum: hazır, canlıya alınması Fettah'ın onayını bekliyor.**
+
+- **Blok numaraları 66-203** (`js/pc-dunya.js` `esya()`): numara = ilk numara + yön (0-3) + durum (4: açık). Çantada yalnız ilk numara görünür.
+  Numaralar kayıtlı dünyalarda durur, değiştirilmez; yenisi 204'ten sona eklenir. Var olan dünyaların üretimi değişmedi (parça özeti aynı).
+  Listeye ekleyince `koyulur()` ile SQL'deki `pc_blok_olur`, `pc_esya_olur`, `pc_cevrilir`, `pc_kap_mi` birlikte değişir.
+- **Çizim**: tür 8 ("e"), dokusu ve ölçüsü 1/16 blok olan kutulardan kurulur (`MODEL`); ayrı tampon (`m`, köşe başına 12 bayt) ve ayrı gölgelendirici
+  çeşidi (`ESYA`). Dokular yine kodla çizilir. Çantadaki resim ve eldeki görünüş aynı kutulardan çıkar. Lamba eğrisi yumuşatıldı: çatılı evin içi loş kalmaz.
+- **Yapı**: tahta ve mavi kapı (iki kat, yan yana konunca çift kanat), çit, çit kapısı, basamak, yarım blok, el merdiveni, meşale. Yarım blok ve basamak zıplamadan çıkılır.
+- **Ev ve mutfak**: sandık, masa, sandalye, yatak ("evim burası" olur), koltuk (oturulur), bilgisayar, televizyon ve ocak (açılıp kapanır), halı, saksı, ayaklı lamba,
+  tezgâh, lavabo, buzdolabı, üst dolap, çaydanlık, tencere, pizza, pasta, çorba, meyve, ekmek (yiyince 20 saniye hızlı koşulur). Yan yana koltuk ve masa birleşir.
+- **Eldeki eşya 301-310** (dünyaya konmaz, sandığa girer): kazma (3×3 kırar), boya fırçası, dürbün, balon (yavaş düşürür), altın para, mücevher, anahtar, kitap, oyuncak ayı, kupa.
+  Her şey sınırsızdır; malzeme toplama ve sayma yoktur.
+- **Kapı**: açık/kapalı hali blok numarasındadır, bu yüzden bütün sınıfa var olan eşleşmeyle gider. Öğretmen yapımı durdurunca kapı, ocak ve televizyon
+  yine açılıp kapanır (`pc_hepsi_cevrilir`), başka değişiklik kabul edilmez. Kapanan kapının içinde kalan oyuncu sıkışmaz (`muaf`).
+- **Sandık, buzdolabı, üst dolap**: 18 göz, gözde en çok 99; içerik `pc_sandik`'te, tek başına oyunda tarayıcıda (`YD.s`). Bütün şube ortak kullanır, son dokunanın
+  adı yazar. Koyma ve alma dünya satırının kilidiyle sıraya girer, aynı eşyayı iki kişi alamaz. Pencere açıkken 2 saniyede bir yenilenir. 12 bloktan uzaktan açılmaz.
+  İçi dolu sandık kırılmaz (sunucu da geri çevirir); öğretmenin geri alması içindekiyle birlikte kaldırır.
+- **Dokunmatik**: kapıya, sandığa, koltuğa dokunmak Kır kipinde de kullanır; uzun basmak kırar.
+- **Deneme**: `scripts/polatcraft.sql` (69 denetim), `scripts/polatcraft.js` (iki ekranda kapı ve sandık), `scripts/polatcraft-esya.js` (tek başına, gerçek nişan alarak 20 adım).
+- **Denenmedi**: eski HP, akıllı tahta, gerçek telefon ve tablet, belediye ağı, canlı gerçek sınıf.
 
 ## 7. Test yöntemi
 
@@ -2669,8 +2694,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Sonraki adaylar öğrenci isteklerine göre: kapı,
-  merdiven, yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
+- PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (66, 6.58.1) hazır,
+  onay bekliyor. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
 
 - Görev Sahası (6.56): öğrencinin puanını öğretmene gösterme (SQL gerekir), kalan 7 görev, yapay zekâ setiyle yapılan yeni sürüm, gerçek akıllı tahtada ve gerçek robotla karşılaştırma yapılmadı.
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
@@ -2754,6 +2779,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · PolatCraft'a kapı, sandık, ocak, tezgâh, mutfak eşyası, yemek, koltuk, masa ve eldeki eşyalar (öğrencilerin isteği, Fettah iletti; 6.58.1, `supabase/66_polatcraft_esya.sql`; onay bekliyor).
 - **2026-12-26** · Yarışma takvimi 313 yarışma: Root (Rokodemi) ve bilişim dışındaki yarışmalarla 239 yeni satır, lise kademesi ve süzgeci; eski kayıtların yakın tarihleri kaynağından denetlendi, 8 kayıt düzeltildi. Öğrencide liste 12'şer açılır (Fettah'ın isteği; 6.37, 6.52, SQL yok). Yeni satırların 59'unda bilgi yalnız haber sitelerinden.
 - **2026-12-26** · PolatCraft: sınıfça oynanan blok dünyası, beş büyük dünya (öğrencilerin isteği, Fettah iletti; 6.58, `supabase/65_polatcraft.sql`; canlıda).
 - **2026-12-26** · Görev Sahası: FIRST LEGO League görevlerine çalışmak için sanal robot sahası, 8 görev, maç ve puan (Fettah'ın isteği; 6.56, SQL yok).
