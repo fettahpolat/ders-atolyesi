@@ -48,9 +48,9 @@ select pg_temp.hata('öğretmen iç işlevle arşivleyemez',$$select sube_arsivl
 select pg_temp.hata('başka kuruma şube isteyemez',$$select sube_ekle_iste('00000000-0000-4000-8000-0000000000c2',pg_temp.s('robotik'),'5-A')$$,'kayıtlı değil');
 select pg_temp.hata('onaylı olmayan derse şube isteyemez',$$select sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('dijital'),'5-A')$$,'onaylı dersleri');
 select pg_temp.hata('adsız şube isteyemez',$$select sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),'  ')$$,'karakter');
-select pg_temp.hata('olmayan gün',$$select sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),'5-A',9::smallint)$$,'Geçersiz');
+select pg_temp.hata('olmayan gün',$$select sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),'5-A',9)$$,'Geçersiz');
 select pg_temp.hata('var olan şubeyi yeniden isteyemez',$$select sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),' deneme 1')$$,'zaten var');
-insert into s select 'e1',sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),'  5-A   Cuma ',5::smallint,'Yeni grup')->>'id';
+insert into s select 'e1',sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),'  5-A   Cuma ',5,'Yeni grup')->>'id';
 select pg_temp.hata('aynı isteği ikinci kez gönderemez',$$select sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),'5-a cuma')$$,'bekleyen');
 select pg_temp.ol('onaydan önce şube açılmadı',(select count(*) from subeler)=1);
 select pg_temp.ol('öğretmen isteğini bekliyor görür',sube_isteklerim()#>>'{istekler,0,durum}'='bekliyor' and sube_isteklerim()#>>'{istekler,0,ad}'='5-A Cuma');

@@ -152,7 +152,7 @@ begin
        where i.ogretmen_id = auth.uid() and i.durum <> 'vazgecildi' and (i.durum = 'bekliyor' or i.karar_tarihi > now() - interval '60 days')), '[]'::jsonb));
 end $$;
 
-create or replace function public.sube_ekle_iste(p_kurum uuid, p_ders uuid, p_ad text, p_ders_gunu smallint default null, p_aciklama text default null) returns jsonb
+create or replace function public.sube_ekle_iste(p_kurum uuid, p_ders uuid, p_ad text, p_ders_gunu integer default null, p_aciklama text default null) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare v_ben uuid := auth.uid(); v_ad text := btrim(regexp_replace(coalesce(p_ad, ''), '\s+', ' ', 'g')); v_engel text; v_id uuid; v_sube uuid;
 begin
@@ -163,7 +163,7 @@ begin
   v_engel := public.sube_istek_engeli(v_ben, p_kurum, p_ders, v_ad);
   if v_engel is not null then raise exception '%', v_engel using errcode = '22023'; end if;
   if public.sube_onaylar_mi(p_ders) then
-    v_sube := public.sube_istek_ac(v_ben, p_kurum, p_ders, v_ad, p_ders_gunu);
+    v_sube := public.sube_istek_ac(v_ben, p_kurum, p_ders, v_ad, p_ders_gunu::smallint);
     return jsonb_build_object('durum', 'onaylandi', 'sube_id', v_sube);
   end if;
   if (select count(*) from public.sube_istekleri where ogretmen_id = v_ben and durum = 'bekliyor') >= 20 then
@@ -462,10 +462,10 @@ $$;
 -- ================================================================ 7. İZİNLER (sube_oku kuralı sube_arsivde_mi'yi çağırdığı için o da açık)
 revoke all on function public.sube_arsivde_mi(uuid), public.sube_onaylar_mi(uuid), public.sube_istek_engeli(uuid, uuid, uuid, text), public.sube_kayit_sayisi(uuid),
   public.sube_istek_ac(uuid, uuid, uuid, text, smallint), public.sube_arsivle(uuid, uuid), public.sube_arsiv_koru(), public.sube_isteklerim(),
-  public.sube_ekle_iste(uuid, uuid, text, smallint, text), public.sube_sil_iste(uuid, text), public.sube_istek_vazgec(uuid), public.sube_istek_sayi(),
+  public.sube_ekle_iste(uuid, uuid, text, integer, text), public.sube_sil_iste(uuid, text), public.sube_istek_vazgec(uuid), public.sube_istek_sayi(),
   public.sube_istekleri_bekleyen(), public.sube_istek_karar(uuid, boolean, text), public.sube_arsiv_listesi(uuid), public.sube_geri_al(uuid)
   from public, anon, authenticated;
-grant execute on function public.sube_arsivde_mi(uuid), public.sube_isteklerim(), public.sube_ekle_iste(uuid, uuid, text, smallint, text), public.sube_sil_iste(uuid, text),
+grant execute on function public.sube_arsivde_mi(uuid), public.sube_isteklerim(), public.sube_ekle_iste(uuid, uuid, text, integer, text), public.sube_sil_iste(uuid, text),
   public.sube_istek_vazgec(uuid), public.sube_istek_sayi(), public.sube_istekleri_bekleyen(), public.sube_istek_karar(uuid, boolean, text),
   public.sube_arsiv_listesi(uuid), public.sube_geri_al(uuid) to authenticated;
 
