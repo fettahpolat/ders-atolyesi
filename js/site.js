@@ -356,17 +356,20 @@ function daTahta(kod, sube) {
 }
 function daMateryalVar(kod) { return daOzelDers(kod) || (window.DA_HAZIR || []).indexOf(kod) >= 0; }
 /* ---------- Bilgi Evi ve Çocuk Üniversitesi dersleri ayrı (53, docs/MIMARI.md 6.38) ----------
-   Dersin kurum türü: veritabanındaki dersler.kurum_turu; o okunmadıysa DA_DERS_KURUM. Türü olmayan ders herkese açıktır.
+   Dersin kurum türü: veritabanındaki dersler.kurum_turu (öğretmende daKurumGetir okur: DA_DERS_TUR); o okunmadıysa
+   DA_DERS_KURUM. Türü olmayan ders herkese açıktır. Panelden eklenen ders ("ozel…") derlemede bilinmez: öğretmenin
+   veritabanından okuyabildiği dersler arasında yoksa başka kurumundur, kapalıdır.
    K = daKurumGetir çıktısı. Yalnız öğretmen ekranı süzülür (K.ogt); yönetim rolleri, önizleme ve 50 canlı değilken herkes
    hepsini görür. secili: true ise sol menüde seçili kuruma, değilse öğretmenin bütün kurumlarına bakılır. */
+var DA_DERS_TUR = null; // {ders kodu: kurum türü}; null: okunmadı ya da 53 canlı değil
 function daDersTuru(d) {
-  var km = window.DA_DERS_KURUM || {};
-  if (d && typeof d === 'object') return d.kurum_turu !== undefined ? d.kurum_turu || '' : km[d.kod] || '';
-  return km[d] || '';
+  if (d && typeof d === 'object') { if (d.kurum_turu !== undefined) return d.kurum_turu || ''; d = d.kod; }
+  return (DA_DERS_TUR && DA_DERS_TUR[d]) || (window.DA_DERS_KURUM || {})[d] || '';
 }
 function daDersAcik(K, d, secili) {
   var tur = daDersTuru(d);
-  if (!K || !K.ogt || !tur) return true;
+  if (!K || !K.ogt) return true;
+  if (!tur) return !(DA_DERS_TUR && typeof d === 'string' && daOzelDers(d) && DA_DERS_TUR[d] === undefined);
   return K.liste.some(function (k) { return (!secili || !K.id || k.id === K.id) && (k.tur === tur || ['bilgi_evi', 'cocuk_universitesi'].indexOf(k.tur) < 0); });
 }
 function daDersKapaliYazi(kod) {
@@ -379,7 +382,7 @@ function daDersleriSuz(secici) {
     document.querySelectorAll(secici).forEach(function (e) { e.hidden = !daDersAcik(K, e.dataset.ders, true); });
   });
 }
-function daOzelKartlar(ic, kod) {
+function daOzelKartlar(ic, kod, K) { // K: öğretmende daKurumGetir çıktısı, yalnız seçili kurumun dersleri (6.38)
   if (ic.querySelector('[data-ozel]')) return;
   var g = document.createElement('section'); g.className = 'cgroup'; g.dataset.ozel = '1'; g.hidden = true;
   ic.insertBefore(g, ic.querySelector('.howto'));
@@ -387,7 +390,7 @@ function daOzelKartlar(ic, kod) {
     var q = sb.from('dersler').select('kod, ad, sinif, tanitim, renk, renk_acik, oturumlar(count)').eq('panelden', true).eq('aktif', true).eq('arsiv', false).order('sira');
     return kod ? q.eq('kod', kod) : q;
   }).then(function (r) {
-    var l = r.error ? [] : (r.data || []); if (!l.length) return;
+    var l = r.error ? [] : (r.data || []).filter(function (d) { return daDersAcik(K, d.kod, true); }); if (!l.length) return;
     g.innerHTML = '<div class="cghead"><h2>' + (kod ? 'Dersin' : 'Zümrenin eklediği dersler') + '</h2>' + (kod ? '' : '<span>' + l.length + ' ders</span>') + '</div><div class="cards">' + l.map(function (d) {
       var n = ((d.oturumlar || [])[0] || {}).count;
       return '<a class="ccard" data-ders="' + daHx(d.kod) + '" href="' + daSayfa(d.kod) + '" style="--ac:' + daHx(d.renk) + ';--acs:' + daHx(d.renk_acik) + '"><span class="cgrade">' + daHx(d.sinif) +
@@ -447,7 +450,7 @@ function daMufredatKapisi(tur) {
       g.querySelectorAll('.cards > [data-ders]').forEach(function (c) { c.hidden = !daDersAcik(K, c.dataset.ders, true); if (!c.hidden) n++; });
       g.hidden = !n; gorunen += n;
     });
-    ac(); daOzelKartlar(ic);
+    ac(); daOzelKartlar(ic, '', K);
     if (gorunen) return;
     kapi.hidden = false;
     bas.textContent = K.liste.length ? 'Bu kurumda sana açık ders yok' : 'Dersler, kurumun onaylanınca açılır';
@@ -1260,7 +1263,11 @@ function daKurumHesapla(hepsi, kisi) {
 /* Sayfalar şube listesini çizmeden önce bunu bekler. Öğretmen ekranı değilse id hep boştur (süzme yok). */
 function daKurumGetir(p) {
   if (!daKurumRolu(p)) return Promise.resolve({ hepsi: [], liste: [], id: '', cok: false });
-  if (!DA_KURUM.hazir) DA_KURUM.hazir = daSupa().then(function (sb) { return sb.rpc('kurumlarim'); }).then(function (r) {
+  if (!DA_KURUM.hazir) DA_KURUM.hazir = daSupa().then(function (sb) {
+    return Promise.all([sb.rpc('kurumlarim'), sb.from('dersler').select('kod, kurum_turu').then(function (x) { return x; }, function (e) { return { error: e }; })]);
+  }).then(function (a) {
+    var r = a[0];
+    if (!a[1].error && a[1].data) { DA_DERS_TUR = {}; a[1].data.forEach(function (d) { DA_DERS_TUR[d.kod] = d.kurum_turu || ''; }); }
     if (r.error) return { hepsi: [], liste: [], id: '', cok: false, yok: true };
     return (DA_KURUM.k = daKurumHesapla(r.data, p.id));
   }, function () { return { hepsi: [], liste: [], id: '', cok: false, yok: true }; });
@@ -1300,12 +1307,21 @@ function daKurumSerit() {
   if (!e) { e = document.createElement('div'); e.id = 'da-kurum-serit'; e.className = 'kurum-serit'; top.parentNode.insertBefore(e, top.nextSibling); }
   e.innerHTML = '<span>Kurum: <b>' + daHx(daKurumAd(K) || 'Tüm kurumlarım') + '</b></span> <button type="button" data-kurum-ac="1">Değiştir</button>';
 }
+/* Üst çubuktaki yol bağlantısı başka kurumun dersine götürüyorsa gizlenir (Blok Sözlüğü ortak, yolu Robotik'ten geçer) */
+function daKirintiSuz(K) {
+  document.querySelectorAll('header.top .crumbs a[href]').forEach(function (a) {
+    var m = a.getAttribute('href').match(/^([a-z]+)\.html$/);
+    if (!m || !(window.DA_DERS_KURUM || {})[m[1]] || daDersAcik(K, m[1], true)) return;
+    a.hidden = true;
+    if (a.nextElementSibling && a.nextElementSibling.localName === 'i') a.nextElementSibling.hidden = true;
+  });
+}
 function daKurumBaslat() {
   var p = DA.profil;
   if (!daKurumRolu(p) || daGorunumAktif()) return;
   daKurumGetir(p).then(function (K) {
     if (K.yok) return;
-    daYanCiz(); daKurumSerit();
+    daYanCiz(); daKurumSerit(); daKirintiSuz(K);
     // İlk giriş: hiç kurumu ve bekleyen isteği yoksa sorulur; "Sonra" denirse bu oturumda bir daha sorulmaz
     var sor = !K.liste.length && !K.hepsi.some(function (k) { return k.istek === 'beklemede'; }) && K.hepsi.length && daYanUygun();
     try { if (sessionStorage.getItem('da_kurum_sonra')) sor = false; } catch (e) {}

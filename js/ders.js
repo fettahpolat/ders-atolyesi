@@ -25,8 +25,12 @@ function initDers() {
     var kim = kimim();
     if (!kim) { bilgi('Derse girmek için giriş yap', 'Öğrenciysen sınıf kodun ve PIN\'inle, öğretmensen e-postanla giriş yap.', '<a class="btn primary" href="portfolyo.html">Öğrenci girişi</a> <a class="btn" href="giris.html?geri=' + encodeURIComponent('ders.html?k=' + K) + '">Öğretmen girişi</a>'); return; }
     if (kim.ogr && kim.ders !== dk) { bilgi('Bu ders senin dersin değil', 'Kendi dersini ana sayfada ya da portfolyonda bulabilirsin.', '<a class="btn primary" href="index.html">Ana sayfa</a> <a class="btn" href="portfolyo.html">Portfolyom</a>'); return; }
-    daSupa().then(function (s) { sb = s; return sb.from('dersler').select('id, kod, ad, sinif, renk, renk_acik, tanitim, aktif, arsiv').eq('kod', dk).maybeSingle(); }).then(function (r) {
+    // Öğretmende başka kurumun dersi açılmaz (6.38); yönetim rollerinde ve öğrencide KR süzmez
+    var KR = null;
+    daSupa().then(function (s) { sb = s; return kim.ogt ? daKurumGetir(DA.profil).then(function (K) { KR = K; }) : null; })
+      .then(function () { return sb.from('dersler').select('id, kod, ad, sinif, renk, renk_acik, tanitim, aktif, arsiv').eq('kod', dk).maybeSingle(); }).then(function (r) {
       if (r.error) throw r.error;
+      if (KR && !daDersAcik(KR, dk)) { bilgi('Bu ders sana açık değil', 'Başka bir kurumun dersi ya da silinmiş olabilir. Sen yalnız ders verdiğin kurumun derslerini görürsün.', '<a class="btn primary" href="index.html">Ana sayfa</a> <a class="btn" href="panel.html">Panel</a>'); return; }
       D = r.data; if (!D) { bilgi('Ders bulunamadı', 'Bu ders silinmiş olabilir.', '<a class="btn" href="index.html">Ana sayfa</a>'); return; }
       return Promise.all([sb.from('oturumlar').select('id, kod, no, baslik, arac, durum, modul_id').eq('ders_id', D.id).order('no'), sb.from('moduller').select('id, ad').eq('ders_id', D.id)]).then(function (a) {
         if (a[0].error) throw a[0].error;

@@ -760,7 +760,8 @@ function initHesapPanel() {
 
   function bolumDerslerim() {
     if (!Y('ders_sec')) return '';
-    var benim = V.secimler.filter(function (s) { return s.ogretmen_id === P.id; });
+    var hepsi = V.secimler.filter(function (s) { return s.ogretmen_id === P.id; });
+    var benim = hepsi.filter(function (s) { var d = ders(s.ders_id); return d.kod ? daDersAcik(V.K, d, true) : !(V.K && V.K.ogt); }), gizli = hepsi.length - benim.length; // seçili kurumun dersleri (6.38)
     var satir = benim.map(function (s) {
       var d = ders(s.ders_id);
       var ars = dersArsivMi(d);
@@ -770,7 +771,7 @@ function initHesapPanel() {
       return '<tr' + (ars ? ' class="pasif"' : '') + '><td><b>' + hx(d.ad) + '</b> ' + (ars ? rozet('Arşivde', 'bek') : '') + '<br><small>' + hx(d.sinif) + '</small></td><td>' +
         rozet(DURUM_AD[s.durum], DURUM_SINIF[s.durum]) + '</td><td class="act">' + linkler + '</td></tr>';
     }).join('');
-    var secilmis = benim.map(function (s) { return s.ders_id; });
+    var secilmis = hepsi.map(function (s) { return s.ders_id; });
     var acik = V.dersler.filter(function (d) {
       return !dersArsivMi(d) && (d.zumre_id === P.zumre_id || Y('yetki_yonet')) && secilmis.indexOf(d.id) < 0 && daDersAcik(V.K, d, true);
     });
@@ -779,7 +780,8 @@ function initHesapPanel() {
         '</small><button class="btn primary" data-a="sec" data-id="' + d.id + '" type="button">Bu dersi vereceğim</button></div>';
     }).join('');
     return '<section class="pkart"><h2>Derslerim</h2><p class="note">Seçtiğin ders onaylanınca açılır; o dersin öğretmen notlarını görürsün.</p>' +
-      (satir ? '<table class="ptab"><tr><th>Ders</th><th>Durum</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Henüz ders seçmedin.</p>') +
+      (satir ? '<table class="ptab"><tr><th>Ders</th><th>Durum</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">' + (gizli ? 'Bu kurumda seçtiğin ders yok.' : 'Henüz ders seçmedin.') + '</p>') +
+      (gizli && V.K && V.K.cok ? '<p class="note">Öbür kurumundaki derslerin için sol menüden kurumu değiştir.</p>' : '') +
       '</section><section class="pkart"><h2>Ders seç</h2><p class="note">Ders verdiğin kurumun aktif müfredatları. Vereceğin dersi seç.</p>' +
       (kart ? '<div class="dsec">' + kart + '</div>' : '<p class="pbos">' + (V.K && V.K.ogt && !V.K.liste.length ? 'Önce kurumun onaylanmalı; sonra o kurumun dersleri burada çıkar.' : 'Seçilecek başka aktif ders yok.') + '</p>') + '</section>';
   }
