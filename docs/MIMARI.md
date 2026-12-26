@@ -185,6 +185,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `yerel/` | Yerel sınıf programı (Go): siteyi öğretmenin bilgisayarından internetsiz dağıtır, GitHub'dan günceller (6.51). Siteye girmez |
 | `js/saha-motor.js`, `js/saha.js`, `css/saha.css` | Görev Sahası (`gorev-sahasi.html`): robot, saha ve puan motoru `daSaha` (ekransız, Node'da da çalışır); ekran, bloklar, maç, düzen (6.56) |
 | `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, `css/orman.css` | Yağmur Ormanı (`yagmur-ormani.html`): dört rollü saha motoru `daOrman`, Python benzeri dil `daOrmanDil` (ikisi de Node'da çalışır); ekran ve bloklar; başvuru ve hazırlık rehberi (6.59) |
+| `js/tuval-motor.js`, `js/tuval-proje.js`, `js/tuval.js`, `css/tuval.css` | Kod Tuvali (`kod-tuvali.html`): sanal parçalar ve aynı anda çalışan programlar `daTuval`, blok kaydından ağaca çeviri ve 12 proje `daTuvalProje` (ikisi de Node'da çalışır); ekran ve bloklar (6.61) |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `js/polatcraft.js`, `css/polatcraft.css` | PolatCraft sayfası (`polatcraft.html`): giriş ekranı, oyun, ağ, çanta, harita, öğretmenin yönetimi (6.58) |
 | `js/pc-dunya.js` | PolatCraft'ın blok tablosu, beş dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
@@ -768,6 +769,7 @@ kurum olayı girilir.
 | `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
 | `gorev-sahasi.html` | herkes | Görev Sahası: robot yarışması görevlerine sanal sahada hazırlık. Sunucu kullanmaz (6.56) |
 | `yagmur-ormani.html` | herkes | Yağmur Ormanı: dört rollü robot takımı için sanal saha, yapay zekâ atölyesi, başvuru rehberi. Sunucu kullanmaz (6.59) |
+| `kod-tuvali.html`, `?proje=<kod>` | herkes | Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştırma, 12 proje. Sunucu kullanmaz (6.61) |
 | `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla, öğretmen kendi öğrencisiyle iki ekranda oynar; personel gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44) |
 | `polatcraft.html` | herkes | PolatCraft: öğretmen sınıfının blok dünyasını açar, şube aynı dünyada birlikte yapar; tek başına oynamak girişsizdir (6.58) |
 | `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
@@ -2713,6 +2715,18 @@ FLL **Challenge** içindir; Future Edition'ın rehberi 6.59'dadır, ilk adım or
 - **Hak sınırı** 6.56 ile aynıdır: kitaptan cümle, resmî çizim, logo konmaz; altta bağımsızlık notu durur.
 - **Deneme**: `scripts/saha.js` her dersin çözümünün geçtiğine, açılıştaki hâlinin geçmediğine ve yol verisinin tutarlılığına bakar. `duman.js` 14 dersi ve 17 adımı masaüstü ve telefonda gerçekten bitirir.
 
+### 6.61 Kod Tuvali: sanal parçalarla serbest blok kodlama (`kod-tuvali.html`, `js/tuval-motor.js`, `js/tuval-proje.js`, `js/tuval.js`, 2026-12-26)
+
+Fettah "Coding Canvas uygulamasını birebir ekle" dedi; birebir kopya konamayacağı söylenince "Kendi sürümümüzü yap" dedi. Bu sayfa o sürümdür.
+
+- **Hak sınırı**: Coding Canvas LEGO Education'ın ücretsiz uygulamasıdır. Görünümü, simgeleri, logosu ve ders metni **alınmaz**; bizim çizimimiz, bloğumuz ve projemiz kullanılır, altta bağımsızlık notu durur. "Nasıl çalışır"da resmî uygulamanın bağlantısı vardır. Bluetooth yoktur, sete bağlanılmaz.
+- **Masa** (`daTuval.dunya`): 160 x 100 cm; araba (çift motor), tek motor (ucunda pervane, kapı kolu ya da dönme dolap), renk sensörü (masada ya da arabanın önünde), kumanda, 15 cm'lik renk kartları. Her parçadan bir tane. Fizik kesindir, sapma yoktur. Her "Çalıştır" masayı programın kayıtlı yerleşimine (`yer`) döndürür; program dururken sürüklenen parça yeni başlangıç yeridir, kart her zaman kaydedilir.
+- **Programlar** (`daTuval.kosucu`): beş olay bloğu (başlayınca, düğme, renk, kumanda kolu, haber). Hepsi yan yana yürüyen üreteçtir; olay yeniden gelince kendi programı baştan başlar. Değişkenler ortaktır. Aynı parçaya gelen yeni komut eskisini bitirir. Olaylı program ya da sürekli dönen motor varsa çalışma "Durdur"a kadar açık kalır.
+- **Ağaç**: `daTuvalProje.oku()` Blockly **kayıt JSON'unu** çevirir, Blockly nesnesine dokunmaz; çözümler bu yüzden Node'da denenir. Ağaç 6.59'daki biçimdedir, Python metnini `daOrmanDil.yaz` üretir. Python burada yalnız okunur. "Gerçek sete taşı" yalnız "program başlayınca" ile başlayan tek programda olur (`tasinir`); indirilen dosya gerçek sette **denenmedi**.
+- **Projeler** (`daTuvalProje.PROJE`): 12 proje, her birinde 2 ya da 3 kendiliğinden işaretlenen adım, ipucu, ayrı tuvalde açılan çözüm ve iki "şimdi değiştir" sorusu. Yeni proje eklerken `b` (çözüm) ve gerekiyorsa `dene` (olay zamanları) yaz; boş programla hiçbir adım tamamlanmamalı.
+- **Saklama**: `localStorage.da_tuval` (en çok 24 tuval, biten projeler) ve `.kodtuvali.json` dosyası. Açılan dosyada yalnız `kt_` blokları kabul edilir. Öğretmen öğrencinin sonucunu **görmez** (açık iş).
+- **Deneme**: `node .claude/skills/ders-atolyesi/scripts/tuval.js` motoru, çeviriyi ve 12 çözümü; `duman.js` içinden `tuval-ekran.js` projeleri gerçek düğme, sürükleme ve kumandayla iki ekranda dener.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2825,6 +2839,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştıran serbest tuval, 12 proje, resmî Coding Canvas bağlantısı (Fettah'ın isteği; 6.61, SQL yok).
 - **2026-12-26** · Yağmur Ormanı: FLL'nin yapay zekâ setli programına sanal hazırlık; dört rol, 2,5 dakikalık maç, simge/kelime/Python kod, yapay zekâ atölyesi, başvuru rehberi (Fettah'ın isteği; 6.59, SQL yok). Yarışma takvimine Future Edition'ın iki kaydı eklendi (315 yarışma).
 - **2026-12-26** · Sıfırdan Turnuvaya: robot yarışmasını hiç bilmeyen için 17 adımlık öğrenme yolu ve Görev Sahası'nda 14 ders (Fettah'ın isteği; 6.60, SQL yok).
 - **2026-12-26** · PolatCraft'a kapı, sandık, ocak, tezgâh, mutfak eşyası, yemek, koltuk, masa ve eldeki eşyalar (öğrencilerin isteği, Fettah iletti; 6.58.1, `supabase/67_polatcraft_esya.sql`; canlıda).

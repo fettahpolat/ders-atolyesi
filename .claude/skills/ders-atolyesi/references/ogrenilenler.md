@@ -20,6 +20,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 - `daAcik()` false iken (yerel sınıf, 6.51) de sayfa kırılmamalı. Menü rolü eklenince `DA_DOK`, `daMasaustu` ve `daYanCiz` birlikte bakılır; eksik kalan rol menüyü durdurur.
 - Öğretmen dersi üç yerde arar: sol menü, panel (Dersler) ve Derslerim (`dersplan.html`). Sonuncusu yalnız şubesi olan dersi listeler; yeni ders açınca üçüne de öğretmen rolüyle bak.
+- **Blockly blok listesi** değişince (`updateToolbox`) genişliği değişir, `ws.scroll(16, 8)` ilk bloğu listenin altında bırakır. Kaydırmayı ekrandaki konumdan hesapla (`js/tuval.js` `hizala`).
 
 ## Veritabanı
 

@@ -3,9 +3,9 @@
 // Bakılanlar: sayfa hatası, yana taşma, boş sayfa, ekrana sızan "undefined / NaN / [object Object]". Doğruluğa değil açılışa bakar.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
-  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
-  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'yagmur-ormani', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
-  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'yagmur-ormani', 'polatcraft', 'scratch']],
+  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
+  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
+  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };
 // Masaüstü teması (6.50): simgeler menüyle aynı bağlantılar, telefonda alt çubuk hiçbir düğmenin üstünü kalıcı kapatmaz.
@@ -335,6 +335,9 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     } catch (e) { kusur.push('orman-' + ekran + ' | ' + e.message.split('\n')[0]); }
     await p.context().close();
   }));
+  // Kod Tuvali (6.61): motor Node'da, 12 proje ve bütün bloklar ekranda
+  try { require('child_process').execFileSync('node', [require('path').join(__dirname, 'tuval.js')], { stdio: 'pipe' }); n++; } catch (e) { kusur.push('tuval motoru | ' + String(e.stdout || e.message).slice(0, 600)); }
+  for (const x of await Promise.all([['masa'], ['tel', TEL]].map(([e, vp]) => require('./tuval-ekran.js')({ ac, git, tas, foto }, e, vp, kusur)))) n += x;
   // Sıfırdan Turnuvaya (6.60): 17 adım, sorular, araçlar; sanal sahada 14 dersin hepsi çözümle biter
   await Promise.all([['masa'], ['tel', TEL]].map(async ([ekran, vp]) => {
     const p = await ac(0, null, vp), bek = (ad, ok, ek) => { n++; if (!ok) kusur.push(`turnuva-${ekran} | ${ad}` + (ek === undefined ? '' : ' ' + JSON.stringify(ek))); };
