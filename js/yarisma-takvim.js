@@ -212,7 +212,7 @@ function initYarismaTakvimi() {
       '<div class="ad-duzen">' + (y.bag ? '<a class="btn primary" href="' + hx(y.bag) + '" target="_blank" rel="noopener noreferrer">' + (y.hb ? 'Haber sayfasını aç' : 'Yarışmanın sayfasını aç') + '</a>' : '') +
       (veri ? (bagli[y.kod] ? '<a class="btn" href="yarismalar.html?y=' + bagli[y.kod] + '">Takımlarımızı aç</a>' : T.acar && y.uygun !== 'kapali' ? '<button type="button" class="btn" data-a="takim">Takım kur</button>' : '') +
         '<button type="button" class="btn" data-karar="takip" aria-pressed="' + (t === 'takip') + '">' + (t === 'takip' ? 'Takibi bırak' : 'Takip et') + '</button><button type="button" class="btn" data-karar="gizle" aria-pressed="' + (t === 'gizle') + '">' + (t === 'gizle' ? 'Yeniden göster' : 'Gizle') + '</button>' : '') + '</div>' +
-      (veri ? '<p class="note" style="margin:10px 0 0">Takip ettiğin yarışmanın bütün günleri ' + YR_UYARI_GUN + ' gün kala bildirim olur. Gizlediğin bildirilmez.</p>' : '') +
+      (veri ? '<p class="note" style="margin:10px 0 0">Takip ettiğin yarışmanın bütün günleri ' + YR_UYARI_GUN + ' gün kala bildirim olur. Gizlediğin bildirilmez ve senin öğrencilerine de gösterilmez.</p>' : '') +
       (y.hb ? '<p class="note" style="margin:10px 0 0">Açılan bir yarışma sitesi bulunamadı; bağlantı haber sayfasına gider.</p>' : '') +
       (bag.length ? '<h2 class="yt-b" style="margin-top:18px">Bağlantılar</h2><ul class="yt-bag">' + bag.map(function (b) { return '<li><a href="' + hx(b[1]) + '" target="_blank" rel="noopener noreferrer">' + hx(b[0]) + '</a></li>'; }).join('') + '</ul>' : '') + '</section>' +
       '<section class="pkart"><h2 class="yt-b">Katılabilecek öğrenciler</h2><div id="yt-ogr">' + uygunlar(y) + '</div></section>' +

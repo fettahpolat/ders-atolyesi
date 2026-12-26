@@ -4,7 +4,7 @@
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
   ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'lisanslar', 'mbot', 'mbot-rehber', 'mbot-1', 'mbot-17', 'mbot-20']],
-  ogrenci: [1, null, ['index', 'portfolyo', 'oyunlar', 'mesajlar', 'satranc', 'ogrenci-robotik-1']],
+  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'ogrenci-robotik-1']],
   ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };

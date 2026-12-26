@@ -154,7 +154,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/58_toplanti_akisi.sql` | **Canlıda (2026-12-25).** `toplantilar`, `toplanti_kararlari` (yalnız RPC); `toplanti_listesi`, `toplanti_veri`, `toplanti_kaydet/sil`, `toplanti_karar_kaydet/sil`. Mevcut kayıtlara dokunmaz (6.45) |
 | `supabase/59_egitim_kurumlari.sql` | **Canlıda (2026-12-25).** `egitimler.belge` için `ucretli`; 7 kurumdan 29 eğitim (6.42). 57'den sonra |
 | `supabase/60_canli_ders.sql` | **Canlıda (2026-12-25).** Canlı ders (6.47): `canli_dersler`, `canli_katilim`, `ogt_canli_*`, `ogr_canli`, modül `canli_ders`. 49'dan sonra; sıra bağımlılığı yok |
+| `supabase/61_yarisma_istekleri.sql` | **Canlıda (2026-12-26).** Öğrencinin yarışmaları ve katılma isteği (6.52): `yarisma_istekleri`, `ogr_yarismalarim/iste/vazgec`, `ogt_yarisma_istekleri/istek_sayi/istek_yanit`, `ogt_ogrenci_yarismalar`, modül `yarisma_istek`. 51 ve 52'den sonra |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
+| `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
 | `js/egitim.js` | Ücretsiz eğitimler (`egitimler.html`): öğretmenlerin ortak bağlantı listesi (6.42) |
@@ -173,6 +175,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `js/satranc.js`, `css/satranc.css` | Satranç sayfası (`satranc.html`): kural motoru `daSatranc`, iki ekranda canlı oyun, aynı ekranda iki kişi, öğretmenin izlemesi (6.44) |
 | `js/canli.js`, `css/canli.css` | Canlı ders: öğrencinin ekranını kaplayan ders ve öğretmenin tahta sayfasındaki paneli; `site.js` gerekince yükler (6.47) |
+| `yerel/` | Yerel sınıf programı (Go): siteyi öğretmenin bilgisayarından internetsiz dağıtır, GitHub'dan günceller (6.51). Siteye girmez |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
@@ -644,7 +647,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `60` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `61` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -2365,7 +2368,7 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 ### 6.47 Canlı ders (60, `js/canli.js`, `css/canli.css`, 2026-12-25)
 
 Fettah'ın isteği: öğretmen dersi başlatınca konu öğrencilerin ekranında açılsın, ders sürerken sitede başka bir şey yapamasınlar,
-tam ekranda kalsınlar. Bu bölüm çevrim içi moddur; yerel ağ modu yapılmadı.
+tam ekranda kalsınlar. Bu bölüm çevrim içi moddur; internetsiz hâli 6.51'dedir.
 
 - **Öğretmen**: tahta sayfasında (`tahta-<konu>.html`, `ders.html?…&tahta=1`) "Dersi başlat". Şubesini seçer (`?sube=` ile gelirse seçili).
   Sayfa ve video durumu kendiliğinden gider. Düğme "Derste 5/8" yazar; panelde herkesin durumu görünür, ayrılanın adı kırmızı çıkar.
@@ -2449,6 +2452,53 @@ Hiçbir işletim sisteminin simgesi ya da logosu kullanılmaz; simgeler sitenin 
   altına indi. Adres değişmedi, hiçbir sayfa kalkmadı.
 - **Sohbet telefonda**: yazışma açıkken şube seçimi gizlenir, ekran yazışmaya kalır; ← ile listeye dönünce yine görünür.
 - **Deneme**: `duman.js` her PR'da menüdeki her bağlantının simgesi var mı, alt çubuk doğru yerlerde mi ve sayfa sonunu kapatıyor mu diye bakar.
+
+### 6.51 Yerel sınıf: internetsiz çalışan program (`yerel/`, 2026-12-26)
+
+Fettah'ın isteği: internet olmayan yerde de site kullanılsın, masaüstünde kısayolu olsun, internet gelince GitHub'dan güncellensin,
+öğretmen kendi bilgisayarından öğrencileri görsün. Bu ilk aşamadır: çevrim dışı site ve canlı ders (6.47).
+
+- **Mantığı**: program yalnız öğretmenin Windows bilgisayarına kurulur ve küçük bir site sunucusu olur. Öğrenciler Chrome'a
+  `<öğretmenin adresi>:8080` yazar; onlara bir şey kurulmaz. Go ile yazıldı, tek dosyadır, yönetici izni istemez.
+- **Kurulum**: ilk açılışta kendini `%LOCALAPPDATA%\DersAtolyesi` klasörüne koyar, masaüstüne kısayol yapar, paneli (`localhost:8080/yerel/`)
+  açar. 8080 doluysa 8090. Zaten çalışıyorsa yalnız paneli açar. Kapatma düğmesi paneldedir. Kendini güncellemez; yeni exe üstüne çalıştırılır.
+- **Güncelleme** (`guncelle.go`): saatte bir `main`'in son sürümüne bakar, değişen dosyaları indirir (600'den çoksa tek zip). Her dosya git
+  özetiyle doğrulanır, hepsi tamam olmadan eldekine dokunulmaz; yarıda kesilirse bir sonrakinde onarılır; ders sürerken kurulmaz, ders bitince
+  kurulur. `kaynak`, `supabase`, `docs`, `durum`, `yerel` indirilmez. İnternet hiç yoksa GitHub'dan indirilen zip `site.zip` adıyla exe'nin
+  yanına konup exe çalıştırılır.
+- **Site tarafı**: program HTML'in başına `window.DA_YEREL = {rol, ad}` yazar. `daYerel()` doluysa `daAcik()` false olur: hesap, ödev, portfolyo, mesaj,
+  panelden eklenen ders ve iki ekranlı satranç yoktur; dersler, tahta, oyunlar, klavye, Scratch ve kitap açıktır. Menü rolü `yerel`dir (`daYanKim`).
+  Yeni bir sayfa veritabanı istiyorsa yerelde de kırılmamalıdır; yeni menü rolü eklenirse `DA_DOK`'a da yazılır.
+- **Canlı ders**: `js/canli.js` aynı soruları `/yerel/rpc/<ad>` adresine sorar, haber `/yerel/olay` (EventSource) ile gelir. Yanıtların biçimi
+  `supabase/60_canli_ders.sql` ile aynı olmalıdır: SQL'de biri değişirse `yerel/ders.go` da değişir.
+- **Güven sınırı**: öğretmen, programın çalıştığı bilgisayarda `localhost` adresini açan kişidir; öğretmen isteği ayrıca `X-Yerel` başlığı ister.
+  Öğrenci yalnız adını yazar, adlar bellekte durur, program kapanınca silinir. Aynı ağdaki herkes adını yazıp girebilir.
+- **Sınırlar**: adres `http` olduğu için öğrencide mikrofon, kamera ve tuş kilidi (`navigator.keyboard.lock`) çalışmaz. Ekran izleme ve
+  kilitleme yoktur; o iş Veyon'undur. Exe imzasız olduğu için Windows ilk açılışta uyarır; güvenlik duvarı izni yönetici isteyebilir.
+- **Derleme**: `cd yerel && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui" -o DersAtolyesi.exe .`
+- **Deneme**: `cd yerel && go test ./...` (PR'da da koşar). Linux'ta öğretmen ve iki öğrenci tarayıcıyla: ders 0,1 sn'de açıldı, sayfa 0,05 sn'de
+  geçti, dışarıya istek gitmedi; 40 öğrenci taklidi yetişti. Windows sürümü Wine'da denendi (kurulum, kısayol, kapatma, üstüne kurma).
+  Gerçek Windows'ta, okul ağında ve güvenlik duvarıyla denenmedi.
+
+### 6.52 Öğrencinin yarışmaları ve katılma isteği (61, `js/yarismalarim.js`, `js/yarisma-cocuk.js`, 2026-12-26)
+
+Fettah'ın isteği: şartını sağlayan öğrenciye yarışmalar kendiliğinden düşsün; öğrenci şartları, neden katılması gerektiğini ve ne kazanacağını
+kendisi okusun, katılma isteği göndersin; öğretmen sürekli tanıtım yapmasın, aynı soruları yanıtlamasın.
+
+- **Kime ne düşer** (`ycUygunlar`): katalogda `evet` ya da `sart`, sezonu bitmemiş ve `yrUygunMu` sonucu evet/belki olanlar. Öğretmenin takvimde
+  gizlediği yarışma (52) kendi şubelerinin öğrencilerine çıkmaz, isteği sunucu da reddeder. Doğum tarihi de sınıfı da yazılı olmayan öğrenci
+  sınıfını kendisi seçer (`da_yr_sinif`); bu sınıf istekte "kendi yazdığı" diye öğretmene gider, öğrenci kaydını değiştirmez.
+- **Anlatım** (`YC`, anahtar katalogdaki `kod`): ne yapılır, neden, kime göre, üç kazanç, adımlar, ödül, özel şart. Kataloğa `evet`/`sart` satır
+  eklenince buraya da yazılır; yazılmazsa alana göre genel anlatım (`YC_ALAN`) çıkar. Hazır sorular katalog alanlarından üretilir (`sss`).
+  Yanıtı olmayan soru `ogr_mesaj_gonder` ile öğretmene mesaj olur.
+- **İstek**: neden, kiminle, ailesine söyledi mi. En çok 5 bekleyen istek; yanıtlanmadan vazgeçilebilir; yanıtlanan istek 180 gün sonra (yeni sezon)
+  yeniden gönderilebilir. Metin 21'deki söz denetiminden geçer. İstek kayıt değildir, sayfada açıkça yazar.
+- **Öğretmen**: `yarismalar.html` başındaki "Öğrencilerin katılma istekleri" (yarışmaya göre gruplu), zilde "Yarışmaya katılma isteği" (yalnız kendi
+  şubeleri). Şubenin öğretmeni ya da tam yetkili yanıtlar; yanıt öğrenciye mesaj olarak da gider. Takım kurarken isteyenler listede önde çıkar.
+  İsteği, öğrenciyi zaten görebilen personel okur (`yarisma_ogrencim_mi`).
+- Portfolyonun "Derslerim" sekmesinde kısa kart (`yarismaKarti`); katalog ancak o zaman yüklenir. Öğrenci görünümünde (6.13) salt okunur.
+- SQL 61 canlı değilken ya da modül `yarisma_istek` kapalıyken kart, zil ve istek bölümü çıkmaz; sayfa durumu yazar.
+- Uygunluk sayfada hesaplanır (katalog veritabanında değildir); sunucu yalnız kodun biçimine, gizlemeye ve sınıra bakar. Son söz öğretmenindir.
 
 ## 7. Test yöntemi
 
@@ -2560,6 +2610,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-26** · Dijital Dünya 14-34: 21 Kahoot, Fettah'ın Kahoot hesabında öğretmen notlarındaki hazır sorularla oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). Şıkların yerini Kahoot aracı kendisi karıştırır.
+- **2026-12-26** · Öğrenciye uygun yarışmalar düşer, anlatımını okur, katılma isteği gönderir; öğretmen Yarışmalar sayfasında yanıtlar (Fettah'ın isteği; 6.52). SQL 61 canlıda.
+- **2026-12-26** · Yerel sınıf programı: site öğretmenin bilgisayarından internetsiz açılır, canlı ders aynı ağda çalışır, internet gelince GitHub'dan güncellenir (Fettah'ın isteği; 6.51, SQL yok). Çevrim içi site değişmedi; gerçek Windows'ta denenmedi.
 - **2026-12-26** · Tasarım 13-16: Kahoot bağlantıları eklendi (Fettah'ın isteği; başlıklar Kahoot'tan doğrulandı, SQL yok). Veritabanındaki katalog kopyası (`oturumlar.icerik`) panel açılınca `katalog_esitle` ile kendiliğinden güncellenir (3.1).
 - **2026-12-26** · Masaüstü teması: ana sayfada simgeler, üst çubukta sayfa simgesi, telefonda alt çubuk, tek biçim sekmeler, emoji yerine çizgi simge (Fettah'ın isteği ve seçimi; 6.50, SQL yok). Menüde Yarışmalar kendi başlığına çıktı.
 - **2026-12-26** · mBot ve mBot2 dersi: 24 oturum, 24 proje, iki robotun blok ve metin kodu, robot rehberi (Fettah'ın isteği; 6.49, SQL yok). Kodlar sanal robotta denendi, gerçek robotta denenmedi.

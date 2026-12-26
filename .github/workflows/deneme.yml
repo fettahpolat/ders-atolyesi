@@ -41,6 +41,10 @@ jobs:
             exit 1
           fi
 
+      - name: Yerel sınıf programı çalışıyor ve Windows için derleniyor mu
+        working-directory: yerel
+        run: go vet ./... && go test ./... && GOOS=windows CGO_ENABLED=0 go build -o /tmp/DersAtolyesi.exe .
+
       - name: Veritabanı dosyaları baştan kuruluyor mu
         run: bash "$DUZENEK/kur.sh"
 

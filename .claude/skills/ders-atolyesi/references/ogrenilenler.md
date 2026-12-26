@@ -11,10 +11,13 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Kayıt, grup, devam, sınav sayısı** başka sayfada gerekiyorsa `js/idari.js` `daIdariOzet` kullanılır; hesap yeniden yazılmaz. Öğretmenlerin çoğunun site hesabı yoktur: `idari_gruplar` bütün zümreyi, `subeler` yalnız siteyi kullananları gösterir. Ekranda hangisi olduğu yazılır.
 - **Panelden eklenen ders** (`ozel…`) `DA_DERS_KURUM`'da yoktur, türü yalnız veritabanındadır. Ders listeleyen yeni yerde `daDersAcik` kullan ve listeyi `daKurumGetir` bittikten sonra çiz; denemeye bu dersi de ekle (`kisiler.sql`'de yoktur).
 - **Boş durum**: onay bekleyen kişiye "kurumunu seç" denmesi gibi yanlış yönlendirmeler çıkıyor. "Yok", "bekliyor" ve "yetkin yok" durumlarını ayrı yaz.
+- **Yarışma kataloğuna satır** eklenince öğrenciler de görür: `js/yarisma-cocuk.js`'e çocuk diliyle anlatımı yaz. Düzenleyenin sayfasında olmayanı (ödül, dil, ücret) kesin gibi yazma.
 - **Öğrenci okumayan yeni personel sayfası**: `yrTemel(...).basla(is, true)` girişi, onay durumunu ve mesajı hazır verir (`js/egitim.js` örnek).
 
 - **iframe içinde `#n`**: `cerceve.contentWindow.location.replace('#3')` adresi dış sayfaya göre çözer ve çerçeveyi yanlış sayfaya götürür. Tam adres yaz.
 - **Genel sınıf adı** (`.kapak h1` gibi) başka sayfanın aynı adlı öğesine sızar. Yeni stilde bileşen adıyla sınırla.
+
+- `daAcik()` false iken (yerel sınıf, 6.51) de sayfa kırılmamalı. Menü rolü eklenince `DA_DOK`, `daMasaustu` ve `daYanCiz` birlikte bakılır; eksik kalan rol menüyü durdurur.
 
 ## Veritabanı
 
@@ -36,6 +39,10 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Realtime** `REALTIME=1` ile gerçek sunucudan denenir. Düzenekteki sahte personel anahtarını Realtime reddeder; kanal oturumsuz ayrı istemciyle açılırsa (`js/canli.js` `kanalAc`) çalışır.
 - Aynı yerel veritabanını kullanan iki deneme aynı anda koşarsa birbirini bozar (şube, ders satırı). Veriyi paylaşanları sırayla çalıştır.
 - Tarayıcı denemesinde `document.hasFocus()` hep doğrudur; "başka pencereye geçti" durumu `hasFocus` ezilip `blur` gönderilerek denenir. `sendBeacon` ezilip yazdığı okunur.
+
+- Yerel sınıf programı (`yerel/`, 6.51) Windows sürümü burada Wine ile denenebilir: `apt-get install wine wine64`, sonra
+  `env -i LANG=C.UTF-8 HOME=/root PATH=$PATH WINEPREFIX=<klasör> wine DersAtolyesi.exe`. `env -i` olmadan Wine çöker, `LANG` olmadan "ö"lü kısayol yazılamaz;
+  Wine ağ adreslerini vermediği için panelde adres boş görünür.
 
 ## Yayın
 
