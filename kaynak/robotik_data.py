@@ -6,6 +6,7 @@ Herkese / öğrencilere açık aktif müfredattır. Yeni geliştirme aşamasınd
 dosyasındadır ve sitede yalnızca giriş yapmış öğretmenlere görünür.
 """
 import html as _html
+import textwrap
 from robotik_varliklar import WEEK_ASSETS, WEEK_GUIDES
 from robotik_ornekler_data import ORNEK_OTURUMLAR
 
@@ -18,10 +19,18 @@ MODULES = [
 ]
 
 
+def _satir(metin, en, x, y, boy, ek=""):
+    """SVG yazısı kendiliğinden alt satıra inmez: en çok iki satıra böler, sığmayanın sonuna … koyar."""
+    l = textwrap.wrap(metin.replace("\n", " "), en)
+    if len(l) > 2:
+        l = [l[0], textwrap.shorten(" ".join(l[1:]), en, placeholder="…")]
+    return "".join(f'<text x="{x}" y="{y + i * (boy + 5)}" font-size="{boy}" fill="#413a32"{ek}>{_html.escape(s)}</text>'
+                   for i, s in enumerate(l))
+
+
 def _svg_card(badge, title, subtitle, accent="#2563eb", soft="#dbeafe", icon="🧩"):
     b = _html.escape(badge)
     t = _html.escape(title[:40])
-    s = _html.escape(subtitle[:60])
     return (
         f'<svg viewBox="0 0 560 250" role="img" aria-label="{t}">'
         f'<rect x="18" y="16" width="524" height="218" rx="20" fill="#ffffff" stroke="{accent}" stroke-width="5"/>'
@@ -29,8 +38,8 @@ def _svg_card(badge, title, subtitle, accent="#2563eb", soft="#dbeafe", icon="�
         f'<rect x="18" y="46" width="524" height="20" fill="{soft}"/>'
         f'<text x="44" y="49" font-size="18" font-weight="700" fill="{accent}">{b}</text>'
         f'<text x="74" y="150" text-anchor="middle" font-size="52">{icon}</text>'
-        f'<text x="132" y="128" font-size="24" font-weight="700" fill="#16130f">{t}</text>'
-        f'<text x="132" y="164" font-size="17" fill="#413a32">{s}</text>'
+        f'<text x="132" y="122" font-size="24" font-weight="700" fill="#16130f">{t}</text>'
+        f'{_satir(subtitle, 45, 132, 152, 16)}'
         f'<line x1="132" y1="186" x2="508" y2="186" stroke="#e4ded3" stroke-width="3"/>'
         f'<text x="132" y="212" font-size="14" font-weight="600" fill="{accent}">Bilgi Evleri · 1. Seviye Robotik ve Kodlamaya Giriş</text>'
         f'</svg>'
@@ -41,7 +50,7 @@ def _svg_step(step_no, title, hint, term=1):
     accent = "#2563eb" if term == 1 else "#0f766e"
     soft = "#dbeafe" if term == 1 else "#ccfbf1"
     t = _html.escape(title[:40])
-    h = _html.escape(hint[:58])
+    h = _satir(hint, 56, 320, 232, 16, ' text-anchor="middle"')
     icon = "💻" if term == 1 else "⚡"
     return (
         f'<svg viewBox="0 0 640 300" role="img" aria-label="{t}">'
@@ -54,7 +63,7 @@ def _svg_step(step_no, title, hint, term=1):
         f'<text x="156" y="52" font-size="18" font-weight="700" fill="{accent}">ADIM {step_no}</text>'
         f'<text x="320" y="142" text-anchor="middle" font-size="54">{icon}</text>'
         f'<text x="320" y="198" text-anchor="middle" font-size="24" font-weight="700" fill="#16130f">{t}</text>'
-        f'<text x="320" y="236" text-anchor="middle" font-size="16" fill="#413a32">{h}</text>'
+        f'{h}'
         f'</svg>'
     )
 

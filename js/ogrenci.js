@@ -1265,22 +1265,27 @@
       if (P.ogrenci.onceki_bilgiler) ogrEk.push('<span class="pr-stat">🎯 Ön bilgi: ' + hx(P.ogrenci.onceki_bilgiler) + '</span>');
       if (P.ogrenci.yarismalar) ogrEk.push('<span class="pr-stat" style="background:#fef3c7;color:#92400e">🏆 Yarışmalarım: ' + hx(P.ogrenci.yarismalar) + '</span>');
 
-      var baslik = '<section class="pkart">' +
+      if ((S.sekme === 'mesaj' && !daModulAcik(S.moduller, 'mesaj')) || (S.sekme === 'hesaplar' && !daModulAcik(S.moduller, 'ogrenci_hesap')) || ((S.sekme === 'projeler' || S.sekme === 'scratch') && !daModulAcik(S.moduller, 'portfolyo'))) S.sekme = 'dersler';
+      if (S.sekme === 'odev' && (!daModulAcik(S.moduller, 'odev') || S.gorunum)) S.sekme = 'dersler';
+      if (S.sekme === 'arkadas' && (!daModulAcik(S.moduller, 'arkadas_mesaj') || S.gorunum)) S.sekme = 'dersler';
+      /* Karne kutuları ve kısayollar yalnız ilk sekmede: öbür sekmelerde öğrenci doğrudan içeriği görsün (6.48) */
+      var kisa = S.sekme !== 'dersler';
+      var baslik = '<section class="pkart' + (kisa ? ' pr-kisa' : '') + '">' +
         '<div class="pbas">' +
-          '<div>' + (S.gorunum
+          '<div>' + (kisa ? '' : (S.gorunum
             ? (yk.bugun_giris ? '<span class="rozet ok">Bugün giriş yaptı ✓</span>' : '<span class="rozet">Bugün henüz giriş yapmadı</span>')
             : '<span class="rozet ok">Derste Giriş Yapıldı ✓</span>') +
-          (P.ogrenci.yas != null ? ' <span class="rozet">' + P.ogrenci.yas + ' yaş</span>' : '') +
-          '<h1 style="margin:6px 0 2px">' + hx(P.ogrenci.gorunen_ad) + ' <small style="font-size:15px;color:var(--mut,#667)">(' + hx(P.ogrenci.etiket) + ')</small></h1>' +
+          (P.ogrenci.yas != null ? ' <span class="rozet">' + P.ogrenci.yas + ' yaş</span>' : '')) +
+          '<h1 style="margin:' + (kisa ? '0' : '6px') + ' 0 2px">' + hx(P.ogrenci.gorunen_ad) + ' <small style="font-size:15px;color:var(--mut,#667)">(' + hx(P.ogrenci.etiket) + ')</small></h1>' +
           '<p class="note" style="margin:0">' + hx(P.sube.kurum_ad ? P.sube.kurum_ad + ' · ' : '') + hx(P.sube.ad) + ' · ' + hx(P.ders.ad) + '</p>' +
-          (ogrEk.length ? '<div class="pr-meta" style="margin-top:8px">' + ogrEk.join('') + '</div>' : '') + '</div>' +
+          (ogrEk.length && !kisa ? '<div class="pr-meta" style="margin-top:8px">' + ogrEk.join('') + '</div>' : '') + '</div>' +
           '<span style="flex:1"></span>' +
           (haftaKonu(P) ? '<a class="btn primary" href="' + daSayfa(haftaKonu(P).kod) + '" title="' + hx(haftaKonu(P).baslik) + '">Bu Haftanın Dersi (Oturum ' + haftaKonu(P).no + ')</a>' : '') +
-          (daModulAcik(S.moduller, 'mesaj') ? '<button class="btn msj-bas" type="button" data-a="sekme" data-s="mesaj" data-kaydir="1">💬 Öğretmenime Yaz' + msjRozetHtml() + '</button>' : '') +
-          (tkVar && !tinkercadKart(P) ? '<button class="btn" type="button" data-a="tk-hizli">🧱 Tinkercad’e Gir ↗</button>' : '') +
-          '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>' +
+          (!kisa && daModulAcik(S.moduller, 'mesaj') ? '<button class="btn msj-bas" type="button" data-a="sekme" data-s="mesaj" data-kaydir="1">💬 Öğretmenime Yaz' + msjRozetHtml() + '</button>' : '') +
+          (tkVar && !kisa && !tinkercadKart(P) ? '<button class="btn" type="button" data-a="tk-hizli">🧱 Tinkercad’e Gir ↗</button>' : '') +
+          (kisa ? '' : '<button class="btn" type="button" data-a="cikis">Çıkış Yap</button>') +
         '</div>' +
-        '<div class="psay" style="margin-top:14px">' +
+        (kisa ? '' : '<div class="psay" style="margin-top:14px">' +
           '<div><b>' + (yuzY === null ? '—' : yuzY + '%') + '</b>Derse Katılım' +
             (yk.toplam ? ' <small>(' + yk.katildigi + '/' + yk.toplam + ' ders)</small>' : ' <small>(henüz yoklama yok)</small>') +
             (yuzY !== null ? '<div class="og-bar' + barCls(yuzY) + '"><span style="width:' + yuzY + '%"></span></div>' : '') +
@@ -1290,8 +1295,8 @@
             (yuzK !== null ? '<div class="og-bar' + barCls(yuzK) + '"><span style="width:' + yuzK + '%"></span></div>' : '') +
           '</div>' +
           '<div><b>' + pr.length + '</b>Portfolyo Projesi <small>' + (rozetSayi ? '★ ' + rozetSayi + ' rozet' : 'ilk projeni ekle!') + '</small></div>' +
-        '</div>' +
-        tinkercadKart(P) +
+        '</div>') +
+        (kisa && S.sekme !== 'hesaplar' ? '' : tinkercadKart(P)) +
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
@@ -1306,9 +1311,6 @@
           return '<button type="button" class="' + (S.sekme === t[0] ? 'on' : '') + '" data-a="sekme" data-s="' + t[0] + '">' + t[1] + '</button>';
         }).join('') + '</div>';
 
-      if ((S.sekme === 'mesaj' && !daModulAcik(S.moduller, 'mesaj')) || (S.sekme === 'hesaplar' && !daModulAcik(S.moduller, 'ogrenci_hesap')) || ((S.sekme === 'projeler' || S.sekme === 'scratch') && !daModulAcik(S.moduller, 'portfolyo'))) S.sekme = 'dersler';
-      if (S.sekme === 'odev' && (!daModulAcik(S.moduller, 'odev') || S.gorunum)) S.sekme = 'dersler';
-      if (S.sekme === 'arkadas' && (!daModulAcik(S.moduller, 'arkadas_mesaj') || S.gorunum)) S.sekme = 'dersler';
       var icerik = S.sekme === 'odev' ? sekmeOdev(P) : S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'scratch' ? sekmeScratch(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : S.sekme === 'profil' ? sekmeProfil() : S.sekme === 'mesaj' ? sekmeMesaj(P) : S.sekme === 'arkadas' ? sekmeArkadas() : sekmeDersler(P);
       return baslik + sekmeler + icerik + modalHtml();
     }

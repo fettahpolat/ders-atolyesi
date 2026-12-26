@@ -434,10 +434,10 @@ function initHesapPanel() {
     var ilgili = YH(['sinif_yonet', 'yoklama_al', 'zumre_gor', 'tum_gor', 'uye_onayla', 'ders_onayla', 'oneri_yonet', 'gelistirici', 'katalog_duzenle']);
     if (!L.length) return ilgili ? 'yok' : '';
     L.sort(function (a, b) { return sira[a.tur] - sira[b.tur]; });
-    return '<section class="pkart uyarikutu"><h2>Dikkat edilecekler</h2><ul class="uyari">' + L.map(function (u) {
+    return '<section class="pkart uyarikutu" id="uyarilar" data-n="' + L.length + '"><h2>Dikkat edilecekler</h2><ul class="uyari">' + L.map(function (u) {
       return '<li class="' + u.tur + '">' + u.metin + (u.link ? ' <a class="git" href="' + u.link + '"' +
         (u.link.charAt(0) === '#' ? ' data-sekme="' + u.link.slice(1) + '"' : '') + '>Aç</a>' : '') + '</li>';
-    }).join('') + '</ul>' + (V.baglanti ? '<p class="note">Bağlantılar internetten denenir; okul ağında bir sitenin engelli olup olmadığını bu denetim bilemez.</p>' : '') + '</section>';
+    }).join('') + '</ul>' + (L.length > 3 ? '<button type="button" class="uyari-hepsi" data-uyari="hepsi">' + (L.length - 3) + ' uyarı daha göster</button>' : '') + (V.baglanti ? '<p class="note">Bağlantılar internetten denenir; okul ağında bir sitenin engelli olup olmadığını bu denetim bilemez.</p>' : '') + '</section>';
   }
 
   /* Önizlemede veriyi o yetkilerin göreceği kadarına indir (veritabanı kurallarıyla aynı mantık) */
@@ -600,10 +600,10 @@ function initHesapPanel() {
       (P.durum !== 'aktif' ? durumRozet(P.durum) : (P.unvan ? rozet(unvanAd(P.unvan)) : '')) +
       (Y('yetki_yonet') ? ' ' + rozet('Tam yetkili') : '') +
       (P.zumre_id && P.durum === 'aktif' ? ' ' + rozet(zumreAd(P.zumre_id) + ' zümresi') : '') +
-      (uyari === 'yok' ? '<span style="flex:1"></span>' + rozet('Derslerde uyarı yok', 'ok') : '') +
+      (uyari === 'yok' ? '<span style="flex:1"></span>' + rozet('Derslerde uyarı yok', 'ok')
+        : uyari ? '<span style="flex:1"></span><button type="button" class="uyari-ac" data-uyari="git" hidden>Dikkat: ' + uyari.match(/data-n="(\d+)"/)[1] + ' uyarı</button>' : '') +
       (P.durum !== 'aktif' ? '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button>' : '') + '</div>' +
       '</section>');
-    if (uyari && uyari !== 'yok') h.push(uyari);
 
     if (rolEkrani) {
       h.push(rolSecimHtml());
@@ -618,7 +618,7 @@ function initHesapPanel() {
       if (istenen === 'yonetim' && V.paneller) istenen = 'zumre';
       SEKME = ROL && s.some(function (x) { return x.id === ROL; }) ? ROL
         : s.some(function (x) { return x.id === istenen; }) ? istenen : (s[0] ? s[0].id : '');
-      if (s.length) h.push(panelDuzen(s));
+      if (s.length) h.push(panelDuzen(s, uyari === 'yok' ? '' : uyari));
       else h.push('<section class="pkart"><p class="pbos">Hesabına henüz bir yetki verilmedi.</p></section>');
     }
 
@@ -628,7 +628,7 @@ function initHesapPanel() {
     kok.innerHTML = h.join('');
     acik.forEach(function (q) { var d = kok.querySelector('details' + q); if (d) d.open = true; });
     if (ONIZ) kok.querySelectorAll('button, input, select, textarea').forEach(function (el) {
-      if (!el.hasAttribute('data-oniz') && !el.hasAttribute('data-sekme') && !el.hasAttribute('data-bolum') && !el.hasAttribute('data-rolsec') &&
+      if (!el.hasAttribute('data-oniz') && !el.hasAttribute('data-uyari') && !el.hasAttribute('data-sekme') && !el.hasAttribute('data-bolum') && !el.hasAttribute('data-rolsec') &&
           !el.hasAttribute('data-tk-gun') && !el.hasAttribute('data-tk-ay') && !el.hasAttribute('data-tk-git') && !el.hasAttribute('data-tk-kapat') && !el.hasAttribute('data-tk-kapsam') &&
           !el.hasAttribute('data-kurum-sec') && !el.hasAttribute('data-kurum-duzenle')) el.disabled = true;
     });
@@ -652,7 +652,7 @@ function initHesapPanel() {
     return String(t).replace(/\([^)]*\)|\d+/g, '').toLocaleLowerCase('tr').replace(/[çğıöşüâî]/g, function (c) { return m[c]; }).replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') || 'bolum';
   }
   function adresBolum() { return new URLSearchParams(location.search).get('bolum') || ''; }
-  function panelDuzen(s) {
+  function panelDuzen(s, uyari) {
     var menu = [], icerik = [];
     if (s.length > 1) {
       menu.push('<label class="prol"><span>Rolüm</span><select data-rolsec aria-label="Rol değiştir">' + s.map(function (x) {
@@ -688,7 +688,7 @@ function initHesapPanel() {
           }).join('') + '</div>';
         }).join('') + '</nav>');
     });
-    var html = '<div class="pduzen"><aside class="pmenu">' + menu.join('') + '</aside><div class="picerik">' + icerik.join('') + '</div></div>';
+    var html = '<div class="pduzen"><aside class="pmenu">' + menu.join('') + '</aside>' + (uyari || '') + '<div class="picerik">' + icerik.join('') + '</div></div>';
     setTimeout(bolumGoster, 0);
     return html;
   }
@@ -704,6 +704,9 @@ function initHesapPanel() {
       b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
     kok.querySelectorAll('.palt').forEach(function (d) { d.hidden = d.dataset.alt !== kat; });
+    /* Uyarı kutusu yalnız ilk bölümde durur; öbür bölümlerde başlıktaki "Dikkat" düğmesi ilk bölüme götürür */
+    var uk = kok.querySelector('.uyarikutu'), ua = kok.querySelector('.uyari-ac'), ilkB = kok.querySelector('.pbolum[data-sayfa-b="' + SEKME + '"]');
+    if (uk) { uk.hidden = !(sec === 'hepsi' || (ilkB && ilkB.dataset.bid === sec)); if (ua) ua.hidden = !uk.hidden; }
     if (!SEKME || !kok.querySelector('.pbolum')) return;
     var yeni = sec === 'hepsi' ? sec : sec.slice(SEKME.length + 1);
     if (yeni === adresBolum()) return;
@@ -1778,6 +1781,12 @@ function initHesapPanel() {
       location.hash = ''; location.reload(); return;
     }
     if (tkTiklama(e)) return;
+    var uy = e.target.closest('[data-uyari]');
+    if (uy) {
+      var uk = document.getElementById('uyarilar'), ib = kok.querySelector('.pbolum[data-sayfa-b="' + SEKME + '"]'); if (!uk) return;
+      if (uy.dataset.uyari === 'git' && ib) bolumAc(SEKME, ib.dataset.bid);
+      uk.classList.add('acik'); uk.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return;
+    }
     var kd = e.target.closest('[data-kurum-duzenle]');
     if (kd) { kurumSecKaydet(kd.dataset.kurumDuzenle); ciz(); var kf = kok.querySelector('[data-kurum-form]'); if (kf && kf.scrollIntoView) kf.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     var b = e.target.closest('button[data-a]');
