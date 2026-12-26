@@ -72,6 +72,9 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Menüye eklenen bağlantı ana sayfada simge olarak kendiliğinden çıkar (`DA_YAN.model`, 6.50); simgeyi `DA_IKON`'a ekle, emoji kullanma.
 - Telefonda altta sabit duran yeni kutu alt çubuğun altında kalır: `.dok-var :is(…)` listesine ekle.
 
+- WebGL'li sayfa (PolatCraft, 6.58) robotta yazılımla çizilir, yavaştır: `tarayici.js` ve `gercek.js` bunun için `swiftshader` ile açılır; hız ölçüsü sayılmaz. Ekran görüntüsünde süre sınırını uzat.
+- Çok kişinin sürekli veri yolladığı iş Realtime ile yapılmaz (ücretsizde saniyede 100 mesaj, her alıcı ayrı sayılır); saniyede tek toplu RPC yeter (6.58).
+
 ## Araştırma
 
 - **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.

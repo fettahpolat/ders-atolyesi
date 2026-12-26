@@ -156,6 +156,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/60_canli_ders.sql` | **Canlıda (2026-12-25).** Canlı ders (6.47): `canli_dersler`, `canli_katilim`, `ogt_canli_*`, `ogr_canli`, modül `canli_ders`. 49'dan sonra; sıra bağımlılığı yok |
 | `supabase/61_yarisma_istekleri.sql` | **Canlıda (2026-12-26).** Öğrencinin yarışmaları ve katılma isteği (6.52): `yarisma_istekleri`, `ogr_yarismalarim/iste/vazgec`, `ogt_yarisma_istekleri/istek_sayi/istek_yanit`, `ogt_ogrenci_yarismalar`, modül `yarisma_istek`. 51 ve 52'den sonra |
 | `supabase/62_satranc_ogretmen.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğretmen kendi öğrencisiyle satranç oynar (6.44): `satranc_oyunlari.ogretmen_id`, `satranc_ogretmen_salon`, `ogt_satranc_salon/davet/vazgec/hamle/islem`; 49'un `ogr_satranc_*`, `ogt_satranc*`, `ogr_nabiz` işlevlerini yeniler. 49 yeniden çalışırsa ardından 62 de çalışmalı |
+| `supabase/65_polatcraft.sql` | **Yazıldı, canlıda değil (Fettah'ın onayını bekliyor).** PolatCraft (6.58): `pc_oyun`, `pc_dunya`, `pc_parca`, `pc_gunluk`, `pc_kisi`, `pc_kullanim`, `ogr_pc_*`, `ogt_pc_*`, `polatcraft` modülü. Var olan tablo ve işlevlere dokunmaz. Bağımlılık: 13, 35. 63 ve 64 başka işlerindir |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -179,6 +180,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/canli.js`, `css/canli.css` | Canlı ders: öğrencinin ekranını kaplayan ders ve öğretmenin tahta sayfasındaki paneli; `site.js` gerekince yükler (6.47) |
 | `yerel/` | Yerel sınıf programı (Go): siteyi öğretmenin bilgisayarından internetsiz dağıtır, GitHub'dan günceller (6.51). Siteye girmez |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
+| `js/polatcraft.js`, `css/polatcraft.css` | PolatCraft sayfası (`polatcraft.html`): giriş ekranı, oyun, ağ, çanta, harita, öğretmenin yönetimi (6.58) |
+| `js/pc-dunya.js` | PolatCraft'ın blok tablosu, beş dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
+| `js/pc-motor.js` | PolatCraft'ın WebGL çizimi, dokuları (kodla çizilir), karakterleri ve hayvanları (6.58) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
@@ -649,7 +653,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `62` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `62` → `65` (63 ve 64 başka işlerin; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -754,6 +758,7 @@ kurum olayı girilir.
 | `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
 | `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
 | `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla, öğretmen kendi öğrencisiyle iki ekranda oynar; personel gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44) |
+| `polatcraft.html` | herkes | PolatCraft: öğretmen sınıfının blok dünyasını açar, şube aynı dünyada birlikte yapar; tek başına oynamak girişsizdir (6.58) |
 | `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
 | `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
@@ -883,6 +888,9 @@ Adres sonuna `#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açıl
   Hepsi kişinin kendi satır kurallarıyla okunur; öğretmen yalnız kendi
   şubelerini, zümre başkanı (zumre_gor) zümresini öğretmen adıyla,
   tum_gor hepsini görür.
+  - **Öğretmende seçili kurum** (2026-12-26, Fettah'ın isteği): liste, sayı ve rozet yalnız sol menüde seçili kurumun şubelerinden gelir
+    (`V.kurumSec`, 6.35); "Tüm kurumlarım"da hepsi. Kurum değişince sayfa yeniden açıldığı için liste de yenilenir. Yönetim rollerinde süzme yoktur.
+  - Birden çok rolü olan kişi öğretmen rolündeyken site geneli iki uyarıyı (katalog, sunum alanı) görmez; bunlar yönetim rolünde çıkar.
   - Kırmızı: öğrencinin kayıtlı son 2 dersinde de "Yok" (son 70 gün).
   - Turuncu: şube plana göre **2 hafta ya da daha fazla** geride; derse
     başlama tarihi 8 günden eskiyken son 8 günde ders kaydı yok; açılmayan
@@ -893,7 +901,7 @@ Adres sonuna `#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açıl
   - Sunum dosyaları 1 GB'ın %80'ini geçince turuncu, %95'ini geçince kırmızı
     (gelistirici / tam).
   - Kurum yöneticisi kendi kurumunun şubeleri için aynı uyarıları görür.
-  - Uyarı yoksa başlıkta "Derslerde uyarı yok" rozeti (ilgili yetkisi olana).
+  - Uyarı yoksa başlıkta "Derslerde uyarı yok" rozeti (ilgili yetkisi olana); öğretmen bir kurum seçtiyse "Bu kurumda uyarı yok".
 
 ### 6.2 Önizleme
 
@@ -2192,8 +2200,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
   (tam yetkili, `kurum_yonet`, kendi zümresi için `uye_onayla`). Panelden, şube atamasından ya da öğretmen düzenlemeden eklenen kurum onay beklemez, varsa istek kapanır.
 - **Onaya kadar** kurumun boş şubeleri görünmez ve alınamaz (`ogretmen_sube_secenekleri`, `ogretmen_sube_al` yalnız üyeliğe bakar).
 - **Tek seçici**: sol menünün başında, birden çok kurumu olan öğretmende. Panel (Bu haftam, Kurumlarım), ana sayfadaki "Senin haftan", Derslerim, Müfredat,
-  Sınıflarım, Ödev ve sınav, Raporlar buna uyar (`daKurumGetir` + `daKurumSuz`); Öğrenci talepleri ve sayısı da (`daTalepSuz`, 6.54). Menü kapalıyken seçili kurum üst çubuğun altındaki satırda yazar.
-  Mesajlar, zildeki öbür bildirimler, uyarılar, oyun verme ve tahtadaki kura bütün kurumlardandır.
+  Sınıflarım, Ödev ve sınav, Raporlar buna uyar (`daKurumGetir` + `daKurumSuz`); Öğrenci talepleri ve sayısı (`daTalepSuz`, 6.54) ile paneldeki "Dikkat edilecekler" (6.1) de. Menü kapalıyken seçili kurum üst çubuğun altındaki satırda yazar.
+  Mesajlar, zildeki öbür bildirimler, oyun verme ve tahtadaki kura bütün kurumlardandır.
 - **Kendiliğinden seçim**: elle seçilen kurum o gün geçerlidir; yeni günde bugün dersi olan kurum, yoksa son seçilen, o da yoksa "Tüm kurumlarım".
   Adresteki şube ya da kurum başka kurumdansa seçim o kuruma geçer.
 - Zümre başkanı ve yönetim rollerinde seçici ve süzme yoktur. 50 canlı değilse öğretmende de çıkmaz, sayfalar eskisi gibi çalışır.
@@ -2551,6 +2559,39 @@ kurumun öğrencileri gelsin, bekleyen talep sayısı düğmenin üzerinde gör�
 - **Kimde**: öğretmen menüsünde. Yönetim rolünde menüde yoktur; şubesi olan başkan zilden açar, süzme yoktur.
 - **Deneme**: `duman.js` iki kurumlu öğretmenle süzmeyi ve sayıyı, `gercek.js` gerçek girişle izin vermeyi dener.
 
+### 6.58 PolatCraft: sınıfça oynanan blok dünyası (65, `polatcraft.html`, `js/polatcraft.js`, `js/pc-dunya.js`, `js/pc-motor.js`, 2026-12-26)
+
+İstek (Fettah, öğrencilerinin adına): adı PolatCraft olsun, haritası büyük olsun, bütün sınıf aynı haritada, birden çok dünya ve özellik.
+**Durum: canlıda değil.** Bu ilk sürüm; Minecraft'ın zenginliğinde değildir ve onunla bağı yoktur.
+
+- **Özgünlük**: ad dışında hiçbir şey başka oyundan alınmaz. Dokular, sesler, karakterler, hayvanlar ve motor bizim kodumuzla çizilir; kitaplık yok,
+  dışarıdan dosya yüklenmez. Bilinen oyunların karakteri, dokusu, yazı biçimi eklenmez.
+- **Dünyalar**: Yeşil Vadi, Altın Çöl, Buz Ülkesi, Bulut Adaları, Ay Üssü; her biri 2048×2048 blok, yükseklik 96. Meydandaki geçitlerle geçilir.
+  Her dünyada sınıfça aranan 20 yıldız, 50'den çok koyulabilir blok, zararsız hayvanlar, gece ve gündüz. Kan, düşman, can yok.
+- **Dünya tohumdan üretilir, saklanan yalnız farktır.** `PC.Uretici` bir dünya için **bir daha değiştirilmez**: değişirse sınıfların yaptıkları
+  yanlış yerde kalır. Yeni özellik yeni dünya numarasıyla ya da yeni blokla gelir; blok numaraları da değişmez, sona eklenir.
+- **Realtime kullanılmaz.** Ücretsiz sınır saniyede 100 mesajdır (gönderilen ve her alıcıya giden ayrı sayılır); 20 kişi saniyede bir konum
+  yollasa 400 eder ve canlı dersle satrancı da durdurur. Onun yerine her oyuncu saniyede **tek istek** atar (`ogr_pc_es` / `ogt_pc_es`):
+  kendi yolu ve blokları gider, ötekilerinki gelir. Arkadaşların hareketi bu yüzden 1-2 saniye geriden, ama akıcı görünür.
+- **Veri payı**: 22 kişi sürekli yaparken ölçülen, saatte yaklaşık 145 MB. Ayda 2 GB ayrıldı (`pc_ayar()`; ücretsiz çıkış ayda 5 GB ve bütün site
+  içindir): kabaca ayda 14 saat kalabalık sınıf oyunu. Pay dolunca dünya açılmaz, sitenin kalanı etkilenmez; oranı öğretmen ekranında yazar.
+- **Kim girer**: yalnız öğretmenin açtığı süre içinde (20, 40, 60, 120 dakika) o şubenin öğrencisi. Şube istekten değil öğrencinin oturumundan
+  bulunur. Tablolar dışarıya kapalıdır, her şey işlevlerden geçer. Zümre başkanı başkasının dünyasını açamaz.
+- **Kalıcılık**: dünya `pc_parca`da durur (16×16×16 parça, 255 = doğal), süre bitse de silinmez. `pc_kisi` geçicidir (unlogged). `pc_gunluk` 7 gün.
+- **Sıra**: her dünyanın `sira` sayacı satır kilidiyle artar; oyuncu "son gördüğüm sıra"dan sonrasını ister, kopan bağlantı kaldığı yerden sürer.
+- **Öğretmen**: süreyi seçip açar, kapatır; yapımı herkese ya da bir öğrenciye durdurur; herkesi yanına çağırır; bir öğrencinin ya da herkesin son
+  yaptıklarını geri alır; öğrencinin yanına gider. Meydan (14 blok) korumalıdır. Bir öğrenci 10 saniyede en çok 500 blok değiştirir.
+- **Yazışma yok**: 6 hazır işaret var ("Yardım eder misin?" gibi). Serbest yazı Fettah'ın kararıdır, kendiliğinden eklenmez.
+- **Not değildir**: puan ve öğrenciler arası sıralama yok; yıldızlar sınıfın ortak sayısıdır.
+- **Zayıf bilgisayar**: WebGL 1; kare yavaşlayınca önce çözünürlük, sonra görüş uzaklığı kendiliğinden düşer (Menü'den elle de seçilir).
+- **Tek başına**: girişsiz, o bilgisayarda (`da_pc_yerel_N`). Ayarlar ve karakter `da_pc_ayar`.
+- **Ölçülen** (2026-12-26, GitHub'daki geçici kopya; canlı Supabase değil): 22 taklit oyuncu 45 saniye, 990 istek, hata 0, yanıt süresi ortada 3 ms,
+  %95'i 6 ms altında, 1935 blok. Yerel Postgres'te 40 oyuncu saniyede 533 istek (gereken 40).
+- **Deneme**: `scripts/polatcraft.sql` (43 izin ve kural denetimi), `scripts/polatcraft.js` (iki tarayıcı: aç, gir, karşılıklı blok, geri al, yeniden gir,
+  kapat; `duman.js` ve `gercek.js` çağırır). Sınama kancası `window.DA_DENE = 1` iken `DA_PC`.
+- **Denenmedi**: okuldaki eski HP'ler, akıllı tahta, gerçek telefon, belediye ağı, canlı veritabanı, gerçek öğrenciler, ses.
+- **Bu sürümde yok**: malzeme toplayıp eşya yapma, açılan kapı, merdiven, araç, düşman, serbest sohbet.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2577,6 +2618,9 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- PolatCraft (65, 6.58): **canlıda değil**, Fettah'ın onayı bekleniyor. Canlıya alınınca ilk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Sonraki adaylar öğrenci isteklerine göre: kapı,
+  merdiven, yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
 
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
   avı, çengel bulmaca, resimli kartlar (resim yükleme), oyunu konu sayfasına ve ödeve bağlama, öğretmenler arası paylaşım,
@@ -2659,6 +2703,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · PolatCraft: sınıfça oynanan blok dünyası, beş büyük dünya (öğrencilerin isteği, Fettah iletti; 6.58, `supabase/65_polatcraft.sql`). **Canlıda değil, onay bekliyor.**
+- **2026-12-26** · Paneldeki "Dikkat edilecekler" öğretmende yalnız seçili kurumun şubelerinden gelir, sayısı da öyle (Fettah'ın isteği; 6.1, 6.35, SQL yok). Yönetim rollerinde değişmedi.
 - **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıda).
 - **2026-12-26** · Öğrenci talepleri ayrı sayfada (`talepler.html`) ve sol menüde; yalnız seçili kurumun öğrencileri, bekleyen sayısı düğmede (Fettah'ın isteği; 6.54, SQL yok).
 - **2026-12-26** · Dijital Dünya 1-10 ve 13, Tasarım 1-10 ve 17-34: 39 Kahoot, Fettah'ın Kahoot hesabında oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). İki derste bağlantısız oturum kalmadı. Gerçek öğretmen girişiyle açılması denenmedi.
