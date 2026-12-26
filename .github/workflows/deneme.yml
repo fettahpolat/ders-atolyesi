@@ -59,8 +59,10 @@ jobs:
       - name: Giriş yapmadan ulaşılan yeni bir kapı var mı
         run: bash "$DUZENEK/kapi.sh"
 
-      - name: PolatCraft izinleri
-        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/polatcraft.sql"
+      - name: PolatCraft izinleri ve kuralları
+        run: |
+          psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/polatcraft.sql"
+          node "$DUZENEK/polatcraft-kural.js"
 
       - name: Tarayıcıyı hazırla
         run: |
@@ -113,6 +115,36 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ekranlar-atolye-${{ matrix.dosya }}-${{ matrix.ekran }}
+          path: /tmp/da-deneme/resim
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # PolatCraft (6.58): ekran kartı olmayan makinede çizim ağırdır; ayrı çalışır ki öbür sayfaların denemesini yavaşlatmasın.
+  polatcraft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deneme veritabanını kur
+        run: bash "$DUZENEK/kur.sh"
+
+      - name: Tarayıcıyı hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Oyunu tek başına ve iki ekranda dene
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=700000 node "$DUZENEK/tarayici.js" "$DUZENEK/polatcraft-tarayici.js"
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekranlar-polatcraft
           path: /tmp/da-deneme/resim
           retention-days: 7
           if-no-files-found: ignore
