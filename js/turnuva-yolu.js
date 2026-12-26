@@ -53,6 +53,9 @@ function initTurnuva() {
 
   /* ---------- Araçlar ---------- */
   var PARCA = [['Denetleyici', 'Robotun beyni ve pili. Program burada çalışır, bütün kablolar buraya gelir.'], ['Sol ve sağ motor', 'Tekerleri döndürür. İkisi aynı hızda dönerse robot düz gider, biri yavaşlarsa o yana kıvrılır.'], ['Renk algılayıcı', 'Yere ışık verir, ne kadar yansıdığını okur. Mattan 1 cm kadar yukarıda durmalı.'], ['Aparat motoru', 'Kolu, kancayı ya da kasayı hareket ettirir. En çok iki tane koyabilirsin, çünkü iki motor tekerlerde.'], ['Destek tekeri', 'Döner bilye ya da kaygan parça. Robotu dengede tutar, yön vermez.'], ['Düz arka', 'Evden çıkarken duvara dayanır. Robot hep aynı yöne bakarak başlar.']];
+  /* Defterin yazdırılan hâli: sayfanın geri kalanı baskıda gizlenir (css/turnuva.css) */
+  function kagit() { var k = document.getElementById('ty-kagit') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'ty-kagit' })); k.innerHTML = '<h1>' + hx(S.defter.takim || 'Proje defteri') + '</h1>' + TY_DEFTER.slice(1).map(function (f) { return '<h2>' + f[1] + '</h2><p>' + hx(S.defter[f[0]] || '') + '</p>'; }).join('');
+    document.body.classList.add('ty-yazdir'); window.addEventListener('afterprint', function () { document.body.classList.remove('ty-yazdir'); }, { once: true }); }
   var ARAC = {
     parca: function (e) {
       function ciz(sec) {
@@ -89,9 +92,9 @@ function initTurnuva() {
       e.onclick = function (o) { if (!o.target.closest('[data-psil]')) return; S.puan = {}; S.cikis = {}; S.jeton = 6; S.denetim = true; sakla(); ARAC.puan(e); };
     },
     defter: function (e) {
-      e.innerHTML = '<div class="ty-defter"><h2 class="ty-yaz">Proje defteri</h2>' + TY_DEFTER.map(function (f) { return '<label>' + f[1] + (f[2] === 1 ? '<input type="text" maxlength="60" data-d="' + f[0] + '" value="' + hx(S.defter[f[0]] || '') + '">' : '<textarea rows="' + f[2] + '" maxlength="1500" data-d="' + f[0] + '">' + hx(S.defter[f[0]] || '') + '</textarea>') + '<span class="ty-yazi">' + hx(S.defter[f[0]] || '') + '</span></label>'; }).join('') + '<p class="note">Soyadı, telefon, adres yazma. Ortak bilgisayarda çıkmadan önce yazdır ya da sil.</p><div class="sa-gt"><button type="button" class="btn" data-yaz>' + daSg('kaydet') + 'Yazdır ya da PDF yap</button><button type="button" class="btn" data-dsil>Defteri sil</button></div></div>';
-      e.oninput = function (o) { var k = o.target.dataset.d; if (!k) return; S.defter[k] = o.target.value; o.target.parentNode.querySelector('.ty-yazi').textContent = o.target.value; clearTimeout(e.t); e.t = setTimeout(sakla, 400); };
-      e.onclick = function (o) { if (o.target.closest('[data-yaz]')) { sakla(); document.body.classList.add('ty-yazdir'); window.print(); setTimeout(function () { document.body.classList.remove('ty-yazdir'); }, 500); } else if (o.target.closest('[data-dsil]') && window.confirm('Defterdeki bütün yazılar silinsin mi?')) { S.defter = {}; sakla(); ARAC.defter(e); } };
+      e.innerHTML = '<div class="ty-defter">' + TY_DEFTER.map(function (f) { return '<label>' + f[1] + (f[2] === 1 ? '<input type="text" maxlength="60" data-d="' + f[0] + '" value="' + hx(S.defter[f[0]] || '') + '">' : '<textarea rows="' + f[2] + '" maxlength="1500" data-d="' + f[0] + '">' + hx(S.defter[f[0]] || '') + '</textarea>') + '</label>'; }).join('') + '<p class="note">Soyadı, telefon, adres yazma. Ortak bilgisayarda çıkmadan önce yazdır ya da sil.</p><div class="sa-gt"><button type="button" class="btn" data-yaz>' + daSg('kaydet') + 'Yazdır ya da PDF yap</button><button type="button" class="btn" data-dsil>Defteri sil</button></div></div>';
+      e.oninput = function (o) { var k = o.target.dataset.d; if (!k) return; S.defter[k] = o.target.value; clearTimeout(e.t); e.t = setTimeout(sakla, 400); };
+      e.onclick = function (o) { if (o.target.closest('[data-yaz]')) { sakla(); kagit(); window.print(); } else if (o.target.closest('[data-dsil]') && window.confirm('Defterdeki bütün yazılar silinsin mi?')) { S.defter = {}; sakla(); ARAC.defter(e); } };
     },
     juri: function (e) {
       var J = { i: -1, son: 0, k: 0 }, TOP = TY_JURI.reduce(function (t, a) { return t + a[1]; }, 0);

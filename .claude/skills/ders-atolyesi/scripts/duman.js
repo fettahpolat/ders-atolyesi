@@ -361,7 +361,8 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
         bek(kod + ' biter', /Bu adım bitti/.test(await p.innerText('#ty-durum')), await p.innerText('#ty-durum'));
         if (kod === 'strateji') { await p.check('[data-pk="5_1"]'); await p.selectOption('[data-pk="6_0"]', '4'); await p.selectOption('[data-ck="6"]', '2'); bek('puan hesabı', /Görev 60 \+ jeton 50 \+ denetim 20 = 130 puan/.test(await p.innerText('.ty-ozet')) && /2\. çıkış/.test(await p.innerText('.ty-ozet')), await p.innerText('.ty-ozet')); }
         if (kod === 'juri') { await p.click('[data-j="basla"]'); await p.waitForTimeout(1300); bek('jüri sayacı', /1:5[89]/.test(await p.innerText('.ty-saat')), await p.innerText('.ty-saat')); await p.click('[data-kart]'); }
-        if (kod === 'proje') await p.fill('[data-d="sorun"]', 'Deneme <b>sorunu</b>');
+        if (kod === 'proje') { await p.fill('[data-d="sorun"]', 'Deneme <b>sorunu</b>'); await p.evaluate(() => { window.print = () => {}; }); await p.click('[data-yaz]'); await p.emulateMedia({ media: 'print' });
+          bek('defterin baskısı', await p.isVisible('#ty-kagit') && !await p.isVisible('#ty') && /Deneme <b>sorunu/.test(await p.innerText('#ty-kagit'))); await p.emulateMedia({ media: 'screen' }); await p.evaluate(() => dispatchEvent(new Event('afterprint'))); bek('baskıdan sonra sayfa', await p.isVisible('#ty') && !await p.isVisible('#ty-kagit')); }
         await foto(p, 'turnuva-' + kod + '-' + ekran); bek(kod + ' yana taşma', await tas(p) <= 1, await tas(p));
       }
       for (const y of ['plan', 'sozluk', 'kaynak']) { await p.evaluate(k => { location.hash = k; }, y); await p.waitForTimeout(150); await foto(p, 'turnuva-' + y + '-' + ekran); bek(y + ' yana taşma', await tas(p) <= 1); }
