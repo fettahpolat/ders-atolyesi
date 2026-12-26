@@ -117,15 +117,18 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     try {
       await git(o, 'yarisma-takvimi.html', 2000);
       await o.click('[data-kip="hepsi"]'); await o.fill('[data-s="q"]', 'root'); await o.waitForTimeout(500);
-      bek('Root bulunmuyor', await o.locator('.yr-kart[href$="k=root"]').count()); await foto(o, 'yarisma-root-' + ekran);
+      bek('Root bulunmuyor', await o.locator('.yr-kart[href$="k=root"]').count()); console.log(`yarışma-${ekran} | root araması: ${await o.locator('#yt-govde').innerText()}`.replace(/\s+/g, ' ').slice(0, 300)); await foto(o, 'yarisma-root-' + ekran);
       await o.fill('[data-s="q"]', ''); await o.selectOption('[data-s="kademe"]', 'l'); await o.waitForTimeout(500);
-      bek('Lise süzgeci boş', await o.locator('.yr-kart').count() > 20); await foto(o, 'yarisma-lise-' + ekran); bek('takvim yana taşıyor', await tas(o) <= 1);
+      bek('Lise süzgeci boş', await o.locator('.yr-kart').count() > 20); await foto(o, 'yarisma-lise-' + ekran); console.log(`yarışma-${ekran} | lise: ${await o.locator('#yt-govde .note').first().innerText()}, sayfa boyu ${await o.evaluate(() => document.documentElement.scrollHeight)}`); bek('takvim yana taşıyor', await tas(o) <= 1);
       await o.click('[data-kip="ay"]'); await o.waitForTimeout(500); await foto(o, 'yarisma-ay-' + ekran); bek('ay görünümü yana taşıyor', await tas(o) <= 1);
       await git(o, 'yarisma-takvimi.html?k=root', 1500); await foto(o, 'yarisma-root-sayfa-' + ekran); bek('Root sayfası yana taşıyor', await tas(o) <= 1);
-      await git(c, 'yarismalarim.html', 2500); await foto(c, 'yarisma-ogrenci-' + ekran);
-      const once = await c.locator('.yc-kartlar .yc-kart:visible').count();
+      await git(c, 'yarismalarim.html', 2500);
+      if (await c.locator('#yc-sinif').count()) { await c.selectOption('#yc-sinif', '6'); await c.waitForTimeout(500); } // deneme öğrencisinin sınıfı yazılı değil
+      await foto(c, 'yarisma-ogrenci-' + ekran);
+      const kart = c.locator('.yc-b + .yc-kartlar .yc-kart'), once = await kart.count(), yakin = await c.locator('.yc-yakin summary').innerText();
       await c.click('[data-a="hepsi"]'); await c.waitForTimeout(500);
-      bek('daha göster açmıyor', once === 12 && await c.locator('.yc-kartlar .yc-kart:visible').count() > once); bek('öğrenci sayfası yana taşıyor', await tas(c) <= 1);
+      const sonra = await kart.count(); console.log(`yarışma-${ekran} | 6. sınıf öğrencisi: önce ${once}, düğmeden sonra ${sonra}; ${yakin}`);
+      bek('daha göster açmıyor', once === 12 && sonra > once); bek('öğrenci sayfası yana taşıyor', await tas(c) <= 1);
     } catch (e) { bek('yarım kaldı: ' + e.message.split('\n')[0], false); }
     for (const x of [o, c]) await x.context().close();
   }
