@@ -129,7 +129,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
       await c.click('[data-a="hepsi"]'); await c.waitForTimeout(500);
       const sonra = await kart.count(); console.log(`yarışma-${ekran} | 6. sınıf öğrencisi: önce ${once}, düğmeden sonra ${sonra}; ${yakin}`);
       bek('daha göster açmıyor', once === 12 && sonra > once); bek('öğrenci sayfası yana taşıyor', await tas(c) <= 1);
-    } catch (e) { bek('yarım kaldı: ' + e.message.split('\n')[0], false); }
+    } catch (e) { bek('yarım kaldı: ' + e.message.replace(/\s+/g, ' ').slice(0, 900), false); }
     for (const x of [o, c]) await x.context().close();
   }
   // Öğretmen öğrencisiyle satranç oynar (6.44): biri masaüstünde, biri telefonda; üçüncü kişi yalnız "Oyunda" yazdığını görür.
