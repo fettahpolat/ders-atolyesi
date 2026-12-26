@@ -20,8 +20,8 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   setTimeout(() => { console.log('SÜRE DOLDU'); process.exit(1); }, 600000);
   fs.mkdirSync(CIKTI, { recursive: true });
   const b = await chromium.launch();
-  async function ac(ad) {
-    const c = await b.newContext({ viewport: { width: 1280, height: 900 } }), p = await c.newPage();
+  async function ac(ad, oturumu) {
+    const c = await b.newContext({ viewport: { width: 1280, height: 900 }, storageState: oturumu }), p = await c.newPage();
     p.setDefaultTimeout(12000); p.kim = ad; p.hata = []; p.bekle = false;
     p.on('dialog', d => d.accept());
     p.on('pageerror', e => p.hata.push('sayfa hatası: ' + e.message.split('\n')[0]));
@@ -35,8 +35,10 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     return p;
   }
   const dosya = s => s.replace(/\W+/g, '-').slice(0, 80);
+  // Aynı anda en çok 8 sayfa açılır; makine yorulup yanlış alarm vermesin.
+  let bos = 8; const sira = [], al = () => bos > 0 ? (bos--, null) : new Promise(k => sira.push(k)), ver = () => sira.length ? sira.shift()() : bos++;
   async function bak(p, adres, ad) {
-    p.hata = []; sayfaSay++;
+    await al(); p.hata = []; sayfaSay++;
     try {
       await p.goto(SITE + adres); await p.waitForTimeout(2200);
       const yazi = await p.evaluate(() => document.body.innerText), tasma = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -44,6 +46,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
       const s = yazi.match(/.{0,30}(\bundefined\b|\bNaN\b|\[object Object\]).{0,30}/); if (s) p.hata.push('ekranda ' + JSON.stringify(s[0]));
       if (/giris\.html/.test(p.url()) && !/giris\.html/.test(adres)) p.hata.push('girişe geri attı');
     } catch (e) { p.hata.push('açılmadı: ' + e.message.split('\n')[0]); }
+    ver();
     if (p.hata.length) { const k = `${p.kim} · ${ad || adres} | ${[...new Set(p.hata)].join(' | ')}`; kusur.push(k); console.log('KALDI ' + k); }
   }
   // Menüdeki bağlantılar tam adresle gelir; aynı sitede kalanlar alınır.
@@ -70,12 +73,16 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     if (rol === 'ogretmen') olmali(n === 2, 'öğretmen kendi sınıfının 2 öğrencisini görüyor');
     if (rol === 'ogretmen2') olmali(n === 0, 'öğretmen başka öğretmenin öğrencisini görmüyor');
     const roller = await p.$$eval('.rol-kart', l => l.map(x => x.dataset.rol));
-    for (const r of roller.length ? roller : ['']) {
-      if (r) { await p.goto(SITE + 'panel.html?rolsec=1'); await p.click(`.rol-kart[data-rol="${r}"]`); await p.waitForTimeout(2500); }
-      await p.screenshot({ path: path.join(CIKTI, dosya(`giris-${rol}-${r || 'tek'}`) + '.png') });
-      const l = await menu(p); if (!l.length) olmali(false, `${rol} ${r}: sol menü boş`);
-      for (const a of l) await bak(p, a, (r ? r + ' rolü · ' : '') + a);
-    }
+    // Birden çok rolü olanın her rolü, aynı oturumla ayrı pencerede ve aynı anda gezilir.
+    const durum = await p.context().storageState();
+    await Promise.all((roller.length ? roller : ['']).map(async r => {
+      const q = r ? await ac(rol, durum) : p;
+      if (r) { await q.goto(SITE + 'panel.html?rolsec=1'); await q.click(`.rol-kart[data-rol="${r}"]`); await q.waitForTimeout(2500); }
+      await q.screenshot({ path: path.join(CIKTI, dosya(`giris-${rol}-${r || 'tek'}`) + '.png') });
+      const l = await menu(q); if (!l.length) olmali(false, `${rol} ${r}: sol menü boş`);
+      for (const a of l) await bak(q, a, (r ? r + ' rolü · ' : '') + a);
+      if (q !== p) await q.context().close();
+    }));
     return p;
   }
   async function cikis(p) {
