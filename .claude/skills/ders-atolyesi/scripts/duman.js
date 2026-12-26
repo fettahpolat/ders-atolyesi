@@ -181,7 +181,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     try { await require('./sube-istek.js')({ ogt: o, baskan: z, ogr: c, baskanAd: 'Deneme Başkan', git: (q, y) => git(q, y, 2500), olmali: bek, foto, tas, ek: '-' + ekran }); }
     catch (e) { kusur.push('şube isteği yarım kaldı: ' + e.message.split('\n')[0]); }
     for (const x of [o, z, c]) await x.context().close();
-    const [e] = await sql("delete from sube_arsivi; delete from sube_istekleri; delete from subeler where ad in ('Deneme 3','Deneme 4')"); if (e) kusur.push('şube isteği temizlenemedi: ' + e);
+    const [e] = await sql(`delete from sube_arsivi; delete from sube_istekleri; delete from subeler where ad in ('Deneme 3','Deneme 4'); update subeler set ogretmen_id='${K}03' where id='${K}a1'`); if (e) kusur.push('şube isteği temizlenemedi: ' + e);
   }
   // Öğrenci talepleri (6.54): kendi sayfasında; yalnız seçili kurumun öğrencileri, menüdeki sayı da öyle. Öğretmene ikinci kurum eklenir, en sonda çalışır.
   {
