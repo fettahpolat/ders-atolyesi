@@ -205,7 +205,7 @@ function initMesajlar() {
         '<label class="msj-ekle" title="Dosya ekle (en çok 3 MB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.3-8.3"/></svg>' +
           '<input id="msj-dosya" type="file" accept=".' + TURLER.join(',.') + '" hidden></label>' +
         '<div class="msj-kutu"><span class="msj-ek" id="msj-ek" hidden></span>' +
-          '<textarea id="msj-metin" rows="1" maxlength="2000" placeholder="Mesaj yaz… (Enter gönderir, Shift+Enter alt satır)"></textarea></div>' +
+          '<textarea id="msj-metin" rows="1" maxlength="2000" placeholder="' + (innerWidth < 900 ? 'Mesaj yaz…' : 'Mesaj yaz… (Enter gönderir, Shift+Enter alt satır)') + '"></textarea></div>' +
         '<button class="msj-ekle msj-mik" type="button" data-kayit="1" title="Sesli mesaj kaydet" aria-label="Sesli mesaj kaydet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + DA_IKON.mikrofon + '"/></svg></button>' +
         '<button class="msj-gonder" type="submit" id="msj-gonder" aria-label="Gönder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 21 12 3 4l2 8zM5 12h8"/></svg></button>' +
       '</form>';

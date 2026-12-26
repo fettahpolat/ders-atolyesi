@@ -1300,7 +1300,7 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', daSg('ders') + 'Ders & Konu Takibim'], ['odev', daSg('odev') + 'Ödevlerim'], ['mesaj', daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', daSg('ekip') + 'Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', daSg('blok') + 'Scratch Atölyesi & Yükle'], ['scratch', daSg('etkinlik') + 'Scratch Sayfam'], ['projeler', daSg('kupa') + 'Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', daSg('anahtar') + 'Hesaplarım (Scratch & Tinkercad)'], ['profil', daSg('kisi') + 'Profilim']].filter(function (t) {
+        [['dersler', daSg('ders') + 'Ders & Konu Takibim'], ['odev', daSg('odev') + 'Ödevlerim'], ['mesaj', daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', daSg('ekip') + 'Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', daSg('blok') + 'Scratch Atölyesi & Yükle'], ['scratch', daSg('etkinlik') + 'Scratch Sayfam'], ['projeler', daSg('kupa') + 'Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', daSg('anahtar') + 'Hesaplarım'], ['profil', daSg('kisi') + 'Profilim']].filter(function (t) {
           if (t[0] === 'mesaj') return daModulAcik(S.moduller, 'mesaj');
           if (t[0] === 'arkadas') return daModulAcik(S.moduller, 'arkadas_mesaj') && !S.gorunum && !S.ark.yok;
           if (t[0] === 'odev') return daModulAcik(S.moduller, 'odev') && !S.gorunum;

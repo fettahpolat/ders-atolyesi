@@ -537,7 +537,7 @@ var DA_IKON = {
   mikrofon: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6',
   atac: 'M21 11.500 12.500 20a5 5 0 0 1-7-7l9-9a3.300 3.300 0 0 1 4.700 4.700l-9 9a1.700 1.700 0 0 1-2.400-2.400l8.300-8.300',
   resim: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9h.500',
-  blok: 'M4 6h3l1.500 2h3L13 6h7v5H4zM4 14h3l1.500 2h3l1.500-2h5v5H4z',
+  blok: 'M4 5h16v6H4zM4 14h10v5H4z',
   sayi: 'M9 4 7 20M17 4l-2 16M4 9h16M3 15h16',
   kopya: 'M9 9h11v11H9zM15 9V4H4v11h5',
   goz: 'M2 12s3.500-6 10-6 10 6 10 6-3.500 6-10 6-10-6-10-6zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
@@ -789,7 +789,7 @@ function daMasaustu(kim, ozet) {
   hero.hidden = true; document.body.classList.add('masa-var'); document.body.classList.toggle('masa-ogr', kim === 'ogrenci');
   var ad = kim === 'ogrenci' ? (ozet && ozet.ad) || '' : (DA.gercek && DA.gercek.ad_soyad) || '';
   var gun = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  m.innerHTML = '<div class="masa-ust"><h1>Merhaba' + (ad ? ', ' + daHx(ad) : '') + '</h1><span>' + gun + '</span></div><div class="masa-gruplar">' + l.map(function (g) {
+  m.innerHTML = '<div class="masa-ust"><h1>Merhaba' + (ad ? ', ' + daHx(ad) : '') + '</h1><span>' + gun + '</span></div><div class="masa-gruplar' + (l.length === 4 ? ' dort' : '') + '">' + l.map(function (g) {
     return '<div class="masa-g"><h2>' + daHx(g.ad || 'Başlangıç') + '</h2><div class="masa-i">' + g.liste.map(function (x) {
       return '<a href="' + daKok() + x.href + '"><i style="background:' + (DA_RENK[g.ad] || '#0b4f8c') + '">' + daIkon(x.ik) + '</i><span>' + daHx(x.ad) + '</span>' + daSayYeri(x) + '</a>';
     }).join('') + '</div></div>';

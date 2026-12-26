@@ -10,7 +10,7 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: {fail-fast: false, matrix: {parca: ['^(ziyaretci|ogrenci)-tel','^(ziyaretci|ogrenci)-masa','^ogretmen-tel','^ogretmen-masa','^(zumre|sef)-','^(kurum|koordinator|gelistirici)-']}}
+    strategy: {fail-fast: false, matrix: {parca: ['^(ziyaretci|ogrenci)-(tel|tab)','^(ziyaretci|ogrenci)-masa','^ogretmen-tel','^ogretmen-(masa|tab)','^(zumre|sef)-','^(kurum|koordinator|gelistirici)-']}}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}

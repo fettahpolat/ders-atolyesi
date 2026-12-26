@@ -2636,6 +2636,7 @@ main.hesap{padding-top:12px}
 .masa-ust{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:0 0 14px}
 .masa-ust h1{margin:0;font-size:26px}.masa-ust span{color:var(--ink2);font-weight:600}
 .masa-gruplar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:14px}
+.masa-gruplar.dort{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
 .masa-g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px}
 .masa-g h2{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink2)}
 .masa-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px}
@@ -2662,6 +2663,9 @@ main .psira .yan-ik,.psekme.psekme .yan-ik{flex:none;width:20px;height:20px;marg
 main .psira .phepsi{margin-left:0;font-weight:600}
 main .palt{margin-top:10px;border-top:1px solid var(--line);padding:10px 0 0}
 .psekme.psekme{position:static;background:none}
+/* Yazışma kutusunda ikinci çerçeve olmaz; denetim notu ve seçim kartın içinde durur */
+main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-shadow:none}
+.msj-app>.note{padding:0 20px}.msj-arkp .msj-sube{min-width:0;flex-wrap:wrap}.msj-arkp .msj-sube select{min-width:0;max-width:100%}
 /* Ana düğme her yerde aynı lacivert */
 .fstep.now .fgo,.tctl2 .tgo,.tctl2 .kdraw,.ctabs button.on,.bfilter button.on{background:var(--marka);color:#fff;border-color:var(--marka)}
 .mf-k-tur .sg,.ses-av .yan-ik{margin:0;color:var(--marka)}.ses-av .yan-ik{width:30px;height:30px}
@@ -2674,11 +2678,11 @@ main .palt{margin-top:10px;border-top:1px solid var(--line);padding:10px 0 0}
 @media (max-width:640px){
   .pnc-var .top{flex-wrap:nowrap!important;padding:7px 12px!important}
   .pnc-var .top .brand,.pnc-var .tgezin{display:none}
-  .pnc-var .crumbs{order:0!important;flex:1 1 0!important;flex-wrap:nowrap;min-width:0;overflow:hidden;gap:4px}
+  .pnc-var .crumbs{order:0!important;flex:1 1 0!important;flex-wrap:nowrap;align-items:center;min-width:0;height:44px;margin:0;overflow:hidden;gap:4px}
   .pnc-var .crumbs>:not(:last-child){display:none}
   .pnc-var .crumbs>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   /* Bir üst sayfa (oturumdan derse) tek dokunuşla: üst bağlantı ok olur */
-  .pnc-var .crumbs>a:not([hidden]):not([href="panel.html"]):not([href="index.html"]):nth-last-child(3){display:grid;place-items:center;flex:none;width:30px;height:44px;padding:0;font-size:0;text-decoration:none;color:var(--ink)}
+  .pnc-var .crumbs>a:not([hidden]):not([href="panel.html"]):not([href="index.html"]):nth-last-child(3){display:grid;place-items:center;flex:none;box-sizing:border-box;width:30px;height:44px;margin:0;padding:0;border:0;font-size:0;line-height:0;text-decoration:none;color:var(--ink)}
   .pnc-var .crumbs>a:nth-last-child(3)::before{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:5px}
   .masa-ust h1{font-size:22px}.masa-gruplar{gap:10px}.masa-g{padding:12px 10px 8px}.masa-g h2{margin-left:6px}
   .masa-i{grid-template-columns:repeat(4,minmax(0,1fr))}.masa-i a{padding:8px 2px;font-size:12.5px;min-height:90px}
@@ -2694,6 +2698,7 @@ main .palt{margin-top:10px;border-top:1px solid var(--line);padding:10px 0 0}
   body.dok-var.yaziyor{padding-bottom:0}
   /* Sohbet açıkken ekran yazışmaya kalır; şube seçimi listeye dönünce görünür */
   .dok-var .msj-govde{height:calc(100vh - 300px);height:calc(100dvh - 300px)}
+  .msj-app>.note{padding:0 12px}
   .msj-app.sohbet-acik .msj-ust{display:none}
   .dok-var .msj-app.sohbet-acik .msj-govde{height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:320px}
 }

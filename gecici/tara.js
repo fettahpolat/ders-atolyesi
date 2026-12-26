@@ -51,9 +51,9 @@ const olc=()=>{
 };
 module.exports=async({ac,git})=>{
  const isler=[];
- for(const [rol,[no,uid,kod,sayfa]] of Object.entries(ROL))for(const [ek,vp] of [['tel',TEL],['masa',MASA]]){
+ for(const [rol,[no,uid,kod,sayfa]] of Object.entries(ROL))for(const [ek,vp] of [['tel',TEL],['masa',MASA],['tab',{width:768,height:1024}]]){
   // her rol/ekranı iki parçaya böl
-  const l=sayfa.filter(y=>SEC.test(rol+'-'+ek+'-'+y));for(let i=0;i<4;i++)isler.push([rol,ek,vp,no,uid,kod,l.filter((_,j)=>j%4===i)]);
+  const l=sayfa.filter(y=>ek!=='tab'||/^(index|panel\*|robotik-6|portfolyo|mesajlar|giris)$/.test(y)).filter(y=>SEC.test(rol+'-'+ek+'-'+y));for(let i=0;i<4;i++)isler.push([rol,ek,vp,no,uid,kod,l.filter((_,j)=>j%4===i)]);
  }
  const J=[];
  const cek=async(p,ad,uzun)=>{
@@ -73,7 +73,7 @@ const durum=async(p,ad,y)=>{const gz=()=>p.evaluate(()=>{const d=document.queryS
  if(/^mesajlar.*ogr=/.test(y)){await p.evaluate(()=>scrollTo(0,0));await yap('SOHBET',()=>p.waitForTimeout(300));await yap('YAZARKEN',()=>p.focus('#msj-metin'))}
  if(/atolye$/.test(y))await yap('TAM',()=>p.click('[data-a="tw-tam"]'));
  if(y==='scratch')await yap('TAM',()=>p.click('#sc-tam'));
- if(y==='oyunlar'){await yap('OYUN',async()=>{const a=await p.$('main .oy-kart button, main .oy-kart a, main a[href*="oyun="]');await a.click()});await yap('OYUNTAM',async()=>{const b=await p.$('#oy .oy-tam,[data-a="tam"],button[title*="am ekran"]');await b.click()})}
+ if(y==='oyunlar'){await yap('OYUN',async()=>{await p.locator('main a,main button').filter({hasText:/^Oyna$/}).first().click();await p.waitForTimeout(1200)});await yap('OYUNTAM',async()=>{await p.locator('[data-kabuk=tam]').first().click()})}
  if(/^tahta|^ogrenci-/.test(y))await yap('EKRAN',()=>p.waitForTimeout(100));
 };
 const calis=async([rol,ek,vp,no,uid,kod,l])=>{
