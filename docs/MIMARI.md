@@ -155,6 +155,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/59_egitim_kurumlari.sql` | **Canlıda (2026-12-25).** `egitimler.belge` için `ucretli`; 7 kurumdan 29 eğitim (6.42). 57'den sonra |
 | `supabase/60_canli_ders.sql` | **Canlıda (2026-12-25).** Canlı ders (6.47): `canli_dersler`, `canli_katilim`, `ogt_canli_*`, `ogr_canli`, modül `canli_ders`. 49'dan sonra; sıra bağımlılığı yok |
 | `supabase/61_yarisma_istekleri.sql` | **Canlıda (2026-12-26).** Öğrencinin yarışmaları ve katılma isteği (6.52): `yarisma_istekleri`, `ogr_yarismalarim/iste/vazgec`, `ogt_yarisma_istekleri/istek_sayi/istek_yanit`, `ogt_ogrenci_yarismalar`, modül `yarisma_istek`. 51 ve 52'den sonra |
+| `supabase/62_satranc_ogretmen.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğretmen kendi öğrencisiyle satranç oynar (6.44): `satranc_oyunlari.ogretmen_id`, `satranc_ogretmen_salon`, `ogt_satranc_salon/davet/vazgec/hamle/islem`; 49'un `ogr_satranc_*`, `ogt_satranc*`, `ogr_nabiz` işlevlerini yeniler. 49 yeniden çalışırsa ardından 62 de çalışmalı |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -648,7 +649,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `61` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `62` (31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -752,7 +753,7 @@ kurum olayı girilir.
 | `takip.html?kurum=&sube=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Ders takibi: kurumun şubeleri (öğretmen, ders, işlenen ders ve saat, konu, plan geride/ileride, katılım, öğrenci/kontenjan, yedek, ödev, sınav); şube ayrıntısı (konular ve kazanımlar, öğrenciler, ödevler, sınavlar, yedek liste) (6.15) |
 | `ogretmenler.html?kurum=&ogretmen=&ogrenci=` | zumre_gor / tum_gor / kurum_gor / yetki_yonet | Salt okunur denetim: kurum → öğretmen (dersler, şubeler, müfredat, yoklamalar, öğrenciler, ödevler) → öğrenci (yoklama, kazanım, proje, ödev, klavye; "Öğrenci görünümünü aç") (6.14) |
 | `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
-| `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla iki ekranda oynar; personel kendi gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44) |
+| `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla, öğretmen kendi öğrencisiyle iki ekranda oynar; personel gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44) |
 | `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
 | `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
@@ -2275,13 +2276,22 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - Kapı yalnız tarayıcıdadır (HTML herkese açık depodadır): bu sayfalara kişisel ya da gizli bilgi, kitapçıklardan
   aynen alınmış metin konmaz. Sayfalarda `noindex` vardır.
 
-### 6.44 Satranç (49, `satranc.html`, `js/satranc.js`, 2026-12-24)
+### 6.44 Satranç (49, 62, `satranc.html`, `js/satranc.js`, 2026-12-24)
 
 Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 
 - **Akış**: öğrenci sınıf arkadaşını çağırır (5 dakika geçerli), o kabul edince oyun başlar; renkler rastgeledir. Karşılıklı çağrı
   oyunu hemen başlatır. Öğrencinin aynı anda tek oyunu olur; 45 dakika hamlesiz oyun yarıda kalmış sayılır. Çağrı başka
   sayfadaki öğrenciye `ogr_nabiz` ile duyurulur (`daSatrancCagri`, en geç 1 dakikada).
+- **Öğretmen öğrencisiyle** (62, 2026-12-26, Fettah: "öğretmen öğrenciyle oynayabilsin online"): öğretmen kendi şubelerinde o an sitede olan
+  öğrencileri görür ve çağırır; kabul edilince oyun iki ekranda birden açılır. Yalnız öğretmen çağırır. Öğretmenin de aynı anda tek çağrısı ve
+  tek oyunu olur. "Satranç sayfasına dön" ile oyunu bırakmadan izleme listesine geçebilir, "Oyuna dön" ile sürdürür. Zümre başkanı ve kurum
+  yöneticisi bu oyunu yalnız izler; kendi şubesi olan başkan da oynar.
+  - Tabloda öğretmenin oturduğu taraf (`beyaz_id` ya da `siyah_id`) boştur, kişi `ogretmen_id`'dedir. Kim olduğunu soran her yer
+    `satranc_taraf` / `satranc_rakip` kullanır; `beyaz_id` ile doğrudan karşılaştırmak boş değerde sıra denetimini sessizce geçirir.
+  - `ogr_satranc_*` ve `ogt_satranc_*` yalnız kimliği doğrular, işi ortak `satranc_hal`, `satranc_hamle_isle`, `satranc_islem_isle` yapar.
+  - Oturumu biten öğrencinin oyunu sunucuda kalır; yeniden girip sayfayı açınca sürer. Rakip 90 saniye görünmezse oyun yarıda bitirilebilir.
+  - 62 canlı değilse öğretmende yalnız izleme görünür.
 - **Güven sınırı**: kuralı sunucu denetler (`satranc_oyna`): hamle, sıra, rok, geçerken alma, terfi, mat, pat, üç tekrar,
   50 hamle, yetersiz taş. Tarayıcıdaki `daSatranc` yalnız gösterim içindir; ikisi birlikte değişir. Tablolar dışarı kapalıdır.
 - **Eşleşme** (2026-12-24, ikinci sürüm): Supabase Realtime yayını, kanal `satranc:<oyun id>` (çağrının id'si oyunun da id'sidir).
@@ -2295,7 +2305,9 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 - Sıralama, puan, yazışma yok. Öğretmen (`subeyi_gorur_mu`) son 24 saatin oyunlarını izler. Modül `satranc` panelden kapatılır.
 - **Çevrim dışı, aynı bilgisayarda iki kişi**: girişsiz, sayfa açıldıktan sonra internetsiz; `localStorage.da_satranc_yerel`; hamle geri alınabilir.
 - Deneme: SQL ve JS motoru python-chess ile 2075 konum ve 80 tam oyunda aynı; RPC akışı 40 kontrol (yerel Postgres, temel
-  tablolar taklit); iki tarayıcıyla uçtan uca oyun. Gerçek öğrenci hesabıyla denenmedi.
+  tablolar taklit); iki tarayıcıyla uçtan uca oyun. Öğretmen-öğrenci oyunu: SQL 84 kontrol; her PR'da iki ayrı oturumla çağrıdan mata kadar
+  (`scripts/satranc.js`: `duman.js` yerel veritabanıyla, `gercek.js` gerçek girişle, kopma ve oturum bitişiyle). Canlıda geri alınan işlemde çağrıdan mata kadar çalıştı;
+  gerçek kişilerle tarayıcıda denenmedi.
 
 ### 6.40 Şube eğitim öğretim yılına göre açılır (55)
 
@@ -2647,6 +2659,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıda).
 - **2026-12-26** · Öğrenci talepleri ayrı sayfada (`talepler.html`) ve sol menüde; yalnız seçili kurumun öğrencileri, bekleyen sayısı düğmede (Fettah'ın isteği; 6.54, SQL yok).
 - **2026-12-26** · Dijital Dünya 1-10 ve 13, Tasarım 1-10 ve 17-34: 39 Kahoot, Fettah'ın Kahoot hesabında oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). İki derste bağlantısız oturum kalmadı. Gerçek öğretmen girişiyle açılması denenmedi.
 - **2026-12-26** · Herkese açık ders (mBot) öğretmenin sol menüsünde, panelinde ve Derslerim sayfasında da görünür; Derslerim yalnız şubesi olan dersi listelediği için çıkmıyordu (Fettah bildirdi; 6.49, SQL yok).

@@ -134,6 +134,24 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     await ogt.click('#ornek-istek [data-izin="1"]'); await ogt.waitForTimeout(2000);
     olmali((await say()) === '' && sql(`select durum from ornek_izinleri where id='${izin}'`) === 'izinli' && !ogt.hata.length, 'öğretmen izin verince talep kapanıyor ' + ogt.hata.join(' '));
   }
+  // Öğretmen ve öğrenci iki ayrı girişle karşılıklı satranç oynar (6.44); öğrenci bir kez kopar, bir kez oturumu bitip yeniden girer.
+  if (ogt) try {
+    const c = await ac('öğrenci');
+    const gir = async () => {
+      await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
+      await c.click('.og-pick >> nth=0'); await c.fill('#og-pin', pin); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500);
+    };
+    await gir(); ogt.hata = []; c.hata = [];
+    await require('./satranc.js')({ ogt, ogr: c, ad: 'Çınar Deneme', olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(1500); },
+      foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, ad + '.png'), fullPage: true }),
+      girisYenile: async () => {
+        c.bekle = true; sql("update ogrenci_oturumlari set bitis = now() - interval '1 minute' where ogrenci_id = (select id from ogrenciler where etiket='Ö01')");
+        await c.waitForTimeout(9000); olmali(/Oturumun bitmiş/.test(await c.evaluate(() => document.body.innerText)), 'satranç: süresi biten öğrenci uyarılıyor');
+        await c.evaluate(() => localStorage.removeItem('da_ogr_token')); await gir(); c.bekle = false;
+      } });
+    olmali(!ogt.hata.length && !c.hata.length, 'satranç: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
+    await c.context().close();
+  } catch (e) { olmali(false, 'satranç yarım kaldı: ' + e.message.split('\n')[0]); }
   await Promise.all(sayfalar.map(p => cikis(p).catch(e => olmali(false, p.kim + ': çıkış, ' + e.message.split('\n')[0]))));
   console.log(`\n${sayfaSay} sayfa girişli açıldı, ${denetim} denetim yapıldı, ${kusur.length} kusur var.`);
   process.exit(kusur.length ? 1 : 0);
