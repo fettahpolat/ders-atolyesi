@@ -85,7 +85,7 @@ jobs:
 
       - uses: supabase/setup-cli@v3
         with:
-          version: latest
+          version: 3.8.0
 
       - name: Kopyayı kur, geçici hesapları aç
         run: supabase --version && bash "$DUZENEK/gercek.sh"
