@@ -60,7 +60,7 @@ select pg_temp.kim('03'); select ogt_pc_geri(:S,null,60) is null; reset role; se
 -- 66: kapı, sandık, ev eşyası. Sandık (60,40,60), kapı (62,40,60)-(62,41,60), buzdolabı (64,40,60)-(64,41,60)
 select pg_temp.kim('anon'); select ogr_pc_gir('jeton1',0,'') is null, ogr_pc_gir('jeton2',0,'') is null; select ogr_pc_es('jeton1',0,0,'600,400,600,1') is null, ogr_pc_es('jeton2',0,0,'600,400,600,1') is null;
 reset role; update pc_kisi set kota=0; select pg_temp.kim('anon');
-insert into r values('xe1',ogr_pc_es('jeton1',0,0,'600,400,600,1',0,array[60,40,60,99,62,40,60,66,62,41,60,66,64,40,60,180,64,41,60,180,61,40,61,203,61,41,61,254])); select pg_temp.ol('eşya blokları kabul, 202 üstü ret',(select v->'r' from r where k='xe1')='[61,40,61,255,61,41,61,255]');
+insert into r values('xe1',ogr_pc_es('jeton1',0,0,'600,400,600,1',0,array[60,40,60,99,62,40,60,66,62,41,60,66,64,40,60,180,64,41,60,180,61,40,61,204,61,41,61,254])); select pg_temp.ol('eşya blokları kabul, 203 üstü ret',(select v->'r' from r where k='xe1')='[61,40,61,255,61,41,61,255]');
 insert into r values('xs0',ogr_pc_sandik('jeton1',60,40,60)); select pg_temp.ol('boş sandık açılır',(select v->'ic' from r where k='xs0')='[]');
 insert into r values('xs1',ogr_pc_sandik('jeton1',60,40,60,'koy',0,192,60)); insert into r values('xs2',ogr_pc_sandik('jeton2',60,40,60,'koy',0,192,60)); insert into r values('xs3',ogr_pc_sandik('jeton1',60,40,60));
 select pg_temp.ol('iki öğrencinin koyduğu birleşir, 99 dolunca yeni göz, ikisi de görür',(select v->'ic' from r where k='xs3')='[192,99,192,21]' and (select v->'ic' from r where k='xs2')=(select v->'ic' from r where k='xs3'));

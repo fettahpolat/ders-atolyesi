@@ -22,13 +22,13 @@ revoke all on public.pc_sandik from public, anon, authenticated;
 
 create or replace function public.pc_blok_olur(b int)   -- js/pc-dunya.js koyulur() ile aynı
 returns boolean language sql immutable set search_path = public as $$
-  select b = 0 or (b between 2 and 202 and b not between 41 and 47)
+  select b = 0 or (b between 2 and 203 and b not between 41 and 47)
 $$;
 
 create or replace function public.pc_esya_olur(e int)   -- sandığa girebilen: çantadaki bloklar ve eldeki eşya (js/pc-dunya.js E)
 returns boolean language sql immutable set search_path = public as $$
   select e between 301 and 310 or (e between 2 and 65 and e not between 41 and 47)
-    or e = any(array[66,82,98,102,106,110,114,115,116,117,118,126,130,135,136,140,148,152,153,154,155,156,160,164,172,176,180,184,192,193,194,195,196,197,198,199])
+    or e = any(array[66,82,98,102,106,110,114,115,116,117,118,126,130,135,136,140,148,152,153,154,155,156,160,164,172,176,180,184,192,193,194,195,196,197,198,199,203])
 $$;
 
 create or replace function public.pc_kap_mi(b int)      -- içine eşya konan: sandık, buzdolabı, üst dolap
