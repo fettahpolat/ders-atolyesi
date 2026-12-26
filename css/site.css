@@ -1465,7 +1465,8 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .salt-okunur .gor-not{opacity:1;font-weight:600;color:#78350f}
 .dp-al-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}
 .dp-al-satir label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--ink-2,var(--ink));min-width:220px;flex:1}
-.dp-al-satir select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.dp-al-satir select{padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.dp-al-satir .btn{min-height:44px}#dp-yeni-durum,#dp-sil-durum{margin-top:10px}
 .dp-al-satir input{padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;width:100%;box-sizing:border-box}
 /* Şube istekleri (6.63) */
 .dp-sk .dp-bek{align-self:flex-start;padding:2px 8px;border-radius:99px;background:#fff4e0;color:#8a4d00;font-weight:700;font-size:13px}
