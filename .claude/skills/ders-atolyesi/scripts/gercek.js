@@ -19,7 +19,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
 (async () => {
   setTimeout(() => { console.log('SÜRE DOLDU'); process.exit(1); }, 600000);
   fs.mkdirSync(CIKTI, { recursive: true });
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); // WebGL yazılımla çizilir
   async function ac(ad, oturumu) {
     const c = await b.newContext({ viewport: { width: 1280, height: 900 }, storageState: oturumu }), p = await c.newPage();
     p.setDefaultTimeout(12000); p.kim = ad; p.hata = []; p.bekle = false;
@@ -152,6 +152,16 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(!ogt.hata.length && !c.hata.length, 'satranç: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
     await c.context().close();
   } catch (e) { olmali(false, 'satranç yarım kaldı: ' + e.message.split('\n')[0]); }
+  // PolatCraft: aynı sınıf dünyasında iki ayrı giriş (6.58); öğrenci bir kez kopar, koparken yaptığı bağlantı gelince gider.
+  if (ogt) try {
+    const c = await ac('öğrenci');
+    await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
+    await c.click('.og-pick >> nth=0'); await c.fill('#og-pin', pin); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500);
+    await c.setViewportSize({ width: 700, height: 500 }); ogt.hata = []; c.hata = [];
+    await require('./polatcraft.js')({ ogt, ogr: c, ad: 'Çınar Deneme', olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(1500); }, foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, ad + '.png') }), kop: a => c.context().setOffline(a) });
+    olmali(!ogt.hata.length && !c.hata.length, 'polatcraft: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
+    await c.context().close();
+  } catch (e) { olmali(false, 'polatcraft yarım kaldı: ' + e.message.split('\n')[0]); }
   await Promise.all(sayfalar.map(p => cikis(p).catch(e => olmali(false, p.kim + ': çıkış, ' + e.message.split('\n')[0]))));
   console.log(`\n${sayfaSay} sayfa girişli açıldı, ${denetim} denetim yapıldı, ${kusur.length} kusur var.`);
   process.exit(kusur.length ? 1 : 0);
