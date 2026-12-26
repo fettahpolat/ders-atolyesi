@@ -271,7 +271,8 @@ cd kaynak && python3 build.py && cp -r out/* ..
   kuruluyor mu; PR'daki SQL ikinci kez de çalışıyor mu; giriş yapmadan ulaşılan yeni bir işlev ya da tablo
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
   masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
-  208 görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
+  208 görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61), PolatCraft da çizimi ağır olduğu için ayrı
+  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
 - **Gerçek giriş** (`girisli` işi, `scripts/gercek.sh`, `gercek.sql`, `gercek.js`): GitHub makinesinde sitenin tek
