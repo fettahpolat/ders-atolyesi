@@ -278,7 +278,7 @@ def _sessions():
              "question": "Bir ürünü modüllerden yapmak ne işe yarar? Bir örnek ver.",
              "closing": "Son söz: aynı ölçü, sınırsız fikir."},
         ],
-        "kahoot": {"title": "Oturum 13 - Modüler Tasarım", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 13 - Modüler Tasarım", "count": 20, "url": "https://create.kahoot.it/creator/1ad76826-3b50-4034-9a2a-c9b4ff87c169"},
         "video": "assets/tasarim-13-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -623,7 +623,7 @@ def _ses14():
              "question": "Evinden çıkan bir atığa hangi yeni işi verirdin?",
              "closing": "Son söz: önce azalt, sonra yeniden kullan."},
         ],
-        "kahoot": {"title": "Oturum 14 - Sürdürülebilir Tasarım", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 14 - Sürdürülebilir Tasarım", "count": 20, "url": "https://create.kahoot.it/creator/101ec9eb-e09f-46fb-86a1-b36eb7bff229"},
         "video": "assets/tasarim-14-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -948,7 +948,7 @@ def _ses15():
              "question": "Sunum yaparken seni en çok ne zorladı? Bir dahaki sefere neyi değiştirirsin?",
              "closing": "Son söz: kısa, net, göstererek."},
         ],
-        "kahoot": {"title": "Oturum 15 - Asansör Konuşması", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 15 - Asansör Konuşması", "count": 20, "url": "https://create.kahoot.it/creator/80c167d1-a7c2-4986-825b-b8961e6aeaac"},
         "video": "assets/tasarim-15-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -1250,7 +1250,7 @@ def _ses16():
              "question": "Kullanıcın senin hiç düşünmediğin bir şeyi yaptı mı? Ne öğrendin?",
              "closing": "Son söz: kullanıcı ne yapıyorsa ona bak."},
         ],
-        "kahoot": {"title": "Oturum 16 - Kullanıcı Testi", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 16 - Kullanıcı Testi", "count": 20, "url": "https://create.kahoot.it/creator/80d59f1e-7aad-4c0f-97fc-8aab12ba6f89"},
         "video": "assets/tasarim-16-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
