@@ -101,7 +101,7 @@ var PC = (function () {
   esya(188, 4, 'buzdolabi', 'Buzdolabı', 'buzdolabi', 'dolap_b', 'mutfak'); esya(192, 8, 'tv', 'Televizyon', 'tv', 'r_siyah', 'ev', yanik);
   esya(200, 1, 'pizza', 'Pizza', 'yemek', 'pizza', 'mutfak'); esya(201, 1, 'pasta', 'Pasta', 'yemek', 'pasta_ust', 'mutfak'); esya(202, 1, 'corba', 'Çorba', 'yemek', 'corba', 'mutfak'); esya(203, 1, 'meyve', 'Meyve tabağı', 'yemek', 'r_kirmizi', 'mutfak'); esya(204, 1, 'ekmek', 'Ekmek', 'yemek', 'ekmek', 'mutfak');
   esya(205, 1, 'caydanlik', 'Çaydanlık', 'caydanlik', 'metal', 'mutfak'); esya(206, 1, 'lamba', 'Ayaklı lamba', 'lamba', 'abajur', 'ev', 14); esya(207, 4, 'ust_dolap', 'Üst dolap', 'ustdolap', 'dolap_b', 'mutfak'); esya(211, 1, 'tencere', 'Tencere', 'tencere', 'r_kirmizi', 'mutfak');
-  /* ---------- Bahçe, ray, düzenek: 212-249 (SQL 68). Ekin üç boydur; düzenekte çift numara kapalı, bir fazlası açıktır. 250-254 boş, 255 doğal hal demektir. */
+  /* ---------- Bahçe, ray, düzenek: 212-249 (SQL 69). Ekin üç boydur; düzenekte çift numara kapalı, bir fazlası açıktır. 250-254 boş, 255 doğal hal demektir. */
   blok(212, 'tarla', 'Tarla', 'k', 'tarla', 'toprak', 'toprak', 0, 'bahce');
   [['bugday', 'Buğday'], ['havuc', 'Havuç'], ['domates', 'Domates']].forEach(function (e, i) { for (var k = 0; k < 3; k++) blok(213 + i * 3 + k, 'ekin_' + e[0] + (k + 1), k ? e[1] : e[1] + ' tohumu', 'x', 'ekin_' + e[0] + (k + 1), 0, 0, 0, k ? '' : 'bahce'); });
   blok(222, 'fidan', 'Fidan', 'x', 'fidan', 0, 0, 0, 'bahce');

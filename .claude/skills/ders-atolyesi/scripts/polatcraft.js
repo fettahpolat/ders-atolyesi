@@ -37,7 +37,7 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   await ogt.click('[data-is=s-al]'); await gordu(ogr, () => /9/.test((document.querySelector('[data-is=s-al]') || {}).innerText), null, 'öğretmenin aldığı, açık duran öğrenci ekranında azalıyor'); await foto(ogr, 'polatcraft-sandik-ogrenci');
   for (const p of [ogr, ogt]) await p.click('.pc-pan', { position: { x: 4, y: 4 } }); // Kapat düğmesi fareyi kilitler, sonra düğmelere tıklanamaz; boşluğa basılır
   await ogt.evaluate(y => DA_PC.kir({ x: 30, y: y, z: 26, n: [0, 0, 1], b: 109, u: 3 }), y); await ogt.waitForTimeout(1500); olmali(await ogt.evaluate(blok, [30, y, 26, 109]) && await ogr.evaluate(blok, [30, y, 26, 109]), 'polatcraft: dolu sandık sınıfta kırılmıyor');
-  // düzenek, taşıt, evcil hayvan, havai fişek (SQL 68): biri yapar, öbürünün ekranında da olur
+  // düzenek, taşıt, evcil hayvan, havai fişek (SQL 69): biri yapar, öbürünün ekranında da olur
   await ogr.evaluate(y => DA_PC.koy([32, y, 26, 226, 33, y, 26, 224, 34, y, 26, 232]), y); await gordu(ogt, blok, [34, y, 26, 232], 'öğrencinin düzeneği öğretmende');
   await ogt.evaluate(y => DA_PC.kullan({ x: 32, y: y, z: 26, b: 226 }), y); await gordu(ogr, blok, [34, y, 26, 233], 'öğretmenin açtığı kol öğrencide lambayı yaktı');
   await ogr.evaluate(() => { const O = DA_PC; O.elde(315); O.X.hayvan({ no: 'd1', tur: 'kedi', r: 1, x: O.P.x, y: O.P.y, z: O.P.z }); O.elde(54); O.X.hayvan({ no: 'd2', tur: 'at', r: 2, x: O.P.x, y: O.P.y, z: O.P.z }); });

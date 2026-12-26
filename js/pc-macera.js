@@ -1,4 +1,4 @@
-/* Ders Atölyesi · PolatCraft özellikleri (docs/MIMARI.md 6.58.2; SQL 68)
+/* Ders Atölyesi · PolatCraft özellikleri (docs/MIMARI.md 6.58.2; SQL 69)
    PCKural: sayfadan bağımsız kurallar (tarifler, düşen eşya, düzenek hesabı, hava, köylü alışverişi). Node'da denenir: scripts/polatcraft-kural.js
    PCMacera(A): oyuna eklenen her şey: macera biçimi (toplayıp yapma), tarla, hayvan, taşıt, düzenek, balık, havai fişek, köylü, başarı.
    Sunucuya yeni istek gitmez: blok değişikliği var olan eşleşmeyle, taşıt ve evcil hayvan yolun sonuna eklenen iki sayıyla gider.
