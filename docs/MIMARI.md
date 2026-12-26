@@ -155,7 +155,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/59_egitim_kurumlari.sql` | **Canlıda (2026-12-25).** `egitimler.belge` için `ucretli`; 7 kurumdan 29 eğitim (6.42). 57'den sonra |
 | `supabase/60_canli_ders.sql` | **Canlıda (2026-12-25).** Canlı ders (6.47): `canli_dersler`, `canli_katilim`, `ogt_canli_*`, `ogr_canli`, modül `canli_ders`. 49'dan sonra; sıra bağımlılığı yok |
 | `supabase/61_yarisma_istekleri.sql` | **Canlıda (2026-12-26).** Öğrencinin yarışmaları ve katılma isteği (6.52): `yarisma_istekleri`, `ogr_yarismalarim/iste/vazgec`, `ogt_yarisma_istekleri/istek_sayi/istek_yanit`, `ogt_ogrenci_yarismalar`, modül `yarisma_istek`. 51 ve 52'den sonra |
-| `supabase/62_satranc_ogretmen.sql` | **Yazıldı, canlıda değil (2026-12-26).** Öğretmen kendi öğrencisiyle satranç oynar (6.44): `satranc_oyunlari.ogretmen_id`, `satranc_ogretmen_salon`, `ogt_satranc_salon/davet/vazgec/hamle/islem`; 49'un `ogr_satranc_*`, `ogt_satranc*`, `ogr_nabiz` işlevlerini yeniler. 49 yeniden çalışırsa ardından 62 de çalışmalı |
+| `supabase/62_satranc_ogretmen.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Öğretmen kendi öğrencisiyle satranç oynar (6.44): `satranc_oyunlari.ogretmen_id`, `satranc_ogretmen_salon`, `ogt_satranc_salon/davet/vazgec/hamle/islem`; 49'un `ogr_satranc_*`, `ogt_satranc*`, `ogr_nabiz` işlevlerini yeniler. 49 yeniden çalışırsa ardından 62 de çalışmalı |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -2306,7 +2306,8 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
 - **Çevrim dışı, aynı bilgisayarda iki kişi**: girişsiz, sayfa açıldıktan sonra internetsiz; `localStorage.da_satranc_yerel`; hamle geri alınabilir.
 - Deneme: SQL ve JS motoru python-chess ile 2075 konum ve 80 tam oyunda aynı; RPC akışı 40 kontrol (yerel Postgres, temel
   tablolar taklit); iki tarayıcıyla uçtan uca oyun. Öğretmen-öğrenci oyunu: SQL 84 kontrol; her PR'da iki ayrı oturumla çağrıdan mata kadar
-  (`scripts/satranc.js`: `duman.js` yerel veritabanıyla, `gercek.js` gerçek girişle, kopma ve oturum bitişiyle). Canlıda gerçek kişilerle denenmedi.
+  (`scripts/satranc.js`: `duman.js` yerel veritabanıyla, `gercek.js` gerçek girişle, kopma ve oturum bitişiyle). Canlıda geri alınan işlemde çağrıdan mata kadar çalıştı;
+  gerçek kişilerle tarayıcıda denenmedi.
 
 ### 6.40 Şube eğitim öğretim yılına göre açılır (55)
 
@@ -2658,7 +2659,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıya alınmadı).
+- **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıda).
 - **2026-12-26** · Öğrenci talepleri ayrı sayfada (`talepler.html`) ve sol menüde; yalnız seçili kurumun öğrencileri, bekleyen sayısı düğmede (Fettah'ın isteği; 6.54, SQL yok).
 - **2026-12-26** · Dijital Dünya 1-10 ve 13, Tasarım 1-10 ve 17-34: 39 Kahoot, Fettah'ın Kahoot hesabında oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). İki derste bağlantısız oturum kalmadı. Gerçek öğretmen girişiyle açılması denenmedi.
 - **2026-12-26** · Herkese açık ders (mBot) öğretmenin sol menüsünde, panelinde ve Derslerim sayfasında da görünür; Derslerim yalnız şubesi olan dersi listelediği için çıkmıyordu (Fettah bildirdi; 6.49, SQL yok).
