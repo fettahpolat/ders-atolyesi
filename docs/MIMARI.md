@@ -176,6 +176,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `kaynak/baglanti_bekcisi.py` | Derslerdeki dış bağlantıları dener, `durum/baglantilar.json` yazar |
 | `durum/baglantilar.json` | Bağlantı bekçisinin son sonucu (GitHub Actions yazar; elle düzenlenmez) |
 | `.github/workflows/yayin.yml` | Otomatik yayın ve haftalık bağlantı denetimi |
+| `.github/workflows/deneme.yml` | Her PR'da otomatik deneme (3.3) |
+| `CLAUDE.md` | Her oturumun ilk okuduğu kısa not: skill'e ve bu belgeye yönlendirir |
 | `assets/logo/` | Ders Atölyesi'nin kendi logosu (2026-12-23, 6.24): `-simge.svg` (açık zemin), `-simge-acik.svg` (koyu zemin), `-karo.svg` (sekme simgesi), `-yatay.svg` / `-yatay-acik.svg` (simge + yazı), `-32.png`, `-180.png` |
 | `assets/cocuk-universitesi.png`, `-mark.png` | Eski simge (Çocuk Üniversitesi logosu). 2026-12-23'ten beri hiçbir sayfada kullanılmaz; geri dönülebilsin diye duruyor (6.24) |
 | `assets/tasarim-12-video.mp4`, `assets/tasarim-12-tinkercad.mp4` | Tasarım Oturum 12 videoları (45 sn, 1280×720, sessiz, altyazılı; Türkçe seslendirme sunucusuna buradan erişilemediği için ses yok, altyazı öğretmen ya da öğrenci tarafından okunur) |
@@ -236,6 +238,17 @@ cd kaynak && python3 build.py && cp -r out/* ..
 - Deneme internetten yapılır; **belediye/okul ağındaki engelleri
   bilemez.** Bu ortamın (Claude) ağı dış sitelere kapalı olduğu için ilk
   gerçek rapor GitHub Actions'ın ilk çalışmasıyla oluşur.
+
+### 3.3 Otomatik deneme (GitHub Actions, `.github/workflows/deneme.yml`)
+
+- **Ne zaman:** main'e açılan her PR'da ve her yeni gönderimde; elle "Run workflow".
+- **Ne dener:** site derleniyor mu ve derlenmiş hâli depodakiyle aynı mı; bütün SQL'ler boş veritabanına
+  kuruluyor mu; PR'daki SQL ikinci kez de çalışıyor mu; giriş yapmadan ulaşılan yeni bir işlev ya da tablo
+  açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
+  masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`).
+- **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
+  gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
+- **Bakmadığı:** Storage, sunucu işlevleri, ses, gerçek şifreyle giriş, belediye ağı.
 
 ## 4. Kullanıcılar: durum, unvan, yetki
 
@@ -2464,6 +2477,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Her PR'da otomatik deneme, giriş yapmadan ulaşılan kapıların listesi ve `CLAUDE.md` (Fettah'ın isteği; 3.3). Site ve veritabanı değişmedi.
 - **2026-12-26** · Öğretmende panelden eklenen ders de kuruma göre süzülür: ana sayfa, panelde Derslerim, Müfredat, Ek etkinlikler, `ders.html`, Blok Sözlüğü yolu (Fettah'ın isteği; 6.38, SQL yok).
   Yerelde bütün SQL'ler ve taklit tarayıcıyla denendi (yalnız ÇÜ, yalnız Bilgi Evi, iki kurumlu öğretmen, öğretmen rolündeki başkan); zümre başkanı, öğrenci ve ziyaretçi ekranı değişmedi. Gerçek tarayıcıda denenmedi.
 - **2026-12-25** · Canlı ders: öğretmenin tahtası öğrencilerin ekranında tam ekran açılır ve birlikte ilerler (Fettah'ın isteği; 6.47, SQL 60). Panelden eklenen
