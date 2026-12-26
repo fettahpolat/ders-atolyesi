@@ -46,7 +46,10 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     } catch (e) { p.hata.push('açılmadı: ' + e.message.split('\n')[0]); }
     if (p.hata.length) { const k = `${p.kim} · ${ad || adres} | ${[...new Set(p.hata)].join(' | ')}`; kusur.push(k); console.log('KALDI ' + k); }
   }
-  const menu = p => p.$$eval('#da-yan a[href]', l => [...new Set(l.map(a => a.getAttribute('href')))].filter(h => !/^https?:/.test(h)));
+  // Menüdeki bağlantılar tam adresle gelir; aynı sitede kalanlar alınır.
+  const menu = p => p.$$eval('#da-yan a[href]', l => [...new Set(l.filter(a => a.origin === location.origin).map(a => a.pathname.slice(1) + a.search + a.hash))]);
+  // Sol menü kapalı başlayabilir; çıkış düğmesi için önce açılır.
+  const cik = async p => { if (!(await p.isVisible('[data-yan-cikis]'))) await p.click('.yan-ac'); await p.click('[data-yan-cikis]'); };
   const oturum = p => p.evaluate(() => daSupa().then(s => s.auth.getSession()).then(r => !!r.data.session));
   const gorur = p => p.evaluate(() => daSupa().then(s => s.from('ogrenciler').select('id')).then(r => r.error ? -1 : r.data.length));
   async function giris(p, eposta, sifre) {
@@ -76,7 +79,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     return p;
   }
   async function cikis(p) {
-    await p.goto(SITE + 'panel.html'); await p.waitForTimeout(1800); await p.click('[data-yan-cikis]'); await p.waitForURL(/giris\.html/);
+    await p.goto(SITE + 'panel.html'); await p.waitForTimeout(1800); await cik(p); await p.waitForURL(/giris\.html/);
     olmali(!(await oturum(p)), p.kim + ': çıkış yaptı'); await p.context().close();
   }
 
@@ -94,7 +97,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     for (const a of await menu(p)) await bak(p, a);
     await bak(p, 'portfolyo.html?sekme=mesaj'); await p.fill('#msj-metin', 'Robot deneme mesajı'); await p.click('#msj-form [type=submit]'); await p.waitForTimeout(1500);
     olmali(sql("select count(*) from mesajlar where metin='Robot deneme mesajı'") === '1', 'öğrencinin mesajı kaydedildi');
-    p.hata = []; await p.click('[data-yan-cikis]'); await p.waitForTimeout(2000);
+    p.hata = []; await cik(p); await p.waitForTimeout(2000);
     olmali(!(await jeton()), 'öğrenci çıkış yaptı'); await p.context().close();
   }
   async function yeniHesap() {
@@ -108,7 +111,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   }
 
   const isler = await Promise.allSettled([ogrenci(), yeniHesap(), ...Object.keys(HESAP).map(personel)]);
-  isler.forEach(x => { if (x.status === 'rejected') { kusur.push('yarım kaldı'); console.log('KALDI yarım kaldı: ' + x.reason.message.split('\n')[0]); } });
+  isler.forEach(x => { if (x.status === 'rejected') { kusur.push('yarım kaldı'); console.log('KALDI yarım kaldı: ' + x.reason.message.split('\n').slice(0, 4).join(' ')); } });
   const sayfalar = isler.slice(2).filter(x => x.value).map(x => x.value), ogt = sayfalar.find(p => p.kim === 'ogretmen');
   if (ogt) {
     const id = sql("select id from ogrenciler where etiket='Ö01'");
