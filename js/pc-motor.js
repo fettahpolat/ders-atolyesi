@@ -160,7 +160,7 @@ function PCMotor(tuval, ayar) {
     '\n#ifdef ESYA\nvec3 r=a2.xyz/16.;if(a2.w<.5)c=fract((f<.5?vec2(1.-r.z,1.-r.y):f<1.5?vec2(r.z,1.-r.y):f<3.5?vec2(r.x,r.z):f<4.5?vec2(r.x,1.-r.y):vec2(1.-r.x,1.-r.y))*.998+.001);\n#endif\n' +
     'if(b>.5&&b<2.5){if(b<1.5||k>1.5)p.y-=.13+.05*sin(t*1.7+p.x*1.57+p.z*.785);}else if(b>2.5&&b<3.5){p.x+=.03*sin(t*1.3+p.y*2.+p.z);p.z+=.03*cos(t*1.1+p.y*2.+p.x);}else if(b>3.5&&k>1.5){p.x+=.09*sin(t*1.6+p.z*1.3+p.x);}' +
     'q=p+o;float g=a1.y/255.,m=a1.z/255.;float y=f<1.5?.80:f<2.5?1.:f<3.5?.52:f<5.5?.68:.94;y*=.52+.16*a1.w;' +
-    'vec3 G=gun*(g*(.25+.75*g)),L=vec3(1.,.84,.58)*(m*(.35+.75*m));l=(G+L*(1.-.55*dot(G,vec3(.33)))+vec3(.055,.06,.085))*y;' +
+    'vec3 G=gun*(g*(.4+.6*g)),L=vec3(1.,.88,.68)*(m*(1.4-.42*m));l=(G+L*(1.-.55*dot(G,vec3(.33)))+vec3(.085,.09,.115))*y;' + // lamba eğrisi: evin içi loş kalmasın
     'u=(vec2(mod(a1.x,16.),floor(a1.x/16.))*64.+8.+c*48.)/1024.;s=clamp((length(q.xz)-sis.x)/(sis.y-sis.x),0.,1.);gl_Position=vp*vec4(q,1.);}';
   var BLOK_F = 'uniform sampler2D d;uniform vec3 ufuk;uniform float alfa;varying vec2 u;varying vec3 l;varying float s;void main(){vec4 c=texture2D(d,u);\n#ifdef KES\nif(c.a<.5)discard;c.a=1.;\n#endif\n#ifdef SAY\nc.a=max(c.a,s);\n#endif\ngl_FragColor=vec4(mix(c.rgb*l,ufuk,s*s),c.a*alfa);}';
   var pO = prog(BLOK_V, BLOK_F), pK = prog(BLOK_V, BLOK_F, '\n#define KES\n'), pS = prog(BLOK_V, BLOK_F, '\n#define SAY\n'), pM = prog(BLOK_V, BLOK_F, '\n#define KES\n', '\n#define ESYA\n');
