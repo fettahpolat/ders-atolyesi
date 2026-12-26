@@ -80,6 +80,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
       if (r) { await q.goto(SITE + 'panel.html?rolsec=1'); await q.click(`.rol-kart[data-rol="${r}"]`); await q.waitForTimeout(2500); }
       await q.screenshot({ path: path.join(CIKTI, dosya(`giris-${rol}-${r || 'tek'}`) + '.png') });
       const l = await menu(q); if (!l.length) olmali(false, `${rol} ${r}: sol menü boş`);
+      if (rol === 'kurum_yoneticisi') olmali(!l.includes('sinif.html') && l.includes('rapor.html'), 'tek rolü yönetim olan kişi yönetim menüsünü görüyor');
       for (const a of l) await bak(q, a, (r ? r + ' rolü · ' : '') + a);
       if (q !== p) await q.context().close();
     }));

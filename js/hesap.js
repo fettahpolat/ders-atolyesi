@@ -500,6 +500,8 @@ function initHesapPanel() {
     var r = daRolOku(GERCEK);
     ROL = r && ROLLER.some(function (x) { return x.id === r.kod; }) ? r.kod : '';
     if (ROLLER.length === 1) ROL = ROLLER[0].id;
+    /* Tek rolü yönetim olan (ör. kurum yöneticisi) rol seçmez; yazılmazsa sol menü ona öğretmen menüsünü gösterir. */
+    if (ROLLER.length === 1 && ROL !== 'ogretmen' && !(r && r.kod === ROL)) daRolYaz(GERCEK, ROL, ROLLER[0].ad);
     if (!ROL) daRolSil();
     P = ROL ? daRolProfil(GERCEK) : GERCEK;
     try { localStorage.setItem('da_yan_roller', JSON.stringify({ kisi: GERCEK.id, liste: ROLLER.map(function (x) { return { id: x.id, ad: x.ad }; }) })); } catch (e) {}
