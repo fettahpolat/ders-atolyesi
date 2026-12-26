@@ -112,7 +112,7 @@ function initMesajlar() {
     if (S.denetim) {
       kok.innerHTML = '<section class="pkart msj-app" id="msj-app"><div class="msj-ust"><h1>Öğrenciler arası mesaj denetimi</h1>' +
         (V.subeler.length ? '<button type="button" class="btn" data-denetim="0">← Öğrenci mesajlarım</button>' : '') + '<button type="button" class="btn" data-yonet="1">Sohbet yönetimi</button></div>' +
-        '<p class="note">Öğrencilerin kendi sınıflarındaki arkadaşlarına yazdığı mesajları yalnız zümre başkanı görür; şubenin öğretmeni görmez. ' +
+        '<p class="note">Öğrencilerin kendi sınıflarındaki arkadaşlarına ve gruplarına yazdığı mesajları yalnız zümre başkanı görür; şubenin öğretmeni görmez. ' +
         'Kaba söz, izin verilmeyen bağlantı ve telefon numarası içeren mesajlar gönderilmez, “Engellenen denemeler”de görünür. Okundu bilgisi değişmez.</p>' +
         '<div class="msj-arkp" id="msj-ark"></div></section>';
       arkGetir();
@@ -328,24 +328,25 @@ function initMesajlar() {
       var z = L.find(function (x) { return x.id === S.zbSube; });
       return Promise.all([
         sb.rpc('ogt_arkadas_mesajlar', { p_sube: S.zbSube }),
-        sb.rpc('zb_mesaj_engelleri', { p_sube: S.zbSube })
+        sb.rpc('zb_mesaj_engelleri', { p_sube: S.zbSube }),
+        sb.rpc('ogt_grup_mesajlar', { p_sube: S.zbSube })  // 63; yoksa yalnız ikili yazışmalar görünür
       ]).then(function (a) {
         if (a[0].error) throw a[0].error;
-        var M = a[0].data || [], E = a[1].error ? [] : (a[1].data || []);
+        var M = (a[0].data || []).concat(a[2].data || []).sort(function (x, y) { return x.zaman < y.zaman ? 1 : -1; }).slice(0, 300), E = a[1].error ? [] : (a[1].data || []);
         var zmn = function (t) { return hx2(new Date(t).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })); };
         el.innerHTML = '<div class="msj-arkb">' + sec + '<span class="note">Öğretmen: ' + hx2((z && z.ogretmen_ad) || '—') + (z && z.cevrimici ? ' · şu an sitede ' + z.cevrimici + ' öğrenci' : '') + '</span></div>' +
           '<h3>Mesajlar (son 300)</h3>' +
           (M.length ? '<div class="tablo-kap"><table class="tablo"><thead><tr><th>Zaman</th><th>Kimden → kime</th><th>Mesaj</th><th></th></tr></thead><tbody>' +
             M.map(function (m) {
-              return '<tr' + (m.kaldirildi ? ' class="kaldirildi"' : '') + '><td>' + zmn(m.zaman) + '</td><td>' + hx2(m.gonderen) + ' → ' + hx2(m.alici) + '</td>' +
+              return '<tr' + (m.kaldirildi ? ' class="kaldirildi"' : '') + '><td>' + zmn(m.zaman) + '</td><td>' + kime(m) + '</td>' +
                 '<td>' + (m.kaldirildi ? '<s>' + hx2(m.metin) + '</s> <small>(kaldırıldı)</small>' : hx2(m.metin)) + sesDug(m) + (m.sikayet ? ' <span class="rozet bek">bildirildi</span>' : '') + '</td>' +
-                '<td><button type="button" class="btn" data-ark-kaldir="' + m.id + '" data-k="' + (m.kaldirildi ? '0' : '1') + '">' + (m.kaldirildi ? 'Geri getir' : 'Kaldır') + '</button></td></tr>';
+                '<td><button type="button" class="btn" data-ark-kaldir="' + m.id + '"' + (m.grup ? ' data-grup="1"' : '') + ' data-k="' + (m.kaldirildi ? '0' : '1') + '">' + (m.kaldirildi ? 'Geri getir' : 'Kaldır') + '</button></td></tr>';
             }).join('') + '</tbody></table></div>'
             : '<p class="note">Bu şubede öğrenciler henüz birbirine yazmadı.</p>') +
           '<h3>Engellenen denemeler (son 200)</h3>' +
           (E.length ? '<div class="tablo-kap"><table class="tablo"><thead><tr><th>Zaman</th><th>Kim</th><th>Nereye</th><th>Neden</th><th>Yazılan</th></tr></thead><tbody>' +
             E.map(function (x) {
-              return '<tr><td>' + zmn(x.zaman) + '</td><td>' + hx2(x.ogrenci || '') + '</td><td>' + (x.kanal === 'arkadas' ? hx2(x.alici || 'arkadaşı') : 'öğretmenine') + '</td>' +
+              return '<tr><td>' + zmn(x.zaman) + '</td><td>' + hx2(x.ogrenci || '') + '</td><td>' + (x.kanal !== 'arkadas' ? 'öğretmenine' : hx2(x.grup ? 'grup: ' + x.grup : x.alici || 'arkadaşı')) + '</td>' +
                 '<td><small>' + hx2(x.neden) + '</small></td><td><small>' + hx2(x.metin || '') + '</small></td></tr>';
             }).join('') + '</tbody></table></div>'
             : '<p class="note">Bu şubede filtreye takılan mesaj yok.</p>');
@@ -355,6 +356,7 @@ function initMesajlar() {
       el.innerHTML = '<p class="msj-hata">' + hx2(hataYaz(er)) + '</p>';
     });
   }
+  function kime(m) { return hx2(m.gonderen) + ' → ' + (m.grup ? daSg('ekip') + hx2(m.grup) + ' <small>(grup)</small>' : hx2(m.alici)); }
   function sesDug(m) { return m.ses_sn ? ' <button type="button" class="btn" data-ark-ses="' + m.id + '">▶ Dinle (' + daSureYaz(m.ses_sn) + ')</button>' : ''; }
 
   /* ---------- Arkadaş sohbeti yönetimi (SQL 47): izinler, yasak, bildirilen mesajlar, aramalar */
@@ -367,13 +369,23 @@ function initMesajlar() {
       if (!L.length) { el.innerHTML = '<p class="note">Yönetebileceğin şube yok.</p>'; return; }
       if (!L.some(function (x) { return x.id === S.yonSube; })) S.yonSube = L.some(function (x) { return x.id === S.sube; }) ? S.sube : L[0].id;
       var id = S.yonSube;
-      return sb.rpc('ogt_sohbet_durum', { p_sube: id }).then(function (r) {
+      return Promise.all([sb.rpc('ogt_sohbet_durum', { p_sube: id }), sb.rpc('ogt_sohbet_gruplar', { p_sube: id })]).then(function (a) {
+        var r = a[0], g = a[1].error ? null : a[1].data; // 63 yoksa grup bölümü çizilmez
         if (r.error) throw r.error;
-        if (S.yonSube === id) yonCiz(el, L, r.data, not);
+        if (g) r.data.sikayetler = r.data.sikayetler.concat(g.sikayetler).sort(function (x, y) { return x.zaman < y.zaman ? 1 : -1; });
+        if (S.yonSube === id) yonCiz(el, L, r.data, not, g && g.gruplar);
       });
     }).catch(function (er) { el.innerHTML = '<p class="msj-hata">' + hx2(hataYaz(er)) + '</p>'; });
   }
-  function yonCiz(el, L, d, not) {
+  function gruplarHtml(G) {
+    return '<h3>Öğrencilerin kurduğu gruplar</h3>' + (G.length ? '<div class="tablo-kap"><table class="tablo"><thead><tr><th>Grup</th><th>Üyeler</th><th>Mesaj</th><th></th></tr></thead><tbody>' + G.map(function (g) {
+        return '<tr><td><b>' + hx2(g.ad) + '</b>' + (g.kapali ? ' <span class="rozet kirmizi">Kapalı</span>' : '') + (g.kuran ? '<br><small>Kuran: ' + hx2(g.kuran) + '</small>' : '') + '</td>' +
+          '<td>' + hx2(g.uyeler.join(', ')) + (g.davetliler.length ? '<br><small>Daveti bekleyen: ' + hx2(g.davetliler.join(', ')) + '</small>' : '') + '</td><td>' + g.mesaj + '</td>' +
+          '<td><button type="button" class="btn" data-yon-grup="' + g.id + '" data-k="' + (g.kapali ? '0' : '1') + '">' + (g.kapali ? 'Grubu aç' : 'Grubu kapat') + '</button></td></tr>';
+      }).join('') + '</tbody></table></div>' : '<p class="note">Bu şubede henüz grup yok.</p>') +
+      '<p class="note">Öğrenci yalnız üyesi olduğu grubu görür. Sen grubun adını, üyelerini ve öğrencilerin bildirdiği mesajları görürsün; bütün mesajları yalnız zümre başkanı okur. Kapatılan gruba kimse yazamaz.</p>';
+  }
+  function yonCiz(el, L, d, not, gruplar) {
     var a = d.ayar, zmn = function (t) { return hx2(new Date(t).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })); };
     var kutu = function (id, ac, ad, alt) { return '<label class="yon-izin"><input type="checkbox" id="' + id + '"' + (ac ? ' checked' : '') + '><span><b>' + ad + '</b><small>' + alt + '</small></span></label>'; };
     var DUR = { caliyor: 'çalıyor', suruyor: 'sürüyor', bitti: 'bitti', reddedildi: 'reddedildi', cevapsiz: 'cevapsız' };
@@ -398,9 +410,10 @@ function initMesajlar() {
                 '<button type="button" class="btn" data-yon-kapat="' + x.id + '" data-ad="' + hx2(x.ad) + '">Sohbeti kapat</button>') + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
         '<p class="note">Sohbeti kapatılan öğrenci arkadaşlarına yazamaz, ses gönderemez, arayamaz. Sana yazmaya devam edebilir.</p>' +
+      (gruplar ? gruplarHtml(gruplar) : '') +
       '<h3>Öğrencilerin bildirdiği mesajlar</h3>' + (d.sikayetler.length ? '<div class="tablo-kap"><table class="tablo"><thead><tr><th>Zaman</th><th>Kimden → kime</th><th>Mesaj</th><th></th></tr></thead><tbody>' + d.sikayetler.map(function (m) {
-          return '<tr' + (m.kaldirildi ? ' class="kaldirildi"' : '') + '><td>' + zmn(m.zaman) + '</td><td>' + hx2(m.gonderen) + ' → ' + hx2(m.alici) + '</td><td>' + (m.kaldirildi ? '<s>' + hx2(m.metin) + '</s>' : hx2(m.metin)) + sesDug(m) + '</td>' +
-            '<td><button type="button" class="btn" data-ark-kaldir="' + m.id + '" data-k="' + (m.kaldirildi ? '0' : '1') + '">' + (m.kaldirildi ? 'Geri getir' : 'Kaldır') + '</button></td></tr>';
+          return '<tr' + (m.kaldirildi ? ' class="kaldirildi"' : '') + '><td>' + zmn(m.zaman) + '</td><td>' + kime(m) + '</td><td>' + (m.kaldirildi ? '<s>' + hx2(m.metin) + '</s>' : hx2(m.metin)) + sesDug(m) + '</td>' +
+            '<td><button type="button" class="btn" data-ark-kaldir="' + m.id + '"' + (m.grup ? ' data-grup="1"' : '') + ' data-k="' + (m.kaldirildi ? '0' : '1') + '">' + (m.kaldirildi ? 'Geri getir' : 'Kaldır') + '</button></td></tr>';
         }).join('') + '</tbody></table></div>' : '<p class="note">Bildirilen mesaj yok.</p>') +
       '<h3>Sesli aramalar (son 50)</h3>' + (d.aramalar.length ? '<div class="tablo-kap"><table class="tablo"><thead><tr><th>Zaman</th><th>Kim → kimi</th><th>Durum</th><th></th></tr></thead><tbody>' + d.aramalar.map(function (c) {
           var s = c.durum === 'suruyor' || c.durum === 'caliyor';
@@ -423,9 +436,12 @@ function initMesajlar() {
       if (!S.yonet && !V.subeler.some(function (s) { return s.id === S.sube; })) S.sube = V.subeler[0].id;
       iskelet(); return;
     }
-    var yb = e.target.closest('[data-yon-ac],[data-yon-kapat],[data-yon-bitir]');
+    var yb = e.target.closest('[data-yon-ac],[data-yon-kapat],[data-yon-bitir],[data-yon-grup]');
     if (yb) {
       if (yb.dataset.yonAc) yonYap(yb, 'ogt_sohbet_ac', { p_ogrenci: yb.dataset.yonAc });
+      else if (yb.dataset.yonGrup) {
+        if (yb.dataset.k === '0' || confirm('Bu gruba artık kimse yazamasın mı? Sonra yeniden açabilirsin.')) yonYap(yb, 'ogt_grup_kapat', { p_grup: yb.dataset.yonGrup, p_kapat: yb.dataset.k === '1' });
+      }
       else if (yb.dataset.yonBitir) yonYap(yb, 'ogt_arama_bitir', { p_id: yb.dataset.yonBitir });
       else {
         var su = kok.querySelector('[data-yon-sure="' + yb.dataset.yonKapat + '"]').value;
@@ -461,7 +477,7 @@ function initMesajlar() {
       var kal = kd.dataset.k === '1';
       if (kal && !confirm('Bu mesaj öğrencilerden gizlensin mi? Sonra geri getirebilirsin.')) return;
       kd.disabled = true;
-      sb.rpc('ogt_arkadas_mesaj_kaldir', { p_id: kd.dataset.arkKaldir, p_kaldir: kal }).then(function (r) {
+      sb.rpc(kd.dataset.grup ? 'ogt_grup_mesaj_kaldir' : 'ogt_arkadas_mesaj_kaldir', { p_id: kd.dataset.arkKaldir, p_kaldir: kal }).then(function (r) {
         if (r.error) throw r.error; if (S.yonet) yonGetir(); else arkGetir();
       }).catch(function (er) { kd.disabled = false; alert(hataYaz(er)); });
       return;
