@@ -1,4 +1,4 @@
--- Ders Atölyesi · 66: PolatCraft'a kapı, sandık ve ev eşyası
+-- Ders Atölyesi · 67: PolatCraft'a kapı, sandık ve ev eşyası
 -- Fettah'ın isteği (2026-12-26): "Oyunda kapı sandık eşyalar gibi şeyler yok"; öğrencisi ocak, tezgâh, mutfak eşyası, yemek, koltuk istedi; masa da eklensin.
 -- Kural:
 --   * Kapı, çit kapısı, ocak ve televizyonun açık/kapalı hali blok numarasındadır; ötekilere blok değişikliği gibi gider (yeni istek yok).
@@ -6,7 +6,7 @@
 --   * Sandığın, buzdolabının ve üst dolabın içi pc_sandik'tedir: 18 göz, gözde en çok 99. Bütün şube ortak kullanır, son dokunanın adı görünür.
 --     Koyma ve alma satır kilidiyle sırayla işler: aynı eşyayı iki öğrenci birden alamaz. Yapım kapalıyken yalnız bakılır.
 --   * İçi dolu sandık kırılmaz. Öğretmen geri alırsa içindekiyle birlikte kalkar.
--- Yeni tablo (doğrudan erişim yok): pc_sandik. Değişen işlevler: pc_blok_olur, pc_yaz, pc_es (imzaları aynı). Tekrar çalıştırılabilir. Önce 65.
+-- Yeni tablo (doğrudan erişim yok): pc_sandik. Değişen işlevler: pc_blok_olur, pc_yaz, pc_es (imzaları aynı). Tekrar çalıştırılabilir. Önce 65 ve 66.
 
 begin;
 
@@ -22,23 +22,24 @@ revoke all on public.pc_sandik from public, anon, authenticated;
 
 create or replace function public.pc_blok_olur(b int)   -- js/pc-dunya.js koyulur() ile aynı
 returns boolean language sql immutable set search_path = public as $$
-  select b = 0 or (b between 2 and 203 and b not between 41 and 47)
+  select b = 0 or (b between 2 and 211 and b not between 41 and 47)
 $$;
 
 create or replace function public.pc_esya_olur(e int)   -- sandığa girebilen: çantadaki bloklar ve eldeki eşya (js/pc-dunya.js E)
 returns boolean language sql immutable set search_path = public as $$
-  select e between 301 and 310 or (e between 2 and 65 and e not between 41 and 47)
-    or e = any(array[66,82,98,102,106,110,114,115,116,117,118,126,130,135,136,140,148,152,153,154,155,156,160,164,172,176,180,184,192,193,194,195,196,197,198,199,203])
+  select e between 301 and 310 or (e between 2 and 76 and e not between 41 and 47 and e not between 70 and 73)
+    or e = any(array[77,93,109,113,117,121,125,126,134,138,143,144,148,156,160,161,162,163,164,168,172,180,184,188,192,200,201,202,203,204,205,206,207,211])
 $$;
 
 create or replace function public.pc_kap_mi(b int)      -- içine eşya konan: sandık, buzdolabı, üst dolap
 returns boolean language sql immutable set search_path = public as $$
-  select b between 98 and 101 or b between 180 and 183 or b between 199 and 202
+  select b between 109 and 112 or b between 188 and 191 or b between 207 and 210
 $$;
 
 create or replace function public.pc_cevrilir(a int, b int)   -- a ile b aynı eşyanın açık ve kapalı hali mi
 returns boolean language sql immutable set search_path = public as $$
-  select exists (select 1 from (values (66, 81), (82, 97), (118, 125), (164, 171), (184, 191)) v(i, s) where a between i and s and b = i + ((a - i) # 4))
+  select exists (select 1 from (values (77, 92), (93, 108), (126, 133), (172, 179), (192, 199)) v(i, s) where a between i and s and b = i + ((a - i) # 4))
+    or (a between 70 and 73 and b = (a # 1))              -- 66'nın kapısı
 $$;
 
 create or replace function public.pc_oku(p_dunya int, p_x int, p_y int, p_z int)   -- 255: doğal hali
@@ -78,7 +79,7 @@ begin
     end if;
     if v_eski = r.b then continue; end if;
     if public.pc_kap_mi(v_eski) and not public.pc_kap_mi(r.b) then      -- dolu sandık kırılmaz; öğretmen geri alırsa içiyle kalkar
-      if not p_serbest and exists (select 1 from public.pc_sandik s where s.dunya_id = p_dunya and s.x = r.x and s.z = r.z and (s.y = r.y or (v_eski between 180 and 183 and s.y = r.y - 1)) and cardinality(s.icerik) > 0) then
+      if not p_serbest and exists (select 1 from public.pc_sandik s where s.dunya_id = p_dunya and s.x = r.x and s.z = r.z and (s.y = r.y or (v_eski between 188 and 191 and s.y = r.y - 1)) and cardinality(s.icerik) > 0) then
         v_ret := v_ret || array[r.x, r.y, r.z, v_eski]; continue;
       end if;
       delete from public.pc_sandik s where s.dunya_id = p_dunya and s.x = r.x and s.y = r.y and s.z = r.z;

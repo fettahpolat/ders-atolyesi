@@ -75,6 +75,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Telefonda altta sabit duran yeni kutu alt çubuğun altında kalır: `.dok-var :is(…)` listesine ekle.
 
 - WebGL'li sayfa (PolatCraft, 6.58) robotta yazılımla çizilir, yavaştır: `tarayici.js` ve `gercek.js` bunun için `swiftshader` ile açılır; hız ölçüsü sayılmaz. Scratch ve mBlock ekranı da bu yüzden ağırlaşır; ekran görüntüsünün süre sınırı 30 saniyedir (7 saniye yetmedi).
+- WebGL'i `loseContext()` ile bırakmak da `webglcontextlost` olayını yollar. Kendi kapattığımız işaretlenmezse "ekran kartı durdu" sanılıp sayfa yeniden açılır (PolatCraft'tan çıkılamıyordu). Kapanma denemesi 1 saniye sonra bir daha bakmalı; eski deneme hemen yeniden girdiği için yakalamamıştı.
 - Çok kişinin sürekli veri yolladığı iş Realtime ile yapılmaz (ücretsizde saniyede 100 mesaj, her alıcı ayrı sayılır); saniyede tek toplu RPC yeter (6.58).
 
 ## Araştırma
