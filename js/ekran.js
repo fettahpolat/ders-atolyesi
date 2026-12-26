@@ -119,11 +119,11 @@ function initEkran() {
       (son ? hep && !oku ? '<button type="button" class="btn primary ekr-b" data-a="son">Bitir</button>' : '' : bittiMi(gi) || oku ? '<button type="button" class="btn primary ekr-b" data-git="' + (gi + 1) + '">Sonraki görev &rarr;</button>' : '');
   }
   function mesaj(t, tip) { el.m.className = 'ekr-m ' + (tip || 'bil'); el.m.innerHTML = Y(t); el.m.hidden = false; }
-  function yanlis(t) { if (oku) { mesaj(t, 'yok'); return; } S.d[gi] = (S.d[gi] || 0) + 1; ses.yok(); mesaj(t, 'yok'); var b = el.alt.querySelector('.ekr-ip'); if (b && S.d[gi] >= 2) b.classList.add('goz'); degisti(); }
+  function yanlis(t) { if (oku) { mesaj(t, 'yok'); return; } S.d[gi] = (S.d[gi] || 0) + 1; ses.yok(); mesaj(t, 'yok'); el.m.scrollIntoView({ block: 'nearest' }); var b = el.alt.querySelector('.ekr-ip'); if (b && S.d[gi] >= 2) b.classList.add('goz'); degisti(); }
   function dogru(t) {
     if (oku) { mesaj('Doğru.', 'ok'); return; }
     var ilk = !bittiMi(gi); if (ilk) S.b.push(gi); S.g[gi] = st; ses.ok(); mesaj('🎉 ' + (t || G.s || ['Harika, doğru!', 'Aferin, başardın!', 'Süper, oldu!', 'Çok iyi gidiyorsun!'][gi % 4]), 'ok'); degisti(); adimCiz(); altCiz();
-    var b = el.alt.querySelector('.primary'); if (b) b.focus({ preventScroll: true });
+    var b = el.alt.querySelector('.primary'); if (b) { b.focus({ preventScroll: true }); el.alt.scrollIntoView({ block: 'nearest' }); }
     if (ilk && S.b.length === E.g.length) { kaydet(true); if (G.t !== 'sertifika') setTimeout(son, 1100); }
   }
   function kontrol() { var r = EM.denet(G, st); gec.yan = r.yan || []; if (T[G.t].yanCiz) T[G.t].yanCiz(); if (r.ok) dogru(); else yanlis(r.m); }

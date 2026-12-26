@@ -72,7 +72,7 @@ function initDers() {
     var h = '<section class="dr-bas"><span><a href="' + daSayfa(dk) + '">' + hx(D.ad) + '</a>' + (M[o.modul_id] ? ' · ' + hx(M[o.modul_id]) : '') + '</span><h1>Oturum ' + o.no + ': ' + hx(o.baslik) + '</h1>' +
       (o.arac ? '<p>Araç: ' + hx(o.arac) + '</p>' : '') + (kim.ogt ? '<div class="ad-duzen"><a class="btn primary" href="' + daTahta(o.kod) + '">Tahta sunumunu aç</a> <a class="btn" href="sinav.html?k=' + encodeURIComponent(o.kod) + '">Konu sınavını önizle</a></div>' : '') + '</section>' +
       (bos && !kagitVar(o).length ? '<section class="pkart"><p class="pbos">Bu konunun açıklaması henüz yazılmadı.</p></section>' : '') +
-      kutu('Bu derste ne öğreneceğiz?', c.aim && liste(c.aim)) + kutu('Gerekenler', c.malzeme && liste(c.malzeme)) + kutu('Etkinlik: adım adım', c.etkinlik && liste(c.etkinlik, true)) + kagitlar(o, kim) + ekKutu(o) +
+      (ekranMi() ? kagitlar(o, kim) : '') + kutu('Bu derste ne öğreneceğiz?', c.aim && liste(c.aim)) + kutu('Gerekenler', c.malzeme && liste(c.malzeme)) + kutu('Etkinlik: adım adım', c.etkinlik && !(ekranMi() && kim.ogr) && liste(c.etkinlik, true)) + (ekranMi() ? '' : kagitlar(o, kim)) + ekKutu(o) +
       kutu('Ödev', c.odev && liste(c.odev)) + '<section class="panel konu-kaynak" id="konu-kaynak" data-konu="' + hx(o.kod) + '" hidden></section>' +
       (kim.ogr ? '<div id="dr-anl"></div><div id="dr-snv"></div>' : '') +
       (kim.ogt ? kutu('Ders akışı <small class="note">(öğretmen için)</small>', c.akis && liste(c.akis), 'dr-ogt') + kutu('Sınıf defteri <small class="note">(öğretmen için)</small>', c.defter && '<p>' + hx(c.defter) + '</p>', 'dr-ogt') + '<div id="dr-kay"></div><div id="dr-not"></div>' : '') +
