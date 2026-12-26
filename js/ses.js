@@ -87,7 +87,7 @@ function daArama(a) {
   function cagir(ad, arg) { return Promise.resolve(a.rpc(ad, Object.assign({ p_token: a.token() }, arg))).then(function (r) { if (r.error) throw r.error; return r.data; }); }
   function yaz(t) { if (C && C.d) C.d.querySelector('.ses-durum').textContent = t; }
   function pencere(ad, durum, dugme) {
-    return daSesPencere('<span class="ses-av" aria-hidden="true">📞</span><h3 id="ses-bas">' + daHx(ad) + '</h3><p class="ses-durum" role="status">' + daHx(durum) + '</p><div class="ses-dug">' + dugme + '</div>', 'arama');
+    return daSesPencere('<span class="ses-av" aria-hidden="true">' + daIkon('telefon') + '</span><h3 id="ses-bas">' + daHx(ad) + '</h3><p class="ses-durum" role="status">' + daHx(durum) + '</p><div class="ses-dug">' + dugme + '</div>', 'arama');
   }
   function zil(ac) {
     if (!C) return;

@@ -182,7 +182,7 @@ function initMesajlar() {
       var ben = m.yon === 'ogt';
       h.push('<div class="msj-b ' + (ben ? 'ben' : 'o') + '">' +
         (m.metin ? '<div class="msj-t">' + hx2(m.metin).replace(/\n/g, '<br>') + '</div>' : '') +
-        (m.dosya_ad ? '<button type="button" class="msj-dosya" data-indir="' + m.id + '">' + (daSesMi(m.dosya_ad) ? '▶ ' + daSesMi(m.dosya_ad) : '📎 ' + hx2(m.dosya_ad)) + '</button>' : '') +
+        (m.dosya_ad ? '<button type="button" class="msj-dosya" data-indir="' + m.id + '">' + (daSesMi(m.dosya_ad) ? '▶ ' + daSesMi(m.dosya_ad) : daSg('atac') + hx2(m.dosya_ad)) + '</button>' : '') +
         '<small class="msj-z">' + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) +
         (ben ? (m.okundu ? ' · <span class="msj-gor" title="Öğrenci okudu">✓✓ Görüldü</span>' : ' · ✓ Gönderildi') : '') + '</small></div>');
     });
@@ -205,8 +205,8 @@ function initMesajlar() {
         '<label class="msj-ekle" title="Dosya ekle (en çok 3 MB)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.3-8.3"/></svg>' +
           '<input id="msj-dosya" type="file" accept=".' + TURLER.join(',.') + '" hidden></label>' +
         '<div class="msj-kutu"><span class="msj-ek" id="msj-ek" hidden></span>' +
-          '<textarea id="msj-metin" rows="1" maxlength="2000" placeholder="Mesaj yaz… (Enter gönderir, Shift+Enter alt satır)"></textarea></div>' +
-        '<button class="msj-ekle msj-mik" type="button" data-kayit="1" title="Sesli mesaj kaydet" aria-label="Sesli mesaj kaydet">🎤</button>' +
+          '<textarea id="msj-metin" rows="1" maxlength="2000" placeholder="' + (innerWidth < 900 ? 'Mesaj yaz…' : 'Mesaj yaz… (Enter gönderir, Shift+Enter alt satır)') + '"></textarea></div>' +
+        '<button class="msj-ekle msj-mik" type="button" data-kayit="1" title="Sesli mesaj kaydet" aria-label="Sesli mesaj kaydet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + DA_IKON.mikrofon + '"/></svg></button>' +
         '<button class="msj-gonder" type="submit" id="msj-gonder" aria-label="Gönder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 21 12 3 4l2 8zM5 12h8"/></svg></button>' +
       '</form>';
     ekCiz(); alta();
@@ -221,7 +221,7 @@ function initMesajlar() {
   function ekCiz() {
     var e = document.getElementById('msj-ek'); if (!e) return;
     e.hidden = !S.dosya;
-    e.innerHTML = S.dosya ? '📎 ' + hx2(S.dosya.name) + ' <button type="button" data-ek-sil="1" aria-label="Dosyayı kaldır">✕</button>' : '';
+    e.innerHTML = S.dosya ? daSg('atac') + hx2(S.dosya.name) + ' <button type="button" data-ek-sil="1" aria-label="Dosyayı kaldır">✕</button>' : '';
     var g = document.getElementById('msj-gonder'); if (g) g.disabled = S.gonder;
   }
   function hataGoster(t) {
@@ -382,8 +382,8 @@ function initMesajlar() {
       (d.modul ? '' : '<p class="hmsg hata">Öğrenciler arası mesaj bütün sitede kapalı. Zümre panelindeki modüllerden açılır.</p>') +
       '<h3>Bu şubede izin verilenler</h3><form id="yon-ayar" class="yon-ayar"><div class="yon-izinler">' +
         kutu('yon-yazi', a.yazi, 'Yazışma', 'Kapatınca üçü de kapanır') +
-        kutu('yon-ses', a.ses, '🎤 Sesli mesaj', 'En çok 60 saniye, 30 gün saklanır') +
-        kutu('yon-arama', a.arama, '📞 Sesli arama', 'En çok 10 dakika, kaydedilmez') + '</div>' +
+        kutu('yon-ses', a.ses, 'Sesli mesaj', 'En çok 60 saniye, 30 gün saklanır') +
+        kutu('yon-arama', a.arama, 'Sesli arama', 'En çok 10 dakika, kaydedilmez') + '</div>' +
         '<p class="note">Filtre yalnız yazıyı süzer; konuşulan sözü süzemez. Sesli mesajı ve aramayı sen dersteyken açıp sonra kapatman daha güvenli.</p>' +
         '<label class="yon-alan">Kaba söz denemesi 24 saatte şu sayıya ulaşınca sohbeti 1 gün kendiliğinden kapat <select id="yon-oto">' +
           [0, 1, 2, 3, 5, 10].concat([0, 1, 2, 3, 5, 10].indexOf(a.oto_yasak) < 0 ? [a.oto_yasak] : []).map(function (n) { return '<option value="' + n + '"' + (n === a.oto_yasak ? ' selected' : '') + '>' + (n ? n + ' kez' : 'Kapatma') + '</option>'; }).join('') + '</select></label>' +

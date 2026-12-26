@@ -54,6 +54,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Taşmayı `scrollWidth` ile ölçmek yetmez: `html, body` yatay taşmayı gizler, sayfa sessizce kesilir ya da küçülür. Her öğenin sağ kenarını ekran genişliğiyle karşılaştır.
 - Boş veriyle bakılan ekran sorunsuz görünür. Uzun ders adı, uzun şube adı, çok uyarı ve çok günlü program içeren uydurma veriyle bak.
 - Sayfa içi stil (`build.py` `HESAP_CSS`) `site.css`'ten sonra gelir; aynı seçiciyi geçmek için başına `main` yaz.
+- Menüye eklenen bağlantı ana sayfada simge olarak kendiliğinden çıkar (`DA_YAN.model`, 6.50); simgeyi `DA_IKON`'a ekle, emoji kullanma.
+- Telefonda altta sabit duran yeni kutu alt çubuğun altında kalır: `.dok-var :is(…)` listesine ekle.
 
 ## Araştırma
 

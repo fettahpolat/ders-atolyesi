@@ -100,7 +100,7 @@ def header(depth=0, crumbs=None):
   <nav id="da-dersler" hidden>{''.join(f'<a href="{p}{k}.html" data-ders="{k}">{esc(c["title"])}</a>' for k, c in COURSES.items())}</nav>
   <div class="tctl">
     <a id="obtn" class="olink" href="{p}portfolyo.html">Öğrenci</a>
-    <a class="tlink tsc tonly" href="{p}scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a class="tlink tsc tonly" href="{p}scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">Scratch</a>
     <a id="ibtn" class="tlink istekbtn" href="{p}istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
   </div>
 </header>"""
@@ -818,7 +818,7 @@ def spiral_html(d):
     <h3>Sarmal bağlantı haritası</h3>
     <div class="spiral-grid">
       <div class="sp-card prev"><b>⏮ Önceki haftalardan</b><p>{esc(sp['prev'])}</p></div>
-      <div class="sp-card now"><b>✨ Bu hafta yeni</b><p>{esc(sp['new'])}</p></div>
+      <div class="sp-card now"><b>Bu hafta yeni</b><p>{esc(sp['new'])}</p></div>
       <div class="sp-card next"><b>⏭ Sonraki haftaya köprü</b><p>{esc(sp['next'])}</p></div>
     </div>
     {std}
@@ -841,7 +841,7 @@ def assets_pack_html(skey, d):
         <span class="apill {cls}">{esc(tur)}</span>
         <h4>{esc(a['ad'])}</h4>
         <p>{esc(a['ipucu'])}</p>
-        <a class="btn" href="{esc(a['dosya'])}" download="{esc(fname)}">⬇ {esc(tur)} İndir ({esc(ext)})</a>
+        <a class="btn" href="{esc(a['dosya'])}" download="{esc(fname)}">{esc(tur)} İndir ({esc(ext)})</a>
       </div>
     </article>""")
     return f"""<section class="panel" id="varliklar">
@@ -857,21 +857,21 @@ def _why_html(nedenler):
     if not nedenler:
         return ""
     lis = "".join(f'<li><b>{esc(k)}:</b> {esc(v)}</li>' for k, v in nedenler)
-    return f'<div class="sg-why"><h5>💡 Neden Bu Komutları Ekledik?</h5><ul>{lis}</ul></div>'
+    return f'<div class="sg-why"><h5>Neden Bu Komutları Ekledik?</h5><ul>{lis}</ul></div>'
 
 def _scenario_html(sc, sb_file, skey):
     if not sc:
         return ""
     ext = os.path.splitext(sb_file or "")[1].lower() or ".sb2"
-    dl_btn = ornek_btn(sb_file, f"⬇ Hazır Örnek Projeyi İndir ({esc(ext)})", skey) if sb_file else ""
+    dl_btn = ornek_btn(sb_file, f"Hazır Örnek Projeyi İndir ({esc(ext)})", skey) if sb_file else ""
     bonus_html = ""
     if sc.get("bonus"):
         brows = "".join(
             f'<div class="sc-bonus-row"><div><b>{esc(bt)}</b><p>{esc(bd)}</p></div>'
-            + ornek_btn(bh, f"⬇ İndir ({esc(os.path.splitext(bh)[1].lower())})", skey) + '</div>'
+            + ornek_btn(bh, f"İndir ({esc(os.path.splitext(bh)[1].lower())})", skey) + '</div>'
             for bt, bh, bd in sc["bonus"]
         )
-        bonus_html = f'<div class="sc-bonus"><h4>🎁 Ek / İleri Örnek Projeler (Aynı Hafta Arşivi)</h4>{brows}</div>'
+        bonus_html = f'<div class="sc-bonus"><h4>Ek / İleri Örnek Projeler (Aynı Hafta Arşivi)</h4>{brows}</div>'
     return f"""<div class="sc-box">
       <div class="sc-head">
         <div><span class="apill dekor">Oyunun Kodlama Senaryosu</span><h4>{esc(sc['ad'])}</h4></div>
@@ -879,9 +879,9 @@ def _scenario_html(sc, sb_file, skey):
       </div>
       <p class="sc-story">{esc(sc['hikaye'])}</p>
       <div class="sc-rules">
-        <div class="sc-rule"><b>🎮 Nasıl Oynanır?</b><p>{esc(sc['kontroller'])}</p></div>
-        <div class="sc-rule ok"><b>🏆 Kazanma Kuralı</b><p>{esc(sc['kazanma'])}</p></div>
-        <div class="sc-rule bad"><b>💥 Kaybetme / Bitiş</b><p>{esc(sc['kaybetme'])}</p></div>
+        <div class="sc-rule"><b>Nasıl Oynanır?</b><p>{esc(sc['kontroller'])}</p></div>
+        <div class="sc-rule ok"><b>Kazanma Kuralı</b><p>{esc(sc['kazanma'])}</p></div>
+        <div class="sc-rule bad"><b>Kaybetme / Bitiş</b><p>{esc(sc['kaybetme'])}</p></div>
       </div>
       {bonus_html}
     </div>"""
@@ -938,7 +938,7 @@ def sprite_guides_html(skey, d):
                 f'<div class="dk-card"><div class="dk-top"><span class="apill dekor">Dekor Adı</span><code>{esc(dk["ad"])}</code></div>'
                 f'<p><b>Nasıl eklenir?</b> {esc(dk["kaynak"])}</p>'
                 f'<p><b>Üzerine ne yazılır?</b> {esc(dk["yazi"])}</p>'
-                f'<small>💡 {esc(dk["not"])}</small></div>'
+                f'<small>{esc(dk["not"])}</small></div>'
                 for dk in g["dekorlar"]
             )
             extra += f'<div class="dk-grid">{dks}</div>'
@@ -1053,7 +1053,7 @@ def extra_boxes_html(d):
     out = ""
     if d.get("challenge") or d.get("debug_tip"):
         ch = f'<div class="challenge-box"><h4>★ Yıldızlı Meydan Okuma (Erken Bitirene)</h4><p>{esc(d["challenge"])}</p></div>' if d.get("challenge") else ""
-        db = f'<div class="debug-box"><h4>🔍 Hata Avı (Debug Dedektifi)</h4><p>{esc(d["debug_tip"])}</p></div>' if d.get("debug_tip") else ""
+        db = f'<div class="debug-box"><h4>Hata Avı (Debug Dedektifi)</h4><p>{esc(d["debug_tip"])}</p></div>' if d.get("debug_tip") else ""
         out += f'<div class="ext-grid">{ch}{db}</div>'
     if d.get("discussion"):
         qs = "".join(f"<li>{esc(q)}</li>" for q in d["discussion"])
@@ -2220,7 +2220,7 @@ def build_scratch():
           <p class="note" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı); ilk açılış biraz sürebilir. Çalışman kendiliğinden saklanmaz: <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p></div>
         <div class="ad-duzen">
           <a id="sc-geri" class="btn" href="#" hidden>&larr; Oturuma dön</a>
-          <button class="btn" type="button" id="sc-tam">⛶ Tam Ekran</button>
+          <button class="btn" type="button" id="sc-tam">Tam Ekran</button>
           <a class="btn" id="sc-yeni" href="scratch3/index.html" target="_blank" rel="noopener">Yeni Sekmede Aç ↗</a>
         </div>
       </div>
@@ -2235,7 +2235,7 @@ def build_scratch():
       <p class="note">Hazır <code>.sb3</code> dosyalarını açmak ya da Scratch topluluğunda paylaşmak için. Kullanıcı adını yaz, düğmeye bas: Scratch yeni sekmede profilinle açılır, kullanıcı adın kopyalanır. Scratch başka bir siteden otomatik girişe izin vermez; açılan sayfada <b>Giriş Yap</b> deyip yapıştırman yeterli. Şifren burada saklanmaz; yalnızca kullanıcı adın bu bilgisayarda hatırlanır.</p>
       <div class="ad-duzen" style="align-items:center">
         <input type="text" id="sc-ad" maxlength="40" placeholder="Scratch kullanıcı adın" aria-label="Scratch kullanıcı adın" style="min-width:220px">
-        <button class="btn primary" type="button" id="sc-ac">🌐 scratch.mit.edu hesabımı aç ↗</button>
+        <button class="btn primary" type="button" id="sc-ac">scratch.mit.edu hesabımı aç ↗</button>
       </div>
       <p id="sc-msg" class="note" role="status"></p>
     </section>
@@ -2695,7 +2695,7 @@ def _yeni_sayfa(sayfa, baslik, iz, icerik, renk="#7c3aed", acik="#f3e8ff", scrip
     body = f"""{header(0, iz)}
 <main class="wrap" style="--ac:{renk};--acs:{acik}">
   <section id="ygate" class="gate">
-    <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
+    <span class="cgrade">Yalnız zümre başkanı · Taslak</span>
     <h1>Yeni Robotik Müfredatı</h1>
     <p>Bu sayfa hazırlanmakta olan üç seviyeli müfredat taslağıdır. Yalnız zümre başkanı görür. Rolün birden çoksa menüdeki <b>Rolüm</b> bölümünden zümre başkanı rolüne geç.</p>
     <p><a class="btn primary" href="giris.html?geri={esc(sayfa)}">Giriş yap</a> <a class="btn" href="robotik.html">Şu anki müfredata dön</a></p>
@@ -2705,7 +2705,7 @@ def _yeni_sayfa(sayfa, baslik, iz, icerik, renk="#7c3aed", acik="#f3e8ff", scrip
   </div>
 </main>
 {FOOT}"""
-    return page(f"🔒 {baslik}", body, extra_head='<meta name="robots" content="noindex">' + YENI_CSS, script=TEACHER_GATE_JS + script)
+    return page(f"{baslik}", body, extra_head='<meta name="robots" content="noindex">' + YENI_CSS, script=TEACHER_GATE_JS + script)
 
 YENI_YAZDIR = '<button class="btn" type="button" onclick="window.print()">Yazdır / PDF</button>'
 
@@ -2715,7 +2715,7 @@ def build_robotik_yeni():
       <i>{esc(s['kisa'])}</i><b>{esc(s['ad'])}</b><span>{esc(s['ozet'])}</span><small>{esc(s['yas'])} · {esc(s['sure'])}</small></a>""" for s in rad.SEVIYELER)
     kay = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(a)}</a></li>' for a, u in rad.KAYNAKLAR)
     ic = f"""    <section class="chead">
-      <span class="cgrade">🔒 Yalnız zümre başkanı · Taslak</span>
+      <span class="cgrade">Yalnız zümre başkanı · Taslak</span>
       <h1>Robotik Akademisi: üç yıl, tek yol</h1>
       <p>Çocuk birinci yıl keşfeder, ikinci yıl yapar, üçüncü yıl geliştirir. Her seviye bir öncekinin üstüne kurulur ve bir sonrakine hazırlar.</p>
     </section>
@@ -2743,7 +2743,7 @@ def build_robotik_yeni():
       <section class="panel"><h3>Malzeme</h3>{''.join(f'<p class="ya-mod"><b>{esc(a)}:</b> {esc(m)}</p>' for a, m in rad.MALZEME)}</section>
       <section class="panel ya-uyari"><h3>Güvenliğin altın kuralları</h3>{_yeni_liste(rad.ALTIN_KURALLAR)}</section>
     </div>"""
-    return _yeni_sayfa("robotik-yeni.html", "Robotik Akademisi taslağı", [("🔒 Robotik Akademisi", None)], ic)
+    return _yeni_sayfa("robotik-yeni.html", "Robotik Akademisi taslağı", [("Robotik Akademisi", None)], ic)
 
 def build_robotik_yeni_seviye(sv):
     by_no = {w["no"]: w for w in sv["weeks"]}
@@ -2763,7 +2763,7 @@ def build_robotik_yeni_seviye(sv):
                        [(w["no"], w["title"], w["aim"], w["kanit"], w["odev"]) for w in sv["weeks"]])
     diger = " ".join(f'<a class="btn" href="{_yeni_adres(o)}">{o["k"]}. Seviye</a>' for o in rad.SEVIYELER if o is not sv)
     ic = f"""    <section class="chead">
-      <span class="cgrade">🔒 Taslak · {esc(sv['yas'])} · {esc(sv['sure'])}</span>
+      <span class="cgrade">Taslak · {esc(sv['yas'])} · {esc(sv['sure'])}</span>
       <h1>{esc(sv['ad'])}</h1><p>{esc(sv['ozet'])}</p></section>
     <div class="cextra"><a class="btn" href="robotik-yeni.html">&larr; Akademi haritası</a> {diger} {YENI_YAZDIR}</div>
     <div class="ya-iki">
@@ -2772,7 +2772,7 @@ def build_robotik_yeni_seviye(sv):
     </div>
     {''.join(mods)}
     <section class="panel ya-plan"><h3>Yıllık plan</h3>{plan}</section>"""
-    return _yeni_sayfa(_yeni_adres(sv), sv["ad"] + " taslağı", [("🔒 Robotik Akademisi", "robotik-yeni.html"), (f"{sv['k']}. Seviye", None)], ic, sv["renk"], sv["acik"])
+    return _yeni_sayfa(_yeni_adres(sv), sv["ad"] + " taslağı", [("Robotik Akademisi", "robotik-yeni.html"), (f"{sv['k']}. Seviye", None)], ic, sv["renk"], sv["acik"])
 
 def build_robotik_yeni_session(sv, w):
     no, n_son = w["no"], len(sv["weeks"])
@@ -2805,7 +2805,7 @@ def build_robotik_yeni_session(sv, w):
     eski = f' <a class="btn" href="robotik-{no}.html">Şu anki {no}. oturum</a>' if sv["k"] == 1 else ""
     malz = f'<p class="ya-mod"><b>Malzeme:</b> {esc(w["malzeme"])}</p>' if w.get("malzeme") else ""
     ic = f"""    <section class="shead">
-      <span class="cgrade">🔒 Taslak · {sv['k']}. Seviye · {no}. hafta · {w['term']}. dönem</span>
+      <span class="cgrade">Taslak · {sv['k']}. Seviye · {no}. hafta · {w['term']}. dönem</span>
       <h1>{esc(w['title'])}</h1><p class="aim">{esc(w['aim'])}</p>
       <p class="ya-kod">{esc(w['tool'])} · {esc(w['kod'])}</p>
       <div class="actions"><a class="btn" href="{_yeni_adres(sv)}">&larr; {sv['k']}. Seviye</a>{eski} {YENI_YAZDIR}</div></section>
@@ -2824,7 +2824,7 @@ def build_robotik_yeni_session(sv, w):
       <div class="copyrow"><label>Kazanım</label><div class="cbox"><p id="ykz">{esc(w['notebook']['kazanim'])}</p><button class="cbtn" data-t="ykz">Kopyala</button></div></div>
       <div class="copyrow"><label>Etkinlik</label><div class="cbox"><p id="yet">{esc(w['notebook']['etkinlik'])}</p><button class="cbtn" data-t="yet">Kopyala</button></div></div></section>
     <nav class="snav">{pbtn}{nbtn}</nav>"""
-    iz = [("🔒 Robotik Akademisi", "robotik-yeni.html"), (f"{sv['k']}. Seviye", _yeni_adres(sv)), (f"{no}. hafta", None)]
+    iz = [("Robotik Akademisi", "robotik-yeni.html"), (f"{sv['k']}. Seviye", _yeni_adres(sv)), (f"{no}. hafta", None)]
     return _yeni_sayfa(sayfa, f"{sv['k']}. Seviye {no}. hafta · {w['title']}", iz, ic, sv["renk"], sv["acik"], ORNEK_JS if w.get("sb3_file") else "")
 
 # ------------------------------------------------------------------ URET

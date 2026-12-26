@@ -571,7 +571,7 @@ function initSinif() {
       : '';
     kodKutu += (V.tkSubeVar && daYetki(P, 'sinif_yonet')
           ? '<div class="ad-duzen" style="margin-top:8px">' +
-            '<label style="display:inline-flex;align-items:center;gap:6px"><b>🧱 Tinkercad Sınıf Kodu:</b> ' +
+            '<label style="display:inline-flex;align-items:center;gap:6px"><b>' + daSg('kup') + 'Tinkercad Sınıf Kodu:</b> ' +
             '<input type="text" id="ilr-tk-kod" maxlength="32" style="width:170px;text-transform:uppercase;font-weight:700;letter-spacing:.06em" placeholder="Örn. ABCD-1234-EFGH" value="' + hx(s.tinkercad_sinif_kodu || '') + '"></label>' +
             '<button class="btn" type="button" data-a="tk-kod-kaydet">Tinkercad Kodunu Kaydet</button>' +
             (tkTemiz ? '<a class="btn" href="https://www.tinkercad.com/joinclass/' + encodeURIComponent(tkTemiz) + '" target="_blank" rel="noopener">Tinkercad Sınıfı ↗</a>' : '') +
@@ -657,7 +657,7 @@ function initSinif() {
       var ben = m.yon === 'ogt';
       return '<div class="msj-b ' + (ben ? 'ben' : 'o') + '">' +
         (m.metin ? '<div class="msj-t">' + hx(m.metin).replace(/\n/g, '<br>') + '</div>' : '') +
-        (m.dosya_ad ? '<button type="button" class="msj-dosya" data-a="msj-indir" data-id="' + m.id + '">📎 ' + hx(m.dosya_ad) + '</button>' : '') +
+        (m.dosya_ad ? '<button type="button" class="msj-dosya" data-a="msj-indir" data-id="' + m.id + '">' + daSg('atac') + hx(m.dosya_ad) + '</button>' : '') +
         '<small class="msj-z">' + msjZaman(m.zaman) + (ben && m.okundu ? ' · görüldü ✓' : '') + '</small></div>';
     }).join('');
   }
@@ -677,11 +677,11 @@ function initSinif() {
       '<div class="msj-liste" id="msj-liste">' + msjListeHtml() + '</div>' +
       '<form id="msj-form" class="msj-form">' +
         '<textarea id="msj-metin" maxlength="2000" rows="2" placeholder="Yanıtını yaz…">' + hx(S.msjTaslak) + '</textarea>' +
-        '<div class="msj-alt"><label class="btn msj-ekle">📎 Dosya<input id="msj-dosya" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.sb3,.sb2,.stl,.txt,.docx,.pptx,.xlsx" hidden></label>' +
-        (S.msjDosya ? '<span class="msj-ek">📎 ' + hx(S.msjDosya.name) + ' <button type="button" class="btn" data-a="msj-dosya-kaldir">✕</button></span>' : '') +
+        '<div class="msj-alt"><label class="btn msj-ekle">' + daSg('atac') + 'Dosya<input id="msj-dosya" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.sb3,.sb2,.stl,.txt,.docx,.pptx,.xlsx" hidden></label>' +
+        (S.msjDosya ? '<span class="msj-ek">' + daSg('atac') + hx(S.msjDosya.name) + ' <button type="button" class="btn" data-a="msj-dosya-kaldir">✕</button></span>' : '') +
         '<span style="flex:1"></span><button class="btn primary" type="submit"' + (S.msjGonder ? ' disabled' : '') + '>' + (S.msjGonder ? 'Gönderiliyor…' : 'Gönder ➤') + '</button></div>' +
       '</form>';
-    return '<p class="note">Öğrenciler portfolyo sayfasındaki <b>💬 Öğretmenime Yaz</b> sekmesinden yalnızca sana yazar. Dosyalar en çok 3 MB; sayfa açıkken mesajlar 20 saniyede bir yenilenir.</p>' +
+    return '<p class="note">Öğrenciler portfolyo sayfasındaki <b>' + daSg('mesaj') + 'Öğretmenime Yaz</b> sekmesinden yalnızca sana yazar. Dosyalar en çok 3 MB; sayfa açıkken mesajlar 20 saniyede bir yenilenir.</p>' +
       '<div class="msj-ogt' + (o ? ' sohbet-acik' : '') + '"><div class="msj-sol">' + sol + '</div><div class="msj-sag">' + sag + '</div></div>';
   }
   /* Sayfanın üstündeki kutu: tüm şubelerdeki yazışmalar, şube açmadan */
@@ -696,7 +696,7 @@ function initSinif() {
     }).join('');
     return '<section class="pkart" id="msj-kutu"><h2>Öğrenci mesajları' + (top ? ' <span class="msj-say">' + top + ' yeni</span>' : '') + '</h2>' +
       (satir ? '<table class="ptab">' + satir + '</table>' + (yazan.length > 8 ? '<p class="note">Diğer yazışmalar şubenin Mesajlar sekmesinde.</p>' : '')
-        : '<p class="pbos">Henüz mesaj yok. Öğrenciler portfolyo sayfasında <b>💬 Öğretmenime Yaz</b> düğmesiyle sana yazar. Sen de bir şubeyi açıp <b>Mesajlar</b> sekmesinden öğrencine ilk mesajı yazabilirsin.</p>') +
+        : '<p class="pbos">Henüz mesaj yok. Öğrenciler portfolyo sayfasında <b>' + daSg('mesaj') + 'Öğretmenime Yaz</b> düğmesiyle sana yazar. Sen de bir şubeyi açıp <b>Mesajlar</b> sekmesinden öğrencine ilk mesajı yazabilirsin.</p>') +
       '</section>';
   }
   function msjAltaKaydir() { var el = document.getElementById('msj-liste'); if (el) el.scrollTop = el.scrollHeight; }
@@ -841,7 +841,7 @@ function initSinif() {
           var ys = yasHesapla(r.dogum_tarihi);
           var ek = [];
           if (r.onceki_bilgiler) ek.push('Ön bilgi: ' + hx(r.onceki_bilgiler));
-          if (r.yarismalar) ek.push('🏆 ' + hx(r.yarismalar));
+          if (r.yarismalar) ek.push(daSg('kupa') + hx(r.yarismalar));
           var dur = r.uyarilar.length
             ? '<span class="rozet ' + (r.zatenVar ? 'bek' : 'red') + '">' + hx(r.uyarilar.join(' · ')) + '</span>'
             : '<span class="rozet ok">Hazır ✓</span>';
@@ -855,13 +855,13 @@ function initSinif() {
     }
 
     var excelKutu = '<div class="excel-kutu">' +
-      '<div class="pbas"><div><b>📊 Excel ile Toplu Öğrenci Aktarımı</b>' +
+      '<div class="pbas"><div><b>' + daSg('rapor') + 'Excel ile Toplu Öğrenci Aktarımı</b>' +
       '<p class="note" style="margin:2px 0 0">Şablonu indirip Excel’de doldurun, ardından buraya yükleyin — ad-soyad, doğum tarihi/yaş, veli telefonu, ön bilgi ve yarışmalar tek tıkla eklenir (4 haneli PIN ve Ö01.. kodları otomatik üretilir).</p></div></div>' +
       '<div class="ad-duzen" style="margin-top:10px">' +
-        '<button class="btn" data-a="excel-sablon" type="button">📥 Excel Şablonu İndir (.xlsx)</button>' +
-        '<label class="btn primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">📤 Excel / CSV Yükle' +
+        '<button class="btn" data-a="excel-sablon" type="button">' + daSg('indir') + 'Excel Şablonu İndir (.xlsx)</button>' +
+        '<label class="btn primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + daSg('yukle') + 'Excel / CSV Yükle' +
           '<input type="file" id="ogr-excel-dosya" accept=".xlsx,.csv,.tsv,.txt" style="display:none"></label>' +
-        (liste.length ? '<button class="btn" data-a="excel-disa" type="button">⬇ Mevcut Listeyi Excel İndir (.xlsx)</button>' : '') +
+        (liste.length ? '<button class="btn" data-a="excel-disa" type="button">' + daSg('indir') + 'Mevcut Listeyi Excel İndir (.xlsx)</button>' : '') +
       '</div>' + excelOnizHtml + '</div>';
 
     var ekleForm = excelKutu + (detayVar
@@ -903,7 +903,7 @@ function initSinif() {
         }).join('');
         var hesapDuzen = V.hesapVar
           ? '<div style="margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1">' +
-            '<b style="font-size:13.5px;color:#0f172a">🔑 Öğrenci Scratch &amp; Tinkercad Giriş Bilgileri</b>' +
+            '<b style="font-size:13.5px;color:#0f172a">' + daSg('anahtar') + 'Öğrenci Scratch &amp; Tinkercad Giriş Bilgileri</b>' +
             '<div class="ogr-grid" style="margin-top:8px">' +
               '<label>Scratch Kullanıcı Adı<input type="text" data-sc-k="' + o.id + '" maxlength="80" value="' + hx(hs.scratch_kullanici || '') + '" placeholder="Örn. ahmet_kodcu"></label>' +
               '<label>Scratch Şifresi<input type="text" data-sc-s="' + o.id + '" maxlength="120" value="' + hx(hs.scratch_sifre || '') + '" placeholder="Unuttuğunda bakması için"></label>' +
@@ -934,20 +934,20 @@ function initSinif() {
       }
       var bilgiHtml = '';
       if (o.onceki_bilgiler) bilgiHtml += '<div class="ogr-meta"><b>Ön bilgi:</b> ' + hx(o.onceki_bilgiler) + '</div>';
-      if (o.yarismalar) bilgiHtml += '<div class="ogr-meta"><b>🏆 Yarışmalar:</b> ' + hx(o.yarismalar) + '</div>';
+      if (o.yarismalar) bilgiHtml += '<div class="ogr-meta"><b>' + daSg('kupa') + 'Yarışmalar:</b> ' + hx(o.yarismalar) + '</div>';
       var hesapRoz = [];
-      if (hs.scratch_kullanici) hesapRoz.push('<span class="rozet" title="Scratch: ' + hx(hs.scratch_kullanici) + '">🧩 ' + hx(hs.scratch_kullanici) + '</span>');
-      if (hs.tinkercad_takma_ad || hs.tinkercad_eposta) hesapRoz.push('<span class="rozet ok" title="Tinkercad kayıtlı">🧱 ' + hx(hs.tinkercad_takma_ad || hs.tinkercad_eposta) + '</span>');
+      if (hs.scratch_kullanici) hesapRoz.push('<span class="rozet" title="Scratch: ' + hx(hs.scratch_kullanici) + '">' + daSg('blok') + hx(hs.scratch_kullanici) + '</span>');
+      if (hs.tinkercad_takma_ad || hs.tinkercad_eposta) hesapRoz.push('<span class="rozet ok" title="Tinkercad kayıtlı">' + daSg('kup') + hx(hs.tinkercad_takma_ad || hs.tinkercad_eposta) + '</span>');
       if (hesapRoz.length) bilgiHtml += '<div class="ogr-meta" style="margin-top:4px">' + hesapRoz.join(' ') + '</div>';
       return '<tr' + (o.aktif ? '' : ' class="pasif"') + '>' +
         '<td><b>' + hx(ogrTamAd(o)) + '</b> <small style="color:var(--mut,#667)">(' + hx(o.etiket) + ')</small>' +
           (o.aktif ? '' : ' <span class="rozet red">Çıktı</span>') + '</td>' +
         '<td>' + (o.dogum_tarihi ? trTarih(o.dogum_tarihi) + (yas !== null ? '<br><span class="rozet">' + yas + ' yaş</span>' : '') : '<span class="pbos">—</span>') + '</td>' +
-        '<td>' + (o.veli_telefon ? '<a href="tel:' + hx(telClean) + '" style="white-space:nowrap;font-weight:600;text-decoration:none;color:#0b4f8c">📞 ' + hx(o.veli_telefon) + '</a>' : '<span class="pbos">—</span>') + '</td>' +
+        '<td>' + (o.veli_telefon ? '<a href="tel:' + hx(telClean) + '" style="white-space:nowrap;font-weight:600;text-decoration:none;color:#0b4f8c">' + daSg('telefon') + hx(o.veli_telefon) + '</a>' : '<span class="pbos">—</span>') + '</td>' +
         '<td>' + (bilgiHtml || '<span class="pbos">—</span>') + '</td>' +
         (pinVar ? '<td><code style="font-size:15px;font-weight:800;letter-spacing:.12em">' + hx(o.pin || '—') + '</code></td>' : '<td>—</td>') +
         '<td class="act"><button class="btn' + (acik ? ' primary' : '') + '" data-a="ogr-duzen" data-id="' + o.id + '" type="button">' + (acik ? 'Kapat' : 'Düzenle') + '</button> ' +
-        (o.aktif ? '<a class="btn" href="portfolyo.html?gorunum=' + encodeURIComponent(o.id) + '" target="_blank" rel="noopener" title="Öğrencinin gördüğü siteyi yeni sekmede, salt okunur aç">👁 Profilini aç</a> ' : '') +
+        (o.aktif ? '<a class="btn" href="portfolyo.html?gorunum=' + encodeURIComponent(o.id) + '" target="_blank" rel="noopener" title="Öğrencinin gördüğü siteyi yeni sekmede, salt okunur aç">' + daSg('goz') + 'Profilini aç</a> ' : '') +
         (o.aktif
           ? '<button class="btn" data-a="ogr-cikar" data-id="' + o.id + '" type="button">Çıkar</button>'
           : '<button class="btn" data-a="ogr-geri" data-id="' + o.id + '" type="button">Geri al</button>') + '</td></tr>' + duzenSatir;
@@ -1063,10 +1063,10 @@ function initSinif() {
     var kartlar = liste.map(function (p) {
       var o = oMap[p.ogrenci_id], ot = kMap[p.oturum_id], oz = p.ozet || {};
       var stats = (oz.blok || oz.kukla)
-        ? '<div class="pr-meta"><span class="pr-stat">🐱 ' + (oz.kukla || 0) + ' kukla</span>' +
-          '<span class="pr-stat">🖼️ ' + (oz.dekor || 0) + ' dekor</span>' +
-          '<span class="pr-stat">🧩 ' + (oz.blok || 0) + ' blok</span>' +
-          (oz.degisken ? '<span class="pr-stat">🔢 ' + oz.degisken + ' değişken</span>' : '') + '</div>'
+        ? '<div class="pr-meta"><span class="pr-stat">' + daSg('kisi') + (oz.kukla || 0) + ' kukla</span>' +
+          '<span class="pr-stat">' + daSg('resim') + (oz.dekor || 0) + ' dekor</span>' +
+          '<span class="pr-stat">' + daSg('blok') + (oz.blok || 0) + ' blok</span>' +
+          (oz.degisken ? '<span class="pr-stat">' + daSg('sayi') + oz.degisken + ' değişken</span>' : '') + '</div>'
         : '';
       var degForm = kzYetki
         ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:grid;gap:6px">' +
@@ -1084,7 +1084,7 @@ function initSinif() {
           '<div class="ad-duzen"><button class="btn primary" type="button" data-a="pr-degerlendir" data-id="' + p.id + '">Değerlendir &amp; Kazanımı Kaydet</button>' +
           (p.tur === 'tinkercad' && p.link
             ? '<a class="btn" href="' + hx(p.link) + '" target="_blank" rel="noopener">Tinkercad Aç ↗</a>'
-            : '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">⬇ İndir (' + hx((p.tur || 'sb3').toUpperCase()) + ')</button>') +
+            : '<button class="btn" type="button" data-a="pr-indir" data-id="' + p.id + '">' + daSg('indir') + 'İndir (' + hx((p.tur || 'sb3').toUpperCase()) + ')</button>') +
           '</div></div>'
         : '';
       var oynatBtn = (p.tur || 'sb3') === 'sb3'
@@ -2061,10 +2061,10 @@ function initRapor() {
         var telClean = (g.o.veli_telefon || '').replace(/[^0-9+]/g, '');
         var profilEk = [];
         if (yas !== null) profilEk.push(yas + ' yaş');
-        if (g.o.veli_telefon) profilEk.push('<a href="tel:' + hx(telClean) + '" style="color:#0b4f8c;text-decoration:none">📞 ' + hx(g.o.veli_telefon) + '</a>');
+        if (g.o.veli_telefon) profilEk.push('<a href="tel:' + hx(telClean) + '" style="color:#0b4f8c;text-decoration:none">' + daSg('telefon') + hx(g.o.veli_telefon) + '</a>');
         var metaEk = '';
         if (g.o.onceki_bilgiler) metaEk += '<div class="ogr-meta"><b>Ön bilgi:</b> ' + hx(g.o.onceki_bilgiler) + '</div>';
-        if (g.o.yarismalar) metaEk += '<div class="ogr-meta"><b>🏆 Yarışma:</b> ' + hx(g.o.yarismalar) + '</div>';
+        if (g.o.yarismalar) metaEk += '<div class="ogr-meta"><b>' + daSg('kupa') + 'Yarışma:</b> ' + hx(g.o.yarismalar) + '</div>';
         var detay = g.konular.length
           ? '<details style="margin-top:4px"><summary style="cursor:pointer;font-size:12.5px;color:#0b4f8c">Konu detayı (' + g.deg + ')</summary><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">' +
             g.konular.slice().sort(function (a, b) { return ((oMap[a.oturum_id] || {}).no || 0) - ((oMap[b.oturum_id] || {}).no || 0); }).map(function (x) {
