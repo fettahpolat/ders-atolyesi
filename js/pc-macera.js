@@ -181,8 +181,8 @@ function PCMacera(A) {
   function plaka() { var x = Math.floor(P.x), y = Math.floor(P.y + 0.05), z = Math.floor(P.z), b = P.yerde && !P.arac ? M.blok(x, y, z) : 0, k = b === 230 || b === 231 ? x + ',' + y + ',' + z : ''; if (plakam && plakam.k !== k) { var p = plakam; plakam = null; if (M.blok(p.x, p.y, p.z) === 231 && !Object.keys(O.kisiler).some(function (n) { var o = O.kisiler[n].sy; return o && Math.floor(o.x) === p.x && Math.floor(o.z) === p.z; })) cevirKaynak(p.x, p.y, p.z); } if (k && !plakam) { plakam = { k: k, x: x, y: y, z: z }; if (b === 230) { nota(520, 0, 0.06, 0.07, 'sine'); cevirKaynak(x, y, z); } } }
 
   /* ---------- havai fişek */
-  var roketler = [], sonFisek = 0, olay = 0;
-  function fisek(x, y, z, r) { if (roketler.length > 24) return; roketler.push({ x: x, y: y, z: z, r: r, t: 1.1 }); hisir(2600, 0.7, 0.08); }
+  var roketler = [], sonFisek = 0, olay = 0, fisekSay = 0;
+  function fisek(x, y, z, r) { if (roketler.length > 24) return; fisekSay++; roketler.push({ x: x, y: y, z: z, r: r, t: 1.1 }); hisir(2600, 0.7, 0.08); }
   X.olayGeldi = function (p, n) { var o = p.o[p.o.length - 1]; if (n > 0 && n < 7 && o) fisek(o.x, o.y + 1.5, o.z, n - 1); };
   X.yolEk = function () { var d = K.durumYaz(P.arac, MC.ev, atim ? atim.r : 0), o = olay; olay = 0; return d || o ? ',' + d + ',' + o : ''; };
 
@@ -342,6 +342,6 @@ function PCMacera(A) {
     if (is === 'm-al') { t = kimlik(secili)[b.dataset.g][n]; if (X.adet(t[2]) < t[3]) return true; X.harca(t[2], t[3]); X.ver(t[0], t[1], true); nota(1047, 0, 0.12, 0.08); basari('tuccar'); A.panel('koylu'); return true; }
     return false;
   };
-  X.MC = function () { return MC; }; X.olta = function () { return olta; }; X.vg = function () { return vg; }; X.pet = function () { return pet; }; X.koyluler = function () { return kyl; };
+  X.MC = function () { return MC; }; X.fisekler = function () { return fisekSay; }; X.olta = function () { return olta; }; X.vg = function () { return vg; }; X.pet = function () { return pet; }; X.koyluler = function () { return kyl; };
   return X;
 }

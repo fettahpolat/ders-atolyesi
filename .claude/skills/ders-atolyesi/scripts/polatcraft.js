@@ -37,6 +37,13 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   await ogt.click('[data-is=s-al]'); await gordu(ogr, () => /9/.test((document.querySelector('[data-is=s-al]') || {}).innerText), null, 'öğretmenin aldığı, açık duran öğrenci ekranında azalıyor'); await foto(ogr, 'polatcraft-sandik-ogrenci');
   for (const p of [ogr, ogt]) await p.click('.pc-pan', { position: { x: 4, y: 4 } }); // Kapat düğmesi fareyi kilitler, sonra düğmelere tıklanamaz; boşluğa basılır
   await ogt.evaluate(y => DA_PC.kir({ x: 30, y: y, z: 26, n: [0, 0, 1], b: 109, u: 3 }), y); await ogt.waitForTimeout(1500); olmali(await ogt.evaluate(blok, [30, y, 26, 109]) && await ogr.evaluate(blok, [30, y, 26, 109]), 'polatcraft: dolu sandık sınıfta kırılmıyor');
+  // düzenek, taşıt, evcil hayvan, havai fişek (SQL 68): biri yapar, öbürünün ekranında da olur
+  await ogr.evaluate(y => DA_PC.koy([32, y, 26, 226, 33, y, 26, 224, 34, y, 26, 232]), y); await gordu(ogt, blok, [34, y, 26, 232], 'öğrencinin düzeneği öğretmende');
+  await ogt.evaluate(y => DA_PC.kullan({ x: 32, y: y, z: 26, b: 226 }), y); await gordu(ogr, blok, [34, y, 26, 233], 'öğretmenin açtığı kol öğrencide lambayı yaktı');
+  await ogr.evaluate(() => { const O = DA_PC; O.elde(315); O.X.hayvan({ no: 'd1', tur: 'kedi', r: 1, x: O.P.x, y: O.P.y, z: O.P.z }); O.elde(54); O.X.hayvan({ no: 'd2', tur: 'at', r: 2, x: O.P.x, y: O.P.y, z: O.P.z }); });
+  await gordu(ogt, () => Object.values(DA_PC.kisiler).some(k => { const d = PCKural.durumOku(k.durum); return d.arac === 'at' && d.ev && d.ev.tur === 'kedi'; }), null, 'öğretmen öğrenciyi at üstünde, kedisiyle görüyor'); await ogt.waitForTimeout(2500); await foto(ogt, 'polatcraft-at-ogretmen');
+  await ogr.evaluate(() => { DA_PC.X.inis(); DA_PC.elde(319); DA_PC.koyB(null); }); await gordu(ogt, () => DA_PC.X.fisekler() > 0, null, 'öğrencinin havai fişeği öğretmende de görünüyor'); await ogr.evaluate(() => DA_PC.elde(54));
+  await ogr.evaluate(() => { DA_PC.X.bicim(true); DA_PC.X.ver(305, 7); }); const an = p => p.evaluate(() => { DA_PC.X.saklaHemen(); return Object.keys(localStorage).filter(k => /^da_pc_mac_/.test(k)); }); const a1 = await an(ogr), a2 = await an(ogt); olmali(a1.length === 1 && a2.length === 1 && a1[0] !== a2[0] && !/_x/.test(a1[0]), 'polatcraft: macera çantası kişiye özel'); await ogr.evaluate(() => DA_PC.X.bicim(false));
   if (kop) {
     await kop(true); await gordu(ogr, () => /Bağlantı koptu/.test(document.querySelector('.pc-bilgi').innerText), null, 'öğrenci bağlantının koptuğunu görüyor');
     await ogr.evaluate(y => DA_PC.koy([22, y + 3, 24, 53]), y); await kop(false); await gordu(ogt, blok, [22, y + 3, 24, 53], 'koparken yapılan, bağlantı gelince öğretmende');
@@ -49,6 +56,7 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   await ogt.click('.pc-dgm [data-p=kisi]'); await ogt.waitForSelector('[data-is=yapim]'); await ogt.waitForTimeout(800); await foto(ogt, 'polatcraft-sinif-yonet');
   await ogt.click('[data-is=yapim]'); await gordu(ogr, () => DA_PC.yapim === false, null, 'yapım durunca öğrenci bloklara dokunamıyor');
   await ogr.evaluate(y => DA_PC.kullan({ x: 28, y: y, z: 26, b: DA_PC.M.blok(28, y, 26) }), y); await gordu(ogt, blok, [28, y, 26, 77], 'yapım kapalıyken de kapı açılıp kapanıyor');
+  await ogr.evaluate(y => DA_PC.kullan({ x: 32, y: y, z: 26, b: DA_PC.M.blok(32, y, 26) }), y); await gordu(ogt, blok, [34, y, 26, 232], 'yapım kapalıyken de kol lambayı söndürüyor');
   await ogr.evaluate(y => DA_PC.koy([24, y, 26, 48]), y); await ogr.waitForTimeout(2500); olmali(!(await ogt.evaluate(blok, [24, y, 26, 48])), 'polatcraft: yapım kapalıyken sunucu da kabul etmiyor');
   await ogt.click('[data-is=cagir]'); await gordu(ogr, ([x, z]) => Math.hypot(DA_PC.P.x - x, DA_PC.P.z - z) < 6, [27.5, 30], 'çağrılan öğrenci öğretmenin yanına geldi');
   await ogt.click(`.pc-kisiler li:has-text("${ad}") [data-is=geri]`); await ogt.click(`.pc-kisiler li:has-text("${ad}") [data-is=geri]`);
