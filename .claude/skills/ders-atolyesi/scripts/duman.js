@@ -154,6 +154,13 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     catch (e) { kusur.push('sohbet grubu yarım kaldı: ' + e.message.split('\n')[0]); }
     for (const x of [ku, da, di, o, z]) await x.context().close();
   }
+  // PolatCraft tek başına (6.58): çıkınca kapalı kalır; kapı, basamak, geri al, doldur, fotoğraf.
+  {
+    const o = await ac(0, null, { width: 900, height: 600 }); o.on('pageerror', e => kusur.push('polatcraft tek | sayfa hatası: ' + e.message));
+    try { await require('./polatcraft-tek.js')({ p: o, git: (q, y) => git(q, y, 1200), olmali: (ok, ad) => { n++; if (!ok) kusur.push(ad); }, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
+    catch (e) { kusur.push('polatcraft tek yarım kaldı: ' + e.message.split('\n')[0]); }
+    await o.context().close();
+  }
   // PolatCraft (6.58): öğretmen dünyayı açar, öğrencisiyle aynı haritada kurar; yapım durur, geri alınır, kapanır.
   {
     const o = await ac(0, K + '03', { width: 900, height: 600 }), c = await ac(1, null, { width: 700, height: 500 }), bek = (ok, ad) => { n++; if (!ok) kusur.push(ad); };

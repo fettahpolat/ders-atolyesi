@@ -11,34 +11,34 @@ module.exports = async ({ p, git, olmali, foto }) => {
   const is = (o) => p.evaluate(o => { const O = DA_PC, P = O.P; O.git({ x: o.dur[0], y: o.dur[1], z: o.dur[2], yon: 0 }); P.uc = !!o.uc; const g = [o.bak[0] - P.x, o.bak[1] - P.y - 1.44, o.bak[2] - P.z]; P.yon = Math.atan2(-g[0], -g[2]); P.egim = Math.atan2(g[1], Math.hypot(g[0], g[2])); O.elde(o.el || 1); O.tusVer('in_', !!o.shift); const h = O.isin(P.egim, P.yon); if (o.kir) O.kir(h); else O.koyB(h); O.tusVer('in_', false); return h && [h.x, h.y, h.z, h.b]; }, o);
   const blok = (x, y, z) => p.evaluate(a => DA_PC.M.blok(...a), [x, y, z]), yaz = () => p.evaluate(() => document.querySelector('.pc-hbr').textContent);
   // kapı: iki kat konur, açılınca geçilir, kapanınca geçilmez, kırılınca ikisi de gider
-  await is({ dur: [44.5, Y, 47.5], bak: [44.5, Y, 44.5], el: 66 }); olmali(await blok(44, Y, 44) === 66 && await blok(44, Y + 1, 44) === 66, 'polatcraft: kapı iki kat konuyor');
+  await is({ dur: [44.5, Y, 47.5], bak: [44.5, Y, 44.5], el: 77 }); olmali(await blok(44, Y, 44) === 77 && await blok(44, Y + 1, 44) === 77, 'polatcraft: kapı iki kat konuyor');
   for (const x of [43, 45]) await p.evaluate(([x, Y]) => DA_PC.koy([x, Y, 44, 17, x, Y + 1, 44, 17]), [x, Y]);
   const yuru = async (n = 1200) => { await p.evaluate(Y => { DA_PC.git({ x: 44.5, y: Y, z: 46.3, yon: 0 }); DA_PC.tusVer('ileri', true); }, Y); await p.waitForTimeout(n); return p.evaluate(() => { DA_PC.tusVer('ileri', false); return DA_PC.P.z; }); };
   olmali(await yuru() > 44.9, 'polatcraft: kapalı kapıdan geçilmiyor');
-  await is({ dur: [44.5, Y, 47.5], bak: [44.5, Y + 1.4, 44.9], el: 54 }); olmali(await blok(44, Y, 44) === 70 && await blok(44, Y + 1, 44) === 70, 'polatcraft: kapı tek dokunuşta açılıyor');
+  await is({ dur: [44.5, Y, 47.5], bak: [44.5, Y + 1.4, 44.9], el: 54 }); olmali(await blok(44, Y, 44) === 81 && await blok(44, Y + 1, 44) === 81, 'polatcraft: kapı tek dokunuşta açılıyor');
   olmali(await yuru(1800) < 43.6, 'polatcraft: açık kapıdan geçiliyor'); await foto(p, 'polatcraft-kapi');
   await is({ dur: [44.5, Y, 47.5], bak: [44.15, Y + 0.6, 44.6], el: 54, kir: true }); olmali(!(await blok(44, Y, 44)) && !(await blok(44, Y + 1, 44)), 'polatcraft: kırılan kapının iki katı da kalkıyor');
   // sandık: konur, içine eşya konur, alınır, doluyken kırılmaz
-  await is({ dur: [48.5, Y, 47.5], bak: [48.5, Y, 45.5], el: 98 }); olmali(await blok(48, Y, 45) === 98, 'polatcraft: sandık konuyor');
-  await is({ dur: [48.5, Y, 47.5], bak: [48.5, Y + 0.4, 45.6], el: 192 }); await p.waitForSelector('[data-is=s-koy]');
+  await is({ dur: [48.5, Y, 47.5], bak: [48.5, Y, 45.5], el: 109 }); olmali(await blok(48, Y, 45) === 109, 'polatcraft: sandık konuyor');
+  await is({ dur: [48.5, Y, 47.5], bak: [48.5, Y + 0.4, 45.6], el: 200 }); await p.waitForSelector('[data-is=s-koy]');
   await p.click('[data-is=s-adet][data-n="10"]'); await p.click('[data-is=s-koy][data-n="0"]'); await p.click('[data-is=s-koy][data-n="3"]'); await p.waitForTimeout(200);
   olmali(await p.locator('[data-is=s-al]').count() === 2 && /10/.test(await p.locator('[data-is=s-al]').first().innerText()), 'polatcraft: eşya sandığa giriyor'); await foto(p, 'polatcraft-sandik');
   await p.click('[data-is=s-adet][data-n="1"]'); await p.click('[data-is=s-al][data-n="0"]'); await p.waitForTimeout(150); olmali(/9/.test(await p.locator('[data-is=s-al]').first().innerText()), 'polatcraft: eşya sandıktan çıkıyor'); await p.click('.pc-kutu [data-is=kapat]');
-  await is({ dur: [48.5, Y, 47.5], bak: [48.5, Y + 0.4, 45.6], kir: true, el: 54 }); await p.waitForTimeout(200); olmali(await blok(48, Y, 45) === 98 && /boşalt/.test(await yaz()), 'polatcraft: dolu sandık kırılmıyor');
+  await is({ dur: [48.5, Y, 47.5], bak: [48.5, Y + 0.4, 45.6], kir: true, el: 54 }); await p.waitForTimeout(200); olmali(await blok(48, Y, 45) === 109 && /boşalt/.test(await yaz()), 'polatcraft: dolu sandık kırılmıyor');
   // masa, üstüne yemek; yemek yenir; altı kırılınca kalkar
-  await is({ dur: [52.5, Y, 47.5], bak: [52.5, Y, 45.5], el: 135 }); await is({ dur: [52.5, Y, 47.5], bak: [52.5, Y + 1, 45.5], el: 192 }); olmali(await blok(52, Y, 45) === 135 && await blok(52, Y + 1, 45) === 192, 'polatcraft: masanın üstüne pizza konuyor');
+  await is({ dur: [52.5, Y, 47.5], bak: [52.5, Y, 45.5], el: 143 }); await is({ dur: [52.5, Y, 47.5], bak: [52.5, Y + 1, 45.5], el: 200 }); olmali(await blok(52, Y, 45) === 143 && await blok(52, Y + 1, 45) === 200, 'polatcraft: masanın üstüne pizza konuyor');
   await is({ dur: [52.5, Y, 47.5], bak: [52.5, Y + 1.05, 45.5], el: 54 }); olmali(/Afiyet/.test(await yaz()) && await p.evaluate(() => DA_PC.guc > Date.now()), 'polatcraft: pizza yeniyor'); await p.evaluate(() => { DA_PC.guc = 0; });
   await is({ dur: [52.5, Y, 47.5], bak: [52.5, Y + 0.5, 45.9], el: 54, kir: true }); olmali(!(await blok(52, Y, 45)) && !(await blok(52, Y + 1, 45)), 'polatcraft: masa kalkınca üstündeki de kalkıyor');
   // ocak yanar, koltuğa oturulur, yatak iki blok, el merdiveni duvar ister
-  await is({ dur: [41.5, Y, 50.5], bak: [41.5, Y, 48.5], el: 164 }); await is({ dur: [41.5, Y, 50.5], bak: [41.5, Y + 0.5, 48.9], el: 54 }); olmali(await blok(41, Y, 48) === 168, 'polatcraft: ocak yanıyor');
-  await is({ dur: [46.5, Y, 53.5], bak: [46.5, Y, 51.5], el: 160 }); await is({ dur: [46.5, Y, 53.5], bak: [46.5, Y + 0.4, 51.6], el: 54 }); await p.waitForTimeout(300); olmali(await blok(46, Y, 51) === 160 && await p.evaluate(Y => !!DA_PC.P.otur && Math.abs(DA_PC.P.y - Y - 0.5626) < 0.01, Y), 'polatcraft: koltuğa oturuluyor');
+  await is({ dur: [41.5, Y, 50.5], bak: [41.5, Y, 48.5], el: 172 }); await is({ dur: [41.5, Y, 50.5], bak: [41.5, Y + 0.5, 48.9], el: 54 }); olmali(await blok(41, Y, 48) === 176, 'polatcraft: ocak yanıyor');
+  await is({ dur: [46.5, Y, 53.5], bak: [46.5, Y, 51.5], el: 168 }); await is({ dur: [46.5, Y, 53.5], bak: [46.5, Y + 0.4, 51.6], el: 54 }); await p.waitForTimeout(300); olmali(await blok(46, Y, 51) === 168 && await p.evaluate(Y => !!DA_PC.P.otur && Math.abs(DA_PC.P.y - Y - 0.5626) < 0.01, Y), 'polatcraft: koltuğa oturuluyor');
   await p.evaluate(() => DA_PC.tusVer('ileri', true)); await p.waitForTimeout(500); olmali(await p.evaluate(() => { DA_PC.tusVer('ileri', false); return !DA_PC.P.otur; }), 'polatcraft: yürüyünce kalkıyor');
-  await is({ dur: [55.5, Y, 53.5], bak: [55.5, Y, 51.5], el: 140 }); olmali(await blok(55, Y, 51) === 140 && await blok(55, Y, 50) === 144, 'polatcraft: yatak iki blok');
-  await is({ dur: [50.5, Y, 53.5], bak: [50.5, Y, 51.5], el: 126 }); olmali(!(await blok(50, Y, 51)) && /duvara/.test(await yaz()), 'polatcraft: el merdiveni duvar istiyor');
+  await is({ dur: [55.5, Y, 53.5], bak: [55.5, Y, 51.5], el: 148 }); olmali(await blok(55, Y, 51) === 148 && await blok(55, Y, 50) === 152, 'polatcraft: yatak iki blok');
+  await is({ dur: [50.5, Y, 53.5], bak: [50.5, Y, 51.5], el: 134 }); olmali(!(await blok(50, Y, 51)) && /duvara/.test(await yaz()), 'polatcraft: el merdiveni duvar istiyor');
   // basamak zıplamadan çıkılır
-  await p.evaluate(Y => { DA_PC.koy([44, Y, 40, 102, 44, Y, 39, 16, 44, Y + 1, 39, 102, 44, Y, 38, 16, 44, Y + 1, 38, 16, 44, Y + 2, 38, 0]); DA_PC.git({ x: 44.5, y: Y, z: 42, yon: 0 }); DA_PC.tusVer('ileri', true); }, Y); await p.waitForTimeout(1100);
+  await p.evaluate(Y => { DA_PC.koy([44, Y, 40, 113, 44, Y, 39, 16, 44, Y + 1, 39, 113, 44, Y, 38, 16, 44, Y + 1, 38, 16, 44, Y + 2, 38, 0]); DA_PC.git({ x: 44.5, y: Y, z: 42, yon: 0 }); DA_PC.tusVer('ileri', true); }, Y); await p.waitForTimeout(1100);
   olmali(await p.evaluate(Y => { DA_PC.tusVer('ileri', false); return DA_PC.P.y > Y + 1.9; }, Y), 'polatcraft: basamaktan yürüyerek çıkılıyor');
   // kapatıp açınca duruyor
-  await p.waitForTimeout(1700); await p.evaluate(() => DA_PC.cik()); await p.waitForTimeout(500); await p.click('[data-is=yerel][data-d="0"]'); await hazir(); olmali(await blok(48, Y, 45) === 98 && (await p.evaluate(Y => DA_PC.sandik('bak', [48, Y, 45], 0, 0, 0).then(r => r.ic.length), Y)) === 4, 'polatcraft: sandık ve içi çıkınca duruyor');
+  await p.waitForTimeout(1700); await p.evaluate(() => DA_PC.cik()); await p.waitForTimeout(500); await p.click('[data-is=yerel][data-d="0"]'); await hazir(); olmali(await blok(48, Y, 45) === 109 && (await p.evaluate(Y => DA_PC.sandik('bak', [48, Y, 45], 0, 0, 0).then(r => r.ic.length), Y)) === 4, 'polatcraft: sandık ve içi çıkınca duruyor');
   return { Y, hazir, is, blok };
 };
