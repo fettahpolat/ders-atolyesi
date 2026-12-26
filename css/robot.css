@@ -1,4 +1,4 @@
-/* mBot dersi (docs/MIMARI.md 6.48). Seçilmeyen robotun parçaları gizlenir; seçim js/robot.js ile. */
+/* mBot dersi (docs/MIMARI.md 6.49). Seçilmeyen robotun parçaları gizlenir; seçim js/robot.js ile. */
 html[data-robot="mbot"] .rb-mbot2,html[data-robot="mbot2"] .rb-mbot{display:none!important}
 .sb-cagir{--sb-bg:#FF6680;--sb-bd:#FF3355;--sb-dk:rgba(0,0,0,.15)}
 .rb-sec{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;color:var(--ink2)}

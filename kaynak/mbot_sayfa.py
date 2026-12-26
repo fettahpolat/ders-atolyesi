@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""mBot dersi: katalog kaydı ve ekran parçaları (docs/MIMARI.md 6.48).
+"""mBot dersi: katalog kaydı ve ekran parçaları (docs/MIMARI.md 6.49).
 
 register_mbot  : COURSES / SESSIONS / STUDENT kayıtları (data.py çağırır)
 anlama_mbot    : konu kontrolü (anlama_data.py çağırır)

@@ -1,4 +1,4 @@
-/* Ders Atölyesi · mBot dersi (docs/MIMARI.md 6.48)
+/* Ders Atölyesi · mBot dersi (docs/MIMARI.md 6.49)
    Robot seçici: seçim html[data-robot] özniteliğine ve bu tarayıcıya (da_robot) yazılır; css/robot.css yalnız seçili robotun
    parçalarını gösterir. Kod panelinde Bloklar / Metin / Yan yana sekmesi ve "Dosya indir" düğmesi. */
 (function () {

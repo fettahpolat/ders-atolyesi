@@ -40,10 +40,10 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `.claude/skills/ders-atolyesi/` | Çalışma kılavuzu (kurallar, canlıya alma sırası, öğrenilenler) ve yerel deneme düzeneği (`scripts/kur.sh`, `tarayici.js`). Her işte öğrenilenle güncellenir |
 | `kaynak/data.py` | Site ayarları, dersler, oturum içerikleri |
 | `kaynak/robotik_data.py`, `kaynak/robotik_ornekler_data.py` | Bilgi Evleri 1. Seviye aktif 32 oturum ve `SCRATCH ÖRNEKLERİ HAFTA` arşivinden adım adım senaryolu + gerekçeli Scratch rehberleri (`assets/robotik/ornekler/`) |
-| `kaynak/mbot_data.py`, `mbot_kontrol.py`, `mbot_cizim.py`, `mbot_sayfa.py` | mBot ve mBot2 dersi (6.48): 24 oturumun metni ve blokları, konu kontrolü, proje çizimleri, kayıt ve ekran parçaları |
+| `kaynak/mbot_data.py`, `mbot_kontrol.py`, `mbot_cizim.py`, `mbot_sayfa.py` | mBot ve mBot2 dersi (6.49): 24 oturumun metni ve blokları, konu kontrolü, proje çizimleri, kayıt ve ekran parçaları |
 | `kaynak/robot/mbot/*.ino`, `kaynak/robot/mbot2/*.py` | Aynı dersin metin kodları; sayfaya buradan gelir |
 | `kaynak/robot/deneme/` | O kodların sanal robotta denemesi (`deneme.py`, `BLOK=1` ile bloklar; `belge_denetim.py`). Derlemenin parçası değildir |
-| `js/robot.js`, `css/robot.css` | Robot seçici, kod sekmeleri, dosya indirme (6.48) |
+| `js/robot.js`, `css/robot.css` | Robot seçici, kod sekmeleri, dosya indirme (6.49) |
 | `kaynak/dijital_yz_data.py` | Dijital Dünya 13-16. oturumlar (yapay zekâ ile resim, hikâye, doğru soru, doğru bilgi): sunum, öğrenci sayfası, defter metni; `data.py` sonunda `register_dijital_yz` ile eklenir |
 | `kaynak/dijital_temel_data.py`, `dijital_uretim_data.py`, `dijital_vatandas_data.py` | Dijital Dünya 1-9, 17-25 ve 26-34. oturumların bütün içeriği tek yerde: sunum, iki görev, video sahneleri, öğrenci adımları, konu kontrolü, defter metni, atölye oyunları |
 | `kaynak/dijital_tartisma_data.py` | Dijital Dünya 1-34 tartışma soruları (müfredattan) |
@@ -2384,7 +2384,7 @@ tam ekranda kalsınlar. Bu bölüm çevrim içi moddur; yerel ağ modu yapılmad
 - Deneme (yerel veritabanı, gerçek Realtime, iki öğrenci): ders 0,9 sn'de açıldı, sayfa 0,2-0,3 sn'de değişti, ayrılma 1,3 sn'de göründü.
   Gerçek sınıfta, okul ağında ve gerçek Windows'ta Alt+Tab ile denenmedi.
 
-### 6.48 mBot ve mBot2 dersi (`mbot*.html`, `mbot-rehber.html`, `js/robot.js`, 2026-12-26)
+### 6.49 mBot ve mBot2 dersi (`mbot*.html`, `mbot-rehber.html`, `js/robot.js`, 2026-12-26)
 
 Fettah'ın isteği: mBot ve mBot2'yi sıfırdan zirveye öğreten dersler, çalışan örnek projeler, kodları belli olsun. Hangi şubeye
 verileceğini kendisi seçer; derleme hiçbir şubeye ve öğretmene bağlamaz.
@@ -2512,7 +2512,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-26** · mBot ve mBot2 dersi: 24 oturum, 24 proje, iki robotun blok ve metin kodu, robot rehberi (Fettah'ın isteği; 6.48, SQL yok). Kodlar sanal robotta denendi, gerçek robotta denenmedi.
+- **2026-12-26** · mBot ve mBot2 dersi: 24 oturum, 24 proje, iki robotun blok ve metin kodu, robot rehberi (Fettah'ın isteği; 6.49, SQL yok). Kodlar sanal robotta denendi, gerçek robotta denenmedi.
 - **2026-12-26** · Deneme robotu geçici hesaplarla her unvanda ve öğrenci olarak gerçekten giriş yapar (Fettah'ın isteği; 3.3). Robotun bulduğu hata düzeldi: tek rolü kurum yöneticisi olan kişi yönetim menüsü yerine öğretmen menüsünü görüyordu (6.14).
 - **2026-12-26** · Her PR'da otomatik deneme, giriş yapmadan ulaşılan kapıların listesi ve `CLAUDE.md` (Fettah'ın isteği; 3.3). Site ve veritabanı değişmedi.
 - **2026-12-26** · Öğretmende panelden eklenen ders de kuruma göre süzülür: ana sayfa, panelde Derslerim, Müfredat, Ek etkinlikler, `ders.html`, Blok Sözlüğü yolu (Fettah'ın isteği; 6.38, SQL yok).

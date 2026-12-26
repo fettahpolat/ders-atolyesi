@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""mBot ve mBot2 ile Sıfırdan Zirveye Robotik: 24 oturum (docs/MIMARI.md 6.48).
+"""mBot ve mBot2 ile Sıfırdan Zirveye Robotik: 24 oturum (docs/MIMARI.md 6.49).
 
 Her oturum iki robot için ayrı kod taşır; birinin kodu ötekinde çalışmaz. Metin kodları kaynak/robot/mbot/*.ino ve
 kaynak/robot/mbot2/*.py dosyalarındadır (deneme: kaynak/robot/deneme). Blok yazımı: her satır girinti (2 boşluk) + tür harfi + metin.

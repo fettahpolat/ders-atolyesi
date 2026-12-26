@@ -2454,7 +2454,7 @@ HESAP_CSS = """<style>
 
 def kurum_of(key):
     """Dersin hangi kurum türüne ait olduğu (grup adından). Ana sayfa ve ders listesi kapısı bunu kullanır.
-    COURSES'ta "kurum" yazıyorsa o geçerlidir; boş yazı: ders bütün kurumlara açıktır (6.48)."""
+    COURSES'ta "kurum" yazıyorsa o geçerlidir; boş yazı: ders bütün kurumlara açıktır (6.49)."""
     if "kurum" in COURSES[key]:
         return COURSES[key]["kurum"]
     g = (COURSES[key].get("group") or "")

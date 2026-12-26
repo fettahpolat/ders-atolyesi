@@ -34,7 +34,7 @@ module.exports = async ({ ac, git, tas, foto }) => {
   };
   // Yalnız okuyan denemeler: sekiz oturum (4 rol, 2 ekran) aynı anda gezer.
   await Promise.all([['masa'], ['tel', TEL]].flatMap(([e, vp]) => Object.entries(ROLLER).map(([rol, r]) => gez(e, vp, rol, r))));
-  // mBot dersi (6.48): robot seçimi, kod sekmesi; tahta ve öğrenci sayfalarında hiçbir sayfa ekrandan taşmaz.
+  // mBot dersi (6.49): robot seçimi, kod sekmesi; tahta ve öğrenci sayfalarında hiçbir sayfa ekrandan taşmaz.
   const robot = async (vp, nolar) => {
     const p = await ac(0, null, vp);
     for (const no of nolar) for (const tur of ['tahta', 'ogrenci']) {
