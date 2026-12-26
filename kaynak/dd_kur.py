@@ -19,6 +19,15 @@ KAHOOT_SAYI = 10
 # Fettah'ın Kahoot hesabındaki hazır Kahoot'lar (oturum no: kimlik). Boş oturumda "Kahoot'u başlat" bağlantısız kalır.
 KAHOOT_ADRES = "https://create.kahoot.it/creator/"
 KAHOOT = {
+    1: "03bf8029-5a78-4598-afad-a261155ed4b4",
+    2: "65ddd0ee-b5bd-42a7-9a83-205028c027f6",
+    3: "a45759e7-3025-4d29-a63e-874522e8b00d",
+    4: "c8cc61b8-c56e-43ff-8d81-eca703a736bc",
+    5: "5d9385c6-156d-4565-9333-961bc682875c",
+    6: "e8d75475-5f51-48ed-b0b6-8df98c703a66",
+    7: "3f3a1b49-47b5-430d-8710-e8dfe4759b7f",
+    8: "338d6b19-7292-47b4-a86a-9b094edb4b04",
+    9: "04aac383-e647-4f80-876c-9f873e023f77",
     17: "a0e433e1-8bfa-4976-849d-da2280065177",
     18: "b52d5b89-41c4-423b-b501-462fdef2b2dc",
     19: "893e1303-bd8b-4bdc-a629-0f06326077a6",

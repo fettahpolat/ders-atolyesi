@@ -316,7 +316,7 @@ def _yz_sessions():
              "question": "Makineden istediğin resmi almak için ne yapmalısın?",
              "closing": "Son söz: makine tarife bakar. Tarif senin, resme dikkatli bakmak da senin işin."},
         ],
-        "kahoot": {"title": "Oturum 13 - Yapay Zekâ ile Resim Üretme", "count": 20},
+        "kahoot": {"title": "Oturum 13 - Yapay Zekâ ile Resim Üretme", "count": 20, "url": "https://create.kahoot.it/creator/cc234573-e6aa-4251-b5a7-0cca9403b854"},
         "video": "assets/dijital-13-video.mp4",
         "video_note": "45 saniye, sessiz, altyazılı. Altyazıları sen ya da gönüllü bir öğrenci sesli okur.",
         "yol": "Öğrenci fikrini açık ve ayrıntılı anlatmayı öğrenir. Bu, 2. yılda tasarım "

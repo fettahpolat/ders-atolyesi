@@ -1527,7 +1527,7 @@ def _ses17():
              "question": "Aldığın geri bildirimlerden hangisi seni en çok düşündürdü? Neden?",
              "closing": "Son söz: geri bildirim bir hediyedir."},
         ],
-        "kahoot": {"title": "Oturum 17 - Geri Bildirim Matrisi", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 17 - Geri Bildirim Matrisi", "count": 20, "url": "https://create.kahoot.it/creator/4b7fd445-5463-4197-ad7c-4f55434cabf4"},
         "video": "assets/tasarim-17-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -1835,7 +1835,7 @@ def _ses18():
              "question": "Bugün yaptığın bir hatadan ne öğrendin?",
              "closing": "Son söz: hata benim dostumdur."},
         ],
-        "kahoot": {"title": "Oturum 18 - Hata Benim Dostumdur", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 18 - Hata Benim Dostumdur", "count": 20, "url": "https://create.kahoot.it/creator/66421606-41c4-479c-ae94-0171fa7cf7f9"},
         "video": "assets/tasarim-18-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -2128,7 +2128,7 @@ def _ses19():
              "question": "Bugün tasarımını hangi sürümde en çok geliştirdin? Neden?",
              "closing": "Son söz: her sürüm bir adımdır."},
         ],
-        "kahoot": {"title": "Oturum 19 - Ürünü Geliştirmek (İterasyon)", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 19 - Ürünü Geliştirmek (İterasyon)", "count": 20, "url": "https://create.kahoot.it/creator/28c874ba-b942-4477-bbe6-968f8242cff8"},
         "video": "assets/tasarim-19-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -2426,7 +2426,7 @@ def _ses20():
              "question": "Ürününün ikinci neslinde en çok hangi değişiklikten memnunsun? Neden?",
              "closing": "Son söz: bitirmeden önce bir kez daha bak."},
         ],
-        "kahoot": {"title": "Oturum 20 - İkinci Nesil Prototip", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 20 - İkinci Nesil Prototip", "count": 20, "url": "https://create.kahoot.it/creator/f987c8e9-0d03-4143-89fe-7eba9ea1171e"},
         "video": "assets/tasarim-20-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -2767,7 +2767,7 @@ def _ses21():
              "question": "Okulunda ya da mahallende herkes için değiştirmek istediğin bir yer var mı? Ne yapardın?",
              "closing": "Son söz: herkes için tasarla."},
         ],
-        "kahoot": {"title": "Oturum 21 - Engelsiz Yaşam ve Evrensel Tasarım", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 21 - Engelsiz Yaşam ve Evrensel Tasarım", "count": 20, "url": "https://create.kahoot.it/creator/fb943757-4757-4f4d-838f-972f62909457"},
         "video": "assets/tasarim-21-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -3059,7 +3059,7 @@ def _ses22():
              "question": "Evinde ya da okulunda çevre dostu olmayan bir eşya düşün. Sen olsan onu nasıl tasarlardın?",
              "closing": "Son söz: az kullan, tamir et, uzun kullan."},
         ],
-        "kahoot": {"title": "Oturum 22 - Çevre Dostu Tasarım", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 22 - Çevre Dostu Tasarım", "count": 20, "url": "https://create.kahoot.it/creator/87dee83e-2a49-4b5a-ad38-d5a60365c114"},
         "video": "assets/tasarim-22-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -3342,7 +3342,7 @@ def _ses23():
              "question": "Okul yolunda değiştirmek istediğin bir yer var mı? Ne yapardın?",
              "closing": "Son söz: çocuklar için güvenli sokak, herkes için güvenlidir."},
         ],
-        "kahoot": {"title": "Oturum 23 - Çocuk Dostu Şehir", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 23 - Çocuk Dostu Şehir", "count": 20, "url": "https://create.kahoot.it/creator/e7fddf74-030f-4cd7-9b56-3731dcc7a959"},
         "video": "assets/tasarim-23-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -3639,7 +3639,7 @@ def _ses24():
              "question": "Geleceğin okulunda olmasını en çok istediğin şey ne? Hangi ihtiyacını karşılar?",
              "closing": "Son söz: hayal et, nedenini sor, tasarla."},
         ],
-        "kahoot": {"title": "Oturum 24 - Geleceğin Okulu", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 24 - Geleceğin Okulu", "count": 20, "url": "https://create.kahoot.it/creator/b5b142c3-6b6a-4d52-89e7-827b5081abb4"},
         "video": "assets/tasarim-24-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -3934,7 +3934,7 @@ def _ses25():
              "question": "Küçükçekmece için bir şey tasarlayabilsen ne olurdu? Kimin işine yarardı?",
              "closing": "Son söz: mahallemi en iyi ben tanırım."},
         ],
-        "kahoot": {"title": "Oturum 25 - Küçükçekmece İçin Tasarım", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 25 - Küçükçekmece İçin Tasarım", "count": 20, "url": "https://create.kahoot.it/creator/ba4868f7-e82b-4181-884d-7d09f4b91375"},
         "video": "assets/tasarim-25-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -4267,7 +4267,7 @@ def _ses26():
              "question": "Seçtiğin sorunu neden önemli buluyorsun? Çözülürse kimin işi kolaylaşır?",
              "closing": "Son söz: İyi tanımlanmış bir sorun, yarısı çözülmüş bir sorundur."},
         ],
-        "kahoot": {"title": "Oturum 26 - Proje Seçimi ve Problem Tanımı", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 26 - Proje Seçimi ve Problem Tanımı", "count": 20, "url": "https://create.kahoot.it/creator/f8b6ed47-e2cc-4757-8777-15ba5ca7d8aa"},
         "video": "assets/tasarim-26-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -4603,7 +4603,7 @@ def _ses27():
              "question": "Görüşmede seni en çok şaşırtan cevap hangisiydi? Tasarımını nasıl değiştirebilir?",
              "closing": "Son söz: Önce kullanıcıyı dinle, sonra tasarla."},
         ],
-        "kahoot": {"title": "Oturum 27 - Kullanıcı Araştırması ve Empati Haritası", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 27 - Kullanıcı Araştırması ve Empati Haritası", "count": 20, "url": "https://create.kahoot.it/creator/e19c02a9-3644-4b2d-bf60-fda7a6e745ca"},
         "video": "assets/tasarim-27-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -4924,7 +4924,7 @@ def _ses28():
              "question": "Hangi fikri seçtin, neden? Seçmediğin bir fikrin en güzel yanı neydi?",
              "closing": "Son söz: Çok fikir üret, sonra en iyisini seç."},
         ],
-        "kahoot": {"title": "Oturum 28 - Çözüm Fikri ve Eskizler", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 28 - Çözüm Fikri ve Eskizler", "count": 20, "url": "https://create.kahoot.it/creator/63277829-1855-4d6e-9ae3-7b16aa300c59"},
         "video": "assets/tasarim-28-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -5296,7 +5296,7 @@ def _ses29():
              "question": "Prototipini kurarken seni en çok ne zorladı? Nasıl çözdün?",
              "closing": "Son söz: Önce gövde, sonra ayrıntı."},
         ],
-        "kahoot": {"title": "Oturum 29 - Prototip: Gövde ve İskelet", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 29 - Prototip: Gövde ve İskelet", "count": 20, "url": "https://create.kahoot.it/creator/6df9ca75-743d-4bd0-b7ce-271db97a0e7e"},
         "video": "assets/tasarim-29-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -5573,7 +5573,7 @@ def _ses30():
              "question": "Prototipine eklediğin en önemli ayrıntı hangisi? Kullanıcının işini nasıl kolaylaştırıyor?",
              "closing": "Son söz: Her parçanın bir işi olsun."},
         ],
-        "kahoot": {"title": "Oturum 30 - Prototip: Detaylar ve İşlevsellik", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 30 - Prototip: Detaylar ve İşlevsellik", "count": 20, "url": "https://create.kahoot.it/creator/5efa2a65-02d0-42da-a52c-88e8bf49b291"},
         "video": "assets/tasarim-30-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -5878,7 +5878,7 @@ def _ses31():
              "question": "Testte seni en çok şaşırtan sonuç neydi? Prototipinde neyi değiştireceksin?",
              "closing": "Son söz: Tahmin etme, test et."},
         ],
-        "kahoot": {"title": "Oturum 31 - Test Etme ve Geri Bildirim", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 31 - Test Etme ve Geri Bildirim", "count": 20, "url": "https://create.kahoot.it/creator/88c4a5d2-0be9-40d3-9d72-587706e092b6"},
         "video": "assets/tasarim-31-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -6184,7 +6184,7 @@ def _ses32():
              "question": "v1'den v2'ye en önemli değişiklik hangisiydi? Hangi testin sonucunu değiştirdi?",
              "closing": "Son söz: Değiştir, yeniden test et."},
         ],
-        "kahoot": {"title": "Oturum 32 - Tasarımı Geliştirme", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 32 - Tasarımı Geliştirme", "count": 20, "url": "https://create.kahoot.it/creator/2a0a4ed6-9b50-41bb-9428-96ec9975388e"},
         "video": "assets/tasarim-32-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -6490,7 +6490,7 @@ def _ses33():
              "question": "Sunumunda en çok neyi göstermek istiyorsun? Neden?",
              "closing": "Son söz: Sunum, projenin hikâyesidir."},
         ],
-        "kahoot": {"title": "Oturum 33 - Sunum Hazırlıkları", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 33 - Sunum Hazırlıkları", "count": 20, "url": "https://create.kahoot.it/creator/e9f1af05-2cd3-4b53-a474-4740f73d0ffe"},
         "video": "assets/tasarim-33-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -6859,7 +6859,7 @@ def _ses34():
              "question": "Bu projede en çok neyi öğrendin? Gelecek yıl hangi sorunu çözmek istersin?",
              "closing": "Son söz: Tasarımcı dinler, dener, geliştirir."},
         ],
-        "kahoot": {"title": "Oturum 34 - Tasarım Fuarı ve Portfolyo", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 34 - Tasarım Fuarı ve Portfolyo", "count": 20, "url": "https://create.kahoot.it/creator/a21c7af0-d1ba-4f6a-91f9-4998ff47195d"},
         "video": "assets/tasarim-34-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -7220,7 +7220,7 @@ def _ses01():
              "question": "Evinde her gün kullandığın bir eşya hangi sorunu çözüyor?",
              "closing": "Son söz: Etrafındaki her eşya, bir sorunun çözümüdür."},
         ],
-        "kahoot": {"title": "Oturum 1 - Tasarım Nedir?", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 1 - Tasarım Nedir?", "count": 20, "url": "https://create.kahoot.it/creator/379507dd-5bdf-44c0-8591-3a4685bd7e60"},
         "video": "assets/tasarim-1-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -7501,7 +7501,7 @@ def _ses02():
              "question": "Evinde güzel ama kullanışsız bir eşya var mı? Onu nasıl düzeltirdin?",
              "closing": "Son söz: İyi tasarım kendini anlatır."},
         ],
-        "kahoot": {"title": "Oturum 2 - İyi Tasarım Nedir?", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 2 - İyi Tasarım Nedir?", "count": 20, "url": "https://create.kahoot.it/creator/1fb54309-39c8-4ec9-86fc-3cd385062746"},
         "video": "assets/tasarim-2-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -7734,7 +7734,7 @@ def _ses03():
              "question": "Okula gelirken yolda fark ettiğin bir problem var mı? Kimi zorluyor?",
              "closing": "Son söz: Problemi fark eden, çözümün yarısını bulmuştur."},
         ],
-        "kahoot": {"title": "Oturum 3 - Problemi Fark Etmek", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 3 - Problemi Fark Etmek", "count": 20, "url": "https://create.kahoot.it/creator/4c95a7b1-afa0-4be2-8c30-1179eee068dc"},
         "video": "assets/tasarim-3-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -7970,7 +7970,7 @@ def _ses04():
              "question": "Ailende ya da çevrende hangi kişinin yerine bir gün geçmek isterdin? Neyi anlamak için?",
              "closing": "Son söz: Önce anla, sonra tasarla."},
         ],
-        "kahoot": {"title": "Oturum 4 - Empati Kurmak", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 4 - Empati Kurmak", "count": 20, "url": "https://create.kahoot.it/creator/6e93daf1-47ff-4c24-aebe-321e0c740ce2"},
         "video": "assets/tasarim-4-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -8262,7 +8262,7 @@ def _ses05():
              "question": "Bugün söylenen fikirlerden hangisi seni en çok şaşırttı? Neden?",
              "closing": "Son söz: İyi bir fikir bulmanın yolu, çok fikir bulmaktır."},
         ],
-        "kahoot": {"title": "Oturum 5 - Beyin Fırtınası", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 5 - Beyin Fırtınası", "count": 20, "url": "https://create.kahoot.it/creator/b92b18ba-904f-4e4f-948b-8383d0ef4548"},
         "video": "assets/tasarim-5-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -8543,7 +8543,7 @@ def _ses06():
              "question": "Evdeki hangi eşyayı S, C ya da A ile değiştirmek isterdin? Nasıl?",
              "closing": "Son söz: Yeni fikirler bazen eski şeylerin içinde saklıdır."},
         ],
-        "kahoot": {"title": "Oturum 6 - SCAMPER", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 6 - SCAMPER", "count": 20, "url": "https://create.kahoot.it/creator/2004a42a-abc9-4680-9335-7061dd96ea63"},
         "video": "assets/tasarim-6-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -8804,7 +8804,7 @@ def _ses07():
              "question": "Bu hafta yaşadığın bir problem için üç farklı çözüm yaz.",
              "closing": "Son söz: İlk çözüm, son çözüm değildir."},
         ],
-        "kahoot": {"title": "Oturum 7 - Birden Fazla Çözüm", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 7 - Birden Fazla Çözüm", "count": 20, "url": "https://create.kahoot.it/creator/66d9289e-f219-44f7-ae37-25851bc8f3bd"},
         "video": "assets/tasarim-7-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -9064,7 +9064,7 @@ def _ses08():
              "question": "Bu hafta verdiğin bir kararı düşün. Hangi ölçütlere bakmıştın?",
              "closing": "Son söz: Seçerken beğeniye değil, ölçüte bak."},
         ],
-        "kahoot": {"title": "Oturum 8 - Fikir Seçmek", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 8 - Fikir Seçmek", "count": 20, "url": "https://create.kahoot.it/creator/bc9e1ab8-5bc3-4c7f-9e8a-09bd4bb6ca6f"},
         "video": "assets/tasarim-8-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),
@@ -9316,7 +9316,7 @@ def _ses09():
              "question": "Eskiz çizmek fikrini anlatmana nasıl yardım etti?",
              "closing": "Son söz: İyi bir eskiz bin kelimeye bedeldir."},
         ],
-        "kahoot": {"title": "Oturum 9 - Eskiz", "count": 20, "url": ""},
+        "kahoot": {"title": "Oturum 9 - Eskiz", "count": 20, "url": "https://create.kahoot.it/creator/9cba1242-b327-412e-88f4-8a727a6abee2"},
         "video": "assets/tasarim-9-video.mp4",
         "video_note": ("45 saniye, sessiz, altyazılı. Altyazıları sen ya da "
                        "gönüllü bir öğrenci sesli okur."),

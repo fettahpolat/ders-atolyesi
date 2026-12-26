@@ -2579,9 +2579,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 - Tasarım 1-9 ve 13 sonrası (şimdilik 1-9, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-9 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
-  Kahoot bağlantıları 13-16'da dolu (2026-12-26, Fettah'ın Kahoot hesabında oluşturuldu, `tasarim_data.py`); 1-9 ve 17-34 boş
-  (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Dijital 11-12 ve 14-34'te de dolu (14-16 `dijital_yz_data.py`,
-  17-34 `dd_kur.py` içindeki `KAHOOT`); Dijital 1-10 ve 13 boş. Durumları
+  Kahoot bağlantıları 1-34'ün hepsinde dolu (2026-12-26, Fettah'ın Kahoot hesabında oluşturuldu; 10 `data.py`, ötekiler
+  `tasarim_data.py`). Dijital 1-34 de dolu (10-12 `data.py`, 13-16 `dijital_yz_data.py`, 1-9 ve 17-34 `dd_kur.py` içindeki `KAHOOT`). Durumları
   "sırada"; Fettah panelden Hazır yapar.
 
 - Konu kontrolü ileride `oturumlar` dışındaki yeni dersler
@@ -2631,6 +2630,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Dijital Dünya 1-10 ve 13, Tasarım 1-10 ve 17-34: 39 Kahoot, Fettah'ın Kahoot hesabında oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). İki derste bağlantısız oturum kalmadı. Gerçek öğretmen girişiyle açılması denenmedi.
 - **2026-12-26** · Herkese açık ders (mBot) öğretmenin sol menüsünde, panelinde ve Derslerim sayfasında da görünür; Derslerim yalnız şubesi olan dersi listelediği için çıkmıyordu (Fettah bildirdi; 6.49, SQL yok).
 - **2026-12-26** · mBot dersi: bloklar gerçek mBlock görüntüsü, 52 `.mblock` dosyası iner, mBlock sitenin içinde açılır; her oturuma hatırla, tahmin et, hatayı bul ve
   değerlendirme eklendi; ders bütün kurumların öğretmen ve öğrencilerine açık (Fettah'ın isteği; 6.49, 6.53, SQL yok). Gerçek robotta denenmedi.
