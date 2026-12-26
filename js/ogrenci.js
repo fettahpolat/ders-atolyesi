@@ -440,7 +440,8 @@
     }
     function arkListeGetir(sessiz) {
       if (!S.token || S.gorunum) return Promise.resolve();
-      return rpc('ogr_arkadaslar', { p_token: S.token }).then(function (r) {
+      return Promise.all([rpc('ogr_arkadaslar', { p_token: S.token }), GRUP.getir()]).then(function (iki) {
+        var r = iki[0];
         if (r.error) {
           if (r.error.code === 'PGRST202' || /Could not find the function/i.test(r.error.message || '')) { S.ark.yok = true; S.ark.yuklendi = true; if (!sessiz) ciz(); return; }
           throw r.error;
@@ -448,7 +449,7 @@
         var d = r.data || {};
         S.ark.neden = d.neden || ''; S.ark.ses = !!d.ses; S.ark.arama = !!d.arama;
         var acikti = S.ark.acik; S.ark.acik = d.acik !== false; S.ark.liste = d.arkadaslar || []; S.ark.yuklendi = true;
-        S.ark.okunmamis = S.ark.liste.reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0);
+        S.ark.okunmamis = S.ark.liste.reduce(function (t, x) { return t + (x.okunmamis || 0); }, 0) + GRUP.okunmamis();
         /* Öğretmen sohbeti açtı/kapattıysa yazma alanı da yenilensin */
         if (!sessiz || (acikti !== S.ark.acik && S.sekme === 'arkadas')) ciz(); else { arkUstCiz(); var sl = document.getElementById('ark-sol'); if (sl) sl.innerHTML = arkSolHtml(); arkRozet(); }
       }).catch(function (er) { if (!sessiz) { S.ark.hata = hataMetni(er); S.ark.yuklendi = true; ciz(); } });
@@ -471,14 +472,14 @@
       rpc('ogr_arkadas_okunmamis', { p_token: S.token }).then(function (r) { if (!r.error) { S.ark.okunmamis = r.data || 0; arkRozet(); } }, function () {});
     }
     function arkSolHtml() {
-      if (!S.ark.liste.length) return '<p class="pbos">Sınıfında başka öğrenci yok.</p>';
+      if (!S.ark.liste.length) return GRUP.sol() + '<p class="pbos">Sınıfında başka öğrenci yok.</p>';
       var say = S.ark.liste.filter(function (x) { return x.cevrimici; }).length;
       var l = S.ark.liste.slice().sort(function (a, b) {
         if (!!b.okunmamis !== !!a.okunmamis) return b.okunmamis ? 1 : -1;
         if (!!b.cevrimici !== !!a.cevrimici) return b.cevrimici ? 1 : -1;
         return 0;
       });
-      return '<p class="cv-ozet"><span class="cv-nokta on"></span> ' + (say ? say + ' arkadaşın şu an sitede' : 'Şu an sitede başka arkadaşın yok') + '</p>' + l.map(function (x) {
+      return GRUP.sol() + '<p class="cv-ozet"><span class="cv-nokta on"></span> ' + (say ? say + ' arkadaşın şu an sitede' : 'Şu an sitede başka arkadaşın yok') + '</p>' + l.map(function (x) {
         return '<button type="button" class="msj-kisi' + (x.id === S.ark.sec ? ' on' : '') + '" data-a="ark-sec" data-id="' + x.id + '">' +
           '<b><span class="cv-nokta' + (x.cevrimici ? ' on' : '') + '" title="' + (x.cevrimici ? 'Şu an sitede' : 'Sitede değil') + '"></span>' + hx(x.ad) + '</b>' +
           (x.okunmamis ? ' <span class="msj-say">' + x.okunmamis + '</span>' : '') +
@@ -506,6 +507,9 @@
       var e = document.getElementById('ark-ust'); if (e) e.innerHTML = arkUstHtml();
       e = document.getElementById('ark-kayit'); if (e) e.hidden = !S.ark.ses;
     }
+    /* Sohbet grupları (63, js/grup.js): aynı sekmede; grup açıkken sağ tarafı o çizer */
+    var GRUP = daGrup({ rpc: rpc, token: function () { return S.token; }, arkadaslar: function () { return S.ark.liste; }, acik: function () { return S.ark.acik; },
+      hata: function (t) { S.ark.hata = t; }, ciz: ciz, zaman: msjZaman });
     var ARAMA = daArama({ rpc: rpc, token: function () { return S.gorunum || !S.profil ? '' : S.token; }, acik: function () { return S.ark.arama; } });
     function sekmeArkadas() {
       if (!S.ark.yuklendi) { setTimeout(function () { arkListeGetir(false); }, 0); return '<section class="pkart"><p class="pbos">Sınıf arkadaşların yükleniyor…</p></section>'; }
@@ -515,8 +519,8 @@
         '<div class="pbas"><h2 style="margin:0">' + daSg('ekip') + 'Sınıf Arkadaşlarım</h2><span style="flex:1"></span><button class="btn" type="button" data-a="ark-yenile">↻ Yenile</button></div>' +
         '<p class="note" style="margin:4px 0 10px">Yalnız kendi sınıfındaki arkadaşlarına yazabilirsin. <b>Bu mesajları zümre başkanı denetleyebilir.</b> Kaba sözler, bağlantılar ve telefon numaraları gönderilmez; kaba söz yazmayı sürdürenin sohbeti kapanır. Seni üzen bir mesajı öğretmenine bildir.</p>' +
         (S.ark.hata ? '<p class="hmsg hata">' + hx(S.ark.hata) + '</p>' : '') +
-        '<div class="msj-ogt' + (kisi ? ' sohbet-acik' : '') + '"><div class="msj-sol" id="ark-sol">' + arkSolHtml() + '</div>' +
-        '<div class="msj-sag">' + (kisi
+        '<div class="msj-ogt' + (kisi || GRUP.acik() ? ' sohbet-acik' : '') + '"><div class="msj-sol" id="ark-sol">' + arkSolHtml() + '</div>' +
+        '<div class="msj-sag">' + (GRUP.acik() ? GRUP.sag() : kisi
           ? '<div class="pbas"><button class="btn msj-geri" type="button" data-a="ark-geri">← Liste</button><b>' + hx(kisi.ad) + '</b>' +
             '<span class="ark-ust" id="ark-ust">' + arkUstHtml() + '</span></div>' +
             '<div class="msj-liste" id="ark-liste">' + arkKonusmaHtml() + '</div>' +
@@ -524,7 +528,7 @@
               ? '<form id="ark-form" class="msj-form"><textarea id="ark-metin" maxlength="1000" rows="2" placeholder="Mesajını yaz…">' + hx(S.ark.taslak) + '</textarea>' +
                 '<div class="msj-alt"><button class="btn" type="button" id="ark-kayit" data-a="ark-kayit"' + (S.ark.ses ? '' : ' hidden') + '>' + daSg('mikrofon') + 'Sesli mesaj</button><span style="flex:1"></span><button class="btn primary" type="submit"' + (S.ark.gonderiyor ? ' disabled' : '') + '>' + (S.ark.gonderiyor ? 'Gönderiliyor…' : 'Gönder ➤') + '</button></div></form>'
               : '<p class="hmsg hata">' + hx(S.ark.neden || 'Arkadaşlarla mesajlaşma şu an kapalı.') + '</p>')
-          : '<p class="pbos" style="margin:30px 0;text-align:center">Soldan bir arkadaşını seç.</p>') + '</div></div>' +
+          : '<p class="pbos" style="margin:30px 0;text-align:center">Soldan bir arkadaşını ya da grubunu seç.</p>') + '</div></div>' +
         '<p class="kvkk" style="margin-top:10px">Kibar ol. Kimseyle alay etme, adres, telefon ya da şifre gibi kişisel bilgileri yazma. Rahatsız olduğun bir mesaj gelirse öğretmenine söyle.</p>' +
       '</section>';
     }
@@ -594,7 +598,7 @@
     setInterval(function () {
       if (!S.profil || document.hidden) return;
       if (S.sekme === 'mesaj') mesajlariGetir(true); else okunmamisGetir();
-      if (S.sekme === 'arkadas') { if (S.ark.sec) arkKonusmaGetir(true); else arkListeGetir(true); } else arkOkunmamis();
+      if (S.sekme === 'arkadas') { if (GRUP.secili()) GRUP.konusma(true).then(function () { return arkListeGetir(true); }); else if (S.ark.sec) arkKonusmaGetir(true); else arkListeGetir(true); } else arkOkunmamis();
     }, 20000);
 
     function sekmeMesaj(P) {
@@ -1533,6 +1537,8 @@
           ciz(); var el = document.getElementById('msj-liste'); if (el) el.scrollTop = el.scrollHeight;
           var ta = document.getElementById('msj-metin'); if (ta) ta.focus();
         }).catch(function (er) { S.msj.gonderiyor = false; S.msj.hata = hataMetni(er); ciz(); });
+      } else if (/^grp-/.test(f.id)) {
+        e.preventDefault(); GRUP.gonder(f);
       } else if (f.id === 'ark-form') {
         e.preventDefault();
         var am = (document.getElementById('ark-metin').value || '').trim();
@@ -1681,15 +1687,17 @@
         if (S.sekme === 'odev') { S.odev.yuklendi = false; }
         S.pinGor = false;
         if (S.sekme === 'profil' && !S.prof) profilimGetir();
-        if (S.sekme === 'arkadas') { S.ark.yuklendi = false; S.ark.hata = ''; }
+        if (S.sekme === 'arkadas') { GRUP.kapat(); S.ark.yuklendi = false; S.ark.hata = ''; }
         if (S.sekme === 'dersler') { S.konuG.yuklendi = false; S.konuG.hata = ''; }
         ciz();
         if (S.sekme === 'projeler' || S.sekme === 'scratch') { S.ortD.acik = ''; S.ortD.hata = null; ortakTazele(); }
         if (b.dataset.kaydir) { var ps = document.querySelector('.psekme'); if (ps && ps.scrollIntoView) ps.scrollIntoView({ block: 'start' }); }
       } else if (a === 'msj-yenile') {
         mesajlariGetir(false);
+      } else if (/^grp-/.test(a)) {
+        S.ark.sec = ''; GRUP.tikla(a, b);
       } else if (a === 'ark-sec') {
-        S.ark.sec = b.dataset.id; S.ark.konusma = []; S.ark.taslak = ''; S.ark.hata = ''; arkKonusmaGetir(false);
+        GRUP.kapat(); S.ark.sec = b.dataset.id; S.ark.konusma = []; S.ark.taslak = ''; S.ark.hata = ''; arkKonusmaGetir(false);
       } else if (a === 'ark-ara') {
         var ak = S.ark.liste.find(function (x) { return x.id === S.ark.sec; }); if (ak) ARAMA.ara(ak.id, ak.ad);
       } else if (a === 'ark-kayit') {
@@ -1722,7 +1730,7 @@
         S.ark.sec = ''; ciz();
       } else if (a === 'ark-yenile') {
         S.ark.hata = '';
-        if (S.ark.sec) arkKonusmaGetir(false); else arkListeGetir(false);
+        if (GRUP.secili()) GRUP.konusma(false); else if (S.ark.sec) arkKonusmaGetir(false); else arkListeGetir(false);
       } else if (a === 'msj-dosya-kaldir') {
         S.msj.dosya = null; S.msj.b64 = ''; ciz();
       } else if (a === 'msj-indir') {
