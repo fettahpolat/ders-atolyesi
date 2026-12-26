@@ -9,6 +9,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Önizleme kilidi**: başka rolü önizlerken düğmeler kapanır. Yalnız gezinme yapan yeni düğme `onizKilit` istisnasına eklenir (`js/sinif.js`).
 - **Açılır menü** `position:fixed` ile konumlanır; sol menünün altına girmesin diye `menuKonumla` kullanılır.
 - **Kayıt, grup, devam, sınav sayısı** başka sayfada gerekiyorsa `js/idari.js` `daIdariOzet` kullanılır; hesap yeniden yazılmaz. Öğretmenlerin çoğunun site hesabı yoktur: `idari_gruplar` bütün zümreyi, `subeler` yalnız siteyi kullananları gösterir. Ekranda hangisi olduğu yazılır.
+- **Panelden eklenen ders** (`ozel…`) `DA_DERS_KURUM`'da yoktur, türü yalnız veritabanındadır. Ders listeleyen yeni yerde `daDersAcik` kullan ve listeyi `daKurumGetir` bittikten sonra çiz; denemeye bu dersi de ekle (`kisiler.sql`'de yoktur).
 - **Boş durum**: onay bekleyen kişiye "kurumunu seç" denmesi gibi yanlış yönlendirmeler çıkıyor. "Yok", "bekliyor" ve "yetkin yok" durumlarını ayrı yaz.
 - **Öğrenci okumayan yeni personel sayfası**: `yrTemel(...).basla(is, true)` girişi, onay durumunu ve mesajı hazır verir (`js/egitim.js` örnek).
 

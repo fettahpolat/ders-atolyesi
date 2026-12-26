@@ -2201,7 +2201,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 **Ders ayrımı.** Dersin kurum türü `dersler.kurum_turu` (`bilgi_evi`, `cocuk_universitesi`, boş = ikisinde de). 53 canlı değilken ekran `DA_DERS_KURUM`'a bakar.
 - **Öğretmen**: yalnız ders verdiği kurum türünün derslerini görür. İki kurumda da çalışan ikisini görür; sol menüde bir kurum seçince listeler o kuruma iner, sayfa kilidi bütün kurumlarına bakar. Kurumu onaylanmamış öğretmen ders görmez.
 - **Yönetim rolleri** (zümre başkanı, koordinatör, kurum yöneticisi, şef, geliştirici) hepsini görür. **Öğrenci** yalnız kendi dersini (6.0).
-- Ortak kural `daDersAcik(K, ders, secili)`. Uyan yerler: ana sayfa ve ders sayfası (`daMufredatKapisi`), oturum/tahta/adım/atölye sayfaları ve dersin yardımcı araçları (`daDersKilidi`, `DA_DERS_ARAC`), panelde ders seçimi, Derslerim'de şube alma, Müfredat, Oyun atölyesi, Öğretmen notları, Sınıf defteri.
+- Ortak kural `daDersAcik(K, ders, secili)`. Uyan yerler: ana sayfa (panelden eklenen ders kartları dahil) ve ders sayfası (`daMufredatKapisi`, `daOzelKartlar`), oturum/tahta/adım/atölye sayfaları ve dersin yardımcı araçları (`daDersKilidi`, `DA_DERS_ARAC`), `ders.html`, panelde "Derslerim" ve ders seçimi, Derslerim'de şube alma, Müfredat ("Eklediğimiz dersler" dahil), Ek etkinlikler, Oyun atölyesi, Öğretmen notları, Sınıf defteri, Blok Sözlüğü'nün üstteki yol bağlantısı (`daKirintiSuz`).
+- **Panelden eklenen dersin türü** (`ozel…`) derlemede bilinmez. `daKurumGetir` öğretmende `dersler.kod, kurum_turu` okuyup `DA_DERS_TUR`'a yazar; orada olmayan `ozel…` ders öğretmene kapalıdır (`ders_oku` başka kurumun dersini vermez).
 - Yeni bir ders aracı sayfası eklenirse `DA_DERS_ARAC`'a yazılır. Kitap, blok sözlüğü, Scratch ve oyunlar ortaktır.
 - Panelden eklenen dersin türü Müfredat'taki ders formunda seçilir (`ders_turu_ayarla`). Öbür türde şubesi olan dersin türü değişmez.
 - Veritabanı: `ders_oku`, `oturum_oku`, `modul_oku` girişli öğretmene öbür türü vermez; girişsiz istek (tanıtım sayfası, öğrenci `anon`) hepsini okur. Şube ya da kurum müfredatına yanlış türde ders yazılamaz (tetikleyici). **Sınır:** durağan sayfalar herkese açık dosyalardır; kilit yalnız ekrandadır.
@@ -2463,6 +2464,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Öğretmende panelden eklenen ders de kuruma göre süzülür: ana sayfa, panelde Derslerim, Müfredat, Ek etkinlikler, `ders.html`, Blok Sözlüğü yolu (Fettah'ın isteği; 6.38, SQL yok).
+  Yerelde bütün SQL'ler ve taklit tarayıcıyla denendi (yalnız ÇÜ, yalnız Bilgi Evi, iki kurumlu öğretmen, öğretmen rolündeki başkan); zümre başkanı, öğrenci ve ziyaretçi ekranı değişmedi. Gerçek tarayıcıda denenmedi.
 - **2026-12-25** · Canlı ders: öğretmenin tahtası öğrencilerin ekranında tam ekran açılır ve birlikte ilerler (Fettah'ın isteği; 6.47, SQL 60). Panelden eklenen
   derslerin tahta kapağında başlık beyaz üstüne beyaz çıkıyordu, düzeldi.
 - **2026-12-25** · Ek etkinlikler: okuldanogrendim.com.tr'nin 19 modülündeki 51 ders sadeleştirilip 65 etkinlik olarak oturumlara yerleşti (6.46, SQL yok).

@@ -378,7 +378,7 @@ function initMufredat() {
   }
 
   /* ------------------------------------------------------------ yeni ders ve konuları (48) */
-  function eklenen() { return (S.Y && S.Y.dersler) || []; }
+  function eklenen() { return ((S.Y && S.Y.dersler) || []).filter(function (d) { return daDersAcik(S.KS, S.tur ? { kod: d.kod, kurum_turu: yTur(d.id) } : d, true); }); } // öğretmende seçili kurumun dersleri (6.38)
   function yDurum(d) { return d.arsiv ? 'Arşivde' : d.aktif ? 'Yayında' : 'Taslak'; }
   function eklenenListesi() {
     var l = eklenen(); if (!l.length) return '';
