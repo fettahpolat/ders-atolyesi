@@ -9,7 +9,7 @@ function initPolatcraft() {
   var kok = document.getElementById('pc'), yuk = document.getElementById('pc-yuk'), YER = 'da_pc_yerel_', S = { kim: 'ziyaretci', sb: null, tok: '', durum: null, ogt: null, hata: '', yok: false };
   var ISARET = ['', '👋 Selam!', '⭐ Süper oldu!', '🆘 Yardım eder misin?', '📍 Buraya gelin!', '💛 Teşekkürler', '😄 Çok güldüm'];
   var AYAR = oku('da_pc_ayar') || {}, GOR = AYAR.gor || [Math.floor(Math.random() * 8), Math.floor(Math.random() * 7), 1 + Math.floor(Math.random() * 7), Math.floor(Math.random() * 7)];
-  var CUBUK = AYAR.cubuk || [4, 2, 16, 17, 19, 20, 54, 48, 31];
+  var CUBUK = AYAR.cubuk || [54, 16, 18, 17, 19, 20, 50, 48, 31];
   function oku(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function sakla(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function ayarSakla() { AYAR.gor = GOR; AYAR.cubuk = CUBUK; sakla('da_pc_ayar', AYAR); }
