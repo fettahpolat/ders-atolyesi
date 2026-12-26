@@ -5,7 +5,7 @@
    - daOrtakKutusu(p, ort, durum):  proje kartındaki / proje sayfasındaki ortaklık kutusu
    - daOrtakSec(ort, sec):          "Bu projeyi kiminle yaptın?" listesi (yükleme formu)
    - daOrtakSilme(p, ort):          silme isteğinin durumu {durum, benim, kim} ya da null (SQL 45)
-   - daOrtakIstekler():             mesajlar.html (#ortak-istek ve #silme-istek kutuları; js/ornek.js daIstekKutusu)
+   - daOrtakIstekler():             talepler.html (#ortak-istek ve #silme-istek kutuları; js/ornek.js daIstekKutusu)
    ort = ogr_ortaklarim çıktısı {gun, arkadaslar, projelerim, ortak}; SQL 37 yoksa null, hiçbir şey görünmez. */
 
 /* Tekrar çağrılabilir: önce eklenen ortak projeler ve konu sayaçları geri alınır. */
@@ -69,7 +69,7 @@ function daOrtaklikKutusu(p, ort, d) {
     '<button class="btn" type="button" data-a="ortak-kapat"' + kapali + '>Kapat</button></div>' + hata + '</div>';
 }
 
-function daOrtakIstekler() {
+function daOrtakIstekler(zil, olmadi) {
   daIstekKutusu({
     kutu: 'ortak-istek', liste: 'ogt_ortak_istekler', yanitla: 'ogt_ortak_yanitla',
     yanitArg: function (idler, evet) { return { p_idler: idler, p_onay: evet }; },
@@ -80,7 +80,7 @@ function daOrtakIstekler() {
     bag: function (x) { return { ad: 'Projeyi gör', href: 'sinif.html?sube=' + encodeURIComponent(x.sube_id) + '&sekme=portfolyo&ogr=' + encodeURIComponent(x.ogrenci_id) }; },
     ver: 'Onayla', hepsi: 'Hepsini onayla', kaldir: 'Onayı kaldır',
     verildi: function () { return 'Onaylandı'; }, yok: 'Onaylanmadı',
-    zil: function (n) { if (typeof daZilIstek === 'function') daZilIstek('ortak', n); }
+    olmadi: olmadi, zil: function (n) { zil('ortak', n); }
   });
   daIstekKutusu({
     kutu: 'silme-istek', liste: 'ogt_silme_istekler', yanitla: 'ogt_silme_yanitla',
@@ -92,6 +92,6 @@ function daOrtakIstekler() {
     bag: function (x) { return { ad: 'Projeyi gör', href: 'sinif.html?sube=' + encodeURIComponent(x.sube_id) + '&sekme=portfolyo&ogr=' + encodeURIComponent(x.ogrenci_id) }; },
     ver: 'İzin ver', hepsi: 'Hepsine izin ver', kaldir: 'İzni kaldır',
     verildi: function () { return 'İzin verildi, henüz silinmedi'; }, yok: 'İzin verilmedi',
-    zil: function (n) { if (typeof daZilIstek === 'function') daZilIstek('silme', n); }
+    olmadi: olmadi, zil: function (n) { zil('silme', n); }
   });
 }

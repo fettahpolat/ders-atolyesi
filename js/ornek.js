@@ -1,10 +1,10 @@
 /* Ders Atölyesi · Örnek Scratch dosyası (.sb2 / .sb3) indirme izni (SQL 36, docs/MIMARI.md 6.25)
-   Öğrenci konu sayfasındaki örnek dosyayı indirmek için öğretmeninden izin ister; öğretmen Öğrenci mesajları sayfasının
-   üstünden izin verir ya da reddeder. İzin konu başınadır: o konunun bütün örnek dosyaları birlikte açılır.
+   Öğrenci konu sayfasındaki örnek dosyayı indirmek için öğretmeninden izin ister; öğretmen Öğrenci talepleri sayfasından
+   (talepler.html, 6.54) izin verir ya da reddeder. İzin konu başınadır: o konunun bütün örnek dosyaları birlikte açılır.
    Kuralı veritabanı uygular; dosya öğrenciye yalnız ogr_ornek_indir ile, izin varsa gelir.
    - daOrnek():         konu sayfası ([data-ornek] düğmeleri, #ornek-durum kutusu)
    - daIstekKutusu(ayar): öğretmenin istek kutusu (bekleyenler, son yanıtlananlar); js/ortak.js de kullanır
-   - daOrnekIstekler(): mesajlar.html (#ornek-istek kutusu)
+   - daOrnekIstekler(): talepler.html (#ornek-istek kutusu)
    SQL 36 yoksa sayfa eskisi gibi kalır (dosya bağlantıları olduğu gibi çalışır). */
 function daOrnekYok(e) { return !!e && (e.code === 'PGRST202' || /Could not find the function/i.test(e.message || '')); }
 function daOrnekHata(e) {
@@ -126,9 +126,9 @@ function daOrnek() {
   }, 10000);
 }
 
-/* ---------- Öğretmen: istek kutusu (mesajlar.html üstü)
+/* ---------- Öğretmen: istek kutusu (talepler.html): yalnız sol menüde seçili kurumun öğrencileri (site.js daTalepSuz)
    ayar: kutu (öğe id'si), liste / yanitla (RPC adları), yanitArg(idler, evet) → RPC girdisi, baslik, not, alt(x) → satırın
-   küçük yazısı, isteğe bağlı kim(x) (kalın yazı) ve bag(x) → {ad, href}, ver / hepsi / kaldir (düğmeler), verildi(x) / yok (son yanıtlananların durumu), zil(bekleyen sayısı) */
+   küçük yazısı, isteğe bağlı kim(x) (kalın yazı) ve bag(x) → {ad, href}, ver / hepsi / kaldir (düğmeler), verildi(x) / yok (son yanıtlananların durumu), zil(bekleyen sayısı): sayı menüye ve sayfa başlığına gider, olmadi(): liste okunamadı */
 function daIstekKutusu(ayar) {
   var kok = document.getElementById(ayar.kutu); if (!kok) return;
   var V = { bekleyen: [], son: [] }, acik = false, mesgul = false, hata = '', son = '', dur = false;
@@ -168,15 +168,20 @@ function daIstekKutusu(ayar) {
   }
   function getir(zorla) {
     if (dur || (mesgul && !zorla) || !(window.DA && DA.hazir && DA.ben) || (DA.profil && DA.profil._oniz)) return Promise.resolve();
-    return daSupa().then(function (sb) { return sb.rpc(ayar.liste); }).then(function (r) {
-      if (r.error) { if (daOrnekYok(r.error)) dur = true; return; }
-      if (mesgul && !zorla) return;
-      var iz = JSON.stringify(r.data);
+    return daSupa().then(function (sb) {
+      return sb.rpc(ayar.liste).then(function (r) {
+        if (r.error && daOrnekYok(r.error)) { dur = true; ayar.zil(0); return null; }
+        if (r.error) throw r.error;
+        return Promise.all([daTalepSuz(sb, (r.data && r.data.bekleyen) || []), daTalepSuz(sb, (r.data && r.data.son) || [])]);
+      });
+    }).then(function (a) {
+      if (!a || (mesgul && !zorla)) return;
+      ayar.zil(a[0].length);
+      var iz = JSON.stringify(a);
       if (iz === son && !zorla) return;
-      son = iz; V = { bekleyen: (r.data && r.data.bekleyen) || [], son: (r.data && r.data.son) || [] };
+      son = iz; V = { bekleyen: a[0], son: a[1] };
       ciz();
-      ayar.zil(V.bekleyen.length);
-    }).catch(function () {});
+    }).catch(function () { if (!son && ayar.olmadi) ayar.olmadi(); });
   }
   kok.addEventListener('toggle', function (e) { if (e.target.classList.contains('oi-son')) acik = e.target.open; }, true);
   kok.addEventListener('click', function (e) {
@@ -192,7 +197,7 @@ function daIstekKutusu(ayar) {
 }
 
 /* Örnek dosya indirme izni istekleri (SQL 36) */
-function daOrnekIstekler() {
+function daOrnekIstekler(zil, olmadi) {
   daIstekKutusu({
     kutu: 'ornek-istek', liste: 'ogt_ornek_istekler', yanitla: 'ogt_ornek_yanitla',
     yanitArg: function (idler, evet) { return { p_idler: idler, p_izin: evet }; },
@@ -200,6 +205,6 @@ function daOrnekIstekler() {
     alt: function (x) { return x.no + '. hafta · ' + x.konu; },
     ver: 'İzin ver', hepsi: 'Hepsine izin ver', kaldir: 'İzni kaldır',
     verildi: function (x) { return x.indirme ? 'İzin verildi, indirdi' : 'İzin verildi'; }, yok: 'İzin yok',
-    zil: function (n) { if (typeof daZilIstek === 'function') daZilIstek('ornek', n); }
+    olmadi: olmadi, zil: function (n) { zil('ornek', n); }
   });
 }
