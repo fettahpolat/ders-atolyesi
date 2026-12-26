@@ -61,6 +61,9 @@ bash .claude/skills/ders-atolyesi/scripts/kur.sh kapat
 - `tarayici.js` siteyi gerçek tarayıcıda açar, Supabase isteklerini yerel veritabanına çevirir; canlıya gitmez. Komutları dosyanın başında.
 - Kendi deneme dosyanı depo dışına (scratchpad) yaz, `ornek.js`'i örnek al. Ekran görüntüleri `/tmp/da-deneme/resim`; açıp bak.
 - Dene: öğretmen, zümre başkanı, yetkisiz ya da başka zümreden kişi, öğrenci, ziyaretçi; boş liste; masaüstü ve telefon. SQL varsa dosyayı ikinci kez de çalıştır.
+- **PR'da kendiliğinden çalışır** (`.github/workflows/deneme.yml`, MIMARI 3.3). Bu ortamda tarayıcı yoksa (`chromium` indirilemiyorsa) taslak PR aç, sonucu oradan oku; kırmızıysa düzelt. PR'da "gerçek tarayıcıda denenmedi" yazmadan önce bu sonuca bak.
+- Yeni sayfa eklenince `scripts/duman.js` listesine de eklenir. İşleve özel deneme yine kendi betiğinle yapılır.
+- Giriş yapmadan çağrılan yeni bir işlev bilerek açıldıysa `bash .claude/skills/ders-atolyesi/scripts/kapi.sh yaz` ile listeye eklenir ve nedeni PR'da yazılır.
 - Komutlar yaklaşık bir dakikada bitsin; bağımsız denemeleri farklı `PORT` ile aynı anda çalıştır.
 
 ## Canlıya alma ("Canlıya al" denince)

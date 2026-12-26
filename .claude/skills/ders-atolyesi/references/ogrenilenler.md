@@ -27,6 +27,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Liste dönen işlevler (`returns setof/table`) tarayıcıya dizi gitmeli; `tarayici.js` bunu `proretset` ile anlar.
 - `tarayici.js` her sayfa açılışında `da_rol`'ü yeniden yazar; rol değişimi denenecekse değeri `sessionStorage`'da sakla.
 - Yetkili hesap paneli açınca katalog eşitlenir; ilk açılış yavaştır, 2,5 saniye bekle.
+- `addInitScript` sayfadaki bütün çerçevelerde çalışır. Scratch'in korumalı çerçevesinde `localStorage` yoktur; betik `origin==='null'` ise hiçbir şey yapmadan dönmeli, yoksa site bozukmuş gibi hata görünür.
+- GitHub'daki denemenin yazılı sonucu `gh api .../actions/jobs/NO/logs` ile okunur; ekran görüntüsü eki bazı ortamlarda indirilemez, sonucu yazıya dök.
 - `da_rol`'ü zümre yapmak için sayfa açılmadan `addInitScript` ile değerin `kod`'u `zumre` yapılır; menüde olmayan bağlantı çoğunlukla bundan eksiktir.
 - `window.print` ve pano denenirken `addInitScript` ile yerine kendi işlevini koy; baskıyı `page.pdf({ preferCSSPageSize: true })` ile gör.
 - Kimlik 09 (başka başkan) kurumsuz olduğundan sayfayı kurum seçme penceresi örter; tıklama denemesini 03 ile yap.

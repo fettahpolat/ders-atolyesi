@@ -10,7 +10,7 @@ const tip={};
 const lit=(v,t)=>v===null?'null':Array.isArray(v)&&/\[\]$/.test(t||'')?`array[${v.map(x=>lit(x)).join(',')}]::${t}`:typeof v==='object'?`'${JSON.stringify(v).replace(/'/g,"''")}'::jsonb`:typeof v==='string'?`'${v.replace(/'/g,"''")}'`:v;
 const H={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
 fs.mkdirSync(CIKTI,{recursive:true});
-(async()=>{const S0=setTimeout(()=>{console.log('SÜRE');process.exit()},+process.env.SURE||90000);
+(async()=>{const S0=setTimeout(()=>{console.log('SÜRE');process.exit(1)},+process.env.SURE||90000);
  const b=await chromium.launch(process.env.REALTIME&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}}:{});
  async function ac(rol,uid,vp){const c=await b.newContext({viewport:vp||{width:1280,height:900}}),p=await c.newPage();p.setDefaultTimeout(7000);
   p.on('pageerror',e=>console.log('SAYFA HATASI',e.message));p.on('dialog',d=>{console.log(' soru:',d.message().replace(/\n+/g,' / ').slice(0,140));d.accept(d.type()==='prompt'?process.env.CEVAP||'':undefined)});
@@ -26,10 +26,10 @@ fs.mkdirSync(CIKTI,{recursive:true});
    const d=JSON.parse(q.postData()||'{}');const kume=tip['#'+f]??=(await sql(`select bool_or(proretset) from pg_proc where proname='${f}'`))[1].trim();const [e,o]=await sql(`${pre}select ${kume==='t'?"coalesce(json_agg(x),'[]')":"coalesce(to_json(x),'null')"} from public.${f}(${Object.entries(d).map(([k,v])=>k+'=>'+lit(v,tip[f][k])).join(',')}) x`);
    if(e&&!/^function/.test(e))console.log('  RPC',f,e.slice(0,140));return e?ok({message:e},400):ok(o?JSON.parse(o):null)});
   if(uid){const jwt=['{"alg":"HS256","typ":"JWT"}',JSON.stringify({sub:uid,exp:4e9,role:'authenticated'}),'x'].map(x=>Buffer.from(x).toString('base64url')).join('.');
-   await c.addInitScript(([s,u,r])=>{localStorage.setItem(r,s);localStorage.setItem('da_rol',JSON.stringify({kisi:u,kod:'ogretmen',ad:'Öğretmen'}))},[JSON.stringify({access_token:jwt,refresh_token:'r',token_type:'bearer',expires_in:9e5,expires_at:4e9,user:{id:uid,email:'o@o.o',aud:'authenticated',app_metadata:{},user_metadata:{}}}),uid,'sb-'+REF+'-auth-token']);
-  }else if(rol)await c.addInitScript(n=>{localStorage.setItem('da_ogr_token','jeton'+n);localStorage.setItem('da_ogr_bas',String(Date.now()))},rol);
+   await c.addInitScript(([s,u,r])=>{if(origin==='null')return;localStorage.setItem(r,s);localStorage.setItem('da_rol',JSON.stringify({kisi:u,kod:'ogretmen',ad:'Öğretmen'}))},[JSON.stringify({access_token:jwt,refresh_token:'r',token_type:'bearer',expires_in:9e5,expires_at:4e9,user:{id:uid,email:'o@o.o',aud:'authenticated',app_metadata:{},user_metadata:{}}}),uid,'sb-'+REF+'-auth-token']);
+  }else if(rol)await c.addInitScript(n=>{if(origin==='null')return;localStorage.setItem('da_ogr_token','jeton'+n);localStorage.setItem('da_ogr_bas',String(Date.now()))},rol);
   return p}
  const git=async(p,y,ms)=>{await p.goto('http://localhost:'+(process.env.PORT||8175)+'/'+y);await p.waitForTimeout(ms||2200)},t=(p,x)=>p.waitForTimeout(x||1100),m=(p,x,n)=>p.$eval(x,e=>e.innerText.replace(/\s*\n+\s*/g,' / ')).then(s=>s.slice(0,n||400)).catch(()=>'-'),
   tas=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),foto=(p,n)=>p.screenshot({path:path.join(CIKTI,n+'.png'),fullPage:true});
  await require(path.resolve(process.argv[2]))({ac,git,t,m,tas,foto,sql});
- clearTimeout(S0);await b.close();process.exit()})().catch(e=>{console.log('KOPTU',e.message.slice(0,500));process.exit()});
+ clearTimeout(S0);await b.close();process.exit()})().catch(e=>{console.log('KOPTU',e.message.slice(0,500));process.exit(1)});

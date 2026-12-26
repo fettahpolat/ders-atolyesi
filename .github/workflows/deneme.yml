@@ -1,0 +1,74 @@
+# Otomatik deneme (docs/MIMARI.md, 3.3)
+# Her PR'da site uydurma verilerle kurulur ve gerçek tarayıcıda açılır. Canlı siteye ve canlı veritabanına bağlanmaz.
+# Yalnız depoyu okur; gizli anahtar kullanmaz, depoya yazmaz.
+name: Otomatik deneme
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deneme-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DUZENEK: .claude/skills/ders-atolyesi/scripts
+
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Site derleniyor mu, derlenmiş hâli depodakiyle aynı mı
+        run: |
+          (cd kaynak && DA_GIZLI=/tmp/gizli python3 build.py >/dev/null && cp -r out/* ..)
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Derlenmiş dosyalar kaynakla aynı değil. kaynak/ içinde build.py çalıştırılıp sonucu eklenmeli."
+            git status --short | head -30
+            exit 1
+          fi
+
+      - name: Veritabanı dosyaları baştan kuruluyor mu
+        run: bash "$DUZENEK/kur.sh"
+
+      - name: Yeni SQL dosyası ikinci kez de çalışıyor mu
+        if: github.event_name == 'pull_request'
+        run: |
+          git diff --name-only --diff-filter=AM HEAD^1 -- 'supabase/[0-9]*.sql' | while read -r f; do
+            echo "yeniden: $f"
+            psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$f" >/dev/null
+          done
+
+      - name: Giriş yapmadan ulaşılan yeni bir kapı var mı
+        run: bash "$DUZENEK/kapi.sh"
+
+      - name: Tarayıcıyı hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Sayfaları her rolle aç
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=900000 node "$DUZENEK/tarayici.js" "$DUZENEK/duman.js"
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekranlar
+          path: /tmp/da-deneme/resim
+          retention-days: 7
+          if-no-files-found: ignore
