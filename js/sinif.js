@@ -509,7 +509,7 @@ function initSinif() {
     if (oniz) h.push(onizBanner(oniz));
     h.push('<section class="pkart"><div class="pbas"><h1>Sınıflarım</h1><span style="flex:1"></span>' +
       '</div>' +
-      '<p class="kvkk"><b>Veli KVKK Onaylı Öğrenci Kaydı:</b> Ad-soyad, doğum tarihi/yaş, veli telefon numarası, ön bilgi ve yarışma geçmişi yalnızca yetkili öğretmen ve yöneticilere görünür. Öğrenci giriş ekranında (<code>portfolyo.html</code>) veli telefonu ve doğum tarihi kesinlikle paylaşılmaz.</p></section>');
+      '<details class="kvkk"><summary>KVKK: öğrenci bilgilerini kimler görür?</summary>Ad-soyad, doğum tarihi/yaş, veli telefon numarası, ön bilgi ve yarışma geçmişi yalnızca yetkili öğretmen ve yöneticilere görünür. Öğrenci giriş ekranında (<code>portfolyo.html</code>) veli telefonu ve doğum tarihi kesinlikle paylaşılmaz.</details></section>');
 
     var acik = V.dersler.filter(function (d) { return V.benimDers.indexOf(d.id) >= 0 && !d.arsiv && d.aktif !== false; });
     var s = sube();

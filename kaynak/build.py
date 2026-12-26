@@ -1633,7 +1633,7 @@ MAKINE_CSS = """<style>
 .mbtns button{font:inherit;font-size:21px;font-weight:700;padding:14px 26px;border-radius:14px;border:2px solid var(--ink);background:#fff;cursor:pointer;min-width:190px}
 .mbtns button.yes{background:#dcfce7;border-color:#16a34a}
 .mbtns button.no{background:#fee2e2;border-color:#dc2626}
-.mbtns button.go{background:var(--ink);color:#fff}
+.mbtns button.go{background:var(--marka);border-color:var(--marka);color:#fff}
 .mguess{display:inline-block;font-size:24px;font-weight:800;padding:10px 20px;border-radius:12px;background:var(--acs);margin:0 0 16px}
 .mbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:18px 0 0}
 .mbar span{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
@@ -2382,7 +2382,7 @@ HESAP_CSS = """<style>
 /* telefon: ana başlıklar iki sütun, bölümler sarılır; yana kayma yok */
 @media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px;padding:8px}.prol{border-right:0;padding-right:0}
 .prol select{flex:1;min-width:0}
-.psira{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.psira{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .psira:empty{display:none}
 .psira button{border:1px solid #dbe3ee;border-radius:8px;padding:9px 10px;font-size:14px;text-align:left;line-height:1.25}
 .psira button.on{background:#e8f0f9;border-color:#0b4f8c}
@@ -2419,9 +2419,9 @@ HESAP_CSS = """<style>
 .dfgun{margin:12px 0;padding:12px 14px;border:1px solid var(--line,#ddd);border-radius:12px}
 .dfgun .dfust{margin-bottom:8px}
 .dfgun.eksik{background:#fff4e0;border-color:#e0a84a;font-size:15px}
-@media(max-width:640px){.dfsat{grid-template-columns:1fr}}
+@media(max-width:640px){.dfsat{grid-template-columns:minmax(0,1fr)}}
 .kaydedildi{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f7b4f;color:#fff;padding:8px 18px;border-radius:99px;font-weight:700}
-@media(max-width:640px){.ysat{grid-template-columns:1fr}.ptab{font-size:14px}}
+@media(max-width:640px){.ysat{grid-template-columns:minmax(0,1fr)}.ptab{font-size:14px}}
 </style>"""
 
 def kurum_of(key):

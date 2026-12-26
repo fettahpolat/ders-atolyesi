@@ -49,6 +49,12 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Çocuk etkinliğinde suç, sağlık ya da yarış içeren tabloda gerçek ad kullanma (sınıfta o adda biri olabilir); "Bulut", "Şimşek" gibi takma ad yaz.
 - Cevabı olan soruda resim ya da başlık cevabı söylemesin; bütün oyunları doğru cevaplarla bitiren tarayıcı denemesi yazım ve sıra hatasını yakalar.
 
+## Görünüm
+
+- Taşmayı `scrollWidth` ile ölçmek yetmez: `html, body` yatay taşmayı gizler, sayfa sessizce kesilir ya da küçülür. Her öğenin sağ kenarını ekran genişliğiyle karşılaştır.
+- Boş veriyle bakılan ekran sorunsuz görünür. Uzun ders adı, uzun şube adı, çok uyarı ve çok günlü program içeren uydurma veriyle bak.
+- Sayfa içi stil (`build.py` `HESAP_CSS`) `site.css`'ten sonra gelir; aynı seçiciyi geçmek için başına `main` yaz.
+
 ## Araştırma
 
 - **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.

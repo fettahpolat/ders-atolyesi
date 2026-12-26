@@ -867,7 +867,9 @@ Adres sonuna `#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açıl
 - Öneri/istek formu: oneri_gonder olup oneri_yonet olmayan herkese, ilk
   sekmenin sonunda.
 
-- **Dikkat edilecekler (uyarı kutusu)**: başlığın altında, sekmelerden önce.
+- **Dikkat edilecekler (uyarı kutusu)**: bölüm düğmelerinin altında, yalnız ilk bölümde (ve "Tümü"nde) durur; ilk 3 uyarı görünür,
+  gerisi "… uyarı daha göster" ile açılır. Öbür bölümlerde başlıktaki "Dikkat: N uyarı" düğmesi oraya götürür (2026-12-26, 6.48;
+  önce her bölümün üstündeydi ve telefonda bölüm düğmelerini bir ekran aşağı itiyordu).
   Hepsi kişinin kendi satır kurallarıyla okunur; öğretmen yalnız kendi
   şubelerini, zümre başkanı (zumre_gor) zümresini öğretmen adıyla,
   tum_gor hepsini görür.
@@ -1321,7 +1323,7 @@ yoksa Öğrenciler.
   `html, body` yatay taşmayı keser; resim, video ve iframe genişliği
   ekranı aşmaz.
 - 2026-12-21 (Fettah: "mobil görünüm menüler taşmasın"): 640px altında üst çubuk iki satır (ekmek kırıntısı alt
-  satırda), "İstek ve öneri" yalnız 💡 simgesi, öğretmenin "🧩 Scratch" kısayolu gizli (sol menüde var), 380px altında
+  satırda), "İstek ve öneri" yalnız ampul simgesi (çizgi simge, `--ik-fikir`), öğretmenin "🧩 Scratch" kısayolu gizli (sol menüde var), 380px altında
   geri/ileri okları gizli. Portfolyo sekmeleri ikişerli dizilir. Mesajlar üst çubuğunda şube seçici tam satır.
   Takvim penceresi telefonda daha dar kenar boşluklu, form iki sütun (380px altında tek). Blok Atölyesi 900px altında
   menü çubuğu sarılır.
@@ -2380,6 +2382,24 @@ tam ekranda kalsınlar. Bu bölüm çevrim içi moddur; yerel ağ modu yapılmad
 - Deneme (yerel veritabanı, gerçek Realtime, iki öğrenci): ders 0,9 sn'de açıldı, sayfa 0,2-0,3 sn'de değişti, ayrılma 1,3 sn'de göründü.
   Gerçek sınıfta, okul ağında ve gerçek Windows'ta Alt+Tab ile denenmedi.
 
+### 6.48 Tek düzen: taşma, başlık ve düğme kuralları (`css/site.css` sonundaki "Tek düzen" bölümü, 2026-12-26)
+
+Fettah'ın isteği: ekran görüntüsüyle bakıp mobil ve webde taşan, kesilen, mantıksız duran yerleri gidermek. 8 rolde 359 ekran
+(telefon 390 px, bilgisayar 1280 px) uydurma ama dolu veriyle görüntülendi ve ölçüldü.
+
+- **Taşma**: `main` içindeki seçim ve yazı kutuları kabından geniş olamaz; `.ad-duzen`, `.ekle-kutu`, `.hform`, `.pbas`, `.msj-ust` çocukları
+  küçülebilir. Tek sütunlu ızgara `1fr` değil `minmax(0,1fr)` yazılır (`1fr` içeriği kadar genişler ve sayfayı taşırır). Geniş tablo
+  `.tablo-kay` içine konur, kendi içinde kayar. Telefonda tablo düğmeleri (`td.act`) alt alta iner.
+- **Sayfa başı**: ilk kart üst çubuğa her sayfada aynı uzaklıkta; başlık 26 px (telefon 22 px), başlık ile yazı ve düğme arasındaki boşluk aynı.
+  Ana düğme her yerde marka mavisi (siyah ana düğme yok).
+- **Telefonda dokunma**: üst çubuk, menü satırı, panel düğmesi ve form kutusu en az 44 px, küçük düğme en az 40 px.
+- **Öğrencinin adım sayfası ve tahta telefonda**: yazı 16–18 px'ten küçük olmaz, ileri ve geri düğmeleri altta, sığmayan kısım kaydırılır
+  (`daSigdir` telefonda en çok 0,85'e iner).
+- **Portfolyo**: karne kutuları ve kısayol düğmeleri yalnız ilk sekmede; öbür sekmeler ad satırından hemen sonra içerikle başlar.
+  Çıkış sol menüde her sekmede durur. **Sınıflarım**: KVKK notu açılır satırda (yazı aynı).
+- **Ders programı metni** (`daProgramGetir`): aynı şubenin başka günü kendi adıyla yazılır; üç ve daha çok günde yalnız günler.
+- **Konu kartı çizimi** (`robotik_data.py` `_satir`): SVG yazısı kendiliğinden bölünmez; iki satıra bölünür, sığmayanın sonuna … konur.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2488,6 +2508,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-26** · Deneme robotu geçici hesaplarla her unvanda ve öğrenci olarak gerçekten giriş yapar (Fettah'ın isteği; 3.3). Robotun bulduğu hata düzeldi: tek rolü kurum yöneticisi olan kişi yönetim menüsü yerine öğretmen menüsünü görüyordu (6.14).
+- **2026-12-26** · Tek düzen, birinci parça: telefonda ve dar ekranda taşan kutu ve tablolar, kesilen yazılar, küçük düğmeler, panelde bölüm düğmelerini
+  aşağı iten uyarılar, farklı başlık boşlukları ve siyah/mavi karışık düğmeler düzeldi (Fettah'ın isteği; 6.48, SQL yok). Adres ve özellik değişmedi.
 - **2026-12-26** · Her PR'da otomatik deneme, giriş yapmadan ulaşılan kapıların listesi ve `CLAUDE.md` (Fettah'ın isteği; 3.3). Site ve veritabanı değişmedi.
 - **2026-12-26** · Öğretmende panelden eklenen ders de kuruma göre süzülür: ana sayfa, panelde Derslerim, Müfredat, Ek etkinlikler, `ders.html`, Blok Sözlüğü yolu (Fettah'ın isteği; 6.38, SQL yok).
   Yerelde bütün SQL'ler ve taklit tarayıcıyla denendi (yalnız ÇÜ, yalnız Bilgi Evi, iki kurumlu öğretmen, öğretmen rolündeki başkan); zümre başkanı, öğrenci ve ziyaretçi ekranı değişmedi. Gerçek tarayıcıda denenmedi.

@@ -6,6 +6,7 @@
   --marka:#0b4f8c; --marka2:#083b69; --yan:#0f2a47;
   --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:var(--sans);
+  --ik-fikir:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.6.6-1 1.2-1 2v.5h-5v-.5c0-.8-.4-1.4-1-2z'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -175,13 +176,13 @@ body.boardpage{background:#fff;overflow:hidden}
   max-width:1500px;margin:0 auto;width:100%}
 .sl h2{font-family:var(--serif);font-size:min(6.6vw,8.4vh);line-height:1.05;
   letter-spacing:-1.5px;margin:0;color:var(--ink)}
-.sl .lead{font-size:min(3.5vw,4.6vh);line-height:1.3;margin:0;color:var(--ink2);max-width:24ch}
+.sl .lead{font-size:min(3.5vw,4.6vh);line-height:1.3;margin:0;color:var(--ink2);max-width:44ch}
 .kno{font-size:min(1.9vw,2.5vh);font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
   color:var(--ac);background:var(--acs);padding:.5em .9em;border-radius:7px;align-self:flex-start}
 .art{display:grid;place-items:center;min-height:0;align-self:stretch;width:100%}
 .art svg{max-height:min(42vh,420px);width:auto}
 .krow{display:grid;grid-template-columns:1fr 1fr;gap:min(4vw,48px);align-items:center;min-height:0}
-.krow.one{grid-template-columns:1fr;max-width:34ch}
+.krow.one{grid-template-columns:minmax(0,1fr);max-width:34ch}
 .sl .ex{list-style:none;margin:0;padding:0}
 .sl .ex li{font-size:min(2.9vw,3.8vh);line-height:1.3;margin-bottom:.6em;padding-left:1.1em;position:relative;color:var(--ink)}
 .sl .ex li:before{content:"•";position:absolute;left:0;color:var(--ac);font-weight:700}
@@ -196,7 +197,7 @@ body.boardpage{background:#fff;overflow:hidden}
 .check li{display:flex;align-items:center;gap:.7em;font-size:min(3.1vw,4.2vh);margin-bottom:.5em}
 .box{flex:none;width:1em;height:1em;border:4px solid var(--ink);border-radius:4px}
 .sl-acilis,.sl-gunluk{justify-content:center;align-items:flex-start}
-@media(max-width:820px){.krow{grid-template-columns:1fr}.art svg{max-height:30vh}}
+@media(max-width:820px){.krow{grid-template-columns:minmax(0,1fr)}.art svg{max-height:30vh}}
 @media(max-width:640px){.bbar{overflow-x:auto}}
 
 @media print{
@@ -244,7 +245,7 @@ button.tlink.on{border-color:var(--ink);color:var(--ink);font-weight:600}
   border:1px solid var(--ac);color:var(--ac);background:var(--acs);white-space:nowrap}
 .blink:hover{background:var(--ac);color:#fff}
 @media(max-width:620px){
-  .lfield{grid-template-columns:1fr;gap:6px}
+  .lfield{grid-template-columns:minmax(0,1fr);gap:6px}
   .tpop{width:min(285px,calc(100vw - 36px))}
 }
 .slinks{display:flex;gap:10px}
@@ -287,7 +288,7 @@ button.tlink.on{border-color:var(--ink);color:var(--ink);font-weight:600}
   border-radius:8px;background:var(--paper);color:var(--ink2)}
 .kopt li.cor{border-color:#86efac;background:#dcfce7;color:#14532d;font-weight:600}
 .kwhy{margin:0;font-size:14.5px;color:var(--mut);font-style:italic}
-@media(max-width:620px){.kopt{grid-template-columns:1fr}}
+@media(max-width:620px){.kopt{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- ders akisi ---------- */
 .flow .note{margin-bottom:16px}
@@ -511,7 +512,7 @@ body:not(.tmode) .flow{display:none}
 .wbanner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
   background:var(--acs);border:1px solid var(--ac);border-radius:14px;padding:14px 18px;margin-bottom:28px}
 .wbanner span{font-size:16px}
-.cbtn.both{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cbtn.both{background:var(--marka);color:#fff;border-color:var(--marka)}
 .cbtn.both.done{background:#dcfce7;border-color:#86efac;color:#14532d}
 .bothrow{display:flex;justify-content:flex-end;align-items:center;gap:14px;flex-wrap:wrap}
 .bothrow .dall{font-size:14px;color:var(--mut)}
@@ -542,7 +543,7 @@ body:not(.tmode) .flow{display:none}
   color:var(--ink);margin-bottom:6px}
 .sp-card p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink2)}
 .std-tag{margin:14px 0 0;font-size:13.5px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
-@media(max-width:760px){.spiral-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.spiral-grid{grid-template-columns:minmax(0,1fr)}}
 /* Cocuk Universitesi 4 yillik yol (oturum sayfasi) */
 .yol-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}
 .yol-list li{background:var(--paper);border:1px solid var(--line);border-top:4px solid #cbd5e1;
@@ -559,7 +560,7 @@ body:not(.tmode) .flow{display:none}
 .f120-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .f120-card b{display:block;font-size:14px;color:var(--ac);margin-bottom:6px}
 .f120-card p{margin:0;font-size:14.5px;line-height:1.48;color:var(--ink2)}
-@media(max-width:760px){.flow120{grid-template-columns:1fr}}
+@media(max-width:760px){.flow120{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- gercek Scratch 3.0 bloklari (sapka, yapboz girintisi, C-blok, altigen kosul) ---------- */
 .sb-stack{display:flex;flex-direction:column;align-items:flex-start;gap:0;
@@ -680,7 +681,7 @@ body:not(.tmode) .flow{display:none}
 
 /* ---------- meydan okuma, debug, tartisma, oturum gezinme ---------- */
 .ext-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-bottom:20px}
-@media(max-width:720px){.ext-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.ext-grid{grid-template-columns:minmax(0,1fr)}}
 .challenge-box{background:#fffbeb;border:1px solid #fcd34d;border-left:5px solid #d97706;
   border-radius:12px;padding:16px 18px}
 .challenge-box h4,.debug-box h4{margin:0 0 8px;font-family:var(--serif);font-size:17.5px}
@@ -696,12 +697,12 @@ body:not(.tmode) .flow{display:none}
 .snav a:hover{border-color:var(--ac);background:var(--acs)}
 
 /* ---------- tahta & ogrenci kod slaydi ---------- */
-.sl-kod .kod-grid{display:grid;gap:18px;grid-template-columns:1fr;min-height:0;overflow:auto;max-height:66vh}
+.sl-kod .kod-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);min-height:0;overflow:auto;max-height:66vh}
 .sl-kod .kod-grid.two{grid-template-columns:1fr 1fr;align-items:start}
 .sl-kod .sb-blk{font-size:min(2vw,2.5vh);padding:6px 12px}
 .sl-kod .ard-pre{font-size:min(1.55vw,2vh);padding:12px 14px}
 .sstep .sart-code{max-height:46vh;overflow:auto;width:min(760px,100%);text-align:left}
-@media(max-width:900px){.sl-kod .kod-grid.two{grid-template-columns:1fr}}
+@media(max-width:900px){.sl-kod .kod-grid.two{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- blok sozlugu ---------- */
 .bfilter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
@@ -942,7 +943,7 @@ body:not(.tmode) .flow{display:none}
 .msj-sag .pbas{margin-bottom:8px}
 .msj-geri{display:none}
 @media(max-width:700px){
-  .msj-ogt{grid-template-columns:1fr}
+  .msj-ogt{grid-template-columns:minmax(0,1fr)}
   .msj-ogt.sohbet-acik .msj-sol{display:none}
   .msj-ogt:not(.sohbet-acik) .msj-sag{display:none}
   .msj-geri{display:inline-block}
@@ -1116,7 +1117,7 @@ body.yanli>main,body.yanli>.wrap{flex:1 0 auto;width:100%}
 .sb-onceki .btn{padding:4px 10px;font-size:13px}
 @media (max-width:700px){
   .sb-sec{width:100%}.sb-sec select{flex:1;min-width:0;max-width:none}
-  .sb-menu:not([hidden]){grid-template-columns:1fr;width:min(320px,calc(100vw - 16px));min-width:0}
+  .sb-menu:not([hidden]){grid-template-columns:minmax(0,1fr);width:min(320px,calc(100vw - 16px));min-width:0}
   .sb-hizli{display:grid;grid-template-columns:1fr 1fr}.sb-hizli button{padding:8px 10px}
   .gk-ara{max-width:none;flex-basis:100%}
 }
@@ -1261,7 +1262,7 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
   .tk-renk .tk-cip{font-size:11.5px;height:auto;padding:2px 6px;border-left-width:3px}
   .tk-fazla{font-size:10px}
   .tk-filtre{margin-left:0;width:100%}
-  .pf-duzen{grid-template-columns:1fr}
+  .pf-duzen{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ---------- Öğrenci mesajları: sohbet uygulaması (mesajlar.html, js/mesaj.js) ---------- */
@@ -1270,7 +1271,7 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .msj-ust h1{margin:0;font-size:20px;flex:1}
 .msj-sube{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
 .msj-sube select{font:inherit;font-size:15px;color:var(--ink);padding:7px 10px;border:1px solid var(--line2);border-radius:8px;background:#fff;max-width:min(420px,70vw)}
-.msj-govde{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 210px);min-height:460px}
+.msj-govde{display:grid;grid-template-columns:320px minmax(0,1fr);height:calc(100vh - 210px);min-height:460px}
 .msj-kisiler{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#fbfcfe}
 .msj-ara{padding:10px 12px;border-bottom:1px solid var(--line)}
 .msj-ara input{width:100%;font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--line2);border-radius:20px;background:#fff}
@@ -1317,7 +1318,7 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 @media (max-width:900px){
   .msj-ust{padding:10px 12px}
   .msj-ust h1{font-size:17px}
-  .msj-govde{grid-template-columns:1fr;height:calc(100vh - 170px);min-height:420px}
+  .msj-govde{grid-template-columns:minmax(0,1fr);height:calc(100vh - 170px);min-height:420px}
   .msj-app.sohbet-acik .msj-kisiler{display:none}
   .msj-app:not(.sohbet-acik) .msj-pano{display:none}
   .msj-kisiler{border-right:0}
@@ -1388,7 +1389,7 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .dp-olay li{border:1px solid var(--line,#ddd);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
 .dp-olay small{color:var(--muted,#5b6b7f)}
 .dp-sec{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-@media (max-width:900px){.dp-kartlar{grid-template-columns:1fr}}
+@media (max-width:900px){.dp-kartlar{grid-template-columns:minmax(0,1fr)}}
 @media print{.dp-dug,.dp-kd{display:none}.dp-kay{max-height:none;overflow:visible;border:0}}
 
 /* ---------- Tanıtım anasayfası (js/tanitim.js, 16) ---------- */
@@ -1787,8 +1788,8 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .mf-onay{display:flex!important;align-items:center;gap:8px}.mf-onay input{width:18px;height:18px;accent-color:var(--marka)}
 .mf-form-dug{display:flex;gap:8px}
 .mf-kayit{margin:10px 0 0;padding-left:18px;font-size:14.5px}.mf-kayit li{margin:3px 0}.mf-kayit time{color:var(--mut)}
-@media (max-width:1100px){.mf-duzen{grid-template-columns:1fr}.mf-dersler{position:static}.mf-form{grid-template-columns:1fr}}
-@media print{.mf-dersler,.mf-dug,.mf-c-is,.mf-aciklama-f button{display:none!important}.mf-duzen{grid-template-columns:1fr}}
+@media (max-width:1100px){.mf-duzen{grid-template-columns:minmax(0,1fr)}.mf-dersler{position:static}.mf-form{grid-template-columns:minmax(0,1fr)}}
+@media print{.mf-dersler,.mf-dug,.mf-c-is,.mf-aciklama-f button{display:none!important}.mf-duzen{grid-template-columns:minmax(0,1fr)}}
 
 /* Öğrenci oturum süresi uyarısı (site.js daOgrSureUyar) ve başka dersin sayfası (daDersKilidi), 2026-12-20 */
 .ogr-sure-uyari{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:14px;max-width:min(560px,calc(100vw - 24px));padding:12px 16px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#78350f;font-size:16px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
@@ -1875,7 +1876,7 @@ body.ders-kilitli{overflow:hidden}
 .ks-r-alt{margin:6px 0 0;font-size:15px}
 .ks-liste .anl-l-tik{width:auto;min-width:44px;padding:0 6px;border-radius:999px;font-size:14px}
 .ks-l-ok{background:#26890c!important}.ks-l-bek{background:#d89e00!important}.ks-l-zor{background:#e21b3c!important}
-@media (max-width:640px){.ks-siklar{grid-template-columns:1fr}.ks-sik{min-height:64px}.ks-kart{padding:16px}}
+@media (max-width:640px){.ks-siklar{grid-template-columns:minmax(0,1fr)}.ks-sik{min-height:64px}.ks-kart{padding:16px}}
 @media print{.ks-giris{display:none!important}}
 
 /* ---------- Çevrimiçi öğrenci (29): yeşil nokta, sayaç ---------- */
@@ -1931,7 +1932,7 @@ tr.kaldirildi td{color:var(--mut)}
 .sc-alan textarea[readonly]{background:#f7f9fc}
 .sc-yorum{border:1px solid #f3dfa2;background:#fffaeb;border-radius:8px;padding:10px 12px;margin-top:10px}
 .sc-yorum p{margin:6px 0 0}
-@media (max-width:820px){.sc-sayfa-govde{grid-template-columns:1fr}.sc-avatar{width:56px;height:56px;font-size:20px}}
+@media (max-width:820px){.sc-sayfa-govde{grid-template-columns:minmax(0,1fr)}.sc-avatar{width:56px;height:56px;font-size:20px}}
 
 /* ---------- Telefon: menüler taşmasın (2026-12-21) ----------
    Üst çubuk iki satır olur (ekmek kırıntısı alt satırda), "İstek ve öneri" yalnız simge, öğretmenin
@@ -1942,7 +1943,7 @@ tr.kaldirildi td{color:var(--mut)}
   .top .tctl{flex:0 1 auto;min-width:0;flex-wrap:nowrap;gap:6px}
   .tlink.tsc{display:none!important}
   .tlink.istekbtn{font-size:0!important;width:36px;height:36px;padding:0!important;display:inline-grid;place-items:center}
-  .tlink.istekbtn::before{content:"💡";font-size:17px;line-height:1}
+  .tlink.istekbtn::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--ik-fikir) center/contain no-repeat;mask:var(--ik-fikir) center/contain no-repeat}
   /* Öğrenci sekmeleri ikişerli: hepsi bir bakışta görünür. Çift sınıf, sayfa içindeki .psekme stilini (build.py) geçmek için. */
   .psekme.psekme{display:grid;grid-template-columns:1fr 1fr;position:static;padding:4px 0}
   .psekme.psekme button{min-width:0;min-height:48px;padding:8px;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
@@ -1963,7 +1964,7 @@ tr.kaldirildi td{color:var(--mut)}
 }
 @media (max-width:380px){
   .tgezin{display:none}
-  .tk-olay .ogr-grid,.tk-yeni .ogr-grid{grid-template-columns:1fr}
+  .tk-olay .ogr-grid,.tk-yeni .ogr-grid{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ---------- Rolüm açılır menüsü ve Şef'in Öğrenci rolü (2026-12-21, MIMARI 6.1) ---------- */
@@ -2026,7 +2027,7 @@ tr.kaldirildi td{color:var(--mut)}
 .mf-sorular>li>div:first-child ul{margin:4px 0;padding-left:18px;font-size:14px}
 .mf-sorular li.dogru{color:#0f7b4f;font-weight:700}
 .mf-sorular>li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
-@media (max-width:900px){.mf-kform,.mf-sform{grid-template-columns:1fr}.mf-siklar{grid-template-columns:1fr}.mf-gor-ogt{margin-left:0}}
+@media (max-width:900px){.mf-kform,.mf-sform{grid-template-columns:minmax(0,1fr)}.mf-siklar{grid-template-columns:minmax(0,1fr)}.mf-gor-ogt{margin-left:0}}
 
 /* ---------- altbilgi ayarı (js/altbilgi.js) ---------- */
 .ab-form .ab-tik{flex-direction:row;align-items:center;gap:8px}
@@ -2093,13 +2094,13 @@ tr.kaldirildi td{color:var(--mut)}
 .kitap-ust{display:grid;grid-template-columns:minmax(0,240px) 1fr;gap:32px;align-items:center;margin:24px 0 36px}
 .kitap-ust img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid #cbd5e1}
 .kitap-dug{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-@media (max-width:640px){.kitap-ust{grid-template-columns:1fr;gap:18px}.kitap-ust img{max-width:200px}}
+@media (max-width:640px){.kitap-ust{grid-template-columns:minmax(0,1fr);gap:18px}.kitap-ust img{max-width:200px}}
 
 /* ---------- PDF ekranı (sunum.html, oku.html; js/sunum.js, 6.4) ---------- */
 .pdfekran .board{height:100dvh;position:relative}
 .pdfekran .bnav button:disabled{opacity:.35;cursor:default}
 .pdfekran .bnav .zoran{width:auto;min-width:52px;font-size:13px;font-variant-numeric:tabular-nums}
-.pdfekran .zindir{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:7px;background:var(--ink);color:#fff;
+.pdfekran .zindir{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:7px;background:var(--marka);color:#fff;
   font-size:13px;font-weight:600;text-decoration:none}
 .pdfekran .stage{background:#eef1f6;touch-action:none;min-height:0;overscroll-behavior:none}
 .pdfekran.yakin .stage,.pdfekran.yakin .pdfslide{touch-action:pan-x pan-y}
@@ -2527,3 +2528,95 @@ a.yr-kart{text-decoration:none}
 .eg-form{margin:6px 0 20px;scroll-margin-top:130px}.eg-form h2{margin:0;font-size:20px}.eg-duz .eg-form{margin:0}.eg-form p{margin:0}
 #eg .pkart>.eg-form{padding:18px;border-radius:10px;background:#f4f7fb}
 .eg-eski{margin-top:22px}.eg-eski summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+
+/* =================================================================
+   Tek düzen (2026-12-26, docs/MIMARI.md 6.48)
+   Her sayfada aynı kural: kutu ekrandan geniş olamaz, geniş tablo kendi içinde kayar,
+   sayfa başlığı ve düğmeler aynı aralıkla durur. Yeni sayfa yazarken buradaki sınıflar yeter.
+   ================================================================= */
+/* Uzun seçim kutusu ve yanındaki yazı kabından taşmaz */
+main select,main input,main textarea{max-width:100%}
+:is(.ad-duzen,.ekle-kutu,.hform,.hform label,.pbas,.msj-ust,.msj-sube,.kurum-secici,.gk-ara,.ogr-grid)>*{min-width:0;max-width:100%}
+main .hform{grid-template-columns:minmax(0,1fr)}
+.ad-duzen>label{overflow-wrap:anywhere}
+.tablo-kay{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* Sayfa başlığı: ilk kart üst çubuğa aynı uzaklıkta, başlıkla yazı ve düğme arasında aynı boşluk */
+main.hesap{padding-top:12px}
+.pkart>h1,.pkart .dp-tbas h1{margin:0 0 6px;font-size:26px;line-height:1.25}
+.pkart>.pbas:first-child+.note,.pkart>.dp-tbas:first-child+.note{margin-top:6px}
+.pkart>.note:last-child,.pkart>.ad-duzen:last-child{margin-bottom:0}
+.pkart>.ad-duzen,.pkart>form>.ad-duzen,.pkart>.btn{margin-top:12px}
+.pkart>.pbas+.ad-duzen,.pkart>.ad-duzen:first-child{margin-top:8px}
+.dp-tbas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.dp-tbas h1{flex:1 1 auto;min-width:0}
+.pf-form .btn,.pf-sol .btn{margin-top:12px}.pf-duzen{margin-top:16px}.pf-duzen .pkart{margin-top:0}.pf-sol .note{margin-top:10px}
+.kvkk summary{cursor:pointer;font-weight:600;min-height:24px}.kvkk[open] summary{margin-bottom:6px}
+.crumbs i{color:#64748b}.pkarsi .rozet{white-space:nowrap}
+/* Ders listesi: sütunlar bütün modüllerde aynı hizada, "Modül 1" yazısı bölünmez */
+.module h2{align-items:center}.mi{flex:none;white-space:nowrap}
+.module .slist{table-layout:fixed}
+.module .slist td{overflow-wrap:break-word}
+.module .slist .num{width:46px}.module .slist .tool{width:190px}.module .slist td:last-child:not(.tt){width:130px}
+/* Panel uyarıları: yalnız ilk bölümde tam, öbür bölümlerde başlıktaki "Dikkat" düğmesi */
+.uyari-ac{border:1px solid #e0a84a;background:#fff4e0;color:#8a4b00;font:inherit;font-size:14px;font-weight:700;border-radius:6px;padding:7px 12px;min-height:38px;cursor:pointer}
+.uyari-ac:hover{background:#ffe9c4}
+.uyari-hepsi{margin:2px 0 0;font:inherit;font-weight:700;color:var(--marka);background:none;border:0;padding:8px 0;min-height:40px;cursor:pointer;text-decoration:underline}
+.uyarikutu:not(.acik) .uyari>li:nth-child(n+4){display:none}
+.uyarikutu.acik .uyari-hepsi{display:none}
+/* Mesaj sayfası kartın kenarına kadar yayılır (kart boşluğu ikinci kez eklenmez) */
+.pkart.msj-app{padding:0}
+.msj-akis{overflow-x:hidden}
+@media (max-width:900px){.msj-ust h1{flex:1 1 60%;min-width:0}}
+/* Tarayıcıda bilgisayar ekranı daraldığında panel tabloları kendi içinde kayar */
+@media (max-width:1360px){.pbolum>.pkart:has(>table.ptab){overflow-x:auto}}
+@media (max-width:640px){
+  main.hesap{padding-top:4px}
+  main .pkart{margin:12px 0}
+  .pkart>h1,.pkart .dp-tbas h1,main .pbas h1{font-size:22px}
+  main .psay div{padding:10px 12px}main .psay b{font-size:22px}
+  .module .slist .num{width:34px;padding-left:4px;padding-right:4px}
+  .module h2{flex-direction:column;align-items:flex-start;gap:6px;font-size:19px;line-height:1.3}
+  .module .slist .tool{width:100px;font-size:12.5px;padding-left:4px;padding-right:4px}
+  .module .slist td:last-child:not(.tt){width:86px;padding-right:0}
+  .module .slist .pill{white-space:normal;font-size:12px;padding:3px 8px;border-radius:8px;text-align:center}
+  /* Parmakla rahat dokunma: üst çubuk, panel ve küçük düğmeler */
+  .yan-ac,.zil,.tlink.istekbtn,.top #ibtn{width:44px!important;height:44px!important}
+  .tgez{width:36px;height:44px}
+  .yan-oge{min-height:44px}
+  main .psira button,main .palt button,.sb-sec select,.sb-menu-kap>.btn,.pkart select,.pkart input:not([type=checkbox]):not([type=radio]):not([type=color]){min-height:44px}
+  .pkart .btn,.cbtn,.ptab .btn{min-height:40px}
+  a.btn{display:inline-flex;align-items:center;justify-content:center}
+  .crumbs a{padding:6px 0;border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line2)}
+  .tk-link{padding:7px 0}
+  /* Dar tabloda düğmeler alt alta iner, sağda kesilmez */
+  main .ptab td.act{white-space:normal}main .ptab td.act .btn{margin:2px 0}
+  .cgbtns .btn{min-height:44px}
+  .sb-onceki .btn{margin:3px 0}
+  .bothrow .dall{display:inline-block;padding:10px 0}
+}
+/* Öğrencinin adım adım sayfası telefonda: yazı okunur boyda, ileri ve geri düğmeleri altta */
+@media (max-width:640px){
+  .bbar{gap:8px;padding:6px 10px;overflow:visible;flex-wrap:wrap}
+  .bbar .bx{padding:8px 0}
+  .bbar .btitle{flex:1 1 90px;min-width:0;text-align:left}
+  body:not(.pdfekran) .bnav{flex:1 1 auto;min-width:0;gap:3px;justify-content:safe flex-end;overflow-x:auto;scrollbar-width:none}
+  body:not(.pdfekran) .bnav button{flex:none;height:40px;min-width:36px}
+  body:not(.pdfekran) .bnav button.tool{padding:0 5px;font-size:13px;gap:3px;min-width:34px}body:not(.pdfekran) .bnav button.cnl-dug{padding:0 8px}
+  body:not(.pdfekran) #cnt{min-width:30px;font-size:13px}
+  body.boardpage:not(.pdfekran) .edge{top:auto;bottom:16px;transform:none;width:54px;height:54px;z-index:7}
+  body.boardpage:not(.pdfekran) .edge:hover,body.boardpage:not(.pdfekran) .edge:active,body.boardpage:not(.pdfekran) .edge:disabled:hover{transform:none}
+  .sstep{padding:18px 16px 84px;overflow-y:auto}
+  .sstep h2{font-size:calc(27px*var(--olcek,1))}
+  .sstep .sno{font-size:12.5px}
+  .sstep .slead{font-size:calc(18px*var(--olcek,1));line-height:1.45}
+  .sstep .say{font-size:16px;min-height:44px}
+  .sstep .sstuck{font-size:calc(16px*var(--olcek,1))}
+  .vwrap>summary{font-size:16px;min-height:44px}
+  .slide{padding:18px 16px 84px}
+  .slide .sl{overflow-y:auto;justify-content:safe center}
+  .sl h2{font-size:calc(30px*var(--olcek,1));letter-spacing:-.5px}
+  .sl .lead{font-size:calc(18px*var(--olcek,1));max-width:none}
+  .sl .kno{font-size:12.5px}
+  .sl :is(.ex li,.hand,.steps,.check li){font-size:calc(17px*var(--olcek,1))}
+  .sl .qbig{font-size:calc(23px*var(--olcek,1))}
+  .sl .note{font-size:calc(15px*var(--olcek,1))}
+}
