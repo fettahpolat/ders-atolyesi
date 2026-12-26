@@ -11,7 +11,7 @@ const lit=(v,t)=>v===null?'null':Array.isArray(v)&&/\[\]$/.test(t||'')?`array[${
 const H={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
 fs.mkdirSync(CIKTI,{recursive:true});
 (async()=>{const S0=setTimeout(()=>{console.log('SÜRE');process.exit(1)},+process.env.SURE||90000);
- const b=await chromium.launch(process.env.REALTIME&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}}:{});
+ const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.REALTIME&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}}:{})}); // ekran kartı olmayan makinede WebGL yazılımla çizilir
  async function ac(rol,uid,vp){const c=await b.newContext({viewport:vp||{width:1280,height:900}}),p=await c.newPage();p.setDefaultTimeout(7000);
   p.on('pageerror',e=>console.log('SAYFA HATASI',e.message));p.on('dialog',d=>{console.log(' soru:',d.message().replace(/\n+/g,' / ').slice(0,140));d.accept(d.type()==='prompt'?process.env.CEVAP||'':undefined)});
   const pre=uid?`set t.uid='${uid}'; set role authenticated; `:'set role anon; ';
