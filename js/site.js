@@ -625,7 +625,7 @@ function daYanCiz() {
   var dersOge = dersler.map(function (d) { return { href: d.href, ad: d.ad, ik: 'ders', esle: new RegExp('^(ogrenci-|tahta-)?' + d.kod + '(-yeni)?(-\\d+)?\\.html') }; });
   var h = '', kitapOge = { href: 'kitap.html', ad: 'Sıfırdan Zirveye', ek: 'Kitap', ik: 'defter', esle: /^kitap\.html/ };
   var oyunGrup = grup('Oyunlar', [{ href: 'oyunlar.html', ad: 'Oyun atölyesi', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'polatcraft.html', ad: 'PolatCraft', ek: 'Sınıfça blok dünyası', ik: 'polatcraft', esle: /^polatcraft\.html/ }, { href: 'satranc.html', ad: 'Satranç', ik: 'satranc', esle: /^satranc\.html/ },
-    { href: 'gorev-sahasi.html', ad: 'Görev Sahası', ek: 'Robot simülasyonu', ik: 'robot', esle: /^gorev-sahasi\.html/ },
+    { href: 'sifirdan-turnuvaya.html', ad: 'Sıfırdan Turnuvaya', ek: 'Robot yarışmasına hazırlık', ik: 'hedef', esle: /^sifirdan-turnuvaya\.html/ }, { href: 'gorev-sahasi.html', ad: 'Görev Sahası', ek: 'Robot simülasyonu', ik: 'robot', esle: /^gorev-sahasi\.html/ },
     { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ }], 'oyun');
   if (kim === 'ogretmen') {
     /* Rol düzeni (el yazısı talimatlar, Dec 18): öğretmen rolü öğretmenlik işlerini, yönetim rolleri
@@ -661,7 +661,7 @@ function daYanCiz() {
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'program.html', ad: 'Ders programları', ek: 'Kim, hangi gün, nerede', ik: 'takvim', esle: /^program\.html/ }] : [],
           subeYetki ? [subeOge] : [], daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']) ? ogrOge.slice(0, 1) : []), 'kurum') +
-        (daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']) ? grup('Yarışmalar', ogrOge.slice(1).concat({ href: 'gorev-sahasi.html', ad: 'Görev Sahası', ek: 'Robot simülasyonu', ik: 'robot', esle: /^gorev-sahasi\.html/ }), 'kupa') : '') +
+        (daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']) ? grup('Yarışmalar', ogrOge.slice(1).concat({ href: 'sifirdan-turnuvaya.html', ad: 'Sıfırdan Turnuvaya', ek: 'Robot yarışmasına hazırlık', ik: 'hedef', esle: /^sifirdan-turnuvaya\.html/ }, { href: 'gorev-sahasi.html', ad: 'Görev Sahası', ek: 'Robot simülasyonu', ik: 'robot', esle: /^gorev-sahasi\.html/ }), 'kupa') : '') +
         grup('Takip', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'takip.html', ad: 'Ders takibi', ik: 'takip', esle: /^takip\.html/ }] : [],
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'ozet_gor', 'rapor_kendi']) ? [raporOge] : [],
@@ -774,7 +774,7 @@ function daYanCiz() {
 var DA_RENK = { '': '#0b4f8c', 'Ders ve müfredat': '#0b4f8c', 'Müfredat': '#0b4f8c', 'Derslerim': '#0b4f8c', 'Sınıf': '#0f766e', 'Çalışmalarım': '#0f766e',
   'Kurum ve kadro': '#0f766e', 'Yarışmalar': '#a35200', 'Takip': '#a35200', 'Uygulamalar': '#6a4c93', 'Oyunlar': '#a02c5a', 'İletişim': '#475569' };
 /* Menüde karşılığı olmayan sayfanın simgesi (ziyaretçi, giriş, lisanslar) */
-var DA_SAYFA_IK = { index: 'ev', giris: 'giris', portfolyo: 'giris', istek: 'istek', lisanslar: 'defter', oyunlar: 'oyun', satranc: 'satranc', polatcraft: 'polatcraft', 'gorev-sahasi': 'robot', klavye: 'klavye', scratch: 'kod', profil: 'kisi', talepler: 'talep' };
+var DA_SAYFA_IK = { index: 'ev', giris: 'giris', portfolyo: 'giris', istek: 'istek', lisanslar: 'defter', oyunlar: 'oyun', satranc: 'satranc', polatcraft: 'polatcraft', 'gorev-sahasi': 'robot', 'sifirdan-turnuvaya': 'hedef', klavye: 'klavye', scratch: 'kod', profil: 'kisi', talepler: 'talep' };
 var DA_DOK = {
   yerel: [['yerel/', 'Sınıf'], ['index.html', 'Ana sayfa'], ['oyunlar.html', 'Oyunlar'], ['klavye.html', 'Klavye'], ['scratch.html', 'Scratch']],
   ogrenci: [['index.html', 'Ana sayfa'], ['portfolyo.html', 'Portfolyom'], ['portfolyo.html?sekme=atolye', 'Scratch'], ['portfolyo.html?sekme=odev', 'Ödevlerim'], ['portfolyo.html?sekme=mesaj', 'Mesaj']],
