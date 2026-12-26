@@ -5,7 +5,7 @@ const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 
 const ROLLER = {
   ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
   ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
-  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'scratch']],
+  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };
 // Masaüstü teması (6.50): simgeler menüyle aynı bağlantılar, telefonda alt çubuk hiçbir düğmenin üstünü kalıcı kapatmaz.
@@ -109,6 +109,19 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
       await foto(o, 'ortak-' + y.replace(/\W+/g, '-'));
     }
     await o.context().close();
+  }
+  // Öğretmen öğrencisiyle satranç oynar (6.44): biri masaüstünde, biri telefonda; üçüncü kişi yalnız "Oyunda" yazdığını görür.
+  {
+    const o = await ac(0, K + '03'), c = await ac(1, null, TEL), u = await ac(2, null), bek = (ok, ad) => { n++; if (!ok) kusur.push(ad); };
+    for (const x of [o, c]) x.on('pageerror', e => kusur.push('satranç | sayfa hatası: ' + e.message));
+    try {
+      await git(u, 'satranc.html', 1500);
+      const ucuncu = async (q, ad) => { await foto(q, ad); if (ad !== 'satranc-ogrenci-oyun') return;
+        await u.waitForTimeout(3500); await foto(u, 'satranc-ucuncu'); bek(await tas(q) <= 1, 'satranç telefonda yana taşıyor');
+        bek(await u.evaluate(() => { const l = [...document.querySelectorAll('.st-ark li')].find(x => /Çınar/.test(x.innerText)); return !!l && /Oyunda/.test(l.innerText) && !l.querySelector('button'); }), 'oyundaki öğrenci arkadaşına çağrılabilir görünüyor'); };
+      await require('./satranc.js')({ ogt: o, ogr: c, ad: 'Çınar Deneme', git: (q, y) => git(q, y, 1800), olmali: bek, foto: ucuncu });
+    } catch (e) { kusur.push('satranç yarım kaldı: ' + e.message.split('\n')[0]); }
+    for (const x of [o, c, u]) await x.context().close();
   }
   // Öğrenci talepleri (6.54): kendi sayfasında; yalnız seçili kurumun öğrencileri, menüdeki sayı da öyle. Öğretmene ikinci kurum eklenir, en sonda çalışır.
   {
