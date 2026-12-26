@@ -11,28 +11,29 @@ const ROLLER = {
 module.exports = async ({ ac, git, tas, foto }) => {
   const kusur = [];
   let n = 0;
-  for (const [ekran, vp] of [['masa', undefined], ['tel', TEL]])
-    for (const [rol, [no, uid, sayfalar]] of Object.entries(ROLLER)) {
-      const p = await ac(no, uid, vp);
-      let hata = [];
-      p.on('pageerror', e => hata.push('sayfa hatası: ' + e.message.split('\n')[0]));
-      for (const y of sayfalar) {
-        const ad = `${rol}-${ekran}-${y.replace(/\.html.*sekme=/, '-').replace(/\W+/g, '-')}`;
-        hata = []; n++;
-        try {
-          await git(p, y.includes('.html') ? y : y + '.html', 2500);
-          const yazi = await p.evaluate(() => document.body.innerText);
-          const tasma = await tas(p);
-          if (tasma > 1) hata.push('yana taşma ' + tasma + ' piksel');
-          if (yazi.trim().length < 40) hata.push('sayfa boş');
-          const sizan = yazi.match(/.{0,30}(\bundefined\b|\bNaN\b|\[object Object\]).{0,30}/);
-          if (sizan) hata.push('ekranda ' + JSON.stringify(sizan[0]));
-          await foto(p, ad);
-        } catch (e) { hata.push('açılmadı: ' + e.message.split('\n')[0]); }
-        if (hata.length) kusur.push(ad + ' | ' + [...new Set(hata)].join(' | '));
-      }
-      await p.context().close();
+  const gez = async (ekran, vp, rol, [no, uid, sayfalar]) => {
+    const p = await ac(no, uid, vp);
+    let hata = [];
+    p.on('pageerror', e => hata.push('sayfa hatası: ' + e.message.split('\n')[0]));
+    for (const y of sayfalar) {
+      const ad = `${rol}-${ekran}-${y.replace(/\.html.*sekme=/, '-').replace(/\W+/g, '-')}`;
+      hata = []; n++;
+      try {
+        await git(p, y.includes('.html') ? y : y + '.html', 2500);
+        const yazi = await p.evaluate(() => document.body.innerText);
+        const tasma = await tas(p);
+        if (tasma > 1) hata.push('yana taşma ' + tasma + ' piksel');
+        if (yazi.trim().length < 40) hata.push('sayfa boş');
+        const sizan = yazi.match(/.{0,30}(\bundefined\b|\bNaN\b|\[object Object\]).{0,30}/);
+        if (sizan) hata.push('ekranda ' + JSON.stringify(sizan[0]));
+        await foto(p, ad);
+      } catch (e) { hata.push('açılmadı: ' + e.message.split('\n')[0]); }
+      if (hata.length) kusur.push(ad + ' | ' + [...new Set(hata)].join(' | '));
     }
+    await p.context().close();
+  };
+  // Yalnız okuyan denemeler: sekiz oturum (4 rol, 2 ekran) aynı anda gezer.
+  await Promise.all([['masa'], ['tel', TEL]].flatMap(([e, vp]) => Object.entries(ROLLER).map(([rol, r]) => gez(e, vp, rol, r))));
   console.log(`\n${n} ekran açıldı, ${kusur.length} tanesinde kusur var.`);
   kusur.forEach(k => console.log('KALDI ' + k));
   if (kusur.length) process.exitCode = 1;
