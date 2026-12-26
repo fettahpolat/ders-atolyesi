@@ -1,4 +1,4 @@
--- Ders Atölyesi · 68: PolatCraft'a tarla, düzenek, ray, asansör, tablo ve macera eşyası
+-- Ders Atölyesi · 69: PolatCraft'a tarla, düzenek, ray, asansör, tablo ve macera eşyası
 -- Fettah'ın isteği (2026-12-26): "minecrafta ne kadar özellik varsa ekle". Canavar, silah, can ve ölüm yoktur; serbest yazı yoktur.
 -- Kural:
 --   * Yeni blok numaraları 212-249; 250-254 boştur, 255 doğal hal demektir. Yeni tablo ve yeni istek yok.

@@ -63,6 +63,7 @@ jobs:
         run: |
           psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/polatcraft.sql"
           node "$DUZENEK/polatcraft-kural.js"
+          node "$DUZENEK/polatcraft-gorev.js"
 
       - name: Tarayıcıyı hazırla
         run: |
@@ -78,6 +79,66 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ekranlar
+          path: /tmp/da-deneme/resim
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # İşlem ve Algoritma Atölyesi (6.61): 208 görev masaüstünde ve telefonda dokunarak çözülür. Uzun sürdüğü için ayrı, aynı anda çalışır.
+  atolye:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deneme veritabanını kur
+        run: bash "$DUZENEK/kur.sh"
+
+      - name: Tarayıcıyı hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Bütün etkinlikleri öğrenci gibi çöz
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=700000 node "$DUZENEK/tarayici.js" "$DUZENEK/ekran-tarayici.js"
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekranlar-atolye
+          path: /tmp/da-deneme/resim
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # PolatCraft (6.58): ekran kartı olmayan makinede çizim ağırdır; ayrı çalışır ki öbür sayfaların denemesini yavaşlatmasın.
+  polatcraft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deneme veritabanını kur
+        run: bash "$DUZENEK/kur.sh"
+
+      - name: Tarayıcıyı hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Oyunu tek başına ve iki ekranda dene
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=700000 node "$DUZENEK/tarayici.js" "$DUZENEK/polatcraft-tarayici.js"
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekranlar-polatcraft
           path: /tmp/da-deneme/resim
           retention-days: 7
           if-no-files-found: ignore

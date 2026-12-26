@@ -113,7 +113,7 @@ var PCDoku = (function () {
     e_ayi: function (g) { g.fillStyle = '#b57a45'; [[13, 11, 6], [35, 11, 6], [24, 18, 13], [24, 35, 12], [11, 33, 5], [37, 33, 5], [16, 44, 5], [32, 44, 5]].forEach(function (k) { g.beginPath(); g.arc(k[0], k[1], k[2], 0, 7); g.fill(); }); g.fillStyle = '#e9c394'; [[24, 22, 6], [24, 36, 7]].forEach(function (k) { g.beginPath(); g.arc(k[0], k[1], k[2], 0, 7); g.fill(); }); g.fillStyle = '#2b2f3a'; [[19, 15, 1.9], [29, 15, 1.9], [24, 20, 2.2]].forEach(function (k) { g.beginPath(); g.arc(k[0], k[1], k[2], 0, 7); g.fill(); }); },
     e_kupa: function (g) { g.strokeStyle = '#e8a920'; g.lineWidth = 4; g.beginPath(); g.arc(12, 15, 7, 0, 7); g.arc(36, 15, 7, 0, 7); g.stroke(); g.fillStyle = '#ffd03e'; g.beginPath(); g.moveTo(11, 5); g.lineTo(37, 5); g.quadraticCurveTo(36, 28, 24, 30); g.quadraticCurveTo(12, 28, 11, 5); g.fill(); g.fillRect(21, 29, 6, 9); yuv(g, 13, 37, 22, 7, 2); g.fill(); g.fillStyle = '#fff3b8'; g.fillRect(16, 8, 4, 12); }
   });
-  /* ---------- Bahçe, düzenek ve macera eşyası (SQL 68) */
+  /* ---------- Bahçe, düzenek ve macera eşyası (SQL 69) */
   function ekin(boy, ciz) { return function (g, r) { g.clearRect(0, 0, N, N); g.lineCap = 'round'; [8, 19, 30, 41].forEach(function (x, i) { ciz(g, x + (r() - 0.5) * 3, 48, boy, i, r); }); }; }
   function sap(g, x, y, ust, renk, k) { g.strokeStyle = renk; g.lineWidth = k || 2.6; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 2, (y + ust) / 2, x, ust); g.stroke(); }
   function el_(g, x, y, a, b, d, renk) { g.fillStyle = renk; g.beginPath(); g.ellipse(x, y, a, b, d || 0, 0, 7); g.fill(); }
