@@ -8,8 +8,7 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, girisYenile }) => {
   const gordu = async (p, re, ad) => { const ok = await bekle(p, re); olmali(ok, 'satranç: ' + ad); if (!ok) { console.log('  ekranda: ' + (await yazi(p)).replace(/\s+/g, ' ').slice(0, 260)); await foto(p, 'satranc-kaldi'); throw new Error('satranç durdu: ' + ad); } };
   const oyna = async (p, u) => { await p.click(`[data-k="${kare(u)}"]`); await p.click(`[data-k="${kare(u.slice(2))}"]`); };
 
-  await git(ogr, 'index.html');
-  for (const p of [ogt, ogr]) await p.evaluate(() => localStorage.setItem('da_satranc_gor', '2b')); // düz tahta: kareler düğmedir
+  for (const p of [ogt, ogr]) { await git(p, 'index.html'); await p.evaluate(() => localStorage.setItem('da_satranc_gor', '2b')); } // düz tahta: kareler düğmedir
   await git(ogt, 'satranc.html');
   await gordu(ogt, new RegExp(ad + '[^]*Sitede'), 'öğretmen sitedeki öğrencisini görüyor');
   await ogt.click(`.st-ark li:has-text("${ad}") [data-cagir]`);
