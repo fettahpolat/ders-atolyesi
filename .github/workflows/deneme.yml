@@ -59,6 +59,9 @@ jobs:
       - name: Giriş yapmadan ulaşılan yeni bir kapı var mı
         run: bash "$DUZENEK/kapi.sh"
 
+      - name: PolatCraft izinleri
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/polatcraft.sql"
+
       - name: Tarayıcıyı hazırla
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"

@@ -74,8 +74,12 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Menüye eklenen bağlantı ana sayfada simge olarak kendiliğinden çıkar (`DA_YAN.model`, 6.50); simgeyi `DA_IKON`'a ekle, emoji kullanma.
 - Telefonda altta sabit duran yeni kutu alt çubuğun altında kalır: `.dok-var :is(…)` listesine ekle.
 
+- WebGL'li sayfa (PolatCraft, 6.58) robotta yazılımla çizilir, yavaştır: `tarayici.js` ve `gercek.js` bunun için `swiftshader` ile açılır; hız ölçüsü sayılmaz. Scratch ve mBlock ekranı da bu yüzden ağırlaşır; ekran görüntüsünün süre sınırı 30 saniyedir (7 saniye yetmedi).
+- Çok kişinin sürekli veri yolladığı iş Realtime ile yapılmaz (ücretsizde saniyede 100 mesaj, her alıcı ayrı sayılır); saniyede tek toplu RPC yeter (6.58).
+
 ## Araştırma
 
+- FIRST/LEGO yarışma belgeleri `curl` ile inmez (adres kapalı), WebFetch ile okunur; çizim ve yerleşim metne gelmez. Görev puanını iki belgeden (kural kitabı ve güncellemeler) karşılaştır.
 - **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.
 - BTK Akademi ve Turkcell sayfaları `curl` ile boş gelir, Playwright ile okunur. Udemy ve IIENSTITU otomatik erişimi engeller; aşmaya çalışma, arama sonucunu kullan ve bunu söyle.
 
