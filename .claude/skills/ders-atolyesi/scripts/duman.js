@@ -115,7 +115,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     const o = await ac(0, K + '08', vp), c = await ac(1, null, vp), bek = (ad, ok) => { n++; if (!ok) kusur.push(`yarışma-${ekran} | ${ad}`); };
     for (const x of [o, c]) x.on('pageerror', e => kusur.push(`yarışma-${ekran} | sayfa hatası: ${e.message}`));
     try {
-      await git(o, 'yarisma-takvimi.html', 2000); await o.evaluate(() => daKurumYaz(DA.profil.id, '')); await git(o, 'yarisma-takvimi.html', 2000); // "hangi kurumdasın" sorusu düğmeleri örter
+      await git(o, 'yarisma-takvimi.html', 2000); const sonra = o.locator('#da-kurum-sor .btn[data-ks-kapat]'); if (await sonra.count()) await sonra.click(); // kurumu olmayana ilk girişte sorulan soru düğmeleri örter
       await o.click('[data-kip="hepsi"]'); await o.fill('[data-s="q"]', 'root'); await o.waitForTimeout(500);
       bek('Root bulunmuyor', await o.locator('.yr-kart[href$="k=root"]').count()); console.log(`yarışma-${ekran} | root araması: ${await o.locator('#yt-govde').innerText()}`.replace(/\s+/g, ' ').slice(0, 300)); await foto(o, 'yarisma-root-' + ekran);
       await o.fill('[data-s="q"]', ''); await o.selectOption('[data-s="kademe"]', 'l'); await o.waitForTimeout(500);
@@ -127,8 +127,8 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
       await foto(c, 'yarisma-ogrenci-' + ekran);
       const kart = c.locator('.yc-b + .yc-kartlar .yc-kart'), once = await kart.count(), yakin = await c.locator('.yc-yakin summary').innerText();
       await c.click('[data-a="hepsi"]'); await c.waitForTimeout(500);
-      const sonra = await kart.count(); console.log(`yarışma-${ekran} | 6. sınıf öğrencisi: önce ${once}, düğmeden sonra ${sonra}; ${yakin}`);
-      bek('daha göster açmıyor', once === 12 && sonra > once); bek('öğrenci sayfası yana taşıyor', await tas(c) <= 1);
+      const hepsi = await kart.count(); console.log(`yarışma-${ekran} | 6. sınıf öğrencisi: önce ${once}, düğmeden sonra ${hepsi}; ${yakin}`);
+      bek('daha göster açmıyor', once === 12 && hepsi > once); bek('öğrenci sayfası yana taşıyor', await tas(c) <= 1);
     } catch (e) { bek('yarım kaldı: ' + e.message.replace(/\s+/g, ' ').slice(0, 900), false); }
     for (const x of [o, c]) await x.context().close();
   }
