@@ -71,13 +71,13 @@ function initPolatcraft() {
   }
   var GIYSI = ['#3f8ae2', '#dc463e', '#3f9f52', '#f08f30', '#8f50c9', '#f392c0', '#33bab4', '#f7d343', '#30333b', '#f5f6f8'], YUZ = ['#f6cfa8', '#e3ab7c', '#b9794c', '#80512f', '#8fc7f5', '#a5e08c', '#cfa6f2'],
     SAC = ['Yok', 'Kısa saç', 'Uzun saç', 'Kep', 'Taç', 'Kedi kulağı', 'Anten', 'Bere'], SACRENK = ['#33241c', '#7a4a26', '#e8b64a', '#c8452e', '#3a6fd8', '#e05a9c', '#4bab62', '#f5f6f8'];
-  function afis() { // kendi bloklarımızdan küçük bir manzara
-    var c = document.getElementById('pc-afis'); if (!c) return; var g = c.getContext('2d'), k = 34, d = g.createLinearGradient(0, 0, 0, 170); d.addColorStop(0, '#5aa9e6'); d.addColorStop(1, '#d3ecf8'); g.fillStyle = d; g.fillRect(0, 0, 960, 170);
-    g.fillStyle = 'rgba(255,255,255,.85)'; [[640, 34, 60], [700, 26, 46], [250, 44, 50], [880, 48, 40]].forEach(function (b) { g.beginPath(); g.ellipse(b[0], b[1], b[2], 12, 0, 0, 7); g.fill(); });
-    var y = [1, 1, 2, 2, 1, 1, 0, 0, 1, 1, 2, 2, 3, 3, 2, 2, 1, 1, 0, 0, 1, 2, 2, 3, 3, 2, 1, 1, 1]; function b(ad, x, s) { g.drawImage(PCDoku.doku(ad), x * k, 170 - (s + 1) * k, k + 0.6, k + 0.6); }
+  function afis() { // kendi bloklarımızdan küçük bir manzara; yazı solda, gökyüzünün üstünde
+    var c = document.getElementById('pc-afis'); if (!c) return; var g = c.getContext('2d'), k = 28, d = g.createLinearGradient(0, 0, 0, 170); d.addColorStop(0, '#8cc6ee'); d.addColorStop(1, '#e3f3fa'); g.fillStyle = d; g.fillRect(0, 0, 960, 170);
+    g.fillStyle = 'rgba(255,255,255,.85)'; [[560, 26, 56], [610, 20, 40], [860, 34, 44]].forEach(function (b) { g.beginPath(); g.ellipse(b[0], b[1], b[2], 10, 0, 0, 7); g.fill(); });
+    var y = [1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 3, 3, 2, 2, 1, 1, 0, 0, 1, 1, 2, 2, 3, 3, 2, 2, 2]; function b(ad, x, s) { g.drawImage(PCDoku.doku(ad), x * k, 170 - (s + 1) * k, k + 0.6, k + 0.6); }
     y.forEach(function (n, x) { if (n === 0) b('su', x, 0); for (var s = 0; s < n; s++) b(s === n - 1 ? 'cimen_yan' : 'toprak', x, s); });
-    [[3, 2, 'yaprak'], [21, 2, 'pembe'], [13, 3, 'yaprak']].forEach(function (a) { b('govde', a[0], a[1]); [-1, 0, 1].forEach(function (i) { b(a[2], a[0] + i, a[1] + 1); }); b(a[2], a[0], a[1] + 2); });
-    b('fener', 9, 1); b('k_mavi', 16, 1); b('k_mor', 17, 1); b('c_sari', 1, 1); b('c_kirmizi', 26, 1); b('ot', 27, 1); b('yildiz', 24, 3); b('kesme', 10, 2); b('cam', 10, 3); b('kesme', 11, 2); b('tugla', 11, 3);
+    [[13, 2, 'yaprak'], [29, 2, 'pembe']].forEach(function (a) { b('govde', a[0], a[1]); [-1, 0, 1].forEach(function (i) { b(a[2], a[0] + i, a[1] + 1); }); b(a[2], a[0], a[1] + 2); });
+    b('c_sari', 1, 1); b('ot', 3, 1); b('c_kirmizi', 9, 1); b('fener', 15, 1); b('kesme', 18, 3); b('cam', 18, 4); b('kesme', 19, 3); b('tugla', 19, 4); b('k_mavi', 22, 1); b('k_mor', 23, 1); b('yildiz', 26, 3); b('c_mavi', 27, 1); b('ot', 32, 2); b('c_sari', 33, 2);
   }
   function yuzCiz(t) { // karakterin önden görünüşü
     var c = t || document.getElementById('pc-yuz'); if (!c) return; var g = c.getContext('2d'), G = GIYSI[GOR[0]], Y = YUZ[GOR[1]], H = SACRENK[GOR[3]], s = GOR[2], K = '#2b2f3a'; g.clearRect(0, 0, 260, 300);
@@ -140,7 +140,7 @@ function initPolatcraft() {
     function sinifAc(d) {
       var no = ++tur; clearTimeout(esSaat);
       return pc('gir', { p_dunya: d, p_gor: GOR.join('-') }).then(function (r) {
-        if (bitti || no !== tur) return; O.no = r.no; fark = r.t - Date.now(); sonT = 0; sira = r.sira; O.yildiz = r.yildiz; O.yapim = r.yapim; O.kalan = r.kalan; O.kalanAn = Date.now(); bolge = {}; giden = []; bekleyen = []; yol = []; O.kisiler = {}; sonK = {}; adlar.innerHTML = '';
+        if (bitti || no !== tur) return; O.no = r.no; fark = r.t - Date.now(); sonT = 0; sira = r.sira; O.yildiz = r.yildiz; O.yapim = r.yapim; O.kalan = r.kalan; O.kalanAn = Date.now(); bolge = {}; giden = []; bekleyen = []; yol = []; Object.keys(O.kisiler).forEach(function (n) { if (O.kisiler[n].et) O.kisiler[n].et.remove(); }); O.kisiler = {}; sonK = {};
         M.dunyaAc(d, r.tohum); yildizUygula(); dongu(no);
       });
     }
@@ -377,7 +377,7 @@ function initPolatcraft() {
 
     /* ---------- kare */
     function aci() { return tus.kos && O.hiz > 1.2 ? 78 : 72; }
-    var sonOrnek = 0, sonBilgi = 0, acG = 72;
+    var sonOrnek = 0, sonBilgi = 0, acG = 72, GEC = [[-9, -4], [-5, -9], [0, -11], [5, -9], [9, -4]].map(function (g_) { return { x: g_[0] + 0.5, z: g_[1] + 0.5 }; });
     function yildizYon() { var en = null; M.yildiz.forEach(function (p, i) { if (O.yildiz.indexOf(i) >= 0) return; var u = Math.hypot(p[0] - P.x, p[2] - P.z); if (!en || u < en.u) en = { u: u, a: Math.atan2(-(p[0] + 0.5 - P.x), -(p[2] + 0.5 - P.z)) }; }); return en; }
     function bilgiYaz() {
       var y = yildizYon(), h = '<b>' + hx(PC.DUNYA[O.dunya].ad) + '</b><span>' + Math.floor(P.x) + ', ' + Math.floor(P.z) + ' · yükseklik ' + Math.floor(P.y) + '</span><span>★ ' + O.yildiz.length + ' / 20' + (y ? ' · en yakını <i class="pc-ok" style="transform:rotate(' + (P.yon - y.a).toFixed(2) + 'rad)">↑</i> ' + Math.round(y.u) + ' blok' : '') + '</span>';
@@ -390,12 +390,13 @@ function initPolatcraft() {
       if (kilitli() && document.getElementById('da-canli')) document.exitPointerLock(); adim(dt); if (basili && basili < 3 && ts - sonIs > 230 && !panAd) isYap(basili);
       if (ts - sonOrnek > 250) { sonOrnek = ts; yol.push([Math.round(P.x * 10), Math.round(P.y * 10), Math.round(P.z * 10), Math.round(((P.yon % 6.2832) + 6.2832) % 6.2832 * 40.58)]); if (yol.length > 8) yol.shift(); if (panAd === 'harita') { var bn = pan.querySelector('.ben'); if (bn) { bn.style.left = yuzde(P.x); bn.style.top = yuzde(P.z); } } }
       if (ts - sonBilgi > 300) { sonBilgi = ts; bilgiYaz(); }
-      var t = ts / 1000, sa = simdi() / 1000, v = [], bak = simdi() - ARA - 900; O.hayvan = M.dunya >= 0 && M.ur ? M.hayvanlar(P.x, P.z, sa % 86400) : [];
+      var t = ts / 1000, sa = O.saatSabit || simdi() / 1000, v = [], bak = simdi() - ARA - 900; O.hayvan = M.dunya >= 0 && M.ur ? M.hayvanlar(P.x, P.z, sa % 86400) : [];
       O.hayvan.forEach(function (a) { var sv = O.sevilen && O.sevilen.no === a.no && Date.now() - O.sevilen.an < 2500; v.push({ l: M.HAYVAN[a.tur](a.t, a.r, sv ? 1 : a.h), x: a.x, y: a.y, z: a.z, yon: sv ? Math.atan2(a.x - P.x, a.z - P.z) : a.yon, golge: a.tur === 'kus' || a.tur === 'isil' ? undefined : a.y }); if (sv) { O.kalp = O.kalp || { isaretli: true }; etiket(O.kalp, a.x, a.y + 1.3, a.z, '💛'); } }); if (O.kalp && O.kalp.et && Date.now() - O.sevilen.an > 2500) { O.kalp.et.remove(); O.kalp = null; }
       Object.keys(O.kisiler).forEach(function (n) {
         var p = O.kisiler[n], y = yerAl(p, bak); if (!y) return; var hz = p.sy ? Math.hypot(y.x - p.sy.x, y.z - p.sy.z) / Math.max(0.001, dt) : 0; p.hz = (p.hz || 0) * 0.85 + Math.min(1.4, hz / 4.5) * 0.15; p.sy = { x: y.x, z: y.z };
         if (Math.hypot(y.x - P.x, y.z - P.z) < M.R * 16) v.push({ l: M.insan(p.gor, t + n * 1.7, p.hz, 0, p.ogretmen), x: y.x, y: y.y, z: y.z, yon: y.a, golge: PC.dolu(M.blok(Math.floor(y.x), Math.floor(y.y - 0.3), Math.floor(y.z))) ? y.y : undefined }); var im = p.isaret && Date.now() - p.isaretAn < 4500; p.isaretli = im; etiket(p, y.x, y.y + (p.ogretmen ? 2.05 : 1.75), y.z, im ? (p.ad.split(' ')[0] + ': ' + ISARET[p.isaret]) : p.ad || '…');
       });
+      if (O.dunya >= 0 && Math.hypot(P.x, P.z) < 46) GEC.forEach(function (g_, i) { if (i !== O.dunya) etiket(g_, g_.x, PC.ORTA + 6.9, g_.z, PC.DUNYA[i].ad); else if (g_.et) g_.et.style.display = 'none'; }); else GEC.forEach(function (g_) { if (g_.et) g_.et.style.display = 'none'; });
       acG += (aci() - acG) * Math.min(1, dt * 8); var kam = { x: P.x, y: P.y + GOZ, z: P.z, yon: P.yon, egim: P.egim };
       if (O.gor3) { v.push({ l: M.insan(GOR, t, O.hiz || 0, P.egim * 0.6, ag.tur === 'ogretmen'), x: P.x, y: P.y, z: P.z, yon: P.yon, golge: P.yerde ? P.y : undefined }); var dx = Math.sin(P.yon) * Math.cos(P.egim), dy = -Math.sin(P.egim), dz = Math.cos(P.yon) * Math.cos(P.egim), u = 0; while (u < 4.2 && !PC.dolu(M.blok(Math.floor(kam.x + dx * (u + 0.3)), Math.floor(kam.y + 0.3 + dy * (u + 0.3)), Math.floor(kam.z + dz * (u + 0.3))))) u += 0.15; kam.x += dx * u; kam.y += 0.3 + dy * u; kam.z += dz * u; }
       var h = panAd || dokun ? null : isin(P.egim, P.yon); O.elt = Math.min(1, O.elt + dt * 4.5);
