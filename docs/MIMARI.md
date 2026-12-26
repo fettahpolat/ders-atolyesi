@@ -2227,18 +2227,22 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 
 ### 6.37 Yarışma takvimi (52, `js/yarisma-takvim.js`, `js/yarisma-katalog.js`)
 
-- **Katalog** (`YR_KATALOG`): her satır bir yarışma. İlk içerik 2026-27 yarışma araştırması tablosundan, yeni olanlar (`yeni`) 2026-12-24 web taramasından.
+- **Katalog** (`YR_KATALOG`): her satır bir yarışma. İlk içerik 2026-27 yarışma araştırması tablosu ve 2026-12-24 web taraması; 2026-12-26'da Fettah'ın isteğiyle
+  ("Türkiye'de ne kadar yarışma varsa hepsi") bilişim dışına da genişledi: matematik, fen, satranç ve zekâ, resim, yazı, film ve müzik, bilgi ve dil, girişimcilik. `yeni` son taramada eklenen.
+  Lise yarışmaları da vardır (`kademe` içinde `l`, yalnız liseye açıksa `uygun: "lise"`); yalnız üniversiteye açık ve bir kez yapılıp bitmiş yerel yarışmalar alınmaz.
+  `kaynak`: `resmi` düzenleyenin sayfasından okundu, `kismen` bir kısmı, `ikincil` yalnız haber ya da toplayıcı site (sayfada "Resmî sayfadan doğrulanamadı" yazar).
   Depo herkese açık: kişi adı, telefon, kurumun malzeme listesi ve bütçesi yazılmaz.
   Tablonun malzeme, fiyat, alım listesi ve karşılaştırma sayfaları bu yüzden sitede yoktur. `YR_DISI`: bakılıp alınmayanlar ve nedeni.
 - Ek alanlar: `ilet` düzenleyenin sitesi ya da kurum e-postası, `ev` ev sahibi, `dikkat` ek not, `sor` başvurmadan önce sorulacaklar (liste).
 - **Güncelleme**: satırı düzelt; o satırın kaynağına bakıldıysa `kon` (son kontrol günü), katalog değiştiyse `YR_KONTROL` yazılır; `build.py` çalıştırılır. `kod` değişmez (takip kayıtları ve takım bağı ona bakar).
   `tarih`: `t` gün, `b` bitiş, `tur` `son` (son başvuru), `tes` (proje teslimi), `bas` (açılış), `gun` (yarışma günü), `ad`, `n` açıklama, `yer`.
-- **Uygunluk** (`uygun` + `neden`): `evet` girebiliriz, `sart` şartı var, `malzeme` malzeme gerekir, `teyit` önce sorulmalı, `kapali` bize kapalı (ör. yalnız başka ildekilere açık).
+- **Uygunluk** (`uygun` + `neden`): `evet` girebiliriz, `sart` şartı var, `malzeme` malzeme gerekir, `teyit` önce sorulmalı (dinî içerikli vakıf yarışmaları da: veli ve kurum onayı ister, öğrenciye kendiliğinden düşmez), `lise` yalnız lise öğrencisine, `kapali` bize kapalı (ör. yalnız başka ildekilere açık).
 - **Katılabilecek öğrenciler**: `kur` kuralı (`s` sınıf, `y` yaş ve `g` hangi gün, `d` doğum tarihi aralığı, `ad` kategori; biri uyarsa yeter, boş kural herkese açık)
   `yrUygunMu` ile öğrencinin doğum tarihi ve okul sınıfına bakar. Biri eksikse öbüründen tahmin edilir ve "Büyük olasılıkla uygun" yazar; ikisi de yoksa sayılmaz, söylenir.
   Cinsiyet, okulun ili gibi sistemde olmayan koşul `ek` alanında uyarı olarak yazılır. Kişi yalnız zaten görebildiği öğrenciyi görür; rol önizlemesinde öğrenci çıkmaz.
   "Öğrenciye göre" görünümü aynı hesabı tersinden yapar. Takvimden açılan yarışmada takım seçicisi uymayanı gizler ("Bütün öğrenciler" ile açılır).
 - **Malzeme**: `mlz` [[kategori, [getirilecekler]]], `ver` düzenleyenin verdikleri, `yasak`, `mbil` not. Bizde olup olmadığı ve fiyat yazılmaz. **Bağlantı**: `bag` yarışma sitesi; `hb: 1` ise haber sayfasıdır.
+- `tur: son` yalnız herkese açık son başvurudur. Elemeyi geçenlerin final kaydı, takım onayı gibi sonraki günler `tes` yazılır; `son` yazılırsa kaydı bitmiş yarışma açık görünür.
 - **Durum** elle yazılmaz, tarihten hesaplanır (`yrDurum`); `durum` alanı yalnız tarihi olmayan satırda kullanılır. Kaydı biten yarışmada "Gelecek sezon" yazar.
 - `boy` ([en az, en çok] kişi) yalnız kuralı bilinen yarışmada vardır; "Takım kur" bunu takım boyuna yazar.
 - **Sayfa** (`yarisma-takvimi.html?g=yaklasan|ay|hepsi`, `?k=<kod>`): yaklaşanlar, ay görünümü, bütün yarışmalar; süzgeçler; tek yarışma sayfası.
@@ -2519,12 +2523,13 @@ Fettah'ın isteği: internet olmayan yerde de site kullanılsın, masaüstünde 
 Fettah'ın isteği: şartını sağlayan öğrenciye yarışmalar kendiliğinden düşsün; öğrenci şartları, neden katılması gerektiğini ve ne kazanacağını
 kendisi okusun, katılma isteği göndersin; öğretmen sürekli tanıtım yapmasın, aynı soruları yanıtlamasın.
 
-- **Kime ne düşer** (`ycUygunlar`): katalogda `evet` ya da `sart`, sezonu bitmemiş ve `yrUygunMu` sonucu evet/belki olanlar. Öğretmenin takvimde
+- **Kime ne düşer** (`ycUygunlar`): katalogda `evet`, `sart` ya da `lise` (sınıf kuralı onu yalnız lise öğrencisine düşürür), sezonu bitmemiş ve `yrUygunMu` sonucu evet/belki olanlar. Öğretmenin takvimde
   gizlediği yarışma (52) kendi şubelerinin öğrencilerine çıkmaz, isteği sunucu da reddeder. Doğum tarihi de sınıfı da yazılı olmayan öğrenci
   sınıfını kendisi seçer (`da_yr_sinif`); bu sınıf istekte "kendi yazdığı" diye öğretmene gider, öğrenci kaydını değiştirmez.
 - **Anlatım** (`YC`, anahtar katalogdaki `kod`): ne yapılır, neden, kime göre, üç kazanç, adımlar, ödül, özel şart. Kataloğa `evet`/`sart` satır
   eklenince buraya da yazılır; yazılmazsa alana göre genel anlatım (`YC_ALAN`) çıkar. Hazır sorular katalog alanlarından üretilir (`sss`).
   Yanıtı olmayan soru `ogr_mesaj_gonder` ile öğretmene mesaj olur.
+- **Liste**: başvurusu açık olanlardan son günü en yakın 12'si görünür, gerisi "… yarışma daha göster" ile; tarihi belli olmayanlar kapalı "Yakında açılacak" bölümünde. Alan düğmeleri üsttedir.
 - **İstek**: neden, kiminle, ailesine söyledi mi. En çok 5 bekleyen istek; yanıtlanmadan vazgeçilebilir; yanıtlanan istek 180 gün sonra (yeni sezon)
   yeniden gönderilebilir. Metin 21'deki söz denetiminden geçer. İstek kayıt değildir, sayfada açıkça yazar.
 - **Öğretmen**: `yarismalar.html` başındaki "Öğrencilerin katılma istekleri" (yarışmaya göre gruplu), zilde "Yarışmaya katılma isteği" (yalnız kendi
@@ -2749,6 +2754,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Yarışma takvimi 313 yarışma: Root (Rokodemi) ve bilişim dışındaki yarışmalarla 239 yeni satır, lise kademesi ve süzgeci; eski kayıtların yakın tarihleri kaynağından denetlendi, 8 kayıt düzeltildi. Öğrencide liste 12'şer açılır (Fettah'ın isteği; 6.37, 6.52, SQL yok). Yeni satırların 59'unda bilgi yalnız haber sitelerinden.
 - **2026-12-26** · PolatCraft: sınıfça oynanan blok dünyası, beş büyük dünya (öğrencilerin isteği, Fettah iletti; 6.58, `supabase/65_polatcraft.sql`; canlıda).
 - **2026-12-26** · Görev Sahası: FIRST LEGO League görevlerine çalışmak için sanal robot sahası, 8 görev, maç ve puan (Fettah'ın isteği; 6.56, SQL yok).
 - **2026-12-26** · Öğrenci sınıf arkadaşlarıyla kendi sohbet grubunu kurar; grubu yalnız üyeleri görür (Fettah'ın isteği; 6.55, `supabase/63_sohbet_gruplari.sql`, `js/grup.js`; canlıda). Yerelde 66 veritabanı denemesi, canlıda geri alınan deneme geçti; gerçek öğrenci girişiyle denenmedi.
