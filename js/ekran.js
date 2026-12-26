@@ -195,7 +195,7 @@ function initEkran() {
       G.r.forEach(function (s, r) {
         h += '<div class="ekr-sat">' + (s.b ? '<b>' + Y(s.b) + '</b>' : '') + '<div>' + s.h.map(function (q, c) {
           var a = r + ',' + c, d = y[a]; if (typeof q === 'string') return '<span class="ekr-k sabit" data-cal="' + a + '">' + yuz(G.k[q]) + '</span>';
-          return '<button type="button" class="ekr-yuva' + (d ? ' ekr-k dolu' : '') + (gec.sec === a ? ' secili' : '') + ((gec.yan || []).indexOf(a) >= 0 ? ' yan' : '') + '" data-q="yuva" data-f="y' + a + '" data-y="' + a + '" data-hedef="' + a + '" data-cal="' + a + '"' + (d ? ' data-sur="1" aria-label="' + hx(yalin(G.k[d]) || G.k[d]) + ', geri almak için dokun"' : ' aria-label="' + (c + 1) + '. boş yer"') + '>' + (d ? (G.bic === 'adim' ? '<em>' + (c + 1) + '</em>' : '') + yuz(G.k[d]) : '<em>' + (G.bic === 'adim' ? c + 1 : '?') + '</em>') + '</button>';
+          return '<button type="button" class="ekr-yuva' + (d ? ' ekr-k dolu' : '') + (gec.sec === a ? ' secili' : '') + ((gec.yan || []).indexOf(a) >= 0 ? ' hatali' : '') + '" data-q="yuva" data-f="y' + a + '" data-y="' + a + '" data-hedef="' + a + '" data-cal="' + a + '"' + (d ? ' data-sur="1" aria-label="' + hx(yalin(G.k[d]) || G.k[d]) + ', geri almak için dokun"' : ' aria-label="' + (c + 1) + '. boş yer"') + '>' + (d ? (G.bic === 'adim' ? '<em>' + (c + 1) + '</em>' : '') + yuz(G.k[d]) : '<em>' + (G.bic === 'adim' ? c + 1 : '?') + '</em>') + '</button>';
         }).join('') + '</div></div>';
       });
       h += '</div>' + (G.res === 'ev' ? ev(y) : '') + (G.cal ? '<div class="ekr-cal"><button type="button" class="btn ekr-b" data-q="cal">▶ Çal</button><span id="ekr-sahne" class="ekr-sahne" aria-hidden="true"></span></div>' : '');
@@ -249,7 +249,7 @@ function initEkran() {
     h: function () {
       var p = st.p = st.p || [], cok = Array.isArray(G.m[0]), k, f = ''; for (k in G.f || {}) f += '<p class="ekr-kural">' + hx((G.ad || {})['$' + k] || k) + ' = ' + G.f[k].map(function (x) { return Y(OK[x]); }).join(' ') + '</p>';
       return '<div class="ekr-iki"><div class="ekr-haritalar' + (cok ? ' cok' : '') + '">' + (cok ? G.m.map(function (_, i) { return haritaH(G, i); }).join('') : haritaH(G, 0)) + '</div><div class="ekr-prog">' + f +
-        '<h2>Programın <small>' + p.length + ' kart' + (G.iyi && !G.kilit ? ' · hedef en çok ' + G.iyi : '') + '</small></h2><ol class="ekr-kod" data-hedef="son">' + p.map(function (x, i) { return '<li><button type="button" class="ekr-kk' + (gec.sec === i ? ' secili' : '') + (gec.hata === i ? ' yan' : '') + '" data-q="komut" data-i="' + i + '" data-f="p' + i + '" data-hedef="' + i + '"' + (G.kilit ? '' : ' data-sur="1"') + ' aria-label="' + (i + 1) + '. kart: ' + hx(komutAd(x)) + '">' + '<em>' + (i + 1) + '</em>' + komut(x) + '</button></li>'; }).join('') + (p.length ? '' : '<li class="bos">Aşağıdaki kartlara dokun, buraya dizilsin.</li>') + '</ol>' +
+        '<h2>Programın <small>' + p.length + ' kart' + (G.iyi && !G.kilit ? ' · hedef en çok ' + G.iyi : '') + '</small></h2><ol class="ekr-kod" data-hedef="son">' + p.map(function (x, i) { return '<li><button type="button" class="ekr-kk' + (gec.sec === i ? ' secili' : '') + (gec.hata === i ? ' hatali' : '') + '" data-q="komut" data-i="' + i + '" data-f="p' + i + '" data-hedef="' + i + '"' + (G.kilit ? '' : ' data-sur="1"') + ' aria-label="' + (i + 1) + '. kart: ' + hx(komutAd(x)) + '">' + '<em>' + (i + 1) + '</em>' + komut(x) + '</button></li>'; }).join('') + (p.length ? '' : '<li class="bos">Aşağıdaki kartlara dokun, buraya dizilsin.</li>') + '</ol>' +
         (oku ? '' : '<p class="ekr-kucuk">' + (gec.sec != null ? 'Yerine gelecek kartı seç.' : G.kilit ? 'Yanlış karta dokun, sonra doğrusunu seç.' : 'Bir karta dokunursan onu değiştirebilir ya da silebilirsin.') + '</p><div class="ekr-tepsi">' + G.p.map(function (x, i) { return '<button type="button" class="ekr-kk" data-q="ekle" data-k="' + hx(x) + '" data-f="e' + i + '"' + (G.kilit ? '' : ' data-sur="1"') + ' aria-label="' + hx(komutAd(x)) + '">' + komut(x) + '</button>'; }).join('') + '</div>' +
         (G.kilit ? '' : '<div class="ekr-sil"><button type="button" class="btn" data-q="sil" data-f="sil"' + (p.length ? '' : ' disabled') + '>' + (gec.sec != null ? 'Seçili kartı sil' : 'Son kartı sil') + '</button></div>')) + '</div></div>';
     },
@@ -281,7 +281,7 @@ function initEkran() {
         i++; setTimeout(adim, hiz);
       })();
     }
-    function bitir(r) { var d = EM.denet(G, st); [].forEach.call(el.g.querySelectorAll('.calan'), function (x) { x.classList.remove('calan'); }); if (d.ok) { dogru(); return; } if (r.hata === 'carp') { var k = el.g.querySelectorAll('.ekr-kod .ekr-kk')[gec.hata = r.iz[r.iz.length - 1].i]; if (k) k.classList.add('yan'); } yanlis(d.m); }
+    function bitir(r) { var d = EM.denet(G, st); [].forEach.call(el.g.querySelectorAll('.calan'), function (x) { x.classList.remove('calan'); }); if (d.ok) { dogru(); return; } if (r.hata === 'carp') { var k = el.g.querySelectorAll('.ekr-kod .ekr-kk')[gec.hata = r.iz[r.iz.length - 1].i]; if (k) k.classList.add('hatali'); } yanlis(d.m); }
   }
 
   /* ------------------------------------------------------------ izle: kodu oku, kareye dokun */
@@ -307,7 +307,7 @@ function initEkran() {
       var c = st.c = st.c || [], i = 0; while (i < G.q.length && c[i] && c[i][0] === G.q[i].d) i++; if (gec.bekle != null) i = gec.bekle; var q = G.q[i], y = gec.y || {};
       if (!q || oku) return '<ul class="ekr-ozet">' + G.q.map(function (a, n) { var v = c[n]; return '<li><span>' + Y(a.m) + '</span><b' + (v && v[0] === a.d ? '' : ' class="yok"') + '>' + (v ? Y(a.o[v[0]]) : 'Boş') + '</b></li>'; }).join('') + '</ul>';
       gec.i = i;
-      return '<div class="ekr-soru' + (G.bic === 'kart' ? ' kart' : '') + '"><p class="ekr-say">Soru <b>' + (i + 1) + '</b> / ' + G.q.length + '</p><p class="ekr-sm">' + Y(q.m) + '</p><div class="ekr-sec">' + q.o.map(function (o, n) { return '<button type="button" class="btn' + (gec.bekle === i && n === q.d ? ' v' : '') + (y[n] ? ' yan' : '') + '" data-q="s" data-n="' + n + '" data-f="s' + n + '"' + (y[n] ? ' disabled' : '') + '>' + Y(o) + '</button>'; }).join('') + '</div></div>';
+      return '<div class="ekr-soru' + (G.bic === 'kart' ? yalin(q.m) ? ' kart uzun' : ' kart' : '') + '"><p class="ekr-say">Soru <b>' + (i + 1) + '</b> / ' + G.q.length + '</p><p class="ekr-sm">' + Y(q.m) + '</p><div class="ekr-sec">' + q.o.map(function (o, n) { return '<button type="button" class="btn' + (gec.bekle === i && n === q.d ? ' v' : '') + (y[n] ? ' hatali' : '') + '" data-q="s" data-n="' + n + '" data-f="s' + n + '"' + (y[n] ? ' disabled' : '') + '>' + Y(o) + '</button>'; }).join('') + '</div></div>';
     },
     tik: function (_, b) {
       if (gec.bekle != null) return; var i = gec.i, n = +b.dataset.n, q = G.q[i], c = st.c[i] || [null, 0], bu = kosu; st.c[i] = [n, c[1] + 1];
@@ -321,7 +321,7 @@ function initEkran() {
   T.esle = {
     h: function () {
       var e = st.e = st.e || {}, n = G.a.length, sira = G.a.map(function (_, i) { return i; }).sort(function (a, b) { return (a * 5 + 2) % 7 - (b * 5 + 2) % 7 || a - b; }); if (sira.every(function (x, i) { return x === i; })) sira.reverse();
-      function d(y, i) { var v = e[i] != null, s = gec.sec && gec.sec[0] === y && gec.sec[1] === i; return '<button type="button" class="ekr-e' + (v ? ' v r' + i % 6 : '') + (s ? ' secili' : '') + '" data-q="' + y + '" data-i="' + i + '" data-f="' + y + i + '"' + (v ? ' disabled' : '') + '>' + (v ? '<em>' + (i + 1) + '</em>' : '') + '<span>' + Y(G[y][i]) + '</span></button>'; }
+      function d(y, i) { var v = e[i] != null, s = gec.sec && gec.sec[0] === y && gec.sec[1] === i; return '<button type="button" class="ekr-e' + (v ? ' v r' + i % 6 : '') + (s ? ' secili' : '') + (yalin(G[y][i]) ? '' : ' simgeli') + '" data-q="' + y + '" data-i="' + i + '" data-f="' + y + i + '"' + (v ? ' disabled' : '') + '>' + (v ? '<em>' + (i + 1) + '</em>' : '') + '<span>' + Y(G[y][i]) + '</span></button>'; }
       return '<div class="ekr-esle"><div>' + G.a.map(function (_, i) { return d('a', i); }).join('') + '</div><div>' + sira.map(function (i) { return d('b', i); }).join('') + '</div></div>' + (Object.keys(e).length < n ? '<p class="ekr-kucuk">Soldan bir karta, sonra sağdan eşine dokun.</p>' : '');
     },
     tik: function (q, b) {
@@ -337,14 +337,14 @@ function initEkran() {
     kod: function (s) { return EM.pikselSik(s).split(' ').map(function (x) { return '<span class="ekr-px">' + x.slice(0, -1) + '<b style="background:' + PR[x.slice(-1)][0] + '" class="' + (x.slice(-1) === 'B' ? 'acik' : '') + '">' + x.slice(-1) + '</b></span>'; }).join(''); },
     h: function () {
       var p = this.p(), r, c, h = '', s; gec.renk = gec.renk || 'S';
-      for (r = 0; r < G.boy; r++) { s = p.slice(r * G.en, (r + 1) * G.en); h += '<div class="ekr-ps' + ((gec.yan || []).indexOf(r) >= 0 ? ' yan' : '') + '"><b>' + (r + 1) + '</b><div>'; for (c = 0; c < G.en; c++) h += '<button type="button" data-q="p" data-n="' + (r * G.en + c) + '" data-f="n' + (r * G.en + c) + '" style="background:' + PR[s[c]][0] + '" aria-label="' + (r + 1) + '. satır ' + (c + 1) + '. kare, ' + PR[s[c]][1] + '"></button>'; h += '</div><p>' + this.kod(G.serbest ? s : EM.pikselAc(G.kod[r])) + '</p></div>'; }
+      for (r = 0; r < G.boy; r++) { s = p.slice(r * G.en, (r + 1) * G.en); h += '<div class="ekr-ps' + ((gec.yan || []).indexOf(r) >= 0 ? ' hatali' : '') + '"><b>' + (r + 1) + '</b><div>'; for (c = 0; c < G.en; c++) h += '<button type="button" data-q="p" data-n="' + (r * G.en + c) + '" data-f="n' + (r * G.en + c) + '" style="background:' + PR[s[c]][0] + '" aria-label="' + (r + 1) + '. satır ' + (c + 1) + '. kare, ' + PR[s[c]][1] + '"></button>'; h += '</div><p>' + this.kod(G.serbest ? s : EM.pikselAc(G.kod[r])) + '</p></div>'; }
       return '<div class="ekr-renk" role="group" aria-label="Boya rengi">' + G.renk.split('').map(function (x) { return '<button type="button" class="btn' + (x === gec.renk ? ' secili' : '') + '" data-q="renk" data-n="' + x + '" data-f="r' + x + '" aria-pressed="' + (x === gec.renk) + '"><i style="background:' + PR[x][0] + '"></i>' + x + ': ' + PR[x][1] + '</button>'; }).join('') + '</div><div class="ekr-piksel" style="--en:' + G.en + '">' + h + '</div>';
     },
     boya: function (b, r) { var p = this.p(), n = +b.dataset.n; if (p[n] === r) return; st.p = p.slice(0, n) + r + p.slice(n + 1); b.style.background = PR[r][0]; gec.bozuk = 1; if (G.serbest) { var s = Math.floor(n / G.en); el.g.querySelectorAll('.ekr-ps p')[s].innerHTML = this.kod(this.p().slice(s * G.en, (s + 1) * G.en)); } },
     bas: function (e) {
       var b = e.target.closest('[data-q=p]'), ben = this, r; if (!b) return; r = this.p()[+b.dataset.n] === gec.renk ? 'B' : gec.renk; this.boya(b, r); ses.tik(); gec.el = 1; try { b.releasePointerCapture(e.pointerId); } catch (x) {}
       function git(x) { var k = document.elementFromPoint(x.clientX, x.clientY); k = k && k.closest('[data-q=p]'); if (k && el.g.contains(k)) ben.boya(k, r); }
-      function dur() { document.removeEventListener('pointermove', git); document.removeEventListener('pointerup', dur); document.removeEventListener('pointercancel', dur); gec.yan = []; [].forEach.call(el.g.querySelectorAll('.ekr-ps.yan'), function (x) { x.classList.remove('yan'); }); if (!bittiMi(gi)) el.m.hidden = true; degisti(); }
+      function dur() { document.removeEventListener('pointermove', git); document.removeEventListener('pointerup', dur); document.removeEventListener('pointercancel', dur); gec.yan = []; [].forEach.call(el.g.querySelectorAll('.ekr-ps.hatali'), function (x) { x.classList.remove('hatali'); }); if (!bittiMi(gi)) el.m.hidden = true; degisti(); }
       document.addEventListener('pointermove', git); document.addEventListener('pointerup', dur); document.addEventListener('pointercancel', dur);
     },
     tik: function (q, b, e) { if (q === 'renk') { gec.renk = b.dataset.n; ciz(); } else if (!gec.el) { this.boya(b, this.p()[+b.dataset.n] === gec.renk ? 'B' : gec.renk); degisti(); } gec.el = 0; }, // klavyeyle boyama buradan
@@ -353,22 +353,22 @@ function initEkran() {
 
   /* ------------------------------------------------------------ sayi: değişken kutuları */
   T.sayi = {
-    goz: function (k) { var v = (st.v || {})[k]; return '<input type="text" inputmode="numeric" maxlength="4" autocomplete="off" class="ekr-say-g' + ((gec.yan || []).indexOf(k) >= 0 ? ' yan' : '') + '" data-i="' + k + '" data-f="' + k + '" value="' + hx(v == null ? '' : v) + '" aria-label="Boş kutu">'; },
+    goz: function (k) { var v = (st.v || {})[k]; return '<input type="text" inputmode="numeric" maxlength="4" autocomplete="off" class="ekr-say-g' + ((gec.yan || []).indexOf(k) >= 0 ? ' hatali' : '') + '" data-i="' + k + '" data-f="' + k + '" value="' + hx(v == null ? '' : v) + '" aria-label="Boş kutu">'; },
     h: function () {
       var ben = this, h = G.pist ? '<ol class="ekr-pist">' + G.pist.split(' ').map(function (x) { return '<li>' + Y(x) + '</li>'; }).join('') + '</ol>' : '';
       (G.z || []).forEach(function (z, r) { var v = z.b; h += '<div class="ekr-zincir"><b class="ekr-r">' + Y(z.ad) + '</b><span class="ekr-kutu">' + z.b + '</span>' + z.i.map(function (q, i) { v += +q; return '<span class="ekr-is">' + hx(q.replace('-', '−')) + ' &rarr;</span>' + (z.bos.indexOf(i + 1) >= 0 ? ben.goz('z' + r + ',' + (i + 1)) : '<span class="ekr-kutu">' + v + '</span>'); }).join('') + '</div>'; });
       if (G.l) h += '<div class="ekr-tab"><table><thead><tr><th>Ne oldu?</th>' + G.bas.map(function (x) { return '<th>' + Y(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + G.l.map(function (l, r) { return '<tr><td>' + Y(l.m) + '</td>' + l.d.map(function (v, i) { return '<td>' + (v === null ? '<span class="ekr-kutu">' + (r ? '' : G.ilk[i]) + '</span>' : ben.goz('l' + r + ',' + i)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
       return h;
     },
-    yaz: function (g) { var v = g.value.replace(/[^\d-]/g, ''); if (v !== g.value) g.value = v; (st.v = st.v || {})[g.dataset.i] = v; g.classList.remove('yan'); degisti(); },
+    yaz: function (g) { var v = g.value.replace(/[^\d-]/g, ''); if (v !== g.value) g.value = v; (st.v = st.v || {})[g.dataset.i] = v; g.classList.remove('hatali'); degisti(); },
     yanCiz: ciz
   };
 
   /* ------------------------------------------------------------ sirala: kabarcık sıralama */
   T.sirala = {
     h: function () {
-      if (!st.s) { var y = EM.siralaBas(G); for (var q in y) st[q] = y[q]; } var en = Math.max.apply(null, G.l.map(function (x) { return x.d; })), n = st.s.length;
-      return '<div class="ekr-dizi" style="--n:' + n + '">' + st.s.map(function (i, k) { var x = G.l[i], v = st.b || k >= n - st.g; return '<div class="' + (!st.b && (k === st.j || k === st.j + 1) ? 'bak' : '') + (v ? ' v' : '') + '"><span class="ekr-boy" style="height:' + (30 + 70 * x.d / en) + '%"></span><span class="ekr-r">' + Y(x.s) + '</span><b>' + hx(x.a) + '</b></div>'; }).join('') + '</div>' +
+      if (!st.s) { var y = EM.siralaBas(G); for (var q in y) st[q] = y[q]; } var d = G.l.map(function (x) { return x.d; }), en = Math.max.apply(null, d), az = Math.min.apply(null, d), n = st.s.length;
+      return '<div class="ekr-dizi" style="--n:' + n + '">' + st.s.map(function (i, k) { var x = G.l[i], v = st.b || k >= n - st.g; return '<div class="' + (!st.b && (k === st.j || k === st.j + 1) ? 'bak' : '') + (v ? ' v' : '') + '"><span class="ekr-boy" style="height:' + Math.round(34 + 90 * (x.d - az) / (en - az)) + 'px"></span><span class="ekr-r">' + Y(x.s) + '</span><b>' + hx(x.a) + '</b></div>'; }).join('') + '</div>' +
         (st.b ? '<p class="ekr-kucuk">Küçükten büyüğe sıralandı.</p>' : '<p class="ekr-sm kucuk">' + Y(G.l[st.s[st.j]].s) + ' ' + hx(G.l[st.s[st.j]].a) + ' ile ' + Y(G.l[st.s[st.j + 1]].s) + ' ' + hx(G.l[st.s[st.j + 1]].a) + '. Ne yapalım?</p><div class="ekr-sec iki"><button type="button" class="btn" data-q="d" data-f="d">' + Y('🔄') + ' Yerlerini değiştir</button><button type="button" class="btn" data-q="k" data-f="k">' + Y('👍') + ' Böyle kalsın</button></div><p class="ekr-kucuk">' + (st.g + 1) + '. tur</p>');
     },
     tik: function (q) {

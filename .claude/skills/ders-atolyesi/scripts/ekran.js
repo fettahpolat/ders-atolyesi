@@ -81,6 +81,8 @@ for (const E of V.etkinlik) {
     olmali(ad + ' doğru cevap kabul', M.denet(G, c).ok, [M.denet(G, c), c]); olmali(ad + ' boş cevap ret', !M.denet(G, {}).ok);
   });
 }
+// Yönergedeki kart sayısı ("Tek kart", "2 kartla") gerçek hedefle aynı
+for (const E of V.etkinlik) E.g.forEach((g, i) => { const m = g.t === 'izgara' && g.y.match(/(Tek|yalnız \d+|\d+)(?: döngü)? kart/i); if (m && g.iyi) olmali(E.k + '/' + (i + 1) + ' yönergedeki kart sayısı', (parseInt(m[1].replace(/\D/g, ''), 10) || 1) === g.iyi, g.y); });
 // Masa oyunu her zaman biter ve sayılar sınırda kalır
 let r = 7; const rz = () => (r = (r * 48271) % 2147483647) % 6 + 1, ETK = Object.keys(M.ETKI);
 for (let i = 0; i < 300; i++) { const T = {}, K = {}; ['c', 'y', 'i', 'z', 'b'].forEach(x => K[x] = ETK[(rz() * 7 + rz()) % ETK.length]); for (let j = 1; j < 24; j++) if (rz() < 3) T[j] = 'cyizb'[rz() % 5]; const m = M.masaBas(); let k = 0; while (m.son === null && k++ < 3000) M.masaAt(m, T, K, rz()); olmali('masa oyunu biter ' + i, m.son !== null && m.o.every(o => o.k >= 0 && o.k <= 24 && o.y >= 0), [T, K]); }
