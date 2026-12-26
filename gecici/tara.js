@@ -73,7 +73,7 @@ const durum=async(p,ad,y)=>{const gz=()=>p.evaluate(()=>{const d=document.queryS
  if(/^mesajlar.*ogr=/.test(y)){await p.evaluate(()=>scrollTo(0,0));await yap('SOHBET',()=>p.waitForTimeout(300));await yap('YAZARKEN',()=>p.focus('#msj-metin'))}
  if(/atolye$/.test(y))await yap('TAM',()=>p.click('[data-a="tw-tam"]'));
  if(y==='scratch')await yap('TAM',()=>p.click('#sc-tam'));
- if(y==='oyunlar'){await p.reload();await p.waitForTimeout(2500);await yap('OYUN',async()=>{await p.locator('main a,main button').filter({hasText:/^Oyna$/}).first().click();await p.waitForTimeout(1200)});await yap('OYUNTAM',async()=>{await p.locator('[data-kabuk=tam]').first().click()})}
+ if(y==='oyunlar'){await p.reload();await p.waitForTimeout(2500);await yap('OYUN',async()=>{await p.locator('main a,main button').filter({hasText:/^Oyna$/}).first().click();await p.waitForTimeout(1200);await p.locator('main button').filter({hasText:/Balon patlat|Soru yarışı/}).first().click();await p.waitForTimeout(1200)});await yap('OYUNTAM',async()=>{await p.locator('[data-kabuk=tam]').first().click()})}
  if(/^tahta|^ogrenci-/.test(y))await yap('EKRAN',()=>p.waitForTimeout(100));
 };
 const calis=async([rol,ek,vp,no,uid,kod,l])=>{

@@ -2439,8 +2439,8 @@ Hiçbir işletim sisteminin simgesi ya da logosu kullanılmaz; simgeler sitenin 
 - **Telefonda alt çubuk** (`#da-dok`, 640 px altı): en çok 5 yer (`DA_DOK`), yalnız menüde olanlar. Ziyaretçide, tahtada, öğrencinin adım
   sayfasında ve sunumda yoktur; tam ekran Scratch ve oyunda altta kalır; yazı yazarken gizlenir (`body.yaziyor`). Sayfanın altına eklenen
   sabit kutu `.dok-var :is(…)` listesine yazılır, yoksa çubuğun altında kalır.
-- **Okunmamış sayısı**: `data-say="yan-msj"` ya da `yan-pm` yazan öğe menüdeki sayıyı gösterir (`daYanTopla`).
-- **Sekmeler tek biçim**: panel (`.psira`), Sınıflarım (`.sb-hizli`) ve öğrenci sayfası (`.psekme`) aynı kutu, aynı seçili rengi, aynı simge boyu.
+- **Okunmamış sayısı**: `.masa-say` öğesi (`data-yan-say="yan-msj"` ya da `yan-pm`) menüdeki sayıyı gösterir (`daYanTopla`).
+- **Sekmeler tek biçim**: panel (`.psira`), Sınıflarım (`.sb-hizli`) öğrenci sayfası (`.psekme`), takip, ödev ve oyun (`.dn-sekmeler`) aynı kutu, aynı seçili rengi, aynı simge boyu.
   Panel başlığının simgesi `KAT_IK` (anahtar `kisaAd`).
 - **Emoji yerine çizgi simge**: arayüzde `daSg('kaydet')` gibi yazılır. `textContent` ile yazılan metne simge konmaz. Oyunların ve çocuk
   etkinliklerinin içindeki resimler içeriktir, kalır.

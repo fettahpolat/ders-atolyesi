@@ -779,7 +779,7 @@ function daPencere(kim) {
   }
   d.innerHTML = l.map(function (x) { return '<a href="' + daKok() + x[0].href + '"' + (x[0].aktif ? ' class="on" aria-current="page"' : '') + '>' + daIkon(x[0].ik) + '<span>' + x[1] + '</span>' + daSayYeri(x[0]) + '</a>'; }).join('');
 }
-function daSayYeri(x) { return x.id ? '<em class="masa-say" data-say="' + daHx(x.id) + '" hidden></em>' : ''; }
+function daSayYeri(x) { return x.id ? '<em class="masa-say" data-yan-say="' + daHx(x.id) + '" hidden></em>' : ''; }
 function daMasaustu(kim, ozet) {
   var hero = document.querySelector('main > .hero'), m = document.getElementById('da-masa'); if (!hero || !document.getElementById('ana-icerik')) return;
   if (kim === 'ziyaretci') { if (m) { var tn = document.getElementById('ana-tanitim'); m.remove(); hero.hidden = !!tn && !tn.hidden; } document.body.classList.remove('masa-var', 'masa-ogr'); return; }
@@ -918,8 +918,8 @@ function daYanTopla() {
     t.textContent = n > 99 ? '99+' : String(n || ''); t.hidden = !n || g.classList.contains('acik');
   });
   /* Aynı sayı masaüstü simgesinde ve telefonun alt çubuğunda da görünür */
-  document.querySelectorAll('[data-say]').forEach(function (e) {
-    var k = document.querySelector('#' + e.dataset.say + ' .yan-say');
+  document.querySelectorAll('.masa-say').forEach(function (e) {
+    var k = document.querySelector('#' + e.dataset.yanSay + ' .yan-say');
     e.textContent = k ? k.textContent : ''; e.hidden = !k || k.hidden;
   });
 }
