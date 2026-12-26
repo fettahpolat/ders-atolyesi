@@ -37,5 +37,19 @@ olmali('bozuk düzen kabul edilmez', JSON.stringify(S.duzenDuzelt({ kok: { x: 'a
 // Koş ve hiç bozulma: rastgele programlar sayı bozmaz, sahadan taşmaz
 for (let i = 0; i < 60; i++) { let r = i * 7919 + 1; const z = () => (r = (r * 48271) % 2147483647) / 2147483647; const p = []; for (let j = 0; j < 14; j++) p.push([I(z() * 120 - 40), D(z() * 360 - 180), K(z() < 0.5 ? 'asagi' : 'yukari'), H(z() * 100), BIRAK][Math.floor(z() * 5)]);
   W = S.dunya({ tohum: i, sapma: 2 }); S.calistir(W, SOL(24, 92, -90, 'tohum'), p, true); const q = S.govde(W.robot); olmali('rastgele ' + i, q.every(a => a.x > -0.1 && a.x < 236.1 && a.y > -0.1 && a.y < 114.1) && isFinite(S.puan(W).toplam) && Object.values(W.serbest).every(a => a.x > 0 && a.x < 236 && a.y > 0 && a.y < 114), q); }
+// Dersler (js/saha-ders.js, 6.60): her dersin çözümü geçer, açılıştaki hâli geçmez
+const X = require('../../../../js/saha-ders.js'), TY = require('../../../../js/turnuva-adim.js');
+for (const d of X.DERS) {
+  const ok = (l, t) => { const w = X.dunya(d, t), h = S.calistir(w, d.c, l); return !h && X.denetle(d, w, l).every(o => o.ok); };
+  let c = 0, b = 0; for (let t = 1; t <= 20; t++) { c += ok(d.coz, t); b += ok(d.b, t); }
+  olmali('ders ' + d.kod + ' çözümü', c >= 19, c); olmali('ders ' + d.kod + ' boş hâli geçmez', d.onkez ? X.onKez(d, d.b) < d.onkez : b === 0, b);
+  if (d.onkez) olmali('ders ' + d.kod + ' 10 deneme', X.onKez(d, d.coz) >= d.onkez, X.onKez(d, d.coz));
+}
+// Öğrenme yolu verisi: her ders bir adımda, her sorunun doğru şıkkı var, puanlar resmî toplamla aynı
+olmali('dersler yolda', TY.ADIM.flatMap(a => a.ders || []).join() === X.DERS.map(d => d.kod).join());
+olmali('soru şıkları', TY.ADIM.every(a => a.soru.length && a.soru.every(q => q[1][q[2]] && new Set(q[1]).size === q[1].length)));
+olmali('plan adımları', TY.PLAN.length === 12 && TY.PLAN.every(p => p[3].every(k => TY.ADIM.some(a => a.kod === k))));
+olmali('jüri 30 dakika', TY.JURI.reduce((t, a) => t + a[1], 0) === 30);
+olmali('15 görev, en çok 460', TY.GOREV.length === 15 && TY.GOREV.reduce((t, g) => t + g[2].reduce((m, k) => k[3] === 'tek' ? Math.max(m, k[1]) : m + k[1] * (k[2] || 1), 0), 0) === 460);
 module.exports = { COZUM };
 console.log(kusur ? kusur + ' kusur, ' + n + ' deneme' : 'Saha motoru: ' + n + ' denemenin hepsi geçti.'); if (require.main === module) process.exit(kusur ? 1 : 0);

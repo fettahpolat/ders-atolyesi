@@ -81,6 +81,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 - Rastgele kurulan bir görev her kurulumda **bitirilebilir** mi, Node'da çok tohumla ölç. Yağmur Ormanı'nda yapay zekâ dersinin %13'ünde aranan istilacı sahaya hiç gelmiyordu; tek deneme bunu göstermez.
 - Kısa sınıf adı (`.top`, `.on`) site biçimleriyle çakışabilir; yeni sayfanın sınıfına ön ek ver (`or-top`).
+- **Sayfanın yalnız bir bölümünü yazdırmak** için `visibility` numarası boş sayfa çıkarır. İçerik `body`'nin doğrudan altındaki ayrı bir kâğıda konur, ötekiler baskıda `display:none` olur (6.60, `kagit`). Site baskısı yataydır; dikey isteyen sayfa kendi `@page` satırını yazar.
+- **`.ptab` satır başlığı** (`th scope=row`) sitede küçük ve gri görünür; okunacak tabloda 16 px ve koyu yapılır (`css/turnuva.css`).
 
 ## Araştırma
 

@@ -2162,7 +2162,7 @@ def build_satranc():
 def build_saha():
     """Görev Sahası: robot yarışması görevlerine sanal sahada hazırlık (js/saha.js, js/saha-motor.js, 6.56). Girişsiz de açılır."""
     return _hesap_sayfa("Görev Sahası", [("Oyunlar", "oyunlar.html"), ("Görev Sahası", None)], "sa", "saha.js", "initSaha",
-        ek_js='<script src="js/blockly/blockly_compressed.js"></script><script src="js/blockly/tr.js"></script><script src="js/saha-motor.js"></script>').replace(
+        ek_js='<script src="js/blockly/blockly_compressed.js"></script><script src="js/blockly/tr.js"></script><script src="js/saha-motor.js"></script><script src="js/saha-ders.js"></script>').replace(
         "</head>", '<link rel="stylesheet" href="css/saha.css">\n</head>', 1)
 
 def build_orman():
@@ -2170,6 +2170,12 @@ def build_orman():
     return _hesap_sayfa("Yağmur Ormanı", [("Oyunlar", "oyunlar.html"), ("Yağmur Ormanı", None)], "or", "orman.js", "initOrman",
         ek_js='<script src="js/blockly/blockly_compressed.js"></script><script src="js/blockly/tr.js"></script><script src="js/orman-motor.js"></script><script src="js/orman-dil.js"></script><script src="js/orman-rehber.js"></script>').replace(
         "</head>", '<link rel="stylesheet" href="css/saha.css">\n<link rel="stylesheet" href="css/orman.css">\n</head>', 1)
+
+def build_turnuva():
+    """Sıfırdan Turnuvaya: robot yarışmasını hiç bilmeyeni adım adım turnuvaya hazırlar (js/turnuva-yolu.js, js/turnuva-adim.js, 6.60). Girişsiz de açılır."""
+    return _hesap_sayfa("Sıfırdan Turnuvaya", [("Oyunlar", "oyunlar.html"), ("Sıfırdan Turnuvaya", None)], "ty", "turnuva-yolu.js", "initTurnuva",
+        ek_js='<script src="js/saha-motor.js"></script><script src="js/saha-ders.js"></script><script src="js/turnuva-adim.js"></script>').replace(
+        "</head>", '<link rel="stylesheet" href="css/turnuva.css">\n</head>', 1)
 
 def build_dersplan():
     """Ogretmenin dersi: akademik takvime gore bu hafta, anlatma gunu, gelecek hafta, donem takvimi (js/plan.js)."""
@@ -3012,6 +3018,7 @@ def main():
     files["polatcraft.html"] = build_polatcraft()
     files["gorev-sahasi.html"] = build_saha()
     files["yagmur-ormani.html"] = build_orman()
+    files["sifirdan-turnuvaya.html"] = build_turnuva()
     files["oyunlar.json"] = json.dumps(oyun_data.oyunlar(), ensure_ascii=False, separators=(",", ":"))
     files["subeler.html"] = build_subeler()
     files["ogrenciler.html"] = build_ogrenciler()
@@ -3045,7 +3052,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/polatcraft.js", "js/satranc.js", "css/saha.css", "js/saha.js", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/polatcraft.js", "js/satranc.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

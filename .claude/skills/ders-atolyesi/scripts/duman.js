@@ -3,9 +3,9 @@
 // Bakılanlar: sayfa hatası, yana taşma, boş sayfa, ekrana sızan "undefined / NaN / [object Object]". Doğruluğa değil açılışa bakar.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
-  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
-  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'yagmur-ormani', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
-  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'yagmur-ormani', 'polatcraft', 'scratch']],
+  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
+  ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'yagmur-ormani', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
+  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'yagmur-ormani', 'polatcraft', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };
 // Masaüstü teması (6.50): simgeler menüyle aynı bağlantılar, telefonda alt çubuk hiçbir düğmenin üstünü kalıcı kapatmaz.
@@ -333,6 +333,42 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
       await p.click('[data-sek="rehber"]'); for (const r of await p.$$eval('[data-r]', l => l.map(x => x.dataset.r))) { await p.click(`[data-r="${r}"]`); bek('rehber ' + r, await tas(p) <= 1 && !/undefined|NaN/.test(await p.innerText('#or-rehber'))); }
       await p.click('[data-r="juri"]'); await p.click('[data-j="basla"]'); await p.waitForTimeout(1300); bek('jüri sayacı', /^1:5\d$/.test(await p.innerText('#orj-s')), await p.innerText('#orj-s'));
     } catch (e) { kusur.push('orman-' + ekran + ' | ' + e.message.split('\n')[0]); }
+    await p.context().close();
+  }));
+  // Sıfırdan Turnuvaya (6.60): 17 adım, sorular, araçlar; sanal sahada 14 dersin hepsi çözümle biter
+  await Promise.all([['masa'], ['tel', TEL]].map(async ([ekran, vp]) => {
+    const p = await ac(0, null, vp), bek = (ad, ok, ek) => { n++; if (!ok) kusur.push(`turnuva-${ekran} | ${ad}` + (ek === undefined ? '' : ' ' + JSON.stringify(ek))); };
+    p.on('pageerror', x => kusur.push('turnuva-' + ekran + ' | sayfa hatası: ' + x.message));
+    try {
+      await git(p, 'gorev-sahasi.html?ders=1', 1200); await foto(p, 'ders-bas-' + ekran);
+      const dersler = await p.evaluate(() => daSahaDers.DERS.map(d => d.kod));
+      for (let i = 0; i < dersler.length; i++) {
+        await p.click(`.sa-dno [data-ders="${i}"]`); await p.selectOption('[data-a="hiz"]', '4');
+        if (i === 1) { await p.click('[data-is="calistir"]'); await p.waitForFunction(() => daSahaDurum().ders.sonuc, null, { timeout: 40000 }); bek('eksik program dersi bitirmez', !(await p.evaluate(() => daSahaDurum().ders.sonuc.tamam))); await foto(p, 'ders-olmadi-' + ekran); }
+        for (let j = 0; j < 4 && await p.locator('[data-is="dipucu"]').count(); j++) await p.click('[data-is="dipucu"]');
+        if (await p.locator('[data-is="dcoz"]').count()) await p.click('[data-is="dcoz"]');
+        await p.click('[data-is="calistir"]'); await p.waitForFunction(() => daSahaDurum().ders.sonuc, null, { timeout: 60000 });
+        const r = await p.evaluate(() => daSahaDurum().ders); bek('ders ' + dersler[i], r.no === i + 1 && r.sonuc.tamam, r);
+        if (i === 6 || i === 12) await foto(p, 'ders-' + (i + 1) + '-' + ekran); bek('ders ' + dersler[i] + ' yana taşma', await tas(p) <= 1);
+      }
+      await p.click('[data-mod="calisma"]'); bek('derslerden çalışmaya dönüş', await p.evaluate(() => daSahaDurum().mod === 'calisma' && daSahaDurum().program.length > 0 && !document.querySelector('.sa-dk')) && await p.isVisible('#sa-cikis'));
+      await git(p, 'sifirdan-turnuvaya.html', 900); await foto(p, 'turnuva-' + ekran); bek('17 adım', await p.locator('.ty-kart').count() === 17);
+      const adimlar = await p.evaluate(() => TY_ADIM.map(a => [a.kod, a.ad, a.soru.map(q => q[2])]));
+      for (const [kod, ad, dogru] of adimlar) {
+        await p.evaluate(k => { location.hash = 'adim=' + k; }, kod); await p.waitForTimeout(120); bek(kod + ' başlığı', await p.innerText('.ty-metin h1') === ad);
+        if (kod === 'nedir') { await p.click(`[data-soru="0"][data-c="${(dogru[0] + 1) % 3}"]`); bek('yanlış cevap bitirmez', /Olmadı/.test(await p.innerText('.ty-sorular'))); }
+        for (let i = 0; i < dogru.length; i++) await p.click(`[data-soru="${i}"][data-c="${dogru[i]}"]`);
+        bek(kod + ' biter', /Bu adım bitti/.test(await p.innerText('#ty-durum')), await p.innerText('#ty-durum'));
+        if (kod === 'strateji') { await p.check('[data-pk="5_1"]'); await p.selectOption('[data-pk="6_0"]', '4'); await p.selectOption('[data-ck="6"]', '2'); bek('puan hesabı', /Görev 60 \+ jeton 50 \+ denetim 20 = 130 puan/.test(await p.innerText('.ty-ozet')) && /2\. çıkış/.test(await p.innerText('.ty-ozet')), await p.innerText('.ty-ozet')); }
+        if (kod === 'juri') { await p.click('[data-j="basla"]'); await p.waitForTimeout(1300); bek('jüri sayacı', /1:5[89]/.test(await p.innerText('.ty-saat')), await p.innerText('.ty-saat')); await p.click('[data-kart]'); }
+        if (kod === 'proje') { await p.fill('[data-d="sorun"]', 'Deneme <b>sorunu</b>'); await p.evaluate(() => { window.print = () => {}; }); await p.click('[data-yaz]'); await p.emulateMedia({ media: 'print' });
+          bek('defterin baskısı', await p.isVisible('#ty-kagit') && !await p.isVisible('#ty') && /Deneme <b>sorunu/.test(await p.innerText('#ty-kagit'))); await p.emulateMedia({ media: 'screen' }); await p.evaluate(() => dispatchEvent(new Event('afterprint'))); bek('baskıdan sonra sayfa', await p.isVisible('#ty') && !await p.isVisible('#ty-kagit')); }
+        await foto(p, 'turnuva-' + kod + '-' + ekran); bek(kod + ' yana taşma', await tas(p) <= 1, await tas(p));
+      }
+      for (const y of ['plan', 'sozluk', 'kaynak']) { await p.evaluate(k => { location.hash = k; }, y); await p.waitForTimeout(150); await foto(p, 'turnuva-' + y + '-' + ekran); bek(y + ' yana taşma', await tas(p) <= 1); }
+      await p.reload(); await p.evaluate(() => { location.hash = 'adimlar'; }); await p.waitForTimeout(300); bek('bütün yol bitti', /17 \/ 17/.test(await p.innerText('.ty-ilerle')), await p.innerText('.ty-ilerle'));
+      bek('defter saklandı', await p.evaluate(() => daTurnuvaDurum().S.defter.sorun === 'Deneme <b>sorunu</b>'));
+    } catch (e) { kusur.push('turnuva-' + ekran + ' | ' + e.message.split('\n')[0]); }
     await p.context().close();
   }));
   // İşlem ve Algoritma Atölyesi (6.61): bilgisayarda yapılan 64 etkinliğin her görevi, tahta sunumları, kayıt ve öğretmen notu.
