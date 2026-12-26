@@ -380,6 +380,12 @@ function daDersAcik(K, d, secili) {
 }
 /* Ortak ders (mBot, 6.49): kurum türü boş yazılan derleme dersi. Her kurumun öğretmeni ve başka derse kayıtlı öğrenciler de açar. */
 function daOrtakDers(kod) { var km = window.DA_DERS_KURUM || {}; return Object.prototype.hasOwnProperty.call(km, kod) && !km[kod]; }
+/* Öğretmen ekranında ortak dersler: şube ve onay istemez, her kurumda görünür (panel ve Derslerim). dersler: veritabanı satırları */
+function daOrtakKartlar(dersler) {
+  var l = (dersler || []).filter(function (d) { return daOrtakDers(d.kod) && !d.arsiv && d.aktif !== false; });
+  return l.length ? '<section class="pkart" id="ortak-dersler"><h2>Herkese açık dersler</h2><p class="note">Her kurumda ve her şubede kullanabilirsin. Şube almana ya da onay beklemene gerek yok.</p><div class="dp-secim">' + l.map(function (d) {
+    return '<a class="dp-sk" href="' + daSayfa(d.kod) + '" style="--ac:' + daHx(d.renk || 'var(--marka)') + '"><b>' + daHx(d.ad) + '</b><span>' + daHx(d.sinif || '') + '</span></a>'; }).join('') + '</div></section>' : '';
+}
 function daDersKapaliYazi(kod) {
   return 'Bu bir ' + (KURUM_TUR[daDersTuru(kod)] || 'başka kurum') + ' dersi. Sen yalnız ders verdiğin kurumun derslerini görürsün.';
 }
@@ -662,6 +668,7 @@ function daYanCiz() {
       // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' }]) +
         grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'ders', esle: /^dersplan\.html/ }, { href: 'program.html', ad: 'Ders programım', ek: 'Gün, saat, şube', ik: 'takvim', esle: /^program\.html/ }].concat(
+          dersler.filter(function (d) { return daOrtakDers(d.kod); }).map(function (d) { return { href: d.href, ad: d.ad.split(':')[0], ek: 'Herkese açık ders', ik: 'ders', esle: new RegExp('^(ogrenci-|tahta-)?' + d.kod + '(-\\d+)?\\.html') }; }),
           daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [mufOge] : [], yeniMuf, [ekOge, egitimOge]), 'mufredat') +
         grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ }].concat(ogrOge.slice(0, 1), [
           { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' }, { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ }, raporOge], subeYetki && !rol ? [subeOge] : []), 'sinif') + grup('Yarışmalar', ogrOge.slice(1), 'kupa') +
