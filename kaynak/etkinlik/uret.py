@@ -37,8 +37,7 @@ if __name__ == '__main__':
     json.dump({'ders': 'ozelislemvealgoritma', 'ad': 'İşlem ve Algoritma', 'kagit': V}, open(os.path.join(KOK, 'js/etkinlik/algoritma.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     dizin = {}
     for v in V: dizin.setdefault(v['o'], []).append([v['k'], v['ad'], ('k' if v['K'] else '') + ('p' if v['P'] else '') + ('r' if v['R'] else '')])
-    with open(os.path.join(KOK, 'js/etkinlik-dizin.js'), 'w') as f:
-        f.write('/* Hangi dersin hangi oturumunda hangi çalışma kâğıdı var (kaynak/etkinlik/uret.py yazar, elle değiştirme) */\nvar DA_ETKINLIK = ' + json.dumps({'ozelislemvealgoritma': {'dosya': 'algoritma', 'kagit': dizin}}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    __import__('dizin').yaz('ozelislemvealgoritma', {'dosya': 'algoritma', 'kagit': dizin})
     if len(sys.argv) > 2:
         with ProcessPoolExecutor() as e: list(e.map(denetim, V))
     print(len(V), 'kâğıt')

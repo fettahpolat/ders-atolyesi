@@ -1,4 +1,4 @@
-/* Kod Tuvali ekran denemesi (6.61); duman.js çağırır. 12 projenin çözümü gerçek düğme, sürükleme ve kumandayla çalıştırılır. */
+/* Kod Tuvali ekran denemesi (6.62); duman.js çağırır. 12 projenin çözümü gerçek düğme, sürükleme ve kumandayla çalıştırılır. */
 module.exports = async ({ ac, git, tas, foto }, ekran, vp, kusur) => {
   let n = 0; const p = await ac(0, null, vp), bek = (ad, ok, ek) => { n++; if (!ok) kusur.push(`tuval-${ekran} | ${ad}` + (ek === undefined ? '' : ' ' + JSON.stringify(ek).slice(0, 700))); };
   p.on('pageerror', x => kusur.push('tuval-' + ekran + ' | sayfa hatası: ' + x.message));

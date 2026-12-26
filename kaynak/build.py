@@ -2023,6 +2023,7 @@ def build_lisanslar():
         ("MediaPipe Face Detection", "Scratch'in yüz algılama eklentisi", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google-ai-edge/mediapipe"),
         ("Blockly 12.5.1", "Görev Sahası'nın, Yağmur Ormanı'nın ve eski blok projelerinin blokları", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google/blockly"),
         ("PDF.js 3.11.174", "PDF sunumları gösterir", "Apache-2.0", "js/pdfjs/LICENSE", "https://github.com/mozilla/pdf.js"),
+        ("Noto Color Emoji", "Bilgisayarda yapılan etkinliklerin küçük resimleri", "SIL OFL 1.1", "assets/etkinlik/simge-LICENSE.txt", "https://github.com/googlefonts/noto-emoji"),
         ("three.js 0.188.0", "3 boyutlu satranç tahtası", "MIT", "js/three/LICENSE", "https://github.com/mrdoob/three.js"),
         ("supabase-js 2.120.0", "Giriş ve veri bağlantısı", "MIT", "js/supabase.LICENSE.txt", "https://github.com/supabase/supabase-js"),
         ("scratchblocks 3.7.2", "Kitaptaki blok resimleri", "MIT", G + "kaynak/kitap/lib/scratchblocks-LICENSE", "https://github.com/scratchblocks/scratchblocks"),
@@ -2099,13 +2100,18 @@ def build_mufredat():
 
 def build_ders():
     """Panelden eklenen dersin sayfası: ders, konu ve tahta; veritabanından çizilir (js/ders.js, SQL 48, 6.18.2)."""
-    return _hesap_sayfa("Ders", [("Ders", None)], "dr", "ders.js", "initDers", ek_js='<link rel="stylesheet" href="css/etkinlik.css"><script src="js/kaynak.js"></script><script src="js/etkinlik-dizin.js"></script>'
+    return _hesap_sayfa("Ders", [("Ders", None)], "dr", "ders.js", "initDers", ek_js='<link rel="stylesheet" href="css/etkinlik.css"><link rel="stylesheet" href="css/ekran.css"><script src="js/kaynak.js"></script><script src="js/etkinlik-dizin.js"></script>'
         + "<script>var DA_EK=" + json.dumps({k: [e["ad"], e["sure"], e["amac"]] for k, e in okl.EK.items() if okl.ders_no(k)[0] not in COURSES}, ensure_ascii=False) + ";</script>")
 
 def build_etkinlik():
     """Ekranda yapılan çalışma kâğıdı: kes, yapıştır, çiz, yaz, kontrol et (js/etkinlik.js, SQL 54, 6.39)."""
     return _hesap_sayfa("Çalışma kâğıdı", [("Çalışma kâğıdı", None)], "et", "etkinlik.js", "initEtkinlik",
         ek_js='<link rel="stylesheet" href="css/etkinlik.css"><script src="js/etkinlik-dizin.js"></script>')
+
+def build_ekran():
+    """Bilgisayarda yapılan etkinlik: küçük görevler, kendi kendini kontrol eder (js/ekran.js, js/ekran-motor.js, kayıt SQL 54, 6.61)."""
+    return _hesap_sayfa("Etkinlik", [("Etkinlik", None)], "ekr", "ekran.js", "initEkran",
+        ek_js='<link rel="stylesheet" href="css/ekran.css"><script src="js/etkinlik-dizin.js"></script><script src="js/ekran-motor.js"></script>')
 
 def build_klavye():
     """Klavye Kütüphanesi: kurslar, dersler ve oyunlar (js/klavye.js, klavye.json, 6.28; SQL 21 sonuç kaydı)."""
@@ -2166,7 +2172,7 @@ def build_orman():
         "</head>", '<link rel="stylesheet" href="css/saha.css">\n<link rel="stylesheet" href="css/orman.css">\n</head>', 1)
 
 def build_tuval():
-    """Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştıran serbest tuval ve 12 proje (js/tuval*.js, 6.61). Girişsiz de açılır."""
+    """Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştıran serbest tuval ve 12 proje (js/tuval*.js, 6.62). Girişsiz de açılır."""
     return _hesap_sayfa("Kod Tuvali", [("Oyunlar", "oyunlar.html"), ("Kod Tuvali", None)], "tv", "tuval.js", "initTuval",
         ek_js='<script src="js/blockly/blockly_compressed.js"></script><script src="js/blockly/tr.js"></script><script src="js/orman-motor.js"></script><script src="js/orman-dil.js"></script><script src="js/tuval-motor.js"></script><script src="js/tuval-proje.js"></script>').replace(
         "</head>", '<link rel="stylesheet" href="css/saha.css">\n<link rel="stylesheet" href="css/orman.css">\n<link rel="stylesheet" href="css/tuval.css">\n</head>', 1)
@@ -3009,6 +3015,7 @@ def main():
     files["mufredat.html"] = build_mufredat()
     files["ders.html"] = build_ders()
     files["etkinlik.html"] = build_etkinlik()
+    files["ekran.html"] = build_ekran()
     files["klavye.html"] = build_klavye()
     files["kitap.html"] = build_kitap()
     files["klavye.json"] = json.dumps(klavye_data.kutuphane(), ensure_ascii=False, separators=(",", ":"))
@@ -3052,7 +3059,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/polatcraft.js", "js/satranc.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/polatcraft.js", "js/satranc.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

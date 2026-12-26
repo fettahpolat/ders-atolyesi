@@ -1,4 +1,4 @@
-/* Kod Tuvali (docs/MIMARI.md 6.61): motor, çeviri ve 12 projenin çözümü. Çalıştırma: node .claude/skills/ders-atolyesi/scripts/tuval.js */
+/* Kod Tuvali (docs/MIMARI.md 6.62): motor, çeviri ve 12 projenin çözümü. Çalıştırma: node .claude/skills/ders-atolyesi/scripts/tuval.js */
 const yol = require('path').join(__dirname, '..', '..', '..', '..', 'js') + '/';
 const M = require(yol + 'tuval-motor.js'), P = require(yol + 'tuval-proje.js'), D = require(yol + 'orman-dil.js');
 let n = 0, kotu = 0; const ok = (a, b) => { n++; if (!b) { kotu++; console.log('  HATA', a); } };

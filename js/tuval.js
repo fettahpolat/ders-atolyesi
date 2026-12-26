@@ -1,4 +1,4 @@
-/* Ders Atölyesi · Kod Tuvali ekranı (kod-tuvali.html; js/tuval-motor.js, js/tuval-proje.js, js/orman-dil.js yalnız yaz(), css/tuval.css, docs/MIMARI.md 6.61)
+/* Ders Atölyesi · Kod Tuvali ekranı (kod-tuvali.html; js/tuval-motor.js, js/tuval-proje.js, js/orman-dil.js yalnız yaz(), css/tuval.css, docs/MIMARI.md 6.62)
    - Masaya sanal araba, motor, renk sensörü ve kumanda konur; blok program onları çalıştırır. Set gerekmez, Bluetooth kullanılmaz.
    - Her şey tarayıcıda çalışır, veri gönderilmez. Kayıt localStorage.da_tuval ve indirilen dosyadır.
    - Çizimler, adlar ve projeler bizimdir. Resmî uygulamanın görünümü, simgesi, logosu ya da ders metni eklenmez (6.56 hak sınırı). */

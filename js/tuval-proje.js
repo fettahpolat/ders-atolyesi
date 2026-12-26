@@ -1,4 +1,4 @@
-/* Ders Atölyesi · Kod Tuvali: blok kaydından program ağacına çeviri ve hazır projeler (js/tuval.js, js/tuval-motor.js, docs/MIMARI.md 6.61)
+/* Ders Atölyesi · Kod Tuvali: blok kaydından program ağacına çeviri ve hazır projeler (js/tuval.js, js/tuval-motor.js, docs/MIMARI.md 6.62)
    oku() Blockly'nin kayıt biçimiyle (JSON) çalışır, Blockly gerektirmez; bu yüzden çözümler Node'da denenir (scripts/tuval.js).
    Proje fikirleri, adları ve cümleleri bizimdir; resmî ders ya da kılavuz metni eklenmez (6.56 hak sınırı). */
 var daTuvalProje = (function () {

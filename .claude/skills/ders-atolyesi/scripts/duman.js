@@ -336,7 +336,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     } catch (e) { kusur.push('orman-' + ekran + ' | ' + e.message.split('\n')[0]); }
     await p.context().close();
   }));
-  // Kod Tuvali (6.61): motor Node'da, 12 proje ve bütün bloklar ekranda
+  // Kod Tuvali (6.62): motor Node'da, 12 proje ve bütün bloklar ekranda
   try { require('child_process').execFileSync('node', [require('path').join(__dirname, 'tuval.js')], { stdio: 'pipe' }); n++; } catch (e) { kusur.push('tuval motoru | ' + String(e.stdout || e.message).slice(0, 600)); }
   for (const x of await Promise.all([['masa'], ['tel', TEL]].map(([e, vp]) => require('./tuval-ekran.js')({ ac, git, tas, foto }, e, vp, kusur)))) n += x;
   // Sıfırdan Turnuvaya (6.60): 17 adım, sorular, araçlar; sanal sahada 14 dersin hepsi çözümle biter

@@ -1,4 +1,4 @@
-/* Ders Atölyesi · Kod Tuvali motoru (kod-tuvali.html; js/tuval.js, js/tuval-proje.js, docs/MIMARI.md 6.61)
+/* Ders Atölyesi · Kod Tuvali motoru (kod-tuvali.html; js/tuval.js, js/tuval-proje.js, docs/MIMARI.md 6.62)
    Masadaki sanal parçalar (araba = çift motor, motor = tek motor, renk sensörü, kumanda) ve aynı anda çalışan programlar.
    Ekrana dokunmaz, Node'da da çalışır. Program ağacı js/orman-dil.js ile aynı biçimdedir (yaz() ile Python metnine dönüşür); eval YOKTUR.
    Ölçü santimetre, açı derece (0 sağ, 90 aşağı), adım 1/60 saniye. */
