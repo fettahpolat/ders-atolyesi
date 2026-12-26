@@ -16,6 +16,28 @@ from dijital_tartisma_data import TARTISMA
 
 DD = {**_D1, **_D2, **_D3}
 KAHOOT_SAYI = 10
+# Fettah'ın Kahoot hesabındaki hazır Kahoot'lar (oturum no: kimlik). Boş oturumda "Kahoot'u başlat" bağlantısız kalır.
+KAHOOT_ADRES = "https://create.kahoot.it/creator/"
+KAHOOT = {
+    17: "a0e433e1-8bfa-4976-849d-da2280065177",
+    18: "b52d5b89-41c4-423b-b501-462fdef2b2dc",
+    19: "893e1303-bd8b-4bdc-a629-0f06326077a6",
+    20: "6e12788f-4d02-44ab-b206-6b165e87e656",
+    21: "be2bbc24-eafb-49f9-b7b9-83457f8fb4f5",
+    22: "3bbe0342-ba17-4f98-ace9-077e9a356c19",
+    23: "a97e1f8b-a387-46ed-b34e-7cb3ddaa9bfd",
+    24: "e08ffed5-f3d7-41b0-8c11-7843108804ab",
+    25: "30853924-f542-4b38-bcfb-e6ea3102622b",
+    26: "270e1827-b6c7-49a2-bd87-9bf47a5dea37",
+    27: "f80c5b5a-6007-4362-bada-9257394cf605",
+    28: "d1dc4988-9fe2-4880-8bdb-58b9285cc036",
+    29: "8aad5260-db04-44ea-b190-8e7293180646",
+    30: "418a112e-5a12-4c26-80e6-4ee0673eafeb",
+    31: "06a68233-8ef8-49ea-a0ce-11b6583f1462",
+    32: "fe8f43a0-c5e9-4d94-8db7-a775325976e6",
+    33: "869b18a8-a01a-4a40-bcf7-e13749bc0b20",
+    34: "b58c289e-e44f-4627-9316-74d52a8f1787",
+}
 
 
 def plan60(d):
@@ -47,6 +69,8 @@ def kur_oturum(no, d, baslik):
          "video": f"assets/dijital-{no}-video.mp4",
          "video_note": "Sessiz, altyazılı. Altyazıları sen ya da gönüllü bir öğrenci sesli okur.",
          "yol": d["yol"], "plan60": plan60(d)}
+    if no in KAHOOT:
+        s["kahoot"]["url"] = KAHOOT_ADRES + KAHOOT[no]
     if d.get("uyarlama"):
         s["uyarlama"] = d["uyarlama"]
     if d.get("baglanti"):

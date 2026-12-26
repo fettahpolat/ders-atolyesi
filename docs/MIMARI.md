@@ -2558,7 +2558,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
   `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-9 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
   Kahoot bağlantıları 13-16'da dolu (2026-12-26, Fettah'ın Kahoot hesabında oluşturuldu, `tasarim_data.py`); 1-9 ve 17-34 boş
-  (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
+  (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Dijital 11-12 ve 14-34'te de dolu (14-16 `dijital_yz_data.py`,
+  17-34 `dd_kur.py` içindeki `KAHOOT`); Dijital 1-10 ve 13 boş. Durumları
   "sırada"; Fettah panelden Hazır yapar.
 
 - Konu kontrolü ileride `oturumlar` dışındaki yeni dersler
@@ -2608,6 +2609,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Dijital Dünya 14-34: 21 Kahoot, Fettah'ın Kahoot hesabında öğretmen notlarındaki hazır sorularla oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). Şıkların yerini Kahoot aracı kendisi karıştırır.
 - **2026-12-26** · Öğrenciye uygun yarışmalar düşer, anlatımını okur, katılma isteği gönderir; öğretmen Yarışmalar sayfasında yanıtlar (Fettah'ın isteği; 6.52). SQL 61 canlıda.
 - **2026-12-26** · Yerel sınıf programı: site öğretmenin bilgisayarından internetsiz açılır, canlı ders aynı ağda çalışır, internet gelince GitHub'dan güncellenir (Fettah'ın isteği; 6.51, SQL yok). Çevrim içi site değişmedi; gerçek Windows'ta denenmedi.
 - **2026-12-26** · Tasarım 13-16: Kahoot bağlantıları eklendi (Fettah'ın isteği; başlıklar Kahoot'tan doğrulandı, SQL yok). Veritabanındaki katalog kopyası (`oturumlar.icerik`) panel açılınca `katalog_esitle` ile kendiliğinden güncellenir (3.1).
