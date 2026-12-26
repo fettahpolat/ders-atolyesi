@@ -38,7 +38,7 @@ insert into r values('c',ogr_pc_es('jeton2',(select (v->>'s')::bigint from r whe
 select pg_temp.ol('değişen yoksa boş',(select v->'d' from r where k='c')='[]'::jsonb and (select v->'k' from r where k='c')='[]'::jsonb);
 insert into r values('d',ogr_pc_es('jeton1',0,0,'0,400,0,1',0,array[0,38,0,0, 13,38,-14,48, 15,38,15,1, 15,39,15,42, 15,40,15,300, 15,41,15,255, 15,95,15,48, 15,0,15,48, 15,42,15,60]));
 select pg_temp.ol('meydan, öz taş, geçit, olmayan blok reddedilir',(select jsonb_array_length(v->'r')/4 from r where k='d')=6); reset role;
-select pg_temp.ol('yeni bloklar (66, 67) konur, ötesi konmaz', pc_blok_olur(66) and pc_blok_olur(211) and not pc_blok_olur(212) and not pc_blok_olur(41) and not pc_blok_olur(47));
+select pg_temp.ol('yeni bloklar (66-68) konur, ötesi konmaz', pc_blok_olur(66) and pc_blok_olur(249) and not pc_blok_olur(250) and not pc_blok_olur(255) and not pc_blok_olur(41) and not pc_blok_olur(47));
 select pg_temp.ol('yalnız geçerli olan yazıldı',(select count(*) from pc_gunluk where yeni=60)=1 and (select count(*) from pc_gunluk)=4); select pg_temp.kim('anon');
 insert into r values('e',ogr_pc_es('jeton1',0,0,'0,400,0,1',0,array[500,40,500,48])); select pg_temp.ol('uzağa blok konmaz',(select v->'r' from r where k='e')='[500,40,500,255]'::jsonb);
 insert into r values('e2',ogr_pc_es('jeton1',0,0,'zararlı''; drop',0,array[50,40,50,48])); select pg_temp.ol('bozuk yol: değişiklik yok',(select jsonb_array_length(v->'r') from r where k='e2')=4);
@@ -61,7 +61,7 @@ select pg_temp.kim('03'); select ogt_pc_geri(:S,null,60) is null; reset role; se
 -- 67: kapı, sandık, ev eşyası. Sandık (60,40,60), kapı (62,40,60)-(62,41,60), buzdolabı (64,40,60)-(64,41,60)
 select pg_temp.kim('anon'); select ogr_pc_gir('jeton1',0,'') is null, ogr_pc_gir('jeton2',0,'') is null; select ogr_pc_es('jeton1',0,0,'600,400,600,1') is null, ogr_pc_es('jeton2',0,0,'600,400,600,1') is null;
 reset role; update pc_kisi set kota=0; select pg_temp.kim('anon');
-insert into r values('xe1',ogr_pc_es('jeton1',0,0,'600,400,600,1',0,array[60,40,60,110,62,40,60,77,62,41,60,77,64,40,60,188,64,41,60,188,61,40,61,212,61,41,61,254])); select pg_temp.ol('eşya blokları kabul, 211 üstü ret',(select v->'r' from r where k='xe1')='[61,40,61,255,61,41,61,255]');
+insert into r values('xe1',ogr_pc_es('jeton1',0,0,'600,400,600,1',0,array[60,40,60,110,62,40,60,77,62,41,60,77,64,40,60,188,64,41,60,188,61,40,61,250,61,41,61,254])); select pg_temp.ol('eşya blokları kabul, 249 üstü ret',(select v->'r' from r where k='xe1')='[61,40,61,255,61,41,61,255]');
 insert into r values('xs0',ogr_pc_sandik('jeton1',60,40,60)); select pg_temp.ol('boş sandık açılır',(select v->'ic' from r where k='xs0')='[]');
 insert into r values('xs1',ogr_pc_sandik('jeton1',60,40,60,'koy',0,200,60)); insert into r values('xs2',ogr_pc_sandik('jeton2',60,40,60,'koy',0,200,60)); insert into r values('xs3',ogr_pc_sandik('jeton1',60,40,60));
 select pg_temp.ol('iki öğrencinin koyduğu birleşir, 99 dolunca yeni göz, ikisi de görür',(select v->'ic' from r where k='xs3')='[200,99,200,21]' and (select v->'ic' from r where k='xs2')=(select v->'ic' from r where k='xs3'));
@@ -85,6 +85,16 @@ select pg_temp.hata('yapım kapalıyken eşya alınmaz',$$select ogr_pc_sandik('
 select pg_temp.kim('03'); select ogt_pc_yapim(:S,null,true); select ogt_pc_gir(:S,0,'') is null; select ogt_pc_es(:S,0,0,'600,400,600,1') is null; select pg_temp.ol('öğretmen sandığı görür',jsonb_array_length(ogt_pc_sandik(:S,60,40,60)->'ic')=36);
 select pg_temp.kim('08'); select pg_temp.hata('başka öğretmen sandığı açamaz',$$select ogt_pc_sandik('00000000-0000-4000-8000-0000000000a1',60,40,60)$$,'yalnız şubenin');
 select pg_temp.kim('03'); select ogt_pc_geri(:S,null,60) is null; reset role; select pg_temp.ol('geri alınan sandık içiyle kalkar',(select count(*) from pc_sandik where cardinality(icerik)>0)=0 and pg_temp.b(60,40,60)=255);
+-- 68: düzenek, macera eşyası, çanta anahtarı
+select pg_temp.kim('anon'); insert into r values('g1',ogr_pc_gir('jeton1',0,'')),('g2',ogr_pc_gir('jeton2',0,'')),('g3',ogr_pc_gir('jeton1',1,'')); select ogr_pc_gir('jeton1',0,'') is null;
+select pg_temp.ol('çanta anahtarı kişiye özel, dünyadan bağımsız',(select v->>'k' from r where k='g1')<>(select v->>'k' from r where k='g2') and (select v->>'k' from r where k='g1')=(select v->>'k' from r where k='g3') and length((select v->>'k' from r where k='g1'))=12); reset role; update pc_kisi set kota=0; select pg_temp.kim('anon');
+insert into r values('d1',ogr_pc_es('jeton1',0,0,'600,400,600,1,17,3',0,array[60,40,62,226,61,40,62,224,62,40,62,232,63,40,62,212,64,40,62,249])); select pg_temp.ol('düzenek ve tarla blokları konur',not (select v?'r' from r where k='d1'));
+insert into r values('d2',ogr_pc_es('jeton2',0,0,'600,400,600,1',0,'{}')); select pg_temp.ol('taşıt ve evcil hayvan yolun sonunda arkadaşa gider',(select v->'k' from r where k='d2')::text like '%600,400,600,1,17,3%');
+select pg_temp.kim('03'); select ogt_pc_yapim(:S,null,false); select pg_temp.kim('anon');
+insert into r values('d3',ogr_pc_es('jeton1',0,0,'600,400,600,1',0,array[60,40,62,227,61,40,62,225,62,40,62,233])); select pg_temp.ol('yapım kapalıyken kol lambayı yakar',not (select v?'r' from r where k='d3'));
+insert into r values('d4',ogr_pc_es('jeton1',0,0,'600,400,600,1',0,array[60,40,62,226,61,40,62,0])),('d5',ogr_pc_es('jeton1',0,0,'600,400,600,1',0,array[63,40,62,213])); select pg_temp.ol('yapım kapalıyken kablo sökülmez, tarla ekilmez',(select v?'r' from r where k='d4') and (select v?'r' from r where k='d5'));
+select pg_temp.kim('03'); select ogt_pc_yapim(:S,null,true); select pg_temp.kim('anon'); select ogr_pc_es('jeton1',0,0,'600,400,600,1',0,array[60,40,60,109]) is null;
+insert into r values('d6',ogr_pc_sandik('jeton1',60,40,60,'koy',0,329,3)),('d7',ogr_pc_sandik('jeton1',60,40,60,'koy',0,237,1)); select pg_temp.ol('macera eşyası ve düzenek sandığa girer',(select v->'ic' from r where k='d7')='[329,3,237,1]'); select pg_temp.hata('açık lamba, büyük ekin sandığa girmez',$$select ogr_pc_sandik('jeton1',60,40,60,'koy',0,233,1)$$,'konmaz'); select pg_temp.hata('330 sandığa girmez',$$select ogr_pc_sandik('jeton1',60,40,60,'koy',0,330,1)$$,'konmaz'); reset role;
 -- kapat, süre biter, pay dolar, modül kapanır
 select pg_temp.kim('03'); select ogt_pc_ac(:S,0) is null; select pg_temp.kim('anon'); select pg_temp.ol('kapanınca eşleşme durur',(ogr_pc_es('jeton1',0,0,'')->>'kapali')='true'); select pg_temp.hata('kapalıyken girilmez',$$select ogr_pc_gir('jeton1',0)$$,'kapalı'); reset role;
 insert into pc_kullanim select date_trunc('month',now()),id,2100000000 from pc_oyun; select pg_temp.kim('03'); select pg_temp.hata('aylık pay dolunca açılmaz',$$select ogt_pc_ac('00000000-0000-4000-8000-0000000000a1',20)$$,'payını doldurdu'); reset role; update sistem_modulleri set aktif=false where kod='polatcraft'; select pg_temp.kim('03'); select pg_temp.hata('modül kapalı: öğretmen','select ogt_pc_subeler()','kapalı'); select pg_temp.kim('anon'); select pg_temp.hata('modül kapalı: öğrenci',$$select ogr_pc_durum('jeton1')$$,'kapalı'); reset role;
@@ -92,5 +102,5 @@ delete from subeler where id=:S; select pg_temp.ol('şube silinince dünyası da
 \pset tuples_only on
 select 'KALDI '||ad from sonuc where not ok; select count(*)||' denetim, '||count(*) filter(where not ok)||' kusur' from sonuc;
 
-reset role; do $$ begin if exists(select 1 from sonuc where not ok) or (select count(*) from sonuc) < 68 then raise exception 'PolatCraft denetimi kaldı'; end if; end $$;
+reset role; do $$ begin if exists(select 1 from sonuc where not ok) or (select count(*) from sonuc) < 76 then raise exception 'PolatCraft denetimi kaldı'; end if; end $$;
 rollback;

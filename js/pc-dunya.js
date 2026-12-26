@@ -101,11 +101,27 @@ var PC = (function () {
   esya(188, 4, 'buzdolabi', 'Buzdolabı', 'buzdolabi', 'dolap_b', 'mutfak'); esya(192, 8, 'tv', 'Televizyon', 'tv', 'r_siyah', 'ev', yanik);
   esya(200, 1, 'pizza', 'Pizza', 'yemek', 'pizza', 'mutfak'); esya(201, 1, 'pasta', 'Pasta', 'yemek', 'pasta_ust', 'mutfak'); esya(202, 1, 'corba', 'Çorba', 'yemek', 'corba', 'mutfak'); esya(203, 1, 'meyve', 'Meyve tabağı', 'yemek', 'r_kirmizi', 'mutfak'); esya(204, 1, 'ekmek', 'Ekmek', 'yemek', 'ekmek', 'mutfak');
   esya(205, 1, 'caydanlik', 'Çaydanlık', 'caydanlik', 'metal', 'mutfak'); esya(206, 1, 'lamba', 'Ayaklı lamba', 'lamba', 'abajur', 'ev', 14); esya(207, 4, 'ust_dolap', 'Üst dolap', 'ustdolap', 'dolap_b', 'mutfak'); esya(211, 1, 'tencere', 'Tencere', 'tencere', 'r_kirmizi', 'mutfak');
-  var SONB = 211;
+  /* ---------- Bahçe, ray, düzenek: 212-249 (SQL 68). Ekin üç boydur; düzenekte çift numara kapalı, bir fazlası açıktır. 250-254 boş, 255 doğal hal demektir. */
+  blok(212, 'tarla', 'Tarla', 'k', 'tarla', 'toprak', 'toprak', 0, 'bahce');
+  [['bugday', 'Buğday'], ['havuc', 'Havuç'], ['domates', 'Domates']].forEach(function (e, i) { for (var k = 0; k < 3; k++) blok(213 + i * 3 + k, 'ekin_' + e[0] + (k + 1), k ? e[1] : e[1] + ' tohumu', 'x', 'ekin_' + e[0] + (k + 1), 0, 0, 0, k ? '' : 'bahce'); });
+  blok(222, 'fidan', 'Fidan', 'x', 'fidan', 0, 0, 0, 'bahce');
+  esya(223, 1, 'ray', 'Ray', 'ray', 'metal', 'duzenek');
+  function acik(n) { return function (i) { return i ? n : 0; }; }
+  esya(224, 2, 'kablo', 'Kablo', 'kablo', 'kablo', 'duzenek', acik(4)); esya(226, 2, 'kol', 'Kol', 'kol', 'r_gri', 'duzenek'); esya(228, 2, 'dugme', 'Düğme', 'dugme', 'r_kirmizi', 'duzenek'); esya(230, 2, 'plaka', 'Basma levhası', 'plaka', 'r_turkuaz', 'duzenek');
+  blok(232, 'lamba_k', 'Düzenek lambası', 'k', 'lamba_k', 0, 0, 0, 'duzenek'); blok(233, 'lamba_a', 'Düzenek lambası', 'k', 'lamba_a', 0, 0, 15);
+  blok(234, 've_k', 'VE bloğu', 'k', 'kapi_cikis', 've_k', 'metal', 0, 'duzenek'); blok(235, 've_a', 'VE bloğu', 'k', 'kapi_cikis_y', 've_a', 'metal', 7);
+  blok(236, 'degil_k', 'DEĞİL bloğu', 'k', 'kapi_cikis', 'degil_k', 'metal'); blok(237, 'degil_a', 'DEĞİL bloğu', 'k', 'kapi_cikis_y', 'degil_a', 'metal', 7, 'duzenek');
+  blok(238, 'fisek_kutu', 'Fişek kutusu', 'k', 'fisek_ust', 'fisek_yan', 'r_kirmizi', 0, 'duzenek'); blok(239, 'asansor', 'Asansör', 'k', 'asansor', 'metal', 'metal', 5, 'ozel');
+  esya(240, 4, 'tablo_a', 'Manzara tablosu', 'tablo', 'tablo_a', 'ev'); esya(244, 4, 'tablo_b', 'Çiçek tablosu', 'tablo', 'tablo_b', 'ev');
+  esya(248, 1, 'kamp', 'Kamp ateşi', 'kamp', 'alev', 'isik', 14); blok(249, 'is_masasi', 'Çalışma masası', 'k', 'is_masasi', 'is_masasi_yan', 'tahta', 0, 'ev');
+  var SONB = 249;
   /* Elde tutulan eşya: dünyaya konmaz, sandıkta durur (SQL 67). */
   var E = {};
-  [['kazma', 'Kazma', 'Bir vuruşta 3×3 blok kırar.'], ['firca', 'Boya fırçası', 'Sağ tıkla: bloğun rengini değiştirir.'], ['durbun', 'Dürbün', 'Sağ tıkla: uzağı yakın gösterir.'], ['balon', 'Balon', 'Elindeyken yavaş düşersin.'], ['para', 'Altın para', ''], ['mucevher', 'Mücevher', ''], ['anahtar', 'Anahtar', ''], ['kitap', 'Kitap', ''], ['ayi', 'Oyuncak ayı', ''], ['kupa', 'Kupa', '']]
-    .forEach(function (e, i) { E[301 + i] = { no: 301 + i, kod: e[0], ad: e[1], soz: e[2], d: ['e_' + e[0]], grup: 'esya' }; });
+  [['kazma', 'Kazma', 'Bir vuruşta 3×3 blok kırar.'], ['firca', 'Boya fırçası', 'Sağ tıkla: bloğun rengini değiştirir.'], ['durbun', 'Dürbün', 'Sağ tıkla: uzağı yakın gösterir.'], ['balon', 'Balon', 'Elindeyken yavaş düşersin.'], ['para', 'Altın para', ''], ['mucevher', 'Mücevher', ''], ['anahtar', 'Anahtar', ''], ['kitap', 'Kitap', ''], ['ayi', 'Oyuncak ayı', ''], ['kupa', 'Kupa', ''],
+    ['capa', 'Çapa', 'Sağ tıkla: toprağı tarla yapar.'], ['sulama', 'Sulama kabı', 'Sağ tıkla: ekini ve fidanı büyütür.'], ['balta', 'Balta', 'Ağacın gövdesini tepeye kadar keser.'], ['olta', 'Olta', 'Suya sağ tıkla. Şamandıra batınca yeniden tıkla.'], ['yem', 'Yem', 'Hayvana sağ tıkla: arkadaşın olur, peşinden gelir.'],
+    ['kayik', 'Kayık', 'Suya sağ tıkla ve bin. Shift indirir.'], ['vagon', 'Vagon', 'Raya sağ tıkla ve bin. Shift indirir.'], ['planor', 'Planör', 'Yüksekten atla, havadayken Boşluğa bas.'], ['fisek', 'Havai fişek', 'Sağ tıkla: gökyüzüne çıkar.'],
+    ['bugday', 'Buğday', 'Ekmek, yem ve saman olur.'], ['havuc', 'Havuç', 'yemek'], ['domates', 'Domates', 'yemek'], ['yumurta', 'Yumurta', 'Pasta yapmaya yarar.'], ['sut', 'Süt', 'yemek'], ['yun', 'Yün', 'Yatak, koltuk ve olta yapmaya yarar.'], ['balik', 'Balık', 'yemek'], ['komur', 'Kömür', 'Meşale ve kamp ateşi yapmaya yarar.'], ['demir', 'Demir', 'Ray, kablo ve alet yapmaya yarar.'], ['elma', 'Elma', 'yemek']]
+    .forEach(function (e, i) { E[301 + i] = { no: 301 + i, kod: e[0], ad: e[1], soz: e[2] === 'yemek' ? 'Sağ tıkla: yersin.' : e[2], yenir: e[2] === 'yemek', d: ['e_' + e[0]], grup: 'esya' }; });
   function nes(b) { return B[b] || E[b]; }
 
   /* ---------- Eşyanın kutuları (16'da bir blok): [x0,y0,z0,x1,y1,z1, doku, {yüz: tam doku}, yalnız bu yüzler]
@@ -143,9 +159,42 @@ var PC = (function () {
     caydanlik: function () { return [[4, 0, 4, 12, 5, 12, 'metal'], [5, 5, 5, 11, 9, 11, 'metal'], [7, 9, 7, 9, 10, 9, 'r_siyah'], [12, 3, 7, 14, 5, 9, 'metal'], [13, 5, 7, 14, 6, 9, 'metal'], [2, 1, 7, 4, 4, 9, 'r_siyah'], [3, 6, 7, 5, 8, 9, 'r_siyah']]; },
     tencere: function () { return [[4, 0, 4, 12, 6, 12, 'r_kirmizi'], [3, 6, 3, 13, 7, 13, 'metal'], [7, 7, 7, 9, 9, 9, 'r_siyah'], [2, 4, 6, 4, 5, 10, 'r_siyah'], [12, 4, 6, 14, 5, 10, 'r_siyah']]; },
     lamba: function () { return [[4, 0, 4, 12, 1, 12, 'metal'], [7, 1, 7, 9, 9, 9, 'metal'], [3, 8, 3, 13, 16, 13, 'abajur']]; },
-    ustdolap: function () { return [[0, 2, 0, 16, 16, 8, 'dolap_b', { 4: 'dolap_on' }]]; }
+    ustdolap: function () { return [[0, 2, 0, 16, 16, 8, 'dolap_b', { 4: 'dolap_on' }]]; },
+    ray: function (b, kom) {
+      var y = rayYon(kom), l = [], i; function r(k) { return Math.round(k); }
+      if (y[0][0] === -y[1][0] && y[0][1] === -y[1][1]) { // düz ya da yokuş; önce +z'ye doğru kurulur, sonra döndürülür
+        var ust = y[0][2] > 0 ? y[0] : y[1][2] > 0 ? y[1] : null, d = ust || y[0], n = d[1] > 0 ? 0 : d[0] > 0 ? 1 : d[1] < 0 ? 2 : 3;
+        for (i = 0; i < 4; i++) { var h = ust ? i * 4 : 0; if (!ust && i) continue; var s = ust ? i * 4 : 0, e = ust ? s + 4 : 16; l.push([3, h + 1, s, 5, h + 3, e, 'metal'], [11, h + 1, s, 13, h + 3, e, 'metal']); }
+        [1, 6, 11].forEach(function (k) { var h = ust ? k & ~3 : 0; l.push([1, h, k, 15, h + 1, k + 3, 'govde']); }); return dondur(l, n);
+      }
+      var kx = y[0][0] || y[1][0], kz = y[0][1] || y[1][1], X = kx > 0 ? 16 : 0, Z = kz > 0 ? 16 : 0; // viraj: köşe çevresinde çeyrek daire
+      [4, 12].forEach(function (R) { for (i = 0; i < 6; i++) { var a = (i + 0.5) / 6 * 1.5708, x = X - kx * R * Math.cos(a), z = Z - kz * R * Math.sin(a), g = R > 5 ? 2 : 1.3; l.push([Math.max(0, r(x - g)), 1, Math.max(0, r(z - g)), Math.min(16, r(x + g)), 3, Math.min(16, r(z + g)), 'metal']); } });
+      [0.35, 0.8, 1.25].forEach(function (a) { var x = X - kx * 8 * Math.cos(a), z = Z - kz * 8 * Math.sin(a); l.push([Math.max(0, r(x - 4)), 0, Math.max(0, r(z - 4)), Math.min(16, r(x + 4)), 1, Math.min(16, r(z + 4)), 'govde']); }); return l;
+    },
+    kablo: function (b, kom) {
+      var t = B[b].h ? 'kablo_y' : 'kablo', l = [[6, 0, 6, 10, 2, 10, t]];
+      [[1, 0, 10, 0, 7, 16, 9], [-1, 0, 0, 0, 7, 6, 9], [0, 1, 7, 0, 10, 9, 16], [0, -1, 7, 0, 0, 9, 6]].forEach(function (k) {
+        var n = kom(k[0], 0, k[1]), yuk = ayniTur(kom(k[0], 1, k[1]), 'kablo') && T[kom(0, 1, 0)] !== 1; if (!(devreMi(n) || yuk || (T[n] !== 1 && ayniTur(kom(k[0], -1, k[1]), 'kablo')))) return; l.push([k[2], 0, k[4], k[5], 1, k[6], t]);
+        if (yuk) l.push(k[0] ? [k[0] > 0 ? 15 : 0, 0, 7, k[0] > 0 ? 16 : 1, 16, 9, t] : [7, 0, k[1] > 0 ? 15 : 0, 9, 16, k[1] > 0 ? 16 : 1, t]);
+      }); return l;
+    },
+    kol: function (b) { var a = B[b].h, l = [[5, 0, 4, 11, 3, 12, 'kesme']]; [[7, 3, 7, 9, 6, 9], [7, 6, 5, 9, 9, 7], [7, 9, 3, 9, 11, 5], [6, 11, 1, 10, 14, 4]].forEach(function (k, i) { if (a) k = [k[0], k[1], 16 - k[5], k[3], k[4], 16 - k[2]]; l.push(k.concat(i > 2 ? (a ? 'r_yesil' : 'r_kirmizi') : 'govde')); }); return l; },
+    dugme: function (b) { return [[3, 0, 3, 13, 2, 13, 'kesme'], [5, 2, 5, 11, B[b].h ? 3 : 5, 11, B[b].h ? 'r_yesil' : 'r_kirmizi']]; },
+    plaka: function (b) { return [[1, 0, 1, 15, B[b].h ? 1 : 2, 15, B[b].h ? 'r_yesil' : 'r_turkuaz']]; },
+    tablo: function (b) { return [[1, 2, 0, 15, 14, 1, 'govde', { 4: B[b].d[0] }]]; },
+    kamp: function () { return [[1, 0, 3, 15, 3, 6, 'govde'], [1, 0, 10, 15, 3, 13, 'govde'], [3, 2, 1, 6, 5, 15, 'govde'], [10, 2, 1, 13, 5, 15, 'govde'], [5, 4, 5, 11, 10, 11, 'alev'], [6, 10, 6, 10, 14, 10, 'alev']]; }
   };
-  function yonu(b) { var e = B[b]; return e.es === 'mesale' ? Math.max(0, e.h - 1) : e.h & 3; }
+  /* Rayın iki ucu: [dx, dz, dy]. Karşılıklı iki komşu varsa düz geçer, yoksa ilk iki komşuya döner; tek komşu varsa onunla düz durur. */
+  var YON4 = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+  function rayYon(kom) {
+    var v = YON4.map(function (d) { for (var i = 0; i < 3; i++) { var y = [0, 1, -1][i]; if (ayniTur(kom(d[0], y, d[1]), 'ray')) return [d[0], d[1], y]; } return null; }), l = v.filter(Boolean);
+    if (v[0] && v[2]) return [v[0], v[2]]; if (v[1] && v[3]) return [v[1], v[3]]; if (l.length > 1) return [l[0], l[1]]; if (l.length) return [l[0], [-l[0][0], -l[0][1], 0]]; return [[0, 1, 0], [0, -1, 0]];
+  }
+  /* Düzenek: kablonun bağlandığı bloklar */
+  var DEVRE = { kablo: 1, kol: 1, dugme: 1, plaka: 1, kapi: 1, citkapi: 1, ocak: 1, tv: 1 };
+  function devreMi(b) { return b >= 232 && b <= 238 || b === AD.nota || (T[b] === 11 && !!DEVRE[B[b].es]); }
+  var YONSUZ = { ray: 1, kablo: 1, kol: 1, dugme: 1, plaka: 1, kamp: 1 }, INCE = { mesale: 1, merdiven: 1, hali: 1, ray: 1, kablo: 1, kol: 1, dugme: 1, plaka: 1, tablo: 1, kamp: 1 };
+  function yonu(b) { var e = B[b]; return YONSUZ[e.es] ? 0 : e.es === 'mesale' ? Math.max(0, e.h - 1) : e.h & 3; }
   function donV(x, z, d) { for (d &= 3; d > 0; d--) { var t = x; x = z; z = -t; } return [x, z]; }
   var YZD = [5, 4, 2, 3, 0, 1]; // bir çeyrek dönüşte: +x→-z, -x→+z, +z→+x, -z→-x
   function dondur(l, d) { // kutuları d çeyrek çevirir: (x, z) → (z, 16 - x)
@@ -157,7 +206,7 @@ var PC = (function () {
   /* Çarpışma kutuları: null ise içinden geçilir */
   function carpisma(b, kom) {
     var e = B[b], h = e.h, l;
-    if (e.es === 'kapi' || e.es === 'basamak') return model(b, kom); if (e.es === 'mesale' || e.es === 'merdiven' || e.es === 'hali' || (e.es === 'citkapi' && h & 4)) return null;
+    if (e.es === 'kapi' || e.es === 'basamak') return model(b, kom); if (INCE[e.es] || (e.es === 'citkapi' && h & 4)) return null;
     if (e.es === 'cit') return model(b, kom).map(function (k) { return [k[0], 0, k[2], k[3], 24, k[5]]; });
     l = { citkapi: [0, 0, 6, 16, 24, 10], sandik: [1, 0, 1, 15, 14, 15], sandalye: [3, 0, 3, 13, 9, 13], yatak: [0, 0, 0, 16, 9, 16], bilgisayar: [1, 0, 4, 15, 14, 9], saksi: [4, 0, 4, 12, 16, 12], koltuk: [0, 0, 1, 16, 9, 15], buzdolabi: [1, 0, 1, 15, 16, 15], tv: [0, 0, 6, 16, 14, 10], yemek: [2, 0, 2, 14, 5, 14], caydanlik: [4, 0, 4, 12, 9, 12], tencere: [3, 0, 3, 13, 7, 13], lamba: [4, 0, 4, 12, 16, 12], ustdolap: [0, 2, 0, 16, 16, 8] }[e.es] || [0, 0, 0, 16, 16, 16];
     return dondur([l], yonu(b));
@@ -297,15 +346,17 @@ var PC = (function () {
       [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { for (var i = 1; i < 4; i++) koy(X + d[0] * i, Y - (i === 3 ? 1 : 0), z + d[1] * i, AD.yaprak, true); });
       [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(function (d) { koy(X + d[0], Y, z + d[1], AD.yaprak, true); koy(X + 2 * d[0], Y - 1, z + 2 * d[1], AD.yaprak, true); });
     }
+    function yapiYeri(gx, gz) { // [x, yüzey, z, 0-1 tür] ya da null; köylüler de buradan bulunur
+      var G = 112, p = rnd(gx, gz, s + 81); if (p > 0.72) return null;
+      var x = gx * G + 14 + (kar3(gx, gz, s + 82) % (G - 28)), z = gz * G + 14 + (kar3(gx, gz, s + 83) % (G - 28)), h = yuzey(x, z);
+      if (uzak(x, z) < 34 || Math.abs(x) > YARI - 20 || Math.abs(z) > YARI - 20 || (no === 3 ? h < 0 : no !== 4 && h <= DENIZ)) return null; return [x, h, z, p / 0.72];
+    }
     /* Yapılar: 112 karede bir, en çok 9 blok yarıçap */
     function yapilar(cx, cz, koy) {
       var G = 112, gx0 = Math.floor((cx * 16 - 10) / G), gx1 = Math.floor((cx * 16 + 26) / G), gz0 = Math.floor((cz * 16 - 10) / G), gz1 = Math.floor((cz * 16 + 26) / G);
       for (var gx = gx0; gx <= gx1; gx++) for (var gz = gz0; gz <= gz1; gz++) {
-        var p = rnd(gx, gz, s + 81); if (p > 0.72) continue;
-        var x = gx * G + 14 + (kar3(gx, gz, s + 82) % (G - 28)), z = gz * G + 14 + (kar3(gx, gz, s + 83) % (G - 28)), h = yuzey(x, z), u = uzak(x, z);
-        if (u < 34 || Math.abs(x) > YARI - 20 || Math.abs(z) > YARI - 20) continue;
-        if (no === 3 ? h < 0 : no !== 4 && h <= DENIZ) continue;
-        var ic = p / 0.72; ({ 0: ic < 0.5 ? kule : ev, 1: ic < 0.6 ? piramit : kule, 2: ic < 0.5 ? iglo : buzKule, 3: ic < 0.55 ? gokkusagi : ev, 4: ic < 0.5 ? roket : kubbe })[no](koy, x, h, z, rnd(gx, gz, s + 84));
+        var q = yapiYeri(gx, gz); if (!q) continue;
+        var x = q[0], h = q[1], z = q[2], ic = q[3]; ({ 0: ic < 0.5 ? kule : ev, 1: ic < 0.6 ? piramit : kule, 2: ic < 0.5 ? iglo : buzKule, 3: ic < 0.55 ? gokkusagi : ev, 4: ic < 0.5 ? roket : kubbe })[no](koy, x, h, z, rnd(gx, gz, s + 84));
       }
     }
     function kutu(koy, x0, y0, z0, x1, y1, z1, b) { for (var y = y0; y <= y1; y++) for (var z = z0; z <= z1; z++) for (var x = x0; x <= x1; x++) koy(x, y, z, b); }
@@ -448,7 +499,7 @@ var PC = (function () {
       }
       return r;
     }
-    return { parca: parca, yuzey: yuzey, yildizlar: yildizlar, harita: harita };
+    return { parca: parca, yuzey: yuzey, yapiYeri: yapiYeri, yildizlar: yildizlar, harita: harita };
   }
 
   /* ---------- Örgü: 3x3 parçadan ışık ve yüzler. Köşe 8 bayt: x, y, z, köşe|yüz<<2|bayrak<<5 · doku, gök, lamba, gölge */
@@ -601,7 +652,7 @@ var PC = (function () {
     };
   }
 
-  return { EN: EN, BOY: BOY, KAT: KAT, DENIZ: DENIZ, YARI: YARI, KORU: KORU, ORTA: ORTA, B: B, AD: AD, T: T, DOKU: DOKU, DNO: DNO, ISIK: ISIK, DUNYA: DUNYA, dolu: dolu, tam: tam, kutu: kutu, koyulur: koyulur, E: E, nes: nes, ES: ES, model: model, carpisma: carpisma, sergi: sergi, donV: donV, yonu: yonu, ustParca: ustParca, CEVIR: CEVIR, cevir: cevir, kapMi: kapMi, kutuOrgu: kutuOrgu, rnd: rnd, Uretici: Uretici, orgu: orgu, Isci: Isci };
+  return { EN: EN, BOY: BOY, KAT: KAT, DENIZ: DENIZ, YARI: YARI, KORU: KORU, ORTA: ORTA, B: B, AD: AD, T: T, DOKU: DOKU, DNO: DNO, ISIK: ISIK, DUNYA: DUNYA, dolu: dolu, tam: tam, kutu: kutu, koyulur: koyulur, E: E, nes: nes, ES: ES, model: model, carpisma: carpisma, sergi: sergi, donV: donV, yonu: yonu, ustParca: ustParca, CEVIR: CEVIR, cevir: cevir, kapMi: kapMi, rayYon: rayYon, devreMi: devreMi, YONSUZ: YONSUZ, INCE: INCE, kutuOrgu: kutuOrgu, rnd: rnd, Uretici: Uretici, orgu: orgu, Isci: Isci };
 })();
 if (typeof document === 'undefined' && typeof postMessage === 'function' && typeof self !== 'undefined') {
   var pcIs = PC.Isci(function (m, a) { postMessage(m, a); }); self.onmessage = function (e) { pcIs(e.data); };
