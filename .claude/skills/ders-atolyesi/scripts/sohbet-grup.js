@@ -21,6 +21,7 @@ module.exports = async ({ kuran, davetli, disarida, ogt, baskan, ad, git, olmali
 
   await git(davetli, YER); await gordu(davetli, new RegExp(GRUP + '[^]*seni bu gruba çağırıyor'), 'arkadaşı daveti görüyor'); await foto(davetli, 'grup-davet');
   await davetli.click('[data-a=grp-cevap][data-k="1"]'); await gordu(davetli, /Üyeler \(2\)/, 'daveti kabul edip katıldı');
+  olmali(await davetli.evaluate(() => [...document.querySelectorAll('.ark-rozet')].every(x => x.hidden)), 'sohbet grubu: daveti cevaplayınca rozet siliniyor');
   olmali(!/yalnız ben gördüm/.test(await yazi(davetli)), 'sohbet grubu: katılmadan önceki mesaj görünmüyor');
   await yaz(davetli, 'Merhaba ekip, roketi ben çizerim'); await gordu(davetli, /roketi ben çizerim/, 'yeni üye yazdı');
   await kuran.click('[data-a=ark-yenile]'); await gordu(kuran, /roketi ben çizerim/, 'mesaj kurana ulaştı');
