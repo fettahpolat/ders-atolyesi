@@ -202,7 +202,7 @@ function initPolatcraft() {
         var p = O.kisiler[k[0]], t = r.t - k[1]; if (!p || Math.abs((sonK[k[0]] || 0) - t) < 3 || !k[2]) return; sonK[k[0]] = t; var s = k[2].split(';'), x = 0, y = 0, z = 0;
         var e0 = s[0].split(','); p.durum = +e0[4] || 0; p.olay = +e0[5] || 0;
         s.forEach(function (e, i) { e = e.split(',').map(Number); if (i) { x += e[0]; y += e[1]; z += e[2]; } else { x = e[0]; y = e[1]; z = e[2]; } var tt = t - (s.length - 1 - i) * 250, L = p.o[p.o.length - 1]; if (!L || tt > L.t + 20) p.o.push({ t: tt, x: x / 10, y: y / 10, z: z / 10, a: e[3] / 40.58 }); });
-        if (p.o.length > 40) p.o.splice(0, p.o.length - 40); if (k[3]) { p.isaret = k[3]; p.isaretAn = Date.now(); nota(880, 0, 0.12, 0.06); } if (p.olay) X.olayGeldi(p, p.olay);
+        if (p.o.length > 40) p.o.splice(0, p.o.length - 40); if (k[3]) { p.isaret = k[3]; p.isaretAn = Date.now(); nota(880, 0, 0.12, 0.06); } X.olayGeldi(p, p.olay || 0);
       });
       if (yeni && Date.now() - kisiAn > 2500) kisileriGetir();
     }
