@@ -70,11 +70,11 @@ function daGrup(o) {
   }
   function uyelerHtml(g) {
     var ids = g.uyeler.concat(g.davetliler).map(function (u) { return u.id; });
-    return '<div class="grp-uyeler"><ul>' + g.uyeler.map(function (u) {
+    return '<div class="grp-uyeler"><div class="grp-ust"><ul>' + g.uyeler.map(function (u) {
         return '<li><span class="cv-nokta' + (u.cevrimici ? ' on' : '') + '"></span>' + (u.ben ? 'Sen' : daHx(u.ad)) + '</li>';
       }).join('') + g.davetliler.map(function (u) { return '<li class="bekler">' + daHx(u.ad) + ' <small>(daveti bekliyor)</small></li>'; }).join('') + '</ul>' +
-      (g.sahibi_ben && !g.kapali && o.acik() ? '<form id="grp-davet-form">' + secimHtml(ids) + '<button class="btn primary" type="submit"' + (G.mesgul ? ' disabled' : '') + '>Gruba çağır</button></form>' : '') +
-      '<button type="button" class="btn grp-cik" data-a="grp-ayril">' + daSg('cikis') + 'Gruptan çık</button></div>';
+      '<button type="button" class="btn grp-cik" data-a="grp-ayril">' + daSg('cikis') + 'Gruptan çık</button></div>' +
+      (g.sahibi_ben && !g.kapali && o.acik() ? '<form id="grp-davet-form">' + secimHtml(ids) + '<button class="btn primary" type="submit"' + (G.mesgul ? ' disabled' : '') + '>Gruba çağır</button></form>' : '') + '</div>';
   }
   /* Sağ taraf: yeni grup formu ya da seçili grubun yazışması */
   function sag() {
