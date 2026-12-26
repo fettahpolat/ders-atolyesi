@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oturum 2 · mBlock'u Aç, İlk Programını Yükle · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/mbot-2.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=60498706">
+<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo/ders-atolyesi-simge.svg" data-koyu="assets/logo/ders-atolyesi-simge-acik.svg" alt="Ders Atölyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+  <nav class="crumbs"><a href="mbot.html">mBot ve mBot2: Sıfırdan Zirveye Robotik</a><i>/</i><span>Oturum 2</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a><a href="mbot.html" data-ders="mbot">mBot ve mBot2: Sıfırdan Zirveye Robotik</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
+  </div>
+</header>
+<main class="wrap" style="--ac:#0f766e;--acs:#ccfbf1">
+  <section class="shead">
+    <span class="cgrade">5. sınıf ve üzeri · Oturum 2</span>
+    <h1>mBlock'u Aç, İlk Programını Yükle</h1>
+    <p class="aim">mBlock'ta robotu bağlar, ilk programını yazar ve robota yükler; canlı kip ile yükleme kipinin farkını söyler.</p>
+    <div class="actions">
+      <a class="btn primary" href="tahta-mbot-2.html">Tahta sunumunu aç</a>
+      <a class="btn tonly" href="ogretmen.html?o=mbot-2" hidden>Öğretmen notu</a>
+      <span class="slinks tonly" hidden></span>
+    </div>
+  </section>
+
+  <section class="panel flow" data-sk="mbot-2">
+  <h3>Ders akışı</h3>
+  <p class="note">Sırayla ilerle. Her adımı bitirince sağdaki tiki işaretle; sıradaki adım öne çıkar.</p>
+  <ol class="flist"><li class="fstep" data-k="tahta" data-need="">
+  <span class="fno">1</span>
+  <span class="ftxt"><b>Tahta sunumunu aç</b><i>Akıllı tahtada tam ekran, oklarla ilerle</i></span>
+  <a class="fgo" href="tahta-mbot-2.html" data-href="tahta-mbot-2.html">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="ogrenci" data-need="">
+  <span class="fno">2</span>
+  <span class="ftxt"><b>Öğrenci adım adım sayfasını aç</b><i>Öğrenciler kendi bilgisayarından takip eder, sesli dinleyebilir</i></span>
+  <a class="fgo" href="ogrenci-mbot-2.html" data-href="ogrenci-mbot-2.html">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="arac" data-need="arac">
+  <span class="fno">3</span>
+  <span class="ftxt"><b>mBlock görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
+  <a class="fgo" href="https://ide.mblock.cc" target="_blank" rel="noopener" data-href="https://ide.mblock.cc">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="defter" data-need="">
+  <span class="fno">4</span>
+  <span class="ftxt"><b>Sınıf defterine yaz</b><i>Kazanım ve etkinlik metnini kopyala</i></span>
+  <a class="fgo" href="#defter" data-href="#defter">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li></ol>
+  <div class="factions">
+    <a class="btn fedit" href="ogretmen.html?o=mbot-2">Öğretmen panelinde düzenle</a>
+    <button class="btn freset" type="button">Akışı sıfırla</button>
+  </div>
+</section>
+
+  <section class="panel spanel">
+    <h3>Öğrenci köşesi</h3>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-2.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://ide.mblock.cc" target="_blank" rel="noopener">mBlock'u aç</a> <a class="btn" href="mbot-rehber.html">Robot rehberi</a></div>
+    <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
+  </section>
+
+  <section class="panel rb-proje" id="proje">
+    <h3>Bugünkü proje</h3>
+    <div class="rb-ozet"><div class="rb-resim"><svg viewBox="0 0 640 320" role="img" aria-label="Program bilgisayardan robota kabloyla yüklenir"><g fill="none" stroke="#111" stroke-width="6" stroke-linejoin="round"><rect x="50" y="60" width="210" height="140" rx="10" fill="#fff"/><path d="M 110 240 h 90 M 155 200 v 40"/><rect x="72" y="84" width="60" height="24" rx="6" fill="#fde68a"/><rect x="72" y="116" width="90" height="24" rx="6" fill="#ddd6fe"/><rect x="72" y="148" width="74" height="24" rx="6" fill="#fbcfe8"/></g><path d="M 260 150 C 330 150 330 230 410 200" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(480 180) rotate(0) scale(1.6)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#86efac"/><circle cx="8" cy="13" r="6" fill="#86efac"/></g><path d="M 560 97 q 11 13 0 26" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><path d="M 577 89 q 15 21 0 42" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><path d="M 594 81 q 19 29 0 58" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><text x="155" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#111">1. Programı yaz</text><text x="335" y="270" text-anchor="middle" font-size="20" font-weight="700" fill="#111">2. Kabloyla yükle</text><text x="500" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#111">3. Robot çalışsın</text></svg></div>
+    <div><p>Bugün robotuna ilk mesajını göndereceksin: yeşil ışık ve kısa bir ses. Kabloyu çıkarsan da robot bunu yapmaya devam edecek.</p><h4>Malzeme</h4><ul><li>Robot ve kendi USB kablosu</li><li>mBlock 5 yüklü bilgisayar ya da ide.mblock.cc</li></ul></div></div>
+    <p><b>Parkur:</b> Parkur gerekmez, robot masada durabilir: bu programda teker dönmez.</p>
+    <p class="rb-guven"><b>Güvenlik:</b> Kabloyu robotu tutarak tak ve çıkar. Kabloluyken robotu masanın kenarına koyma.</p>
+  </section>
+
+  <section class="panel" id="adimlar">
+    <h3>Adımlar</h3>
+    <ol class="rb-adim"><li><b>Robotu ekle</b><p>mBlock'u aç. Cihazlar bölümünde + düğmesine bas. mBot için mBot'u, mBot2 için CyberPi'yi seç.</p><p class="rb-takil"><b>Takılırsan:</b> mBot2 listede yoksa doğru yer CyberPi'dir.</p></li><li><b>mBot2 ise eklentileri aç</b><p>Blokların altındaki eklenti düğmesinden mBot2, Ultrasonic Sensor 2 ve Quad RGB Sensor'u ekle.</p><p class="rb-takil"><b>Takılırsan:</b> mBot'ta bu adım yok, blokları hazır gelir.</p></li><li><b>Bağla</b><p>Kabloyu tak, robotu aç, Bağlan'a bas ve çıkan bağlantı noktasını seç.</p><p class="rb-takil"><b>Takılırsan:</b> Liste boşsa kabloyu çıkarıp yeniden tak. Yalnız şarj eden kablolar da vardır, başka kablo dene.</p></li><li><b>Yükleme kipine geç</b><p>Anahtarı Yükle konumuna getir ve blokları aşağıdaki gibi diz.</p><p class="rb-takil"><b>Takılırsan:</b> İlk blok mutlaka 'başlayınca' bloğu olmalı.</p></li><li><b>Yükle ve kabloyu çıkar</b><p>Yükle düğmesine bas, bitmesini bekle. Kabloyu çıkar, robotu kapatıp aç.</p><p class="rb-takil"><b>Takılırsan:</b> Yükleme yarıda kalırsa robotun açık olduğuna bak.</p></li></ol>
+  </section>
+
+  <section class="panel" id="kodlar">
+    <div class="rb-bas"><h3>Kod</h3><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div></div>
+    <div class="rk" data-gor="blok"><div class="rk-ust"><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">700</span> Hz sesi <span class="sb-val">0.3</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">siyah: kapalı</span> olsun</div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ot-mbot-0" data-dosya="oturum-02.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ot-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ot-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeRGBLed led(PORT_7, 2);
+MeBuzzer ses;
+
+// İki LED birden: kırmızı, yeşil, mavi (0 kapalı, 255 en parlak).
+void isik(int k, int y, int m) {
+  led.setColor(0, k, y, m);
+  led.show();
+}
+
+void setup() {
+  isik(0, 60, 0);
+  ses.tone(700, 300);
+  delay(1000);
+  isik(0, 0, 0);
+}
+
+void loop() {
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">CyberPi başlayınca</div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-val">Merhaba!</span> yaz</div><div class="sb-blk sb-sound"><span class="sb-val">700</span> Hz sesi <span class="sb-val">0.3</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-looks">LED'leri söndür <span class="sb-drop">hepsi <em>▾</em></span></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ot-mbot2-0" data-dosya="oturum-02.py">Dosya indir</button><button class="cbtn" type="button" data-t="ot-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ot-mbot2-0">import cyberpi
+import time
+
+cyberpi.led.on(0, 255, 0)
+cyberpi.display.show_label("Merhaba!", 24, "center")
+cyberpi.audio.play_tone(700, 0.3)
+time.sleep(1)
+cyberpi.led.off()</pre>
+</div></div></div></div><p class="note rb-mbot"><b>Yükleme:</b> Blokları mBlock'ta mBot için dizip yükle. Metin kodu için Arduino IDE'de kartı Arduino Uno seç, Makeblock kütüphanesi kurulu olsun.</p><p class="note rb-mbot2"><b>Yükleme:</b> Blokları mBlock'ta CyberPi için dizip yükle. Metin kodu için mBlock-Python Editor'ü aç, yükleme kipini seç.</p>
+    <h4>Kod ne yapıyor?</h4>
+    <div class="rb-tablo"><table class="brtable"><tbody><tr><th scope="row"><code>başlayınca</code></th><td>Robot açılınca programı başlatır. Bu blok yoksa program çalışmaz.</td></tr><tr><th scope="row"><code>1 saniye bekle</code></th><td>Işığın yanık kaldığı süre. Bilgisayar çok hızlıdır, beklemezse göremeyiz.</td></tr><tr class="rb-mbot"><th scope="row"><code>led.show()</code></th><td>Rengi seçmek yetmez, bu satır rengi ışığa gönderir.</td></tr><tr class="rb-mbot"><th scope="row"><code>delay(1000)</code></th><td>Arduino'da süre milisaniyedir: 1000 = 1 saniye.</td></tr><tr class="rb-mbot2"><th scope="row"><code>led.on(0, 255, 0)</code></th><td>Üç sayı kırmızı, yeşil ve mavi miktarıdır.</td></tr><tr class="rb-mbot2"><th scope="row"><code>time.sleep(1)</code></th><td>Python'da süre saniyedir: 1 = 1 saniye.</td></tr></tbody></table></div>
+    <h4>Ayarlar</h4>
+    <p class="note">Her robot, pil ve zemin farklıdır. Robotun tam olmadıysa bir sayıyı değiştir, yeniden dene.</p>
+    <div class="rb-tablo"><table class="brtable"><thead><tr><th>Koddaki sayı</th><th>Ne işe yarar</th><th>Dene</th></tr></thead><tbody><tr class="rb-mbot"><th scope="row"><code>700 Hz</code></th><td>Sesin inceliği</td><td>200 kalın, 2000 ince</td></tr><tr class="rb-mbot"><th scope="row"><code>1000</code></th><td>Işığın yanık kalma süresi (ms)</td><td>istediğin gibi</td></tr><tr class="rb-mbot2"><th scope="row"><code>700 Hz</code></th><td>Sesin inceliği</td><td>200 kalın, 2000 ince</td></tr><tr class="rb-mbot2"><th scope="row"><code>1</code></th><td>Işığın yanık kalma süresi (sn)</td><td>istediğin gibi</td></tr></tbody></table></div>
+    <p class="note tonly" hidden><b>Öğretmene:</b> Bu kodlar bilgisayarda denetlendi ve sanal robotta denendi. Gerçek robotta henüz denenmedi; dersten önce kendi robotunda bir kez çalıştır.</p>
+  </section>
+
+  <section class="panel" id="dene">
+    <h3>Dene ve düzelt</h3>
+    <ul class="rb-dene"><li>Kabloyu çıkar, robotu kapatıp aç. Program yine çalıştı mı?</li><li>Süreyi 1 yerine 3 yap, yeniden yükle. Ne değişti?</li><li>Rengi değiştir, arkadaşın hangi rengi seçtiğini bilsin.</li></ul>
+    <div class="rb-tablo"><table class="brtable"><thead><tr><th>Ne oldu?</th><th>Ne yapmalı?</th></tr></thead><tbody><tr><th scope="row">Bağlantı noktası görünmüyor</th><td>Robotu aç, kabloyu değiştir, başka USB girişini dene. mBot'ta bilgisayara CH340 sürücüsü gerekebilir.</td></tr><tr><th scope="row">Program yüklendi ama eski hareket sürüyor</th><td>Yükleme bitmeden kablo çıkmıştır. Yeniden yükle ve bitti yazısını bekle.</td></tr><tr><th scope="row">Güncelleme istiyor</th><td>Kabloyla bağlıyken izin ver, yarıda kesme. Öğretmenine haber ver.</td></tr></tbody></table></div>
+  </section>
+
+  <div class="ext-grid"><div class="debug-box"><h4>Küçük görev</h4><p>Işığı üç kez yakıp söndüren programı yaz.</p></div>
+  <div class="challenge-box"><h4>★ Erken bitirene</h4><p>Adının harf sayısı kadar bip sesi çıkaran programı yaz. Kaç blok kullandın?</p></div></div>
+<section class="panel konu-kaynak" id="konu-kaynak" data-konu="mbot-2" hidden></section><section class="panel anl-panel" id="konu-kontrol">
+    <h3>Konuyu anladın mı?</h3>
+    <p class="note">Konuyu inceledikten sonra her kısım için “Anladım” ya da “Anlamadım” de. Anlamadığın kısmı sana ayrıntılı anlatırız.</p>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-2.html#14">Konu kontrolünü aç</a></div>
+    
+  </section>
+
+  <section class="panel">
+    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
+    <div class="flow120"><div class="f120-card"><b>1. ders · Anla</b><p>Kabloyu çıkarınca robot programını unutur mu? İki kavram, parkuru kurma, robotu bağlama.</p></div><div class="f120-card"><b>2. ders · Yap</b><p>Adımlar sırayla. İlk çalışan hâl bu dersin sonunda hazır olsun.</p></div><div class="f120-card"><b>3. ders · Geliştir</b><p>Ayar tablosuyla iyileştirme, küçük görev: Işığı üç kez yakıp söndüren programı yaz.</p></div></div>
+  </section>
+<section class="panel">
+    <h3>60 dakikalık ders planı</h3>
+    <div class="flow120 dort"><div class="f120-card"><b>0-10 dk · Merak</b><p>Kabloyu çıkarınca robot programını unutur mu? Projeyi tahtada göster.</p></div><div class="f120-card"><b>10-20 dk · Fikir</b><p>Canlı kip ve yükleme kipi. Program sırayla çalışır.</p></div><div class="f120-card"><b>20-48 dk · Yap</b><p>Takımlar 2-3 kişi. Biri kod yazar, biri robotu tutar, biri ölçer; görevler değişir.</p></div><div class="f120-card"><b>48-60 dk · Dene ve paylaş</b><p>Her takım bir ölçümünü söyler. Defter, toparlama, robotları şarja koyma.</p></div></div>
+  </section>
+<section class="panel" id="defter">
+    <h3>Sınıf defteri</h3>
+    <div class="copyrow">
+      <label>Kazanım</label>
+      <div class="cbox"><p id="kz">mBlock ortamında robotu bağlar, basit bir programı yükleme kipinde robota aktarır.</p>
+      <button class="cbtn" data-t="kz">Kopyala</button></div>
+    </div>
+    <div class="copyrow">
+      <label>Etkinlik</label>
+      <div class="cbox"><p id="et">mBlock'ta robot bağlandı, ışık ve sesten oluşan ilk program yazılıp robota yüklendi.</p>
+      <button class="cbtn" data-t="et">Kopyala</button></div>
+    </div>
+    <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
+  </section>
+
+  <section class="panel">
+    <h3>Tahta sunumu sayfaları</h3>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: mBlock'u Aç, İlk Programını Yükle</li><li><span class="sn">2</span>Kavram 1: Canlı kip ve yükleme kipi</li><li><span class="sn">3</span>Kavram 2: Program sırayla çalışır</li><li><span class="sn">4</span>Görev 1: Sırayla yapalım</li><li><span class="sn">5</span>Kod: İlk program</li><li><span class="sn">6</span>Kontrol listesi</li><li><span class="sn">7</span>Robot günlüğü</li></ol>
+  </section>
+
+  <section class="panel">
+    <h3>Bilgisayar görevi</h3>
+    <p><b>Araç:</b> mBlock 5</p>
+    <p><b>Çalışmazsa:</b> İnternet yoksa bilgisayarda kurulu mBlock 5 kullanılır. Robot azsa takımlar sırayla dener, bekleyen takım kodu kâğıtta parmakla izler.</p>
+  </section>
+
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="mbot-1.html">&larr; Oturum 1: Robotumla Tanışıyorum: Sağlık Testi</a><a href="mbot-3.html">Oturum 3: İleri, Geri, Dur: Robotu Ölçerek Sür &rarr;</a></nav>
+</main>
+<footer class="foot">
+  <span class="fsub">Ders Atölyesi · <a href="lisanslar.html">Lisanslar</a></span>
+</footer>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=ab9dfb4f"></script>
+<script>initTeacherBar();</script>
+<script>initLinks();initFlow();</script><script src="js/kaynak.js?v=c6b47afe"></script><script>daKonuKaynak();</script><script src="js/robot.js?v=ffa66785"></script>
+</body>
+</html>

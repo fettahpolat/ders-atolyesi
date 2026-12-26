@@ -1591,3 +1591,7 @@ register_tasarim10(SESSIONS, STUDENT, svg, box, grid, _ust)
 COURSES["tasarim"]["modules"] = [
     (ad, [(no, baslik, SESSIONS[f"tasarim-{no}"]["tool"], durum) for no, baslik, _, durum in liste])
     for ad, liste in COURSES["tasarim"]["modules"]]
+
+# ---------------------------------------------------------------- mBOT VE mBOT2 (iki kurum türüne de açık, 6.49)
+from mbot_sayfa import register_mbot
+register_mbot(COURSES, SESSIONS, STUDENT)

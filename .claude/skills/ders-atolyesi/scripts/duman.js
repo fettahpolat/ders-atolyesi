@@ -3,7 +3,7 @@
 // Bakılanlar: sayfa hatası, yana taşma, boş sayfa, ekrana sızan "undefined / NaN / [object Object]". Doğruluğa değil açılışa bakar.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
-  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'lisanslar']],
+  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'lisanslar', 'mbot', 'mbot-rehber', 'mbot-1', 'mbot-17', 'mbot-20']],
   ogrenci: [1, null, ['index', 'portfolyo', 'oyunlar', 'mesajlar', 'satranc', 'ogrenci-robotik-1']],
   ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
@@ -34,6 +34,40 @@ module.exports = async ({ ac, git, tas, foto }) => {
   };
   // Yalnız okuyan denemeler: sekiz oturum (4 rol, 2 ekran) aynı anda gezer.
   await Promise.all([['masa'], ['tel', TEL]].flatMap(([e, vp]) => Object.entries(ROLLER).map(([rol, r]) => gez(e, vp, rol, r))));
+  // mBot dersi (6.49): robot seçimi, kod sekmesi; tahta ve öğrenci sayfalarında hiçbir sayfa ekrandan taşmaz.
+  const robot = async (vp, nolar) => {
+    const p = await ac(0, null, vp);
+    for (const no of nolar) for (const tur of ['tahta', 'ogrenci']) {
+      const ad = `${tur}-mbot-${no}` + (vp ? '-tel' : ''); n++;
+      try {
+        await git(p, `${tur}-mbot-${no}.html`, 900);
+        const bulgu = await p.evaluate(async () => {
+          const bekle = ms => new Promise(k => setTimeout(k, ms)), h = [], sayfa = document.querySelectorAll('.slide, .sstep');
+          for (let i = 0; i < sayfa.length; i++) {
+            const e = document.querySelector('.slide.on .sl') || document.querySelector('.sstep.on');
+            await bekle(30); daSigdir();
+            if (!e.classList.contains('anl-kart') && innerWidth > 900) {
+              if (e.scrollHeight > e.clientHeight + 3) h.push(`${i + 1}. sayfa aşağı taşıyor ${e.scrollHeight - e.clientHeight}`);
+              if (e.scrollWidth > e.clientWidth + 3) h.push(`${i + 1}. sayfa yana taşıyor`);
+              if (+getComputedStyle(e).getPropertyValue('--olcek') < 0.6) h.push(`${i + 1}. sayfada yazı çok küçüldü`);
+            }
+            const rk = e.querySelector('.rk');
+            if (rk) for (const r of ['mbot', 'mbot2']) {
+              e.querySelector(`button[data-rb="${r}"]`).click(); await bekle(10);
+              const acik = [...rk.querySelectorAll('pre, .sb-stack')].filter(x => x.offsetParent);
+              if (acik.length !== 1 || !acik[0].closest('.rb-' + r)) h.push(`${i + 1}. sayfada ${r} kodu görünmüyor`);
+            }
+            document.getElementById('enext').click();
+          }
+          return h;
+        });
+        if (bulgu.length) kusur.push(ad + ' | ' + bulgu.join(' | '));
+      } catch (e) { kusur.push(ad + ' | açılmadı: ' + e.message.split('\n')[0]); }
+    }
+    if (!vp) for (const [y, no] of [['mbot-13', 0], ['tahta-mbot-13', 5], ['ogrenci-mbot-9', 6], ['tahta-mbot-10', 4]]) { await git(p, `${y}.html${no ? '#' + no : ''}`, 900); await foto(p, 'robot-' + y); }
+    await p.context().close();
+  };
+  await Promise.all([...[1, 2, 3, 4].map(k => robot(null, Array.from({ length: 6 }, (_, i) => i * 4 + k))), robot(TEL, [9, 17])]);
   console.log(`\n${n} ekran açıldı, ${kusur.length} tanesinde kusur var.`);
   kusur.forEach(k => console.log('KALDI ' + k));
   if (kusur.length) process.exitCode = 1;

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot rehberi · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/mbot-rehber.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=60498706">
+
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo/ders-atolyesi-simge.svg" data-koyu="assets/logo/ders-atolyesi-simge-acik.svg" alt="Ders Atölyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+  <nav class="crumbs"><a href="mbot.html">mBot ve mBot2: Sıfırdan Zirveye Robotik</a><i>/</i><span>Robot rehberi</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a><a href="mbot.html" data-ders="mbot">mBot ve mBot2: Sıfırdan Zirveye Robotik</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
+  </div>
+</header>
+<main class="wrap" style="--ac:#0f766e;--acs:#ccfbf1">
+  <section class="shead"><span class="cgrade">mBot ve mBot2</span><h1>Robot rehberi</h1>
+    <p class="aim">Kurulum, bağlantılar ve blok adları. İlk derse girmeden buraya bak.</p></section>
+  <section class="panel"><h3>Hangi robot bende?</h3><p>Ekranı varsa mBot2'dir. İki robotun kodu birbirinde çalışmaz.</p><div class="rb-tablo"><table class="brtable"><thead><tr><th></th><th>mBot</th><th>mBot2</th></tr></thead><tbody><tr><th scope="row">Kart</th><td>mCore (Arduino Uno uyumlu)</td><td>CyberPi ve mBot2 kalkanı</td></tr><tr><th scope="row">Metin dili</th><td>Arduino C++</td><td>Python</td></tr><tr><th scope="row">Ekran</th><td>Yok</td><td>Renkli ekran</td></tr><tr><th scope="row">Işık</th><td>2 LED</td><td>5 LED</td></tr><tr><th scope="row">Motor</th><td>2 DC motor: güç ve süre</td><td>2 encoder motor: santimetre ve derece</td></tr><tr><th scope="row">Çizgi sensörü</th><td>2 göz, siyah ve beyaz</td><td>4 göz, renk de tanır</td></tr><tr><th scope="row">Uzaklık sensörü</th><td>Santimetre ölçer</td><td>Santimetre ölçer, kendi ışıkları var</td></tr><tr><th scope="row">Haberleşme</th><td>Kızılötesi ve kumanda</td><td>Kablosuz yerel ağ</td></tr><tr><th scope="row">Şarj</th><td>Pil kutusu ya da şarjlı pil</td><td>CyberPi'nin USB-C girişinden</td></tr></tbody></table></div></section>
+  <section class="panel"><h3>Kablolar nereye takılı olmalı?</h3><p>Derslerdeki kodlar bu yerleşime göre yazıldı. Robotun farklıysa önce kabloyu düzelt.</p><div class="rb-tablo"><table class="brtable"><thead><tr><th>Parça</th><th>mBot</th><th>mBot2</th></tr></thead><tbody><tr><th scope="row">Sol motor</th><td>M1</td><td>EM1</td></tr><tr><th scope="row">Sağ motor</th><td>M2</td><td>EM2</td></tr><tr><th scope="row">Uzaklık sensörü</th><td>3 numaralı port</td><td>Sıralı bağlantı kablosu (mBuild)</td></tr><tr><th scope="row">Çizgi sensörü</th><td>2 numaralı port</td><td>Sıralı bağlantı kablosu (mBuild)</td></tr><tr><th scope="row">Işık sensörü</th><td>Kartın üstünde</td><td>CyberPi'nin içinde</td></tr><tr><th scope="row">Düğme</th><td>Kartın üstünde</td><td>A, B ve kol</td></tr></tbody></table></div></section>
+  <section class="panel"><h3>Kurulum</h3>
+    <h4>Bloklarla (iki robot)</h4>
+    <ol><li>mBlock 5'i bilgisayara kur ya da <a href="https://ide.mblock.cc" target="_blank" rel="noopener">mBlock'u tarayıcıda aç</a>. Tarayıcıda kullanınca mLink programı da gerekir.</li>
+      <li>Cihaz ekle: mBot için mBot, mBot2 için CyberPi.</li>
+      <li>mBot2'de eklentilerden mBot2, Ultrasonic Sensor 2 ve Quad RGB Sensor'u ekle.</li>
+      <li>Kabloyu tak, robotu aç, bağlan. Yükleme kipini seç, blokları diz, yükle.</li></ol>
+    <h4>mBot'ta metin (Arduino)</h4>
+    <ol><li>Arduino IDE'ye Makeblock kütüphanesini ekle.</li><li>Kart olarak Arduino Uno'yu, sonra robotun bağlantı noktasını seç.</li>
+      <li>Bağlantı noktası görünmüyorsa CH340 sürücüsü eksiktir.</li><li>Kodu oturum sayfasından kopyala, yapıştır, yükle.</li></ol>
+    <p class="note">Kendi programını yükleyince fabrika programı silinir. Geri getirmek için mBlock'taki cihaz ayarlarından fabrika yazılımını yükle.</p>
+    <h4>mBot2'de metin (Python)</h4>
+    <ol><li>mBlock'ta Python sekmesine geç ya da <a href="https://python.mblock.cc" target="_blank" rel="noopener">mBlock-Python Editor</a>'ü aç.</li>
+      <li>CyberPi'yi bağla, yükleme kipini seç.</li><li>Kodu kopyala, yapıştır, yükle.</li></ol></section>
+  <section class="panel"><h3>Bloklar mBlock'ta ne diye geçiyor?</h3>
+    <p>Derslerde blokları Türkçe ve kısa yazdık. mBlock sürümüne göre yazılış biraz değişebilir; rengi ve işi aynıdır.</p><div class="rb-tablo"><table class="brtable"><thead><tr><th>Bizim yazdığımız</th><th>mBot'ta</th><th>mBot2'de</th></tr></thead><tbody><tr><th scope="row">başlayınca</th><td>when mBot(mCore) starts up</td><td>when CyberPi starts up</td></tr><tr><th scope="row">ileri git, güç %</th><td>move forward at power ( ) %</td><td>moves forward at ( ) RPM</td></tr><tr><th scope="row">50 cm git / 90° dön</th><td>Yok, süreyle yapılır</td><td>moves forward ( ) cm until done / turns right ( )° until done</td></tr><tr><th scope="row">sol ve sağ teker ayrı</th><td>left wheel turns at power ( ) %, right wheel at power ( ) %</td><td>encoder motor EM1 rotates at ( ) % power, encoder motor EM2 rotates at ( ) % power</td></tr><tr><th scope="row">dur</th><td>stop moving</td><td>stop encoder motor (all)</td></tr><tr><th scope="row">LED rengi</th><td>LED (all) shows color ( )</td><td>LED (all) displays ( )</td></tr><tr><th scope="row">Hz sesi</th><td>play sound at frequency of ( ) Hz for ( ) secs</td><td>play buzzer at ( ) Hz for ( ) secs</td></tr><tr><th scope="row">düğme</th><td>when on-board button pressed ?</td><td>button (A) pressed?</td></tr><tr><th scope="row">uzaklık sensörü</th><td>ultrasonic sensor port3 distance (cm)</td><td>ultrasonic 2 (1) distance to an object (cm)</td></tr><tr><th scope="row">çizgi sensörü</th><td>line follower sensor port2 value</td><td>quad rgb sensor (1) L1, R1's (line) status is ( ) ?</td></tr><tr><th scope="row">herhangi göz renk gördü mü</th><td>Yok</td><td>quad rgb sensor (1) probe (any) detected ( ) ?</td></tr><tr><th scope="row">mesaj gönder</th><td>send IR message ( )</td><td>broadcast message ( ) with value ( ) on LAN</td></tr><tr><th scope="row">zamanlayıcı</th><td>timer / reset timer</td><td>timer (s) / reset timer</td></tr></tbody></table></div></section>
+  <section class="panel"><h3>Her derste</h3><ul class="rb-dene"><li>Robotlar şarjlı mı?</li><li>Bir önceki kodu silmeden önce sakladık mı?</li>
+    <li>Robot yerde mi, masada mı? Tekerler dönecekse yere koy.</li><li>Aynı anda yalnız bir sayıyı değiştir.</li></ul></section>
+  <section class="panel"><h3>Kaynaklar</h3><p>Komut adlarını, sınırları ve bağlantıları üreticinin belgelerinden kontrol ettim. Projeler, çizimler ve anlatım bu ders için hazırlandı.</p><ul><li><a href="https://education.makeblock.com/?p=62988" target="_blank" rel="noopener">CyberPi Python komutları</a></li><li><a href="https://education.makeblock.com/?p=63773" target="_blank" rel="noopener">mBot2 hareket komutları (Python)</a></li><li><a href="https://education.makeblock.com/?p=63819" target="_blank" rel="noopener">Sensör komutları (Python)</a></li><li><a href="https://education.makeblock.com/?p=84147" target="_blank" rel="noopener">mBot2 hareket blokları</a></li><li><a href="https://education.makeblock.com/?p=92356" target="_blank" rel="noopener">Dört gözlü renk sensörü blokları</a></li><li><a href="https://education.makeblock.com/?p=92176" target="_blank" rel="noopener">Uzaklık sensörü 2 blokları</a></li><li><a href="https://education.makeblock.com/?p=84975" target="_blank" rel="noopener">Yerel ağ blokları</a></li><li><a href="https://education.makeblock.com/?p=78267" target="_blank" rel="noopener">mBot ile mBot2 karşılaştırması</a></li><li><a href="https://support.makeblock.com/hc/en-us/articles/1500003954802" target="_blank" rel="noopener">mBot'u mBlock 5 ile programlama</a></li><li><a href="https://support.makeblock.com/hc/en-us/articles/4419572961943" target="_blank" rel="noopener">mBot'u Arduino IDE ile programlama</a></li><li><a href="https://github.com/Makeblock-official/Makeblock-Libraries" target="_blank" rel="noopener">Makeblock Arduino kütüphanesi</a></li></ul></section>
+</main>
+<footer class="foot">
+  <span class="fsub">Ders Atölyesi · <a href="lisanslar.html">Lisanslar</a></span>
+</footer>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=ab9dfb4f"></script>
+<script>initTeacherBar();</script>
+
+</body>
+</html>

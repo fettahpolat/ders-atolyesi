@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 2 · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/tahta-mbot-2.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=60498706">
+<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
+  <div class="bbar">
+    <a class="bx" href="mbot-2.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 2 · mBlock'u Aç, İlk Programını Yükle</span>
+    <span class="blinks tonly" data-sk="mbot-2" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>mBlock'u Aç, İlk Programını Yükle</h2>
+  <p class="lead">Bugün robotuna ilk mesajını göndereceksin: yeşil ışık ve kısa bir ses. Kabloyu çıkarsan da robot bunu yapmaya devam edecek.</p>
+  <div class="art"><svg viewBox="0 0 640 320" role="img" aria-label="Program bilgisayardan robota kabloyla yüklenir"><g fill="none" stroke="#111" stroke-width="6" stroke-linejoin="round"><rect x="50" y="60" width="210" height="140" rx="10" fill="#fff"/><path d="M 110 240 h 90 M 155 200 v 40"/><rect x="72" y="84" width="60" height="24" rx="6" fill="#fde68a"/><rect x="72" y="116" width="90" height="24" rx="6" fill="#ddd6fe"/><rect x="72" y="148" width="74" height="24" rx="6" fill="#fbcfe8"/></g><path d="M 260 150 C 330 150 330 230 410 200" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(480 180) rotate(0) scale(1.6)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#86efac"/><circle cx="8" cy="13" r="6" fill="#86efac"/></g><path d="M 560 97 q 11 13 0 26" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><path d="M 577 89 q 15 21 0 42" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><path d="M 594 81 q 19 29 0 58" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><text x="155" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#111">1. Programı yaz</text><text x="335" y="270" text-anchor="middle" font-size="20" font-weight="700" fill="#111">2. Kabloyla yükle</text><text x="500" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#111">3. Robot çalışsın</text></svg></div>
+  <p class="qbig">Kabloyu çıkarınca robot programını unutur mu?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Canlı kip ve yükleme kipi</h2>
+  <p class="lead">Canlı kipte robot bilgisayara bağlıyken çalışır. Yükleme kipinde program robotun içine girer, kablo çıkınca da çalışır.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="İki kip"><g class="p"><g transform="translate(63.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="56" rx="6" fill="none"/><path d="M 50 70 v 16 M 30 88 h 40" fill="none"/></g><text x="118" y="166" text-anchor="middle" font-size="19" fill="#111">canlı: bağlı kalır</text></g><g class="p"><g transform="translate(298.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="352" y="166" text-anchor="middle" font-size="19" fill="#111">yükleme: serbest</text><text x="352" y="189" text-anchor="middle" font-size="19" fill="#111">gezer</text></g></svg></div>
+    <ul class="ex"><li>Canlı kip: hızlı denemek için.</li><li>Yükleme kipi: robot yerde serbest gezerken.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Engelden kaçan bir robot için hangi kip gerekir?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Program sırayla çalışır</h2>
+  <p class="lead">Bloklar yukarıdan aşağı, birer birer çalışır. Sıra değişirse sonuç da değişir.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Sıra"><g class="p"><g transform="translate(17.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 34 64 q -20 -14 -14 -36 a 31 27 0 0 1 60 0 q 6 22 -14 36 v 10 h -32 z M 38 84 h 24 M 42 94 h 16" fill="#fef3c7"/></g><text x="59" y="142" text-anchor="middle" font-size="17" fill="#111">yak</text><path d="M 104 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 118 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(134.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="76" r="12" fill="#111"/><circle cx="72" cy="66" r="12" fill="#111"/><path d="M 40 76 V 22 L 84 12 V 66" fill="none"/></g><text x="176" y="142" text-anchor="middle" font-size="17" fill="#111">çal</text><path d="M 222 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 236 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(252.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40" fill="none"/><path d="M 50 24 v 26 l 18 12" fill="none"/></g><text x="294" y="142" text-anchor="middle" font-size="17" fill="#111">bekle</text><path d="M 340 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 354 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(369.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="56" rx="4" fill="#374151"/><path d="M 50 70 v 16 M 28 88 h 44" fill="none"/><path d="M 50 28 v 16" fill="none" stroke="#fff"/><path d="M 38 34 a 16 16 0 1 0 24 0" fill="none" stroke="#fff"/></g><text x="411" y="142" text-anchor="middle" font-size="17" fill="#111">söndür</text></g></svg></div>
+    <ul class="ex"><li>Önce ışık, sonra ses: ışık yanar yanmaz ses gelir.</li><li>Bekle bloğunu silersen ışık hemen söner, göremezsin.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Işığı söndüren bloğu en üste koysak ne olur?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Sırayla yapalım</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Robotu ekle: mBlock'u aç. Cihazlar bölümünde + düğmesine bas. mBot için mBot'u, mBot2 için CyberPi'yi seç.</li><li>mBot2 ise eklentileri aç: Blokların altındaki eklenti düğmesinden mBot2, Ultrasonic Sensor 2 ve Quad RGB Sensor'u ekle.</li><li>Bağla: Kabloyu tak, robotu aç, Bağlan'a bas ve çıkan bağlantı noktasını seç.</li><li>Yükleme kipine geç: Anahtarı Yükle konumuna getir ve blokları aşağıdaki gibi diz.</li><li>Yükle ve kabloyu çıkar: Yükle düğmesine bas, bitmesini bekle. Kabloyu çıkar, robotu kapatıp aç.</li></ol>
+    
+  </div>
+  <p class="note">Kabloyu robotu tutarak tak ve çıkar. Kabloluyken robotu masanın kenarına koyma.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kod sl-robot">
+  <span class="kno">Kod</span>
+  <h2>İlk program</h2>
+  <div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">700</span> Hz sesi <span class="sb-val">0.3</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">siyah: kapalı</span> olsun</div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-02.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeRGBLed led(PORT_7, 2);
+MeBuzzer ses;
+
+// İki LED birden: kırmızı, yeşil, mavi (0 kapalı, 255 en parlak).
+void isik(int k, int y, int m) {
+  led.setColor(0, k, y, m);
+  led.show();
+}
+
+void setup() {
+  isik(0, 60, 0);
+  ses.tone(700, 300);
+  delay(1000);
+  isik(0, 0, 0);
+}
+
+void loop() {
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">CyberPi başlayınca</div><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-val">Merhaba!</span> yaz</div><div class="sb-blk sb-sound"><span class="sb-val">700</span> Hz sesi <span class="sb-val">0.3</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-val">1</span> saniye bekle</div><div class="sb-blk sb-looks">LED'leri söndür <span class="sb-drop">hepsi <em>▾</em></span></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-02.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
+import time
+
+cyberpi.led.on(0, 255, 0)
+cyberpi.display.show_label("Merhaba!", 24, "center")
+cyberpi.audio.play_tone(700, 0.3)
+time.sleep(1)
+cyberpi.led.off()</pre>
+</div></div></div></div>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Kabloyu çıkar, robotu kapatıp aç. Program yine çalıştı mı?</li><li><span class="box"></span>Süreyi 1 yerine 3 yap, yeniden yükle. Ne değişti?</li><li><span class="box"></span>Rengi değiştir, arkadaşın hangi rengi seçtiğini bilsin.</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Adının harf sayısı kadar bip sesi çıkaran programı yaz. Kaç blok kullandın?</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Robot günlüğü</span>
+  <p class="qbig">Canlı kip ile yükleme kipini bir arkadaşına nasıl anlatırsın?</p>
+  <p class="note">Bugünkü ölçümünü ve değiştirdiğin sayıyı günlüğüne yaz.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=ab9dfb4f"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=ffa66785"></script>
+</body>
+</html>

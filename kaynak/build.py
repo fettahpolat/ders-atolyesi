@@ -8,6 +8,7 @@ from data import SITE, COURSES, STATUS, SESSIONS, STUDENT
 from anlama_data import ANLAMA
 from dd_kur import DD
 import okuldan_data as okl
+import mbot_sayfa as mbt
 
 OUT = "out"
 # Ogretmen notlarinin SQL dosyasi buraya yazilir (herkese acik depoya girmez).
@@ -136,7 +137,7 @@ def week_cards():
     out = []
     for key, c in COURSES.items():
         skey = this_week(key)
-        if not skey:
+        if not skey or c.get("hafta") is False:
             continue
         d = SESSIONS[skey]
         out.append(f"""      <div class="wcard" data-ders="{key}" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
@@ -237,7 +238,7 @@ def build_index():
 
 def week_banner(key):
     skey = this_week(key)
-    if not skey:
+    if not skey or COURSES[key].get("hafta") is False:
         return ""
     d = SESSIONS[skey]
     return f"""<div class="wbanner"><span><b>Bu hafta:</b> Oturum {d['no']} · {esc(d['title'])}</span>
@@ -366,6 +367,8 @@ def slide_html(s):
   <div class="kod-grid{two}">{''.join(parts)}</div>
   {note}
 </div>"""
+    if s["kind"] == "robotkod":
+        return mbt.slayt_html(s)
     if s["kind"] == "gunluk":
         return f"""<div class="sl sl-gunluk">
   <span class="kno">{esc(s.get("ad", "Tasarım Günlüğü"))}</span>
@@ -386,6 +389,7 @@ _SB_VAR_NAMES = {
     "atisYapiliyor", "atisyapiliyor", "tozadedi", "bolge", "bölge", "skor", "seviye",
     "puan1", "puan2", "sayac", "sayaç", "değişkenim", "mesafe", "sicaklik", "sıcaklık",
 }
+_SB_EK = {"degisken": set(), "algi": ()}  # derse özel değişken ve algılayıcı adları (mbot_sayfa.py doldurur, boşaltır)
 _SB_SENSING_REPORTERS = {"y konumu", "x konumu", "farenin x'i", "farenin y'si", "zamanlayıcı", "kostüm numarası", "dekor adı"}
 
 def _sb_swatch_color(label):
@@ -423,6 +427,7 @@ def _fmt_inline_tokens(raw, parent_cat=""):
                 # Parantez derinligine dikkat ederek kapanan '>' bul
                 pdepth = 0
                 j = i + 1
+                ic_ac = 0  # içteki <...> koşulları
                 found = -1
                 while j < n:
                     c2 = raw[j]
@@ -430,11 +435,16 @@ def _fmt_inline_tokens(raw, parent_cat=""):
                         pdepth += 1
                     elif c2 == ")":
                         pdepth = max(0, pdepth - 1)
+                    elif c2 == "<" and pdepth == 0 and not (raw[j - 1] == " " and j + 1 < n and raw[j + 1] == " "):
+                        ic_ac += 1
                     elif c2 == ">" and pdepth == 0:
                         # ' > ' operatoru degilse kapat
                         if not (j > i + 1 and raw[j - 1] == " " and j + 1 < n and raw[j + 1] == " "):
-                            found = j
-                            break
+                            if ic_ac:
+                                ic_ac -= 1
+                            else:
+                                found = j
+                                break
                     j += 1
                 if found > i + 1:
                     inner = raw[i + 1:found]
@@ -458,6 +468,10 @@ def _fmt_inline_tokens(raw, parent_cat=""):
                 ilow = inner.strip().lower()
                 if "(" in inner or "rastgele sayı" in ilow or " + " in inner or " - " in inner or " * " in inner or " / " in inner:
                     out.append(f'<span class="sb-rep sb-rep-op">{_fmt_inline_tokens(inner, "op")}</span>')
+                elif _SB_EK["algi"] and ilow.startswith(_SB_EK["algi"]):
+                    out.append(f'<span class="sb-rep sb-rep-sens">{esc(inner)}</span>')
+                elif ilow in _SB_EK["degisken"]:
+                    out.append(f'<span class="sb-rep sb-rep-var">{esc(inner)}</span>')
                 elif ilow in _SB_SENSING_REPORTERS:
                     rcls = "sb-rep-mot" if "konumu" in ilow else ("sb-rep-looks" if "kostüm" in ilow or "dekor" in ilow else "sb-rep-sens")
                     out.append(f'<span class="sb-rep {rcls}">{esc(inner)}</span>')
@@ -669,8 +683,8 @@ def build_board(skey):
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>"""
-    return page(f"Tahta · Oturum {d['no']}", body, cls="boardpage",
-                script='<script>initBoard();initLinks();</script>')
+    return page(f"Tahta · Oturum {d['no']}", body, cls="boardpage", extra_head=robot_css(d),
+                script='<script>initBoard();initLinks();</script>' + (ROBOT_JS if d["course"] == mbt.DERS else ""))
 
 # ------------------------------------------------------------------ OTURUM SAYFASI
 
@@ -703,9 +717,10 @@ def flow_steps(skey, d):
                       "s": "Önce sen göster, sonra öğrenciler yapsın"
                            + (f" · açılmazsa {' ya da '.join(t for t, _ in backup_links(d))}" if backup_links(d) else ""),
                       "href": d.get("tool_url"), "blank": True, "need": "arac"})
-    steps.append({"k": "kahoot", "t": "Kahoot'u başlat",
-                  "s": f"{d['kahoot']['count']} soru · öğrenciler PIN ve takma adla katılır",
-                  "href": d["kahoot"].get("url"), "blank": True, "need": "kahoot"})
+    if d["kahoot"]["count"]:
+        steps.append({"k": "kahoot", "t": "Kahoot'u başlat",
+                      "s": f"{d['kahoot']['count']} soru · öğrenciler PIN ve takma adla katılır",
+                      "href": d["kahoot"].get("url"), "blank": True, "need": "kahoot"})
     steps.append({"k": "defter", "t": "Sınıf defterine yaz",
                   "s": "Kazanım ve etkinlik metnini kopyala",
                   "href": "#defter", "blank": False})
@@ -1223,7 +1238,10 @@ KAYNAK_JS = '<script src="js/kaynak.js"></script><script>daKonuKaynak();</script
 # ------------------------------------------------------------------ KONU SINAVI (SQL 28, js/sinav.js)
 
 def sinav_kutu(skey):
-    """Konu kontrolünün altında: Kahoot gibi konu sınavına giriş. Sorular ve cevap anahtarı sayfada yoktur (veritabanında)."""
+    """Konu kontrolünün altında: Kahoot gibi konu sınavına giriş. Sorular ve cevap anahtarı sayfada yoktur (veritabanında).
+    Dersin sınav soruları henüz yazılmadıysa (COURSES "sinav": False) kutu çizilmez."""
+    if COURSES[SESSIONS[skey]["course"]].get("sinav") is False:
+        return ""
     return f"""<div class="ks-giris">
     <div><b>Konu sınavı</b><span>Kahoot gibi süreli bir sınavla konuyu ne kadar anladığını gör. Konu derste işlendikten sonra açılır; sonucunu öğretmenin görür.</span></div>
     <a class="btn primary" href="sinav.html?k={skey}">Sınava gir</a>
@@ -1288,7 +1306,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{plan60_html(d)}{ek_panel(skey)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{mbt.oturum_html(skey) if d["course"] == mbt.DERS else ""}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{plan60_html(d)}{ek_panel(skey)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -1321,14 +1339,22 @@ def build_session(skey):
     extra_js = CODE_TABS_JS if (d.get("blocks") and d.get("arduino_code")) else ""
     if skey in ANLAMA and skey not in STUDENT:
         extra_js += ANLAMA_JS
-    return page(f"Oturum {d['no']} · {d['title']}", body,
+    if d["course"] == mbt.DERS:
+        extra_js += ROBOT_JS
+    return page(f"Oturum {d['no']} · {d['title']}", body, extra_head=robot_css(d),
                 script='<script>initLinks();initFlow();</script>' + KAYNAK_JS + (ORNEK_JS if d.get("sb3_file") else "") + extra_js)
+
+ROBOT_JS = '<script src="js/robot.js"></script>'
+
+def robot_css(d):
+    return '<link rel="stylesheet" href="css/robot.css">' if d["course"] == mbt.DERS else ""
 
 def slide_label(s):
     k = s["kind"]
     if k == "acilis": return "Açılış: " + s["title"]
     if k == "kavram": return f"Kavram {s['no']}: {s['name']}"
     if k == "kod": return "Kod İnceleme: " + s["title"]
+    if k == "robotkod": return "Kod: " + s["title"]
     if k == "gorev": return f"Görev {s['no']}: {s['title']}"
     if k == "video": return "Video: " + s["title"]
     if k == "kontrol": return "Kontrol listesi"
@@ -1365,6 +1391,8 @@ def build_student(skey):
                 '<div style="margin-top:10px">' + render_arduino(s.get("arduino_code"), f"stard-{i}") + '</div>'
                 if s.get("arduino_code") else ""
             ) + '</div>'
+        elif d["course"] == mbt.DERS:
+            art_html = mbt.adim_sanat(s, i)
         else:
             art_html = f'<div class="sart">{s["svg"]}</div>'
         cards.append(f"""<section class="sstep" data-i="{i}">
@@ -1374,7 +1402,7 @@ def build_student(skey):
   <button class="say" type="button" {ses_attr(skey, i)}>
     <span class="sayi">▶</span> Dinle</button>
   {art_html}
-  <p class="sstuck"><b>Takılırsan:</b> {esc(s['stuck'])}</p>
+  <p class="sstuck"><b>{esc(s.get('stuck_ad', 'Takılırsan:'))}</b> {esc(s['stuck'])}</p>
 </section>""")
     if skey in ANLAMA:
         cards.append(f"""<section class="sstep anl-kart" data-i="{len(st['steps']) + 1}">
@@ -1406,8 +1434,8 @@ def build_student(skey):
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>"""
-    return page(f"Öğrenci · {st['title']}", body, cls="boardpage",
-                script='<script>initSteps();</script>' + (ANLAMA_JS if skey in ANLAMA else ""))
+    return page(f"Öğrenci · {st['title']}", body, cls="boardpage", extra_head=robot_css(d),
+                script='<script>initSteps();</script>' + (ANLAMA_JS if skey in ANLAMA else "") + (ROBOT_JS if d["course"] == mbt.DERS else ""))
 
 # ------------------------------------------------------------------ OGRETMEN NOTU
 
@@ -2425,7 +2453,10 @@ HESAP_CSS = """<style>
 </style>"""
 
 def kurum_of(key):
-    """Dersin hangi kurum türüne ait olduğu (grup adından). Ana sayfa ve ders listesi kapısı bunu kullanır."""
+    """Dersin hangi kurum türüne ait olduğu (grup adından). Ana sayfa ve ders listesi kapısı bunu kullanır.
+    COURSES'ta "kurum" yazıyorsa o geçerlidir; boş yazı: ders bütün kurumlara açıktır (6.49)."""
+    if "kurum" in COURSES[key]:
+        return COURSES[key]["kurum"]
     g = (COURSES[key].get("group") or "")
     if "Bilgi Ev" in g:
         return "bilgi_evi"
@@ -2888,6 +2919,7 @@ def build_dd_atolye(no):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    mbt.kur(globals())
     files = {"index.html": build_index()}
     for key in COURSES:
         files[f"{key}.html"] = build_course(key)
@@ -2896,6 +2928,7 @@ def main():
         files[f"tahta-{skey}.html"] = build_board(skey)
         if skey in STUDENT:
             files[f"ogrenci-{skey}.html"] = build_student(skey)
+    files["mbot-rehber.html"] = page("Robot rehberi", mbt.rehber_html(header(0, [(COURSES["mbot"]["title"], "mbot.html"), ("Robot rehberi", None)]), FOOT))
     files["robotik-yeni.html"] = build_robotik_yeni()
     for sv in rad.SEVIYELER:
         files[_yeni_adres(sv)] = build_robotik_yeni_seviye(sv)
@@ -2969,7 +3002,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-takvim.js", "css/satranc.css", "js/satranc.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-takvim.js", "css/satranc.css", "js/satranc.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 21 · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/tahta-mbot-21.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=60498706">
+<link rel="stylesheet" href="css/robot.css?v=a4d8d81d">
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
+  <div class="bbar">
+    <a class="bx" href="mbot-21.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 21 · Güvenlik Robotu: Hâl Hâl Düşün</span>
+    <span class="blinks tonly" data-sk="mbot-21" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Güvenlik Robotu: Hâl Hâl Düşün</h2>
+  <p class="lead">Gece müze boş. Robot bir ileri bir geri devriye geziyor. Önüne biri çıkarsa alarm veriyor, gidince devriyesine dönüyor.</p>
+  <div class="art"><svg viewBox="0 0 640 320" role="img" aria-label="Nöbetçi robotun dört hâli ve aralarındaki geçişler"><line x1="195" y1="72" x2="372" y2="72" stroke="#0f766e" stroke-width="6"/><path d="M 387 72 L 360 82 L 360 62 z" fill="#0f766e"/><line x1="470" y1="118" x2="470" y2="192" stroke="#dc2626" stroke-width="6"/><path d="M 470 207 L 460 180 L 480 180 z" fill="#dc2626"/><line x1="520" y1="208" x2="520" y2="134" stroke="#16a34a" stroke-width="6"/><path d="M 520 119 L 530 146 L 510 146 z" fill="#16a34a"/><line x1="400" y1="108" x2="205" y2="220" stroke="#f59e0b" stroke-width="6"/><path d="M 192 227 L 210 206 L 220 223 z" fill="#f59e0b"/><line x1="150" y1="208" x2="385" y2="95" stroke="#16a34a" stroke-width="4" stroke-dasharray="12 9"/><path d="M 399 88 L 379 109 L 370 91 z" fill="#16a34a"/><text x="284" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#111">düğme</text><text x="392" y="162" text-anchor="middle" font-size="17" font-weight="700" fill="#dc2626">biri var</text><text x="585" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#16a34a">gitti</text><rect x="42" y="46" width="156" height="68" rx="20" fill="#bfdbfe" stroke="#111" stroke-width="5"/><text x="120" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#111">BEKLE</text><rect x="392" y="46" width="156" height="68" rx="20" fill="#bbf7d0" stroke="#111" stroke-width="5"/><text x="470" y="88" text-anchor="middle" font-size="22" font-weight="700" fill="#111">DEVRİYE</text><rect x="392" y="211" width="156" height="68" rx="20" fill="#fecaca" stroke="#111" stroke-width="5"/><text x="470" y="253" text-anchor="middle" font-size="22" font-weight="700" fill="#111">ALARM</text><rect x="42" y="211" width="156" height="68" rx="20" fill="#fde68a" stroke="#111" stroke-width="5"/><text x="120" y="253" text-anchor="middle" font-size="22" font-weight="700" fill="#111">DÖNÜŞ</text></svg></div>
+  <p class="qbig">Trafik ışığı aynı anda iki renk yakabilir mi?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Bir anda tek hâl</h2>
+  <p class="lead">Robot ya bekler, ya devriye gezer, ya döner, ya alarm verir. İkisi birden olmaz.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Dört hâl"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40" fill="none"/><path d="M 50 24 v 26 l 18 12" fill="none"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">bekle</text></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">devriye</text></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 18 74 q 12 -8 12 -32 a 20 22 0 0 1 40 0 q 0 24 12 32 z M 42 82 a 8 8 0 0 0 16 0" fill="#fef3c7"/><circle cx="76" cy="22" r="12" fill="#dc2626"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">alarm</text></g></svg></div>
+    <ul class="ex"><li>BEKLE: mavi ışık.</li><li>DEVRIYE yeşil, DONUS turuncu, ALARM kırmızı.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Sen şu an hangi hâldesin: ders, teneffüs, yemek?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Geçiş kuralı</h2>
+  <p class="lead">Bir hâlden ötekine ancak belli bir olayla geçilir. Önce okları çizeriz, sonra yazarız.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Geçişler"><g class="p"><g transform="translate(17.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="59" y="142" text-anchor="middle" font-size="17" fill="#111">devriye</text><path d="M 104 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 118 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(134.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 18 74 q 12 -8 12 -32 a 20 22 0 0 1 40 0 q 0 24 12 32 z M 42 82 a 8 8 0 0 0 16 0" fill="#fef3c7"/><circle cx="76" cy="22" r="12" fill="#dc2626"/></g><text x="176" y="142" text-anchor="middle" font-size="17" fill="#111">alarm</text><path d="M 222 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 236 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(252.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 14 52 L 40 78 L 88 22" fill="none" stroke="#16a34a" stroke-width="10"/></g><text x="294" y="142" text-anchor="middle" font-size="17" fill="#111">yol açık</text><path d="M 340 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 354 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(369.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="411" y="142" text-anchor="middle" font-size="17" fill="#111">devriye</text></g></svg></div>
+    <ul class="ex"><li>DEVRIYE'den ALARM'a: 25 cm'den yakında biri var.</li><li>ALARM'dan DEVRIYE'ye: 3 saniye geçti ve yol açık.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> ALARM'dan BEKLE'ye hangi olayla geçilsin?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Sırayla yapalım</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Şemayı çiz: Dört daire çiz, içine hâlleri yaz. Aralarına ok çiz, okun üstüne olayı yaz.</li><li>Tek hâli dene: Yalnız BEKLE ve DEVRIYE ile başla.</li><li>Dönüşü ekle: Süre dolunca DONUS, dönüş bitince yine DEVRIYE.</li><li>Alarmı ekle: Biri görününce dur, ışık ve ses ver.</li><li>Şemayla karşılaştır: Robotu izle, yaptığı her geçişi şemada parmağınla göster.</li></ol>
+    
+  </div>
+  <p class="note">Alarm sesini kısa tut, yan sınıfı düşün.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kod sl-robot">
+  <span class="kno">Kod</span>
+  <h2>Güvenlik robotu</h2>
+  <div class="rk" data-gor="metin"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div></div><div class="rb-mbot rk-iki"><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-21.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeDCMotor solMotor(M1);
+MeDCMotor sagMotor(M2);
+MeRGBLed led(PORT_7, 2);
+MeBuzzer ses;
+MeUltrasonicSensor uzaklik(PORT_3);
+
+enum Durum { BEKLE, DEVRIYE, DONUS, ALARM };   // robotun dört hâli
+Durum durum = BEKLE;
+unsigned long giris = 0;                       // bu hâle ne zaman girdi
+
+const int HIZ = 100;
+const unsigned long YOL = 2500;                // bir yöne yürüme süresi (ms)
+const unsigned long YARIM_TUR = 1150;          // 180 derece dönüş süresi (ms)
+
+// Tekerlerin hızı: -255 ile 255 arası. Sol motor ters takılı, o yüzden eksi.
+void sur(int sol, int sag) {
+  solMotor.run(-sol);
+  sagMotor.run(sag);
+}
+
+// İki LED birden: kırmızı, yeşil, mavi (0 kapalı, 255 en parlak).
+void isik(int k, int y, int m) {
+  led.setColor(0, k, y, m);
+  led.show();
+}
+
+void gec(Durum yeni) {
+  durum = yeni;
+  giris = millis();
+}
+
+bool dugmeyeBasildi() {
+  if (analogRead(A7) &gt; 10) {
+    return false;
+  }
+  while (analogRead(A7) &lt; 10) {                // parmak kalksın
+  }
+  delay(50);
+  return true;
+}
+
+void setup() {
+  pinMode(A7, INPUT);
+}
+
+void loop() {
+  unsigned long gecen = millis() - giris;
+
+  switch (durum) {
+    case BEKLE:
+      sur(0, 0);
+      isik(0, 0, 20);
+      if (dugmeyeBasildi()) gec(DEVRIYE);
+      break;
+
+    case DEVRIYE:
+      sur(HIZ, HIZ);
+      isik(0, 60, 0);
+      if (uzaklik.distanceCm() &lt; 25) gec(ALARM);
+      else if (gecen &gt; YOL) gec(DONUS);
+      else if (dugmeyeBasildi()) gec(BEKLE);
+      break;
+
+    case DONUS:
+      sur(HIZ, -HIZ);
+      isik(60, 30, 0);
+      if (gecen &gt; YARIM_TUR) gec(DEVRIYE);
+      break;
+
+    case ALARM:
+      sur(0, 0);
+      isik(120, 0, 0);
+      ses.tone(900, 120);
+      isik(0, 0, 0);
+      ses.tone(600, 120);
+      if (gecen &gt; 3000 &amp;&amp; uzaklik.distanceCm() &gt; 30) gec(DEVRIYE);
+      else if (dugmeyeBasildi()) gec(BEKLE);
+      break;
+  }
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-21.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
+import time
+
+HIZ = 40
+YOL = 2.5                # bir yöne yürüme süresi (sn)
+
+durum = "BEKLE"          # robotun dört hâli: BEKLE, DEVRIYE, DONUS, ALARM
+giris = 0                # bu hâle ne zaman girdi
+
+
+def gec(yeni):
+    global durum, giris
+    durum = yeni
+    giris = cyberpi.timer.get()
+    cyberpi.display.show_label(yeni, 24, "center")
+
+
+def dugmeye_basildi():
+    if not cyberpi.controller.is_press("a"):
+        return False
+    while cyberpi.controller.is_press("a"):     # parmak kalksın
+        time.sleep(0.02)
+    return True
+
+
+gec("BEKLE")
+while True:
+    gecen = cyberpi.timer.get() - giris
+
+    if durum == "BEKLE":
+        cyberpi.mbot2.EM_stop("all")
+        cyberpi.led.on(0, 0, 40)
+        if dugmeye_basildi():
+            gec("DEVRIYE")
+
+    elif durum == "DEVRIYE":
+        cyberpi.mbot2.forward(HIZ)
+        cyberpi.led.on(0, 255, 0)
+        if cyberpi.ultrasonic2.get(1) &lt; 25:
+            gec("ALARM")
+        elif gecen &gt; YOL:
+            gec("DONUS")
+        elif dugmeye_basildi():
+            gec("BEKLE")
+
+    elif durum == "DONUS":
+        cyberpi.led.on(255, 120, 0)
+        cyberpi.mbot2.turn(180, HIZ)            # dönüş bitince devriyeye geç
+        gec("DEVRIYE")
+
+    elif durum == "ALARM":
+        cyberpi.mbot2.EM_stop("all")
+        cyberpi.led.on(255, 0, 0)
+        cyberpi.audio.play_tone(900, 0.12)
+        cyberpi.led.off()
+        cyberpi.audio.play_tone(600, 0.12)
+        if gecen &gt; 3 and cyberpi.ultrasonic2.get(1) &gt; 30:
+            gec("DEVRIYE")
+        elif dugmeye_basildi():
+            gec("BEKLE")
+
+    time.sleep(0.02)</pre>
+</div></div></div></div>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>Dört hâlin dördünü de gördün mü?</li><li><span class="box"></span>Alarm sırasında düğme çalışıyor mu?</li><li><span class="box"></span>Robot sıkışırsa hangi hâlde kalıyor?</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Alarmda şifre iste: düğmeye üç kez kısa basılınca sussun.</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Robot günlüğü</span>
+  <p class="qbig">Çamaşır makinesinin hâllerini ve geçişlerini çiz.</p>
+  <p class="note">Bugünkü ölçümünü ve değiştirdiğin sayıyı günlüğüne yaz.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=ab9dfb4f"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=ffa66785"></script>
+</body>
+</html>
