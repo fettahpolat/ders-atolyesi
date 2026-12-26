@@ -2507,7 +2507,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 - Tasarım 1-9 ve 13 sonrası (şimdilik 1-9, 13-34): öğretmen notları ve Kahoot cevap anahtarı gizli dosyada (`ogretmen_verisi.py`,
   `03_ogretmen_notlari.sql`); Fettah'ın onayıyla `ogretmen_notlari` tablosuna yüklendi (2026-12-20, 1-9 ve 13-34; html'nin
   md5'i gizli SQL ile aynı). Yeni hazırlanan haftalar da yapıldıkça yüklenir.
-  Kahoot bağlantıları boş (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
+  Kahoot bağlantıları 13-16'da dolu (2026-12-26, Fettah'ın Kahoot hesabında oluşturuldu, `tasarim_data.py`); 1-9 ve 17-34 boş
+  (Kahoot hesabında oluşturulunca ya da panelden eklenecek). Durumları
   "sırada"; Fettah panelden Hazır yapar.
 
 - Konu kontrolü ileride `oturumlar` dışındaki yeni dersler
@@ -2557,6 +2558,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Tasarım 13-16: Kahoot bağlantıları eklendi (Fettah'ın isteği; başlıklar Kahoot'tan doğrulandı, SQL yok). Veritabanındaki katalog kopyası (`oturumlar.icerik`) panel açılınca `katalog_esitle` ile kendiliğinden güncellenir (3.1).
 - **2026-12-26** · Masaüstü teması: ana sayfada simgeler, üst çubukta sayfa simgesi, telefonda alt çubuk, tek biçim sekmeler, emoji yerine çizgi simge (Fettah'ın isteği ve seçimi; 6.50, SQL yok). Menüde Yarışmalar kendi başlığına çıktı.
 - **2026-12-26** · mBot ve mBot2 dersi: 24 oturum, 24 proje, iki robotun blok ve metin kodu, robot rehberi (Fettah'ın isteği; 6.49, SQL yok). Kodlar sanal robotta denendi, gerçek robotta denenmedi.
 - **2026-12-26** · Deneme robotu geçici hesaplarla her unvanda ve öğrenci olarak gerçekten giriş yapar (Fettah'ın isteği; 3.3). Robotun bulduğu hata düzeldi: tek rolü kurum yöneticisi olan kişi yönetim menüsü yerine öğretmen menüsünü görüyordu (6.14).
