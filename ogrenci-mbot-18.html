@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenci · Bloktan Metne: İlk Kendi Kodun · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/ogrenci-mbot-18.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=f1250d72">
+<link rel="stylesheet" href="css/robot.css?v=59902e47">
+</head>
+<body class="boardpage">
+<div class="board student" style="--ac:#0f766e;--acs:#ccfbf1">
+  <div class="bbar">
+    <a class="bx" href="mbot-18.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Bloktan Metne: İlk Kendi Kodun</span>
+    <span class="bnav">
+      <span id="cnt">1 / 14</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="sstep on" data-i="0">
+  <span class="sno">Başlamadan</span>
+  <h2>Bloktan Metne: İlk Kendi Kodun</h2>
+  <p class="slead">Adım adım ilerle. Her adımda önce oku, sonra robotunda yap.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+</section><section class="sstep" data-i="1">
+  <span class="sno">Adım 1 / 12</span>
+  <h2>Bugünkü proje</h2>
+  <p class="slead">Bugüne kadar blok dizdin. Şimdi aynı işi yazarak yapacaksın. mBot'un dili Arduino (C++), mBot2'nin dili Python.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 320" role="img" aria-label="Dans adımları bir listede sırayla durur"><rect x="40" y="50" width="98" height="98" rx="12" fill="#ccfbf1" stroke="#111" stroke-width="4"/><text x="89" y="100" text-anchor="middle" font-size="42" font-weight="700" fill="#111">↑</text><text x="89" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#111">0,5 sn</text><text x="89" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">0</text><rect x="154" y="50" width="98" height="98" rx="12" fill="#ccfbf1" stroke="#111" stroke-width="4"/><text x="203" y="100" text-anchor="middle" font-size="42" font-weight="700" fill="#111">↻</text><text x="203" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#111">0,4 sn</text><text x="203" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">1</text><rect x="268" y="50" width="98" height="98" rx="12" fill="#fde68a" stroke="#111" stroke-width="4"/><text x="317" y="100" text-anchor="middle" font-size="42" font-weight="700" fill="#111">↺</text><text x="317" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#111">0,4 sn</text><text x="317" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">2</text><rect x="382" y="50" width="98" height="98" rx="12" fill="#ccfbf1" stroke="#111" stroke-width="4"/><text x="431" y="100" text-anchor="middle" font-size="42" font-weight="700" fill="#111">↓</text><text x="431" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#111">0,5 sn</text><text x="431" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">3</text><rect x="496" y="50" width="98" height="98" rx="12" fill="#ccfbf1" stroke="#111" stroke-width="4"/><text x="545" y="100" text-anchor="middle" font-size="42" font-weight="700" fill="#111">↻</text><text x="545" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#111">0,9 sn</text><text x="545" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#64748b">4</text><line x1="317" y1="215" x2="317" y2="172" stroke="#0f766e" stroke-width="6"/><path d="M 317 157 L 327 184 L 307 184 z" fill="#0f766e"/><g transform="translate(317 255) rotate(-15) scale(0.9)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#e879f9"/><circle cx="8" cy="13" r="6" fill="#e879f9"/></g><text x="480" y="262" text-anchor="middle" font-size="19" font-weight="700" fill="#0f766e">sıradaki adımı oku</text></svg></div>
+  <p class="sstuck"><b>Düşün:</b> Blokların arkasında ne yazıyor?</p>
+</section><section class="sstep" data-i="2">
+  <span class="sno">Adım 2 / 12</span>
+  <h2>Aynı düşünce, başka yazı</h2>
+  <p class="slead">Döngü yine döngü, eğer yine eğerdir. Yalnız yazılışı değişir.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Yazılış"><g class="p"><g transform="translate(63.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="118" y="166" text-anchor="middle" font-size="19" fill="#111">mBot: { } ve ;</text></g><g class="p"><g transform="translate(298.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="352" y="166" text-anchor="middle" font-size="19" fill="#111">mBot2: : ve girinti</text></g></svg></div>
+  <p class="sstuck"><b>Sence?</b> '5 defa tekrarla' iki dilde nasıl yazılıyor? Kodda bul.</p>
+</section><section class="sstep" data-i="3">
+  <span class="sno">Adım 3 / 12</span>
+  <h2>Listeyle dans</h2>
+  <p class="slead">Adımları listeye yazarsak program kısalır. Yeni adım eklemek için bir satır yazmak yeter.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Liste"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 24 8 h 38 l 18 18 v 66 h -56 z M 62 8 v 18 h 18" fill="none"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">satırı oku</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">yap</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 24 8 h 38 l 18 18 v 66 h -56 z M 62 8 v 18 h 18" fill="none"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">sonraki satır</text></g></svg></div>
+  <p class="sstuck"><b>Sence?</b> Listeye altıncı satırı eklersen döngüyü de değiştirmek gerekir mi?</p>
+</section><section class="sstep" data-i="4">
+  <span class="sno">Adım 4 / 12</span>
+  <h2>Hazırlan</h2>
+  <p class="slead">1 × 1 metre boş yer.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <ul class="rb-liste"><li>Robot</li><li>Bilgisayar</li><li>mBot: Arduino IDE ve Makeblock kütüphanesi ya da mBlock'un Arduino C görünümü</li><li>mBot2: mBlock-Python Editor</li></ul>
+  <p class="sstuck"><b>Güvenlik:</b> Yüklemeden önce robotu yere koy.</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 12</span>
+  <h2>Eşini bul</h2>
+  <p class="slead">Blok sekmesiyle metin sekmesini yan yana aç. Her bloğun karşılığını metinde bul.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> Önce 'bekle' bloğunu ara: mBot'ta delay, mBot2'de time.sleep.</p>
+</section><section class="sstep" data-i="6">
+  <span class="sno">Adım 6 / 12</span>
+  <h2>Yükle ve izle</h2>
+  <p class="slead">Kodu olduğu gibi kopyala, yükle, dansı izle.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> Kopyalarken ilk ve son satırı kaçırma.</p>
+</section><section class="sstep" data-i="7">
+  <span class="sno">Adım 7 / 12</span>
+  <h2>Bir sayıyı değiştir</h2>
+  <p class="slead">Dönüş süresini iki katına çıkar. Ne değiştiğini söyle.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> Aynı anda iki şeyi değiştirme.</p>
+</section><section class="sstep" data-i="8">
+  <span class="sno">Adım 8 / 12</span>
+  <h2>Bir satır ekle</h2>
+  <p class="slead">Listeye kendi hareketini ekle.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> mBot'ta satır { } içinde ve virgülle biter. mBot2'de ( ) içindedir.</p>
+</section><section class="sstep" data-i="9">
+  <span class="sno">Adım 9 / 12</span>
+  <h2>Bilerek boz</h2>
+  <p class="slead">Bir noktalı virgülü ya da iki noktayı sil. Hata mesajındaki satır numarasını oku, düzelt.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> Hata çoğu zaman yazan satırda ya da bir üstündedir.</p>
+</section><section class="sstep" data-i="10">
+  <span class="sno">Adım 10 / 12</span>
+  <h2>Kod: Dans listesi</h2>
+  <p class="slead">Robotunu seç, kodu incele. İstersen kopyala.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart-code sart-robot"><div class="rk" data-gor="metin"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-blk sb-motion">sol teker %<span class="sb-val">47</span>, sağ teker %<span class="sb-val">47</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.5</span> saniye bekle</div><div class="sb-blk sb-motion">sol teker %<span class="sb-val">55</span>, sağ teker %<span class="sb-val">-55</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.4</span> saniye bekle</div><div class="sb-blk sb-motion">sol teker %<span class="sb-val">-55</span>, sağ teker %<span class="sb-val">55</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.4</span> saniye bekle</div><div class="sb-blk sb-motion">sol teker %<span class="sb-val">-47</span>, sağ teker %<span class="sb-val">-47</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.5</span> saniye bekle</div><div class="sb-blk sb-motion">sol teker %<span class="sb-val">63</span>, sağ teker %<span class="sb-val">-63</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.9</span> saniye bekle</div><div class="sb-blk sb-motion">dur</div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot-0" data-dosya="oturum-18.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st10-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeDCMotor solMotor(M1);
+MeDCMotor sagMotor(M2);
+MeRGBLed led(PORT_7, 2);
+
+// Her adım: sol hız, sağ hız, süre (ms). Adım eklemek için bir satır yaz.
+const int DANS[][3] = {
+  { 120,  120, 500},    // ileri
+  { 140, -140, 400},    // sağa dön
+  {-140,  140, 400},    // sola dön
+  {-120, -120, 500},    // geri
+  { 160, -160, 900},    // hızlı dönüş
+};
+const int ADIM = sizeof(DANS) / sizeof(DANS[0]);   // kaç satır var?
+
+// Tekerlerin hızı: -255 ile 255 arası. Sol motor ters takılı, o yüzden eksi.
+void sur(int sol, int sag) {
+  solMotor.run(-sol);
+  sagMotor.run(sag);
+}
+
+// İki LED birden: kırmızı, yeşil, mavi (0 kapalı, 255 en parlak).
+void isik(int k, int y, int m) {
+  led.setColor(0, k, y, m);
+  led.show();
+}
+
+// Kartın üstündeki düğmeye basılana kadar bekle.
+void dugmeBekle() {
+  while (analogRead(A7) &gt; 10) {
+  }
+  delay(500);
+}
+
+void setup() {
+  pinMode(A7, INPUT);
+}
+
+void loop() {
+  dugmeBekle();
+  for (int i = 0; i &lt; ADIM; i++) {
+    isik(random(100), random(100), random(100));
+    sur(DANS[i][0], DANS[i][1]);
+    delay(DANS[i][2]);
+  }
+  sur(0, 0);
+  isik(0, 0, 0);
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">40</span>, EM2 %<span class="sb-val">-40</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.5</span> saniye bekle</div><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">50</span>, EM2 %<span class="sb-val">50</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.4</span> saniye bekle</div><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">-50</span>, EM2 %<span class="sb-val">-50</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.4</span> saniye bekle</div><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">-40</span>, EM2 %<span class="sb-val">40</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.5</span> saniye bekle</div><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">60</span>, EM2 %<span class="sb-val">60</span> güçle dönsün</div><div class="sb-blk sb-control"><span class="sb-val">0.9</span> saniye bekle</div><div class="sb-blk sb-motion">encoder motorları durdur <span class="sb-drop">hepsi <em>▾</em></span></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot2-0" data-dosya="oturum-18.py">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st10-mbot2-0">import cyberpi
+import random
+import time
+
+# Her adım: sol güç, sağ güç, süre (sn). Adım eklemek için bir satır yaz.
+DANS = [
+    (40, 40, 0.5),       # ileri
+    (50, -50, 0.4),      # sağa dön
+    (-50, 50, 0.4),      # sola dön
+    (-40, -40, 0.5),     # geri
+    (60, -60, 0.9),      # hızlı dönüş
+]
+
+
+def sur(sol, sag):
+    cyberpi.mbot2.drive_power(sol, -sag)
+
+
+# A düğmesine basılana kadar bekle.
+def dugme_bekle():
+    while not cyberpi.controller.is_press("a"):
+        time.sleep(0.05)
+    time.sleep(0.5)
+
+
+while True:
+    dugme_bekle()
+    for sol, sag, sure in DANS:
+        cyberpi.led.on(random.randint(0, 255), random.randint(0, 255), random.randint(0, 255))
+        sur(sol, sag)
+        time.sleep(sure)
+    sur(0, 0)
+    cyberpi.led.off()</pre>
+</div></div></div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Kodun ne yaptığı ve ayarlar oturum sayfasında yazıyor.</p>
+</section><section class="sstep" data-i="11">
+  <span class="sno">Adım 11 / 12</span>
+  <h2>Dene ve ölç</h2>
+  <p class="slead">Kodu yükle, robotu yere koy, cevapları günlüğüne yaz.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <ul class="rb-liste"><li>Eklediğin adım çalıştı mı?</li><li>Hata mesajı hangi satırı gösterdi, hata gerçekten neredeydi?</li></ul>
+  <p class="sstuck"><b>Takılırsan:</b> mBot: 'MeMCore.h: No such file': Makeblock kütüphanesi kurulu değil. Arduino IDE'de kütüphaneyi ekle.</p>
+</section><section class="sstep" data-i="12">
+  <span class="sno">Adım 12 / 12</span>
+  <h2>Sıra sende</h2>
+  <p class="slead">Listeyi değiştirip en az 8 adımlı kendi dansını yaz, müziğe uydur.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Bitirdiysen:</b> Her satıra dördüncü sayı ekle: o adımda çalınacak ses.</p>
+</section><section class="sstep anl-kart" data-i="13">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="mbot-18"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "mbot-18", "baslik": "Bloktan Metne: İlk Kendi Kodun", "parcalar": [{"b": "Aynı düşünce, başka yazı", "s": "“Aynı düşünce, başka yazı” kısmını anladın mı?", "a": "Döngü yine döngü, eğer yine eğerdir. Yalnız yazılışı değişir. Bilgisayar yazıma çok dikkat eder. Bir işaret eksikse program çalışmaz ve hangi satır olduğunu söyler.", "o": "mBot: eğer → if ( ) { } mBot2: eğer → if ... : ve alt satır içeri kayar.", "k": "Aynı şarkıyı Türkçe ve İngilizce söylemek gibidir. Anlam aynı, sözler başka.", "d": {"q": "mBot kodunda satır sonunda ne unutulmamalı?", "c": ["Noktalı virgül", "Ünlem", "Soru işareti"], "r": 0, "n": "Arduino'da komut noktalı virgülle biter."}, "adim": [2]}, {"b": "Listeyle dans", "s": "“Listeyle dans” kısmını anladın mı?", "a": "Adımları listeye yazarsak program kısalır. Yeni adım eklemek için bir satır yazmak yeter. Döngü listenin uzunluğunu kendisi bulur. Bu yüzden yeni satır ekleyince başka yeri değiştirmeyiz.", "o": "Her satır: sol teker, sağ teker, süre. Döngü satırları sırayla çalıştırır.", "k": "Çalma listesine şarkı eklemek gibidir, çalar sırası gelince onu da çalar.", "d": {"q": "Listede 5 satır var, 2 satır ekledik. Döngü kaç kez döner?", "c": ["2", "7", "5"], "r": 1, "n": "Her satır için bir kez döner."}, "adim": [3]}]}</script>
+  
+</section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=a5f694d2"></script>
+<script>initTeacherBar();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=c4bcd201"></script>
+</body>
+</html>

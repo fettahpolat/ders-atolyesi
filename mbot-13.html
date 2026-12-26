@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oturum 13 · Çizgi İzleyen Robot · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/mbot-13.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=f1250d72">
+<link rel="stylesheet" href="css/robot.css?v=59902e47">
+</head>
+<body class="">
+<header class="top">
+  <a class="brand" href="index.html">
+    <img class="hlogo" src="assets/logo/ders-atolyesi-simge.svg" data-koyu="assets/logo/ders-atolyesi-simge-acik.svg" alt="Ders Atölyesi">
+    <span class="bname">Ders Atölyesi</span>
+  </a>
+  <span class="tgezin" aria-label="Sayfa geçmişi">
+    <button type="button" class="tgez" data-gez="-1" title="Geri" aria-label="Geri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="tgez" data-gez="1" title="İleri" aria-label="İleri git"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+  <nav class="crumbs"><a href="mbot.html">mBot ve mBot2: Sıfırdan Zirveye Robotik</a><i>/</i><span>Oturum 13</span></nav>
+  <nav id="da-dersler" hidden><a href="tasarim.html" data-ders="tasarim">Tasarım Odaklı Düşünme</a><a href="dijital.html" data-ders="dijital">Dijital Dünya 101</a><a href="robotik.html" data-ders="robotik">1. Seviye Robotik ve Kodlamaya Giriş</a><a href="mbot.html" data-ders="mbot">mBot ve mBot2: Sıfırdan Zirveye Robotik</a></nav>
+  <div class="tctl">
+    <a id="obtn" class="olink" href="portfolyo.html">Öğrenci</a>
+    <a class="tlink tsc tonly" href="scratch.html" hidden title="Öğrenci girişi gerekmeden Scratch atölyesini açar">🧩 Scratch</a>
+    <a id="ibtn" class="tlink istekbtn" href="istek.html" title="İstek, öneri ya da sorun bildir">İstek ve öneri</a>
+  </div>
+</header>
+<main class="wrap" style="--ac:#0f766e;--acs:#ccfbf1">
+  <section class="shead">
+    <span class="cgrade">5. sınıf ve üzeri · Oturum 13</span>
+    <h1>Çizgi İzleyen Robot</h1>
+    <p class="aim">İki gözün durumuna göre düz giden, sola ya da sağa düzelten çizgi izleme programını yazar.</p>
+    <div class="actions">
+      <a class="btn primary" href="tahta-mbot-13.html">Tahta sunumunu aç</a>
+      <a class="btn tonly" href="ogretmen.html?o=mbot-13" hidden>Öğretmen notu</a>
+      <span class="slinks tonly" hidden></span>
+    </div>
+  </section>
+
+  <section class="panel flow" data-sk="mbot-13">
+  <h3>Ders akışı</h3>
+  <p class="note">Sırayla ilerle. Her adımı bitirince sağdaki tiki işaretle; sıradaki adım öne çıkar.</p>
+  <ol class="flist"><li class="fstep" data-k="tahta" data-need="">
+  <span class="fno">1</span>
+  <span class="ftxt"><b>Tahta sunumunu aç</b><i>Akıllı tahtada tam ekran, oklarla ilerle</i></span>
+  <a class="fgo" href="tahta-mbot-13.html" data-href="tahta-mbot-13.html">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="ogrenci" data-need="">
+  <span class="fno">2</span>
+  <span class="ftxt"><b>Öğrenci adım adım sayfasını aç</b><i>Öğrenciler kendi bilgisayarından takip eder, sesli dinleyebilir</i></span>
+  <a class="fgo" href="ogrenci-mbot-13.html" data-href="ogrenci-mbot-13.html">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="arac" data-need="arac">
+  <span class="fno">3</span>
+  <span class="ftxt"><b>mBlock görevini aç</b><i>Önce sen göster, sonra öğrenciler yapsın</i></span>
+  <a class="fgo" href="https://ide.mblock.cc" target="_blank" rel="noopener" data-href="https://ide.mblock.cc">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li><li class="fstep" data-k="defter" data-need="">
+  <span class="fno">4</span>
+  <span class="ftxt"><b>Sınıf defterine yaz</b><i>Kazanım ve etkinlik metnini kopyala</i></span>
+  <a class="fgo" href="#defter" data-href="#defter">Aç</a>
+  <button class="fdone" type="button" aria-label="Bitti olarak işaretle">✓</button>
+</li></ol>
+  <div class="factions">
+    <a class="btn fedit" href="ogretmen.html?o=mbot-13">Öğretmen panelinde düzenle</a>
+    <button class="btn freset" type="button">Akışı sıfırla</button>
+  </div>
+</section>
+
+  <section class="panel spanel">
+    <h3>Öğrenci köşesi</h3>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-13.html">Adım adım öğrenci sayfası</a> <a class="btn" href="https://ide.mblock.cc" target="_blank" rel="noopener">mBlock'u aç</a> <a class="btn" href="mbot-rehber.html">Robot rehberi</a></div>
+    <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
+  </section>
+
+  <section class="panel rb-proje" id="proje">
+    <h3>Bugünkü proje</h3>
+    <div class="rb-ozet"><div class="rb-resim"><svg viewBox="0 0 640 320" role="img" aria-label="Siyah bant çizgisini izleyen robot"><rect x="30" y="35" width="580" height="250" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="4"/><path d="M 150 240 H 470 Q 560 240 560 165 Q 560 85 470 85 H 370 Q 320 85 300 125 Q 280 165 230 165 H 150 Q 80 165 80 203 Q 80 240 150 240" fill="none" stroke="#111" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(330 240) rotate(0) scale(0.85)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g></svg></div>
+    <div><p>Fabrikada robotlar yerdeki çizgiyi izleyerek malzeme taşır. Direksiyonda kimse yoktur.</p><h4>Malzeme</h4><ul><li>Robot</li><li>Mat siyah bant (2 cm)</li><li>Beyaz zemin</li><li>Kronometre</li></ul></div></div>
+    <p><b>Parkur:</b> Bantla kapalı bir yol yap: düz kenarlar ve yumuşak dönüşler. Keskin köşe yapma, bandı küçük parçalarla kıvır. Yol kenardan 15 santimetre içeride olsun.</p>
+    <p class="rb-guven"><b>Güvenlik:</b> Yarışta robota yalnız bir kişi dokunur.</p>
+  </section>
+
+  <section class="panel" id="adimlar">
+    <h3>Adımlar</h3>
+    <ol class="rb-adim"><li><b>Tabloyu doldur</b><p>Dört durumu yaz: iki göz siyah, yalnız sol, yalnız sağ, ikisi beyaz. Yanına kararını yaz.</p><p class="rb-takil"><b>Takılırsan:</b> Robotu elinle çizgi üstünde gezdirip ışıklarına bak.</p></li><li><b>Düz gidişi yaz</b><p>İki göz siyahtaysa ileri.</p><p class="rb-takil"><b>Takılırsan:</b> Bant dar gelirse iki göz birlikte siyah görmez, iki bandı yan yana yapıştır.</p></li><li><b>Düzeltmeleri ekle</b><p>Sol siyahsa sola, sağ siyahsa sağa kıvrıl.</p><p class="rb-takil"><b>Takılırsan:</b> Ters yöne gidiyorsa iki kararın yerini değiştir.</p></li><li><b>Kaybolunca bekleme</b><p>İki göz beyazsa hiçbir şey yazma, son hareket sürer.</p><p class="rb-takil"><b>Takılırsan:</b> Dur yazarsan robot ilk virajda kalır.</p></li><li><b>Tur süresi</b><p>Üç tur ölç, en iyisini yaz.</p><p class="rb-takil"><b>Takılırsan:</b> Hızlandırınca virajdan çıkıyorsa hızı biraz düşür.</p></li></ol>
+  </section>
+
+  <section class="panel" id="kodlar">
+    <div class="rb-bas"><h3>Kod</h3><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div></div>
+    <div class="rk" data-gor="blok"><div class="rk-ust"><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">durum, <span class="sb-rep sb-rep-sens">çizgi sensörü port 2 değeri</span> yap</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">durum</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">sol teker %<span class="sb-val">35</span>, sağ teker %<span class="sb-val">35</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">durum</span> = <span class="sb-val">1</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">sol teker %<span class="sb-val">0</span>, sağ teker %<span class="sb-val">35</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">durum</span> = <span class="sb-val">2</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">sol teker %<span class="sb-val">35</span>, sağ teker %<span class="sb-val">0</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ot-mbot-0" data-dosya="oturum-13.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ot-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ot-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeDCMotor solMotor(M1);
+MeDCMotor sagMotor(M2);
+MeLineFollower cizgi(PORT_2);
+
+const int HIZ = 90;         // düz giderken
+const int YAVAS = 0;        // dönerken içte kalan teker
+
+// Tekerlerin hızı: -255 ile 255 arası. Sol motor ters takılı, o yüzden eksi.
+void sur(int sol, int sag) {
+  solMotor.run(-sol);
+  sagMotor.run(sag);
+}
+
+// Kartın üstündeki düğmeye basılana kadar bekle.
+void dugmeBekle() {
+  while (analogRead(A7) &gt; 10) {
+  }
+  delay(500);
+}
+
+void setup() {
+  pinMode(A7, INPUT);
+  dugmeBekle();
+}
+
+void loop() {
+  int durum = cizgi.readSensors();
+
+  if (durum == 0) {           // iki göz de siyahta: düz git
+    sur(HIZ, HIZ);
+  } else if (durum == 1) {    // yalnız sol göz siyahta: sola dön
+    sur(YAVAS, HIZ);
+  } else if (durum == 2) {    // yalnız sağ göz siyahta: sağa dön
+    sur(HIZ, YAVAS);
+  }
+  // durum 3 ise çizgi kayboldu: son hareketi sürdür, dönerken çizgiyi yine bulur
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op">L1 ve R1 <span class="sb-drop">çizgi <em>▾</em></span> durumu <span class="sb-val">11</span> mi?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">30</span>, EM2 %<span class="sb-val">-30</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op">L1 ve R1 <span class="sb-drop">çizgi <em>▾</em></span> durumu <span class="sb-val">10</span> mı?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">0</span>, EM2 %<span class="sb-val">-30</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op">L1 ve R1 <span class="sb-drop">çizgi <em>▾</em></span> durumu <span class="sb-val">01</span> mi?</span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motor EM1 %<span class="sb-val">30</span>, EM2 %<span class="sb-val">0</span> güçle dönsün</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ot-mbot2-0" data-dosya="oturum-13.py">Dosya indir</button><button class="cbtn" type="button" data-t="ot-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ot-mbot2-0">import cyberpi
+import time
+
+GUC = 30           # düz giderken (yüzde)
+YAVAS = 0          # dönerken içte kalan teker
+
+
+# Tekerlerin gücü: -100 ile 100 arası. Sağ motor ters baktığı için eksi.
+def sur(sol, sag):
+    cyberpi.mbot2.drive_power(sol, -sag)
+
+
+# A düğmesine basılana kadar bekle.
+def dugme_bekle():
+    while not cyberpi.controller.is_press("a"):
+        time.sleep(0.05)
+    time.sleep(0.5)
+
+
+dugme_bekle()
+while True:
+    sol = cyberpi.quad_rgb_sensor.is_line("L1", 1)
+    sag = cyberpi.quad_rgb_sensor.is_line("R1", 1)
+
+    if sol and sag:                 # iki göz de çizgide: düz git
+        sur(GUC, GUC)
+    elif sol:                       # yalnız sol göz çizgide: sola dön
+        sur(YAVAS, GUC)
+    elif sag:                       # yalnız sağ göz çizgide: sağa dön
+        sur(GUC, YAVAS)
+    # ikisi de değilse çizgi kayboldu: son hareketi sürdür, dönerken yine bulur</pre>
+</div></div></div></div><p class="code-note rb-mbot">Bloklarda motor gücü yüzdedir, Arduino kodunda 0 ile 255 arasıdır. Blokta %50, kodda yaklaşık 127 demektir.</p><p class="note rb-mbot"><b>Yükleme:</b> Blokları mBlock'ta mBot için dizip yükle. Metin kodu için Arduino IDE'de kartı Arduino Uno seç, Makeblock kütüphanesi kurulu olsun.</p><p class="note rb-mbot2"><b>Yükleme:</b> Blokları mBlock'ta CyberPi için dizip yükle. Metin kodu için mBlock-Python Editor'ü aç, yükleme kipini seç.</p>
+    <h4>Kod ne yapıyor?</h4>
+    <div class="rb-tablo"><table class="brtable"><tbody><tr><th scope="row"><code>üç eğer, dört durum</code></th><td>Dördüncü durumda (çizgi yok) yeni komut vermeyiz, robot son hareketini sürdürür.</td></tr><tr class="rb-mbot"><th scope="row"><code>durum == 1</code></th><td>Yalnız sol göz siyahta: sola kıvrıl.</td></tr><tr class="rb-mbot"><th scope="row"><code>sur(YAVAS, HIZ)</code></th><td>Sol teker durur, sağ teker gider.</td></tr><tr class="rb-mbot2"><th scope="row"><code>is_line("L1", 1)</code></th><td>Ortadaki iki gözden soldaki çizgiyi görüyor mu? R1 sağdakidir.</td></tr><tr class="rb-mbot2"><th scope="row"><code>drive_power(sol, -sag)</code></th><td>Sağ motor ters baktığı için eksi yazarız.</td></tr></tbody></table></div>
+    <h4>Ayarlar</h4>
+    <p class="note">Her robot, pil ve zemin farklıdır. Robotun tam olmadıysa bir sayıyı değiştir, yeniden dene.</p>
+    <div class="rb-tablo"><table class="brtable"><thead><tr><th>Koddaki sayı</th><th>Ne işe yarar</th><th>Dene</th></tr></thead><tbody><tr class="rb-mbot"><th scope="row"><code>HIZ = 90</code></th><td>Sürüş gücü</td><td>70-130</td></tr><tr class="rb-mbot"><th scope="row"><code>YAVAS = 0</code></th><td>İçteki teker</td><td>0-50, büyüdükçe yumuşar</td></tr><tr class="rb-mbot2"><th scope="row"><code>GUC = 30</code></th><td>Sürüş gücü (%)</td><td>20-50</td></tr><tr class="rb-mbot2"><th scope="row"><code>YAVAS = 0</code></th><td>İçteki teker (%)</td><td>0-15</td></tr></tbody></table></div>
+    <p class="note tonly" hidden><b>Öğretmene:</b> Bu kodlar bilgisayarda denetlendi ve sanal robotta denendi. Gerçek robotta henüz denenmedi; dersten önce kendi robotunda bir kez çalıştır.</p>
+  </section>
+
+  <section class="panel" id="dene">
+    <h3>Dene ve düzelt</h3>
+    <ul class="rb-dene"><li>Üç tur üst üste çizgiden çıkmadan dönebildi mi?</li><li>En hızlı tur kaç saniye?</li><li>Robotu ters yönde koyunca da çalışıyor mu?</li></ul>
+    <div class="rb-tablo"><table class="brtable"><thead><tr><th>Ne oldu?</th><th>Ne yapmalı?</th></tr></thead><tbody><tr><th scope="row">Çizgiden kaçıyor</th><td>Sol ve sağ kararları ters. mBot'ta 1 ile 2'nin yerini, mBot2'de L1 ile R1'in yerini değiştir.</td></tr><tr><th scope="row">Virajda çıkıyor</th><td>Hız fazla ya da viraj çok keskin.</td></tr><tr><th scope="row">Çok zikzak yapıyor</th><td>Durdurduğun tekere sıfır yerine küçük bir güç ver.</td></tr></tbody></table></div>
+  </section>
+
+  <div class="ext-grid"><div class="debug-box"><h4>Küçük görev</h4><p>Düz giderken yeşil, düzeltirken turuncu ışık yaksın.</p></div>
+  <div class="challenge-box"><h4>★ Erken bitirene</h4><p>Yolun içine 5 santimetrelik kesik koy. Robot boşluğu geçip yola devam edebiliyor mu?</p></div></div>
+<section class="panel konu-kaynak" id="konu-kaynak" data-konu="mbot-13" hidden></section><section class="panel anl-panel" id="konu-kontrol">
+    <h3>Konuyu anladın mı?</h3>
+    <p class="note">Konuyu inceledikten sonra her kısım için “Anladım” ya da “Anlamadım” de. Anlamadığın kısmı sana ayrıntılı anlatırız.</p>
+    <div class="sbtns"><a class="btn primary" href="ogrenci-mbot-13.html#14">Konu kontrolünü aç</a></div>
+    
+  </section>
+
+  <section class="panel">
+    <h3>120 Dakikalık (3 × 40 dk) Ders Planı</h3>
+    <div class="flow120"><div class="f120-card"><b>1. ders · Anla</b><p>Karanlıkta duvara dokunarak nasıl yürürsün? İki kavram, parkuru kurma, robotu bağlama.</p></div><div class="f120-card"><b>2. ders · Yap</b><p>Adımlar sırayla. İlk çalışan hâl bu dersin sonunda hazır olsun.</p></div><div class="f120-card"><b>3. ders · Geliştir</b><p>Ayar tablosuyla iyileştirme, küçük görev: Düz giderken yeşil, düzeltirken turuncu ışık yaksın.</p></div></div>
+  </section>
+<section class="panel">
+    <h3>60 dakikalık ders planı</h3>
+    <div class="flow120 dort"><div class="f120-card"><b>0-10 dk · Merak</b><p>Karanlıkta duvara dokunarak nasıl yürürsün? Projeyi tahtada göster.</p></div><div class="f120-card"><b>10-20 dk · Fikir</b><p>Dört durum, dört karar. Bir teker yavaş, öteki hızlı.</p></div><div class="f120-card"><b>20-48 dk · Yap</b><p>Takımlar 2-3 kişi. Biri kod yazar, biri robotu tutar, biri ölçer; görevler değişir.</p></div><div class="f120-card"><b>48-60 dk · Dene ve paylaş</b><p>Her takım bir ölçümünü söyler. Defter, toparlama, robotları şarja koyma.</p></div></div>
+  </section>
+<section class="panel" id="defter">
+    <h3>Sınıf defteri</h3>
+    <div class="copyrow">
+      <label>Kazanım</label>
+      <div class="cbox"><p id="kz">Çizgi sensörünün durumlarına göre yön düzelten çizgi izleme algoritması geliştirir.</p>
+      <button class="cbtn" data-t="kz">Kopyala</button></div>
+    </div>
+    <div class="copyrow">
+      <label>Etkinlik</label>
+      <div class="cbox"><p id="et">Bantla yol yapıldı, çizgi izleyen robot programlandı ve tur süreleri ölçülerek iyileştirildi.</p>
+      <button class="cbtn" data-t="et">Kopyala</button></div>
+    </div>
+    <div class="bothrow"><a class="dall" href="defter.html">Tüm oturumların defter metinleri</a><button class="cbtn both" data-both="kz|et">İkisini birden kopyala</button></div>
+  </section>
+
+  <section class="panel">
+    <h3>Tahta sunumu sayfaları</h3>
+    <ol class="slidelist"><li><span class="sn">1</span>Açılış: Çizgi İzleyen Robot</li><li><span class="sn">2</span>Kavram 1: Dört durum, dört karar</li><li><span class="sn">3</span>Kavram 2: Bir teker yavaş, öteki hızlı</li><li><span class="sn">4</span>Görev 1: Sırayla yapalım</li><li><span class="sn">5</span>Kod: Çizgi izleyen</li><li><span class="sn">6</span>Kontrol listesi</li><li><span class="sn">7</span>Robot günlüğü</li></ol>
+  </section>
+
+  <section class="panel">
+    <h3>Bilgisayar görevi</h3>
+    <p><b>Araç:</b> mBlock 5</p>
+    <p><b>Çalışmazsa:</b> İnternet yoksa bilgisayarda kurulu mBlock 5 kullanılır. Robot azsa takımlar sırayla dener, bekleyen takım kodu kâğıtta parmakla izler.</p>
+  </section>
+
+  <nav class="snav" aria-label="Oturumlar arası geçiş"><a href="mbot-12.html">&larr; Oturum 12: Çizgiyi Gör: Sınırdan Çıkmayan Robot</a><a href="mbot-14.html">Oturum 14: Yerdeki Kodu Oku &rarr;</a></nav>
+</main>
+<footer class="foot">
+  <span class="fsub">Ders Atölyesi · <a href="lisanslar.html">Lisanslar</a></span>
+</footer>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=a5f694d2"></script>
+<script>initTeacherBar();</script>
+<script>initLinks();initFlow();</script><script src="js/kaynak.js?v=c6b47afe"></script><script>daKonuKaynak();</script><script src="js/robot.js?v=c4bcd201"></script>
+</body>
+</html>

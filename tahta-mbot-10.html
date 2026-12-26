@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahta · Oturum 10 · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/tahta-mbot-10.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=f1250d72">
+<link rel="stylesheet" href="css/robot.css?v=59902e47">
+</head>
+<body class="boardpage">
+<div class="board" style="--ac:#0f766e;--acs:#ccfbf1">
+  <div class="bbar">
+    <a class="bx" href="mbot-10.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Oturum 10 · Engelden Kaçan Robot</span>
+    <span class="blinks tonly" data-sk="mbot-10" hidden></span>
+    <span class="bnav">
+      <span id="cnt">1 / 7</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="slide" data-i="0"><div class="sl sl-acilis">
+  <h2>Engelden Kaçan Robot</h2>
+  <p class="lead">Robot bilmediği bir odaya bırakıldı. Kimse yönetmiyor. Kutulara çarpmadan gezmesi gerekiyor.</p>
+  <div class="art"><svg viewBox="0 0 640 320" role="img" aria-label="Robot kutulara çarpmadan dolaşır"><rect x="30" y="35" width="580" height="250" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="4"/><g stroke="#111" stroke-width="4"><rect x="303.0" y="83.0" width="54" height="54" rx="4" fill="#fde68a"/><path d="M 303.0 110 h 54 M 330 83.0 v 54" fill="none"/></g><g stroke="#111" stroke-width="4"><rect x="453.0" y="188.0" width="54" height="54" rx="4" fill="#fde68a"/><path d="M 453.0 215 h 54 M 480 188.0 v 54" fill="none"/></g><path d="M 110 130 H 235 L 190 220 L 330 235 H 395 L 440 110 H 555" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 11"/><g transform="translate(100 130) rotate(0) scale(0.9)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><path d="M 150 117 q 11 13 0 26" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><path d="M 167 109 q 15 21 0 42" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><path d="M 184 101 q 19 29 0 58" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <p class="qbig">Gözlerin bağlı olsa odada nasıl dolaşırdın?</p>
+</div></section><section class="slide" data-i="1"><div class="sl sl-kavram">
+  <span class="kno">Kavram 1</span>
+  <h2>Algıla, karar ver, yap</h2>
+  <p class="lead">Gezgin robot bu üç adımı saniyede onlarca kez tekrarlar.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Durmadan döner"><g class="p"><g transform="translate(17.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 6 50 Q 50 6 94 50 Q 50 94 6 50 z" fill="none"/><circle cx="50" cy="50" r="14" fill="#0e7490"/></g><text x="59" y="142" text-anchor="middle" font-size="17" fill="#111">ölç</text><path d="M 104 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 118 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(134.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><text x="50" y="82" text-anchor="middle" font-size="92" font-weight="700" fill="#0e7490" stroke="none">?</text></g><text x="176" y="142" text-anchor="middle" font-size="17" fill="#111">engel mi?</text><path d="M 222 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 236 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(252.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 50 H 86 M 58 22 L 86 50 L 58 78" fill="none"/></g><text x="294" y="142" text-anchor="middle" font-size="17" fill="#111">kaç</text><path d="M 340 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 354 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(369.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 88 V 14 M 22 42 L 50 14 L 78 42" fill="none"/></g><text x="411" y="142" text-anchor="middle" font-size="17" fill="#111">git</text></g></svg></div>
+    <ul class="ex"><li>Ölç: 18 cm. Karar: 20'den küçük, engel var.</li><li>Yap: geri çekil ve dön.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Saniyede bir kez baksaydı ne olurdu?</p>
+</div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
+  <span class="kno">Kavram 2</span>
+  <h2>Rastgelelik</h2>
+  <p class="lead">Robot hep aynı yöne dönerse köşede sıkışır. Yazı tura atarsa kurtulur.</p>
+  <div class="krow">
+    <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Zar"><g class="p"><g transform="translate(63.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 88 50 H 14 M 42 22 L 14 50 L 42 78" fill="none"/></g><text x="118" y="166" text-anchor="middle" font-size="19" fill="#111">sola</text></g><g class="p"><g transform="translate(298.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 12 50 H 86 M 58 22 L 86 50 L 58 78" fill="none"/></g><text x="352" y="166" text-anchor="middle" font-size="19" fill="#111">sağa</text></g></svg></div>
+    <ul class="ex"><li>Sağ mı sol mu: rastgele.</li><li>Dönüş açısı da rastgele.</li></ul>
+  </div>
+  <p class="hand"><b>Parmak kaldır:</b> Hangi oyunlarda zar atarız, neden?</p>
+</div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
+  <span class="kno">Görev 1</span>
+  <h2>Sırayla yapalım</h2>
+  <div class="krow one">
+    <ol class="steps"><li>Yalnız dur: Önce engeli görünce yalnız duran programı yap.</li><li>Geri çekil: Durunca biraz geri gitsin.</li><li>Rastgele dön: Yazı tura: sağa ya da sola, rastgele bir miktar.</li><li>Yoluna devam: Engel yoksa ileri git.</li><li>İki dakika testi: Alanda iki dakika bırak, çarpmaları say. Tek bir sayı değiştir, yeniden dene.</li></ol>
+    
+  </div>
+  <p class="note">Alanın içinde ayakta durma. Merdivenden ve masadan uzak çalış.</p>
+</div></section><section class="slide" data-i="4"><div class="sl sl-kod sl-robot">
+  <span class="kno">Kod</span>
+  <h2>Gezgin robot</h2>
+  <div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-blk sb-control"><span class="sb-bool sb-b-sens">kart düğmesine basıldı mı?</span> olana kadar bekle</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-sens">uzaklık sensörü port 3, cm</span> &lt; <span class="sb-val">20</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">dur</div><div class="sb-blk sb-control"><span class="sb-val">0.2</span> saniye bekle</div><div class="sb-blk sb-motion">geri git, güç %<span class="sb-val">50</span>, süre <span class="sb-val">0.4</span> saniye</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-op"><span class="sb-val">0</span> ile <span class="sb-val">1</span> arasında rastgele sayı</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">sağa dön, güç %<span class="sb-val">50</span></div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-motion">sola dön, güç %<span class="sb-val">50</span></div></div><div class="sb-c-foot"></div></div><div class="sb-blk sb-control"><span class="sb-rep sb-rep-op"><span class="sb-val">0.35</span> ile <span class="sb-val">0.65</span> arasında rastgele sayı</span> saniye bekle</div><div class="sb-blk sb-motion">dur</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-motion">ileri git, güç %<span class="sb-val">50</span></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot-0" data-dosya="oturum-10.ino">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeDCMotor solMotor(M1);
+MeDCMotor sagMotor(M2);
+MeUltrasonicSensor uzaklik(PORT_3);
+
+const int HIZ = 120;
+const int ESIK = 20;      // bu kadar cm kala engel sayılır
+
+// Tekerlerin hızı: -255 ile 255 arası. Sol motor ters takılı, o yüzden eksi.
+void sur(int sol, int sag) {
+  solMotor.run(-sol);
+  sagMotor.run(sag);
+}
+
+// Kartın üstündeki düğmeye basılana kadar bekle.
+void dugmeBekle() {
+  while (analogRead(A7) &gt; 10) {
+  }
+  delay(500);
+}
+
+void setup() {
+  pinMode(A7, INPUT);
+  dugmeBekle();
+}
+
+void loop() {
+  if (uzaklik.distanceCm() &lt; ESIK) {
+    sur(0, 0);
+    delay(200);
+    sur(-HIZ, -HIZ);            // biraz geri çekil
+    delay(400);
+    if (random(2) == 0) {       // yazı tura: sağa mı sola mı?
+      sur(HIZ, -HIZ);
+    } else {
+      sur(-HIZ, HIZ);
+    }
+    delay(random(350, 650));    // rastgele bir açı dön
+    sur(0, 0);
+    delay(100);
+  } else {
+    sur(HIZ, HIZ);
+  }
+  delay(30);
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat"><span class="sb-drop">A <em>▾</em></span> düğmesine basılınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-sens">uzaklık sensörü 2, cm</span> &lt; <span class="sb-val">20</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion">encoder motorları durdur <span class="sb-drop">hepsi <em>▾</em></span></div><div class="sb-blk sb-control"><span class="sb-val">0.2</span> saniye bekle</div><div class="sb-blk sb-motion"><span class="sb-drop">geri <em>▾</em></span> <span class="sb-val">8</span> cm git, bitene kadar bekle</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-op"><span class="sb-val">0</span> ile <span class="sb-val">1</span> arasında rastgele sayı</span> = <span class="sb-val">0</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-drop">sağa <em>▾</em></span> <span class="sb-rep sb-rep-op"><span class="sb-val">60</span> ile <span class="sb-val">120</span> arasında rastgele sayı</span>° dön, bitene kadar bekle</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-drop">sola <em>▾</em></span> <span class="sb-rep sb-rep-op"><span class="sb-val">60</span> ile <span class="sb-val">120</span> arasında rastgele sayı</span>° dön, bitene kadar bekle</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-motion"><span class="sb-drop">ileri <em>▾</em></span> <span class="sb-val">50</span> rpm hızla git</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="ts-mbot2-0" data-dosya="oturum-10.py">Dosya indir</button><button class="cbtn" type="button" data-t="ts-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="ts-mbot2-0">import cyberpi
+import random
+import time
+
+HIZ = 50
+ESIK = 20          # bu kadar cm kala engel sayılır
+
+# A düğmesine basılana kadar bekle.
+def dugme_bekle():
+    while not cyberpi.controller.is_press("a"):
+        time.sleep(0.05)
+    time.sleep(0.5)
+
+
+dugme_bekle()
+while True:
+    if cyberpi.ultrasonic2.get(1) &lt; ESIK:
+        cyberpi.mbot2.EM_stop("all")
+        time.sleep(0.2)
+        cyberpi.mbot2.straight(-8, HIZ)         # 8 cm geri çekil
+        aci = random.randint(60, 120)           # rastgele bir açı seç
+        if random.randint(0, 1) == 0:           # yazı tura: sağa mı sola mı?
+            aci = -aci
+        cyberpi.mbot2.turn(aci, HIZ)
+    else:
+        cyberpi.mbot2.forward(HIZ)
+    time.sleep(0.03)</pre>
+</div></div></div></div>
+</div></section><section class="slide" data-i="5"><div class="sl sl-kontrol">
+  <h2>Kontrol Listesi</h2>
+  <ul class="check"><li><span class="box"></span>İki dakikada kaç kez çarptı?</li><li><span class="box"></span>Hangi köşede zorlandı?</li><li><span class="box"></span>Eşiği 30 yapınca çarpma azaldı mı, gezdiği alan küçüldü mü?</li></ul>
+  <p class="note"><b>Erken bitirene:</b> Yazı tura yerine akıllı seçim: önce sağa bak ölç, sonra sola bak ölç, boş olana git.</p>
+</div></section><section class="slide" data-i="6"><div class="sl sl-gunluk">
+  <span class="kno">Robot günlüğü</span>
+  <p class="qbig">Robotun iki dakikada kaç kez çarptı? Bir dahaki sefere hangi sayıyı değiştirirsin?</p>
+  <p class="note">Bugünkü ölçümünü ve değiştirdiğin sayıyı günlüğüne yaz.</p>
+</div></section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki sayfa">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=a5f694d2"></script>
+<script>initTeacherBar();</script>
+<script>initBoard();initLinks();</script><script src="js/robot.js?v=c4bcd201"></script>
+</body>
+</html>

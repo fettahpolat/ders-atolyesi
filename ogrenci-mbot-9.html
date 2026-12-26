@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenci · Park Sensörü: Yaklaştıkça Hızlanan Bip · Ders Atölyesi</title>
+<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/ogrenci-mbot-9.html">
+<link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
+<link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
+<link rel="stylesheet" href="css/site.css?v=f1250d72">
+<link rel="stylesheet" href="css/robot.css?v=59902e47">
+</head>
+<body class="boardpage">
+<div class="board student" style="--ac:#0f766e;--acs:#ccfbf1">
+  <div class="bbar">
+    <a class="bx" href="mbot-9.html">&larr; Oturum sayfası</a>
+    <span class="btitle">Park Sensörü: Yaklaştıkça Hızlanan Bip</span>
+    <span class="bnav">
+      <span id="cnt">1 / 14</span>
+      <button id="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+      <button id="pr" title="Yazdır / PDF" aria-label="Yazdır">⎙</button>
+    </span>
+  </div>
+  <div class="stage"><section class="sstep on" data-i="0">
+  <span class="sno">Başlamadan</span>
+  <h2>Park Sensörü: Yaklaştıkça Hızlanan Bip</h2>
+  <p class="slead">Adım adım ilerle. Her adımda önce oku, sonra robotunda yap.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+</section><section class="sstep" data-i="1">
+  <span class="sno">Adım 1 / 12</span>
+  <h2>Bugünkü proje</h2>
+  <p class="slead">Baban arabayı park ederken bip sesi sıklaşıyor. Bugün aynı aleti robotunla yapacaksın.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 640 320" role="img" aria-label="Duvara yaklaştıkça bipler sıklaşır"><rect x="30" y="35" width="580" height="250" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="4"/><rect x="560" y="60" width="26" height="190" fill="#94a3b8" stroke="#111" stroke-width="4"/><g transform="translate(130 160) rotate(0) scale(1.0)" stroke="#111" stroke-width="4" stroke-linejoin="round"><rect x="-30" y="-41" width="40" height="13" rx="5" fill="#334155"/><rect x="-30" y="28" width="40" height="13" rx="5" fill="#334155"/><rect x="-40" y="-27" width="74" height="54" rx="13" fill="#ccfbf1"/><rect x="34" y="-19" width="11" height="38" rx="5" fill="#fff"/><circle cx="40" cy="-10" r="5" fill="#111"/><circle cx="40" cy="10" r="5" fill="#111"/><circle cx="8" cy="-13" r="6" fill="#fff"/><circle cx="8" cy="13" r="6" fill="#fff"/></g><path d="M 190 147 q 11 13 0 26" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><path d="M 207 139 q 15 21 0 42" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><path d="M 224 131 q 19 29 0 58" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><path d="M 241 123 q 23 37 0 74" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><rect x="190" y="222" width="170" height="16" rx="8" fill="#22c55e"/><rect x="365" y="222" width="120" height="16" rx="8" fill="#f59e0b"/><rect x="490" y="222" width="65" height="16" rx="8" fill="#ef4444"/><text x="275" y="268" text-anchor="middle" font-size="18" font-weight="700" fill="#111">sessiz</text><text x="425" y="268" text-anchor="middle" font-size="18" font-weight="700" fill="#111">bip ... bip</text><text x="522" y="268" text-anchor="middle" font-size="18" font-weight="700" fill="#111">biiip</text></svg></div>
+  <p class="sstuck"><b>Düşün:</b> Arabanın arkasında göz yok, duvarı nasıl anlıyor?</p>
+</section><section class="sstep" data-i="2">
+  <span class="sno">Adım 2 / 12</span>
+  <h2>Ses gider, yankı döner</h2>
+  <p class="slead">Sensör duyamadığımız ince bir ses gönderir. Ses cisme çarpıp dönünce geçen süreden uzaklığı bulur.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Yankı"><g class="p"><g transform="translate(17.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 10 40 v 20 h 20 L 72 84 V 16 L 30 40 z M 30 60 l 6 28 h 12 l -6 -22 M 82 36 q 10 14 0 28" fill="none"/></g><text x="59" y="142" text-anchor="middle" font-size="17" fill="#111">ses gider</text><path d="M 104 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 118 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(134.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="20" width="76" height="64" rx="4" fill="none"/><path d="M 12 42 h 76" fill="none"/></g><text x="176" y="142" text-anchor="middle" font-size="17" fill="#111">çarpar</text><path d="M 222 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 236 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(252.0 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40" fill="none"/><path d="M 50 24 v 26 l 18 12" fill="none"/></g><text x="294" y="142" text-anchor="middle" font-size="17" fill="#111">süreyi ölç</text><path d="M 340 68 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 354 59 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(369.5 26.0) scale(0.835)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40" fill="none"/><circle cx="50" cy="50" r="24" fill="#cffafe"/><circle cx="50" cy="50" r="7" fill="#dc2626"/></g><text x="411" y="142" text-anchor="middle" font-size="17" fill="#111">uzaklık</text></g></svg></div>
+  <p class="sstuck"><b>Sence?</b> Yumuşak bir battaniye sesi geri yollar mı?</p>
+</section><section class="sstep" data-i="3">
+  <span class="sno">Adım 3 / 12</span>
+  <h2>Üç bölge</h2>
+  <p class="slead">Tek eşik yerine iki eşik kullanırsak üç ayrı davranış yazabiliriz.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart"><svg viewBox="0 0 470 220" role="img" aria-label="Üç bölge"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 50 8 L 62 38 L 94 40 L 69 60 L 78 92 L 50 74 L 22 92 L 31 60 L 6 40 L 38 38 z" fill="#fde68a"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">uzak: sessiz</text></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 18 74 q 12 -8 12 -32 a 20 22 0 0 1 40 0 q 0 24 12 32 z M 42 82 a 8 8 0 0 0 16 0" fill="#fef3c7"/><circle cx="76" cy="22" r="12" fill="#dc2626"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">orta: bip bip</text></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 32 8 h 36 l 24 24 v 36 l -24 24 h -36 l -24 -24 v -36 z" fill="#fee2e2" stroke="#dc2626"/><text x="50" y="60" text-anchor="middle" font-size="27" font-weight="700" fill="#dc2626" stroke="none">DUR</text></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">yakın: biiip</text></g></svg></div>
+  <p class="sstuck"><b>Sence?</b> Araba için 10 santimetre yeterli mi?</p>
+</section><section class="sstep" data-i="4">
+  <span class="sno">Adım 4 / 12</span>
+  <h2>Hazırlan</h2>
+  <p class="slead">Robotu sabit tut, önünde kartonu hareket ettir.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <ul class="rb-liste"><li>Robot</li><li>Cetvel</li><li>Karton duvar, kitap, sünger, bardak</li></ul>
+  <p class="sstuck"><b>Güvenlik:</b> Sesi kısık tut. Sensörü kulağına yaklaştırma.</p>
+</section><section class="sstep" data-i="5">
+  <span class="sno">Adım 5 / 12</span>
+  <h2>Doğru mu ölçüyor?</h2>
+  <p class="slead">Kartonu 10, 20 ve 30 santimetreye koy. Sensörün yazdığıyla cetveli karşılaştır.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> mBot2'de sayı ekranda yazar. mBot'ta canlı kipte değişken olarak göster.</p>
+</section><section class="sstep" data-i="6">
+  <span class="sno">Adım 6 / 12</span>
+  <h2>Yakın bölgeyi yaz</h2>
+  <p class="slead">10'dan küçükse kırmızı ışık ve kesintisiz ses.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> Önce en yakın durumu sor, sonra uzaktakini.</p>
+</section><section class="sstep" data-i="7">
+  <span class="sno">Adım 7 / 12</span>
+  <h2>Orta bölgeyi yaz</h2>
+  <p class="slead">40'tan küçükse kısa bip ve uzaklıkla artan bir bekleme.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> Bekleme = uzaklık × 0,012 saniye. 30 cm'de yaklaşık 0,4 saniye eder.</p>
+</section><section class="sstep" data-i="8">
+  <span class="sno">Adım 8 / 12</span>
+  <h2>Uzak bölgeyi yaz</h2>
+  <p class="slead">Hiçbiri değilse yeşil ışık ve sessizlik.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> Bu bölüm 'değilse' içinde durur.</p>
+</section><section class="sstep" data-i="9">
+  <span class="sno">Adım 9 / 12</span>
+  <h2>Göremediklerini bul</h2>
+  <p class="slead">Sünger, bardak, eğik kitap dene. Tabloya yaz.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Takılırsan:</b> Eğik yüzey sesi başka yöne yollar.</p>
+</section><section class="sstep" data-i="10">
+  <span class="sno">Adım 10 / 12</span>
+  <h2>Kod: Park sensörü</h2>
+  <p class="slead">Robotunu seç, kodu incele. İstersen kopyala.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <div class="sart-code sart-robot"><div class="rk" data-gor="blok"><div class="rk-ust"><div class="rb-sec" role="group" aria-label="Robotunu seç"><span>Robotun:</span>
+      <button type="button" data-rb="mbot">mBot</button><button type="button" data-rb="mbot2">mBot2</button></div><div class="ctabs rk-sekme" role="group" aria-label="Kod görünümü"><button type="button" data-gor="blok">Bloklar</button><button type="button" data-gor="metin">Metin</button><button type="button" data-gor="iki">Yan yana</button></div></div><div class="rb-mbot rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">mBot <span class="sb-drop">mCore <em>▾</em></span> başlayınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">d, <span class="sb-rep sb-rep-sens">uzaklık sensörü port 3, cm</span> yap</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">d</span> &lt; <span class="sb-val">10</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">kırmızı</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">1000</span> Hz sesi <span class="sb-val">0.2</span> saniye çal</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">d</span> &lt; <span class="sb-val">40</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">turuncu</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">1000</span> Hz sesi <span class="sb-val">0.06</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">d</span> * <span class="sb-val">0.012</span></span> saniye bekle</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-control"><span class="sb-val">0.1</span> saniye bekle</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Arduino C++ · mBot</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot-0" data-dosya="oturum-09.ino">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st10-mbot-0">#include &lt;MeMCore.h&gt;
+
+MeRGBLed led(PORT_7, 2);
+MeBuzzer ses;
+MeUltrasonicSensor uzaklik(PORT_3);
+
+// İki LED birden: kırmızı, yeşil, mavi (0 kapalı, 255 en parlak).
+void isik(int k, int y, int m) {
+  led.setColor(0, k, y, m);
+  led.show();
+}
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  float d = uzaklik.distanceCm();   // santimetre; yankı gelmezse 400 yazar
+  Serial.println(d);
+
+  if (d &lt; 10) {                     // çok yakın: kesintisiz ses
+    isik(100, 0, 0);
+    ses.tone(1000, 200);
+  } else if (d &lt; 40) {              // yaklaştıkça bipler sıklaşır
+    isik(100, 50, 0);
+    ses.tone(1000, 60);
+    delay(d * 12);
+  } else {                          // uzak: sessiz
+    isik(0, 80, 0);
+    delay(100);
+  }
+}</pre>
+</div></div></div><div class="rb-mbot2 rk-iki"><div class="rk-blok"><div class="sb-stack" aria-label="mBlock blokları"><div class="sb-blk sb-events sb-hat">CyberPi başlayınca</div><div class="sb-c sb-control sb-loop sb-cap"><div class="sb-c-head">sürekli tekrarla</div><div class="sb-c-body"><div class="sb-blk sb-variables">d, <span class="sb-rep sb-rep-sens">uzaklık sensörü 2, cm</span> yap</div><div class="sb-blk sb-looks">ekranın ortasına <span class="sb-rep sb-rep-var">d</span> yaz</div><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">d</span> &lt; <span class="sb-val">10</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">kırmızı</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">1000</span> Hz sesi <span class="sb-val">0.2</span> saniye çal</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-c sb-control"><div class="sb-c-head">eğer <span class="sb-bool sb-b-op"><span class="sb-rep sb-rep-var">d</span> &lt; <span class="sb-val">40</span></span> ise</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">turuncu</span> olsun</div><div class="sb-blk sb-sound"><span class="sb-val">1000</span> Hz sesi <span class="sb-val">0.06</span> saniye çal</div><div class="sb-blk sb-control"><span class="sb-rep sb-rep-op"><span class="sb-rep sb-rep-var">d</span> * <span class="sb-val">0.012</span></span> saniye bekle</div></div><div class="sb-c-mid">değilse</div><div class="sb-c-body"><div class="sb-blk sb-looks">LED <span class="sb-drop">hepsi <em>▾</em></span> rengi <span class="sb-tag">yeşil</span> olsun</div><div class="sb-blk sb-control"><span class="sb-val">0.1</span> saniye bekle</div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"></div></div></div><div class="sb-c-foot"><span class="sb-loop-ico" aria-hidden="true">↺</span></div></div></div></div><div class="rk-metin"><div class="ard-box">
+  <div class="ard-head"><span>Python · mBot2</span><button class="cbtn rk-indir" type="button" data-kaynak="st10-mbot2-0" data-dosya="oturum-09.py">Dosya indir</button><button class="cbtn" type="button" data-t="st10-mbot2-0">Kodu kopyala</button></div>
+  <pre class="ard-pre" id="st10-mbot2-0">import cyberpi
+import time
+
+while True:
+    d = cyberpi.ultrasonic2.get(1)          # santimetre; çok uzaksa 300 yazar
+    cyberpi.display.show_label(str(d) + " cm", 32, "center")
+
+    if d &lt; 10:                              # çok yakın: kesintisiz ses
+        cyberpi.led.on(255, 0, 0)
+        cyberpi.audio.play_tone(1000, 0.2)
+    elif d &lt; 40:                            # yaklaştıkça bipler sıklaşır
+        cyberpi.led.on(255, 120, 0)
+        cyberpi.audio.play_tone(1000, 0.06)
+        time.sleep(d * 0.012)
+    else:                                   # uzak: sessiz
+        cyberpi.led.on(0, 255, 0)
+        time.sleep(0.1)</pre>
+</div></div></div></div></div>
+  <p class="sstuck"><b>Takılırsan:</b> Kodun ne yaptığı ve ayarlar oturum sayfasında yazıyor.</p>
+</section><section class="sstep" data-i="11">
+  <span class="sno">Adım 11 / 12</span>
+  <h2>Dene ve ölç</h2>
+  <p class="slead">Kodu yükle, robotu yere koy, cevapları günlüğüne yaz.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  <ul class="rb-liste"><li>Cetvelle sensör arasında en çok kaç santimetre fark var?</li><li>Kartonu yavaşça yaklaştır: bip gerçekten sıklaşıyor mu?</li><li>Hangi cismi göremedi?</li></ul>
+  <p class="sstuck"><b>Takılırsan:</b> Sayı hep 400 ya da 300: Önünde ölçülecek cisim yok ya da kablo çıkık. mBot'ta port 3'e bak.</p>
+</section><section class="sstep" data-i="12">
+  <span class="sno">Adım 12 / 12</span>
+  <h2>Sıra sende</h2>
+  <p class="slead">Dördüncü bölge ekle: 60 santimetreden yakınsa mavi ışık yansın, ses olmasın.</p>
+  <button class="say" type="button" data-tts="1">
+    <span class="sayi">▶</span> Dinle</button>
+  
+  <p class="sstuck"><b>Bitirdiysen:</b> Gözü kapalı park yarışı: robotu elinle duvara yaklaştır, yalnız sesi dinleyerek 10 santimetrede dur.</p>
+</section><section class="sstep anl-kart" data-i="13">
+  <span class="sno">Son · Konu kontrolü</span>
+  <div class="anl" data-kod="mbot-9"><p class="note">Konu kontrolü yükleniyor…</p></div><script type="application/json" id="anlama-veri">{"kod": "mbot-9", "baslik": "Park Sensörü: Yaklaştıkça Hızlanan Bip", "parcalar": [{"b": "Ses gider, yankı döner", "s": "“Ses gider, yankı döner” kısmını anladın mı?", "a": "Sensör duyamadığımız ince bir ses gönderir. Ses cisme çarpıp dönünce geçen süreden uzaklığı bulur. Ses hem gider hem döner. Bu yüzden geçen sürenin yarısı tek yönün süresidir.", "o": "Yarasa da yolunu böyle bulur. Süre uzunsa cisim uzaktadır.", "k": "Boş bir salonda bağırınca sesini geri duyman gibidir.", "d": {"q": "Yankı çabuk dönerse cisim nerededir?", "c": ["Yakında", "Uzakta", "Arkada"], "r": 0, "n": "Yol kısa olduğu için süre de kısadır."}, "adim": [2]}, {"b": "Üç bölge", "s": "“Üç bölge” kısmını anladın mı?", "a": "Tek eşik yerine iki eşik kullanırsak üç ayrı davranış yazabiliriz. Önce en yakın sınırı sorarız. O değilse ortadakini, o da değilse uzak deriz.", "o": "10'dan az: kesintisiz ses. 10-40 arası: sıklaşan bip. 40'tan çok: sessiz.", "k": "Trafik ışığında üç durum vardır, her birinde başka davranırsın.", "d": {"q": "Sınırlar 10 ve 40. Uzaklık 25 ise hangi bölge?", "c": ["Yakın", "Orta", "Uzak"], "r": 1, "n": "25, 10 ile 40'ın arasındadır."}, "adim": [3]}]}</script>
+  
+</section></div>
+  <button class="edge prev" id="eprev" type="button" aria-label="Önceki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="edge next" id="enext" type="button" aria-label="Sonraki adım">
+    <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+      <path d="M9 4 L17 12 L9 20" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="prog"><span id="pbar"></span></div>
+</div>
+<script src="js/ayarlar.js?v=f1f9c1b8"></script>
+<script src="js/site.js?v=a5f694d2"></script>
+<script>initTeacherBar();</script>
+<script>initSteps();</script><script src="js/anlama.js?v=0e668b00"></script><script>daAnlamaKur();</script><script src="js/robot.js?v=c4bcd201"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* mBot dersi (docs/MIMARI.md 6.48). Seçilmeyen robotun parçaları gizlenir; seçim js/robot.js ile. */
+html[data-robot="mbot"] .rb-mbot2,html[data-robot="mbot2"] .rb-mbot{display:none!important}
+.sb-cagir{--sb-bg:#FF6680;--sb-bd:#FF3355;--sb-dk:rgba(0,0,0,.15)}
+.rb-sec{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;color:var(--ink2)}
+.rb-sec button{font:inherit;font-weight:700;min-height:44px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer}
+.rb-sec button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.rb-bas{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rb-bas h3{margin:0}
+.rk{margin:0 0 14px;min-width:0}
+.rk-ust{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap}
+.rk-sekme button{min-height:44px}
+.rk-ust .rk-sekme{margin:0 0 10px}
+.rk-ust .rb-sec{margin:0 0 10px}
+.rk-iki{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.rk[data-gor="iki"] .rk-iki{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.rk[data-gor="blok"] .rk-metin,.rk[data-gor="metin"] .rk-blok{display:none}
+.rk .ard-head{gap:8px;flex-wrap:wrap}
+.rk .ard-head span{margin-right:auto}
+.rk .ard-pre,.rk .sb-stack{max-width:100%;overflow-x:auto}
+.rb-ozet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;margin-bottom:12px}
+.rb-resim svg{display:block;width:100%;height:auto;border-radius:12px}
+.rb-ozet h4{margin:12px 0 4px}
+.rb-ozet ul,.rb-dene{margin:0;padding-left:20px}
+.rb-dene{margin-bottom:14px}
+.rb-guven{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px 14px;margin:0}
+.rb-adim{margin:0;padding-left:24px}
+.rb-adim li{margin-bottom:14px}
+.rb-adim p{margin:2px 0}
+.rb-takil{color:var(--mut);font-size:15px}
+.rb-tablo{overflow-x:auto}
+.rb-tablo .brtable th[scope="row"]{background:none;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.rb-tablo .brtable code{white-space:pre-wrap;overflow-wrap:anywhere}
+.rb-liste{margin:0 auto;padding:18px 22px 18px 44px;max-width:760px;width:100%;text-align:left;background:var(--acs);border-radius:14px;font-size:min(2.6vw,3.2vh);line-height:1.5}
+/* tahta ve öğrenci adımı */
+.sl-robot .rk{max-height:68vh;overflow:auto;width:100%;text-align:left}
+.sl-robot .rk-ust{position:sticky;top:0;left:0;z-index:2;background:var(--paper);padding-bottom:2px}
+.sart-robot{width:min(980px,100%)!important}
+@media(max-width:820px){.rb-ozet,.rk[data-gor="iki"] .rk-iki{grid-template-columns:minmax(0,1fr)}.rb-liste{font-size:17px}}
+@media print{.rb-sec,.rk-ust,.rk .cbtn{display:none}.sl-robot .rk{max-height:none;overflow:visible}}

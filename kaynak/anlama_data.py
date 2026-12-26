@@ -3562,3 +3562,6 @@ ANLAMA["tasarim-9"] = [
 
 from dd_kur import anlama_ekle  # Dijital Dünya 1-9 ve 17-34 (dijital_*_data.py, "anlama")
 anlama_ekle(ANLAMA)
+
+from mbot_sayfa import anlama_mbot  # mBot ve mBot2 (mbot_kontrol.py)
+anlama_mbot(ANLAMA)
