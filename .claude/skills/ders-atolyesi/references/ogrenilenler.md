@@ -30,6 +30,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **WHERE'siz UPDATE** canlıda "UPDATE requires a WHERE clause" ile reddedilir, yerelde geçer.
 - **Eski dosyayı yeniden çalıştırmak** kuralları geri alır: 05'ten sonra 01 ve 04 çalıştırılmaz; 05 çalışırsa ardından 07.
 - **Boş olabilen sütunla karşılaştırma**: `if a <> (g.x = b) then raise …` ifadesinde `g.x` boşsa koşul boş döner ve engel sessizce atlanır. Sütun boş olabilir hâle gelince onu kullanan bütün izin denetimlerini `is distinct from` ya da tek yardımcıyla yeniden yaz.
+- **Ekranda düğmesi olmayan izin de izindir**: öğretmen `subeler` satırını API'den silebiliyordu, bağlı öğrenci kayıtları da gidiyordu (70 kapattı). "Onaydan geçsin" denince önce `pg_policies` ve tablo izinlerine bak.
+- **Kaydı korumak**: `subeler` ve `ogrenciler` silinince onlarca tablo `cascade` ile gider. Silme isteyen yeni iş arşiv satırıyla çözülür (6.63).
 - plpgsql denemesinde `f() is not null and not exists(select …)` tek anlık görüntüyle çalışır, `f`'nin yazdığını görmez; çağrıyı ayrı satıra al.
 - **Tek liste**: öğretmen bilgisi site hesaplarından gelir; modül kendi öğretmen listesini tutmaz.
 

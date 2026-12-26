@@ -176,7 +176,7 @@ function initHesapPanel() {
             yetkiler: a[7], unvanlar: a[8], kurumlar: a[9], kuye: a[10], paneller: a[11], moduller: a[12] || [], olaylar: a[13],
             donemler: a[15] || [], turler: a[16], adlar: {}, oturumlar: [] };
       (a[14] || []).forEach(function (x) { var y = V.yetkiler.find(function (z) { return z.kod === x.kod; }); if (y) y.yerlesik = x.yerlesik; });
-      return Promise.all([idariCek(), kurumIstekGetir(), daProgramGetir(P).then(function (m) { V.program = m; })]);
+      return Promise.all([idariCek(), kurumIstekGetir(), subeIstekGetir(), daProgramGetir(P).then(function (m) { V.program = m; })]);
     }).then(function () {
       var dIds = V.subeler.map(function (x) { return x.ders_id; });
       if (!dIds.length) return;
@@ -209,6 +209,12 @@ function initHesapPanel() {
     V.kistek = null;
     if (ONIZ || !daHerhangi(GERCEK, ['uye_onayla', 'kurum_yonet', 'yetki_yonet'])) return Promise.resolve();
     return sb.rpc('kurum_istekleri_bekleyen').then(function (r) { if (!r.error) V.kistek = r.data || []; }, function () {});
+  }
+  /* 70: öğretmenlerin şube açma ve silme istekleri; yalnız karar verebildiklerim gelir (işlev yoksa null: bölüm çıkmaz) */
+  function subeIstekGetir() {
+    V.sistek = null;
+    if (ONIZ || !daHerhangi(GERCEK, ['sube_yonet', 'yetki_yonet'])) return Promise.resolve();
+    return sb.rpc('sube_istekleri_bekleyen').then(function (r) { if (!r.error) V.sistek = r.data || []; }, function () {});
   }
   function kurumIstekleri() { return (V.kistek || []).filter(function (x) { return x.hesap === 'aktif'; }); }
   function kurumIstekKarar() { return YH(['uye_onayla', 'kurum_yonet', 'yetki_yonet']); }
@@ -408,6 +414,7 @@ function initHesapPanel() {
     });
     if (Y('uye_onayla')) { var b = bekleyenler().length; if (b) ekle('mavi', '<b>' + b + ' kişi</b> hesap onayı bekliyor.', '#' + yonetimSekmesi()); }
     if (kurumIstekKarar() && kurumIstekleri().length) ekle('mavi', '<b>' + kurumIstekleri().length + ' kurum isteği</b> onay bekliyor.', '#' + yonetimSekmesi());
+    if (YH(['sube_yonet', 'yetki_yonet']) && (V.sistek || []).length) ekle('mavi', '<b>' + V.sistek.length + ' şube isteği</b> onay bekliyor.', '#' + yonetimSekmesi());
     if (Y('ders_onayla')) {
       var ds = V.secimler.filter(function (s) { return s.durum === 'beklemede' && s.ogretmen_id !== P.id && (Y('yetki_yonet') || ders(s.ders_id).zumre_id === P.zumre_id); }).length;
       if (ds) ekle('mavi', '<b>' + ds + ' ders seçimi</b> onay bekliyor.', '#' + yonetimSekmesi());
@@ -542,7 +549,7 @@ function initHesapPanel() {
   function yonetimSekmesi() { return V.paneller ? 'zumre' : 'yonetim'; }
   var PANEL_BOLUM = {
     ogretmen:    function () { return [['Bu hafta', bolumKisayol()], ['Mesajlar', bolumMesajlar()], ['Mesajlar', bolumCevrimici('ogretmen')], ['Kurumlar ve şubeler', bolumKurumlarim()], ['Dersler', bolumDerslerim()]]; },
-    zumre:       function () { return [['Bu hafta', bolumHafta()], ['Onaylar', bolumBekleyen()], ['Onaylar', bolumSecimOnay()], ['Onaylar', bolumKurumIstek()],
+    zumre:       function () { return [['Bu hafta', bolumHafta()], ['Onaylar', bolumBekleyen()], ['Onaylar', bolumSecimOnay()], ['Onaylar', bolumKurumIstek()], ['Onaylar', bolumSubeIstek()],
                                        ['İdari işler', bolumIdari('ozet')], ['İdari işler', bolumIdari('kayit')], ['İdari işler', bolumIdari('grup')],
                                        ['İdari işler', bolumIdari('kitapcik')], ['İdari işler', bolumIdari('toplanti')], ['İdari işler', bolumIdari('ayar')],
                                        ['Öğretmenler ve yetkiler', bolumZumre()], ['Öğretmenler ve yetkiler', bolumYetkiDagit()],
@@ -582,7 +589,7 @@ function initHesapPanel() {
     var ogr = grupKodlari('ogretmen').filter(function (k) { return k !== 'oneri_gonder'; });
     if (YH(ogr)) s.push({ id: 'ogretmen', ad: GRUP_AD.ogretmen, html: bolumListe([bolumKisayol(), bolumDerslerim()]) });
     if (YH(grupKodlari('yonetim'))) s.push({ id: 'yonetim', ad: yonetimAdi(), html: bolumListe([
-      bolumBekleyen(), bolumSecimOnay(), bolumKurumIstek(), bolumKurumum(), bolumKurumlar(), bolumZumre(), bolumMufredatArsiv(), bolumGenel(), bolumKisiler(), bolumUnvanlar(), bolumKayit()]) });
+      bolumBekleyen(), bolumSecimOnay(), bolumKurumIstek(), bolumSubeIstek(), bolumKurumum(), bolumKurumlar(), bolumZumre(), bolumMufredatArsiv(), bolumGenel(), bolumKisiler(), bolumUnvanlar(), bolumKayit()]) });
     if (YH(grupKodlari('gelistirici'))) s.push({ id: 'gelistirici', ad: GRUP_AD.gelistirici, html: bolumListe([
       bolumGelistirici(), bolumOneriYonetim(), bolumSistem()]) });
     if (Y('oneri_gonder') && !Y('oneri_yonet')) {
@@ -986,6 +993,21 @@ function initHesapPanel() {
       (satir ? '<table class="ptab"><tr><th>Öğretmen</th><th>Kurum</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Bekleyen kurum isteği yok.</p>') + '</section>';
   }
 
+  /* 70: öğretmenin şube açma ve silme isteği (6.63). Silme şubeyi arşive kaldırır; öğrenci kayıtları durur. */
+  function subeIstekKayit(x) { return (x.ogrenci || 0) + ' öğrenci, ' + (x.yoklama || 0) + ' ders kaydı' + (x.proje ? ', ' + x.proje + ' proje' : ''); }
+  function bolumSubeIstek() {
+    if (!V.sistek || !YH(['sube_yonet', 'yetki_yonet'])) return '';
+    var satir = V.sistek.map(function (x) {
+      return '<tr><td><b>' + hx(x.ogretmen) + '</b><br><small>' + hx(tarih(x.olusturma)) + '</small></td><td>' + rozet(x.tur === 'ekle' ? 'Yeni şube' : 'Şube silme', x.tur === 'ekle' ? 'ok' : 'red') + ' <b>' + hx(x.ad) + '</b><br><small>' +
+        hx([x.ders, x.kurum, x.ders_gunu ? DA_GUN[x.ders_gunu] : ''].filter(Boolean).join(' · ')) + '</small>' + (x.aciklama ? '<br><small>Not: ' + hx(x.aciklama) + '</small>' : '') +
+        (x.tur === 'sil' && x.ogrenci != null ? '<br>Şubede <b>' + hx(subeIstekKayit(x)) + '</b> var.' : '') + (x.engel ? '<br><small class="hata">Onaylanamaz: ' + hx(x.engel) + '</small>' : '') + '</td><td class="act">' +
+        (x.engel ? '' : '<button class="btn primary" data-a="sube-karar" data-id="' + x.id + '" data-onay="1" type="button">Onayla</button> ') +
+        '<button class="btn" data-a="sube-karar" data-id="' + x.id + '" data-onay="0" type="button">Reddet</button></td></tr>';
+    }).join('');
+    return '<section class="pkart"><h2>Şube istekleri</h2><p class="note">Yeni şubeyi onaylayınca açılır ve isteyen öğretmene atanır. Silmeyi onaylayınca şube arşive kalkar: öğrencileri giriş yapamaz, yoklama, puan ve projeler silinmez. <a href="subeler.html">Şubeler</a> sayfasındaki arşivden geri alabilirsin.</p>' +
+      (satir ? '<table class="ptab"><tr><th>Öğretmen</th><th>İstek</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Bekleyen şube isteği yok.</p>') + '</section>';
+  }
+
   /* Tek öğretmen listesi (6.31): site hesapları + İdari işlerdeki gruplarda, toplantı saatlerinde ve idari_ogretmenler'de geçen
      adlar. Eşleşme ada göre (adDuz; veritabanında ad_duz). Hesabı olmayanın anahtarı "ad:<düz ad>". */
   var OGRDUZ = new URLSearchParams(location.search).get('ogretmen') || '';
@@ -1200,7 +1222,7 @@ function initHesapPanel() {
   function bolumKayit() {
     if (!Y('kayit_gor') || !V.kayit.length) return '';
     var NE = { hesap_durumu: 'Hesap durumu değişti', yetki_ver: 'Yetki değişti', unvan_kaydet: 'Unvan şablonu kaydedildi',
-      ders_secimi_karar: 'Ders seçimi karara bağlandı', kurum_istegi: 'Öğretmen kurum seçti', kurum_istegi_red: 'Kurum isteği reddedildi', kurumdan_ayril: 'Öğretmen kurumdan ayrıldı', ilk_yonetici: 'Sistem kuruldu', rol_ver: 'Rol değişti (eski sistem)', yonetici_yap: 'Yöneticilik değişti (eski sistem)',
+      ders_secimi_karar: 'Ders seçimi karara bağlandı', kurum_istegi: 'Öğretmen kurum seçti', kurum_istegi_red: 'Kurum isteği reddedildi', kurumdan_ayril: 'Öğretmen kurumdan ayrıldı', sube_istek: 'Şube isteği geldi', sube_istek_karar: 'Şube isteği karara bağlandı', sube_istek_ac: 'Şube açıldı', sube_arsivle: 'Şube arşive kaldırıldı', sube_geri_al: 'Şube arşivden geri alındı', ilk_yonetici: 'Sistem kuruldu', rol_ver: 'Rol değişti (eski sistem)', yonetici_yap: 'Yöneticilik değişti (eski sistem)',
       kurum_kaydet: 'Bilgi evi kaydedildi', kurum_sil: 'Bilgi evi çıkarıldı', kuruma_ekle: 'Bilgi evine eklendi', kurumdan_cikar: 'Bilgi evinden çıkarıldı',
       ogretmen_ekle: 'Yeni öğretmen eklendi', ogretmen_cikar: 'Öğretmen çıkarıldı', ogretmen_guncelle: 'Öğretmen düzenlendi', ogretmen_sil: 'Öğretmen hesabı silindi',
       ders_arsivle: 'Müfredat arşive alındı', ders_arsiv_cikar: 'Müfredat arşivden çıkarıldı',
@@ -1219,6 +1241,7 @@ function initHesapPanel() {
         (a.kurum && a.kurum !== a.eski_kurum ? ' → ' + hx(kurum(a.kurum).ad) : '') + (a.ogretmen && a.ogretmen !== a.eski_ogretmen ? ' · öğretmen: ' + kisiAd(kisi(a.ogretmen)) : '');
       else if (r.ne === 'yetki_ver') ayr = kisiAd(kisi(r.hedef)) + ': ' + hx(unvanAd(a.yeni_unvan) || '—') +
         ((a.eklenen || []).length ? ' · eklendi: ' + adlar(a.eklenen) : '') + ((a.cikan || []).length ? ' · çıkarıldı: ' + adlar(a.cikan) : '');
+      else if (/^sube_(istek|istek_karar|istek_ac|arsivle|geri_al)$/.test(r.ne)) ayr = hx(a.ad || '') + (a.ogretmen ? ' · ' + kisiAd(kisi(a.ogretmen)) : '') + (r.ne === 'sube_istek_karar' ? ' · ' + (a.onay ? 'onaylandı' : 'reddedildi') : '');
       else if (r.ne === 'unvan_kaydet' || r.ne === 'kurum_kaydet' || r.ne === 'kurum_sil') ayr = hx(a.ad || r.hedef);
       else if (/^ogretmen_(ekle|cikar|guncelle|sil)$/.test(r.ne)) ayr = hx(a.ad || a.eposta || r.hedef);
       else if (r.ne === 'ders_arsivle' || r.ne === 'ders_arsiv_cikar') ayr = hx(a.ad || a.kod || r.hedef) + (a.not ? ' · ' + hx(a.not) : '');
@@ -1938,6 +1961,12 @@ function initHesapPanel() {
         p_gorev: dd.querySelector('[data-kr="gorev"]').value, p_ekle: true }));
     }
     else if (a === 'kurum-karar') sonra(rpc('kurum_istek_karar', { p_istek: id, p_onay: b.dataset.onay === '1' }));
+    else if (a === 'sube-karar') {
+      var si = (V.sistek || []).find(function (x) { return x.id === id; }) || {}, sOnay = b.dataset.onay === '1', sNeden = null;
+      if (sOnay && si.tur === 'sil' && !confirm('“' + si.ad + '” şubesi arşive kalksın mı?\n\nŞubede ' + subeIstekKayit(si) + ' var. Öğrenciler giriş yapamaz; kayıtlar silinmez, şubeyi arşivden geri alabilirsin.')) { b.disabled = false; return; }
+      if (!sOnay) { sNeden = prompt('“' + (si.ad || 'Bu istek') + '” isteğini reddediyorsun.\nNedenini yazarsan öğretmen görür (isteğe bağlı):', ''); if (sNeden === null) { b.disabled = false; return; } }
+      sonra(rpc('sube_istek_karar', { p_istek: id, p_onay: sOnay, p_neden: sNeden || null }));
+    }
     else if (a === 'karar') sonra(rpc('ders_secimi_karar', { secim: id, onay: b.dataset.onay === '1' }));
     else if (a === 'yetki-kaydet') {
       var d = b.closest('details'), yl = isaretli(d, 'data-k="yetki"');
