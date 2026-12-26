@@ -883,6 +883,9 @@ Adres sonuna `#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açıl
   Hepsi kişinin kendi satır kurallarıyla okunur; öğretmen yalnız kendi
   şubelerini, zümre başkanı (zumre_gor) zümresini öğretmen adıyla,
   tum_gor hepsini görür.
+  - **Öğretmende seçili kurum** (2026-12-26, Fettah'ın isteği): liste, sayı ve rozet yalnız sol menüde seçili kurumun şubelerinden gelir
+    (`V.kurumSec`, 6.35); "Tüm kurumlarım"da hepsi. Kurum değişince sayfa yeniden açıldığı için liste de yenilenir. Yönetim rollerinde süzme yoktur.
+  - Birden çok rolü olan kişi öğretmen rolündeyken site geneli iki uyarıyı (katalog, sunum alanı) görmez; bunlar yönetim rolünde çıkar.
   - Kırmızı: öğrencinin kayıtlı son 2 dersinde de "Yok" (son 70 gün).
   - Turuncu: şube plana göre **2 hafta ya da daha fazla** geride; derse
     başlama tarihi 8 günden eskiyken son 8 günde ders kaydı yok; açılmayan
@@ -893,7 +896,7 @@ Adres sonuna `#ogretmen`, `#yonetim`, `#gelistirici` yazılarak doğrudan açıl
   - Sunum dosyaları 1 GB'ın %80'ini geçince turuncu, %95'ini geçince kırmızı
     (gelistirici / tam).
   - Kurum yöneticisi kendi kurumunun şubeleri için aynı uyarıları görür.
-  - Uyarı yoksa başlıkta "Derslerde uyarı yok" rozeti (ilgili yetkisi olana).
+  - Uyarı yoksa başlıkta "Derslerde uyarı yok" rozeti (ilgili yetkisi olana); öğretmen bir kurum seçtiyse "Bu kurumda uyarı yok".
 
 ### 6.2 Önizleme
 
@@ -2192,8 +2195,8 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
   (tam yetkili, `kurum_yonet`, kendi zümresi için `uye_onayla`). Panelden, şube atamasından ya da öğretmen düzenlemeden eklenen kurum onay beklemez, varsa istek kapanır.
 - **Onaya kadar** kurumun boş şubeleri görünmez ve alınamaz (`ogretmen_sube_secenekleri`, `ogretmen_sube_al` yalnız üyeliğe bakar).
 - **Tek seçici**: sol menünün başında, birden çok kurumu olan öğretmende. Panel (Bu haftam, Kurumlarım), ana sayfadaki "Senin haftan", Derslerim, Müfredat,
-  Sınıflarım, Ödev ve sınav, Raporlar buna uyar (`daKurumGetir` + `daKurumSuz`); Öğrenci talepleri ve sayısı da (`daTalepSuz`, 6.54). Menü kapalıyken seçili kurum üst çubuğun altındaki satırda yazar.
-  Mesajlar, zildeki öbür bildirimler, uyarılar, oyun verme ve tahtadaki kura bütün kurumlardandır.
+  Sınıflarım, Ödev ve sınav, Raporlar buna uyar (`daKurumGetir` + `daKurumSuz`); Öğrenci talepleri ve sayısı (`daTalepSuz`, 6.54) ile paneldeki "Dikkat edilecekler" (6.1) de. Menü kapalıyken seçili kurum üst çubuğun altındaki satırda yazar.
+  Mesajlar, zildeki öbür bildirimler, oyun verme ve tahtadaki kura bütün kurumlardandır.
 - **Kendiliğinden seçim**: elle seçilen kurum o gün geçerlidir; yeni günde bugün dersi olan kurum, yoksa son seçilen, o da yoksa "Tüm kurumlarım".
   Adresteki şube ya da kurum başka kurumdansa seçim o kuruma geçer.
 - Zümre başkanı ve yönetim rollerinde seçici ve süzme yoktur. 50 canlı değilse öğretmende de çıkmaz, sayfalar eskisi gibi çalışır.
@@ -2659,6 +2662,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · Paneldeki "Dikkat edilecekler" öğretmende yalnız seçili kurumun şubelerinden gelir, sayısı da öyle (Fettah'ın isteği; 6.1, 6.35, SQL yok). Yönetim rollerinde değişmedi.
 - **2026-12-26** · Satrançta öğretmen kendi öğrencisiyle iki ayrı ekrandan oynar (Fettah'ın isteği; 6.44, `supabase/62_satranc_ogretmen.sql`, `js/satranc.js`; canlıda).
 - **2026-12-26** · Öğrenci talepleri ayrı sayfada (`talepler.html`) ve sol menüde; yalnız seçili kurumun öğrencileri, bekleyen sayısı düğmede (Fettah'ın isteği; 6.54, SQL yok).
 - **2026-12-26** · Dijital Dünya 1-10 ve 13, Tasarım 1-10 ve 17-34: 39 Kahoot, Fettah'ın Kahoot hesabında oluşturuldu, bağlantıları eklendi (Fettah'ın isteği, SQL yok). İki derste bağlantısız oturum kalmadı. Gerçek öğretmen girişiyle açılması denenmedi.
