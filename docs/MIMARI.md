@@ -2696,6 +2696,23 @@ Fettah'ın isteği: FLL'nin yapay zekâ setli yeni yarışmasının (Future Edit
 - **Saklama**: `localStorage.da_orman` (programlar, ders durumu, model örnekleri, son 20 maç, rehber işaretleri). Öğretmen öğrencinin sonucunu **görmez** (açık iş).
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/orman.js` motoru ve dili; `duman.js` beş dersi, bütün blokların Python'a çevrilip geri okunmasını, maçı ve rehberi masaüstünde ve telefonda dener.
 
+### 6.60 Sıfırdan Turnuvaya: öğrenme yolu ve sanal saha dersleri (`sifirdan-turnuvaya.html`, `js/turnuva-yolu.js`, `js/turnuva-adim.js`, `js/saha-ders.js`, 2026-12-26)
+
+Fettah'ın isteği: "fll sıfırdan biri herşeyi her aşamayı burda öğrenmeli". Yarışmayı hiç bilmeyen öğrenci ya da koç, 17 adımda ilk günden turnuva sonrasına gider.
+FLL **Challenge** içindir; Future Edition'ın rehberi 6.59'dadır, ilk adım oraya bağlanır. SQL ve sunucu yoktur, girişsiz açılır.
+
+- **Adımlar** (`TY_ADIM`, altı grup): tanı, robotu kur, kodla, maça hazırlan, projeni yap, turnuvaya çık. Her adımda anlatım, somut örnek, sarı **Koç için** kutusu ve kısa sorular vardır.
+  Koç kutusu öğrencide kapalı, ötekilerde açık başlar; düğmesiyle değişir.
+- **Bitme kuralı** (`bitti`): bütün sorular doğru cevaplanınca; kod adımlarında bağlı sanal saha dersleri de bitince. Elle "bitti" denmez.
+- **Araçlar** (`ARAC`): robotun parçaları, teker hesabı, 15 görevin puan hesaplayıcısı ve çıkış planı, proje defteri (yazdırılır ya da PDF olur), 30 dakikalık jüri sayacı, soru kartı, kendini puanlama.
+  Ayrı sekmelerde 12 buluşmalık plan (turnuva seçilince geri sayım), sözlük ve resmî belgeler.
+- **Dersler** (`js/saha-ders.js`, `gorev-sahasi.html?ders=N`): 14 küçük ders. Her ders açılış programı, hedef, ipuçları, çözüm ve `olcut` denetimi taşır; program bitince kendisi denetlenir. `karar` ve `saglam` dersleri ayrıca
+  10 ayrı sapmayla denenir (en az 8). Ders kendi yerleşimini (`duzen`) kullanır, öğrencinin kendi programlarına ve düzenine dokunmaz.
+- **Saklama**: `localStorage.da_turnuva` (cevap, liste, puan, defter), `localStorage.da_saha_ders` (biten ders, ders programı). Öğretmen öğrencinin ilerlemesini **görmez** (açık iş).
+- **Yeni sezonda**: `TY_BAKIS`, `TY_KAYNAK`, `TY_TURNUVA`, `TY_GOREV` ve "katil", "malzeme", "sonra" adımları resmî belgeden yeniden okunur. Bilgiler 26.12.2026'da şartname, turnuva takvimi, kural kitabı, güncellemeler, jüri akışı ve değerlendirme formlarından alındı.
+- **Hak sınırı** 6.56 ile aynıdır: kitaptan cümle, resmî çizim, logo konmaz; altta bağımsızlık notu durur.
+- **Deneme**: `scripts/saha.js` her dersin çözümünün geçtiğine, açılıştaki hâlinin geçmediğine ve yol verisinin tutarlılığına bakar. `duman.js` 14 dersi ve 17 adımı masaüstü ve telefonda gerçekten bitirir.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2809,6 +2826,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-26** · Yağmur Ormanı: FLL'nin yapay zekâ setli programına sanal hazırlık; dört rol, 2,5 dakikalık maç, simge/kelime/Python kod, yapay zekâ atölyesi, başvuru rehberi (Fettah'ın isteği; 6.59, SQL yok). Yarışma takvimine Future Edition'ın iki kaydı eklendi (315 yarışma).
+- **2026-12-26** · Sıfırdan Turnuvaya: robot yarışmasını hiç bilmeyen için 17 adımlık öğrenme yolu ve Görev Sahası'nda 14 ders (Fettah'ın isteği; 6.60, SQL yok).
 - **2026-12-26** · PolatCraft'a kapı, sandık, ocak, tezgâh, mutfak eşyası, yemek, koltuk, masa ve eldeki eşyalar (öğrencilerin isteği, Fettah iletti; 6.58.1, `supabase/67_polatcraft_esya.sql`; canlıda).
 - **2026-12-26** · PolatCraft: "Oyundan çık" deyince oyun yeniden açılıyordu, düzeldi (Fettah bildirdi). Kapı, basamak, kiremit, mermer, geri al, doldur, fotoğraf, yapı fikirleri, gündüz/gece (6.58, `supabase/66_polatcraft_bloklar.sql`; canlıda).
 - **2026-12-26** · Yarışma takvimi 313 yarışma: Root (Rokodemi) ve bilişim dışındaki yarışmalarla 239 yeni satır, lise kademesi ve süzgeci; eski kayıtların yakın tarihleri kaynağından denetlendi, 8 kayıt düzeltildi. Öğrencide liste 12'şer açılır (Fettah'ın isteği; 6.37, 6.52, SQL yok). Yeni satırların 59'unda bilgi yalnız haber sitelerinden.
