@@ -1,5 +1,5 @@
 // İşlem ve Algoritma Atölyesi (MIMARI 6.61) gerçek tarayıcıda: 64 etkinliğin bütün görevleri öğrenci gibi dokunarak çözülür (masaüstü ve telefon),
-// 32 tahta sunumu gezilir, öğrencinin kaydı veritabanına düşer, öğretmen görür ve not yazar. duman.js çağırır; tek başına da çalışır:
+// 32 tahta sunumu gezilir, öğrencinin kaydı veritabanına düşer, öğretmen görür ve not yazar. PR'da ayrı iş olarak çalışır (deneme.yml, atolye). Elle:
 //   SURE=600000 node tarayici.js ekran-tarayici.js          yalnız bazı etkinlikler: ETK=1-1,12-1 · yalnız sunum ve kayıt: ETK=kayit
 // Her görevin resmi yalnız FOTO=1 ile saklanır; PR denemesinde kalan görevin ve ana ekranların resmi vardır.
 const { COZUM, V, M } = require('./ekran.js'), fs = require('fs'), path = require('path');
@@ -68,7 +68,7 @@ module.exports = async ({ ac, git, tas, foto: cek, sql }) => {
   };
   const liste = V.etkinlik.filter(E => !SEC || SEC.includes(E.k)), bol = k => Array.from({ length: k }, (_, i) => liste.filter((_, j) => j % k === i));
   await Promise.all([...bol(4).map(l => gez('masa', { width: 1366, height: 768 }, l)), ...bol(4).map(l => gez('tel', { width: 390, height: 844 }, l))]);
-  const bitir = () => { console.log(`İşlem ve Algoritma Atölyesi: ${n} deneme, ${kusur.length} kusur`); kusur.forEach(k => console.log('  ' + k)); return { n, kusur }; };
+  const bitir = () => { console.log(`İşlem ve Algoritma Atölyesi: ${n} deneme, ${kusur.length} kusur`); kusur.forEach(k => console.log('KALDI ' + k)); if (kusur.length) process.exitCode = 1; };
   if (SEC && !KAYIT) return bitir();
 
   // Tahta sunumu: hiçbir sayfa ekrandan taşmaz

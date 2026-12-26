@@ -267,7 +267,8 @@ cd kaynak && python3 build.py && cp -r out/* ..
 - **Ne dener:** site derleniyor mu ve derlenmiş hâli depodakiyle aynı mı; bütün SQL'ler boş veritabanına
   kuruluyor mu; PR'daki SQL ikinci kez de çalışıyor mu; giriş yapmadan ulaşılan yeni bir işlev ya da tablo
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
-  masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`).
+  masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
+  208 görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
 - **Gerçek giriş** (`girisli` işi, `scripts/gercek.sh`, `gercek.sql`, `gercek.js`): GitHub makinesinde sitenin tek
@@ -2732,7 +2733,7 @@ FLL **Challenge** içindir; Future Edition'ın rehberi 6.59'dadır, ilk adım or
 - **Kitapçıktan farklar** (öğretmen notlarında da yazar): kedi-mama kodu kutuya çarpıyordu; orta ve zor labirentin çıkışı yoktu; 6, 8, 12, 19, 24, 28. haftaların harita ve kodlarında hata vardı; 20. oturumun planı 21'in aynısıydı, 1. etkinliği de 19'un. Hepsi çözülür hâle getirildi.
   6 ve 16. haftada tek etkinlik vardı, sınıf oyununun ekran hâli eklendi. Kitapçık depoda durmaz.
 - **Sınır:** cevaplar `atolye.json` içinde, yani herkese açık; puan öğrencinin tarayıcısında hesaplanır. Not vermek için değildir.
-- **Deneme:** `node .claude/skills/ders-atolyesi/scripts/ekran.js` her görevin çözülebildiğini, en az kart sayılarını, yanlış cevabın kabul edilmediğini dener. `scripts/ekran-tarayici.js` (`duman.js` çağırır) 208 görevi masaüstünde ve telefonda dokunarak çözer, tahta sunumlarını gezer, öğrenci kaydını ve öğretmen notunu dener.
+- **Deneme:** `node .claude/skills/ders-atolyesi/scripts/ekran.js` her görevin çözülebildiğini, en az kart sayılarını, yanlış cevabın kabul edilmediğini dener. `scripts/ekran-tarayici.js` (PR'da ayrı `atolye` işi) 208 görevi masaüstünde ve telefonda dokunarak çözer, tahta sunumlarını gezer, öğrenci kaydını ve öğretmen notunu dener.
 - **Değiştirmek için:** `atolye.py` / `atolye_mufredat.py` → `cd kaynak/etkinlik && python3 atolye_uret.py` → `ekran.js` denemesi → derleme.
 
 ## 7. Test yöntemi
