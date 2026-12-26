@@ -150,6 +150,49 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
       await p.context().close();
     }
   }
+  // Dikkat edilecekler (6.1): öğretmende yalnız seçili kurumun şubeleri, zümre başkanında hepsi. Yukarıdaki iki kurumlu öğretmenle; üçüncü kurumun şubesi yoktur.
+  {
+    const eskit = `insert into sistem(anahtar,deger) values('katalog_surumu','eski') on conflict (anahtar) do update set deger='eski'`;
+    const [e] = await sql(`set session_replication_role=replica;
+      insert into kurumlar(ad) values('Deneme Boş Kurum');
+      insert into kurum_uyeleri(kisi_id,kurum_id,gorev) select '${K}03',id,'ogretmen' from kurumlar where ad='Deneme Boş Kurum';
+      insert into yoklamalar(sube_id,tarih) select s::uuid,current_date-g from unnest(array['${K}a1','${K}a2']) s, unnest(array[2,9]) g;
+      insert into yoklama_kayit(yoklama_id,ogrenci_id,durum) select id,(case when sube_id='${K}a1' then '${K}b2' else '${K}c1' end)::uuid,'yok' from yoklamalar where sube_id in ('${K}a1','${K}a2')`);
+    if (e) kusur.push('uyarı verisi kurulamadı: ' + e);
+    const ids = JSON.parse((await sql(`select json_object_agg(ad,id) from kurumlar`))[1]);
+    const oku = p => p.evaluate(() => { const u = document.getElementById('uyarilar'); return { y: u ? u.textContent : '', n: u ? +u.dataset.n : 0, ust: document.querySelector('.pbas').innerText }; });
+    for (const [ekran, vp] of [['masa'], ['tel', TEL]]) {
+      const p = await ac(0, K + '03', vp), bek = (ad, ok, u) => { n++; if (!ok) kusur.push(`uyarılar-${ekran} | ${ad} | ${JSON.stringify(u)}`); };
+      p.on('pageerror', x => kusur.push('uyarılar-' + ekran + ' | sayfa hatası: ' + x.message));
+      await git(p, 'panel.html', 2500);
+      // Gerçek seçiciyle: öğretmenin sol menüde kurum değiştirmesi
+      const sec = async id => {
+        await Promise.all([p.waitForNavigation(), p.evaluate(i => { const s = document.getElementById('yan-kurum'); s.value = i; s.dispatchEvent(new Event('change', { bubbles: true })); }, id)]);
+        await p.waitForSelector('.pbas', { timeout: 15000 }); await p.waitForTimeout(800);
+        return oku(p);
+      };
+      const bir = await sec(ids['Deneme Bilgi Evi']);
+      bek('birinci kurumda yalnız kendi şubesi', /Deneme 1/.test(bir.y) && !/Deneme 2/.test(bir.y), bir); await foto(p, 'uyari-birinci-' + ekran);
+      const iki = await sec(ids['Deneme İkinci Kurum']);
+      bek('ikinci kurumda yalnız kendi şubesi', /Deneme 2/.test(iki.y) && !/Deneme 1/.test(iki.y), iki); await foto(p, 'uyari-ikinci-' + ekran);
+      const bos = await sec(ids['Deneme Boş Kurum']);
+      bek('şubesiz kurumda uyarı yok', !bos.n && /Bu kurumda uyarı yok/.test(bos.ust), bos); await foto(p, 'uyari-bos-' + ekran);
+      const hepsi = await sec('');
+      bek('tüm kurumlarda hepsi', /Deneme 1/.test(hepsi.y) && /Deneme 2/.test(hepsi.y) && hepsi.n === bir.n + iki.n, hepsi); await foto(p, 'uyari-hepsi-' + ekran);
+      bek('yana taşma', await tas(p) <= 1);
+      await p.context().close();
+    }
+    // Birden çok rolü olan kişi: site geneli uyarı öğretmen rolünde çıkmaz, yönetim rolünde çıkar; yönetim rolünde kurum süzmesi yoktur.
+    for (const rol of ['ogretmen', 'zumre']) {
+      await sql(eskit); n++;
+      const p = await ac(0, K + '08');
+      await p.addInitScript(([k, r]) => { if (origin === 'null') return; localStorage.setItem('da_rol', JSON.stringify({ kisi: k, kod: r, ad: r })); }, [K + '08', rol]);
+      await git(p, 'panel.html', 2500); await p.waitForSelector('.pbas', { timeout: 20000 });
+      const u = await oku(p), site = /Ders kataloğu/.test(u.y), iki = /Deneme 1/.test(u.y) && /Deneme 2/.test(u.y);
+      if (rol === 'zumre' ? !(site && iki) : site) kusur.push(`uyarılar-başkan-${rol} | ${JSON.stringify(u)}`);
+      await p.context().close();
+    }
+  }
   console.log(`\n${n} ekran açıldı, ${kusur.length} tanesinde kusur var.`);
   kusur.forEach(k => console.log('KALDI ' + k));
   if (kusur.length) process.exitCode = 1;
