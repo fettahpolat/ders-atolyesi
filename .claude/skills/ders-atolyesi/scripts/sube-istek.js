@@ -36,7 +36,7 @@ module.exports = async ({ ogt, baskan, ogr, baskanAd, git, olmali, foto, tas, ek
   olmali(!(await ogt.$$eval('.dp-sk', l => l.map(x => x.innerText).join('|'))).includes('Deneme 1'), 'şube isteği: silinen şube kartlardan çıktı');
   await gordu(ogt, /Neden: O gün salon dolu/, 'öğretmen red nedenini görüyor'); await yok(ogt, new RegExp(baskanAd), 'kararı verenin adı öğretmene görünmüyor');
   await foto(ogt, 'sube-ogretmen-sonuc' + ek);
-  if (ogr) { await git(ogr, 'portfolyo.html'); await yok(ogr, /Çınar/, 'arşivdeki şubenin öğrencisi giremiyor'); await foto(ogr, 'sube-ogrenci-kapali' + ek); }
+  if (ogr) { await git(ogr, 'portfolyo.html'); await yok(ogr, /Çınar/, 'arşivdeki şubenin öğrencisi giremiyor'); await foto(ogr, 'sube-ogrenci-kapali' + ek); await ogr.goto('about:blank'); } // düzenek jetonu her açılışta geri koyar, sayfa yenilenip durmasın
 
   await git(baskan, 'subeler.html'); await gordu(baskan, /Kurum/, 'şubeler sayfası açıldı');
   if (await baskan.locator('#kurum-sec').count()) await baskan.selectOption('#kurum-sec', { label: 'Deneme Bilgi Evi' });
