@@ -573,6 +573,7 @@ var DA_IKON = {
   kup: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9',
   hedef: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
   talep: 'M4 4h16v10H4zM8 9l2.500 2.500L16 6.500M4 18h16M7 21h10',
+  dzil: 'M12 4a6 6 0 0 1 6 6v4l2 3H4l2-3v-4a6 6 0 0 1 6-6zM12 2v2M10 20a2 2 0 0 0 4 0M2.500 9A9 9 0 0 1 5 4M21.500 9A9 9 0 0 0 19 4',
   yenile: 'M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5',
   arsiv: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
   video: 'M3 6h12v12H3zM15 10l6-3v10l-6-3',
@@ -1117,7 +1118,7 @@ function daYanCikis(kim) {
   if (kim === 'yerel') { fetch('/yerel/cik', { method: 'POST' }).then(function () { location.href = '/yerel/gir'; }); return; }
   if (kim === 'gorunum') { daGorunumKapat(); return; }
   if (kim === 'ogrenci') {
-    var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
+    var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); localStorage.removeItem('da_dzil'); } catch (e) {}
     var git = function () { location.href = daKok() + 'portfolyo.html'; };
     if (!daAcik() || !tok) { git(); return; }
     daSupa().then(function (sb) { return sb.rpc('ogr_cikis', { p_token: tok }); }).then(git, git);
@@ -1152,7 +1153,7 @@ function daOgrSureBak() {
   var tok = '', bas = 0, uyari = '';
   try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) { return; }
   if (!tok) { daOgrSureKapat(); return; }
-  daCanliYukle();
+  daCanliYukle(); daDersZiliYukle();
   if (!bas || bas > Date.now()) { bas = Date.now(); try { localStorage.setItem('da_ogr_bas', String(bas)); } catch (e) {} }
   var bitis = daOgrSureBitis(bas), kalan = bitis - Date.now();
   if (kalan <= 0) { daOgrSureDoldu(); return; }
@@ -1360,10 +1361,31 @@ function daCanliYukle() {
   daCanliDosya().then(function (c) { c[kim](kod); }, function () { DA_CANLI = ''; });
 }
 
+/* ---------- Ders ve teneffüs zili (71, docs/MIMARI.md 6.65) ----------
+   js/ders-zili.js yalnız gerekene yüklenir: girişli öğretmen, girişli öğrenci ve oturum süresi yeni dolmuş öğrencinin bilgisayarı.
+   Sayfa içindeki çerçevelerde çalışmaz, yoksa zil iki kez çalar. */
+function daDersZiliDosya() {
+  if (!DA._dz) DA._dz = new Promise(function (ok, no) {
+    /* ?v= eki site.js'ten alınır; build.py bu eki zil dosyalarından da hesaplar */
+    var sc = document.querySelector('script[src*="js/site.js"]'), kaynak = sc ? sc.src : daKok() + 'js/site.js';
+    var st = document.createElement('link'); st.rel = 'stylesheet'; st.href = kaynak.replace('js/site.js', 'css/ders-zili.css'); document.head.appendChild(st);
+    var el = document.createElement('script'); el.src = kaynak.replace('js/site.js', 'js/ders-zili.js');
+    el.onload = function () { window.daDersZili.basla(); ok(window.daDersZili); };
+    el.onerror = function () { DA._dz = null; el.remove(); st.remove(); no(new Error('Zil yüklenemedi')); };
+    document.head.appendChild(el);
+  });
+  return DA._dz;
+}
+function daDersZiliYukle() {
+  if (DA._dz || !daAcik() || window.self !== window.top || daGorunumAktif()) return;
+  var ogr = '', son = ''; try { ogr = localStorage.getItem('da_ogr_token') || ''; son = localStorage.getItem('da_dzil') || ''; } catch (e) { return; }
+  if (ogr || DA.hazir && (DA.ben ? daHerhangi(DA.gercek, ['sinif_yonet', 'ders_sec']) : /^\{"kim":"o/.test(son))) daDersZiliDosya().catch(function () {});
+}
+
 function initTeacherBar() {
   if (daIzle()) { document.body.classList.add('izle'); daCanliDosya().catch(function () {}); }
   else daOgrSureKur();
-  daCanliYukle();
+  daCanliYukle(); daDersZiliYukle();
   daDersKilidi();
   daYanCiz();
   var btn = document.getElementById('tbtn');
@@ -1385,7 +1407,7 @@ function initTeacherBar() {
     daYanCiz(); daYanSayGetir(); daZilZamanla(); daRollerGetir(); daKurumBaslat();
     paintTeacher(); paintStudentBar(); daGorunumSerit();
     document.dispatchEvent(new CustomEvent('dahazir'));
-    daCanliYukle();
+    daCanliYukle(); daDersZiliYukle();
   }, function () { DA.hazir = true; daGorunumBitir(); daYanCiz(); paintTeacher(); paintStudentBar(); daGorunumSerit(); });
 }
 

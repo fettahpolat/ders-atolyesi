@@ -1,6 +1,7 @@
 // Siteyi gerçek tarayıcıda, yerel deneme veritabanıyla açar; supabase.co istekleri canlıya gitmez, psql'e çevrilir.
 // Önce kur.sh. Kullanım: PORT=8181 node tarayici.js deneme.js   (deneme.js için ornek.js'e bak; aynı anda çalışanlara farklı PORT)
 // ac(0,uid,ekran) personel · ac(n) öğrenci jetonN · ac(0) ziyaretçi · git(p,'sinif.html') · m(p,seçici) metin · tas(p) yana taşma (0 olmalı) · foto(p,ad) · sql(q)
+// SES_IZNI=1: gerçek Chrome gibi, dokunulmayan sayfada ses çıkmaz (robotun tarayıcısı yoksa hep izin verir).
 // Sınırı: tabloya doğrudan yazma (insert/update) yok sayılır, yalnız rpc yazar. Storage ve sunucu işlevleri denenmez. REALTIME=1: anlık yayın (broadcast) gerçek sunucudan geçer; kanal adı yalnız uydurma kimlik olsun.
 const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path'),{spawn}=require('child_process');
 const ROOT=path.resolve(__dirname,'../../../..'),REF=fs.readFileSync(path.join(ROOT,'js/ayarlar.js'),'utf8').match(/https:\/\/(\w+)\.supabase/)[1],CIKTI=process.env.CIKTI||'/tmp/da-deneme/resim',T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json'};
@@ -11,7 +12,7 @@ const lit=(v,t)=>v===null?'null':Array.isArray(v)&&/\[\]$/.test(t||'')?`array[${
 const H={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
 fs.mkdirSync(CIKTI,{recursive:true});
 (async()=>{const S0=setTimeout(()=>{console.log('SÜRE');process.exit(1)},+process.env.SURE||90000);
- const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.REALTIME&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}}:{})}); // ekran kartı olmayan makinede WebGL yazılımla çizilir
+ const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader',...(process.env.SES_IZNI?['--autoplay-policy=document-user-activation-required']:[])],...(process.env.REALTIME&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}}:{})}); // ekran kartı olmayan makinede WebGL yazılımla çizilir
  async function ac(rol,uid,vp){const c=await b.newContext({viewport:vp||{width:1280,height:900}}),p=await c.newPage();p.setDefaultTimeout(7000);p.setDefaultNavigationTimeout(20000); // sekiz oturum birden açılırken makine yavaşlar
   
   p.on('pageerror',e=>console.log('SAYFA HATASI',e.message));p.on('dialog',d=>{console.log(' soru:',d.message().replace(/\n+/g,' / ').slice(0,140));d.accept(d.type()==='prompt'?process.env.CEVAP||'':undefined)});

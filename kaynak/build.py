@@ -1955,7 +1955,7 @@ def build_yarismalarim():
 
 def build_program():
     """Ders programı: gün, kurum, saat, şube; yönetimde ekibin programı (js/program.js, SQL 56, 6.41)."""
-    return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram")
+    return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram", not_html='<div id="dpr-zil"></div>')
 
 def build_toplanti():
     """Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, kararları (js/toplanti.js, SQL 58, 6.45)."""
@@ -3054,8 +3054,8 @@ def main():
         else:
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
-        if yol == "js/site.js":  # kalem ve canli ders dosyalarini site.js kendi ?v= ekiyle yukler (6.4.2, 6.47)
-            for ek in ("js/kalem.js", "css/kalem.css", "js/canli.js", "css/canli.css"):
+        if yol == "js/site.js":  # kalem, canli ders ve ders zili dosyalarini site.js kendi ?v= ekiyle yukler (6.4.2, 6.47, 6.65)
+            for ek in ("js/kalem.js", "css/kalem.css", "js/canli.js", "css/canli.css", "js/ders-zili.js", "css/ders-zili.css"):
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
