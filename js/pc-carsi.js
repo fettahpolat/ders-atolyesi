@@ -1,4 +1,4 @@
-/* Ders Atölyesi · PolatCraft: Çarşı Kasabası, ev arsaları ve arkadaşla buluşma (docs/MIMARI.md 6.58.4; SQL 73)
+/* Ders Atölyesi · PolatCraft: Çarşı Kasabası, ev arsaları ve arkadaşla buluşma (docs/MIMARI.md 6.58.4; SQL 74)
    PCCarsi(A): oyunun içinde kurulur. Arsa: kişi başına bir tane; sınıfta pc_arsa'da durur ve sunucu korur, tek başına bu tarayıcıda.
    Çağrı: 7 "Meydanda buluşalım" ve 8 "Yanıma gelin" işaretleri bütün dünyalarda görünür, "Git" ile gidilir. */
 function PCCarsi(A) {
