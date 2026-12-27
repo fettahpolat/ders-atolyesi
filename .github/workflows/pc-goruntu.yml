@@ -1,4 +1,4 @@
-# GEÇİCİ: yalnız claude/polatcraft-goruntu dalında; main'e girmez. Eski sayfa + yeni SQL
+# GEÇİCİ: yalnız claude/polatcraft-goruntu dalında; main'e girmez.
 name: PC Goruntu
 on:
   push:
@@ -10,14 +10,10 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     timeout-minutes: 14
-    strategy: {fail-fast: false, matrix: {is: [sinif]}}
+    strategy: {fail-fast: false, matrix: {is: [carsi-ekran]}}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
-      - run: |
-          cp supabase/74_polatcraft_carsi.sql gecici/is.js /tmp/
-          git fetch -q --depth 1 https://github.com/fettahpolat/ders-atolyesi main && git checkout -q -f FETCH_HEAD && git log --oneline -1
-          mkdir -p gecici && cp /tmp/is.js gecici/ && cp /tmp/74_polatcraft_carsi.sql supabase/ && ls supabase | tail -4
       - run: bash .claude/skills/ders-atolyesi/scripts/kur.sh
       - run: |
           mkdir -p "$RUNNER_TEMP/pw" /tmp/r && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
