@@ -181,10 +181,10 @@ function PCMacera(A) {
   function plaka() { var x = Math.floor(P.x), y = Math.floor(P.y + 0.05), z = Math.floor(P.z), b = P.yerde && !P.arac ? M.blok(x, y, z) : 0, k = b === 230 || b === 231 ? x + ',' + y + ',' + z : ''; if (plakam && plakam.k !== k) { var p = plakam; plakam = null; if (M.blok(p.x, p.y, p.z) === 231 && !Object.keys(O.kisiler).some(function (n) { var o = O.kisiler[n].sy; return o && Math.floor(o.x) === p.x && Math.floor(o.z) === p.z; })) cevirKaynak(p.x, p.y, p.z); } if (k && !plakam) { plakam = { k: k, x: x, y: y, z: z }; if (b === 230) { nota(520, 0, 0.06, 0.07, 'sine'); cevirKaynak(x, y, z); } } }
 
   /* ---------- havai fişek */
-  var roketler = [], sonFisek = 0, olay = 0, fisekSay = 0;
+  var roketler = [], sonFisek = 0, olay = 0, olayAn = 0, olaySira = 0, fisekSay = 0; // olay: sıra*10 + renk; öbür ekran arada bir eş kaçırsa da görsün diye 2,6 saniye boyunca yinelenir, alan bir kez oynatır
   function fisek(x, y, z, r) { if (roketler.length > 24) return; fisekSay++; roketler.push({ x: x, y: y, z: z, r: r, t: 1.1 }); hisir(2600, 0.7, 0.08); }
-  X.olayGeldi = function (p, n) { var o = p.o[p.o.length - 1]; if (n > 0 && n < 7 && o) fisek(o.x, o.y + 1.5, o.z, n - 1); };
-  X.yolEk = function () { var d = K.durumYaz(P.arac, MC.ev, atim ? atim.r : 0), o = olay; olay = 0; return d || o ? ',' + d + ',' + o : ''; };
+  X.olayGeldi = function (p, n) { var o = p.o[p.o.length - 1], r = n % 10; if (n === p.sonOlay) return; p.sonOlay = n; if (r > 0 && r < 7 && o) fisek(o.x, o.y + 1.5, o.z, r - 1); };
+  X.yolEk = function () { var d = K.durumYaz(P.arac, MC.ev, atim ? atim.r : 0), o = Date.now() - olayAn < 2600 ? olay : 0; return d || o ? ',' + d + ',' + o : ''; };
 
   /* ---------- sağ tık: etkileşimli bloklar ve eldeki alet. true dönerse iş bitti */
   function su(uzak) { var dx = -Math.sin(P.yon) * Math.cos(P.egim), dy = Math.sin(P.egim), dz = -Math.cos(P.yon) * Math.cos(P.egim); for (var u = 0.5; u < uzak; u += 0.1) { var x = P.x + dx * u, y = P.y + 1.44 + dy * u, z = P.z + dz * u, b = M.blok(Math.floor(x), Math.floor(y), Math.floor(z)); if (PC.T[b] === 3) { var Y = Math.floor(y); while (PC.T[M.blok(Math.floor(x), Y + 1, Math.floor(z))] === 3) Y++; return { x: x, y: Y, z: z }; } if (PC.dolu(b)) return null; } return null; }
@@ -206,7 +206,7 @@ function PCMacera(A) {
     if (b === 316) { s = su(7); if (!s) haber('Kayığı suya doğru bırak.', 2); else if (PC.dolu(M.blok(Math.floor(s.x), s.y + 1, Math.floor(s.z)))) haber('Burada yer yok.', 2); else { bin('kayik'); P.x = Math.floor(s.x) + 0.5; P.z = Math.floor(s.z) + 0.5; P.y = s.y + 0.87; hisir(700, 0.3, 0.2); haber('Kayıktasın. İnmek için Shift.', 3); } return true; }
     if (b === 317) { if (!h || h.b !== 223) haber('Vagonu raya koy.', 2); else vagonaBin(h); return true; }
     if (b === 318) { haber(P.arac === 'planor' ? 'Aşağı bakınca hızlanır, yukarı bakınca yükselirsin.' : 'Yüksek bir yerden atla, havadayken Boşluğa bas.', 3); return true; }
-    if (b === 319) { if (Date.now() - sonFisek < 900) return true; sonFisek = Date.now(); var r = Math.floor(Math.random() * 6); olay = r + 1; fisek(P.x - Math.sin(P.yon), P.y + 1.5, P.z - Math.cos(P.yon), r); X.harca(b); basari('senlik'); return true; }
+    if (b === 319) { if (Date.now() - sonFisek < 900) return true; sonFisek = Date.now(); var r = Math.floor(Math.random() * 6); olaySira = olaySira % 9 + 1; olay = olaySira * 10 + r + 1; olayAn = Date.now(); fisek(P.x - Math.sin(P.yon), P.y + 1.5, P.z - Math.cos(P.yon), r); X.harca(b); basari('senlik'); return true; }
     if (b === 315) { haber('Yemi bir hayvana ver.', 2); return true; }
     haber(e.soz, 2); return true;
   };

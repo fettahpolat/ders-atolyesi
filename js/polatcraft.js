@@ -37,12 +37,16 @@ function initPolatcraft() {
   }
   kimlik().catch(function (e) { S.hata = hataYaz(e); }).then(function () { yuk.hidden = true; kok.hidden = false; ciz(); getir(); });
 
+  /* öğrencinin bu haftaki konusu (js/hafta-konu.js, 6.64); öğretmen ve girişsiz kişi dersi oyundaki listeden seçer */
+  function haftam() { var h = typeof daHaftaKonum === 'function' ? daHaftaKonum() : null; return h && h.no ? h : null; }
+  function haftaHtml() { var h = haftam(), g = h ? PCGorevK.konudan(h.ders, h.no)[0] : null; return g ? '<section class="pkart pc-acikk"><h2>' + (h.tatil || h.eski ? 'Son konunun görevi: ' : 'Bu haftanın görevi: ') + hx(g.ad) + '</h2><p>' + hx(g.ne) + ' Dünyaya girince adım adım açılır. İstersen serbest oyna.</p><p class="note">Konu: ' + hx(h.baslik) + '. Tek başına dünyanda da yapabilirsin.</p></section>' : ''; }
+
   var SON = '';
   function dunyaSec(ek) { return '<div class="pc-dunyalar">' + PC.DUNYA.map(function (d, i) { return '<button type="button" class="pc-dn" style="--r:' + d.renk + '" ' + ek + ' data-d="' + i + '"><b>' + hx(d.ad) + '</b><small>' + hx(d.soz) + '</small></button>'; }).join('') + '</div>'; }
   function ciz() {
     var h = '<section class="pc-bas"><canvas id="pc-afis" width="960" height="170" aria-hidden="true"></canvas><div><h1>PolatCraft</h1><p>Beş büyük dünya. Kur, keşfet, sınıfça yıldızları topla.</p></div></section>' +
       (S.hata ? '<p class="hmsg hata" role="alert">' + hx(S.hata) + '</p>' : '');
-    if (S.kim === 'ogrenci' && !S.yok) h += ogrHtml(); else if (S.kim === 'ogretmen' && !S.yok) h += ogtHtml();
+    if (S.kim === 'ogrenci' && !S.yok) h += ogrHtml(); else if (S.kim === 'ogretmen' && !S.yok) h += ogtHtml(); h += haftaHtml();
     h += '<section class="pkart"><h2>Tek başına oyna</h2><p class="note">Bu dünya yalnız bu bilgisayarda durur, kaldığın yerden devam edersin.</p>' + dunyaSec('data-is="yerel"') + '</section>' + karakterHtml() + nasilHtml();
     if (h === SON) return; SON = h; kok.innerHTML = h; afis(); yuzCiz();
   }
@@ -66,7 +70,7 @@ function initPolatcraft() {
     return '<section class="pkart pc-kar"><h2>Karakterin</h2><div class="pc-kar-ic"><canvas id="pc-yuz" width="260" height="300" aria-hidden="true"></canvas><div>' + sec('Giysi', 0, GIYSI, 'pc-rk') + sec('Yüz', 1, YUZ, 'pc-rk') + sec('Saç ve şapka', 2, SAC, 'pc-yz') + sec('Saç rengi', 3, SACRENK, 'pc-rk') + '</div></div></section>';
   }
   function nasilHtml() {
-    var T = [['Yürü', 'W A S D ya da ok tuşları'], ['Bak', 'Fare'], ['Kır', 'Sol tık'], ['Koy', 'Sağ tık'], ['Zıpla', 'Boşluk'], ['Uç', 'Boşluk iki kez; inmek için Shift'], ['Koş', 'Ctrl'], ['Blok seç', '1-9 ya da fare tekerleği'], ['Çanta', 'E'], ['Harita', 'M'], ['İşaret ver', 'T'], ['Kendini gör', 'V'], ['Geri al', 'Z'], ['Doldur', 'R; iki köşe seç, arası dolar'], ['Aç, kapat, otur', 'Kapı, sandık, ocak, koltuk, kol: sağ tık'], ['Bin, in', 'Kayık, vagon, at: sağ tık; inmek için Shift'], ['Macera', 'Menüden seç: topla, eşya yap, keşfet'], ['Fotoğraf', 'C'], ['Menü', 'Esc']];
+    var T = [['Yürü', 'W A S D ya da ok tuşları'], ['Bak', 'Fare'], ['Kır', 'Sol tık'], ['Koy', 'Sağ tık'], ['Zıpla', 'Boşluk'], ['Uç', 'Boşluk iki kez; inmek için Shift'], ['Koş', 'Ctrl'], ['Blok seç', '1-9 ya da fare tekerleği'], ['Çanta', 'E'], ['Harita', 'M'], ['Görevler', 'G; ipucu için H'], ['İşaret ver', 'T'], ['Kendini gör', 'V'], ['Geri al', 'Z'], ['Doldur', 'R; iki köşe seç, arası dolar'], ['Aç, kapat, otur', 'Kapı, sandık, ocak, koltuk, kol: sağ tık'], ['Bin, in', 'Kayık, vagon, at: sağ tık; inmek için Shift'], ['Macera', 'Menüden seç: topla, eşya yap, keşfet'], ['Fotoğraf', 'C'], ['Menü', 'Esc']];
     return '<section class="pkart"><h2>Nasıl oynanır</h2><dl class="pc-tus">' + T.map(function (t) { return '<div><dt>' + t[0] + '</dt><dd>' + t[1] + '</dd></div>'; }).join('') + '</dl><p class="note">Tablet, telefon ve akıllı tahtada: solda yürüme topuzu, ekranı sürükleyince bakış; dokununca blok koyar ya da kırar, uzun basınca her zaman kırar. Kapıya, sandığa ve koltuğa dokunman yeter.</p></section>';
   }
   var GIYSI = ['#3f8ae2', '#dc463e', '#3f9f52', '#f08f30', '#8f50c9', '#f392c0', '#33bab4', '#f7d343', '#30333b', '#f5f6f8'], YUZ = ['#f6cfa8', '#e3ab7c', '#b9794c', '#80512f', '#8fc7f5', '#a5e08c', '#cfa6f2'],
@@ -113,7 +117,7 @@ function initPolatcraft() {
   function basla(ag, dunya) {
     if (OY) return; sesHazir(); clearTimeout(saat);
     var kap = document.createElement('div'); kap.className = 'pc-oyun'; kap.innerHTML = '<canvas class="pc-tuval" tabindex="0" aria-label="PolatCraft oyun alanı"></canvas><div class="pc-adlar"></div><i class="pc-arti" aria-hidden="true"></i><div class="pc-vur" hidden><i></i></div>' +
-      '<div class="pc-ust"><div class="pc-bilgi" aria-live="off"></div><div class="pc-dgm"></div></div><div class="pc-hbr" role="status" aria-live="polite"></div><div class="pc-enerji" hidden title="Enerji"><i></i></div><div class="pc-cubuk"></div>' +
+      '<div class="pc-ust"><div class="pc-sol"><div class="pc-bilgi" aria-live="off"></div><div class="pc-gorev" hidden></div></div><div class="pc-dgm"></div></div><div class="pc-hbr" role="status" aria-live="polite"></div><div class="pc-enerji" hidden title="Enerji"><i></i></div><div class="pc-cubuk"></div>' +
       '<div class="pc-dok" hidden><div class="pc-topuz"><i></i></div><div class="pc-sag"><button type="button" data-t="uc">Uç</button><button type="button" data-t="kip"></button><button type="button" data-t="zipla">Zıpla</button><button type="button" data-t="in" hidden>İn</button></div></div>' +
       '<div class="pc-pan" hidden></div><div class="pc-yukle"><b>Dünya hazırlanıyor</b><span></span></div>';
     document.body.appendChild(kap); document.body.classList.add('pc-acik');
@@ -132,7 +136,7 @@ function initPolatcraft() {
 
     /* ---------- tek başına: değişen bloklar bu tarayıcıda */
     var YD = null, ys = 0;
-    function yerelAc(d) { YD = oku(YER + d); if (!YD || !YD.tohum) YD = { tohum: Math.floor(Math.random() * 1e9), d: {}, yildiz: [] }; M.dunyaAc(d, YD.tohum); X.yukle('y'); O.yildiz = YD.yildiz; var l = []; Object.keys(YD.d).forEach(function (k) { var a = k.split(','), v = YD.d[k]; for (var i = 0; i < v.length; i += 2) l.push(+a[0] * 16 + (v[i] & 15), v[i] >> 8, +a[1] * 16 + (v[i] >> 4 & 15), v[i + 1]); }); M.koy(l, true); }
+    function yerelAc(d) { YD = oku(YER + d); if (!YD || !YD.tohum) YD = { tohum: Math.floor(Math.random() * 1e9), d: {}, yildiz: [] }; M.dunyaAc(d, YD.tohum); X.yukle('y'); GV.yukle('y'); O.yildiz = YD.yildiz; var l = []; Object.keys(YD.d).forEach(function (k) { var a = k.split(','), v = YD.d[k]; for (var i = 0; i < v.length; i += 2) l.push(+a[0] * 16 + (v[i] & 15), v[i] >> 8, +a[1] * 16 + (v[i] >> 4 & 15), v[i + 1]); }); M.koy(l, true); }
     function yerelYaz(l) { for (var i = 0; i < l.length; i += 4) { var k = (l[i] >> 4) + ',' + (l[i + 2] >> 4), n = l[i + 1] * 256 + (l[i + 2] & 15) * 16 + (l[i] & 15), v = YD.d[k] = YD.d[k] || [], j = -1; for (var a = 0; a < v.length; a += 2) if (v[a] === n) { j = a; break; } if (j < 0) v.push(n, l[i + 3]); else v[j + 1] = l[i + 3]; } yerelSakla(); }
     function yerelSakla() { clearTimeout(ys); ys = setTimeout(yerelHemen, 1500); }
     function yerelHemen() { clearTimeout(ys); if (!YD || ag.tur !== 'yerel') return; YD.yildiz = O.yildiz; YD.yer = [P.x, P.y, P.z, P.yon]; if (!sakla(YER + O.dunya, YD)) haber('Bu bilgisayarda yer kalmadı; son yaptıkların saklanamadı.', 6); }
@@ -143,7 +147,7 @@ function initPolatcraft() {
     function sinifAc(d) {
       var no = ++tur; clearTimeout(esSaat);
       return pc('gir', { p_dunya: d, p_gor: GOR.join('-') }).then(function (r) {
-        if (bitti || no !== tur) return; O.no = r.no; fark = r.t - Date.now(); sonT = 0; sira = r.sira; O.yildiz = r.yildiz; O.yapim = r.yapim; X.yukle(r.k || 'x' + r.tohum + '-' + r.no); O.kalan = r.kalan; O.kalanAn = Date.now(); bolge = {}; giden = []; bekleyen = []; yol = []; Object.keys(O.kisiler).forEach(function (n) { if (O.kisiler[n].et) O.kisiler[n].et.remove(); }); O.kisiler = {}; sonK = {};
+        if (bitti || no !== tur) return; O.no = r.no; fark = r.t - Date.now(); sonT = 0; sira = r.sira; O.yildiz = r.yildiz; O.yapim = r.yapim; X.yukle(r.k || 'x' + r.tohum + '-' + r.no); GV.yukle(r.k || 'x' + r.tohum + '-' + r.no); O.kalan = r.kalan; O.kalanAn = Date.now(); bolge = {}; giden = []; bekleyen = []; yol = []; Object.keys(O.kisiler).forEach(function (n) { if (O.kisiler[n].et) O.kisiler[n].et.remove(); }); O.kisiler = {}; sonK = {};
         M.dunyaAc(d, r.tohum); yildizUygula(); dongu(no);
       });
     }
@@ -188,7 +192,7 @@ function initPolatcraft() {
     function uygula(d, efekt) {
       var kilit = {}, l = []; for (var i = 0; i < bekleyen.length; i += 4) kilit[bekleyen[i] + ',' + bekleyen[i + 1] + ',' + bekleyen[i + 2]] = 1;
       for (i = 0; i < d.length; i += 4) { if (kilit[d[i] + ',' + d[i + 1] + ',' + d[i + 2]]) continue; var es_ = M.blok(d[i], d[i + 1], d[i + 2]); if (M.var_(d[i], d[i + 2]) && es_ === d[i + 3]) continue; if (efekt && es_ && d[i + 3] === 0 && d.length < 120 && Math.hypot(d[i] - P.x, d[i + 2] - P.z) < 24) M.kir(d[i], d[i + 1], d[i + 2], es_); l.push(d[i], d[i + 1], d[i + 2], d[i + 3]); }
-      if (l.length) { M.koy(l); if (efekt && l.length < 400) X.degisti(l); }
+      if (l.length) { M.koy(l); if (efekt && l.length < 400) { O.uzakta = true; X.degisti(l); O.uzakta = false; } }
     }
     function yildizUygula() { var l = []; O.yildiz.forEach(function (i) { var p = M.yildiz[i]; if (p) l.push(p[0], p[1], p[2], 0); }); if (l.length) M.koy(l); }
     function kisiIsle(r) {
@@ -198,7 +202,7 @@ function initPolatcraft() {
         var p = O.kisiler[k[0]], t = r.t - k[1]; if (!p || Math.abs((sonK[k[0]] || 0) - t) < 3 || !k[2]) return; sonK[k[0]] = t; var s = k[2].split(';'), x = 0, y = 0, z = 0;
         var e0 = s[0].split(','); p.durum = +e0[4] || 0; p.olay = +e0[5] || 0;
         s.forEach(function (e, i) { e = e.split(',').map(Number); if (i) { x += e[0]; y += e[1]; z += e[2]; } else { x = e[0]; y = e[1]; z = e[2]; } var tt = t - (s.length - 1 - i) * 250, L = p.o[p.o.length - 1]; if (!L || tt > L.t + 20) p.o.push({ t: tt, x: x / 10, y: y / 10, z: z / 10, a: e[3] / 40.58 }); });
-        if (p.o.length > 40) p.o.splice(0, p.o.length - 40); if (k[3]) { p.isaret = k[3]; p.isaretAn = Date.now(); nota(880, 0, 0.12, 0.06); } if (p.olay) X.olayGeldi(p, p.olay);
+        if (p.o.length > 40) p.o.splice(0, p.o.length - 40); if (k[3]) { p.isaret = k[3]; p.isaretAn = Date.now(); nota(880, 0, 0.12, 0.06); } X.olayGeldi(p, p.olay || 0);
       });
       if (yeni && Date.now() - kisiAn > 2500) kisileriGetir();
     }
@@ -238,7 +242,7 @@ function initPolatcraft() {
       var B = function (y) { return M.blok(Math.floor(P.x), Math.floor(P.y + y), Math.floor(P.z)); };
       if (!M.var_(Math.floor(P.x), Math.floor(P.z))) return; // zemini gelmeden düşme
       muaf = {}; var ic = [], blokta = false; carpan(P.x, P.y, P.z, function (u, e, ad) { if (e) ic.push(ad); else blokta = true; }); ic.forEach(function (ad) { muaf[ad] = 1; });
-      if (X.adim(dt)) return kenarBak(); if (X.asansor()) return;
+      if (X.adim(dt)) return kenarBak(); var y0_ = P.y; if (X.asansor()) { if (Math.abs(P.y - y0_) > 2) GV.olay('asansor'); return; }
       if (P.otur) { if (tz.x || tz.y || tus.ileri || tus.geri || tus.sag || tus.sol || tus.zipla || tus.in_ || !oturak(M.blok(P.otur[0], P.otur[1], P.otur[2]))) { P.otur = null; P.y += 0.02; } else { P.vx = P.vy = P.vz = 0; P.yerde = true; O.hiz = 0; return; } }
       if (!P.uc && !O.sabit && blokta) P.y = Math.floor(P.y) + 1.0001; // üstüne blok gelen oyuncu yukarı çıkar
       if (O.sabit) { O.sabit = false; for (var n = 0; n < 60 && doluMu(P.x, P.y, P.z); n++) P.y += 1; }
@@ -266,7 +270,7 @@ function initPolatcraft() {
       // geçit: içine girince o dünyaya gider
       var gc = PC.T[B(0.2)] === 6 ? B(0.2) : PC.T[B(1)] === 6 ? B(1) : 0; if (gc && Date.now() - O.gecis > 2500) { [523, 659, 784, 1047].forEach(function (f, i) { nota(f, i * 0.07, 0.3, 0.08); }); dunyaAc(gc - 42); }
     }
-    function notaCal(x, z) { nota(GAM[(x + z) & 7], 0, 0.5, 0.16); }
+    function notaCal(x, z) { if (!O.uzakta) GV.olay('nota'); nota(GAM[(x + z) & 7], 0, 0.5, 0.16); }
     function kenarBak() { var K = PC.YARI - 1; P.x = Math.max(-K, Math.min(K, P.x)); P.z = Math.max(-K, Math.min(K, P.z)); if (P.y > 180) P.y = 180; if (P.y < -18) { haber('Düştün! Başlangıç meydanına döndün.'); yerles({ x: 0, y: PC.ORTA + 1, z: 8, yon: 0 }); } }
     function basamak(dx, dz) { // bir blokluk basamağı kendiliğinden çıkar
       if (P.uc || !(P.yerde || PC.T[M.blok(Math.floor(P.x), Math.floor(P.y + 0.1), Math.floor(P.z))] === 3) || AYAR.basamak === 0) return false;
@@ -292,7 +296,7 @@ function initPolatcraft() {
     var gecmis = [], sonCok = 0;
     function degistir(l, unut) {
       if (!unut) { var e = []; for (var j = 0; j < l.length; j += 4) e.push(l[j], l[j + 1], l[j + 2], M.blok(l[j], l[j + 1], l[j + 2]), l[j + 3]); gecmis.push(e); if (gecmis.length > 40) gecmis.shift(); }
-      M.koy(l); if (ag.tur === 'yerel') yerelYaz(l); else { for (var i = 0; i < l.length; i++) bekleyen.push(l[i]); } X.degisti(l); X.devreTaze(l); }
+      GV.degis(l, !unut); M.koy(l); if (ag.tur === 'yerel') yerelYaz(l); else { for (var i = 0; i < l.length; i++) bekleyen.push(l[i]); } X.degisti(l); X.devreTaze(l); }
     function izin(h, x, z) { if (!O.yapim) { haber('Yapım şu an kapalı.'); return false; } if (korunur(x, z)) { haber('Başlangıç meydanı herkesindir, değiştirilemez.'); return false; } if (Math.abs(x + 0.5) > PC.YARI || Math.abs(z + 0.5) > PC.YARI) { haber('Dünyanın kenarındasın.'); return false; } if (bekleyen.length > 1200) { haber('Biraz bekle, yaptıkların sınıfa gönderiliyor.'); return false; } return true; }
     function cokHazir(n) { if (ag.tur === 'yerel' || n < 40) return true; if (Date.now() - sonCok < 4500) { haber('Birkaç saniye bekle, yaptıkların sınıfa gönderiliyor.'); return false; } sonCok = Date.now(); return true; } // sunucu 10 saniyede 500 blok alır
     function geriAl() { // kendi son işim; araya başkasının bloğu girdiyse ona dokunmaz
@@ -418,7 +422,7 @@ function initPolatcraft() {
       if (s.mesgul) { sndSaat = setTimeout(function () { sandikTaze(s); }, 700); return; }
       sandikIste('bak', s.p, 0, 0, 0).then(function (r) { if (!s.mesgul) sandikGeldi(s, r); }, function (e) { if (snd !== s || panAd !== 'sandik') return; if (kopuk(e)) return; haber(hataYaz(e), 4); panelKapat(); }).then(function () { if (ag.tur !== 'yerel' && snd === s && panAd === 'sandik') sndSaat = setTimeout(function () { sandikTaze(s); }, 2000); });
     }
-    function sandikGeldi(s, r) { s.ic = r.ic; s.y = r.y; s.kim = r.kim; if (snd === s && panAd === 'sandik') { var k = pan.querySelector('.pc-ic'), h = sandikHtml(); if (k._h !== h) k.innerHTML = k._h = h; } }
+    function sandikGeldi(s, r) { s.ic = r.ic; if (r !== s) GV.sandik(s.p, r.ic); s.y = r.y; s.kim = r.kim; if (snd === s && panAd === 'sandik') { var k = pan.querySelector('.pc-ic'), h = sandikHtml(); if (k._h !== h) k.innerHTML = k._h = h; } }
     function sandikIs(is, goz, es_, adet) { var s = snd; if (!s || s.mesgul || !s.ic) return; s.mesgul = true; return sandikIste(is, s.p, goz, es_, adet).then(function (r) { s.mesgul = false; nota(is === 'koy' ? 520 : 700, 0, 0.08, 0.07, 'sine'); if (X.acik) { if (is === 'al') X.ver(es_, adet, true); else X.harca(es_, adet); } sandikGeldi(s, r); if (is === 'al' && !X.acik) eleAl(es_); }, function (e) { s.mesgul = false; haber(hataYaz(e), 3); s.deneme = 99; sandikTaze(s); }); }
     function eleAl(n) { if (CUBUK.indexOf(n) < 0) { CUBUK[sec] = n; ayarSakla(); cubukCiz(); } sandikGeldi(snd, snd); }
     function sandikElde() { return X.acik ? X.liste() : CUBUK; }
@@ -441,7 +445,7 @@ function initPolatcraft() {
       if (panAd) { if (e.code === 'Escape' || (e.code === 'KeyE' && (panAd === 'canta' || panAd === 'sandik')) || (e.code === 'KeyM' && panAd === 'harita')) { e.preventDefault(); panelKapat(true); } return; }
       if (e.code === 'KeyZ') { e.preventDefault(); if (!e.repeat) geriAl(); return; }
       if (t) { e.preventDefault(); if (t === 'zipla' && !e.repeat) { if (X.ziplaBas()) { sonBosluk = 0; tus[t] = false; return; } var s = performance.now(); if (s - sonBosluk < 300) { ucDegis(); sonBosluk = 0; } else sonBosluk = s; } tus[t] = true; return; }
-      if (/^Digit[1-9]$/.test(e.code)) { sec = +e.code[5] - 1; cubukCiz(); } else if (e.code === 'KeyE') { e.preventDefault(); panel('canta'); } else if (e.code === 'KeyM') panel('harita'); else if (e.code === 'KeyT') panel('isaret'); else if (e.code === 'KeyV') O.gor3 = !O.gor3; else if (e.code === 'KeyF') ucDegis(); else if (e.code === 'KeyR' && !e.ctrlKey) doldurDegis(); else if (e.code === 'KeyC' && !e.ctrlKey) fotoCek(); else if (e.code === 'Escape' || e.code === 'KeyP') panel('menu'); else if (e.ctrlKey && /^Key[RW]$/.test(e.code)) return; else return;
+      if (/^Digit[1-9]$/.test(e.code)) { sec = +e.code[5] - 1; cubukCiz(); } else if (e.code === 'KeyE') { e.preventDefault(); panel('canta'); } else if (e.code === 'KeyM') panel('harita'); else if (e.code === 'KeyT') panel('isaret'); else if (e.code === 'KeyV') O.gor3 = !O.gor3; else if (e.code === 'KeyF') ucDegis(); else if (e.code === 'KeyR' && !e.ctrlKey) doldurDegis(); else if (e.code === 'KeyC' && !e.ctrlKey) fotoCek(); else if (e.code === 'KeyG') GV.ac(); else if (e.code === 'KeyH') GV.ipucu(); else if (e.code === 'Escape' || e.code === 'KeyP') panel('menu'); else if (e.ctrlKey && /^Key[RW]$/.test(e.code)) return; else return;
     }
     function tusBirak(e) { var t = TUS[e.code]; if (t) tus[t] = false; }
     function birak() { Object.keys(tus).forEach(function (k) { tus[k] = false; }); basili = 0; }
@@ -488,7 +492,7 @@ function initPolatcraft() {
         L.filter(function (b) { return b && b.grup === g; }).map(function (b) { return '<button type="button" data-b="' + b.no + '" title="' + hx(b.ad) + '"' + (CUBUK[sec] === b.no ? ' class="on"' : '') + '><img src="' + PCDoku.ikon(b.no, 48) + '" alt=""><small>' + hx(b.ad) + '</small></button>'; }).join('') + '</div>';
     }
     function menuHtml() {
-      return '<div class="pc-mn"><button type="button" class="ana" data-is="kapat">Oyuna dön</button><button type="button" data-is="basa">Başlangıç meydanına git</button><button type="button" data-is="ev-koy">Burayı evim yap</button><button type="button" data-is="ev"' + ((AYAR.ev || {})[evAn()] ? '' : ' disabled') + '>Evime git</button><button type="button" data-is="tam">' + (document.fullscreenElement ? 'Tam ekrandan çık' : 'Tam ekran') + '</button><button type="button" data-is="foto">Fotoğraf çek</button><button type="button" data-is="fikir">Ne yapsam?</button><button type="button" data-is="basari">Başarılar</button><button type="button" data-is="gor3">' + (O.gor3 ? 'Gözünden bak' : 'Kendini gör') + '</button><button type="button" data-is="ses">Ses: ' + (sesAcik ? 'açık' : 'kapalı') + '</button><button type="button" class="kir" data-is="cik">Oyundan çık</button></div>' +
+      return '<div class="pc-mn"><button type="button" class="ana" data-is="kapat">Oyuna dön</button><button type="button" data-is="basa">Başlangıç meydanına git</button><button type="button" data-is="ev-koy">Burayı evim yap</button><button type="button" data-is="ev"' + ((AYAR.ev || {})[evAn()] ? '' : ' disabled') + '>Evime git</button><button type="button" data-is="tam">' + (document.fullscreenElement ? 'Tam ekrandan çık' : 'Tam ekran') + '</button><button type="button" data-is="foto">Fotoğraf çek</button><button type="button" data-is="g-liste">Görevler</button><button type="button" data-is="fikir">Ne yapsam?</button><button type="button" data-is="basari">Başarılar</button><button type="button" data-is="gor3">' + (O.gor3 ? 'Gözünden bak' : 'Kendini gör') + '</button><button type="button" data-is="ses">Ses: ' + (sesAcik ? 'açık' : 'kapalı') + '</button><button type="button" class="kir" data-is="cik">Oyundan çık</button></div>' +
         X.menuHtml() + (PC.DUNYA[O.dunya].gece ? '' : '<h3>Gökyüzü</h3><div class="pc-sekiz">' + [[0, 'Kendiliğinden'], [300, 'Gündüz'], [900, 'Gece']].map(function (a) { return '<button type="button" data-is="gok" data-n="' + a[0] + '" class="' + ((O.gok || 0) === a[0] ? 'on' : '') + '">' + a[1] + '</button>'; }).join('') + '</div>') +
         '<h3>Görüntü</h3><div class="pc-sekiz">' + ['Hızlı (eski bilgisayar)', 'Dengeli', 'Güzel'].map(function (a, i) { return '<button type="button" data-is="kalite" data-n="' + i + '" class="' + (kalite === i ? 'on' : '') + '">' + a + '</button>'; }).join('') + '</div><h3>Fare hızı</h3><div class="pc-sekiz">' + [[0.6, 'Yavaş'], [1, 'Orta'], [1.6, 'Hızlı']].map(function (a) { return '<button type="button" data-is="hiz" data-n="' + a[0] + '" class="' + ((AYAR.hiz || 1) === a[0] ? 'on' : '') + '">' + a[1] + '</button>'; }).join('') + '</div>' +
         '<h3>Dünyalar</h3>' + dunyaSec('data-is="dunya"');
@@ -520,8 +524,9 @@ function initPolatcraft() {
       }).join('') + '</ul>';
     }
     function yonet(ad, a, m) { return pc(ad, a).then(function (r) { haber(typeof m === 'function' ? m(r) : m, 4); return kisiPanel(); }, function (e) { haber(hataYaz(e), 5); }); }
+    pan.addEventListener('change', function (e) { GV.sec(e.target); });
     pan.addEventListener('click', function (e) {
-      if (e.target === pan) return panelKapat(); var b = e.target.closest('button'); if (!b) return; var is = b.dataset.is, n = b.dataset.n === undefined ? null : +b.dataset.n; sonGirdi = Date.now(); if (X.tikla(is, b)) return;
+      if (e.target === pan) return panelKapat(); var b = e.target.closest('button'); if (!b) return; var is = b.dataset.is, n = b.dataset.n === undefined ? null : +b.dataset.n; sonGirdi = Date.now(); if (X.tikla(is, b) || GV.tikla(is, b)) return;
       if (b.dataset.b) { CUBUK[sec] = +b.dataset.b; ayarSakla(); cubukCiz(); return panelKapat(true); }
       if (is === 'grup') { AYAR.grup = b.dataset.g; ayarSakla(); return panel('canta'); } if (is === 's-adet') { sndAdet = n; return sandikGeldi(snd, snd); } if (is === 's-koy') { var kn = sandikElde()[n]; return sandikIs('koy', 0, kn, X.acik ? Math.min(sndAdet, X.adet(kn)) : sndAdet); } if (is === 's-al') return sandikIs('al', n, snd.ic[n * 2], Math.min(sndAdet, snd.ic[n * 2 + 1]));
       if (is === 'kapat') return panelKapat(true); if (is === 'cik') return cik(); if (is === 'basa') { P.uc = false; return git({ x: 0, y: PC.ORTA + 1, z: 8, yon: 0 }); }
@@ -553,12 +558,13 @@ function initPolatcraft() {
     function etiket(p, x, y, z, m) { var e = p.et; if (!e) { e = p.et = document.createElement('span'); adlar.appendChild(e); } var s = M.ekran(x, y, z), u = Math.hypot(x - P.x, z - P.z); if (!s || u > 70) { e.style.display = 'none'; return; } if (e._m !== m) { e.textContent = e._m = m; e.className = p.isaretli ? 'isr' : p.ogretmen ? 'ogt' : ''; } e.style.display = ''; e.style.left = s[0] + '%'; e.style.top = s[1] + '%'; e.style.opacity = u > 45 ? 0.55 : 1; }
     function kare(ts) {
       if (bitti) return; requestAnimationFrame(kare); if (document.hidden) { son = ts; return; } var ms = ts - son, dt = Math.min(0.05, ms / 1000); son = ts; if (ms <= 0) return; if (O.hazir && !panAd && ms < 400) M.olcum(ms);
-      if (!O.hazir && M.hazir >= Math.min(9, M.R * 2) && Date.now() - O.gecis > 250) { O.hazir = true; yuklemeGoster(false); if (!AYAR.gordu) { AYAR.gordu = 1; ayarSakla(); haber(kaba ? 'Soldaki topuzla yürü, dokunarak kur. Kır/Koy düğmesiyle değiştir.' : 'Ekrana tıkla, fareyle bak. W A S D ile yürü, sol tık kırar, sağ tık koyar.', 9); } else haber(PC.DUNYA[O.dunya].soz, 3); }
+      if (!O.hazir && M.hazir >= Math.min(9, M.R * 2) && Date.now() - O.gecis > 250) { O.hazir = true; yuklemeGoster(false); if (!AYAR.gordu) { AYAR.gordu = 1; ayarSakla(); haber(kaba ? 'Soldaki topuzla yürü, dokunarak kur. Kır/Koy düğmesiyle değiştir.' : 'Ekrana tıkla, fareyle bak. W A S D ile yürü, sol tık kırar, sağ tık koyar.', 9); } else haber(PC.DUNYA[O.dunya].soz, 3); if (GV.karsila()) panel('gorev'); }
       if (kilitli() && document.getElementById('da-canli')) document.exitPointerLock(); adim(dt); if (basili && basili < 3 && ts - sonIs > 230 && !panAd) isYap(basili, true);
       if (ts - sonOrnek > 250) { sonOrnek = ts; yol.push([Math.round(P.x * 10), Math.round(P.y * 10), Math.round(P.z * 10), Math.round(((P.yon % 6.2832) + 6.2832) % 6.2832 * 40.58)]); if (yol.length > 8) yol.shift(); if (panAd === 'harita') { var bn = pan.querySelector('.ben'); if (bn) { bn.style.left = yuzde(P.x); bn.style.top = yuzde(P.z); } } }
       if (ts - sonBilgi > 300) { sonBilgi = ts; bilgiYaz(); }
       var t = ts / 1000, sa = saatNe(), v = [], bak = simdi() - ARA - 900; O.hayvan = M.dunya >= 0 && M.ur ? M.hayvanlar(P.x, P.z, sa % 86400) : [];
-      X.kare(v, dt, t, sa); if (O.ek) O.ek(t).forEach(function (e) { v.push(e); }); // ek: yalnız deneme görüntüsü
+      if (P.arac) { if (O.aracYer && O.aracYer[2] === P.arac) { var ay = Math.hypot(P.x - O.aracYer[0], P.z - O.aracYer[1]); if (ay > 0.001 && ay < 6) GV.olay(P.arac, ay); } O.aracYer = [P.x, P.z, P.arac]; } else O.aracYer = null;
+      GV.adim(t); X.kare(v, dt, t, sa); if (O.ek) O.ek(t).forEach(function (e) { v.push(e); }); // ek: yalnız deneme görüntüsü
       O.hayvan.forEach(function (a) { if (X.gizli(a)) return; var sv = O.sevilen && O.sevilen.no === a.no && Date.now() - O.sevilen.an < 2500; v.push({ l: M.HAYVAN[a.tur](a.t, a.r, sv ? 1 : a.h), x: a.x, y: a.y, z: a.z, yon: sv ? Math.atan2(a.x - P.x, a.z - P.z) : a.yon, golge: a.tur === 'kus' || a.tur === 'isil' ? undefined : a.y, hv: 1 }); if (sv) { O.kalp = O.kalp || { isaretli: true }; etiket(O.kalp, a.x, a.y + 1.3, a.z, '♥'); } }); if (O.kalp && O.kalp.et && Date.now() - O.sevilen.an > 2500) { O.kalp.et.remove(); O.kalp = null; }
       Object.keys(O.kisiler).forEach(function (n) {
         var p = O.kisiler[n], y = yerAl(p, bak); if (!y) return; var hz = p.sy ? Math.hypot(y.x - p.sy.x, y.z - p.sy.z) / Math.max(0.001, dt) : 0; p.hz = (p.hz || 0) * 0.85 + Math.min(1.4, hz / 4.5) * 0.15; p.sy = { x: y.x, z: y.z };
@@ -572,7 +578,7 @@ function initPolatcraft() {
       var fc = O.foto && O.hazir; O.foto = false;
       if (O.hazir) M.ciz({ hava: X.hava(sa), kutu: fc ? null : kt, kam: kam, aci: acG, saat: O.gok || sa % 1200, t: t, suda: P.suda, varliklar: v, hedef: h && !fc && PC.T[h.b] !== 6 ? h.k ? [h.x + h.k[0] / 16, h.y + h.k[1] / 16, h.z + h.k[2] / 16, (h.k[3] - h.k[0]) / 16, (h.k[4] - h.k[1]) / 16, (h.k[5] - h.k[2]) / 16] : [h.x, h.y, h.z] : null, el: fc || O.gor3 || panAd ? 0 : CUBUK[sec], elt: O.elt, hiz: O.hiz, elIsik: M.kare ? M.aydinlik(P.x, P.y + 1, P.z) : null }, dt); else M.ciz({ kam: kam, aci: acG, saat: sa % 1200, t: t, varliklar: [], hedef: null, el: 0 }, dt); if (fc) fotoVer();
     }
-    function bitir() { if (bitti) return; bitti = true; tur++; clearTimeout(esSaat); yerelHemen(); X.kapat(); CUBUK = SERBEST; if (kilitli()) document.exitPointerLock(); D.forEach(function (d) { d[0].removeEventListener(d[1], d[2], d[3]); }); M.yok(); kap.remove(); document.body.classList.remove('pc-acik'); OY = null; }
+    function bitir() { if (bitti) return; bitti = true; tur++; clearTimeout(esSaat); yerelHemen(); X.kapat(); GV.kapat(); CUBUK = SERBEST; if (kilitli()) document.exitPointerLock(); D.forEach(function (d) { d[0].removeEventListener(d[1], d[2], d[3]); }); M.yok(); kap.remove(); document.body.classList.remove('pc-acik'); OY = null; }
     function cik(m) { // son değişiklikler gitmeden çıkma
       if (bitti || cikiyor) return; cikiyor = true; var gonder = ag.tur !== 'yerel' && bekleyen.length && !m; if (gonder) haber('Kaydediliyor…');
       var son_ = gonder ? Promise.race([es().catch(function () {}), new Promise(function (t) { setTimeout(t, 3000); })]) : Promise.resolve(); // internet yanıt vermese de çıkılır
@@ -581,6 +587,7 @@ function initPolatcraft() {
     function cubukVer(l) { CUBUK = l || SERBEST; cubukCiz(); }
     var X = PCMacera({ P: P, M: M, O: O, tus: tus, tz: tz, kap: kap, pan: pan, ayar: AYAR, oku: oku, sakla: sakla, ayarSakla: ayarSakla, hx: hx, haber: haber, nota: nota, hisir: hisir, notaCal: notaCal, blokSes: blokSes, ses: function () { return sesAcik ? SES : null; }, cubuk: function () { return CUBUK; }, sec: function () { return sec; }, cubukVer: cubukVer, cubukCiz: cubukCiz,
       degistir: degistir, parcalar: parcalar, izin: izin, korunur: korunur, cokHazir: cokHazir, doluMu: doluMu, sev: sev, panel: panel, panelKapat: panelKapat, doldurDegis: doldurDegis, bitti: function () { return bitti; } }); O.X = X;
+    var GV = PCGorev({ O: O, M: M, P: P, X: X, kap: kap, hx: hx, haber: haber, nota: nota, oku: oku, sakla: sakla, panel: panel, panelKapat: panelKapat, cubukVer: cubukVer, hafta: haftam(), secmeli: !haftam() }); O.GV = GV; [['panelAdi', GV.panelAdi], ['panelHtml', GV.panelHtml]].forEach(function (a) { Object.keys(a[1]).forEach(function (k) { X[a[0]][k] = a[1][k]; }); });
     cubukCiz(); dokGuncel(); dunyaAc(ilkDunya); requestAnimationFrame(function (t) { son = t; requestAnimationFrame(kare); });
     O.git = git; O.cik = cik; O.koy = degistir; O.isin = isin; O.kir = kir; O.koyB = koy; O.geriAl = geriAl; O.doldurDegis = doldurDegis; O.doluMu = doluMu; O.sec = function (b) { CUBUK[sec] = b; cubukCiz(); }; O.tus = tus; O.panel = panel; O.kullan = kullan; O.sandik = sandikIste; O.sandikDurum = function () { return snd; }; O.elde = O.sec; O.dunyaAc = dunyaAc; O.bekleyen = function () { return bekleyen.length + giden.length; }; O.tusVer = function (t, a) { tus[t] = a; };
     return O;

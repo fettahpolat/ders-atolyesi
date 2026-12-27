@@ -54,6 +54,19 @@ function initSubeler() {
       throw e;
     });
   }
+  /* Arşivdeki şubeler (SQL 70, MIMARI 6.63); işlev yoksa ya da yetki yoksa boş kalır, bölüm çıkmaz */
+  function arsivGetir() {
+    if (!S.kurum) { V.arsiv = []; return Promise.resolve(); }
+    return sb.rpc('sube_arsiv_listesi', { p_kurum: S.kurum }).then(function (r) { V.arsiv = r.error ? [] : r.data || []; }, function () { V.arsiv = []; });
+  }
+  function arsivBolumu() {
+    if (!(V.arsiv || []).length) return '';
+    return '<section class="pkart" id="sb-arsiv"><h2>Arşivdeki şubeler</h2><p class="note">Silinen şubeler burada durur. Öğrencileri giriş yapamaz; yoklama, puan ve projeler saklanır. Geri alınca şube öğretmenine döner, öğrenciler aynı sınıf kodu ve PIN ile girer.</p>' +
+      '<div style="overflow-x:auto"><table class="ptab"><tr><th>Şube</th><th>Öğrenci</th><th>Ders ve öğretmen</th><th>Arşive kalktı</th><th></th></tr>' + V.arsiv.map(function (x) {
+        return '<tr><td><b>' + h(x.ad) + '</b></td><td>' + (x.ogrenci || 0) + '</td><td>' + h([x.ders, x.ogretmen].filter(Boolean).join(' · ')) + '</td><td>' + h(trT(String(x.zaman).slice(0, 10))) + '</td>' +
+          '<td class="act"><button class="btn" type="button" data-a="arsiv-geri" data-id="' + h(x.id) + '" data-ad="' + h(x.ad) + '">Geri al</button></td></tr>';
+      }).join('') + '</table></div></section>';
+  }
   function ogrGetir() {
     if (!S.sube) { V.ogr = []; return Promise.resolve(); }
     var sid = S.sube;
@@ -67,7 +80,7 @@ function initSubeler() {
     if (S.sube !== S._son) { S.oniz = null; S.onizHata = ''; S.liste = ''; S.duzen = null; S.kart = false; }
     S._son = S.sube;
     adresYaz();
-    return ogrGetir().then(ciz);
+    return Promise.all([ogrGetir(), arsivGetir()]).then(ciz);
   }
   function yenile() { return veriGetir().then(function () { return subeAc(S.sube); }); }
   function adresYaz() {
@@ -100,7 +113,8 @@ function initSubeler() {
         ? '<label class="sb-kurum"><span class="note" style="margin:0 8px 0 0">Kurum</span><select id="kurum-sec" aria-label="Kurum seç">' +
           V.kurumlar.map(function (x) { return '<option value="' + x.id + '"' + (x.id === S.kurum ? ' selected' : '') + '>' + h(x.ad) + (x.aktif === false ? ' (pasif)' : '') + '</option>'; }).join('') + '</select></label>'
         : '<b>' + h(k.ad) + '</b>') + '</div>' +
-      '<p class="note">Kurumu seç, şubeleri aç ve öğrencilerini ekle. Dersi veren öğretmen şubeyi Derslerim sayfasından kendisi alır; öğretmen yalnız aldığı şubeleri görür.</p></section>');
+      '<p class="note">Kurumu seç, şubeleri aç ve öğrencilerini ekle. Dersi veren öğretmen şubeyi Derslerim sayfasından kendisi alır; öğretmen yalnız aldığı şubeleri görür.' +
+      (daHerhangi(P, ['sube_yonet', 'yetki_yonet']) ? ' Öğretmenlerin şube açma ve silme isteklerini <a href="panel.html?bolum=onaylar.sube-istekleri#zumre">panelde</a> yanıtlarsın.' : '') + '</p></section>');
 
     out.push('<section class="pkart"><h2>' + h(k.ad) + ' şubeleri</h2>' + subeTablosu() +
       (k.aktif === false ? '<p class="note">Bu kurum pasif; yeni şube açılamaz.</p>'
@@ -110,6 +124,7 @@ function initSubeler() {
 
     var s = sube();
     if (s) out.push(detay(s));
+    out.push(arsivBolumu());
     kok.innerHTML = out.join('');
     yuk.hidden = true; kok.hidden = false;
   }
@@ -319,6 +334,11 @@ function initSubeler() {
       if (!confirm('"' + s.ad + '" şubesi silinsin mi?')) return;
       is = sec(sb.rpc('kurum_sube_sil', { p_sube: s.id })).then(function () { S.sube = ''; });
       mesaj = 'Şube silindi';
+    } else if (a === 'arsiv-geri') {
+      if (!confirm('"' + b.getAttribute('data-ad') + '" şubesi arşivden geri alınsın mı?')) return;
+      is = sec(sb.rpc('sube_geri_al', { p_sube: id })).then(function (r) {
+        mesaj = r && r.ogretmen ? 'Şube geri alındı, öğretmenine döndü' : 'Şube geri alındı; eski öğretmeni bu dersi vermediği için boş duruyor';
+      });
     } else if (a === 'kod-yenile' && s) {
       var yk = prompt('Yeni sınıf kodu (4–10 harf/rakam; boş bırakırsan yeni kod üretilir):', V.kod || '');
       if (yk === null) return;
