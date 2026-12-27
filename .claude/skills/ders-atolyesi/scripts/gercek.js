@@ -79,6 +79,10 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
       const q = r ? await ac(rol, durum) : p;
       if (r) { await q.goto(SITE + 'panel.html?rolsec=1'); await q.click(`.rol-kart[data-rol="${r}"]`); await q.waitForTimeout(2500); }
       await q.screenshot({ path: path.join(CIKTI, dosya(`giris-${rol}-${r || 'tek'}`) + '.png'), timeout: 30000 });
+      await q.waitForSelector('.pkarsi', { timeout: 12000 }).catch(() => {});
+      const pn = (await q.evaluate(() => (document.querySelector('main') || document.body).innerText)).replace(/\s+/g, ' '); // 6.67: yıl içinde hafta, yazın yılın başı ya da sonu
+      olmali(/Akademik takvime göre \d+\. hafta|eğitim yılı/.test(pn), `${rol} ${r}: panelde kaçıncı hafta yazıyor`);
+      if (/^ogretmen/.test(r || rol)) olmali(/Yaklaşan tatiller/i.test(pn), `${rol} ${r}: panelde yaklaşan tatiller var`);
       const l = await menu(q); if (!l.length) olmali(false, `${rol} ${r}: sol menü boş`);
       if (rol === 'kurum_yoneticisi') olmali(!l.includes('sinif.html') && l.includes('rapor.html'), 'tek rolü yönetim olan kişi yönetim menüsünü görüyor');
       for (const a of l) await bak(q, a, (r ? r + ' rolü · ' : '') + a);
@@ -166,6 +170,17 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(![...ogt.hata, ...ku.hata, ...da.hata].length, 'sohbet grubu: ekranlarda hata yok ' + [...ogt.hata, ...ku.hata, ...da.hata].slice(0, 3).join(' | '));
     await ku.context().close(); await da.context().close();
   } catch (e) { olmali(false, 'sohbet grubu yarım kaldı: ' + e.message.split('\n')[0]); }
+  // Takvimden takım kurma, dışarıdan öğrenci, davet ve öğrencinin yanıtı (6.66)
+  if (ogt) try {
+    const c = await ac('öğrenci');
+    await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
+    await c.click('.og-pick >> nth=0'); await c.fill('#og-pin', pin); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500);
+    ogt.hata = []; c.hata = [];
+    await require('./yarisma-davet.js')({ ogt, ogr: c, ad: 'Çınar Deneme', olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(2000); },
+      foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, 'giris-' + ad + '.png'), fullPage: true }), tas: p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth) });
+    olmali(![...ogt.hata, ...c.hata].length, 'yarışma daveti: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
+    await c.context().close();
+  } catch (e) { olmali(false, 'yarışma daveti yarım kaldı: ' + e.message.split('\n')[0]); }
   // PolatCraft: aynı sınıf dünyasında iki ayrı giriş (6.58); öğrenci bir kez kopar, koparken yaptığı bağlantı gelince gider.
   if (ogt) try {
     const c = await ac('öğrenci');
@@ -176,6 +191,35 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(!ogt.hata.length && !c.hata.length, 'polatcraft: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
     await c.context().close();
   } catch (e) { olmali(false, 'polatcraft yarım kaldı: ' + e.message.split('\n')[0]); }
+  // Ders zili (6.65): öğretmen programını yazıp zili açar, gerçek girişli öğrenci kendi dersinin zilini alır
+  if (ogt) try {
+    ogt.hata = []; await ogt.goto(SITE + 'index.html'); await ogt.waitForTimeout(1500);
+    const kur = await ogt.evaluate(async () => { const s = await daSupa(), x = (await s.from('subeler').select('id, kurum_id')).data[0], g = new Date(Date.now() + 10800000).getUTCDay() || 7;
+      const a = await s.rpc('program_gun_kaydet', { p_kurum: x.kurum_id, p_gun: g }); if (a.error) return a.error.message;
+      const b = await s.rpc('program_ders_kaydet', { p_id: null, p_gun_id: a.data.gunler.find(y => y.gun === g).id, p_bas: '00:01', p_bit: '23:58', p_ad: '', p_sube: x.id, p_gun_degis: true }); return b.error ? b.error.message : ''; });
+    olmali(!kur, 'ders zili: program yazıldı ' + kur);
+    sql('delete from takvim_olaylari where current_date between baslangic - 1 and bitis + 1');
+    await ogt.goto(SITE + 'program.html#zil'); await ogt.waitForSelector('#zil [data-z=acik]'); await ogt.check('#zil [data-z=acik]'); await ogt.waitForSelector('#zil select');
+    olmali(/00\.01 ders başlıyor, 23\.58 ders bitiyor/.test(await ogt.innerText('#zil')), 'ders zili: öğretmen açtı, bugünün zilleri yazıyor');
+    const c = await ac('öğrenci'); await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
+    await c.click('.og-pick >> nth=0'); await c.fill('#og-pin', pin); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500); await c.goto(SITE + 'index.html');
+    olmali(await c.waitForFunction(() => window.daDersZili && daDersZili.durum().kim === 'ogrenci' && daDersZili.durum().olay.length === 2, null, { timeout: 8000 }).then(() => true, () => false), 'ders zili: öğrenci kendi dersinin iki zilini aldı');
+    olmali(!ogt.hata.length && !c.hata.length, 'ders zili: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
+    await c.context().close(); await ogt.uncheck('#zil [data-z=acik]'); await ogt.waitForTimeout(800); sql('delete from program_gunleri');
+  } catch (e) { olmali(false, 'ders zili yarım kaldı: ' + e.message.split('\n')[0]); }
+  // Şube isteği (6.63): öğretmen ve zümre başkanı iki ayrı girişle; onaysız yol sunucuda da kapalı
+  const zb = sayfalar.find(p => p.kim === 'zumre_baskani');
+  if (ogt && zb) try {
+    ogt.bekle = true;
+    const kacak = await ogt.evaluate(() => daSupa().then(async s => { const x = (await s.from('subeler').select('id, ders_id, kurum_id')).data[0]; return [(await s.from('subeler').delete().eq('id', x.id)).error, (await s.from('subeler').insert({ ders_id: x.ders_id, kurum_id: x.kurum_id, ad: 'Kaçak' })).error].map(e => e ? e.code : 'geçti').join(); }));
+    olmali(kacak === '42501,42501', 'öğretmen onaysız şube silemiyor ve açamıyor (' + kacak + ')'); ogt.bekle = false;
+    await zb.goto(SITE + 'panel.html?rolsec=1'); await zb.waitForTimeout(2000); if (await zb.locator('.rol-kart[data-rol=zumre]').count()) await zb.click('.rol-kart[data-rol=zumre]'); await zb.waitForTimeout(2000);
+    ogt.hata = []; zb.hata = [];
+    await require('./sube-istek.js')({ ogt, baskan: zb, baskanAd: 'Deneme zumre', olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(2500); },
+      foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, 'giris-' + ad + '.png'), fullPage: true }), tas: p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth) });
+    olmali(sql("select count(*) from ogrenciler o join subeler s on s.id=o.sube_id where s.ad='Deneme 1' and s.ogretmen_id is not null") === '2', 'şube isteği: öğrenciler kaybolmadı');
+    olmali(![...ogt.hata, ...zb.hata].length, 'şube isteği: ekranlarda hata yok ' + [...ogt.hata, ...zb.hata].slice(0, 3).join(' | '));
+  } catch (e) { olmali(false, 'şube isteği yarım kaldı: ' + e.message.split('\n')[0]); }
   await Promise.all(sayfalar.map(p => cikis(p).catch(e => olmali(false, p.kim + ': çıkış, ' + e.message.split('\n')[0]))));
   console.log(`\n${sayfaSay} sayfa girişli açıldı, ${denetim} denetim yapıldı, ${kusur.length} kusur var.`);
   process.exit(kusur.length ? 1 : 0);

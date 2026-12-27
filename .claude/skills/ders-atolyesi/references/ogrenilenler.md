@@ -4,7 +4,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Ekran ve JavaScript
 
-- **Kısa sınıf adı çakışır**: `.yan` sol menünün sınıfıdır; hatalı satıra `yan` denince satır ekrandan kayboldu. Yeni ekranda her sınıfa kendi önekini ver, durum sınıfını (`hatali`, `secili`) `css/site.css` içinde ara.
+- **Kısa sınıf adı çakışır**: `.yan` sol menünün sınıfıdır; hatalı satıra `yan` denince satır ekrandan kayboldu. Yeni ekranda her sınıfa kendi önekini ver, durum sınıfını (`hatali`, `secili`) `css/site.css` içinde ara. Önekin kendisi de dolu olabilir (`yt-` yarışma takviminindir): önce `grep -rn "yeni-önek-" css js`.
 - Telefonda yazı kutusundan çıkınca alt çubuk (`.dok`) geri gelir; kutudan sonra basılan düğmenin yeri kaydığı için dokunuş boşa gider. Tam ekran çalışılan sayfada alt çubuğu kapat (`ekran.html`).
 - Emoji eski Windows'ta boş kutu çıkabilir (Unicode 13 ve sonrası: 🪥 🪟 🪨). Çocuk ekranında resimden çiz (`daSimge`, 6.61).
 - **Türkçe arama**: `'Işık'.toLocaleLowerCase('tr')` "ışık" verir; "isik" ya da "işık" yazan bulamaz. Aramada harf farkını gözetme (`js/sinif.js` `araDuz`).
@@ -21,6 +21,9 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **iframe içinde `#n`**: `cerceve.contentWindow.location.replace('#3')` adresi dış sayfaya göre çözer ve çerçeveyi yanlış sayfaya götürür. Tam adres yaz.
 - **Genel sınıf adı** (`.kapak h1` gibi) başka sayfanın aynı adlı öğesine sızar. Yeni stilde bileşen adıyla sınırla.
 
+- **Saate bağlı iş** (zil, süre): bilgisayarın saati ve saat dilimi yanlış olabilir (Fettah, 2026-12-27). Anı sunucudan zaman damgası olarak al, `simdi` ile farkı ekle; saat açıkken
+  değişirse `Date` ile `performance.now` ayrışır (`js/ders-zili.js` `saatKaydi`). Gizli sekmede `setInterval` dakikada bire düşer, Worker düşmez.
+- **Ses**: sayfaya dokunulmadan `AudioContext.resume()` hiç dönmez, dokununca geç çalar; izin yoksa çalmayı dene deme (`cal`).
 - `daAcik()` false iken (yerel sınıf, 6.51) de sayfa kırılmamalı. Menü rolü eklenince `DA_DOK`, `daMasaustu` ve `daYanCiz` birlikte bakılır; eksik kalan rol menüyü durdurur.
 - Öğretmen dersi üç yerde arar: sol menü, panel (Dersler) ve Derslerim (`dersplan.html`). Sonuncusu yalnız şubesi olan dersi listeler; yeni ders açınca üçüne de öğretmen rolüyle bak.
 - **Blockly blok listesi** değişince (`updateToolbox`) genişliği değişir, `ws.scroll(16, 8)` ilk bloğu listenin altında bırakır. Kaydırmayı ekrandaki konumdan hesapla (`js/tuval.js` `hizala`).
@@ -30,6 +33,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **WHERE'siz UPDATE** canlıda "UPDATE requires a WHERE clause" ile reddedilir, yerelde geçer.
 - **Eski dosyayı yeniden çalıştırmak** kuralları geri alır: 05'ten sonra 01 ve 04 çalıştırılmaz; 05 çalışırsa ardından 07.
 - **Boş olabilen sütunla karşılaştırma**: `if a <> (g.x = b) then raise …` ifadesinde `g.x` boşsa koşul boş döner ve engel sessizce atlanır. Sütun boş olabilir hâle gelince onu kullanan bütün izin denetimlerini `is distinct from` ya da tek yardımcıyla yeniden yaz.
+- **Ekranda düğmesi olmayan izin de izindir**: öğretmen `subeler` satırını API'den silebiliyordu, bağlı öğrenci kayıtları da gidiyordu (70 kapattı). "Onaydan geçsin" denince önce `pg_policies` ve tablo izinlerine bak.
+- **Kaydı korumak**: `subeler` ve `ogrenciler` silinince onlarca tablo `cascade` ile gider. Silme isteyen yeni iş arşiv satırıyla çözülür (6.63).
 - plpgsql denemesinde `f() is not null and not exists(select …)` tek anlık görüntüyle çalışır, `f`'nin yazdığını görmez; çağrıyı ayrı satıra al.
 - **Tek liste**: öğretmen bilgisi site hesaplarından gelir; modül kendi öğretmen listesini tutmaz.
 
@@ -46,6 +51,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Storage, sunucu işlevleri ve tabloya doğrudan yazma yerelde denenmez. Bunu PR'da yaz.
 - **Realtime** `REALTIME=1` ile gerçek sunucudan denenir. Düzenekteki sahte personel anahtarını Realtime reddeder; kanal oturumsuz ayrı istemciyle açılırsa (`js/canli.js` `kanalAc`) çalışır.
 - Aynı yerel veritabanını kullanan iki deneme aynı anda koşarsa birbirini bozar (şube, ders satırı). Veriyi paylaşanları sırayla çalıştır.
+- Playwright'ın `evaluate`'i tarayıcıda kullanıcı dokunması sayılır: ses izni gibi "dokunulmadı" durumu ancak `console` ile okunur (`scripts/ders-zili-tarayici.js`). `SES_IZNI=1` gerçek Chrome kuralını açar.
 - Tarayıcı denemesinde `document.hasFocus()` hep doğrudur; "başka pencereye geçti" durumu `hasFocus` ezilip `blur` gönderilerek denenir. `sendBeacon` ezilip yazdığı okunur.
 
 - Yerel sınıf programı (`yerel/`, 6.51) Windows sürümü burada Wine ile denenebilir: `apt-get install wine wine64`, sonra
@@ -56,6 +62,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
   mBot'ta ondalıklı `rastgele sayı` çalışmaz (kod tam sayıya yuvarlar, bekleme bir saniye uzar): `(35 ile 65) * 0.01` yaz. `/ 100` da olmaz, tam bölme 0 verir.
   Yükleme kipi ancak gerçek "Yükle" düğmesiyle seçilirse başlangıç bloğu gri kalmaz.
 - Öğrencinin dersi (`da_ogr_ozet`) `portfolyo.html` açılınca saklanır; öğrenci denemesinde önce o sayfaya git.
+
+- Ekran görüntüsü eki inmiyorsa geçici bir dalda (main'e girmez) resimler `tar cf - … | base64 -w 6000 | sed 's/^/@@/'` ile iş günlüğüne yazılır, `@@` satırları günlükten çözülür. Yalnız kendi akışını çalıştırınca bir buçuk dakikada gelir.
 
 ## Yayın
 

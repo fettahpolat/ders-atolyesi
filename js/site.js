@@ -573,6 +573,7 @@ var DA_IKON = {
   kup: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9',
   hedef: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
   talep: 'M4 4h16v10H4zM8 9l2.500 2.500L16 6.500M4 18h16M7 21h10',
+  dzil: 'M12 4a6 6 0 0 1 6 6v4l2 3H4l2-3v-4a6 6 0 0 1 6-6zM12 2v2M10 20a2 2 0 0 0 4 0M2.500 9A9 9 0 0 1 5 4M21.500 9A9 9 0 0 0 19 4',
   yenile: 'M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5',
   arsiv: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
   video: 'M3 6h12v12H3zM15 10l6-3v10l-6-3',
@@ -994,8 +995,10 @@ var DA_ZIL_ISTEK = [
   { kod: 'ortak', rpc: 'ogt_ortak_sayi', liste: 'ogt_ortak_istekler', n: 0, ad: 'Arkadaşla yapılan proje', alt: 'Öğrencilerin onay bekliyor', dis: 1, bag: 'talepler.html' },
   { kod: 'silme', rpc: 'ogt_silme_sayi', liste: 'ogt_silme_istekler', n: 0, ad: 'Ortak projeyi silme isteği', alt: 'Öğrencilerin izin bekliyor', dis: 1, bag: 'talepler.html' },
   { kod: 'kurum', rpc: 'kurum_istek_sayi', n: 0, ad: 'Kurum isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.kurum-istekleri#zumre' }, // 50
+  { kod: 'sube', rpc: 'sube_istek_sayi', n: 0, ad: 'Şube isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.sube-istekleri#zumre' }, // 70
   { kod: 'yarisma', n: 0, ad: 'Yaklaşan yarışma', alt: 'Son başvuru günü yakın', dis: 1, bag: 'yarisma-takvimi.html' }, // 6.37, daYarismaZil
-  { kod: 'yaristek', rpc: 'ogt_yarisma_istek_sayi', n: 0, ad: 'Yarışmaya katılma isteği', alt: 'Öğrencilerin yanıt bekliyor', dis: 1, bag: 'yarismalar.html#istekler' } // 6.52
+  { kod: 'yaristek', rpc: 'ogt_yarisma_istek_sayi', n: 0, ad: 'Yarışmaya katılma isteği', alt: 'Öğrencilerin yanıt bekliyor', dis: 1, bag: 'yarismalar.html#istekler' }, // 6.52
+  { kod: 'yardavet', rpc: 'ogt_yarisma_davet_sayi', n: 0, ad: 'Yarışma davetine yanıt', alt: 'Öğrencilerin yanıtladı', dis: 1, bag: 'yarismalar.html' } // 6.66
 ];
 /* Yaklaşan yarışmalar (6.37): günde bir kez katalog ve kişinin takip/gizle seçimi okunur, sonuç localStorage 'da_yr_zil' =
    {gun, kisi, l: [{k, ad, olay, t}], gor: ['kod|gün']} içinde durur. Takvimi açınca görülmüş sayılır, sayı düşer. */
@@ -1116,7 +1119,7 @@ function daYanCikis(kim) {
   if (kim === 'yerel') { fetch('/yerel/cik', { method: 'POST' }).then(function () { location.href = '/yerel/gir'; }); return; }
   if (kim === 'gorunum') { daGorunumKapat(); return; }
   if (kim === 'ogrenci') {
-    var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
+    var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); localStorage.removeItem('da_dzil'); } catch (e) {}
     var git = function () { location.href = daKok() + 'portfolyo.html'; };
     if (!daAcik() || !tok) { git(); return; }
     daSupa().then(function (sb) { return sb.rpc('ogr_cikis', { p_token: tok }); }).then(git, git);
@@ -1151,7 +1154,7 @@ function daOgrSureBak() {
   var tok = '', bas = 0, uyari = '';
   try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) { return; }
   if (!tok) { daOgrSureKapat(); return; }
-  daCanliYukle();
+  daCanliYukle(); daDersZiliYukle();
   if (!bas || bas > Date.now()) { bas = Date.now(); try { localStorage.setItem('da_ogr_bas', String(bas)); } catch (e) {} }
   var bitis = daOgrSureBitis(bas), kalan = bitis - Date.now();
   if (kalan <= 0) { daOgrSureDoldu(); return; }
@@ -1359,10 +1362,31 @@ function daCanliYukle() {
   daCanliDosya().then(function (c) { c[kim](kod); }, function () { DA_CANLI = ''; });
 }
 
+/* ---------- Ders ve teneffüs zili (71, docs/MIMARI.md 6.65) ----------
+   js/ders-zili.js yalnız gerekene yüklenir: girişli öğretmen, girişli öğrenci ve oturum süresi yeni dolmuş öğrencinin bilgisayarı.
+   Sayfa içindeki çerçevelerde çalışmaz, yoksa zil iki kez çalar. */
+function daDersZiliDosya() {
+  if (!DA._dz) DA._dz = new Promise(function (ok, no) {
+    /* ?v= eki site.js'ten alınır; build.py bu eki zil dosyalarından da hesaplar */
+    var sc = document.querySelector('script[src*="js/site.js"]'), kaynak = sc ? sc.src : daKok() + 'js/site.js';
+    var st = document.createElement('link'); st.rel = 'stylesheet'; st.href = kaynak.replace('js/site.js', 'css/ders-zili.css'); document.head.appendChild(st);
+    var el = document.createElement('script'); el.src = kaynak.replace('js/site.js', 'js/ders-zili.js');
+    el.onload = function () { window.daDersZili.basla(); ok(window.daDersZili); };
+    el.onerror = function () { DA._dz = null; el.remove(); st.remove(); no(new Error('Zil yüklenemedi')); };
+    document.head.appendChild(el);
+  });
+  return DA._dz;
+}
+function daDersZiliYukle() {
+  if (DA._dz || !daAcik() || window.self !== window.top || daGorunumAktif()) return;
+  var ogr = '', son = ''; try { ogr = localStorage.getItem('da_ogr_token') || ''; son = localStorage.getItem('da_dzil') || ''; } catch (e) { return; }
+  if (ogr || DA.hazir && (DA.ben ? daHerhangi(DA.gercek, ['sinif_yonet', 'ders_sec']) : /^\{"kim":"o/.test(son))) daDersZiliDosya().catch(function () {});
+}
+
 function initTeacherBar() {
   if (daIzle()) { document.body.classList.add('izle'); daCanliDosya().catch(function () {}); }
   else daOgrSureKur();
-  daCanliYukle();
+  daCanliYukle(); daDersZiliYukle();
   daDersKilidi();
   daYanCiz();
   var btn = document.getElementById('tbtn');
@@ -1384,7 +1408,7 @@ function initTeacherBar() {
     daYanCiz(); daYanSayGetir(); daZilZamanla(); daRollerGetir(); daKurumBaslat();
     paintTeacher(); paintStudentBar(); daGorunumSerit();
     document.dispatchEvent(new CustomEvent('dahazir'));
-    daCanliYukle();
+    daCanliYukle(); daDersZiliYukle();
   }, function () { DA.hazir = true; daGorunumBitir(); daYanCiz(); paintTeacher(); paintStudentBar(); daGorunumSerit(); });
 }
 
@@ -1672,9 +1696,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 function daProgramGetir(P) {
   if (!P || P._oniz || !daHerhangi(P, ['sinif_yonet', 'ders_sec'])) return Promise.resolve({});
   if (!DA._prog) DA._prog = daSupa().then(function (sb) { return sb.rpc('programim'); }).then(function (r) {
-    var m = {};
+    var m = {}; DA._progEk = []; // şubeye bağlanmamış ders satırları: paneldeki tatil listesi okur (6.67)
     (r.error || !r.data ? [] : r.data.gunler).forEach(function (g) { g.dersler.forEach(function (d) {
-      if (!d.sube_id) return;
+      if (!d.sube_id) { DA._progEk.push({ gun: g.gun, kurum_id: g.kurum_id, ad: d.ad, bas: d.bas.replace(':', '.'), bit: d.bit.replace(':', '.') }); return; }
       var x = m[d.sube_id], a = (d.bas + '–' + d.bit).replace(/:/g, '.');
       /* Aynı gündeki saatler virgülle, başka gün kendi adıyla yazılır; ikiden çok gün varsa saatler Ders programı sayfasında */
       if (!x) x = m[d.sube_id] = { gun: g.gun, bas: d.bas, g: [] };

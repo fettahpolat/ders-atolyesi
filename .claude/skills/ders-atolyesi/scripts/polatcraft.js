@@ -1,5 +1,6 @@
 // PolatCraft'ta öğretmen ile öğrenci aynı sınıf dünyasında (MIMARI 6.58). duman.js (yerel veritabanı) ve gercek.js (gerçek giriş) kullanır.
 // ogt, ogr: girişli iki sayfa · ad: öğrencinin adı · git(p, adres) · olmali(kosul, ad) · foto(p, ad) · kop(açık mı): verilirse öğrencinin interneti kesilir
+const { gir0 } = require('./polatcraft-ortak.js');
 module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   for (const p of [ogt, ogr]) { p.setDefaultTimeout(20000); await p.addInitScript(() => { window.DA_DENE = 1; if (origin !== 'null') localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1, gor: [2, 1, 4, 0] })); }); }
   const bekle = async (p, f, a, ms = 25000) => { for (const son = Date.now() + ms; Date.now() < son; await p.waitForTimeout(200)) if (await p.evaluate(f, a).catch(() => false)) return true; return false; };
@@ -13,8 +14,10 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   await ogt.click('[data-is=ac][data-dk="20"]');
   await gordu(ogt, ...yazi('Açık, 20 dakika kaldı'), 'öğretmen dünyayı açtı'); await foto(ogt, 'polatcraft-ogretmen-acik');
   await gordu(ogr, ...yazi('Sınıfının dünyası açık'), 'öğrencide giriş kendiliğinden çıktı'); await foto(ogr, 'polatcraft-ogrenci-acik');
-  await ogt.click('[data-is=ogt-gir]'); await ogr.click('[data-is=sinif][data-d="0"]');
-  await gordu(ogt, hazir, null, 'öğretmenin dünyası yüklendi', 60000); await gordu(ogr, hazir, null, 'öğrencinin dünyası yüklendi', 60000);
+  await ogt.click('[data-is=ogt-gir]'); await gir0(ogr, 'sinif');
+  await gordu(ogt, () => window.DA_PC && DA_PC.hazir && DA_PC.dunya === PC.KASABA, null, 'öğretmen kasabaya giriyor', 60000); await ogt.evaluate(() => DA_PC.dunyaAc(0)); await gordu(ogt, hazir, null, 'öğretmenin dünyası yüklendi', 60000); await gordu(ogr, hazir, null, 'öğrencinin dünyası yüklendi', 60000);
+  olmali(await ogr.evaluate(() => DA_PC.X.acik) && !await ogt.evaluate(() => DA_PC.X.acik), 'polatcraft: bloklar öğrencide sınırlı, öğretmende sınırsız başlıyor');
+  await ogt.click('.pc-dgm [data-p=kisi]'); await ogt.click('[data-is=kural][data-n="1"]'); await gordu(ogr, () => DA_PC.kural === 1 && !DA_PC.X.acik, null, 'öğretmen blokları sınırsız yapınca öğrencide de açılıyor'); await foto(ogt, 'polatcraft-kural'); await ogt.click('.pc-pan', { position: { x: 4, y: 4 } });
   await gordu(ogt, ad => Object.values(DA_PC.kisiler).some(k => k.ad === ad), ad, 'öğretmen öğrenciyi adıyla dünyada görüyor');
   await gordu(ogt, () => /2 kişi/.test(document.querySelector('.pc-bilgi').innerText), null, 'içerideki sayı doğru');
   // öğrenci yapar, öğretmen görür; öğretmen kırar, öğrenci görür
@@ -63,8 +66,16 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   await gordu(ogt, ([x, y, z]) => DA_PC.M.blok(x, y, z) !== 48, [24, y, 24], 'öğrencinin yaptığı geri alındı'); await gordu(ogr, ([x, y, z]) => DA_PC.M.blok(x, y, z) !== 48, [24, y, 24], 'geri alma öğrencide de görünüyor');
   olmali(await ogt.evaluate(blok, [26, y + 2, 24, 20]), 'polatcraft: geri alma öğretmenin bloğuna dokunmadı');
   // çıkıp yeniden girince dünya duruyor
-  await ogr.evaluate(() => DA_PC.cik()); await ogr.click('[data-is=sinif][data-d="0"]'); await gordu(ogr, hazir, null, 'öğrenci yeniden girdi', 60000);
+  await ogr.evaluate(() => DA_PC.cik()); await gir0(ogr, 'sinif'); await gordu(ogr, hazir, null, 'öğrenci yeniden girdi', 60000);
   await gordu(ogr, blok, [26, y + 2, 24, 20], 'yeniden girince yapılanlar duruyor');
+  // Çarşı Kasabası (6.58.4): arsa sahibinindir, çağrı başka dünyadan görünür, zırh ve eğilme öbür ekranda da görünür
+  await ogt.click('[data-is=kural][data-n="0"]'); await gordu(ogr, () => DA_PC.kural === 0 && DA_PC.X.acik, null, 'öğretmen blokları yeniden sınırlı yapıyor');
+  await ogr.evaluate(() => { DA_PC.dunyaAc(PC.KASABA); }); await gordu(ogr, hazir, null, 'öğrenci kasabada', 60000); await ogr.evaluate(() => { DA_PC.saatSabit = 300; DA_PC.panel('bulus'); }); await ogr.click('[data-is=c-al]'); await gordu(ogr, () => DA_PC.CR.benimki() > 0, null, 'öğrenci arsa alıyor'); const ars = await ogr.evaluate(() => PC.arsa(DA_PC.CR.benimki())); await foto(ogr, 'carsi-bulus');
+  await ogr.click('[data-is=isaret][data-n="7"]'); await gordu(ogt, () => !document.querySelector('.pc-cagri').hidden && /meydanda buluşalım/.test(document.querySelector('.pc-cagri').innerText), null, 'çağrı öbür dünyadaki öğretmene ulaşıyor'); for (const p of [ogr, ogt]) await p.click('.pc-pan', { position: { x: 4, y: 4 } }).catch(() => {}); await ogt.waitForTimeout(300); await foto(ogt, 'carsi-cagri'); await ogt.click('.pc-cagri [data-cg=git]'); await gordu(ogt, () => DA_PC.dunya === PC.KASABA && DA_PC.hazir && DA_PC.M.eksik === 0 && Math.hypot(DA_PC.P.x, DA_PC.P.z) < 14, null, 'Git düğmesi meydana götürüyor', 60000);
+  await ogr.evaluate(a => { DA_PC.git({ x: a.x + 7.5, y: 39.1, z: a.z + 9.5, yon: 0 }); }, ars); await ogr.waitForTimeout(1300); await ogr.evaluate(a => { DA_PC.koy([a.x + 5, 39, a.z + 5, 16, a.x + 6, 39, a.z + 5, 16]); }, ars); await ogt.evaluate(a => { DA_PC.saatSabit = 300; DA_PC.git({ x: a.x + 10.5, y: 39.1, z: a.z + 12.5, yon: 0.3 }); }, ars); await gordu(ogt, blok, [ars.x + 5, 39, ars.z + 5, 16], 'arsaya yapılan öğretmende');
+  await ogr.evaluate(() => { const O = DA_PC; O.X.ver(335, 1); O.X.ver(336, 1); O.X.MC().z = { 335: 1, 336: 1 }; O.P.yon = Math.PI; O.tusVer('in_', true); }); await gordu(ogt, () => Object.values(DA_PC.kisiler).some(k => { const v = PCKural.durumOku(k.durum); return v.egil && v.kask && v.yelek; }), null, 'eğilen, kasklı öğrenci öğretmende öyle görünüyor'); await ogt.evaluate(() => { const k = Object.values(DA_PC.kisiler).find(k => k.sy), P = DA_PC.P; P.x = k.sy.x + 1.2; P.z = k.sy.z + 3; P.yon = Math.atan2(P.x - k.sy.x, P.z - k.sy.z); P.egim = -0.2; }); await ogt.waitForTimeout(700); await foto(ogt, 'carsi-kask'); await ogr.evaluate(() => DA_PC.tusVer('in_', false));
+  await ogr.evaluate(() => { DA_PC.git({ x: 0, y: 39.1, z: 9 }); }); await ogr.waitForTimeout(1300); await ogr.evaluate(() => DA_PC.koy([-36, 38, 0, 0])); await ogr.waitForTimeout(2500); olmali(await ogt.evaluate(() => DA_PC.M.blok(-36, 38, 0) !== 0), 'polatcraft: çarşının yolunu öğrenci bozamıyor');
+  await ogt.click('.pc-dgm [data-p=kisi]');
   // kapatınca öğrenci dışarı alınır
   await ogt.click('[data-is=kapa]'); await ogt.click('[data-is=kapa]');
   await gordu(ogr, () => !document.querySelector('.pc-oyun') && /kapattı/.test(document.querySelector('#pc').innerText), null, 'öğretmen kapatınca öğrenci çıktı');

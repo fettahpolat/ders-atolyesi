@@ -154,6 +154,16 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     catch (e) { kusur.push('sohbet grubu yarım kaldı: ' + e.message.split('\n')[0]); }
     for (const x of [ku, da, di, o, z]) await x.context().close();
   }
+  // Şube isteği (6.63): öğretmen masaüstünde, sonra telefonda; zümre başkanı yanıtlar, silinen şube arşivden döner.
+  for (const [ekran, vp] of [['masa'], ['tel', TEL]]) {
+    const bek = (ok, ad) => { n++; if (!ok) kusur.push(ad + ' (' + ekran + ')'); }, [o, z, c] = [await ac(0, K + '03', vp), await ac(0, K + '08', vp), await ac(1, null)];
+    await z.addInitScript(() => { if (origin === 'null') return; const r = JSON.parse(localStorage.getItem('da_rol')); localStorage.setItem('da_rol', JSON.stringify(Object.assign(r, { kod: 'zumre', ad: 'Zümre başkanı' }))); });
+    for (const x of [o, z, c]) x.on('pageerror', e => kusur.push('şube isteği | sayfa hatası: ' + e.message));
+    try { await require('./sube-istek.js')({ ogt: o, baskan: z, ogr: c, baskanAd: 'Deneme Başkan', git: (q, y) => git(q, y, 2500), olmali: bek, foto, tas, ek: '-' + ekran }); }
+    catch (e) { kusur.push('şube isteği yarım kaldı: ' + e.message.split('\n')[0]); }
+    for (const x of [o, z, c]) await x.context().close();
+    const [e] = await sql(`delete from sube_arsivi; delete from sube_istekleri; delete from subeler where ad in ('Deneme 3','Deneme 4'); update subeler set ogretmen_id='${K}03' where id='${K}a1'`); if (e) kusur.push('şube isteği temizlenemedi: ' + e);
+  }
   // Öğrenci talepleri (6.54): kendi sayfasında; yalnız seçili kurumun öğrencileri, menüdeki sayı da öyle. Öğretmene ikinci kurum eklenir, en sonda çalışır.
   {
     const [e] = await sql(`set session_replication_role=replica;
@@ -333,7 +343,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
         for (let j = 0; j < 4 && await p.locator('[data-is="dipucu"]').count(); j++) await p.click('[data-is="dipucu"]');
         if (await p.locator('[data-is="dcoz"]').count()) await p.click('[data-is="dcoz"]');
         await p.click('[data-is="calistir"]'); await p.waitForFunction(() => daSahaDurum().ders.sonuc, null, { timeout: 60000 });
-        const r = await p.evaluate(() => daSahaDurum().ders); bek('ders ' + dersler[i], r.no === i + 1 && r.sonuc.tamam, r);
+        let r = await p.evaluate(() => daSahaDurum().ders); if (!r.sonuc.tamam) { await p.click('[data-is="calistir"]'); await p.waitForTimeout(400); await p.waitForFunction(() => daSahaDurum().ders.sonuc, null, { timeout: 60000 }); r = await p.evaluate(() => daSahaDurum().ders); } /* sapma rastgeledir: iki dersin çözümü yüzde 97 ile 99 tutar (400 denemede ölçüldü), olmazsa bir kez daha denenir */ bek('ders ' + dersler[i], r.no === i + 1 && r.sonuc.tamam, r);
         if (i === 6 || i === 12) await foto(p, 'ders-' + (i + 1) + '-' + ekran); bek('ders ' + dersler[i] + ' yana taşma', await tas(p) <= 1);
       }
       await p.click('[data-mod="calisma"]'); bek('derslerden çalışmaya dönüş', await p.evaluate(() => daSahaDurum().mod === 'calisma' && daSahaDurum().program.length > 0 && !document.querySelector('.sa-dk')) && await p.isVisible('#sa-cikis'));

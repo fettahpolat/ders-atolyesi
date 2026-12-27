@@ -63,6 +63,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ayarlar.js` | Supabase URL ve herkese açık anahtar (build üretir) |
 | `js/site.js` | Ortak: Supabase bağlantısı, oturum, yetki yardımcıları, "Bu haftam" |
 | `js/hesap.js` | Giriş/kayıt ekranı ve panel (sekmeler, onaylar, yetki atama) |
+| `js/yakin-tatil.js` | Panelde kaçıncı hafta ve yaklaşan tatillerin hesabı; ekranı `js/hesap.js` çizer (6.67) |
 | `js/mesaj.js` | Öğrenci mesajları sayfası (`mesajlar.html`): şube → öğrenci → sohbet (6.7); "Şubeye toplu mesaj" (6.14) |
 | `js/istek.js` | İstek ve öneri sayfası (`istek.html`): personel ve öğrenci gönderir, oneri_yonet yanıtlar (6.14) |
 | `js/ekip.js` | Ekip mesajları (`ekip.html`): personel ↔ personel yazışma ve toplu mesaj (6.14) |
@@ -162,6 +163,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/67_polatcraft_esya.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft'a kapı, sandık ve ev eşyası (6.58.1): `pc_sandik`, `ogr_pc_sandik`, `ogt_pc_sandik`, `pc_sandik_is`, `pc_esya_olur`, `pc_kap_mi`, `pc_cevrilir`, `pc_oku`, `pc_hepsi_cevrilir`; 65'in `pc_blok_olur`, `pc_yaz`, `pc_es` işlevlerini aynı imzayla yeniler. 66'dan sonra. Canlıya alırken önce SQL, sonra site |
 | `supabase/68_islem_algoritma_atolyesi.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Panelden açılan boş `ozelislemvealgoritmaatol` dersine 2 bölüm, 32 konu, öğretmen notları (6.61). Tablo ve işlev eklemez; derste konu varsa dokunmaz; ders taslak kalır |
 | `supabase/69_polatcraft_ozellik.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft'a tarla, düzenek, ray, asansör, tablo ve macera eşyası (6.58.2): 65 ve 67'nin `pc_blok_olur`, `pc_esya_olur`, `pc_cevrilir`, `pc_hepsi_cevrilir`, `pc_gir` işlevlerini aynı imzayla yeniler. Yeni tablo yok. 67'den sonra. Canlıya alırken önce SQL, sonra site |
+| `supabase/70_sube_istekleri.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğretmenin şube açma ve silme isteği, zümre başkanının kararı, şube arşivi (6.63): `sube_istekleri`, `sube_arsivi`, 16 yeni işlev, 7 işlevde arşiv koşulu; `subeler`'e doğrudan ekleme ve silme izni kalktı. Canlı kontrol: 23 işlevin gövdesi yereldekiyle aynı (md5); 13 şube, 180 öğrenci, 15 yoklama ve şubelerin özeti aynen; geri alınan denemede istek, karar, arşiv ve geri alma çalıştı |
+| `supabase/71_ders_zili.sql` | **Canlıda (2026-12-27).** Ders ve teneffüs zili (6.65): `zil_ayar`, `zil_ders` (yalnız RPC); `ders_zilim`, `ders_zili_kaydet`, `ders_zili_ders` (öğretmen), `ogr_zil` (öğrenci jetonuyla). 56 ve 20'den sonra çalışır |
+| `supabase/72_yarisma_davet.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Yarışmada birden çok takım, dışarıdan öğrenci, davet (6.66): `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri`, `yarisma_davetleri` (yalnız RPC), 10 yeni RPC; 61'in `yarisma_ogrenci_bilgisi`'ne `davetler` eklenir. 51, 52, 61'den sonra; 61 yeniden çalışırsa ardından bu da |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -184,6 +188,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `js/satranc.js`, `css/satranc.css` | Satranç sayfası (`satranc.html`): kural motoru `daSatranc`, iki ekranda canlı oyun, aynı ekranda iki kişi, öğretmenin izlemesi (6.44) |
 | `js/canli.js`, `css/canli.css` | Canlı ders: öğrencinin ekranını kaplayan ders ve öğretmenin tahta sayfasındaki paneli; `site.js` gerekince yükler (6.47) |
+| `js/ders-zili.js`, `css/ders-zili.css` | Ders ve teneffüs zili: sesler, geri sayım kartı, tahta düğmesi, `program.html`'deki ayar bölümü; `site.js` gerekene yükler (6.65) |
 | `yerel/` | Yerel sınıf programı (Go): siteyi öğretmenin bilgisayarından internetsiz dağıtır, GitHub'dan günceller (6.51). Siteye girmez |
 | `js/saha-motor.js`, `js/saha.js`, `css/saha.css` | Görev Sahası (`gorev-sahasi.html`): robot, saha ve puan motoru `daSaha` (ekransız, Node'da da çalışır); ekran, bloklar, maç, düzen (6.56) |
 | `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, `css/orman.css` | Yağmur Ormanı (`yagmur-ormani.html`): dört rollü saha motoru `daOrman`, Python benzeri dil `daOrmanDil` (ikisi de Node'da çalışır); ekran ve bloklar; başvuru ve hazırlık rehberi (6.59) |
@@ -274,7 +279,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
   masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
   208 görevi ve Kod Tuvali'nin 50 haftalık görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61, 6.64), PolatCraft da çizimi ağır olduğu için ayrı
-  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
+  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); paneldeki hafta ve tatiller `deneme` işinin sonunda (6.67); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
 - **Gerçek giriş** (`girisli` işi, `scripts/gercek.sh`, `gercek.sql`, `gercek.js`): GitHub makinesinde sitenin tek
@@ -420,7 +425,8 @@ kurum_gor ve kurum_yonet eklendi).
   "Çıkar": ders kaydı yoksa silinir, varsa pasife alınır (geçmiş kaybolmaz).
   17'deki `sube_ata` RPC'si duruyor ama sayfalar artık kullanmıyor.
 - Sınıflarım'daki "Yeni şube aç" kurum yetkilisini Şubeler'e, öğretmeni
-  Derslerim'e yönlendirir; öğretmen kendi kendine şube açmaz.
+  Derslerim'e yönlendirir. 70 ile öğretmen Derslerim'den şube açma ve silme
+  **isteği** gönderir, zümre başkanı onaylar (6.63); onaysız açamaz, silemez.
 
 ### 4.3 Kurallar
 
@@ -452,6 +458,10 @@ kurum_gor ve kurum_yonet eklendi).
 | `kurumlar` | Bilgi evi / kurum: `ad` (benzersiz), `aktif`; şubesiz ise `kurum_sil` ile kalıcı silinebilir (12) |
 | `kurum_uyeleri` | kurum × kişi × görev (`ogretmen` / `yonetici`) |
 | `kurum_istekleri` | öğretmenin seçtiği, onay bekleyen ya da reddedilen kurumlar (50) |
+| `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri` | Sitede hesabı olmayan yarışma öğrencisi (72): ad soyad, okul sınıfı, isteğe bağlı doğum tarihi ve okul, ekleyen; ve takımı. Telefon, adres, kimlik sütunu yoktur. Yalnız RPC |
+| `yarisma_davetleri` | Yarışma daveti (72): yarışma, takım (boş olabilir), öğrenci ya da dış öğrenci, durum bekliyor/kabul/red/geri, not, davet eden. Yalnız RPC |
+| `sube_istekleri` | Öğretmenin şube açma (`ekle`) ve silme (`sil`) isteği (70): kurum, ders, şube, ad, gün, not, durum bekliyor/onaylandi/reddedildi/vazgecildi, red nedeni, karar veren (öğretmene dönmez). Yalnız RPC |
+| `sube_arsivi` | Arşivdeki şubeler (70): şube (tekil), eski öğretmeni, programdaki dersleri, zaman, kim. Satırı olan şube hiçbir listede görünmez, değiştirilemez, silinemez. Yalnız RPC |
 | `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
 | `ogrenciler` | Veli KVKK onaylı öğrenci kaydı: kısa kod (`etiket`: Ö01), `ad_soyad`, `gorunen_ad`, `dogum_tarihi`, `veli_telefon`, `onceki_bilgiler`, `yarismalar` ve 4 haneli `pin` (09–10; `anon` erişemez) |
 | `ogrenci_hesaplari` | Öğrencinin kayıtlı Scratch (kullanıcı adı, şifre) ve Tinkercad (sınıf kodu, takma ad, e-posta, şifre) bilgileri; `anon` doğrudan okuyamaz, yalnızca öğrenci token RPC'leri (`ogr_profil`, `ogr_hesap_kaydet`) ve şube öğretmeni erişir (12) |
@@ -573,6 +583,20 @@ kurum yöneticisini de kapsar.
 - `sube_ata(p_sube, p_ogretmen, p_ders, p_baslangic, p_ders_gunu)`.
 - `kurum_sube_sil(p_sube)`: yalnız boş şube.
 
+71 ile gelenler (6.65): öğretmen `ders_zilim()`, `ders_zili_kaydet(p_acik, p_ogrenci, p_soyle, p_giris, p_cikis, p_seviye)`, `ders_zili_ders(p_ders, p_acik, p_aralar)`;
+öğrenci (`anon`, jetonla) `ogr_zil(p_token)`: jeton geçersizse `null`, zil kapalıysa boş liste.
+
+72 ile gelenler (6.66): öğretmen `ogt_yarisma_ek()`, `ogt_yarisma_takim_kur(p_yarisma, p_adlar, p_kopya)`, `ogt_yarisma_dis_yaz(p_id, p_ad, p_sinif, p_dogum, p_okul)`,
+`ogt_yarisma_dis_sil(p_id)`, `ogt_yarisma_dis_takim(p_takim, p_dis, p_ekle)`, `ogt_yarisma_davet(p_yarisma, p_takim, p_ogrenciler, p_dis, p_not)`, `ogt_yarisma_davet_degis(p_id, p_durum)`,
+`ogt_yarisma_davet_sayi()`, `ogt_yarisma_davet_gordum()`; öğrenci (`anon`, jetonla) `ogr_yarisma_davet_yanit(p_token, p_id, p_kabul, p_aile)`.
+
+70 ile gelenler (6.63):
+
+- Öğretmen: `sube_isteklerim()`, `sube_ekle_iste(p_kurum, p_ders, p_ad, p_ders_gunu, p_aciklama)`, `sube_sil_iste(p_sube, p_aciklama)`
+  (döner: `durum` bekliyor ya da onaylandi), `sube_istek_vazgec(p_istek)`.
+- Zümre başkanı: `sube_istek_sayi()` (yetkisi olmayana 0), `sube_istekleri_bekleyen()`, `sube_istek_karar(p_istek, p_onay, p_neden)`,
+  `sube_arsiv_listesi(p_kurum)`, `sube_geri_al(p_sube)`.
+
 25 ile gelenler (6.17, canlıda):
 
 - Öğrenci (`anon, authenticated`, jetonla): `ogr_anlama(p_token, p_kod)` (bir konudaki kendi durumları),
@@ -628,6 +652,9 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 - Katalog: herkes okur, yazma `katalog_duzenle` ya da tam yetki.
 - Şube ve altı: sahibi kendi yetkisiyle yazar (sinif_yonet, yoklama_al,
   kazanim_gir); okuma sahibine, zümresinde `zumre_gor`a ve `tum_gor`a açık.
+- Şube açma ve silme (70): `subeler` tablosuna kimse doğrudan satır ekleyemez, silemez (ekleme ve silme izni ile
+  `sube_ekle`, `sube_sil` kuralları kalktı); yalnız RPC. Arşivdeki şube `sube_oku` ve `sube_kurum_oku`'dan düşer,
+  `subeyi_gorur_mu` ve `subeyi_kurar_mi` onun için hayır der. 05 ya da 07 yeniden çalışırsa ardından 70 çalışır.
 - Kurum: aktif herkes kurum adlarını okur. Üyelik: kendi satırı,
   kurumu gören, kurum_yonet, uye_onayla. Şube eklerken/düzenlerken öğretmen
   o kurumun öğretmen üyesi olmalı.
@@ -670,7 +697,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -697,6 +724,8 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 dosyayla (`31_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
+
+72 canlıda (2026-12-27 06:15 UTC civarı, Fettah'ın onayıyla, "Canlıya al"). Kontrol: 15 işlevin gövdesi ve yetkisi yereldekiyle aynı (md5); uygulamadan önce `yarisma_ogrenci_bilgisi` 61'deki ile aynıydı; üç tabloya anon ve authenticated doğrudan erişemez, RLS açık; 180 öğrenci, 13 şube aynen. Geri alınan denemede öğretmen iki takım kurdu, iki öğrenci ve bir dış öğrenci davet etti, öğrenci jetonuyla kabul edip takıma girdi, takım başka yarışmaya getirildi; deneme verisi kalmadı.
 
 63 canlıda (2026-12-26 14:00 UTC civarı, Fettah'ın onayıyla, "Grupları canlıya al"). Kontrol: 21 işlevin gövdesi ve yetkisi yereldekiyle aynı (md5); üç tabloya anon ve authenticated doğrudan erişemez, RLS açık; 180 öğrenci, 11 şube, 728 arkadaş mesajı, 242 öğretmen mesajı aynen. Geri alınan denemede davetli ve üye olmayan öğrenci grubu okuyamadı, başka şubenin öğrencisine boş liste geldi, öğretmen grubu ve yalnız bildirilen mesajı gördü, grubu kapattı; deneme verisi kalmadı.
 
@@ -2261,7 +2290,7 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - **Durum** elle yazılmaz, tarihten hesaplanır (`yrDurum`); `durum` alanı yalnız tarihi olmayan satırda kullanılır. Kaydı biten yarışmada "Gelecek sezon" yazar.
 - `boy` ([en az, en çok] kişi) yalnız kuralı bilinen yarışmada vardır; "Takım kur" bunu takım boyuna yazar.
 - **Sayfa** (`yarisma-takvimi.html?g=yaklasan|ay|hepsi`, `?k=<kod>`): yaklaşanlar, ay görünümü, bütün yarışmalar; süzgeçler; tek yarışma sayfası.
-  "Takım kur" Yarışmalar'da (6.36) `katalog_kod` bağlı kayıt açar.
+  "Takım kur" Yarışmalar'da (6.36) `katalog_kod` bağlı kayıt açar; takımlar aynı sayfada tek seferde kurulur (6.66).
 - **Bildirim**: zilde "Yaklaşan yarışma". `evet`/`sart` olanların son başvurusu, takip edilenlerin bütün günleri `YR_UYARI_GUN` (21) gün kala düşer; gizlenen düşmez.
   Günde bir kez hesaplanır (localStorage `da_yr_zil`), takvim açılınca görülmüş sayılır.
 - 52 canlı değilse takvim ve bildirim çalışır; takip, gizleme ve takım düğmeleri çıkmaz. Öğrenci bu sayfayı görmez, ama katalog dosyası herkese açıktır.
@@ -2695,7 +2724,8 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 Çizimler, adlar ve kurallar yine bizimdir; başka oyundan doku, ses, karakter ya da metin alınmaz.
 
 - **`js/pc-macera.js`** iki parçadır: `PCKural` (tarif, düşen eşya, düzenek hesabı, hava, alışveriş; sayfasız, Node'da denenir) ve `PCMacera(A)` (oyuna bağlanan işler).
-  Sunucuya **yeni istek yoktur**: blok değişikliği eski eşleşmeyle gider; taşıt ve evcil hayvan `p_yol`'un ilk örneğine eklenen iki sayıdır (`durumYaz`, havai fişek).
+  Sunucuya **yeni istek yoktur**: blok değişikliği eski eşleşmeyle gider; taşıt ve evcil hayvan `p_yol`'un ilk örneğine eklenen iki sayıdır (`durumYaz`, havai fişek). Havai fişek
+  2,6 saniye yinelenir, alan bir kez oynatır; yoksa iki eş arasında kaybolabiliyordu.
 - **Bloklar 212-249**: tarla, üç ekin (üçer boy), fidan, ray, kablo, kol, düğme, basma levhası, düzenek lambası, VE, DEĞİL, fişek kutusu, asansör, iki tablo, kamp ateşi, çalışma masası.
   **250-254 boş, 255 kullanılamaz** (doğal hal). Yer azaldı: yeni blok gerçekten gerekliyse eklenir. Dünya üretimi değişmedi (`polatcraft-kural.js` özetle denetler).
 - **Tarla**: çapa toprağı tarla yapar, tohum ekilir, sulama kabı her seferinde bir boy büyütür (saat tutulmaz, sunucu işi yok). Olgun ekin sağ tıkla toplanır, başa döner. Fidan sulanınca ağaç olur.
@@ -2715,7 +2745,7 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 
 #### 6.58.3 Haftanın görevi (`js/pc-gorev.js`, 2026-12-26)
 
-İstek (Fettah): "serbest mod olsa işte normal bide ilgili hafta konusu olacak şekilde görevli adım adım". **Durum: hazır, canlıya alınması Fettah'ın onayını bekliyor.** SQL yok.
+İstek (Fettah): "serbest mod olsa işte normal bide ilgili hafta konusu olacak şekilde görevli adım adım". **Durum: canlıda** (Fettah "Görevleri canlıya al", 2026-12-27). SQL yok.
 
 - **Serbest oyun değişmedi.** Görev istenince başlar, istenince bırakılır; kaldığı adımdan sürer. Not, süre, sıralama yok; ilerleme tarayıcıda (`da_pc_grv_<anahtar>`, çantayla aynı anahtar), öğretmen görmez.
 - **38 görev, 178 adım** (`PCGorevK.G`). Her görevde `konu: [[ders kodu, oturum no, …]]`: 6 dersin 188 haftasından 111'i bağlı. Siber zorbalık, sunum hazırlama gibi oyuna uymayan haftaya
@@ -2794,9 +2824,31 @@ Fettah "Coding Canvas uygulamasını birebir ekle" dedi; birebir kopya konamayac
 - **Saklama**: `localStorage.da_tuval` (en çok 60 tuval, biten projeler, seçilen ders ve hafta) ve `.kodtuvali.json` dosyası. Açılan dosyada yalnız `kt_` blokları kabul edilir. Öğretmen öğrencinin sonucunu **görmez** (açık iş).
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/tuval.js` motoru, çeviriyi ve 12 çözümü; `duman.js` içinden `tuval-ekran.js` projeleri gerçek düğme, sürükleme ve kumandayla iki ekranda dener.
 
+### 6.63 Öğretmenin şube isteği ve şube arşivi (70, `js/plan.js`, `js/hesap.js`, `js/subeler.js`, 2026-12-26)
+
+Fettah'ın isteği: şube ekleme ve silmeyi öğretmen yapabilsin, onayı zümre başkanına düşsün.
+
+- **Öğretmen** (Derslerim, seçili kurum): "Yeni şube aç" (ders, ad, gün, not) ve "Şube sil" (şube, neden) istek gönderir; "Şube isteklerim"de
+  durumu, red nedenini görür, bekleyeni geri çeker (kararlar 60 gün durur). Yalnız öğretmeni olduğu kurum, onaylı dersi ve kendi şubesi. Boş şubeyi
+  alma ve bırakma (19) onaysız kalır: ikisi de şube açıp silmez.
+- **Kime düşer** (`sube_onaylar_mi`): dersin zümresinde `sube_yonet` yetkisi olan kişi ya da tam yetkili. Kurum yöneticisi ve başka zümrenin başkanı
+  karar veremez. Zümre başkanı kuruma değil zümreye bağlıdır; kurumda üyeliği olmasa da istek ona düşer. Zümrenin başkanı yoksa tam yetkili yanıtlar.
+- **Öğretmen aynı zamanda karar verecek kişiyse** istek açılmaz, iş hemen yapılır; silmeden önce öğrenci sayısı yine sorulur.
+- **Onay**: Panel › Onaylar › Şube istekleri; "Dikkat edilecekler" ve zil sayısında da görünür. Silmede öğrenci, ders kaydı ve proje sayısı yazar. Koşullar
+  onay anında yeniden denetlenir (`sube_istek_engeli`): öğretmen kurumdan ya da dersten çıktıysa istek yalnız reddedilir.
+- **Kararı verenin adı** öğretmene hiçbir yoldan dönmez; ekranda yalnız "zümre başkanı" yazar (4.3).
+- **Silmek = arşive kaldırmak**: `subeler` satırı ve ona bağlı hiçbir kayıt silinmez. Öğretmeni boşalır, `sube_arsivi`'ne satır düşer. Şube bütün
+  listelerden, raporlardan ve öğretmenden kalkar; sınıf kodu bulunmaz, PIN ile girilmez, açık öğrenci oturumu çalışmaz (`ogr_token_bul`).
+  Tetikleyici `sube_arsiv_koru` arşivdeki şubenin değişmesini ve kalıcı silinmesini engeller.
+- **Geri alma**: Şubeler sayfasında kurumun altındaki "Arşivdeki şubeler" (karar verebilen kişi). Şube eski öğretmenine, programındaki yerine döner; öğrenciler
+  aynı kod ve PIN ile girer. Öğretmen artık o dersi o kurumda vermiyorsa şube boş açılır.
+- **Kapanan açık**: 04, 05 ve 07'den kalan kurallarla öğretmen `subeler`e doğrudan satır ekleyebiliyor, kendi şubesini bütün öğrenci kayıtlarıyla
+  silebiliyordu (ekranda düğmesi yoktu). 70 bu izni kaldırır. Boş şubeyi yetkilinin kalıcı silmesi (`kurum_sube_sil`, 17) sürer.
+- **Deneme**: `scripts/sube-istek.sql` (67 izin ve kural denetimi, geri alınır), `scripts/sube-istek.js` (öğretmen, başkan, öğrenci ekranda; `duman.js` ve `gercek.js`).
+
 ### 6.64 Haftanın görevi: oyunda dersin konusuna uygun adım adım görev (`js/hafta-konu.js`, `js/hafta-dizin.js`, `js/tuval-hafta.js`, 2026-12-26)
 
-Fettah: "ilgili haftanın konusu ile ilgili görev verilse, serbest mod da olsa". İki oyunda istedi (Kod Tuvali burada, PolatCraft kendi bölümünde). Serbest mod hiçbir yerde kalkmaz.
+Fettah: "ilgili haftanın konusu ile ilgili görev verilse, serbest mod da olsa". İki oyunda istedi (Kod Tuvali burada, PolatCraft 6.58.3'te). Serbest mod hiçbir yerde kalkmaz.
 
 - **Konuyu bulmak** (`daHaftaKonum()`, ortak parça): `{ders, dersAd, no, kod, baslik, tatil, eski}` ya da `null`. Yalnız portfolyonun yazdığı `da_ogr_ozet.hafta`'yı (6.38) ya da öğretmenin açtığı öğrenci görünümünü okur, **sunucuya gitmez**; oyunu açmak öğrenciyi "bugün girdi" yapmaz. Özet geçen haftadansa `eski: true` gelir, ekran "Portfolyom'u bir kez aç" der. `js/site.js`'ten sonra yüklenir, başka şeye bağlı değildir. Yeni oyun: betiği ekle, `ders` ve `no` ile kendi görev tablona bak.
 - **Başlık listesi** (`DA_HAFTA`): `[{kod, ad, h: [oturum başlıkları]}]`; katalog ve `kaynak/etkinlik/` müfredatından üretilir. Oturum adı ya da sırası değişince `python3 kaynak/hafta_dizin.py` çalıştır ve `HAFTA` tablosunu gözden geçir.
@@ -2805,6 +2857,72 @@ Fettah: "ilgili haftanın konusu ile ilgili görev verilse, serbest mod da olsa"
 - **Ekran**: üstte "Bu haftanın görevi / Serbest mod". Öğrencide görev bitene kadar kendiliğinden açılır ve ders seçtirilmez. Girişsiz kişi ve öğretmen dersi ve konuyu seçer; bağlantı `kod-tuvali.html?ders=<kod>&hafta=<no>`. Parçasız görevlerde (takas, sıralama) değişkenler masada kutu olarak çizilir.
 - **Sınır**: görevin bittiği yalnız öğrencinin tarayıcısında durur, öğretmen görmez; not değildir.
 - **Deneme**: `tuval.js` her çözümü ve hafta tablosunu Node'da, `tuval-hafta-ekran.js` 50 görevi iki ekranda gerçek düğme ve sürüklemeyle dener (PR'da `atolye` işinin ikinci kolu).
+
+### 6.65 Ders ve teneffüs zili (71, `js/ders-zili.js`, `css/ders-zili.css`, 2026-12-27)
+
+Bildirim ziliyle (`daZil…`, mesaj sayısı) ilgisi yoktur; bu özelliğin adları `daDersZili`, `dz-`, `da_dz`'dir.
+
+- **Saat nereden**: ders programından (6.41). Program satırı bir dersliktir ama bir saatten uzun olabilir (125 dakikalık blok gibi).
+  Dersin başı giriş zili, sonu çıkış zilidir. **Teneffüs iki yolla bulunur**: aynı kurumda sıradaki ders en çok 30 dakika sonraysa aradaki boşluk
+  (kendiliğinden); uzun dersin içindeki teneffüsü öğretmen saatiyle yazar (`zil_ders.aralar`, en çok 4). Boşluk daha uzunsa "Ders bitti" denir.
+- **Takvim**: `zil_gunluk` tatil, şube iptali ve telafi gününü `takvim_durumu` (5.5) ile aynı kuralla uygular; o gün zil çalmaz, ayarda nedeni yazar.
+- **Öğretmen ayarı** (`program.html#zil`, öğretmen rolünde): zil açık/kapalı (başta kapalı), ders ders açma/kapama, iki ayrı ses, ses yüksekliği,
+  öğrencide çalsın mı, "Teneffüs" diye seslensin mi. Hesapta durur, her bilgisayarda geçerlidir. "Bugün bu bilgisayarda sustur" yalnız o tarayıcıdadır
+  ve ertesi gün kalkar.
+- **Çalan yer**: girişli her sayfa ve tahta sunumu (alt çubukta "Zil" düğmesi: bugünün zilleri, susturma, deneme). Hangi rol seçili olursa olsun kişinin
+  kendi dersleri çalar. Çerçeve içindeki sayfalarda, öğrenci görünümünde (6.13) ve yerel sınıfta (6.51) çalışmaz.
+- **Öğrenci**: `ogr_zil(jeton)` yalnız kendi şubesinin o günkü saatlerini, sesleri ve teneffüsün bitişini verir; öğretmen adı, başka sınıf dönmez. Ekranda
+  "Teneffüs" kartı ve geri sayım çıkar; kapatınca sayaç köşede kalır, sonradan açılan sayfada da görünür. Oturum süresi (6.19) ders bitmeden dolarsa o gün için
+  bilinen ziller çalmayı sürdürür; öğrenci **kendisi çıkarsa** `da_dzil` silinir ve susar.
+- **Sunucu saati (Fettah'ın isteği)**: zil anları sunucudan mutlak zaman damgası olarak gelir (milisaniye); `simdi` ile bilgisayarın saati arasındaki fark
+  her hesaba katılır, saat dilimi hiç kullanılmaz. Sayfa açıkken saat değişirse ya da bilgisayar uykudan kalkarsa `Date` ile `performance.now` ayrışır ve
+  sunucuya yeniden sorulur; cevap gelene kadar zil çalmaz. Zilden bir iki dakika önce de sorulur (öğretmen son anda kapattıysa bilinsin). Bir dakikadan
+  fazla geçmiş zil hiç çalmaz.
+- **Tarayıcı ses izni**: sayfaya bir kez dokunulmadan ses çıkmaz (tarayıcı kuralı). İzin yokken köşede "Sesi açmak için dokun" yazar, kart yine çıkar.
+- **Arka plan**: gizli sekmede zamanlayıcı dakikada bire düşer; bu yüzden saniye vuruşu Worker'dan gelir (yalnız o gün zil kaldıysa çalışır). Uyuyan bilgisayarda çalmaz.
+- **Birkaç sekme**: `navigator.locks` ve `da_dz_son` ile yalnız biri çalar; önce sesi açık olan ve görünen sekme. Kart görünen her sekmede çıkar.
+- **Sesler**: `SES` listesi kodla üretilir, ses dosyası yoktur; ezgiler telif süresi dolmuş eserlerdir. **Kendi müziği** siteye yüklenmez (depo sınırı ve telif):
+  dosya o tarayıcıda durur (IndexedDB, en çok 15 MB, ilk 20 saniye). Dosyası olmayan bilgisayarda ve öğrencide yerine klasik zil çalar.
+- **Seslenme**: `speechSynthesis`, yalnız Türkçe ses yüklüyse; yoksa sessiz geçer.
+- 71 canlı değilse ayar bölümü çıkmaz, sayfalar eskisi gibi çalışır.
+- **Deneme**: `scripts/ders-zili.sql` (izin, saat, takvim), `scripts/ders-zili-tarayici.js` (PR'da ayrı `zil` işi: gerçek saatle, saati ve saat dilimi bozuk bilgisayarla).
+
+### 6.66 Yarışmada birden çok takım, dışarıdan öğrenci ve davet (72, `js/yarisma.js`, `js/yarisma-takvim.js`, `js/yarismalarim.js`, 2026-12-27)
+
+Fettah: "yarışma takviminde yarışmalarda birden çok takım seçmemi ve kurmamı sağla, şubelerde olmayan öğrenci eklememe izin ver, seçtiğim öğrencileri davet etmeme izin ver".
+
+- **Takım kurma** (`yrKurForm`, `yrKur`; takvimdeki yarışma sayfası ve `yarismalar.html` ortak kullanır): bir yarışmaya tek seferde birden çok takım adı yazılır.
+  Kişinin yönettiği başka yarışmadaki takım da seçilir; öğrencileriyle **kopyalanır**, eski yarışmadaki takım durur. Bu yarışmada zaten takımı olan öğrenci
+  kopyalanmaz, sayısı söylenir. Aynı kişinin aynı yarışmada iki takımı aynı adı taşıyamaz. Takvimdeki yarışmanın kaydı yoksa ilk takım ya da davette açılır.
+- **Dışarıdan öğrenci**: hiçbir şubede olmayan, sitede hesabı ve PIN'i olmayan öğrenci. Ad soyad ve okul sınıfı; istenirse doğum tarihi (yaş koşulu için) ve okulu.
+  **Telefon, adres, kimlik numarası, veli adı tutulmaz**; ada ve okul kutusuna numara yazılırsa sunucu reddeder. Kaydı yalnız **ekleyen ve tam yetkili**
+  görür, düzeltir, siler; zümre başkanı (tam yetkisi yoksa), aynı takımda öğrencisi olan öğretmen, öğrenci ve ziyaretçi göremez. Silinince takımlardan ve davetlerden
+  de çıkar. Ekleyenin hesabı silinirse kaydı da silinir. Kendiliğinden silinmez: `yarismalar.html` altındaki "Dışarıdan eklenen öğrenciler" bölümünden silinir.
+- **Başka öğretmenin öğrencisi**: öğretmen rolünde seçicide yalnız kendi şubeleri çıkar. Yetkisi daha geniş olan kişide (zümre başkanı gibi) "Başka öğretmenlerin
+  şubelerindeki … öğrenciyi de göster" kutusu vardır. İzin genişlemedi: 51'deki kural (`yarisma_ogrencim_mi`) aynen; düz öğretmende kutu çıkmaz.
+- **Davet**: seçilen öğrenciler bir takıma ya da takım sonra belli olmak üzere davet edilir, not yazılabilir.
+  Sitedeki öğrenci daveti portfolyosundaki kartta ve Yarışmalar sayfasında görür, "Katılmak istiyorum" deyince seçilen takıma girer. Takım dolduysa ya da
+  belli değilse kabul yazılır, öğretmen listeden takımını seçer. Mesaj, şubenin öğretmeni ya da tam yetkili davet edince ayrıca gider (6.52 ile aynı kural).
+  Yanıt davet edenin zilinde "Yarışma davetine yanıt" olur, sayfa açılınca görülmüş sayılır.
+- **Katılma isteğiyle bağı** (6.52): öğrenci o yarışmaya zaten istek göndermişse davet beklemez, isteği kabul edilir ve takıma girer (isteği yanıtlama yetkisi olan
+  davet ederse). Davetliyken istek formu yerine davet çıkar. "Olmaz" denmiş öğrenci yeniden davet edilebilir. Yaşı uymayan ya da öğretmenin gizlediği yarışma da davetle görünür.
+- **Dışarıdaki öğrenciye site hiçbir şey göndermez**: velisine öğretmenin kendisinin göndereceği "Davet yazısı" çıkar (kopyalanır); yanıtı öğretmen işaretler.
+- Tamamlanmış yarışmaya davet olmaz, bekleyen davet öğrenciden kalkar. Modül `yarisma_istek` kapalıyken sitedeki öğrenci davet edilemez.
+- 72 canlı değilken: takımlar eski yoldan (tek tek satır) kurulur; dışarıdan öğrenci, davet, takım getirme ve zil satırı çıkmaz.
+- **Deneme**: `scripts/yarisma-davet.sql` (izin ve kurallar), `scripts/yarisma-davet.js` (gerçek girişle öğretmen ve öğrenci, `gercek.js` içinde).
+
+### 6.67 Panelde kaçıncı hafta ve yaklaşan tatiller (`js/yakin-tatil.js`, `js/hesap.js`, 2026-12-27)
+
+Fettah: "panelde akademik takvime göre aslında kaçıncı haftada olduğun yazsın, yakın tatil günlerini de göster, o gün hangi ders olmayacak bilgisi gösterilsin". SQL yok; `donemler`, `takvim_olaylari`, `takvim_durumu` (5.5) ve ders programı (6.41) zaten okunuyordu.
+
+- **İki ayrı sayı var, karıştırma.** *Eğitim yılının haftası* takvimdir: yılın başladığı hafta (pazartesi) 1'dir, tatil haftaları da sayılır; ders planındaki "Dönemin N. haftası" ile aynıdır (6.11). *Olması gereken oturum* şubenin planıdır: o şubenin tatile denk gelen dersleri çıkarılır (`plan_no`), bu yüzden şubeden şubeye değişir.
+- **Hafta satırı** (`haftaSatiri`): panelin "Merhaba" kartında, her rolde ve her bölümde. Hafta no, haftanın tarihleri, dönem (genel yarıyıl tatilinden), bugün ya da bu hafta tatilse adı, şimdiye kadarki tam tatil haftası (pazartesi–cuma). Yıl başlamadıysa başlangıç, bittiyse bitiş günü; eğitim yılı yoksa hiçbir şey. Yılın başlangıcı yanlışsa sayı da kayar: Akademik takvim › Eğitim yılı'ndan düzeltilir.
+- **Şube satırı** (`planSatiri`): "Takvime göre olması gereken: Oturum N (tatile gelen K ders sayılmadı) · 2 oturum geride". Öğretmenin "Bu haftam" tablosunda, zümre başkanı ve koordinatörün "Bu hafta", kurum yöneticisinin "Kurumum" tablosunda. Başlama tarihi yoksa bunu söyler ve öğretmene bağlantı verir.
+- **Yaklaşan tatiller** (`bolumTatil`): ilk bölümün üstünde kart; en yakın 3 tatil açık, gerisi "Sonraki tatiller"de. Tatil = `ders_yok` olan her olay (kar, kurum olayı da); arife gibi tatil türünde ama ders yapılan gün "Takvimde bu gün ders var görünüyor" diye yazar; karne günü ve telafi listeye girmez. Başka tatilin içinde kalan bayram ayrı satır olmaz ("içinde: Ramazan Bayramı"). Süren tatilde yalnız kalan günlerin dersleri sayılır.
+- **Hangi ders olmayacak**: `takvim_durumu` haftalarında o tarihte `tatil` olan şubeler; kural ekranda yeniden yazılmaz. Saat programdan (`daProgramGetir`); programdaki şubesiz satırlar `DA._progEk` ile eklenir. Programda olmayan şubenin saati yazmaz ve ders programına yönlendirilir.
+- **Kim ne görür**: öğretmen kendi şubelerini, sol menüdeki kuruma göre; seçili kurumda ders yoksa "Bu kurumda o gün dersin yok" ve varsa "Öbür kurumunda N ders yapılmayacak". Zümre başkanı, koordinatör ve şef gördükleri bütün şubeleri öğretmen adıyla; kurum yöneticisi kendi kurumunu. Tek şubenin iptali yalnız öğretmeninde çıkar. Yazılım geliştirici yalnız hafta satırını görür.
+- `<h2 data-ek>`: kart bölüm düğmesine adını vermez (`bolumBaslik`). Takvim modülü kapalıysa satır da kart da çıkmaz.
+- **Deneme**: `scripts/yakin-tatil.js` (hesap, Node) ve `scripts/yakin-tatil-ekran.js` (öğretmen ve zümre başkanı, iki ekran, boş durumlar; takvimi bugüne göre kurduğu için `deneme` işinde en son çalışır), `gercek.js` her rolde satırı arar.
 
 ## 7. Test yöntemi
 
@@ -2834,7 +2952,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 8. Açık işler
 
 - PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) da
-  canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Haftanın görevi (6.58.3) hazır, onay bekliyor. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
+  canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Haftanın görevi (6.58.3) canlıda. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
 
 - Görev Sahası (6.56): öğrencinin puanını öğretmene gösterme (SQL gerekir), kalan 7 görev, yapay zekâ setiyle yapılan yeni sürüm, gerçek akıllı tahtada ve gerçek robotla karşılaştırma yapılmadı.
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
@@ -2918,8 +3036,12 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-26** · PolatCraft'ta haftanın konusuna uygun adım adım görevler: 38 görev, serbest oyun yanında (Fettah'ın isteği; 6.58.3, `js/pc-gorev.js`, SQL yok; onay bekliyor).
+- **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).
+- **2026-12-27** · Yarışma takviminden tek seferde birden çok takım kurulur, başka yarışmadaki takım getirilir; hiçbir şubede olmayan öğrenci eklenir; seçilen öğrenciler davet edilir, öğrenci kendi sayfasında yanıtlar (Fettah'ın isteği; 6.66, `supabase/72_yarisma_davet.sql`; canlıda).
+- **2026-12-27** · Ders ve teneffüs zili: ders programına göre öğretmenin ve girişli öğrencinin bilgisayarında çalar, teneffüsün kalan süresini gösterir, sunucu saatiyle çalışır; öğretmen ders ders açıp kapatır, sesini seçer (Fettah'ın isteği; 6.65, `supabase/71_ders_zili.sql`; canlıda, Fettah "al", PR #73; canlı veritabanında geri alınan denemede çalıştı, gerçek girişle ve okul bilgisayarında denenmedi).
 - **2026-12-26** · Kod Tuvali'nde haftanın görevi: 50 adım adım görev, 6 dersin 102 haftası, serbest mod yanında; konuyu bulan parça başka oyunlarla ortak (Fettah'ın isteği; 6.64, SQL yok).
+- **2026-12-26** · PolatCraft'ta haftanın konusuna uygun adım adım görevler: 38 görev, serbest oyun yanında (Fettah'ın isteği; 6.58.3, `js/pc-gorev.js`, SQL yok; 2026-12-27'de canlıda).
+- **2026-12-26** · Öğretmen Derslerim'den şube açma ve silme isteği gönderir, zümre başkanı panelden onaylar ya da reddeder; silinen şube arşive kalkar, öğrenci kayıtları durur, geri alınabilir. Öğretmenin tabloya doğrudan ekleme ve silme izni kapandı (Fettah'ın isteği; 6.63, `supabase/70_sube_istekleri.sql`; canlıda).
 - **2026-12-26** · Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştıran serbest tuval, 12 proje, resmî Coding Canvas bağlantısı (Fettah'ın isteği; 6.62, SQL yok).
 - **2026-12-26** · İşlem ve Algoritma Atölyesi (2. ve 3. sınıf): 32 oturum ve bilgisayarda yapılan 64 etkinlik, tahta sunumu, öğretmen tablosu (Fettah'ın isteği; 6.61, `supabase/68_islem_algoritma_atolyesi.sql`, canlıda; ders taslak durur, yayına Fettah alır).
 - **2026-12-26** · Yağmur Ormanı: FLL'nin yapay zekâ setli programına sanal hazırlık; dört rol, 2,5 dakikalık maç, simge/kelime/Python kod, yapay zekâ atölyesi, başvuru rehberi (Fettah'ın isteği; 6.59, SQL yok). Yarışma takvimine Future Edition'ın iki kaydı eklendi (315 yarışma).
