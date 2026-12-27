@@ -58,6 +58,7 @@ function initDersPlan() {
       '<label>Şube adı<input id="yeni-ad" type="text" maxlength="40" autocomplete="off" placeholder="Örnek: 4-B Çarşamba"></label>' +
       '<label>Ders günü<select id="yeni-gun"><option value="">Sonra belli olacak</option>' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<option value="' + n + '">' + DA_GUN[n] + '</option>'; }).join('') + '</select></label></div>' +
       (hepsiBen ? '' : '<div class="dp-al-satir"><label>Not (isteğe bağlı)<input id="yeni-not" type="text" maxlength="300" autocomplete="off" placeholder="Örnek: 15 öğrencilik yeni grup"></label></div>') +
+      '<p class="note">Kurumda başka derse giren bir sınıfı (örnek: 5A) kendi dersine de almak için aynı adı yaz: öğrenci listesi o sınıftan gelir, sınıf kodun ayrı olur.</p>' +
       '<div class="dp-al-satir"><button class="btn primary" type="button" data-dp="yeni">' + (hepsiBen ? 'Şubeyi aç' : 'Zümre başkanına gönder') + '</button></div><p class="note" id="dp-yeni-durum" role="status"></p></section>';
     if (g.S.length) h += '<section class="pkart" id="dp-sil"><h2>Şube sil</h2><p class="note">' + (hepsiBen ? '' : 'İsteğin zümre başkanına gider; onaylayana kadar şuben olduğu gibi kalır. ') +
       'Silinen şube arşive kalkar: öğrencileri giriş yapamaz, ama yoklama, puan ve projeler silinmez. Zümre başkanı gerekirse geri alır.</p>' +

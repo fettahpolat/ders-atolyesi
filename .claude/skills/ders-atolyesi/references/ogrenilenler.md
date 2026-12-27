@@ -65,6 +65,10 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 - Ekran görüntüsü eki inmiyorsa geçici bir dalda (main'e girmez) resimler `tar cf - … | base64 -w 6000 | sed 's/^/@@/'` ile iş günlüğüne yazılır, `@@` satırları günlükten çözülür. Yalnız kendi akışını çalıştırınca bir buçuk dakikada gelir.
 
+- SQL denemesinde `(select count(*) from t where x = islev(...))` işlevi her satır için yeniden çağırır; yan etkili işlevin sonucunu önce `s` tablosuna yaz.
+- Öğretmen rolünde öğretmensiz (boş) şubeyi ve öğrencilerini göremez; böyle sayımları `security definer` bir `pg_temp` yardımcısıyla yap, yoksa denetim yanlış "tutmadı" der.
+- Tetikleyicinin yaptığı ekleme yeniden yayılmasın diye `pg_trigger_depth() > 1` ise dur (73'teki ortak öğrenci listesi).
+
 ## Yayın
 
 - Birleştikten sonra dosyaların bir kısmı yeni, bir kısmı eski gelebilir. Yayın sürüyordur; bekle ve hepsini yeniden karşılaştır.

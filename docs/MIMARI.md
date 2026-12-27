@@ -166,6 +166,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/70_sube_istekleri.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğretmenin şube açma ve silme isteği, zümre başkanının kararı, şube arşivi (6.63): `sube_istekleri`, `sube_arsivi`, 16 yeni işlev, 7 işlevde arşiv koşulu; `subeler`'e doğrudan ekleme ve silme izni kalktı. Canlı kontrol: 23 işlevin gövdesi yereldekiyle aynı (md5); 13 şube, 180 öğrenci, 15 yoklama ve şubelerin özeti aynen; geri alınan denemede istek, karar, arşiv ve geri alma çalıştı |
 | `supabase/71_ders_zili.sql` | **Canlıda (2026-12-27).** Ders ve teneffüs zili (6.65): `zil_ayar`, `zil_ders` (yalnız RPC); `ders_zilim`, `ders_zili_kaydet`, `ders_zili_ders` (öğretmen), `ogr_zil` (öğrenci jetonuyla). 56 ve 20'den sonra çalışır |
 | `supabase/72_yarisma_davet.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Yarışmada birden çok takım, dışarıdan öğrenci, davet (6.66): `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri`, `yarisma_davetleri` (yalnız RPC), 10 yeni RPC; 61'in `yarisma_ogrenci_bilgisi`'ne `davetler` eklenir. 51, 52, 61'den sonra; 61 yeniden çalışırsa ardından bu da |
+| `supabase/73_sinif_dersleri.sql` | **Yazıldı, canlıda değil.** Bir sınıf birden çok derse girer (6.68): sınıf = aynı kurumda aynı adlı, arşivde olmayan şubeler. Tetikleyiciler: aynı sınıfa aynı ders iki kez verilmez (`subeler_sinif_ders_tekrar`), yeni ders şubesine liste kopyalanır (`subeler_sinif_listesi`), öğrenci eklemek ve bilgisini değiştirmek kardeş şubelere yayılır (`ogrenciler_sinif_yay`). RPC `sinif_dersleri`. Tabloya ve var olan veriye dokunmaz. 70'ten sonra |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -418,7 +419,8 @@ kurum_gor ve kurum_yonet eklendi).
   Öğretmen alana kadar şube "atanmamış"tır (`ogretmen_id`, `ders_id` boş):
   öğretmen sayfalarında, raporda ve uyarılarda görünmez, öğrenci girişi
   yoktur (`ogr_sube_dogrula` derse bağlı). Aynı sınıfa ikinci bir
-  ders/öğretmen gerekirse şimdilik ayrı şube açılır.
+  ders/öğretmen gerekirse aynı adla ikinci bir şube açılır; 73 ile aynı adlı
+  şubeler bir **sınıf** sayılır, öğrenci listesi ortaktır (6.68).
 - **Kim** (Şubeler): `kurumda_sube_kurar_mi(k)` = tam yetkili, kurum_yonet,
   sube_yonet ya da (sube_kur + o kurumun yönetici üyesi).
 - **Kurallar**: şube yalnız öğrencisi ve ders kaydı yoksa silinir; öğrenci
@@ -697,7 +699,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -2924,6 +2926,19 @@ Fettah: "panelde akademik takvime göre aslında kaçıncı haftada olduğun yaz
 - `<h2 data-ek>`: kart bölüm düğmesine adını vermez (`bolumBaslik`). Takvim modülü kapalıysa satır da kart da çıkmaz.
 - **Deneme**: `scripts/yakin-tatil.js` (hesap, Node) ve `scripts/yakin-tatil-ekran.js` (öğretmen ve zümre başkanı, iki ekran, boş durumlar; takvimi bugüne göre kurduğu için `deneme` işinde en son çalışır), `gercek.js` her rolde satırı arar.
 
+### 6.68 Bir sınıf birden çok derse girer, öğrenci listesi ortak (73, `js/subeler.js`, `js/plan.js`, 2026-12-27)
+
+Fettah: "çocuk üniversitesinde örneğin 5a sınıfı var. bu sınıftaki öğrenciler tasarım odaklı dışında başka derslere giriyorlar … şube açarak eklemek lazım".
+
+- **Sınıf nedir**: aynı kurumda aynı adı taşıyan (büyük/küçük harf ve baştaki/sondaki boşluk gözetilmez), arşivde olmayan şubeler. Yeni tablo yok; her ders şubesi eskisi gibi kendi öğretmeni, sınıf kodu, yoklaması, kazanımı, mesajı ve ders günüyle durur. Başka kurumdaki aynı ad aynı sınıf değildir. Şubenin adını değiştirmek onu başka sınıfa taşır (liste kopyalanmaz).
+- **Aynı ders iki kez olmaz**: `subeler_sinif_ders_tekrar` (BEFORE, `sube_*` tetikleyicilerinden sonra çalışır) aynı sınıfta dersi aynı olan ikinci şubeyi reddeder: "5A sınıfında bu ders zaten var". Öğretmenin boş şubeyi alması (19), şube isteğinin onayı (70) ve ad değişikliği aynı kuralla durur.
+- **Liste gelir**: `subeler_sinif_listesi` (AFTER INSERT) yeni şube boşsa sınıfın en kalabalık şubesindeki aktif öğrencileri kopyalar: aynı kod, PIN, ad, doğum, veli telefonu, notlar, okul sınıfı. Hesap bilgileri (Scratch/Tinkercad), yoklama, puan, proje kopyalanmaz. Şube nereden açılırsa açılsın (Şubeler, öğretmen isteği, doğrudan) aynıdır.
+- **Liste ortak kalır**: `ogrenciler_sinif_yay` bir şubeye eklenen öğrenciyi kardeş şubelere de ekler; kod, ad, PIN, doğum, veli telefonu, notlar, yarışmalar ve okul sınıfı değişince diğerlerinde de değişir (eşleşme öğrenci koduyla; kardeşte o kod başka öğrencideyse o şubeye dokunmaz). Pasife almak ve silmek **yayılmaz**: öğrenci bir dersi bırakabilir. Yayılma bir kez olur (`pg_trigger_depth() > 1` ise durur). Arşivdeki şubeye yayılmaz.
+- **Ekran** (Şubeler, `sinifBolumu`): açık şubenin altında "5A sınıfının dersleri": diğer ders şubeleri (ders · öğretmen · öğrenci sayısı, yetkilinin açabildiği için Aç) ve "+ Bu sınıfa başka ders ekle" (`kurum_sube_kaydet` ile aynı adla öğretmensiz şube açar). Sınıfın öğretmen almamış şubesi varsa düğme çıkmaz (17 aynı adla ikinci boş şubeyi zaten açtırmaz). `sinif_dersleri` yoksa bölüm gizlenir. Derslerim'de "Yeni şube aç" altında: var olan sınıfın adını yazan öğretmenin listesi o sınıftan gelir.
+- **Kim görür** (`sinif_dersleri(şube)`): şubenin öğretmeni, kurumda şube kurabilen (`kurumda_sube_kurar_mi`) ya da tam yetkili. Başka öğretmenin şubesinin kimliği dönmez; ders, öğretmen adı, gün ve öğrenci sayısı döner. `sinif_kardesleri` yalnız iç işlevdir.
+- **Sınır**: öğretmen kendi şubesine öğrenci ekleyince öğrenci aynı sınıftaki meslektaşının şubesine de girer; amaç budur (liste kurumun). Her dersin sınıf kodu ayrıdır; öğrenci her derse o dersin koduyla girer, PIN aynıdır.
+- **Deneme**: `scripts/sinif-dersleri.sql` (23 denetim, geri alınır; PR'da `deneme` işinde), `scripts/sinif-dersleri-ekran.js` (yetkili, masaüstü ve telefon; açtığı şubeyi siler).
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3036,6 +3051,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Bir sınıf (örnek: Çocuk Üniversitesi 5A) birden çok derse girer: Şubeler'de "Bu sınıfa başka ders ekle", öğrenci listesi ortak, aynı sınıfa aynı ders iki kez verilmez (Fettah'ın isteği; 6.68, `supabase/73_sinif_dersleri.sql`, `js/subeler.js`, `js/plan.js`; yazıldı, canlıda değil).
 - **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).
 - **2026-12-27** · Yarışma takviminden tek seferde birden çok takım kurulur, başka yarışmadaki takım getirilir; hiçbir şubede olmayan öğrenci eklenir; seçilen öğrenciler davet edilir, öğrenci kendi sayfasında yanıtlar (Fettah'ın isteği; 6.66, `supabase/72_yarisma_davet.sql`; canlıda).
 - **2026-12-27** · Ders ve teneffüs zili: ders programına göre öğretmenin ve girişli öğrencinin bilgisayarında çalar, teneffüsün kalan süresini gösterir, sunucu saatiyle çalışır; öğretmen ders ders açıp kapatır, sesini seçer (Fettah'ın isteği; 6.65, `supabase/71_ders_zili.sql`; canlıda, Fettah "al", PR #73; canlı veritabanında geri alınan denemede çalıştı, gerçek girişle ve okul bilgisayarında denenmedi).
