@@ -56,7 +56,7 @@ module.exports = async ({ ogt, ogrler, git, olmali, foto }) => {
 if (require.main === module) (async () => {
   const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { execFileSync, spawn } = require('child_process');
   const KOK = path.resolve(__dirname, '../../../..'), D = '/tmp/da-yerel', CIKTI = process.env.CIKTI || '/tmp/da-deneme/resim', PORT = +process.env.PORT || 8190;
-  setTimeout(() => { console.log('SÜRE DOLDU'); process.exit(1); }, 300000).unref();
+  setTimeout(() => { console.log('SÜRE DOLDU'); process.exit(1); }, 420000).unref();
   fs.rmSync(D, { recursive: true, force: true }); fs.mkdirSync(D, { recursive: true }); fs.mkdirSync(CIKTI, { recursive: true });
   execFileSync('go', ['build', '-o', D + '/program', '.'], { cwd: KOK + '/yerel', stdio: 'inherit', env: { ...process.env, CGO_ENABLED: '0' } });
   fs.symlinkSync(KOK, D + '/site'); fs.writeFileSync(D + '/site.json', JSON.stringify({ surum: 'deneme' })); // site inmiş sayılsın, internete çıkılmasın
@@ -69,6 +69,7 @@ if (require.main === module) (async () => {
     const p = await ac(ad, `http://127.0.0.2:${PORT}/`, { width, height }); // localhost olmayan adres öğrenci sayılır
     await p.request.post('yerel/gir', { data: { ad: 'Deneme ' + ad.replace(/\W/g, ' ') } }); await p.goto('index.html'); ogrler.push({ p, ad });
   }
-  await module.exports({ ogt, ogrler, olmali, git: async (p, y) => { await p.goto(y); await p.waitForTimeout(800); }, foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, 'yerel-' + ad + '.png') }) });
+  const ortak = { ogt, ogrler, olmali, git: async (p, y) => { await p.goto(y); await p.waitForTimeout(800); }, foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, 'yerel-' + ad + '.png') }) };
+  await module.exports(ortak); await require('./canli-tahta.js')(ortak); // video, sonra kalem ve kura
   await b.close(); console.log(`\n${n} denetim, ${kusur.length} kusur.`); process.exit(kusur.length ? 1 : 0);
 })().catch(e => { console.log('KOPTU', e.message.split('\n').slice(0, 4).join(' ')); process.exit(1); });

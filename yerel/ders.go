@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"errors"
 	"html"
 	"os"
@@ -25,6 +26,27 @@ type Ders struct {
 	Oynar           *bool
 	Sn              float64
 	An, Son         time.Time
+	Tahta           Tahta
+}
+
+// Tahtadaki kalem ve kura (supabase/77_canli_kalem_kura.sql). Ders bitince ya da konu değişince silinir.
+type Tahta struct {
+	Surum  int64 // 0: kalem de kura da yok
+	Slayt  int   // çizimin yapıldığı sayfa
+	Ekran  map[string]float64
+	Sira   []int64
+	Cizim  map[int64]json.RawMessage
+	Kura   *Kura
+	KuraAn time.Time
+}
+
+// Yerel sınıfta öğrenci listesi olmadığı için kura numarayla çekilir.
+type Kura struct {
+	N       int     `json:"n"`
+	Cekilen []int   `json:"cekilen"`
+	Goster  *int    `json:"goster"`
+	Cek     int64   `json:"cek"`
+	Gecen   float64 `json:"gecen"`
 }
 
 const sessizlik = 3 * time.Minute // öğretmenden bu kadar ses gelmezse ders biter
@@ -42,7 +64,7 @@ func (s *Sunucu) suren() *Ders { // s.k kilidi tutulurken
 func (s *Sunucu) dersVarMi() bool { s.k.Lock(); defer s.k.Unlock(); return s.suren() != nil }
 
 func (d *Ders) json() map[string]any {
-	m := map[string]any{"id": d.ID, "sube_id": "sinif", "sube": "Bu sınıf", "kod": d.Kod, "baslik": d.Baslik, "slayt": d.Slayt, "video": nil}
+	m := map[string]any{"id": d.ID, "sube_id": "sinif", "sube": "Bu sınıf", "kod": d.Kod, "baslik": d.Baslik, "slayt": d.Slayt, "video": nil, "tahta": d.Tahta.Surum}
 	if d.Oynar != nil {
 		sn := d.Sn
 		if *d.Oynar {
@@ -102,6 +124,12 @@ type istek struct {
 	Oynar *bool   `json:"p_oynar"`
 	Sn    float64 `json:"p_sn"`
 	Durum string  `json:"p_durum"`
+
+	Ekran   map[string]float64 `json:"p_ekran"`
+	Sira    []int64            `json:"p_sira"`
+	Yeni    []json.RawMessage  `json:"p_yeni"`
+	Kura    *Kura              `json:"p_kura"`
+	Bilinen int64              `json:"p_bilinen"`
 }
 
 func (s *Sunucu) dersBasligi(kod string) (string, error) {
@@ -154,6 +182,9 @@ func (s *Sunucu) ogretmenIsi(ad string, i istek) (any, error) {
 				o.Durum = ""
 			}
 		}
+		if d.Kod != *i.Kod {
+			d.Tahta = Tahta{}
+		}
 		d.Kod, d.Baslik, d.Slayt, d.Oynar, d.Son = *i.Kod, baslik, sinirla(i.Slayt), nil, time.Now()
 		s.ders = d
 		s.haber("h")
@@ -164,6 +195,24 @@ func (s *Sunucu) ogretmenIsi(ad string, i istek) (any, error) {
 		}
 		d.Slayt, d.Oynar, d.Sn, d.An, d.Son = sinirla(i.Slayt), i.Oynar, max(0, i.Sn), time.Now(), time.Now()
 		s.haber("h")
+		return true, nil
+	case "ogt_canli_cizim":
+		if !bu {
+			return nil, nil
+		}
+		return s.cizimYaz(&d.Tahta, i)
+	case "ogt_canli_kura":
+		if !bu {
+			return false, nil
+		}
+		if i.Kura != nil && (len(i.Kura.Cekilen) > 60 || i.Kura.N > 60) {
+			return nil, errors.New("Kura çok büyük.")
+		}
+		d.Tahta.Kura = i.Kura
+		if i.Kura != nil {
+			d.Tahta.KuraAn = time.Now().Add(-time.Duration(min(86400e3, max(0, i.Kura.Gecen))) * time.Millisecond)
+		}
+		s.tahtaYeni(&d.Tahta)
 		return true, nil
 	case "ogt_canli_durum":
 		if !bu {
@@ -197,4 +246,72 @@ func (s *Sunucu) ogrenciIsi(o *Ogrenci, durum string) any {
 		}
 	}
 	return map[string]any{"kanal": "yerel", "ders": dersJSON(d)}
+}
+
+func (s *Sunucu) tahtaYeni(t *Tahta) { // sürüm hiç geri gitmez, iki derste aynı olmaz
+	s.surum = max(s.surum+1, time.Now().UnixMilli())
+	t.Surum = s.surum
+	s.haber("c")
+}
+
+// "tamam" ya da "eksik" (sırada olup burada olmayan çizgi var, öğretmenin sayfası hepsini yeniden yollar)
+func (s *Sunucu) cizimYaz(t *Tahta, i istek) (any, error) {
+	if len(i.Sira) > 3000 {
+		return nil, errors.New("Çizim çok büyük.")
+	}
+	if len(i.Sira) > 0 {
+		for _, k := range []string{"g", "h", "sg", "sh", "g0", "h0"} {
+			if i.Ekran[k] < 1 || i.Ekran[k] > 10000 {
+				return nil, errors.New("Ekran ölçüsü eksik.")
+			}
+		}
+	}
+	yeni := map[int64]json.RawMessage{}
+	for _, n := range i.Yeni {
+		var x struct{ No int64 }
+		if json.Unmarshal(n, &x) == nil {
+			yeni[x.No] = n
+		}
+	}
+	hepsi, sonuc := map[int64]json.RawMessage{}, "tamam"
+	for _, no := range i.Sira {
+		if n, ok := t.Cizim[no]; ok {
+			hepsi[no] = n
+		} else if n, ok := yeni[no]; ok {
+			hepsi[no] = n
+		} else {
+			sonuc = "eksik"
+		}
+	}
+	t.Slayt, t.Ekran, t.Sira, t.Cizim = sinirla(i.Slayt), i.Ekran, i.Sira, hepsi
+	s.tahtaYeni(t)
+	return sonuc, nil
+}
+
+func (s *Sunucu) ogrenciTahta(o *Ogrenci, bilinen int64) any {
+	s.k.Lock()
+	defer s.k.Unlock()
+	o.Son = time.Now()
+	d := s.suren()
+	if d == nil {
+		return nil
+	}
+	t, sira, yeni := &d.Tahta, []int64{}, []json.RawMessage{}
+	if t.Slayt == d.Slayt {
+		for _, no := range t.Sira {
+			sira = append(sira, no)
+			if n, ok := t.Cizim[no]; ok && no > bilinen {
+				yeni = append(yeni, n)
+			}
+		}
+	}
+	var kura any
+	if k := t.Kura; k != nil {
+		havuz := []int{}
+		for n := 1; n <= max(2, k.N); n++ {
+			havuz = append(havuz, n)
+		}
+		kura = map[string]any{"isim": false, "goster": k.Goster, "cekilen": append([]int{}, k.Cekilen...), "havuz": havuz, "cek": k.Cek, "gecen": time.Since(t.KuraAn).Milliseconds()}
+	}
+	return map[string]any{"surum": t.Surum, "slayt": d.Slayt, "ekran": t.Ekran, "sira": sira, "yeni": yeni, "kura": kura}
 }

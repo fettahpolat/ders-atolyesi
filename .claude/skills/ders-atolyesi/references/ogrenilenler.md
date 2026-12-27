@@ -19,6 +19,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Öğrenci okumayan yeni personel sayfası**: `yrTemel(...).basla(is, true)` girişi, onay durumunu ve mesajı hazır verir (`js/egitim.js` örnek).
 
 - **iframe içinde `#n`**: `cerceve.contentWindow.location.replace('#3')` adresi dış sayfaya göre çözer ve çerçeveyi yanlış sayfaya götürür. Tam adres yaz.
+- **Slaytın üstüne konan şey başka ekranda kayar**: slayt yazıları ekran ölçüsüyle (vh/vw, `--olcek`) dizilir. Yeri ekrandan ekrana taşınacaksa çerçeveyi kaynağın ölçüsünde açıp `transform: scale` ile küçült (`js/canli.js` `cizim`).
+- SQL'de `least(10000, null)` 10000 döner: sınırlamadan önce `coalesce` yaz.
 - **Genel sınıf adı** (`.kapak h1` gibi) başka sayfanın aynı adlı öğesine sızar. Yeni stilde bileşen adıyla sınırla.
 
 - **Saate bağlı iş** (zil, süre): bilgisayarın saati ve saat dilimi yanlış olabilir (Fettah, 2026-12-27). Anı sunucudan zaman damgası olarak al, `simdi` ile farkı ekle; saat açıkken

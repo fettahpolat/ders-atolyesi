@@ -2,8 +2,10 @@
    Öğretmen tahta sayfasında "Dersi başlat" der; konu şubedeki öğrencilerin ekranını kaplar ve öğretmenle birlikte ilerler.
    - site.js yalnız gerekince yükler (daCanliYukle): girişli öğrencide her sayfada; öğretmende tahta sayfasında ve ders sürerken.
    - Hal her zaman veritabanından okunur (ogr_canli / ogt_canli_durum). Realtime 'ders:<şube>' kanalından yalnız haber gider:
-     h = yeni hal var (öğretmen), d = durumum değişti (öğrenci). Kanal kurulamazsa yoklama sürer.
+     h = yeni hal var, c = kalem ya da kura değişti (öğretmen), d = durumum değişti (öğrenci). Kanal kurulamazsa yoklama sürer.
    - Öğrencideki sunum, tahta sayfasının kendisidir: iframe içinde &izle=1 ile açılır, dokunulamaz.
+   - Kalem ve kura (SQL 77): öğretmende tahtaYolla, öğrencide cizim ve kura. Çizim varken öğrencideki çerçeve öğretmenin ekran
+     ölçüsünde açılıp küçültülür; slayt iki tarafta aynı dizilir, çizim yerinden kaymaz.
    - Tarayıcı bir sitenin pencereyi kapatmayı ya da küçültmeyi yasaklamasına izin vermez. Yapılan: tam ekran, tuş kilidi
      (Chrome/Edge), kapatırken soru ve öğretmenin ekranında ayrılanın adı. */
 (function () {
@@ -22,13 +24,13 @@
   /* SQL 60 canlıda değilse işlev bulunamaz */
   function yokMu(e) { return !!e && (e.code === 'PGRST202' || /could not find the function|does not exist/i.test(e.message || '')); }
 
-  function kanalAc(sube, olay, is, durum) {
+  function kanalAc(sube, isler, durum) { /* isler: {olay adı: ne yapılacağı} */
     if (KAN && KAN.sube === sube) return; kanalKapat();
     if (YEREL) {
       var y = KAN = { sube: sube, acik: false }, es0 = y.es = new EventSource('/yerel/olay');
       var hal = function (a) { if (KAN === y && y.acik !== a) { y.acik = a; durum(a); } };
       es0.onopen = function () { hal(true); }; es0.onerror = function () { hal(false); };
-      es0.addEventListener(olay, function () { if (KAN === y) is(); });
+      Object.keys(isler).forEach(function (o) { es0.addEventListener(o, function () { if (KAN === y) isler[o](); }); });
       return;
     }
     if (!window.supabase) return;
@@ -36,16 +38,16 @@
     try { KC = KC || window.supabase.createClient(DA_AYAR.url, DA_AYAR.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'da-canli-kanal' } }); } catch (e) { return; }
     var k = KAN = { sube: sube, acik: false };
     k.c = KC.channel('ders:' + sube, { config: { broadcast: { self: false } } });
-    k.c.on('broadcast', { event: olay }, function () { if (KAN === k) is(); })
-      .subscribe(function (st) { if (KAN !== k) return; var es = k.acik; k.acik = st === 'SUBSCRIBED'; if (k.acik && k.bekleyen) { haber(k.bekleyen); k.bekleyen = ''; } if (es !== k.acik) durum(k.acik); });
+    Object.keys(isler).forEach(function (o) { k.c.on('broadcast', { event: o }, function () { if (KAN === k) isler[o](); }); });
+    k.c.subscribe(function (st) { if (KAN !== k) return; var es = k.acik; k.acik = st === 'SUBSCRIBED'; if (k.acik && k.bekleyen) { haber(k.bekleyen); k.bekleyen = ''; } if (es !== k.acik) durum(k.acik); });
   }
   function kanalKapat() { if (KAN) { var c = KAN.c, e0 = KAN.es; KAN = null; if (e0) { e0.close(); return; } try { KC.removeChannel(c); } catch (e) {} } }
-  function haber(ad) { if (!KAN || YEREL) return; /* yerelde haberi program verir */ if (KAN.acik) KAN.c.send({ type: 'broadcast', event: ad, payload: {} }); else KAN.bekleyen = ad; }
+  function haber(ad) { if (!KAN || YEREL) return; /* yerelde haberi program verir */ if (KAN.acik) KAN.c.send({ type: 'broadcast', event: ad, payload: {} }); else if (KAN.bekleyen !== 'h') KAN.bekleyen = ad; }
 
   /* ================================================================ ÖĞRENCİ */
   function ogrenci() {
     var D = null, geldi = 0, basarili = Date.now(), katildi = false, sonDurum = '', saat = null, ucus = false, yine = false, dur = false;
-    var kat = null, cer = null, cerHazir = false, benim = Math.random().toString(36).slice(2), zd = null, kapananlar = [];
+    var T = bosTahta(), kat = null, cer = null, cerHazir = false, benim = Math.random().toString(36).slice(2), zd = null, kapananlar = [];
     var tamVar = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
 
     function tok() { return YEREL ? 'yerel' : oku('da_ogr_token'); }
@@ -79,19 +81,21 @@
     }
     function uygula(r) {
       if (!r) { bitir(); return; }
-      if (r.kanal) kanalAc(r.kanal, 'h', function () { clearTimeout(saat); saat = setTimeout(bak, 30); }, function (acik) { if (acik) bak(); else sonra(3000); });
+      if (r.kanal) kanalAc(r.kanal, { h: function () { clearTimeout(saat); saat = setTimeout(bak, 30); }, c: function () { if (D && !document.hidden) tahtaBak(); } }, function (acik) { if (acik) bak(); else sonra(3000); });
       if (!r.ders) { if (D) bitir('Ders bitti. Teşekkürler!'); return; }
       if (r.kalan_sn > 0 && katildi) try { localStorage.setItem('da_ogr_bitis', oku('da_ogr_bas') + '|' + (Date.now() + r.kalan_sn * 1000)); } catch (e) {}
       var es = D; D = r.ders; geldi = Date.now();
-      if (!es || es.id !== D.id) { katildi = false; sonDurum = ''; }
+      if (!es || es.id !== D.id) { katildi = false; sonDurum = ''; T = bosTahta(); }
       if (!kat) kur();
       pil(); sunum(es && es.kod === D.kod); kart();
+      if (D.tahta !== undefined && T.anahtar !== D.tahta + '|' + D.slayt + '|' + D.kod) tahtaBak();
     }
 
     /* ---------- katman */
     function kur() {
       kat = document.createElement('div'); kat.id = 'da-canli'; kat.className = 'cnl'; kat.setAttribute('role', 'dialog'); kat.setAttribute('aria-modal', 'true'); kat.setAttribute('aria-label', 'Canlı ders');
-      kat.innerHTML = '<iframe title="Ders sunumu" tabindex="-1" inert></iframe><div class="cnl-pil" role="status"></div><div class="cnl-ort"><div class="cnl-kart"></div></div>';
+      kat.innerHTML = '<iframe title="Ders sunumu" tabindex="-1" inert></iframe><div class="cnl-pil" role="status"></div>' +
+        '<div class="kpanel cnl-kura" hidden><div class="kbox"><div class="thead"><b>Kura</b></div><div class="knum" aria-live="polite">?</div><div class="kdone"></div></div></div><div class="cnl-ort"><div class="cnl-kart"></div></div>';
       document.body.appendChild(kat); cer = kat.querySelector('iframe');
       cer.addEventListener('load', function () { cerHazir = true; sunum(true); });
       kat.addEventListener('click', function (e) { if (e.target.closest('[data-katil]')) katil(); });
@@ -131,8 +135,73 @@
       if (!cerHazir) return;
       try {
         var w = cer.contentWindow; if (w.location.hash !== '#' + (D.slayt + 1)) w.location.replace(w.location.href.split('#')[0] + '#' + (D.slayt + 1)); // tam adres: yalnız '#3' dış sayfaya göre çözülür
-        setTimeout(video, 60);
+        setTimeout(function () { cizim(); video(); }, 60);
       } catch (e) { cer.src = u; }
+    }
+
+    /* ---------- tahtadaki kalem ve kura (77) */
+    function bosTahta() { return { anahtar: '', son: 0, nes: {}, liste: [], ucus: false, yine: false }; }
+    /* Yalnız elde olmayan çizgiler istenir (p_bilinen). Aynı anda tek istek gider: yavaş ağda ara haller atlanır, son hal gelir. */
+    function tahtaBak() {
+      var t = T, kod = D && D.kod; if (!D || t.yok) return; if (t.ucus) { t.yine = true; return; }
+      t.ucus = true; t.yine = false; var bas = t.son;
+      rpc('ogr_canli_tahta', { p_token: tok(), p_bilinen: bas }).then(function (r) {
+        t.ucus = false; if (t !== T || !D) return; if (!r) return;
+        r.yeni.forEach(function (o) { t.nes[o.no] = o; t.son = Math.max(t.son, o.no); });
+        var kalan = {}, eksik = false; r.sira.forEach(function (n) { if (t.nes[n]) kalan[n] = t.nes[n]; else eksik = true; });
+        if (eksik && bas) { t.nes = {}; t.son = 0; return tahtaBak(); }
+        t.nes = kalan; t.liste = r.sira.map(function (n) { return kalan[n]; }).filter(Boolean);
+        t.anahtar = r.surum + '|' + r.slayt + '|' + kod; t.slayt = r.slayt; t.kod = kod; t.ekran = r.ekran;
+        cizim(); video(); kura(r.kura); if (t.yine) tahtaBak();
+      }, function (e) { t.ucus = false; if (yokMu(e)) t.yok = true; });
+    }
+    function cizili() { return !!(D && T.liste.length && T.ekran && T.slayt === D.slayt && T.kod === D.kod); }
+    function cizim() {
+      if (!cer || !cerHazir) return; var b = cer.contentDocument, w = cer.contentWindow, st = b.querySelector('.stage'), tv = b.getElementById('cnl-ciz'), e = T.ekran, v = cizili();
+      if (!st) return;
+      if (!v) {
+        if (tv) tv.remove();
+        if (cer.style.width) { cer.style.cssText = ''; st.style.cssText = ''; w.dispatchEvent(new Event('resize')); }
+        return;
+      }
+      if (!w.daKalemIc) { kalemGetir(b); return; }
+      /* Çerçeve öğretmenin penceresi kadardır; yalnız slayt alanı (stage) görünür ve ekrana sığacak kadar küçülür */
+      var W = kat.clientWidth, H = kat.clientHeight, s = Math.min(W / e.sg, H / e.sh);
+      var c1 = 'width:' + e.g + 'px;height:' + e.h + 'px;transform-origin:0 0;transform:translate(' + (W - e.sg * s) / 2 + 'px,' + ((H - e.sh * s) / 2 - e.sy * s) + 'px) scale(' + s + ');clip-path:inset(' + e.sy + 'px 0px ' + Math.max(0, e.h - e.sy - e.sh) + 'px 0px)';
+      if (cer.dataset.yer !== c1 || !cer.style.width) {
+        cer.dataset.yer = c1; cer.style.cssText = c1; st.style.cssText = 'position:absolute;left:0;top:' + e.sy + 'px;width:' + e.sg + 'px;height:' + e.sh + 'px;flex:none';
+        w.dispatchEvent(new Event('resize'));
+      }
+      if (!tv) { tv = b.createElement('canvas'); tv.id = 'cnl-ciz'; tv.className = 'pencv'; st.appendChild(tv); }
+      var o = Math.min(2, s * (window.devicePixelRatio || 1)), k = Math.min(e.sg / e.g0, e.sh / e.h0), c = tv.getContext('2d');
+      tv.style.width = e.sg + 'px'; tv.style.height = e.sh + 'px'; tv.width = Math.round(e.sg * o); tv.height = Math.round(e.sh * o); // ölçü yazılınca tuval silinir
+      c.setTransform(o * k, 0, 0, o * k, o * (e.sg / 2 - e.g0 / 2 * k), o * (e.sh / 2 - e.h0 / 2 * k));
+      T.liste.forEach(function (n) { try { w.daKalemIc.ciz(c, n); } catch (x) {} });
+    }
+    function kalemGetir(b) {
+      if (b.getElementById('cnl-kalem')) return;
+      var x = b.createElement('script'); x.id = 'cnl-kalem'; x.src = b.querySelector('script[src*="js/site.js"]').src.replace('js/site.js', 'js/kalem.js');
+      x.onload = function () { cizim(); video(); }; x.onerror = function () { x.remove(); }; b.head.appendChild(x);
+    }
+    /* Kura: öğretmendeki kutunun aynısı, düğmesiz ve sessiz. Yeni çekilişte adlar döner, tahtadakiyle aynı adda durur. */
+    var KS = { cek: 0, saat: null };
+    function kura(k) {
+      var p = kat.querySelector('.cnl-kura'), n = p.querySelector('.knum'), l = p.querySelector('.kdone');
+      if (!k) { clearTimeout(KS.saat); KS = { cek: 0, saat: null }; p.hidden = true; n.textContent = '?'; return; }
+      var don = k.cek && k.cek !== KS.cek, sure = (k.isim ? 2000 : 700) - k.gecen, acik = !p.hidden; p.hidden = false;
+      p.querySelector('.kbox').classList.toggle('isimli', k.isim);
+      var iz = JSON.stringify([k.cek, k.goster, k.cekilen]); if (acik && iz === KS.iz) return; // kura aynı, yalnız çizim değişmiş
+      clearTimeout(KS.saat); KS = { cek: k.cek, saat: null, iz: iz };
+      function yaz(bitti) {
+        n.textContent = k.goster == null ? '?' : k.goster; n.className = 'knum' + (k.isim && k.goster != null ? ' kad' : '') + (bitti ? ' kcikti' : '');
+        l.innerHTML = k.cekilen.length ? '<b class="kbas">Çekilenler (' + k.cekilen.length + ')</b><ol class="kliste">' + k.cekilen.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + '</ol>' : '';
+      }
+      if (!don || sure < 250 || k.havuz.length < 2) return yaz(don && acik);
+      var son = Date.now() + sure; n.className = 'knum spin' + (k.isim ? ' kad' : '');
+      (function dondur() {
+        var kal = son - Date.now(); if (kal <= 0) { KS.saat = null; return yaz(true); }
+        n.textContent = k.havuz[Math.floor(Math.random() * k.havuz.length)]; KS.saat = setTimeout(dondur, Math.min(kal, 45 + 130 * Math.pow(1 - kal / sure, 2)));
+      })();
     }
     /* Öğretmen videoyu oynatınca öğrencide de sessiz oynar (ses tahtadan gelir) ve ders ekranını kaplar.
        Durdurunca kare büyük kalır; video bitince ya da sayfa değişince slayt geri gelir. */
@@ -144,7 +213,7 @@
       if (!x) { if (!v.paused) v.pause(); return kapla(b, null); }
       var sn = x.sn + (x.oynar ? (Date.now() - geldi) / 1000 : 0), sure = v.duration || 0, uzak = Math.abs(v.currentTime - sn) > 1.2;
       if (sure && (sn > sure - 0.3 || (v.ended && !uzak))) { if (!v.paused) v.pause(); return kapla(b, null); }
-      kapla(b, sure && !v.error ? v : null); // video henüz inmediyse kara ekran yerine slayt durur
+      kapla(b, sure && !v.error && !cizili() ? v : null); // video henüz inmediyse kara ekran yerine slayt durur; üstünde çizim varsa tahtanın aynısı görünür
       if (uzak) v.currentTime = sn;
       if (x.oynar && v.paused) { var p = v.play(); if (p) p.catch(function () {}); } else if (!x.oynar && !v.paused) v.pause();
     }
@@ -156,7 +225,7 @@
       if (v) { v.classList.add('cnl-tam'); v.controls = false; } else cer.contentWindow.dispatchEvent(new Event('resize')); // slayt videosuyla yeniden sığdırılır (daSigdir)
     }
     function bitir(m) {
-      if (!D) return; D = null; katildi = false; sonDurum = '';
+      if (!D) return; D = null; katildi = false; sonDurum = ''; clearTimeout(KS.saat); KS = { cek: 0, saat: null }; T = bosTahta();
       window.removeEventListener('keydown', tus, true); window.removeEventListener('keyup', tus, true); window.removeEventListener('beforeunload', kapatma);
       document.removeEventListener('contextmenu', sag, true);
       if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
@@ -169,6 +238,7 @@
     function degisti() { if (!D) return; kart(); clearTimeout(zd); zd = setTimeout(function () { if (D && katildi) { kart(); if (durumum() !== sonDurum) bak(); } }, 700); }
     ['fullscreenchange', 'visibilitychange'].forEach(function (x) { document.addEventListener(x, degisti); });
     ['blur', 'focus'].forEach(function (x) { window.addEventListener(x, degisti); });
+    window.addEventListener('resize', function () { if (D) cizim(); });
     var gizli = null;
     document.addEventListener('visibilitychange', function () {
       clearTimeout(gizli);
@@ -211,10 +281,10 @@
 
     function basladi(d) {
       D = d; L = []; try { localStorage.setItem(OGT_ANAHTAR, '1'); } catch (e) {}
-      kanalAc(d.sube_id, 'd', function () { clearTimeout(saat); saat = setTimeout(durum, 60); }, function () {});
-      durum();
+      kanalAc(d.sube_id, { d: function () { clearTimeout(saat); saat = setTimeout(durum, 60); } }, function () {});
+      durum(); tahtaBasla();
     }
-    function bitti(m) { D = null; L = []; clearTimeout(saat); kanalKapat(); try { localStorage.removeItem(OGT_ANAHTAR); } catch (e) {} if (m) bildir(m); ciz(); }
+    function bitti(m) { D = null; L = []; tahtaBirak(); clearTimeout(saat); kanalKapat(); try { localStorage.removeItem(OGT_ANAHTAR); } catch (e) {} if (m) bildir(m); ciz(); }
     function durum() {
       clearTimeout(saat); if (!D) return; var id = D.id, n = ++no;
       rpc('ogt_canli_durum', { p_ders: id }).then(function (r) {
@@ -247,6 +317,51 @@
           .then(function () { if (bekleyen && D) git(); else gidiyor = false; });
       })();
     }
+    /* ---------- kalem ve kura (77): tahtadaki hâl js/site.js DA_TAHTA'dan okunur, değiştikçe yollanır */
+    /* Aynı anda tek istek gider, iki istek arası en az ara ms'dir; arada değişen olursa yalnız sonuncusu yollanır.
+       yolla: değişen yoksa null, varsa isteğin sözü. */
+    function kuyruk(ara, yolla) {
+      var bekle = null, gidiyor = false, yine = false, an = 0, dur = false;
+      function iste() { if (dur) return; if (gidiyor) yine = true; else if (!bekle) bekle = setTimeout(git, Math.max(ara ? 60 : 0, an + ara - Date.now())); }
+      function git() {
+        bekle = null; if (dur) return; var p = yolla(); if (!p) return; gidiyor = true; yine = false; an = Date.now();
+        p.then(function (o) { if (o) haber('c'); return 0; }, function (e) { if (yokMu(e)) dur = true; return e && e.code ? 0 : 1500; }) // kodu olmayan hata: bağlantı koptu
+          .then(function (ms) { gidiyor = false; if (dur) return; if (ms) bekle = setTimeout(git, ms); else if (yine) iste(); });
+      }
+      return { iste: iste, birak: function () { dur = true; clearTimeout(bekle); } };
+    }
+    var KQ = null, CQ = null;
+    function tahtaBirak() { if (KQ) { KQ.birak(); CQ.birak(); KQ = CQ = null; } if (window.DA_TAHTA) { DA_TAHTA.dinle = null; DA_TAHTA.ders = ''; } }
+    function tahtaBasla() {
+      var A = window.DA_TAHTA, id = D.id; tahtaBirak(); if (!A || !burada() || D.tahta === undefined) return; // 77 kurulu değilse eskisi gibi
+      /* D.tahta > 0: sayfa yenilendi, öğrencide eski çizim ya da kura kalmış olabilir; ilk iş boş hâl yollanır */
+      var no = Date.now(), giden = new Map(), surenIz = '', surenNo = 0, iz = D.tahta ? '' : 'bos', kiz = D.tahta ? '' : 'null';
+      KQ = kuyruk(0, function () {
+        var k = A.kura(), y = JSON.stringify(k && [k.goster, k.cek, k.cekilen, k.havuz, k.n]); if (y === kiz) return null;
+        return rpc('ogt_canli_kura', { p_ders: id, p_kura: k }).then(function (o) { if (o) kiz = y; return o; });
+      });
+      CQ = kuyruk(500, function () {
+        if (!burada()) return null;
+        var fs = document.fullscreenElement, h = A.kalem && !(fs && fs.tagName === 'VIDEO') ? A.kalem.anlik() : { nes: [] }; // tarayıcının video tam ekranında kalem tahtada da görünmez
+        var sira = [], yeni = [], yg = new Map(), sn = h.suren ? JSON.stringify(h.suren) : '', st = document.querySelector('.stage').getBoundingClientRect(), sl = slayt();
+        h.nes.forEach(function (o) { var n = giden.get(o); if (!n) { n = ++no; yeni.push(paket(o, n)); } yg.set(o, n); sira.push(n); });
+        if (sn) { if (sn !== surenIz) { surenNo = ++no; yeni.push(paket(h.suren, surenNo)); } sira.push(surenNo); }
+        var ek = sira.length ? { g: innerWidth, h: innerHeight, sy: st.top, sg: st.width, sh: st.height, g0: h.g0, h0: h.h0 } : null, y = ek ? sl + JSON.stringify(ek) + sira : 'bos';
+        if (y === iz) return null;
+        return rpc('ogt_canli_cizim', { p_ders: id, p_slayt: sl, p_ekran: ek, p_sira: sira, p_yeni: yeni }).then(function (o) {
+          if (o === 'eksik') { giden = new Map(); surenIz = iz = ''; CQ.iste(); } else if (o) { giden = yg; surenIz = sn; iz = y; }
+          return o;
+        });
+      });
+      A.ders = D.sube_id; A.dinle = function (ne) { (ne === 'kura' ? KQ : CQ).iste(); }; KQ.iste(); CQ.iste();
+    }
+    /* Nesne küçültülür: elle çizilenin noktaları 3 pikselden sık gitmez */
+    function paket(o, no) {
+      var y = { no: no }, k; for (k in o) y[k] = o[k]; if (!o.n) return y;
+      var son = null, el = o.t === 'ciz', kat = el ? 1 : 10; y.n = [];
+      o.n.forEach(function (p, i) { if (el && son && i < o.n.length - 1 && Math.hypot(p[0] - son[0], p[1] - son[1]) < 3) return; son = p; y.n.push([Math.round(p[0] * kat) / kat, Math.round(p[1] * kat) / kat]); });
+      return y;
+    }
     function videoHal(v) { return { oynar: !v.paused && !v.ended, sn: v.currentTime }; }
     function videoBak() { var v = document.querySelector('.slide.on video'); if (v && v.currentTime > 0) yolla(videoHal(v)); }
 
@@ -254,6 +369,7 @@
       dug = document.createElement('button'); dug.type = 'button'; dug.id = 'cnl-dug'; dug.className = 'cnl-dug tool'; dug.onclick = function () { acik = !acik; ciz(); };
       dugmeKoy();
       document.addEventListener('slide', function () { dugmeKoy(); yolla(); });
+      document.addEventListener('fullscreenchange', function () { setTimeout(function () { if (CQ) CQ.iste(); }, 300); });
       ['play', 'pause', 'seeked'].forEach(function (x) { document.addEventListener(x, function (e) { if (e.target.tagName === 'VIDEO' && e.target.closest('.slide.on')) yolla(videoHal(e.target)); }, true); });
     }
     function dugmeKoy() {
