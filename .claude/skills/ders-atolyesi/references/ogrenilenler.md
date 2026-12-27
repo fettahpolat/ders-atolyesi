@@ -4,7 +4,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Ekran ve JavaScript
 
-- **Kısa sınıf adı çakışır**: `.yan` sol menünün sınıfıdır; hatalı satıra `yan` denince satır ekrandan kayboldu. Yeni ekranda her sınıfa kendi önekini ver, durum sınıfını (`hatali`, `secili`) `css/site.css` içinde ara.
+- **Kısa sınıf adı çakışır**: `.yan` sol menünün sınıfıdır; hatalı satıra `yan` denince satır ekrandan kayboldu. Yeni ekranda her sınıfa kendi önekini ver, durum sınıfını (`hatali`, `secili`) `css/site.css` içinde ara. Önekin kendisi de dolu olabilir (`yt-` yarışma takviminindir): önce `grep -rn "yeni-önek-" css js`.
 - Telefonda yazı kutusundan çıkınca alt çubuk (`.dok`) geri gelir; kutudan sonra basılan düğmenin yeri kaydığı için dokunuş boşa gider. Tam ekran çalışılan sayfada alt çubuğu kapat (`ekran.html`).
 - Emoji eski Windows'ta boş kutu çıkabilir (Unicode 13 ve sonrası: 🪥 🪟 🪨). Çocuk ekranında resimden çiz (`daSimge`, 6.61).
 - **Türkçe arama**: `'Işık'.toLocaleLowerCase('tr')` "ışık" verir; "isik" ya da "işık" yazan bulamaz. Aramada harf farkını gözetme (`js/sinif.js` `araDuz`).

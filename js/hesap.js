@@ -869,9 +869,9 @@ function initHesapPanel() {
     if (!takvimVar()) return '';
     var h = daYakinTatil.hafta(V.donemler, V.olaylar, tkIso(new Date()));
     if (!h) return '';
-    if (h.durum !== 'icinde') return '<p class="yt-hafta">' + hx(h.yil.ad) + ' eğitim yılı ' + (h.durum === 'once' ? 'başlangıcı: <b>' + gunAy(h.yil.baslangic) + '</b>' : '<b>' + gunAy(h.yil.bitis) + '</b> günü bitti') + '</p>';
+    if (h.durum !== 'icinde') return '<p class="tat-hafta">' + hx(h.yil.ad) + ' eğitim yılı ' + (h.durum === 'once' ? 'başlangıcı: <b>' + gunAy(h.yil.baslangic) + '</b>' : '<b>' + gunAy(h.yil.bitis) + '</b> günü bitti') + '</p>';
     var a = h.bas.split('-'), b = h.bit.split('-');
-    return '<p class="yt-hafta">Akademik takvime göre <b class="yt-no">' + h.no + '. hafta</b>' +
+    return '<p class="tat-hafta">Akademik takvime göre <b class="tat-no">' + h.no + '. hafta</b>' +
       '<span>' + (a[1] === b[1] ? +a[2] : daTarihKisa(h.bas)) + ' – ' + daTarihKisa(h.bit) + (h.donem ? ' · ' + h.donem + '. dönem' : '') + '</span>' +
       (h.tatil ? rozet((h.tatil.hafta ? 'Bu hafta tatil: ' : 'Bugün tatil: ') + h.tatil.ad, 'bek') : '') +
       '<small>Eğitim yılı ' + daTarihKisa(h.yil.baslangic) + ' haftasından sayılır, tatil haftaları da sayıya girer' + (h.tatilHafta ? ' (şimdiye kadar ' + h.tatilHafta + ')' : '') + '.</small></p>';
@@ -882,8 +882,8 @@ function initHesapPanel() {
     if (!t) return gec && gec !== 'planla aynı' ? '<br><small>' + gec + '</small>' : '';
     if (t.baslangic_yok) return '<br><small class="pbos">Derse başlama tarihi yok, takvimdeki yeri hesaplanamıyor.' + (s.ogretmen_id && s.ogretmen_id !== P.id ? '' : ' <a href="sinif.html?sube=' + s.id + '&amp;sekme=ayar">Tarihi gir</a>') + '</small>';
     if (!t.plan_no) return '';
-    return '<br><small class="yt-plan">Takvime göre olması gereken: <b>Oturum ' + t.plan_no + '</b>' + (t.kayip ? ' (tatile gelen ' + t.kayip + ' ders sayılmadı)' : '') +
-      (gec ? ' · <b class="' + (/geride/.test(gec) ? 'yt-geri' : 'yt-iyi') + '">' + gec + '</b>' : '') + '</small>';
+    return '<br><small class="tat-plan">Takvime göre olması gereken: <b>Oturum ' + t.plan_no + '</b>' + (t.kayip ? ' (tatile gelen ' + t.kayip + ' ders sayılmadı)' : '') +
+      (gec ? ' · <b class="' + (/geride/.test(gec) ? 'tat-geri' : 'tat-iyi') + '">' + gec + '</b>' : '') + '</small>';
   }
   /* Bölümün üstüne "Yaklaşan tatiller" kartını koyar. kapsam: ogretmen (kendi şubeleri, sol menüdeki kurum), kurum (yönettiği kurumlar), yonetim (gördüğü bütün şubeler) */
   function bolumTatil(kapsam, govde) {
@@ -906,28 +906,28 @@ function initHesapPanel() {
     var dersli = bilinen.length + g.ek.length > 0, saatsiz = false;
     function dersYaz(d, t) {
       var x = d.sube, saat = '', kr = kl.length > 1 && (d.sube || d.ek).kurum_id;
-      if (d.ek) return '<li><b>' + hx(d.ek.ad) + '</b> <span class="yt-saat">' + d.ek.bas + '–' + d.ek.bit + '</span>' + (kr ? ' <small>' + hx(kurum(kr).ad) + '</small>' : '') + '</li>';
+      if (d.ek) return '<li><b>' + hx(d.ek.ad) + '</b> <span class="tat-saat">' + d.ek.bas + '–' + d.ek.bit + '</span>' + (kr ? ' <small>' + hx(kurum(kr).ad) + '</small>' : '') + '</li>';
       (((V.program || {})[x.id] || {}).g || []).forEach(function (y) { if (y[0] === daYakinTatil.gun(t)) saat = y[1].join(', '); });
       if (!saat) saatsiz = true;
-      return '<li><b>' + hx(x.ad) + '</b> ' + (saat ? '<span class="yt-saat">' + hx(saat) + '</span> ' : '') +
+      return '<li><b>' + hx(x.ad) + '</b> ' + (saat ? '<span class="tat-saat">' + hx(saat) + '</span> ' : '') +
         '<small>' + [hx(ders(x.ders_id).ad), x.ogretmen_id !== P.id ? kisiAd(kisi(x.ogretmen_id)) : '', kr ? hx(kurum(kr).ad) : ''].filter(Boolean).join(' · ') + '</small></li>';
     }
     function dersler(x) {
-      if (x.yarim) return '<p class="yt-yok">Takvimde bu gün ders var görünüyor.</p>';
+      if (x.yarim) return '<p class="tat-yok">Takvimde bu gün ders var görünüyor.</p>';
       var o = x.olay, ob = obur[o.id] ? ' Öbür kurumunda ' + obur[o.id] + ' ders yapılmayacak.' : '';
-      if (!dersli) return ob ? '<p class="yt-yok">' + ob.trim() + '</p>' : '';
-      if (!x.ders) return '<p class="yt-yok">' + (ogt ? (V.kurumSec ? 'Bu kurumda o ' : 'O ') + (o.baslangic === o.bitis ? 'gün' : 'günlerde') + ' dersin yok.' : 'Bu tarihe denk gelen ders yok.') + ob + '</p>';
+      if (!dersli) return ob ? '<p class="tat-yok">' + ob.trim() + '</p>' : '';
+      if (!x.ders) return '<p class="tat-yok">' + (ogt ? (V.kurumSec ? 'Bu kurumda o ' : 'O ') + (o.baslangic === o.bitis ? 'gün' : 'günlerde') + ' dersin yok.' : 'Bu tarihe denk gelen ders yok.') + ob + '</p>';
       var tek = o.baslangic === o.bitis, ic = x.gunler.map(function (d) {
-        return (tek ? '' : '<p class="yt-gun">' + gunAy(d.tarih) + '</p>') + '<ul>' + d.dersler.map(function (y) { return dersYaz(y, d.tarih); }).join('') + '</ul>';
+        return (tek ? '' : '<p class="tat-gun">' + gunAy(d.tarih) + '</p>') + '<ul>' + d.dersler.map(function (y) { return dersYaz(y, d.tarih); }).join('') + '</ul>';
       }).join('');
       var ozet = '<b>' + x.ders + ' ders yapılmayacak</b>' + (tek ? '' : ' <small>(' + x.gunler.length + ' gün)</small>');
-      return (ogt && x.ders <= 6 ? '<p class="yt-ozet">' + ozet + '</p>' + ic : '<details><summary>' + ozet + '</summary>' + ic + '</details>') + (ob ? '<p class="yt-yok">' + ob.trim() + '</p>' : '');
+      return (ogt && x.ders <= 6 ? '<p class="tat-ozet">' + ozet + '</p>' + ic : '<details><summary>' + ozet + '</summary>' + ic + '</details>') + (ob ? '<p class="tat-yok">' + ob.trim() + '</p>' : '');
     }
     function satir(x) {
       var o = x.olay, b = o.baslangic.split('-'), suren = o.baslangic <= bugun;
-      return '<li class="yt-satir"><div class="yt-tarih" aria-hidden="true"><b>' + (+b[2]) + '</b><span>' + daTarihKisa(o.baslangic).split(' ')[1] + '</span></div><div class="yt-ic"><p class="yt-ad"><b>' + hx(o.ad) + '</b> ' +
+      return '<li class="tat-satir"><div class="tat-tarih" aria-hidden="true"><b>' + (+b[2]) + '</b><span>' + daTarihKisa(o.baslangic).split(' ')[1] + '</span></div><div class="tat-ic"><p class="tat-ad"><b>' + hx(o.ad) + '</b> ' +
         rozet(suren ? (o.bitis === bugun ? 'Bugün' : 'Sürüyor') : x.kalan === 1 ? 'Yarın' : x.kalan + ' gün sonra', x.kalan <= 7 ? 'bek' : '') + '</p>' +
-        '<p class="yt-ne">' + gunAy(o.baslangic) + (o.bitis !== o.baslangic ? ' – ' + gunAy(o.bitis) : '') + (genel1(o) ? '' : ' · yalnız ' + tkKapsamAd(o)) +
+        '<p class="tat-ne">' + gunAy(o.baslangic) + (o.bitis !== o.baslangic ? ' – ' + gunAy(o.bitis) : '') + (genel1(o) ? '' : ' · yalnız ' + tkKapsamAd(o)) +
         (x.icinde.length ? ' · içinde: ' + x.icinde.map(function (i) { return hx(i.ad); }).join(', ') : '') + '</p>' + dersler(x) + '</div></li>';
     }
     function genel1(o) { return !o.kurum_id && !o.sube_id; }
@@ -937,8 +937,8 @@ function initHesapPanel() {
     if (tarihsiz.length) not.push(ogt ? tarihsiz.map(function (s) { return '<a href="sinif.html?sube=' + s.id + '&amp;sekme=ayar">' + hx(s.ad) + '</a>'; }).join(', ') + ' için derse başlama tarihi yok; bu ' + (tarihsiz.length > 1 ? 'şubeler' : 'şube') + ' listeye girmedi.'
       : tarihsiz.length + ' şubenin derse başlama tarihi yok; dersleri listeye girmedi.');
     if (ogt && saatsiz) not.push('Saati yazmayan şubeyi <a href="program.html">Ders programına</a> eklersen saati de görünür.');
-    return '<section class="pkart yt-kart"><h2 data-ek>Yaklaşan tatiller</h2>' + (ilk ? '<ul class="yt-liste">' + ilk + '</ul>' : '<p class="pbos">Takvimde yaklaşan tatil yok.</p>') +
-      (kalan ? '<details class="yt-hepsi"><summary>Sonraki tatiller (' + (L.length - 3) + ')</summary><ul class="yt-liste">' + kalan + '</ul></details>' : '') +
+    return '<section class="pkart tat-kart"><h2 data-ek>Yaklaşan tatiller</h2>' + (ilk ? '<ul class="tat-liste">' + ilk + '</ul>' : '<p class="pbos">Takvimde yaklaşan tatil yok.</p>') +
+      (kalan ? '<details class="tat-hepsi"><summary>Sonraki tatiller (' + (L.length - 3) + ')</summary><ul class="tat-liste">' + kalan + '</ul></details>' : '') +
       not.map(function (n) { return '<p class="note">' + n + '</p>'; }).join('') + '</section>' + govde;
   }
 

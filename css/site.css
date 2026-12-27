@@ -2765,11 +2765,13 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
 @media print{.dok,.pnc-ik{display:none!important}body.dok-var{padding-bottom:0}}
 
 /* Panelde kaçıncı hafta ve yaklaşan tatiller (6.67) */
-.yt-hafta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:8px 0 0;font-size:16px}.yt-hafta small{flex-basis:100%;color:var(--mut)}
-.yt-no{font-size:20px;color:var(--marka)}.yt-plan{color:var(--ink2)}.yt-geri{color:#9a3412}.yt-iyi{color:#17683f}
-.yt-liste,.yt-ic ul{list-style:none;margin:0;padding:0}.yt-satir{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.yt-satir:first-child{border-top:0;padding-top:4px}
-.yt-tarih{flex:0 0 58px;align-self:flex-start;text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 2px;line-height:1.15;background:var(--paper)}.yt-tarih b{display:block;font-size:22px}.yt-tarih span{font-size:12.5px;color:var(--ink2)}
-.yt-ic{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.yt-ic p{margin:0}.yt-ad{font-size:17px}.yt-ne,.yt-yok{color:var(--ink2);font-size:14.5px}.yt-ozet{margin-top:6px!important}
-.yt-ic li{padding:3px 0 3px 12px;border-left:3px solid #f0b27a;margin-top:4px}.yt-gun{font-weight:700;font-size:14.5px;margin-top:8px!important}.yt-saat{white-space:nowrap;font-variant-numeric:tabular-nums}
-.yt-kart summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}.yt-kart summary::before{content:'▸'}.yt-kart details[open]>summary::before{content:'▾'}.yt-kart summary::-webkit-details-marker{display:none}
-.yt-hepsi{border-top:1px solid var(--line)}.yt-hepsi>summary{font-weight:700;color:var(--marka)}
+.tat-hafta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:8px 0 0;font-size:16px}.tat-hafta small{flex-basis:100%;color:var(--mut)}
+.tat-no{font-size:20px;color:var(--marka)}.tat-plan{color:var(--ink2)}.tat-geri{color:#9a3412}.tat-iyi{color:#17683f}
+.tat-liste,.tat-ic ul{list-style:none;margin:0;padding:0}.tat-satir{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.tat-satir:first-child{border-top:0;padding-top:4px}
+.tat-tarih{flex:0 0 58px;align-self:flex-start;text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 2px;line-height:1.15;background:var(--paper)}.tat-tarih b{display:block;font-size:22px}.tat-tarih span{font-size:12.5px;color:var(--ink2)}
+.tat-ic{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.tat-ic p{margin:0}.tat-ad{font-size:17px}.tat-ne,.tat-yok{color:var(--ink2);font-size:14.5px}.tat-ozet{margin-top:6px!important}
+.tat-ic li{padding:3px 0 3px 12px;border-left:3px solid #f0b27a;margin-top:4px}.tat-gun{font-weight:700;font-size:14.5px;margin-top:8px!important}.tat-saat{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tat-kart summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}.tat-kart summary::before{content:'▸'}.tat-kart details[open]>summary::before{content:'▾'}.tat-kart summary::-webkit-details-marker{display:none}
+.tat-hepsi{border-top:1px solid var(--line)}.tat-hepsi>summary{font-weight:700;color:var(--marka)}
+.tat-ic li{border-top:0}
+@media (max-width:640px){.tat-ic li small{display:block}}
