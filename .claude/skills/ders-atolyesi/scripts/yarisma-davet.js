@@ -58,6 +58,7 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, tas }) => {
   await ogt.setViewportSize(MASA); await ogt.click('[data-a=ekle]'); await gordu(ogt, /1 öğrenci “Mavi Şimşek” takımına eklendi/, 'işaretlenen öğrenci takıma girdi'); olmali(await uye(secAd) === 1, 'yarışma daveti: eklenen öğrenci takım listesinde');
   // Yalnız kaydedilmiş, takımsız kalmış öğrenci listeden takım seçilerek eklenir
   await ogt.click('[data-a=geri]'); await gordu(ogt, /1 öğrenci takımda değil/, 'takımsız kalan öğrenci uyarıyla görünüyor'); await iki(ogt, 'takimsiz');
+  for (const v of [MASA, TEL]) { await ogt.setViewportSize(v); await ogt.waitForTimeout(300); olmali(await ogt.evaluate(() => [...document.querySelectorAll('#dis li')].every(l => [...l.querySelectorAll('button,select')].every(b => b.getBoundingClientRect().right <= l.getBoundingClientRect().right))), 'yarışma daveti: takımsız öğrencinin düğmeleri kutusunda, ' + v.width); } await ogt.setViewportSize(MASA);
   await ogt.selectOption(`#dis li:has-text("${KONUK}") [data-dis-takima]`, tid); await gordu(ogt, /Konuk Deneme “Mavi Şimşek” takımına eklendi/, 'takımsız öğrenci listeden takıma eklendi');
   await ogt.goBack(); await gordu(ogt, /Takımdaki öğrenciler/, 'tarayıcının Geri düğmesi takıma dönüyor');
   // Takımlar sayfasından takım kurma

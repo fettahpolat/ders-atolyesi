@@ -342,10 +342,11 @@ function yrEkran(TS) { // TS: Takımlar sayfası
       '<p class="note">Velisine haber verdiğin öğrenciyi ekle. Bu bilgiyi yalnız sen ve tam yetkili yönetici görür; öğrenciler göremez. Telefon ve kimlik numarası yazma. İşin bitince “Dışarıdan eklenen öğrenciler” bölümünden sil.</p>' +
       '<div class="ad-duzen"><button class="btn primary">' + (o.id ? 'Kaydet' : tk ? 'Takıma ekle' : 'Kaydet ve işaretle') + '</button><button type="button" class="btn" data-dis-ac="">Vazgeç</button></div></form>';
   }
+  function disTakimsiz() { return EK ? EK.dis.filter(function (o) { return !TK.some(function (t) { return disUye(t.id).indexOf(o.id) >= 0; }); }).length : 0; }
   function disListe() {
     if (!EK || !EK.dis.length) return '';
     function kac(o) { return TK.filter(function (t) { return disUye(t.id).indexOf(o.id) >= 0; }).length; }
-    var bt = TK.filter(function (t) { var y = Y.find(function (x) { return x.id === t.yarisma_id; }); return y && y.durum !== 'tamamlandi' && benim(t); }), bos = EK.dis.filter(function (o) { return !kac(o); }).length;
+    var bt = TK.filter(function (t) { var y = Y.find(function (x) { return x.id === t.yarisma_id; }); return y && y.durum !== 'tamamlandi' && benim(t); }), bos = disTakimsiz();
     return '<section class="pkart" id="dis"><h2>Dışarıdan eklenen öğrenciler <span class="rozet">' + EK.dis.length + '</span>' + (bos ? ' <span class="rozet bek">' + bos + ' öğrenci takımda değil</span>' : '') + '</h2><p class="note">Sitede hesapları yoktur. Yarışması biten öğrencinin kaydını buradan silebilirsin.</p><ul class="yr-uyeler">' + T.sirala(EK.dis.slice()).sort(function (a, b) { return !!kac(a) - !!kac(b); }).map(function (o) {
       if (S.dis === o.id) return '<li class="genis">' + disForm(o) + '</li>';
       var n = kac(o);
@@ -419,7 +420,7 @@ function yrEkran(TS) { // TS: Takımlar sayfası
   function kurBolum(y) {
     var l = Y.filter(function (x) { return x.durum !== 'tamamlandi'; }); if (y && y.durum === 'tamamlandi') y = null; if (!y && l.length === 1) y = l[0];
     return '<section class="pkart" id="kur"><div class="pbas"><h2>Takım kur</h2><span style="flex:1"></span><button type="button" class="btn" data-a="kur-kapat">Vazgeç</button></div>' +
-      (l.length ? '<div class="yr-suz"><label>Hangi yarışma için?<select data-kury="1">' + T.secenek([['', 'Yarışma seç']].concat(l.map(function (x) { return [x.id, x.ad]; })), y ? y.id : '') + '</select></label></div>' : '') +
+      (l.length ? '<div class="yr-suz yr-tek"><label>Hangi yarışma için?<select data-kury="1">' + T.secenek([['', 'Yarışma seç']].concat(l.map(function (x) { return [x.id, x.ad]; })), y ? y.id : '') + '</select></label></div>' : '') +
       '<p class="note">Yarışma listede yoksa <a href="yarisma-takvimi.html">Yarışma takviminden</a> açıp orada takım kur ya da <a href="yarismalar.html">Yarışmalar</a> sayfasından ekle.</p>' + (y ? yrKurForm(T, hazirTakim(y.id)) : '') + '</section>';
   }
   function takimListe(sec) {
@@ -428,15 +429,15 @@ function yrEkran(TS) { // TS: Takımlar sayfası
     var cok = Y.filter(function (y) { return takimlar(y.id).length; }).length > 1 || sec;
     return '<section class="pkart"><div class="pbas"><h1>Takımlar</h1><span style="flex:1"></span>' + (T.acar && !S.kur ? '<button type="button" class="btn primary" data-a="kur">Takım kur</button>' : '') + '<a class="btn" href="yarismalar.html">Yarışmalar</a></div>' +
       '<p class="note" style="margin-top:8px">Takıma dokun, öğrencilerini gör ve öğrenci ekle. Takımdaki öğrencileri yalnız onların öğretmeni ve yöneticileri görür.</p>' +
-      (cok ? '<div class="yr-suz"><label>Yarışma<select data-yaris="1">' + T.secenek([['', 'Bütün yarışmalar']].concat(Y.filter(function (y) { return takimlar(y.id).length || sec && y.id === sec.id; }).map(function (y) { return [y.id, y.ad]; })), sec ? sec.id : '') + '</select></label></div>' : '') + '</section>' +
-      (S.kur && T.acar ? kurBolum(sec) : '') +
+      (cok ? '<div class="yr-suz yr-tek"><label>Yarışma<select data-yaris="1">' + T.secenek([['', 'Bütün yarışmalar']].concat(Y.filter(function (y) { return takimlar(y.id).length || sec && y.id === sec.id; }).map(function (y) { return [y.id, y.ad]; })), sec ? sec.id : '') + '</select></label></div>' : '') + '</section>' +
+      (S.kur && T.acar ? kurBolum(sec) : '') + (disTakimsiz() && !sec ? disListe() : '') + // takımsız kalan öğrenci varsa önce o görünür
       (l.length ? l.map(function (y) {
         var tk = takimlar(y.id), dv = davetler(y.id), b = bekD(y.id);
         return '<section class="pkart yr-ygrup"><div class="pbas"><h2>' + hx(y.ad) + '</h2>' + (y.durum === 'planlandi' ? kalan(y) : '<span class="rozet ' + DURUM[y.durum][1] + '">' + DURUM[y.durum][0] + '</span>') + (dv.some(function (d) { return d.yeni; }) ? '<span class="rozet ok">Davetine yanıt geldi</span>' : '') + '<span style="flex:1"></span>' +
           (EK && (dv.length || T.acar && y.durum !== 'tamamlandi') ? '<a class="btn" href="takimlar.html?y=' + y.id + '&t=davet" data-davet="' + y.id + '">Davetler' + (b ? ' (' + b + ' bekliyor)' : dv.length ? ' (' + dv.length + ')' : '') + '</a>' : '') +
           (tk.length ? '<button type="button" class="btn" data-a="excel" data-y="' + y.id + '">Excel indir</button>' : '') + '<a class="btn" href="yarismalar.html?y=' + y.id + '">Yarışma bilgisi</a></div>' +
           (tk.length ? '<div class="yr-kartlar yr-tkl">' + tk.map(function (t) { return takimKart(y, t); }).join('') + '</div>' : '<p class="pbos">Bu yarışmada takım yok.</p>') + '</section>';
-      }).join('') : S.kur ? '' : '<section class="pkart"><p class="pbos">Henüz takım yok.' + (T.acar ? ' “Takım kur” ile başla.' : '') + '</p></section>') + (sec ? '' : disListe());
+      }).join('') : S.kur ? '' : '<section class="pkart"><p class="pbos">Henüz takım yok.' + (T.acar ? ' “Takım kur” ile başla.' : '') + '</p></section>') + (sec || disTakimsiz() ? '' : disListe());
   }
   function takimSayfa(y, t) {
     var u = uyeler(t.id), du = disUye(t.id), b = benim(t), n = u.length + du.length, acik = b && (S.secici || !n), dv = takimDavet(t);
@@ -497,7 +498,7 @@ function yrEkran(TS) { // TS: Takımlar sayfası
   function dugme() {
     var n = say();
     var ys = document.getElementById('yr-say'); if (ys) ys.textContent = n ? n + ' öğrenci işaretli, henüz ' + (S.takim === 'davet' ? 'davet edilmedi' : 'takımda değil') : 'Eklemek istediğin öğrenciyi işaretle';
-    [['ekle', n + ' öğrenciyi takıma ekle', 'Takıma ekle'], ['davet', n + ' öğrenciyi davet et', 'Davet et']].forEach(function (x) {
+    [['ekle', n + ' öğrenciyi takıma ekle', 'Takıma ekle'], ['davet', S.takim === 'davet' ? n + ' öğrenciyi davet et' : 'Davet et', 'Davet et']].forEach(function (x) {
       var b = T.kok.querySelector('[data-a=' + x[0] + ']'); if (b) { b.disabled = !n; b.textContent = n ? x[1] : x[2]; } });
   }
 
