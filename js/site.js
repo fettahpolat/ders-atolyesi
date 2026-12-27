@@ -1238,7 +1238,8 @@ function daOgrSureDoldu() {
     ['da_ogr_token', 'da_ogr_ozet', 'da_ogr_bas', 'da_ogr_bitis', 'da_ogr_uyari'].forEach(function (k) { localStorage.removeItem(k); });
   } catch (e) {}
   if (DA_OGR_SURE.zaman) { clearInterval(DA_OGR_SURE.zaman); DA_OGR_SURE.zaman = null; }
-  var git = function () { location.href = daKok() + 'portfolyo.html?sure=1'; };
+  var ek = document.documentElement.dataset.giris ? daGeriEk().replace('?', '&') : ''; // ders sayfasındaysa girişten sonra oraya döner (6.69)
+  var git = function () { location.href = daKok() + 'portfolyo.html?sure=1' + ek; };
   if (!daAcik() || !tok) { git(); return; }
   var bitti = false, son = function () { if (!bitti) { bitti = true; git(); } };
   setTimeout(son, 3000);
@@ -1285,7 +1286,8 @@ function daSatrancCagri(ad) {
 }
 var DA_NABIZ_CAGRI = '';
 
-/* ---------- Başka dersin sayfası (öğrenci ve öğretmen) ----------
+/* ---------- Ders sayfasının kapısı (6.0, 6.69) ----------
+   Girişsiz kişi: içerik gizlenir, giriş düğmeleri çıkar; giriş yapınca aynı sayfaya döner. Hesabı onaylanmamış personele de kapalıdır.
    Öğretmende: ders verdiği kurum türünün dersi değilse aynı biçimde kapatılır (6.38).
    Öğrenci girişliyken (personel değil) başka bir dersin oturum, tahta ya da adım sayfası açılırsa
    içerik kapatılır: "Bu ders senin dersin değil". Ders adı dosya adından okunur
@@ -1293,7 +1295,19 @@ var DA_NABIZ_CAGRI = '';
    (#ana-kapi) daMufredatKapisi ile ayrıca düzenlenir. Site durağandır: bu yalnız göstermeyi düzenler. */
 /* Tek bir dersin yardımcı sayfaları (adından dersi anlaşılmayanlar) */
 var DA_DERS_ARAC = { 'hikaye-makinesi': 'dijital', 'dogru-mu': 'dijital', 'cizimi-tahmin': 'dijital', 'yz-avi': 'dijital',
-  'komut-ustasi': 'dijital', 'makineye-ogret': 'dijital', 'oneri-makinesi': 'dijital', 'resim-makinesi': 'dijital' };
+  'komut-ustasi': 'dijital', 'makineye-ogret': 'dijital', 'oneri-makinesi': 'dijital', 'resim-makinesi': 'dijital', 'mbot-rehber': 'mbot' };
+/* Girişten sonra dönülecek adres: yalnız bu sitenin sayfası olabilir. Adrese eklenmiş yabancı ek (?fbclid=...) atılır. */
+function daGeriTemiz(s) { return /^[a-z0-9\-]+\.html(\?[a-z0-9=&\-]*)?(#[a-z0-9\-]*)?$/i.test(s || '') ? s : ''; }
+function daGeriEk() {
+  var d = location.pathname.split('/').pop() || 'index.html';
+  return '?geri=' + encodeURIComponent(daGeriTemiz(d + location.search + location.hash) || daGeriTemiz(d + location.hash) || d);
+}
+/* Bu tarayıcıda açık bir giriş var mı? Süresi biten giriş silinir; internet kesilince silinmez, ders sürerken sayfa kapanmaz.
+   Aynı soruyu sayfanın başındaki kısa betik de sorar (build.py GIRIS_BETIK), içerik bir an bile görünmesin diye. */
+function daGirisIzi() {
+  try { for (var i = 0; i < localStorage.length; i++) if (/^(da_ogr_token|sb-.*-auth-token)$/.test(localStorage.key(i))) return true; } catch (e) {}
+  return false;
+}
 function daDersKilidi() {
   if (document.getElementById('ana-kapi')) return;
   var dosya = location.pathname.split('/').pop() || '';
@@ -1307,12 +1321,26 @@ function daDersKilidi() {
     var o = null; try { o = localStorage.getItem('da_ogr_token') ? JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null') : null; } catch (e) {}
     return !o || !o.ders || o.ders === ders || daOrtakDers(ders) || daPersonelGibi();
   }
+  function kapali() {
+    if (!daAcik()) return ''; // yerel sınıf (6.51): hesap yoktur, dersler açıktır
+    if (!daGirisIzi()) return 'giris';
+    var ogr = ''; try { ogr = localStorage.getItem('da_ogr_token'); } catch (e) {}
+    return !ogr && DA.ben && DA.profil && DA.profil.durum !== 'aktif' ? 'onay' : '';
+  }
   function uygula() {
-    var k = document.getElementById('ders-kilit');
-    if (benimDersim()) { if (k) k.remove(); document.body.classList.remove('ders-kilitli'); return; }
-    if (k) return;
-    k = document.createElement('div'); k.id = 'ders-kilit'; k.className = 'ders-kilit';
-    k.innerHTML = ogtKapali ? '<div class="pkart"><h2>Bu ders senin kurumunun dersi değil</h2><p class="note">' + daHx(daDersKapaliYazi(ders)) + '</p>' +
+    var k = document.getElementById('ders-kilit'), neden = kapali();
+    document.documentElement.classList.toggle('giris-bekle', !!neden);
+    if (!neden && benimDersim()) { if (k) k.remove(); document.body.classList.remove('ders-kilitli'); return; }
+    if (k && k.dataset.neden === neden) return;
+    if (k) k.remove();
+    k = document.createElement('div'); k.id = 'ders-kilit'; k.className = 'ders-kilit'; k.dataset.neden = neden;
+    k.innerHTML = neden === 'giris' ? '<div class="pkart"><h2>Bu ders sayfası girişle açılır</h2>' +
+      '<p class="note">Öğrenciysen sınıf kodun ve PIN\'inle, öğretmensen e-postanla giriş yap. Girince bu sayfaya dönersin.</p>' +
+      '<p><a class="btn primary" href="' + daKok() + 'portfolyo.html' + daGeriEk() + '">Öğrenci girişi</a> <a class="btn" href="' + daKok() + 'giris.html' + daGeriEk() + '">Öğretmen girişi</a></p>' +
+      '<p><a href="' + daKok() + 'index.html">Ana sayfa</a></p></div>'
+      : neden ? '<div class="pkart"><h2>Hesabın henüz onaylanmadı</h2><p class="note">Zümre başkanın onaylayınca ders sayfaları açılır.</p>' +
+      '<p><a class="btn primary" href="' + daKok() + 'panel.html">Panel</a> <a class="btn" href="' + daKok() + 'index.html">Ana sayfa</a></p></div>'
+      : ogtKapali ? '<div class="pkart"><h2>Bu ders senin kurumunun dersi değil</h2><p class="note">' + daHx(daDersKapaliYazi(ders)) + '</p>' +
       '<p><a class="btn primary" href="' + daKok() + 'index.html">Ana sayfa</a> <a class="btn" href="' + daKok() + 'panel.html">Panel</a></p></div>'
       : '<div class="pkart"><h2>Bu ders senin dersin değil</h2>' +
       '<p class="note">Kendi dersini ana sayfada ya da portfolyonda bulabilirsin.</p>' +

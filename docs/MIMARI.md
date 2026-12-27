@@ -167,6 +167,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/71_ders_zili.sql` | **Canlıda (2026-12-27).** Ders ve teneffüs zili (6.65): `zil_ayar`, `zil_ders` (yalnız RPC); `ders_zilim`, `ders_zili_kaydet`, `ders_zili_ders` (öğretmen), `ogr_zil` (öğrenci jetonuyla). 56 ve 20'den sonra çalışır |
 | `supabase/72_yarisma_davet.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Yarışmada birden çok takım, dışarıdan öğrenci, davet (6.66): `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri`, `yarisma_davetleri` (yalnız RPC), 10 yeni RPC; 61'in `yarisma_ogrenci_bilgisi`'ne `davetler` eklenir. 51, 52, 61'den sonra; 61 yeniden çalışırsa ardından bu da |
 | `supabase/73_sinif_dersleri.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Bir sınıf birden çok derse girer (6.68): sınıf = aynı kurumda aynı adlı, arşivde olmayan şubeler. Tetikleyiciler: aynı sınıfa aynı ders iki kez verilmez (`subeler_sinif_ders_tekrar`), yeni ders şubesine liste kopyalanır (`subeler_sinif_listesi`), öğrenci eklemek ve bilgisini değiştirmek kardeş şubelere yayılır (`ogrenciler_sinif_yay`). RPC `sinif_dersleri`. Tabloya ve var olan veriye dokunmaz. 70'ten sonra |
+| `supabase/74_polatcraft_carsi.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** PolatCraft'a Çarşı Kasabası, arsa, sınıf kuralı, sunucuda çanta, buluşma çağrısı (6.58.4): `pc_arsa`, `pc_canta`, `pc_oyun.kural`, `pc_arsa_no`, `ogr_pc_arsa`, `ogt_pc_arsa`, `ogr_pc_canta`, `ogt_pc_canta`, `ogt_pc_kural`; `pc_yaz`, `pc_es`, `pc_sandik_is`, `pc_gir`, `ogt_pc_cagir`, `ogt_pc_ac` yenilenir. Önce 65, 66, 67, 69 |
 | `supabase/75_satranc_bulmaca.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğrencinin çözdüğü satranç bulmacaları (6.44.1): `satranc_bulmacalari` (yalnız RPC), `ogr_satranc_bulmaca`, `ogt_satranc_bulmaca`. Var olan tablo ve işlevlere dokunmaz. 49 ve 70'ten sonra |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -201,10 +202,13 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/satranc-bulmaca.js`, `js/satranc-bulmaca-veri.js` | Satranç bulmacaları: ekran ve kayıt; bulmacalar (`kaynak/satranc/` üretir) (6.44.1) |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `js/polatcraft.js`, `css/polatcraft.css` | PolatCraft sayfası (`polatcraft.html`): giriş ekranı, oyun, ağ, çanta, harita, öğretmenin yönetimi (6.58) |
-| `js/pc-dunya.js` | PolatCraft'ın blok tablosu, beş dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
+| `js/pc-dunya.js` | PolatCraft'ın blok tablosu, altı dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
 | `js/pc-motor.js` | PolatCraft'ın WebGL çizimi, dokuları (kodla çizilir), karakterleri ve hayvanları (6.58) |
 | `js/pc-macera.js` | PolatCraft'ın tarla, düzenek, taşıt, hayvan, hava ve macera işleri; kurallar `PCKural` (6.58.2) |
 | `js/pc-gorev.js` | PolatCraft'ta haftanın görevi: 38 görev ve denetimleri `PCGorevK`, oyundaki kutu ve liste `PCGorev` (6.58.3) |
+| `js/pc-yasam.js` | PolatCraft'ta can, yere düşen eşya, gece yaratıkları ve vuruş (6.58.4) |
+| `js/pc-carsi.js` | PolatCraft'ta dükkâncılar, arsa, Buluş panosu ve çağrı (6.58.4) |
+| `js/pc-tus.js` | PolatCraft'ta tuş seçme (6.58.4) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
@@ -844,11 +848,11 @@ kurum olayı girilir.
   `tasarim-5.html`, `tahta-dijital-12.html`, `ogrenci-robotik-3.html` gibi
   başka bir dersin sayfasını açarsa sayfanın üstüne "Bu ders senin dersin
   değil" kutusu gelir (Ana sayfa / Portfolyom). Ders adı dosya adından okunur,
-  `DA_DERS_KURUM`'da olmalı. Girişsiz ziyaretçiye dokunmaz.
+  `DA_DERS_KURUM`'da olmalı. Girişsiz ziyaretçiye aynı işlev giriş kutusunu gösterir (6.69).
 - Hesabı beklemede olan personele "Hesabın henüz onaylanmadı" yazar.
-- **Sınır**: site durağandır; oturum sayfaları (`tasarim-10.html` gibi)
-  doğrudan bağlantıyla yine açılır. Kapı yalnız göstermeyi düzenler, gizli
-  veri burada değildir (öğretmen notları ayrı, veritabanında yetkiyle).
+- **Sınır**: site durağandır; kapı yalnız göstermeyi düzenler, dosyanın kendisi
+  herkese açıktır (6.69). Gizli veri burada değildir (öğretmen notları ayrı,
+  veritabanında yetkiyle).
 
 ### 6.1 Panel sekmeleri (`js/hesap.js`)
 
@@ -2693,15 +2697,15 @@ Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem ya
 - **Menü**: öğrenci, öğretmen ve yerel sınıfta Oyunlar altında; yönetim rollerinde Yarışmalar altında.
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/saha.js` her görevi çözer, ters durumları ve rastgele programları dener (`AYRINTI=1` sapmayla başarı oranı). `duman.js` sayfayı gerçek tarayıcıda, 6 kat yavaşlatılmış işlemciyle de dener.
 
-### 6.58 PolatCraft: sınıfça oynanan blok dünyası (65, 66, 67, 69, `polatcraft.html`, `js/polatcraft.js`, `js/pc-dunya.js`, `js/pc-motor.js`, `js/pc-macera.js`, 2026-12-26)
+### 6.58 PolatCraft: sınıfça oynanan blok dünyası (65, 66, 67, 69, 74, `polatcraft.html`, `js/polatcraft.js`, `js/pc-dunya.js`, `js/pc-motor.js`, `js/pc-macera.js`, 2026-12-26)
 
 İstek (Fettah, öğrencilerinin adına): adı PolatCraft olsun, haritası büyük olsun, bütün sınıf aynı haritada, birden çok dünya ve özellik.
-**Durum: canlıda** (2026-12-26, Fettah "PolatCraft'ı al"). Bu ilk sürüm; Minecraft'ın zenginliğinde değildir ve onunla bağı yoktur.
+**Durum: canlıda** (2026-12-26, Fettah "PolatCraft'ı al"). Can, gece yaratıkları, toplama ve çarşı 6.58.4'tedir; eski bölümlerde "yok" denen yerde 6.58.4 geçerlidir. Minecraft ile bağı yoktur.
 
 - **Özgünlük**: ad dışında hiçbir şey başka oyundan alınmaz. Dokular, sesler, karakterler, hayvanlar ve motor bizim kodumuzla çizilir; kitaplık yok,
   dışarıdan dosya yüklenmez. Bilinen oyunların karakteri, dokusu, yazı biçimi eklenmez.
 - **Dünyalar**: Yeşil Vadi, Altın Çöl, Buz Ülkesi, Bulut Adaları, Ay Üssü; her biri 2048×2048 blok, yükseklik 96. Meydandaki geçitlerle geçilir.
-  Her dünyada sınıfça aranan 20 yıldız, 50'den çok koyulabilir blok, zararsız hayvanlar, gece ve gündüz. Kan, düşman, can yok.
+  Her dünyada sınıfça aranan 20 yıldız, 50'den çok koyulabilir blok, zararsız hayvanlar, gece ve gündüz. Kan yok. Altıncı dünya Çarşı Kasabası 6.58.4'te.
 - **Dünya tohumdan üretilir, saklanan yalnız farktır.** `PC.Uretici` bir dünya için **bir daha değiştirilmez**: değişirse sınıfların yaptıkları
   yanlış yerde kalır. Yeni özellik yeni dünya numarasıyla ya da yeni blokla gelir; blok numaraları da değişmez, sona eklenir.
 - **Realtime kullanılmaz.** Ücretsiz sınır saniyede 100 mesajdır (gönderilen ve her alıcıya giden ayrı sayılır); 20 kişi saniyede bir konum
@@ -2731,7 +2735,7 @@ Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem ya
   kapat; `duman.js` ve `gercek.js` çağırır). Sınama kancası `window.DA_DENE = 1` iken `DA_PC`.
 - **Denenmedi**: okuldaki eski HP'ler, akıllı tahta, gerçek telefon, belediye ağı, canlı sitede gerçek öğretmen ve öğrenci girişi, ses. Canlı veritabanında geri
   alınan denemede aç, gir, blok koy, geri al ve kapat çalıştı; başka şubenin öğrencisi giremedi.
-- **Yok**: düşman, silah, can ve ölüm, serbest sohbet, akan su. Malzeme toplama, eşya yapma ve taşıt 6.58.2'de geldi.
+- **Yok**: kan, ölüm, serbest sohbet, akan su. Malzeme toplama, eşya yapma ve taşıt 6.58.2'de, can ve gece yaratıkları 6.58.4'te geldi.
 
 #### 6.58.1 Kapı, sandık ve ev eşyası (67, 2026-12-26)
 
@@ -2761,7 +2765,7 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 
 #### 6.58.2 Tarla, düzenek, taşıt, hayvan, hava ve macera biçimi (69, `js/pc-macera.js`, 2026-12-26)
 
-İstek (Fettah): "minecrafta ne kadar özellik varsa ekle". **Durum: canlıda (Fettah "Canlıya al").** Canavar, dövüş, can ve ölüm okul için bilerek yok.
+İstek (Fettah): "minecrafta ne kadar özellik varsa ekle". **Durum: canlıda (Fettah "Canlıya al").** (Can ve yaratıkları Fettah sonra istedi: 6.58.4.)
 Çizimler, adlar ve kurallar yine bizimdir; başka oyundan doku, ses, karakter ya da metin alınmaz.
 
 - **`js/pc-macera.js`** iki parçadır: `PCKural` (tarif, düşen eşya, düzenek hesabı, hava, alışveriş; sayfasız, Node'da denenir) ve `PCMacera(A)` (oyuna bağlanan işler).
@@ -2779,7 +2783,7 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 - **Macera biçimi** (Menü, herkes kendi seçer): blok vura vura kırılır, eşya çantaya düşer, konunca eksilir; 60 kadar tarif, çalışma masası ve ocak; enerji koşunca azalır, yemekle dolar, bitince yalnız yavaşlatır.
   Uçma ve geri alma yoktur. Bilgi kutusunda sıradaki hedef yazar. Kum ve çakıl düşer. Serbest biçim eskisi gibidir ve başlangıçta odur.
 - **Çanta nerede**: bu tarayıcıda, `da_pc_mac_<anahtar>`; tek başına `y`, sınıfta `pc_gir`'in verdiği `k` (kimliği açığa vurmayan özet; aynı bilgisayarı kullanan iki öğrencinin çantası karışmaz).
-  Başka bilgisayarda çanta boştur; eşyayı sandığa koyan her bilgisayarda bulur. Sunucu çantayı bilmez, denetlemez: puan ya da not değildir.
+  74'ten sonra sınıfta sunucuda da durur (6.58.4). Sunucu içindekini denetlemez: puan ya da not değildir.
 - **Köylüler**: tohumdaki yapıların önünde durur (`yapiYeri`), altı meslek; macerada alışveriş, serbestte selam. **Olta**, **havai fişek**, **asansör**, **24 başarı** (yalnız kendisi görür, sıralama yok).
 - **Deneme**: `scripts/polatcraft-kural.js` (Node, 1300'den çok denetim), `scripts/polatcraft.sql` (78), `scripts/polatcraft-macera.js` (tek başına 36 adım), `scripts/polatcraft.js` (iki ekranda düzenek, at, kedi, fişek).
 - **Denenmedi**: eski HP, akıllı tahta, gerçek telefon ve tablet, belediye ağı, ses, canlı gerçek sınıf, kalabalıkta düzenek.
@@ -2795,9 +2799,40 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
   Denetim yalnız öğrencinin **görev sırasında kendi koyduğu** bloklara bakar (en çok 600); arkadaşınınki sayılmaz. Şekil dört yöne ve aynasına, "esnek" ise engebeye de uyar.
   Olaylar (kol açıldı, lamba yandı, ekin toplandı…) blok değişikliğinden çıkar (`olaylar`), taşıt ve asansör yoldan sayılır.
 - **Hangi hafta**: öğrencide `daHaftaKonum()` (6.64, `js/hafta-konu.js`); dünyaya ilk girişte haftanın görevi en üstte açılır, giriş sayfasında da yazar. Öğretmen ve girişsiz kişi dersi ve haftayı listeden seçer (`js/hafta-dizin.js`).
-- **Tuş**: G görev listesi ya da soru, H ipucu. Görev serbest biçimde yapılır; macera seçilirse görev bekler. Başlayınca gerekenler çubuğa gelir, bitince eski çubuk döner.
+- **Tuş**: G görev listesi ya da soru, H ipucu. Görev sürerken bloklar sınırsızdır, can ve yaratık yoktur; bitince çanta geri gelir (6.58.4). Başlayınca gerekenler çubuğa gelir, bitince eski çubuk döner.
 - **Deneme**: `scripts/polatcraft-gorev.js` (Node: her görev gerçek düzenek hesabıyla baştan sona çözülür, çözülmeden bitmediği de bakılır), `scripts/polatcraft-gorev-ekran.js` (gerçek ekran).
 - **Denenmedi**: gerçek öğrenciyle anlaşılırlık ve süre, akıllı tahta, eski HP.
+
+#### 6.58.4 Can, toplama, çarşı, arsa, vurma, gece yaratıkları ve tuşlar (74, `js/pc-yasam.js`, `js/pc-carsi.js`, `js/pc-tus.js`, 2026-12-27)
+
+İstek (Fettah): "Can ekle, kırma süresi ekle, sayfayı kolaylaştır, malzeme toplama ekle, … birbirine vurma, eşya kırma, çarşı meydan vs, ortak buluşma ev yapma, hangi tuş hangi işi yapacak
+özelleştirme, eğilme ekle, bloklar sonsuz olmasın"; "Zombiler vs de ekle orijinal minecraftaki özellikleri araştır ve hepsini ekle"; "Blok zıplayıp koymak lazım, blok ayaklarının altına koymaman lazim".
+**Durum: canlıda** (2026-12-27, Fettah "Dördünü de al"). Çizimler ve adlar bizimdir; yaratıklar genel masal yaratıklarıdır, başka oyunun kendi karakteri eklenmez.
+
+- **Bloklar sınırlı** (`X.acik`): sınıfta ve tek başına varsayılan budur. Blok basılı tutunca kırılır (`PCKural.sure(blok, alet)`), yere düşer, yanına gidince toplanır; koyunca eksilir. Düşen eşya kaybolmaz, 75 saniyede kendiliğinden
+  çantaya gelir. Alet eskir ve kırılır (`DAYAN`, `MC.d`). Başlangıç çantası: ekmek, meşale, tahta, para, balta. Sınırsız: öğretmen bütün sınıfa, tek başına oynayan kendine (Menü › Ayarlar) açar; o zaman can, yaratık ve yere düşen eşya da yoktur.
+- **Ayağının altına koyma**: yerdeyken olmaz, zıplayıp havadayken basılır. **Eğilme** (Shift): yavaş yürür, kenardan düşmez, bir buçuk blokluk aralıktan geçer; arkadaşları eğik görür.
+- **Can**: 20 yarım kalp, çantayla saklanır (`MC.can`). Düşme, boğulma, ateş, açlık, yaratık ve yastık azaltır; tok olunca kendiliğinden dolar, yara bandı ve yemek iyileştirir, kask ve yelek korur. Bitince oyuncu **bayılır**, evinde ya da
+  meydanda uyanır, **çantası durur**. Kan, ölüm, ceza yoktur.
+- **Gece yaratıkları**: zombi, iskelet (yayla ok atar), dev örümcek (duvara tırmanır), jöle (zıplar), hayalet (uçar), patpat (şişip patlar). Gece ve derin mağarada çıkar, ışığın yanında ve meydan ile kasabada çıkmaz, gündüz kaybolur, pano açıkken saldırmaz. Her oyuncu kendi yaratığını
+  yürütür (en çok 4); en yakın 5'i `p_yol`un sonuna eklenir (`yarYaz`), arkadaşı da görür ve vurabilir (`vurYaz`). Sunucuya yeni istek yoktur.
+- **Patpat** (Fettah: "kriper olsun … patlasın"): o karakter başka oyunundur, **adı ve görünüşü konmaz**; yerine turuncu, dikenli balon yaptık. 2,6 bloktan yakında şişer, 1,5 saniyede patlar, uzaklaşınca söner. Can yakar ve iter.
+  Çukuru yalnız el değmemiş, yumuşak arazide açar: 6 blok çevresinde insan eli değmiş bir blok, arsa ya da meydan varsa yere dokunmaz (`cukur`). Yolda 6 yürüyor, 7 şişiyor, 8 patladı diye gider; arkadaşının ekranında da patlar.
+- **Tokluk**: on elma (`.pc-enerji`), kalplerin karşısında; koşunca ve vurunca azalır, yemekle dolar, bitince can azalır.
+- **Birbirine vurma**: yalnız Çarşı'daki oyun alanında (`PC.oyunAlani`), yastık en çok iter. Vuruşu vurulanın sayfası kabul eder. Öğretmene vurulmaz.
+- **Sınıf kuralı** `pc_oyun.kural` (bit): 1 bloklar sınırsız, 2 vurma her yerde, 4 vurma kapalı, 8 yaratık yok; varsayılan 0. Öğretmen Sınıfı yönet'ten değiştirir (`ogt_pc_kural`), öğrenciye bir saniyede ulaşır.
+- **Çarşı Kasabası**: dünya 5, sınıfın ve tek başına oyunun başlangıcı. Meydan, 8 dükkân (köylülerle alışveriş; Boyacı ve Şifacı yalnız burada), park, oyun alanı, 48 arsa (14×14). Kasabanın dışı serbest arazi: ağaç, taş oradan toplanır.
+  `arsaNo(x, z)` ile SQL'deki `pc_arsa_no` aynı olmak zorundadır (iki yanda da denenir). Üretimi artık değiştirilmez; öbür beş dünya da değişmedi (özetleri `polatcraft-kural.js`'te).
+- **Arsa** (`pc_arsa`): öğrenci başına bir tane. Yalnız sahibi kurar, isterse bütün sınıfa açar; başkası gezer, kapıyı ve kolu açar, sandıktan alamaz. Yol ve çarşı değişmez. Kuralı `pc_yaz` ve `pc_sandik_is` uygular. Öğretmen her yerde kurar, arsayı boşaltır.
+- **Buluşma**: Buluş panosu (T): meydana git, arsam, işaretler, arkadaşlarım nerede. İşaret 7 "Meydanda buluşalım" ve 8 "Yanıma gelin" öbür dünyalarda da görünür, Y ya da Git düğmesi götürür (`cg`).
+- **Çanta sunucuda** (`pc_canta`): yarım dakikada bir ve çıkarken yazılır, girişte yenisi (`sv`) geçerlidir. Serbest yazı girmez (biçim denetimi), en çok 6000 karakter, başkası okuyamaz; bir yıl açılmayan ve silinen öğrencininki temizlenir.
+- **Tuşlar** (`PCTus`): 21 iş, klavye ya da fare; çakışan yer değiştirir. Seçim bu tarayıcıda (`da_pc_ayar.tus`). Ok tuşları, 1-9 ve Esc değişmez.
+- **Sayfa**: tek büyük Oyna düğmesi; başka dünya, karakter ve tuşlar açılır bölümlerde. Oyunda menü ile ayarlar ayrıldı.
+- **Orijinal oyundan kalanlar** (araştırıldı, bu pakette yok): seviye ve büyüleme, iksir, öteki boyut ve büyük canavar, sınıfça uyuyup geceyi geçirme, zırh çeşitleri, oyuncunun yayı, akan su.
+- **Deneme**: `scripts/polatcraft-sayfasiz.js` (gerçek oyun kodu, taklit tarayıcı `polatcraft-taklit.js`: 59 denetim), `scripts/polatcraft-iki-sayfasiz.js` (iki öğrenci, yerel veritabanı: arsa, çağrı, yastık, ortak zombi, çanta),
+  `scripts/polatcraft-carsi-ekran.js` (gerçek ekran, telefon boyu), `scripts/polatcraft.js` (öğretmen ve öğrenci), `scripts/polatcraft.sql` (119), `scripts/polatcraft-kural.js` (2700). Tarayıcı denemelerinde eski dünyalara `polatcraft-ortak.js` girer.
+- **Denenmedi**: eski HP, akıllı tahta, gerçek telefon ve tablet, belediye ağı, ses, kalabalık sınıfta yaratık yükü, canlı gerçek giriş.
+- Dünya kapanınca öğrenci bekleme sayfasında "Öğretmenin dünyayı kapattı" yazısını 12 saniye görür (`S.cikis`; sayfanın kendi hatası `S.hata` tazelenince silinir). Kapanışı hangi istek yakalarsa yakalasın yazı aynıdır.
 
 ### 6.59 Yağmur Ormanı: dört rollü takım, yapay zekâ seti ve rehber (`yagmur-ormani.html`, `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, 2026-12-26)
 
@@ -2984,6 +3019,25 @@ Fettah: "çocuk üniversitesinde örneğin 5a sınıfı var. bu sınıftaki öğ
 - **Sınır**: öğretmen kendi şubesine öğrenci ekleyince öğrenci aynı sınıftaki meslektaşının şubesine de girer; amaç budur (liste kurumun). Her dersin sınıf kodu ayrıdır; öğrenci her derse o dersin koduyla girer, PIN aynıdır.
 - **Deneme**: `scripts/sinif-dersleri.sql` (23 denetim, geri alınır; PR'da `deneme` işinde), `scripts/sinif-dersleri-ekran.js` (yetkili, masaüstü ve telefon; açtığı şubeyi siler).
 
+### 6.69 Ders sayfaları yalnız girişle açılır (`js/site.js` `daDersKilidi`, `kaynak/build.py` `giris_kapisi`, 2026-12-27)
+
+Fettah'ın isteği: adresi bilen herkes ders sayfasını girişsiz açamasın. SQL yok.
+
+- **Kapalı sayfalar**: `(ogrenci-|tahta-|atolye-|ek-)?<ders>-<no>.html` ve `DA_DERS_ARAC`'taki ders araçları (Dijital'in sekiz aracı, `mbot-rehber.html`).
+  Derleme bunları `<html data-giris="1">` ile işaretler. Yeni ders kendiliğinden kapsanır; adı bu kalıba uymayan yeni ders aracı `DA_DERS_ARAC`'a yazılır, derleme listeyi oradan okur.
+- **Girişsiz açık kalanlar**: tanıtım ana sayfası, giriş sayfaları, lisanslar; oyunlar, satranç, PolatCraft, Görev Sahası, Yağmur Ormanı, Sıfırdan Turnuvaya, Kod Tuvali, klavye;
+  hiçbir derse bağlı olmayan başvuru ve araçlar (kitap, blok sözlüğü, blok ve mBlock atölyesi). Ders listeleri ve `ders.html`, `ekran.html`, `etkinlik.html` zaten girişliydi.
+- **Kim girer**: açık öğrenci girişi (`da_ogr_token`) ya da personel girişi olan. Hesabı onaylanmamış personele "Hesabın henüz onaylanmadı" çıkar. Hangi dersin kime açık olduğu değişmedi (6.0, 6.38).
+- **Nasıl**: sayfanın başındaki kısa betik (`GIRIS_BETIK`) tarayıcıda giriş izi yoksa `giris-bekle` sınıfını koyar; içerik hiç çizilmez, çıktısı da boştur. Kutuyu `daDersKilidi` çizer.
+  Giriş izi `daGirisIzi()`: süresi biten ya da geçersiz girişi supabase-js siler, kapı kapanır; internet kesilince silmez, bu yüzden derste bağlantı kopunca sayfa kapanmaz.
+- **Dönüş**: `daGeriEk()` düğmelere `?geri=<sayfa>` ekler, `daGeriTemiz()` yalnız bu sitenin sayfasını kabul eder (tahtanın `#sayfa`sı korunur, `?fbclid` gibi ekler atılır). Öğretmen `giris.html`'den,
+  birden çok rolü varsa rolünü seçince; öğrenci `portfolyo.html`'de PIN'ini yazınca açtığı sayfaya döner. Ders sayfasında oturum süresi dolan öğrenci de öyle.
+- **Akıllı tahta**: öğretmen tahtada bir kez e-postasıyla girer, çıkış yapana kadar açık kalır. Ortak tahtada ders bitince çıkış yapılır; yoksa öğrenci panele ulaşır. Yerel sınıf programında (6.51) hesap yoktur, dersler açıktır.
+- **Sınır**: kapı ekrandadır. HTML'in kaynağı, ders videoları ve resimleri siteden, hepsi herkese açık depodan girişsiz indirilebilir. `ders_oku`, `oturum_oku` ve `modul_oku` da girişsiz isteğe yanıt verir (6.38).
+- **Gerçekten kapatmak** için depo gizli olmalı **ve** dosyayı vermeden önce girişi soran bir sunucu gerekir; biri tek başına yetmez. GitHub Pages girişe bakamaz: depo gizli olsa da yayınlanan site açıktır.
+  Bedeli: yayın yeri değişir, yerel sınıf programının güncellemesi (açık depodan indirir) ve otomatik denemeler (gizli depoda dakika sınırı) yeniden kurulur; bugüne kadar indirilmiş kopyalar geri alınamaz.
+- **Deneme**: `scripts/ders-kapisi.js` (ayrı `kapi` işi: bütün ders sayfaları girişsiz, her rolde örnekler, internetsiz, geçersiz giriş, yerel sınıf, onaysız hesap); `gercek.js` gerçek girişle dönüşü ve canlı derste öğrencinin çerçevede tahtayı gördüğünü (6.47) dener.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3010,6 +3064,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
 
 - PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) da
   canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Haftanın görevi (6.58.3) canlıda. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
@@ -3069,9 +3125,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
   Sınıflarım'daki portfolyo incelemesinde `.blok` projeyi tek tıkla
   oynatması (şimdilik indirip `scratch.html`'de Aç).
 
-- Oturum sayfaları (`robotik-10.html` gibi) doğrudan bağlantıyla girişsiz
-  açılıyor; kapı ana sayfa ve ders listelerinde, girişli öğrenciye başka dersin
-  sayfasında kilit kutusu (6.0). Site durağan olduğu için içerik yine indirilebilir.
+- Ders sayfalarının kapısı ekrandadır (6.69): dosyalar siteden ve herkese açık depodan
+  indirilebilir. Gerçekten kapatmanın yolları ve bedeli 6.69'da, karar Fettah'ta.
 - Mesajlar için öğretmen dışı denetim (ör. zümre başkanının şikâyet
   üzerine bakması) ve eski mesaj/dosya temizliği (ör. dönem sonu)
   kararlaştırılmadı. Veritabanı boyutu izlenmeli.
@@ -3099,6 +3154,9 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 - **2026-12-27** · Yarışma takımları ayrı sayfada: Takımlar (`takimlar.html`), her takımın kendi sayfası, ekranın altında duran ekleme düğmesi, davet edilen ile takımda olan ayrı yazılır (Fettah'ın isteği; 6.66, SQL yok).
 - **2026-12-27** · Yarışma takımının içinden yazılan, listede olmayan öğrenci tek adımda takıma girer; önceden yalnız işaretleniyor, takım boş kalıyordu (Fettah'ın bildirdiği hata; 6.66, SQL yok).
 - **2026-12-27** · Şube seçilen her yerde yalnız sol menüde seçili kurumun şubeleri çıkar: canlı ders, kura, oyunu sınıfa verme, PolatCraft, çalışma kâğıtları, yarışma (Fettah'ın isteği; 6.35, SQL yok).
+- **2026-12-27** · Ders sayfaları (konu, tahta, öğrenci adımları, atölye, ek etkinlik ve ders araçları) yalnız girişle açılır; giriş yapan açtığı sayfaya döner; oyunlar ve ortak araçlar girişsiz kalır (Fettah'ın isteği; 6.69, SQL yok).
+- **2026-12-27** · PolatCraft'ta iskelet ok atar, şişip patlayan patpat geldi, açlık on elmayla görünür (Fettah'ın isteği; 6.58.4, SQL yok; canlıda).
+- **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; canlıda).
 - **2026-12-27** · Canlı derste öğretmen videoyu açınca öğrencinin ekranını kaplar, bitince slayta döner; önceden slaydın içinde küçük kalıyordu (Fettah bildirdi; 6.47, `js/canli.js`, SQL yok).
 - **2026-12-27** · Satrançta tek başına çözülen bulmacalar: 8 basamak, ipucu, yanlış hamlenin nedeni, öğretmene öğrencilerin çözdükleri (Fettah'ın isteği; 6.44.1, `supabase/75_satranc_bulmaca.sql`, `js/satranc-bulmaca.js`; canlıda).
 - **2026-12-27** · Bir sınıf (örnek: Çocuk Üniversitesi 5A) birden çok derse girer: Şubeler'de "Bu sınıfa başka ders ekle", öğrenci listesi ortak, aynı sınıfa aynı ders iki kez verilmez (Fettah'ın isteği; 6.68, `supabase/73_sinif_dersleri.sql`, `js/subeler.js`, `js/plan.js`; canlıda).
