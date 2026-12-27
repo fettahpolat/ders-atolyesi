@@ -65,6 +65,11 @@ jobs:
           node "$DUZENEK/polatcraft-kural.js"
           node "$DUZENEK/polatcraft-gorev.js"
 
+      - name: Satranç bulmacaları, her çözüm ve kayıt izni (6.44.1)
+        run: |
+          node kaynak/satranc/denetle.js
+          psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/satranc-bulmaca.sql"
+
       - name: Şube isteği izinleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/sube-istek.sql"
 
@@ -109,6 +114,7 @@ jobs:
           - {dosya: ekran-tarayici, ekran: hepsi}
           - {dosya: tuval-hafta-ekran, ekran: masa}
           - {dosya: tuval-hafta-ekran, ekran: tel}
+          - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
     steps:
       - uses: actions/checkout@v4
         with:

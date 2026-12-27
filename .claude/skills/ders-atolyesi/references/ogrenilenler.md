@@ -76,6 +76,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Önce lisansa bak. Uyarlanan içerik kendi veri dosyasında ve kendi sayfasında durur (örnek `kaynak/okuldan_*.py`, 6.46); oturum metnine karışırsa bütün oturumun lisansı tartışmalı olur.
 - Oturuma ek içerik `SESSIONS`'a yazılırsa katalog ve konu sınavı da değişir; ayrı sayfa bunları bozmaz.
 - Çocuk etkinliğinde suç, sağlık ya da yarış içeren tabloda gerçek ad kullanma (sınıfta o adda biri olabilir); "Bulut", "Şimşek" gibi takma ad yaz.
+- Satranç bulmacası gibi "tek doğru cevabı olan" içeriği elle ya da ezberden yazma: üretip iki ayrı motorla kanıtla (`kaynak/satranc/`). Kayıtta sıra numarası tutulan içerik canlıdan sonra yeniden sıralanmaz, sona eklenir.
 - Cevabı olan soruda resim ya da başlık cevabı söylemesin; bütün oyunları doğru cevaplarla bitiren tarayıcı denemesi yazım ve sıra hatasını yakalar.
 
 ## Görünüm
