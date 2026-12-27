@@ -2941,7 +2941,7 @@ Fettah'ın isteği: adresi bilen herkes ders sayfasını girişsiz açamasın. S
 - **Sınır**: kapı ekrandadır. HTML'in kaynağı, ders videoları ve resimleri siteden, hepsi herkese açık depodan girişsiz indirilebilir. `ders_oku`, `oturum_oku` ve `modul_oku` da girişsiz isteğe yanıt verir (6.38).
 - **Gerçekten kapatmak** için depo gizli olmalı **ve** dosyayı vermeden önce girişi soran bir sunucu gerekir; biri tek başına yetmez. GitHub Pages girişe bakamaz: depo gizli olsa da yayınlanan site açıktır.
   Bedeli: yayın yeri değişir, yerel sınıf programının güncellemesi (açık depodan indirir) ve otomatik denemeler (gizli depoda dakika sınırı) yeniden kurulur; bugüne kadar indirilmiş kopyalar geri alınamaz.
-- **Deneme**: `scripts/ders-kapisi.js` (ayrı `kapi` işi: bütün ders sayfaları girişsiz, her rolde örnekler, internetsiz, geçersiz giriş, yerel sınıf, onaysız hesap); `gercek.js` gerçek girişle dönüşü dener.
+- **Deneme**: `scripts/ders-kapisi.js` (ayrı `kapi` işi: bütün ders sayfaları girişsiz, her rolde örnekler, internetsiz, geçersiz giriş, yerel sınıf, onaysız hesap); `gercek.js` gerçek girişle dönüşü ve canlı derste öğrencinin çerçevede tahtayı gördüğünü (6.47) dener.
 
 ## 7. Test yöntemi
 
