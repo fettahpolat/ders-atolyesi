@@ -166,6 +166,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/70_sube_istekleri.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğretmenin şube açma ve silme isteği, zümre başkanının kararı, şube arşivi (6.63): `sube_istekleri`, `sube_arsivi`, 16 yeni işlev, 7 işlevde arşiv koşulu; `subeler`'e doğrudan ekleme ve silme izni kalktı. Canlı kontrol: 23 işlevin gövdesi yereldekiyle aynı (md5); 13 şube, 180 öğrenci, 15 yoklama ve şubelerin özeti aynen; geri alınan denemede istek, karar, arşiv ve geri alma çalıştı |
 | `supabase/71_ders_zili.sql` | **Canlıda (2026-12-27).** Ders ve teneffüs zili (6.65): `zil_ayar`, `zil_ders` (yalnız RPC); `ders_zilim`, `ders_zili_kaydet`, `ders_zili_ders` (öğretmen), `ogr_zil` (öğrenci jetonuyla). 56 ve 20'den sonra çalışır |
 | `supabase/72_yarisma_davet.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Yarışmada birden çok takım, dışarıdan öğrenci, davet (6.66): `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri`, `yarisma_davetleri` (yalnız RPC), 10 yeni RPC; 61'in `yarisma_ogrenci_bilgisi`'ne `davetler` eklenir. 51, 52, 61'den sonra; 61 yeniden çalışırsa ardından bu da |
+| `supabase/76_ders_sonu_oturum.sql` | **Yazıldı, canlıda değil.** Ders bitince o şubenin açık öğrenci oturumları kapanır (6.70): `zil_ayar.oturum_kapat`, `ogrenci_oturumlari.ders_sonu` ve tetikleyicisi; `ders_sonu_ayarim`, `ders_sonu_kaydet` (öğretmen); `ogr_nabiz` (62'deki gövde) ve `ogr_sure_durum` (35'teki gövde) kalan süreyi ve ders sonunu da verir. 35, 60, 62, 71'den sonra; bunlardan biri yeniden çalışırsa ardından bu da |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -585,6 +586,7 @@ kurum yöneticisini de kapsar.
 
 71 ile gelenler (6.65): öğretmen `ders_zilim()`, `ders_zili_kaydet(p_acik, p_ogrenci, p_soyle, p_giris, p_cikis, p_seviye)`, `ders_zili_ders(p_ders, p_acik, p_aralar)`;
 öğrenci (`anon`, jetonla) `ogr_zil(p_token)`: jeton geçersizse `null`, zil kapalıysa boş liste.
+76 ile gelenler (6.70): öğretmen `ders_sonu_ayarim()`, `ders_sonu_kaydet(p_acik)`; `ogr_nabiz` yanıtına `kalan_sn`, `ders_sn`, oturum kapandıysa `ders` (nedeni dersin bitişi mi); `ogr_sure_durum` yanıtına `ders_sn`.
 
 72 ile gelenler (6.66): öğretmen `ogt_yarisma_ek()`, `ogt_yarisma_takim_kur(p_yarisma, p_adlar, p_kopya)`, `ogt_yarisma_dis_yaz(p_id, p_ad, p_sinif, p_dogum, p_okul)`,
 `ogt_yarisma_dis_sil(p_id)`, `ogt_yarisma_dis_takim(p_takim, p_dis, p_ekle)`, `ogt_yarisma_davet(p_yarisma, p_takim, p_ogrenciler, p_dis, p_not)`, `ogt_yarisma_davet_degis(p_id, p_durum)`,
@@ -697,7 +699,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `76` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -1550,6 +1552,8 @@ adım adım öğrenci sayfası bu işin dışında.
 - **Veritabanında**: asıl sınır `ogrenci_oturumlari.bitis`tir (`ogr_token_bul`
   `bitis > now()`); saklanmış anahtar bitişten sonra hiçbir öğrenci RPC'sinde işe
   yaramaz. `ogr_sure_uzat` yalnız açık oturumu ve yalnız listedeki süreyi kabul eder.
+- **Kapanmadan önce** (`daOgrSureDoldu`) sunucuya bir kez daha sorulur; bilgisayarın saati kaymışsa oturum yanlışlıkla kapanmaz (2026-12-27).
+- **Ders sonu** (6.70): öğretmen açtıysa bitiş, dersin bitiş saatini geçemez.
 
 ### 6.10 Kurumsal tema ve açılır kapanır sol menü
 
@@ -2927,6 +2931,27 @@ Fettah: "panelde akademik takvime göre aslında kaçıncı haftada olduğun yaz
 - `<h2 data-ek>`: kart bölüm düğmesine adını vermez (`bolumBaslik`). Takvim modülü kapalıysa satır da kart da çıkmaz.
 - **Deneme**: `scripts/yakin-tatil.js` (hesap, Node) ve `scripts/yakin-tatil-ekran.js` (öğretmen ve zümre başkanı, iki ekran, boş durumlar; takvimi bugüne göre kurduğu için `deneme` işinde en son çalışır), `gercek.js` her rolde satırı arar.
 
+### 6.70 Ders bitince öğrenci oturumları kapanır (76, `js/site.js` `daOgrSure…`, `daDersBittiPerde`, `js/program.js` `dersSonu`, 2026-12-27)
+
+Fettah'ın isteği: ders bitince oturumu açık kalan öğrencinin oturumu kapansın, her öğretmenin dersi yalnız kendi şubesini ilgilendirsin.
+
+- **"Ders bitti" ne demek**: ders programındaki bitiş saati (6.41), sunucu saatiyle. Tatil, iptal ve telafi günü zille aynı (`zil_gunluk`, 6.65); zilin açık olması
+  gerekmez. "Dersi bitir" (6.47) oturum kapatmaz, çünkü öğretmen yayını erken bitirip etkinliğe geçebilir.
+- **Ayar**: `program.html`, "4. Ders bitince öğrenci oturumları". Öğretmenindir, hesapta durur, kapalı başlar, yalnız kendi şubelerini etkiler. Açılıp kapanınca
+  o an açık olan oturumlar da yeniden hesaplanır. Ders uzayacaksa buradan kapatılır ya da dersin bitişi değiştirilir; öğrenciye bir dakika içinde ulaşır.
+- **Hangi oturum, ne zaman**: girişten sonraki ilk ders bitişinde (`oturum_ders_sonu`). Aynı şubenin en çok 30 dakika arayla süren dersleri tek ders sayılır, sonuncusu
+  beklenir. Ders bittikten sonra evden giren öğrencinin önünde ders sonu yoktur, 50 dakikası normal işler. Dersin içindeki teneffüs ders sonu değildir.
+- **Sınır veritabanında**: `ogrenci_oturumlari.ders_sonu` girişte yazılır, `bitis` hiçbir yoldan onu geçemez (tetikleyici `oturum_ders_siniri`; uzatma ve canlı ders de
+  buradan geçer). Bilgisayar uyusa, saati yanlış olsa da anahtar ders sonunda işe yaramaz. Program okunamazsa giriş engellenmez, oturum eski kuralla sürer.
+- **Canlı ders** sürüyorsa derse katılmış öğrenci atılmaz: oturumu hep 3 dakika ileride kalır, yayın bitince uyarı çıkar ve en geç 3 dakikada kapanır.
+- **Öğrencinin gördüğü**: 5 dakika kala "Ders bitiyor. Oturumun 5 dakika sonra kapanacak. Çalışmanı şimdi kaydet."; Tamam derse son dakikada bir kez daha. Uzatma
+  seçenekleri ders sonunu geçmez. Bitince 3 saniye sonra "Ders bitti" perdesi bütün sekmeleri örter, 15 saniye sonra giriş sayfası açılır. Sayfa hemen değişmez,
+  yoksa çalan çıkış zili kesilirdi. Çalışma kendiliğinden kaydedilmez.
+- **Site nereden bilir**: dakikada bir giden nabız (`ogr_nabiz`) kalan süreyi ve ders sonunu saniye olarak verir (`da_ogr_bitis`, `da_ogr_ders`). 76 canlı değilse bu alanlar
+  gelmez, site eskisi gibi çalışır, ayar bölümü çıkmaz. Yerel sınıfta (6.51) hesap yoktur, çalışmaz.
+- **Deneme**: `scripts/ders-sonu.sql` (iki öğretmen, üç şube, peş peşe ders, iptal, canlı ders), `scripts/ders-sonu-ekran.js` (PR'da ayrı `ders-sonu` işi, gerçek saatle:
+  uyarı, perde, zil, ikinci sekme, saati yanlış bilgisayar, başka öğretmenin öğrencisi, canlı ders).
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3039,6 +3064,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Ders saati bitince o şubede açık kalan öğrenci oturumları kapanır, 5 dakika önce uyarı çıkar; her öğretmen kendi şubeleri için açar (Fettah'ın isteği; 6.70, `supabase/76_ders_sonu_oturum.sql`; yazıldı, canlıda değil).
 - **2026-12-27** · Bilgisayar görünümünde logo üst çubuğun en solunda, menü düğmesi hemen sağında; telefon aynı (Fettah'ın isteği; 6.10, SQL yok).
 - **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).
 - **2026-12-27** · Yarışma takviminden tek seferde birden çok takım kurulur, başka yarışmadaki takım getirilir; hiçbir şubede olmayan öğrenci eklenir; seçilen öğrenciler davet edilir, öğrenci kendi sayfasında yanıtlar (Fettah'ın isteği; 6.66, `supabase/72_yarisma_davet.sql`; canlıda).

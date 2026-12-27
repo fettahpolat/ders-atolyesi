@@ -71,6 +71,9 @@ jobs:
       - name: Ders zili izinleri ve saatleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/ders-zili.sql"
 
+      - name: Ders bitince oturum kapanması
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/ders-sonu.sql"
+
       - name: Yarışma takımı, dışarıdan öğrenci ve davet izinleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/yarisma-davet.sql"
 
@@ -191,6 +194,36 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ekranlar-zil
+          path: /tmp/da-deneme/resim
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Ders bitince o şubenin öğrenci oturumları kapanır (6.70): uyarı, perde, iki öğretmen, iki şube, canlı ders
+  ders-sonu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deneme veritabanını kur
+        run: bash "$DUZENEK/kur.sh"
+
+      - name: Tarayıcıyı hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Dersi bitir, oturumlara bak
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SES_IZNI=1 SURE=480000 node "$DUZENEK/tarayici.js" "$DUZENEK/ders-sonu-ekran.js"
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekranlar-ders-sonu
           path: /tmp/da-deneme/resim
           retention-days: 7
           if-no-files-found: ignore

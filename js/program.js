@@ -52,7 +52,26 @@ function initProgram() {
     kok.innerHTML = h;
     if (V) daDersZiliDosya().then(function (z) { return z.ayar(document.getElementById('dpr-zil'), V.gunler); }).then(function () {
       if (location.hash === '#zil' && !ciz._kay) { ciz._kay = 1; var e = document.getElementById('zil'); if (e) e.scrollIntoView(); }
-    }, function () {}); // zil ayarı (6.65)
+    }, function () {}).then(dersSonu); // zil ayarı (6.65)
+  }
+
+  /* ---------- Ders bitince öğrenci oturumları (76, MIMARI 6.70). 76 canlı değilse bölüm çıkmaz. */
+  function dersSonu(yeni) {
+    var yer = document.getElementById('dpr-son');
+    if (!yer || !V || !V.gunler.some(function (g) { return g.dersler.some(function (d) { return d.sube_id; }); })) { if (yer) yer.innerHTML = ''; return; }
+    return sec(typeof yeni === 'boolean' ? sb.rpc('ders_sonu_kaydet', { p_acik: yeni }) : sb.rpc('ders_sonu_ayarim')).then(function (r) {
+      yer.innerHTML = '<section class="pkart dz-ayar" id="ders-sonu"><h2>4. Ders bitince öğrenci oturumları</h2><p class="note">Ders saati bitince yalnız o dersin şubesinde açık kalan öğrenci oturumları kapanır. Öğrenciye 5 dakika önce haber verilir. Dersten sonra giren öğrenci çıkarılmaz.</p>' +
+        (typeof yeni === 'boolean' ? '<p class="hmsg ok" role="status">Kaydedildi.</p>' : '') +
+        '<label class="dz-an"><input type="checkbox" role="switch"' + (r.acik ? ' checked' : '') + '> <span>' + (r.acik ? 'Ders bitince oturumlar kapanıyor' : 'Ders bitince oturumlar açık kalıyor') + '</span></label>' +
+        (r.acik ? '<p class="dz-bugun">' + (r.bugun.length ? '<b>Bugün:</b> ' + r.bugun.map(function (x) { return hx(x.saat) + ' ' + hx(x.ad) + (x.gecti ? ' (geçti)' : ''); }).join(', ') : 'Bugün şubeli dersin yok.') + '</p>' +
+          '<p class="note">Aynı şubenin peş peşe iki dersi varsa sonuncusu beklenir. Canlı ders sürüyorsa öğrenci dersten atılmaz, oturum canlı ders bitince kapanır.</p>' : '') + '</section>';
+      var k = yer.querySelector('input'); if (typeof yeni === 'boolean') k.focus();
+      k.onchange = function () { k.disabled = true; dersSonu(k.checked); };
+    }).catch(function (e) {
+      if (typeof yeni !== 'boolean') { yer.innerHTML = ''; return; }
+      var k = yer.querySelector('input'), p = yer.querySelector('.hmsg') || document.createElement('p'); k.disabled = false; k.checked = !yeni;
+      p.className = 'hmsg hata'; p.setAttribute('role', 'alert'); p.textContent = 'Kaydedilemedi: ' + ((e && e.message) || e); yer.querySelector('.note').after(p);
+    });
   }
   function benim() {
     var uye = KS.filter(function (k) { return k.uye; }), n = 0, es = 0, kr = {};
