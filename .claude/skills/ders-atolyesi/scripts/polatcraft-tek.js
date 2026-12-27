@@ -1,7 +1,8 @@
 // PolatCraft tek başına: çıkış, kapı, basamak, geri al, doldur, fotoğraf (MIMARI 6.58). duman.js çağırır; girişsiz sayfa yeter.
+const { gir0 } = require('./polatcraft-ortak.js');
 module.exports = async ({ p, git, olmali, foto }) => {
-  p.setDefaultTimeout(25000); await p.addInitScript(() => { window.DA_DENE = 1; if (origin !== 'null') localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1, gor: [2, 1, 4, 0] })); });
-  await git(p, 'polatcraft.html'); await p.click('[data-is=yerel][data-d="0"]');
+  p.setDefaultTimeout(25000); await p.addInitScript(() => { window.DA_DENE = 1; if (origin !== 'null') { if (!localStorage.da_pc_ayar) localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1, gor: [2, 1, 4, 0] })); if (!localStorage.da_pc_mac_y) localStorage.setItem('da_pc_mac_y', '{"b":0}'); } });
+  await git(p, 'polatcraft.html'); await gir0(p);
   const hazir = () => p.waitForFunction(() => window.DA_PC && DA_PC.hazir && DA_PC.M.eksik === 0, null, { timeout: 60000 }), blok = (x, y, z) => p.evaluate(a => DA_PC.M.blok(...a), [x, y, z]);
   const bekle = f => p.waitForFunction(f, null, { timeout: 15000 }).then(() => true, () => false);
   await hazir();
@@ -27,9 +28,9 @@ module.exports = async ({ p, git, olmali, foto }) => {
   const [d] = await Promise.all([p.waitForEvent('download').catch(() => null), p.evaluate(() => DA_PC.panel('menu')).then(() => foto(p, 'polatcraft-menu')).then(() => p.click('[data-is=foto]'))]);
   olmali(d && /^polatcraft-.*\.png$/.test(d.suggestedFilename()) && require('fs').statSync(await d.path()).size > 20000, 'polatcraft: fotoğraf indi, boş değil');
   // görüntü ayarı oyunu yeniden açar, çıkış ise kapatır ve kapalı kalır
-  await p.evaluate(() => DA_PC.panel('menu')); await p.click('[data-is=kalite][data-n="1"]'); await hazir(); await p.waitForTimeout(900);
+  await p.evaluate(() => DA_PC.panel('ayar')); await p.click('[data-is=kalite][data-n="1"]'); await hazir(); await p.waitForTimeout(900);
   olmali(await p.locator('.pc-oyun').count() === 1, 'polatcraft: görüntü ayarından sonra tek oyun açık');
   await p.evaluate(() => DA_PC.panel('menu')); await p.click('[data-is=cik]'); await p.waitForTimeout(2500);
   olmali(await p.locator('.pc-oyun').count() === 0, 'polatcraft: çıkınca kapalı kalıyor, kendiliğinden açılmıyor');
-  await p.click('[data-is=yerel][data-d="0"]'); await hazir(); olmali(await blok(24, Y + 1, 27) === 74, 'polatcraft: yeniden girince yapılanlar duruyor');
+  await gir0(p); await hazir(); olmali(await blok(24, Y + 1, 27) === 74, 'polatcraft: yeniden girince yapılanlar duruyor');
 };

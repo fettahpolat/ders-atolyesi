@@ -320,19 +320,20 @@ function PCGorev(A) {
   function sim() { return V.ac ? V.g[V.ac] : null; }
   function tanim() { return V.ac ? K.gorev(V.ac) : null; }
   function adim() { var g = tanim(), s = sim(); return g && s ? g.adim[s.i] : null; }
-  Z.yukle = function (k) { if (k === anahtar) return; saklaHemen(); anahtar = k; var v = A.oku('da_pc_grv_' + k); V = bosV(); if (v && v.g) { V.haf = v.haf || null; if (A.secmeli) A.hafta = secili(V.haf); V.g = v.g; V.ac = v.ac && K.gorev(v.ac) && v.g[v.ac] ? v.ac : ''; } taze = true; if (V.ac && !A.X.acik) A.cubukVer(tanim().cubuk.slice()); ciz(); };
+  Z.yukle = function (k) { if (k === anahtar) return; saklaHemen(); anahtar = k; var v = A.oku('da_pc_grv_' + k); V = bosV(); if (v && v.g) { V.haf = v.haf || null; if (A.secmeli) A.hafta = secili(V.haf); V.g = v.g; V.ac = v.ac && K.gorev(v.ac) && v.g[v.ac] ? v.ac : ''; } taze = true; if (V.ac) { A.X.guncelle(true); A.cubukVer(tanim().cubuk.slice()); } ciz(); };
   Z.kapat = function () { saklaHemen(); anahtar = ''; };
   function ders(k) { return (typeof DA_HAFTA === 'undefined' ? [] : DA_HAFTA).filter(function (d) { return d.kod === k; })[0]; }
   function secili(h) { var d = h && ders(h.d); return d && d.h[h.no - 1] ? { ders: h.d, no: +h.no, baslik: d.h[h.no - 1] } : null; }
   function baslik() { return A.secmeli ? 'Haftanın görevi' : A.hafta && (A.hafta.tatil || A.hafta.eski) ? 'Son konunun görevi' : 'Bu haftanın görevi'; }
-  Z.acik = function () { return V.ac; };
+  Z.acik = function () { return V.ac; }; Z.cubuk = function () { return tanim() ? tanim().cubuk.slice() : []; };
   Z.V = function () { return V; };
 
   function basla(id, bastan) {
-    var g = K.gorev(id); if (!g) return; if (A.X.acik) A.X.bicim(false); var s = V.g[id]; if (!s || bastan || s.i >= g.adim.length) V.g[id] = s = { i: 0, k: [], n: {}, a: {}, o: {}, s: {}, d: O.dunya, b: s && s.b ? 1 : 0 };
-    V.ac = id; A.cubukVer(g.cubuk.slice()); ipucu = false; yanlis = -1; dogru = false; taze = true; sakla(); A.panelKapat(); ciz(); A.haber('Görev: ' + g.ad + '. Gerekenler çubuğunda.', 3.5);
+    var g = K.gorev(id); if (!g) return; var s = V.g[id]; if (!s || bastan || s.i >= g.adim.length) V.g[id] = s = { i: 0, k: [], n: {}, a: {}, o: {}, s: {}, d: O.dunya, b: s && s.b ? 1 : 0 };
+    V.ac = id; A.X.guncelle(true); A.cubukVer(g.cubuk.slice()); ipucu = false; yanlis = -1; dogru = false; taze = true; sakla(); A.panelKapat(); ciz(); A.haber('Görev: ' + g.ad + '. Gerekenler çubuğunda.', 3.5);
   }
-  function birak() { if (!V.ac) return; V.ac = ''; sakla(); A.cubukVer(null); ciz(); A.haber('Görev bekliyor. İstediğin zaman kaldığın yerden sürer.', 3); }
+  function birak() { if (!V.ac) return; V.ac = ''; sakla(); serbestBirak(); ciz(); A.haber('Görev bekliyor. İstediğin zaman kaldığın yerden sürer.', 3); }
+  function serbestBirak() { A.cubukVer(null); A.X.guncelle(true); } // görev bitince ya da bırakılınca kişinin kendi çantasına döner
   Z.basla = basla; Z.birak = birak;
 
   /* kendi değişikliğim: M.koy'dan önce çağrılır. elle: oyuncunun koyduğu (kendiliğinden yanan lamba, büyüyen ağaç değil) */
@@ -347,13 +348,13 @@ function PCGorev(A) {
 
   function ilerle(soz) {
     var g = tanim(), s = sim(); s.i++; s.n = {}; s.a = {}; ipucu = false; yanlis = -1; dogru = false; taze = true; [660, 880].forEach(function (f, i) { A.nota(f, i * 0.09, 0.22, 0.09); });
-    if (s.i >= g.adim.length) { s.b = 1; s.k = []; V.ac = ''; A.cubukVer(null); saklaHemen(); M.kutla(P.x - Math.sin(P.yon) * 2, P.y + 1.4, P.z - Math.cos(P.yon) * 2); [523, 659, 784, 1047].forEach(function (f, i) { A.nota(f, 0.2 + i * 0.1, 0.35, 0.1); }); O.gorevBitti = g.id; ciz(); A.panel('gorevbitti'); return; }
+    if (s.i >= g.adim.length) { s.b = 1; s.k = []; V.ac = ''; serbestBirak(); saklaHemen(); M.kutla(P.x - Math.sin(P.yon) * 2, P.y + 1.4, P.z - Math.cos(P.yon) * 2); [523, 659, 784, 1047].forEach(function (f, i) { A.nota(f, 0.2 + i * 0.1, 0.35, 0.1); }); O.gorevBitti = g.id; ciz(); A.panel('gorevbitti'); return; }
     if (soz) A.haber(soz, 2.2); sakla(); ciz();
   }
   /* her kare: yarım saniyede bir denetle */
   var once = 0, sonuc = null, konum = '';
   Z.adim = function (t) {
-    if (t - once < 0.4) return; once = t; if (V.ac && A.X.acik) { V.ac = ''; sakla(); } // macera biçimi seçildi: görev bekler
+    if (t - once < 0.4) return; once = t;
     var a = adim(), s = sim(); if (!a || !O.hazir) { if (son) ciz(); return; }
     if (a.f) { var y = Math.floor(P.x) + ',' + Math.floor(P.y) + ',' + Math.floor(P.z); if (y !== konum) { konum = y; taze = true; } if (taze) { taze = false; s.k = s.k.filter(function (p) { return !M.var_(p[0], p[2]) || M.blok(p[0], p[1], p[2]) > 0; }); sonuc = a.f({ b: M.blok, K: s.k, n: s.n, P: P, a: s.a, o: s.o, s: s.s }); if (sonuc[0] >= sonuc[1]) return ilerle('Adım tamam!'); } }
     ciz();
@@ -404,7 +405,7 @@ function PCGorev(A) {
     if (is === 'g-ileri') { A.panelKapat(); ilerle(); return true; } return false;
   };
   /* dünyaya ilk girişte: bu haftanın bitmemiş görevi varsa liste açılır */
-  Z.karsila = function () { if (A.secmeli || O.gorevGor || V.ac || A.X.acik || !haftalik().some(function (g) { return !(V.g[g.id] && V.g[g.id].b); })) return false; O.gorevGor = true; return true; };
+  Z.karsila = function () { if (A.secmeli || O.gorevGor || V.ac || !haftalik().some(function (g) { return !(V.g[g.id] && V.g[g.id].b); })) return false; O.gorevGor = true; return true; };
   Z.haftaVer = function (h) { A.secmeli = !h; A.hafta = h; ciz(); };
   return Z;
 }

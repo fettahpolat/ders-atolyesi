@@ -64,6 +64,8 @@ jobs:
           psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/polatcraft.sql"
           node "$DUZENEK/polatcraft-kural.js"
           node "$DUZENEK/polatcraft-gorev.js"
+          node "$DUZENEK/polatcraft-sayfasiz.js"
+          node "$DUZENEK/polatcraft-iki-sayfasiz.js"
 
       - name: Satranç bulmacaları, her çözüm ve kayıt izni (6.44.1)
         run: |
