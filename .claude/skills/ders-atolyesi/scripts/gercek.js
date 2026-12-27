@@ -116,7 +116,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     const jeton = () => p.evaluate(() => localStorage.getItem('da_ogr_token'));
     olmali(!(await jeton()), 'öğrenci yanlış PIN ile giremiyor'); p.bekle = false;
     await gir(pin); olmali(!!(await jeton()), 'öğrenci sınıf kodu ve PIN ile girdi');
-    olmali(/ogrenci-robotik-3\.html$/.test(p.url()) && !(await kapi(p)), 'öğrenci girişten sonra açtığı ders sayfasına dönüyor');
+    olmali(/ogrenci-robotik-3\.html(#\d+)?$/.test(p.url()) && !(await kapi(p)), 'öğrenci girişten sonra açtığı ders sayfasına dönüyor (' + p.url().split('/').pop() + ')');
     await p.goto(SITE + 'portfolyo.html'); await p.waitForTimeout(2000);
     olmali((await gorur(p)) <= 0, 'öğrenci sınıf listesini doğrudan okuyamıyor');
     for (const a of await menu(p)) await bak(p, a);

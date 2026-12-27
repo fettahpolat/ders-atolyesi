@@ -41,6 +41,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
   const gez = async (p, ad, l, bekle) => { p.on('pageerror', e => kusur.push(ad + ' | sayfa hatası: ' + e.message.split('\n')[0]));
     for (const f of l) { await git(p, f, 1800); const h = await hal(p); bek(h.neden === bekle && h.gizli === (bekle === 'onay'), `${ad} ${f}: ${JSON.stringify(h)}`); } };
   const [o, t, b] = [await ac(1), await ac(0, K + '03'), await ac(0, K + '08')];
+  await b.addInitScript(() => { if (origin === 'null') return; const r = JSON.parse(localStorage.getItem('da_rol')); localStorage.setItem('da_rol', JSON.stringify(Object.assign(r, { kod: 'zumre', ad: 'Zümre başkanı' }))); });
   await git(o, 'portfolyo.html', 2500);
   await Promise.all([
     gez(o, 'öğrenci', orn(/^(ogrenci-|tahta-|ek-)?(robotik|mbot)-/), '').then(() => gez(o, 'öğrenci başka ders', ['tasarim-1.html', 'yz-avi.html'], 'baska')),
