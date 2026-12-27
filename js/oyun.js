@@ -58,7 +58,7 @@ function initOyunlar() {
       if (!r.ben || !r.profil || r.profil.durum !== 'aktif') return;
       S.kisi = r.profil.id;
       if (gorunum()) { S.kim = 'gorunum'; return ogrGetir(); }
-      S.kim = 'ogretmen'; return Promise.all([ogtGetir(), daKurumGetir(r.profil).then(function (K) { S.K = K; })]); // 6.38: yalnız kendi kurum türünün dersleri
+      S.kim = 'ogretmen'; return Promise.all([ogtGetir(), daKurumGetir(daRolProfil(r.profil)).then(function (K) { S.K = K; })]); // 6.38: yalnız kendi kurum türünün dersleri; 6.35: seçili kurumun şubeleri
     });
   }
   function ogrGetir() {
@@ -335,7 +335,9 @@ function initOyunlar() {
     var v = S.ver, x = setBul(v.id); verHazirla();
     var h = '<section class="pkart"><div class="pbas"><h1>Sınıfa ver: ' + hx(x.baslik) + '</h1><span style="flex:1"></span><button type="button" class="btn" data-geri>Oyunlara dön</button></div>';
     if (!S.ogt.subeler.length) return h + '<p class="pbos">Henüz şuben yok. Derslerim sayfasından şube alınca oyunu öğrencilerine verebilirsin.</p></section>';
-    h += '<fieldset class="oy-sec-alan"><legend>Hangi şubeler?</legend>' + S.ogt.subeler.map(function (s) {
+    var sl = daKurumSuz(S.K, DA.profil, S.ogt.subeler); // yalnız sol menüdeki kurum
+    if (!sl.length) return h + '<p class="pbos">' + hx(daKurumBosYazi(S.K)) + '</p></section>';
+    h += '<fieldset class="oy-sec-alan"><legend>Hangi şubeler?</legend>' + sl.map(function (s) {
       var a = x.atamalar.filter(function (y) { return y.sube_id === s.id && y.aktif; })[0];
       return '<label><input type="checkbox" data-vs="' + s.id + '"' + (v.subeler.indexOf(s.id) >= 0 ? ' checked' : '') + '> <span><b>' + hx(s.ad) + '</b> <small>' + hx([s.ders, s.kurum, s.ogrenci + ' öğrenci'].filter(Boolean).join(' · ')) + '</small></span>' +
         (a ? ' <button type="button" class="btn" data-geri-al="' + a.id + '">Geri al</button>' : '') + '</label>'; }).join('') + '</fieldset>' +
