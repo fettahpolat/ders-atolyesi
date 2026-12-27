@@ -50,6 +50,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Kimlik 09 (başka başkan) kurumsuz olduğundan sayfayı kurum seçme penceresi örter; tıklama denemesini 03 ile yap.
 - Storage, sunucu işlevleri ve tabloya doğrudan yazma yerelde denenmez. Bunu PR'da yaz.
 - **Realtime** `REALTIME=1` ile gerçek sunucudan denenir. Düzenekteki sahte personel anahtarını Realtime reddeder; kanal oturumsuz ayrı istemciyle açılırsa (`js/canli.js` `kanalAc`) çalışır.
+- Menü açılması gibi geçişi sabit süreyle bekleme: sekiz sayfa birden açıkken 500 ms geçiş başlamamış oluyor. Beklenen yere gelene kadar bekle, gelmezse kusur say (`gercek.js` `dursun`).
 - Aynı yerel veritabanını kullanan iki deneme aynı anda koşarsa birbirini bozar (şube, ders satırı). Veriyi paylaşanları sırayla çalıştır.
 - Playwright'ın `evaluate`'i tarayıcıda kullanıcı dokunması sayılır: ses izni gibi "dokunulmadı" durumu ancak `console` ile okunur (`scripts/ders-zili-tarayici.js`). `SES_IZNI=1` gerçek Chrome kuralını açar.
 - Tarayıcı denemesinde `document.hasFocus()` hep doğrudur; "başka pencereye geçti" durumu `hasFocus` ezilip `blur` gönderilerek denenir. `sendBeacon` ezilip yazdığı okunur.
@@ -65,6 +66,11 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 - Ekran görüntüsü eki inmiyorsa geçici bir dalda (main'e girmez) resimler `tar cf - … | base64 -w 6000 | sed 's/^/@@/'` ile iş günlüğüne yazılır, `@@` satırları günlükten çözülür. Yalnız kendi akışını çalıştırınca bir buçuk dakikada gelir.
 
+- SQL denemesinde `(select count(*) from t where x = islev(...))` işlevi her satır için yeniden çağırır; yan etkili işlevin sonucunu önce `s` tablosuna yaz.
+- Öğretmen rolünde öğretmensiz (boş) şubeyi ve öğrencilerini göremez; böyle sayımları `security definer` bir `pg_temp` yardımcısıyla yap, yoksa denetim yanlış "tutmadı" der.
+- `subeler.html` yetkili sayfasıdır: tarayıcı denemesinde `da_rol`'ü `zumre` yap (`tarayici.js` öğretmen rolüyle açar, sayfa "Şubeleri kurum yetkilisi açar" der). Denemeyi `Deneme 1`'e bağlama; `duman.js` onu arşivleyip geri alır, kendi şubeni kur ve sil.
+- Tetikleyicinin yaptığı ekleme yeniden yayılmasın diye `pg_trigger_depth() > 1` ise dur (73'teki ortak öğrenci listesi).
+
 ## Yayın
 
 - Birleştikten sonra dosyaların bir kısmı yeni, bir kısmı eski gelebilir. Yayın sürüyordur; bekle ve hepsini yeniden karşılaştır.
@@ -76,6 +82,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Önce lisansa bak. Uyarlanan içerik kendi veri dosyasında ve kendi sayfasında durur (örnek `kaynak/okuldan_*.py`, 6.46); oturum metnine karışırsa bütün oturumun lisansı tartışmalı olur.
 - Oturuma ek içerik `SESSIONS`'a yazılırsa katalog ve konu sınavı da değişir; ayrı sayfa bunları bozmaz.
 - Çocuk etkinliğinde suç, sağlık ya da yarış içeren tabloda gerçek ad kullanma (sınıfta o adda biri olabilir); "Bulut", "Şimşek" gibi takma ad yaz.
+- Satranç bulmacası gibi "tek doğru cevabı olan" içeriği elle ya da ezberden yazma: üretip iki ayrı motorla kanıtla (`kaynak/satranc/`). Kayıtta sıra numarası tutulan içerik canlıdan sonra yeniden sıralanmaz, sona eklenir.
 - Cevabı olan soruda resim ya da başlık cevabı söylemesin; bütün oyunları doğru cevaplarla bitiren tarayıcı denemesi yazım ve sıra hatasını yakalar.
 
 ## Görünüm

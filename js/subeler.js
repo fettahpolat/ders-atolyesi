@@ -3,7 +3,8 @@
    ve şubenin öğrencilerini yönetir (tek tek, listeyle, Excel'le; düzenle, PIN, giriş kartları, çıkar).
    Ders ve öğretmen burada atanmaz: öğretmen Derslerim'den kurumunu, dersini ve boş şubeyi seçip kendine alır (SQL 19).
    Veri: SQL 17 RPC'leri (kurum_sube_verisi, kurum_sube_kaydet, kurum_sube_sil), sınıf kodu için
-   sube_sinif_kodu_guncelle (19); öğrenciler doğrudan ogrenciler tablosuna yazılır (ogr_kurum_yaz kuralı). */
+   sube_sinif_kodu_guncelle (19); öğrenciler doğrudan ogrenciler tablosuna yazılır (ogr_kurum_yaz kuralı).
+   Aynı adlı şubeler bir sınıftır (73, sinif_dersleri): "Bu sınıfa başka ders ekle" aynı adla şube açar, liste kopyalanır. */
 
 var SB_ETIKET_RE = /^[A-ZÇĞİÖŞÜ0-9][A-ZÇĞİÖŞÜ0-9. -]{0,7}$/;
 var SB_ONCEKI = ['İlk kez katılıyor', 'Scratch', 'Code.org', 'Tinkercad 3D', 'Arduino', 'mBot2', 'Micro:bit', 'Python'];
@@ -72,8 +73,10 @@ function initSubeler() {
     var sid = S.sube;
     return Promise.all([
       sec(sb.from('ogrenciler').select('id, etiket, ad_soyad, gorunen_ad, dogum_tarihi, veli_telefon, onceki_bilgiler, yarismalar, pin, aktif').eq('sube_id', sid).order('etiket')),
-      sec(sb.from('subeler').select('sinif_kodu').eq('id', sid)).catch(function () { return []; })
-    ]).then(function (a) { V.ogr = a[0] || []; V.kod = (a[1] && a[1][0] && a[1][0].sinif_kodu) || ''; });
+      sec(sb.from('subeler').select('sinif_kodu').eq('id', sid)).catch(function () { return []; }),
+      // 73: aynı sınıfın (aynı kurumda aynı ad) diğer dersleri; işlev yoksa bölüm gizlenir
+      sb.rpc('sinif_dersleri', { p_sube: sid }).then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; })
+    ]).then(function (a) { V.ogr = a[0] || []; V.kod = (a[1] && a[1][0] && a[1][0].sinif_kodu) || ''; V.sinif = a[2]; });
   }
   function subeAc(id) {
     S.sube = V.subeler.some(function (x) { return x.id === id; }) ? id : '';
@@ -167,7 +170,26 @@ function initSubeler() {
       (V.kod ? '<div class="ad-duzen" style="margin-top:10px"><b>Öğrenci sınıf kodu:</b> <span class="kod-kutu">' + h(V.kod) + '</span>' +
         '<button class="btn" type="button" data-a="kod-yenile">Kodu değiştir</button></div>' : '') +
       (bos ? '' : '<p class="note">Öğrencisi olan şube silinmez; önce öğrencileri çıkar. Ders kaydı olan şube hiç silinmez.</p>') +
-      ogrBolumu(s) + '</section>';
+      sinifBolumu(s) + ogrBolumu(s) + '</section>';
+  }
+
+  /* 73: bir sınıf birden çok derse girer. Sınıf = bu kurumda aynı adı taşıyan şubeler. */
+  function sinifBolumu(s) {
+    if (V.sinif === null || V.sinif === undefined) return '';
+    var diger = V.sinif, bosVar = !s.ders_id || diger.some(function (x) { return !x.ders; });
+    var satir = diger.map(function (x) {
+      return '<li>' + (x.ders ? '<b>' + h(x.ders) + '</b> · ' + h(x.ogretmen || '') : '<span class="rozet">Öğretmen almadı</span>') +
+        ' · ' + (x.ogrenci || 0) + ' öğrenci' +
+        (x.sube_id ? ' <button class="btn" type="button" data-a="sec" data-id="' + h(x.sube_id) + '">Aç</button>' : '') + '</li>';
+    }).join('');
+    return '<div class="sb-sinif" style="margin-top:14px"><h3>' + h(s.ad) + ' sınıfının dersleri</h3>' +
+      (diger.length
+        ? '<p class="note">Bu şubeden başka ' + h(s.ad) + ' adlı ' + diger.length + ' ders şubesi var. Öğrenci listesi ortaktır: buraya eklediğin öğrenci ve bilgisinde yaptığın değişiklik (ad, kod, PIN, doğum, veli telefonu) diğerlerine de işlenir. Bir dersten çıkarmak yalnız o dersi etkiler.</p><ul class="sb-sinif-liste">' + satir + '</ul>'
+        : '<p class="note">' + h(s.ad) + ' şimdilik yalnız bu derse giriyor.</p>') +
+      (bosVar ? (s.ders_id ? '<p class="note">Bu sınıfın öğretmen almamış bir ders şubesi zaten var; dersi verecek öğretmen onu Derslerim\'den alır.</p>' : '')
+        : '<div class="ad-duzen" style="margin-top:8px"><button class="btn" type="button" data-a="sinif-ders-ekle">+ Bu sınıfa başka ders ekle</button></div>' +
+          '<p class="note">Aynı adla yeni bir ders şubesi açılır, öğrenci listesi buradan gelir. Dersi verecek öğretmen onu Derslerim sayfasından kendine alır. Her dersin kendi sınıf kodu olur; aynı sınıfa aynı ders iki kez verilmez.</p>') +
+      '</div>';
   }
 
   function ogrBolumu(s) {
@@ -326,6 +348,11 @@ function initSubeler() {
       is = sec(sb.rpc('kurum_sube_kaydet', { p_id: null, p_kurum: S.kurum, p_ad: ad, p_ders_gunu: gun ? +gun : null }))
         .then(function (yid) { S.sube = yid; });
       mesaj = 'Şube açıldı';
+    } else if (a === 'sinif-ders-ekle' && s) {
+      if (!confirm(s.ad + ' sınıfına yeni bir ders şubesi açılsın mı? Öğrenci listesi (' + V.ogr.filter(function (o) { return o.aktif !== false; }).length + ' öğrenci) yeni şubeye kopyalanır.')) return;
+      is = sec(sb.rpc('kurum_sube_kaydet', { p_id: null, p_kurum: S.kurum, p_ad: s.ad, p_ders_gunu: null }))
+        .then(function (yid) { S.sube = yid; });
+      mesaj = 'Yeni ders şubesi açıldı, öğrenci listesi geldi';
     } else if (a === 'sube-kaydet' && s) {
       var ad2 = deger('d-ad'), gun2 = deger('d-gun');
       if (!ad2) { alert('Şubenin adını yaz.'); return; }
