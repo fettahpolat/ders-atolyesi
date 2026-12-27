@@ -73,7 +73,7 @@ function initDersPlan() {
     }).join('') + '</ul></section>';
     return h;
   }
-  /* Sol menüdeki "Şubelerim" bağlantıları (6.71): dersplan.html#dp-yeni, #dp-al, #dp-sil ilgili kutuya götürür */
+  /* Sol menüdeki "Şube işlemleri" bağlantıları (6.71): dersplan.html#dp-yeni, #dp-al, #dp-sil ilgili kutuya götürür */
   var hedefBakildi = false;
   function hedefeGit() {
     var e = /^#dp-(yeni|al|sil)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
@@ -204,7 +204,6 @@ function initDersPlan() {
           bt.disabled = true; if (durum) durum.textContent = 'Kaydediliyor…';
           is.then(function (r) {
             if (r.error) throw r.error;
-            daSubelerimGetir(true);
             return liste().then(function () {
               var d2 = document.getElementById(yer) || document.getElementById('dp-al-durum'), hemen = r.data && r.data.durum === 'onaylandi';
               if (d2) d2.textContent = { al: 'Şube sana atandı; eğitim yılına göre bu haftanın konusundan açıldı.', birak: 'Şube bırakıldı.', vazgec: 'İstek geri çekildi.',

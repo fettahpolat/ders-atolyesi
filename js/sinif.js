@@ -365,7 +365,7 @@ function initSinif() {
       }).join('');
   }
   /* Sınıfın işleri ana sayfadaki gibi simge simge (6.50, 6.71). Şubenin kendi işleri (şube ayarları, takvim planı, şube açma ve silme)
-     sol menüde "Şubelerim" altındadır; ekranları yine bu sayfadadır (sekme=ayar, sekme=takvim). */
+     sol menüde "Şube işlemleri" altındadır; ekranları yine bu sayfadadır (sekme=ayar, sekme=takvim). */
   var MASA_GRUP = [['Ders', '#0b4f8c', ['bitti', 'yok', 'kaz', 'defter', 'sunum']], ['Öğrenciler', '#0f766e', ['ogr', 'kart', 'mesaj', 'portfolyo', 'anlama', 'ksinav', 'tinkercad']]];
   var MASA_IS = {
     bitti: ['odev', 'Yoklama ve kazanımı tek kayıtta gir'], yok: ['ekip', 'Kim geldi, kim gelmedi'], kaz: ['takip', 'Kim öğrendi, işaretle'],
@@ -399,15 +399,14 @@ function initSinif() {
     var y = b.getBoundingClientRect().top;
     if (y < 60 || y > window.innerHeight * .6) b.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   }
-  /* Sol menüdeki "Şubelerim" ve "Sınıflarım" bağlantıları bu sayfadayken sayfayı yeniden açmaz: seçili şube korunur */
+  /* Sol menüdeki "Şube işlemleri" ve "Sınıflarım" bağlantıları bu sayfadayken sayfayı yeniden açmaz: seçili şube korunur */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('#da-yan a[href*="sinif.html"]');
     if (!a || !V.subeler || !V.subeler.length || kok.hidden || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-    var q = new URL(a.href).searchParams, id = q.get('sube'), k = q.get('sekme');
-    if (id && !V.subeler.some(function (x) { return x.id === id; })) return;
+    var k = new URL(a.href).searchParams.get('sekme');
     if (k && !sekmeListesi().some(function (t) { return t[0] === k; })) return;
     e.preventDefault();
-    if (id) subeyiAc(id); else { S.sekme = k || ilkSekme(); S.duzenOgr = null; S.excelOniz = null; S.excelHata = ''; }
+    S.sekme = k || ilkSekme(); S.duzenOgr = null; S.excelOniz = null; S.excelHata = '';
     sekmeGetir().then(ciz).then(bolumeGit).catch(hata);
   });
 
@@ -507,8 +506,8 @@ function initSinif() {
     kok.innerHTML = h.join('');
     if (oniz) onizKilit(kok);
     yuk.hidden = true; kok.hidden = false;
-    var yer = S.sube + '|' + S.sekme; // sol menüde açık şube ve bölüm işaretlenir
-    if (yer !== S.yer) { S.yer = yer; DA_YAN.sn = { sube: S.sube, sekme: S.sekme }; daYanCiz(); }
+    // sol menüde açık bölüm işaretlenir
+    if (S.yer !== S.sekme) { S.yer = S.sekme; DA_YAN.sn = { sekme: S.sekme }; daYanCiz(); }
   }
 
   /* ---------- Şubenin haftası (öğretmenin kendi ilerlemesi) + Sınıf Kodu + Tinkercad Sınıf Kodu */
