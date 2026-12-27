@@ -1,0 +1,24 @@
+# GEÇİCİ: yalnız claude/logo-goruntu dalında çalışır, main'e girmez. Uydurma veriyle ekran görüntüsü alır, günlüğe yazar.
+name: Logo goruntu
+on:
+  push:
+    branches: [claude/logo-goruntu]
+permissions:
+  contents: read
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy: {fail-fast: false, matrix: {ad: [once, sonra]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, fetch-depth: 0}
+      - if: matrix.ad == 'once'
+        run: git checkout -q origin/main -- js css '*.html'
+      - run: bash .claude/skills/ders-atolyesi/scripts/kur.sh && psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f gecici/veri.sql
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium >/dev/null
+      - run: AD=${{ matrix.ad }} NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=300000 node .claude/skills/ders-atolyesi/scripts/tarayici.js gecici/tara.js
+      - if: always()
+        run: cd /tmp/gor2 && tar cf - . | base64 -w 6000 | sed 's/^/@@/'
