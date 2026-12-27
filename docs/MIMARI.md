@@ -171,7 +171,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/75_satranc_bulmaca.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğrencinin çözdüğü satranç bulmacaları (6.44.1): `satranc_bulmacalari` (yalnız RPC), `ogr_satranc_bulmaca`, `ogt_satranc_bulmaca`. Var olan tablo ve işlevlere dokunmaz. 49 ve 70'ten sonra |
 | `supabase/76_ders_sonu_oturum.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Ders bitince o şubenin açık öğrenci oturumları kapanır (6.70): `zil_ayar.oturum_kapat`, `ogrenci_oturumlari.ders_sonu` ve tetikleyicisi; `ders_sonu_ayarim`, `ders_sonu_kaydet` (öğretmen); `ogr_nabiz` (62'deki gövde) ve `ogr_sure_durum` (35'teki gövde) kalan süreyi ve ders sonunu da verir. 35, 60, 62, 71'den sonra; bunlardan biri yeniden çalışırsa ardından bu da |
 | `supabase/77_canli_kalem_kura.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Canlı derste tahtadaki kalem ve kura öğrencide (6.47): `canli_tahta`, `canli_cizim` (yalnız RPC), `ogt_canli_cizim`, `ogt_canli_kura`, `ogr_canli_tahta`; `canli_json`'a `tahta` eklendi. 60'tan sonra |
-| `supabase/78_polatcraft_guc.sql` | **Onay bekliyor.** PolatCraft'a yay, güç masası, iksir ve sınıfça uyuma (6.58.5): `pc_dunya.kayma`, `pc_sabah`, `ogr_pc_sabah`, `ogt_pc_sabah`; `pc_blok_olur`, `pc_esya_olur`, `pc_es`, `pc_gir` yenilenir (imzaları aynı, eski sayfa da çalışır). Önce 65, 66, 67, 69, 74; 74 yeniden çalışırsa ardından bu da |
+| `supabase/78_polatcraft_guc.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** PolatCraft'a yay, güç masası, iksir ve sınıfça uyuma (6.58.5): `pc_dunya.kayma`, `pc_sabah`, `ogr_pc_sabah`, `ogt_pc_sabah`; `pc_blok_olur`, `pc_esya_olur`, `pc_es`, `pc_gir` yenilenir (imzaları aynı, eski sayfa da çalışır). Önce 65, 66, 67, 69, 74; 74 yeniden çalışırsa ardından bu da |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -992,6 +992,9 @@ de çalışır (yalnızca gezinme).
 
 ### 6.3 Sınıflarım sekmeleri (`js/sinif.js`)
 
+**2026-12-27'den beri** işlemler menüsü ve hızlı düğmeler yoktur: işler simge simge durur, şubenin kendi işleri sol menüdeki "Şubelerim" başlığındadır (6.71).
+Aşağıda "İşlemler ▾", "Tüm işlemler" ve "Hızlı düğmeler" geçen yerler bu düzenle okunur; sekme adları ve adresler aynıdır.
+
 **Şube seçici ve İşlemler menüsü** (2026-12-17): eski Şubelerim tablosu ve
 sekme çubuğu kalktı. Üstte tek satır: **Şube** açılır menüsü (kuruma göre
 `optgroup`, seçenekte şube · ders · gün · yeni mesaj sayısı), kısa özet
@@ -1051,12 +1054,6 @@ yoklamada bugün alınıp alınmadığı, öğrencilerde sayı yazar. Ok tuşlar
 Giriş kartları ayrı ekrandır (`sekme=kart`, `bolumKart`, izin `sinif_yonet`): sınıf kodu, ada göre arama (Türkçe harf farkı gözetilmez), öğrenci
 başına Kopyala ve Yazdır, hepsini yazdır. Baskıda yalnız kartlar çıkar (`kartYazdir`, `#kart-baski`, dikey A4, satırda üç kart). Panel › Bu haftam'da her
 şubenin yanında doğrudan bağlantısı vardır (`sinif.html?sube=ID&sekme=kart`).
-
-**İşlemler menüsünün konumu** (2026-12-18): menü `position:fixed`, açılırken
-`menuKonumla` düğmenin sağ kenarına hizalar; sol sabit menünün sağına ve
-ekran kenarına taşmaz, altta yer yoksa yukarı açılır, sığmazsa kaydırma
-çıkar. z-index 60 (sol menü 40, pencereler 999+). Pencere boyutu değişince
-kapanır, kaydırınca yeniden konumlanır. Düğme satırda hep sağa yaslı.
 
 Şube açılınca ilk bölüm **Ders bitti** (yoklama_al ya da kazanim_gir varsa),
 yoksa Öğrenciler.
@@ -1615,16 +1612,15 @@ adım adım öğrenci sayfası bu işin dışında.
 - **Açılır başlıklar** (2026-12-24, Fettah: "sol menüde açılı menü yap"; `daYanCiz` `grup`): bağlantılar başlıkların içindedir, bir
   anda tek başlık açık durur, bulunulan sayfanın başlığı açık gelir. Kapalı başlık içindeki okunmamış toplamını gösterir
   (`daYanTopla`). İçinde tek bağlantı kalan başlık çizilmez, bağlantı doğrudan görünür. Bu düzen yukarıdaki eski sıraların yerine geçer:
-  - Öğretmen: Ana sayfa, Panel, Öğrenci talepleri (6.54) · Ders ve müfredat · Sınıf · Yarışmalar · Uygulamalar · Oyunlar · İletişim · Rolüm
+  - Öğretmen: Ana sayfa, Panel, Öğrenci talepleri (6.54) · Şubelerim (6.71) · Ders ve müfredat · Sınıf · Yarışmalar · Uygulamalar · Oyunlar · İletişim · Rolüm
   - Yönetim: Ana sayfa, Yönetim paneli (zümre başkanında İdari işler) · Müfredat · Kurum ve kadro · Yarışmalar · Takip · İletişim · Rolüm
   - Öğrenci: Ana sayfa · Derslerim · Çalışmalarım · Oyunlar · İletişim
-- **Menüyü aç/kapat** (2026-12-23, Fettah: "sol menü açılıp kapanmayı da ekle"; `daYanAcKapa`, `daYanDurum`): üst çubuğun
-  solundaki ⋮ bilgisayarda da var. Geniş ekranda (≥901 px) `body.yan-kapali` menüyü tamamen gizler; düğme
-  "⋮ Menü" yazısıyla kalır, logo ve site adı üst çubuğa gelir, içerik boşalan yeri kullanır. **Her sayfa menü kapalı
-  başlar** (2026-12-24), seçim saklanmaz.
-  **Logo en solda, düğme sağında** (2026-12-27, Fettah: "logo en solda menü de logonun sağında"; `daYanDurum`): yalnız geniş
-  ekranda; telefonda düğme en başta kalır. Klavye ve ekran okuyucu sırası görünen sırayla aynı olsun diye düğme HTML'de
-  yer değiştirir. Menü açılınca logo ve ad aynı yerde kalır (`.yan-marka` ölçüsü üst çubukla aynı), düğme menünün sağına geçer.
+- **Menüyü aç/kapat** (2026-12-27, Fettah: "üst menüdeki menü butonu yerine sol menü yanında açılır kapanır bir çıkıntı"; `daYanAcKapa`, `daYanDurum`):
+  geniş ekranda (≥901 px) düğme (`.yan-ac`) menünün kenarında, dikey "Menü" yazılı lacivert çıkıntıdır: menü kapalıyken ekranın sol kenarında,
+  açıkken menünün sağ kenarında durur. 26 px genişliğindedir, içeriğin 32 px kenar boşluğuna sığar, yazının üstünü örtmez; pencereler ve tam ekran
+  (z 45 ve üstü) onu örter. Telefon ve tablette (≤900 px) kenarda yer olmadığı için üst çubuğun başındaki ⋮ olarak kalır. Klavye sırası görünen sırayla
+  aynı olsun diye düğme HTML'de yer değiştirir. `body.yan-kapali` menüyü tamamen gizler, logo ve ad üst çubukta en solda durur; menü açılınca aynı yerde
+  kalır (`.yan-marka` ölçüsü üst çubukla aynı). **Her sayfa menü kapalı başlar** (2026-12-24), seçim saklanmaz.
   Menü kapalıyken içinde Scratch düzenleyicisi (`.tw-frame`) olan sayfada `.wrap` 1280 px sınırına takılmaz, bütün
   genişliğe yayılır (`scratch.html`, portfolyo Atölye). Telefonda (≤900 px) `body.yan-acik` eskisi gibi çalışır, saklanmaz.
 - **Kural**: sayfanın genel gezinmesi yalnız sol menüde; sayfaya özel
@@ -1839,7 +1835,7 @@ sekmede `portfolyo.html?gorunum=<öğrenci id>` açılır.
   ok/boşluk tuşları bileşende slaytı değiştirmez; `daSigdir` bu kartı küçültmez, kart kaydırılır.
 - **Öğrenci portfolyosu**: Ders & Konu Takibim'de **Konu kontrolüm** kartı (`ogr_anlamalarim`; öğrenci
   görünümünde `ogt_ogrenci_anlama`): konu başına ✓ "öğrendin" ya da "N kısım kaldı" + **Tekrar incele**.
-- **Öğretmen**: Sınıflarım › İşlemler › Öğrenciler › **Konu kontrolü**. **Yönetici**: Ders takibi › şube ›
+- **Öğretmen**: Sınıflarım › **Konu kontrolü**. **Yönetici**: Ders takibi › şube ›
   **Konu kontrolü** sekmesi. İkisi de `ogt_anlama_sube` + `daAnlamaRapor`: konu başına rozet (öğrenemedi /
   tekrar bakıyor / herkes anladı), alt konu başına öğrenci adları (yeşil anladı/öğrendi, sarı tekrar
   bakıyor, kırmızı öğrenemedi; `×N` tur, üstüne gelince yanlış sayısı). Öğrenemeyeni olan konu açık gelir.
@@ -2596,7 +2592,7 @@ Hiçbir işletim sisteminin simgesi ya da logosu kullanılmaz; simgeler sitenin 
   sayfasında ve sunumda yoktur; tam ekran Scratch ve oyunda altta kalır; yazı yazarken gizlenir (`body.yaziyor`). Sayfanın altına eklenen
   sabit kutu `.dok-var :is(…)` listesine yazılır, yoksa çubuğun altında kalır.
 - **Okunmamış sayısı**: `.masa-say` öğesi (`data-yan-say="yan-msj"`, `yan-talep` ya da `yan-pm`) menüdeki sayıyı gösterir (`daYanTopla`).
-- **Sekmeler tek biçim**: panel (`.psira`), Sınıflarım (`.sb-hizli`) öğrenci sayfası (`.psekme`), takip, ödev ve oyun (`.dn-sekmeler`) aynı kutu, aynı seçili rengi, aynı simge boyu.
+- **Sekmeler tek biçim**: panel (`.psira`), öğrenci sayfası (`.psekme`), takip, ödev ve oyun (`.dn-sekmeler`) aynı kutu, aynı seçili rengi, aynı simge boyu.
   Panel başlığının simgesi `KAT_IK` (anahtar `kisaAd`).
 - **Emoji yerine çizgi simge**: arayüzde `daSg('kaydet')` gibi yazılır. `textContent` ile yazılan metne simge konmaz. Oyunların ve çocuk
   etkinliklerinin içindeki resimler içeriktir, kalır.
@@ -2861,7 +2857,7 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 
 #### 6.58.5 Yay, seviye, güç masası, iksir ve sınıfça uyuma (78, `js/pc-guc.js`, 2026-12-27)
 
-İstek (Fettah): "minecrafta ne kadar özellik varsa ekle"; kalanlardan bu dördü için "Hazırla". **Durum: onay bekliyor.** Çizimler, adlar ve kurallar bizimdir.
+İstek (Fettah): "minecrafta ne kadar özellik varsa ekle"; kalanlardan bu dördü için "Hazırla". **Durum: canlıda** (2026-12-28, Fettah "Canlıya al"). Çizimler, adlar ve kurallar bizimdir.
 
 - **Yay ve ok** (eşya 341, 342): basılı tutunca gerilir, bırakınca atar. Bir saniyede tam gerilir (gerçek saatle ölçülür, yavaş bilgisayarda da aynıdır). Yere düşen ok geri toplanır, iskelet de ok düşürür. Telefonda dokunmak yarım gerilmiş ok atar.
   Oyuncuya yalnız vurmanın açık olduğu yerde, yaratığa her yerde değer. Yolda 8 numaralı olaydır (`yolYaz`), yeni istek yoktur.
@@ -3078,6 +3074,23 @@ Fettah'ın isteği: ders bitince oturumu açık kalan öğrencinin oturumu kapan
 - **Deneme**: `scripts/ders-sonu.sql` (iki öğretmen, üç şube, peş peşe ders, iptal, canlı ders), `scripts/ders-sonu-ekran.js` (PR'da ayrı `ders-sonu` işi, gerçek saatle:
   uyarı, perde, zil, ikinci sekme, saati yanlış bilgisayar, başka öğretmenin öğrencisi, canlı ders).
 
+### 6.71 Şubelerim başlığı ve Sınıflarım'ın simgeleri (`js/site.js` `daSubelerim…`, `js/sinif.js` `islemMasasi`, `js/plan.js` `hedefeGit`, 2026-12-27)
+
+Fettah'ın isteği: "şubelerim ve şube işlemlerinin hepsi sol menüde bir açılır buton olsun", Sınıflarım'daki şube işleri de oraya taşınsın, kalan işlemler
+Sınıflarım'da masaüstü teması gibi görünsün.
+
+- **Şubelerim** (öğretmen menüsü, Panel'in hemen altında): seçili kurumun şubeleri (ders, gün; "Tüm kurumlarım"da kurum adı da), çizginin altında Şube ayarları,
+  Takvim planı, Yeni şube aç, Şube al ya da bırak, Şube sil. Son üçü `sinif_yonet` ister ve Derslerim'deki kutulara gider (`dersplan.html#dp-yeni`, `#dp-al`,
+  `#dp-sil`); önce kurum seçilmesi gerekirse istenen kutu seçimden sonra açılır. Yönetim rollerinde yoktur, orada "Kurum ve kadro › Şubeler" durur.
+- **Şube listesi** her sayfada menüyle çizilir: `localStorage.da_yan_sube` = `{kisi, t, l}` (yalnız şube adı, dersi, günü, kurumu), 5 dakikadan eskiyse ve
+  Sınıflarım ile Derslerim'de her açılışta tazelenir, çıkışta silinir. `daKurumGetir` bitmeden şube çizilmez ki başka kurumunki görünüp kaybolmasın.
+- **Sınıflarım açıkken** menüdeki şube ve şube işi sayfayı yeniden açmaz, seçili şube korunur (`js/sinif.js` tıklamayı kendisi işler). Hangi şubenin ve bölümün açık
+  olduğunu `DA_YAN.sn` taşır; açık şube `.sec` ile işaretlenir.
+- **Simgeler** (`islemMasasi`, `MASA_GRUP`): Ders (Ders bitti, Yoklama, Konu kazanımı, Sınıf defteri, Sunumlar) ve Öğrenciler (Öğrenciler, Giriş kartları, Mesajlar,
+  Portfolyolar, Konu kontrolü, Konu sınavı, Tinkercad bilgileri). Ana sayfanın `.masa-i` biçimi; bağlantı değil düğmedir. Altında yalnız durum yazar (bugün yoklama alındı mı,
+  öğrenci ve proje sayısı), açıklama üstüne gelince çıkar. Yeni iş eklenince `sekmeListesi`, `MASA_GRUP` ve `MASA_IS`'e yazılır. Bölümün başlığı ekranda değilse sayfa oraya kayar (`bolumeGit`).
+- **Deneme**: `scripts/subelerim.js` (bilgisayar ve telefon, her PR'da).
+
 ### 6.69 Ders sayfaları yalnız girişle açılır (`js/site.js` `daDersKilidi`, `kaynak/build.py` `giris_kapisi`, 2026-12-27)
 
 Fettah'ın isteği: adresi bilen herkes ders sayfasını girişsiz açamasın. SQL yok.
@@ -3125,7 +3138,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 8. Açık işler
 
 - PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
-- PolatCraft yay, seviye, iksir ve uyuma paketi (78, 6.58.5): hazır, Fettah'ın onayını bekliyor.
+- PolatCraft yay, seviye, iksir ve uyuma paketi (78, 6.58.5): canlıda, gerçek sınıfta denenmedi.
 
 - PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) da
   canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Haftanın görevi (6.58.3) canlıda. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
@@ -3211,7 +3224,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-27** · PolatCraft'a yay ve ok, seviye ve güç masası, sekiz iksir, gece sınıfça uyuyup sabaha geçme (Fettah "Hazırla"; 6.58.5, SQL 78; onay bekliyor).
+- **2026-12-28** · PolatCraft'a yay ve ok, seviye ve güç masası, sekiz iksir, gece sınıfça uyuyup sabaha geçme (Fettah "Hazırla", "Canlıya al"; 6.58.5, SQL 78; canlıda).
+- **2026-12-27** · Menü düğmesi üst çubuktan sol menünün kenarına çıkıntı olarak taşındı (telefonda aynı); sol menüde "Şubelerim" başlığı şubeleri ve bütün şube işlerini toplar; Sınıflarım'daki işlemler ana sayfadaki gibi simge simge (Fettah'ın isteği; 6.10, 6.71, SQL yok).
 - **2026-12-27** · Canlı derste öğretmenin kalemle çizdikleri ve kura öğrencilerin ekranında da görünür, öğretmen kapatınca kapanır (Fettah'ın isteği; 6.47, `supabase/77_canli_kalem_kura.sql`, `js/canli.js`, `js/kalem.js`, `js/site.js`, `yerel/ders.go`; canlıda).
 - **2026-12-27** · Yarışma takımları ayrı sayfada: Takımlar (`takimlar.html`), her takımın kendi sayfası, ekranın altında duran ekleme düğmesi, davet edilen ile takımda olan ayrı yazılır (Fettah'ın isteği; 6.66, SQL yok).
 - **2026-12-27** · Yarışma takımının içinden yazılan, listede olmayan öğrenci tek adımda takıma girer; önceden yalnız işaretleniyor, takım boş kalıyordu (Fettah'ın bildirdiği hata; 6.66, SQL yok).
