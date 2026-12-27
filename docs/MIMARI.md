@@ -3116,7 +3116,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-27** · PolatCraft'ta iskelet ok atar, şişip patlayan patpat geldi, açlık on elmayla görünür (Fettah'ın isteği; 6.58.4, SQL yok; onay bekliyor).
+- **2026-12-27** · PolatCraft'ta iskelet ok atar, şişip patlayan patpat geldi, açlık on elmayla görünür (Fettah'ın isteği; 6.58.4, SQL yok; canlıda).
 - **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; canlıda).
 - **2026-12-27** · Satrançta tek başına çözülen bulmacalar: 8 basamak, ipucu, yanlış hamlenin nedeni, öğretmene öğrencilerin çözdükleri (Fettah'ın isteği; 6.44.1, `supabase/75_satranc_bulmaca.sql`, `js/satranc-bulmaca.js`; canlıda).
 - **2026-12-27** · Bir sınıf (örnek: Çocuk Üniversitesi 5A) birden çok derse girer: Şubeler'de "Bu sınıfa başka ders ekle", öğrenci listesi ortak, aynı sınıfa aynı ders iki kez verilmez (Fettah'ın isteği; 6.68, `supabase/73_sinif_dersleri.sql`, `js/subeler.js`, `js/plan.js`; canlıda).
