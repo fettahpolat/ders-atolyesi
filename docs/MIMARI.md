@@ -163,6 +163,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/68_islem_algoritma_atolyesi.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** Panelden açılan boş `ozelislemvealgoritmaatol` dersine 2 bölüm, 32 konu, öğretmen notları (6.61). Tablo ve işlev eklemez; derste konu varsa dokunmaz; ders taslak kalır |
 | `supabase/69_polatcraft_ozellik.sql` | **Canlıda (2026-12-26, Fettah'ın onayıyla).** PolatCraft'a tarla, düzenek, ray, asansör, tablo ve macera eşyası (6.58.2): 65 ve 67'nin `pc_blok_olur`, `pc_esya_olur`, `pc_cevrilir`, `pc_hepsi_cevrilir`, `pc_gir` işlevlerini aynı imzayla yeniler. Yeni tablo yok. 67'den sonra. Canlıya alırken önce SQL, sonra site |
 | `supabase/70_sube_istekleri.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğretmenin şube açma ve silme isteği, zümre başkanının kararı, şube arşivi (6.63): `sube_istekleri`, `sube_arsivi`, 16 yeni işlev, 7 işlevde arşiv koşulu; `subeler`'e doğrudan ekleme ve silme izni kalktı. Canlı kontrol: 23 işlevin gövdesi yereldekiyle aynı (md5); 13 şube, 180 öğrenci, 15 yoklama ve şubelerin özeti aynen; geri alınan denemede istek, karar, arşiv ve geri alma çalıştı |
+| `supabase/71_ders_zili.sql` | **Canlıda (2026-12-27).** Ders ve teneffüs zili (6.65): `zil_ayar`, `zil_ders` (yalnız RPC); `ders_zilim`, `ders_zili_kaydet`, `ders_zili_ders` (öğretmen), `ogr_zil` (öğrenci jetonuyla). 56 ve 20'den sonra çalışır |
 | `supabase/72_yarisma_davet.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Yarışmada birden çok takım, dışarıdan öğrenci, davet (6.66): `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri`, `yarisma_davetleri` (yalnız RPC), 10 yeni RPC; 61'in `yarisma_ogrenci_bilgisi`'ne `davetler` eklenir. 51, 52, 61'den sonra; 61 yeniden çalışırsa ardından bu da |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -186,6 +187,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/oyun.js`, `css/oyun.css` | Oyun atölyesi sayfası (`oyunlar.html`): hazır oyunlar, öğretmenin hazırlama, sınıfa verme ve sonuç ekranları, öğrencinin oyun listesi (6.27) |
 | `js/satranc.js`, `css/satranc.css` | Satranç sayfası (`satranc.html`): kural motoru `daSatranc`, iki ekranda canlı oyun, aynı ekranda iki kişi, öğretmenin izlemesi (6.44) |
 | `js/canli.js`, `css/canli.css` | Canlı ders: öğrencinin ekranını kaplayan ders ve öğretmenin tahta sayfasındaki paneli; `site.js` gerekince yükler (6.47) |
+| `js/ders-zili.js`, `css/ders-zili.css` | Ders ve teneffüs zili: sesler, geri sayım kartı, tahta düğmesi, `program.html`'deki ayar bölümü; `site.js` gerekene yükler (6.65) |
 | `yerel/` | Yerel sınıf programı (Go): siteyi öğretmenin bilgisayarından internetsiz dağıtır, GitHub'dan günceller (6.51). Siteye girmez |
 | `js/saha-motor.js`, `js/saha.js`, `css/saha.css` | Görev Sahası (`gorev-sahasi.html`): robot, saha ve puan motoru `daSaha` (ekransız, Node'da da çalışır); ekran, bloklar, maç, düzen (6.56) |
 | `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, `css/orman.css` | Yağmur Ormanı (`yagmur-ormani.html`): dört rollü saha motoru `daOrman`, Python benzeri dil `daOrmanDil` (ikisi de Node'da çalışır); ekran ve bloklar; başvuru ve hazırlık rehberi (6.59) |
@@ -580,6 +582,9 @@ kurum yöneticisini de kapsar.
 - `sube_ata(p_sube, p_ogretmen, p_ders, p_baslangic, p_ders_gunu)`.
 - `kurum_sube_sil(p_sube)`: yalnız boş şube.
 
+71 ile gelenler (6.65): öğretmen `ders_zilim()`, `ders_zili_kaydet(p_acik, p_ogrenci, p_soyle, p_giris, p_cikis, p_seviye)`, `ders_zili_ders(p_ders, p_acik, p_aralar)`;
+öğrenci (`anon`, jetonla) `ogr_zil(p_token)`: jeton geçersizse `null`, zil kapalıysa boş liste.
+
 72 ile gelenler (6.66): öğretmen `ogt_yarisma_ek()`, `ogt_yarisma_takim_kur(p_yarisma, p_adlar, p_kopya)`, `ogt_yarisma_dis_yaz(p_id, p_ad, p_sinif, p_dogum, p_okul)`,
 `ogt_yarisma_dis_sil(p_id)`, `ogt_yarisma_dis_takim(p_takim, p_dis, p_ekle)`, `ogt_yarisma_davet(p_yarisma, p_takim, p_ogrenciler, p_dis, p_not)`, `ogt_yarisma_davet_degis(p_id, p_durum)`,
 `ogt_yarisma_davet_sayi()`, `ogt_yarisma_davet_gordum()`; öğrenci (`anon`, jetonla) `ogr_yarisma_davet_yanit(p_token, p_id, p_kabul, p_aile)`.
@@ -691,7 +696,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `72` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
 
 35 yazıldı (2026-12-23, öğrenci süreyi uyarıdan uzatır) ve Fettah'ın onayıyla ("Uygula") **canlıya uygulandı** (2026-12-23 14:21 UTC civarı, migration 35_ogrenci_sure_uzat). Canlı kontrol: üç işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_sure_durum` ve `ogr_sure_uzat`'ı çağırabilir; geri alınan denemede anon rolüyle 46. dakikadaki geçici oturum 40, sonra 30 dakika uzadı, 120 dakikada durdu, uydurma jeton reddedildi; 10 şube, 132 öğrenci, 10 yoklama aynen, deneme oturumu kalmadı. 27'den sonra çalışır, başka dosyaya bağlı değil. Yerel Postgres 16'da (yalnız iki tablo ve `ogr_token_bul` ile kurulan küçük şemada) iki kez çalıştı; anon rolüyle deneme: 46. dakikada 10/20/40 sunulur, 40 uzatınca 10/20/30, 120 dakikada seçenek kalmaz; listede olmayan süre (999, -10, 0, boş, 15), süresi bitmiş, pasif öğrencinin, uydurma ve boş jetonu reddedilir; anon `ogr_sure_ayar`'ı ve tabloyu doğrudan kullanamaz.
@@ -2852,6 +2857,35 @@ Fettah: "ilgili haftanın konusu ile ilgili görev verilse, serbest mod da olsa"
 - **Sınır**: görevin bittiği yalnız öğrencinin tarayıcısında durur, öğretmen görmez; not değildir.
 - **Deneme**: `tuval.js` her çözümü ve hafta tablosunu Node'da, `tuval-hafta-ekran.js` 50 görevi iki ekranda gerçek düğme ve sürüklemeyle dener (PR'da `atolye` işinin ikinci kolu).
 
+### 6.65 Ders ve teneffüs zili (71, `js/ders-zili.js`, `css/ders-zili.css`, 2026-12-27)
+
+Bildirim ziliyle (`daZil…`, mesaj sayısı) ilgisi yoktur; bu özelliğin adları `daDersZili`, `dz-`, `da_dz`'dir.
+
+- **Saat nereden**: ders programından (6.41). Program satırı bir dersliktir ama bir saatten uzun olabilir (125 dakikalık blok gibi).
+  Dersin başı giriş zili, sonu çıkış zilidir. **Teneffüs iki yolla bulunur**: aynı kurumda sıradaki ders en çok 30 dakika sonraysa aradaki boşluk
+  (kendiliğinden); uzun dersin içindeki teneffüsü öğretmen saatiyle yazar (`zil_ders.aralar`, en çok 4). Boşluk daha uzunsa "Ders bitti" denir.
+- **Takvim**: `zil_gunluk` tatil, şube iptali ve telafi gününü `takvim_durumu` (5.5) ile aynı kuralla uygular; o gün zil çalmaz, ayarda nedeni yazar.
+- **Öğretmen ayarı** (`program.html#zil`, öğretmen rolünde): zil açık/kapalı (başta kapalı), ders ders açma/kapama, iki ayrı ses, ses yüksekliği,
+  öğrencide çalsın mı, "Teneffüs" diye seslensin mi. Hesapta durur, her bilgisayarda geçerlidir. "Bugün bu bilgisayarda sustur" yalnız o tarayıcıdadır
+  ve ertesi gün kalkar.
+- **Çalan yer**: girişli her sayfa ve tahta sunumu (alt çubukta "Zil" düğmesi: bugünün zilleri, susturma, deneme). Hangi rol seçili olursa olsun kişinin
+  kendi dersleri çalar. Çerçeve içindeki sayfalarda, öğrenci görünümünde (6.13) ve yerel sınıfta (6.51) çalışmaz.
+- **Öğrenci**: `ogr_zil(jeton)` yalnız kendi şubesinin o günkü saatlerini, sesleri ve teneffüsün bitişini verir; öğretmen adı, başka sınıf dönmez. Ekranda
+  "Teneffüs" kartı ve geri sayım çıkar; kapatınca sayaç köşede kalır, sonradan açılan sayfada da görünür. Oturum süresi (6.19) ders bitmeden dolarsa o gün için
+  bilinen ziller çalmayı sürdürür; öğrenci **kendisi çıkarsa** `da_dzil` silinir ve susar.
+- **Sunucu saati (Fettah'ın isteği)**: zil anları sunucudan mutlak zaman damgası olarak gelir (milisaniye); `simdi` ile bilgisayarın saati arasındaki fark
+  her hesaba katılır, saat dilimi hiç kullanılmaz. Sayfa açıkken saat değişirse ya da bilgisayar uykudan kalkarsa `Date` ile `performance.now` ayrışır ve
+  sunucuya yeniden sorulur; cevap gelene kadar zil çalmaz. Zilden bir iki dakika önce de sorulur (öğretmen son anda kapattıysa bilinsin). Bir dakikadan
+  fazla geçmiş zil hiç çalmaz.
+- **Tarayıcı ses izni**: sayfaya bir kez dokunulmadan ses çıkmaz (tarayıcı kuralı). İzin yokken köşede "Sesi açmak için dokun" yazar, kart yine çıkar.
+- **Arka plan**: gizli sekmede zamanlayıcı dakikada bire düşer; bu yüzden saniye vuruşu Worker'dan gelir (yalnız o gün zil kaldıysa çalışır). Uyuyan bilgisayarda çalmaz.
+- **Birkaç sekme**: `navigator.locks` ve `da_dz_son` ile yalnız biri çalar; önce sesi açık olan ve görünen sekme. Kart görünen her sekmede çıkar.
+- **Sesler**: `SES` listesi kodla üretilir, ses dosyası yoktur; ezgiler telif süresi dolmuş eserlerdir. **Kendi müziği** siteye yüklenmez (depo sınırı ve telif):
+  dosya o tarayıcıda durur (IndexedDB, en çok 15 MB, ilk 20 saniye). Dosyası olmayan bilgisayarda ve öğrencide yerine klasik zil çalar.
+- **Seslenme**: `speechSynthesis`, yalnız Türkçe ses yüklüyse; yoksa sessiz geçer.
+- 71 canlı değilse ayar bölümü çıkmaz, sayfalar eskisi gibi çalışır.
+- **Deneme**: `scripts/ders-zili.sql` (izin, saat, takvim), `scripts/ders-zili-tarayici.js` (PR'da ayrı `zil` işi: gerçek saatle, saati ve saat dilimi bozuk bilgisayarla).
+
 ### 6.66 Yarışmada birden çok takım, dışarıdan öğrenci ve davet (72, `js/yarisma.js`, `js/yarisma-takvim.js`, `js/yarismalarim.js`, 2026-12-27)
 
 Fettah: "yarışma takviminde yarışmalarda birden çok takım seçmemi ve kurmamı sağla, şubelerde olmayan öğrenci eklememe izin ver, seçtiğim öğrencileri davet etmeme izin ver".
@@ -2989,6 +3023,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-27** · Yarışma takviminden tek seferde birden çok takım kurulur, başka yarışmadaki takım getirilir; hiçbir şubede olmayan öğrenci eklenir; seçilen öğrenciler davet edilir, öğrenci kendi sayfasında yanıtlar (Fettah'ın isteği; 6.66, `supabase/72_yarisma_davet.sql`; canlıda).
+- **2026-12-27** · Ders ve teneffüs zili: ders programına göre öğretmenin ve girişli öğrencinin bilgisayarında çalar, teneffüsün kalan süresini gösterir, sunucu saatiyle çalışır; öğretmen ders ders açıp kapatır, sesini seçer (Fettah'ın isteği; 6.65, `supabase/71_ders_zili.sql`; canlıda, Fettah "al", PR #73; canlı veritabanında geri alınan denemede çalıştı, gerçek girişle ve okul bilgisayarında denenmedi).
 - **2026-12-26** · Kod Tuvali'nde haftanın görevi: 50 adım adım görev, 6 dersin 102 haftası, serbest mod yanında; konuyu bulan parça başka oyunlarla ortak (Fettah'ın isteği; 6.64, SQL yok).
 - **2026-12-26** · PolatCraft'ta haftanın konusuna uygun adım adım görevler: 38 görev, serbest oyun yanında (Fettah'ın isteği; 6.58.3, `js/pc-gorev.js`, SQL yok; 2026-12-27'de canlıda).
 - **2026-12-26** · Öğretmen Derslerim'den şube açma ve silme isteği gönderir, zümre başkanı panelden onaylar ya da reddeder; silinen şube arşive kalkar, öğrenci kayıtları durur, geri alınabilir. Öğretmenin tabloya doğrudan ekleme ve silme izni kapandı (Fettah'ın isteği; 6.63, `supabase/70_sube_istekleri.sql`; canlıda).

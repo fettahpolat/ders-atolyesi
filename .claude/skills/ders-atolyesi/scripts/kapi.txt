@@ -87,6 +87,7 @@ islev ogr_yarisma_davet_yanit(p_token text, p_id uuid, p_kabul boolean, p_aile b
 islev ogr_yarisma_iste(p_token text, p_kod text, p_neden text, p_kiminle text, p_aile boolean, p_sinif integer)
 islev ogr_yarisma_vazgec(p_token text, p_kod text)
 islev ogr_yarismalarim(p_token text)
+islev ogr_zil(p_token text)
 islev sube_sinif_kodu_hazirla()
 islev sunum_sabit()
 islev tanitim_bolum_denetle()
