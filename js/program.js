@@ -50,6 +50,9 @@ function initProgram() {
     if (V) h += benim();
     if (EKIP) h += ekip();
     kok.innerHTML = h;
+    if (V) daDersZiliDosya().then(function (z) { return z.ayar(document.getElementById('dpr-zil'), V.gunler); }).then(function () {
+      if (location.hash === '#zil' && !ciz._kay) { ciz._kay = 1; var e = document.getElementById('zil'); if (e) e.scrollIntoView(); }
+    }, function () {}); // zil ayarı (6.65)
   }
   function benim() {
     var uye = KS.filter(function (k) { return k.uye; }), n = 0, es = 0, kr = {};

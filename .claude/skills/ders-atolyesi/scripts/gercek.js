@@ -176,6 +176,22 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(!ogt.hata.length && !c.hata.length, 'polatcraft: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
     await c.context().close();
   } catch (e) { olmali(false, 'polatcraft yarım kaldı: ' + e.message.split('\n')[0]); }
+  // Ders zili (6.65): öğretmen programını yazıp zili açar, gerçek girişli öğrenci kendi dersinin zilini alır
+  if (ogt) try {
+    ogt.hata = []; await ogt.goto(SITE + 'index.html'); await ogt.waitForTimeout(1500);
+    const kur = await ogt.evaluate(async () => { const s = await daSupa(), x = (await s.from('subeler').select('id, kurum_id')).data[0], g = new Date(Date.now() + 10800000).getUTCDay() || 7;
+      const a = await s.rpc('program_gun_kaydet', { p_kurum: x.kurum_id, p_gun: g }); if (a.error) return a.error.message;
+      const b = await s.rpc('program_ders_kaydet', { p_id: null, p_gun_id: a.data.gunler.find(y => y.gun === g).id, p_bas: '00:01', p_bit: '23:58', p_ad: '', p_sube: x.id, p_gun_degis: true }); return b.error ? b.error.message : ''; });
+    olmali(!kur, 'ders zili: program yazıldı ' + kur);
+    sql('delete from takvim_olaylari where current_date between baslangic - 1 and bitis + 1');
+    await ogt.goto(SITE + 'program.html#zil'); await ogt.waitForSelector('#zil [data-z=acik]'); await ogt.check('#zil [data-z=acik]'); await ogt.waitForSelector('#zil select');
+    olmali(/00\.01 ders başlıyor, 23\.58 ders bitiyor/.test(await ogt.innerText('#zil')), 'ders zili: öğretmen açtı, bugünün zilleri yazıyor');
+    const c = await ac('öğrenci'); await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
+    await c.click('.og-pick >> nth=0'); await c.fill('#og-pin', pin); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500); await c.goto(SITE + 'index.html');
+    olmali(await c.waitForFunction(() => window.daDersZili && daDersZili.durum().kim === 'ogrenci' && daDersZili.durum().olay.length === 2, null, { timeout: 8000 }).then(() => true, () => false), 'ders zili: öğrenci kendi dersinin iki zilini aldı');
+    olmali(!ogt.hata.length && !c.hata.length, 'ders zili: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
+    await c.context().close(); await ogt.uncheck('#zil [data-z=acik]'); await ogt.waitForTimeout(800); sql('delete from program_gunleri');
+  } catch (e) { olmali(false, 'ders zili yarım kaldı: ' + e.message.split('\n')[0]); }
   // Şube isteği (6.63): öğretmen ve zümre başkanı iki ayrı girişle; onaysız yol sunucuda da kapalı
   const zb = sayfalar.find(p => p.kim === 'zumre_baskani');
   if (ogt && zb) try {

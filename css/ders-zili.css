@@ -1,0 +1,39 @@
+/* Ders ve teneffüs zili (js/ders-zili.js, docs/MIMARI.md 6.65). Bütün sınıflar dz- önekli. */
+.dz-kart{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9000;box-sizing:border-box;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 24px);overflow:auto;padding:26px 24px 22px;border-radius:18px;border:3px solid #15803d;background:#fff;color:#14532d;text-align:center;display:grid;justify-items:center;gap:6px;box-shadow:0 18px 60px rgba(15,27,45,.35);font-family:inherit;animation:dz-gel .35s ease-out}
+.dz-kart[data-tur=giris]{border-color:#1d4ed8;color:#1e3a8a}.dz-kart[data-tur=cikis]{border-color:#b45309;color:#78350f}
+.dz-ik .sg{width:44px;height:44px;transform-origin:50% 10%;animation:dz-salla .5s ease-in-out 6}
+.dz-bas{font-size:clamp(30px,6vw,44px);line-height:1.15}
+.dz-say{font-size:clamp(56px,15vw,96px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.dz-alt{font-size:18px;color:#334155;overflow-wrap:anywhere}
+.dz-dug{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+.dz-dug button{min-height:48px;min-width:110px;padding:8px 20px;border-radius:10px;border:2px solid currentColor;background:#fff;color:inherit;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.dz-dug button:hover,.dz-dug button:focus-visible{background:#f1f5f9}
+.dz-cip{position:fixed;right:12px;top:72px;z-index:8990;display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:calc(100vw - 24px);padding:6px 14px;border-radius:999px;border:2px solid #15803d;background:#fff;color:#14532d;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 6px 20px rgba(15,27,45,.22)}
+.dz-cip .sg{width:22px;height:22px}.dz-cip b{font-variant-numeric:tabular-nums;font-size:18px}
+.dz-panel{position:fixed;right:18px;bottom:60px;z-index:45;box-sizing:border-box;width:min(330px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;padding:14px 16px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-size:16px;box-shadow:0 12px 34px rgba(15,27,45,.25)}
+.dz-pb{display:flex;justify-content:space-between;align-items:center}.dz-pb button{width:44px;height:44px;margin:-8px -10px -8px 0;border:0;background:none;font-size:18px;cursor:pointer}
+.dz-panel ul{list-style:none;margin:8px 0;padding:0}.dz-panel li{padding:4px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.dz-panel li.gecti{opacity:.5}
+.dz-dug2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dz-an{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 0;box-sizing:border-box;cursor:pointer}
+.dz-an input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--marka,#0b4f8c)}.dz-an small{display:block;color:var(--ink2);font-size:14px}.dz-an span{min-width:0;overflow-wrap:anywhere}
+/* Ayar bölümü */
+.dz-ayar input[role=switch]{appearance:none;-webkit-appearance:none;width:44px;height:26px;margin:-1px 0 0;border-radius:999px;background:#94a3b8;position:relative;cursor:pointer;transition:background .15s}
+.dz-ayar input[role=switch]::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.dz-ayar input[role=switch]:checked{background:#15803d}.dz-ayar input[role=switch]:checked::after{left:21px}.dz-ayar input[role=switch]:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.dz-ayar>.dz-an{font-size:18px;font-weight:700}.dz-bugun{padding:10px 14px;border-radius:8px;background:var(--acs)}
+.dz-sesler{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:14px 0}
+.dz-ses{display:flex;align-items:flex-end;gap:8px;min-width:0}.dz-ses label{flex:1 1 auto;min-width:0}.dz-sesler label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.dz-ses select{width:100%;min-width:0;min-height:44px;padding:8px 10px;font:inherit;font-size:16px;font-weight:400;border:1px solid var(--line2);border-radius:6px;background:#fff}.dz-ses .btn{flex:none;min-height:44px}
+.dz-sev input{width:100%;height:44px;margin:0;accent-color:var(--marka,#0b4f8c)}
+.dz-muzik{padding:12px 14px;margin-bottom:10px;border:1px dashed var(--line2);border-radius:8px;overflow-wrap:anywhere}.dz-muzik input{position:absolute;opacity:0;width:1px;height:1px}.dz-muzik label:focus-within{outline:3px solid #93c5fd}
+.dz-dersler{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+.dz-gun{border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}.dz-gun h4{margin:0 0 4px;font-size:16px}
+.dz-ders+.dz-ders{border-top:1px solid var(--line)}.dz-ders.kapali .dz-an span{color:var(--mut);text-decoration:line-through}.dz-aralar{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px 54px}
+.dz-ara{display:inline-flex;align-items:center;gap:2px;padding-left:12px;border-radius:999px;background:#dcfce7;color:#14532d;font-size:14.5px;font-variant-numeric:tabular-nums}.dz-ara button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:15px;cursor:pointer}
+.dz-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;width:100%}.dz-form label{display:grid;gap:4px;font-size:14px;font-weight:600}.dz-form input{min-height:44px;width:120px;box-sizing:border-box;padding:8px 10px;font:inherit;font-size:16px;border:1px solid var(--line2);border-radius:6px}.dz-form .btn{min-height:44px}
+.dz-aralar .tk-link{min-height:44px}
+@media(max-width:640px){.dz-aralar{padding-left:0}.dz-cip{top:64px;right:8px;font-size:15px}.dz-panel{right:12px}}
+@keyframes dz-gel{from{opacity:0;transform:translate(-50%,-44%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes dz-salla{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+@media(prefers-reduced-motion:reduce){.dz-kart,.dz-ik .sg{animation:none}}
+@media print{.dz-kart,.dz-cip,.dz-panel,#dpr-zil{display:none!important}}
