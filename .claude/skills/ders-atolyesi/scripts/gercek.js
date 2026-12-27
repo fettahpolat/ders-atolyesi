@@ -60,10 +60,12 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     const yer = s => p.evaluate(x => { const r = document.querySelector(x).getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round((r.top + r.bottom) / 2), g: Math.round(r.width), son: Math.round(r.right) }; }, s), ayni = (a, b) => ['x', 'y', 'g'].every(k => Math.abs(a[k] - b[k]) <= 1);
     const l = await yer('.top .brand img'), y = await yer('.top .bname'), d = await yer('.yan-ac');
     await p.focus('.top .brand'); await p.keyboard.press('Tab'); const sira = await p.evaluate(() => document.activeElement.className);
-    await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+    // Menü kayarken ölçülmesin: yavaş makinede kayma sabit süreyi aşabiliyor
+    const dur = async () => { await p.waitForTimeout(500); await p.waitForFunction(() => !document.getAnimations().some(a => a instanceof CSSTransition), null, { timeout: 8000 }).catch(() => {}); };
+    await p.keyboard.press('Enter'); await dur();
     const l2 = await yer('.yan-marka img'), y2 = await yer('.yan-marka b'), d2 = await yer('.yan-ac'), acik = await p.getAttribute('.yan-ac', 'aria-expanded');
     await p.screenshot({ path: path.join(CIKTI, dosya('menu-acik-' + p.kim) + '.png') });
-    await p.click('.yan-ac'); await p.waitForTimeout(500);
+    await p.click('.yan-ac'); await dur();
     const d3 = await yer('.yan-ac'), tamam = l.x < 30 && d.x >= y.son && /yan-ac/.test(sira) && acik === 'true' && ayni(l, l2) && ayni(y, y2) && d2.x >= 248 && d2.x < 290 && ayni(d, d3);
     olmali(tamam, `${p.kim}: logo solda, menü düğmesi sağında, açılıp kapanınca logo yerinde` + (tamam ? '' : ' ' + JSON.stringify([l, l2, y, y2, d, d2, d3, sira, acik])));
   };
