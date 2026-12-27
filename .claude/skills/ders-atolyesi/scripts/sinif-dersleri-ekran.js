@@ -17,7 +17,9 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
   try {
   const goster = async (p, n) => { if (hata) console.log('  ekranda (' + n + '): ' + (await yazi(p)).slice(0, 900)); };
 
-  const p = await ac(0, K + '08');
+  // Şubeler yetkili rolde açılır (öğretmen rolünde sayfa Derslerim'e yönlendirir)
+  const zumre = async pg => { await pg.addInitScript(u => { if (origin !== 'null') localStorage.setItem('da_rol', JSON.stringify({ kisi: u, kod: 'zumre', ad: 'Zümre başkanı' })); }, K + '08'); return pg; };
+  const p = await zumre(await ac(0, K + '08'));
   await git(p, adres, 3000);
   let y = await yazi(p);
   olmali(/Sınıf Deneme sınıfının dersleri/.test(y), 'sınıf bölümü görünüyor');
@@ -41,7 +43,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
   olmali(/Öğretmen almadı · \d+ öğrenci/.test(y), 'ilk şubede öğretmensiz kardeş görünüyor');
   olmali(/öğretmen almamış bir ders şubesi zaten var/.test(y), 'ikinci boş şube açtırmıyor');
 
-  const t = await ac(0, K + '08', TEL);
+  const t = await zumre(await ac(0, K + '08', TEL));
   await git(t, adres, 3000);
   olmali(await tas(t) <= 1, 'telefonda yana taşma yok');
   await foto(t, 'sinif-tel');
