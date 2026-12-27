@@ -77,6 +77,9 @@ jobs:
       - name: Yarışma takımı, dışarıdan öğrenci ve davet izinleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/yarisma-davet.sql"
 
+      - name: Bir sınıfın birden çok dersi ve ortak liste
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sinif-dersleri.sql" | tee /tmp/sinif.txt && grep -q "HEPSİ GEÇTİ" /tmp/sinif.txt
+
       - name: Tarayıcıyı hazırla
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
@@ -85,6 +88,9 @@ jobs:
 
       - name: Sayfaları her rolle aç
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=900000 node "$DUZENEK/tarayici.js" "$DUZENEK/duman.js"
+
+      - name: Şubeler sayfasında sınıfa başka ders ekleme
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/sinif-dersleri-ekran.js"
 
       # Takvimi bugüne göre yeniden kurar, bu yüzden en son çalışır (6.67)
       - name: Kaçıncı hafta ve yaklaşan tatiller
