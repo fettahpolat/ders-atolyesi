@@ -61,9 +61,10 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
   bek(!(await var_(uzak, U)), 'başka öğretmenin öğrencisinde uyarı yok');
   await ogr.mouse.click(5, 5); await ogr.click(U + ' [data-kapat]'); await ogr.waitForTimeout(600);
   bek(!(await var_(ogr, U)) && !(await var_(ogr2, U)), 'Tamam uyarıyı iki sekmede de kapatıyor');
-  await canli.click('[data-katil]'); await canli.waitForTimeout(1500); bek(await var_(canli, '#da-canli') && !(await var_(canli, U)), 'canlı derste uyarı ders ekranını bölmüyor');
+  await canli.click('[data-katil]');
 
   await kala(-75); bek(!(await var_(ogr, U)), 'kapatılan uyarı son dakikaya kadar geri gelmiyor');
+  bek(await var_(canli, '#da-canli') && !(await var_(canli, U)), 'canlı derste uyarı ders ekranını bölmüyor');
   await kala(-38); bek(/Oturumun 1 dakika sonra kapanacak/.test(await yazi(ogr, U)), 'son dakikada bir kez daha çıkıyor', await yazi(ogr, U));
   await kala(-3); bek(!(await var_(ogr, '#da-ders-bitti')) && (await q(`select count(*) from ogrenci_oturumlari where anahtar in('jeton1','jeton2','jeton3') and bitis>now()`)) === '3', 'ders bitmeden kapanmıyor');
   await kala(1.5); bek((await q(`select ogr_token_bul('jeton1') is null and ogr_token_bul('jeton3') is null and ogr_token_bul('jeton9') is not null`)) === 't', 'veritabanında tam ders sonunda kapandı, başka öğretmeninki açık');
