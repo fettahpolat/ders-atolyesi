@@ -1148,15 +1148,15 @@ function daYanCikis(kim) {
    Ders bitince kapanma (76, MIMARI 6.70): öğretmen açtıysa bitiş ders sonunu geçmez. Kalan süre ve ders sonu nabızla gelir
    (da_ogr_ders = "<bas>|<ders sonu ms>"); uyarı "ders bitiyor" der, son dakikada bir kez daha çıkar, süre dolunca "Ders bitti" perdesi açılır. */
 var DA_OGR_SURE_DK = 50;
-var DA_OGR_SURE = { zaman: null, tam: null, soru: false };
+var DA_OGR_SURE = { zaman: null, tam: null, soru: false, vardi: false };
 /* Sunucunun söylediği kalan süre. Birkaç saniyelik fark yazılmaz, yoksa kapatılan uyarı yeniden çıkar. */
 function daOgrSureYaz(r) {
   var bas = 0, n = Date.now(); try { bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; } catch (e) {}
   if (!bas || !r || typeof r.kalan_sn !== 'number') return;
   function koy(k, eski, ms) { if (Math.abs(eski - ms) > 5000) try { localStorage.setItem(k, bas + '|' + ms); } catch (e) {} }
-  koy('da_ogr_bitis', daOgrSureBitis(bas), n + r.kalan_sn * 1000);
   if (typeof r.ders_sn === 'number') koy('da_ogr_ders', daOgrDersSonu(bas), n + r.ders_sn * 1000);
   else if (daOgrDersSonu(bas)) try { localStorage.removeItem('da_ogr_ders'); } catch (e) {}
+  koy('da_ogr_bitis', daOgrSureBitis(bas), n + r.kalan_sn * 1000);
 }
 function daOgrDersSonu(bas) {
   var p = ''; try { p = localStorage.getItem('da_ogr_ders') || ''; } catch (e) {}
@@ -1172,7 +1172,7 @@ function daOgrSureBak() {
   var tok = '', bas = 0, uyari = '';
   try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) { return; }
   if (!tok) { daOgrSureKapat(); return; }
-  daCanliYukle(); daDersZiliYukle();
+  daCanliYukle(); daDersZiliYukle(); DA_OGR_SURE.vardi = true;
   if (!bas || bas > Date.now()) { bas = Date.now(); try { localStorage.setItem('da_ogr_bas', String(bas)); } catch (e) {} }
   var bitis = daOgrSureBitis(bas), kalan = bitis - Date.now(), ders = daOgrDersSonu(bas), dersle = ders > 0 && bitis > ders - 10000;
   /* Ders sonunda 3 saniye beklenir: çıkış zili (6.65) çalmaya başlasın */
@@ -1262,7 +1262,7 @@ function daOgrSureDoldu(ders) {
     var simdi = ''; try { simdi = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
     if (simdi && simdi !== tok) return;
     if (r && !r.error && r.data && r.data.kalan_sn > 3) {
-      try { localStorage.removeItem('da_ogr_bitis'); localStorage.setItem('da_ogr_bitis', localStorage.getItem('da_ogr_bas') + '|' + (Date.now() + r.data.kalan_sn * 1000)); } catch (e) {}
+      try { localStorage.setItem('da_ogr_bitis', localStorage.getItem('da_ogr_bas') + '|' + (Date.now() + r.data.kalan_sn * 1000)); } catch (e) {}
       daOgrSureYaz(r.data); daOgrSureBak(); return;
     }
     daOgrSureKapan(ders);
@@ -1312,7 +1312,7 @@ function daOgrSureKur() {
   DA_OGR_SURE.zaman = setInterval(daOgrSureBak, 15000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { daOgrSureBak(); daOgrNabiz(); } });
   /* Başka sekmede uzatıldı ya da kapatıldıysa buradaki uyarı da kapansın */
-  window.addEventListener('storage', function (e) { if (e.key === 'da_ogr_bitis' || e.key === 'da_ogr_uyari') daOgrSureBak(); else if (e.key === 'da_ogr_ders_bitti' && e.newValue && !daGorunumAktif()) daDersBittiPerde(); });
+  window.addEventListener('storage', function (e) { if (e.key === 'da_ogr_bitis' || e.key === 'da_ogr_uyari') daOgrSureBak(); else if (e.key === 'da_ogr_ders_bitti' && e.newValue && DA_OGR_SURE.vardi && !DA.ben && !daGorunumAktif()) daDersBittiPerde(); });
   daOgrNabiz();
   setInterval(daOgrNabiz, 60000);
 }
