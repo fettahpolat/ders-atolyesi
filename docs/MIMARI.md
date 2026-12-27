@@ -145,7 +145,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/49_satranc.sql` | Canlıda (2026-12-24, iki parça: `49_satranc_1`, `49_satranc_2`). Satranç (6.44): `satranc_oyunlari`, `satranc_salon`, kural motoru, RPC'ler; `ogr_nabiz` (29) yanıtına `satranc` eklenir. 29 yeniden çalışırsa ardından 49 da çalışmalı |
 | `supabase/50_ogretmen_kurum.sql` | Canlıda (2026-12-24, migration `50_ogretmen_kurum`). Öğretmen kurumunu kendi seçer, zümre başkanı onaylar (6.35): `kurum_istekleri`, `kurumlarim`, `kurumlarimi_sec`, `kurum_istekleri_bekleyen`, `kurum_istek_sayi`, `kurum_istek_karar`; üyelik eklenince isteği kapatan tetikleyici. Var olan üyeliklere dokunmaz. |
 | `supabase/51_sinif_ve_yarisma.sql` | **Canlıda (2026-12-24).** `ogrenciler.okul_sinifi` sütunu; tablolar `yarismalar`, `yarisma_takimlari`, `yarisma_uyeleri`; işlevler `yarisma_acar_mi`, `yarisma_ogrencim_mi`, `takimi_yonetir_mi`, `takimda_ogrencim_var_mi`. Mevcut satır ve kural değişmez (6.36) |
-| `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`) ve Yarışmalar (`yarismalar.html`) (6.36) |
+| `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`), Yarışmalar (`yarismalar.html`) ve Takımlar (`takimlar.html`) (6.36, 6.66) |
 | `supabase/52_yarisma_takvimi.sql` | **Canlıda (2026-12-24).** Tablo `yarisma_takip` (kişinin takip ettiği ya da gizlediği yarışma), sütun `yarismalar.katalog_kod`. Mevcut satır ve kural değişmez (6.37) |
 | `supabase/53_ders_kurum_turu.sql` | **Canlıda (2026-12-25).** `dersler.kurum_turu`; işlevler `ders_turu_uyar`, `ders_bana_acik`, `ders_turu_ayarla`; `ders_oku`, `oturum_oku`, `modul_oku`, `secim_ekle` kuralları ve `mufredat_kapsam`, `dersi_veriyor_mu` daralır; şube ve kurum müfredatında ders/kurum türü denetimi. Kayıt silmez (6.38) |
 | `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders dosyada taslak kalır; 2026-12-25'te Fettah'ın onayıyla yayına açıldı. Kayıt silmez (6.39) |
@@ -170,7 +170,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/74_polatcraft_carsi.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** PolatCraft'a Çarşı Kasabası, arsa, sınıf kuralı, sunucuda çanta, buluşma çağrısı (6.58.4): `pc_arsa`, `pc_canta`, `pc_oyun.kural`, `pc_arsa_no`, `ogr_pc_arsa`, `ogt_pc_arsa`, `ogr_pc_canta`, `ogt_pc_canta`, `ogt_pc_kural`; `pc_yaz`, `pc_es`, `pc_sandik_is`, `pc_gir`, `ogt_pc_cagir`, `ogt_pc_ac` yenilenir. Önce 65, 66, 67, 69 |
 | `supabase/75_satranc_bulmaca.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğrencinin çözdüğü satranç bulmacaları (6.44.1): `satranc_bulmacalari` (yalnız RPC), `ogr_satranc_bulmaca`, `ogt_satranc_bulmaca`. Var olan tablo ve işlevlere dokunmaz. 49 ve 70'ten sonra |
 | `supabase/76_ders_sonu_oturum.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Ders bitince o şubenin açık öğrenci oturumları kapanır (6.70): `zil_ayar.oturum_kapat`, `ogrenci_oturumlari.ders_sonu` ve tetikleyicisi; `ders_sonu_ayarim`, `ders_sonu_kaydet` (öğretmen); `ogr_nabiz` (62'deki gövde) ve `ogr_sure_durum` (35'teki gövde) kalan süreyi ve ders sonunu da verir. 35, 60, 62, 71'den sonra; bunlardan biri yeniden çalışırsa ardından bu da |
-| `supabase/77_canli_kalem_kura.sql` | **Yazıldı, canlıda değil.** Canlı derste tahtadaki kalem ve kura öğrencide (6.47): `canli_tahta`, `canli_cizim` (yalnız RPC), `ogt_canli_cizim`, `ogt_canli_kura`, `ogr_canli_tahta`; `canli_json`'a `tahta` eklendi. 60'tan sonra |
+| `supabase/77_canli_kalem_kura.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Canlı derste tahtadaki kalem ve kura öğrencide (6.47): `canli_tahta`, `canli_cizim` (yalnız RPC), `ogt_canli_cizim`, `ogt_canli_kura`, `ogr_canli_tahta`; `canli_json`'a `tahta` eklendi. 60'tan sonra |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -714,6 +714,8 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 ### 5.4 SQL çalıştırma sırası
 
 Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+
+77 yazıldı (2026-12-27, canlı derste kalem ve kura) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 77_canli_kalem_kura). Canlı kontrol: altı işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_canli_tahta`'yı çağırabilir, tablolar kapalı ve RLS açık; satır sayıları değişmedi; geri alınan denemede öğretmen çizdi ve kura çekti, öğrenci ikisini gördü, çıkan ad aynıydı, başka şubenin öğrencisi havuza girmedi, ders bitince kayıt kalmadı. Eski sayfa 77 ile de çalışır.
 
 76 yazıldı (2026-12-27, ders bitince oturum kapanması) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 76_ders_sonu_oturum). Canlı kontrol: sekiz işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_nabiz` ve `ogr_sure_durum`'u çağırabilir; satır sayıları değişmedi; geri alınan denemede oturum ders bitişine çekildi, başka şubenin öğrencisi 50 dakika kaldı, kapanan oturumun nedeni "ders" döndü.
 
@@ -2280,7 +2282,12 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - **Onaya kadar** kurumun boş şubeleri görünmez ve alınamaz (`ogretmen_sube_secenekleri`, `ogretmen_sube_al` yalnız üyeliğe bakar).
 - **Tek seçici**: sol menünün başında, birden çok kurumu olan öğretmende. Panel (Bu haftam, Kurumlarım), ana sayfadaki "Senin haftan", Derslerim, Müfredat,
   Sınıflarım, Ödev ve sınav, Raporlar buna uyar (`daKurumGetir` + `daKurumSuz`); Öğrenci talepleri ve sayısı (`daTalepSuz`, 6.54) ile paneldeki "Dikkat edilecekler" (6.1) de. Menü kapalıyken seçili kurum üst çubuğun altındaki satırda yazar.
-  Mesajlar, zildeki öbür bildirimler, oyun verme ve tahtadaki kura bütün kurumlardandır.
+- **Şube seçilen her yer** aynı kurala uyar (Fettah'ın isteği, 2026-12-27): canlı ders paneli (6.47), tahtadaki kura (6.4.1), oyunu sınıfa verme (6.27), PolatCraft sınıf
+  dünyaları (6.58), çalışma kâğıtları tablosu (6.61), yarışmada takıma ve davete öğrenci seçme (6.66), yarışma takviminde öğrenciler (6.37). Yeni bir şube listesi
+  yazılırsa `daKurumGetir(daRolProfil(profil))` beklenir ve liste `daKurumSuz`'dan geçirilir (sunucudan `kurum_id` gelmezse kurum adından bulur). Liste bu yüzden boşsa
+  nedeni ve kurumun nereden değişeceği yazılır (`daKurumBosYazi`); tahtada sol menü olmadığı için canlı ders panelinde öbür kuruma geçen düğme vardır.
+- **Seçime bakmayanlar**: süren canlı ders ve açık PolatCraft dünyası (görünür, bitirilir), takımda zaten olan öğrenci, mesajlar (6.54), zildeki öbür bildirimler,
+  ders programı ve zil (bütün hafta tek program), satrançta o an sitede olan öğrenciler. Deneme: `scripts/sube-kurum.js`.
 - **Kendiliğinden seçim**: elle seçilen kurum o gün geçerlidir; yeni günde bugün dersi olan kurum, yoksa son seçilen, o da yoksa "Tüm kurumlarım".
   Adresteki şube ya da kurum başka kurumdansa seçim o kuruma geçer.
 - Zümre başkanı ve yönetim rollerinde seçici ve süzme yoktur. 50 canlı değilse öğretmende de çıkmaz, sayfalar eskisi gibi çalışır.
@@ -2290,7 +2297,7 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - **Öğrenci listesi** (`ogrenciler.html?g=yas|sinif|sube`): aynı öğrenciler yaşa, okul sınıfına ya da şubeye göre gruplanır; arama, kurum
   süzgeci, Excel, yazdırma. Yaş, doğum tarihinden bugüne göre hesaplanır. Bilgisi eksik olanlar en sonda ayrı gruptadır.
 - **Okul sınıfı** (`ogrenciler.okul_sinifi`, 1-12) yalnız bu sayfada, tek tek ya da seçip toplu yazılır. Yeni öğretim yılında kendiliğinden artmaz.
-- **Yarışmalar** (`yarismalar.html?y=<id>`): yarışma (ad, düzenleyen, tarihler, takım boyu, durum, site, not) → takım → öğrenci, takımın sonucu, Excel.
+- **Yarışmalar** (`yarismalar.html?y=<id>`): yarışma (ad, düzenleyen, tarihler, takım boyu, durum, site, not), katılma istekleri, takımların özeti. Takım kurma, öğrenci ekleme, davet, sonuç ve Excel **Takımlar** sayfasındadır (`takimlar.html`, 6.66).
   Bir yarışmada takımı olan öğrenci seçicide kilitlidir; takım boyu yalnız uyarır.
 - **Yetki**: yarışmayı etkin her personel görür, ekleyen ve tam yetkili değiştirir. Takımı kuran yönetir; içindeki öğrenciyi yalnız o öğrenciyi
   zaten görebilen kişi görür ve yalnız kendi görebildiği öğrenciyi ekler. Takımı olan yarışma silinmez. Öğrenci bu sayfaları görmez.
@@ -2983,13 +2990,19 @@ Bildirim ziliyle (`daZil…`, mesaj sayısı) ilgisi yoktur; bu özelliğin adla
 
 Fettah: "yarışma takviminde yarışmalarda birden çok takım seçmemi ve kurmamı sağla, şubelerde olmayan öğrenci eklememe izin ver, seçtiğim öğrencileri davet etmeme izin ver".
 
-- **Takım kurma** (`yrKurForm`, `yrKur`; takvimdeki yarışma sayfası ve `yarismalar.html` ortak kullanır): bir yarışmaya tek seferde birden çok takım adı yazılır.
+- **Takımlar sayfası** (`takimlar.html`, menüde Yarışmalar'ın yanında; Fettah: “takımları ayrı bir sayfada yap”). Yarışmalar ile aynı kod (`yrEkran`), aynı veri ve aynı izinler; kimse eskisinden fazlasını görmez.
+  Adresler: `?y=<yarışma>` o yarışmanın takımları, `&t=<takım>` tek takım, `&t=davet` yarışmanın davetleri, `&kur=1` takım kurma formu açık. Eski `yarismalar.html?y=&t=` adresleri buraya döner. Tarayıcının Geri düğmesi görünümler arasında çalışır.
+  Takım sayfası: takımdakiler, öğrenci ekle, “Davet edildi, henüz takımda değil” (eklenen ile davet edilen karışmasın), sonuç. Boş takımda seçme bölümü açık gelir. Kaç öğrencinin işaretli olup eklenmediği ve ekleme düğmesi ekranın altında durur (`.yr-alt`);
+  işaretli öğrenci varken çıkılırsa sorulur. Dışarıdan yazılmış ama takımı olmayan öğrenci listede önde ve uyarıyla durur, takım seçilerek eklenir.
+- **Takım kurma** (`yrKurForm`, `yrKur`; takvimdeki yarışma sayfası ve `takimlar.html` ortak kullanır): bir yarışmaya tek seferde birden çok takım adı yazılır.
   Kişinin yönettiği başka yarışmadaki takım da seçilir; öğrencileriyle **kopyalanır**, eski yarışmadaki takım durur. Bu yarışmada zaten takımı olan öğrenci
   kopyalanmaz, sayısı söylenir. Aynı kişinin aynı yarışmada iki takımı aynı adı taşıyamaz. Takvimdeki yarışmanın kaydı yoksa ilk takım ya da davette açılır.
 - **Dışarıdan öğrenci**: hiçbir şubede olmayan, sitede hesabı ve PIN'i olmayan öğrenci. Ad soyad ve okul sınıfı; istenirse doğum tarihi (yaş koşulu için) ve okulu.
   **Telefon, adres, kimlik numarası, veli adı tutulmaz**; ada ve okul kutusuna numara yazılırsa sunucu reddeder. Kaydı yalnız **ekleyen ve tam yetkili**
   görür, düzeltir, siler; zümre başkanı (tam yetkisi yoksa), aynı takımda öğrencisi olan öğretmen, öğrenci ve ziyaretçi göremez. Silinince takımlardan ve davetlerden
-  de çıkar. Ekleyenin hesabı silinirse kaydı da silinir. Kendiliğinden silinmez: `yarismalar.html` altındaki "Dışarıdan eklenen öğrenciler" bölümünden silinir.
+  de çıkar. Ekleyenin hesabı silinirse kaydı da silinir. Kendiliğinden silinmez: `takimlar.html` altındaki "Dışarıdan eklenen öğrenciler" bölümünden silinir.
+  Takımın içindeki “+ Listede olmayan öğrenci ekle” öğrenciyi **tek adımda o takıma** yazar; davet ekranında kaydeder ve işaretler. Önceden takımda da yalnız işaretliyor,
+  ikinci düğmeye basılmazsa öğrenci takımsız kalıyordu (Fettah: “takım kurdum öğrenci ekledim olmadı”). Aynı ad ve sınıfla kendi yazdığı öğrenci varsa o kayıt kullanılır.
 - **Başka öğretmenin öğrencisi**: öğretmen rolünde seçicide yalnız kendi şubeleri çıkar. Yetkisi daha geniş olan kişide (zümre başkanı gibi) "Başka öğretmenlerin
   şubelerindeki … öğrenciyi de göster" kutusu vardır. İzin genişlemedi: 51'deki kural (`yarisma_ogrencim_mi`) aynen; düz öğretmende kutu çıkmaz.
 - **Davet**: seçilen öğrenciler bir takıma ya da takım sonra belli olmak üzere davet edilir, not yazılabilir.
@@ -3181,7 +3194,10 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-27** · Canlı derste öğretmenin kalemle çizdikleri ve kura öğrencilerin ekranında da görünür, öğretmen kapatınca kapanır (Fettah'ın isteği; 6.47, `supabase/77_canli_kalem_kura.sql`, `js/canli.js`, `js/kalem.js`, `js/site.js`, `yerel/ders.go`).
+- **2026-12-27** · Canlı derste öğretmenin kalemle çizdikleri ve kura öğrencilerin ekranında da görünür, öğretmen kapatınca kapanır (Fettah'ın isteği; 6.47, `supabase/77_canli_kalem_kura.sql`, `js/canli.js`, `js/kalem.js`, `js/site.js`, `yerel/ders.go`; canlıda).
+- **2026-12-27** · Yarışma takımları ayrı sayfada: Takımlar (`takimlar.html`), her takımın kendi sayfası, ekranın altında duran ekleme düğmesi, davet edilen ile takımda olan ayrı yazılır (Fettah'ın isteği; 6.66, SQL yok).
+- **2026-12-27** · Yarışma takımının içinden yazılan, listede olmayan öğrenci tek adımda takıma girer; önceden yalnız işaretleniyor, takım boş kalıyordu (Fettah'ın bildirdiği hata; 6.66, SQL yok).
+- **2026-12-27** · Şube seçilen her yerde yalnız sol menüde seçili kurumun şubeleri çıkar: canlı ders, kura, oyunu sınıfa verme, PolatCraft, çalışma kâğıtları, yarışma (Fettah'ın isteği; 6.35, SQL yok).
 - **2026-12-27** · Ders sayfaları (konu, tahta, öğrenci adımları, atölye, ek etkinlik ve ders araçları) yalnız girişle açılır; giriş yapan açtığı sayfaya döner; oyunlar ve ortak araçlar girişsiz kalır (Fettah'ın isteği; 6.69, SQL yok).
 - **2026-12-27** · PolatCraft'ta iskelet ok atar, şişip patlayan patpat geldi, açlık on elmayla görünür (Fettah'ın isteği; 6.58.4, SQL yok; canlıda).
 - **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; canlıda).

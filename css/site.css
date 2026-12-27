@@ -2427,7 +2427,13 @@ a.mf-cip{text-decoration:none}
 .yr-kur .btn,.yr-secici .btn,.yr-davet .btn,#davetler>.pbas .btn,.yt-tdg .btn{min-height:44px}.yt-tdg{margin-top:14px}#davetler,#yt-takim,.yr-takim{scroll-margin-top:124px}.yt-tdg a.btn,.yc-davet a.btn{display:inline-flex;align-items:center}
 #yr :is(.yr-kur,.yr-dis,.yr-yazi,.yr-secici) :is(input,textarea),#yt .yr-kur input{font-weight:400;font-size:16px}
 @media(max-width:640px){.yr-secici .yr-suz{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.yr-secici .yr-suz>label:first-child,.yr-secici .yr-dayar>label{grid-column:1/-1}}
-#yr h2+.yr-kur{margin-top:4px}.yt-takimlar{margin:4px 0 16px}
+#yr h2+.yr-kur{margin-top:4px}
+/* Takımlar (6.66): seçilen öğrenci sayısı ve "takıma ekle" düğmesi liste uzasa da ekranın altında durur */
+.yr-alt{margin-top:12px;position:sticky;bottom:10px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid var(--marka);border-radius:8px;background:#fff;box-shadow:0 4px 14px rgba(16,42,67,.14)}.yr-alt b{flex:1 1 220px;font-size:15px}.yr-alt .btn{min-height:44px}
+.yr-yaris{margin:4px 0 14px;font-size:16px;font-weight:600}.yr-rz{display:flex;flex-wrap:wrap;gap:6px}.yr-tkl{margin-top:12px}.yr-ygrup .btn,.yr-takim .btn,#dis .btn,#kur .btn{min-height:44px}.yr-ygrup a.btn,.yr-ygrup .pbas .btn{display:inline-flex;align-items:center}#ekle{scroll-margin-top:76px}
+#dis li{flex-wrap:wrap}#dis li>.ad-duzen{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;min-width:0}#dis li>.ad-duzen:has(.yr-takima){flex-basis:100%;justify-content:flex-start}#dis .yr-takima{flex:1 1 100%}.yr-tek{max-width:420px}.pkart>.yr-sonuc:first-child{margin-top:0}
+@media(max-width:640px){.yr-alt{padding:8px 10px;gap:8px}.yr-alt b{flex-basis:100%}.yr-alt .btn{padding-inline:12px;flex:1 1 auto}}
+.yt-takimlar{margin:4px 0 16px}
 /* yarışma takvimi (6.37) */
 a.yr-kart{text-decoration:none}
 #yt .btn{font-family:inherit}
@@ -2780,7 +2786,7 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
   .dok .masa-say{top:0;left:calc(50% + 4px);min-width:18px;height:18px;line-height:18px;font-size:11px}
   /* Alt çubuğun arkasında içerik ya da düğme kalmaz */
   body.dok-var{padding-bottom:calc(61px + env(safe-area-inset-bottom))}
-  .dok-var :is(.et-secim,.yr-toplu,.st-haber,.ogr-sure-uyari,.kaydedildi){bottom:calc(74px + env(safe-area-inset-bottom))}
+  .dok-var :is(.et-secim,.yr-toplu,.yr-alt,.st-haber,.ogr-sure-uyari,.kaydedildi){bottom:calc(74px + env(safe-area-inset-bottom))}
   .dok-var .oy-kaydet{bottom:calc(61px + env(safe-area-inset-bottom))}
   .yaziyor .dok{display:none}
   body.dok-var.yaziyor{padding-bottom:0}
