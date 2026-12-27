@@ -1593,6 +1593,9 @@ adım adım öğrenci sayfası bu işin dışında.
   solundaki ⋮ bilgisayarda da var. Geniş ekranda (≥901 px) `body.yan-kapali` menüyü tamamen gizler; düğme
   "⋮ Menü" yazısıyla kalır, logo ve site adı üst çubuğa gelir, içerik boşalan yeri kullanır. **Her sayfa menü kapalı
   başlar** (2026-12-24), seçim saklanmaz.
+  **Logo en solda, düğme sağında** (2026-12-27, Fettah: "logo en solda menü de logonun sağında"; `daYanDurum`): yalnız geniş
+  ekranda; telefonda düğme en başta kalır. Klavye ve ekran okuyucu sırası görünen sırayla aynı olsun diye düğme HTML'de
+  yer değiştirir. Menü açılınca logo ve ad aynı yerde kalır (`.yan-marka` ölçüsü üst çubukla aynı), düğme menünün sağına geçer.
   Menü kapalıyken içinde Scratch düzenleyicisi (`.tw-frame`) olan sayfada `.wrap` 1280 px sınırına takılmaz, bütün
   genişliğe yayılır (`scratch.html`, portfolyo Atölye). Telefonda (≤900 px) `body.yan-acik` eskisi gibi çalışır, saklanmaz.
 - **Kural**: sayfanın genel gezinmesi yalnız sol menüde; sayfaya özel
@@ -3042,6 +3045,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-27** · Canlı derste öğretmen videoyu açınca öğrencinin ekranını kaplar, bitince slayta döner; önceden slaydın içinde küçük kalıyordu (Fettah bildirdi; 6.47, `js/canli.js`, SQL yok).
+- **2026-12-27** · Bilgisayar görünümünde logo üst çubuğun en solunda, menü düğmesi hemen sağında; telefon aynı (Fettah'ın isteği; 6.10, SQL yok).
 - **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).
 - **2026-12-27** · Yarışma takviminden tek seferde birden çok takım kurulur, başka yarışmadaki takım getirilir; hiçbir şubede olmayan öğrenci eklenir; seçilen öğrenciler davet edilir, öğrenci kendi sayfasında yanıtlar (Fettah'ın isteği; 6.66, `supabase/72_yarisma_davet.sql`; canlıda).
 - **2026-12-27** · Ders ve teneffüs zili: ders programına göre öğretmenin ve girişli öğrencinin bilgisayarında çalar, teneffüsün kalan süresini gösterir, sunucu saatiyle çalışır; öğretmen ders ders açıp kapatır, sesini seçer (Fettah'ın isteği; 6.65, `supabase/71_ders_zili.sql`; canlıda, Fettah "al", PR #73; canlı veritabanında geri alınan denemede çalıştı, gerçek girişle ve okul bilgisayarında denenmedi).
