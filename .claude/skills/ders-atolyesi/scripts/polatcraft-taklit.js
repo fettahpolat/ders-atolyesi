@@ -22,7 +22,7 @@ const g={document,window,Date:D,performance:{now:()=>t-1.75e12},setTimeout:st,cl
  daHx:s=>String(s),daSg:()=>'<svg>',daAcik:()=>!!o.rpc,daSupa:()=>Promise.resolve({rpc:o.rpc}),daBen:()=>Promise.resolve({ben:o.ogt,profil:{durum:'aktif'}}),DA:{_sb:{rpc:o.rpc}},matchMedia:()=>({matches:false}),daHaftaKonum:()=>o.hafta||null};
 Object.assign(window,{DA_DENE:1,matchMedia:g.matchMedia,devicePixelRatio:1,scrollTo(){},addEventListener:window.addEventListener});
 const c=vm.createContext(g);
-['pc-dunya','pc-motor','pc-macera','pc-yasam','pc-carsi','pc-tus','hafta-dizin','pc-gorev','polatcraft'].forEach(f=>vm.runInContext(fs.readFileSync(K+'/js/'+f+'.js','utf8'),c,{filename:f+'.js'}));
+['pc-dunya','pc-motor','pc-macera','pc-yasam','pc-guc','pc-carsi','pc-tus','hafta-dizin','pc-gorev','polatcraft'].forEach(f=>vm.runInContext(fs.readFileSync(K+'/js/'+f+'.js','utf8'),c,{filename:f+'.js'}));
 const S={g,window,document,depo,hata,El,
  async kos(sn,f){if(o.gercek){const b=Date.now();for(let i=0;Date.now()-b<sn*1000;i++){t=Date.now();islet();const r=raf;raf=[];r.forEach(q=>q(t-1.75e12));if(f&&f(i)===false)return i;await new Promise(q=>setTimeout(q,12))}return}const n=Math.ceil(sn*60);for(let i=0;i<n;i++){t+=1000/60;islet();const r=raf;raf=[];r.forEach(q=>q(t-1.75e12));if(f&&f(i)===false)return i;await null;if(i%6===0)await new Promise(q=>setImmediate(q))}return n},
  get O(){return window.DA_PC},tikla(kap,ds){const b={dataset:ds,disabled:false,textContent:'',classList:{add(){}},closest:()=>b};kap._ol('click',{target:{closest:s=>b}});return b},

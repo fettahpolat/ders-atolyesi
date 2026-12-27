@@ -123,6 +123,15 @@ var PCDoku = (function () {
   function yaziDoku(zem, yz, m, boy, renk) { return function (g) { zemin(g, zem, 0.8); g.fillStyle = yz; yuv(g, 5, 10, 38, 28, 6); g.fill(); g.fillStyle = renk; g.font = 'bold ' + boy + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m, 24, 25); kenar(g, 0.18); }; }
   function cikis(renk) { return function (g) { zemin(g, '#c3ced9'); g.fillStyle = '#5b6b7c'; yuv(g, 12, 12, 24, 24, 7); g.fill(); g.fillStyle = renk; g.beginPath(); g.moveTo(24, 15); g.lineTo(33, 27); g.lineTo(27, 27); g.lineTo(27, 33); g.lineTo(21, 33); g.lineTo(21, 27); g.lineTo(15, 27); g.fill(); kenar(g); }; }
   function sapli(g, renk) { g.lineCap = 'round'; g.strokeStyle = renk || '#8a5a30'; g.lineWidth = 6; g.beginPath(); g.moveTo(11, 42); g.lineTo(33, 14); g.stroke(); }
+  /* Şişe: geniş dipli, mantarı yıldızlı. im: üstündeki işaret, iksiri renk göremeyen de ayırsın */
+  function siseCiz(renk, im) { return function (g) {
+    function govde() { g.beginPath(); g.moveTo(19, 10); g.lineTo(29, 10); g.lineTo(29, 17); g.quadraticCurveTo(42, 23, 41, 34); g.quadraticCurveTo(40, 45, 24, 45); g.quadraticCurveTo(8, 45, 7, 34); g.quadraticCurveTo(6, 23, 19, 17); g.closePath(); }
+    govde(); g.fillStyle = '#dff1f8'; g.fill(); g.save(); govde(); g.clip(); g.fillStyle = renk; g.fillRect(0, im || renk[0] === '#' ? 20 : 48, 48, 30); g.restore(); govde(); g.strokeStyle = '#6f8494'; g.lineWidth = 2.4; g.stroke(); g.fillStyle = '#b9814a'; yuv(g, 17, 3, 14, 8, 3); g.fill(); el_(g, 14, 29, 2, 6, 0.25, 'rgba(255,255,255,.75)');
+    g.fillStyle = g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.lineCap = g.lineJoin = 'round'; g.beginPath();
+    if (im === 'kalp') { g.moveTo(25, 41); g.bezierCurveTo(12, 32, 17, 24, 25, 29); g.bezierCurveTo(33, 24, 38, 32, 25, 41); g.fill(); } else if (im === 'ok') { [18, 26].forEach(function (x) { g.moveTo(x, 27); g.lineTo(x + 6, 33); g.lineTo(x, 39); }); g.stroke(); } else if (im === 'yukari') { [28, 35].forEach(function (y) { g.moveTo(18, y + 5); g.lineTo(25, y - 1); g.lineTo(32, y + 5); }); g.stroke(); }
+    else if (im === 'ay') { g.arc(25, 33, 7.4, 0.9, 5.4); g.quadraticCurveTo(20, 33, 29.600, 38.800); g.fill(); } else if (im === 'kabarcik') { g.arc(21, 36, 3.6, 0, 7); g.moveTo(33, 30); g.arc(29.500, 30, 3, 0, 7); g.moveTo(32, 39); g.arc(30, 39, 1.6, 0, 7); g.stroke(); } else if (im === 'simsek') { g.moveTo(28, 23); g.lineTo(18, 34); g.lineTo(24, 34); g.lineTo(21, 43); g.lineTo(32, 31); g.lineTo(26, 31); g.fill(); }
+    else if (im === 'tuy') { g.fillStyle = '#8a6cc0'; g.ellipse(26, 32, 4, 9.500, 0.7, 0, 7); g.fill(); g.strokeStyle = '#8a6cc0'; g.beginPath(); g.moveTo(17, 42); g.lineTo(24, 34); g.stroke(); } else if (im === 'goz') { g.ellipse(25, 33, 9, 5, 0, 0, 7); g.stroke(); g.beginPath(); g.moveTo(17, 41); g.lineTo(33, 25); g.stroke(); }
+  }; }
   Object.assign(C, {
     tarla: function (g, r) { zemin(g, '#8a5b3c', 0.7); for (var i = 0; i < 4; i++) { g.fillStyle = '#6b4229'; yuv(g, 0, i * 12 + 1, 48, 5.6, 2.6); g.fill(); g.fillStyle = 'rgba(214,166,122,.45)'; g.fillRect(0, i * 12 + 8, 48, 1.8); } benek(g, r, 'rgba(60,34,18,.4)', 7, 1.6); },
     fidan: function (g) { g.clearRect(0, 0, N, N); sap(g, 24, 48, 22, '#8a5f3a', 4); [[24, 13, 8, 6, 0], [14, 23, 7.4, 4.6, 0.6], [34, 22, 7.4, 4.6, -0.6], [18, 33, 5.6, 3.4, 0.5], [31, 32, 5.6, 3.4, -0.5]].forEach(function (k, i) { el_(g, k[0], k[1], k[2], k[3], k[4], i % 2 ? '#46a058' : '#6cc46c'); }); },
@@ -166,6 +175,13 @@ var PCDoku = (function () {
     e_ip: function (g) { el_(g, 24, 24, 17, 16, 0, '#e9e4d6'); g.strokeStyle = '#b8ae96'; g.lineWidth = 2; for (var i = -2; i < 3; i++) { g.beginPath(); g.ellipse(24, 24, 16, Math.abs(i) * 5 + 2, 0.6, i < 0 ? 3.14 : 0, i < 0 ? 6.28 : 3.14); g.stroke(); } g.beginPath(); g.moveTo(37, 34); g.quadraticCurveTo(45, 38, 41, 45); g.stroke(); },
     e_jole: function (g) { g.fillStyle = '#5cc49a'; yuv(g, 7, 11, 34, 31, 11); g.fill(); g.fillStyle = '#8fe6c2'; yuv(g, 10, 13, 28, 20, 9); g.fill(); el_(g, 17, 20, 5, 3, -0.4, 'rgba(255,255,255,.85)'); },
     e_kartopu: function (g) { el_(g, 24, 25, 17, 17, 0, '#c4d8e6'); el_(g, 22.6, 23, 15.4, 15.4, 0, '#ffffff'); [[30, 30], [18, 33], [33, 21]].forEach(function (k) { el_(g, k[0], k[1], 2.4, 1.8, 0.3, '#dbe8f1'); }); },
+    guc_ust: function (g) { zemin(g, '#4a3a7c', 0.7); g.strokeStyle = '#ffd35a'; g.lineWidth = 2.4; g.beginPath(); g.arc(24, 24, 19, 0, 7); g.stroke(); g.beginPath(); for (var i = 0; i < 16; i++) { var a = i * 0.3927 - 1.571, R = i % 2 ? 7 : 16; g.lineTo(24 + Math.cos(a) * R, 24 + Math.sin(a) * R); } g.closePath(); g.fillStyle = '#7ee3f5'; g.fill(); el_(g, 24, 24, 5, 5, 0, '#ffffff'); kenar(g, 0.18); },
+    guc_yan: function (g) { zemin(g, '#6a5aa6', 0.7); g.fillStyle = '#4a3a7c'; g.fillRect(0, 0, 48, 9); g.fillRect(0, 40, 48, 8); g.fillStyle = '#ffd35a'; g.fillRect(0, 9, 48, 2.4); [10, 24, 38].forEach(function (x, i) { g.fillStyle = ['#7ee3f5', '#c79bf2', '#8fe6a2'][i]; g.beginPath(); g.moveTo(x, 15); g.lineTo(x + 5, 25); g.lineTo(x, 36); g.lineTo(x - 5, 25); g.fill(); }); },
+    kazan: function (g) { zemin(g, '#4b5564', 0.6); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(6, 4, 5, 38); g.fillStyle = '#ffd35a'; g.fillRect(0, 20, 48, 4); [10, 24, 38].forEach(function (x) { el_(g, x, 22, 3.4, 3.4, 0, '#c9932a'); }); },
+    kazan_ust: function (g) { g.fillStyle = '#5b6675'; g.fillRect(0, 0, N, N); g.fillStyle = '#7a3fc0'; yuv(g, 6, 6, 36, 36, 9); g.fill(); [[17, 18, 5, '#a877e6'], [31, 15, 3.4, '#c9a4f4'], [29, 31, 6, '#a877e6'], [15, 32, 3, '#e3d0fb']].forEach(function (k) { el_(g, k[0], k[1], k[2], k[2], 0, k[3]); }); },
+    e_yay: function (g) { g.lineCap = 'round'; g.strokeStyle = '#e8e2d2'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(10, 8); g.lineTo(40, 38); g.stroke(); g.strokeStyle = '#2f8f86'; g.lineWidth = 6; g.beginPath(); g.moveTo(10, 8); g.bezierCurveTo(30, 2, 46, 18, 40, 38); g.stroke(); g.strokeStyle = '#7fdccf'; g.lineWidth = 2; g.beginPath(); g.moveTo(12, 7); g.bezierCurveTo(30, 3, 44, 18, 40, 35); g.stroke(); g.strokeStyle = '#ffd35a'; g.lineWidth = 7; g.beginPath(); g.moveTo(32, 12); g.lineTo(36, 16); g.stroke(); },
+    e_ok: function (g) { g.lineCap = 'round'; g.strokeStyle = '#c9a06a'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(9, 39); g.lineTo(36, 12); g.stroke(); g.fillStyle = '#8c99a8'; g.beginPath(); g.moveTo(44, 4); g.lineTo(40, 18); g.lineTo(30, 8); g.fill(); g.strokeStyle = '#2f8f86'; g.lineWidth = 4; [[6, 34, 13, 35], [13, 42, 13, 35], [10, 30, 17, 31], [17, 38, 17, 31]].forEach(function (k) { g.beginPath(); g.moveTo(k[0], k[1]); g.lineTo(k[2], k[3]); g.stroke(); }); },
+    e_sise: siseCiz('rgba(190,224,240,.35)'), e_su_sise: siseCiz('#4aa6e6'), e_ik_sifa: siseCiz('#ef4f77', 'kalp'), e_ik_hiz: siseCiz('#34c3e8', 'ok'), e_ik_zipla: siseCiz('#69c94c', 'yukari'), e_ik_gece: siseCiz('#3d4fb8', 'ay'), e_ik_nefes: siseCiz('#1f8fb0', 'kabarcik'), e_ik_guc: siseCiz('#ee7d2c', 'simsek'), e_ik_tuy: siseCiz('#d9c9f2', 'tuy'), e_ik_gizli: siseCiz('#7f8a99', 'goz'),
     e_elma: function (g) { el_(g, 18, 28, 12, 14, 0, '#d8343f'); el_(g, 30, 28, 12, 14, 0, '#c42a36'); sap(g, 24, 18, 7, '#6b4229', 3); el_(g, 31, 10, 6, 3, -0.4, '#58ab56'); el_(g, 14, 22, 3, 4.6, 0.4, 'rgba(255,255,255,.6)'); }
   });
   [['bugday', bugdayCiz], ['havuc', havucCiz], ['domates', domatesCiz]].forEach(function (e) { [1, 2, 3].forEach(function (b) { C['ekin_' + e[0] + b] = ekin(b, e[1]); }); });
@@ -219,13 +235,13 @@ function PCMotor(tuval, ayar) {
     ['a0', 'a1', 'a2'].forEach(function (a, i) { gl.bindAttribLocation(p, i, a); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('shader: ' + gl.getProgramInfoLog(p));
     var u = { p: p }, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (var i = 0; i < n; i++) { var a = gl.getActiveUniform(p, i).name.replace(/\[0\]$/, ''); u[a] = gl.getUniformLocation(p, a); } return u;
   }
-  var BLOK_V = 'attribute vec4 a0,a1;\n#ifdef ESYA\nattribute vec4 a2;\n#endif\nuniform mat4 vp;uniform vec3 o,gun;uniform vec2 sis;uniform float t;varying vec2 u;varying vec3 l;varying float s;' +
+  var BLOK_V = 'attribute vec4 a0,a1;\n#ifdef ESYA\nattribute vec4 a2;\n#endif\nuniform mat4 vp;uniform vec3 o,gun;uniform vec2 sis;uniform float t,gz;varying vec2 u;varying vec3 l;varying float s;' +
     'void main(){float w=a0.w,b=floor(w/32.);w-=b*32.;float f=floor(w/4.),k=w-f*4.;vec3 p=a0.xyz;' +
     '\n#ifdef ESYA\np+=a2.xyz/16.;\n#endif\nvec2 c=k<.5?vec2(0.,1.):k<1.5?vec2(1.,1.):k<2.5?vec2(1.,0.):vec2(0.,0.);vec3 q=p+o;' +
     '\n#ifdef ESYA\nvec3 r=a2.xyz/16.;if(a2.w<.5)c=fract((f<.5?vec2(1.-r.z,1.-r.y):f<1.5?vec2(r.z,1.-r.y):f<3.5?vec2(r.x,r.z):f<4.5?vec2(r.x,1.-r.y):vec2(1.-r.x,1.-r.y))*.998+.001);\n#endif\n' +
     'if(b>.5&&b<2.5){if(b<1.5||k>1.5)p.y-=.13+.05*sin(t*1.7+p.x*1.57+p.z*.785);}else if(b>2.5&&b<3.5){p.x+=.03*sin(t*1.3+p.y*2.+p.z);p.z+=.03*cos(t*1.1+p.y*2.+p.x);}else if(b>3.5&&b<4.5&&k>1.5){p.x+=.09*sin(t*1.6+p.z*1.3+p.x);}else if(b>4.5&&b<5.5){if(f>1.5&&f<2.5)p.y-=.5;else if(k>1.5){p.y-=.5;c.y=.5;}}else if(b>5.5&&b<6.5)p.z+=.5;else if(b>6.5)p.x+=.5;' +
     'q=p+o;float g=a1.y/255.,m=a1.z/255.;float y=f<1.5?.80:f<2.5?1.:f<3.5?.52:f<5.5?.68:.94;y*=.52+.16*a1.w;' +
-    'vec3 G=gun*(g*(.4+.6*g)),L=vec3(1.,.88,.68)*(m*(1.95-.85*m));l=(G+L*(1.-.55*dot(G,vec3(.33)))+vec3(.1,.105,.13))*y;' + // lamba eğrisi: evin içi loş kalmasın
+    'vec3 G=gun*(g*(.4+.6*g)),L=vec3(1.,.88,.68)*(m*(1.95-.85*m));l=(G+L*(1.-.55*dot(G,vec3(.33)))+vec3(.1,.105,.13)*(1.+gz*4.2))*y;' + // lamba eğrisi: evin içi loş kalmasın
     'u=(vec2(mod(a1.x,16.),floor(a1.x/16.))*64.+8.+c*48.)/1024.;s=clamp((length(q.xz)-sis.x)/(sis.y-sis.x),0.,1.);gl_Position=vp*vec4(q,1.);}';
   var BLOK_F = 'uniform sampler2D d;uniform vec3 ufuk;uniform float alfa;varying vec2 u;varying vec3 l;varying float s;void main(){vec4 c=texture2D(d,u);\n#ifdef KES\nif(c.a<.5)discard;c.a=1.;\n#endif\n#ifdef SAY\nc.a=max(c.a,s);\n#endif\ngl_FragColor=vec4(mix(c.rgb*l,ufuk,s*s),c.a*alfa);}';
   var pO = prog(BLOK_V, BLOK_F), pK = prog(BLOK_V, BLOK_F, '\n#define KES\n'), pS = prog(BLOK_V, BLOK_F, '\n#define SAY\n'), pM = prog(BLOK_V, BLOK_F, '\n#define KES\n', '\n#define ESYA\n');
@@ -438,7 +454,7 @@ function PCMotor(tuval, ayar) {
   M.boyut = function () { var w = Math.max(1, Math.round(tuval.clientWidth * M.olcek)), h = Math.max(1, Math.round(tuval.clientHeight * M.olcek)); if (w !== son.w || h !== son.h) { tuval.width = son.w = w; tuval.height = son.h = h; } };
   function karis(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
   function blokCiz(p, tur, kam, sis) {
-    gl.useProgram(p.p); gl.uniformMatrix4fv(p.vp, false, VP); gl.uniform3fv(p.gun, O.gun); gl.uniform2fv(p.sis, sis); gl.uniform1f(p.t, O.t); gl.uniform1i(p.d, 0); gl.uniform3fv(p.ufuk, O.ufuk); if (p.alfa) gl.uniform1f(p.alfa, 1);
+    gl.useProgram(p.p); gl.uniformMatrix4fv(p.vp, false, VP); gl.uniform3fv(p.gun, O.gun); gl.uniform2fv(p.sis, sis); gl.uniform1f(p.t, O.t); gl.uniform1f(p.gz, O.gz); gl.uniform1i(p.d, 0); gl.uniform3fv(p.ufuk, O.ufuk); if (p.alfa) gl.uniform1f(p.alfa, 1);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, IB); gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1);
     var L = tur === 's' ? gor.slice().reverse() : gor, B = tur === 'm' ? 12 : 8; if (B === 12) gl.enableVertexAttribArray(2);
     for (var i = 0; i < L.length; i++) { var c = L[i], n = c.n[tur]; if (!n) continue; gl.uniform3f(p.o, c.cx * 16 - kam.x, -kam.y, c.cz * 16 - kam.z); gl.bindBuffer(gl.ARRAY_BUFFER, c.b[tur]); for (var q = 0; q < n; q += KQ) { gl.vertexAttribPointer(0, 4, gl.UNSIGNED_BYTE, false, B, q * B * 4); gl.vertexAttribPointer(1, 4, gl.UNSIGNED_BYTE, false, B, q * B * 4 + 4); if (B === 12) gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, false, 12, q * 48 + 8); gl.drawElements(gl.TRIANGLES, Math.min(KQ, n - q) * 6, gl.UNSIGNED_SHORT, 0); } }
@@ -450,7 +466,7 @@ function PCMotor(tuval, ayar) {
     if (M.dunya < 0) return;
     var kam = s.kam, W = son.w, H = son.h; M.boyut(); istekle(kam.x, kam.z); M.kare++;
     var D = PC.DUNYA[M.dunya], gun = Math.max(0, Math.min(1, (Math.sin(s.saat / 1200 * 6.2832) + 0.93) * 3.2)); if (D.gece) gun = 0;
-    O.t = s.t % 3600; O.ust = karis([0.03, 0.05, 0.13], rk(D.gok[0]), gun); O.ufuk = karis([0.09, 0.12, 0.23], rk(D.gok[1]), gun); O.gun = D.gece ? [0.86, 0.9, 1] : karis([0.2, 0.25, 0.42], [1, 0.985, 0.95], gun);
+    O.t = s.t % 3600; O.gz = s.gz || 0; if (O.gz) gun = Math.max(gun, 0.62); O.ust = karis([0.03, 0.05, 0.13], rk(D.gok[0]), gun); O.ufuk = karis([0.09, 0.12, 0.23], rk(D.gok[1]), gun); O.gun = D.gece ? [0.86, 0.9, 1] : karis([0.2, 0.25, 0.42], [1, 0.985, 0.95], gun);
     if (D.gece) { O.ust = rk(D.gok[0]); O.ufuk = rk(D.gok[1]); }
     var hv = s.hava && !D.gece ? s.hava.guc : 0; if (hv) { var gri = [0.5 * gun + 0.07, 0.56 * gun + 0.08, 0.63 * gun + 0.11]; O.ust = karis(O.ust, gri, hv * 0.8); O.ufuk = karis(O.ufuk, gri, hv * 0.75); O.gun = O.gun.map(function (v) { return v * (1 - 0.26 * hv); }); }
     if (s.suda) { O.ust = O.ufuk = [0.1, 0.36, 0.6]; }
@@ -484,7 +500,7 @@ function PCMotor(tuval, ayar) {
     for (var i = 0; i < l.length; i++) { var g = GEO[l[i][0]]; gl.bindBuffer(gl.ARRAY_BUFFER, g.v); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.i); gl.uniformMatrix4fv(pC.m, false, m ? carp(m, l[i][1]) : l[i][1]); gl.uniform3fv(pC.renk, l[i][2]); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); }
   }
   M.altindaMi = function (x, y, z) { x = Math.floor(x); z = Math.floor(z); for (var i = Math.floor(y); i < PC.BOY; i++) if (PC.dolu(M.blok(x, i, z))) return true; return false; };
-  M.aydinlik = function (x, y, z) { var g = 1; for (var i = 1; i < 30; i++) if (PC.T[M.blok(Math.floor(x), Math.floor(y) + i, Math.floor(z))] === 1) { g = 0.6; break; } return [Math.max(0.3, O.gun[0] * g), Math.max(0.3, O.gun[1] * g), Math.max(0.34, O.gun[2] * g)]; };
+  M.aydinlik = function (x, y, z) { var g = 1; for (var i = 1; i < 30; i++) if (PC.T[M.blok(Math.floor(x), Math.floor(y) + i, Math.floor(z))] === 1) { g = 0.6; break; } var a = O.gz ? 0.62 : 0.3; return [Math.max(a, O.gun[0] * g), Math.max(a, O.gun[1] * g), Math.max(a + 0.04, O.gun[2] * g)]; };
   function varlikCiz(s, kam, sis) {
     gl.useProgram(pC.p); gl.uniformMatrix4fv(pC.vp, false, VP); gl.uniform2fv(pC.sis, sis); gl.uniform3fv(pC.ufuk, O.ufuk); gl.uniform1f(pC.alfa, 1); gl.disable(gl.CULL_FACE);
     s.varliklar.forEach(function (v) {

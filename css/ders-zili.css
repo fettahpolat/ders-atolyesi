@@ -36,4 +36,4 @@
 @keyframes dz-gel{from{opacity:0;transform:translate(-50%,-44%)}to{opacity:1;transform:translate(-50%,-50%)}}
 @keyframes dz-salla{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
 @media(prefers-reduced-motion:reduce){.dz-kart,.dz-ik .sg{animation:none}}
-@media print{.dz-kart,.dz-cip,.dz-panel,#dpr-zil{display:none!important}}
+@media print{.dz-kart,.dz-cip,.dz-panel,#dpr-zil,#dpr-son{display:none!important}}
