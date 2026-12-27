@@ -67,6 +67,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 - SQL denemesinde `(select count(*) from t where x = islev(...))` işlevi her satır için yeniden çağırır; yan etkili işlevin sonucunu önce `s` tablosuna yaz.
 - Öğretmen rolünde öğretmensiz (boş) şubeyi ve öğrencilerini göremez; böyle sayımları `security definer` bir `pg_temp` yardımcısıyla yap, yoksa denetim yanlış "tutmadı" der.
+- `subeler.html` yetkili sayfasıdır: tarayıcı denemesinde `da_rol`'ü `zumre` yap (`tarayici.js` öğretmen rolüyle açar, sayfa "Şubeleri kurum yetkilisi açar" der). Denemeyi `Deneme 1`'e bağlama; `duman.js` onu arşivleyip geri alır, kendi şubeni kur ve sil.
 - Tetikleyicinin yaptığı ekleme yeniden yayılmasın diye `pg_trigger_depth() > 1` ise dur (73'teki ortak öğrenci listesi).
 
 ## Yayın
