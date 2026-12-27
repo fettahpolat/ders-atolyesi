@@ -50,7 +50,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - `da_rol`'ü zümre yapmak için sayfa açılmadan `addInitScript` ile değerin `kod`'u `zumre` yapılır; menüde olmayan bağlantı çoğunlukla bundan eksiktir.
 - `window.print` ve pano denenirken `addInitScript` ile yerine kendi işlevini koy; baskıyı `page.pdf({ preferCSSPageSize: true })` ile gör.
 - Kimlik 09 (başka başkan) kurumsuz olduğundan sayfayı kurum seçme penceresi örter; tıklama denemesini 03 ile yap.
-- `girisli` işi “kopya başlamadı … 54322 address already in use” ile düşerse kusur kodda değildir; makinede kapı doludur, iş yeniden çalıştırılır.
+- **Site videoları H.264'tür**, Playwright'ın Chromium'u oynatmaz: videolu denemeyi `chromium.launch({ channel: 'chrome' })` ile aç (GitHub makinesinde Google Chrome hazırdır). Küçük deneme sunucusu parça isteğini (`Range`) karşılamazsa ileri sarma çalışmaz.
+- Canlı ders en kolay yerel sınıf programıyla denenir (`scripts/canli-ders.js`): Supabase kopyası istemez, öğretmen `localhost`, öğrenci `127.0.0.2` adresinden girer.
 - Storage, sunucu işlevleri ve tabloya doğrudan yazma yerelde denenmez. Bunu PR'da yaz.
 - **Realtime** `REALTIME=1` ile gerçek sunucudan denenir. Düzenekteki sahte personel anahtarını Realtime reddeder; kanal oturumsuz ayrı istemciyle açılırsa (`js/canli.js` `kanalAc`) çalışır.
 - Menü açılması gibi geçişi sabit süreyle bekleme: sekiz sayfa birden açıkken 500 ms geçiş başlamamış oluyor. Beklenen yere gelene kadar bekle, gelmezse kusur say (`gercek.js` `dursun`).
