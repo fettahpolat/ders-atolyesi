@@ -70,9 +70,9 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     await sec(A, OT, 3000); t = await y(p, '#dr-etk'); ol(/Deneme Bilgi Evi kurumunda şuben yok/.test(t) && !(await p.$('#dr-etk-s')), ek + ' çalışma kâğıtları: A’da şube yok', t);
 
     // Yarışma: takıma öğrenci seçme ve takvimde öğrenciye göre
-    const yar = async () => { await p.click('[data-ac="' + K + 'e5"]'); await p.waitForTimeout(400); await p.click('[data-sec-ac="' + K + 'e6"]'); await p.waitForTimeout(400); return { s: await p.$$eval('[data-s=sube] option', l => l.map(o => o.textContent).join()), a: await y(p, '#yr-aday'), u: await y(p, '#t-' + K + 'e6 .yr-uyeler') }; };
-    await sec(A, 'yarismalar.html', 3000); k = await yar(); ol(/Deneme 1/.test(k.s) && !/Öteki/.test(k.s) && /Çınar/.test(k.a) && !/Ötekili/.test(k.a) && /Ötekili Bir/.test(k.u), ek + ' yarışma: A, takımdaki öbür kurumlu duruyor', k); await goz('yarisma-a');
-    await sec('', 'yarismalar.html', 3000); k = await yar(); ol(/Deneme 1/.test(k.s) && /Öteki şube/.test(k.s) && /Ötekili İki/.test(k.a), ek + ' yarışma: hepsi', k);
+    const yar = async () => { await p.click('a[data-git="' + K + 'e6"]'); await p.waitForTimeout(400); await p.click('[data-a=secici]'); await p.waitForTimeout(400); return { s: await p.$$eval('[data-s=sube] option', l => l.map(o => o.textContent).join()), a: await y(p, '#yr-aday'), u: await y(p, '#t-' + K + 'e6 .yr-uyeler') }; };
+    await sec(A, 'takimlar.html', 3000); k = await yar(); ol(/Deneme 1/.test(k.s) && !/Öteki/.test(k.s) && /Çınar/.test(k.a) && !/Ötekili/.test(k.a) && /Ötekili Bir/.test(k.u), ek + ' yarışma: A, takımdaki öbür kurumlu duruyor', k); await goz('yarisma-a');
+    await sec('', 'takimlar.html', 3000); k = await yar(); ol(/Deneme 1/.test(k.s) && /Öteki şube/.test(k.s) && /Ötekili İki/.test(k.a), ek + ' yarışma: hepsi', k);
     const tk = () => p.$$eval('[data-o=osube] option', l => l.map(o => o.textContent).join()).catch(() => '');
     await sec(B, 'yarisma-takvimi.html?g=ogrenci', 3500); t = await tk(); ol(/Öteki şube/.test(t) && !/Deneme 1/.test(t), ek + ' takvim: B', t);
     await sec(C, 'yarisma-takvimi.html?g=ogrenci', 3500); t = await y(p, 'main'); ol(/Şubesiz Deneme Kurumu kurumunda öğrencin yok/.test(t), ek + ' takvim: şubesiz kurum', t);
