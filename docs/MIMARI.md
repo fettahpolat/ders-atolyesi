@@ -2773,7 +2773,7 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 - **Ayağının altına koyma**: yerdeyken olmaz, zıplayıp havadayken basılır. **Eğilme** (Shift): yavaş yürür, kenardan düşmez, bir buçuk blokluk aralıktan geçer; arkadaşları eğik görür.
 - **Can**: 20 yarım kalp, çantayla saklanır (`MC.can`). Düşme, boğulma, ateş, açlık, yaratık ve yastık azaltır; tok olunca kendiliğinden dolar, yara bandı ve yemek iyileştirir, kask ve yelek korur. Bitince oyuncu **bayılır**, evinde ya da
   meydanda uyanır, **çantası durur**. Kan, ölüm, ceza yoktur.
-- **Gece yaratıkları**: zombi, iskelet (kemik atar), dev örümcek (duvara tırmanır), jöle (zıplar), hayalet (uçar). Gece ve derin mağarada çıkar, ışığın yanında ve meydan ile kasabada çıkmaz, gündüz kaybolur. Her oyuncu kendi yaratığını
+- **Gece yaratıkları**: zombi, iskelet (kemik atar), dev örümcek (duvara tırmanır), jöle (zıplar), hayalet (uçar). Gece ve derin mağarada çıkar, ışığın yanında ve meydan ile kasabada çıkmaz, gündüz kaybolur, pano açıkken saldırmaz. Her oyuncu kendi yaratığını
   yürütür (en çok 4); en yakın 5'i `p_yol`un sonuna eklenir (`yarYaz`), arkadaşı da görür ve vurabilir (`vurYaz`). Sunucuya yeni istek yoktur.
 - **Birbirine vurma**: yalnız Çarşı'daki oyun alanında (`PC.oyunAlani`), yastık en çok iter. Vuruşu vurulanın sayfası kabul eder. Öğretmene vurulmaz.
 - **Sınıf kuralı** `pc_oyun.kural` (bit): 1 bloklar sınırsız, 2 vurma her yerde, 4 vurma kapalı, 8 yaratık yok; varsayılan 0. Öğretmen Sınıfı yönet'ten değiştirir (`ogt_pc_kural`), öğrenciye bir saniyede ulaşır.

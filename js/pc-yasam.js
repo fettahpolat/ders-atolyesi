@@ -79,7 +79,8 @@ function PCYasam(A) {
   function yarAdim(e, dt, gece) { // false: gitti
     var T = TUR[e.tur], dx = P.x - e.x, dy = P.y - e.y, dz = P.z - e.z, u = Math.hypot(dx, dz), g = PC.DUNYA[O.dunya].yer; e.t += dt; e.yas += dt; e.bek -= dt; e.itme -= dt; e.vurAn = (e.vurAn || 0) - dt;
     if (u > 46 || Math.abs(dy) > 30 || e.y < 0 || guvenli(e.x, e.z) || !M.var_(Math.floor(e.x), Math.floor(e.z))) return false;
-    if (!gece && !M.altindaMi(e.x, e.y + 1.6, e.z)) { if (T.yanar || u > 12 || e.yas > 20) { e.can -= dt * (T.yanar ? 4 : 2); if (Math.random() < dt * 8) M.serp(e.x - 0.5, e.y + 0.6, e.z - 0.5, [230, 230, 235], 3); if (e.can <= 0) { M.serp(e.x - 0.5, e.y + 0.4, e.z - 0.5, [240, 240, 245], 16); return false; } } }
+    if (!gece && e.y > M.ur.yuzey(Math.floor(e.x), Math.floor(e.z)) - 5) { // gündüz yalnız derin mağarada kalırlar; ağaç altı ve ev içi saklamaz
+       if (T.yanar || u > 12 || e.yas > 20) { e.can -= dt * (T.yanar ? 4 : 2); if (Math.random() < dt * 8) M.serp(e.x - 0.5, e.y + 0.6, e.z - 0.5, [230, 230, 235], 3); if (e.can <= 0) { M.serp(e.x - 0.5, e.y + 0.4, e.z - 0.5, [240, 240, 245], 16); return false; } } }
     var hz = T.hiz, yn = 1, kizgin = u < 18; if (T.atar) yn = u < 5 ? -0.8 : u < 10 && gorur(e.x, e.y + 1.2, e.z, P.x, P.y + 1, P.z) ? 0 : 1; if (O.baygin || !kizgin || Date.now() < koruma) { e.g = e.g === undefined || Math.random() < dt * 0.4 ? Math.random() * 6.283 : e.g; dx = Math.sin(e.g); dz = Math.cos(e.g); u = 1; yn = 0.45; }
     var ix = dx / Math.max(0.01, u) * hz * yn, iz = dz / Math.max(0.01, u) * hz * yn; if (u < 0.9 && !T.atar) ix = iz = 0; if (yn || T.atar) e.yon = Math.atan2(-dx, -dz);
     if (T.ucar) { var hy = P.y + 0.7 - e.y; if (e.itme <= 0) { e.vx += (ix - e.vx) * dt * 3; e.vz += (iz - e.vz) * dt * 3; } e.vy = Math.max(-2, Math.min(2, hy)); e.x += e.vx * dt; e.y += e.vy * dt; e.z += e.vz * dt; e.h = 1; }
@@ -145,6 +146,7 @@ function PCYasam(A) {
   /* ================================================================ her kare */
   var gectiGece = false;
   Y.kare = function (v, dt, dusen) {
+    if (A.panelAcik()) koruma = Math.max(koruma, Date.now() + 700); // çanta ya da menü açıkken saldırılmaz
     if (acik() && O.hazir && !O.baygin && !P.uc) { ortam(dt); }
     if (acik()) duseAdim(dt); else if (duse.length) duse = []; var gece = A.geceMi();
     if (Y.canavarVar()) { if (gece !== gectiGece) { gectiGece = gece; if (gece && !guvenli(P.x, P.z)) haber('Hava karardı. Işık yak ya da eve gir, yaratıklar ışığa gelmez.', 5); } dogS -= dt; if (dogS <= 0) { dogS = 1.6; dogur(); } yar = yar.filter(function (e) { return yarAdim(e, dt, gece); }); } else yar = [];
