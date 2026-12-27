@@ -2802,15 +2802,18 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 
 İstek (Fettah): "Can ekle, kırma süresi ekle, sayfayı kolaylaştır, malzeme toplama ekle, … birbirine vurma, eşya kırma, çarşı meydan vs, ortak buluşma ev yapma, hangi tuş hangi işi yapacak
 özelleştirme, eğilme ekle, bloklar sonsuz olmasın"; "Zombiler vs de ekle orijinal minecraftaki özellikleri araştır ve hepsini ekle"; "Blok zıplayıp koymak lazım, blok ayaklarının altına koymaman lazim".
-**Durum: canlıda** (2026-12-27, Fettah "Dördünü de al"). Çizimler ve adlar bizimdir; yaratıklar genel masal yaratıklarıdır, başka oyunun kendi karakteri (patlayan yeşil yaratık gibi) eklenmez.
+**Durum: canlıda** (2026-12-27, Fettah "Dördünü de al"). Çizimler ve adlar bizimdir; yaratıklar genel masal yaratıklarıdır, başka oyunun kendi karakteri eklenmez.
 
 - **Bloklar sınırlı** (`X.acik`): sınıfta ve tek başına varsayılan budur. Blok basılı tutunca kırılır (`PCKural.sure(blok, alet)`), yere düşer, yanına gidince toplanır; koyunca eksilir. Düşen eşya kaybolmaz, 75 saniyede kendiliğinden
   çantaya gelir. Alet eskir ve kırılır (`DAYAN`, `MC.d`). Başlangıç çantası: ekmek, meşale, tahta, para, balta. Sınırsız: öğretmen bütün sınıfa, tek başına oynayan kendine (Menü › Ayarlar) açar; o zaman can, yaratık ve yere düşen eşya da yoktur.
 - **Ayağının altına koyma**: yerdeyken olmaz, zıplayıp havadayken basılır. **Eğilme** (Shift): yavaş yürür, kenardan düşmez, bir buçuk blokluk aralıktan geçer; arkadaşları eğik görür.
 - **Can**: 20 yarım kalp, çantayla saklanır (`MC.can`). Düşme, boğulma, ateş, açlık, yaratık ve yastık azaltır; tok olunca kendiliğinden dolar, yara bandı ve yemek iyileştirir, kask ve yelek korur. Bitince oyuncu **bayılır**, evinde ya da
   meydanda uyanır, **çantası durur**. Kan, ölüm, ceza yoktur.
-- **Gece yaratıkları**: zombi, iskelet (kemik atar), dev örümcek (duvara tırmanır), jöle (zıplar), hayalet (uçar). Gece ve derin mağarada çıkar, ışığın yanında ve meydan ile kasabada çıkmaz, gündüz kaybolur, pano açıkken saldırmaz. Her oyuncu kendi yaratığını
+- **Gece yaratıkları**: zombi, iskelet (yayla ok atar), dev örümcek (duvara tırmanır), jöle (zıplar), hayalet (uçar), patpat (şişip patlar). Gece ve derin mağarada çıkar, ışığın yanında ve meydan ile kasabada çıkmaz, gündüz kaybolur, pano açıkken saldırmaz. Her oyuncu kendi yaratığını
   yürütür (en çok 4); en yakın 5'i `p_yol`un sonuna eklenir (`yarYaz`), arkadaşı da görür ve vurabilir (`vurYaz`). Sunucuya yeni istek yoktur.
+- **Patpat** (Fettah: "kriper olsun … patlasın"): o karakter başka oyunundur, **adı ve görünüşü konmaz**; yerine turuncu, dikenli balon yaptık. 2,6 bloktan yakında şişer, 1,5 saniyede patlar, uzaklaşınca söner. Can yakar ve iter.
+  Çukuru yalnız el değmemiş, yumuşak arazide açar: 6 blok çevresinde insan eli değmiş bir blok, arsa ya da meydan varsa yere dokunmaz (`cukur`). Yolda 6 yürüyor, 7 şişiyor, 8 patladı diye gider; arkadaşının ekranında da patlar.
+- **Tokluk**: on elma (`.pc-enerji`), kalplerin karşısında; koşunca ve vurunca azalır, yemekle dolar, bitince can azalır.
 - **Birbirine vurma**: yalnız Çarşı'daki oyun alanında (`PC.oyunAlani`), yastık en çok iter. Vuruşu vurulanın sayfası kabul eder. Öğretmene vurulmaz.
 - **Sınıf kuralı** `pc_oyun.kural` (bit): 1 bloklar sınırsız, 2 vurma her yerde, 4 vurma kapalı, 8 yaratık yok; varsayılan 0. Öğretmen Sınıfı yönet'ten değiştirir (`ogt_pc_kural`), öğrenciye bir saniyede ulaşır.
 - **Çarşı Kasabası**: dünya 5, sınıfın ve tek başına oyunun başlangıcı. Meydan, 8 dükkân (köylülerle alışveriş; Boyacı ve Şifacı yalnız burada), park, oyun alanı, 48 arsa (14×14). Kasabanın dışı serbest arazi: ağaç, taş oradan toplanır.
@@ -2820,8 +2823,8 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 - **Çanta sunucuda** (`pc_canta`): yarım dakikada bir ve çıkarken yazılır, girişte yenisi (`sv`) geçerlidir. Serbest yazı girmez (biçim denetimi), en çok 6000 karakter, başkası okuyamaz; bir yıl açılmayan ve silinen öğrencininki temizlenir.
 - **Tuşlar** (`PCTus`): 21 iş, klavye ya da fare; çakışan yer değiştirir. Seçim bu tarayıcıda (`da_pc_ayar.tus`). Ok tuşları, 1-9 ve Esc değişmez.
 - **Sayfa**: tek büyük Oyna düğmesi; başka dünya, karakter ve tuşlar açılır bölümlerde. Oyunda menü ile ayarlar ayrıldı.
-- **Orijinal oyundan kalanlar** (araştırıldı, bu pakette yok): seviye ve büyüleme, iksir, öteki boyut ve büyük canavar, sınıfça uyuyup geceyi geçirme, zırh çeşitleri, ok ve yay, akan su. Patlayan yaratık okul için bilerek yok.
-- **Deneme**: `scripts/polatcraft-sayfasiz.js` (gerçek oyun kodu, taklit tarayıcı `polatcraft-taklit.js`: 53 denetim), `scripts/polatcraft-iki-sayfasiz.js` (iki öğrenci, yerel veritabanı: arsa, çağrı, yastık, ortak zombi, çanta),
+- **Orijinal oyundan kalanlar** (araştırıldı, bu pakette yok): seviye ve büyüleme, iksir, öteki boyut ve büyük canavar, sınıfça uyuyup geceyi geçirme, zırh çeşitleri, oyuncunun yayı, akan su.
+- **Deneme**: `scripts/polatcraft-sayfasiz.js` (gerçek oyun kodu, taklit tarayıcı `polatcraft-taklit.js`: 59 denetim), `scripts/polatcraft-iki-sayfasiz.js` (iki öğrenci, yerel veritabanı: arsa, çağrı, yastık, ortak zombi, çanta),
   `scripts/polatcraft-carsi-ekran.js` (gerçek ekran, telefon boyu), `scripts/polatcraft.js` (öğretmen ve öğrenci), `scripts/polatcraft.sql` (119), `scripts/polatcraft-kural.js` (2700). Tarayıcı denemelerinde eski dünyalara `polatcraft-ortak.js` girer.
 - **Denenmedi**: eski HP, akıllı tahta, gerçek telefon ve tablet, belediye ağı, ses, kalabalık sınıfta yaratık yükü, canlı gerçek giriş.
 
@@ -3136,9 +3139,10 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Ders sayfaları (konu, tahta, öğrenci adımları, atölye, ek etkinlik ve ders araçları) yalnız girişle açılır; giriş yapan açtığı sayfaya döner; oyunlar ve ortak araçlar girişsiz kalır (Fettah'ın isteği; 6.69, SQL yok).
+- **2026-12-27** · PolatCraft'ta iskelet ok atar, şişip patlayan patpat geldi, açlık on elmayla görünür (Fettah'ın isteği; 6.58.4, SQL yok; canlıda).
 - **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; canlıda).
 - **2026-12-27** · Canlı derste öğretmen videoyu açınca öğrencinin ekranını kaplar, bitince slayta döner; önceden slaydın içinde küçük kalıyordu (Fettah bildirdi; 6.47, `js/canli.js`, SQL yok).
-- **2026-12-27** · Ders sayfaları (konu, tahta, öğrenci adımları, atölye, ek etkinlik ve ders araçları) yalnız girişle açılır; giriş yapan açtığı sayfaya döner; oyunlar ve ortak araçlar girişsiz kalır (Fettah'ın isteği; 6.69, SQL yok).
 - **2026-12-27** · Satrançta tek başına çözülen bulmacalar: 8 basamak, ipucu, yanlış hamlenin nedeni, öğretmene öğrencilerin çözdükleri (Fettah'ın isteği; 6.44.1, `supabase/75_satranc_bulmaca.sql`, `js/satranc-bulmaca.js`; canlıda).
 - **2026-12-27** · Bir sınıf (örnek: Çocuk Üniversitesi 5A) birden çok derse girer: Şubeler'de "Bu sınıfa başka ders ekle", öğrenci listesi ortak, aynı sınıfa aynı ders iki kez verilmez (Fettah'ın isteği; 6.68, `supabase/73_sinif_dersleri.sql`, `js/subeler.js`, `js/plan.js`; canlıda).
 - **2026-12-27** · Bilgisayar görünümünde logo üst çubuğun en solunda, menü düğmesi hemen sağında; telefon aynı (Fettah'ın isteği; 6.10, SQL yok).
