@@ -26,7 +26,7 @@ function initPolatcraft() {
     try { S.tok = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
     if (!daAcik() || gorunum()) return Promise.resolve();
     if (S.tok) { S.kim = 'ogrenci'; return daSupa().then(function (sb) { S.sb = sb; }); }
-    return daBen().then(function (r) { S.sb = DA._sb; if (r.ben && r.profil && r.profil.durum === 'aktif') S.kim = 'ogretmen'; });
+    return daBen().then(function (r) { S.sb = DA._sb; if (r.ben && r.profil && r.profil.durum === 'aktif') { S.kim = 'ogretmen'; return daKurumGetir(daRolProfil(r.profil)).then(function (K) { S.K = K; }); } });
   }
   var saat = null;
   function getir() {
@@ -58,8 +58,10 @@ function initPolatcraft() {
   function ogtHtml() {
     var o = S.ogt; if (!o) return '<section class="pkart"><h2>Sınıf dünyaları</h2><p class="note">Yükleniyor…</p></section>';
     if (!o.subeler.length) return '<section class="pkart"><h2>Sınıf dünyaları</h2><p>Şuben olunca burada her sınıfın kendi dünyası çıkar.</p></section>';
+    var sl = S.K ? daKurumSuz(S.K, DA.profil, o.subeler) : o.subeler, l = o.subeler.filter(function (s) { return s.kalan || sl.indexOf(s) >= 0; }); // yalnız sol menüdeki kurum (6.35); açık dünya kapatılabilsin diye hep görünür
+    if (!l.length) return '<section class="pkart"><h2>Sınıf dünyaları</h2><p>' + hx(daKurumBosYazi(S.K)) + '</p></section>';
     var pay = Math.min(100, Math.round(o.ay_bayt / o.ayar.ay_bayt * 100));
-    return '<section class="pkart"><h2>Sınıf dünyaları</h2><p class="note">Süreyi seçince dünya açılır, öğrencilerin sayfasında giriş düğmesi çıkar. Yalnız o şubenin öğrencileri girer.</p><ul class="pc-sube">' + o.subeler.map(function (s) {
+    return '<section class="pkart"><h2>Sınıf dünyaları</h2><p class="note">Süreyi seçince dünya açılır, öğrencilerin sayfasında giriş düğmesi çıkar. Yalnız o şubenin öğrencileri girer.</p><ul class="pc-sube">' + l.map(function (s) {
       return '<li' + (s.kalan ? ' class="acik"' : '') + '><div><b>' + hx(s.ad) + '</b><small>' + hx(s.kurum || '') + ' · ' + s.ogrenci + ' öğrenci · yıldız ' + s.yildiz + '/100</small>' + (s.kalan ? '<small class="pc-dur">Açık, ' + sureYaz(s.kalan) + ' kaldı · içeride ' + s.icerde + ' kişi</small>' : '') + '</div><div class="pc-dug">' +
         (s.kalan ? '<button type="button" class="btn primary" data-is="ogt-gir" data-s="' + hx(s.id) + '">Dünyaya gir</button><button type="button" class="btn" data-is="ac" data-dk="0" data-s="' + hx(s.id) + '">Kapat</button>'
           : '<span>Aç:</span>' + o.ayar.sure.map(function (d) { return '<button type="button" class="btn" data-is="ac" data-dk="' + d + '" data-s="' + hx(s.id) + '">' + d + ' dk</button>'; }).join('')) + '</div></li>';

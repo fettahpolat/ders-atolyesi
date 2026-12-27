@@ -2255,7 +2255,12 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - **Onaya kadar** kurumun boş şubeleri görünmez ve alınamaz (`ogretmen_sube_secenekleri`, `ogretmen_sube_al` yalnız üyeliğe bakar).
 - **Tek seçici**: sol menünün başında, birden çok kurumu olan öğretmende. Panel (Bu haftam, Kurumlarım), ana sayfadaki "Senin haftan", Derslerim, Müfredat,
   Sınıflarım, Ödev ve sınav, Raporlar buna uyar (`daKurumGetir` + `daKurumSuz`); Öğrenci talepleri ve sayısı (`daTalepSuz`, 6.54) ile paneldeki "Dikkat edilecekler" (6.1) de. Menü kapalıyken seçili kurum üst çubuğun altındaki satırda yazar.
-  Mesajlar, zildeki öbür bildirimler, oyun verme ve tahtadaki kura bütün kurumlardandır.
+- **Şube seçilen her yer** aynı kurala uyar (Fettah'ın isteği, 2026-12-27): canlı ders paneli (6.47), tahtadaki kura (6.4.1), oyunu sınıfa verme (6.27), PolatCraft sınıf
+  dünyaları (6.58), çalışma kâğıtları tablosu (6.61), yarışmada takıma ve davete öğrenci seçme (6.66), yarışma takviminde öğrenciler (6.37). Yeni bir şube listesi
+  yazılırsa `daKurumGetir(daRolProfil(profil))` beklenir ve liste `daKurumSuz`'dan geçirilir (sunucudan `kurum_id` gelmezse kurum adından bulur). Liste bu yüzden boşsa
+  nedeni ve kurumun nereden değişeceği yazılır (`daKurumBosYazi`); tahtada sol menü olmadığı için canlı ders panelinde öbür kuruma geçen düğme vardır.
+- **Seçime bakmayanlar**: süren canlı ders ve açık PolatCraft dünyası (görünür, bitirilir), takımda zaten olan öğrenci, mesajlar (6.54), zildeki öbür bildirimler,
+  ders programı ve zil (bütün hafta tek program), satrançta o an sitede olan öğrenciler. Deneme: `scripts/sube-kurum.js`.
 - **Kendiliğinden seçim**: elle seçilen kurum o gün geçerlidir; yeni günde bugün dersi olan kurum, yoksa son seçilen, o da yoksa "Tüm kurumlarım".
   Adresteki şube ya da kurum başka kurumdansa seçim o kuruma geçer.
 - Zümre başkanı ve yönetim rollerinde seçici ve süzme yoktur. 50 canlı değilse öğretmende de çıkmaz, sayfalar eskisi gibi çalışır.
@@ -3039,6 +3044,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Şube seçilen her yerde yalnız sol menüde seçili kurumun şubeleri çıkar: canlı ders, kura, oyunu sınıfa verme, PolatCraft, çalışma kâğıtları, yarışma (Fettah'ın isteği; 6.35, SQL yok).
 - **2026-12-27** · Bilgisayar görünümünde logo üst çubuğun en solunda, menü düğmesi hemen sağında; telefon aynı (Fettah'ın isteği; 6.10, SQL yok).
 - **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).
 - **2026-12-27** · Yarışma takviminden tek seferde birden çok takım kurulur, başka yarışmadaki takım getirilir; hiçbir şubede olmayan öğrenci eklenir; seçilen öğrenciler davet edilir, öğrenci kendi sayfasında yanıtlar (Fettah'ın isteği; 6.66, `supabase/72_yarisma_davet.sql`; canlıda).

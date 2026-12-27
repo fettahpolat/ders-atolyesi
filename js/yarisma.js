@@ -46,6 +46,8 @@ function yrTemel(baslik, kid, sayfa) {
       return T.ogrenciler().then(is);
     }).catch(function (e) { T.yuk.textContent = T.hata(e); T.yuk.hidden = false; });
   };
+  /* Öğrenci sol menüdeki kurumdan mı (6.35); kurum seçili değilse ve yönetim rollerinde hep evet */
+  T.kurumda = function (o) { return !(T.K && T.K.id) || (T.sube[o.sube_id] || {}).kurum_id === T.K.id; };
   /* Kişinin görebildiği şubeler ve etkin öğrenciler: T.ogr, T.sube, T.kurum, T.ders, T.K */
   T.ogrenciler = function () {
       var P = T.P;
@@ -394,15 +396,16 @@ function initYarismalar() {
   /* ---------- takıma öğrenci seçme */
   /* Takvimden açılan yarışmanın katılım kuralı (js/yarisma-katalog.js); elle eklenen yarışmada yok */
   function katalog() { var y = Y.find(function (x) { return x.id === S.ac; }), k = y && y.katalog_kod && typeof YR_KATALOG !== 'undefined' && YR_KATALOG.find(function (x) { return x.kod === y.katalog_kod; }); return k && k.kur && k.uygun !== 'kapali' ? k : null; }
-  function havuz() { return T.ogr.filter(function (o) { return S.baska || !o.baska; }).concat(EK ? T.sirala(EK.dis.slice()) : []); }
+  function havuz() { return T.ogr.filter(function (o) { return T.kurumda(o) && (S.baska || !o.baska); }).concat(EK ? T.sirala(EK.dis.slice()) : []); }
   function secici(y) {
-    var kt = katalog(), dv = S.takim === 'davet', bt = takimlar(y.id).filter(benim), bs = T.ogr.filter(function (o) { return o.baska; }).length;
+    var kt = katalog(), dv = S.takim === 'davet', bt = takimlar(y.id).filter(benim), bs = T.ogr.filter(function (o) { return o.baska && T.kurumda(o); }).length;
     var yas = {}, sb = {}; havuz().forEach(function (o) { if (o.yas != null) yas[o.yas] = 1; if (!o.dis) sb[o.sube_id] = 1; });
     return '<div class="yr-suz"><label>Ara<input type="text" data-s="q" value="' + hx(S.q) + '" placeholder="Öğrenci adı" autocomplete="off"></label>' +
       '<label>Yaş<select data-s="yas">' + T.secenek([['', 'Hepsi']].concat(Object.keys(yas).map(function (x) { return [x, x + ' yaş']; })), S.yas) + '</select></label>' +
       '<label>Okul sınıfı<select data-s="sinif">' + T.siniflar(S.sinif, 'Hepsi') + '</select></label>' +
       '<label>Şube<select data-s="sube">' + T.secenek([['', 'Hepsi']].concat(EK && EK.dis.length ? [['dis', 'Dışarıdan eklenenler']] : [], Object.keys(sb).map(function (x) { return [x, T.subeTam(x)]; }).sort(function (a, b) { return a[1].localeCompare(b[1], 'tr'); })), S.sube) + '</select></label>' +
       (kt ? '<label>Yarışma koşulu<select data-s="uy">' + T.secenek([['1', 'Uygun olanlar'], ['', 'Bütün öğrenciler']], S.uy) + '</select></label>' : '') + '</div>' + (kt && kt.ek ? '<p class="note"><b>Dikkat:</b> ' + hx(kt.ek) + '</p>' : '') +
+      (T.K && T.K.id ? '<p class="note">Yalnız <b>' + hx(daKurumAd(T.K)) + '</b> öğrencileri görünüyor. Öbür kurumundan da eklemek için sol menüden kurumu değiştir; takımdaki öğrenciler durur.</p>' : '') +
       (bs ? '<label class="yr-hepsi yr-baska"><input type="checkbox" data-baska="1"' + (S.baska ? ' checked' : '') + '> Başka öğretmenlerin şubelerindeki ' + bs + ' öğrenciyi de göster</label>' : '') +
       '<div class="yr-aday" id="yr-aday">' + adaylar() + '</div>' +
       (EK ? (S.dis === 'yeni' ? disForm({}) : '<button type="button" class="btn" data-dis-ac="yeni">+ Listede olmayan öğrenci ekle</button>') +
