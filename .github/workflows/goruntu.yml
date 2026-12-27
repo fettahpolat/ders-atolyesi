@@ -1,0 +1,14 @@
+name: Gecici goruntu
+on: { push: { branches: [claude/canli-goruntu-gecici] } }
+permissions: { contents: read }
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: |
+          mkdir -p $RUNNER_TEMP/pw && cd $RUNNER_TEMP/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0
+          cd $GITHUB_WORKSPACE; NODE_PATH=$RUNNER_TEMP/pw/node_modules node .claude/skills/ders-atolyesi/scripts/canli-ders.js | tail -3
+          cd /tmp/da-deneme/resim && tar cz *slayt-eski* *video-masa-1366* *video-eski* *video-kucuk* *ogretmen* *bitti-eski* | base64 -w 4000 | sed 's/^/@@/'
