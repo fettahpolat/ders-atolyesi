@@ -122,7 +122,7 @@ begin
     if exists (select 1 from public.yarisma_takimlari where yarisma_id = p_yarisma and olusturan = auth.uid() and lower(ad) = lower(v_ad)) then
       raise exception 'Bu yarışmada “%” adında takımın zaten var.', v_ad;
     end if;
-    insert into public.yarisma_takimlari (yarisma_id, ad, olusturan) values (p_yarisma, v_ad, auth.uid()) returning id into v_t;
+    insert into public.yarisma_takimlari (yarisma_id, ad, olusturan, olusturma) values (p_yarisma, v_ad, auth.uid(), clock_timestamp()) returning id into v_t;
     v_ids := v_ids || v_t;
   end loop;
   foreach v_k in array v_kopya loop
@@ -132,7 +132,7 @@ begin
     if exists (select 1 from public.yarisma_takimlari where yarisma_id = p_yarisma and olusturan = auth.uid() and lower(ad) = lower(v_ad)) then
       raise exception 'Bu yarışmada “%” adında takımın zaten var.', v_ad;
     end if;
-    insert into public.yarisma_takimlari (yarisma_id, ad, olusturan) values (p_yarisma, v_ad, auth.uid()) returning id into v_t;
+    insert into public.yarisma_takimlari (yarisma_id, ad, olusturan, olusturma) values (p_yarisma, v_ad, auth.uid(), clock_timestamp()) returning id into v_t;
     v_ids := v_ids || v_t;
     select (select count(*) from public.yarisma_uyeleri where takim_id = v_k) + (select count(*) from public.yarisma_dis_uyeleri where takim_id = v_k) into v_top;
     insert into public.yarisma_uyeleri (takim_id, ogrenci_id)

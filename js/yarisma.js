@@ -181,10 +181,9 @@ function initOgrenciler() {
 /* hazir: başka yarışmalardaki takımlar [{id, ad, alt}]; öğrencileriyle birlikte getirilir */
 function yrKurForm(T, hazir) {
   return '<form class="yr-kur" data-kur="1"><div class="yr-adlar"><label>Takımın adı<input name="takim" type="text" maxlength="60" placeholder="Örn. Robo Yıldızlar" autocomplete="off"></label></div>' +
-    '<button type="button" class="btn" data-kur-ek="1">+ Bir takım daha</button>' +
     (hazir.length ? '<fieldset><legend>Başka yarışmadaki takımını da seçebilirsin, öğrencileriyle gelir</legend><div class="yr-aday">' + hazir.map(function (t) {
       return '<label><input type="checkbox" name="kopya" value="' + t.id + '"><span><b>' + T.hx(t.ad) + '</b><small>' + T.hx(t.alt) + '</small></span></label>'; }).join('') + '</div></fieldset>' : '') +
-    '<button class="btn primary">Takımları kur</button></form>';
+    '<div class="ad-duzen"><button class="btn primary">Takımları kur</button><button type="button" class="btn" data-kur-ek="1">+ Bir takım daha</button></div></form>';
 }
 function yrKurEk(b) {
   var k = b.closest('form').querySelector('.yr-adlar'), n = k.children.length + 1; if (n > 12) return;
@@ -348,7 +347,7 @@ function initYarismalar() {
         if (!t && d.durum === 'kabul' && bt.length) h += '<label class="yr-takima">Takıma ekle<select data-takima="' + d.id + '">' + T.secenek([['', 'Takım seç']].concat(bt.map(function (x) { return [x.id, x.ad]; })), '') + '</select></label>';
         if (d.benim && !t && d.durum === 'bekliyor') h += (d.dis_id ? '<button type="button" class="btn" data-dv="kabul" data-id="' + d.id + '">Kabul etti</button><button type="button" class="btn" data-dv="red" data-id="' + d.id + '">Katılmayacak</button><button type="button" class="btn" data-yazi="' + d.id + '">' + (S.yazi === d.id ? 'Yazıyı kapat' : 'Davet yazısı') + '</button>' : '') +
           '<button type="button" class="btn" data-dv="geri" data-id="' + d.id + '">Daveti geri çek</button>';
-        return h + '</div>' + (S.yazi === d.id ? '<label class="yr-yazi">Bu yazıyı velisine sen gönder; site dışarıya bir şey göndermez<textarea rows="11" readonly>' + hx(davetYazisi(d)) + '</textarea></label><button type="button" class="btn primary" data-kopya="1">Yazıyı kopyala</button>' : '') + '</li>';
+        return h + '</div>' + (S.yazi === d.id ? '<label class="yr-yazi">Bu yazıyı velisine sen gönder; site dışarıya bir şey göndermez<textarea rows="15" readonly>' + hx(davetYazisi(d)) + '</textarea></label><button type="button" class="btn primary" data-kopya="1">Yazıyı kopyala</button>' : '') + '</li>';
       }).join('') + '</ul>' : '') + '</section>';
   }
   function form(y) {

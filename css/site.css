@@ -2402,7 +2402,7 @@ a.mf-cip{text-decoration:none}
 .yr-aday label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;background:#fff;cursor:pointer}
 .yr-aday label.dolu{opacity:.65;cursor:default}
 /* takım kurma, dışarıdan öğrenci, davet (6.66) */
-.yr-kur,.yr-dis{display:grid;gap:12px;margin-top:10px}.yr-kur>.btn{justify-self:start}
+.yr-kur,.yr-dis{display:grid;gap:12px;margin-top:10px}.yr-kur .ad-duzen{margin:0}
 .yr-adlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
 .yr-kur label,.yr-dis label,.yr-yazi,.yr-takima{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}
 .yr-adlar input,.yr-dis input,.yr-dis select,.yr-yazi textarea,.yr-takima select{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-weight:400;font-size:16px;padding:9px 11px;min-height:44px;border:1px solid var(--line2);border-radius:6px;background:#fff;color:var(--ink)}
@@ -2411,8 +2411,10 @@ a.mf-cip{text-decoration:none}
 .yr-secici .yr-baska{margin:0;justify-self:start;min-height:44px}.yr-secici .yr-dayar{margin:0}.yr-secici .ad-duzen{margin:0}
 .yr-uyeler li.genis{grid-column:1/-1;display:block;padding:0;border:0}.yr-uyeler li>.ad-duzen{margin:0;flex:none}
 .yr-davet{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
-.yr-davet>li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.yr-davet small{color:var(--mut);font-size:14px}.yr-davet .ad-duzen{margin-top:10px;align-items:end}.yr-yazi{margin:12px 0 10px}.yr-yazi textarea{line-height:1.5}
-.yr-kur .btn,.yr-secici .btn,.yr-davet .btn,#davetler>.pbas .btn,.yt-tdg .btn{min-height:44px}.yt-tdg{margin-top:14px}#davetler,#yt-takim,.yr-takim{scroll-margin-top:76px}
+.yr-davet>li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.yr-davet small{color:var(--mut);font-size:14px}.yr-davet .ad-duzen{margin-top:10px;align-items:end}.yr-davet .ad-duzen:empty{display:none}.yr-yazi{margin:12px 0 10px}.yr-yazi textarea{line-height:1.5}
+.yr-kur .btn,.yr-secici .btn,.yr-davet .btn,#davetler>.pbas .btn,.yt-tdg .btn{min-height:44px}.yt-tdg{margin-top:14px}#davetler,#yt-takim,.yr-takim{scroll-margin-top:124px}.yt-tdg a.btn,.yc-davet a.btn{display:inline-flex;align-items:center}
+#yr :is(.yr-kur,.yr-dis,.yr-yazi,.yr-secici) :is(input,textarea),#yt .yr-kur input{font-weight:400;font-size:16px}
+@media(max-width:640px){.yr-secici .yr-suz{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.yr-secici .yr-suz>label:first-child{grid-column:1/-1}}
 #yr h2+.yr-kur{margin-top:4px}.yt-takimlar{margin:4px 0 16px}
 /* yarışma takvimi (6.37) */
 a.yr-kart{text-decoration:none}
