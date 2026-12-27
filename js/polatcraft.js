@@ -50,7 +50,7 @@ function initPolatcraft() {
   function yerelD() { var d = AYAR.sonY; return d >= 0 && d < PC.DUNYA.length ? d : PC.KASABA; }
   function ciz() {
     var sinif = S.kim === 'ogrenci' && !S.yok && S.durum && S.durum.kalan > 0, h = '<section class="pc-bas"><canvas id="pc-afis" width="960" height="170" aria-hidden="true"></canvas><div><h1>PolatCraft</h1><p>Topla, yap, evini kur, çarşıda arkadaşlarınla buluş.</p></div></section>' +
-      (S.hata ? '<p class="hmsg hata" role="alert">' + hx(S.hata) + '</p>' : '');
+      (S.hata || S.cikis ? '<p class="hmsg hata" role="alert">' + hx(S.hata || S.cikis) + '</p>' : '');
     if (S.kim === 'ogretmen' && !S.yok) h += ogtHtml(); h += oynaHtml(sinif) + haftaHtml();
     h += bolum('dun', 'Başka dünyadan başla', sinif ? '<p class="note">Sınıfının dünyaları:</p>' + dunyaSec('data-is="sinif"') + '<p class="note">Tek başına, yalnız bu bilgisayarda:</p>' + dunyaSec('data-is="yerel"') : dunyaSec('data-is="yerel"')) + bolum('kar', 'Karakterin', karakterHtml()) + bolum('tus', 'Nasıl oynanır, tuşlar', nasilHtml());
     if (h === SON) return; SON = h; kok.innerHTML = h; afis(); yuzCiz();
@@ -161,12 +161,13 @@ function initPolatcraft() {
         M.dunyaAc(d, r.tohum); yildizUygula(); dongu(no);
       });
     }
+    var KAPANDI = 'Öğretmenin dünyayı kapattı. Yaptıkların saklandı.'; // hangi istek yakalarsa yakalasın aynı yazı
     function dongu(no) {
       if (bitti || no !== tur) return; var t0 = Date.now();
       if (document.hidden) { esSaat = setTimeout(function () { dongu(no); }, 1500); return; } // sekme arkadayken durur
       bolgeGetir().then(function () { return es(); }).then(function () { cantaGonder(); hataSay = 0; if (!O.bagli) { O.bagli = true; haber('Bağlantı geri geldi.'); } }, function (e) {
         if (no !== tur || bitti) return; hataSay++; bekleyen = giden.concat(bekleyen); giden = [];
-        if (/Oturumun bitti|kapalı|yönetir/i.test(e.message || '')) return cik(e.message); if (hataSay > 1 && O.bagli) { O.bagli = false; haber('Bağlantı koptu. Oynamaya devam et, yeniden deneniyor…', 6); }
+        if (/Oturumun bitti|kapalı|yönetir/i.test(e.message || '')) return cik(/^Dünya şu an kapalı/.test(e.message) ? KAPANDI : e.message); if (hataSay > 1 && O.bagli) { O.bagli = false; haber('Bağlantı koptu. Oynamaya devam et, yeniden deneniyor…', 6); }
       }).then(function () { if (!bitti && no === tur) esSaat = setTimeout(function () { dongu(no); }, Math.max(60, (hataSay ? Math.min(8000, 1500 * hataSay) : bos() ? ARA * 3 : ARA) - (Date.now() - t0))); });
     }
     var cantaAn = Date.now(); function cantaGonder(hemen) { // çanta yarım dakikada bir ve çıkarken sunucuya da yazılır
@@ -194,7 +195,7 @@ function initPolatcraft() {
     function es() {
       giden = bekleyen.splice(0, 320); var y = yolYaz(), t0 = Date.now(), im = isaret, yg = yilGon; isaret = 0; if (!y) y = [Math.round(P.x * 10), Math.round(P.y * 10), Math.round(P.z * 10), 0].join(',');
       return pc('es', { p_sira: sira, p_t: sonT, p_yol: y, p_isaret: im, p_d: giden, p_yildiz: yg, p_yn: O.yildiz.length }).then(function (r) {
-        giden = []; if (yilGon === yg) yilGon = null; if (r.kapali) return cik('Öğretmenin dünyayı kapattı. Yaptıkların saklandı.'); if (r.gir) { sinifAc(O.dunya); return; }
+        giden = []; if (yilGon === yg) yilGon = null; if (r.kapali) return cik(KAPANDI); if (r.gir) { sinifAc(O.dunya); return; }
         var gel = Date.now(); fark = r.t - (t0 + gel) / 2; sonT = r.t; ARA = r.a || 1000; O.kac = r.kac; O.kalan = r.b; O.kalanAn = gel; O.sureMs = gel - t0;
         if (r.y !== O.yapim) { O.yapim = r.y; haber(r.y ? 'Yapım açıldı, kurabilirsin.' : 'Öğretmenin yapımı durdurdu. Şimdi keşif zamanı.', 5); }
         if (r.ku !== undefined) kuralGeldi(r.ku); if (r.ar) CR.arsalar(r.ar); if (r.cg) CR.cagriGeldi(r.cg);
@@ -630,7 +631,7 @@ function initPolatcraft() {
     function cik(m) { // son değişiklikler gitmeden çıkma
       if (bitti || cikiyor) return; cikiyor = true; YS.temizle(); var gonder = ag.tur !== 'yerel' && !m; if (gonder && bekleyen.length) haber('Kaydediliyor…');
       var son_ = gonder ? Promise.race([Promise.all([bekleyen.length ? es().catch(function () {}) : 0, cantaGonder(true)]), new Promise(function (t) { setTimeout(t, 3000); })]) : Promise.resolve(); // internet yanıt vermese de çıkılır
-      son_.then(function () { if (bitti) return; bitir(); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); S.hata = ''; SON = ''; ciz(); if (m) { S.hata = m; SON = ''; ciz(); setTimeout(function () { S.hata = ''; }, 7000); } window.scrollTo(0, 0); getir(); });
+      son_.then(function () { if (bitti) return; bitir(); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); S.hata = ''; S.cikis = m || ''; SON = ''; ciz(); if (m) setTimeout(function () { if (S.cikis === m) { S.cikis = ''; if (!OY) ciz(); } }, 12000); /* sayfa tazelenince silinmesin, okunsun */ window.scrollTo(0, 0); getir(); });
     }
     function cubukVer(l) { CUBUK = l || SERBEST; cubukCiz(); }
     var X = PCMacera({ P: P, M: M, O: O, tus: tus, tz: tz, kap: kap, pan: pan, ayar: AYAR, oku: oku, sakla: sakla, ayarSakla: ayarSakla, hx: hx, haber: haber, nota: nota, hisir: hisir, notaCal: notaCal, blokSes: blokSes, ses: function () { return sesAcik ? SES : null; }, cubuk: function () { return CUBUK; }, sec: function () { return sec; }, cubukVer: cubukVer, cubukCiz: cubukCiz,
