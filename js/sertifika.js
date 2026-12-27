@@ -31,22 +31,44 @@ var daSertifika = (function () {
     return b.konu ? b.ders + ' dersinin “' + b.konu + '” konusunu tamamladığı için bu sertifikayı almıştır.'
       : b.ders + ' dersini tamamladığı için bu sertifikayı almıştır.';
   }
-  /* b: {ad, ders, konu (boşsa ders sertifikası), tarih: 'gg.aa.yyyy', ogretmen} */
+  /* Öğrenciye güzel söz: hazır gelir, her öğrenciye sırayla başkası düşer; öğretmen birini seçebilir ya da kendisi yazar */
+  var SOZLER = [
+    'Merakın hiç bitmesin; her soru yeni bir kapı açar.',
+    'Denemekten vazgeçme; her deneme seni bir adım ileri taşır.',
+    'Emeğinle gurur duyuyoruz, öğrenmeye hep devam et.',
+    'Küçük adımlar büyük işlerin başlangıcıdır. Yolun açık olsun.',
+    'Bugün öğrendiğin, yarın yapacaklarının ilk parçası.',
+    'Aklındaki fikirlere güven, onları gerçeğe dönüştürebilirsin.',
+    'Soru sormaktan çekinme; iyi fikirler iyi sorularla başlar.',
+    'Hayal ettiğini yapmaya bugün bir adım daha yaklaştın.'
+  ];
+  /* Listede adlar çoğunlukla BÜYÜK harfle kayıtlı: sertifikada "DEFNE ÖRNEK" yerine "Defne Örnek" yazar. Kayıt değişmez; karışık yazılmış ada dokunulmaz */
+  function adYaz(ad) {
+    ad = String(ad || '').trim().replace(/\s+/g, ' ');
+    if (ad !== ad.toLocaleUpperCase('tr') && ad !== ad.toLocaleLowerCase('tr')) return ad;
+    return ad.toLocaleLowerCase('tr').replace(/(^|[\s'’-])(\S)/g, function (_, o, h) { return o + h.toLocaleUpperCase('tr'); });
+  }
+  var CU_LOGO = 'assets/cocuk-universitesi.png'; // 208x240
+
+  /* b: {ad, ders, konu (boşsa ders sertifikası), tarih: 'gg.aa.yyyy', ogretmen, soz, cu: Çocuk Üniversitesi dersi mi} */
   function svg(b) {
-    var SOL = 98, adBoy = sigdir(b.ad, 54, 30, 860), govde = 25, l = satirlar(cumle(b), govde, 820);
+    var SOL = 98, adBoy = sigdir(b.ad, 54, 30, 900), govde = 25, l = satirlar(cumle(b), govde, 820);
     if (l.length > 4) { govde = 21; l = satirlar(cumle(b), govde, 900); }
+    var ara = Math.round(govde * 1.45), sozY = 426 + (l.length - 1) * ara + 54, sl = b.soz ? satirlar(b.soz, 24, 860).slice(0, 2) : [];
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + EN + ' ' + BOY + '" role="img" aria-label="' + hx(b.ad + ': ' + cumle(b)) + '" font-family="' + YAZI + '" fill="#0f1b2d">' +
       '<rect width="' + EN + '" height="' + BOY + '" fill="#fff"/>' +
-      '<g transform="translate(660 61) scale(6.2)"><path fill="#edf3f9" d="' + LOGO[0][1] + '"/><path fill="#fdf1df" d="' + LOGO[1][1] + '"/></g>' +
+      (b.cu ? '<image href="' + CU_LOGO + '" x="890" y="80" width="136" height="157"/>'
+        : '<g transform="translate(696 64) scale(5.6)"><path fill="#edf3f9" d="' + LOGO[0][1] + '"/><path fill="#fdf1df" d="' + LOGO[1][1] + '"/></g>') +
       '<rect x="37" y="37" width="' + (EN - 74) + '" height="' + (BOY - 74) + '" fill="none" stroke="#0b4f8c" stroke-width="3"/>' +
-      '<g transform="translate(' + (SOL - 5) + ' 84) scale(.92)">' + LOGO.map(function (p) { return '<path fill="' + p[0] + '" d="' + p[1] + '"/>'; }).join('') + '</g>' +
-      yazi(SOL - 3, 270, 74, 'Sertifika', ' font-weight="700"') +
-      yazi(SOL, 384, adBoy, b.ad, ' font-weight="700" fill="#0b4f8c"') +
-      '<rect x="' + SOL + '" y="412" width="72" height="5" fill="#f2a541"/>' +
-      l.map(function (s, i) { return yazi(SOL, 466 + i * Math.round(govde * 1.5), govde, s); }).join('') +
-      yazi(SOL, 666, 23, b.tarih, ' font-weight="600"') + yazi(SOL, 696, 18, 'Tarih', ' fill="#475569"') +
-      '<path d="M725 634H1025" stroke="#0f1b2d" stroke-width="1.5"/>' +
-      yazi(725, 666, sigdir(b.ogretmen || '', 23, 15, 300), b.ogretmen || '', ' font-weight="600"') + yazi(725, 696, 18, 'Ders öğretmeni', ' fill="#475569"') +
+      '<g transform="translate(' + (SOL - 5) + ' 80) scale(.92)">' + LOGO.map(function (p) { return '<path fill="' + p[0] + '" d="' + p[1] + '"/>'; }).join('') + '</g>' +
+      yazi(SOL - 3, 250, 70, 'Sertifika', ' font-weight="700"') +
+      yazi(SOL, 350, adBoy, b.ad, ' font-weight="700" fill="#0b4f8c"') +
+      '<rect x="' + SOL + '" y="374" width="72" height="5" fill="#f2a541"/>' +
+      l.map(function (s, i) { return yazi(SOL, 426 + i * ara, govde, s); }).join('') +
+      sl.map(function (s, i) { return yazi(SOL, sozY + i * 32, 24, s, ' font-weight="600" font-style="italic" fill="#0b4f8c"'); }).join('') +
+      yazi(SOL, 676, 23, b.tarih, ' font-weight="600"') + yazi(SOL, 704, 18, 'Tarih', ' fill="#475569"') +
+      '<path d="M725 646H1025" stroke="#0f1b2d" stroke-width="1.5"/>' +
+      yazi(725, 676, sigdir(b.ogretmen || '', 23, 15, 300), b.ogretmen || '', ' font-weight="600"') + yazi(725, 704, 18, 'Ders öğretmeni', ' fill="#475569"') +
       '</svg>';
   }
 
@@ -81,7 +103,11 @@ var daSertifika = (function () {
     window.addEventListener('afterprint', function bitti() {
       window.removeEventListener('afterprint', bitti); document.body.classList.remove('sert-bas'); if (e.parentNode) e.parentNode.removeChild(e);
     });
-    window.print();
+    var bas = function () { if (bas) { bas = null; window.print(); } }; // bir kez
+    if (!liste.some(function (b) { return b.cu; })) { bas(); return; }
+    var im = new Image(); // Çocuk Üniversitesi logosu inmeden basılmasın; inmezse 4 saniye sonra yine de basar
+    im.onload = im.onerror = function () { setTimeout(function () { if (bas) bas(); }, 80); };
+    setTimeout(function () { if (bas) bas(); }, 4000); im.src = CU_LOGO;
   }
-  return { svg: svg, hak: hak, kagit: kagit, yazdir: yazdir, cumle: cumle };
+  return { SOZLER: SOZLER, adYaz: adYaz, svg: svg, hak: hak, kagit: kagit, yazdir: yazdir, cumle: cumle };
 })();

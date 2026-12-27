@@ -830,6 +830,8 @@ body:not(.tmode) .flow{display:none}
 /* ---------- Sertifikalar (6.71, js/sertifika.js, js/sinif.js) ---------- */
 .st-sert-tur{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
 .st-sert-ayar label{display:grid;gap:4px;font-size:13.5px;color:var(--mut);min-width:0}
+.st-sert-ayar select{max-width:100%}.st-sert-ayar .st-sert-soz{flex:1 1 320px}
+.st-sert-soz input{width:100%;padding:9px 11px;border:1px solid var(--line2);border-radius:6px;font:inherit;font-size:16px;color:var(--ink)}
 .st-sert-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 8px}
 .st-sert-ust p{margin:0}
 .st-sert{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}

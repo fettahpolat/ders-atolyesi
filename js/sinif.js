@@ -443,6 +443,12 @@ function initSinif() {
     window.print();
   }
   kok.addEventListener('input', function (e) {
+    if (e.target.id !== 'sert-sozum') return;
+    S.sertSozum = e.target.value;
+    var l = sertDurum(), on = sertSecili(l)[0] || l.filter(function (x) { return x.hak; })[0], kap = kok.querySelector('.st-sert-kagit');
+    if (kap && on) kap.innerHTML = daSertifika.svg(sertBilgi(on));
+  });
+  kok.addEventListener('input', function (e) {
     if (e.target.id !== 'gk-ara') return;
     var q = araDuz(e.target.value.trim()), n = 0;
     kok.querySelectorAll('.pin-kart').forEach(function (k) { k.hidden = k.dataset.ad.indexOf(q) < 0; if (!k.hidden) n++; });
@@ -453,7 +459,7 @@ function initSinif() {
   function sertGetir() {
     var ys = V.yoklamalar.filter(function (y) { return y.sube_id === S.sube; }), parca = [];
     if (S.sertSube !== S.sube) { S.sertSube = S.sube; S.sertSec = null; S.sertKonu = S.konu; }
-    if (!S.sertTur) { S.sertTur = 'konu'; S.sertOran = 70; S.sertAdet = 1; }
+    if (!S.sertTur) { S.sertTur = 'konu'; S.sertOran = S.sertOran || 70; S.sertAdet = S.sertAdet || 1; S.sertSoz = S.sertSoz || 'sira'; }
     if (!S.sertKonu || !oturumYoklamasi(S.sertKonu)) { var son = ys.find(function (y) { return y.oturum_id; }); S.sertKonu = son ? son.oturum_id : S.sertKonu; }
     S.sertKayit = [];
     for (var i = 0; i < ys.length; i += 20) parca.push(ys.slice(i, i + 20).map(function (y) { return y.id; })); // tek istekte 1000 satır sınırı
@@ -469,10 +475,21 @@ function initSinif() {
   function sertSecili(l) { // öğretmen elle değiştirmediyse hakkı olan herkes seçili
     return l.filter(function (x) { return x.hak && !(S.sertSec && S.sertSec[x.o.id] === false); });
   }
+  /* Çocuk Üniversitesi logosu: dersin türü o ise; iki kurumda da okutulan derste şubenin kurumuna bakılır (6.38) */
+  function sertCu(s) {
+    var t = daDersTuru(ders(s.ders_id).kod) || (V.kurumlar.find(function (k) { return k.id === s.kurum_id; }) || {}).tur;
+    return t === 'cocuk_universitesi';
+  }
+  function sertSoz(x) { // "sıra": listedeki yerine göre her öğrenciye başkası; seçim değişse de aynı öğrencinin sözü değişmez
+    if (S.sertSoz === 'kendim') return (S.sertSozum || '').trim();
+    if (S.sertSoz === 'yok') return '';
+    var l = daSertifika.SOZLER;
+    return S.sertSoz === 'sira' ? l[sertDurum().findIndex(function (y) { return y.o.id === x.o.id; }) % l.length] : l[+S.sertSoz] || '';
+  }
   function sertBilgi(x) {
     var s = sube(), o = S.sertTur === 'konu' && konular().find(function (k) { return k.id === S.sertKonu; });
     var sira = o && konularSirali().find(function (k) { return k.id === o.id; });
-    return { ad: ogrTamAd(x.o), ders: ders(s.ders_id).ad, konu: o ? (sira && sira.mBaslik) || o.baslik : '', tarih: trTarih(o ? x.h.son : bugun()), ogretmen: P.ad_soyad || '' };
+    return { ad: daSertifika.adYaz(ogrTamAd(x.o)), cu: sertCu(s), soz: sertSoz(x), ders: ders(s.ders_id).ad, konu: o ? (sira && sira.mBaslik) || o.baslik : '', tarih: trTarih(o ? x.h.son : bugun()), ogretmen: daSertifika.adYaz(P.ad_soyad) };
   }
   function bolumSert() {
     var konu = S.sertTur === 'konu', l = sertDurum(), secL = sertSecili(l), hakL = l.filter(function (x) { return x.hak; });
@@ -483,13 +500,16 @@ function initSinif() {
       }).join('') + '</div><div class="ad-duzen st-sert-ayar">' +
       (konu ? '<label>Konu ' + konuSec(S.sertKonu, 'Konu seç', true) + '</label>'
         : '<label>En az katılım <select data-sert="oran">' + [100, 90, 80, 70, 60, 50].map(function (n) { return '<option value="' + n + '"' + (n === S.sertOran ? ' selected' : '') + '>%' + n + '</option>'; }).join('') + '</select></label>') +
-      '<label>Kâğıt <select data-sert="adet"><option value="1">Sayfada 1 sertifika</option><option value="2"' + (S.sertAdet === 2 ? ' selected' : '') + '>Sayfada 2 sertifika</option></select></label></div>';
+      '<label>Kâğıt <select data-sert="adet"><option value="1">Sayfada 1 sertifika</option><option value="2"' + (S.sertAdet === 2 ? ' selected' : '') + '>Sayfada 2 sertifika</option></select></label>' +
+      '<label>Güzel söz <select data-sert="soz"><option value="sira">Her öğrenciye farklı söz</option>' + daSertifika.SOZLER.map(function (z, i) { return '<option value="' + i + '"' + (S.sertSoz === String(i) ? ' selected' : '') + '>' + hx(z) + '</option>'; }).join('') +
+      '<option value="kendim"' + (S.sertSoz === 'kendim' ? ' selected' : '') + '>Kendim yazacağım</option><option value="yok"' + (S.sertSoz === 'yok' ? ' selected' : '') + '>Söz olmasın</option></select></label>' +
+      (S.sertSoz === 'kendim' ? '<label class="st-sert-soz">Sözün <input type="text" id="sert-sozum" maxlength="120" value="' + hx(S.sertSozum || '') + '" placeholder="Öğrencine ne söylemek istersin?"></label>' : '') + '</div>';
     if (!l.length) return h + '<p class="pbos">Bu şubede öğrenci yok. Önce öğrenci ekle.</p><button class="btn primary" type="button" data-a="sekme" data-s="ogr">Öğrenci ekle</button>';
     if (konu && !y) return h + '<p class="alinmadi">' + (S.sertKonu ? '<b>Bu konunun yoklaması alınmamış.</b> Sertifika, yoklamada derse gelenlere hazırlanır. ' : 'Yoklaması alınmış bir konu seç. ') +
       (S.sertKonu && daYetki(P, 'yoklama_al') ? '<button class="btn" type="button" data-a="sekme" data-s="bitti">Yoklamayı al</button>' : '') + '</p>';
     if (!konu && islenen < ko.length) h += '<p class="alinmadi"><b>Ders henüz bitmemiş görünüyor:</b> ' + ko.length + ' konunun ' + islenen + ' tanesinin yoklaması var. Ders sertifikası, dersi tamamladığını yazar.</p>';
-    var kodlu = secL.filter(function (x) { return !x.o.ad_soyad; }).length;
-    if (kodlu) h += '<p class="alinmadi">' + kodlu + ' öğrencinin adı soyadı kayıtlı değil; sertifikada kısa adı ya da kodu yazar. <button class="btn" type="button" data-a="sekme" data-s="ogr">Öğrenciler</button></p>';
+    var eksik = secL.filter(function (x) { return !/\S\s+\S/.test(x.o.ad_soyad || ''); });
+    if (eksik.length) h += '<p class="alinmadi"><b>Adı ya da soyadı eksik:</b> ' + eksik.map(function (x) { return hx(ogrTamAd(x.o)); }).join(', ') + '. Sertifikada böyle yazar; öğrenci listesinde tamamlayabilirsin. <button class="btn" type="button" data-a="sekme" data-s="ogr">Öğrenciler</button></p>';
     h += '<div class="st-sert-ust"><p><b>' + hakL.length + ' öğrenci sertifika alıyor</b>, ' + (l.length - hakL.length) + ' öğrenci almıyor.</p>' +
       '<button class="btn primary" type="button" data-a="sert-yazdir"' + (secL.length ? '' : ' disabled') + '>Seçilenleri yazdır (' + secL.length + ')</button></div>';
     var satir = l.map(function (x) {
@@ -500,7 +520,7 @@ function initSinif() {
     }).join('');
     var on = secL[0] || hakL[0];
     return h + '<div class="st-sert"><ul class="st-sert-liste">' + satir + '</ul>' +
-      (on ? '<figure class="st-sert-oniz">' + daSertifika.svg(sertBilgi(on)) + '<figcaption class="note">Önizleme. PDF için yazdırma penceresinde hedefi “PDF olarak kaydet” seç.</figcaption></figure>' : '') + '</div>';
+      (on ? '<figure class="st-sert-oniz"><div class="st-sert-kagit">' + daSertifika.svg(sertBilgi(on)) + '</div><figcaption class="note">Önizleme. PDF için yazdırma penceresinde hedefi “PDF olarak kaydet” seç.</figcaption></figure>' : '') + '</div>';
   }
   function menuKapat() {
     var m = document.getElementById('sb-menu'); if (!m || m.hidden) return;
@@ -1409,6 +1429,8 @@ function initSinif() {
       return;
     }
     if (t.id === 'sube-sec' && t.value) { subeyiAc(t.value); sekmeGetir().then(ciz).catch(hata); return; }
+    if (t.dataset.sert === 'soz') { S.sertSoz = t.value; ciz(); var si = document.getElementById('sert-sozum'); if (si) si.focus(); return; }
+    if (t.id === 'sert-sozum') return; // yazarken önizleme değişir, ekran yeniden çizilmez
     if (t.dataset.sert) { S[t.dataset.sert === 'oran' ? 'sertOran' : 'sertAdet'] = +t.value; ciz(); return; }
     if (t.dataset.sertOgr) { S.sertSec = S.sertSec || {}; S.sertSec[t.dataset.sertOgr] = t.checked; ciz(); var tk = kok.querySelector('[data-sert-ogr="' + t.dataset.sertOgr + '"]'); if (tk) tk.focus(); return; }
     if (t.id === 'y-tarih' && t.value) { S.tarih = t.value; S.konu = ''; yoklamaGetir().then(ciz).catch(hata); }

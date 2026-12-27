@@ -220,7 +220,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `.github/workflows/deneme.yml` | Her PR'da otomatik deneme (3.3) |
 | `CLAUDE.md` | Her oturumun ilk okuduğu kısa not: skill'e ve bu belgeye yönlendirir |
 | `assets/logo/` | Ders Atölyesi'nin kendi logosu (2026-12-23, 6.24): `-simge.svg` (açık zemin), `-simge-acik.svg` (koyu zemin), `-karo.svg` (sekme simgesi), `-yatay.svg` / `-yatay-acik.svg` (simge + yazı), `-32.png`, `-180.png` |
-| `assets/cocuk-universitesi.png`, `-mark.png` | Eski simge (Çocuk Üniversitesi logosu). 2026-12-23'ten beri hiçbir sayfada kullanılmaz; geri dönülebilsin diye duruyor (6.24) |
+| `assets/cocuk-universitesi.png`, `-mark.png` | Çocuk Üniversitesi logosu. İlki o kurumun derslerinin sertifikasında kullanılır (6.71); `-mark` 2026-12-23'ten beri hiçbir sayfada kullanılmaz (6.24) |
 | `assets/tasarim-12-video.mp4`, `assets/tasarim-12-tinkercad.mp4` | Tasarım Oturum 12 videoları (45 sn, 1280×720, sessiz, altyazılı; Türkçe seslendirme sunucusuna buradan erişilemediği için ses yok, altyazı öğretmen ya da öğrenci tarafından okunur) |
 | `assets/tasarim-NN-video.mp4`, `assets/tasarim-NN-tinkercad.mp4` (13+) | Tasarım 13 ve sonrası: hikâye videosu (tahtada) ve Tinkercad videosu (öğrenci sayfasında); 45 sn, 1280×720, sessiz, altyazılı |
 | `docs/MIMARI.md` | Bu belge |
@@ -3064,8 +3064,12 @@ Fettah'ın görevi: her ders ve her konu için öğrenciye sertifika, yoklamada 
   düzeltilir). Aynı oturum iki kez işlendiyse birine gelmek yeter. Üstündeki tarih öğrencinin geldiği dersin tarihidir. Yoklaması olmayan konuda uyarı çıkar.
 - **Ders sertifikası**: şubenin bütün yoklamalarına göre katılım oranı seçilen sınırı (hazır %70) geçen öğrenci alır; tarih bugündür. Her konunun yoklaması
   yoksa "ders henüz bitmemiş" uyarısı çıkar, yazdırmayı engellemez.
-- **Çizim**: tek SVG (`daSertifika.svg`), önizleme ile baskı aynıdır. Logo, öğrencinin adı, ders, konu, tarih, öğretmenin adı ve imza çizgisi yazar; kurum ve belediye adı
-  yazmaz (6.23'teki kural). Uzun ad küçülür, uzun konu satırlara bölünür.
+- **Çizim**: tek SVG (`daSertifika.svg`), önizleme ile baskı aynıdır. Ders Atölyesi logosu, öğrencinin adı soyadı, ders, konu, güzel söz, tarih, öğretmenin adı ve imza çizgisi
+  yer alır; kurum ve belediye adı yazmaz (6.23'teki kural). Uzun ad küçülür, uzun konu satırlara bölünür.
+- **Çocuk Üniversitesi logosu** (Fettah'ın isteği): dersin türü `cocuk_universitesi` ise sağ üstte `assets/cocuk-universitesi.png` durur (`sertCu`); iki kurumda da okutulan derste şubenin
+  kurumuna bakılır. Bilgi Evi derslerinde yoktur. Baskı, logo inmeden başlamaz.
+- **Ad soyad**: kayıtta hep büyük (ya da hep küçük) harfle yazılmış ad sertifikada baş harfleri büyük yazılır (`adYaz`, Türkçe i/ı); kayıt değişmez. Adı ya da soyadı eksik öğrenci uyarıda adıyla çıkar.
+- **Güzel söz** (Fettah'ın isteği): 8 hazır söz sırayla dağılır; öğretmen herkese aynısını seçebilir, kendisi yazabilir (en çok 120 harf, saklanmaz) ya da kaldırabilir.
 - **Baskı**: `kartYazdir` ile aynı yol: `#sert-baski` gövdenin sonuna konur, `body.sert-bas` kalanını gizler. Sayfada 1 (A4 yatay) ya da 2 (A4 dikey, ortadan kesilir).
 - **Deneme**: `scripts/sertifika-ekran.js` (hak, uyarılar, gerçek baskının sayfa sayısı, masaüstü ve telefon; her PR'da `deneme` işinde).
 
