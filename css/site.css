@@ -1061,6 +1061,9 @@ body.yanli{padding-left:248px}
   body.yan-kapali .yan{transform:translateX(-100%);visibility:hidden}
   body.yan-gec .yan{transition:transform .2s ease,visibility .2s}
   body.yan-kapali .top .brand{display:flex}
+  /* Menü açılınca logo ve ad üst çubuktaki yerinde kalır (.top ile aynı boşluk, .brand ile aynı ölçü) */
+  .yan-marka{padding:0 24px;gap:11px}
+  .yan-marka b{font-size:17px;letter-spacing:-.2px}
   body.yan-kapali .yan-ac{width:auto;padding:0 12px 0 10px}
   body.yan-kapali .yan-ac span{display:inline}
   body.yan-kapali .wrap:has(.tw-frame){max-width:none}
