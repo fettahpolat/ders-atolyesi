@@ -2929,6 +2929,8 @@ Fettah: "yarışma takviminde yarışmalarda birden çok takım seçmemi ve kurm
   **Telefon, adres, kimlik numarası, veli adı tutulmaz**; ada ve okul kutusuna numara yazılırsa sunucu reddeder. Kaydı yalnız **ekleyen ve tam yetkili**
   görür, düzeltir, siler; zümre başkanı (tam yetkisi yoksa), aynı takımda öğrencisi olan öğretmen, öğrenci ve ziyaretçi göremez. Silinince takımlardan ve davetlerden
   de çıkar. Ekleyenin hesabı silinirse kaydı da silinir. Kendiliğinden silinmez: `yarismalar.html` altındaki "Dışarıdan eklenen öğrenciler" bölümünden silinir.
+  Takımın içindeki “+ Listede olmayan öğrenci ekle” öğrenciyi **tek adımda o takıma** yazar; davet ekranında kaydeder ve işaretler. Önceden takımda da yalnız işaretliyor,
+  ikinci düğmeye basılmazsa öğrenci takımsız kalıyordu (Fettah: “takım kurdum öğrenci ekledim olmadı”). Aynı ad ve sınıfla kendi yazdığı öğrenci varsa o kayıt kullanılır.
 - **Başka öğretmenin öğrencisi**: öğretmen rolünde seçicide yalnız kendi şubeleri çıkar. Yetkisi daha geniş olan kişide (zümre başkanı gibi) "Başka öğretmenlerin
   şubelerindeki … öğrenciyi de göster" kutusu vardır. İzin genişlemedi: 51'deki kural (`yarisma_ogrencim_mi`) aynen; düz öğretmende kutu çıkmaz.
 - **Davet**: seçilen öğrenciler bir takıma ya da takım sonra belli olmak üzere davet edilir, not yazılabilir.
@@ -3080,6 +3082,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Yarışma takımının içinden yazılan, listede olmayan öğrenci tek adımda takıma girer; önceden yalnız işaretleniyor, takım boş kalıyordu (Fettah'ın bildirdiği hata; 6.66, SQL yok).
 - **2026-12-27** · Satrançta tek başına çözülen bulmacalar: 8 basamak, ipucu, yanlış hamlenin nedeni, öğretmene öğrencilerin çözdükleri (Fettah'ın isteği; 6.44.1, `supabase/75_satranc_bulmaca.sql`, `js/satranc-bulmaca.js`; canlıda).
 - **2026-12-27** · Bir sınıf (örnek: Çocuk Üniversitesi 5A) birden çok derse girer: Şubeler'de "Bu sınıfa başka ders ekle", öğrenci listesi ortak, aynı sınıfa aynı ders iki kez verilmez (Fettah'ın isteği; 6.68, `supabase/73_sinif_dersleri.sql`, `js/subeler.js`, `js/plan.js`; canlıda).
 - **2026-12-27** · Bilgisayar görünümünde logo üst çubuğun en solunda, menü düğmesi hemen sağında; telefon aynı (Fettah'ın isteği; 6.10, SQL yok).

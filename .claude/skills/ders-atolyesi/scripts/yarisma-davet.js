@@ -21,7 +21,7 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, tas }) => {
 
   await ogt.click('[data-a=davet]'); await ogt.waitForURL(/yarismalar\.html/); await gordu(ogt, /Hangi takıma/, 'takvimden davet ekranı açılıyor');
   await ogt.click('[data-dis-ac=yeni]'); await ogt.fill('.yr-dis [name=ad]', DIS); await ogt.selectOption('.yr-dis [name=sinif]', '6'); await ogt.fill('.yr-dis [name=okul]', 'Deneme Ortaokulu'); await iki(ogt, 'dis-form');
-  await ogt.click('.yr-dis .btn.primary'); await gordu(ogt, /Öğrenci eklendi ve listede işaretlendi/, 'dışarıdan öğrenci eklendi');
+  await ogt.click('.yr-dis .btn.primary'); await gordu(ogt, /Öğrenci kaydedildi ve işaretlendi/, 'dışarıdan öğrenci kaydedildi');
   await ogt.check(`.yr-aday label:has-text("${ad}") input`); await ogt.selectOption('[data-dt]', { label: 'Robo Yıldızlar' }); await ogt.fill('[data-not]', 'Hazırlık cumartesi 14.00’te');
   olmali((await ogt.innerText('[data-a=davet]')) === '2 öğrenciyi davet et', 'yarışma daveti: düğmede seçilen sayısı yazıyor'); await iki(ogt, 'sec');
   await ogt.click('[data-a=davet]'); await gordu(ogt, /2 öğrenci davet edildi[^]*2 bekliyor/, 'iki öğrenci davet edildi');
@@ -38,7 +38,16 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, tas }) => {
   await git(ogt, 'yarismalar.html'); await gordu(ogt, /Davetine yanıt geldi[^]*2 takım · 2 öğrenci[^]*Dışarıdan eklenen öğrenciler/, 'yanıt ve öğrenci sayısı listede'); await iki(ogt, 'liste');
   await ogt.click('.yr-kart'); await gordu(ogt, new RegExp('Yeni yanıt[^]*Robo Yıldızlar[^]*' + ad), 'takımda iki öğrenci var'); await iki(ogt, 'takimlar');
 
+  // Takımın içinden yazılan öğrenci ikinci bir düğme beklemeden takıma girer, sayfa yenilenince de durur (Fettah, 2026-12-27: "öğrenci ekledim olmadı")
+  const KONUK = 'Konuk Deneme', MAVI = '.yr-takim:has-text("Mavi Şimşek")', konukYaz = async () => { await ogt.click('[data-dis-ac=yeni]'); await ogt.fill('.yr-dis [name=ad]', KONUK); await ogt.selectOption('.yr-dis [name=sinif]', '6'); };
+  await ogt.click(MAVI + ' [data-sec-ac]'); await konukYaz(); await iki(ogt, 'dis-takima');
+  olmali(/“Mavi Şimşek” takımına ekle/.test(await ogt.innerText('.yr-dis h3')), 'yarışma daveti: form öğrencinin hangi takıma gireceğini yazıyor');
+  await ogt.click('.yr-dis .btn.primary'); await gordu(ogt, /Konuk Deneme “Mavi Şimşek” takımına eklendi/, 'dışarıdan öğrenci tek adımda takıma girdi');
+  await konukYaz(); await ogt.click('.yr-dis .btn.primary'); await gordu(ogt, /zaten bu takımda/, 'aynı öğrenci ikinci kez eklenmiyor');
+  await ogt.reload(); await gordu(ogt, /Mavi Şimşek/, 'yarışma yeniden açıldı'); olmali(await ogt.locator(MAVI + ' .yr-uyeler li:has-text("' + KONUK + '")').count() === 1, 'yarışma daveti: sayfa yenilenince öğrenci takımda duruyor');
+
   await git(ogt, 'yarisma-takvimi.html?k=' + k2); await ogt.check('[data-kur] label:has-text("Robo Yıldızlar") input'); await iki(ogt, 'takvim-getir');
   await ogt.click('[data-kur] .btn.primary'); await gordu(ogt, /1 takım kuruldu\. 2 öğrenci geldi/, 'takım başka yarışmaya öğrencileriyle geldi');
-  await git(ogt, 'yarismalar.html'); await ogt.click(`#dis li:has-text("${DIS}") [data-dis-sil]`); await gordu(ogt, /kaydı silindi/, 'dışarıdaki öğrencinin kaydı silindi'); olmali(!(await yazi(ogt)).includes(DIS), 'yarışma daveti: silinen öğrenci hiçbir yerde yok');
+  await git(ogt, 'yarismalar.html'); await ogt.click(`#dis li:has-text("${KONUK}") [data-dis-sil]`); await gordu(ogt, /kaydı silindi/, 'konuk öğrencinin kaydı silindi'); await git(ogt, 'yarismalar.html');
+  await ogt.click(`#dis li:has-text("${DIS}") [data-dis-sil]`); await gordu(ogt, /kaydı silindi/, 'dışarıdaki öğrencinin kaydı silindi'); olmali(!(await yazi(ogt)).includes(DIS), 'yarışma daveti: silinen öğrenci hiçbir yerde yok');
 };

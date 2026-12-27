@@ -17,7 +17,7 @@ function yrTemel(baslik, kid, sayfa) {
   T.mesaj = function (t, kotu) {
     var m = document.getElementById(kid + '-msg'); if (!m) return;
     m.textContent = t; m.className = kotu ? 'hmsg hata yr-msg' : 'hmsg yr-msg'; m.hidden = false;
-    clearTimeout(T._z); T._z = setTimeout(function () { m.hidden = true; }, kotu ? 7000 : 2500);
+    clearTimeout(T._z); T._z = setTimeout(function () { m.hidden = true; }, kotu ? 7000 : 4000);
   };
   T.ad = function (o) { return o.ad_soyad || o.gorunen_ad || o.etiket; };
   T.tarih = function (t) { return t ? new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
@@ -307,14 +307,17 @@ function initYarismalar() {
   function bekD(id) { return davetler(id).filter(function (d) { return d.durum === 'bekliyor'; }).length; }
   /* ---------- Dışarıdan öğrenci (72): sitede hesabı yoktur, yalnız ekleyen ve tam yetkili görür */
   function disBilgi(o) { return ['Dışarıdan', o.yas == null ? '' : o.yas + ' yaş', o.okul_sinifi ? o.okul_sinifi + '. sınıf' : '', o.okul, o.ekleyen ? 'ekleyen: ' + o.ekleyen : ''].filter(Boolean).join(' · '); }
+  /* Takımın içinden açılınca yazılan öğrenci doğrudan o takıma girer; davet ekranında yalnız işaretlenir */
+  function disTakim() { return S.takim && S.takim !== 'davet' ? TK.find(function (t) { return t.id === S.takim; }) : null; }
   function disForm(o) {
-    return '<form class="yr-dis" data-dis="' + (o.id || 'yeni') + '"><h3>' + (o.id ? 'Öğrenciyi düzelt' : 'Dışarıdan öğrenci ekle') + '</h3><div class="ogr-grid">' +
+    var tk = !o.id && disTakim();
+    return '<form class="yr-dis" data-dis="' + (o.id || 'yeni') + '"><h3>' + (o.id ? 'Öğrenciyi düzelt' : tk ? 'Listede olmayan öğrenciyi “' + hx(tk.ad) + '” takımına ekle' : 'Dışarıdan öğrenci ekle') + '</h3><div class="ogr-grid">' +
       '<label>Adı soyadı<input name="ad" type="text" required minlength="3" maxlength="80" value="' + hx(o.ad_soyad) + '" autocomplete="off"></label>' +
       '<label>Okul sınıfı<select name="sinif" required>' + T.siniflar(o.okul_sinifi, 'Seç') + '</select></label>' +
       '<label>Doğum tarihi (isteğe bağlı)<input name="dogum" type="date" value="' + hx(o.dogum_tarihi) + '"></label>' +
       '<label>Okulu (isteğe bağlı)<input name="okul" type="text" maxlength="80" value="' + hx(o.okul) + '" autocomplete="off"></label></div>' +
       '<p class="note">Velisine haber verdiğin öğrenciyi ekle. Bu bilgiyi yalnız sen ve tam yetkili yönetici görür; öğrenciler göremez. Telefon ve kimlik numarası yazma. İşin bitince “Dışarıdan eklenen öğrenciler” bölümünden sil.</p>' +
-      '<div class="ad-duzen"><button class="btn primary">' + (o.id ? 'Kaydet' : 'Öğrenciyi ekle') + '</button><button type="button" class="btn" data-dis-ac="">Vazgeç</button></div></form>';
+      '<div class="ad-duzen"><button class="btn primary">' + (o.id ? 'Kaydet' : tk ? 'Takıma ekle' : 'Kaydet ve işaretle') + '</button><button type="button" class="btn" data-dis-ac="">Vazgeç</button></div></form>';
   }
   function disListe() {
     if (!EK || !EK.dis.length) return '';
@@ -477,10 +480,18 @@ function initYarismalar() {
       var k = yrKurOku(f); if (!k.adlar.length && !k.kopya.length) { T.mesaj('Takımın adını yaz.', true); bit(); f.querySelector('[name=takim]').focus(); return; }
       yrKur(T, S.ac, k).then(function (r) { secAc(r.takimlar.length === 1 && !r.eklenen ? r.takimlar[0] : ''); return yenile().then(function () { T.mesaj(yrKurSonuc(r)); }); }).catch(function (x) { sorun(x); bit(); });
     } else if (d.dis) {
-      var yeni = d.dis === 'yeni';
-      rpc('ogt_yarisma_dis_yaz', { p_id: yeni ? null : d.dis, p_ad: f.elements.ad.value, p_sinif: f.elements.sinif.value ? +f.elements.sinif.value : null, p_dogum: f.elements.dogum.value || null, p_okul: f.elements.okul.value || null }).then(function (id) {
-        S.dis = null; if (yeni && S.takim) S.isaret[id] = 1;
-        var kay = scrollY; return yenile().then(function () { window.scrollTo(0, kay); T.mesaj(yeni ? 'Öğrenci eklendi ve listede işaretlendi.' : 'Kaydedildi.'); });
+      var yeni = d.dis === 'yeni', dt = yeni && disTakim(), dy = Y.find(function (x) { return x.id === S.ac; }), dad = f.elements.ad.value.trim().replace(/\s+/g, ' '), dsn = f.elements.sinif.value ? +f.elements.sinif.value : null;
+      /* Aynı ad ve sınıfla daha önce yazılmış öğrenci yeniden açılmaz, takıma o kayıt girer */
+      var eski = dt && EK.dis.find(function (o) { return !o.ekleyen && o.okul_sinifi === dsn && o.ad_soyad.toLocaleLowerCase('tr') === dad.toLocaleLowerCase('tr'); });
+      if (eski && disUye(dt.id).indexOf(eski.id) >= 0) { T.mesaj(T.ad(eski) + ' zaten bu takımda.', true); bit(); return; }
+      if (dt && !sigar(dy, dt.id, 1)) { bit(); return; }
+      (eski ? Promise.resolve(eski.id) : rpc('ogt_yarisma_dis_yaz', { p_id: yeni ? null : d.dis, p_ad: dad, p_sinif: dsn, p_dogum: f.elements.dogum.value || null, p_okul: f.elements.okul.value || null })).then(function (id) {
+        S.dis = null;
+        var kay = scrollY, son = function (m, kotu) { return yenile().then(function () { window.scrollTo(0, kay); T.mesaj(m, kotu); }); };
+        if (!dt) { if (yeni && S.takim) S.isaret[id] = 1; return son(yeni ? 'Öğrenci kaydedildi ve işaretlendi. Davet etmek için alttaki düğmeye bas.' : 'Kaydedildi.'); }
+        return rpc('ogt_yarisma_dis_takim', { p_takim: dt.id, p_dis: [id], p_ekle: true }).then(function (n) {
+          return n ? son(dad + ' “' + dt.ad + '” takımına eklendi.') : son(dad + ' takıma girmedi: bu yarışmada başka bir takımda.', true);
+        }, function (x) { S.isaret[id] = 1; return son(dad + ' kaydedildi ama takıma girmedi. Listede işaretli, yeniden dene. (' + T.hata(x) + ')', true); });
       }).catch(function (x) { sorun(x); bit(); });
     } else if (d.sonuc) sonra(yap(T.sb.from('yarisma_takimlari').update({ sonuc: f.elements.sonuc.value.trim() || null }).eq('id', d.sonuc).select('id')), 'Sonuç kaydedildi.').then(bit);
   });
