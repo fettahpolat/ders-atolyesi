@@ -176,6 +176,19 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(!ogt.hata.length && !c.hata.length, 'polatcraft: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
     await c.context().close();
   } catch (e) { olmali(false, 'polatcraft yarım kaldı: ' + e.message.split('\n')[0]); }
+  // Şube isteği (6.63): öğretmen ve zümre başkanı iki ayrı girişle; onaysız yol sunucuda da kapalı
+  const zb = sayfalar.find(p => p.kim === 'zumre_baskani');
+  if (ogt && zb) try {
+    ogt.bekle = true;
+    const kacak = await ogt.evaluate(() => daSupa().then(async s => { const x = (await s.from('subeler').select('id, ders_id, kurum_id')).data[0]; return [(await s.from('subeler').delete().eq('id', x.id)).error, (await s.from('subeler').insert({ ders_id: x.ders_id, kurum_id: x.kurum_id, ad: 'Kaçak' })).error].map(e => e ? e.code : 'geçti').join(); }));
+    olmali(kacak === '42501,42501', 'öğretmen onaysız şube silemiyor ve açamıyor (' + kacak + ')'); ogt.bekle = false;
+    await zb.goto(SITE + 'panel.html?rolsec=1'); await zb.waitForTimeout(2000); if (await zb.locator('.rol-kart[data-rol=zumre]').count()) await zb.click('.rol-kart[data-rol=zumre]'); await zb.waitForTimeout(2000);
+    ogt.hata = []; zb.hata = [];
+    await require('./sube-istek.js')({ ogt, baskan: zb, baskanAd: 'Deneme zumre', olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(2500); },
+      foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, 'giris-' + ad + '.png'), fullPage: true }), tas: p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth) });
+    olmali(sql("select count(*) from ogrenciler o join subeler s on s.id=o.sube_id where s.ad='Deneme 1' and s.ogretmen_id is not null") === '2', 'şube isteği: öğrenciler kaybolmadı');
+    olmali(![...ogt.hata, ...zb.hata].length, 'şube isteği: ekranlarda hata yok ' + [...ogt.hata, ...zb.hata].slice(0, 3).join(' | '));
+  } catch (e) { olmali(false, 'şube isteği yarım kaldı: ' + e.message.split('\n')[0]); }
   await Promise.all(sayfalar.map(p => cikis(p).catch(e => olmali(false, p.kim + ': çıkış, ' + e.message.split('\n')[0]))));
   console.log(`\n${sayfaSay} sayfa girişli açıldı, ${denetim} denetim yapıldı, ${kusur.length} kusur var.`);
   process.exit(kusur.length ? 1 : 0);
