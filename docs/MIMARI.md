@@ -167,6 +167,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/71_ders_zili.sql` | **Canlıda (2026-12-27).** Ders ve teneffüs zili (6.65): `zil_ayar`, `zil_ders` (yalnız RPC); `ders_zilim`, `ders_zili_kaydet`, `ders_zili_ders` (öğretmen), `ogr_zil` (öğrenci jetonuyla). 56 ve 20'den sonra çalışır |
 | `supabase/72_yarisma_davet.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Yarışmada birden çok takım, dışarıdan öğrenci, davet (6.66): `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri`, `yarisma_davetleri` (yalnız RPC), 10 yeni RPC; 61'in `yarisma_ogrenci_bilgisi`'ne `davetler` eklenir. 51, 52, 61'den sonra; 61 yeniden çalışırsa ardından bu da |
 | `supabase/73_sinif_dersleri.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Bir sınıf birden çok derse girer (6.68): sınıf = aynı kurumda aynı adlı, arşivde olmayan şubeler. Tetikleyiciler: aynı sınıfa aynı ders iki kez verilmez (`subeler_sinif_ders_tekrar`), yeni ders şubesine liste kopyalanır (`subeler_sinif_listesi`), öğrenci eklemek ve bilgisini değiştirmek kardeş şubelere yayılır (`ogrenciler_sinif_yay`). RPC `sinif_dersleri`. Tabloya ve var olan veriye dokunmaz. 70'ten sonra |
+| `supabase/75_satranc_bulmaca.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğrencinin çözdüğü satranç bulmacaları (6.44.1): `satranc_bulmacalari` (yalnız RPC), `ogr_satranc_bulmaca`, `ogt_satranc_bulmaca`. Var olan tablo ve işlevlere dokunmaz. 49 ve 70'ten sonra |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -197,6 +198,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/hafta-konu.js`, `js/hafta-dizin.js`, `js/tuval-hafta.js` | Haftanın görevi (6.64): öğrencinin bu haftaki konusu `daHaftaKonum()` (oyunların ortak parçası), derslerin haftalık başlıkları `DA_HAFTA` (`kaynak/hafta_dizin.py` üretir), Kod Tuvali görevleri ve hafta tablosu `daTuvalHafta` |
 | `js/ekran-motor.js`, `js/ekran.js`, `css/ekran.css` | Bilgisayarda yapılan etkinlikler (`ekran.html`, 6.61): 16 görev türünün denetimi `EkranMotor` (ekransız, Node'da da çalışır); çizim, dokunma, sürükleme, kayıt |
 | `kaynak/etkinlik/atolye.py`, `atolye_mufredat.py`, `atolye_uret.py`, `atolye_sablon.sql`, `dizin.py` | İşlem ve Algoritma Atölyesi'nin etkinlikleri, 32 oturumun metni ve üretici: `js/etkinlik/atolye.json`, `js/etkinlik-dizin.js`, `assets/etkinlik/simge.webp`, `supabase/68_…sql` |
+| `js/satranc-bulmaca.js`, `js/satranc-bulmaca-veri.js` | Satranç bulmacaları: ekran ve kayıt; bulmacalar (`kaynak/satranc/` üretir) (6.44.1) |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `js/polatcraft.js`, `css/polatcraft.css` | PolatCraft sayfası (`polatcraft.html`): giriş ekranı, oyun, ağ, çanta, harita, öğretmenin yönetimi (6.58) |
 | `js/pc-dunya.js` | PolatCraft'ın blok tablosu, beş dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
@@ -279,7 +281,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   kuruluyor mu; PR'daki SQL ikinci kez de çalışıyor mu; giriş yapmadan ulaşılan yeni bir işlev ya da tablo
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
   masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
-  208 görevi ve Kod Tuvali'nin 50 haftalık görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61, 6.64), PolatCraft da çizimi ağır olduğu için ayrı
+  208 görevi ve Kod Tuvali'nin 50 haftalık görevi, satranç bulmacalarının hepsi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61, 6.64, 6.44.1), PolatCraft da çizimi ağır olduğu için ayrı
   `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); paneldeki hafta ve tatiller `deneme` işinin sonunda (6.67); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
@@ -462,6 +464,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `kurum_istekleri` | öğretmenin seçtiği, onay bekleyen ya da reddedilen kurumlar (50) |
 | `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri` | Sitede hesabı olmayan yarışma öğrencisi (72): ad soyad, okul sınıfı, isteğe bağlı doğum tarihi ve okul, ekleyen; ve takımı. Telefon, adres, kimlik sütunu yoktur. Yalnız RPC |
 | `yarisma_davetleri` | Yarışma daveti (72): yarışma, takım (boş olabilir), öğrenci ya da dış öğrenci, durum bekliyor/kabul/red/geri, not, davet eden. Yalnız RPC |
+| `satranc_bulmacalari` | Öğrencinin çözdüğü satranç bulmacası (75): kod (`catal-7`), yardımsız mı, zaman. Not değildir. Yalnız RPC |
 | `sube_istekleri` | Öğretmenin şube açma (`ekle`) ve silme (`sil`) isteği (70): kurum, ders, şube, ad, gün, not, durum bekliyor/onaylandi/reddedildi/vazgecildi, red nedeni, karar veren (öğretmene dönmez). Yalnız RPC |
 | `sube_arsivi` | Arşivdeki şubeler (70): şube (tekil), eski öğretmeni, programdaki dersleri, zaman, kim. Satırı olan şube hiçbir listede görünmez, değiştirilemez, silinemez. Yalnız RPC |
 | `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
@@ -588,6 +591,8 @@ kurum yöneticisini de kapsar.
 71 ile gelenler (6.65): öğretmen `ders_zilim()`, `ders_zili_kaydet(p_acik, p_ogrenci, p_soyle, p_giris, p_cikis, p_seviye)`, `ders_zili_ders(p_ders, p_acik, p_aralar)`;
 öğrenci (`anon`, jetonla) `ogr_zil(p_token)`: jeton geçersizse `null`, zil kapalıysa boş liste.
 
+75 ile gelenler (6.44.1): öğrenci `ogr_satranc_bulmaca(p_token, p_cozulen)` yazar ve okur; personel `ogt_satranc_bulmaca()` gördüğü şubeleri okur.
+
 72 ile gelenler (6.66): öğretmen `ogt_yarisma_ek()`, `ogt_yarisma_takim_kur(p_yarisma, p_adlar, p_kopya)`, `ogt_yarisma_dis_yaz(p_id, p_ad, p_sinif, p_dogum, p_okul)`,
 `ogt_yarisma_dis_sil(p_id)`, `ogt_yarisma_dis_takim(p_takim, p_dis, p_ekle)`, `ogt_yarisma_davet(p_yarisma, p_takim, p_ogrenciler, p_dis, p_not)`, `ogt_yarisma_davet_degis(p_id, p_durum)`,
 `ogt_yarisma_davet_sayi()`, `ogt_yarisma_davet_gordum()`; öğrenci (`anon`, jetonla) `ogr_yarisma_davet_yanit(p_token, p_id, p_kabul, p_aile)`.
@@ -699,7 +704,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `75` (64 ayrıldı; 74 PolatCraft'ta; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 
 73 yazıldı (2026-12-27, bir sınıfın birden çok dersi) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (2026-12-27 09:30 UTC civarı, migration 73_sinif_dersleri). Canlı kontrol: 13 şube, 181 öğrenci, 17 yoklama ve öğrenci özeti uygulamadan önceki ile aynı; beş işlevin gövdesi yereldekiyle aynı (yorum satırları hariç md5); `sinif_kardesleri` dışarı kapalı, `sinif_dersleri` yalnız girişliye açık; geri alınan gerçek denemede 5A'ya açılan yeni şubeye 16 öğrenci geldi, eklenen öğrenci kardeşe yayıldı, aynı ders reddedildi, iz kalmadı.
 32 yazıldı (2026-12-22, altbilgi ve logo) ve Fettah'ın onayıyla ("Uygula", "Tekrar dene") **canlıya uygulandı** (2026-12-23 13:56 UTC civarı, migration 32_altbilgi). Canlı kontrol: işlevlerin gövdesi yereldekiyle aynı (md5); anon tabloyu okur, `guncelleyen` sütununu okuyamaz, `altbilgi_kaydet`'i çağıramaz; kimse tabloya doğrudan yazamaz; kova herkese açık, 1 MB; 10 şube, 132 öğrenci aynen; ziyaretçi ana sayfasında yeni karşılama yazısı tarayıcıda görüldü. Panelden kaydetme ve logo yükleme canlıda henüz denenmedi. Yerel Postgres 16'da 01–30 sırayla, 32 iki kez çalıştı; deneme (47 kontrol, geri alınan işlemde): geliştirici logo yükler, kaydeder, gizler, sıfırlar, logosunu siler; öğretmen, zümre başkanı (tanitim_yonet, modul_yonet) ve pasif geliştirici kaydedemez, sıfırlayamaz, yükleyemez, silemez; anon yalnız okur; tabloya kimse doğrudan yazamaz, `guncelleyen` okunamaz; javascript:, http:, `//`, tırnaklı ve kullanıcı@ adresler, 7. bağlantı, adsız bağlantı, 600 harften uzun yazı, kovada olmayan ya da yol içeren logo, svg reddedilir.
@@ -728,6 +733,8 @@ Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09
 dosyayla (`31_...sql`) yapılır. 07 şube okuma/ekleme kurallarını yeniden
 yazar; 05 tekrar çalıştırılırsa ardından 07 de çalıştırılmalıdır.
 İlk tam yetkili: SQL Editor'de `select ilk_yoneticiyi_ata('eposta');`
+
+75 canlıda (2026-12-27 09:27 UTC, Fettah'ın onayıyla, "Dördünü de al"). Kontrol: iki işlevin gövdesi yereldekiyle aynı (md5), anon yalnız `ogr_satranc_bulmaca` çalıştırır, tablo kapalı ve RLS açık; geri alınan denemede öğrenci yazdı ve okudu, öğretmen gördü; öğrenci, şube ve oyun sayıları değişmedi.
 
 72 canlıda (2026-12-27 06:15 UTC civarı, Fettah'ın onayıyla, "Canlıya al"). Kontrol: 15 işlevin gövdesi ve yetkisi yereldekiyle aynı (md5); uygulamadan önce `yarisma_ogrenci_bilgisi` 61'deki ile aynıydı; üç tabloya anon ve authenticated doğrudan erişemez, RLS açık; 180 öğrenci, 13 şube aynen. Geri alınan denemede öğretmen iki takım kurdu, iki öğrenci ve bir dış öğrenci davet etti, öğrenci jetonuyla kabul edip takıma girdi, takım başka yarışmaya getirildi; deneme verisi kalmadı.
 
@@ -812,7 +819,7 @@ kurum olayı girilir.
 | `gorev-sahasi.html` | herkes | Görev Sahası: robot yarışması görevlerine sanal sahada hazırlık. Sunucu kullanmaz (6.56) |
 | `yagmur-ormani.html` | herkes | Yağmur Ormanı: dört rollü robot takımı için sanal saha, yapay zekâ atölyesi, başvuru rehberi. Sunucu kullanmaz (6.59) |
 | `kod-tuvali.html`, `?proje=<kod>`, `?ders=<kod>&hafta=<no>` | herkes | Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştırma, 12 proje, haftanın görevi (6.64). Sunucu kullanmaz (6.62) |
-| `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla, öğretmen kendi öğrencisiyle iki ekranda oynar; personel gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44) |
+| `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla, öğretmen kendi öğrencisiyle iki ekranda oynar; personel gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44); tek başına bulmaca (6.44.1) |
 | `polatcraft.html` | herkes | PolatCraft: öğretmen sınıfının blok dünyasını açar, şube aynı dünyada birlikte yapar; tek başına oynamak girişsizdir (6.58) |
 | `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
 | `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
@@ -2379,6 +2386,23 @@ Fettah'ın isteği: "aynı anda iki kişi aynı sınıfta satranç oynasın".
   (`scripts/satranc.js`: `duman.js` yerel veritabanıyla, `gercek.js` gerçek girişle, kopma ve oturum bitişiyle). Canlıda geri alınan işlemde çağrıdan mata kadar çalıştı;
   gerçek kişilerle tarayıcıda denenmedi.
 
+#### 6.44.1 Satranç bulmacaları (75, `js/satranc-bulmaca.js`, `kaynak/satranc/`, 2026-12-27)
+
+Fettah'ın isteği: öğrenci satrançta tek başına da çalışsın (önerilen bulmacalara "hepsini yap").
+
+- **Basamaklar**: bedava taşı al, tek hamlede mat, çatal, tek hamlede mat (zor), açmaz ve şiş, iki hamlede mat, karışık (ne arayacağı söylenmez), üç hamlede mat.
+  Sıra önerilir, kilit yoktur. Her basamak kolaydan zora dizilidir. İlk iki basamakta öğrenci hep beyazdır.
+- **Tek doğru hamle**: yanlış hamle tahtada görünür, nedeni kuraldan okunup söylenir ("şah f8 karesine kaçabiliyor"), taş geri gelir. İki kademeli ipucu ve
+  "Çözümü göster" vardır; çözüme bakmak çözülmüş saymaz. Bitince o hamlenin neden iyi olduğu bir cümleyle yazılır.
+- **Kaynak ve denetim**: konumlar kendi üretecimizle, kendi kendine oynanan oyunlardan çıkar; dışarıdan bulmaca alınmadı. Mat bulmacasında her adımda tek hamlenin
+  bütün savunmalara karşı mat ettiği iki ayrı kural motoruyla kanıtlanır; taş kazanmada ikinci iyi hamle olmadığı 7 yarım hamle derinlikte aranır (`kaynak/satranc/README.md`).
+- **Kayıt**: öğrencide sunucuda (`satranc_bulmacalari`), ziyaretçi ve personelde `localStorage.da_satranc_bulmaca`. Kayıt kodu `basamak-sıra`dır; bu yüzden **canlıdaki bulmacanın sırası
+  değişmez**, yenisi sona eklenir. 75 yoksa ya da internet kesikse öğrencinin çözdüğü tarayıcıda bekler, sonraki açılışta gider. Sunucu çözümü denetlemez: not ve sıralama yoktur. Aynı sınıfın başka dersindeki öğrenci satırı (6.68) ayrı kayıttır.
+- **Öğretmen** "Öğrencilerimin çözdükleri"nde gördüğü şubeleri (`subeyi_gorur_mu`) okur: kaç bulmaca, kaçı yardımsız, en ileri basamak.
+- Bulmaca düz tahtayla açılır (`da_satranc_bgor`), 3 boyutlu tahtaya geçilebilir. Bulmaca çözen öğrenciye sınıf arkadaşının ya da öğretmenin çağrısı yine düşer.
+- **Adres**: `satranc.html#bulmaca`, `#bulmaca=catal`, `#bulmaca=catal-7` (ödeve bağlantı konabilir).
+- **Deneme**: `scripts/satranc-bulmaca.sql` (19 denetim), `kaynak/satranc/denetle.js`, `scripts/satranc-bulmaca-ekran.js` (bütün bulmacalar tıklanarak çözülür; `atolye` işinde).
+
 ### 6.40 Şube eğitim öğretim yılına göre açılır (55)
 
 - **Sorun**: şube alınınca başlangıç "bugün", konu "1" yazılıyordu; aralıkta açılan şube yılın başındaymış gibi görünüyordu.
@@ -3075,6 +3099,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-27** · Ders sayfaları (konu, tahta, öğrenci adımları, atölye, ek etkinlik ve ders araçları) yalnız girişle açılır; giriş yapan açtığı sayfaya döner; oyunlar ve ortak araçlar girişsiz kalır (Fettah'ın isteği; 6.69, SQL yok).
+- **2026-12-27** · Satrançta tek başına çözülen bulmacalar: 8 basamak, ipucu, yanlış hamlenin nedeni, öğretmene öğrencilerin çözdükleri (Fettah'ın isteği; 6.44.1, `supabase/75_satranc_bulmaca.sql`, `js/satranc-bulmaca.js`; canlıda).
 - **2026-12-27** · Bir sınıf (örnek: Çocuk Üniversitesi 5A) birden çok derse girer: Şubeler'de "Bu sınıfa başka ders ekle", öğrenci listesi ortak, aynı sınıfa aynı ders iki kez verilmez (Fettah'ın isteği; 6.68, `supabase/73_sinif_dersleri.sql`, `js/subeler.js`, `js/plan.js`; canlıda).
 - **2026-12-27** · Bilgisayar görünümünde logo üst çubuğun en solunda, menü düğmesi hemen sağında; telefon aynı (Fettah'ın isteği; 6.10, SQL yok).
 - **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).

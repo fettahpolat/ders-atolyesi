@@ -55,13 +55,15 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   const cik = async p => { if (!(await p.isVisible('[data-yan-cikis]'))) await p.click('.yan-ac'); await p.click('[data-yan-cikis]'); };
   // Bilgisayarda logo en solda, düğme sağında; menü açılınca logo yerinden oynamaz, düğme menünün hemen sağına geçer (6.10).
   const logoYeri = async p => {
+    // Yorgun makinede yarım saniye yetmez (menü hiç kıpırdamamış görünür): öğe beklenen yere gelip durana kadar bekle; gelmezse ölçüm yine kusur verir.
+    const dursun = async (s, enaz, encok) => { await p.waitForFunction(([s, a, b]) => { const e = document.querySelector(s), x = e ? e.getBoundingClientRect().left : -1e9, es = window.__yer; window.__yer = x; return x >= a && x < b && x === es; }, [s, enaz, encok], { timeout: 6000, polling: 150 }).catch(() => {}); await p.evaluate(() => { delete window.__yer; }); };
     const yer = s => p.evaluate(x => { const r = document.querySelector(x).getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round((r.top + r.bottom) / 2), g: Math.round(r.width), son: Math.round(r.right) }; }, s), ayni = (a, b) => ['x', 'y', 'g'].every(k => Math.abs(a[k] - b[k]) <= 1);
     const l = await yer('.top .brand img'), y = await yer('.top .bname'), d = await yer('.yan-ac');
     await p.focus('.top .brand'); await p.keyboard.press('Tab'); const sira = await p.evaluate(() => document.activeElement.className);
-    await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+    await p.keyboard.press('Enter'); await dursun('.yan-marka img', 0, 60);
     const l2 = await yer('.yan-marka img'), y2 = await yer('.yan-marka b'), d2 = await yer('.yan-ac'), acik = await p.getAttribute('.yan-ac', 'aria-expanded');
     await p.screenshot({ path: path.join(CIKTI, dosya('menu-acik-' + p.kim) + '.png') });
-    await p.click('.yan-ac'); await p.waitForTimeout(500);
+    await p.click('.yan-ac'); await dursun('.yan-ac', d.x - 1, d.x + 2);
     const d3 = await yer('.yan-ac'), tamam = l.x < 30 && d.x >= y.son && /yan-ac/.test(sira) && acik === 'true' && ayni(l, l2) && ayni(y, y2) && d2.x >= 248 && d2.x < 290 && ayni(d, d3);
     olmali(tamam, `${p.kim}: logo solda, menü düğmesi sağında, açılıp kapanınca logo yerinde` + (tamam ? '' : ' ' + JSON.stringify([l, l2, y, y2, d, d2, d3, sira, acik])));
   };
@@ -183,6 +185,13 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
         await c.evaluate(() => localStorage.removeItem('da_ogr_token')); await gir(); c.bekle = false;
       } });
     olmali(!ogt.hata.length && !c.hata.length, 'satranç: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
+    // Bulmaca (6.44.1): öğrenci çözer, kayıt sunucuya yazılır, öğretmen listesinde görür
+    ogt.hata = []; c.hata = []; await c.goto(SITE + 'satranc.html#bulmaca=al-1'); await c.reload(); await c.waitForSelector('.st-tahta.acik');
+    const u = await c.evaluate(() => { const m = DA_BULMACA.al[0].split('|')[1]; return [daSatranc.kare(m), daSatranc.kare(m.slice(2))]; });
+    for (const i of u) await c.click(`[data-k="${i}"]`); await c.waitForSelector('.sbm-durum.bitti'); await c.waitForTimeout(1500);
+    olmali(sql('select kod || yardimsiz from satranc_bulmacalari') === 'al-1true', 'bulmaca: çözülen sunucuya yazıldı');
+    await ogt.goto(SITE + 'satranc.html'); await ogt.click('[data-sb="sinif"]'); await ogt.waitForTimeout(1500);
+    olmali(/Çınar Deneme\s+1 \/ \d+\s+1/.test(await ogt.evaluate(() => document.querySelector('#st').innerText)) && !ogt.hata.length && !c.hata.length, 'bulmaca: öğretmen öğrencisinin çözdüğünü görüyor ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
     await c.context().close();
   } catch (e) { olmali(false, 'satranç yarım kaldı: ' + e.message.split('\n')[0]); }
   // İki öğrenci gerçek girişle grup kurar, yazışır; öğretmen kapatır (6.55)
