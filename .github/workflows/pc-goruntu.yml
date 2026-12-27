@@ -10,7 +10,7 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    strategy: {fail-fast: false, matrix: {is: [gorev]}}
+    strategy: {fail-fast: false, matrix: {is: [canli-mac, canli-gorev]}}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -20,6 +20,6 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
       - run: |
           export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
-          case ${{ matrix.is }} in canli-mac) timeout 420 node gecici/canli.js mac;; canli-esya) timeout 420 node gecici/canli.js esya;; *) timeout 420 node gecici/mac.js ${{ matrix.is }};; esac
+          case ${{ matrix.is }} in canli-mac) timeout 420 node gecici/canli.js mac;; canli-gorev) timeout 420 node gecici/canli.js gorev;; canli-esya) timeout 420 node gecici/canli.js esya;; *) timeout 420 node gecici/mac.js ${{ matrix.is }};; esac
       - if: always()
         run: cd /tmp/r && tar cf - . | base64 -w 6000 | sed 's/^/@@/'
