@@ -61,8 +61,18 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     await p.click('#f-giris [type=submit]');
   }
 
+  const cikis2 = async p => { await p.goto(SITE + 'panel.html'); await p.waitForTimeout(1800); await cik(p); await p.waitForURL(/giris\.html/); await p.waitForTimeout(800); };
+  // Ders sayfası girişsiz kapalıdır, giriş yapan aynı sayfaya döner (6.69)
+  const kapi = p => p.evaluate(() => { const k = document.getElementById('ders-kilit'); return k ? k.innerText : ''; });
   async function personel(rol) {
     const p = await ac(rol), h = HESAP[rol];
+    if (rol === 'ogretmen') {
+      await p.goto(SITE + 'tahta-robotik-3.html#2'); olmali(/girişle açılır/.test(await kapi(p)), 'ders sayfası girişsiz açılmıyor');
+      await p.click('#ders-kilit a[href*="giris.html"]'); await p.fill('#f-giris [name=eposta]', h.eposta); await p.fill('#f-giris [name=sifre]', h.sifre); await p.click('#f-giris [type=submit]');
+      const dondu = await p.waitForURL(/tahta-robotik-3\.html#2$/, { timeout: 15000 }).then(() => true, () => false); await p.waitForTimeout(2500);
+      olmali(dondu && !(await kapi(p)), 'öğretmen girişten sonra açtığı tahta sayfasına dönüyor'); await cikis2(p);
+      await p.goto(SITE + 'tahta-robotik-3.html'); await p.waitForTimeout(1500); olmali(/girişle açılır/.test(await kapi(p)), 'öğretmen çıkınca ders sayfası yine kapanıyor');
+    }
     if (rol === 'ogretmen') {
       p.bekle = true; await giris(p, h.eposta, 'yanlis-sifre-1'); await p.waitForTimeout(1500);
       olmali(/giris\.html/.test(p.url()) && !(await oturum(p)), 'yanlış şifreyle girilemiyor'); p.bekle = false;
@@ -99,12 +109,15 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   async function ogrenci() {
     const p = await ac('öğrenci');
     const gir = async w => { await p.fill('#og-pin', w); await p.click('#og-pin-form [type=submit]'); await p.waitForTimeout(2500); };
-    await p.goto(SITE + 'portfolyo.html'); await p.selectOption('#og-kurum', kurum); await p.fill('#og-kod', kod); await p.click('#og-kod-form [type=submit]');
+    await p.goto(SITE + 'ogrenci-robotik-3.html'); await p.click('#ders-kilit a[href*="portfolyo.html"]');
+    await p.selectOption('#og-kurum', kurum); await p.fill('#og-kod', kod); await p.click('#og-kod-form [type=submit]');
     await p.click('.og-pick >> nth=0');
     p.bekle = true; await gir(pin === '1000' ? '1001' : '1000');
     const jeton = () => p.evaluate(() => localStorage.getItem('da_ogr_token'));
     olmali(!(await jeton()), 'öğrenci yanlış PIN ile giremiyor'); p.bekle = false;
     await gir(pin); olmali(!!(await jeton()), 'öğrenci sınıf kodu ve PIN ile girdi');
+    olmali(/ogrenci-robotik-3\.html$/.test(p.url()) && !(await kapi(p)), 'öğrenci girişten sonra açtığı ders sayfasına dönüyor');
+    await p.goto(SITE + 'portfolyo.html'); await p.waitForTimeout(2000);
     olmali((await gorur(p)) <= 0, 'öğrenci sınıf listesini doğrudan okuyamıyor');
     for (const a of await menu(p)) await bak(p, a);
     await bak(p, 'portfolyo.html?sekme=mesaj'); await p.fill('#msj-metin', 'Robot deneme mesajı'); await p.click('#msj-form [type=submit]'); await p.waitForTimeout(1500);
@@ -119,6 +132,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     await p.click('#f-kayit [type=submit]'); await p.waitForTimeout(3500);
     olmali(sql("select durum from profiller where eposta='yeni@deneme.example'") === 'beklemede', 'yeni açılan hesap onay bekliyor');
     olmali((await gorur(p)) <= 0, 'onaysız hesap öğrenci göremiyor');
+    await p.goto(SITE + 'robotik-1.html'); await p.waitForTimeout(2500); olmali(/onaylanmadı/.test(await kapi(p)), 'onaysız hesaba ders sayfası kapalı');
     await p.context().close();
   }
 

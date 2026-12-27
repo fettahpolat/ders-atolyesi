@@ -833,11 +833,11 @@ kurum olayı girilir.
   `tasarim-5.html`, `tahta-dijital-12.html`, `ogrenci-robotik-3.html` gibi
   başka bir dersin sayfasını açarsa sayfanın üstüne "Bu ders senin dersin
   değil" kutusu gelir (Ana sayfa / Portfolyom). Ders adı dosya adından okunur,
-  `DA_DERS_KURUM`'da olmalı. Girişsiz ziyaretçiye dokunmaz.
+  `DA_DERS_KURUM`'da olmalı. Girişsiz ziyaretçiye aynı işlev giriş kutusunu gösterir (6.69).
 - Hesabı beklemede olan personele "Hesabın henüz onaylanmadı" yazar.
-- **Sınır**: site durağandır; oturum sayfaları (`tasarim-10.html` gibi)
-  doğrudan bağlantıyla yine açılır. Kapı yalnız göstermeyi düzenler, gizli
-  veri burada değildir (öğretmen notları ayrı, veritabanında yetkiyle).
+- **Sınır**: site durağandır; kapı yalnız göstermeyi düzenler, dosyanın kendisi
+  herkese açıktır (6.69). Gizli veri burada değildir (öğretmen notları ayrı,
+  veritabanında yetkiyle).
 
 ### 6.1 Panel sekmeleri (`js/hesap.js`)
 
@@ -2924,6 +2924,25 @@ Fettah: "panelde akademik takvime göre aslında kaçıncı haftada olduğun yaz
 - `<h2 data-ek>`: kart bölüm düğmesine adını vermez (`bolumBaslik`). Takvim modülü kapalıysa satır da kart da çıkmaz.
 - **Deneme**: `scripts/yakin-tatil.js` (hesap, Node) ve `scripts/yakin-tatil-ekran.js` (öğretmen ve zümre başkanı, iki ekran, boş durumlar; takvimi bugüne göre kurduğu için `deneme` işinde en son çalışır), `gercek.js` her rolde satırı arar.
 
+### 6.69 Ders sayfaları yalnız girişle açılır (`js/site.js` `daDersKilidi`, `kaynak/build.py` `giris_kapisi`, 2026-12-27)
+
+Fettah'ın isteği: adresi bilen herkes ders sayfasını girişsiz açamasın. SQL yok.
+
+- **Kapalı sayfalar**: `(ogrenci-|tahta-|atolye-|ek-)?<ders>-<no>.html` ve `DA_DERS_ARAC`'taki ders araçları (Dijital'in sekiz aracı, `mbot-rehber.html`).
+  Derleme bunları `<html data-giris="1">` ile işaretler. Yeni ders kendiliğinden kapsanır; adı bu kalıba uymayan yeni ders aracı `DA_DERS_ARAC`'a yazılır, derleme listeyi oradan okur.
+- **Girişsiz açık kalanlar**: tanıtım ana sayfası, giriş sayfaları, lisanslar; oyunlar, satranç, PolatCraft, Görev Sahası, Yağmur Ormanı, Sıfırdan Turnuvaya, Kod Tuvali, klavye;
+  hiçbir derse bağlı olmayan başvuru ve araçlar (kitap, blok sözlüğü, blok ve mBlock atölyesi). Ders listeleri ve `ders.html`, `ekran.html`, `etkinlik.html` zaten girişliydi.
+- **Kim girer**: açık öğrenci girişi (`da_ogr_token`) ya da personel girişi olan. Hesabı onaylanmamış personele "Hesabın henüz onaylanmadı" çıkar. Hangi dersin kime açık olduğu değişmedi (6.0, 6.38).
+- **Nasıl**: sayfanın başındaki kısa betik (`GIRIS_BETIK`) tarayıcıda giriş izi yoksa `giris-bekle` sınıfını koyar; içerik hiç çizilmez, çıktısı da boştur. Kutuyu `daDersKilidi` çizer.
+  Giriş izi `daGirisIzi()`: süresi biten ya da geçersiz girişi supabase-js siler, kapı kapanır; internet kesilince silmez, bu yüzden derste bağlantı kopunca sayfa kapanmaz.
+- **Dönüş**: `daGeriEk()` düğmelere `?geri=<sayfa>` ekler, `daGeriTemiz()` yalnız bu sitenin sayfasını kabul eder (tahtanın `#sayfa`sı korunur, `?fbclid` gibi ekler atılır). Öğretmen `giris.html`'den,
+  birden çok rolü varsa rolünü seçince; öğrenci `portfolyo.html`'de PIN'ini yazınca açtığı sayfaya döner. Ders sayfasında oturum süresi dolan öğrenci de öyle.
+- **Akıllı tahta**: öğretmen tahtada bir kez e-postasıyla girer, çıkış yapana kadar açık kalır. Ortak tahtada ders bitince çıkış yapılır; yoksa öğrenci panele ulaşır. Yerel sınıf programında (6.51) hesap yoktur, dersler açıktır.
+- **Sınır**: kapı ekrandadır. HTML'in kaynağı, ders videoları ve resimleri siteden, hepsi herkese açık depodan girişsiz indirilebilir. `ders_oku`, `oturum_oku` ve `modul_oku` da girişsiz isteğe yanıt verir (6.38).
+- **Gerçekten kapatmak** için depo gizli olmalı **ve** dosyayı vermeden önce girişi soran bir sunucu gerekir; biri tek başına yetmez. GitHub Pages girişe bakamaz: depo gizli olsa da yayınlanan site açıktır.
+  Bedeli: yayın yeri değişir, yerel sınıf programının güncellemesi (açık depodan indirir) ve otomatik denemeler (gizli depoda dakika sınırı) yeniden kurulur; bugüne kadar indirilmiş kopyalar geri alınamaz.
+- **Deneme**: `scripts/ders-kapisi.js` (ayrı `kapi` işi: bütün ders sayfaları girişsiz, her rolde örnekler, internetsiz, geçersiz giriş, yerel sınıf, onaysız hesap); `gercek.js` gerçek girişle dönüşü dener.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3009,9 +3028,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
   Sınıflarım'daki portfolyo incelemesinde `.blok` projeyi tek tıkla
   oynatması (şimdilik indirip `scratch.html`'de Aç).
 
-- Oturum sayfaları (`robotik-10.html` gibi) doğrudan bağlantıyla girişsiz
-  açılıyor; kapı ana sayfa ve ders listelerinde, girişli öğrenciye başka dersin
-  sayfasında kilit kutusu (6.0). Site durağan olduğu için içerik yine indirilebilir.
+- Ders sayfalarının kapısı ekrandadır (6.69): dosyalar siteden ve herkese açık depodan
+  indirilebilir. Gerçekten kapatmanın yolları ve bedeli 6.69'da, karar Fettah'ta.
 - Mesajlar için öğretmen dışı denetim (ör. zümre başkanının şikâyet
   üzerine bakması) ve eski mesaj/dosya temizliği (ör. dönem sonu)
   kararlaştırılmadı. Veritabanı boyutu izlenmeli.
@@ -3036,6 +3054,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Ders sayfaları (konu, tahta, öğrenci adımları, atölye, ek etkinlik ve ders araçları) yalnız girişle açılır; giriş yapan açtığı sayfaya döner; oyunlar ve ortak araçlar girişsiz kalır (Fettah'ın isteği; 6.69, SQL yok).
 - **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).
 - **2026-12-27** · Yarışma takviminden tek seferde birden çok takım kurulur, başka yarışmadaki takım getirilir; hiçbir şubede olmayan öğrenci eklenir; seçilen öğrenciler davet edilir, öğrenci kendi sayfasında yanıtlar (Fettah'ın isteği; 6.66, `supabase/72_yarisma_davet.sql`; canlıda).
 - **2026-12-27** · Ders ve teneffüs zili: ders programına göre öğretmenin ve girişli öğrencinin bilgisayarında çalar, teneffüsün kalan süresini gösterir, sunucu saatiyle çalışır; öğretmen ders ders açıp kapatır, sesini seçer (Fettah'ın isteği; 6.65, `supabase/71_ders_zili.sql`; canlıda, Fettah "al", PR #73; canlı veritabanında geri alınan denemede çalıştı, gerçek girişle ve okul bilgisayarında denenmedi).

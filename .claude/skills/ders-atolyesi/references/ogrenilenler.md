@@ -28,6 +28,9 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Öğretmen dersi üç yerde arar: sol menü, panel (Dersler) ve Derslerim (`dersplan.html`). Sonuncusu yalnız şubesi olan dersi listeler; yeni ders açınca üçüne de öğretmen rolüyle bak.
 - **Blockly blok listesi** değişince (`updateToolbox`) genişliği değişir, `ws.scroll(16, 8)` ilk bloğu listenin altında bırakır. Kaydırmayı ekrandaki konumdan hesapla (`js/tuval.js` `hizala`).
 
+- **Ders sayfası girişle açılır** (6.69): ders sayfasını deneyen betikte `ac(0)` boş kapı görür, `ac(1)` ya da personel kullan. "Giriş var mı" sorusunu `DA.ben` ile değil `daGirisIzi()` ile sor:
+  internet kesikken `DA.ben` boş gelir, öğretmenin dersi ortasında kapanır.
+
 ## Veritabanı
 
 - **WHERE'siz UPDATE** canlıda "UPDATE requires a WHERE clause" ile reddedilir, yerelde geçer.

@@ -165,6 +165,36 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # Ders sayfalarının kapısı (6.69): 400'den çok ders sayfasının her biri girişsiz açılıp kapalı mı diye bakılır.
+  kapi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deneme veritabanını kur
+        run: bash "$DUZENEK/kur.sh"
+
+      - name: Tarayıcıyı hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: Ders sayfaları girişsiz kapalı, girişle açık mı
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=600000 node "$DUZENEK/tarayici.js" "$DUZENEK/ders-kapisi.js"
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekranlar-kapi
+          path: /tmp/da-deneme/resim
+          retention-days: 7
+          if-no-files-found: ignore
+
   # Ders zili (6.65): gerçek saatle beklenir (yaklaşık 4 dakika), o yüzden ayrı.
   zil:
     runs-on: ubuntu-latest

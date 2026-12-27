@@ -1810,6 +1810,9 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .ders-kilit{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(248,247,244,.97)}
 .ders-kilit .pkart{max-width:460px;width:100%;text-align:center;background:#fff;border:1px solid #e5e2da;border-radius:16px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 body.ders-kilitli{overflow:hidden}
+/* Girişsiz: ders içeriği hiç görünmez, çıktısı da boş çıkar (6.69). Sınıfı sayfanın başındaki kısa betik koyar. */
+html.giris-bekle body>*{visibility:hidden}
+html.giris-bekle .ders-kilit{visibility:visible;background:var(--paper,#f8f7f4)}
 
 /* ---------- Konu sınavı (SQL 27, js/sinav.js): Kahoot gibi ---------- */
 .ks-giris{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:10px;
