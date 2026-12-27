@@ -1,4 +1,4 @@
--- Ders Atölyesi · 73: PolatCraft'a can, sınırlı blok, Çarşı Kasabası, ev arsası, buluşma ve sınıf kuralları
+-- Ders Atölyesi · 74: PolatCraft'a can, sınırlı blok, Çarşı Kasabası, ev arsası, buluşma ve sınıf kuralları
 -- Fettah'ın isteği (2026-12-27): "Can ekle, kırma süresi ekle, … malzeme toplama ekle, arkadaşlarla buluşma, birbirine vurma, eşya kırma, çarşı meydan, ortak buluşma ev yapma, … bloklar sonsuz olmasın"; "Zombiler vs de ekle".
 -- Kural:
 --   * Yeni dünya 5, Çarşı Kasabası. Yol ve çarşı herkesindir, değiştirilmez. 48 arsa vardır, öğrenci başına bir tane; arsada yalnız sahibi (isterse bütün sınıf) kurar.

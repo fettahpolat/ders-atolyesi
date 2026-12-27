@@ -1,4 +1,4 @@
-/* Ders Atölyesi · PolatCraft: can, malzeme toplama, vuruş ve gece yaratıkları (docs/MIMARI.md 6.58.4; SQL 73)
+/* Ders Atölyesi · PolatCraft: can, malzeme toplama, vuruş ve gece yaratıkları (docs/MIMARI.md 6.58.4; SQL 74)
    PCYasam(A): oyunun içinde kurulur (js/polatcraft.js). Yalnız bloklar sınırlıyken (X.acik) çalışır; görev sırasında ve sınırsızda can yoktur.
    - Can 20 yarım kalptir, çantayla birlikte saklanır. Bitince oyuncu bayılır, evinde ya da meydanda uyanır, çantası durur. Kan ve ölüm yoktur.
    - Yaratıkları her oyuncunun kendi tarayıcısı yürütür; arkadaşları görsün ve yardım etsin diye en yakın 5'i yolun ilk örneğine eklenir (PCKural.yarYaz).

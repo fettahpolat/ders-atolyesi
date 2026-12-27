@@ -1,4 +1,4 @@
-/* Ders Atölyesi · PolatCraft (polatcraft.html, SQL 65-69 ve 73, docs/MIMARI.md 6.58; çanta, taşıt, düzenek, tarla: js/pc-macera.js; can, yaratık, vurma: js/pc-yasam.js; çarşı, arsa, buluşma: js/pc-carsi.js; tuşlar: js/pc-tus.js)
+/* Ders Atölyesi · PolatCraft (polatcraft.html, SQL 65-69 ve 74, docs/MIMARI.md 6.58; çanta, taşıt, düzenek, tarla: js/pc-macera.js; can, yaratık, vurma: js/pc-yasam.js; çarşı, arsa, buluşma: js/pc-carsi.js; tuşlar: js/pc-tus.js)
    - Öğrenci (da_ogr_token): öğretmeni açınca şubesinin dünyasına girer (ogr_pc_*). Öğretmen kendi şubesinin dünyasını açar, girer, yönetir (ogt_pc_*).
    - Herkes: "Tek başına" dünyaları; yalnız bu tarayıcıda durur (localStorage da_pc_yerel_N), sunucuya gitmez, girişsiz ve yerel sınıfta da çalışır.
    - Eşleşme: saniyede bir tek RPC (…_es). Kendi yolum ve blok değişikliklerim gider, başkalarınınki gelir; arkadaşlar yaklaşık iki saniye geriden,

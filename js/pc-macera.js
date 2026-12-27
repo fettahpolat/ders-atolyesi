@@ -2,7 +2,7 @@
    PCKural: sayfadan bağımsız kurallar (tarifler, kırma süresi, düşen eşya, düzenek hesabı, hava, köylü alışverişi). Node'da denenir: scripts/polatcraft-kural.js
    PCMacera(A): çanta ve eşya yapma, tarla, hayvan, taşıt, düzenek, balık, havai fişek, köylü, başarı. Can, yaratık, kırma ve toplama: js/pc-yasam.js.
    Bloklar varsayılan olarak sınırlıdır (X.acik): toplanır, yapılır, konunca eksilir. Görev sırasında ve "sınırsız" seçilince X.acik kapanır.
-   Taşıt, evcil hayvan, vuruş ve yaratıklar yolun ilk örneğine eklenen sayılarla gider. Sınıfta çanta sunucuda da durur (SQL 73). */
+   Taşıt, evcil hayvan, vuruş ve yaratıklar yolun ilk örneğine eklenen sayılarla gider. Sınıfta çanta sunucuda da durur (SQL 74). */
 var PCKural = (function () {
   'use strict';
   var D = typeof PC !== 'undefined' ? PC : require('./pc-dunya.js'), B = D.B, T = D.T, ES = D.ES;
