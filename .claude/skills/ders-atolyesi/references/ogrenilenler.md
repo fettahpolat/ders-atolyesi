@@ -28,6 +28,9 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Öğretmen dersi üç yerde arar: sol menü, panel (Dersler) ve Derslerim (`dersplan.html`). Sonuncusu yalnız şubesi olan dersi listeler; yeni ders açınca üçüne de öğretmen rolüyle bak.
 - **Blockly blok listesi** değişince (`updateToolbox`) genişliği değişir, `ws.scroll(16, 8)` ilk bloğu listenin altında bırakır. Kaydırmayı ekrandaki konumdan hesapla (`js/tuval.js` `hizala`).
 
+- **Ders sayfası girişle açılır** (6.69): ders sayfasını deneyen betikte `ac(0)` boş kapı görür, `ac(1)` ya da personel kullan. "Giriş var mı" sorusunu `DA.ben` ile değil `daGirisIzi()` ile sor:
+  internet kesikken `DA.ben` boş gelir, öğretmenin dersi ortasında kapanır.
+
 ## Veritabanı
 
 - **WHERE'siz UPDATE** canlıda "UPDATE requires a WHERE clause" ile reddedilir, yerelde geçer.
@@ -36,6 +39,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Ekranda düğmesi olmayan izin de izindir**: öğretmen `subeler` satırını API'den silebiliyordu, bağlı öğrenci kayıtları da gidiyordu (70 kapattı). "Onaydan geçsin" denince önce `pg_policies` ve tablo izinlerine bak.
 - **Kaydı korumak**: `subeler` ve `ogrenciler` silinince onlarca tablo `cascade` ile gider. Silme isteyen yeni iş arşiv satırıyla çözülür (6.63).
 - plpgsql denemesinde `f() is not null and not exists(select …)` tek anlık görüntüyle çalışır, `f`'nin yazdığını görmez; çağrıyı ayrı satıra al.
+- Denemede `f(x) between a and b` yazan işlevi **iki kez** çağırır; `(select … from (select f(x) v offset 0) q)` yaz. Değişken adı (`o`) sorgudaki tablo takma adıyla aynıysa plpgsql "ambiguous" der; gövdeyi kopyalayıp değişken eklerken `v_` ile başlat.
+- Öğrenci oturumunun bitişi tek yerden sınırlanır: `ogrenci_oturumlari` tetikleyicisi (6.70). Yeni bir yol `bitis`i uzatırsa ders sonu yine geçerlidir; `ogr_nabiz`i değiştiren `kalan_sn`, `ders_sn`, `ders` alanlarını korumalı.
 - **Tek liste**: öğretmen bilgisi site hesaplarından gelir; modül kendi öğretmen listesini tutmaz.
 
 ## Deneme düzeneği
@@ -48,6 +53,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - `da_rol`'ü zümre yapmak için sayfa açılmadan `addInitScript` ile değerin `kod`'u `zumre` yapılır; menüde olmayan bağlantı çoğunlukla bundan eksiktir.
 - `window.print` ve pano denenirken `addInitScript` ile yerine kendi işlevini koy; baskıyı `page.pdf({ preferCSSPageSize: true })` ile gör.
 - Kimlik 09 (başka başkan) kurumsuz olduğundan sayfayı kurum seçme penceresi örter; tıklama denemesini 03 ile yap.
+- **Site videoları H.264'tür**, Playwright'ın Chromium'u oynatmaz: videolu denemeyi `chromium.launch({ channel: 'chrome' })` ile aç (GitHub makinesinde Google Chrome hazırdır). Küçük deneme sunucusu parça isteğini (`Range`) karşılamazsa ileri sarma çalışmaz.
+- Canlı ders en kolay yerel sınıf programıyla denenir (`scripts/canli-ders.js`): Supabase kopyası istemez, öğretmen `localhost`, öğrenci `127.0.0.2` adresinden girer.
 - Storage, sunucu işlevleri ve tabloya doğrudan yazma yerelde denenmez. Bunu PR'da yaz.
 - **Realtime** `REALTIME=1` ile gerçek sunucudan denenir. Düzenekteki sahte personel anahtarını Realtime reddeder; kanal oturumsuz ayrı istemciyle açılırsa (`js/canli.js` `kanalAc`) çalışır.
 - Menü açılması gibi geçişi sabit süreyle bekleme: sekiz sayfa birden açıkken 500 ms geçiş başlamamış oluyor. Beklenen yere gelene kadar bekle, gelmezse kusur say (`gercek.js` `dursun`).

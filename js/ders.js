@@ -23,7 +23,7 @@ function initDers() {
   function basla() {
     if (basladi) return; basladi = true;
     var kim = kimim();
-    if (!kim) { bilgi('Derse girmek için giriş yap', 'Öğrenciysen sınıf kodun ve PIN\'inle, öğretmensen e-postanla giriş yap.', '<a class="btn primary" href="portfolyo.html">Öğrenci girişi</a> <a class="btn" href="giris.html?geri=' + encodeURIComponent('ders.html?k=' + K) + '">Öğretmen girişi</a>'); return; }
+    if (!kim) { bilgi('Derse girmek için giriş yap', 'Öğrenciysen sınıf kodun ve PIN\'inle, öğretmensen e-postanla giriş yap.', '<a class="btn primary" href="portfolyo.html' + daGeriEk() + '">Öğrenci girişi</a> <a class="btn" href="giris.html?geri=' + encodeURIComponent('ders.html?k=' + K) + '">Öğretmen girişi</a>'); return; }
     if (kim.ogr && kim.ders !== dk) { bilgi('Bu ders senin dersin değil', 'Kendi dersini ana sayfada ya da portfolyonda bulabilirsin.', '<a class="btn primary" href="index.html">Ana sayfa</a> <a class="btn" href="portfolyo.html">Portfolyom</a>'); return; }
     // Öğretmende başka kurumun dersi açılmaz (6.38); yönetim rollerinde ve öğrencide KR süzmez
     var KR = null;

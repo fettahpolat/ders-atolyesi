@@ -2,7 +2,7 @@
    İçerik sayfadaki #dd-veri JSON'undan gelir (kaynak/dijital_*_data.py, "oyun").
    Her bölümün türü (t): sinifla, sirala, sec, kur, liste, harf, labirent, sifre,
    ekran, terazi, tasarim, kitap, kurgu, ses.
-   İnternet ve hesap gerekmez. Yazılan, çizilen, kaydedilen hiçbir şey sunucuya
+   İnternet ve ayrı hesap gerekmez. Yazılan, çizilen, kaydedilen hiçbir şey sunucuya
    gitmez; sayfa kapanınca silinir. */
 (function () {
   var kok = document.getElementById('dd');

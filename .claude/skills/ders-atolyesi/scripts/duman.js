@@ -59,7 +59,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
   await Promise.all([['masa'], ['tel', TEL]].flatMap(([e, vp]) => Object.entries(ROLLER).map(([rol, r]) => gez(e, vp, rol, r))));
   // mBot dersi (6.49): robot seçimi, kod sekmesi; tahta ve öğrenci sayfalarında hiçbir sayfa ekrandan taşmaz.
   const robot = async (vp, nolar) => {
-    const p = await ac(0, null, vp);
+    const p = await ac(1, null, vp); // ders sayfası girişle açılır (6.69)
     for (const no of nolar) for (const tur of ['tahta', 'ogrenci']) {
       const ad = `${tur}-mbot-${no}` + (vp ? '-tel' : ''); n++;
       try {

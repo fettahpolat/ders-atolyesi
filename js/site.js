@@ -1144,9 +1144,24 @@ function daYanCikis(kim) {
    verene kadar açılan her sayfada yeniden çıkar (da_ogr_uyari = cevaplanan bitiş). Süre dolunca ogr_cikis
    çağrılır, anahtarlar silinir ve portfolyo.html?sure=1 açılır. Her sayfada initTeacherBar kurar;
    15 saniyede bir ve sekmeye dönünce bakar. Öğretmenin öğrenci görünümünde çalışmaz.
-   Asıl sınır veritabanındadır (ogrenci_oturumlari.bitis; 27 ve 35). */
+   Asıl sınır veritabanındadır (ogrenci_oturumlari.bitis; 27 ve 35).
+   Ders bitince kapanma (76, MIMARI 6.70): öğretmen açtıysa bitiş ders sonunu geçmez. Kalan süre ve ders sonu nabızla gelir
+   (da_ogr_ders = "<bas>|<ders sonu ms>"); uyarı "ders bitiyor" der, son dakikada bir kez daha çıkar, süre dolunca "Ders bitti" perdesi açılır. */
 var DA_OGR_SURE_DK = 50;
-var DA_OGR_SURE = { zaman: null };
+var DA_OGR_SURE = { zaman: null, tam: null, soru: false, vardi: false };
+/* Sunucunun söylediği kalan süre. Birkaç saniyelik fark yazılmaz, yoksa kapatılan uyarı yeniden çıkar. */
+function daOgrSureYaz(r) {
+  var bas = 0, n = Date.now(); try { bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; } catch (e) {}
+  if (!bas || !r || typeof r.kalan_sn !== 'number') return;
+  function koy(k, eski, ms) { if (Math.abs(eski - ms) > 5000) try { localStorage.setItem(k, bas + '|' + ms); } catch (e) {} }
+  if (typeof r.ders_sn === 'number') koy('da_ogr_ders', daOgrDersSonu(bas), n + r.ders_sn * 1000);
+  else if (daOgrDersSonu(bas)) try { localStorage.removeItem('da_ogr_ders'); } catch (e) {}
+  koy('da_ogr_bitis', daOgrSureBitis(bas), n + r.kalan_sn * 1000);
+}
+function daOgrDersSonu(bas) {
+  var p = ''; try { p = localStorage.getItem('da_ogr_ders') || ''; } catch (e) {}
+  p = p.split('|'); return p[0] === String(bas) ? +p[1] || 0 : 0;
+}
 function daOgrSureBitis(bas) {
   var p = ''; try { p = localStorage.getItem('da_ogr_bitis') || ''; } catch (e) {}
   p = p.split('|');
@@ -1157,18 +1172,23 @@ function daOgrSureBak() {
   var tok = '', bas = 0, uyari = '';
   try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) { return; }
   if (!tok) { daOgrSureKapat(); return; }
-  daCanliYukle(); daDersZiliYukle();
+  daCanliYukle(); daDersZiliYukle(); DA_OGR_SURE.vardi = true;
   if (!bas || bas > Date.now()) { bas = Date.now(); try { localStorage.setItem('da_ogr_bas', String(bas)); } catch (e) {} }
-  var bitis = daOgrSureBitis(bas), kalan = bitis - Date.now();
-  if (kalan <= 0) { daOgrSureDoldu(); return; }
-  if (kalan <= 5 * 60000 && uyari !== String(bitis)) daOgrSureUyar(bas, bitis);
+  var bitis = daOgrSureBitis(bas), kalan = bitis - Date.now(), ders = daOgrDersSonu(bas), dersle = ders > 0 && bitis > ders - 10000;
+  /* Ders sonunda 3 saniye beklenir: çıkış zili (6.65) çalmaya başlasın */
+  var kapan = kalan + (dersle ? 3000 : 0);
+  if (kapan <= 0) { daOgrSureDoldu(dersle); return; }
+  clearTimeout(DA_OGR_SURE.tam); if (kapan < 20000) DA_OGR_SURE.tam = setTimeout(daOgrSureBak, kapan + 50);
+  var son = dersle && kalan <= 60000;
+  /* Canlı ders ekranı kaplarken uyarı görünmez; ders bitince çıkar */
+  if (kalan <= 5 * 60000 && uyari !== bitis + 's' && (son || uyari !== String(bitis)) && !document.getElementById('da-canli')) daOgrSureUyar(bas, bitis, dersle ? ders : 0);
   else daOgrSureKapat();
 }
 function daOgrSureKapat() {
   var d = document.getElementById('ogr-sure-uyari');
   if (d && !d.dataset.bitti) d.remove();
 }
-function daOgrSureUyar(bas, bitis) {
+function daOgrSureUyar(bas, bitis, ders) {
   if (!document.body) return;
   var dk = Math.max(1, Math.ceil((bitis - Date.now()) / 60000)) + ' dakika';
   var d = document.getElementById('ogr-sure-uyari');
@@ -1176,19 +1196,19 @@ function daOgrSureUyar(bas, bitis) {
   if (d) d.remove();
   d = document.createElement('div');
   d.id = 'ogr-sure-uyari'; d.className = 'ogr-sure-uyari'; d.setAttribute('role', 'alert');
-  d.innerHTML = '<span>⏰ Oturumun <b data-kalan>' + dk + '</b> sonra kapanacak. <span data-not>Çalışmanı şimdi portfolyona kaydet.</span></span>' +
+  d.innerHTML = '<span>⏰ ' + (!ders ? 'Oturumun' : ders > Date.now() ? 'Ders bitiyor. Oturumun' : 'Ders bitti. Oturumun') + ' <b data-kalan>' + dk + '</b> sonra kapanacak. <span data-not>Çalışmanı şimdi ' + (ders ? '' : 'portfolyona ') + 'kaydet.</span></span>' +
     '<span class="osu-dug"><button type="button" data-kapat>Tamam</button></span>';
   var not = d.querySelector('[data-not]'), dug = d.querySelector('.osu-dug');
   function kapatBagla() {
     dug.querySelector('[data-kapat]').onclick = function () {
-      try { localStorage.setItem('da_ogr_uyari', String(bitis)); } catch (e) {}
+      try { localStorage.setItem('da_ogr_uyari', bitis + (ders && bitis - Date.now() <= 60000 ? 's' : '')); } catch (e) {}
       d.remove();
     };
   }
   kapatBagla();
   document.body.appendChild(d);
   var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
-  if (!daAcik() || !tok) return;
+  if (!daAcik() || !tok || ders) return;
   function cagir(ad, arg) {
     return daSupa().then(function (sb) { return sb.rpc(ad, arg); }).then(function (r) { if (r.error) throw r.error; return r.data; });
   }
@@ -1227,21 +1247,65 @@ function daOgrSureUyar(bas, bitis) {
     if (!r || !d.isConnected || !ayniGiris()) return;
     /* Oturum başka sekmede uzatılmışsa buradaki süre de düzelir ve uyarı kapanır */
     if (r.kalan_sn > 5 * 60 + 30) { bitisYaz(r.kalan_sn); d.remove(); return; }
+    if (typeof r.ders_sn === 'number' && r.kalan_sn > r.ders_sn - 10) { bitisYaz(r.kalan_sn); daOgrSureYaz(r); d.remove(); daOgrSureBak(); return; }
     secenekCiz(r);
   }).catch(function () {});
 }
-function daOgrSureDoldu() {
+/* Kapatmadan önce sunucuya sorulur: bilgisayarın saati ileri kaymış ya da öğretmen dersi uzatmış olabilir */
+function daOgrSureDoldu(ders) {
+  var tok = '', bitti = false; try { tok = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
+  if (DA_OGR_SURE.soru) return;
+  if (!daAcik() || !tok) { daOgrSureKapan(ders); return; }
+  DA_OGR_SURE.soru = true;
+  function son(r) {
+    if (bitti) return; bitti = true; DA_OGR_SURE.soru = false;
+    var simdi = ''; try { simdi = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
+    if (simdi && simdi !== tok) return;
+    if (r && !r.error && r.data && r.data.kalan_sn > 3) {
+      try { localStorage.setItem('da_ogr_bitis', localStorage.getItem('da_ogr_bas') + '|' + (Date.now() + r.data.kalan_sn * 1000)); } catch (e) {}
+      daOgrSureYaz(r.data); daOgrSureBak(); return;
+    }
+    daOgrSureKapan(ders);
+  }
+  setTimeout(son, 4000);
+  daSupa().then(function (sb) { return sb.rpc('ogr_sure_durum', { p_token: tok }); }).then(son, function () { son(); });
+}
+function daOgrSureKapan(ders) {
   var tok = '';
   try {
     tok = localStorage.getItem('da_ogr_token') || '';
+    if (ders) localStorage.setItem('da_ogr_ders_bitti', String(Date.now())); // öteki sekmelerde de perde açılsın
     ['da_ogr_token', 'da_ogr_ozet', 'da_ogr_bas', 'da_ogr_bitis', 'da_ogr_uyari'].forEach(function (k) { localStorage.removeItem(k); });
   } catch (e) {}
   if (DA_OGR_SURE.zaman) { clearInterval(DA_OGR_SURE.zaman); DA_OGR_SURE.zaman = null; }
-  var git = function () { location.href = daKok() + 'portfolyo.html?sure=1'; };
+  if (ders) {
+    daDersBittiPerde();
+    if (daAcik() && tok) daSupa().then(function (sb) { return sb.rpc('ogr_cikis', { p_token: tok }); }).catch(function () {});
+    return;
+  }
+  var ek = document.documentElement.dataset.giris ? daGeriEk().replace('?', '&') : ''; // ders sayfasındaysa girişten sonra oraya döner (6.69)
+  var git = function () { location.href = daKok() + 'portfolyo.html?sure=1' + ek; };
   if (!daAcik() || !tok) { git(); return; }
   var bitti = false, son = function () { if (!bitti) { bitti = true; git(); } };
   setTimeout(son, 3000);
   daSupa().then(function (sb) { return sb.rpc('ogr_cikis', { p_token: tok }); }).then(son, son);
+}
+/* Ders bitti: çalışma örtülür, zil susmasın diye sayfa hemen değişmez; 15 saniye sonra ya da düğmeyle giriş sayfası açılır */
+function daDersBittiPerde() {
+  if (!document.body || window.self !== window.top || document.getElementById('da-ders-bitti')) return;
+  daOgrSureKapat();
+  if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+  if (document.pointerLockElement) document.exitPointerLock();
+  Array.prototype.forEach.call(document.body.children, function (x) { if (!/^(SCRIPT|STYLE|LINK)$/.test(x.tagName)) x.inert = true; });
+  var d = document.createElement('div'); d.id = 'da-ders-bitti'; d.className = 'ders-bitti';
+  d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Ders bitti');
+  d.innerHTML = '<div><b>Ders bitti</b><p>Oturumun kapandı. Devam etmek istersen yeniden giriş yapabilirsin.</p><button type="button" class="btn primary">Giriş sayfasına git</button></div>';
+  function git() { // dönüş adresi (6.69) verilmez: aynı bilgisayara sıradaki sınıfın öğrencisi girebilir
+    window.addEventListener('beforeunload', function (e) { e.stopImmediatePropagation(); }, true); // "Siteden ayrılsın mı?" sorusu çıkmasın, oturum zaten kapandı
+    location.href = daKok() + 'portfolyo.html?bitti=1';
+  }
+  document.body.appendChild(d); d.querySelector('button').onclick = git; d.querySelector('button').focus();
+  setTimeout(git, 15000);
 }
 function daOgrSureKur() {
   daOgrSureBak();
@@ -1249,7 +1313,7 @@ function daOgrSureKur() {
   DA_OGR_SURE.zaman = setInterval(daOgrSureBak, 15000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { daOgrSureBak(); daOgrNabiz(); } });
   /* Başka sekmede uzatıldı ya da kapatıldıysa buradaki uyarı da kapansın */
-  window.addEventListener('storage', function (e) { if (e.key === 'da_ogr_bitis' || e.key === 'da_ogr_uyari') daOgrSureBak(); });
+  window.addEventListener('storage', function (e) { if (e.key === 'da_ogr_bitis' || e.key === 'da_ogr_uyari') daOgrSureBak(); else if (e.key === 'da_ogr_ders_bitti' && e.newValue && DA_OGR_SURE.vardi && !DA.ben && !daGorunumAktif()) daDersBittiPerde(); });
   daOgrNabiz();
   setInterval(daOgrNabiz, 60000);
 }
@@ -1265,8 +1329,9 @@ function daOgrNabiz() {
   daSupa().then(function (sb) { return sb.rpc('ogr_nabiz', { p_token: tok }); }).then(function (r) {
     /* 47: öğretmen oturumu kapattıysa öğrenci çıkarılır */
     var simdi = ''; try { simdi = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
-    if (r && !r.error && r.data && simdi === tok) daSatrancCagri(r.data.satranc);
+    if (r && !r.error && r.data && simdi === tok) { daSatrancCagri(r.data.satranc); if (r.data.ok) { daOgrSureYaz(r.data); daOgrSureBak(); } }
     if (!r || r.error || !r.data || r.data.ok !== false || simdi !== tok) return;
+    if (r.data.ders) { daOgrSureKapan(true); return; }
     try { ['da_ogr_token', 'da_ogr_ozet', 'da_ogr_bas', 'da_ogr_bitis', 'da_ogr_uyari'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
     location.href = daKok() + 'portfolyo.html?kapandi=1';
   }, function () {});
@@ -1284,7 +1349,8 @@ function daSatrancCagri(ad) {
 }
 var DA_NABIZ_CAGRI = '';
 
-/* ---------- Başka dersin sayfası (öğrenci ve öğretmen) ----------
+/* ---------- Ders sayfasının kapısı (6.0, 6.69) ----------
+   Girişsiz kişi: içerik gizlenir, giriş düğmeleri çıkar; giriş yapınca aynı sayfaya döner. Hesabı onaylanmamış personele de kapalıdır.
    Öğretmende: ders verdiği kurum türünün dersi değilse aynı biçimde kapatılır (6.38).
    Öğrenci girişliyken (personel değil) başka bir dersin oturum, tahta ya da adım sayfası açılırsa
    içerik kapatılır: "Bu ders senin dersin değil". Ders adı dosya adından okunur
@@ -1292,7 +1358,19 @@ var DA_NABIZ_CAGRI = '';
    (#ana-kapi) daMufredatKapisi ile ayrıca düzenlenir. Site durağandır: bu yalnız göstermeyi düzenler. */
 /* Tek bir dersin yardımcı sayfaları (adından dersi anlaşılmayanlar) */
 var DA_DERS_ARAC = { 'hikaye-makinesi': 'dijital', 'dogru-mu': 'dijital', 'cizimi-tahmin': 'dijital', 'yz-avi': 'dijital',
-  'komut-ustasi': 'dijital', 'makineye-ogret': 'dijital', 'oneri-makinesi': 'dijital', 'resim-makinesi': 'dijital' };
+  'komut-ustasi': 'dijital', 'makineye-ogret': 'dijital', 'oneri-makinesi': 'dijital', 'resim-makinesi': 'dijital', 'mbot-rehber': 'mbot' };
+/* Girişten sonra dönülecek adres: yalnız bu sitenin sayfası olabilir. Adrese eklenmiş yabancı ek (?fbclid=...) atılır. */
+function daGeriTemiz(s) { return /^[a-z0-9\-]+\.html(\?[a-z0-9=&\-]*)?(#[a-z0-9\-]*)?$/i.test(s || '') ? s : ''; }
+function daGeriEk() {
+  var d = location.pathname.split('/').pop() || 'index.html';
+  return '?geri=' + encodeURIComponent(daGeriTemiz(d + location.search + location.hash) || daGeriTemiz(d + location.hash) || d);
+}
+/* Bu tarayıcıda açık bir giriş var mı? Süresi biten giriş silinir; internet kesilince silinmez, ders sürerken sayfa kapanmaz.
+   Aynı soruyu sayfanın başındaki kısa betik de sorar (build.py GIRIS_BETIK), içerik bir an bile görünmesin diye. */
+function daGirisIzi() {
+  try { for (var i = 0; i < localStorage.length; i++) if (/^(da_ogr_token|sb-.*-auth-token)$/.test(localStorage.key(i))) return true; } catch (e) {}
+  return false;
+}
 function daDersKilidi() {
   if (document.getElementById('ana-kapi')) return;
   var dosya = location.pathname.split('/').pop() || '';
@@ -1306,12 +1384,26 @@ function daDersKilidi() {
     var o = null; try { o = localStorage.getItem('da_ogr_token') ? JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null') : null; } catch (e) {}
     return !o || !o.ders || o.ders === ders || daOrtakDers(ders) || daPersonelGibi();
   }
+  function kapali() {
+    if (!daAcik()) return ''; // yerel sınıf (6.51): hesap yoktur, dersler açıktır
+    if (!daGirisIzi()) return 'giris';
+    var ogr = ''; try { ogr = localStorage.getItem('da_ogr_token'); } catch (e) {}
+    return !ogr && DA.ben && DA.profil && DA.profil.durum !== 'aktif' ? 'onay' : '';
+  }
   function uygula() {
-    var k = document.getElementById('ders-kilit');
-    if (benimDersim()) { if (k) k.remove(); document.body.classList.remove('ders-kilitli'); return; }
-    if (k) return;
-    k = document.createElement('div'); k.id = 'ders-kilit'; k.className = 'ders-kilit';
-    k.innerHTML = ogtKapali ? '<div class="pkart"><h2>Bu ders senin kurumunun dersi değil</h2><p class="note">' + daHx(daDersKapaliYazi(ders)) + '</p>' +
+    var k = document.getElementById('ders-kilit'), neden = kapali();
+    document.documentElement.classList.toggle('giris-bekle', !!neden);
+    if (!neden && benimDersim()) { if (k) k.remove(); document.body.classList.remove('ders-kilitli'); return; }
+    if (k && k.dataset.neden === neden) return;
+    if (k) k.remove();
+    k = document.createElement('div'); k.id = 'ders-kilit'; k.className = 'ders-kilit'; k.dataset.neden = neden;
+    k.innerHTML = neden === 'giris' ? '<div class="pkart"><h2>Bu ders sayfası girişle açılır</h2>' +
+      '<p class="note">Öğrenciysen sınıf kodun ve PIN\'inle, öğretmensen e-postanla giriş yap. Girince bu sayfaya dönersin.</p>' +
+      '<p><a class="btn primary" href="' + daKok() + 'portfolyo.html' + daGeriEk() + '">Öğrenci girişi</a> <a class="btn" href="' + daKok() + 'giris.html' + daGeriEk() + '">Öğretmen girişi</a></p>' +
+      '<p><a href="' + daKok() + 'index.html">Ana sayfa</a></p></div>'
+      : neden ? '<div class="pkart"><h2>Hesabın henüz onaylanmadı</h2><p class="note">Zümre başkanın onaylayınca ders sayfaları açılır.</p>' +
+      '<p><a class="btn primary" href="' + daKok() + 'panel.html">Panel</a> <a class="btn" href="' + daKok() + 'index.html">Ana sayfa</a></p></div>'
+      : ogtKapali ? '<div class="pkart"><h2>Bu ders senin kurumunun dersi değil</h2><p class="note">' + daHx(daDersKapaliYazi(ders)) + '</p>' +
       '<p><a class="btn primary" href="' + daKok() + 'index.html">Ana sayfa</a> <a class="btn" href="' + daKok() + 'panel.html">Panel</a></p></div>'
       : '<div class="pkart"><h2>Bu ders senin dersin değil</h2>' +
       '<p class="note">Kendi dersini ana sayfada ya da portfolyonda bulabilirsin.</p>' +

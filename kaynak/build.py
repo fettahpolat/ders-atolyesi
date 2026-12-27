@@ -43,6 +43,23 @@ def standart_adres(ad, icerik):
     adres = SITE_KOK + ("" if ad == "index.html" else ad)
     return icerik.replace("</title>", f'</title>\n<link rel="canonical" href="{adres}">', 1)
 
+def _ders_araclari():
+    """js/site.js DA_DERS_ARAC: adından dersi anlaşılmayan ders sayfaları. Liste tek yerde durur."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "js", "site.js"), encoding="utf-8") as f:
+        blok = re.search(r"var DA_DERS_ARAC = \{(.*?)\};", f.read(), re.S).group(1)
+    return re.findall(r"'([a-z-]+)': '", blok)
+
+# Ders sayfası girişsiz açılırsa içerik bir an bile görünmesin (6.69). Kutuyu js/site.js daDersKilidi çizer.
+GIRIS_BETIK = ("<script>(function(){if(window.DA_YEREL)return;try{for(var i=0;i<localStorage.length;i++)"
+               "if(/^(da_ogr_token|sb-.*-auth-token)$/.test(localStorage.key(i)))return}catch(e){}"
+               "document.documentElement.classList.add('giris-bekle')})()</script>")
+
+def giris_kapisi(ad, icerik, araclar):
+    m = re.match(r"(?:ogrenci-|tahta-|atolye-|ek-)?([a-z]+)-\d+\.html$", ad)
+    if not (ad[:-5] in araclar or (m and (m.group(1) in COURSES or ad.startswith("ek-")))):
+        return icerik
+    return icerik.replace('<html lang="tr">', '<html lang="tr" data-giris="1">', 1).replace("</head>", GIRIS_BETIK + "\n</head>", 1)
+
 def slug(s):
     s = s.lower()
     for a, b in zip("çğıöşü", "cgiosu"): s = s.replace(a, b)
@@ -284,7 +301,7 @@ def build_course(key):
     <h2 id="ana-kapi-b">Bu dersin müfredatını görmek için giriş yap</h2>
     <p class="note" id="ana-kapi-m">Öğrenciysen sınıf kodun ve PIN'inle, öğretmensen e-postanla giriş yap.</p>
     <div class="ad-duzen" id="ana-kapi-d">
-      <a class="btn primary" href="portfolyo.html">Öğrenci girişi</a>
+      <a class="btn primary" href="portfolyo.html?geri={key}.html">Öğrenci girişi</a>
       <a class="btn" href="giris.html?geri={key}.html">Öğretmen girişi</a>
     </div>
   </section>
@@ -1955,7 +1972,7 @@ def build_yarismalarim():
 
 def build_program():
     """Ders programı: gün, kurum, saat, şube; yönetimde ekibin programı (js/program.js, SQL 56, 6.41)."""
-    return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram", not_html='<div id="dpr-zil"></div>')
+    return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram", not_html='<div id="dpr-zil"></div><div id="dpr-son"></div>')
 
 def build_toplanti():
     """Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, kararları (js/toplanti.js, SQL 58, 6.45)."""
@@ -2003,7 +2020,7 @@ def build_talepler():
 def build_polatcraft():
     """PolatCraft: sınıfça oynanan blok dünyası (js/pc-dunya.js üretim, js/pc-motor.js çizim, js/polatcraft.js oyun; SQL 65, 6.58)."""
     return _hesap_sayfa("PolatCraft", [("Oyunlar", "oyunlar.html"), ("PolatCraft", None)], "pc", "polatcraft.js", "initPolatcraft",
-                        ek_js='<script src="js/pc-dunya.js"></script><script src="js/pc-motor.js"></script><script src="js/pc-macera.js"></script><script src="js/hafta-konu.js"></script><script src="js/hafta-dizin.js"></script><script src="js/pc-gorev.js"></script>').replace("</head>", '<link rel="stylesheet" href="css/polatcraft.css">\n</head>', 1)
+                        ek_js='<script src="js/pc-dunya.js"></script><script src="js/pc-motor.js"></script><script src="js/pc-macera.js"></script><script src="js/pc-yasam.js"></script><script src="js/pc-carsi.js"></script><script src="js/pc-tus.js"></script><script src="js/hafta-konu.js"></script><script src="js/hafta-dizin.js"></script><script src="js/pc-gorev.js"></script>').replace("</head>", '<link rel="stylesheet" href="css/polatcraft.css">\n</head>', 1)
 
 def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html="", ek_js=""):
     body = f"""{header(0, crumbs)}
@@ -2962,12 +2979,13 @@ def build_dd_atolye(no):
 {FOOT}"""
     return page(ad, body, extra_head=search_meta(
         f"4. sınıf Dijital Dünya {no}. oturum atölyesi: " + ", ".join(b["b"] for b in d["oyun"]) +
-        ". Tarayıcıda çalışır, hesap gerekmez, yazılanlar kaydedilmez.")
+        ". Tarayıcıda çalışır, ayrı hesap gerekmez, yazılanlar kaydedilmez.")
         + "\n" + MAKINE_CSS + "\n" + OYUN12_CSS + YZ_CSS + DD_CSS, script='<script src="js/dd-atolye.js"></script>')
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     mbt.kur(globals())
+    araclar = _ders_araclari()
     files = {"index.html": build_index()}
     for key in COURSES:
         files[f"{key}.html"] = build_course(key)
@@ -3060,14 +3078,14 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
         c = files[name]
         for v in varliklar:
             c = re.sub(r'((?:href|src)="(?:\.\./)*' + re.escape(v) + r')"', lambda m: m.group(1) + "?v=" + surum(v) + '"', c)
-        files[name] = standart_adres(name, c)
+        files[name] = giris_kapisi(name, standart_adres(name, c), araclar)
     for name, content in files.items():
         os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:

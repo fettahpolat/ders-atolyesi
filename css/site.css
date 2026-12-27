@@ -1809,10 +1809,19 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .ogr-sure-uyari button{flex:none;min-height:44px;border:2px solid #b45309;border-radius:8px;background:#b45309;color:#fff;font:inherit;font-weight:700;padding:6px 14px;cursor:pointer}
 .ogr-sure-uyari button.osu-hayir{background:transparent;color:#78350f}
 .ogr-sure-uyari button:disabled{opacity:.55;cursor:default}
+/* Ders bitti perdesi (6.70): öğrencinin çalışmasını örter; ders zili kartının (9000) üstündedir */
+.ders-bitti{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:#0f1b2d;color:#fff;text-align:center;font-size:20px}
+.ders-bitti>div{max-width:520px;display:grid;justify-items:center;gap:14px}.ders-bitti b{font-size:clamp(34px,8vw,56px);line-height:1.1}.ders-bitti p{margin:0}
+.ders-bitti .btn{min-height:52px;font-size:18px;padding:10px 24px;background:#fff;color:#0f1b2d;border-color:#fff}
 .ogr-sure-uyari.oldu{background:#dcfce7;border-color:#16a34a;color:#14532d}
 .ders-kilit{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(248,247,244,.97)}
 .ders-kilit .pkart{max-width:460px;width:100%;text-align:center;background:#fff;border:1px solid #e5e2da;border-radius:16px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.ders-kilit .pkart .btn{display:inline-flex;align-items:center;min-height:44px}
 body.ders-kilitli{overflow:hidden}
+/* Girişsiz: ders içeriği hiç görünmez, çıktısı da boş çıkar (6.69). Sınıfı sayfanın başındaki kısa betik koyar. */
+html.giris-bekle body>*{visibility:hidden}
+html.giris-bekle .ders-bitti{visibility:visible}
+html.giris-bekle .ders-kilit{visibility:visible;background:var(--paper,#f8f7f4)}
 
 /* ---------- Konu sınavı (SQL 27, js/sinav.js): Kahoot gibi ---------- */
 .ks-giris{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:10px;

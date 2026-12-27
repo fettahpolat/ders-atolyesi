@@ -1,10 +1,11 @@
 // PolatCraft ev eşyası, tek başına dünyada (MIMARI 6.58). duman.js kullanır.
 // p: girişsiz sayfa · git(p, adres) · olmali(kosul, ad) · foto(p, ad). Eşyalar gerçek ışınla, oyuncunun yaptığı gibi konur ve kullanılır.
+const { gir0 } = require('./polatcraft-ortak.js');
 module.exports = async ({ p, git, olmali, foto }) => {
   p.setDefaultTimeout(20000);
-  await p.addInitScript(() => { window.DA_DENE = 1; if (origin !== 'null') { localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1, gor: [0, 0, 3, 3] })); for (let i = 0; i < 5; i++) if (!sessionStorage.pcsil) localStorage.removeItem('da_pc_yerel_' + i); sessionStorage.pcsil = 1; } });
+  await p.addInitScript(() => { window.DA_DENE = 1; if (origin !== 'null') { localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1, gor: [0, 0, 3, 3] })); for (let i = 0; i < 5; i++) if (!sessionStorage.pcsil) localStorage.removeItem('da_pc_yerel_' + i); if (!sessionStorage.pcsil) localStorage.setItem('da_pc_mac_y', '{"b":0}'); sessionStorage.pcsil = 1; } });
   const hazir = async () => { for (let i = 0; i < 250; i++) { if (await p.evaluate(() => window.DA_PC && DA_PC.hazir && DA_PC.M.eksik === 0).catch(() => false)) return true; await p.waitForTimeout(200); } return false; };
-  await git(p, 'polatcraft.html'); await p.click('[data-is=yerel][data-d="0"]'); olmali(await hazir(), 'polatcraft eşya: dünya açıldı');
+  await git(p, 'polatcraft.html'); await gir0(p); olmali(await hazir(), 'polatcraft eşya: dünya açıldı');
   // boş bir zemin: 40..56 x 40..52, üstü açık
   const Y = await p.evaluate(() => { DA_PC.saatSabit = 330; DA_PC.git({ x: 48.5, y: 70, z: 50.5, yon: 0, uc: true }); return 1; }) && await (async () => { await p.waitForTimeout(500); await hazir(); return p.evaluate(() => { let y = 0; for (let x = 38; x < 60; x++) for (let z = 36; z < 56; z++) y = Math.max(y, DA_PC.M.ur.yuzey(x, z)); const l = []; for (let x = 38; x < 60; x++) for (let z = 36; z < 56; z++) { l.push(x, y, z, 30); for (let k = 1; k < 9; k++) if (DA_PC.M.blok(x, y + k, z)) l.push(x, y + k, z, 0); } DA_PC.koy(l); return y + 1; }); })();
   // iş: oyuncuyu koyar, hedefe baktırır, eline alır, sağ (ya da sol) tıklar. Dönen: hedefteki blok
@@ -39,6 +40,6 @@ module.exports = async ({ p, git, olmali, foto }) => {
   await p.evaluate(Y => { DA_PC.koy([44, Y, 40, 113, 44, Y, 39, 16, 44, Y + 1, 39, 113, 44, Y, 38, 16, 44, Y + 1, 38, 16, 44, Y + 2, 38, 0]); DA_PC.git({ x: 44.5, y: Y, z: 42, yon: 0 }); DA_PC.tusVer('ileri', true); }, Y); await p.waitForTimeout(1100);
   olmali(await p.evaluate(Y => { DA_PC.tusVer('ileri', false); return DA_PC.P.y > Y + 1.9; }, Y), 'polatcraft: basamaktan yürüyerek çıkılıyor');
   // kapatıp açınca duruyor
-  await p.waitForTimeout(1700); await p.evaluate(() => DA_PC.cik()); await p.waitForTimeout(500); await p.click('[data-is=yerel][data-d="0"]'); await hazir(); olmali(await blok(48, Y, 45) === 109 && (await p.evaluate(Y => DA_PC.sandik('bak', [48, Y, 45], 0, 0, 0).then(r => r.ic.length), Y)) === 4, 'polatcraft: sandık ve içi çıkınca duruyor');
+  await p.waitForTimeout(1700); await p.evaluate(() => DA_PC.cik()); await p.waitForTimeout(500); await gir0(p); await hazir(); olmali(await blok(48, Y, 45) === 109 && (await p.evaluate(Y => DA_PC.sandik('bak', [48, Y, 45], 0, 0, 0).then(r => r.ic.length), Y)) === 4, 'polatcraft: sandık ve içi çıkınca duruyor');
   return { Y, hazir, is, blok };
 };

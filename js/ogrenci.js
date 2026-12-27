@@ -149,6 +149,7 @@
     };
     /* Süre dolunca site.js daOgrSureDoldu buraya ?sure=1 ile getirir */
     if (/[?&]kapandi=1/.test(location.search)) S.hata = 'Oturumun kapandı. Öğretmenin kapatmış olabilir. Devam etmek için yeniden giriş yap.';
+    if (/[?&]bitti=1/.test(location.search)) S.hata = 'Ders bitti, oturumun kapandı. Devam etmek istersen yeniden giriş yap.';
     if (/[?&]sure=1/.test(location.search)) S.hata = 'Oturum süren doldu. Devam etmek için yeniden giriş yap.';
 
     function kopyalaYazi(metin, etiket, cb) {
@@ -1570,8 +1571,10 @@
           if (r.error) throw r.error;
           /* Giriş anı: oturum 50 dakikayla başlar, öğrenci uyarıdan uzatabilir (site.js daOgrSureKur) */
           try { localStorage.setItem('da_ogr_bas', String(Date.now())); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
-          if (/[?&](sure|kapandi)=1/.test(location.search) && history.replaceState) history.replaceState(null, '', location.pathname);
+          var geri = daGeriTemiz(new URLSearchParams(location.search).get('geri')); // girişe bir ders sayfasından geldiyse oraya döner (6.69)
+          if (/[?&](sure|kapandi|bitti)=1/.test(location.search) && history.replaceState) history.replaceState(null, '', location.pathname);
           oturumuKaydet(r.data.token, r.data.profil);
+          if (geri && !/^(portfolyo|giris|panel)\.html/.test(geri)) { location.replace(geri); return; }
           if (typeof daOgrSureKur === 'function') daOgrSureKur();
           if (!S.oturumKod) S.oturumKod = (haftaKonu(r.data.profil) || {}).kod || '';
           return ortakGetir().then(function () { daOrtakBirlestir(S.profil, S.ort); ciz(); okunmamisGetir(); arkOkunmamis(); profilimGetir(); });
