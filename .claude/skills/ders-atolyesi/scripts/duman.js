@@ -5,8 +5,8 @@ const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 
 const ROLLER = {
   ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
   ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
-  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'scratch']],
-  baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
+  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'takimlar', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'scratch']],
+  baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'takimlar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
 };
 // Masaüstü teması (6.50): simgeler menüyle aynı bağlantılar, telefonda alt çubuk hiçbir düğmenin üstünü kalıcı kapatmaz.
 const tema = ([ekran, rol, y]) => {
@@ -17,11 +17,11 @@ const tema = ([ekran, rol, y]) => {
     const m = [...document.querySelectorAll('.masa-i a')].map(a => a.href), eksik = [...document.querySelectorAll('.yan-nav a.yan-oge')].filter(a => !/index\.html$/.test(a.href) && !m.includes(a.href));
     if (!m.length || eksik.length) h.push('ana sayfada simgesi olmayan menü: ' + eksik.map(a => a.textContent).join(', '));
   }
-  // Bilgisayarda logo en solda, menü düğmesi hemen sağında; telefonda düğme en başta (6.10).
-  const ac = document.querySelector('header.top .yan-ac'), logo = document.querySelector('header.top .brand');
+  // Bilgisayarda logo en solda, menü düğmesi sol kenarda çıkıntı; telefonda düğme üst çubuğun başında (6.10).
+  const ac = document.querySelector('.yan-ac'), logo = document.querySelector('header.top .brand');
   if (ac) {
     const a = ac.getBoundingClientRect(), l = logo.getBoundingClientRect();
-    if (ekran === 'masa' ? ac.previousElementSibling !== logo || !l.width || l.left > 30 || a.left < l.right || a.left > l.right + 20 : ac.previousElementSibling || a.left > 16) h.push('logo ile menü düğmesinin yeri yanlış');
+    if (ekran === 'masa' ? ac.closest('header') || !l.width || l.left > 30 || a.left !== 0 || a.width > 32 || a.top < 80 : !ac.closest('header.top') || ac.previousElementSibling || a.left > 16) h.push('logo ile menü düğmesinin yeri yanlış');
   }
   if (acik) {
     scrollTo(0, document.documentElement.scrollHeight);

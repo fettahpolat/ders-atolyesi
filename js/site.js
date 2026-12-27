@@ -130,7 +130,7 @@ var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: nul
    (yalnız şubenin kendi öğretmeni). Bu sekmede site öğrenci gibi görünür, hiçbir şey yazılmaz.
    Personel sayfası açılınca görünüm kendiliğinden biter. */
 var DA_GOR_ANAHTAR = 'da_gorunum';
-var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|yarisma-takvimi|program|toplanti|egitimler|okuldan|talepler)\.html$/;
+var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|takimlar|yarisma-takvimi|program|toplanti|egitimler|okuldan|talepler)\.html$/;
 function daGorunum() {
   try { var g = JSON.parse(sessionStorage.getItem(DA_GOR_ANAHTAR) || 'null'); return g && g.id ? g : null; } catch (e) { return null; }
 }
@@ -548,6 +548,7 @@ var DA_IKON = {
   egitim: 'M2 9l10-5 10 5-10 5zM6 11.200V16c3 2.600 9 2.600 12 0v-4.800M22 9v6',
   uygulama: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   toplanti: 'M3 4h18v11H3zM12 15v3M8 21l4-3 4 3M8 11l3-3 2 2 3-3',
+  takim: 'M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6.500 20a5.500 5.500 0 0 1 11 0M5 12a2.200 2.200 0 1 0 0-4.400A2.200 2.200 0 0 0 5 12zM1.500 19a4 4 0 0 1 4-4.500M19 12a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400zM22.500 19a4 4 0 0 0-4-4.500',
   kupa: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 3M16 6h4v1a4 4 0 0 1-4 3M12 13v4M8 20h8M10 17h4v3h-4z',
   denetim: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M8 11l2 2 4-4',
   /* Düğme ve başlık simgeleri (daSg): sitede emoji yerine hep bu çizgi simgeler kullanılır */
@@ -609,10 +610,11 @@ function daYanCiz() {
   function ogeler(liste) {
     return liste.map(function (x) {
       var aktif = aktifMi(x);
-      return '<a class="yan-oge' + (aktif ? ' on' : '') + '" href="' + kok + x.href + '"' + (x.id ? ' id="' + x.id + '"' : '') + '>' +
+      return '<a class="yan-oge' + (aktif ? ' on' : '') + (x.sec ? ' sec' : '') + (x.ayr ? ' yan-ayr' : '') + '"' + (aktif || x.sec ? ' aria-current="' + (aktif ? 'page' : 'true') + '"' : '') + ' href="' + kok + x.href + '"' + (x.id ? ' id="' + x.id + '"' : '') + '>' +
         daIkon(x.ik) + '<span>' + daHx(x.ad) + (x.ek ? '<small class="yan-ek">' + daHx(x.ek) + '</small>' : '') + '</span>' + (x.say ? '<em class="yan-say" hidden></em>' : '') + '</a>';
     }).join('');
   }
+  /* sec: Sınıflarım'da açık olan şube; işaretlenir ama sayfanın adı ve açık başlık ona göre değişmez */
   function aktifMi(x) { return x.esle ? x.esle.test(sayfa + location.search + location.hash) : sayfa === x.href.split(/[?#]/)[0]; }
   /* Açılır başlık (2026-12-24, 6.10): başlığa dokununca içindekiler açılır, bir anda tek başlık açık durur. Bulunulan sayfanın
      başlığı açık gelir. İçinde tek bağlantı kalan başlık yerine bağlantının kendisi çizilir. */
@@ -625,6 +627,9 @@ function daYanCiz() {
       '<span>' + daHx(baslik) + '</span><em class="yan-say yan-top" hidden></em><i class="yan-ok" aria-hidden="true">▾</i></button><div class="yan-ic"' + (acik ? '' : ' hidden') + '>' + ogeler(liste) + '</div></div>';
   }
   var dersOge = dersler.map(function (d) { return { href: d.href, ad: d.ad, ik: 'ders', esle: new RegExp('^(ogrenci-|tahta-)?' + d.kod + '(-yeni)?(-\\d+)?\\.html') }; });
+  /* Sınıflarım'da hangi şube ve bölüm açık (js/sinif.js bildirir; yoksa adresten) */
+  var sn = !/^sinif\.html/.test(sayfa) ? null : DA_YAN.sn || (function (u) { return { sube: u.get('sube') || '', sekme: u.get('sekme') || '' }; })(new URLSearchParams(location.search));
+  function snEs(f) { return { test: function () { return !!sn && f(sn); } }; }
   var h = '', kitapOge = { href: 'kitap.html', ad: 'Sıfırdan Zirveye', ek: 'Kitap', ik: 'defter', esle: /^kitap\.html/ };
   var oyunGrup = grup('Oyunlar', [{ href: 'oyunlar.html', ad: 'Oyun atölyesi', ik: 'oyun', esle: /^oyunlar\.html/ }, { href: 'polatcraft.html', ad: 'PolatCraft', ek: 'Sınıfça blok dünyası', ik: 'polatcraft', esle: /^polatcraft\.html/ }, { href: 'satranc.html', ad: 'Satranç', ik: 'satranc', esle: /^satranc\.html/ },
     { href: 'sifirdan-turnuvaya.html', ad: 'Sıfırdan Turnuvaya', ek: 'Robot yarışmasına hazırlık', ik: 'hedef', esle: /^sifirdan-turnuvaya\.html/ }, { href: 'kod-tuvali.html', ad: 'Kod Tuvali', ek: 'Sanal motor ve sensör', ik: 'blok', esle: /^kod-tuvali\.html/ }, { href: 'gorev-sahasi.html', ad: 'Görev Sahası', ek: 'Robot simülasyonu', ik: 'robot', esle: /^gorev-sahasi\.html/ }, { href: 'yagmur-ormani.html', ad: 'Yağmur Ormanı', ek: 'Dört rollü robot takımı', ik: 'agac', esle: /^yagmur-ormani\.html/ },
@@ -649,12 +654,21 @@ function daYanCiz() {
       '</div></div>' : '';
     var subeYetki = daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']);
     var ekipOge = { href: 'ekip.html', ad: 'Ekip mesajları', ik: 'ekip', id: 'yan-pm', say: 1, esle: /^ekip\.html/ }, istekOge = { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ };
-    var ogrOge = [{ href: 'ogrenciler.html', ad: 'Öğrenci listesi', ek: 'Yaşa ve sınıfa göre', ik: 'kisi', esle: /^ogrenciler\.html/ }, { href: 'yarismalar.html', ad: 'Yarışmalar', ek: 'Takımlar', ik: 'kupa', esle: /^yarismalar\.html/ }, { href: 'yarisma-takvimi.html', ad: 'Yarışma takvimi', ek: 'Son günler', ik: 'takvim', esle: /^yarisma-takvimi\.html/ }];
+    var ogrOge = [{ href: 'ogrenciler.html', ad: 'Öğrenci listesi', ek: 'Yaşa ve sınıfa göre', ik: 'kisi', esle: /^ogrenciler\.html/ }, { href: 'yarismalar.html', ad: 'Yarışmalar', ek: 'Bilgi ve katılma istekleri', ik: 'kupa', esle: /^yarismalar\.html/ }, { href: 'takimlar.html', ad: 'Takımlar', ek: 'Takım kur, öğrenci ekle', ik: 'takim', esle: /^takimlar\.html/ }, { href: 'yarisma-takvimi.html', ad: 'Yarışma takvimi', ek: 'Son günler', ik: 'takvim', esle: /^yarisma-takvimi\.html/ }];
     var egitimOge = { href: 'egitimler.html', ad: 'Ücretsiz eğitimler', ek: 'Öğretmenler için', ik: 'egitim', esle: /^egitimler\.html/ }; // 6.42
     var ekOge = { href: 'okuldan.html', ad: 'Ek etkinlikler', ek: 'Yapay zekâ, tasarım, kodlama', ik: 'etkinlik', esle: /^okuldan\.html/ }; // 6.46
     var subeOge = { href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }, raporOge = { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, mufOge = { href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ };
     // Yeni müfredat taslağı (robotik-yeni*.html, 6.43): yalnız zümre başkanı, "Müfredat" başlığı altında
     var yeniMuf = daYeniMufGorur() ? [{ href: 'robotik-yeni.html', ad: 'Yeni müfredat', ek: '3 seviye · taslak', ik: 'ders', esle: /^robotik-yeni/ }] : [];
+    /* Şubelerim (6.71): öğretmenin seçili kurumdaki şubeleri ve şubeyle ilgili bütün işler tek başlıkta */
+    var subeIs = !daHerhangi(P, ['sinif_yonet', 'yoklama_al', 'kazanim_gir']) ? [] : daSubelerim().map(function (s) {
+      return { href: 'sinif.html?sube=' + encodeURIComponent(s.id), ad: s.ad, ek: s.ek, ik: 'sinif', esle: snEs(function () { return false; }), sec: !!sn && sn.sube === s.id };
+    }).concat([
+      { href: 'sinif.html?sekme=ayar', ad: 'Şube ayarları', ek: 'Oturum, ders günü, sınıf kodu', ik: 'ayar', ayr: 1, esle: snEs(function (y) { return y.sekme === 'ayar'; }) },
+      { href: 'sinif.html?sekme=takvim', ad: 'Takvim planı', ek: 'Haftalar ve tatiller', ik: 'takvim', esle: snEs(function (y) { return y.sekme === 'takvim'; }) }],
+      daHerhangi(P, ['sinif_yonet']) ? [{ href: 'dersplan.html#dp-yeni', ad: 'Yeni şube aç', ek: 'İstek gönder, sonucunu gör', ik: 'arti', esle: /^dersplan\.html.*#dp-yeni$/ },
+        { href: 'dersplan.html#dp-al', ad: 'Şube al ya da bırak', ek: 'Boş şubeyi kendine al', ik: 'kurum', esle: /^dersplan\.html.*#dp-al$/ },
+        { href: 'dersplan.html#dp-sil', ad: 'Şube sil', ek: 'Arşive kaldırılır', ik: 'arsiv', esle: /^dersplan\.html.*#dp-sil$/ }] : [], subeYetki && !rol ? [subeOge] : []);
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: rol === 'zumre' ? /^panel\.html(?!.*bolum=idari-isler)/ : /^panel\.html/ }].concat(
           rol === 'zumre' && daHerhangi(P, ['zumre_gor', 'yetki_yonet']) ? [{ href: 'panel.html?bolum=idari-isler', ad: 'İdari işler', ek: 'Kayıt, grup, sınav', ik: 'odev', esle: /^panel\.html.*bolum=idari-isler/ }, { href: 'toplanti.html', ad: 'Toplantı akışı', ek: 'Şef, koordinatör, danışman', ik: 'toplanti', esle: /^toplanti\.html/ }] : [], [egitimOge])) +
@@ -673,11 +687,12 @@ function daYanCiz() {
       // Derslerim tek bağlantı: dersplan.html önce kurum, sonra ders/şube seçtirir, sonra dersin haftalık planı açılır.
       // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' }, { href: 'talepler.html', ad: 'Öğrenci talepleri', ek: 'Ortak proje, örnek dosya', ik: 'talep', say: 1, id: 'yan-talep' }]) + // 6.54
-        grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'ders', esle: /^dersplan\.html/ }, { href: 'program.html', ad: 'Ders programım', ek: 'Gün, saat, şube', ik: 'takvim', esle: /^program\.html/ }].concat(
+        grup('Şubelerim', subeIs, 'kurum') +
+        grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'ders', esle: /^dersplan\.html(?!.*#dp-)/ }, { href: 'program.html', ad: 'Ders programım', ek: 'Gün, saat, şube', ik: 'takvim', esle: /^program\.html/ }].concat(
           dersler.filter(function (d) { return daOrtakDers(d.kod); }).map(function (d) { return { href: d.href, ad: d.ad.split(':')[0], ek: 'Herkese açık ders', ik: 'ders', esle: new RegExp('^(ogrenci-|tahta-)?' + d.kod + '(-\\d+)?\\.html') }; }),
           daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [mufOge] : [], yeniMuf, [ekOge, egitimOge]), 'mufredat') +
-        grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: /^sinif\.html/ }].concat(ogrOge.slice(0, 1), [
-          { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' }, { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ }, raporOge], subeYetki && !rol ? [subeOge] : []), 'sinif') + grup('Yarışmalar', ogrOge.slice(1), 'kupa') +
+        grup('Sınıf', [{ href: 'sinif.html', ad: 'Sınıflarım', ik: 'sinif', esle: snEs(function (y) { return y.sekme !== 'ayar' && y.sekme !== 'takvim'; }) }].concat(ogrOge.slice(0, 1), [
+          { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' }, { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ }, raporOge]), 'sinif') + grup('Yarışmalar', ogrOge.slice(1), 'kupa') +
         grup('Uygulamalar', [{ href: 'scratch.html', ad: 'Scratch', ik: 'kod' }, kitapOge], 'uygulama') + oyunGrup +
         grup('İletişim', [{ href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ }, ekipOge, istekOge], 'yazis') + rolOge;
     }
@@ -716,9 +731,9 @@ function daYanCiz() {
     document.body.insertBefore(ort, yan.nextSibling);
     var top = document.querySelector('header.top');
     var ac = document.createElement('button'); ac.type = 'button'; ac.className = 'yan-ac'; ac.setAttribute('aria-controls', 'da-yan');
-    ac.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg><span>Menü</span>';
+    ac.innerHTML = '<svg class="yan-nokta" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg><svg class="yan-cev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>Menü</span>';
     ac.addEventListener('click', daYanAcKapa);
-    top.insertBefore(ac, top.firstChild); // yeri: daYanDurum
+    top.insertBefore(ac, top.firstChild); // bilgisayarda menünün kenarına taşınır: daYanDurum
     // Rolüm menüsü: dışarı tıklayınca ya da Esc ile kapanır
     document.addEventListener('click', function (e) {
       var rm = yan.querySelector('.yan-rol-menu');
@@ -760,11 +775,13 @@ function daYanCiz() {
     window.addEventListener('resize', daYanDurum);
     daYanDurum();
   }
+  var kay = yan.querySelector('.yan-nav'); kay = kay ? kay.scrollTop : 0; // yeniden çizilince menü başa sarmaz
   yan.innerHTML = '<a class="yan-marka" href="' + kok + 'index.html">' + (limg ? '<img src="' + daHx(limg.getAttribute('data-koyu') || limg.getAttribute('src')) + '" alt="">' : '') +
     '<span><b>Ders Atölyesi</b></span></a><nav class="yan-nav">' + (kim === 'ogretmen' ? daKurumYanHtml() : '') + h + '</nav>' + alt;
+  if (kay) yan.querySelector('.yan-nav').scrollTop = kay;
   daYanSay(DA_YAN.sayac);
   /* Masaüstü sırası menüyle aynı; başında tek bağlantı kalan başlık (Panel) sonrakiyle birleşir */
-  var sira = ['', 'Dersler', 'Derslerim', 'Çalışmalarım', 'Sınıf', 'Ders ve müfredat', 'Kurum ve kadro', 'Müfredat', 'Takip', 'Uygulamalar', 'Oyunlar', 'Yarışmalar', 'İletişim'];
+  var sira = ['', 'Dersler', 'Derslerim', 'Çalışmalarım', 'Sınıf', 'Şubelerim', 'Ders ve müfredat', 'Kurum ve kadro', 'Müfredat', 'Takip', 'Uygulamalar', 'Oyunlar', 'Yarışmalar', 'İletişim'];
   DA_YAN.model = DA_YAN.model.filter(function (g) { return !(g.ad === 'Oyunlar' && kim === 'ogretmen' && idari); })
     .sort(function (a, b) { return sira.indexOf(a.ad) - sira.indexOf(b.ad); });
   daPencere(kim); daMasaustu(kim, ozet); daYanTopla();
@@ -773,7 +790,7 @@ function daYanCiz() {
    Üst çubukta her sayfanın simgesi ve adı durur; ana sayfa, sol menünün aynı başlıklarını simge simge gösterir;
    telefonda altta en sık gidilen yerler durur. Üçü de menünün modelinden (DA_YAN.model) çizilir: menüye eklenen
    bağlantı masaüstünde kendiliğinden çıkar, yetkisi olmayana görünmez. */
-var DA_RENK = { '': '#0b4f8c', 'Ders ve müfredat': '#0b4f8c', 'Müfredat': '#0b4f8c', 'Derslerim': '#0b4f8c', 'Sınıf': '#0f766e', 'Çalışmalarım': '#0f766e',
+var DA_RENK = { '': '#0b4f8c', 'Ders ve müfredat': '#0b4f8c', 'Müfredat': '#0b4f8c', 'Derslerim': '#0b4f8c', 'Sınıf': '#0f766e', 'Şubelerim': '#4d6b1f', 'Çalışmalarım': '#0f766e',
   'Kurum ve kadro': '#0f766e', 'Yarışmalar': '#a35200', 'Takip': '#a35200', 'Uygulamalar': '#6a4c93', 'Oyunlar': '#a02c5a', 'İletişim': '#475569' };
 /* Menüde karşılığı olmayan sayfanın simgesi (ziyaretçi, giriş, lisanslar) */
 var DA_SAYFA_IK = { index: 'ev', giris: 'giris', portfolyo: 'giris', istek: 'istek', lisanslar: 'defter', oyunlar: 'oyun', satranc: 'satranc', polatcraft: 'polatcraft', 'gorev-sahasi': 'robot', 'kod-tuvali': 'blok', 'sifirdan-turnuvaya': 'hedef', 'yagmur-ormani': 'agac', klavye: 'klavye', scratch: 'kod', profil: 'kisi', talepler: 'talep' };
@@ -828,7 +845,7 @@ function daMasaustu(kim, ozet) {
   }).join('') + '</div>';
 }
 function kokYan() { return daKok(); }
-/* Menüyü aç/kapat (⋮): her sayfa menü kapalı başlar, seçim saklanmaz (2026-12-24). Geniş ekranda (901 px ve üstü)
+/* Menüyü aç/kapat (bilgisayarda menünün kenarındaki çıkıntı, telefonda ⋮): her sayfa menü kapalı başlar, seçim saklanmaz (2026-12-24). Geniş ekranda (901 px ve üstü)
    body.yan-kapali menüyü tamamen gizler, içerik boşalan yeri kullanır; telefonda body.yan-acik menüyü üste açar. */
 function daYanDar() { return window.matchMedia('(max-width:900px)').matches; }
 function daYanMobilKapat() { document.body.classList.remove('yan-acik'); daYanDurum(); }
@@ -842,10 +859,11 @@ function daYanAcKapa() {
   daYanRolKapat(); daYanDurum();
 }
 function daYanDurum() {
-  var ac = document.querySelector('header.top .yan-ac'); if (!ac) return;
-  /* Bilgisayarda logo en solda, düğme sağında; telefonda düğme başta. Klavye sırası da görünen sıra olsun diye yer HTML'de değişir. */
-  var top = ac.parentNode, once = daYanDar() ? null : top.querySelector('.brand');
-  if (ac.previousElementSibling !== once) top.insertBefore(ac, once ? once.nextSibling : top.firstChild);
+  var ac = document.querySelector('.yan-ac'), top = document.querySelector('header.top'); if (!ac) return;
+  /* Bilgisayarda sol menünün kenarında çıkıntı (menünün hemen ardında), telefon ve tablette üst çubuğun başında ⋮. Klavye sırası da
+     görünen sıra olsun diye yer HTML'de değişir. */
+  if (daYanDar()) { if (top.firstChild !== ac) top.insertBefore(ac, top.firstChild); }
+  else { var ort = document.querySelector('.yan-ort'); if (ort.nextSibling !== ac) ort.after(ac); }
   var acik = daYanDar() ? document.body.classList.contains('yan-acik') : !document.body.classList.contains('yan-kapali');
   var ad = acik ? 'Menüyü kapat' : 'Menüyü aç';
   ac.setAttribute('aria-expanded', acik ? 'true' : 'false'); ac.setAttribute('aria-label', ad); ac.title = ad;
@@ -939,6 +957,35 @@ function daRollerGetir() {
     if (eski !== JSON.stringify(liste)) daYanCiz();
   }).catch(function () {});
 }
+/* Sol menünün "Şubelerim" başlığı (6.71): öğretmenin şubeleri. localStorage 'da_yan_sube' = {kisi, t, l: [{id, ad, ders, gun, kurum_id}]};
+   menü saklanandan çizilir, 5 dakikadan eskiyse ya da `yeni` istenirse veritabanından tazelenir. Yalnız seçili kurumun şubeleri görünür (6.35). */
+function daSubelerimOku() {
+  try { var c = JSON.parse(localStorage.getItem('da_yan_sube') || 'null'); return c && DA.profil && c.kisi === DA.profil.id ? c : null; } catch (e) { return null; }
+}
+function daSubelerim() {
+  var c = daSubelerimOku(), K = DA_YAN.kurum; if (!c || !K) return [];
+  return c.l.filter(function (s) { return !K.id || s.kurum_id === K.id; }).map(function (s) {
+    var k = K.cok && !K.id && K.liste.find(function (x) { return x.id === s.kurum_id; });
+    return { id: s.id, ad: s.ad, ek: [s.ders, s.ad.indexOf(DA_GUN[s.gun]) < 0 ? DA_GUN[s.gun] : '', k ? k.ad : ''].filter(Boolean).join(' · ') };
+  });
+}
+function daSubelerimGetir(yeni) {
+  var p = DA.profil;
+  if (!p || p.durum !== 'aktif' || daGorunumAktif() || !daYanUygun() || !daHerhangi(p, ['sinif_yonet', 'yoklama_al', 'kazanim_gir']) || (p._rol && p._rol !== 'ogretmen')) return;
+  return Promise.all([daSupa(), daKurumGetir(p)]).then(function (a) {
+    var c = daSubelerimOku(), sb = a[0], ilk = !DA_YAN.kurum; DA_YAN.kurum = a[1];
+    if (c && ilk) daYanCiz();
+    if (c && !yeni && Date.now() - c.t < 3e5 && !/^(sinif|dersplan)\.html/.test(location.pathname.split('/').pop())) return;
+    return Promise.all([sb.from('subeler').select('id, ad, ders_id, kurum_id, ders_gunu').eq('ogretmen_id', p.id).order('ad'), sb.from('dersler').select('id, ad')]).then(function (r) {
+      if (r[0].error) return;
+      var D = {}; (r[1].data || []).forEach(function (d) { D[d.id] = d.ad; });
+      var l = (r[0].data || []).map(function (s) { return { id: s.id, ad: s.ad, ders: D[s.ders_id] || '', gun: s.ders_gunu || 0, kurum_id: s.kurum_id }; })
+        .sort(function (x, y) { return (x.gun || 9) - (y.gun || 9) || x.ad.localeCompare(y.ad, 'tr', { numeric: true }); });
+      try { localStorage.setItem('da_yan_sube', JSON.stringify({ kisi: p.id, t: Date.now(), l: l })); } catch (e) {}
+      if (!c || JSON.stringify(c.l) !== JSON.stringify(l)) daYanCiz();
+    });
+  }).catch(function () {});
+}
 function daYanSay(n) {
   DA_YAN.sayac = n || 0;
   var e = document.querySelector('#yan-msj .yan-say');
@@ -1001,7 +1048,7 @@ var DA_ZIL_ISTEK = [
   { kod: 'sube', rpc: 'sube_istek_sayi', n: 0, ad: 'Şube isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.sube-istekleri#zumre' }, // 70
   { kod: 'yarisma', n: 0, ad: 'Yaklaşan yarışma', alt: 'Son başvuru günü yakın', dis: 1, bag: 'yarisma-takvimi.html' }, // 6.37, daYarismaZil
   { kod: 'yaristek', rpc: 'ogt_yarisma_istek_sayi', n: 0, ad: 'Yarışmaya katılma isteği', alt: 'Öğrencilerin yanıt bekliyor', dis: 1, bag: 'yarismalar.html#istekler' }, // 6.52
-  { kod: 'yardavet', rpc: 'ogt_yarisma_davet_sayi', n: 0, ad: 'Yarışma davetine yanıt', alt: 'Öğrencilerin yanıtladı', dis: 1, bag: 'yarismalar.html' } // 6.66
+  { kod: 'yardavet', rpc: 'ogt_yarisma_davet_sayi', n: 0, ad: 'Yarışma davetine yanıt', alt: 'Öğrencilerin yanıtladı', dis: 1, bag: 'takimlar.html' } // 6.66
 ];
 /* Yaklaşan yarışmalar (6.37): günde bir kez katalog ve kişinin takip/gizle seçimi okunur, sonuç localStorage 'da_yr_zil' =
    {gun, kisi, l: [{k, ad, olay, t}], gor: ['kod|gün']} içinde durur. Takvimi açınca görülmüş sayılır, sayı düşer. */
@@ -1499,8 +1546,8 @@ function initTeacherBar() {
     DA.ben = r.ben; DA.gercek = r.profil; DA.profil = daRolProfil(r.profil); DA.hazir = true;
     if (!DA.ben) daGorunumBitir();
     DA.t = daOgretmenMi() && !daGorunumAktif();
-    try { if (DA.ben) localStorage.setItem('da_yan_ogt', '1'); else { localStorage.removeItem('da_yan_ogt'); localStorage.removeItem('da_yan_ders'); } } catch (e) {}
-    daYanCiz(); daYanSayGetir(); daZilZamanla(); daRollerGetir(); daKurumBaslat();
+    try { if (DA.ben) localStorage.setItem('da_yan_ogt', '1'); else { localStorage.removeItem('da_yan_ogt'); localStorage.removeItem('da_yan_ders'); localStorage.removeItem('da_yan_sube'); } } catch (e) {}
+    daYanCiz(); daYanSayGetir(); daZilZamanla(); daRollerGetir(); daKurumBaslat(); daSubelerimGetir();
     paintTeacher(); paintStudentBar(); daGorunumSerit();
     document.dispatchEvent(new CustomEvent('dahazir'));
     daCanliYukle(); daDersZiliYukle();
@@ -1508,8 +1555,8 @@ function initTeacherBar() {
 }
 
 /* ---------- Öğretmenin kurumu (50, docs/MIMARI.md 6.35) ----------
-   Öğretmen ekranında tek kurum seçici sol menünün başındadır; Panel, Derslerim, Müfredat, Sınıflarım, Ödev ve Raporlar
-   seçili kuruma uyar. Öğrenci talepleri (6.54) de seçili kuruma uyar; mesajlar ve öbür bildirimler hep bütün kurumlardan gelir. Kurumları öğretmen kendi işaretler, zümre
+   Öğretmen ekranında tek kurum seçici sol menünün başındadır; Panel, Derslerim, Müfredat, Sınıflarım, Ödev, Raporlar ve
+   şube seçtiren her yer (canlı ders, kura, oyun verme, PolatCraft, çalışma kâğıtları, yarışma) seçili kuruma uyar. Öğrenci talepleri (6.54) de seçili kuruma uyar; mesajlar ve öbür bildirimler hep bütün kurumlardan gelir. Kurumları öğretmen kendi işaretler, zümre
    başkanı onaylar (kurumlarimi_sec). Seçim yalnız ekranı süzer; asıl izinler veritabanındadır.
    localStorage 'da_kurum_ogt' = {kisi, id, gun}: elle seçilen kurum o gün geçerlidir ('' = bütün kurumlar). Yeni günde önce
    o gün dersi olan kurum, yoksa son seçilen açılır. 50 canlı değilse seçici çıkmaz, sayfalar eskisi gibi çalışır. */
@@ -1551,12 +1598,17 @@ function daKurumGetir(p) {
   }, function () { return { hepsi: [], liste: [], id: '', cok: false, yok: true }; });
   return DA_KURUM.hazir;
 }
-/* Şubeleri seçili kuruma indirir. istek: adresteki şube (bildirimden, takvimden gelen bağlantı) başka kurumdaysa seçim o kuruma geçer. */
+/* Şubeleri seçili kuruma indirir. Şube seçtiren her yer bundan geçer (6.35). Sunucu işlevinden gelen satırda kurum_id yoksa
+   kurumun adından bulunur (kurum adı tektir). istek: adresteki şube (bildirimden, takvimden gelen bağlantı) başka kurumdaysa seçim o kuruma geçer. */
 function daKurumSuz(K, p, subeler, istek) {
-  var s = istek && K.id && subeler.find(function (x) { return x.id === istek; });
+  if (!K.id) return subeler;
+  subeler.forEach(function (x) { if (x.kurum_id === undefined && x.kurum) x.kurum_id = (K.liste.find(function (k) { return k.ad === x.kurum; }) || {}).id || null; });
+  var s = istek && subeler.find(function (x) { return x.id === istek; });
   if (s && s.kurum_id && s.kurum_id !== K.id) { daKurumYaz(p.id, s.kurum_id); K.id = s.kurum_id; daYanCiz(); daKurumSerit(); }
-  return K.id ? subeler.filter(function (x) { return x.kurum_id === K.id; }) : subeler;
+  return subeler.filter(function (x) { return x.kurum_id === K.id; });
 }
+/* Liste seçili kurum yüzünden boşsa ekrana yazılan düz metin; kurum seçili değilse '' */
+function daKurumBosYazi(K) { return K && K.id ? daKurumAd(K) + ' kurumunda şuben yok. Başka kurumunu sol menüden seçebilirsin.' : ''; }
 /* Onay bekleyen kurumların adları (öğretmene "seç" yerine "bekliyor" denir) */
 function daKurumBekleyen(K) { return ((K || {}).hepsi || []).filter(function (k) { return k.istek === 'beklemede'; }).map(function (k) { return k.ad; }).join(', '); }
 function daKurumAd(K) { var k = K && K.liste.find(function (x) { return x.id === K.id; }); return k ? k.ad : ''; }
@@ -1580,7 +1632,7 @@ function daKurumYanHtml() {
 /* Menü kapalıyken de hangi kurumda olduğu görünsün: kuruma uyan sayfalarda üst çubuğun altında ince satır */
 function daKurumSerit() {
   var K = DA_KURUM.k, e = document.getElementById('da-kurum-serit'), top = document.querySelector('header.top');
-  var var1 = K && K.cok && top && daKurumRolu(DA.profil) && /^(panel|sinif|odevler|dersplan|rapor|mufredat|talepler|index)?(\.html)?$/.test(location.pathname.split('/').pop());
+  var var1 = K && K.cok && top && daKurumRolu(DA.profil) && !daTahtaKodu() && /^(panel|sinif|odevler|dersplan|rapor|mufredat|talepler|oyunlar|polatcraft|ders|yarismalar|takimlar|yarisma-takvimi|index)?(\.html)?$/.test(location.pathname.split('/').pop());
   if (!var1) { if (e) e.parentNode.removeChild(e); return; }
   if (!e) { e = document.createElement('div'); e.id = 'da-kurum-serit'; e.className = 'kurum-serit'; top.parentNode.insertBefore(e, top.nextSibling); }
   e.innerHTML = '<span>Kurum: <b>' + daHx(daKurumAd(K) || 'Tüm kurumlarım') + '</b></span> <button type="button" data-kurum-ac="1">Değiştir</button>';
@@ -2332,6 +2384,9 @@ function initTools() {
     nav.insertBefore(b, document.getElementById('fs')); return b;
   }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  /* Canlı derse (js/canli.js, 6.47) açılan kapı: kalem ve kuranın o anki hâli, değişince dinle(ne). ders: süren dersin şubesi */
+  var TA = window.DA_TAHTA = { kalem: null, kura: function () { return kuraHali(); }, ders: '', dinle: null };
+  function tahtaDe(ne) { if (TA.dinle) TA.dinle(ne); }
 
   /* --- ses --- */
   var actx = null;
@@ -2419,6 +2474,17 @@ function initTools() {
   kin.value = store('kura-n') || 20;
   /* K: isim modu verisi. K.liste = [{id, ad}] (kuraya girenler), K.mevcut = aktif ogrenci sayisi */
   var K = { yuklendi: false, yukleniyor: false, subeler: [], sube: null, liste: null, mevcut: 0, kaynak: '' };
+  /* Kutuda duran: goster = ekrandaki ad ya da numara, cek = çekilişin anı (0: çekilmedi), liste = dönerken de sonuncuyu içeren çekilenler */
+  var kson = { goster: null, cek: 0, liste: null };
+  function kBaskaSube() { return !!(TA.ders && K.liste && K.sube !== TA.ders); }
+  /* Öğrencilerin ekranına giden hâl; kapalıysa null. Ad gitmez, kimlik gider: adı sunucu dersin şubesinden bulur. */
+  function kuraHali() {
+    if (kp.hidden || K.yukleniyor || kBaskaSube()) return null;
+    var d = kson.liste || drawn(), h = { goster: kson.goster, cek: kson.cek, gecen: kson.cek ? Date.now() - kson.cek : 0 };
+    if (K.liste) { h.havuz = K.liste.map(function (x) { return x.id; }); h.cekilen = d.filter(function (x) { return kAd(x); }); }
+    else { h.n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)); h.cekilen = d; }
+    return h;
+  }
   function dkey() { return K.liste ? 'kura-d-' + K.sube : 'kura-d'; }
   function drawn() { try { return JSON.parse(sessionStorage.getItem(dkey()) || '[]'); } catch (e) { return []; } }
   function setDrawn(a) { try { sessionStorage.setItem(dkey(), JSON.stringify(a)); } catch (e) {} }
@@ -2445,11 +2511,12 @@ function initTools() {
     kin.readOnly = isim;
     kin.parentNode.classList.toggle('kilitli', isim);
     if (isim) kin.value = K.mevcut;
-    kbilgi.hidden = !K.kaynak; kbilgi.textContent = K.kaynak;
+    var not = kBaskaSube() ? 'Süren ders başka şubede; bu kura öğrencilerin ekranında görünmez.' : K.kaynak;
+    kbilgi.hidden = !not; kbilgi.textContent = not;
     ksube.hidden = K.subeler.length < 2;
-    knum.textContent = '?'; knum.classList.remove('kad', 'kcikti');
-    paintK();
+    kSifir(); paintK(); tahtaDe('kura');
   }
+  function kSifir() { knum.textContent = '?'; knum.classList.remove('kad', 'kcikti'); kson = { goster: null, cek: 0, liste: null }; }
   function bugun() {
     try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' }); }
     catch (e) { var t = new Date(); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
@@ -2493,20 +2560,23 @@ function initTools() {
     });
   }
   function kYukle() {
+    if (K.yuklendi && !spinning && TA.ders && K.sube !== TA.ders) K.yuklendi = false; // ders süren şube, önceden açılan kuradan önde gelir
     if (K.yuklendi || K.yukleniyor) return Promise.resolve();
     if (!DA.hazir || !DA.ben || !daAcik()) return Promise.resolve();
     K.yukleniyor = true;
-    var sb, P = DA.profil || {}, istek = new URLSearchParams(location.search).get('sube');
+    var sb, P = DA.profil || {}, istek = TA.ders || new URLSearchParams(location.search).get('sube');
     var onceki = ''; try { onceki = sessionStorage.getItem('kura-sube') || ''; } catch (e) {}
     return daSupa().then(function (s) {
       sb = s;
       return Promise.all([
-        sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id').eq('ogretmen_id', P.id || DA.ben.id).order('ad'),
+        sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id, kurum_id').eq('ogretmen_id', P.id || DA.ben.id).order('ad'),
         sayfaKodu() ? sb.from('oturumlar').select('id, ders_id').eq('kod', sayfaKodu()).maybeSingle() : Promise.resolve({ data: null }),
-        istek ? sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id').eq('id', istek).maybeSingle() : Promise.resolve({ data: null })
+        istek ? sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id').eq('id', istek).maybeSingle() : Promise.resolve({ data: null }),
+        daKurumGetir(P)
       ]);
     }).then(function (a) {
-      var l = a[0].data || [], ot = a[1].data, tek = a[2].data;
+      var hepsi = a[0].data || [], l = daKurumSuz(a[3], P, hepsi, TA.ders ? '' : istek), ot = a[1].data, tek = a[2].data; // yalnız seçili kurumun şubeleri (6.35); süren dersin şubesi seçili kurumu değiştirmez
+      if (!l.length && hepsi.length && !tek) K.kaynak = daKurumAd(a[3]) + ' kurumunda şuben yok; numara kurası çekiliyor. Kurumu ana sayfada sol menüden değiştirebilirsin.';
       if (ot) { var ayni = l.filter(function (x) { return x.ders_id === ot.ders_id; }); if (ayni.length) l = ayni; }
       if (tek && !l.some(function (x) { return x.id === tek.id; })) l.unshift(tek);
       K.subeler = l;
@@ -2530,10 +2600,12 @@ function initTools() {
   document.addEventListener('dahazir', function () { if (!kp.hidden) kYukle(); });
   var kb = tbtn('Kura', 'Kura çek');
   kb.onclick = function () { kp.hidden = !kp.hidden; paintK(); if (!kp.hidden) kYukle(); };
+  /* Kutu nereden kapanırsa kapansın (✕, dışına basma, Esc, oturumun kapanması) öğrencide de kapanır */
+  new MutationObserver(function () { tahtaDe('kura'); }).observe(kp, { attributes: true, attributeFilter: ['hidden'] });
   kin.onchange = function () {
     if (K.liste) return;
     var n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)); kin.value = n; store('kura-n', n);
-    setDrawn([]); knum.textContent = '?'; paintK();
+    setDrawn([]); kSifir(); paintK(); tahtaDe('kura');
   };
   /* kucuk konfeti: renkli parcalar kutunun ustunden dagilir */
   function konfeti() {
@@ -2561,7 +2633,7 @@ function initTools() {
     if (e.target === kp) { kp.hidden = true; return; }
     var b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('tx')) { kp.hidden = true; return; }
-    if (b.classList.contains('kreset')) { setDrawn([]); knum.textContent = '?'; knum.classList.remove('kad', 'kcikti'); paintK(); return; }
+    if (b.classList.contains('kreset')) { if (spinning) return; setDrawn([]); kSifir(); paintK(); tahtaDe('kura'); return; }
     if (!b.classList.contains('kdraw') || spinning) return;
     var d = drawn(), pool = [], hepsi, goster, k;
     if (K.liste) {
@@ -2583,6 +2655,7 @@ function initTools() {
     }
     var pick = pool[rast(pool.length)], adim = 0, son = K.liste ? 22 : 12;
     if (!d.length) store(sonKey, String(pick));
+    kson = { goster: pick, cek: Date.now(), liste: d.concat([pick]) }; tahtaDe('kura'); // öğrencide de aynı anda dönsün
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (er) {}
     spinning = true; knum.classList.toggle('kad', !!K.liste); knum.classList.remove('kcikti'); knum.classList.add('spin');
     (function don() {
@@ -2595,12 +2668,12 @@ function initTools() {
       }
       knum.textContent = goster(pick); knum.classList.remove('spin');
       if (K.liste) { knum.classList.add('kcikti'); konfeti(); beep(1); }
-      d.push(pick); setDrawn(d); paintK(); spinning = false;
+      d.push(pick); setDrawn(d); kson.liste = null; paintK(); spinning = false;
     })();
   });
 
   /* --- kalem: js/kalem.js + css/kalem.css (MIMARI 6.4.2) ---
-     Yalnız personele yüklenir (personelAraclari); öğrenciye dosya hiç inmez. */
+     Yalnız personele yüklenir (personelAraclari). Öğrencinin ders ekranına yalnız çizimi göstermek için iner (js/canli.js). */
   var kalem = null, kalemSoz = null, pb = tbtn('✎ Kalem', 'Kalemle çiz, yaz, şekil ekle');
   function kalemYukle() {
     if (kalemSoz) return kalemSoz;
@@ -2610,7 +2683,7 @@ function initTools() {
       var st = document.createElement('link'); st.rel = 'stylesheet'; st.href = kaynak.replace('js/site.js', 'css/kalem.css');
       document.head.appendChild(st);
       var el = document.createElement('script'); el.src = kaynak.replace('js/site.js', 'js/kalem.js');
-      el.onload = function () { kalem = window.daKalemKur({ stage: stage, durum: function (on) { pb.classList.toggle('run', on); } }); ok(kalem); };
+      el.onload = function () { kalem = window.daKalemKur({ stage: stage, durum: function (on) { pb.classList.toggle('run', on); }, degisti: function () { tahtaDe('kalem'); } }); TA.kalem = kalem; ok(kalem); };
       el.onerror = function () { kalemSoz = null; el.remove(); st.remove(); no(new Error('Kalem yüklenemedi')); };
       document.head.appendChild(el);
     });

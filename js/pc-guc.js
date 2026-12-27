@@ -1,4 +1,4 @@
-/* Ders Atölyesi · PolatCraft: seviye, güç masası, iksirler ve sınıfça uyuma (docs/MIMARI.md 6.58.5; SQL 77)
+/* Ders Atölyesi · PolatCraft: seviye, güç masası, iksirler ve sınıfça uyuma (docs/MIMARI.md 6.58.5; SQL 78)
    PCGuc(A): oyunun içinde kurulur (js/polatcraft.js). Kurallar PCKural'dadır (seviye, GUC, GUCLU, IKSIR).
    - Deneyim yalnız artar; seviye not değildir, başkası görmez, sıralama yoktur. Her seviye bir güç puanı verir, puan güç masasında harcanır.
    - Güç, eşyanın türünde kalır: eşya eskiyip kırılsa da yenisi güçlü olur.

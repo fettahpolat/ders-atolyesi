@@ -10,21 +10,26 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Türkçe arama**: `'Işık'.toLocaleLowerCase('tr')` "ışık" verir; "isik" ya da "işık" yazan bulamaz. Aramada harf farkını gözetme (`js/sinif.js` `araDuz`).
 - **Yazdırma**: `window.print()` bütün sayfayı basar. Basılacak kısım gövdenin sonuna kopyalanır, kalanı baskıda gizlenir (`js/sinif.js` `kartYazdir`, `.kart-bas`). `css/site.css` genelde A4 yatay basar; dikey için adlandırılmış `@page` kullan.
 - **Önizleme kilidi**: başka rolü önizlerken düğmeler kapanır. Yalnız gezinme yapan yeni düğme `onizKilit` istisnasına eklenir (`js/sinif.js`).
-- **Açılır menü** `position:fixed` ile konumlanır; sol menünün altına girmesin diye `menuKonumla` kullanılır.
+- **Açılır menü** `position:fixed` ile konumlanır; sol menünün ve sol kenardaki menü çıkıntısının (`.yan-ac`, 26 px, z 41) altına girmesin; pencere z-index'i 45 ve üstü olur.
 - **Kayıt, grup, devam, sınav sayısı** başka sayfada gerekiyorsa `js/idari.js` `daIdariOzet` kullanılır; hesap yeniden yazılmaz. Öğretmenlerin çoğunun site hesabı yoktur: `idari_gruplar` bütün zümreyi, `subeler` yalnız siteyi kullananları gösterir. Ekranda hangisi olduğu yazılır.
 - **Panelden eklenen ders** (`ozel…`) `DA_DERS_KURUM`'da yoktur, türü yalnız veritabanındadır. Ders listeleyen yeni yerde `daDersAcik` kullan ve listeyi `daKurumGetir` bittikten sonra çiz; denemeye bu dersi de ekle (`kisiler.sql`'de yoktur).
+- **“Kaydedildi” ile “bitti” ayrı şeydir**: takımın içinden yazılan öğrenci kaydediliyor ama takıma girmek için ikinci düğme gerekiyordu; öğretmen işi bitti sandı (6.66). Bir amaç için açılan form işi sonuna kadar yapsın; kalan adım varsa ekranda dursun.
+- `position:sticky` bir ızgara (`display:grid`) öğesinde kendi hücresinden çıkamaz; altta duracak çubuk ızgaranın dışına konur.
 - **Boş durum**: onay bekleyen kişiye "kurumunu seç" denmesi gibi yanlış yönlendirmeler çıkıyor. "Yok", "bekliyor" ve "yetkin yok" durumlarını ayrı yaz.
 - **Yarışma kataloğunu tararken**: yılı sayfadan doğrula (düzenleyen eski sezonun sayfasını yayında tutar), adı kısaltılmış yarışmayı da ara (Fettah'ın "root"u Rokodemi'nin ROOT turnuvasıydı). Final kaydı gibi yalnız geçenleri ilgilendiren günü `son` değil `tes` yaz.
 - **Yarışma kataloğuna satır** eklenince öğrenciler de görür: `js/yarisma-cocuk.js`'e çocuk diliyle anlatımı yaz. Düzenleyenin sayfasında olmayanı (ödül, dil, ücret) kesin gibi yazma.
 - **Öğrenci okumayan yeni personel sayfası**: `yrTemel(...).basla(is, true)` girişi, onay durumunu ve mesajı hazır verir (`js/egitim.js` örnek).
 
 - **iframe içinde `#n`**: `cerceve.contentWindow.location.replace('#3')` adresi dış sayfaya göre çözer ve çerçeveyi yanlış sayfaya götürür. Tam adres yaz.
+- **Slaytın üstüne konan şey başka ekranda kayar**: slayt yazıları ekran ölçüsüyle (vh/vw, `--olcek`) dizilir. Yeri ekrandan ekrana taşınacaksa çerçeveyi kaynağın ölçüsünde açıp `transform: scale` ile küçült (`js/canli.js` `cizim`).
+- SQL'de `least(10000, null)` 10000 döner: sınırlamadan önce `coalesce` yaz.
 - **Genel sınıf adı** (`.kapak h1` gibi) başka sayfanın aynı adlı öğesine sızar. Yeni stilde bileşen adıyla sınırla.
 
 - **Saate bağlı iş** (zil, süre): bilgisayarın saati ve saat dilimi yanlış olabilir (Fettah, 2026-12-27). Anı sunucudan zaman damgası olarak al, `simdi` ile farkı ekle; saat açıkken
   değişirse `Date` ile `performance.now` ayrışır (`js/ders-zili.js` `saatKaydi`). Gizli sekmede `setInterval` dakikada bire düşer, Worker düşmez.
 - **Ses**: sayfaya dokunulmadan `AudioContext.resume()` hiç dönmez, dokununca geç çalar; izin yoksa çalmayı dene deme (`cal`).
 - `daAcik()` false iken (yerel sınıf, 6.51) de sayfa kırılmamalı. Menü rolü eklenince `DA_DOK`, `daMasaustu` ve `daYanCiz` birlikte bakılır; eksik kalan rol menüyü durdurur.
+- **Menü bağlantısı `?` ya da `#` taşıyorsa** `esle` ile hangi durumda seçili olduğunu yaz, yoksa iki satır birden seçili görünür (Sınıflarım ile Şube ayarları, 6.71). Sayfa adres değiştirmeden bölüm değiştiriyorsa `DA_YAN.sn` gibi bir durumla bildirir ve `daYanCiz()` çağırır.
 - Öğretmen dersi üç yerde arar: sol menü, panel (Dersler) ve Derslerim (`dersplan.html`). Sonuncusu yalnız şubesi olan dersi listeler; yeni ders açınca üçüne de öğretmen rolüyle bak.
 - **Blockly blok listesi** değişince (`updateToolbox`) genişliği değişir, `ws.scroll(16, 8)` ilk bloğu listenin altında bırakır. Kaydırmayı ekrandaki konumdan hesapla (`js/tuval.js` `hizala`).
 

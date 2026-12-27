@@ -108,8 +108,9 @@ function initDers() {
       ((!r.error && r.data && r.data.kagitlar) || []).forEach(function (x) { var e = kok.querySelector('[data-etk="' + x.kagit + '"]'); if (e) { e.textContent = yaz(x); e.className = 'v'; } });
     }, function () {});
     if (!kim.ogt) return;
-    sb.from('subeler').select('id, ad').eq('ders_id', D.id).order('ad').then(function (r) {
-      var l = (!r.error && r.data) || [], e = document.getElementById('dr-etk'); if (!l.length) return;
+    Promise.all([sb.from('subeler').select('id, ad, kurum_id').eq('ders_id', D.id).order('ad'), daKurumGetir(DA.profil)]).then(function (a) {
+      var r = a[0], hepsi = (!r.error && r.data) || [], l = daKurumSuz(a[1], DA.profil, hepsi, sube), e = document.getElementById('dr-etk'); if (!hepsi.length) return; // yalnız sol menüdeki kurum (6.35)
+      if (!l.length) { e.innerHTML = '<p class="note">Bu derste ' + hx(daKurumBosYazi(a[1])) + '</p>'; return; }
       e.innerHTML = '<h3>' + (ekranMi() ? 'Öğrencilerin yaptıkları' : 'Öğrencilerin kâğıtları') + '</h3><label>Şube <select class="uinp" id="dr-etk-s">' + l.map(function (x) { return '<option value="' + x.id + '"' + (x.id === sube ? ' selected' : '') + '>' + hx(x.ad) + '</option>'; }).join('') + '</select></label><div class="etk-tablo" id="dr-etk-t"></div>';
       var s = document.getElementById('dr-etk-s'), t = document.getElementById('dr-etk-t'), K = kagitVar(o);
       function getir() {

@@ -1,8 +1,9 @@
 /* Ders Atölyesi · Tahta kalemi (docs/MIMARI.md 6.4.2)
-   Yalnız personelde: js/site.js initTools yükler (daTahtaAracGorur). Öğrenciye bu dosya hiç inmez.
+   Yalnız personelde: js/site.js initTools yükler (daTahtaAracGorur). Öğrencinin canlı ders ekranında yalnız `ciz`
+   kullanılır (js/canli.js, 6.47): araç çubuğu orada kurulmaz.
    Her çizgi, şekil ve yazı ayrı bir nesnedir; bu yüzden geri al, silgi ve taşıma hepsinde çalışır.
    Nesneler değiştirilmez, yenisi yapılır: geçmiş, nesne listelerinin sırasıdır.
-   Hiçbir şey kaydedilmez; sayfa değişince ya da Temizle'ye basınca silinir. */
+   Sayfa değişince ya da Temizle'ye basınca silinir. Canlı ders sürerken öğrencilere gider, ders bitince oradan da silinir. */
 (function () {
   'use strict';
 
@@ -433,11 +434,12 @@
       cizAlt(); cizUst(); yaziYer();
     }
     function sifirla(c, cv) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.restore(); }
-    function cizAlt() { sifirla(ca, alt); S.nes.forEach(function (o, i) { if (!(yz && yz.i === i)) ciz(ca, o); }); }
+    function haber() { if (ayar.degisti) ayar.degisti(); }
+    function cizAlt() { haber(); sifirla(ca, alt); S.nes.forEach(function (o, i) { if (!(yz && yz.i === i)) ciz(ca, o); }); }
     var canli = null, halka = null, sira = 0;
     function cizUst() {
       sira = 0; sifirla(cu, ust);
-      if (canli) ciz(cu, canli);
+      if (canli) { ciz(cu, canli); haber(); }
       if (S.arac === 'tasi' && S.nes[S.sec]) {
         var o = S.nes[S.sec], K = kutu(hat(o)), b = 8 + (o.t === 'yazi' ? 0 : o.k / 2);
         cu.save(); cu.strokeStyle = '#2563eb'; cu.lineWidth = 2; cu.setLineDash([8, 6]); cu.strokeRect(K.x - b, K.y - b, K.g + 2 * b, K.h + 2 * b); cu.restore();
@@ -456,7 +458,7 @@
     function ileri() { yaziBitir(); if (!S.ileri.length) return; S.gecmis.push(S.nes); S.nes = S.ileri.pop(); S.sec = -1; cizAlt(); cizUst(); boya(); }
     function temizle() { yaziBitir(); S.sec = -1; if (S.nes.length) koy([]); cizUst(); boya(); }
     /* Sayfa değişince her şey (geçmiş de) silinir. */
-    function bosalt() { yaziAt(); birak(); S.nes = []; S.gecmis = []; S.ileri = []; S.sec = -1; if (S.ac) { sigdir(); boya(); } }
+    function bosalt() { yaziAt(); birak(); S.nes = []; S.gecmis = []; S.ileri = []; S.sec = -1; haber(); if (S.ac) { sigdir(); boya(); } }
 
     /* --- yazı kutusu --- */
     var yz = null; /* {el, i: düzenlenen nesne ya da -1, o: nesne} */
@@ -482,7 +484,7 @@
       st.left = (V.x + o.x * V.k) + 'px'; st.top = (V.y + o.y * V.k) + 'px';
       st.font = (o.kal ? '700 ' : '400 ') + (o.b * V.k) + 'px/' + SATIR + ' ' + FONT[o.f][1];
       st.color = o.r; st.width = Math.min(o.g + 4, Math.max(s.g + o.b * 0.8, o.b * 3)) * V.k + 'px'; st.height = s.h * V.k + 'px';
-      t.classList.toggle('koyu', o.r === '#ffffff');
+      t.classList.toggle('koyu', o.r === '#ffffff'); haber();
     }
     function yaziAt() { if (!yz) return; var e = yz.el; yz = null; if (e.parentNode) e.parentNode.removeChild(e); }
     function yaziBitir() {
@@ -663,10 +665,15 @@
 
     /* --- aç, kapat, klavye --- */
     function ac() { S.ac = true; alt.hidden = ust.hidden = cub.hidden = false; document.body.classList.add('drawing'); sigdir(); boya(); if (ayar.durum) ayar.durum(true); }
+    /* Tahtada o an görünen: nes biten nesneler, suren çizilmekte olan çizgi ya da yazılmakta olan yazı; g0, h0 çizimin ölçüsü */
+    function anlik() {
+      if (!S.ac) return { nes: [], suren: null, g0: V.g0, h0: V.h0 };
+      return { nes: yz && yz.i >= 0 ? S.nes.filter(function (o, i) { return i !== yz.i; }) : S.nes, suren: yz ? (yz.o.m.trim() ? yz.o : null) : canli, g0: V.g0, h0: V.h0 };
+    }
     function kapat() {
       if (!S.ac) return;
       yaziBitir(); birak(); S.ac = false; S.panel = ''; S.sec = -1;
-      alt.hidden = ust.hidden = cub.hidden = true; document.body.classList.remove('drawing');
+      alt.hidden = ust.hidden = cub.hidden = true; document.body.classList.remove('drawing'); haber();
       if (ayar.durum) ayar.durum(false);
     }
     document.addEventListener('keydown', function (e) {
@@ -682,7 +689,7 @@
     if (window.ResizeObserver) new ResizeObserver(function () { if (S.ac) sigdir(); }).observe(stage);
 
     return {
-      ac: ac, kapat: kapat, acik: function () { return S.ac; }, bosalt: bosalt,
+      ac: ac, kapat: kapat, acik: function () { return S.ac; }, bosalt: bosalt, anlik: anlik,
       /* Esc: önce açık yazı ya da panel, sonra kalem kapanır */
       esc: function () { if (yz) yaziBitir(); else if (S.panel) panelAc(''); else kapat(); }
     };

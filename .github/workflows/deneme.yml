@@ -79,6 +79,9 @@ jobs:
       - name: Ders zili izinleri ve saatleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/ders-zili.sql"
 
+      - name: Canlı derste kalem ve kura izinleri
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/canli-tahta.sql"
+
       - name: Ders bitince oturum kapanması
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/ders-sonu.sql"
 
@@ -115,7 +118,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # İşlem ve Algoritma Atölyesi (6.61): 208 görev; Kod Tuvali haftanın görevi (6.64): 50 görev. Masaüstünde ve telefonda dokunarak çözülür. Uzun sürdüğü için ayrı, aynı anda çalışır.
+  # İşlem ve Algoritma Atölyesi (6.61): 208 görev; Kod Tuvali haftanın görevi (6.64): 50 görev. Masaüstünde ve telefonda dokunarak çözülür. Şube seçilen ekranlar seçili kuruma uyuyor mu (6.35) da burada. Uzun sürdüğü için ayrı, aynı anda çalışır.
   atolye:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -126,6 +129,10 @@ jobs:
           - {dosya: ekran-tarayici, ekran: hepsi}
           - {dosya: tuval-hafta-ekran, ekran: masa}
           - {dosya: tuval-hafta-ekran, ekran: tel}
+          - {dosya: sube-kurum, ekran: masa}
+          - {dosya: sube-kurum, ekran: tel}
+          - {dosya: subelerim, ekran: masa} # 6.71
+          - {dosya: subelerim, ekran: tel}
           - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
     steps:
       - uses: actions/checkout@v4
@@ -141,7 +148,7 @@ jobs:
           npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
 
-      - name: Bütün görevleri öğrenci gibi çöz
+      - name: Bütün görevleri öğrenci gibi çöz, şube seçilen ekranları dolaş
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=700000 EKRAN="${{ matrix.ekran }}" node "$DUZENEK/tarayici.js" "$DUZENEK/${{ matrix.dosya }}.js"
 
       - name: Ekran görüntülerini sakla
@@ -183,7 +190,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # Canlı derste video (6.47): internetsiz sınıf programıyla bir öğretmen ve dört ekran boyunda öğrenci. Gerçek girişli hâli "girisli" işinde.
+  # Canlı derste video, kalem ve kura (6.47): internetsiz sınıf programıyla bir öğretmen ve dört ekran boyunda öğrenci. Gerçek girişli hâli "girisli" işinde.
   canli:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -198,7 +205,7 @@ jobs:
           npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0
           google-chrome --version
 
-      - name: Öğretmen videoyu açar, öğrencilerde ekranı kaplar
+      - name: Öğretmenin videosu, çizimi ve kurası öğrencilerin ekranında
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$DUZENEK/canli-ders.js"
 
       - name: Ekran görüntülerini sakla
