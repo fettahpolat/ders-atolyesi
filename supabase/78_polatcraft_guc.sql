@@ -1,4 +1,4 @@
--- 77_polatcraft_guc.sql · PolatCraft: yay, seviye, güç masası, iksir ve sınıfça uyuma (docs/MIMARI.md 6.58.5)
+-- 78_polatcraft_guc.sql · PolatCraft: yay, seviye, güç masası, iksir ve sınıfça uyuma (docs/MIMARI.md 6.58.5)
 --   * İki yeni blok (250 güç masası, 251 iksir kazanı) ve on iki yeni eşya (341-352) dünyaya konur, sandığa girer.
 --   * Seviye ve güçler çantanın içinde sayı olarak durur (pc_canta); yeni tablo yoktur.
 --   * Gece yatağa yatılır. O dünyadakilerin en az yarısı yatınca o dünyanın saati sabaha alınır (pc_dunya.kayma). Öğretmen geceyi tek başına da bitirebilir.
