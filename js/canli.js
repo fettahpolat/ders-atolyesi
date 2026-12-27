@@ -185,15 +185,17 @@
   var SIRA = { kapatti: 0, arka: 1, pencere: 2, bekliyor: 3, katildi: 4, yok: 5 };
   function ayrik(d) { return d === 'kapatti' || d === 'arka' || d === 'pencere'; }
   function ogretmen(kod) {
-    var D = null, L = [], S = [], secili = new URLSearchParams(location.search).get('sube') || '', saat = null, acik = false, mesgul = false, hata = '', dug = null, pan = null;
+    var D = null, L = [], S = [], HEPSI = [], KR = null, secili = new URLSearchParams(location.search).get('sube') || '', saat = null, acik = false, mesgul = false, hata = '', dug = null, pan = null;
     var gidiyor = false, bekleyen = null, no = 0;
     function slayt() { return Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1); }
     function burada() { return !!D && D.kod === kod; }
 
-    rpc('ogt_canli_subeler', { p_kod: kod || null }).then(function (r) {
-      if (!r) return; S = r.subeler || [];
+    /* S: panelde seçilebilen şubeler, yalnız sol menüdeki kurumun (6.35). Süren ders (D) kurum seçimine bakmaz. */
+    function suz(istek) { S = KR ? daKurumSuz(KR, DA.profil, HEPSI, istek) : HEPSI; }
+    Promise.all([rpc('ogt_canli_subeler', { p_kod: kod || null }), daKurumGetir(DA.profil)]).then(function (a) {
+      var r = a[0]; if (!r) return; HEPSI = r.subeler || []; KR = a[1]; suz(r.ders ? '' : secili);
       if (!r.ders) try { localStorage.removeItem(OGT_ANAHTAR); } catch (e) {}
-      if (kod) { if (!S.length) return; dugmeKur(); }
+      if (kod) { if (!HEPSI.length) return; dugmeKur(); }
       if (r.ders) { basladi(r.ders); if (kod && burada()) yolla(); }
       ciz();
     }, function () {});
@@ -263,6 +265,7 @@
         pan.addEventListener('click', function (e) {
           var b = e.target.closest('[data-cn]'); if (!b) return; var t = b.dataset.cn;
           if (t === 'kapat') { acik = false; ciz(); } else if (t === 'baslat') baslat(); else if (t === 'bitir') bitir(); else if (t === 'gec') { secili = D.sube_id; baslat(); }
+          else if (t === 'kurum') { daKurumYaz(DA.profil.id, b.dataset.k); KR.id = b.dataset.k; suz(); ciz(); }
         });
         pan.addEventListener('change', function (e) { if (e.target.name === 'cnl-s') { secili = e.target.value; ciz(); } });
       }
@@ -278,6 +281,11 @@
       if (hata) h += '<p class="cnl-hata" role="alert">' + hx(hata) + '</p>';
       if (!D) {
         if (!S.some(function (s) { return s.id === secili; })) secili = S.length === 1 ? S[0].id : '';
+        /* Tahta sayfasında sol menü yok: bu konuda şubesi olan öbür kuruma buradan geçilir, seçim bütün sitede değişir */
+        var obur = KR && KR.id ? KR.liste.filter(function (k) { return k.id !== KR.id && HEPSI.some(function (s) { return s.kurum_id === k.id; }); }) : [];
+        if (obur.length) h += '<p class="cnl-kr">' + (S.length ? 'Yalnız <b>' + hx(daKurumAd(KR)) + '</b> şubeleri görünüyor.' : 'Bu konuda <b>' + hx(daKurumAd(KR)) + '</b> şuben yok.') +
+          obur.map(function (k) { return ' <button type="button" class="btn" data-cn="kurum" data-k="' + hx(k.id) + '">Kurumu değiştir: ' + hx(k.ad) + '</button>'; }).join('') + '</p>';
+        if (!S.length) return h;
         return h + '<p>Bu konu öğrencilerin ekranında açılır, sen sayfayı değiştirdikçe onlarda da değişir. Ders bitene kadar sitede başka yere geçemezler.</p>' +
           '<div class="cnl-sb">' + S.map(function (s) { return '<label><input type="radio" name="cnl-s" value="' + hx(s.id) + '"' + (s.id === secili ? ' checked' : '') + '><span><b>' + hx(s.ad) + '</b><small>' + (s.kurum ? hx(s.kurum) + ' · ' : '') + s.acik + '/' + s.ogrenci + ' öğrenci sitede</small></span></label>'; }).join('') + '</div>' +
           '<button type="button" class="btn primary cnl-gn" data-cn="baslat"' + (secili && !mesgul ? '' : ' disabled') + '>' + (mesgul ? 'Başlatılıyor…' : 'Dersi başlat') + '</button>';

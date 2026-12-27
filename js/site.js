@@ -1416,8 +1416,8 @@ function initTeacherBar() {
 }
 
 /* ---------- Öğretmenin kurumu (50, docs/MIMARI.md 6.35) ----------
-   Öğretmen ekranında tek kurum seçici sol menünün başındadır; Panel, Derslerim, Müfredat, Sınıflarım, Ödev ve Raporlar
-   seçili kuruma uyar. Öğrenci talepleri (6.54) de seçili kuruma uyar; mesajlar ve öbür bildirimler hep bütün kurumlardan gelir. Kurumları öğretmen kendi işaretler, zümre
+   Öğretmen ekranında tek kurum seçici sol menünün başındadır; Panel, Derslerim, Müfredat, Sınıflarım, Ödev, Raporlar ve
+   şube seçtiren her yer (canlı ders, kura, oyun verme, PolatCraft, çalışma kâğıtları, yarışma) seçili kuruma uyar. Öğrenci talepleri (6.54) de seçili kuruma uyar; mesajlar ve öbür bildirimler hep bütün kurumlardan gelir. Kurumları öğretmen kendi işaretler, zümre
    başkanı onaylar (kurumlarimi_sec). Seçim yalnız ekranı süzer; asıl izinler veritabanındadır.
    localStorage 'da_kurum_ogt' = {kisi, id, gun}: elle seçilen kurum o gün geçerlidir ('' = bütün kurumlar). Yeni günde önce
    o gün dersi olan kurum, yoksa son seçilen açılır. 50 canlı değilse seçici çıkmaz, sayfalar eskisi gibi çalışır. */
@@ -1459,12 +1459,17 @@ function daKurumGetir(p) {
   }, function () { return { hepsi: [], liste: [], id: '', cok: false, yok: true }; });
   return DA_KURUM.hazir;
 }
-/* Şubeleri seçili kuruma indirir. istek: adresteki şube (bildirimden, takvimden gelen bağlantı) başka kurumdaysa seçim o kuruma geçer. */
+/* Şubeleri seçili kuruma indirir. Şube seçtiren her yer bundan geçer (6.35). Sunucu işlevinden gelen satırda kurum_id yoksa
+   kurumun adından bulunur (kurum adı tektir). istek: adresteki şube (bildirimden, takvimden gelen bağlantı) başka kurumdaysa seçim o kuruma geçer. */
 function daKurumSuz(K, p, subeler, istek) {
-  var s = istek && K.id && subeler.find(function (x) { return x.id === istek; });
+  if (!K.id) return subeler;
+  subeler.forEach(function (x) { if (x.kurum_id === undefined && x.kurum) x.kurum_id = (K.liste.find(function (k) { return k.ad === x.kurum; }) || {}).id || null; });
+  var s = istek && subeler.find(function (x) { return x.id === istek; });
   if (s && s.kurum_id && s.kurum_id !== K.id) { daKurumYaz(p.id, s.kurum_id); K.id = s.kurum_id; daYanCiz(); daKurumSerit(); }
-  return K.id ? subeler.filter(function (x) { return x.kurum_id === K.id; }) : subeler;
+  return subeler.filter(function (x) { return x.kurum_id === K.id; });
 }
+/* Liste seçili kurum yüzünden boşsa ekrana yazılan düz metin; kurum seçili değilse '' */
+function daKurumBosYazi(K) { return K && K.id ? daKurumAd(K) + ' kurumunda şuben yok. Başka kurumunu sol menüden seçebilirsin.' : ''; }
 /* Onay bekleyen kurumların adları (öğretmene "seç" yerine "bekliyor" denir) */
 function daKurumBekleyen(K) { return ((K || {}).hepsi || []).filter(function (k) { return k.istek === 'beklemede'; }).map(function (k) { return k.ad; }).join(', '); }
 function daKurumAd(K) { var k = K && K.liste.find(function (x) { return x.id === K.id; }); return k ? k.ad : ''; }
@@ -1488,7 +1493,7 @@ function daKurumYanHtml() {
 /* Menü kapalıyken de hangi kurumda olduğu görünsün: kuruma uyan sayfalarda üst çubuğun altında ince satır */
 function daKurumSerit() {
   var K = DA_KURUM.k, e = document.getElementById('da-kurum-serit'), top = document.querySelector('header.top');
-  var var1 = K && K.cok && top && daKurumRolu(DA.profil) && /^(panel|sinif|odevler|dersplan|rapor|mufredat|talepler|index)?(\.html)?$/.test(location.pathname.split('/').pop());
+  var var1 = K && K.cok && top && daKurumRolu(DA.profil) && !daTahtaKodu() && /^(panel|sinif|odevler|dersplan|rapor|mufredat|talepler|oyunlar|polatcraft|ders|yarismalar|yarisma-takvimi|index)?(\.html)?$/.test(location.pathname.split('/').pop());
   if (!var1) { if (e) e.parentNode.removeChild(e); return; }
   if (!e) { e = document.createElement('div'); e.id = 'da-kurum-serit'; e.className = 'kurum-serit'; top.parentNode.insertBefore(e, top.nextSibling); }
   e.innerHTML = '<span>Kurum: <b>' + daHx(daKurumAd(K) || 'Tüm kurumlarım') + '</b></span> <button type="button" data-kurum-ac="1">Değiştir</button>';
@@ -2409,12 +2414,14 @@ function initTools() {
     return daSupa().then(function (s) {
       sb = s;
       return Promise.all([
-        sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id').eq('ogretmen_id', P.id || DA.ben.id).order('ad'),
+        sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id, kurum_id').eq('ogretmen_id', P.id || DA.ben.id).order('ad'),
         sayfaKodu() ? sb.from('oturumlar').select('id, ders_id').eq('kod', sayfaKodu()).maybeSingle() : Promise.resolve({ data: null }),
-        istek ? sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id').eq('id', istek).maybeSingle() : Promise.resolve({ data: null })
+        istek ? sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id').eq('id', istek).maybeSingle() : Promise.resolve({ data: null }),
+        daKurumGetir(P)
       ]);
     }).then(function (a) {
-      var l = a[0].data || [], ot = a[1].data, tek = a[2].data;
+      var hepsi = a[0].data || [], l = daKurumSuz(a[3], P, hepsi, istek), ot = a[1].data, tek = a[2].data; // yalnız seçili kurumun şubeleri (6.35)
+      if (!l.length && hepsi.length && !tek) K.kaynak = daKurumAd(a[3]) + ' kurumunda şuben yok; numara kurası çekiliyor. Kurumu ana sayfada sol menüden değiştirebilirsin.';
       if (ot) { var ayni = l.filter(function (x) { return x.ders_id === ot.ders_id; }); if (ayni.length) l = ayni; }
       if (tek && !l.some(function (x) { return x.id === tek.id; })) l.unshift(tek);
       K.subeler = l;

@@ -23,7 +23,8 @@ function initYarismaTakvimi() {
       ciz(); T.goster();
       if (T.P._oniz) { ogr = 'oniz'; ogrTazele(); return; }
       daYarismaZilGordu(T.P.id, yrYaklasan(takip));
-      T.ogrenciler().then(function () { ogr = true; }, function () { ogr = 'yok'; }).then(ogrTazele);
+      T.ogrenciler().then(function () { T.ogr = T.ogr.filter(T.kurumda); ogr = true; }, // yalnız sol menüdeki kurum (6.35)
+        function () { ogr = 'yok'; }).then(ogrTazele);
     });
   }, true);
 
@@ -84,7 +85,7 @@ function initYarismaTakvimi() {
   }
   function ogrListe() {
     var l = T.ogr.filter(function (o) { return T.uyar(o, S.oq) && (!S.osube || o.sube_id === S.osube); });
-    if (!l.length) return '<p class="pbos">' + (T.ogr.length ? 'Aramana uyan öğrenci yok.' : 'Görebileceğin öğrenci yok.') + '</p>';
+    if (!l.length) return '<p class="pbos">' + (T.ogr.length ? 'Aramana uyan öğrenci yok.' : T.K.id ? hx(daKurumAd(T.K)) + ' kurumunda öğrencin yok. Başka kurumunu sol menüden seçebilirsin.' : 'Görebileceğin öğrenci yok.') + '</p>';
     return '<ul class="yt-ogr">' + l.slice(0, 100).map(function (o) { return '<li><button type="button" class="tk-link" data-ogr="' + o.id + '">' + hx(T.ad(o)) + '</button><small>' + hx(ogrBilgi(o)) + '<br><b>' + ogrYar(o).length + ' yarışma</b></small></li>'; }).join('') + '</ul>' +
       (l.length > 100 ? '<p class="note">İlk 100 öğrenci gösteriliyor; ' + (l.length - 100) + ' öğrenci daha var. Ara ya da şube seç.</p>' : '');
   }

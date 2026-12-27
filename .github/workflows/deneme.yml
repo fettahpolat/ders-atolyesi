@@ -109,7 +109,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # İşlem ve Algoritma Atölyesi (6.61): 208 görev; Kod Tuvali haftanın görevi (6.64): 50 görev. Masaüstünde ve telefonda dokunarak çözülür. Uzun sürdüğü için ayrı, aynı anda çalışır.
+  # İşlem ve Algoritma Atölyesi (6.61): 208 görev; Kod Tuvali haftanın görevi (6.64): 50 görev. Masaüstünde ve telefonda dokunarak çözülür. Şube seçilen ekranlar seçili kuruma uyuyor mu (6.35) da burada. Uzun sürdüğü için ayrı, aynı anda çalışır.
   atolye:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -120,6 +120,8 @@ jobs:
           - {dosya: ekran-tarayici, ekran: hepsi}
           - {dosya: tuval-hafta-ekran, ekran: masa}
           - {dosya: tuval-hafta-ekran, ekran: tel}
+          - {dosya: sube-kurum, ekran: masa}
+          - {dosya: sube-kurum, ekran: tel}
           - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
     steps:
       - uses: actions/checkout@v4
@@ -135,7 +137,7 @@ jobs:
           npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
 
-      - name: Bütün görevleri öğrenci gibi çöz
+      - name: Bütün görevleri öğrenci gibi çöz, şube seçilen ekranları dolaş
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=700000 EKRAN="${{ matrix.ekran }}" node "$DUZENEK/tarayici.js" "$DUZENEK/${{ matrix.dosya }}.js"
 
       - name: Ekran görüntülerini sakla
