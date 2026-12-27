@@ -844,6 +844,20 @@ body:not(.tmode) .flow{display:none}
 .st-sert-oniz{margin:0;position:sticky;top:76px}
 .st-sert-oniz svg{display:block;width:100%;height:auto;border:1px solid var(--line2)}
 @media(max-width:900px){.st-sert{grid-template-columns:minmax(0,1fr)}.st-sert-oniz{position:static;order:-1}}
+.st-sert-temalar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.st-sert-temalar button,.srt-liste button{display:flex;flex-direction:column;min-width:0;padding:6px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.st-sert-temalar button:hover,.srt-liste button:hover{border-color:var(--marka)}
+.st-sert-temalar button.on{border-color:var(--marka);box-shadow:0 0 0 2px var(--marka);color:var(--marka)}
+.st-sert-temalar svg,.srt-liste svg{display:block;width:100%;height:auto;pointer-events:none}
+.st-sert-temalar span{padding:6px 2px 2px;font-size:14px;font-weight:600;text-align:center}
+.st-sert-goster{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:12px 0 0;padding:4px 14px;border:1px solid var(--line);border-radius:8px;background:var(--acs)}
+.st-sert-goster label{display:flex;align-items:center;gap:12px;flex:1 1 280px;min-height:52px;cursor:pointer}
+.st-sert-goster input{flex:none;width:20px;height:20px;accent-color:var(--marka)}.st-sert-goster small{display:block;color:var(--ink2);font-size:13.5px}
+.srt-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.srt-liste span{padding:8px 4px 4px}.srt-liste b{display:block;line-height:1.35;overflow-wrap:anywhere}.srt-liste small{color:var(--mut);font-size:13.5px}
+.srt-buyuk svg{display:block;width:100%;height:auto;border:1px solid var(--line2)}
+@media(max-width:1100px){.st-sert-temalar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.st-sert-temalar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #sert-baski{display:none}
 @page sertyatay{size:A4 landscape;margin:0}
 @page sertdikey{size:A4 portrait;margin:0}

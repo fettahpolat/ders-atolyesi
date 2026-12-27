@@ -2266,7 +2266,7 @@ def build_portfolyo():
 </main>
 {FOOT}"""
     return page("Öğrenci Profili & Scratch Portfolyosu", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/ortak.js"></script><script src="js/kirp.js"></script><script src="js/ses.js"></script><script src="js/grup.js"></script><script src="js/ogrenci.js"></script><script src="js/sc-degerlendir.js"></script><script>initOgrenci();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/ortak.js"></script><script src="js/kirp.js"></script><script src="js/ses.js"></script><script src="js/grup.js"></script><script src="js/sertifika.js"></script><script src="js/ogrenci.js"></script><script src="js/sc-degerlendir.js"></script><script>initOgrenci();</script>')
 
 def build_scratch():
     """Ogretmenin ogrenciden bagimsiz Scratch atolyesi (js/site.js initScratchOgretmen).

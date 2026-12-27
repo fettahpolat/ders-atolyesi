@@ -8,6 +8,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
   const [kh] = await sql(`set session_replication_role=replica;
     insert into subeler(id,ders_id,ogretmen_id,ad,kurum_id) select '${A}',(select id from dersler where kod='robotik'),'${K}03','Sertifika Deneme',(select id from kurumlar where ad='Deneme Bilgi Evi');
     insert into ogrenciler(id,sube_id,etiket,ad_soyad,pin) select ('${K}f'||n)::uuid,'${A}','Ö0'||n,(array['DEFNE ÖRNEK','Kaan Deneme','Muhammed Abdurrahman Karaosmanoğlu Örnek'])[n],'1111' from generate_series(1,3) n;
+    insert into ogrenci_oturumlari(anahtar,ogrenci_id) values('jeton91','${K}f1');
     insert into yoklamalar(id,sube_id,tarih,oturum_id,islendi) select ('${K}d'||o.no)::uuid,'${A}',date '2026-12-01'+7*o.no::int,o.id,true from oturumlar o join dersler d on d.id=o.ders_id where d.kod='robotik' and o.no<4;
     insert into yoklama_kayit(yoklama_id,ogrenci_id,durum) select ('${K}d'||y)::uuid,('${K}f'||o)::uuid,case o when 1 then 'var' when 2 then (array['gec','izinli','yok'])[y] else 'var' end from generate_series(1,3) y, generate_series(1,3) o`);
   if (kh) throw new Error('kurulum: ' + kh);
@@ -28,18 +29,18 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     olmali(/2 öğrenci sertifika alıyor/.test(y) && /1 öğrenci almıyor/.test(y), 'son konuda gelen iki öğrenci');
     olmali(await p.$$eval('.st-sert-liste input:disabled', l => l.length) === 1, 'gelmeyen seçilemiyor');
     olmali(await tas(p) <= 1, 'masaüstünde yana taşma yok');
-    // Üç tasarımın her birinde, uzun ad seçiliyken de yazı kâğıdın ve mührün dışına taşmasın
-    for (const t of ['klasik', 'lacivert', 'renkli']) {
-      await p.selectOption('[data-sert="tas"]', t);
+    // Sekiz temanın her birinde, uzun ad seçiliyken de yazı kâğıdın ve mührün dışına taşmasın
+    for (const t of ['kutlama', 'uzay', 'doga', 'robot', 'klasik', 'lacivert', 'sade', 'renkli']) {
+      await p.click('[data-a="sert-tema"][data-t="' + t + '"]');
       const kusur = await p.evaluate(() => {
-        const uzun = { ad: 'Muhammed Abdurrahman Karaosmanoğlu Örnek', ders: 'mBot ve mBot2: Sıfırdan Zirveye Robotik', konu: 'Temel Elektroniğe Giriş ve Tinkercad ile Basit Elektrik Devreleri', tarih: '23.12.2026', ogretmen: 'Deneme Öğretmen', soz: daSertifika.SOZLER[3], tasarim: document.querySelector('[data-sert="tas"]').value };
+        const uzun = { ad: 'Muhammed Abdurrahman Karaosmanoğlu Örnek', ders: 'mBot ve mBot2: Sıfırdan Zirveye Robotik', konu: 'Temel Elektroniğe Giriş ve Tinkercad ile Basit Elektrik Devreleri', tarih: '23.12.2026', ogretmen: 'Deneme Öğretmen', soz: daSertifika.SOZLER[3], tasarim: document.querySelector('[data-a="sert-tema"].on').dataset.t };
         const kap = document.createElement('div'); kap.style.width = '1123px'; kap.innerHTML = daSertifika.svg(uzun); document.body.appendChild(kap);
         const c = kap.getBoundingClientRect(), l = [...kap.querySelectorAll('text')].map(e => ({ y: e.textContent, r: e.getBoundingClientRect() }));
         const k = l.filter(e => e.r.left < c.left + 50 || e.r.right > c.right - 50 || e.r.bottom > c.top + 766).map(e => 'dışarıda: ' + e.y);
         l.forEach((a, i) => l.slice(i + 1).forEach(b => { if (a.r.left < b.r.right && b.r.left < a.r.right && a.r.top + 6 < b.r.bottom - 6 && b.r.top + 6 < a.r.bottom - 6) k.push('üst üste: ' + a.y + ' / ' + b.y); }));
         kap.remove(); return k;
       });
-      olmali(!kusur.length, t + ' tasarımında uzun ad ve konu sığıyor' + (kusur.length ? ' (' + kusur.join('; ') + ')' : ''));
+      olmali(!kusur.length, t + ' temasında uzun ad ve konu sığıyor' + (kusur.length ? ' (' + kusur.join('; ') + ')' : ''));
       await p.locator('.st-sert-kagit').screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/sertifika-' + t + '.png' });
     }
     olmali(await p.evaluate(() => { const c = document.querySelector('.st-sert-oniz svg').getBoundingClientRect(); return [...document.querySelectorAll('.st-sert-oniz text')].every(t => t.getBoundingClientRect().right < c.right - c.width * .05); }), 'yazılar çerçevenin içinde');
@@ -70,6 +71,28 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     b = await yazdir(p, '.st-sert-ust [data-a="sert-yazdir"]');
     olmali(b.resim && b.svg === 2, 'logo kâğıda basılıyor (' + JSON.stringify(b) + ')');
     await foto(p, 'sertifika-cu');
+    // Öğrenci öğretmenin seçtiği temayı kendi sayfasında görür; öğretmen kapatınca sekme kalkar (78)
+    const ayar = async () => JSON.parse((await sql(`select coalesce((select to_jsonb(a) from sube_sertifika a where sube_id='${A}'),'null')`))[1]);
+    await p.click('[data-a="sert-tema"][data-t="uzay"]'); await p.waitForFunction(() => /Kaydedildi/.test(document.getElementById('sert-not').textContent));
+    let a = await ayar();
+    olmali(a && a.tema === 'uzay' && a.goster === true, 'tema şubeye kaydedildi, öğrencide açık');
+    for (const [ad, ekran] of [['masa', null], ['tel', TEL]]) {
+      const o = await ac(91, null, ekran);
+      await git(o, 'portfolyo.html', 3500);
+      await o.click('[data-a="sekme"][data-s="sertifika"]');
+      await o.waitForSelector('.srt-liste button');
+      olmali(await o.$$eval('.srt-liste button', l => l.length) === 3, 'öğrenci (' + ad + '): geldiği üç konunun sertifikası');
+      olmali(await o.$eval('.srt-liste', e => /Defne Örnek/.test(e.textContent) && !!e.querySelector('rect[fill="#131a4a"]')), 'öğretmenin teması (Uzay) ve kendi adı');
+      olmali(await tas(o) <= 1, 'yana taşma yok');
+      await foto(o, 'sertifika-ogrenci-' + ad);
+      await o.click('.srt-liste button');
+      await foto(o, 'sertifika-ogrenci-buyuk-' + ad);
+      const ob = await yazdir(o, '[data-a="srt-yazdir"]');
+      olmali(ob.svg === 1 && ob.sayfa === 1, 'öğrenci tek sayfa yazdırır (' + JSON.stringify(ob) + ')');
+    }
+    await p.click('[data-sert="goster"]'); await p.waitForTimeout(1500);
+    const o2 = await ac(91); await git(o2, 'portfolyo.html', 3500);
+    olmali(!(await o2.$('[data-a="sekme"][data-s="sertifika"]')), 'öğretmen kapatınca öğrencide sekme yok');
     const t = await ac(0, K + '03', TEL);
     await git(t, adres, 3000);
     olmali(await tas(t) <= 1, 'telefonda yana taşma yok');
@@ -77,7 +100,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     await foto(t, 'sertifika-tel');
     if (hata) console.log('  ekranda: ' + (await yazi(p)).slice(0, 900));
   } finally {
-    await sql(`set session_replication_role=replica; delete from yoklama_kayit where yoklama_id in (select id from yoklamalar where sube_id='${A}'); delete from yoklamalar where sube_id='${A}'; delete from ogrenciler where sube_id='${A}'; delete from subeler where id='${A}'`);
+    await sql(`set session_replication_role=replica; delete from yoklama_kayit where yoklama_id in (select id from yoklamalar where sube_id='${A}'); delete from yoklamalar where sube_id='${A}'; delete from sube_sertifika where sube_id='${A}'; delete from ogrenci_oturumlari where anahtar='jeton91'; delete from ogrenci_giris_yoklama where sube_id='${A}'; delete from ogrenciler where sube_id='${A}'; delete from subeler where id='${A}'`);
   }
   if (hata) throw new Error(hata + ' denetim tutmadı');
 };

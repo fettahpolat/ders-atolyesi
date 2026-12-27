@@ -171,6 +171,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/74_polatcraft_carsi.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** PolatCraft'a Çarşı Kasabası, arsa, sınıf kuralı, sunucuda çanta, buluşma çağrısı (6.58.4): `pc_arsa`, `pc_canta`, `pc_oyun.kural`, `pc_arsa_no`, `ogr_pc_arsa`, `ogt_pc_arsa`, `ogr_pc_canta`, `ogt_pc_canta`, `ogt_pc_kural`; `pc_yaz`, `pc_es`, `pc_sandik_is`, `pc_gir`, `ogt_pc_cagir`, `ogt_pc_ac` yenilenir. Önce 65, 66, 67, 69 |
 | `supabase/75_satranc_bulmaca.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğrencinin çözdüğü satranç bulmacaları (6.44.1): `satranc_bulmacalari` (yalnız RPC), `ogr_satranc_bulmaca`, `ogt_satranc_bulmaca`. Var olan tablo ve işlevlere dokunmaz. 49 ve 70'ten sonra |
 | `supabase/76_ders_sonu_oturum.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Ders bitince o şubenin açık öğrenci oturumları kapanır (6.70): `zil_ayar.oturum_kapat`, `ogrenci_oturumlari.ders_sonu` ve tetikleyicisi; `ders_sonu_ayarim`, `ders_sonu_kaydet` (öğretmen); `ogr_nabiz` (62'deki gövde) ve `ogr_sure_durum` (35'teki gövde) kalan süreyi ve ders sonunu da verir. 35, 60, 62, 71'den sonra; bunlardan biri yeniden çalışırsa ardından bu da |
+| `supabase/78_sertifika.sql` | **Yazıldı, canlıda değil.** Sertifika teması ve öğrencinin sertifikaları (6.71): `sube_sertifika` (yalnız RPC); `sertifika_ayar`, `sertifika_ayar_kaydet`, `ogr_sertifikalarim` (anon, oturum anahtarıyla), `ogt_ogrenci_sertifikalar`. 77 başka işin (canlı ders kalemi) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -479,6 +480,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `ogrenci_oturumlari` | Öğrenci giriş token'ları (14 gün geçerli, yalnızca SECURITY DEFINER RPC'lerle erişilir) (09) |
 | `ogrenci_giris_yoklama` | Öğrenci profilini açtığında otomatik oluşan günlük giriş kaydı; öğretmen `sinif.html`'de onaylar (09) |
 | `ogrenci_projeleri`, `ogrenci_proje_dosya` | Öğrencinin yüklediği `.sb3` / `.stl` / Tinkercad portfolyo projeleri (≤4 MB), otomatik `.sb3` özeti, öğretmen puanı/notu/rozeti (09) |
+| `sube_sertifika` | Şubenin sertifika ayarı (78): tema, söz, öğrencide görünme, ders sertifikasının günü, katılım sınırı. Sertifikanın kendisi saklanmaz. Yalnız RPC |
 | `yoklamalar`, `yoklama_kayit` | Ders kaydı ve katılım (1-3); `islendi`: o gün oturum işlendi. 24 ile tekillik şube + tarih + oturum: aynı gün ya da hafta iki oturum ayrı kayıt olur (öncesinde şube + tarih) |
 | `kazanimlar` | Öğrenci × oturum seviyesi (1-3); 24 ile `otomatik`: derse gelmediği için kendiliğinden konan "henüz değil" (öğretmenin her yazımı false yapar) |
 | `konu_anlama` | Konu kontrolü (25): öğrenci × oturum × `parca` (0-9) için son durum `anladi` / `anlamadi` / `ogrendi` / `ogrenemedi`, `baslik` (alt konu adı, en çok 80), `tur` (kaç kez anlamadım/öğrenemedim), `yanlis` (kontrol sorusunda yanlış sayısı), `ilk`, `son`. Öğretmenin `kazanimlar` değerlendirmesinden ayrıdır. Doğrudan erişim yok, yalnız RPC |
@@ -711,7 +713,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `78` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 
 76 yazıldı (2026-12-27, ders bitince oturum kapanması) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 76_ders_sonu_oturum). Canlı kontrol: sekiz işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_nabiz` ve `ogr_sure_durum`'u çağırabilir; satır sayıları değişmedi; geri alınan denemede oturum ders bitişine çekildi, başka şubenin öğrencisi 50 dakika kaldı, kapanan oturumun nedeni "ders" döndü.
 
@@ -3054,9 +3056,9 @@ Fettah'ın isteği: adresi bilen herkes ders sayfasını girişsiz açamasın. S
   Bedeli: yayın yeri değişir, yerel sınıf programının güncellemesi (açık depodan indirir) ve otomatik denemeler (gizli depoda dakika sınırı) yeniden kurulur; bugüne kadar indirilmiş kopyalar geri alınamaz.
 - **Deneme**: `scripts/ders-kapisi.js` (ayrı `kapi` işi: bütün ders sayfaları girişsiz, her rolde örnekler, internetsiz, geçersiz giriş, yerel sınıf, onaysız hesap); `gercek.js` gerçek girişle dönüşü ve canlı derste öğrencinin çerçevede tahtayı gördüğünü (6.47) dener.
 
-### 6.71 Sertifikalar (`js/sertifika.js`, `js/sinif.js` `bolumSert`, 2026-12-27)
+### 6.71 Sertifikalar (78, `js/sertifika.js`, `js/sinif.js` `bolumSert`, `js/ogrenci.js` `sekmeSertifika`, 2026-12-27)
 
-Fettah'ın görevi: her ders ve her konu için öğrenciye sertifika, yoklamada derse gelenlere toplu, yazdırılabilir. SQL yok, yeni kayıt yok.
+Fettah'ın görevi: her ders ve her konu için öğrenciye sertifika, yoklamada derse gelenlere toplu, yazdırılabilir; öğrenci de öğretmenin seçtiği temayla görür.
 
 - **Yeri**: Sınıflarım › Tüm işlemler › Sertifikalar (`sinif.html?sube=ID&sekme=sert`; izin `yoklama_al` ya da `sinif_yonet`). Yoklaması kayıtlı konunun
   altında da "Sertifikaları hazırla" düğmesi çıkar (`sertDugme`).
@@ -3066,14 +3068,19 @@ Fettah'ın görevi: her ders ve her konu için öğrenciye sertifika, yoklamada 
   yoksa "ders henüz bitmemiş" uyarısı çıkar, yazdırmayı engellemez.
 - **Çizim**: tek SVG (`daSertifika.svg`), önizleme ile baskı aynıdır. Ders Atölyesi logosu, öğrencinin adı soyadı, ders, konu, güzel söz, tarih, öğretmenin adı ve imza çizgisi
   yer alır; kurum ve belediye adı yazmaz (6.23'teki kural). Uzun ad küçülür, uzun konu satırlara bölünür.
-- **Tasarım** (Fettah'ın isteği: "Tasarım daha güzel olsun"): öğretmen üç görünümden birini seçer, seçim o tarayıcıda hatırlanır (`da_sert_tasarim`). **Renkli** (hazır): sağda logodaki D ve A
-  biçimlerinden kurulan karo şeridi. **Klasik**: dalgalı çizgiden çerçeve ve mühür, tırnaklı yazı. **Lacivert**: üstte kemer, ortasında logo. Yeni görünüm `TASARIM`'a bir işlev olarak eklenir.
+- **Temalar** (Fettah'ın isteği: "Birden çok tema olacak şekilde öğretmen temayı seçecek"): Renkli (hazır), Kutlama, Uzay, Doğa, Robot, Klasik, Lacivert, Sade. Öğretmen küçük resimlerden
+  seçer. Yeni tema `TASARIM`'a bir işlev olarak eklenir; ortalı yazı düzeni `ortali`'dedir, süsü `sus` bir kez çizip saklar. Anahtar küçük harf ve Türkçe harfsiz olur (78'deki denetim).
+- **Şubenin ayarı** (78, `sube_sertifika`): tema, söz, öğrencide görünme, ders sertifikasının günü ve katılım sınırı. `sertifika_ayar` şubeyi gören, `sertifika_ayar_kaydet` yalnız şubenin öğretmeni.
+  Değişiklik yarım saniye sonra kendiliğinden kaydedilir. **İlk tema seçiminde öğrencide açılır**, kutudan kapatılır; hiç seçilmemiş şubede öğrenci bir şey görmez.
+- **Öğrencide** (`js/ogrenci.js` `sekmeSertifika`, `portfolyo.html?sekme=sertifika`): "Sertifikalarım" sekmesi yalnız sertifikası olana çıkar; öğretmenin teması ve sözüyle çizilir, büyür, yazdırılır.
+  `ogr_sertifikalarim` yalnız kendi verisini döner; hak yoklamadan hesaplanır, saklanmaz. Ders sertifikasını öğretmen ayrıca açar. Öğretmenin öğrenci görünümünde `ogt_ogrenci_sertifikalar`.
+  78 canlıda değilken sekme ve öğretmendeki kutu çıkmaz, tema yalnız o tarayıcıda kalır.
 - **Çocuk Üniversitesi logosu** (Fettah'ın isteği): dersin türü `cocuk_universitesi` ise sertifikada `assets/cocuk-universitesi.png` durur (`sertCu`); iki kurumda da okutulan derste şubenin
   kurumuna bakılır. Bilgi Evi derslerinde yoktur. Baskı, logo inmeden başlamaz.
 - **Ad soyad**: kayıtta hep büyük (ya da hep küçük) harfle yazılmış ad sertifikada baş harfleri büyük yazılır (`adYaz`, Türkçe i/ı); kayıt değişmez. Adı ya da soyadı eksik öğrenci uyarıda adıyla çıkar.
-- **Güzel söz** (Fettah'ın isteği): 8 hazır söz sırayla dağılır; öğretmen herkese aynısını seçebilir, kendisi yazabilir (en çok 120 harf, saklanmaz) ya da kaldırabilir.
+- **Güzel söz** (Fettah'ın isteği): 8 hazır söz kod sırasına göre dağılır (öğretmende ve öğrencide aynı söz); öğretmen herkese aynısını seçebilir, kendisi yazabilir (en çok 120 harf) ya da kaldırabilir.
 - **Baskı**: `kartYazdir` ile aynı yol: `#sert-baski` gövdenin sonuna konur, `body.sert-bas` kalanını gizler. Sayfada 1 (A4 yatay) ya da 2 (A4 dikey, ortadan kesilir).
-- **Deneme**: `scripts/sertifika-ekran.js` (hak, uyarılar, gerçek baskının sayfa sayısı, masaüstü ve telefon; her PR'da `deneme` işinde).
+- **Deneme**: `scripts/sertifika.sql` (izinler, hak, tema değişince öğrenci), `scripts/sertifika-ekran.js` (öğretmen seçer, öğrenci görür; hak, uyarılar, gerçek baskının sayfa sayısı, masaüstü ve telefon; her PR'da `deneme` işinde).
 
 ## 7. Test yöntemi
 
@@ -3188,7 +3195,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-27** · Öğretmen, yoklamada derse gelenlere konu sertifikasını, katılımı yetenlere ders sertifikasını toplu ya da tek tek yazdırır (Fettah'ın görevi; 6.71, `js/sertifika.js`, SQL yok; canlıda değil).
+- **2026-12-27** · Öğretmen, yoklamada derse gelenlere konu sertifikasını, katılımı yetenlere ders sertifikasını toplu ya da tek tek yazdırır (Fettah'ın görevi; 6.71, `js/sertifika.js`). 8 tema; öğretmenin seçtiği tema öğrencinin "Sertifikalarım" sekmesinde de görünür (`supabase/78_sertifika.sql`; canlıda değil).
 - **2026-12-27** · Ders sayfaları (konu, tahta, öğrenci adımları, atölye, ek etkinlik ve ders araçları) yalnız girişle açılır; giriş yapan açtığı sayfaya döner; oyunlar ve ortak araçlar girişsiz kalır (Fettah'ın isteği; 6.69, SQL yok).
 - **2026-12-27** · PolatCraft'ta iskelet ok atar, şişip patlayan patpat geldi, açlık on elmayla görünür (Fettah'ın isteği; 6.58.4, SQL yok; canlıda).
 - **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; canlıda).

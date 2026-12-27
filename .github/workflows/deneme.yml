@@ -87,6 +87,9 @@ jobs:
       - name: Bir sınıfın birden çok dersi ve ortak liste
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sinif-dersleri.sql" | tee /tmp/sinif.txt && grep -q "HEPSİ GEÇTİ" /tmp/sinif.txt
 
+      - name: Sertifika teması ve öğrencinin sertifikaları (6.71)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sertifika.sql" | tee /tmp/sertifika.txt && grep -q "HEPSİ GEÇTİ" /tmp/sertifika.txt
+
       - name: Tarayıcıyı hazırla
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"

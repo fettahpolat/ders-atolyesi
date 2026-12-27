@@ -186,6 +186,7 @@
       if (ad === 'ogr_ortaklarim') return sb.rpc('ogt_ogrenci_ortaklar', { p_ogrenci_id: g });
       if (ad === 'ogr_profilim') return sb.rpc('ogt_ogrenci_profilim', { p_ogrenci_id: g });
       if (ad === 'ogr_konularim') return sb.rpc('ogt_ogrenci_konularim', { p_ogrenci_id: g });
+      if (ad === 'ogr_sertifikalarim') return sb.rpc('ogt_ogrenci_sertifikalar', { p_ogrenci_id: g });
       if (ad === 'ogr_anlamalarim') return sb.rpc('ogt_ogrenci_anlama', { p_ogrenci: g });
       if (ad === 'ogr_yarismalarim') return sb.rpc('ogt_ogrenci_yarismalar', { p_ogrenci_id: g });
       if (ad === 'ogr_sinavlarim') return sb.rpc('ogt_ogrenci_sinav', { p_ogrenci: g });
@@ -390,6 +391,28 @@
         }
         S.konuG.veri = r.data || {}; S.konuG.yuklendi = true; ciz();
       }).catch(function (er) { S.konuG.hata = hataMetni(er); S.konuG.yuklendi = true; ciz(); });
+    }
+    /* ---------- SERTİFİKALARIM (78, MIMARI 6.71): derse geldiği konular ve bittiyse ders; tema ve söz öğretmenin seçtiği.
+       Öğretmen açmadıysa ya da 78 canlı değilse sekme çıkmaz. */
+    S.srt = { kim: '', yuklendi: false, l: [], acik: -1 };
+    function sertifikaGetir() {
+      var kim = S.gorunum || S.token;
+      Promise.resolve(rpc('ogr_sertifikalarim', { p_token: S.token })).then(function (r) { return r.error ? null : r.data; }, function () { return null; }).then(function (v) {
+        if (kim !== (S.gorunum || S.token) || !S.profil) return;
+        var ortak = v && { ad: daSertifika.adYaz(v.ad), ders: v.ders, ogretmen: daSertifika.adYaz(v.ogretmen), cu: v.cu, tasarim: v.tema, soz: daSertifika.soz(v.soz, v.soz_metin, v.sira) };
+        S.srt.l = !v ? [] : (v.ders_tarihi ? [Object.assign({}, ortak, { konu: '', tarih: trTarih(v.ders_tarihi) })] : []).concat((v.konular || []).map(function (k) { return Object.assign({}, ortak, { konu: k.baslik, tarih: trTarih(k.tarih) }); }));
+        S.srt.yuklendi = true; if (S.srt.acik >= S.srt.l.length) S.srt.acik = -1;
+        if (S.srt.l.length || S.sekme === 'sertifika') ciz();
+      });
+    }
+    function sekmeSertifika() {
+      var L = S.srt.l, b = L[S.srt.acik];
+      if (!S.srt.yuklendi) return '<section class="pkart"><h2>Sertifikalarım</h2><p class="pbos">Yükleniyor…</p></section>';
+      return '<section class="pkart" id="srt"><h2>' + (b ? hx(b.konu || b.ders) : 'Sertifikalarım') + '</h2>' +
+        (b ? '<div class="srt-buyuk">' + daSertifika.svg(b) + '</div><div class="ad-duzen" style="margin:12px 0 0"><button class="btn primary" type="button" data-a="srt-yazdir">Yazdır ya da PDF yap</button><button class="btn" type="button" data-a="srt-ac" data-i="-1">Bütün sertifikalarım</button></div>'
+          : '<p class="note">' + L.length + ' sertifikan var. Büyütmek için üstüne dokun.</p><div class="srt-liste">' + L.map(function (x, i) {
+            return '<button type="button" data-a="srt-ac" data-i="' + i + '">' + daSertifika.svg(x).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"') + '<span><b>' + hx(x.konu || x.ders) + '</b><small>' + (x.konu ? '' : 'Ders sertifikası, ') + x.tarih + '</small></span></button>';
+          }).join('') + '</div>') + '</section>';
     }
     /* Sana uygun yarışmalar (61, MIMARI 6.52): sayı ve en yakın son gün; sayfası yarismalarim.html */
     S.yarG = { kim: '', html: '' };
@@ -1297,6 +1320,9 @@
       if ((S.sekme === 'mesaj' && !daModulAcik(S.moduller, 'mesaj')) || (S.sekme === 'hesaplar' && !daModulAcik(S.moduller, 'ogrenci_hesap')) || ((S.sekme === 'projeler' || S.sekme === 'scratch') && !daModulAcik(S.moduller, 'portfolyo'))) S.sekme = 'dersler';
       if (S.sekme === 'odev' && (!daModulAcik(S.moduller, 'odev') || S.gorunum)) S.sekme = 'dersler';
       if (S.sekme === 'arkadas' && (!daModulAcik(S.moduller, 'arkadas_mesaj') || S.gorunum)) S.sekme = 'dersler';
+      var sKim = S.gorunum || S.token;
+      if (typeof daSertifika === 'object' && S.srt.kim !== sKim) { S.srt = { kim: sKim, yuklendi: false, l: [], acik: -1 }; setTimeout(sertifikaGetir, 0); }
+      if (S.sekme === 'sertifika' && (typeof daSertifika !== 'object' || (S.srt.yuklendi && !S.srt.l.length))) S.sekme = 'dersler';
       /* Karne kutuları ve kısayollar yalnız ilk sekmede: öbür sekmelerde öğrenci doğrudan içeriği görsün (6.48) */
       var kisa = S.sekme !== 'dersler';
       var baslik = '<section class="pkart' + (kisa ? ' pr-kisa' : '') + '">' +
@@ -1329,8 +1355,9 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', daSg('ders') + 'Ders & Konu Takibim'], ['odev', daSg('odev') + 'Ödevlerim'], ['mesaj', daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', daSg('ekip') + 'Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', daSg('blok') + 'Scratch Atölyesi & Yükle'], ['scratch', daSg('etkinlik') + 'Scratch Sayfam'], ['projeler', daSg('kupa') + 'Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', daSg('anahtar') + 'Hesaplarım'], ['profil', daSg('kisi') + 'Profilim']].filter(function (t) {
+        [['dersler', daSg('ders') + 'Ders & Konu Takibim'], ['odev', daSg('odev') + 'Ödevlerim'], ['mesaj', daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', daSg('ekip') + 'Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', daSg('blok') + 'Scratch Atölyesi & Yükle'], ['scratch', daSg('etkinlik') + 'Scratch Sayfam'], ['projeler', daSg('kupa') + 'Portfolyo Galerim (' + pr.length + ')'], ['sertifika', daSg('hedef') + 'Sertifikalarım (' + S.srt.l.length + ')'], ['hesaplar', daSg('anahtar') + 'Hesaplarım'], ['profil', daSg('kisi') + 'Profilim']].filter(function (t) {
           if (t[0] === 'mesaj') return daModulAcik(S.moduller, 'mesaj');
+          if (t[0] === 'sertifika') return S.srt.l.length > 0;
           if (t[0] === 'arkadas') return daModulAcik(S.moduller, 'arkadas_mesaj') && !S.gorunum && !S.ark.yok;
           if (t[0] === 'odev') return daModulAcik(S.moduller, 'odev') && !S.gorunum;
           if (t[0] === 'hesaplar') return daModulAcik(S.moduller, 'ogrenci_hesap');
@@ -1340,7 +1367,7 @@
           return '<button type="button" class="' + (S.sekme === t[0] ? 'on' : '') + '" data-a="sekme" data-s="' + t[0] + '">' + t[1] + '</button>';
         }).join('') + '</div>';
 
-      var icerik = S.sekme === 'odev' ? sekmeOdev(P) : S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'scratch' ? sekmeScratch(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : S.sekme === 'profil' ? sekmeProfil() : S.sekme === 'mesaj' ? sekmeMesaj(P) : S.sekme === 'arkadas' ? sekmeArkadas() : sekmeDersler(P);
+      var icerik = S.sekme === 'odev' ? sekmeOdev(P) : S.sekme === 'atolye' ? sekmeAtolye(P) : S.sekme === 'projeler' ? sekmeProjeler(P) : S.sekme === 'scratch' ? sekmeScratch(P) : S.sekme === 'hesaplar' ? sekmeHesaplar(P) : S.sekme === 'profil' ? sekmeProfil() : S.sekme === 'sertifika' ? sekmeSertifika() : S.sekme === 'mesaj' ? sekmeMesaj(P) : S.sekme === 'arkadas' ? sekmeArkadas() : sekmeDersler(P);
       return baslik + sekmeler + icerik + modalHtml();
     }
 
@@ -1693,10 +1720,16 @@
         S.pinGor = false;
         if (S.sekme === 'profil' && !S.prof) profilimGetir();
         if (S.sekme === 'arkadas') { GRUP.kapat(); S.ark.yuklendi = false; S.ark.hata = ''; }
+        if (S.sekme === 'sertifika') { S.srt.acik = -1; sertifikaGetir(); }
         if (S.sekme === 'dersler') { S.konuG.yuklendi = false; S.konuG.hata = ''; }
         ciz();
         if (S.sekme === 'projeler' || S.sekme === 'scratch') { S.ortD.acik = ''; S.ortD.hata = null; ortakTazele(); }
         if (b.dataset.kaydir) { var ps = document.querySelector('.psekme'); if (ps && ps.scrollIntoView) ps.scrollIntoView({ block: 'start' }); }
+      } else if (a === 'srt-ac') {
+        S.srt.acik = +b.dataset.i; ciz();
+        var se = document.getElementById('srt'); if (se && se.scrollIntoView) se.scrollIntoView({ block: 'start' });
+      } else if (a === 'srt-yazdir') {
+        if (S.srt.l[S.srt.acik]) daSertifika.yazdir([S.srt.l[S.srt.acik]], 1);
       } else if (a === 'msj-yenile') {
         mesajlariGetir(false);
       } else if (/^grp-/.test(a)) {

@@ -447,6 +447,7 @@ function initSinif() {
     S.sertSozum = e.target.value;
     var l = sertDurum(), on = sertSecili(l)[0] || l.filter(function (x) { return x.hak; })[0], kap = kok.querySelector('.st-sert-kagit');
     if (kap && on) kap.innerHTML = daSertifika.svg(sertBilgi(on));
+    if (S.sertSatir) sertKaydet();
   });
   kok.addEventListener('input', function (e) {
     if (e.target.id !== 'gk-ara') return;
@@ -455,19 +456,47 @@ function initSinif() {
     document.getElementById('gk-yok').hidden = !!n;
   });
   /* ---------- Sertifikalar (6.71): konu sertifikası o konunun yoklamasında var/geç olana, ders sertifikası katılım oranına göre.
-     Kayıt tutulmaz; hak her açılışta yoklamadan hesaplanır (js/sertifika.js) */
-  function daSakli(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+     Hak saklanmaz, her açılışta yoklamadan hesaplanır (js/sertifika.js). Tema, söz ve öğrencide görünme şubeye kaydedilir (78);
+     78 canlıda değilse tema yalnız bu tarayıcıda kalır, öğrenci seçeneği çıkmaz. */
   function sertGetir() {
     var ys = V.yoklamalar.filter(function (y) { return y.sube_id === S.sube; }), parca = [];
     if (S.sertSube !== S.sube) { S.sertSube = S.sube; S.sertSec = null; S.sertKonu = S.konu; }
-    if (!S.sertTur) { S.sertTur = 'konu'; S.sertOran = S.sertOran || 70; S.sertAdet = S.sertAdet || 1; S.sertSoz = S.sertSoz || 'sira'; S.sertTas = S.sertTas || daSakli('da_sert_tasarim') || 'renkli'; }
+    if (!S.sertTur) { S.sertTur = 'konu'; S.sertAdet = S.sertAdet || 1; }
     if (!S.sertKonu || !oturumYoklamasi(S.sertKonu)) { var son = ys.find(function (y) { return y.oturum_id; }); S.sertKonu = son ? son.oturum_id : S.sertKonu; }
     S.sertKayit = [];
     for (var i = 0; i < ys.length; i += 20) parca.push(ys.slice(i, i + 20).map(function (y) { return y.id; })); // tek istekte 1000 satır sınırı
-    return Promise.all(parca.map(function (ids) {
+    var kim = S.sube;
+    return Promise.all([Promise.resolve(sb.rpc('sertifika_ayar', { p_sube: S.sube })).then(function (r) { return r; }, function (e) { return { error: e }; })].concat(parca.map(function (ids) {
       return sec(sb.from('yoklama_kayit').select('yoklama_id, ogrenci_id, durum').in('yoklama_id', ids));
-    })).then(function (a) { a.forEach(function (l) { S.sertKayit = S.sertKayit.concat(l); }); });
+    }))).then(function (a) {
+      if (kim !== S.sube) return;
+      sertAyarAl(a[0]);
+      a.slice(1).forEach(function (l) { S.sertKayit = S.sertKayit.concat(l); });
+    });
   }
+  function sertAyarAl(r) {
+    var x = r && !r.error && r.data, eski = '';
+    try { eski = localStorage.getItem('da_sert_tasarim') || ''; } catch (e) {}
+    S.sertVar = !!(r && !r.error); S.sertNot = '';
+    S.sertTas = (x && x.tema) || eski || 'renkli'; if (!daSertifika.TASARIM[S.sertTas]) S.sertTas = 'renkli';
+    S.sertSoz = (x && x.soz) || 'sira'; S.sertSozum = (x && x.soz_metin) || ''; S.sertOran = (x && x.oran) || 70;
+    S.sertGoster = !!(x && x.goster); S.sertDers = (x && x.ders_tarihi) || ''; S.sertSatir = !!x;
+  }
+  /* Değişen ayar yarım saniye sonra kaydedilir; öğrenci sayfasını yenileyince yeni temayı görür */
+  var sertSaat = 0;
+  function sertKaydet() {
+    if (!S.sertVar || oniz) return;
+    var sube_ = S.sube, v = { p_sube: sube_, p_tema: S.sertTas, p_soz: S.sertSoz, p_metin: S.sertSozum || '', p_goster: !!S.sertGoster, p_ders: !!S.sertDers, p_oran: S.sertOran };
+    clearTimeout(sertSaat); sertBildir('Kaydediliyor…');
+    sertSaat = setTimeout(function () {
+      sb.rpc('sertifika_ayar_kaydet', v).then(function (r) {
+        if (r.error) throw r.error;
+        if (S.sube !== sube_) return;
+        S.sertSatir = true; if (r.data) S.sertDers = r.data.ders_tarihi || ''; sertBildir('Kaydedildi ✓');
+      }).catch(function (e) { if (S.sube === sube_) sertBildir('Kaydedilemedi: ' + hataMetni(e)); });
+    }, 500);
+  }
+  function sertBildir(t) { S.sertNot = t; var e = document.getElementById('sert-not'); if (e) e.textContent = t; }
   function sertDurum() { // [{o, h, hak}] ada göre; hak: sertifika alabilir mi
     var konu = S.sertTur === 'konu', ogr = subeOgr(true).slice().sort(function (a, b) { return ogrTamAd(a).localeCompare(ogrTamAd(b), 'tr'); });
     var h = daSertifika.hak(V.yoklamalar.filter(function (y) { return y.sube_id === S.sube; }), S.sertKayit || [], ogr.map(function (o) { return o.id; }), konu ? S.sertKonu || '-' : '');
@@ -481,16 +510,13 @@ function initSinif() {
     var t = daDersTuru(ders(s.ders_id).kod) || (V.kurumlar.find(function (k) { return k.id === s.kurum_id; }) || {}).tur;
     return t === 'cocuk_universitesi';
   }
-  function sertSoz(x) { // "sıra": listedeki yerine göre her öğrenciye başkası; seçim değişse de aynı öğrencinin sözü değişmez
-    if (S.sertSoz === 'kendim') return (S.sertSozum || '').trim();
-    if (S.sertSoz === 'yok') return '';
-    var l = daSertifika.SOZLER;
-    return S.sertSoz === 'sira' ? l[sertDurum().findIndex(function (y) { return y.o.id === x.o.id; }) % l.length] : l[+S.sertSoz] || '';
+  function sertSoz(x) { // sıra: koduna göre; veritabanı da aynı sırayı verir (sertifikalar, 78), öğrenci aynı sözü görür
+    return daSertifika.soz(S.sertSoz, S.sertSozum, subeOgr(true).filter(function (o) { return o.etiket < x.o.etiket; }).length);
   }
   function sertBilgi(x) {
     var s = sube(), o = S.sertTur === 'konu' && konular().find(function (k) { return k.id === S.sertKonu; });
     var sira = o && konularSirali().find(function (k) { return k.id === o.id; });
-    return { ad: daSertifika.adYaz(ogrTamAd(x.o)), cu: sertCu(s), tasarim: S.sertTas, soz: sertSoz(x), ders: ders(s.ders_id).ad, konu: o ? (sira && sira.mBaslik) || o.baslik : '', tarih: trTarih(o ? x.h.son : bugun()), ogretmen: daSertifika.adYaz(P.ad_soyad) };
+    return { ad: daSertifika.adYaz(ogrTamAd(x.o)), cu: sertCu(s), tasarim: S.sertTas, soz: sertSoz(x), ders: ders(s.ders_id).ad, konu: o ? (sira && sira.mBaslik) || o.baslik : '', tarih: trTarih(o ? x.h.son : S.sertDers || bugun()), ogretmen: daSertifika.adYaz(P.ad_soyad) };
   }
   function bolumSert() {
     var konu = S.sertTur === 'konu', l = sertDurum(), secL = sertSecili(l), hakL = l.filter(function (x) { return x.hak; });
@@ -501,7 +527,6 @@ function initSinif() {
       }).join('') + '</div><div class="ad-duzen st-sert-ayar">' +
       (konu ? '<label>Konu ' + konuSec(S.sertKonu, 'Konu seç', true) + '</label>'
         : '<label>En az katılım <select data-sert="oran">' + [100, 90, 80, 70, 60, 50].map(function (n) { return '<option value="' + n + '"' + (n === S.sertOran ? ' selected' : '') + '>%' + n + '</option>'; }).join('') + '</select></label>') +
-      '<label>Tasarım <select data-sert="tas">' + Object.keys(daSertifika.TASARIM).map(function (k) { return '<option value="' + k + '"' + (k === S.sertTas ? ' selected' : '') + '>' + daSertifika.TASARIM[k][0] + '</option>'; }).join('') + '</select></label>' +
       '<label>Kâğıt <select data-sert="adet"><option value="1">Sayfada 1 sertifika</option><option value="2"' + (S.sertAdet === 2 ? ' selected' : '') + '>Sayfada 2 sertifika</option></select></label>' +
       '<label>Güzel söz <select data-sert="soz"><option value="sira">Her öğrenciye farklı söz</option>' + daSertifika.SOZLER.map(function (z, i) { return '<option value="' + i + '"' + (S.sertSoz === String(i) ? ' selected' : '') + '>' + hx(z) + '</option>'; }).join('') +
       '<option value="kendim"' + (S.sertSoz === 'kendim' ? ' selected' : '') + '>Kendim yazacağım</option><option value="yok"' + (S.sertSoz === 'yok' ? ' selected' : '') + '>Söz olmasın</option></select></label>' +
@@ -512,6 +537,13 @@ function initSinif() {
     if (!konu && islenen < ko.length) h += '<p class="alinmadi"><b>Ders henüz bitmemiş görünüyor:</b> ' + ko.length + ' konunun ' + islenen + ' tanesinin yoklaması var. Ders sertifikası, dersi tamamladığını yazar.</p>';
     var eksik = secL.filter(function (x) { return !/\S\s+\S/.test(x.o.ad_soyad || ''); });
     if (eksik.length) h += '<p class="alinmadi"><b>Adı ya da soyadı eksik:</b> ' + eksik.map(function (x) { return hx(ogrTamAd(x.o)); }).join(', ') + '. Sertifikada böyle yazar; öğrenci listesinde tamamlayabilirsin. <button class="btn" type="button" data-a="sekme" data-s="ogr">Öğrenciler</button></p>';
+    var on = secL[0] || hakL[0] || l[0], onB = sertBilgi(on);
+    h += '<div class="st-sert-temalar" role="group" aria-label="Tema">' + Object.keys(daSertifika.TASARIM).map(function (k) {
+      return '<button type="button" data-a="sert-tema" data-t="' + k + '" aria-pressed="' + (k === S.sertTas) + '"' + (k === S.sertTas ? ' class="on"' : '') + '>' + daSertifika.svg(Object.assign({}, onB, { tasarim: k })).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"') + '<span>' + daSertifika.TASARIM[k][0] + '</span></button>';
+    }).join('') + '</div>';
+    if (S.sertVar) h += '<div class="st-sert-goster"><label><input type="checkbox" data-sert="' + (konu ? 'goster' : 'ders') + '"' + ((konu ? S.sertGoster : S.sertDers) ? ' checked' : '') + '><span>' +
+      (konu ? '<b>Öğrenciler sertifikalarını kendi sayfasında görsün</b><small>Derse geldiği her konunun sertifikası, seçtiğin temayla çıkar.</small>'
+        : '<b>Ders sertifikasını da öğrenciler görsün</b><small>Katılımı en az %' + S.sertOran + ' olanlar görür. Ders bitince aç.</small>') + '</span></label><span class="note" id="sert-not" aria-live="polite">' + hx(S.sertNot || '') + '</span></div>';
     h += '<div class="st-sert-ust"><p><b>' + hakL.length + ' öğrenci sertifika alıyor</b>, ' + (l.length - hakL.length) + ' öğrenci almıyor.</p>' +
       '<button class="btn primary" type="button" data-a="sert-yazdir"' + (secL.length ? '' : ' disabled') + '>Seçilenleri yazdır (' + secL.length + ')</button></div>';
     var satir = l.map(function (x) {
@@ -520,9 +552,8 @@ function initSinif() {
       return '<li' + (x.hak ? '' : ' class="st-sert-yok"') + '><label><input type="checkbox" data-sert-ogr="' + x.o.id + '"' + (sc ? ' checked' : '') + (x.hak ? '' : ' disabled') + '><span><b>' + ad + '</b><small>' + not + '</small></span></label>' +
         (x.hak ? '<button class="btn" type="button" data-a="sert-yazdir" data-o="' + x.o.id + '" aria-label="' + ad + ' sertifikasını yazdır">Yazdır</button>' : '') + '</li>';
     }).join('');
-    var on = secL[0] || hakL[0];
     return h + '<div class="st-sert"><ul class="st-sert-liste">' + satir + '</ul>' +
-      (on ? '<figure class="st-sert-oniz"><div class="st-sert-kagit">' + daSertifika.svg(sertBilgi(on)) + '</div><figcaption class="note">Önizleme. PDF için yazdırma penceresinde hedefi “PDF olarak kaydet” seç.</figcaption></figure>' : '') + '</div>';
+      (hakL.length ? '<figure class="st-sert-oniz"><div class="st-sert-kagit">' + daSertifika.svg(onB) + '</div><figcaption class="note">Önizleme. PDF için yazdırma penceresinde hedefi “PDF olarak kaydet” seç.</figcaption></figure>' : '') + '</div>';
   }
   function menuKapat() {
     var m = document.getElementById('sb-menu'); if (!m || m.hidden) return;
@@ -1431,10 +1462,10 @@ function initSinif() {
       return;
     }
     if (t.id === 'sube-sec' && t.value) { subeyiAc(t.value); sekmeGetir().then(ciz).catch(hata); return; }
-    if (t.dataset.sert === 'tas') { S.sertTas = t.value; try { localStorage.setItem('da_sert_tasarim', t.value); } catch (x) {} ciz(); return; }
-    if (t.dataset.sert === 'soz') { S.sertSoz = t.value; ciz(); var si = document.getElementById('sert-sozum'); if (si) si.focus(); return; }
+    if (t.dataset.sert === 'goster' || t.dataset.sert === 'ders') { if (t.dataset.sert === 'goster') S.sertGoster = t.checked; else S.sertDers = t.checked ? bugun() : ''; sertKaydet(); return; }
+    if (t.dataset.sert === 'soz') { S.sertSoz = t.value; ciz(); if (S.sertSatir) sertKaydet(); var si = document.getElementById('sert-sozum'); if (si) si.focus(); return; }
     if (t.id === 'sert-sozum') return; // yazarken önizleme değişir, ekran yeniden çizilmez
-    if (t.dataset.sert) { S[t.dataset.sert === 'oran' ? 'sertOran' : 'sertAdet'] = +t.value; ciz(); return; }
+    if (t.dataset.sert) { S[t.dataset.sert === 'oran' ? 'sertOran' : 'sertAdet'] = +t.value; ciz(); if (t.dataset.sert === 'oran' && S.sertSatir) sertKaydet(); return; }
     if (t.dataset.sertOgr) { S.sertSec = S.sertSec || {}; S.sertSec[t.dataset.sertOgr] = t.checked; ciz(); var tk = kok.querySelector('[data-sert-ogr="' + t.dataset.sertOgr + '"]'); if (tk) tk.focus(); return; }
     if (t.id === 'y-tarih' && t.value) { S.tarih = t.value; S.konu = ''; yoklamaGetir().then(ciz).catch(hata); }
     else if (t.id === 'b-tarih' && t.value) { S.tarih = t.value; bittiGetir().then(ciz).catch(hata); }
@@ -1523,6 +1554,12 @@ function initSinif() {
     if (a === 'tarih') { S.tarih = b.dataset.t; if (b.dataset.o !== undefined) S.konu = b.dataset.o; if (S.sekme === 'bitti') S.kayit = {}; sekmeGetir().then(ciz).catch(hata); return; }
     if (a === 'kart-yazdir') { kartYazdir(b.dataset.o || ''); return; }
     if (a === 'sert-ac') { S.sekme = 'sert'; S.sertTur = ''; S.sertSec = null; S.sertSube = S.sube; S.sertKonu = b.dataset.o; sertGetir().then(ciz).catch(hata); return; }
+    if (a === 'sert-tema') { // ilk seçimde öğrencide de açılır (Fettah'ın isteği); kutudan kapatılır
+      S.sertTas = b.dataset.t; if (!S.sertSatir) S.sertGoster = true;
+      try { localStorage.setItem('da_sert_tasarim', S.sertTas); } catch (x) {}
+      ciz(); sertKaydet(); var tb = kok.querySelector('[data-a="sert-tema"].on'); if (tb) tb.focus();
+      return;
+    }
     if (a === 'sert-tur') { S.sertTur = b.dataset.t; S.sertSec = null; ciz(); return; }
     if (a === 'sert-yazdir') {
       var sl = sertDurum();
