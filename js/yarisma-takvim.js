@@ -132,7 +132,7 @@ function initYarismaTakvimi() {
     var tk = Object.keys(takip).filter(function (k) { return takip[k] === 'takip' && bul(k); }).length;
     function kutu(n, ad, k) { return '<button type="button" class="yt-say" data-kutu="' + k + '"><b>' + n + '</b><span>' + ad + '</span></button>'; }
     var alan = {}; YR_KATALOG.forEach(function (y) { alan[y.alan] = 1; });
-    return '<section class="pkart"><div class="pbas"><h1>Yarışma takvimi</h1><span style="flex:1"></span><a class="btn" href="yarismalar.html">Takımlarımız</a></div>' +
+    return '<section class="pkart"><div class="pbas"><h1>Yarışma takvimi</h1><span style="flex:1"></span><a class="btn" href="takimlar.html">Takımlarımız</a></div>' +
       '<div class="yt-ozet">' + kutu(yrYaklasan(takip).length, YR_UYARI_GUN + ' gün içinde son günü olan', 'yak') + kutu(acik('evet'), 'Girebiliriz, başvurusu açık', 'evet') + kutu(acik('sart'), 'Şartı var, başvurusu açık', 'sart') + (veri ? kutu(tk, 'Takip ettiğim', 'takip') : kutu(YR_KATALOG.length, 'Takvimdeki yarışma', 'hepsi')) + '</div>' +
       '<p class="note">Takvim ' + T.tarih(YR_KONTROL) + ' günü güncellendi. Başvurmadan önce tarihi yarışmanın kendi sayfasından doğrula.</p></section>' +
       '<section class="pkart"><div class="yt-kip" role="group" aria-label="Görünüm">' + Object.keys(KIP).map(function (k) { return '<button type="button" class="btn' + (S.kip === k ? ' primary' : '') + '" data-kip="' + k + '" aria-pressed="' + (S.kip === k) + '">' + KIP[k] + '</button>'; }).join('') + '</div>' +
@@ -227,7 +227,7 @@ function initYarismaTakvimi() {
       '<p class="note" style="margin:12px 0 0">' + KAYNAK[y.kaynak] + '. Son kontrol: ' + T.tarih(y.kon) + '.</p></section>';
   }
 
-  /* ---------- Takımlar (6.66): bu yarışmanın takımları, yeni takım kurma ve davet; ayrıntısı Yarışmalar sayfasında */
+  /* ---------- Takımlar (6.66): bu yarışmanın takımları, yeni takım kurma ve davet; ayrıntısı Takımlar sayfasında */
   function takimlar(y) { return bagli[y.kod] ? TK.filter(function (t) { return t.yarisma_id === bagli[y.kod]; }) : []; }
   function kisi(t) { return U.filter(function (u) { return u.takim_id === t.id; }).length + (EK ? EK.uye.filter(function (u) { return u.takim_id === t.id; }).length : 0); }
   function takimBolum(y) {
@@ -237,9 +237,9 @@ function initYarismaTakvimi() {
     var hazir = EK ? TK.filter(function (t) { return t.yarisma_id !== b && !adl[t.ad.toLocaleLowerCase('tr')] && (t.olusturan === T.P.id || daYetki(T.P, 'yetki_yonet')) && kisi(t); }).map(function (t) { return { id: t.id, ad: t.ad, alt: (yarAd[t.yarisma_id] || '') + ' · ' + kisi(t) + ' öğrenci' }; }) : [];
     var bek = EK && b ? EK.davet.filter(function (d) { return d.yarisma_id === b && d.durum === 'bekliyor'; }).length : 0;
     return '<section class="pkart" id="yt-takim"><h2 class="yt-b">Takımlarımız</h2>' + (l.length ? '<ul class="yr-uyeler yt-takimlar">' + l.map(function (t) {
-      var n = kisi(t); return '<li><span><b>' + hx(t.ad) + '</b><small>' + n + (y.boy ? ' / ' + y.boy[1] : '') + ' öğrenci' + (y.boy && n < y.boy[0] ? ' · ' + (y.boy[0] - n) + ' kişi eksik' : '') + '</small></span><a class="btn" href="yarismalar.html?y=' + b + '&t=' + t.id + '">Aç</a></li>'; }).join('') + '</ul>' : '<p class="note">Bu yarışmada henüz takım yok.' + (kur ? ' İstediğin kadar takımı tek seferde kurabilirsin.' : '') + '</p>') +
+      var n = kisi(t); return '<li><span><b>' + hx(t.ad) + '</b><small>' + n + (y.boy ? ' / ' + y.boy[1] : '') + ' öğrenci' + (y.boy && n < y.boy[0] ? ' · ' + (y.boy[0] - n) + ' kişi eksik' : '') + '</small></span><a class="btn" href="takimlar.html?y=' + b + '&t=' + t.id + '">Aç</a></li>'; }).join('') + '</ul>' : '<p class="note">Bu yarışmada henüz takım yok.' + (kur ? ' İstediğin kadar takımı tek seferde kurabilirsin.' : '') + '</p>') +
       (kur ? yrKurForm(T, hazir) : '') +
-      '<div class="ad-duzen yt-tdg">' + (kur && EK ? '<button type="button" class="btn" data-a="davet">Öğrenci davet et</button>' : '') + (b ? '<a class="btn" href="yarismalar.html?y=' + b + '">Takımları ve davetleri aç' + (bek ? ' (' + bek + ' davet bekliyor)' : '') + '</a>' : '') + '</div></section>';
+      '<div class="ad-duzen yt-tdg">' + (kur && EK ? '<button type="button" class="btn" data-a="davet">Öğrenci davet et</button>' : '') + (b ? '<a class="btn" href="takimlar.html?y=' + b + '">Takımları ve davetleri aç' + (bek ? ' (' + bek + ' davet bekliyor)' : '') + '</a>' : '') + '</div></section>';
   }
   /* Takvimdeki yarışmanın Yarışmalar'daki kaydı; yoksa açılır */
   function kayit(y) {
@@ -254,7 +254,7 @@ function initYarismaTakvimi() {
     if (!k.adlar.length && !k.kopya.length) { T.mesaj('Takımın adını yaz.', true); f.querySelector('[name=takim]').focus(); return; }
     b.disabled = true;
     kayit(y).then(function (id) { return yrKur(T, id, k); }).then(function (r) {
-      if (r.takimlar.length === 1 && !r.eklenen) { location.href = 'yarismalar.html?y=' + bagli[y.kod] + '&t=' + r.takimlar[0]; return; } // tek boş takım: hemen öğrenci seçilir
+      if (r.takimlar.length === 1 && !r.eklenen) { location.href = 'takimlar.html?y=' + bagli[y.kod] + '&t=' + r.takimlar[0]; return; } // tek boş takım: hemen öğrenci seçilir
       return Promise.all([T.sec(T.sb.from('yarisma_takimlari').select('*').order('olusturma')), T.sayfali(function () { return T.sb.from('yarisma_uyeleri').select('takim_id, ogrenci_id').order('takim_id').order('ogrenci_id'); }), T.sb.rpc('ogt_yarisma_ek')]).then(function (a) {
         TK = a[0]; U = a[1]; if (!a[2].error) EK = a[2].data; ciz(); document.getElementById('yt-takim').scrollIntoView(); T.mesaj(yrKurSonuc(r));
       });
@@ -297,7 +297,7 @@ function initYarismaTakvimi() {
     else if (d.kurEk) yrKurEk(b);
     else if (d.a === 'davet') {
       b.disabled = true;
-      kayit(y).then(function (id) { location.href = 'yarismalar.html?y=' + id + '&t=davet'; }).catch(function (h) { b.disabled = false; T.mesaj(T.hata(h), true); });
+      kayit(y).then(function (id) { location.href = 'takimlar.html?y=' + id + '&t=davet'; }).catch(function (h) { b.disabled = false; T.mesaj(T.hata(h), true); });
     }
   });
   function sifir(u) { S.q = S.kademe = S.alan = S.durum = S.ek = ''; S.uygun = u; }
