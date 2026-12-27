@@ -2414,7 +2414,7 @@ a.mf-cip{text-decoration:none}
 .yr-davet>li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.yr-davet small{color:var(--mut);font-size:14px}.yr-davet .ad-duzen{margin-top:10px;align-items:end}.yr-davet .ad-duzen:empty{display:none}.yr-yazi{margin:12px 0 10px}.yr-yazi textarea{line-height:1.5}
 .yr-kur .btn,.yr-secici .btn,.yr-davet .btn,#davetler>.pbas .btn,.yt-tdg .btn{min-height:44px}.yt-tdg{margin-top:14px}#davetler,#yt-takim,.yr-takim{scroll-margin-top:124px}.yt-tdg a.btn,.yc-davet a.btn{display:inline-flex;align-items:center}
 #yr :is(.yr-kur,.yr-dis,.yr-yazi,.yr-secici) :is(input,textarea),#yt .yr-kur input{font-weight:400;font-size:16px}
-@media(max-width:640px){.yr-secici .yr-suz{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.yr-secici .yr-suz>label:first-child{grid-column:1/-1}}
+@media(max-width:640px){.yr-secici .yr-suz{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.yr-secici .yr-suz>label:first-child,.yr-secici .yr-dayar>label{grid-column:1/-1}}
 #yr h2+.yr-kur{margin-top:4px}.yt-takimlar{margin:4px 0 16px}
 /* yarışma takvimi (6.37) */
 a.yr-kart{text-decoration:none}
