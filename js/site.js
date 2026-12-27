@@ -996,7 +996,8 @@ var DA_ZIL_ISTEK = [
   { kod: 'kurum', rpc: 'kurum_istek_sayi', n: 0, ad: 'Kurum isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.kurum-istekleri#zumre' }, // 50
   { kod: 'sube', rpc: 'sube_istek_sayi', n: 0, ad: 'Şube isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.sube-istekleri#zumre' }, // 70
   { kod: 'yarisma', n: 0, ad: 'Yaklaşan yarışma', alt: 'Son başvuru günü yakın', dis: 1, bag: 'yarisma-takvimi.html' }, // 6.37, daYarismaZil
-  { kod: 'yaristek', rpc: 'ogt_yarisma_istek_sayi', n: 0, ad: 'Yarışmaya katılma isteği', alt: 'Öğrencilerin yanıt bekliyor', dis: 1, bag: 'yarismalar.html#istekler' } // 6.52
+  { kod: 'yaristek', rpc: 'ogt_yarisma_istek_sayi', n: 0, ad: 'Yarışmaya katılma isteği', alt: 'Öğrencilerin yanıt bekliyor', dis: 1, bag: 'yarismalar.html#istekler' }, // 6.52
+  { kod: 'yardavet', rpc: 'ogt_yarisma_davet_sayi', n: 0, ad: 'Yarışma davetine yanıt', alt: 'Öğrencilerin yanıtladı', dis: 1, bag: 'yarismalar.html' } // 6.66
 ];
 /* Yaklaşan yarışmalar (6.37): günde bir kez katalog ve kişinin takip/gizle seçimi okunur, sonuç localStorage 'da_yr_zil' =
    {gun, kisi, l: [{k, ad, olay, t}], gor: ['kod|gün']} içinde durur. Takvimi açınca görülmüş sayılır, sayı düşer. */

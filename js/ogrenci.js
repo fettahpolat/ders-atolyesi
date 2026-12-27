@@ -399,9 +399,10 @@
         B = r.error ? null : r.data; if (!B) return;
         return (window.YR_KATALOG ? Promise.resolve() : yukle('yarisma-katalog')).then(function () { return typeof ycUygunlar === 'function' ? null : yukle('yarismalarim'); }).then(function () {
           if (kim !== (S.gorunum || S.token)) return;
-          var l = ycUygunlar(B, 0), a = l.find(function (y) { return y._d.k === 'acik' && y._d.son; }), cv = B.istekler.filter(function (i) { return i.durum === 'onay'; }).length, bilgisiz = !B.dogum_tarihi && !B.okul_sinifi;
-          if (!l.length && !bilgisiz && !B.istekler.length) return;
-          S.yarG.html = '<section class="pkart yc-tanit"><div><h2>' + (bilgisiz ? 'Yarışmalara katılmak ister misin?' : l.length ? 'Sana uygun ' + l.length + ' yarışma var' : 'Yarışmaların') + '</h2><p>' +
+          var l = ycUygunlar(B, 0), a = l.find(function (y) { return y._d.k === 'acik' && y._d.son; }), cv = B.istekler.filter(function (i) { return i.durum === 'onay'; }).length, bilgisiz = !B.dogum_tarihi && !B.okul_sinifi, dv = (B.davetler || []).filter(function (d) { return d.durum === 'bekliyor' && !d.takimda; });
+          if (!l.length && !bilgisiz && !B.istekler.length && !dv.length) return;
+          if (dv.length) S.yarG.html = '<section class="pkart yc-tanit yc-davetler"><div><h2>Yarışma davetin var</h2><p>' + hx(dv.map(function (d) { return d.yarisma; }).join(', ')) + '. Öğretmenin yanıtını bekliyor.</p></div><a class="btn primary" href="yarismalarim.html">Daveti aç</a></section>';
+          else S.yarG.html = '<section class="pkart yc-tanit"><div><h2>' + (bilgisiz ? 'Yarışmalara katılmak ister misin?' : l.length ? 'Sana uygun ' + l.length + ' yarışma var' : 'Yarışmaların') + '</h2><p>' +
             (cv ? 'Kabul edilen isteğin var, bak. ' : '') + (bilgisiz ? 'Sınıfını seç, girebileceklerini gör.' : a ? 'En yakını: ' + hx(yrKisaAd(a)) + ', son gün ' + new Date(a._d.son + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) + '.' : 'İncele, sevdiğine katılma isteği gönder.') + '</p></div><a class="btn primary" href="yarismalarim.html">Yarışmalara bak</a></section>';
           ciz();
         });
