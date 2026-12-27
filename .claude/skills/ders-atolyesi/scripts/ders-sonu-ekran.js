@@ -51,7 +51,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
   await bozuk.addInitScript(() => { const D0 = Date, simdi = D0.now.bind(D0), k = 37 * 60000; window.Date = class extends D0 { constructor(...a) { if (a.length) super(...a); else super(simdi() + k); } static now() { return simdi() + k; } }; });
   for (const p of [ogr, ogr2, tel, bozuk, uzak, canli]) { izle(p); // düzenek jetonu her açılışta geri koyar; oturumu kapanan öğrencide koymasın
     await p.addInitScript(() => { if (origin !== 'null' && localStorage.getItem('da_ogr_ders_bitti')) localStorage.removeItem('da_ogr_token'); }); }
-  await Promise.all([git(ogr2, 'oyunlar.html', 1500).then(() => git(ogr, 'index.html', 2000)), git(tel, 'blok.html', 2500), git(bozuk, 'index.html', 2500), git(uzak, 'index.html', 2500), git(canli, 'index.html', 3000)]);
+  await Promise.all([git(ogr2, 'oyunlar.html', 1500).then(() => git(ogr, 'index.html', 2000)), git(tel, 'portfolyo.html', 2500), git(bozuk, 'index.html', 2500), git(uzak, 'index.html', 2500), git(canli, 'index.html', 3000)]);
   const U = '#ogr-sure-uyari';
   for (const [ad, p] of [['masaüstü', ogr], ['ikinci sekme', ogr2], ['telefon', tel], ['saati yanlış', bozuk]]) {
     await p.waitForSelector(U, { timeout: 20000 }).catch(() => {}); const y = await yazi(p, U);
@@ -67,11 +67,13 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
   await kala(-38); bek(/Oturumun 1 dakika sonra kapanacak/.test(await yazi(ogr, U)), 'son dakikada bir kez daha çıkıyor', await yazi(ogr, U));
   await kala(-3); bek(!(await var_(ogr, '#da-ders-bitti')) && (await q(`select count(*) from ogrenci_oturumlari where anahtar in('jeton1','jeton2','jeton3') and bitis>now()`)) === '3', 'ders bitmeden kapanmıyor');
   await kala(1.5); bek((await q(`select ogr_token_bul('jeton1') is null and ogr_token_bul('jeton3') is null and ogr_token_bul('jeton9') is not null`)) === 't', 'veritabanında tam ders sonunda kapandı, başka öğretmeninki açık');
+  let zil = [0, 0, false];
   for (const [ad, p] of [['masaüstü', ogr], ['ikinci sekme', ogr2], ['telefon', tel], ['saati yanlış', bozuk]]) {
     const ok = await p.waitForSelector('#da-ders-bitti', { timeout: Math.max(500, T0 + 12000 - Date.now()) }).then(() => true, () => false); bek(ok, ad + ': Ders bitti perdesi', Math.round((Date.now() - T0) / 100) / 10);
+    if (p === ogr2) { const d = [await ogr.evaluate(() => daDersZili.durum()), await ogr2.evaluate(() => daDersZili.durum())]; zil = [d[0].say, d[1].say, d[0].calan || d[1].calan]; }
   }
+  bek(zil[0] + zil[1] === 1, 'çıkış zili çaldı', zil); bek(zil[2], 'zil perdenin altında çalmayı sürdürüyor');
   console.log('perde açıldı, ders sonundan', Math.round((Date.now() - T0) / 100) / 10, 'sn sonra');
-  bek(await ogr.evaluate(() => daDersZili.durum().calan && daDersZili.durum().say === 1), 'çıkış zili perdenin altında çalmayı sürdürüyor', await ogr.evaluate(() => daDersZili.durum()));
   await jpg(ogr, 'son-perde-masa'); await jpg(tel, 'son-perde-tel');
   bek(await ogr.evaluate(() => !localStorage.getItem('da_ogr_token')), 'anahtar bilgisayardan silindi');
   await tel.click('#da-ders-bitti button'); await tel.waitForURL(/portfolyo\.html\?bitti=1/, { timeout: 8000 }).catch(() => {}); await tel.waitForSelector('main'); await tel.waitForTimeout(2500);
