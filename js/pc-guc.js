@@ -63,12 +63,12 @@ function PCGuc(A) {
   /* ================================================================ SINIFÇA UYUMA */
   var yatis = 0, istek = 0;
   G.uyu = function (h) { // yatak: gece ise yatar
-    if (O.uyku) return; O.uyku = { x: P.x, y: P.y, z: P.z }; yatis = Date.now(); istek = 0; P.vx = P.vy = P.vz = 0; P.x = h.x + 0.5; P.z = h.z + 0.5; P.y = h.y + 0.5626; A.kap.classList.add('uyur'); uykuEl.hidden = false; uykuCiz(); nota(392, 0, 0.4, 0.06, 'sine'); nota(330, 0.3, 0.6, 0.06, 'sine');
+    if (O.uyku) return; O.uyku = { x: P.x, y: P.y, z: P.z }; yatis = Date.now(); istek = 0; P.vx = P.vy = P.vz = 0; P.x = h.x + 0.5; P.z = h.z + 0.5; P.y = h.y + 0.5626; A.kap.classList.add('uyur'); uykuEl.hidden = false; uykuCiz(); if (document.pointerLockElement) document.exitPointerLock(); nota(392, 0, 0.4, 0.06, 'sine'); nota(330, 0.3, 0.6, 0.06, 'sine');
   };
   G.kalk = function () { if (!O.uyku) return; var u = O.uyku; O.uyku = null; P.x = u.x; P.y = u.y + 0.01; P.z = u.z; A.kap.classList.remove('uyur'); uykuEl.hidden = true; A.yasam().yumusak(); };
   G.uyuyan = function () { var l = Object.keys(O.kisiler), n = l.filter(function (k) { return K.durumOku(O.kisiler[k].durum).uyku; }).length + (O.uyku ? 1 : 0); return { uyuyan: n, kisi: l.length + 1, gerek: Math.ceil((l.length + 1) / 2) }; };
   var sonU = '';
-  function uykuCiz() { var u = G.uyuyan(), h = '<b>Uyuyorsun</b><span>Yatan ' + u.uyuyan + ', sabah için ' + u.gerek + ' kişi gerek.</span><button type="button" data-u="kalk">Kalk</button>'; if (h !== sonU) { sonU = h; uykuEl.innerHTML = h; } }
+  function uykuCiz() { var u = G.uyuyan(), h = '<b>Uyuyorsun</b><span>Yatan ' + u.uyuyan + ', sabah için ' + u.gerek + ' kişi gerek. Yürürsen de kalkarsın.</span><button type="button" data-u="kalk">Kalk</button>'; if (h !== sonU) { sonU = h; uykuEl.innerHTML = h; } }
   uykuEl.addEventListener('click', function (e) { if (e.target.closest('[data-u]')) G.kalk(); });
   G.kayma = function (n) { // sunucudan: bu dünyanın saati ne kadar ileri alındı
     if (n === undefined || n === O.kayma) return; var gece = A.geceMi(), ilk = O.kayma === undefined; O.kayma = n; if (ilk || !gece || A.geceMi()) return; var yatti = !!O.uyku; G.kalk(); A.kap.classList.add('uyku'); setTimeout(function () { if (!O.baygin) A.kap.classList.remove('uyku'); }, 900); [523, 659, 784].forEach(function (f, i) { nota(f, 0.3 + i * 0.14, 0.4, 0.08, 'sine'); }); haber('Günaydın! Sabah oldu.', 4); if (yatti) { X.basari('uyku'); A.yasam().iyiles(6); }
