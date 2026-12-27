@@ -2866,7 +2866,8 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 - **İksir** (blok 251 kazan; eşya 343-352): şişe suya daldırılır, kazanın yanında çantanın Eşya yap sekmesinde yapılır, sağ tıkla içilir. Sekiz iksir: şifa, hız, zıplama, gece görüşü, su altı, kuvvet, tüy, gizlenme. Süre ekranda yazar; oyundan çıkınca biter, boş şişe geri gelir.
 - **Sınıfça uyuma**: gece yatağa sağ tıklanınca yatılır (yolun durum sayısında 8). O dünyadakilerin **en az yarısı** yatınca sunucu saati sabaha alır (`pc_sabah`, `pc_dunya.kayma`, herkese `ky` ile gider). Öğretmen Sınıfı yönet'teki düğmeyle geceyi tek başına bitirir.
   Yer altı dünyasında (4) gece yoktur. Kalk düğmesi ya da yürümek uyandırır, canı yanan da uyanır. Tek başına oynayınca hemen sabah olur.
-- **Deneme**: `scripts/polatcraft-guc-sayfasiz.js` (43 denetim), `scripts/polatcraft-guc-ekran.js` (gerçek ekran, telefon boyu), `polatcraft-iki-sayfasiz.js` (iki öğrenci uyur), `polatcraft.sql` (133), `polatcraft-kural.js`.
+- Fare kilidini tarayıcı geç verebilir (panoyu kapatıp hemen yenisini açınca). `kilitOlay` açık panoda ya da uyurken gelen kilidi hemen bırakır, yoksa fare kaybolur ve düğmelere basılamaz.
+- **Deneme**: `scripts/polatcraft-guc-sayfasiz.js` (44 denetim), `scripts/polatcraft-guc-ekran.js` (gerçek ekran, telefon boyu), `polatcraft-iki-sayfasiz.js` (iki öğrenci uyur), `polatcraft.sql` (133), `polatcraft-kural.js`.
 - **Denenmedi**: gerçek sınıf, eski HP, akıllı tahta, gerçek telefon, belediye ağı, ses. Kalabalık sınıfta yarısının aynı anda yatması.
 
 ### 6.59 Yağmur Ormanı: dört rollü takım, yapay zekâ seti ve rehber (`yagmur-ormani.html`, `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, 2026-12-26)
