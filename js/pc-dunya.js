@@ -114,7 +114,7 @@ var PC = (function () {
   blok(238, 'fisek_kutu', 'Fişek kutusu', 'k', 'fisek_ust', 'fisek_yan', 'r_kirmizi', 0, 'duzenek'); blok(239, 'asansor', 'Asansör', 'k', 'asansor', 'metal', 'metal', 5, 'ozel');
   esya(240, 4, 'tablo_a', 'Manzara tablosu', 'tablo', 'tablo_a', 'ev'); esya(244, 4, 'tablo_b', 'Çiçek tablosu', 'tablo', 'tablo_b', 'ev');
   esya(248, 1, 'kamp', 'Kamp ateşi', 'kamp', 'alev', 'isik', 14); blok(249, 'is_masasi', 'Çalışma masası', 'k', 'is_masasi', 'is_masasi_yan', 'tahta', 0, 'ev');
-  /* 250-251: güç masası ve iksir kazanı (SQL 77). 252-254 boş. */
+  /* 250-251: güç masası ve iksir kazanı (SQL 78). 252-254 boş. */
   blok(250, 'guc_masasi', 'Güç masası', 'k', 'guc_ust', 'guc_yan', 'kesme', 6, 'ev'); esya(251, 1, 'kazan', 'İksir kazanı', 'kazan', 'kazan', 'mutfak', 4);
   var SONB = 251;
   /* Elde tutulan eşya: dünyaya konmaz, sandıkta durur (SQL 67). */

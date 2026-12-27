@@ -1963,8 +1963,12 @@ def build_ogrenciler():
     return _hesap_sayfa("Öğrenci listesi", [("Panel", "panel.html"), ("Öğrenci listesi", None)], "ol", "yarisma.js", "initOgrenciler", ek_js='<script src="js/excel.js"></script>')
 
 def build_yarismalar():
-    """Yarışmalar: yarışma ekle, takım kur, takıma öğrenci seç (js/yarisma.js, SQL 51, 6.36)."""
+    """Yarışmalar: yarışma ekle, öğrencilerin katılma istekleri (js/yarisma.js, SQL 51, 6.36)."""
     return _hesap_sayfa("Yarışmalar", [("Panel", "panel.html"), ("Yarışmalar", None)], "yr", "yarisma.js", "initYarismalar", ek_js='<script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
+
+def build_takimlar():
+    """Takımlar: yarışma takımı kur, öğrenci ekle, davet et (js/yarisma.js, SQL 72, 6.66)."""
+    return _hesap_sayfa("Takımlar", [("Panel", "panel.html"), ("Takımlar", None)], "yr", "yarisma.js", "initTakimlar", ek_js='<script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
 
 def build_yarismalarim():
     """Öğrencinin yarışmaları: yaşına ve sınıfına uyanlar, katılma isteği (js/yarismalarim.js, SQL 61, 6.52)."""
@@ -3049,6 +3053,7 @@ def main():
     files["subeler.html"] = build_subeler()
     files["ogrenciler.html"] = build_ogrenciler()
     files["yarismalar.html"] = build_yarismalar()
+    files["takimlar.html"] = build_takimlar()
     files["yarismalarim.html"] = build_yarismalarim()
     files["yarisma-takvimi.html"] = build_yarisma_takvimi()
     files["egitimler.html"] = build_egitimler()

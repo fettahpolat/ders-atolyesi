@@ -13,6 +13,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Açılır menü** `position:fixed` ile konumlanır; sol menünün altına girmesin diye `menuKonumla` kullanılır.
 - **Kayıt, grup, devam, sınav sayısı** başka sayfada gerekiyorsa `js/idari.js` `daIdariOzet` kullanılır; hesap yeniden yazılmaz. Öğretmenlerin çoğunun site hesabı yoktur: `idari_gruplar` bütün zümreyi, `subeler` yalnız siteyi kullananları gösterir. Ekranda hangisi olduğu yazılır.
 - **Panelden eklenen ders** (`ozel…`) `DA_DERS_KURUM`'da yoktur, türü yalnız veritabanındadır. Ders listeleyen yeni yerde `daDersAcik` kullan ve listeyi `daKurumGetir` bittikten sonra çiz; denemeye bu dersi de ekle (`kisiler.sql`'de yoktur).
+- **“Kaydedildi” ile “bitti” ayrı şeydir**: takımın içinden yazılan öğrenci kaydediliyor ama takıma girmek için ikinci düğme gerekiyordu; öğretmen işi bitti sandı (6.66). Bir amaç için açılan form işi sonuna kadar yapsın; kalan adım varsa ekranda dursun.
+- `position:sticky` bir ızgara (`display:grid`) öğesinde kendi hücresinden çıkamaz; altta duracak çubuk ızgaranın dışına konur.
 - **Boş durum**: onay bekleyen kişiye "kurumunu seç" denmesi gibi yanlış yönlendirmeler çıkıyor. "Yok", "bekliyor" ve "yetkin yok" durumlarını ayrı yaz.
 - **Yarışma kataloğunu tararken**: yılı sayfadan doğrula (düzenleyen eski sezonun sayfasını yayında tutar), adı kısaltılmış yarışmayı da ara (Fettah'ın "root"u Rokodemi'nin ROOT turnuvasıydı). Final kaydı gibi yalnız geçenleri ilgilendiren günü `son` değil `tes` yaz.
 - **Yarışma kataloğuna satır** eklenince öğrenciler de görür: `js/yarisma-cocuk.js`'e çocuk diliyle anlatımı yaz. Düzenleyenin sayfasında olmayanı (ödül, dil, ücret) kesin gibi yazma.
