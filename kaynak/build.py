@@ -1972,7 +1972,7 @@ def build_yarismalarim():
 
 def build_program():
     """Ders programı: gün, kurum, saat, şube; yönetimde ekibin programı (js/program.js, SQL 56, 6.41)."""
-    return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram", not_html='<div id="dpr-zil"></div>')
+    return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram", not_html='<div id="dpr-zil"></div><div id="dpr-son"></div>')
 
 def build_toplanti():
     """Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, kararları (js/toplanti.js, SQL 58, 6.45)."""
