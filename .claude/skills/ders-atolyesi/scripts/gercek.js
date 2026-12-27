@@ -55,19 +55,19 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   const menu = p => p.$$eval('#da-yan a[href]', l => [...new Set(l.filter(a => a.origin === location.origin).map(a => a.pathname.slice(1) + a.search + a.hash))]);
   // Sol menü kapalı başlayabilir; çıkış düğmesi için önce açılır.
   const cik = async p => { if (!(await p.isVisible('[data-yan-cikis]'))) await p.click('.yan-ac'); await p.click('[data-yan-cikis]'); };
-  // Bilgisayarda logo en solda, düğme sağında; menü açılınca logo yerinden oynamaz, düğme menünün hemen sağına geçer (6.10).
+  // Bilgisayarda logo en solda, menü düğmesi sol kenarda çıkıntı; menü açılınca logo yerinden oynamaz, çıkıntı menünün sağ kenarına geçer (6.10).
   const logoYeri = async p => {
     // Yorgun makinede yarım saniye yetmez (menü hiç kıpırdamamış görünür): öğe beklenen yere gelip durana kadar bekle; gelmezse ölçüm yine kusur verir.
     const dursun = async (s, enaz, encok) => { await p.waitForFunction(([s, a, b]) => { const e = document.querySelector(s), x = e ? e.getBoundingClientRect().left : -1e9, es = window.__yer; window.__yer = x; return x >= a && x < b && x === es; }, [s, enaz, encok], { timeout: 6000, polling: 150 }).catch(() => {}); await p.evaluate(() => { delete window.__yer; }); };
     const yer = s => p.evaluate(x => { const r = document.querySelector(x).getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round((r.top + r.bottom) / 2), g: Math.round(r.width), son: Math.round(r.right) }; }, s), ayni = (a, b) => ['x', 'y', 'g'].every(k => Math.abs(a[k] - b[k]) <= 1);
     const l = await yer('.top .brand img'), y = await yer('.top .bname'), d = await yer('.yan-ac');
-    await p.focus('.top .brand'); await p.keyboard.press('Tab'); const sira = await p.evaluate(() => document.activeElement.className);
+    await p.focus('.yan-ac'); const sira = await p.evaluate(() => document.activeElement.className);
     await p.keyboard.press('Enter'); await dursun('.yan-marka img', 0, 60);
     const l2 = await yer('.yan-marka img'), y2 = await yer('.yan-marka b'), d2 = await yer('.yan-ac'), acik = await p.getAttribute('.yan-ac', 'aria-expanded');
     await p.screenshot({ path: path.join(CIKTI, dosya('menu-acik-' + p.kim) + '.png') });
     await p.click('.yan-ac'); await dursun('.yan-ac', d.x - 1, d.x + 2);
-    const d3 = await yer('.yan-ac'), tamam = l.x < 30 && d.x >= y.son && /yan-ac/.test(sira) && acik === 'true' && ayni(l, l2) && ayni(y, y2) && d2.x >= 248 && d2.x < 290 && ayni(d, d3);
-    olmali(tamam, `${p.kim}: logo solda, menü düğmesi sağında, açılıp kapanınca logo yerinde` + (tamam ? '' : ' ' + JSON.stringify([l, l2, y, y2, d, d2, d3, sira, acik])));
+    const d3 = await yer('.yan-ac'), tamam = l.x < 30 && d.x === 0 && d.son <= 32 && /yan-ac/.test(sira) && acik === 'true' && ayni(l, l2) && ayni(y, y2) && d2.x >= 247 && d2.x < 252 && ayni(d, d3);
+    olmali(tamam, `${p.kim}: logo solda, menü çıkıntısı sol kenarda, açılıp kapanınca logo yerinde` + (tamam ? '' : ' ' + JSON.stringify([l, l2, y, y2, d, d2, d3, sira, acik])));
   };
   const oturum = p => p.evaluate(() => daSupa().then(s => s.auth.getSession()).then(r => !!r.data.session));
   const gorur = p => p.evaluate(() => daSupa().then(s => s.from('ogrenciler').select('id')).then(r => r.error ? -1 : r.data.length));

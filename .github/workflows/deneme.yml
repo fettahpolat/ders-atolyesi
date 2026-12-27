@@ -127,6 +127,8 @@ jobs:
           - {dosya: tuval-hafta-ekran, ekran: tel}
           - {dosya: sube-kurum, ekran: masa}
           - {dosya: sube-kurum, ekran: tel}
+          - {dosya: subelerim, ekran: masa} # 6.71
+          - {dosya: subelerim, ekran: tel}
           - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
     steps:
       - uses: actions/checkout@v4
