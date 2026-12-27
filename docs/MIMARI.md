@@ -990,7 +990,7 @@ de çalışır (yalnızca gezinme).
 
 ### 6.3 Sınıflarım sekmeleri (`js/sinif.js`)
 
-**2026-12-27'den beri** işlemler menüsü ve hızlı düğmeler yoktur: işler simge simge durur, şubenin kendi işleri sol menüdeki "Şubelerim" başlığındadır (6.71).
+**2026-12-27'den beri** işlemler menüsü ve hızlı düğmeler yoktur: işler simge simge durur, şubenin kendi işleri sol menüdeki "Şube işlemleri" başlığındadır (6.71).
 Aşağıda "İşlemler ▾", "Tüm işlemler" ve "Hızlı düğmeler" geçen yerler bu düzenle okunur; sekme adları ve adresler aynıdır.
 
 **Şube seçici ve İşlemler menüsü** (2026-12-17): eski Şubelerim tablosu ve
@@ -1610,9 +1610,9 @@ adım adım öğrenci sayfası bu işin dışında.
 - **Açılır başlıklar** (2026-12-24, Fettah: "sol menüde açılı menü yap"; `daYanCiz` `grup`): bağlantılar başlıkların içindedir, bir
   anda tek başlık açık durur, bulunulan sayfanın başlığı açık gelir. Kapalı başlık içindeki okunmamış toplamını gösterir
   (`daYanTopla`). İçinde tek bağlantı kalan başlık çizilmez, bağlantı doğrudan görünür. Bu düzen yukarıdaki eski sıraların yerine geçer:
-  - Öğretmen: Ana sayfa, Panel, Öğrenci talepleri (6.54) · Şubelerim (6.71) · Ders ve müfredat · Sınıf · Yarışmalar · Uygulamalar · Oyunlar · İletişim · Rolüm
-  - Yönetim: Ana sayfa, Yönetim paneli (zümre başkanında İdari işler) · Müfredat · Kurum ve kadro · Yarışmalar · Takip · İletişim · Rolüm
-  - Öğrenci: Ana sayfa · Derslerim · Çalışmalarım · Oyunlar · İletişim
+  - Öğretmen: Ana sayfa, Panel, Sınıflarım (başlıksız) · Öğrenci takibi · Ders ve müfredat · Şube işlemleri (6.71) · Kodlama ve robotik · Oyunlar · Yarışmalar · İletişim · Rolüm (6.72)
+  - Yönetim: Ana sayfa, Yönetim paneli (zümre başkanında İdari işler) · Müfredat · Kurum ve kadro · Yarışmalar · Kodlama ve robotik · Takip · İletişim · Rolüm
+  - Öğrenci: Ana sayfa · Derslerim · Çalışmalarım · Kodlama ve robotik · Oyunlar · İletişim
 - **Menüyü aç/kapat** (2026-12-27, Fettah: "üst menüdeki menü butonu yerine sol menü yanında açılır kapanır bir çıkıntı"; `daYanAcKapa`, `daYanDurum`):
   geniş ekranda (≥901 px) düğme (`.yan-ac`) menünün kenarında, dikey "Menü" yazılı lacivert çıkıntıdır: menü kapalıyken ekranın sol kenarında,
   açıkken menünün sağ kenarında durur. 26 px genişliğindedir, içeriğin 32 px kenar boşluğuna sığar, yazının üstünü örtmez; pencereler ve tam ekran
@@ -3058,22 +3058,34 @@ Fettah'ın isteği: ders bitince oturumu açık kalan öğrencinin oturumu kapan
 - **Deneme**: `scripts/ders-sonu.sql` (iki öğretmen, üç şube, peş peşe ders, iptal, canlı ders), `scripts/ders-sonu-ekran.js` (PR'da ayrı `ders-sonu` işi, gerçek saatle:
   uyarı, perde, zil, ikinci sekme, saati yanlış bilgisayar, başka öğretmenin öğrencisi, canlı ders).
 
-### 6.71 Şubelerim başlığı ve Sınıflarım'ın simgeleri (`js/site.js` `daSubelerim…`, `js/sinif.js` `islemMasasi`, `js/plan.js` `hedefeGit`, 2026-12-27)
+### 6.71 Şube işlemleri başlığı ve Sınıflarım'ın simgeleri (`js/site.js` `subeIs`, `js/sinif.js` `islemMasasi`, `js/plan.js` `hedefeGit`, 2026-12-27)
 
 Fettah'ın isteği: "şubelerim ve şube işlemlerinin hepsi sol menüde bir açılır buton olsun", Sınıflarım'daki şube işleri de oraya taşınsın, kalan işlemler
 Sınıflarım'da masaüstü teması gibi görünsün.
 
-- **Şubelerim** (öğretmen menüsü, Panel'in hemen altında): seçili kurumun şubeleri (ders, gün; "Tüm kurumlarım"da kurum adı da), çizginin altında Şube ayarları,
-  Takvim planı, Yeni şube aç, Şube al ya da bırak, Şube sil. Son üçü `sinif_yonet` ister ve Derslerim'deki kutulara gider (`dersplan.html#dp-yeni`, `#dp-al`,
-  `#dp-sil`); önce kurum seçilmesi gerekirse istenen kutu seçimden sonra açılır. Yönetim rollerinde yoktur, orada "Kurum ve kadro › Şubeler" durur.
-- **Şube listesi** her sayfada menüyle çizilir: `localStorage.da_yan_sube` = `{kisi, t, l}` (yalnız şube adı, dersi, günü, kurumu), 5 dakikadan eskiyse ve
-  Sınıflarım ile Derslerim'de her açılışta tazelenir, çıkışta silinir. `daKurumGetir` bitmeden şube çizilmez ki başka kurumunki görünüp kaybolmasın.
-- **Sınıflarım açıkken** menüdeki şube ve şube işi sayfayı yeniden açmaz, seçili şube korunur (`js/sinif.js` tıklamayı kendisi işler). Hangi şubenin ve bölümün açık
-  olduğunu `DA_YAN.sn` taşır; açık şube `.sec` ile işaretlenir.
+- **Şube işlemleri** (öğretmen menüsü; ilk adı "Şubelerim"di): Şube ayarları, Takvim planı, Yeni şube aç, Şube al ya da bırak, Şube sil. Son üçü `sinif_yonet`
+  ister ve Derslerim'deki kutulara gider (`dersplan.html#dp-yeni`, `#dp-al`, `#dp-sil`); önce kurum seçilmesi gerekirse istenen kutu seçimden sonra açılır.
+  Yönetim rollerinde yoktur, orada "Kurum ve kadro › Şubeler" durur. Şubelerin listesi menüde yoktur (6.72).
+- **Sınıflarım açıkken** menüdeki şube işi sayfayı yeniden açmaz, seçili şube korunur (`js/sinif.js` tıklamayı kendisi işler). Hangi bölümün açık olduğunu `DA_YAN.sn` taşır.
 - **Simgeler** (`islemMasasi`, `MASA_GRUP`): Ders (Ders bitti, Yoklama, Konu kazanımı, Sınıf defteri, Sunumlar) ve Öğrenciler (Öğrenciler, Giriş kartları, Mesajlar,
   Portfolyolar, Konu kontrolü, Konu sınavı, Tinkercad bilgileri). Ana sayfanın `.masa-i` biçimi; bağlantı değil düğmedir. Altında yalnız durum yazar (bugün yoklama alındı mı,
   öğrenci ve proje sayısı), açıklama üstüne gelince çıkar. Yeni iş eklenince `sekmeListesi`, `MASA_GRUP` ve `MASA_IS`'e yazılır. Bölümün başlığı ekranda değilse sayfa oraya kayar (`bolumeGit`).
 - **Deneme**: `scripts/subelerim.js` (bilgisayar ve telefon, her PR'da).
+
+### 6.72 Sol menünün başlıkları işe göre (`js/site.js` `daYanCiz`, 2026-12-27)
+
+Fettah'ın isteği: şubeler hem Sınıflarım'da hem menüdeki "Şubelerim"de sıralanıyordu, tekrar kalksın; menü mantıklı başlıklara ayrılsın.
+
+- **Şube tek yerde seçilir**: Sınıflarım'ın başındaki "Şube" kutusu. Menüdeki şube listesi ve onu saklayan `da_yan_sube` kalktı (eskisi sayfa açılınca silinir).
+- **Sınıflarım başlığa gömülmez**, Ana sayfa ve Panel'in altında tek dokunuştadır. Her bağlantı menüde bir kez geçer. Öğretmenin başlıkları:
+  - Öğrenci takibi: Öğrenci listesi, Öğrenci talepleri, Ödev ve sınav, Sınıf defteri, Raporlar. Başlık kapalıyken bekleyen talep sayısını gösterir.
+  - Ders ve müfredat: Derslerim, Ders programım, herkese açık dersler, Müfredat, Ek etkinlikler, Sıfırdan Zirveye, Ücretsiz eğitimler.
+  - Şube işlemleri (6.71).
+  - Kodlama ve robotik (`kodGrup`): Scratch, Sıfırdan Turnuvaya, Kod Tuvali, Görev Sahası, Yağmur Ormanı. Öğrencide, yönetimde ve yerel sınıfta da vardır.
+  - Oyunlar (`oyunGrup`): Oyun atölyesi, PolatCraft, Satranç, Klavye Kütüphanesi.
+  - Yarışmalar, İletişim.
+- **Ana sayfadaki simgeler** menünün sırasıyla gelir, ayrıca sıralanmaz. "Uygulamalar" ve "Sınıf" başlıkları kalktı; hiçbir sayfa kalkmadı, adres değişmedi.
+- **Deneme**: `scripts/subelerim.js` (başlıklar, sıra, tekrar eden bağlantı).
 
 ### 6.69 Ders sayfaları yalnız girişle açılır (`js/site.js` `daDersKilidi`, `kaynak/build.py` `giris_kapisi`, 2026-12-27)
 
@@ -3207,6 +3219,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Sol menü işe göre yeniden gruplandı: tekrar eden şube listesi kalktı, Sınıflarım en üste çıktı, robot ve kod sayfaları oyunlardan ayrıldı (Fettah'ın isteği; 6.72, SQL yok).
 - **2026-12-27** · Menü düğmesi üst çubuktan sol menünün kenarına çıkıntı olarak taşındı (telefonda aynı); sol menüde "Şubelerim" başlığı şubeleri ve bütün şube işlerini toplar; Sınıflarım'daki işlemler ana sayfadaki gibi simge simge (Fettah'ın isteği; 6.10, 6.71, SQL yok).
 - **2026-12-27** · Canlı derste öğretmenin kalemle çizdikleri ve kura öğrencilerin ekranında da görünür, öğretmen kapatınca kapanır (Fettah'ın isteği; 6.47, `supabase/77_canli_kalem_kura.sql`, `js/canli.js`, `js/kalem.js`, `js/site.js`, `yerel/ders.go`; canlıda).
 - **2026-12-27** · Yarışma takımları ayrı sayfada: Takımlar (`takimlar.html`), her takımın kendi sayfası, ekranın altında duran ekleme düğmesi, davet edilen ile takımda olan ayrı yazılır (Fettah'ın isteği; 6.66, SQL yok).
