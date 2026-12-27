@@ -10,7 +10,7 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     timeout-minutes: 14
-    strategy: {fail-fast: false, matrix: {is: [guc-ekran, sinif]}}
+    strategy: {fail-fast: false, matrix: {is: [guc-ekran, carsi-ekran, gorev-ekran]}}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
