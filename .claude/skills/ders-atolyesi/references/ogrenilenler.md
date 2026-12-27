@@ -63,6 +63,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
   Yükleme kipi ancak gerçek "Yükle" düğmesiyle seçilirse başlangıç bloğu gri kalmaz.
 - Öğrencinin dersi (`da_ogr_ozet`) `portfolyo.html` açılınca saklanır; öğrenci denemesinde önce o sayfaya git.
 
+- Ekran görüntüsü eki inmiyorsa geçici bir dalda (main'e girmez) resimler `tar cf - … | base64 -w 6000 | sed 's/^/@@/'` ile iş günlüğüne yazılır, `@@` satırları günlükten çözülür. Yalnız kendi akışını çalıştırınca bir buçuk dakikada gelir.
+
 ## Yayın
 
 - Birleştikten sonra dosyaların bir kısmı yeni, bir kısmı eski gelebilir. Yayın sürüyordur; bekle ve hepsini yeniden karşılaştır.

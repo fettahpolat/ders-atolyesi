@@ -170,6 +170,17 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(![...ogt.hata, ...ku.hata, ...da.hata].length, 'sohbet grubu: ekranlarda hata yok ' + [...ogt.hata, ...ku.hata, ...da.hata].slice(0, 3).join(' | '));
     await ku.context().close(); await da.context().close();
   } catch (e) { olmali(false, 'sohbet grubu yarım kaldı: ' + e.message.split('\n')[0]); }
+  // Takvimden takım kurma, dışarıdan öğrenci, davet ve öğrencinin yanıtı (6.66)
+  if (ogt) try {
+    const c = await ac('öğrenci');
+    await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
+    await c.click('.og-pick >> nth=0'); await c.fill('#og-pin', pin); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500);
+    ogt.hata = []; c.hata = [];
+    await require('./yarisma-davet.js')({ ogt, ogr: c, ad: 'Çınar Deneme', olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(2000); },
+      foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, 'giris-' + ad + '.png'), fullPage: true }), tas: p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth) });
+    olmali(![...ogt.hata, ...c.hata].length, 'yarışma daveti: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
+    await c.context().close();
+  } catch (e) { olmali(false, 'yarışma daveti yarım kaldı: ' + e.message.split('\n')[0]); }
   // PolatCraft: aynı sınıf dünyasında iki ayrı giriş (6.58); öğrenci bir kez kopar, koparken yaptığı bağlantı gelince gider.
   if (ogt) try {
     const c = await ac('öğrenci');

@@ -33,6 +33,19 @@ function initYarismalarim() {
   function tarih(t, yil) { return new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', yil ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' }); }
   function bul(k) { return YR_KATALOG.find(function (y) { return y.kod === k; }); }
   function istek(k) { return B.istekler.find(function (i) { return i.kod === k; }); }
+  /* Davetler (72, 6.66): takıma girmişse "Takımdasın" yazar, davet ayrıca sorulmaz */
+  function davetler() { return (B.davetler || []).filter(function (d) { return !d.takimda; }); }
+  function davet(k) { return k && davetler().find(function (d) { return d.kod === k; }); }
+  function davetKutu(d) {
+    var bil = [d.takim ? 'Takım: ' + d.takim : '', d.son_basvuru ? 'Son başvuru ' + tarih(d.son_basvuru, true) : '', d.tarih ? 'Yarışma günü ' + tarih(d.tarih, true) : ''].filter(Boolean).join(' · ');
+    var h = '<div class="yc-davet ' + d.durum + '"><b>' + hx(d.yarisma) + '</b>' + (bil ? '<small>' + hx(bil) + '</small>' : '') + (d.not ? '<p>“' + hx(d.not) + '”</p>' : '');
+    if (d.durum === 'kabul') h += '<p><b>Daveti kabul ettin.</b> Takımını öğretmenin yazacak.</p>';
+    else if (d.durum === 'red') h += '<p><b>Bu sefer katılmayacağını söyledin.</b> Fikrin değişirse öğretmenine söyle.</p>';
+    else if (!gor) h += '<label class="yc-sec"><input type="checkbox" data-daile="' + d.id + '">Aileme söyledim. (Daha söylemediysen boş bırak.)</label>';
+    return h + '<div class="ad-duzen">' + (d.durum === 'bekliyor' && !gor ? '<button type="button" class="btn primary" data-dyanit="1" data-id="' + d.id + '">Katılmak istiyorum</button><button type="button" class="btn" data-dyanit="0" data-id="' + d.id + '">Bu sefer katılmayacağım</button>' : '') +
+      (d.kod && bul(d.kod) && S.k !== d.kod ? '<a class="btn" href="yarismalarim.html?k=' + d.kod + '" data-git="' + d.kod + '">Yarışmayı incele</a>' : !d.kod && /^https?:\/\//i.test(d.baglanti || '') ? '<a class="btn" href="' + hx(d.baglanti) + '" target="_blank" rel="noopener noreferrer">Yarışmanın sitesi ↗</a>' : '') + '</div></div>';
+  }
+  function davetBolum(l) { return l.length ? '<section class="pkart yc-davetler" id="yc-davet"><h2>' + (l.some(function (d) { return d.durum === 'bekliyor'; }) ? 'Öğretmenin seni davet etti' : 'Davetlerin') + '</h2>' + l.map(davetKutu).join('') + '</section>' : ''; }
   function takimi(k) { return B.takimlar.find(function (t) { return t.kod === k; }); }
   function hataYaz(e) {
     var m = (e && e.message) || String(e || '');
@@ -77,14 +90,14 @@ function initYarismalarim() {
   }
   function rozetler(y) {
     var i = istek(y.kod), t = takimi(y.kod);
-    return '<span class="yt-rz">' + (t ? '<span class="rozet ok">Takımdasın</span>' : i ? '<span class="rozet ' + ISTEK[i.durum][1] + '">' + ISTEK[i.durum][0] + '</span>' : '') +
+    return '<span class="yt-rz">' + (t ? '<span class="rozet ok">Takımdasın</span>' : davet(y.kod) && davet(y.kod).durum === 'bekliyor' ? '<span class="rozet yc-yeni">Davetlisin</span>' : i ? '<span class="rozet ' + ISTEK[i.durum][1] + '">' + ISTEK[i.durum][0] + '</span>' : '') +
       (yeniMi(y) ? '<span class="rozet yc-yeni">Yeni</span>' : '') + ((B.secim || {})[y.kod] === 'takip' ? '<span class="rozet">Öğretmenin takip ediyor</span>' : '') + (y.bedava ? '<span class="rozet">Ücretsiz</span>' : '') + '</span>';
   }
   function kutu(b, ic, c) { return ic ? '<section class="pkart ' + (c || '') + '"><h2>' + b + '</h2>' + ic + '</section>' : ''; }
 
   function ciz() {
     var y = S.k && bul(S.k); // öğretmenin gizlediği ya da öğrenciye uymayan yarışma bağlantıyla da açılmaz
-    if (y && L.indexOf(y) < 0 && !istek(S.k) && !takimi(S.k)) { S.k = ''; y = null; }
+    if (y && L.indexOf(y) < 0 && !istek(S.k) && !takimi(S.k) && !davet(S.k)) { S.k = ''; y = null; }
     goster(y ? detay(y) : liste());
     document.title = (y ? yrKisaAd(y) : 'Yarışmalar') + ' · Ders Atölyesi';
   }
@@ -95,7 +108,7 @@ function initYarismalarim() {
       '<small class="' + (acil(y) ? 'acil' : '') + '">' + hx(sonGun(y)) + '</small></a>';
   }
   function liste() {
-    var h = '<section class="pkart yc-bas"><h1>Sana uygun yarışmalar</h1>';
+    var h = (S.not ? '<p class="hmsg" role="status">' + hx(S.not) + '</p>' : '') + davetBolum(davetler()) + '<section class="pkart yc-bas"><h1>Sana uygun yarışmalar</h1>';
     if (eksik()) h += '<p>' + (S.sinif ? 'Yarışmaları yazdığın sınıfa göre seçtik.' : 'Hangi yarışmalara girebileceğini bulmak için okulda kaçıncı sınıfta olduğunu seç.') + '</p>' +
       '<label class="yc-sinif">Okul sınıfım<select id="yc-sinif"><option value="">Seç</option>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return '<option value="' + n + '"' + (n === S.sinif ? ' selected' : '') + '>' + n + '. sınıf</option>'; }).join('') + '</select></label>';
     else h += '<p>Yaşına ve sınıfına uyanları seçtik' + (sen() ? ' (' + hx(sen()) + ')' : '') + '. İncele, sevdiğine istek gönder.</p>';
@@ -144,6 +157,7 @@ function initYarismalarim() {
   function form(y) {
     var i = istek(y.kod), t = takimi(y.kod);
     if (t) return '<p class="yc-son ok"><b>Bu yarışmada takımdasın.</b> Takımın: ' + hx(t.takim) + (t.sonuc ? '. Sonuç: ' + hx(t.sonuc) : '') + '</p>';
+    var dv = davet(y.kod); if (dv) return davetKutu(dv);
     if (i) return '<p class="yc-son ' + i.durum + '"><b>' + { bekliyor: 'İsteğin öğretmenine gitti.', onay: 'İsteğin kabul edildi!', olmaz: 'Bu sefer olmadı.' }[i.durum] + '</b> ' + { bekliyor: 'Yanıtlayınca burada ve mesajlarında göreceksin.', onay: 'Sıradaki adımı öğretmeninle konuş.', olmaz: 'Başka yarışmalara istek gönderebilirsin.' }[i.durum] + '</p>' +
       (i.cevap ? '<p><b>Öğretmenin:</b> ' + hx(i.cevap) + '</p>' : '') + '<p class="note">Sen yazdın: ' + hx(i.neden) + '</p>' + (i.durum === 'bekliyor' && !gor ? '<button type="button" class="btn" data-a="vazgec">İsteğimden vazgeç</button>' : '');
     if (y._d.k === 'kapandi' || y._d.k === 'bitti') return '<p class="pbos">Bu sezonun kaydı bitti.</p>';
@@ -160,14 +174,14 @@ function initYarismalarim() {
     var c = ycBul(y), i = istek(y.kod), t = takimi(y.kod); if (!y._d) y._d = yrDurum(y, BUGUN);
     return '<p><button type="button" class="btn" data-a="geri">← Yarışmalar</button></p>' + (S.not ? '<p class="hmsg" role="status">' + hx(S.not) + '</p>' : '') +
       '<section class="pkart yc-kapak">' + rozetler(y) + '<h1>' + hx(yrKisaAd(y)) + '</h1><p class="yc-ne">' + hx(c.ne) + '</p><p class="yc-gun' + (acil(y) ? ' acil' : '') + '">' + hx(sonGun(y)) + '</p>' +
-      '<div class="ad-duzen"><button type="button" class="btn primary" data-a="iste">' + (i || t ? 'Durumumu göster' : 'Katılmak istiyorum') + '</button>' + (y.bag ? '<a class="btn" href="' + hx(y.bag) + '" target="_blank" rel="noopener noreferrer">' + (y.hb ? 'Haberi aç' : 'Yarışmanın sitesi') + ' ↗</a>' : '') + '</div>' +
+      '<div class="ad-duzen"><button type="button" class="btn primary" data-a="iste">' + (i || t ? 'Durumumu göster' : davet(y.kod) ? 'Davetini gör' : 'Katılmak istiyorum') + '</button>' + (y.bag ? '<a class="btn" href="' + hx(y.bag) + '" target="_blank" rel="noopener noreferrer">' + (y.hb ? 'Haberi aç' : 'Yarışmanın sitesi') + ' ↗</a>' : '') + '</div>' +
       (y.bag ? '<p class="note">Yarışmanın sitesine adını, telefonunu, adresini yazma. Kaydı öğretmenin yapar.</p>' : '') + '</section>' +
       kutu('Neden katılmalısın?', '<p>' + hx(c.neden) + '</p>' + (c.sev ? '<p class="yc-sev"><b>Kime göre:</b> ' + hx(c.sev) + '</p>' : '')) +
       kutu('Sana ne kazandırır?', '<ul class="yc-kaz">' + c.kaz.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + '</ul>') +
       kutu('Şartlar sana uyuyor mu?', sart(y)) +
       kutu('Adım adım ne yapacaksın?', '<ol class="yc-adim">' + c.yap.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + '</ol>') +
       kutu('Merak ettiklerin', sss(y, c), 'yc-sss') +
-      '<section class="pkart yc-iste" id="yc-iste"><h2>' + (i || t ? 'İsteğin' : 'Katılmak istiyorum') + '</h2>' + form(y) + '</section>';
+      '<section class="pkart yc-iste" id="yc-iste"><h2>' + (!t && davet(y.kod) ? 'Davetin' : i || t ? 'İsteğin' : 'Katılmak istiyorum') + '</h2>' + form(y) + '</section>';
   }
 
   /* ---------- Olaylar */
@@ -190,6 +204,14 @@ function initYarismalarim() {
     else if (d.a === 'geri') git('');
     else if (d.a === 'iste') document.getElementById('yc-iste').scrollIntoView({ behavior: 'smooth' });
     else if (d.ipucu) { var n = document.getElementById('yc-neden'); if (n.value.indexOf(d.ipucu) < 0) n.value = (n.value.trim() ? n.value.trim().replace(/[.!?]?$/, '. ') : '') + d.ipucu + '. '; n.focus(); }
+    else if (d.dyanit) {
+      var kabul = d.dyanit === '1', ail = kok.querySelector('[data-daile="' + d.id + '"]');
+      if (!kabul && !confirm('Bu yarışmaya katılmayacağını öğretmenine bildirelim mi?')) return;
+      b.disabled = true; S.not = '';
+      sb.rpc('ogr_yarisma_davet_yanit', { p_token: tok, p_id: d.id, p_kabul: kabul, p_aile: !!(ail && ail.checked) }).then(function (r) {
+        if (r.error) throw r.error; B = r.data; S.not = kabul ? 'Harika! Yanıtın öğretmenine gitti.' : 'Yanıtın öğretmenine gitti.'; ciz(); window.scrollTo(0, 0);
+      }).catch(function (x) { S.not = hataYaz(x); ciz(); window.scrollTo(0, 0); });
+    }
     else if (d.a === 'vazgec' && confirm('Bu yarışma isteğinden vazgeçiyor musun?')) {
       b.disabled = true;
       sb.rpc('ogr_yarisma_vazgec', { p_token: tok, p_kod: S.k }).then(function (r) { if (r.error) throw r.error; B = r.data; S.not = 'İsteğin geri alındı.'; ciz(); window.scrollTo(0, 0); }).catch(function (x) { S.not = hataYaz(x); ciz(); window.scrollTo(0, 0); });

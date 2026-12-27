@@ -71,6 +71,9 @@ jobs:
       - name: Ders zili izinleri ve saatleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/ders-zili.sql"
 
+      - name: Yarışma takımı, dışarıdan öğrenci ve davet izinleri
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/yarisma-davet.sql"
+
       - name: Tarayıcıyı hazırla
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
