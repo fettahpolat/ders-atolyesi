@@ -70,6 +70,7 @@ if (require.main === module) (async () => {
     await p.request.post('yerel/gir', { data: { ad: 'Deneme ' + ad.replace(/\W/g, ' ') } }); await p.goto('index.html'); ogrler.push({ p, ad });
   }
   const ortak = { ogt, ogrler, olmali, git: async (p, y) => { await p.goto(y); await p.waitForTimeout(800); }, foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, 'yerel-' + ad + '.png') }) };
-  await module.exports(ortak); await require('./canli-tahta.js')(ortak); // video, sonra kalem ve kura
+  if (process.env.YALNIZ !== 'tahta') await module.exports(ortak); // YALNIZ=tahta: videoyu atla, yalnız kalem ve kura
+  await require('./canli-tahta.js')(ortak);
   await b.close(); console.log(`\n${n} denetim, ${kusur.length} kusur.`); process.exit(kusur.length ? 1 : 0);
 })().catch(e => { console.log('KOPTU', e.message.split('\n').slice(0, 4).join(' ')); process.exit(1); });
