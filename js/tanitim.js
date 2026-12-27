@@ -10,7 +10,7 @@
 var DA_TN_TUR = { gorseller: 'Görsel', basarilar: 'Başarı', duyurular: 'Duyuru' };
 
 function daTnDosyaAdresi(ad) {
-  return ad && window.DA_AYAR ? DA_AYAR.url.replace(/\/$/, '') + '/storage/v1/object/public/tanitim/' + encodeURIComponent(ad) : '';
+  return daAcikDosya('tanitim', ad);
 }
 function daTnYoutubeId(u) {
   var m = /^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,20})/.exec(u || '');
@@ -139,7 +139,7 @@ function daTanitimYonet(el, sb) {
 
   function ciz() {
     var h = '<h2>Tanıtım sayfası</h2><p class="note">Giriş yapmamış ziyaretçi anasayfada yalnız <b>açık</b> bölümleri, bu sırayla görür. ' +
-      'Görsel ve videolar herkese açıktır; dosya başına en çok 50 MB. ' +
+      'Görsel ve videolar herkese açıktır; dosya başına en çok ' + daDosyaMB('tanitim') + ' MB. ' +
       '<a href="index.html?tanitim=1" target="_blank" rel="noopener">Ziyaretçi gözüyle aç</a></p>' + MESAJ +
       '<div class="tn-liste">' + B.map(function (b, i) {
         var say = O.filter(function (o) { return o.bolum === b.kod; }).length;
@@ -219,12 +219,13 @@ function daTanitimYonet(el, sb) {
       img.src = url;
     });
   }
-  function yukleDosya(blob, uzanti, tur) {
+  function yukleDosya(blob, uzanti, tur, gorunen, dugme) {
     var ad = uuid() + '.' + uzanti;
-    return sb.storage.from('tanitim').upload(ad, blob, { contentType: tur, upsert: false, cacheControl: '31536000' })
-      .then(function (r) { if (r.error) throw r.error; return ad; });
+    return daDosya().then(function (d) {
+      return d.yukle(sb, 'tanitim', ad, blob, { tur: tur, ad: gorunen, durum: function (y) { if (dugme) dugme.textContent = 'Yükleniyor %' + y; } });
+    }).then(function () { return ad; });
   }
-  function dosyaSil(ad) { if (ad) return sb.storage.from('tanitim').remove([ad]).catch(function () {}); }
+  function dosyaSil(ad) { if (ad) return daDosya().then(function (d) { return d.sil(sb, 'tanitim', ad); }).catch(function () {}); }
   function islem(dugme, p) {
     MESAJ = '';
     if (dugme) { dugme.disabled = true; dugme.dataset.eski = dugme.textContent; dugme.textContent = 'Bekle…'; }
@@ -264,8 +265,8 @@ function daTanitimYonet(el, sb) {
         if (kay === 'youtube' && url && !daTnYoutubeId(url)) { hata(new Error('YouTube bağlantısı tanınmadı. Örnek: https://www.youtube.com/watch?v=…')); return; }
         if (kay === 'dosya' && !fl && !eski) { hata(new Error('Bir video dosyası seç.')); return; }
         if (fl && !/^video\/(mp4|webm)$/.test(fl.type)) { hata(new Error('Yalnız MP4 ya da WEBM video yüklenebilir.')); return; }
-        if (fl && fl.size > 52428800) { hata(new Error('Video 50 MB\'tan büyük. Daha kısa ya da sıkıştırılmış bir dosya seç.')); return; }
-        is = (fl && kay === 'dosya' ? yukleDosya(fl, fl.type === 'video/webm' ? 'webm' : 'mp4', fl.type) : Promise.resolve(eski)).then(function (yol) {
+        if (fl && fl.size > daDosyaMB('tanitim') * 1048576) { hata(new Error('Video ' + daDosyaMB('tanitim') + ' MB sınırını aşıyor. Daha kısa ya da sıkıştırılmış bir dosya seç.')); return; }
+        is = (fl && kay === 'dosya' ? yukleDosya(fl, fl.type === 'video/webm' ? 'webm' : 'mp4', fl.type, fl.name, b) : Promise.resolve(eski)).then(function (yol) {
           deg.ayar = { kaynak: kay, url: url, yol: yol };
           return guncelle(k, deg).then(function () { if (yol !== eski) dosyaSil(eski); });
         });
@@ -285,7 +286,7 @@ function daTanitimYonet(el, sb) {
       if (k === 'gorseller' && !gf) { hata(new Error('Bir görsel seç.')); return; }
       if (bag && !/^https:\/\/[^\s"<>]{3,500}$/.test(bag)) { hata(new Error('Bağlantı https:// ile başlamalı.')); return; }
       var son = O.filter(function (o) { return o.bolum === k; }).reduce(function (m, o) { return Math.max(m, o.sira); }, 0);
-      islem(b, (gf ? gorselKucult(gf).then(function (bl) { return yukleDosya(bl, 'jpg', 'image/jpeg'); }) : Promise.resolve(null)).then(function (ad) {
+      islem(b, (gf ? gorselKucult(gf).then(function (bl) { return yukleDosya(bl, 'jpg', 'image/jpeg', v('baslik') + '.jpg', b); }) : Promise.resolve(null)).then(function (ad) {
         return sec(sb.from('tanitim_ogeleri').insert({ bolum: k, baslik: v('baslik'), metin: v('metin') || null, tarih: v('tarih') || null,
           gorsel: ad, baglanti: bag || null, sira: son + 10 }).select('id')).catch(function (e) { dosyaSil(ad); throw e; });
       }));

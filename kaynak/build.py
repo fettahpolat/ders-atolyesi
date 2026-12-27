@@ -2536,7 +2536,8 @@ def kurum_of(key):
 def build_ayarlar():
     return ("/* build.py uretir. Yalnizca herkese acik Supabase adresi ve anahtari. */\n"
             "window.DA_AYAR = " + json.dumps({"url": SITE.get("supabase_url", ""),
-                                              "key": SITE.get("supabase_key", "")}) + ";\n"
+                                              "key": SITE.get("supabase_key", ""),
+                                              "kurye": SITE.get("dosya_kuryesi", "")}) + ";\n"
             "window.DA_HAZIR = " + json.dumps(sorted(SESSIONS.keys())) + ";\n"
             "window.DA_DERS_KURUM = " + json.dumps({k: kurum_of(k) for k in COURSES}, ensure_ascii=False) + ";\n")
 
@@ -3079,7 +3080,7 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         if yol == "js/site.js":  # kalem, canli ders ve ders zili dosyalarini site.js kendi ?v= ekiyle yukler (6.4.2, 6.47, 6.65)
-            for ek in ("js/kalem.js", "css/kalem.css", "js/canli.js", "css/canli.css", "js/ders-zili.js", "css/ders-zili.css"):
+            for ek in ("js/kalem.js", "css/kalem.css", "js/canli.js", "css/canli.css", "js/ders-zili.js", "css/ders-zili.css", "js/dosya.js"):
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]

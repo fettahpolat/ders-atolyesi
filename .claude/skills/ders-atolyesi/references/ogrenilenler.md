@@ -40,6 +40,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Veritabanı
 
+- **Dosya yükleyen yeni yer** `sb.storage`'ı doğrudan çağırmaz, `daDosya()` kullanır (6.73); yoksa dosya Drive yerine Supabase'i doldurur.
 - **WHERE'siz UPDATE** canlıda "UPDATE requires a WHERE clause" ile reddedilir, yerelde geçer.
 - **Eski dosyayı yeniden çalıştırmak** kuralları geri alır: 05'ten sonra 01 ve 04 çalıştırılmaz; 05 çalışırsa ardından 07.
 - **Boş olabilen sütunla karşılaştırma**: `if a <> (g.x = b) then raise …` ifadesinde `g.x` boşsa koşul boş döner ve engel sessizce atlanır. Sütun boş olabilir hâle gelince onu kullanan bütün izin denetimlerini `is distinct from` ya da tek yardımcıyla yeniden yaz.
@@ -52,6 +53,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Deneme düzeneği
 
+- **Cloudflare kuryesi** (6.73) `miniflare@4` ile denenir; 5. sürümün ayar biçimi başkadır. `dispatchFetch` gövdeye `content-length` koymaz, tarayıcı da garanti etmez: parçanın boyu adresle (`n`) gider.
 - Liste dönen işlevler (`returns setof/table`) tarayıcıya dizi gitmeli; `tarayici.js` bunu `proretset` ile anlar.
 - `tarayici.js` her sayfa açılışında `da_rol`'ü yeniden yazar; rol değişimi denenecekse değeri `sessionStorage`'da sakla.
 - Yetkili hesap paneli açınca katalog eşitlenir; ilk açılış yavaştır, 2,5 saniye bekle.

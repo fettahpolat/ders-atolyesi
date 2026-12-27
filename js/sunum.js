@@ -1,10 +1,9 @@
 /* Ders Atölyesi · Öğretmen sunumları (PDF → tahta sunumu)
-   Dosya Supabase Storage'daki gizli "sunumlar" kovasında durur; kim görür
-   kuralını veritabanı uygular (supabase/08_sunumlar.sql).
+   Dosya kuryeyle Google Drive'da ya da Supabase'in gizli "sunumlar" kovasında durur (js/dosya.js, 6.73);
+   kim görür kuralını veritabanı uygular (supabase/08_sunumlar.sql, 79_dosya_kuryesi.sql).
    PDF sayfaları pdf.js ile (js/pdfjs/, sitenin içinde) tuvale çizilir;
    tahta düğmeleri, kalem ve süre sayacı mevcut tahta sunumuyla aynıdır. */
 
-var SUNUM_SINIR = 50 * 1024 * 1024; // ücretsiz plan: dosya başına 50 MB
 var SUNUM_PDFJS = '3.11.174';
 
 function daPdf() {
@@ -41,7 +40,7 @@ function sunumKontrol(dosya) {
       'kaydettiğin PDF dosyasını yükle. Slaytlar aynen görünür; animasyonlar PDF\'te olmaz.';
   }
   if (!/\.pdf$/.test(ad) && dosya.type !== 'application/pdf') return 'Yalnızca PDF dosyası yükleyebilirsin.';
-  if (dosya.size > SUNUM_SINIR) return 'Dosya ' + sunumBoyut(dosya.size) + '. En çok 50 MB olabilir. PowerPoint\'te PDF\'e kaydederken "En küçük boyut" seçeneğini dene.';
+  if (dosya.size > daDosyaMB('sunumlar') * 1048576) return 'Dosya ' + sunumBoyut(dosya.size) + '. En çok ' + daDosyaMB('sunumlar') + ' MB olabilir. PowerPoint\'te PDF\'e kaydederken "En küçük boyut" seçeneğini dene.';
   if (!dosya.size) return 'Dosya boş görünüyor.';
   return '';
 }
@@ -69,17 +68,19 @@ function sunumYukle(sb, uid, bilgi, dosya, durum) {
       throw new Error('PDF açılamadı; dosya bozuk ya da parolalı olabilir.');
     }).then(function () {
       durum('Yükleniyor (' + sunumBoyut(dosya.size) + ', ' + sayfa + ' sayfa)…');
-      return sb.storage.from('sunumlar').upload(yol, new Blob([buf], { type: 'application/pdf' }), { contentType: 'application/pdf', upsert: false });
+      return daDosya();
+    }).then(function (d) {
+      return d.yukle(sb, 'sunumlar', yol, dosya, { tur: 'application/pdf', ad: bilgi.baslik.replace(/\.pdf$/i, '') + '.pdf',
+        durum: function (y) { durum('Yükleniyor: %' + y + ' (' + sunumBoyut(dosya.size) + ', ' + sayfa + ' sayfa)'); } });
     });
-  }).then(function (r) {
-    if (r.error) throw r.error;
+  }).then(function () {
     durum('Kaydediliyor…');
     return sb.from('sunumlar').insert({
       id: id, ogretmen_id: uid, ders_id: bilgi.ders_id, oturum_id: bilgi.oturum_id || null,
       baslik: bilgi.baslik, yol: yol, boyut: dosya.size, sayfa: sayfa, paylas: !!bilgi.paylas
     }).select('*').single().then(function (r2) {
       if (r2.error) {
-        return sb.storage.from('sunumlar').remove([yol]).then(function () { throw r2.error; }, function () { throw r2.error; });
+        return daDosya().then(function (d) { return d.sil(sb, 'sunumlar', yol); }).then(function () { throw r2.error; }, function () { throw r2.error; });
       }
       return r2.data;
     });
@@ -88,8 +89,7 @@ function sunumYukle(sb, uid, bilgi, dosya, durum) {
 
 /* Silme: önce dosya, sonra satır. */
 function sunumSil(sb, s) {
-  return sb.storage.from('sunumlar').remove([s.yol]).then(function (r) {
-    if (r.error) throw r.error;
+  return daDosya().then(function (d) { return d.sil(sb, 'sunumlar', s.yol); }).then(function () {
     return sb.from('sunumlar').delete().eq('id', s.id);
   }).then(function (r) { if (r.error) throw r.error; });
 }
@@ -345,11 +345,8 @@ function initSunum() {
     ad = r.data.baslik;
     document.title = ad + ' · Tahta';
     if (baslik) baslik.textContent = ad;
-    return sb.storage.from('sunumlar').download(r.data.yol);
-  }).then(function (r) {
-    if (!r) return null;
-    if (r.error) throw new Error('Dosya indirilemedi. İnternet bağlantısını kontrol et.');
-    return r.data.arrayBuffer();
+    return daDosya().then(function (d) { return d.indir(sb, 'sunumlar', r.data.yol); })
+      .catch(function (e) { throw new Error(e && e.kod ? e.message : 'Dosya indirilemedi. İnternet bağlantısını kontrol et.'); });
   }).then(function (buf) {
     if (!buf) return null;
     return sunumEkrani({ ne: id, buf: buf, ad: ad.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.pdf' });

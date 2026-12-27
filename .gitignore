@@ -4,3 +4,4 @@ kaynak/__pycache__/
 __pycache__/
 kaynak/kitap/kitap.html
 kaynak/kitap/gecici/
+.wrangler/

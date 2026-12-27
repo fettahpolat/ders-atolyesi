@@ -1,0 +1,16 @@
+{
+  // Dosya kuryesinin ayarı (docs/MIMARI.md 6.73). Burada gizli bilgi yoktur.
+  // GOOGLE_KIMLIK, GOOGLE_GIZLI ve KURULUM_SIFRESI Cloudflare panelinde "Secret" olarak girilir.
+  "name": "dosya-kuryesi",
+  "main": "kurye.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "dosya.fettahpolat.dev", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "kv_namespaces": [{ "binding": "DEPO" }],
+  "vars": {
+    "SUPABASE_URL": "https://ncinqbhxxrqsgsebanjm.supabase.co",
+    "SUPABASE_ANAHTAR": "sb_publishable_RYYc7dV-zTGxr6vnq7ZbZQ_yeRcpAA7",
+    "SITELER": "https://fettahpolat.dev"
+  }
+}

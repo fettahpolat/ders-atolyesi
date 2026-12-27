@@ -13,7 +13,7 @@
    İzin veritabanında; bu sayfa yalnız ekrandır.
    RPC: mufredat_kapsam, mufredat_getir(p_gorunum), mufredat_olustur(p_kendim), mufredat_aciklama, mufredat_hafta_kaydet,
    mufredat_hafta_aktif, mufredat_hafta_sil, mufredat_sirala, mufredat_sil, mufredat_kaynak_kaydet, mufredat_kaynak_sil,
-   ogt_sorularim, ogt_soru_kaydet, ogt_soru_sil, konu_islendi_isaretle. Depolama: "mufredat" kovası (<kişi>/<uuid>.<uzantı>). */
+   ogt_sorularim, ogt_soru_kaydet, ogt_soru_sil, konu_islendi_isaretle. Dosya: js/dosya.js, "mufredat" (<kişi>/<uuid>.<uzantı>). */
 
 function initMufredat() {
   var kok = document.getElementById('mf'), yuk = document.getElementById('mf-yuk');
@@ -27,8 +27,8 @@ function initMufredat() {
     mufredat_hafta_ekle: 'Hafta ekledi', mufredat_hafta_degistir: 'Haftayı değiştirdi', mufredat_hafta_ac: 'Haftayı açtı',
     mufredat_hafta_kapat: 'Haftayı kapattı', mufredat_hafta_sil: 'Haftayı sildi', mufredat_sirala: 'Sırayı değiştirdi'
   };
-  var TUR = { youtube: 'YouTube', video: 'Video', resim: 'Resim', site: 'Site', uygulama: 'Uygulama' };
-  var TIK = { youtube: 'oynat', video: 'video', resim: 'resim', site: 'baglanti', uygulama: 'uygulama' };
+  var TUR = { youtube: 'YouTube', video: 'Video', resim: 'Resim', site: 'Site', uygulama: 'Uygulama', dosya: 'Dosya' };
+  var TIK = { youtube: 'oynat', video: 'video', resim: 'resim', site: 'baglanti', uygulama: 'uygulama', dosya: 'indir' };
   function hx(s) { return daHx(s == null ? '' : s); }
   function hata(e) {
     var m = typeof hataMetni === 'function' ? hataMetni(e) : ((e && e.message) || String(e));
@@ -303,20 +303,22 @@ function initMufredat() {
     }).join('') + '</ul>' : '<p class="pbos">Bu konuya henüz kaynak eklenmedi.</p>';
     if (ekler) {
       var f = (S.kform && S.kform.sa === sa) ? S.kform : { sa: sa, tur: 'youtube' };
-      var dosyali = f.tur === 'resim' || f.tur === 'video';
+      var dosyali = f.tur === 'resim' || f.tur === 'video' || f.tur === 'dosya', mb = daDosyaMB('mufredat');
       h += '<form class="mf-kform" data-mf-form="kaynak" data-sa="' + hx(sa) + '">' +
-        '<label>Tür <select name="tur" data-mf-ktur="1">' + Object.keys(TUR).map(function (t) { return '<option value="' + t + '"' + (t === f.tur ? ' selected' : '') + '>' + TUR[t] + '</option>'; }).join('') + '</select></label>' +
+        '<label>Tür <select name="tur" data-mf-ktur="1">' + Object.keys(TUR).filter(function (t) { return t !== 'dosya' || daKurye(); }).map(function (t) { return '<option value="' + t + '"' + (t === f.tur ? ' selected' : '') + '>' + TUR[t] + '</option>'; }).join('') + '</select></label>' +
         '<label>Adı <input type="text" name="baslik" maxlength="160" required placeholder="Örnek: Konu anlatım videosu"></label>' +
         '<label class="mf-k-url">Bağlantı <input type="url" name="url" maxlength="1000" placeholder="' + (f.tur === 'youtube' ? 'https://www.youtube.com/watch?v=…' : 'https://…') + '"' + (dosyali ? '' : ' required') + '></label>' +
-        (dosyali ? '<label>ya da dosya <input type="file" name="dosya" accept="' + (f.tur === 'resim' ? 'image/jpeg,image/png,image/webp,image/gif' : 'video/mp4,video/webm') + '"><small class="note">' +
-          (f.tur === 'resim' ? 'En çok 5 MB' : 'En çok 50 MB; büyük videolar için YouTube bağlantısı daha iyi') + '</small></label>' : '') +
+        (dosyali ? '<label>ya da dosya <input type="file" name="dosya"' + (f.tur === 'dosya' ? '' : ' accept="' + (f.tur === 'resim' ? 'image/jpeg,image/png,image/webp,image/gif' : 'video/mp4,video/webm') + '"') + '><small class="note">' +
+          (f.tur === 'resim' ? 'En çok ' + resimMB() + ' MB' : f.tur === 'dosya' ? 'PDF, Word, PowerPoint, zip, Scratch projesi… En çok ' + mb + ' MB' : 'En çok ' + mb + ' MB; büyük videolar için YouTube bağlantısı daha iyi') + '</small></label>' : '') +
         '<label class="mf-onay"><input type="checkbox" name="herkes"' + (S.yap ? ' checked' : '') + '> ' + (S.yap ? 'Dersi veren öğretmenler ve öğrenciler görsün' : 'Bu dersi veren bütün öğretmenler görsün') + '</label>' +
         '<div class="mf-form-dug"><button type="submit" class="btn primary">Kaynak ekle</button></div></form>';
     }
     return h + '</div>';
   }
+  function resimMB() { return daKurye() ? 25 : 5; }
+  function dosyaSil(yol) { return daDosya().then(function (d) { return d.sil(sb, 'mufredat', yol); }).catch(function () {}); }
   function dosyaUrlleri() {
-    if (!S.M || !sb || !sb.storage) return;
+    if (!S.M || !sb) return;
     var acikSa = Object.keys(S.acik).filter(function (k) { return S.acik[k] === 'k'; });
     if (!acikSa.length) return;
     var H = S.M.haftalar || [], gerek = [];
@@ -325,9 +327,9 @@ function initMufredat() {
       kaynaklari(x).forEach(function (k) { if (k.dosya_yolu && !S.url[k.dosya_yolu] && gerek.indexOf(k.dosya_yolu) < 0) gerek.push(k.dosya_yolu); });
     });
     if (!gerek.length) return;
-    Promise.all(gerek.map(function (yol) {
-      return sb.storage.from('mufredat').createSignedUrl(yol, 3600).then(function (r) { if (!r.error && r.data) S.url[yol] = r.data.signedUrl || r.data.signedURL; });
-    })).then(function () { if (gerek.some(function (y) { return S.url[y]; })) ciz(); }).catch(function () {});
+    daDosya().then(function (d) {
+      return Promise.all(gerek.map(function (yol) { return d.adres(sb, 'mufredat', yol).then(function (u) { S.url[yol] = u; }, function () {}); }));
+    }).then(function () { if (gerek.some(function (y) { return S.url[y]; })) ciz(); }).catch(function () {});
   }
 
   /* ---------- öğretmen soruları */
@@ -639,7 +641,7 @@ function initMufredat() {
       if (!confirm('"' + kk.baslik + '" kaynağı silinsin mi?')) return;
       kilit();
       rpc('mufredat_kaynak_sil', { p_id: kk.id }).then(function (r) {
-        if (r && r.dosya_sil && r.dosya_yolu) return sb.storage.from('mufredat').remove([r.dosya_yolu]).catch(function () {});
+        if (r && r.dosya_sil && r.dosya_yolu) return dosyaSil(r.dosya_yolu);
       }).then(function () { return yenile('Kaynak silindi: ' + kk.baslik); }).catch(function (er) { mesaj(hata(er), true); ciz(); });
     } else if (ne === 'sduzenle') {
       var L = (S.sorular[b.dataset.otr] || {}).sorular || [], q = L.find(function (z) { return z.id === b.dataset.id; }); if (!q) return;
@@ -695,17 +697,20 @@ function initMufredat() {
       var resim = /^image\/(jpeg|png|webp|gif)$/.test(dosya.type), video = /^video\/(mp4|webm)$/.test(dosya.type);
       if (tur === 'resim' && !resim) { mesaj('Resim JPG, PNG, WEBP ya da GIF olmalı.', true); ciz(); return; }
       if (tur === 'video' && !video) { mesaj('Video MP4 ya da WEBM olmalı.', true); ciz(); return; }
-      if (resim && dosya.size > 5 * 1024 * 1024) { mesaj('Resim en çok 5 MB olabilir.', true); ciz(); return; }
-      if (video && dosya.size > 50 * 1024 * 1024) { mesaj('Video en çok 50 MB olabilir. Büyük videoyu YouTube\'a yükleyip bağlantısını ekleyebilirsin.', true); ciz(); return; }
-      var uz = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/webm': 'webm' }[dosya.type];
-      yol = BEN.id + '/' + uuid() + '.' + uz; dosyaTur = dosya.type; boyut = dosya.size;
+      if (tur === 'dosya' && /\.(exe|msi|bat|cmd|com|scr|pif|ps1|vbs|vbe|js|jse|wsf|hta|lnk|reg|dll|cpl|jar)$/i.test(dosya.name)) { mesaj('Program dosyası yüklenemez. Zip yapıp yükleyebilirsin.', true); ciz(); return; }
+      if (tur === 'resim' && dosya.size > resimMB() * 1048576) { mesaj('Resim en çok ' + resimMB() + ' MB olabilir.', true); ciz(); return; }
+      if (dosya.size > daDosyaMB('mufredat') * 1048576) { mesaj((tur === 'video' ? 'Video' : 'Dosya') + ' en çok ' + daDosyaMB('mufredat') + ' MB olabilir.' + (tur === 'video' ? ' Büyük videoyu YouTube\'a yükleyip bağlantısını ekleyebilirsin.' : ''), true); ciz(); return; }
+      var uz = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/webm': 'webm' }[dosya.type] || ((/\.([a-z0-9]{1,8})$/i.exec(dosya.name) || [])[1] || 'bin').toLowerCase();
+      yol = BEN.id + '/' + uuid() + '.' + uz; dosyaTur = (dosya.type || 'application/octet-stream').slice(0, 80); boyut = dosya.size;
       mesaj('Dosya yükleniyor…'); ciz(); kilit();
-      hazir = sb.storage.from('mufredat').upload(yol, dosya, { contentType: dosya.type, upsert: false }).then(function (r) { if (r.error) throw r.error; });
+      hazir = daDosya().then(function (d) {
+        return d.yukle(sb, 'mufredat', yol, dosya, { tur: dosyaTur, ad: dosya.name, durum: function (y) { var e = kok.querySelector('.mf-mesaj'); if (e) { e.hidden = false; e.textContent = 'Dosya yükleniyor… %' + y; } } });
+      });
     } else kilit();
     hazir.then(function () {
       return rpc('mufredat_kaynak_kaydet', { p_id: null, p_ders: S.yap || S.ders, p_oturum: x.oturum_id || null, p_anahtar: x.oturum_id ? null : x.anahtar,
         p_tur: tur, p_baslik: baslik, p_url: url || null, p_dosya_yolu: url ? null : yol, p_dosya_tur: dosyaTur, p_boyut: boyut, p_herkes: herkes })
-        .catch(function (er) { if (yol) sb.storage.from('mufredat').remove([yol]).catch(function () {}); throw er; });
+        .catch(function (er) { if (yol) dosyaSil(yol); throw er; });
     }).then(function () { S.kform = null; return yenile('Kaynak eklendi: ' + baslik); })
       .catch(function (er) { mesaj(hata(er), true); ciz(); });
   }
