@@ -170,6 +170,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/74_polatcraft_carsi.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** PolatCraft'a Çarşı Kasabası, arsa, sınıf kuralı, sunucuda çanta, buluşma çağrısı (6.58.4): `pc_arsa`, `pc_canta`, `pc_oyun.kural`, `pc_arsa_no`, `ogr_pc_arsa`, `ogt_pc_arsa`, `ogr_pc_canta`, `ogt_pc_canta`, `ogt_pc_kural`; `pc_yaz`, `pc_es`, `pc_sandik_is`, `pc_gir`, `ogt_pc_cagir`, `ogt_pc_ac` yenilenir. Önce 65, 66, 67, 69 |
 | `supabase/75_satranc_bulmaca.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğrencinin çözdüğü satranç bulmacaları (6.44.1): `satranc_bulmacalari` (yalnız RPC), `ogr_satranc_bulmaca`, `ogt_satranc_bulmaca`. Var olan tablo ve işlevlere dokunmaz. 49 ve 70'ten sonra |
 | `supabase/76_ders_sonu_oturum.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Ders bitince o şubenin açık öğrenci oturumları kapanır (6.70): `zil_ayar.oturum_kapat`, `ogrenci_oturumlari.ders_sonu` ve tetikleyicisi; `ders_sonu_ayarim`, `ders_sonu_kaydet` (öğretmen); `ogr_nabiz` (62'deki gövde) ve `ogr_sure_durum` (35'teki gövde) kalan süreyi ve ders sonunu da verir. 35, 60, 62, 71'den sonra; bunlardan biri yeniden çalışırsa ardından bu da |
+| `supabase/77_canli_kalem_kura.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Canlı derste tahtadaki kalem ve kura öğrencide (6.47): `canli_tahta`, `canli_cizim` (yalnız RPC), `ogt_canli_cizim`, `ogt_canli_kura`, `ogr_canli_tahta`; `canli_json`'a `tahta` eklendi. 60'tan sonra |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -287,7 +288,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
   masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
   208 görevi ve Kod Tuvali'nin 50 haftalık görevi, satranç bulmacalarının hepsi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61, 6.64, 6.44.1), PolatCraft da çizimi ağır olduğu için ayrı
-  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); paneldeki hafta ve tatiller `deneme` işinin sonunda (6.67); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy. Canlı derste video `canli` işinde (6.47, `scripts/canli-ders.js`): yerel sınıf programıyla bir öğretmen ve dört ekran boyunda öğrenci; aynı betik `girisli` işinde gerçek girişle koşar.
+  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); paneldeki hafta ve tatiller `deneme` işinin sonunda (6.67); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy. Canlı derste video, kalem ve kura `canli` işinde (6.47, `scripts/canli-ders.js`, `canli-tahta.js`; izinler `canli-tahta.sql`): yerel sınıf programıyla bir öğretmen ve dört ekran boyunda öğrenci; aynı betik `girisli` işinde gerçek girişle koşar.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
 - **Gerçek giriş** (`girisli` işi, `scripts/gercek.sh`, `gercek.sql`, `gercek.js`): GitHub makinesinde sitenin tek
@@ -470,6 +471,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri` | Sitede hesabı olmayan yarışma öğrencisi (72): ad soyad, okul sınıfı, isteğe bağlı doğum tarihi ve okul, ekleyen; ve takımı. Telefon, adres, kimlik sütunu yoktur. Yalnız RPC |
 | `yarisma_davetleri` | Yarışma daveti (72): yarışma, takım (boş olabilir), öğrenci ya da dış öğrenci, durum bekliyor/kabul/red/geri, not, davet eden. Yalnız RPC |
 | `satranc_bulmacalari` | Öğrencinin çözdüğü satranç bulmacası (75): kod (`catal-7`), yardımsız mı, zaman. Not değildir. Yalnız RPC |
+| `canli_tahta`, `canli_cizim` | Süren dersin tahtasındaki çizim ve kura (77). Ders bitince ya da konu değişince silinir; kurada ad değil öğrenci kimliği durur. Yalnız RPC |
 | `sube_istekleri` | Öğretmenin şube açma (`ekle`) ve silme (`sil`) isteği (70): kurum, ders, şube, ad, gün, not, durum bekliyor/onaylandi/reddedildi/vazgecildi, red nedeni, karar veren (öğretmene dönmez). Yalnız RPC |
 | `sube_arsivi` | Arşivdeki şubeler (70): şube (tekil), eski öğretmeni, programdaki dersleri, zaman, kim. Satırı olan şube hiçbir listede görünmez, değiştirilemez, silinemez. Yalnız RPC |
 | `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
@@ -598,6 +600,7 @@ kurum yöneticisini de kapsar.
 76 ile gelenler (6.70): öğretmen `ders_sonu_ayarim()`, `ders_sonu_kaydet(p_acik)`; `ogr_nabiz` yanıtına `kalan_sn`, `ders_sn`, oturum kapandıysa `ders` (nedeni dersin bitişi mi); `ogr_sure_durum` yanıtına `ders_sn`.
 
 75 ile gelenler (6.44.1): öğrenci `ogr_satranc_bulmaca(p_token, p_cozulen)` yazar ve okur; personel `ogt_satranc_bulmaca()` gördüğü şubeleri okur.
+77 ile gelenler (6.47): dersin öğretmeni `ogt_canli_cizim(p_ders, p_slayt, p_ekran, p_sira, p_yeni)` ve `ogt_canli_kura(p_ders, p_kura)` yazar; öğrenci `ogr_canli_tahta(p_token, p_bilinen)` okur.
 
 72 ile gelenler (6.66): öğretmen `ogt_yarisma_ek()`, `ogt_yarisma_takim_kur(p_yarisma, p_adlar, p_kopya)`, `ogt_yarisma_dis_yaz(p_id, p_ad, p_sinif, p_dogum, p_okul)`,
 `ogt_yarisma_dis_sil(p_id)`, `ogt_yarisma_dis_takim(p_takim, p_dis, p_ekle)`, `ogt_yarisma_davet(p_yarisma, p_takim, p_ogrenciler, p_dis, p_not)`, `ogt_yarisma_davet_degis(p_id, p_durum)`,
@@ -710,7 +713,9 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+
+77 yazıldı (2026-12-27, canlı derste kalem ve kura) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 77_canli_kalem_kura). Canlı kontrol: altı işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_canli_tahta`'yı çağırabilir, tablolar kapalı ve RLS açık; satır sayıları değişmedi; geri alınan denemede öğretmen çizdi ve kura çekti, öğrenci ikisini gördü, çıkan ad aynıydı, başka şubenin öğrencisi havuza girmedi, ders bitince kayıt kalmadı. Eski sayfa 77 ile de çalışır.
 
 76 yazıldı (2026-12-27, ders bitince oturum kapanması) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 76_ders_sonu_oturum). Canlı kontrol: sekiz işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_nabiz` ve `ogr_sure_durum`'u çağırabilir; satır sayıları değişmedi; geri alınan denemede oturum ders bitişine çekildi, başka şubenin öğrencisi 50 dakika kaldı, kapanan oturumun nedeni "ders" döndü.
 
@@ -1495,14 +1500,15 @@ yoksa Öğrenciler.
   öğrenci girişi (`da_ogr_token`) açıksa öğretmen oturumu olsa bile gizlidir (ortak
   bilgisayar); öğrenci çıkınca ya da süresi dolunca geri gelir. Akıllı tahtada
   araçlar için öğretmen girişi gerekir.
+- **Canlı ders sürerken** kura dersin şubesinden çekilir ve öğrencilerin ekranında da görünür (6.47).
 - **Gizlilik**: isimler yalnızca öğretmenin kendi oturumunda, RLS ile
-  okunur (kendi şubesi); hiçbir yere yazılmaz. Girişsiz ya da şubesiz
+  okunur (kendi şubesi); canlı ders dışında hiçbir yere yazılmaz. Girişsiz ya da şubesiz
   açılışta eski numara kurası (elle mevcut) çalışır. Veritabanı
   değişikliği yok.
 
 ### 6.4.2 Tahta kalemi: çizim, yazı, şekil (`js/kalem.js`, `css/kalem.css`, 2026-12-22)
 
-- **Yükleme**: `initTools` içindeki `kalemYukle`, yalnız `daTahtaAracGorur()` doğruysa; öğrenciye dosya hiç inmez.
+- **Yükleme**: `initTools` içindeki `kalemYukle`, yalnız `daTahtaAracGorur()` doğruysa. Öğrenciye yalnız canlı derste çizimi göstermek için iner (`daKalemIc.ciz`, 6.47).
   Adres `js/site.js`'in kendi `?v=` ekini kullanır; `build.py` `surum("js/site.js")` bu eki kalem dosyalarından da
   hesaplar (yalnız kalem değişse bile önbellek yenilenir). Tahta, öğrenci adım ve `sunum.html` aynı kalemi kullanır.
 - **Araçlar**: Kalem (serbest), Düzgün çiz, Şekil (14 hazır şekil, "İçini boya"), Yazı (5 yazı tipi, 7 boy, kalın),
@@ -1517,7 +1523,7 @@ yoksa Öğrenciler.
   Benzemeyeni yalnız yumuşatır. Düzeltme ayrı geçmiş adımıdır: Geri al'a bir kez basınca elle çizilen hâli gelir.
 - **Dokunma**: tek işaretçi çizer; ikinci parmak/avuç yok sayılır, kalem ucu gelince süren parmak çizgisi iptal olur;
   kalemin silgi ucu silgi gibi çalışır. Düğmeler 46-58 px.
-- Hiçbir şey kaydedilmez: slayt değişince silinir (önceki kalem gibi). Kapat yalnız gizler, aynı slaytta yeniden açınca
+- Canlı ders sürerken çizim öğrencilere gider (6.47). Bunun dışında hiçbir şey kaydedilmez: slayt değişince silinir (önceki kalem gibi). Kapat yalnız gizler, aynı slaytta yeniden açınca
   çizim durur. Tam ekrana geçince çizim slaytla birlikte ölçeklenir.
 
 ### 6.18.1 Konu kaynakları öğrencinin konu sayfasında (33, `js/kaynak.js`, sunucu işlevi `mufredat-dosya`)
@@ -2496,7 +2502,7 @@ tam ekranda kalsınlar. Bu bölüm çevrim içi moddur; internetsiz hâli 6.51'd
 - **Öğretmen**: tahta sayfasında (`tahta-<konu>.html`, `ders.html?…&tahta=1`) "Dersi başlat". Şubesini seçer (`?sube=` ile gelirse seçili).
   Sayfa ve video durumu kendiliğinden gider. Düğme "Derste 5/8" yazar; panelde herkesin durumu görünür, ayrılanın adı kırmızı çıkar.
   Başka konunun tahtasında "Bu konuya geçir", sitenin öbür sayfalarında "Ders sürüyor · Tahtaya dön · Dersi bitir" şeridi çıkar
-  (`localStorage.da_canli_ogt`). Kalem çizimi, kura, süre ve PDF sunumlar öğrenciye gitmez.
+  (`localStorage.da_canli_ogt`). Kalem çizimi ve kura öğrenciye gider (77, aşağıda); süre ve PDF sunumlar gitmez.
 - **Öğrenci**: hangi sayfada olursa olsun ders katmanı açılır; altındaki sayfa kapanmaz, yazdığı kaybolmaz. "Derse katıl" bir kez basılır
   (tarayıcı tam ekran için dokunuş ister). Sunum tahta sayfasının kendisidir: iframe, `izle=1` (`daIzle`), dokunulamaz. Video sessiz oynar.
 - **Video öğrencide ekranı kaplar** (2026-12-27, SQL yok): öğretmen oynatınca büyür, durdurunca kare büyük kalır, video bitince ya da sayfa
@@ -2504,13 +2510,24 @@ tam ekranda kalsınlar. Bu bölüm çevrim içi moddur; internetsiz hâli 6.51'd
   içinde CSS iledir (`kapla`, `.cnl-tam`): tarayıcının video tam ekranı öğrencinin dokunuşunu ister ve `pencere` ("ayrıldı") saydırırdı.
   Videolu slayt yalnız Dijital Dünya ve Tasarım tahtalarındadır; panelden eklenen konunun tahtasında (`ders.html`) video yoktur, konuya eklenen
   YouTube bağlantısı da tahtada açılmaz. Böyle bir slayt eklenirse `<video>` ise kendiliğinden büyür, YouTube çerçevesi büyümez.
+- **Kalem öğrencide** (77, 2026-12-27): öğretmenin çizdiği, yazdığı, sildiği ve geri aldığı yaklaşık yarım saniyede öğrencide görünür; çizgi
+  bitmeden de gelir. Kalemi kapatınca kalkar, açınca geri gelir; Temizle ve sayfa değişimi siler. Yol: `kalem.anlik()` → `DA_TAHTA` (`js/site.js`) →
+  `tahtaBasla` → `ogt_canli_cizim`. Nesneler değişmediği için her birine numara verilir; öğretmen yalnız yenileri, öğrenci yalnız elinde
+  olmayanları (`p_bilinen`) taşır. `eksik` dönerse hepsi yeniden yollanır. Konu değişince ya da ders bitince tetikleyici (`canli_tahta_sil`) siler.
+- **Çizim kaymasın**: slayt her ekranda başka dizilir (yazı boyu ekran ölçüsünden gelir). Bu yüzden **çizim varken** öğrencinin çerçevesi
+  öğretmenin penceresi ölçüsünde (`ekran`) açılır, yalnız slayt alanı kalacak biçimde küçültülür (`cizim`). Çizim kalkınca slayt yine öğrencinin
+  ekranına göre dizilir. Dik telefonda çizimli slayt küçük görünür. Çizim varken video büyümez: tahtada ne varsa o görünür.
+- **Kura öğrencide** (77): öğretmen kutuyu açınca açılır, "Çek"te onlarda da döner ve aynı adda durur, kapatınca kapanır. Öğrencide düğme ve ses
+  yoktur. Öğretmen kimlik yollar, adı sunucu dersin şubesinden bulur. Ders sürerken kura dersin şubesinden çekilir; öğretmen kutuda başka şube
+  seçerse kura öğrencilere gitmez ve kutuda bu yazar. Yerel sınıfta (6.51) liste olmadığı için numara kurasıdır.
+- **Yük**: aralıksız çizimde öğretmenden saniyede en çok 2 istek, öğrenci başına da o kadar okuma. Yavaş bilgisayar ara halleri atlar, son hali alır.
 - **Kilidin sınırı**: site pencereyi kapatmayı ya da küçültmeyi yasaklayamaz. Yapılan: katman altı `inert`, tuşlar kapalı,
   `navigator.keyboard.lock` (Chrome/Edge, tam ekranda), kapatırken soru, öğretmene haber. Kesin kilit Windows kiosk ayarıdır.
 - **Durumlar** (`canli_katilim.durum`): `katildi`, `pencere` (tam ekrandan çıktı), `arka` (başka pencere), `kapatti` (30 sn ses yok; arkadaysa 100 sn).
   Kaydı olmayan: `bekliyor` (sitede) ya da `yok`. Yalnız son dersin kaydı durur; devam ve not yerine geçmez.
 - **Kilitli kalmama**: öğretmenden 3 dakika ses gelmezse ders biter; öğrenci 3 dakika sunucuya ulaşamazsa katman kalkar. Süren derste
   öğrencinin oturumu en az 10 dakika uzar.
-- **Güven sınırı**: yalnız `sube_sahibi_mi` başlatır, ilerletir, bitirir. Realtime `ders:<şube id>` kanalında yalnız `h` ve `d` haberi vardır;
+- **Güven sınırı**: yalnız `sube_sahibi_mi` başlatır, ilerletir, bitirir. Realtime `ders:<şube id>` kanalında yalnız `h`, `c` ve `d` haberi vardır (çizim ve ad kanaldan geçmez);
   hal hep RPC'den okunur, kanala yazan biri dersi değiştiremez. Kanal oturumsuz istemciyle açılır. Yoklama (kanal açık/kapalı): derste
   8 / 2,5 sn, ders yokken 20 / 10 sn; 60 sn arkada kalan boş sekme bağlantıyı bırakır.
 - SQL 60 canlı değilken ya da modül `canli_ders` kapalıyken düğme ve katman çıkmaz.
@@ -2603,7 +2620,7 @@ Fettah'ın isteği: internet olmayan yerde de site kullanılsın, masaüstünde 
   panelden eklenen ders ve iki ekranlı satranç yoktur; dersler, tahta, oyunlar, klavye, Scratch ve kitap açıktır. Menü rolü `yerel`dir (`daYanKim`).
   Yeni bir sayfa veritabanı istiyorsa yerelde de kırılmamalıdır; yeni menü rolü eklenirse `DA_DOK`'a da yazılır.
 - **Canlı ders**: `js/canli.js` aynı soruları `/yerel/rpc/<ad>` adresine sorar, haber `/yerel/olay` (EventSource) ile gelir. Yanıtların biçimi
-  `supabase/60_canli_ders.sql` ile aynı olmalıdır: SQL'de biri değişirse `yerel/ders.go` da değişir.
+  `supabase/60_canli_ders.sql` ve `77_canli_kalem_kura.sql` ile aynı olmalıdır: SQL'de biri değişirse `yerel/ders.go` da değişir.
 - **Güven sınırı**: öğretmen, programın çalıştığı bilgisayarda `localhost` adresini açan kişidir; öğretmen isteği ayrıca `X-Yerel` başlığı ister.
   Öğrenci yalnız adını yazar, adlar bellekte durur, program kapanınca silinir. Aynı ağdaki herkes adını yazıp girebilir.
 - **Sınırlar**: adres `http` olduğu için öğrencide mikrofon, kamera ve tuş kilidi (`navigator.keyboard.lock`) çalışmaz. Ekran izleme ve
@@ -3177,6 +3194,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Canlı derste öğretmenin kalemle çizdikleri ve kura öğrencilerin ekranında da görünür, öğretmen kapatınca kapanır (Fettah'ın isteği; 6.47, `supabase/77_canli_kalem_kura.sql`, `js/canli.js`, `js/kalem.js`, `js/site.js`, `yerel/ders.go`; canlıda).
 - **2026-12-27** · Yarışma takımları ayrı sayfada: Takımlar (`takimlar.html`), her takımın kendi sayfası, ekranın altında duran ekleme düğmesi, davet edilen ile takımda olan ayrı yazılır (Fettah'ın isteği; 6.66, SQL yok).
 - **2026-12-27** · Yarışma takımının içinden yazılan, listede olmayan öğrenci tek adımda takıma girer; önceden yalnız işaretleniyor, takım boş kalıyordu (Fettah'ın bildirdiği hata; 6.66, SQL yok).
 - **2026-12-27** · Şube seçilen her yerde yalnız sol menüde seçili kurumun şubeleri çıkar: canlı ders, kura, oyunu sınıfa verme, PolatCraft, çalışma kâğıtları, yarışma (Fettah'ın isteği; 6.35, SQL yok).
