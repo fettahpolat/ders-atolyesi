@@ -43,6 +43,23 @@ def standart_adres(ad, icerik):
     adres = SITE_KOK + ("" if ad == "index.html" else ad)
     return icerik.replace("</title>", f'</title>\n<link rel="canonical" href="{adres}">', 1)
 
+def _ders_araclari():
+    """js/site.js DA_DERS_ARAC: adından dersi anlaşılmayan ders sayfaları. Liste tek yerde durur."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "js", "site.js"), encoding="utf-8") as f:
+        blok = re.search(r"var DA_DERS_ARAC = \{(.*?)\};", f.read(), re.S).group(1)
+    return re.findall(r"'([a-z-]+)': '", blok)
+
+# Ders sayfası girişsiz açılırsa içerik bir an bile görünmesin (6.69). Kutuyu js/site.js daDersKilidi çizer.
+GIRIS_BETIK = ("<script>(function(){if(window.DA_YEREL)return;try{for(var i=0;i<localStorage.length;i++)"
+               "if(/^(da_ogr_token|sb-.*-auth-token)$/.test(localStorage.key(i)))return}catch(e){}"
+               "document.documentElement.classList.add('giris-bekle')})()</script>")
+
+def giris_kapisi(ad, icerik, araclar):
+    m = re.match(r"(?:ogrenci-|tahta-|atolye-|ek-)?([a-z]+)-\d+\.html$", ad)
+    if not (ad[:-5] in araclar or (m and (m.group(1) in COURSES or ad.startswith("ek-")))):
+        return icerik
+    return icerik.replace('<html lang="tr">', '<html lang="tr" data-giris="1">', 1).replace("</head>", GIRIS_BETIK + "\n</head>", 1)
+
 def slug(s):
     s = s.lower()
     for a, b in zip("çğıöşü", "cgiosu"): s = s.replace(a, b)
@@ -284,7 +301,7 @@ def build_course(key):
     <h2 id="ana-kapi-b">Bu dersin müfredatını görmek için giriş yap</h2>
     <p class="note" id="ana-kapi-m">Öğrenciysen sınıf kodun ve PIN'inle, öğretmensen e-postanla giriş yap.</p>
     <div class="ad-duzen" id="ana-kapi-d">
-      <a class="btn primary" href="portfolyo.html">Öğrenci girişi</a>
+      <a class="btn primary" href="portfolyo.html?geri={key}.html">Öğrenci girişi</a>
       <a class="btn" href="giris.html?geri={key}.html">Öğretmen girişi</a>
     </div>
   </section>
@@ -2962,12 +2979,13 @@ def build_dd_atolye(no):
 {FOOT}"""
     return page(ad, body, extra_head=search_meta(
         f"4. sınıf Dijital Dünya {no}. oturum atölyesi: " + ", ".join(b["b"] for b in d["oyun"]) +
-        ". Tarayıcıda çalışır, hesap gerekmez, yazılanlar kaydedilmez.")
+        ". Tarayıcıda çalışır, ayrı hesap gerekmez, yazılanlar kaydedilmez.")
         + "\n" + MAKINE_CSS + "\n" + OYUN12_CSS + YZ_CSS + DD_CSS, script='<script src="js/dd-atolye.js"></script>')
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     mbt.kur(globals())
+    araclar = _ders_araclari()
     files = {"index.html": build_index()}
     for key in COURSES:
         files[f"{key}.html"] = build_course(key)
@@ -3067,7 +3085,7 @@ def main():
         c = files[name]
         for v in varliklar:
             c = re.sub(r'((?:href|src)="(?:\.\./)*' + re.escape(v) + r')"', lambda m: m.group(1) + "?v=" + surum(v) + '"', c)
-        files[name] = standart_adres(name, c)
+        files[name] = giris_kapisi(name, standart_adres(name, c), araclar)
     for name, content in files.items():
         os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:

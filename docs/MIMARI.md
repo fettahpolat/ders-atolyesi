@@ -848,11 +848,11 @@ kurum olayı girilir.
   `tasarim-5.html`, `tahta-dijital-12.html`, `ogrenci-robotik-3.html` gibi
   başka bir dersin sayfasını açarsa sayfanın üstüne "Bu ders senin dersin
   değil" kutusu gelir (Ana sayfa / Portfolyom). Ders adı dosya adından okunur,
-  `DA_DERS_KURUM`'da olmalı. Girişsiz ziyaretçiye dokunmaz.
+  `DA_DERS_KURUM`'da olmalı. Girişsiz ziyaretçiye aynı işlev giriş kutusunu gösterir (6.69).
 - Hesabı beklemede olan personele "Hesabın henüz onaylanmadı" yazar.
-- **Sınır**: site durağandır; oturum sayfaları (`tasarim-10.html` gibi)
-  doğrudan bağlantıyla yine açılır. Kapı yalnız göstermeyi düzenler, gizli
-  veri burada değildir (öğretmen notları ayrı, veritabanında yetkiyle).
+- **Sınır**: site durağandır; kapı yalnız göstermeyi düzenler, dosyanın kendisi
+  herkese açıktır (6.69). Gizli veri burada değildir (öğretmen notları ayrı,
+  veritabanında yetkiyle).
 
 ### 6.1 Panel sekmeleri (`js/hesap.js`)
 
@@ -3008,6 +3008,25 @@ Fettah: "çocuk üniversitesinde örneğin 5a sınıfı var. bu sınıftaki öğ
 - **Sınır**: öğretmen kendi şubesine öğrenci ekleyince öğrenci aynı sınıftaki meslektaşının şubesine de girer; amaç budur (liste kurumun). Her dersin sınıf kodu ayrıdır; öğrenci her derse o dersin koduyla girer, PIN aynıdır.
 - **Deneme**: `scripts/sinif-dersleri.sql` (23 denetim, geri alınır; PR'da `deneme` işinde), `scripts/sinif-dersleri-ekran.js` (yetkili, masaüstü ve telefon; açtığı şubeyi siler).
 
+### 6.69 Ders sayfaları yalnız girişle açılır (`js/site.js` `daDersKilidi`, `kaynak/build.py` `giris_kapisi`, 2026-12-27)
+
+Fettah'ın isteği: adresi bilen herkes ders sayfasını girişsiz açamasın. SQL yok.
+
+- **Kapalı sayfalar**: `(ogrenci-|tahta-|atolye-|ek-)?<ders>-<no>.html` ve `DA_DERS_ARAC`'taki ders araçları (Dijital'in sekiz aracı, `mbot-rehber.html`).
+  Derleme bunları `<html data-giris="1">` ile işaretler. Yeni ders kendiliğinden kapsanır; adı bu kalıba uymayan yeni ders aracı `DA_DERS_ARAC`'a yazılır, derleme listeyi oradan okur.
+- **Girişsiz açık kalanlar**: tanıtım ana sayfası, giriş sayfaları, lisanslar; oyunlar, satranç, PolatCraft, Görev Sahası, Yağmur Ormanı, Sıfırdan Turnuvaya, Kod Tuvali, klavye;
+  hiçbir derse bağlı olmayan başvuru ve araçlar (kitap, blok sözlüğü, blok ve mBlock atölyesi). Ders listeleri ve `ders.html`, `ekran.html`, `etkinlik.html` zaten girişliydi.
+- **Kim girer**: açık öğrenci girişi (`da_ogr_token`) ya da personel girişi olan. Hesabı onaylanmamış personele "Hesabın henüz onaylanmadı" çıkar. Hangi dersin kime açık olduğu değişmedi (6.0, 6.38).
+- **Nasıl**: sayfanın başındaki kısa betik (`GIRIS_BETIK`) tarayıcıda giriş izi yoksa `giris-bekle` sınıfını koyar; içerik hiç çizilmez, çıktısı da boştur. Kutuyu `daDersKilidi` çizer.
+  Giriş izi `daGirisIzi()`: süresi biten ya da geçersiz girişi supabase-js siler, kapı kapanır; internet kesilince silmez, bu yüzden derste bağlantı kopunca sayfa kapanmaz.
+- **Dönüş**: `daGeriEk()` düğmelere `?geri=<sayfa>` ekler, `daGeriTemiz()` yalnız bu sitenin sayfasını kabul eder (tahtanın `#sayfa`sı korunur, `?fbclid` gibi ekler atılır). Öğretmen `giris.html`'den,
+  birden çok rolü varsa rolünü seçince; öğrenci `portfolyo.html`'de PIN'ini yazınca açtığı sayfaya döner. Ders sayfasında oturum süresi dolan öğrenci de öyle.
+- **Akıllı tahta**: öğretmen tahtada bir kez e-postasıyla girer, çıkış yapana kadar açık kalır. Ortak tahtada ders bitince çıkış yapılır; yoksa öğrenci panele ulaşır. Yerel sınıf programında (6.51) hesap yoktur, dersler açıktır.
+- **Sınır**: kapı ekrandadır. HTML'in kaynağı, ders videoları ve resimleri siteden, hepsi herkese açık depodan girişsiz indirilebilir. `ders_oku`, `oturum_oku` ve `modul_oku` da girişsiz isteğe yanıt verir (6.38).
+- **Gerçekten kapatmak** için depo gizli olmalı **ve** dosyayı vermeden önce girişi soran bir sunucu gerekir; biri tek başına yetmez. GitHub Pages girişe bakamaz: depo gizli olsa da yayınlanan site açıktır.
+  Bedeli: yayın yeri değişir, yerel sınıf programının güncellemesi (açık depodan indirir) ve otomatik denemeler (gizli depoda dakika sınırı) yeniden kurulur; bugüne kadar indirilmiş kopyalar geri alınamaz.
+- **Deneme**: `scripts/ders-kapisi.js` (ayrı `kapi` işi: bütün ders sayfaları girişsiz, her rolde örnekler, internetsiz, geçersiz giriş, yerel sınıf, onaysız hesap); `gercek.js` gerçek girişle dönüşü ve canlı derste öğrencinin çerçevede tahtayı gördüğünü (6.47) dener.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3095,9 +3114,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
   Sınıflarım'daki portfolyo incelemesinde `.blok` projeyi tek tıkla
   oynatması (şimdilik indirip `scratch.html`'de Aç).
 
-- Oturum sayfaları (`robotik-10.html` gibi) doğrudan bağlantıyla girişsiz
-  açılıyor; kapı ana sayfa ve ders listelerinde, girişli öğrenciye başka dersin
-  sayfasında kilit kutusu (6.0). Site durağan olduğu için içerik yine indirilebilir.
+- Ders sayfalarının kapısı ekrandadır (6.69): dosyalar siteden ve herkese açık depodan
+  indirilebilir. Gerçekten kapatmanın yolları ve bedeli 6.69'da, karar Fettah'ta.
 - Mesajlar için öğretmen dışı denetim (ör. zümre başkanının şikâyet
   üzerine bakması) ve eski mesaj/dosya temizliği (ör. dönem sonu)
   kararlaştırılmadı. Veritabanı boyutu izlenmeli.
@@ -3122,6 +3140,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Ders sayfaları (konu, tahta, öğrenci adımları, atölye, ek etkinlik ve ders araçları) yalnız girişle açılır; giriş yapan açtığı sayfaya döner; oyunlar ve ortak araçlar girişsiz kalır (Fettah'ın isteği; 6.69, SQL yok).
 - **2026-12-27** · PolatCraft'ta iskelet ok atar, şişip patlayan patpat geldi, açlık on elmayla görünür (Fettah'ın isteği; 6.58.4, SQL yok; canlıda).
 - **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; canlıda).
 - **2026-12-27** · Canlı derste öğretmen videoyu açınca öğrencinin ekranını kaplar, bitince slayta döner; önceden slaydın içinde küçük kalıyordu (Fettah bildirdi; 6.47, `js/canli.js`, SQL yok).

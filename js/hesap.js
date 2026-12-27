@@ -27,8 +27,7 @@ function hataMetni(e) {
 function initGiris() {
   if (!daAcik()) { document.getElementById('h-kapali').hidden = false; return; }
   var kutu = document.getElementById('h-kutu'), msg = document.getElementById('h-msg');
-  var geri = new URLSearchParams(location.search).get('geri') || 'panel.html';
-  if (!/^[a-z0-9\-]+\.html(\?[a-z0-9=&\-]*)?$/i.test(geri)) geri = 'panel.html';
+  var geri = daGeriTemiz(new URLSearchParams(location.search).get('geri')) || 'panel.html';
   kutu.hidden = false;
 
   function yaz(t, hata) { msg.textContent = t; msg.hidden = !t; msg.classList.toggle('hata', !!hata); }
@@ -115,8 +114,8 @@ function initHesapPanel() {
   var ROLLER = [], ROL = '', BOLUM = {};
   var QS = new URLSearchParams(location.search);
   var ROLSEC = QS.get('rolsec') === '1';
-  var GERI = QS.get('geri') || '';
-  if (!/^[a-z0-9\-]+\.html(\?[a-z0-9=&\-]*)?$/i.test(GERI) || GERI === 'panel.html') GERI = '';
+  var GERI = daGeriTemiz(QS.get('geri'));
+  if (GERI === 'panel.html') GERI = '';
 
   function hata(e) { alert(hataMetni(e)); }
   function rpc(ad, arg) {

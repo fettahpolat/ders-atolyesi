@@ -20,7 +20,7 @@ function initEtkinlik() {
     var gor = daGorunumAktif() ? daGorunum() : null, ogt = DA.ben && DA.profil && DA.profil.durum === 'aktif', o = null;
     if (!gor && !ogt) try { o = JSON.parse(localStorage.getItem('da_ogr_ozet') || 'null'); tok = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
     if (!dz || !oturum || !(dz.kagit[oturum] || []).some(function (x) { return x[0] === KG; })) { bilgi('Çalışma kâğıdı bulunamadı', 'Adres eksik ya da hatalı.'); return; }
-    if (!gor && !ogt && !(o && tok)) { bilgi('Kâğıdı yapmak için giriş yap', 'Öğrenciysen sınıf kodun ve PIN\'inle, öğretmensen e-postanla giriş yap.', '<a class="btn primary" href="portfolyo.html">Öğrenci girişi</a> <a class="btn" href="giris.html?geri=' + encodeURIComponent('etkinlik.html' + location.search) + '">Öğretmen girişi</a>'); return; }
+    if (!gor && !ogt && !(o && tok)) { bilgi('Kâğıdı yapmak için giriş yap', 'Öğrenciysen sınıf kodun ve PIN\'inle, öğretmensen e-postanla giriş yap.', '<a class="btn primary" href="portfolyo.html' + daGeriEk() + '">Öğrenci girişi</a> <a class="btn" href="giris.html?geri=' + encodeURIComponent('etkinlik.html' + location.search) + '">Öğretmen girişi</a>'); return; }
     var ders = gor ? gor.ders : o && o.ders;
     if (!ogt && ders !== dk) { bilgi('Bu kâğıt senin dersinden değil', 'Kendi dersini ana sayfada bulabilirsin.'); return; }
     kimlik = tok ? 'o_' + (o.sube || '') + '_' + (o.ad || '') : gor ? 'g' : 'ogt'; oku = !!OGR && !!ogt; bilgi0.ad = tok ? o.ad || '' : ''; bilgi0.gor = !!gor; bilgi0.ogt = !!ogt;
