@@ -31,6 +31,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - `daAcik()` false iken (yerel sınıf, 6.51) de sayfa kırılmamalı. Menü rolü eklenince `DA_DOK`, `daMasaustu` ve `daYanCiz` birlikte bakılır; eksik kalan rol menüyü durdurur.
 - **Menü bağlantısı `?` ya da `#` taşıyorsa** `esle` ile hangi durumda seçili olduğunu yaz, yoksa iki satır birden seçili görünür (Sınıflarım ile Şube ayarları, 6.71). Sayfa adres değiştirmeden bölüm değiştiriyorsa `DA_YAN.sn` gibi bir durumla bildirir ve `daYanCiz()` çağırır.
 - Öğretmen dersi üç yerde arar: sol menü, panel (Dersler) ve Derslerim (`dersplan.html`). Sonuncusu yalnız şubesi olan dersi listeler; yeni ders açınca üçüne de öğretmen rolüyle bak.
+- **3 boyutlu tahtayı açan tıklama** ekran kartı olmayan deneme bilgisayarında 6-7 sn sürer; `click` için 30 sn süre ver (varsayılan 7 sn yetmez).
 - **Menüde tekrar istemez**: sayfanın içinde seçilen şey (şube) menüde yeniden sıralanmaz, bir bağlantı menüde bir kez geçer (Fettah, 6.72).
 - **Blockly blok listesi** değişince (`updateToolbox`) genişliği değişir, `ws.scroll(16, 8)` ilk bloğu listenin altında bırakır. Kaydırmayı ekrandaki konumdan hesapla (`js/tuval.js` `hizala`).
 
