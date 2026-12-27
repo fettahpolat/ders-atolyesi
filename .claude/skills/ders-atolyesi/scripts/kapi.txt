@@ -17,6 +17,7 @@ islev ogr_arkadas_ses_gonder(p_token text, p_arkadas uuid, p_b64 text, p_tur tex
 islev ogr_arkadas_sikayet(p_token text, p_mesaj uuid)
 islev ogr_arkadaslar(p_token text)
 islev ogr_canli(p_token text, p_durum text)
+islev ogr_canli_tahta(p_token text, p_bilinen bigint)
 islev ogr_cikis(p_token text)
 islev ogr_etkinlik_al(p_token text, p_kod text, p_kagit text)
 islev ogr_etkinlik_kaydet(p_token text, p_kod text, p_kagit text, p_veri jsonb, p_puan integer, p_toplam integer, p_teslim boolean)
