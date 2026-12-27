@@ -77,6 +77,12 @@ jobs:
       - name: Sayfaları her rolle aç
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=900000 node "$DUZENEK/tarayici.js" "$DUZENEK/duman.js"
 
+      # Takvimi bugüne göre yeniden kurar, bu yüzden en son çalışır (6.67)
+      - name: Kaçıncı hafta ve yaklaşan tatiller
+        run: |
+          node "$DUZENEK/yakin-tatil.js"
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/yakin-tatil-ekran.js"
+
       - name: Ekran görüntülerini sakla
         if: always()
         uses: actions/upload-artifact@v4

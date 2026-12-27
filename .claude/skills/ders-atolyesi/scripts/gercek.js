@@ -79,6 +79,10 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
       const q = r ? await ac(rol, durum) : p;
       if (r) { await q.goto(SITE + 'panel.html?rolsec=1'); await q.click(`.rol-kart[data-rol="${r}"]`); await q.waitForTimeout(2500); }
       await q.screenshot({ path: path.join(CIKTI, dosya(`giris-${rol}-${r || 'tek'}`) + '.png'), timeout: 30000 });
+      await q.waitForSelector('.pkarsi', { timeout: 12000 }).catch(() => {});
+      const pn = (await q.evaluate(() => (document.querySelector('main') || document.body).innerText)).replace(/\s+/g, ' '); // 6.67: yıl içinde hafta, yazın yılın başı ya da sonu
+      olmali(/Akademik takvime göre \d+\. hafta|eğitim yılı/.test(pn), `${rol} ${r}: panelde kaçıncı hafta yazıyor`);
+      if (/^ogretmen/.test(r || rol)) olmali(/Yaklaşan tatiller/i.test(pn), `${rol} ${r}: panelde yaklaşan tatiller var`);
       const l = await menu(q); if (!l.length) olmali(false, `${rol} ${r}: sol menü boş`);
       if (rol === 'kurum_yoneticisi') olmali(!l.includes('sinif.html') && l.includes('rapor.html'), 'tek rolü yönetim olan kişi yönetim menüsünü görüyor');
       for (const a of l) await bak(q, a, (r ? r + ' rolü · ' : '') + a);

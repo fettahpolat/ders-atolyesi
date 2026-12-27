@@ -63,6 +63,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ayarlar.js` | Supabase URL ve herkese açık anahtar (build üretir) |
 | `js/site.js` | Ortak: Supabase bağlantısı, oturum, yetki yardımcıları, "Bu haftam" |
 | `js/hesap.js` | Giriş/kayıt ekranı ve panel (sekmeler, onaylar, yetki atama) |
+| `js/yakin-tatil.js` | Panelde kaçıncı hafta ve yaklaşan tatillerin hesabı; ekranı `js/hesap.js` çizer (6.67) |
 | `js/mesaj.js` | Öğrenci mesajları sayfası (`mesajlar.html`): şube → öğrenci → sohbet (6.7); "Şubeye toplu mesaj" (6.14) |
 | `js/istek.js` | İstek ve öneri sayfası (`istek.html`): personel ve öğrenci gönderir, oneri_yonet yanıtlar (6.14) |
 | `js/ekip.js` | Ekip mesajları (`ekip.html`): personel ↔ personel yazışma ve toplu mesaj (6.14) |
@@ -275,7 +276,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
   masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
   208 görevi ve Kod Tuvali'nin 50 haftalık görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61, 6.64), PolatCraft da çizimi ağır olduğu için ayrı
-  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
+  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); paneldeki hafta ve tatiller `deneme` işinin sonunda (6.67); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
 - **Gerçek giriş** (`girisli` işi, `scripts/gercek.sh`, `gercek.sql`, `gercek.js`): GitHub makinesinde sitenin tek
@@ -2843,6 +2844,19 @@ Fettah: "ilgili haftanın konusu ile ilgili görev verilse, serbest mod da olsa"
 - **Sınır**: görevin bittiği yalnız öğrencinin tarayıcısında durur, öğretmen görmez; not değildir.
 - **Deneme**: `tuval.js` her çözümü ve hafta tablosunu Node'da, `tuval-hafta-ekran.js` 50 görevi iki ekranda gerçek düğme ve sürüklemeyle dener (PR'da `atolye` işinin ikinci kolu).
 
+### 6.67 Panelde kaçıncı hafta ve yaklaşan tatiller (`js/yakin-tatil.js`, `js/hesap.js`, 2026-12-27)
+
+Fettah: "panelde akademik takvime göre aslında kaçıncı haftada olduğun yazsın, yakın tatil günlerini de göster, o gün hangi ders olmayacak bilgisi gösterilsin". SQL yok; `donemler`, `takvim_olaylari`, `takvim_durumu` (5.5) ve ders programı (6.41) zaten okunuyordu.
+
+- **İki ayrı sayı var, karıştırma.** *Eğitim yılının haftası* takvimdir: yılın başladığı hafta (pazartesi) 1'dir, tatil haftaları da sayılır; ders planındaki "Dönemin N. haftası" ile aynıdır (6.11). *Olması gereken oturum* şubenin planıdır: o şubenin tatile denk gelen dersleri çıkarılır (`plan_no`), bu yüzden şubeden şubeye değişir.
+- **Hafta satırı** (`haftaSatiri`): panelin "Merhaba" kartında, her rolde ve her bölümde. Hafta no, haftanın tarihleri, dönem (genel yarıyıl tatilinden), bugün ya da bu hafta tatilse adı, şimdiye kadarki tam tatil haftası (pazartesi–cuma). Yıl başlamadıysa başlangıç, bittiyse bitiş günü; eğitim yılı yoksa hiçbir şey. Yılın başlangıcı yanlışsa sayı da kayar: Akademik takvim › Eğitim yılı'ndan düzeltilir.
+- **Şube satırı** (`planSatiri`): "Takvime göre olması gereken: Oturum N (tatile gelen K ders sayılmadı) · 2 oturum geride". Öğretmenin "Bu haftam" tablosunda, zümre başkanı ve koordinatörün "Bu hafta", kurum yöneticisinin "Kurumum" tablosunda. Başlama tarihi yoksa bunu söyler ve öğretmene bağlantı verir.
+- **Yaklaşan tatiller** (`bolumTatil`): ilk bölümün üstünde kart; en yakın 3 tatil açık, gerisi "Sonraki tatiller"de. Tatil = `ders_yok` olan her olay (kar, kurum olayı da); arife gibi tatil türünde ama ders yapılan gün "Takvimde bu gün ders var görünüyor" diye yazar; karne günü ve telafi listeye girmez. Başka tatilin içinde kalan bayram ayrı satır olmaz ("içinde: Ramazan Bayramı"). Süren tatilde yalnız kalan günlerin dersleri sayılır.
+- **Hangi ders olmayacak**: `takvim_durumu` haftalarında o tarihte `tatil` olan şubeler; kural ekranda yeniden yazılmaz. Saat programdan (`daProgramGetir`); programdaki şubesiz satırlar `DA._progEk` ile eklenir. Programda olmayan şubenin saati yazmaz ve ders programına yönlendirilir.
+- **Kim ne görür**: öğretmen kendi şubelerini, sol menüdeki kuruma göre; seçili kurumda ders yoksa "Bu kurumda o gün dersin yok" ve varsa "Öbür kurumunda N ders yapılmayacak". Zümre başkanı, koordinatör ve şef gördükleri bütün şubeleri öğretmen adıyla; kurum yöneticisi kendi kurumunu. Tek şubenin iptali yalnız öğretmeninde çıkar. Yazılım geliştirici yalnız hafta satırını görür.
+- `<h2 data-ek>`: kart bölüm düğmesine adını vermez (`bolumBaslik`). Takvim modülü kapalıysa satır da kart da çıkmaz.
+- **Deneme**: `scripts/yakin-tatil.js` (hesap, Node) ve `scripts/yakin-tatil-ekran.js` (öğretmen ve zümre başkanı, iki ekran, boş durumlar; takvimi bugüne göre kurduğu için `deneme` işinde en son çalışır), `gercek.js` her rolde satırı arar.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2955,6 +2969,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).
 - **2026-12-26** · Kod Tuvali'nde haftanın görevi: 50 adım adım görev, 6 dersin 102 haftası, serbest mod yanında; konuyu bulan parça başka oyunlarla ortak (Fettah'ın isteği; 6.64, SQL yok).
 - **2026-12-26** · PolatCraft'ta haftanın konusuna uygun adım adım görevler: 38 görev, serbest oyun yanında (Fettah'ın isteği; 6.58.3, `js/pc-gorev.js`, SQL yok; 2026-12-27'de canlıda).
 - **2026-12-26** · Öğretmen Derslerim'den şube açma ve silme isteği gönderir, zümre başkanı panelden onaylar ya da reddeder; silinen şube arşive kalkar, öğrenci kayıtları durur, geri alınabilir. Öğretmenin tabloya doğrudan ekleme ve silme izni kapandı (Fettah'ın isteği; 6.63, `supabase/70_sube_istekleri.sql`; canlıda).

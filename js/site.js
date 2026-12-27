@@ -1673,9 +1673,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 function daProgramGetir(P) {
   if (!P || P._oniz || !daHerhangi(P, ['sinif_yonet', 'ders_sec'])) return Promise.resolve({});
   if (!DA._prog) DA._prog = daSupa().then(function (sb) { return sb.rpc('programim'); }).then(function (r) {
-    var m = {};
+    var m = {}; DA._progEk = []; // şubeye bağlanmamış ders satırları: paneldeki tatil listesi okur (6.67)
     (r.error || !r.data ? [] : r.data.gunler).forEach(function (g) { g.dersler.forEach(function (d) {
-      if (!d.sube_id) return;
+      if (!d.sube_id) { DA._progEk.push({ gun: g.gun, kurum_id: g.kurum_id, ad: d.ad, bas: d.bas.replace(':', '.'), bit: d.bit.replace(':', '.') }); return; }
       var x = m[d.sube_id], a = (d.bas + '–' + d.bit).replace(/:/g, '.');
       /* Aynı gündeki saatler virgülle, başka gün kendi adıyla yazılır; ikiden çok gün varsa saatler Ders programı sayfasında */
       if (!x) x = m[d.sube_id] = { gun: g.gun, bas: d.bas, g: [] };
