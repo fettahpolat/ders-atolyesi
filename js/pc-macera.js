@@ -187,9 +187,8 @@ function PCMacera(A) {
   };
 
   /* ---------- enerji (macera): koşunca azalır, yemekle dolar. Bitince yalnız yavaşlarsın */
-  var enEl = A.kap.querySelector('.pc-enerji');
   X.ciz = enerjiCiz; X.enerji = function (n) { harcaEnerji(n); };
-  function enerjiCiz() { enEl.hidden = !X.acik; var Y = A.yasam(); if (Y) Y.ciz(); enEl.firstChild.style.width = Math.round(MC.en) + '%'; enEl.classList.toggle('az', MC.en < 20); }
+  function enerjiCiz() { var Y = A.yasam(); if (Y) { Y.ciz(); Y.acCiz(); } }
   function harcaEnerji(n) { if (!X.acik) return; var o = MC.en; MC.en = Math.max(0, MC.en - n); if (o >= 20 && MC.en < 20) haber('Acıktın. Bir şeyler ye, yoksa yavaşlarsın.', 4); if (Math.floor(o) !== Math.floor(MC.en)) { enerjiCiz(); sakla(); } }
   X.hizK = function () { return X.acik && MC.en <= 0 ? 0.72 : 1; }; X.kosar = function () { return !X.acik || MC.en > 0; };
   X.yurudu = function (u, kos) { harcaEnerji(u * (kos ? 0.13 : 0.05)); };
