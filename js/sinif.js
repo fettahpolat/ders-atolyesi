@@ -85,12 +85,6 @@ function indirB64(b64, ad) {
   setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
 }
 
-function yeniSinifKodu() {
-  var alf = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', k = '';
-  for (var i = 0; i < 6; i++) k += alf[Math.floor(Math.random() * alf.length)];
-  return k;
-}
-
 /* ====================================================== SINIFLARIM */
 function initSinif() {
   var kok = document.getElementById('sn'), yuk = document.getElementById('sn-yuk');
@@ -483,25 +477,12 @@ function initSinif() {
     var l = Array.prototype.slice.call(m.querySelectorAll('button')), i = l.indexOf(document.activeElement);
     e.preventDefault(); l[(i + yon + l.length) % l.length].focus();
   });
-  function yeniSubeFormu(acik) {
+  function yeniSubeFormu() {
     // Şubeleri kurum yetkilisi Şubeler sayfasında açar (17); öğretmen Derslerim'de kendine alır (19_ogretmen_sube_al.sql)
     if (daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']))
       return '<p class="note">Şubeler kurum bazında açılır: Şubeler sayfasında kurumu seç, şubeyi aç, öğrenci listesini ekle. Öğretmen Derslerim sayfasında dersini ve şubesini seçip kendine alır.</p>' +
         '<a class="btn primary" href="subeler.html">Şubeler sayfasına git</a> <a class="btn" href="dersplan.html">Derslerim</a>';
-    return '<p class="note">Şubeleri kurum yetkilisi açar. Sen Derslerim sayfasında kurumunu, dersini ve şubeni seçip kendine alırsın; aldığın şubeler burada görünür.</p><p><a class="btn" href="dersplan.html">Derslerim\'e git</a></p>';
-    /* eski kendi kendine şube açma formu (kullanılmıyor) */
-    if (!daYetki(P, 'sinif_yonet')) return '<p class="note">Şube açma yetkin yok.</p>';
-    if (!V.benimKurum.length) return '<p class="note">Şube açabilmen için zümre başkanının seni ders verdiğin bilgi evine eklemesi gerekiyor.</p>';
-    if (!acik.length) return '<p class="note">Şube açmak için önce panelden aktif bir ders seç; ders onaylanınca burada şube açabilirsin.</p>';
-    var secKur = S.yeniKurum || V.benimKurum[0];
-    var secDers = (S.yeniDers && acik.some(function (d) { return d.id === S.yeniDers; })) ? S.yeniDers : acik[0].id;
-    return '<div class="ad-duzen" style="margin-top:12px">' + (V.benimKurum.length > 1
-        ? '<select id="yeni-kurum" aria-label="Bilgi Evi">' + V.benimKurum.map(function (k) {
-            return '<option value="' + k + '"' + (k === secKur ? ' selected' : '') + '>' + hx(kurumAd(k) || '?') + '</option>'; }).join('') + '</select>' : '') +
-      '<select id="yeni-ders" aria-label="Ders">' + acik.map(function (d) {
-        return '<option value="' + d.id + '"' + (d.id === secDers ? ' selected' : '') + '>' + hx(d.ad) + ' (' + hx(d.sinif) + ')</option>'; }).join('') +
-      '</select><input type="text" id="yeni-sube" maxlength="40" placeholder="Yeni şube adı, örnek: 4-B Çarşamba 14.00">' +
-      '<button class="btn primary" data-a="sube-ekle" type="button">+ Şube aç</button></div>';
+    return '<p class="note">Şubeni Derslerim sayfasından alırsın: kurumunu ve dersini seç, boş bir şubeyi kendine al ya da yeni şube iste. Aldığın şubeler burada görünür.</p><p><a class="btn" href="dersplan.html">Derslerim\'e git</a></p>';
   }
 
   function ciz() {
@@ -511,7 +492,6 @@ function initSinif() {
       '</div>' +
       '<details class="kvkk"><summary>KVKK: öğrenci bilgilerini kimler görür?</summary>Ad-soyad, doğum tarihi/yaş, veli telefon numarası, ön bilgi ve yarışma geçmişi yalnızca yetkili öğretmen ve yöneticilere görünür. Öğrenci giriş ekranında (<code>portfolyo.html</code>) veli telefonu ve doğum tarihi kesinlikle paylaşılmaz.</details></section>');
 
-    var acik = V.dersler.filter(function (d) { return V.benimDers.indexOf(d.id) >= 0 && !d.arsiv && d.aktif !== false; });
     var s = sube();
     // Şube seçici: açılır menü (kuruma göre gruplu) + tek "İşlemler" düğmesi
     if (V.subeler.length) {
@@ -533,7 +513,7 @@ function initSinif() {
         (s ? subeOzet(s) : '') + '<span class="sb-bosluk"></span>' + (s ? buHaftaDugmeleri(s) : '') + islemMenusu() + '</div>' + (s ? hizliIsler() : '') + '</section>');
     }
     if (!V.subeler.length || (S.sekme === 'yeni' && !s)) {
-      h.push('<section class="pkart"><h2>Şubelerim</h2>' + (!V.subeler.length ? '<p class="pbos">' + (V.kurumSec ? hx(kurumAd(V.kurumSec)) + ' kurumunda henüz şuben yok. Başka kurumunu sol menüden seçebilirsin.' : 'Henüz sana atanmış şube yok.') + '</p>' : '') + yeniSubeFormu(acik) + '</section>');
+      h.push('<section class="pkart"><h2>Şubelerim</h2>' + (!V.subeler.length ? '<p class="pbos">' + (V.kurumSec ? hx(kurumAd(V.kurumSec)) + ' kurumunda henüz şuben yok. Başka kurumunu sol menüden seçebilirsin.' : 'Henüz sana atanmış şube yok.') + '</p>' : '') + yeniSubeFormu() + '</section>');
     } else if (s) {
       var sekL = sekmeListesi();
       if (!sekL.some(function (t) { return t[0] === S.sekme; })) S.sekme = 'ogr';
@@ -543,7 +523,7 @@ function initSinif() {
         (S.sekme === 'ogr' ? bolumOgr() : S.sekme === 'kart' ? bolumKart(s) : S.sekme === 'tinkercad' ? bolumTinkercad(s) : S.sekme === 'anlama' ? bolumAnlama(s) : S.sekme === 'ksinav' ? bolumSinav(s) : S.sekme === 'yok' ? bolumYok() : S.sekme === 'kaz' ? bolumKaz()
           : S.sekme === 'bitti' ? bolumBitti() : S.sekme === 'portfolyo' ? bolumPortfolyo() : S.sekme === 'sunum' ? bolumSunum()
           : S.sekme === 'takvim' ? bolumTakvim() : S.sekme === 'mesaj' ? bolumMesaj() : S.sekme === 'ayar' ? bolumIlerleme(s)
-          : S.sekme === 'yeni' ? yeniSubeFormu(acik) : bolumDefter()) + '</section>');
+          : S.sekme === 'yeni' ? yeniSubeFormu() : bolumDefter()) + '</section>');
     }
     kok.innerHTML = h.join('');
     if (oniz) onizKilit(kok);
@@ -1607,27 +1587,6 @@ function initSinif() {
       if (!confirm('Bu kayıt takvimden silinsin mi?')) { b.disabled = false; return; }
       is = sec(sb.from('takvim_olaylari').delete().eq('id', id).select('id'));
       mesaj = 'Silindi; plan yeniden hesaplandı ✓';
-    } else if (a === 'sube-ekle') {
-      var ad = document.getElementById('yeni-sube').value.trim();
-      if (!ad) { alert('Şube adını yaz.'); b.disabled = false; return; }
-      var dId = document.getElementById('yeni-ders').value, ks = document.getElementById('yeni-kurum');
-      var kId = ks ? ks.value : V.benimKurum[0];
-      if (!kId) { alert('Şubenin hangi kurumda olduğunu seç.'); b.disabled = false; return; }
-      S.yeniKurum = kId; S.yeniDers = dId;
-      var ilk = V.oturumlar.filter(function (o) { return o.ders_id === dId; })[0];
-      var payload = { ders_id: dId, ad: ad, ogretmen_id: P.id, kurum_id: kId, guncel_oturum_id: ilk ? ilk.id : null }; // başlangıcı ve bu haftanın konusunu 55. SQL yazar
-      if (V.subeKodVar) payload.sinif_kodu = yeniSinifKodu();
-      is = sec(sb.from('subeler').insert(payload).select('id'))
-        .catch(function (err) {
-          // 09 çalıştırılmadıysa sinif_kodu sütunu olmadan tekrar dene
-          if (payload.sinif_kodu && String(err && err.message || '').indexOf('sinif_kodu') >= 0) {
-            delete payload.sinif_kodu;
-            return sec(sb.from('subeler').insert(payload).select('id'));
-          }
-          throw err;
-        })
-        .then(function (r) { if (r[0]) S.sube = r[0].id; });
-      mesaj = ad + ' şubesi açıldı ✓';
     } else if (a === 'excel-aktar') {
       var secilenler = (S.excelOniz || []).filter(function (x) { return x.secili && x.ad_soyad.length >= 2; });
       if (!secilenler.length) { alert('Aktarılacak en az bir öğrenci seç.'); b.disabled = false; return; }
