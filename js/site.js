@@ -2384,6 +2384,9 @@ function initTools() {
     nav.insertBefore(b, document.getElementById('fs')); return b;
   }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  /* Canlı derse (js/canli.js, 6.47) açılan kapı: kalem ve kuranın o anki hâli, değişince dinle(ne). ders: süren dersin şubesi */
+  var TA = window.DA_TAHTA = { kalem: null, kura: function () { return kuraHali(); }, ders: '', dinle: null };
+  function tahtaDe(ne) { if (TA.dinle) TA.dinle(ne); }
 
   /* --- ses --- */
   var actx = null;
@@ -2471,6 +2474,17 @@ function initTools() {
   kin.value = store('kura-n') || 20;
   /* K: isim modu verisi. K.liste = [{id, ad}] (kuraya girenler), K.mevcut = aktif ogrenci sayisi */
   var K = { yuklendi: false, yukleniyor: false, subeler: [], sube: null, liste: null, mevcut: 0, kaynak: '' };
+  /* Kutuda duran: goster = ekrandaki ad ya da numara, cek = çekilişin anı (0: çekilmedi), liste = dönerken de sonuncuyu içeren çekilenler */
+  var kson = { goster: null, cek: 0, liste: null };
+  function kBaskaSube() { return !!(TA.ders && K.liste && K.sube !== TA.ders); }
+  /* Öğrencilerin ekranına giden hâl; kapalıysa null. Ad gitmez, kimlik gider: adı sunucu dersin şubesinden bulur. */
+  function kuraHali() {
+    if (kp.hidden || K.yukleniyor || kBaskaSube()) return null;
+    var d = kson.liste || drawn(), h = { goster: kson.goster, cek: kson.cek, gecen: kson.cek ? Date.now() - kson.cek : 0 };
+    if (K.liste) { h.havuz = K.liste.map(function (x) { return x.id; }); h.cekilen = d.filter(function (x) { return kAd(x); }); }
+    else { h.n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)); h.cekilen = d; }
+    return h;
+  }
   function dkey() { return K.liste ? 'kura-d-' + K.sube : 'kura-d'; }
   function drawn() { try { return JSON.parse(sessionStorage.getItem(dkey()) || '[]'); } catch (e) { return []; } }
   function setDrawn(a) { try { sessionStorage.setItem(dkey(), JSON.stringify(a)); } catch (e) {} }
@@ -2497,11 +2511,12 @@ function initTools() {
     kin.readOnly = isim;
     kin.parentNode.classList.toggle('kilitli', isim);
     if (isim) kin.value = K.mevcut;
-    kbilgi.hidden = !K.kaynak; kbilgi.textContent = K.kaynak;
+    var not = kBaskaSube() ? 'Süren ders başka şubede; bu kura öğrencilerin ekranında görünmez.' : K.kaynak;
+    kbilgi.hidden = !not; kbilgi.textContent = not;
     ksube.hidden = K.subeler.length < 2;
-    knum.textContent = '?'; knum.classList.remove('kad', 'kcikti');
-    paintK();
+    kSifir(); paintK(); tahtaDe('kura');
   }
+  function kSifir() { knum.textContent = '?'; knum.classList.remove('kad', 'kcikti'); kson = { goster: null, cek: 0, liste: null }; }
   function bugun() {
     try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' }); }
     catch (e) { var t = new Date(); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
@@ -2545,10 +2560,11 @@ function initTools() {
     });
   }
   function kYukle() {
+    if (K.yuklendi && !spinning && TA.ders && K.sube !== TA.ders) K.yuklendi = false; // ders süren şube, önceden açılan kuradan önde gelir
     if (K.yuklendi || K.yukleniyor) return Promise.resolve();
     if (!DA.hazir || !DA.ben || !daAcik()) return Promise.resolve();
     K.yukleniyor = true;
-    var sb, P = DA.profil || {}, istek = new URLSearchParams(location.search).get('sube');
+    var sb, P = DA.profil || {}, istek = TA.ders || new URLSearchParams(location.search).get('sube');
     var onceki = ''; try { onceki = sessionStorage.getItem('kura-sube') || ''; } catch (e) {}
     return daSupa().then(function (s) {
       sb = s;
@@ -2559,7 +2575,7 @@ function initTools() {
         daKurumGetir(P)
       ]);
     }).then(function (a) {
-      var hepsi = a[0].data || [], l = daKurumSuz(a[3], P, hepsi, istek), ot = a[1].data, tek = a[2].data; // yalnız seçili kurumun şubeleri (6.35)
+      var hepsi = a[0].data || [], l = daKurumSuz(a[3], P, hepsi, TA.ders ? '' : istek), ot = a[1].data, tek = a[2].data; // yalnız seçili kurumun şubeleri (6.35); süren dersin şubesi seçili kurumu değiştirmez
       if (!l.length && hepsi.length && !tek) K.kaynak = daKurumAd(a[3]) + ' kurumunda şuben yok; numara kurası çekiliyor. Kurumu ana sayfada sol menüden değiştirebilirsin.';
       if (ot) { var ayni = l.filter(function (x) { return x.ders_id === ot.ders_id; }); if (ayni.length) l = ayni; }
       if (tek && !l.some(function (x) { return x.id === tek.id; })) l.unshift(tek);
@@ -2584,10 +2600,12 @@ function initTools() {
   document.addEventListener('dahazir', function () { if (!kp.hidden) kYukle(); });
   var kb = tbtn('Kura', 'Kura çek');
   kb.onclick = function () { kp.hidden = !kp.hidden; paintK(); if (!kp.hidden) kYukle(); };
+  /* Kutu nereden kapanırsa kapansın (✕, dışına basma, Esc, oturumun kapanması) öğrencide de kapanır */
+  new MutationObserver(function () { tahtaDe('kura'); }).observe(kp, { attributes: true, attributeFilter: ['hidden'] });
   kin.onchange = function () {
     if (K.liste) return;
     var n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)); kin.value = n; store('kura-n', n);
-    setDrawn([]); knum.textContent = '?'; paintK();
+    setDrawn([]); kSifir(); paintK(); tahtaDe('kura');
   };
   /* kucuk konfeti: renkli parcalar kutunun ustunden dagilir */
   function konfeti() {
@@ -2615,7 +2633,7 @@ function initTools() {
     if (e.target === kp) { kp.hidden = true; return; }
     var b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('tx')) { kp.hidden = true; return; }
-    if (b.classList.contains('kreset')) { setDrawn([]); knum.textContent = '?'; knum.classList.remove('kad', 'kcikti'); paintK(); return; }
+    if (b.classList.contains('kreset')) { if (spinning) return; setDrawn([]); kSifir(); paintK(); tahtaDe('kura'); return; }
     if (!b.classList.contains('kdraw') || spinning) return;
     var d = drawn(), pool = [], hepsi, goster, k;
     if (K.liste) {
@@ -2637,6 +2655,7 @@ function initTools() {
     }
     var pick = pool[rast(pool.length)], adim = 0, son = K.liste ? 22 : 12;
     if (!d.length) store(sonKey, String(pick));
+    kson = { goster: pick, cek: Date.now(), liste: d.concat([pick]) }; tahtaDe('kura'); // öğrencide de aynı anda dönsün
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (er) {}
     spinning = true; knum.classList.toggle('kad', !!K.liste); knum.classList.remove('kcikti'); knum.classList.add('spin');
     (function don() {
@@ -2649,12 +2668,12 @@ function initTools() {
       }
       knum.textContent = goster(pick); knum.classList.remove('spin');
       if (K.liste) { knum.classList.add('kcikti'); konfeti(); beep(1); }
-      d.push(pick); setDrawn(d); paintK(); spinning = false;
+      d.push(pick); setDrawn(d); kson.liste = null; paintK(); spinning = false;
     })();
   });
 
   /* --- kalem: js/kalem.js + css/kalem.css (MIMARI 6.4.2) ---
-     Yalnız personele yüklenir (personelAraclari); öğrenciye dosya hiç inmez. */
+     Yalnız personele yüklenir (personelAraclari). Öğrencinin ders ekranına yalnız çizimi göstermek için iner (js/canli.js). */
   var kalem = null, kalemSoz = null, pb = tbtn('✎ Kalem', 'Kalemle çiz, yaz, şekil ekle');
   function kalemYukle() {
     if (kalemSoz) return kalemSoz;
@@ -2664,7 +2683,7 @@ function initTools() {
       var st = document.createElement('link'); st.rel = 'stylesheet'; st.href = kaynak.replace('js/site.js', 'css/kalem.css');
       document.head.appendChild(st);
       var el = document.createElement('script'); el.src = kaynak.replace('js/site.js', 'js/kalem.js');
-      el.onload = function () { kalem = window.daKalemKur({ stage: stage, durum: function (on) { pb.classList.toggle('run', on); } }); ok(kalem); };
+      el.onload = function () { kalem = window.daKalemKur({ stage: stage, durum: function (on) { pb.classList.toggle('run', on); }, degisti: function () { tahtaDe('kalem'); } }); TA.kalem = kalem; ok(kalem); };
       el.onerror = function () { kalemSoz = null; el.remove(); st.remove(); no(new Error('Kalem yüklenemedi')); };
       document.head.appendChild(el);
     });

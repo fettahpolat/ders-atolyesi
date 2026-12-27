@@ -27,6 +27,7 @@ type Sunucu struct {
 	k     sync.Mutex
 	ogr   map[string]*Ogrenci
 	ders  *Ders
+	surum int64                // kalem ve kuranın son sürümü
 	dinle map[chan string]bool // true: öğretmen
 	kapat chan struct{}
 	bir   sync.Once
@@ -179,9 +180,13 @@ func (s *Sunucu) sayfa(w http.ResponseWriter, ad string) {
 
 func (s *Sunucu) yerel(w http.ResponseWriter, r *http.Request, y string, ogt bool) {
 	yaz := r.Method == http.MethodPost
-	r.Body = http.MaxBytesReader(w, r.Body, 4096)
 	// Öğretmen işi özel başlık ister: başka bir site tarayıcı üzerinden bu isteği gönderemez.
 	yetkili := ogt && yaz && r.Header.Get("X-Yerel") == "1"
+	sinir := int64(4096)
+	if yetkili && y == "rpc/ogt_canli_cizim" {
+		sinir = 2 << 20
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, sinir)
 	switch {
 	case y == "ben":
 		w.Header().Set("X-Ders-Atolyesi", programSurumu)
@@ -237,6 +242,14 @@ func (s *Sunucu) yerel(w http.ResponseWriter, r *http.Request, y string, ogt boo
 		} else {
 			jsonYaz(w, map[string]any{"data": nil})
 		}
+	case y == "rpc/ogr_canli_tahta" && yaz:
+		var i istek
+		json.NewDecoder(r.Body).Decode(&i)
+		if o := s.ogrenci(r); o != nil && !ogt {
+			jsonYaz(w, map[string]any{"data": s.ogrenciTahta(o, i.Bilinen)})
+		} else {
+			jsonYaz(w, map[string]any{"data": nil})
+		}
 	case strings.HasPrefix(y, "rpc/ogt_") && yetkili:
 		var i istek
 		if err := json.NewDecoder(r.Body).Decode(&i); err != nil {
@@ -266,10 +279,11 @@ func (s *Sunucu) yerel(w http.ResponseWriter, r *http.Request, y string, ogt boo
 	}
 }
 
-/* ---------- anlık haber (SSE): "h" öğrencilere, "d" öğretmene ---------- */
+/* ---------- anlık haber (SSE): "h" (sayfa, video) ve "c" (kalem, kura) öğrencilere, "d" öğretmene ---------- */
 func (s *Sunucu) haber(ad string) { // s.k kilidi tutulurken
 	for c, ogt := range s.dinle {
-		if ogt == (ad == "d") {
+		// "h" alan sayfa kalemin sürümüne de bakar; bekleyen haber varken "c" gerekmez, "h"nin yerini de tutmasın
+		if ogt == (ad == "d") && (ad != "c" || len(c) == 0) {
 			select {
 			case c <- ad:
 			default: // zaten bekleyen haberi var
@@ -282,7 +296,7 @@ func (s *Sunucu) olay(w http.ResponseWriter, r *http.Request, ogt bool) {
 		http.Error(w, "Giriş yok", http.StatusForbidden)
 		return
 	}
-	c := make(chan string, 1)
+	c := make(chan string, 2)
 	s.k.Lock()
 	if len(s.dinle) > 2*enCokOgrenci {
 		s.k.Unlock()
