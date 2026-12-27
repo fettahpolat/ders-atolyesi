@@ -73,6 +73,15 @@ function initDersPlan() {
     }).join('') + '</ul></section>';
     return h;
   }
+  /* Sol menüdeki "Şubelerim" bağlantıları (6.71): dersplan.html#dp-yeni, #dp-al, #dp-sil ilgili kutuya götürür */
+  var hedefBakildi = false;
+  function hedefeGit() {
+    var e = /^#dp-(yeni|al|sil)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    kok.querySelectorAll('.dp-hedef').forEach(function (x) { x.classList.remove('dp-hedef'); });
+    if (!e) return;
+    e.classList.add('dp-hedef'); e.tabIndex = -1; e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', function () { daYanCiz(); hedefeGit(); });
   function liste() {
     var kurumSec = URLP.get('kurum') || '';
     return Promise.all([
@@ -133,7 +142,7 @@ function initDersPlan() {
               var dersler = x.S.map(function (s) { return ders(s.ders_id).ad; }).filter(function (v, i, l) { return v && l.indexOf(v) === i; });
               var alt = x.S.length ? x.S.length + ' şube' + (dersler.length ? ' · ' + dersler.join(', ') : '') : 'Henüz şuben yok';
               if (x.bos.length) alt += ' · ' + x.bos.length + ' boş şube';
-              return '<a class="dp-sk" href="dersplan.html?kurum=' + encodeURIComponent(x.id) + '"><b>' + hx(x.ad) + '</b><span>' + hx(alt) + '</span></a>';
+              return '<a class="dp-sk" href="dersplan.html?kurum=' + encodeURIComponent(x.id) + (/^#dp-(yeni|al|sil)$/.test(location.hash) ? location.hash : '') + '"><b>' + hx(x.ad) + '</b><span>' + hx(alt) + '</span></a>';
             }).join('') + '</div></section>';
           if (acik.length) h += '<section class="pkart"><h2>Şubesi olmayan derslerin</h2><p class="note">Bir kuruma girip bu derslere şube alabilirsin.</p><div class="dp-secim">' + acik.map(function (d) {
             return '<a class="dp-sk" href="dersplan.html?ders=' + encodeURIComponent(d.kod) + '"><b>' + hx(d.ad) + '</b><span>' + hx(d.sinif || '') + ' · şubesi yok</span></a>';
@@ -169,6 +178,7 @@ function initDersPlan() {
           }
         }
         kok.innerHTML = h + ortak; yuk.hidden = true; kok.hidden = false;
+        if (!hedefBakildi) { hedefBakildi = true; hedefeGit(); }
         kok.onclick = function (e) {
           var bt = e.target.closest('button[data-dp]');
           if (!bt || bt.disabled) return;
@@ -194,6 +204,7 @@ function initDersPlan() {
           bt.disabled = true; if (durum) durum.textContent = 'Kaydediliyor…';
           is.then(function (r) {
             if (r.error) throw r.error;
+            daSubelerimGetir(true);
             return liste().then(function () {
               var d2 = document.getElementById(yer) || document.getElementById('dp-al-durum'), hemen = r.data && r.data.durum === 'onaylandi';
               if (d2) d2.textContent = { al: 'Şube sana atandı; eğitim yılına göre bu haftanın konusundan açıldı.', birak: 'Şube bırakıldı.', vazgec: 'İstek geri çekildi.',

@@ -17,11 +17,11 @@ const tema = ([ekran, rol, y]) => {
     const m = [...document.querySelectorAll('.masa-i a')].map(a => a.href), eksik = [...document.querySelectorAll('.yan-nav a.yan-oge')].filter(a => !/index\.html$/.test(a.href) && !m.includes(a.href));
     if (!m.length || eksik.length) h.push('ana sayfada simgesi olmayan menü: ' + eksik.map(a => a.textContent).join(', '));
   }
-  // Bilgisayarda logo en solda, menü düğmesi hemen sağında; telefonda düğme en başta (6.10).
-  const ac = document.querySelector('header.top .yan-ac'), logo = document.querySelector('header.top .brand');
+  // Bilgisayarda logo en solda, menü düğmesi sol kenarda çıkıntı; telefonda düğme üst çubuğun başında (6.10).
+  const ac = document.querySelector('.yan-ac'), logo = document.querySelector('header.top .brand');
   if (ac) {
     const a = ac.getBoundingClientRect(), l = logo.getBoundingClientRect();
-    if (ekran === 'masa' ? ac.previousElementSibling !== logo || !l.width || l.left > 30 || a.left < l.right || a.left > l.right + 20 : ac.previousElementSibling || a.left > 16) h.push('logo ile menü düğmesinin yeri yanlış');
+    if (ekran === 'masa' ? ac.closest('header') || !l.width || l.left > 30 || a.left !== 0 || a.width > 32 || a.top < 80 : !ac.closest('header.top') || ac.previousElementSibling || a.left > 16) h.push('logo ile menü düğmesinin yeri yanlış');
   }
   if (acik) {
     scrollTo(0, document.documentElement.scrollHeight);
