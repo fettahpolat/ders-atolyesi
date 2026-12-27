@@ -53,6 +53,18 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   const menu = p => p.$$eval('#da-yan a[href]', l => [...new Set(l.filter(a => a.origin === location.origin).map(a => a.pathname.slice(1) + a.search + a.hash))]);
   // Sol menü kapalı başlayabilir; çıkış düğmesi için önce açılır.
   const cik = async p => { if (!(await p.isVisible('[data-yan-cikis]'))) await p.click('.yan-ac'); await p.click('[data-yan-cikis]'); };
+  // Bilgisayarda logo en solda, düğme sağında; menü açılınca logo yerinden oynamaz, düğme menünün hemen sağına geçer (6.10).
+  const logoYeri = async p => {
+    const yer = s => p.evaluate(x => { const r = document.querySelector(x).getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round((r.top + r.bottom) / 2), g: Math.round(r.width), son: Math.round(r.right) }; }, s), ayni = (a, b) => ['x', 'y', 'g'].every(k => Math.abs(a[k] - b[k]) <= 1);
+    const l = await yer('.top .brand img'), y = await yer('.top .bname'), d = await yer('.yan-ac');
+    await p.focus('.top .brand'); await p.keyboard.press('Tab'); const sira = await p.evaluate(() => document.activeElement.className);
+    await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+    const l2 = await yer('.yan-marka img'), y2 = await yer('.yan-marka b'), d2 = await yer('.yan-ac'), acik = await p.getAttribute('.yan-ac', 'aria-expanded');
+    await p.screenshot({ path: path.join(CIKTI, dosya('menu-acik-' + p.kim) + '.png') });
+    await p.click('.yan-ac'); await p.waitForTimeout(500);
+    const d3 = await yer('.yan-ac'), tamam = l.x < 30 && d.x >= y.son && /yan-ac/.test(sira) && acik === 'true' && ayni(l, l2) && ayni(y, y2) && d2.x >= 248 && d2.x < 290 && ayni(d, d3);
+    olmali(tamam, `${p.kim}: logo solda, menü düğmesi sağında, açılıp kapanınca logo yerinde` + (tamam ? '' : ' ' + JSON.stringify([l, l2, y, y2, d, d2, d3, sira, acik])));
+  };
   const oturum = p => p.evaluate(() => daSupa().then(s => s.auth.getSession()).then(r => !!r.data.session));
   const gorur = p => p.evaluate(() => daSupa().then(s => s.from('ogrenciler').select('id')).then(r => r.error ? -1 : r.data.length));
   async function giris(p, eposta, sifre) {
@@ -82,6 +94,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     const n = await gorur(p);
     if (rol === 'ogretmen') olmali(n === 2, 'öğretmen kendi sınıfının 2 öğrencisini görüyor');
     if (rol === 'ogretmen2') olmali(n === 0, 'öğretmen başka öğretmenin öğrencisini görmüyor');
+    await p.waitForSelector('.pkarsi', { timeout: 12000 }).catch(() => {}); // rol kartları karşılamayla birlikte çizilir; erken okunursa roller atlanır
     const roller = await p.$$eval('.rol-kart', l => l.map(x => x.dataset.rol));
     // Birden çok rolü olanın her rolü, aynı oturumla ayrı pencerede ve aynı anda gezilir.
     const durum = await p.context().storageState();
@@ -93,6 +106,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
       const pn = (await q.evaluate(() => (document.querySelector('main') || document.body).innerText)).replace(/\s+/g, ' '); // 6.67: yıl içinde hafta, yazın yılın başı ya da sonu
       olmali(/Akademik takvime göre \d+\. hafta|eğitim yılı/.test(pn), `${rol} ${r}: panelde kaçıncı hafta yazıyor`);
       if (/^ogretmen/.test(r || rol)) olmali(/Yaklaşan tatiller/i.test(pn), `${rol} ${r}: panelde yaklaşan tatiller var`);
+      await logoYeri(q);
       const l = await menu(q); if (!l.length) olmali(false, `${rol} ${r}: sol menü boş`);
       if (rol === 'kurum_yoneticisi') olmali(!l.includes('sinif.html') && l.includes('rapor.html'), 'tek rolü yönetim olan kişi yönetim menüsünü görüyor');
       for (const a of l) await bak(q, a, (r ? r + ' rolü · ' : '') + a);
@@ -119,6 +133,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(/ogrenci-robotik-3\.html(#\d+)?$/.test(p.url()) && !(await kapi(p)), 'öğrenci girişten sonra açtığı ders sayfasına dönüyor (' + p.url().split('/').pop() + ')');
     await p.goto(SITE + 'portfolyo.html'); await p.waitForTimeout(2000);
     olmali((await gorur(p)) <= 0, 'öğrenci sınıf listesini doğrudan okuyamıyor');
+    await logoYeri(p);
     for (const a of await menu(p)) await bak(p, a);
     await bak(p, 'portfolyo.html?sekme=mesaj'); await p.fill('#msj-metin', 'Robot deneme mesajı'); await p.click('#msj-form [type=submit]'); await p.waitForTimeout(1500);
     olmali(sql("select count(*) from mesajlar where metin='Robot deneme mesajı'") === '1', 'öğrencinin mesajı kaydedildi');

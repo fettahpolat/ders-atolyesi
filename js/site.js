@@ -718,7 +718,7 @@ function daYanCiz() {
     var ac = document.createElement('button'); ac.type = 'button'; ac.className = 'yan-ac'; ac.setAttribute('aria-controls', 'da-yan');
     ac.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg><span>Menü</span>';
     ac.addEventListener('click', daYanAcKapa);
-    top.insertBefore(ac, top.firstChild);
+    top.insertBefore(ac, top.firstChild); // yeri: daYanDurum
     // Rolüm menüsü: dışarı tıklayınca ya da Esc ile kapanır
     document.addEventListener('click', function (e) {
       var rm = yan.querySelector('.yan-rol-menu');
@@ -843,6 +843,9 @@ function daYanAcKapa() {
 }
 function daYanDurum() {
   var ac = document.querySelector('header.top .yan-ac'); if (!ac) return;
+  /* Bilgisayarda logo en solda, düğme sağında; telefonda düğme başta. Klavye sırası da görünen sıra olsun diye yer HTML'de değişir. */
+  var top = ac.parentNode, once = daYanDar() ? null : top.querySelector('.brand');
+  if (ac.previousElementSibling !== once) top.insertBefore(ac, once ? once.nextSibling : top.firstChild);
   var acik = daYanDar() ? document.body.classList.contains('yan-acik') : !document.body.classList.contains('yan-kapali');
   var ad = acik ? 'Menüyü kapat' : 'Menüyü aç';
   ac.setAttribute('aria-expanded', acik ? 'true' : 'false'); ac.setAttribute('aria-label', ad); ac.title = ad;
