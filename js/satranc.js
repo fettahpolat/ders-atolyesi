@@ -1,8 +1,9 @@
-/* Ders Atölyesi · Satranç (satranc.html, SQL 49 ve 62, docs/MIMARI.md 6.44)
+/* Ders Atölyesi · Satranç (satranc.html, SQL 49, 62 ve 75, docs/MIMARI.md 6.44)
    - Öğrenci (da_ogr_token): sınıf arkadaşını çağırır, iki ekranda canlı oynar. Hamleyi sunucu denetler (ogr_satranc_hamle).
    - Öğretmen (62): kendi şubesinde o an sitede olan öğrencisini çağırır, iki ekranda karşılıklı oynar (ogt_satranc_salon, _davet, _hamle…).
    - Personel: gördüğü şubelerin oyunlarını izler (ogt_satranc, ogt_satranc_bak).
    - Herkes: çevrim dışı, aynı ekranda iki kişi (tahta, tek bilgisayar). Yalnız bu tarayıcıda durur, sunucuya gitmez.
+   - Herkes: tek başına bulmaca (js/satranc-bulmaca.js, 6.44.1). Bu bölüm BM ile bağlanır.
    - Anlık haber: Supabase Realtime 'satranc:<oyun id>' kanalı. Kanaldan yalnız "yeni hal var" ve "rakip bu taşı eline aldı" gider;
      tahta her zaman sunucudan okunur. Kanal kurulamazsa yoklama sürer.
    - Tahta 3 boyutlu (js/satranc3b.js) ya da düz çizilir; seçim localStorage.da_satranc_gor. 
@@ -126,6 +127,12 @@ function initSatranc() {
   var SECTI = false; try { SECTI = localStorage.getItem('da_satranc_gor') === '3b'; } catch (e) {}
   var SEBEP = { mat: 'Şah mat.', pat: 'Pat: sıradaki oyuncunun oynayacak hamlesi yok.', tas: 'Mat edecek taş kalmadı.', tekrar: 'Aynı konum üç kez tekrarlandı.', elli: 'Uzun süre taş alınmadı.', teslim: 'Rakip teslim oldu.', anlasma: 'İki oyuncu anlaştı.', ayrildi: 'Oyunculardan biri ayrıldı.', sure: 'Uzun süre hamle yapılmadı.' };
   function hx(s) { return daHx(s); }
+  /* Bulmaca bölümü: ekranları 'bulmacalar' (basamaklar), 'bulmaca' (tahta), 'bulmaca-sinif' (öğretmenin listesi) */
+  var BGOR = '2b'; try { BGOR = localStorage.getItem('da_satranc_bgor') || '2b'; } catch (e) {} // bulmaca düz tahtayla açılır: konum bir bakışta okunur
+  var BM = typeof daSatrancBulmaca === 'function' ? daSatrancBulmaca({ S: S, hx: hx, ciz: function () { ciz(); }, rpc: function (ad, a) { return S.sb ? rpc(ad, a) : Promise.reject(new Error('bağlantı yok')); }, tahta: function () { return tahtaHtml() + terfiHtml(); }, cagri: function () { return cagriHtml(); }, uc: function () { return ucVar(); } }) : null;
+  function bulmacada() { return /^bulmaca/.test(S.ekran); }
+  function gor() { return S.ekran === 'bulmaca' ? BGOR : S.gor; }
+  function gorYaz(g) { if (S.ekran === 'bulmaca') BGOR = g; else S.gor = g; }
   function rpc(ad, a) { return S.sb.rpc(ad, a || {}).then(function (r) { if (r.error) throw r.error; return r.data; }); }
   function oy(ad, a) { a = a || {}; if (S.kim === 'ogrenci') a.p_token = S.tok; return rpc((S.kim === 'ogrenci' ? 'ogr' : 'ogt') + '_satranc_' + ad, a); }
   function yokMu(e) { return (e && e.code === 'PGRST202') || /Could not find the function/i.test((e && e.message) || ''); }
@@ -148,7 +155,7 @@ function initSatranc() {
     if (S.tok) { S.kim = 'ogrenci'; return daSupa().then(function (sb) { S.sb = sb; }); }
     return daBen().then(function (r) { S.sb = DA._sb; if (r.ben && r.profil && r.profil.durum === 'aktif') S.kim = 'ogretmen'; });
   }
-  kimlik().catch(function (e) { S.hata = hata(e); }).then(function () { yuk.hidden = true; kok.hidden = false; ciz(); dongu(); });
+  kimlik().catch(function (e) { S.hata = hata(e); }).then(function () { yuk.hidden = true; kok.hidden = false; if (BM) { BM.basla(); if (S.kim === 'ogretmen') BM.sinifGetir().then(ciz); } if (!BM || !BM.adres()) ciz(); dongu(); });
 
   /* ---------- sunucuyla eşleşme: tek döngü, sekme arkadayken durur */
   var saat = null, NO = 0;
@@ -156,7 +163,7 @@ function initSatranc() {
   function sonra(ms) { clearTimeout(saat); saat = setTimeout(tur, ms); }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) dongu(); });
   function tur() {
-    if (document.hidden || S.ekran === 'yerel') return;
+    if (document.hidden || S.ekran === 'yerel' || (bulmacada() && S.kim !== 'ogrenci')) return; // bulmaca çözen öğrenciye gelen çağrı düşsün diye yoklama sürer
     if (S.bekle) return sonra(700);
     var no = ++NO, ek = S.ekran;
     var is = ek === 'oyun' ? bak() : S.kim === 'ogrenci' ? salonGetir() : ek === 'izle' ? izleBak() : ogtGetir();
@@ -165,11 +172,11 @@ function initSatranc() {
       S.hata = hata(e); S.bagli = !kopuk(e);
       if (ek === 'oyun' && /Oyun bulunamadı/.test(S.hata)) { S.ekran = 'salon'; S.oyun = null; }
     }).then(function () {
-      if (no !== NO || S.ekran === 'yerel') return;
+      if (no !== NO || S.ekran === 'yerel' || (bulmacada() && S.kim !== 'ogrenci')) return;
       ciz();
       var o = S.oyun;
       if (S.ekran === 'oyun' || S.ekran === 'izle') { if (o && o.durum === 'bitti') return; sonra(!S.bagli ? 3000 : S.canli ? 7000 : S.ekran === 'izle' ? 3000 : o && o.sira !== o.renk ? 1500 : 4000); }
-      else sonra(S.kim !== 'ogrenci' ? (!oynar() ? 8000 : S.ogt.ogrenciler.some(function (a) { return a.davet; }) ? 1500 : 4000) : S.salon && S.salon.arkadaslar.some(function (a) { return a.davet; }) ? 1500 : 3000);
+      else sonra(S.kim !== 'ogrenci' ? (!oynar() ? 8000 : S.ogt.ogrenciler.some(function (a) { return a.davet; }) ? 1500 : 4000) : S.salon && S.salon.arkadaslar.some(function (a) { return a.davet; }) ? 1500 : bulmacada() ? 5000 : 3000);
     });
   }
   function salonGetir() {
@@ -227,6 +234,7 @@ function initSatranc() {
 
   /* ---------- hamle */
   function hamleYap(u) {
+    if (S.ekran === 'bulmaca') { S.sec = S.terfi = null; return BM.hamle(u); }
     var n = daSatranc.oyna(S.d, u); S.sec = S.terfi = null;
     if (!n) return ciz();
     if (S.ekran === 'yerel') { S.d = n; yerelSakla(); return ciz(); }
@@ -234,7 +242,7 @@ function initSatranc() {
     oy('hamle', { p_oyun: o.id, p_surum: o.surum, p_hamle: u }).then(function (r) { S.bekle = false; NO++; yeniHal(r); haber(); ciz(); sonra(r.durum === 'bitti' ? 1e9 : 1500); if (r.durum === 'bitti') clearTimeout(saat); },
       function (e) { S.bekle = false; NO++; S.d = es; S.hata = hata(e); ciz(); o.surum = -1; sonra(2500); });
   }
-  function oynayabilir() { return S.d && !S.d.sonuc && !S.bekle && (S.ekran === 'yerel' || (S.ekran === 'oyun' && S.oyun.durum === 'oyun' && S.oyun.renk === S.d.s)); }
+  function oynayabilir() { return S.d && !S.d.sonuc && !S.bekle && (S.ekran === 'yerel' || (S.ekran === 'bulmaca' && BM.acik()) || (S.ekran === 'oyun' && S.oyun.durum === 'oyun' && S.oyun.renk === S.d.s)); }
   function kareTik(i) {
     if (!oynayabilir()) return;
     var c = S.d.t[i], benim = c !== '.' && (c === c.toUpperCase()) === (S.d.s === 'w');
@@ -257,7 +265,7 @@ function initSatranc() {
   /* ---------- çizim */
   var SON = '';
   function ciz() {
-    var h = (S.hata ? '<p class="hmsg hata" role="alert">' + hx(S.hata) + '</p>' : '') + (S.ekran === 'salon' ? salonHtml() : oyunHtml());
+    var h = (S.hata && !bulmacada() ? '<p class="hmsg hata" role="alert">' + hx(S.hata) + '</p>' : '') + (S.ekran === 'salon' ? salonHtml() : bulmacada() ? BM.html() : oyunHtml());
     if (h === SON) return ucCiz();
     var od = document.activeElement && kok.contains(document.activeElement) ? document.activeElement.getAttribute('data-k') : null;
     SON = h; kok.innerHTML = h;
@@ -268,26 +276,26 @@ function initSatranc() {
 
   /* ---------- 3 boyutlu tahta, düz tahtanın hareketi, ses */
   var UC = null, DZ = null, AN = null;
-  function ucVar() { return S.gor === '3b' && !!UC; }
+  function ucVar() { return gor() === '3b' && !!UC; }
   function ucKur() {
-    if (UC || S.gor !== '3b' || !window.THREE || typeof daSatranc3B !== 'function') return;
+    if (UC || gor() !== '3b' || !window.THREE || typeof daSatranc3B !== 'function') return;
     try { UC = daSatranc3B({ dokun: kareTik, kondu: kondu, tut: function (i, sor) { var b = benimTas(i); if (b && !sor && S.sec !== i) sec(i); return b; },
-      yavas: function () { if (SECTI) return; duzeGec('Bu bilgisayar 3 boyutlu tahtada yavaş kaldı, düz tahtaya geçildi.'); } }); } catch (e) { UC = null; S.gor = '2b'; }
+      yavas: function () { if (SECTI) return; duzeGec('Bu bilgisayar 3 boyutlu tahtada yavaş kaldı, düz tahtaya geçildi.'); } }); } catch (e) { UC = null; gorYaz('2b'); }
     if (UC && window.DA_DENE) window.DA_UC = UC;
   }
-  function duzeGec(m) { S.gor = '2b'; S.uyari = m || ''; if (UC) { UC.yok(); UC = null; } ciz(); }
+  function duzeGec(m) { gorYaz('2b'); S.uyari = m || ''; if (UC) { UC.yok(); UC = null; } ciz(); }
   if (document.readyState === 'complete') ucKur(); else window.addEventListener('load', function () { ucKur(); if (S.d) ciz(); });
   /* Hamle dizisi: yazılı hali ve son hamleden önceki tahta. Yeni hamle gelince baştan hesaplanmaz. */
   function dizi() {
-    var h = S.d.h, z = DZ;
-    if (!z || z.h.length > h.length || z.h.some(function (u, i) { return u !== h[i]; })) z = { h: [], d: daSatranc.bas(), y: [], once: null };
+    var h = S.d.h, z = DZ, b = S.ekran === 'bulmaca' ? BM.bas() : null;
+    if (!z || z.b !== b || z.h.length > h.length || z.h.some(function (u, i) { return u !== h[i]; })) z = { b: b, h: [], d: b || daSatranc.bas(), y: [], once: null };
     for (var i = z.h.length; i < h.length; i++) {
       var u = h[i], c = z.d.t[daSatranc.kare(u)].toUpperCase(), t = z.d.t, n = daSatranc.oyna(z.d, u); if (!n) break;
-      z = { h: h.slice(0, i + 1), d: n, once: t, alma: t[daSatranc.kare(u.slice(2))] !== '.', y: z.y.concat((c === 'P' ? '' : DA_TAS_AD[c] + ' ') + u.slice(0, 2) + '-' + u.slice(2, 4) + (u[4] ? ' ' + DA_TAS_AD[u[4].toUpperCase()] : '')) };
+      z = { b: b, h: h.slice(0, i + 1), d: n, once: t, alma: t[daSatranc.kare(u.slice(2))] !== '.', y: z.y.concat((c === 'P' ? '' : DA_TAS_AD[c] + ' ') + u.slice(0, 2) + '-' + u.slice(2, 4) + (u[4] ? ' ' + DA_TAS_AD[u[4].toUpperCase()] : '')) };
     }
     return DZ = z;
   }
-  function ters() { return (S.ekran === 'oyun' && S.oyun.renk === 'b') !== S.cevir; }
+  function ters() { return (S.ekran === 'bulmaca' ? BM.renk() === 'b' : S.ekran === 'oyun' && S.oyun.renk === 'b') !== S.cevir; }
   function kaybeden() { var d = S.d; return (d.sebep === 'mat' || d.sebep === 'teslim') ? d.t.indexOf(d.sonuc === 'w' ? 'k' : 'K') : -1; }
   function ucCiz() {
     var y = kok.querySelector('.st-uc'); if (!y || !UC || !S.d) return;
@@ -321,7 +329,7 @@ function initSatranc() {
   function kondu(alma) {
     if (!S.ses || !SES || SES.state !== 'running' || !S.d) return;
     vur(0.5, 0.11, 190); if (alma) vur(0.35, 0.09, 260, 0.07);
-    if (S.d.sonuc) { [523, 659, 784].forEach(function (f, i) { nota(f, 0.2 + i * 0.14, 0.5); }); } else if (daSatranc.sahta(S.d.t, S.d.s)) nota(880, 0.12, 0.35);
+    if (S.d.sonuc || (S.ekran === 'bulmaca' && BM.bitti())) { [523, 659, 784].forEach(function (f, i) { nota(f, 0.2 + i * 0.14, 0.5); }); } else if (daSatranc.sahta(S.d.t, S.d.s)) nota(880, 0.12, 0.35);
   }
   function yerelKart() {
     var d = yerelOku();
@@ -336,15 +344,19 @@ function initSatranc() {
     if (S.kim === 'ogrenci' && S.salon) h += arkadasHtml();
     if (S.kim === 'ogretmen' && oynar()) h += ogrenciHtml();
     if (S.kim === 'ogretmen' && S.izle) h += izleListe();
-    return h + yerelKart();
+    return h + (BM ? BM.kart() : '') + yerelKart();
   }
-  function arkadasHtml() {
+  function cagriHtml() { // sınıf arkadaşından ya da öğretmenden gelen çağrı; bulmaca çözerken de görünür
+    if (S.kim !== 'ogrenci' || !S.salon) return '';
     var l = S.salon.arkadaslar, gelen = l.filter(function (a) { return a.davet && !a.davet_benden; }), dis = S.bekle ? ' disabled' : '';
     if (S.salon.ogretmen) gelen.unshift({ ad: 'Öğretmenin ' + S.salon.ogretmen.ad, davet: S.salon.ogretmen.davet });
-    var h = gelen.map(function (a) {
+    return gelen.map(function (a) {
       return '<section class="pkart st-cagri" role="alert"><b>' + hx(a.ad) + ' seni satranca çağırıyor</b><div class="ad-duzen"><button type="button" class="btn primary" data-kabul="' + a.davet + '"' + dis + '>Kabul et</button><button type="button" class="btn" data-ret="' + a.davet + '"' + dis + '>Şimdi değil</button></div></section>';
     }).join('');
-    return h + '<section class="pkart"><h2>Çevrim içi: iki ayrı bilgisayar</h2><p class="note">Sınıf arkadaşını çağır. O kendi bilgisayarında kabul edince oyun başlar.</p>' + (l.length ? kisiler(l, dis) : '<p class="pbos">Sınıfında başka öğrenci görünmüyor.</p>') + '</section>';
+  }
+  function arkadasHtml() {
+    var l = S.salon.arkadaslar, dis = S.bekle ? ' disabled' : '';
+    return cagriHtml() + '<section class="pkart"><h2>Çevrim içi: iki ayrı bilgisayar</h2><p class="note">Sınıf arkadaşını çağır. O kendi bilgisayarında kabul edince oyun başlar.</p>' + (l.length ? kisiler(l, dis) : '<p class="pbos">Sınıfında başka öğrenci görünmüyor.</p>') + '</section>';
   }
   /* Çağrılabilecek kişiler: satranç sayfasında, sitede, oyunda, sitede değil. Öğretmende a.sube de yazar; onun çağrısı hep kendisindendir. */
   function kisiler(l, dis) {
@@ -375,10 +387,10 @@ function initSatranc() {
   function tahtaHtml() {
     if (ucVar()) return '<div class="st-uc"></div>';
     var d = S.d, tr = ters(), git = S.sec !== null ? daSatranc.gidis(d, S.sec) : [], son = d.h[d.h.length - 1] || '';
-    var sf = son ? daSatranc.kare(son) : -1, sh = son ? daSatranc.kare(son.slice(2)) : -1, sah = daSatranc.sahta(d.t, d.s) ? d.t.indexOf(d.s === 'w' ? 'K' : 'k') : -1, h = '', acik = oynayabilir();
+    var sf = son ? daSatranc.kare(son) : -1, sh = son ? daSatranc.kare(son.slice(2)) : -1, sah = daSatranc.sahta(d.t, d.s) ? d.t.indexOf(d.s === 'w' ? 'K' : 'k') : -1, h = '', acik = oynayabilir(), ipk = S.ekran === 'bulmaca' ? BM.hedef() : -1;
     for (var n = 0; n < 64; n++) {
       var i = tr ? 63 - n : n, c = d.t[i], s = Math.floor(i / 8), k = i % 8, hedef = git.indexOf(i) >= 0;
-      h += '<button type="button" class="st-k ' + ((s + k) % 2 ? 'ko' : 'ac') + (i === sf || i === sh ? ' son' : '') + (i === S.sec ? ' sec' : '') + (i === S.rakip ? ' rakip' : '') + (hedef ? c === '.' ? ' git' : ' al' : '') + (i === sah ? ' sah' : '') + '" data-k="' + i + '" aria-label="' + daSatranc.ad(i) +
+      h += '<button type="button" class="st-k ' + ((s + k) % 2 ? 'ko' : 'ac') + (i === sf || i === sh ? ' son' : '') + (i === S.sec ? ' sec' : '') + (i === S.rakip ? ' rakip' : '') + (i === ipk ? ' ipucu' : '') + (hedef ? c === '.' ? ' git' : ' al' : '') + (i === sah ? ' sah' : '') + '" data-k="' + i + '" aria-label="' + daSatranc.ad(i) +
         (c === '.' ? '' : ' ' + renkAd(c === c.toUpperCase() ? 'w' : 'b').toLocaleLowerCase('tr') + ' ' + DA_TAS_AD[c.toUpperCase()].toLocaleLowerCase('tr')) + (hedef ? ', buraya gidebilir' : '') + '"' + (acik ? '' : ' tabindex="-1"') + '>' +
         (n % 8 === 0 ? '<i class="st-sa">' + (8 - s) + '</i>' : '') + (n > 55 ? '<i class="st-ha">' + 'abcdefgh'[k] + '</i>' : '') + (c === '.' ? '' : daTasSvg(c)) + '</button>';
     }
@@ -440,6 +452,7 @@ function initSatranc() {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     var v = b.dataset;
     if (v.k !== undefined) return kareTik(+v.k);
+    if (v.sb) { BM.tik(v); return dongu(); }
     if (v.terfi) return hamleYap(S.terfi + v.terfi);
     if (v.cagir) return yap(oy('davet', S.kim === 'ogretmen' ? { p_ogrenci: v.cagir } : { p_arkadas: v.cagir }), function (r) { if (!r.oyun) return S.kim === 'ogretmen' ? ogtGetir() : salonGetir(); var s = oyunaGir(r.oyun); haber(); return s; });
     if (v.kabul) return yap(oy('yanit', { p_oyun: v.kabul, p_kabul: true }), function (r) { var s = oyunaGir(r.oyun); haber(); return s; });
@@ -451,8 +464,8 @@ function initSatranc() {
     else if (is === 'yerel-yeni') yerelAc(daSatranc.bas());
     else if (is === 'cevir') { S.cevir = !S.cevir; ciz(); }
     else if (is === 'gor') {
-      S.uyari = ''; if (ucVar()) duzeGec(); else { S.gor = '3b'; SECTI = true; ucKur(); if (!UC) S.uyari = 'Bu tarayıcı 3 boyutlu tahtayı açamadı.'; ciz(); }
-      try { localStorage.setItem('da_satranc_gor', S.gor); } catch (x) {}
+      S.uyari = ''; if (ucVar()) duzeGec(); else { gorYaz('3b'); SECTI = true; ucKur(); if (!UC) S.uyari = 'Bu tarayıcı 3 boyutlu tahtayı açamadı.'; ciz(); }
+      try { localStorage.setItem(S.ekran === 'bulmaca' ? 'da_satranc_bgor' : 'da_satranc_gor', gor()); } catch (x) {}
     } else if (is === 'ses') { S.ses = !S.ses; try { localStorage.setItem('da_satranc_ses', S.ses ? '1' : '0'); } catch (x) {} ciz(); }
     else if (is === 'salon') salonaDon();
     else if (is === 'oyuna-don') { S.cikti = ''; NO++; oyunaGir(S.ogt.oyun).then(null, function (x) { S.hata = hata(x); }).then(function () { ciz(); dongu(); }); }

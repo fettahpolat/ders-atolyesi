@@ -52,6 +52,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Canlı ders en kolay yerel sınıf programıyla denenir (`scripts/canli-ders.js`): Supabase kopyası istemez, öğretmen `localhost`, öğrenci `127.0.0.2` adresinden girer.
 - Storage, sunucu işlevleri ve tabloya doğrudan yazma yerelde denenmez. Bunu PR'da yaz.
 - **Realtime** `REALTIME=1` ile gerçek sunucudan denenir. Düzenekteki sahte personel anahtarını Realtime reddeder; kanal oturumsuz ayrı istemciyle açılırsa (`js/canli.js` `kanalAc`) çalışır.
+- Menü açılması gibi geçişi sabit süreyle bekleme: sekiz sayfa birden açıkken 500 ms geçiş başlamamış oluyor. Beklenen yere gelene kadar bekle, gelmezse kusur say (`gercek.js` `dursun`).
 - Aynı yerel veritabanını kullanan iki deneme aynı anda koşarsa birbirini bozar (şube, ders satırı). Veriyi paylaşanları sırayla çalıştır.
 - Playwright'ın `evaluate`'i tarayıcıda kullanıcı dokunması sayılır: ses izni gibi "dokunulmadı" durumu ancak `console` ile okunur (`scripts/ders-zili-tarayici.js`). `SES_IZNI=1` gerçek Chrome kuralını açar.
 - Tarayıcı denemesinde `document.hasFocus()` hep doğrudur; "başka pencereye geçti" durumu `hasFocus` ezilip `blur` gönderilerek denenir. `sendBeacon` ezilip yazdığı okunur.
@@ -83,6 +84,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Önce lisansa bak. Uyarlanan içerik kendi veri dosyasında ve kendi sayfasında durur (örnek `kaynak/okuldan_*.py`, 6.46); oturum metnine karışırsa bütün oturumun lisansı tartışmalı olur.
 - Oturuma ek içerik `SESSIONS`'a yazılırsa katalog ve konu sınavı da değişir; ayrı sayfa bunları bozmaz.
 - Çocuk etkinliğinde suç, sağlık ya da yarış içeren tabloda gerçek ad kullanma (sınıfta o adda biri olabilir); "Bulut", "Şimşek" gibi takma ad yaz.
+- Satranç bulmacası gibi "tek doğru cevabı olan" içeriği elle ya da ezberden yazma: üretip iki ayrı motorla kanıtla (`kaynak/satranc/`). Kayıtta sıra numarası tutulan içerik canlıdan sonra yeniden sıralanmaz, sona eklenir.
 - Cevabı olan soruda resim ya da başlık cevabı söylemesin; bütün oyunları doğru cevaplarla bitiren tarayıcı denemesi yazım ve sıra hatasını yakalar.
 
 ## Görünüm
