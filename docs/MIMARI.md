@@ -286,7 +286,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
   masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
   208 görevi ve Kod Tuvali'nin 50 haftalık görevi, satranç bulmacalarının hepsi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61, 6.64, 6.44.1), PolatCraft da çizimi ağır olduğu için ayrı
-  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); paneldeki hafta ve tatiller `deneme` işinin sonunda (6.67); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
+  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); paneldeki hafta ve tatiller `deneme` işinin sonunda (6.67); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy. Canlı derste video `canli` işinde (6.47, `scripts/canli-ders.js`): yerel sınıf programıyla bir öğretmen ve dört ekran boyunda öğrenci; aynı betik `girisli` işinde gerçek girişle koşar.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
 - **Gerçek giriş** (`girisli` işi, `scripts/gercek.sh`, `gercek.sql`, `gercek.js`): GitHub makinesinde sitenin tek
@@ -2488,6 +2488,11 @@ tam ekranda kalsınlar. Bu bölüm çevrim içi moddur; internetsiz hâli 6.51'd
   (`localStorage.da_canli_ogt`). Kalem çizimi, kura, süre ve PDF sunumlar öğrenciye gitmez.
 - **Öğrenci**: hangi sayfada olursa olsun ders katmanı açılır; altındaki sayfa kapanmaz, yazdığı kaybolmaz. "Derse katıl" bir kez basılır
   (tarayıcı tam ekran için dokunuş ister). Sunum tahta sayfasının kendisidir: iframe, `izle=1` (`daIzle`), dokunulamaz. Video sessiz oynar.
+- **Video öğrencide ekranı kaplar** (2026-12-27, SQL yok): öğretmen oynatınca büyür, durdurunca kare büyük kalır, video bitince ya da sayfa
+  değişince slayt geri gelir. Öğretmenin videoyu kendi ekranında büyütüp küçültmesi öğrenciye gitmez, gerek de yoktur. Büyütme çerçevenin
+  içinde CSS iledir (`kapla`, `.cnl-tam`): tarayıcının video tam ekranı öğrencinin dokunuşunu ister ve `pencere` ("ayrıldı") saydırırdı.
+  Videolu slayt yalnız Dijital Dünya ve Tasarım tahtalarındadır; panelden eklenen konunun tahtasında (`ders.html`) video yoktur, konuya eklenen
+  YouTube bağlantısı da tahtada açılmaz. Böyle bir slayt eklenirse `<video>` ise kendiliğinden büyür, YouTube çerçevesi büyümez.
 - **Kilidin sınırı**: site pencereyi kapatmayı ya da küçültmeyi yasaklayamaz. Yapılan: katman altı `inert`, tuşlar kapalı,
   `navigator.keyboard.lock` (Chrome/Edge, tam ekranda), kapatırken soru, öğretmene haber. Kesin kilit Windows kiosk ayarıdır.
 - **Durumlar** (`canli_katilim.durum`): `katildi`, `pencere` (tam ekrandan çıktı), `arka` (başka pencere), `kapatti` (30 sn ses yok; arkadaysa 100 sn).
@@ -3118,6 +3123,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 - **2026-12-27** · PolatCraft'ta iskelet ok atar, şişip patlayan patpat geldi, açlık on elmayla görünür (Fettah'ın isteği; 6.58.4, SQL yok; canlıda).
 - **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; canlıda).
+- **2026-12-27** · Canlı derste öğretmen videoyu açınca öğrencinin ekranını kaplar, bitince slayta döner; önceden slaydın içinde küçük kalıyordu (Fettah bildirdi; 6.47, `js/canli.js`, SQL yok).
 - **2026-12-27** · Satrançta tek başına çözülen bulmacalar: 8 basamak, ipucu, yanlış hamlenin nedeni, öğretmene öğrencilerin çözdükleri (Fettah'ın isteği; 6.44.1, `supabase/75_satranc_bulmaca.sql`, `js/satranc-bulmaca.js`; canlıda).
 - **2026-12-27** · Bir sınıf (örnek: Çocuk Üniversitesi 5A) birden çok derse girer: Şubeler'de "Bu sınıfa başka ders ekle", öğrenci listesi ortak, aynı sınıfa aynı ders iki kez verilmez (Fettah'ın isteği; 6.68, `supabase/73_sinif_dersleri.sql`, `js/subeler.js`, `js/plan.js`; canlıda).
 - **2026-12-27** · Bilgisayar görünümünde logo üst çubuğun en solunda, menü düğmesi hemen sağında; telefon aynı (Fettah'ın isteği; 6.10, SQL yok).

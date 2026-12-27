@@ -29,7 +29,11 @@ module.exports = async ({ p, git, olmali: ol_, foto }) => {
   await p.evaluate(() => { DA_PC.gorevGor = false; DA_PC.GV.haftaVer({ ders: 'robotik', no: 28, baslik: 'Buton ile LED Yakma' }); }); olmali(/Bu haftanın görevi[\s\S]*Eğer, değilse/.test(await kutu()), 'haftanın görevi kutuda'); await foto(p, 'gorev-hafta-kutu');
   await p.keyboard.press('g'); olmali(/Eğer, değilse/.test(await p.innerText('.pc-grv li.ust')) && /Buton ile LED/.test(await p.innerText('.pc-kutu')), 'listede en üstte'); await foto(p, 'gorev-hafta'); await kapat();
   await p.evaluate(() => { DA_PC.GV.haftaVer({ ders: 'dijital', no: 8, baslik: 'Siber Zorbalık' }); DA_PC.panel('gorev'); }); olmali(/uygun görev yok/.test(await p.innerText('.pc-kutu')), 'uymayan haftada yalnız serbest oyun öneriliyor'); await kapat();
+<<<<<<< HEAD
   await p.evaluate(() => { DA_PC.GV.basla('desen'); DA_PC.X.bicim(true); }); await p.waitForTimeout(700); olmali(await p.evaluate(() => DA_PC.GV.acik() === 'desen' && !DA_PC.X.acik && !document.querySelector('.pc-cubuk b')), 'bloklar sınırlıyken de görev kendi bloklarıyla sürüyor'); await p.evaluate(() => { DA_PC.GV.birak(); }); olmali(await p.evaluate(() => DA_PC.X.acik && !!document.querySelector('.pc-cubuk b')), 'görev bırakılınca çanta geri geliyor'); await p.evaluate(() => DA_PC.X.bicim(false));
+=======
+  await p.evaluate(() => { DA_PC.GV.basla('desen'); DA_PC.X.bicim(true); }); olmali(await bek(() => !DA_PC.GV.acik() && DA_PC.X.acik), 'macera seçilince görev bekliyor'); await p.evaluate(() => DA_PC.X.bicim(false));
+>>>>>>> origin/main
   // girişsiz kişi ve öğretmen dersi ve haftayı seçer; seçim durur
   await p.evaluate(() => { DA_PC.GV.haftaVer(null); DA_PC.panel('gorev'); }); await p.selectOption('[data-hs=d]', 'ozelislemvealgoritmaatol'); await p.selectOption('[data-hs=n]', '9'); olmali(/Desen ve döngü/.test(await p.innerText('.pc-grv li.ust')) && /Tekrar Eden Desenler/.test(await p.innerText('.pc-kutu')), 'ders ve hafta seçilince görevi üste geliyor'); await foto(p, 'gorev-sec'); await kapat();
   await p.evaluate(() => DA_PC.cik()); await p.waitForTimeout(500); await gir(); await p.evaluate(() => DA_PC.panel('gorev')); olmali(await p.inputValue('[data-hs=n]') === '9', 'seçilen hafta hatırlanıyor'); await kapat();
