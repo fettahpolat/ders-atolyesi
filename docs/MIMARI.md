@@ -3066,7 +3066,9 @@ Fettah'ın görevi: her ders ve her konu için öğrenciye sertifika, yoklamada 
   yoksa "ders henüz bitmemiş" uyarısı çıkar, yazdırmayı engellemez.
 - **Çizim**: tek SVG (`daSertifika.svg`), önizleme ile baskı aynıdır. Ders Atölyesi logosu, öğrencinin adı soyadı, ders, konu, güzel söz, tarih, öğretmenin adı ve imza çizgisi
   yer alır; kurum ve belediye adı yazmaz (6.23'teki kural). Uzun ad küçülür, uzun konu satırlara bölünür.
-- **Çocuk Üniversitesi logosu** (Fettah'ın isteği): dersin türü `cocuk_universitesi` ise sağ üstte `assets/cocuk-universitesi.png` durur (`sertCu`); iki kurumda da okutulan derste şubenin
+- **Tasarım** (Fettah'ın isteği: "Tasarım daha güzel olsun"): öğretmen üç görünümden birini seçer, seçim o tarayıcıda hatırlanır (`da_sert_tasarim`). **Renkli** (hazır): sağda logodaki D ve A
+  biçimlerinden kurulan karo şeridi. **Klasik**: dalgalı çizgiden çerçeve ve mühür, tırnaklı yazı. **Lacivert**: üstte kemer, ortasında logo. Yeni görünüm `TASARIM`'a bir işlev olarak eklenir.
+- **Çocuk Üniversitesi logosu** (Fettah'ın isteği): dersin türü `cocuk_universitesi` ise sertifikada `assets/cocuk-universitesi.png` durur (`sertCu`); iki kurumda da okutulan derste şubenin
   kurumuna bakılır. Bilgi Evi derslerinde yoktur. Baskı, logo inmeden başlamaz.
 - **Ad soyad**: kayıtta hep büyük (ya da hep küçük) harfle yazılmış ad sertifikada baş harfleri büyük yazılır (`adYaz`, Türkçe i/ı); kayıt değişmez. Adı ya da soyadı eksik öğrenci uyarıda adıyla çıkar.
 - **Güzel söz** (Fettah'ın isteği): 8 hazır söz sırayla dağılır; öğretmen herkese aynısını seçebilir, kendisi yazabilir (en çok 120 harf, saklanmaz) ya da kaldırabilir.

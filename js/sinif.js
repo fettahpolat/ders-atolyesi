@@ -456,10 +456,11 @@ function initSinif() {
   });
   /* ---------- Sertifikalar (6.71): konu sertifikası o konunun yoklamasında var/geç olana, ders sertifikası katılım oranına göre.
      Kayıt tutulmaz; hak her açılışta yoklamadan hesaplanır (js/sertifika.js) */
+  function daSakli(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function sertGetir() {
     var ys = V.yoklamalar.filter(function (y) { return y.sube_id === S.sube; }), parca = [];
     if (S.sertSube !== S.sube) { S.sertSube = S.sube; S.sertSec = null; S.sertKonu = S.konu; }
-    if (!S.sertTur) { S.sertTur = 'konu'; S.sertOran = S.sertOran || 70; S.sertAdet = S.sertAdet || 1; S.sertSoz = S.sertSoz || 'sira'; }
+    if (!S.sertTur) { S.sertTur = 'konu'; S.sertOran = S.sertOran || 70; S.sertAdet = S.sertAdet || 1; S.sertSoz = S.sertSoz || 'sira'; S.sertTas = S.sertTas || daSakli('da_sert_tasarim') || 'renkli'; }
     if (!S.sertKonu || !oturumYoklamasi(S.sertKonu)) { var son = ys.find(function (y) { return y.oturum_id; }); S.sertKonu = son ? son.oturum_id : S.sertKonu; }
     S.sertKayit = [];
     for (var i = 0; i < ys.length; i += 20) parca.push(ys.slice(i, i + 20).map(function (y) { return y.id; })); // tek istekte 1000 satır sınırı
@@ -489,7 +490,7 @@ function initSinif() {
   function sertBilgi(x) {
     var s = sube(), o = S.sertTur === 'konu' && konular().find(function (k) { return k.id === S.sertKonu; });
     var sira = o && konularSirali().find(function (k) { return k.id === o.id; });
-    return { ad: daSertifika.adYaz(ogrTamAd(x.o)), cu: sertCu(s), soz: sertSoz(x), ders: ders(s.ders_id).ad, konu: o ? (sira && sira.mBaslik) || o.baslik : '', tarih: trTarih(o ? x.h.son : bugun()), ogretmen: daSertifika.adYaz(P.ad_soyad) };
+    return { ad: daSertifika.adYaz(ogrTamAd(x.o)), cu: sertCu(s), tasarim: S.sertTas, soz: sertSoz(x), ders: ders(s.ders_id).ad, konu: o ? (sira && sira.mBaslik) || o.baslik : '', tarih: trTarih(o ? x.h.son : bugun()), ogretmen: daSertifika.adYaz(P.ad_soyad) };
   }
   function bolumSert() {
     var konu = S.sertTur === 'konu', l = sertDurum(), secL = sertSecili(l), hakL = l.filter(function (x) { return x.hak; });
@@ -500,6 +501,7 @@ function initSinif() {
       }).join('') + '</div><div class="ad-duzen st-sert-ayar">' +
       (konu ? '<label>Konu ' + konuSec(S.sertKonu, 'Konu seç', true) + '</label>'
         : '<label>En az katılım <select data-sert="oran">' + [100, 90, 80, 70, 60, 50].map(function (n) { return '<option value="' + n + '"' + (n === S.sertOran ? ' selected' : '') + '>%' + n + '</option>'; }).join('') + '</select></label>') +
+      '<label>Tasarım <select data-sert="tas">' + Object.keys(daSertifika.TASARIM).map(function (k) { return '<option value="' + k + '"' + (k === S.sertTas ? ' selected' : '') + '>' + daSertifika.TASARIM[k][0] + '</option>'; }).join('') + '</select></label>' +
       '<label>Kâğıt <select data-sert="adet"><option value="1">Sayfada 1 sertifika</option><option value="2"' + (S.sertAdet === 2 ? ' selected' : '') + '>Sayfada 2 sertifika</option></select></label>' +
       '<label>Güzel söz <select data-sert="soz"><option value="sira">Her öğrenciye farklı söz</option>' + daSertifika.SOZLER.map(function (z, i) { return '<option value="' + i + '"' + (S.sertSoz === String(i) ? ' selected' : '') + '>' + hx(z) + '</option>'; }).join('') +
       '<option value="kendim"' + (S.sertSoz === 'kendim' ? ' selected' : '') + '>Kendim yazacağım</option><option value="yok"' + (S.sertSoz === 'yok' ? ' selected' : '') + '>Söz olmasın</option></select></label>' +
@@ -1429,6 +1431,7 @@ function initSinif() {
       return;
     }
     if (t.id === 'sube-sec' && t.value) { subeyiAc(t.value); sekmeGetir().then(ciz).catch(hata); return; }
+    if (t.dataset.sert === 'tas') { S.sertTas = t.value; try { localStorage.setItem('da_sert_tasarim', t.value); } catch (x) {} ciz(); return; }
     if (t.dataset.sert === 'soz') { S.sertSoz = t.value; ciz(); var si = document.getElementById('sert-sozum'); if (si) si.focus(); return; }
     if (t.id === 'sert-sozum') return; // yazarken önizleme değişir, ekran yeniden çizilmez
     if (t.dataset.sert) { S[t.dataset.sert === 'oran' ? 'sertOran' : 'sertAdet'] = +t.value; ciz(); return; }

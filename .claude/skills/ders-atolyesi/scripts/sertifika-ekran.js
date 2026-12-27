@@ -28,6 +28,20 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     olmali(/2 öğrenci sertifika alıyor/.test(y) && /1 öğrenci almıyor/.test(y), 'son konuda gelen iki öğrenci');
     olmali(await p.$$eval('.st-sert-liste input:disabled', l => l.length) === 1, 'gelmeyen seçilemiyor');
     olmali(await tas(p) <= 1, 'masaüstünde yana taşma yok');
+    // Üç tasarımın her birinde, uzun ad seçiliyken de yazı kâğıdın ve mührün dışına taşmasın
+    for (const t of ['klasik', 'lacivert', 'renkli']) {
+      await p.selectOption('[data-sert="tas"]', t);
+      const kusur = await p.evaluate(() => {
+        const uzun = { ad: 'Muhammed Abdurrahman Karaosmanoğlu Örnek', ders: 'mBot ve mBot2: Sıfırdan Zirveye Robotik', konu: 'Temel Elektroniğe Giriş ve Tinkercad ile Basit Elektrik Devreleri', tarih: '23.12.2026', ogretmen: 'Deneme Öğretmen', soz: daSertifika.SOZLER[3], tasarim: document.querySelector('[data-sert="tas"]').value };
+        const kap = document.createElement('div'); kap.style.width = '1123px'; kap.innerHTML = daSertifika.svg(uzun); document.body.appendChild(kap);
+        const c = kap.getBoundingClientRect(), l = [...kap.querySelectorAll('text')].map(e => ({ y: e.textContent, r: e.getBoundingClientRect() }));
+        const k = l.filter(e => e.r.left < c.left + 50 || e.r.right > c.right - 50 || e.r.bottom > c.top + 766).map(e => 'dışarıda: ' + e.y);
+        l.forEach((a, i) => l.slice(i + 1).forEach(b => { if (a.r.left < b.r.right && b.r.left < a.r.right && a.r.top + 6 < b.r.bottom - 6 && b.r.top + 6 < a.r.bottom - 6) k.push('üst üste: ' + a.y + ' / ' + b.y); }));
+        kap.remove(); return k;
+      });
+      olmali(!kusur.length, t + ' tasarımında uzun ad ve konu sığıyor' + (kusur.length ? ' (' + kusur.join('; ') + ')' : ''));
+      await p.locator('.st-sert-kagit').screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/sertifika-' + t + '.png' });
+    }
     olmali(await p.evaluate(() => { const c = document.querySelector('.st-sert-oniz svg').getBoundingClientRect(); return [...document.querySelectorAll('.st-sert-oniz text')].every(t => t.getBoundingClientRect().right < c.right - c.width * .05); }), 'yazılar çerçevenin içinde');
     const kagit = () => p.$eval('.st-sert-kagit', e => e.textContent);
     olmali(/Defne Örnek/.test(await kagit()), 'büyük harfle kayıtlı ad düzgün yazılıyor');
