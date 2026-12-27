@@ -29,7 +29,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     if (!vp) for (const f of ACIK) { await git(p, f, 700); const h = await hal(p); bek(!h.neden && !h.gizli, f + ': herkese açık sayfa kapandı'); }
     for (const f of ['robotik-10.html', 'tahta-dijital-1.html', 'ogrenci-tasarim-5.html']) {
       await git(p, f, 2500); const h = await hal(p); bek(h.neden === 'giris' && h.gizli, f + ': kapı sonradan kalktı'); bek(await tas(p) <= 1, f + ': kapı yana taşıyor'); await foto(p, `kapi-${ad}-${f.replace('.html', '')}`);
-      bek(await p.$$eval('#ders-kilit .btn', l => l.every(b => b.getBoundingClientRect().height >= 40)), f + ': düğme küçük');
+      bek(await p.$$eval('#ders-kilit .btn', l => l.every(b => b.getBoundingClientRect().height >= 44)), f + ': düğme küçük');
     }
     await git(p, 'tahta-robotik-3.html?sube=a1#4', 500); let h = await hal(p); bek(decodeURIComponent(h.bag[1] || '') === 'giris.html?geri=tahta-robotik-3.html?sube=a1#4', 'tahtanın sayfası korunmuyor ' + h.bag);
     await git(p, 'robotik-3.html?fbclid=A_b.c', 500); h = await hal(p); bek(h.bag[1] === 'giris.html?geri=robotik-3.html', 'yabancı ek atılmıyor ' + h.bag);
