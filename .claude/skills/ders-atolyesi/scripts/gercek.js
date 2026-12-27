@@ -55,7 +55,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   const cik = async p => { if (!(await p.isVisible('[data-yan-cikis]'))) await p.click('.yan-ac'); await p.click('[data-yan-cikis]'); };
   // Bilgisayarda logo en solda, düğme sağında; menü açılınca logo yerinden oynamaz, düğme menünün hemen sağına geçer (6.10).
   const logoYeri = async p => {
-    const yer = s => p.evaluate(x => { const r = document.querySelector(x).getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), g: Math.round(r.width), son: Math.round(r.right) }; }, s), ayni = (a, b) => ['x', 'y', 'g'].every(k => Math.abs(a[k] - b[k]) <= 1);
+    const yer = s => p.evaluate(x => { const r = document.querySelector(x).getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round((r.top + r.bottom) / 2), g: Math.round(r.width), son: Math.round(r.right) }; }, s), ayni = (a, b) => ['x', 'y', 'g'].every(k => Math.abs(a[k] - b[k]) <= 1);
     const l = await yer('.top .brand img'), y = await yer('.top .bname'), d = await yer('.yan-ac');
     await p.focus('.top .brand'); await p.keyboard.press('Tab'); const sira = await p.evaluate(() => document.activeElement.className);
     await p.keyboard.press('Enter'); await p.waitForTimeout(500);
@@ -84,6 +84,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     const n = await gorur(p);
     if (rol === 'ogretmen') olmali(n === 2, 'öğretmen kendi sınıfının 2 öğrencisini görüyor');
     if (rol === 'ogretmen2') olmali(n === 0, 'öğretmen başka öğretmenin öğrencisini görmüyor');
+    await p.waitForSelector('.pkarsi', { timeout: 12000 }).catch(() => {}); // rol kartları karşılamayla birlikte çizilir; erken okunursa roller atlanır
     const roller = await p.$$eval('.rol-kart', l => l.map(x => x.dataset.rol));
     // Birden çok rolü olanın her rolü, aynı oturumla ayrı pencerede ve aynı anda gezilir.
     const durum = await p.context().storageState();
