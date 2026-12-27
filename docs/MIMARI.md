@@ -188,7 +188,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/saha-motor.js`, `js/saha.js`, `css/saha.css` | Görev Sahası (`gorev-sahasi.html`): robot, saha ve puan motoru `daSaha` (ekransız, Node'da da çalışır); ekran, bloklar, maç, düzen (6.56) |
 | `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, `css/orman.css` | Yağmur Ormanı (`yagmur-ormani.html`): dört rollü saha motoru `daOrman`, Python benzeri dil `daOrmanDil` (ikisi de Node'da çalışır); ekran ve bloklar; başvuru ve hazırlık rehberi (6.59) |
 | `js/tuval-motor.js`, `js/tuval-proje.js`, `js/tuval.js`, `css/tuval.css` | Kod Tuvali (`kod-tuvali.html`): sanal parçalar ve aynı anda çalışan programlar `daTuval`, blok kaydından ağaca çeviri ve 12 proje `daTuvalProje` (ikisi de Node'da çalışır); ekran ve bloklar (6.62) |
-| `js/hafta-konu.js`, `js/hafta-dizin.js`, `js/tuval-hafta.js` | Haftanın görevi (6.64): öğrencinin bu haftaki konusu `daHaftaKonum()` (oyunların ortak parçası), derslerin haftalık başlıkları `DA_HAFTA` (`kaynak/hafta_dizin.py` üretir), Kod Tuvali görevleri ve hafta tablosu `daTuvalHafta` |
+| `js/hafta-konu.js`, `js/hafta-dizin.js` | Haftanın görevi (6.64): öğrencinin bu haftaki konusu `daHaftaKonum()` (oyunların ortak parçası), derslerin haftalık başlıkları `DA_HAFTA` (`kaynak/hafta_dizin.py` üretir) |
 | `js/ekran-motor.js`, `js/ekran.js`, `css/ekran.css` | Bilgisayarda yapılan etkinlikler (`ekran.html`, 6.61): 16 görev türünün denetimi `EkranMotor` (ekransız, Node'da da çalışır); çizim, dokunma, sürükleme, kayıt |
 | `kaynak/etkinlik/atolye.py`, `atolye_mufredat.py`, `atolye_uret.py`, `atolye_sablon.sql`, `dizin.py` | İşlem ve Algoritma Atölyesi'nin etkinlikleri, 32 oturumun metni ve üretici: `js/etkinlik/atolye.json`, `js/etkinlik-dizin.js`, `assets/etkinlik/simge.webp`, `supabase/68_…sql` |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
@@ -273,7 +273,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   kuruluyor mu; PR'daki SQL ikinci kez de çalışıyor mu; giriş yapmadan ulaşılan yeni bir işlev ya da tablo
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
   masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
-  208 görevi ve Kod Tuvali'nin 50 haftalık görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61, 6.64), PolatCraft da çizimi ağır olduğu için ayrı
+  208 görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61), PolatCraft da çizimi ağır olduğu için ayrı
   `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
@@ -778,7 +778,7 @@ kurum olayı girilir.
 | `oyunlar.html?hazir=<kod>&oyun=<oyun>` | herkes | Oyun atölyesi: hazır oyunlar girişsiz de oynanır; öğretmen hazırlar, sınıfa verir, sonuç görür; öğrenci öğretmeninin verdiklerini oynar (6.27) |
 | `gorev-sahasi.html` | herkes | Görev Sahası: robot yarışması görevlerine sanal sahada hazırlık. Sunucu kullanmaz (6.56) |
 | `yagmur-ormani.html` | herkes | Yağmur Ormanı: dört rollü robot takımı için sanal saha, yapay zekâ atölyesi, başvuru rehberi. Sunucu kullanmaz (6.59) |
-| `kod-tuvali.html`, `?proje=<kod>`, `?ders=<kod>&hafta=<no>` | herkes | Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştırma, 12 proje, haftanın görevi (6.64). Sunucu kullanmaz (6.62) |
+| `kod-tuvali.html`, `?proje=<kod>` | herkes | Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştırma, 12 proje. Sunucu kullanmaz (6.62) |
 | `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla, öğretmen kendi öğrencisiyle iki ekranda oynar; personel gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44) |
 | `polatcraft.html` | herkes | PolatCraft: öğretmen sınıfının blok dünyasını açar, şube aynı dünyada birlikte yapar; tek başına oynamak girişsizdir (6.58) |
 | `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
@@ -2716,7 +2716,7 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 
 #### 6.58.3 Haftanın görevi (`js/pc-gorev.js`, 2026-12-26)
 
-İstek (Fettah): "serbest mod olsa işte normal bide ilgili hafta konusu olacak şekilde görevli adım adım". **Durum: hazır, canlıya alınması Fettah'ın onayını bekliyor.** SQL yok.
+İstek (Fettah): "serbest mod olsa işte normal bide ilgili hafta konusu olacak şekilde görevli adım adım". **Durum: canlıda** (Fettah "Görevleri canlıya al", 2026-12-27). SQL yok.
 
 - **Serbest oyun değişmedi.** Görev istenince başlar, istenince bırakılır; kaldığı adımdan sürer. Not, süre, sıralama yok; ilerleme tarayıcıda (`da_pc_grv_<anahtar>`, çantayla aynı anahtar), öğretmen görmez.
 - **38 görev, 178 adım** (`PCGorevK.G`). Her görevde `konu: [[ders kodu, oturum no, …]]`: 6 dersin 188 haftasından 111'i bağlı. Siber zorbalık, sunum hazırlama gibi oyuna uymayan haftaya
@@ -2792,20 +2792,15 @@ Fettah "Coding Canvas uygulamasını birebir ekle" dedi; birebir kopya konamayac
 - **Programlar** (`daTuval.kosucu`): beş olay bloğu (başlayınca, düğme, renk, kumanda kolu, haber). Hepsi yan yana yürüyen üreteçtir; olay yeniden gelince kendi programı baştan başlar. Değişkenler ortaktır. Aynı parçaya gelen yeni komut eskisini bitirir. Olaylı program ya da sürekli dönen motor varsa çalışma "Durdur"a kadar açık kalır.
 - **Ağaç**: `daTuvalProje.oku()` Blockly **kayıt JSON'unu** çevirir, Blockly nesnesine dokunmaz; çözümler bu yüzden Node'da denenir. Ağaç 6.59'daki biçimdedir, Python metnini `daOrmanDil.yaz` üretir. Python burada yalnız okunur. "Gerçek sete taşı" yalnız "program başlayınca" ile başlayan tek programda olur (`tasinir`); indirilen dosya gerçek sette **denenmedi**.
 - **Projeler** (`daTuvalProje.PROJE`): 12 proje, her birinde 2 ya da 3 kendiliğinden işaretlenen adım, ipucu, ayrı tuvalde açılan çözüm ve iki "şimdi değiştir" sorusu. Yeni proje eklerken `b` (çözüm) ve gerekiyorsa `dene` (olay zamanları) yaz; boş programla hiçbir adım tamamlanmamalı.
-- **Saklama**: `localStorage.da_tuval` (en çok 60 tuval, biten projeler, seçilen ders ve hafta) ve `.kodtuvali.json` dosyası. Açılan dosyada yalnız `kt_` blokları kabul edilir. Öğretmen öğrencinin sonucunu **görmez** (açık iş).
+- **Saklama**: `localStorage.da_tuval` (en çok 24 tuval, biten projeler) ve `.kodtuvali.json` dosyası. Açılan dosyada yalnız `kt_` blokları kabul edilir. Öğretmen öğrencinin sonucunu **görmez** (açık iş).
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/tuval.js` motoru, çeviriyi ve 12 çözümü; `duman.js` içinden `tuval-ekran.js` projeleri gerçek düğme, sürükleme ve kumandayla iki ekranda dener.
 
-### 6.64 Haftanın görevi: oyunda dersin konusuna uygun adım adım görev (`js/hafta-konu.js`, `js/hafta-dizin.js`, `js/tuval-hafta.js`, 2026-12-26)
+### 6.64 Haftanın görevi: oyunda dersin konusuna uygun adım adım görev (`js/hafta-konu.js`, `js/hafta-dizin.js`, 2026-12-26)
 
-Fettah: "ilgili haftanın konusu ile ilgili görev verilse, serbest mod da olsa". İki oyunda istedi (Kod Tuvali burada, PolatCraft kendi bölümünde). Serbest mod hiçbir yerde kalkmaz.
+Fettah: "ilgili haftanın konusu ile ilgili görev verilse, serbest mod da olsa". İki oyunda istedi: PolatCraft 6.58.3'te, Kod Tuvali'ninki ayrı PR'da (#71) onay bekliyor. Serbest mod hiçbir yerde kalkmaz.
 
 - **Konuyu bulmak** (`daHaftaKonum()`, ortak parça): `{ders, dersAd, no, kod, baslik, tatil, eski}` ya da `null`. Yalnız portfolyonun yazdığı `da_ogr_ozet.hafta`'yı (6.38) ya da öğretmenin açtığı öğrenci görünümünü okur, **sunucuya gitmez**; oyunu açmak öğrenciyi "bugün girdi" yapmaz. Özet geçen haftadansa `eski: true` gelir, ekran "Portfolyom'u bir kez aç" der. `js/site.js`'ten sonra yüklenir, başka şeye bağlı değildir. Yeni oyun: betiği ekle, `ders` ve `no` ile kendi görev tablona bak.
-- **Başlık listesi** (`DA_HAFTA`): `[{kod, ad, h: [oturum başlıkları]}]`; katalog ve `kaynak/etkinlik/` müfredatından üretilir. Oturum adı ya da sırası değişince `python3 kaynak/hafta_dizin.py` çalıştır ve `HAFTA` tablosunu gözden geçir.
-- **Kod Tuvali tablosu** (`daTuvalHafta.HAFTA`): ders → oturum sırası → `[görev kodu, dersle bağı]`. 188 haftanın 102'sinde görev var. Konusu masaya uymayan (siber zorbalık, 3B çizim, sunum) ve proje haftaları **bilerek boştur**; zorlama görev eklenmez, o hafta yalnız serbest mod görünür.
-- **Görev** (`GOREV`, 50 tane, kodları `h-` ile başlar): hazır projeyle aynı biçim, farkı `adim[i][2]` (o adımın yol tarifi) ve `on()` (hata bulma gibi görevlerde öğrenciye verilen program). 12 hazır projeden 11'i de görev olabilir, tarifleri `TARIF`'tedir. Yalnız sıradaki adımın tarifi açıktır. `on()` olan görevin ilk adımı izlemedir; sonraki adım biterse izlenmiş sayılır (`tamamla`).
-- **Ekran**: üstte "Bu haftanın görevi / Serbest mod". Öğrencide görev bitene kadar kendiliğinden açılır ve ders seçtirilmez. Girişsiz kişi ve öğretmen dersi ve konuyu seçer; bağlantı `kod-tuvali.html?ders=<kod>&hafta=<no>`. Parçasız görevlerde (takas, sıralama) değişkenler masada kutu olarak çizilir.
-- **Sınır**: görevin bittiği yalnız öğrencinin tarayıcısında durur, öğretmen görmez; not değildir.
-- **Deneme**: `tuval.js` her çözümü ve hafta tablosunu Node'da, `tuval-hafta-ekran.js` 50 görevi iki ekranda gerçek düğme ve sürüklemeyle dener (PR'da `atolye` işinin ikinci kolu).
+- **Başlık listesi** (`DA_HAFTA`): `[{kod, ad, h: [oturum başlıkları]}]`; katalog ve `kaynak/etkinlik/` müfredatından üretilir. Oturum adı ya da sırası değişince `python3 kaynak/hafta_dizin.py` çalıştır ve oyunların hafta tablosunu gözden geçir.
 
 ## 7. Test yöntemi
 
@@ -2835,7 +2830,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 8. Açık işler
 
 - PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) da
-  canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Haftanın görevi (6.58.3) hazır, onay bekliyor. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
+  canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Haftanın görevi (6.58.3) canlıda. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
 
 - Görev Sahası (6.56): öğrencinin puanını öğretmene gösterme (SQL gerekir), kalan 7 görev, yapay zekâ setiyle yapılan yeni sürüm, gerçek akıllı tahtada ve gerçek robotla karşılaştırma yapılmadı.
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
@@ -2919,8 +2914,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-26** · PolatCraft'ta haftanın konusuna uygun adım adım görevler: 38 görev, serbest oyun yanında (Fettah'ın isteği; 6.58.3, `js/pc-gorev.js`, SQL yok; onay bekliyor).
-- **2026-12-26** · Kod Tuvali'nde haftanın görevi: 50 adım adım görev, 6 dersin 102 haftası, serbest mod yanında; konuyu bulan parça başka oyunlarla ortak (Fettah'ın isteği; 6.64, SQL yok).
+- **2026-12-26** · PolatCraft'ta haftanın konusuna uygun adım adım görevler: 38 görev, serbest oyun yanında (Fettah'ın isteği; 6.58.3, `js/pc-gorev.js`, SQL yok; 2026-12-27'de canlıda).
 - **2026-12-26** · Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştıran serbest tuval, 12 proje, resmî Coding Canvas bağlantısı (Fettah'ın isteği; 6.62, SQL yok).
 - **2026-12-26** · İşlem ve Algoritma Atölyesi (2. ve 3. sınıf): 32 oturum ve bilgisayarda yapılan 64 etkinlik, tahta sunumu, öğretmen tablosu (Fettah'ın isteği; 6.61, `supabase/68_islem_algoritma_atolyesi.sql`, canlıda; ders taslak durur, yayına Fettah alır).
 - **2026-12-26** · Yağmur Ormanı: FLL'nin yapay zekâ setli programına sanal hazırlık; dört rol, 2,5 dakikalık maç, simge/kelime/Python kod, yapay zekâ atölyesi, başvuru rehberi (Fettah'ın isteği; 6.59, SQL yok). Yarışma takvimine Future Edition'ın iki kaydı eklendi (315 yarışma).

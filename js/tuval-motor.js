@@ -18,10 +18,10 @@ var daTuval = (function () {
     return { t: 0, par: p, uc: y.uc, tak: y.tak, isik: {}, kart: y.kart, olay: [], dugme: [], kenar: false,
       araba: { x: y.araba.x, y: y.araba.y, a: y.araba.a, yaw: 0, l: 0, r: 0, hl: 0, hr: 0, sol: 0, sag: 0, yol: 0, k: null, iz: [[y.araba.x, y.araba.y]] },
       motor: { x: y.motor.x, y: y.motor.y, aci: 0, v: 0, ileri: 0, geri: 0, k: null }, sensor: { x: y.renk.x, y: y.renk.y }, kum: { l: 0, r: 0 },
-      kayit: { isik: [], ses: [], haber: [], dugme: 0, gor: [], yaz: [], don: [], git: [], donus: [] }, gl: {} }; }
+      kayit: { isik: [], ses: [], haber: [], dugme: 0, gor: [], yaz: [], don: [] } }; }
   function goz(W) { var A = W.araba; return W.tak && W.par.araba ? { x: A.x + Math.cos(A.a * RAD) * UC, y: A.y + Math.sin(A.a * RAD) * UC } : W.sensor; }
   function renk(W) { if (!W.par.renk) return 'NOCOLOR'; var g = goz(W); for (var i = W.kart.length - 1; i >= 0; i--) { var k = W.kart[i]; if (Math.abs(k.x - g.x) <= KART / 2 && Math.abs(k.y - g.y) <= KART / 2) return k.r; } return 'NOCOLOR'; }
-  function arabaSur(W, k) { var A = W.araba; if (A.k) A.k.bitti = true; A.k = k; if (k && k.m === 'don') { k.b = A.yaw; W.kayit.donus.push(k.h * k.y); } if (k && k.m === 'derece') W.kayit.git.push(k.kal * Math.sign(k.l)); if (!k) A.l = A.r = 0; return k; }
+  function arabaSur(W, k) { var A = W.araba; if (A.k) A.k.bitti = true; A.k = k; if (k && k.m === 'don') k.b = A.yaw; if (!k) A.l = A.r = 0; return k; }
   function motorSur(W, k) { var M = W.motor; if (M.k) M.k.bitti = true; M.k = k; if (!k) M.v = 0; else if (k.m === 'sure' || k.m === 'derece') W.kayit.don.push(k.m === 'derece' ? k.kal * Math.sign(k.v) : k.v); return k; }
   function adim(W) { var A = W.araba, k = A.k, hl = 0, hr = 0, iv = 420 * DT; W.t += DT;
     if (k && !k.bitti) { if (k.m === 'tank') { hl = k.l; hr = k.r; } else if (k.m === 'sure') { k.kal -= DT; hl = k.l; hr = k.r; if (k.kal <= 0) k.bitti = true; }
@@ -41,7 +41,7 @@ var daTuval = (function () {
   var KOMUT = { araba: 'movement_move_for_degrees movement_move_for_time movement_turn_for_degrees movement_move_tank movement_stop light_color beep', motor: 'motor_run motor_run_for_degrees motor_run_for_time motor_run_to_absolute_position motor_stop light_color beep', renk: 'light_color beep', kumanda: 'light_color beep', random: 'randint' };
   /* programlar: [{hat: {t: 'basla' | 'renk' | 'kol' | 'dugme' | 'haber', ...}, g: [deyimler]}] ; cikti(metin) */
   function kosucu(W, pr, cikti) {
-    var gl = W.gl = Object.create(null), ipler = [], once = {}, son = {}, kir = {}, dur = false;
+    var gl = Object.create(null), ipler = [], once = {}, son = {}, kir = {}, dur = false;
     function sayi(v, ne) { if (typeof v === 'boolean') v = +v; if (typeof v !== 'number' || !isFinite(v)) at((ne || 'Bu değer') + ' sayı olmalı.'); return v; }
     function metin(v) { return typeof v === 'number' ? String(Math.round(v * 100) / 100).replace('.', ',') : v === true ? 'doğru' : v === false ? 'yanlış' : String(v); }
     function deger(e) { if (e === null || typeof e !== 'object') return e; var a, b;
@@ -52,7 +52,7 @@ var daTuval = (function () {
       switch (e.o) { case '+': return a + b; case '-': return a - b; case '*': return a * b; case '<': return a < b; case '>': return a > b; case '/': if (!b) at('Sıfıra bölünmez.'); return a / b; } return 0; }
     function* komut(e) { var v = {}, k = null, i, a = e.arg.map(deger); for (i in e.kw) v[i] = deger(e.kw[i]); if (!KOMUT[e.c] || KOMUT[e.c].split(' ').indexOf(e.ad) < 0) at('Bu komut tanınmıyor.');
       var h = 'speed' in v ? kis(sayi(v.speed, 'Hız'), -100, 100) : 50, y = /BACKWARD|LEFT|COUNTER/.test(v.direction) ? -1 : 1, n = e.ad === 'light_color' || !a.length ? 0 : sayi(a[0]);
-      if (e.ad === 'light_color') { var r = String(a[0]).replace('LEGO_COLOR_', ''); var ay = (W.isik[e.c] || 'NOCOLOR') === r; W.isik[e.c] = r === 'NOCOLOR' ? '' : r; if (!ay) W.kayit.isik.push({ c: e.c, r: r, t: W.t }); return; }
+      if (e.ad === 'light_color') { var r = String(a[0]).replace('LEGO_COLOR_', ''); W.isik[e.c] = r === 'NOCOLOR' ? '' : r; W.kayit.isik.push({ c: e.c, r: r, t: W.t }); return; }
       if (e.ad === 'beep') { W.kayit.ses.push({ c: e.c, f: v.frequency || 440, t: W.t, gor: renk(W) }); W.olay.push({ tip: 'ses', f: v.frequency || 440, c: e.c }); return; }
       if (e.c === 'araba') { if (e.ad === 'movement_stop') { arabaSur(W, null); return; } if (e.ad === 'movement_move_tank') { arabaSur(W, { m: 'tank', l: kis(n, -100, 100), r: kis(sayi(a[1]), -100, 100) }); return; }
         if (!h) at('Hız 0 iken araba kıpırdamaz.'); if (n < 0) { n = -n; y = -y; } if (e.ad === 'movement_turn_for_degrees') { if (h < 0) y = -y; k = { m: 'don', y: y, h: n, v: Math.max(10, Math.abs(h)) }; } else k = { m: e.ad === 'movement_move_for_time' ? 'sure' : 'derece', l: y * h, r: y * h, kal: e.ad === 'movement_move_for_time' ? n / 1000 : n }; arabaSur(W, k); }

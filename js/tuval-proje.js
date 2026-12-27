@@ -95,7 +95,7 @@ var daTuvalProje = (function () {
   var MT = typeof daTuval !== 'undefined' ? daTuval : require('./tuval-motor.js');
   function M(W) { return MT.renk(W); }
   PROJE.forEach(function (p) { p.yer = MT.yerDuzelt(p.yer); });
-  var A = { oku: oku, cevir: cevir, parcalar: parcalar, python: python, tasinir: tasinir, hatAd: hatAd, HAT: HAT, RAD: RAD, PAD: PAD, NOTA: NOTA, B: B, zin: zin, kayit: kayit, gol: gol, PROJE: PROJE, sirada: sirada, isikR: isikR, notalar: notalar, varMi: var_ };
+  var A = { oku: oku, cevir: cevir, parcalar: parcalar, python: python, tasinir: tasinir, hatAd: hatAd, HAT: HAT, RAD: RAD, PAD: PAD, NOTA: NOTA, B: B, zin: zin, kayit: kayit, gol: gol, PROJE: PROJE };
   if (typeof module !== 'undefined') module.exports = A;
   return A;
 })();
