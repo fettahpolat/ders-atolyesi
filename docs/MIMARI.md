@@ -145,7 +145,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/49_satranc.sql` | Canlıda (2026-12-24, iki parça: `49_satranc_1`, `49_satranc_2`). Satranç (6.44): `satranc_oyunlari`, `satranc_salon`, kural motoru, RPC'ler; `ogr_nabiz` (29) yanıtına `satranc` eklenir. 29 yeniden çalışırsa ardından 49 da çalışmalı |
 | `supabase/50_ogretmen_kurum.sql` | Canlıda (2026-12-24, migration `50_ogretmen_kurum`). Öğretmen kurumunu kendi seçer, zümre başkanı onaylar (6.35): `kurum_istekleri`, `kurumlarim`, `kurumlarimi_sec`, `kurum_istekleri_bekleyen`, `kurum_istek_sayi`, `kurum_istek_karar`; üyelik eklenince isteği kapatan tetikleyici. Var olan üyeliklere dokunmaz. |
 | `supabase/51_sinif_ve_yarisma.sql` | **Canlıda (2026-12-24).** `ogrenciler.okul_sinifi` sütunu; tablolar `yarismalar`, `yarisma_takimlari`, `yarisma_uyeleri`; işlevler `yarisma_acar_mi`, `yarisma_ogrencim_mi`, `takimi_yonetir_mi`, `takimda_ogrencim_var_mi`. Mevcut satır ve kural değişmez (6.36) |
-| `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`) ve Yarışmalar (`yarismalar.html`) (6.36) |
+| `js/yarisma.js` | Öğrenci listesi (`ogrenciler.html`), Yarışmalar (`yarismalar.html`) ve Takımlar (`takimlar.html`) (6.36, 6.66) |
 | `supabase/52_yarisma_takvimi.sql` | **Canlıda (2026-12-24).** Tablo `yarisma_takip` (kişinin takip ettiği ya da gizlediği yarışma), sütun `yarismalar.katalog_kod`. Mevcut satır ve kural değişmez (6.37) |
 | `supabase/53_ders_kurum_turu.sql` | **Canlıda (2026-12-25).** `dersler.kurum_turu`; işlevler `ders_turu_uyar`, `ders_bana_acik`, `ders_turu_ayarla`; `ders_oku`, `oturum_oku`, `modul_oku`, `secim_ekle` kuralları ve `mufredat_kapsam`, `dersi_veriyor_mu` daralır; şube ve kurum müfredatında ders/kurum türü denetimi. Kayıt silmez (6.38) |
 | `supabase/54_etkinlik_kagitlari.sql` | **Canlıda (2026-12-25).** `etkinlik_kagitlari` tablosu; `ogr_etkinlik_liste/al/kaydet`, `ogt_etkinlik_sube/al/not`; `etkinlik` modülü. Boş "İşlem ve algoritma" dersine 2 bölüm, 32 konu ve öğretmen notu ekler, türünü Bilgi Evi yapar. Ders dosyada taslak kalır; 2026-12-25'te Fettah'ın onayıyla yayına açıldı. Kayıt silmez (6.39) |
@@ -2281,7 +2281,7 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - **Öğrenci listesi** (`ogrenciler.html?g=yas|sinif|sube`): aynı öğrenciler yaşa, okul sınıfına ya da şubeye göre gruplanır; arama, kurum
   süzgeci, Excel, yazdırma. Yaş, doğum tarihinden bugüne göre hesaplanır. Bilgisi eksik olanlar en sonda ayrı gruptadır.
 - **Okul sınıfı** (`ogrenciler.okul_sinifi`, 1-12) yalnız bu sayfada, tek tek ya da seçip toplu yazılır. Yeni öğretim yılında kendiliğinden artmaz.
-- **Yarışmalar** (`yarismalar.html?y=<id>`): yarışma (ad, düzenleyen, tarihler, takım boyu, durum, site, not) → takım → öğrenci, takımın sonucu, Excel.
+- **Yarışmalar** (`yarismalar.html?y=<id>`): yarışma (ad, düzenleyen, tarihler, takım boyu, durum, site, not), katılma istekleri, takımların özeti. Takım kurma, öğrenci ekleme, davet, sonuç ve Excel **Takımlar** sayfasındadır (`takimlar.html`, 6.66).
   Bir yarışmada takımı olan öğrenci seçicide kilitlidir; takım boyu yalnız uyarır.
 - **Yetki**: yarışmayı etkin her personel görür, ekleyen ve tam yetkili değiştirir. Takımı kuran yönetir; içindeki öğrenciyi yalnız o öğrenciyi
   zaten görebilen kişi görür ve yalnız kendi görebildiği öğrenciyi ekler. Takımı olan yarışma silinmez. Öğrenci bu sayfaları görmez.
@@ -2927,13 +2927,17 @@ Bildirim ziliyle (`daZil…`, mesaj sayısı) ilgisi yoktur; bu özelliğin adla
 
 Fettah: "yarışma takviminde yarışmalarda birden çok takım seçmemi ve kurmamı sağla, şubelerde olmayan öğrenci eklememe izin ver, seçtiğim öğrencileri davet etmeme izin ver".
 
-- **Takım kurma** (`yrKurForm`, `yrKur`; takvimdeki yarışma sayfası ve `yarismalar.html` ortak kullanır): bir yarışmaya tek seferde birden çok takım adı yazılır.
+- **Takımlar sayfası** (`takimlar.html`, menüde Yarışmalar'ın yanında; Fettah: “takımları ayrı bir sayfada yap”). Yarışmalar ile aynı kod (`yrEkran`), aynı veri ve aynı izinler; kimse eskisinden fazlasını görmez.
+  Adresler: `?y=<yarışma>` o yarışmanın takımları, `&t=<takım>` tek takım, `&t=davet` yarışmanın davetleri, `&kur=1` takım kurma formu açık. Eski `yarismalar.html?y=&t=` adresleri buraya döner. Tarayıcının Geri düğmesi görünümler arasında çalışır.
+  Takım sayfası: takımdakiler, öğrenci ekle, “Davet edildi, henüz takımda değil” (eklenen ile davet edilen karışmasın), sonuç. Boş takımda seçme bölümü açık gelir. Kaç öğrencinin işaretli olup eklenmediği ve ekleme düğmesi ekranın altında durur (`.yr-alt`);
+  işaretli öğrenci varken çıkılırsa sorulur. Dışarıdan yazılmış ama takımı olmayan öğrenci listede önde ve uyarıyla durur, takım seçilerek eklenir.
+- **Takım kurma** (`yrKurForm`, `yrKur`; takvimdeki yarışma sayfası ve `takimlar.html` ortak kullanır): bir yarışmaya tek seferde birden çok takım adı yazılır.
   Kişinin yönettiği başka yarışmadaki takım da seçilir; öğrencileriyle **kopyalanır**, eski yarışmadaki takım durur. Bu yarışmada zaten takımı olan öğrenci
   kopyalanmaz, sayısı söylenir. Aynı kişinin aynı yarışmada iki takımı aynı adı taşıyamaz. Takvimdeki yarışmanın kaydı yoksa ilk takım ya da davette açılır.
 - **Dışarıdan öğrenci**: hiçbir şubede olmayan, sitede hesabı ve PIN'i olmayan öğrenci. Ad soyad ve okul sınıfı; istenirse doğum tarihi (yaş koşulu için) ve okulu.
   **Telefon, adres, kimlik numarası, veli adı tutulmaz**; ada ve okul kutusuna numara yazılırsa sunucu reddeder. Kaydı yalnız **ekleyen ve tam yetkili**
   görür, düzeltir, siler; zümre başkanı (tam yetkisi yoksa), aynı takımda öğrencisi olan öğretmen, öğrenci ve ziyaretçi göremez. Silinince takımlardan ve davetlerden
-  de çıkar. Ekleyenin hesabı silinirse kaydı da silinir. Kendiliğinden silinmez: `yarismalar.html` altındaki "Dışarıdan eklenen öğrenciler" bölümünden silinir.
+  de çıkar. Ekleyenin hesabı silinirse kaydı da silinir. Kendiliğinden silinmez: `takimlar.html` altındaki "Dışarıdan eklenen öğrenciler" bölümünden silinir.
   Takımın içindeki “+ Listede olmayan öğrenci ekle” öğrenciyi **tek adımda o takıma** yazar; davet ekranında kaydeder ve işaretler. Önceden takımda da yalnız işaretliyor,
   ikinci düğmeye basılmazsa öğrenci takımsız kalıyordu (Fettah: “takım kurdum öğrenci ekledim olmadı”). Aynı ad ve sınıfla kendi yazdığı öğrenci varsa o kayıt kullanılır.
 - **Başka öğretmenin öğrencisi**: öğretmen rolünde seçicide yalnız kendi şubeleri çıkar. Yetkisi daha geniş olan kişide (zümre başkanı gibi) "Başka öğretmenlerin
@@ -3087,6 +3091,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Yarışma takımları ayrı sayfada: Takımlar (`takimlar.html`), her takımın kendi sayfası, ekranın altında duran ekleme düğmesi, davet edilen ile takımda olan ayrı yazılır (Fettah'ın isteği; 6.66, SQL yok).
 - **2026-12-27** · Yarışma takımının içinden yazılan, listede olmayan öğrenci tek adımda takıma girer; önceden yalnız işaretleniyor, takım boş kalıyordu (Fettah'ın bildirdiği hata; 6.66, SQL yok).
 - **2026-12-27** · Şube seçilen her yerde yalnız sol menüde seçili kurumun şubeleri çıkar: canlı ders, kura, oyunu sınıfa verme, PolatCraft, çalışma kâğıtları, yarışma (Fettah'ın isteği; 6.35, SQL yok).
 - **2026-12-27** · Satrançta tek başına çözülen bulmacalar: 8 basamak, ipucu, yanlış hamlenin nedeni, öğretmene öğrencilerin çözdükleri (Fettah'ın isteği; 6.44.1, `supabase/75_satranc_bulmaca.sql`, `js/satranc-bulmaca.js`; canlıda).
