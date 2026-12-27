@@ -2798,3 +2798,4 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
 .tat-hepsi{border-top:1px solid var(--line)}.tat-hepsi>summary{font-weight:700;color:var(--marka)}
 .tat-ic li{border-top:0}
 @media (max-width:640px){.tat-ic li small{display:block}}
+.sb-sinif h3{margin:0 0 6px}.sb-sinif-liste{margin:6px 0 0;padding-left:18px}.sb-sinif-liste li{margin:6px 0;line-height:1.6}.sb-sinif-liste .btn{margin-left:6px}
