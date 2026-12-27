@@ -166,7 +166,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/70_sube_istekleri.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğretmenin şube açma ve silme isteği, zümre başkanının kararı, şube arşivi (6.63): `sube_istekleri`, `sube_arsivi`, 16 yeni işlev, 7 işlevde arşiv koşulu; `subeler`'e doğrudan ekleme ve silme izni kalktı. Canlı kontrol: 23 işlevin gövdesi yereldekiyle aynı (md5); 13 şube, 180 öğrenci, 15 yoklama ve şubelerin özeti aynen; geri alınan denemede istek, karar, arşiv ve geri alma çalıştı |
 | `supabase/71_ders_zili.sql` | **Canlıda (2026-12-27).** Ders ve teneffüs zili (6.65): `zil_ayar`, `zil_ders` (yalnız RPC); `ders_zilim`, `ders_zili_kaydet`, `ders_zili_ders` (öğretmen), `ogr_zil` (öğrenci jetonuyla). 56 ve 20'den sonra çalışır |
 | `supabase/72_yarisma_davet.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Yarışmada birden çok takım, dışarıdan öğrenci, davet (6.66): `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri`, `yarisma_davetleri` (yalnız RPC), 10 yeni RPC; 61'in `yarisma_ogrenci_bilgisi`'ne `davetler` eklenir. 51, 52, 61'den sonra; 61 yeniden çalışırsa ardından bu da |
-| `supabase/74_polatcraft_carsi.sql` | **Canlıda değil, Fettah'ın onayı bekleniyor.** PolatCraft'a Çarşı Kasabası, arsa, sınıf kuralı, sunucuda çanta, buluşma çağrısı (6.58.4): `pc_arsa`, `pc_canta`, `pc_oyun.kural`, `pc_arsa_no`, `ogr_pc_arsa`, `ogt_pc_arsa`, `ogr_pc_canta`, `ogt_pc_canta`, `ogt_pc_kural`; `pc_yaz`, `pc_es`, `pc_sandik_is`, `pc_gir`, `ogt_pc_cagir`, `ogt_pc_ac` yenilenir. Önce 65, 66, 67, 69 |
+| `supabase/74_polatcraft_carsi.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** PolatCraft'a Çarşı Kasabası, arsa, sınıf kuralı, sunucuda çanta, buluşma çağrısı (6.58.4): `pc_arsa`, `pc_canta`, `pc_oyun.kural`, `pc_arsa_no`, `ogr_pc_arsa`, `ogt_pc_arsa`, `ogr_pc_canta`, `ogt_pc_canta`, `ogt_pc_kural`; `pc_yaz`, `pc_es`, `pc_sandik_is`, `pc_gir`, `ogt_pc_cagir`, `ogt_pc_ac` yenilenir. Önce 65, 66, 67, 69 |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -1597,6 +1597,9 @@ adım adım öğrenci sayfası bu işin dışında.
   solundaki ⋮ bilgisayarda da var. Geniş ekranda (≥901 px) `body.yan-kapali` menüyü tamamen gizler; düğme
   "⋮ Menü" yazısıyla kalır, logo ve site adı üst çubuğa gelir, içerik boşalan yeri kullanır. **Her sayfa menü kapalı
   başlar** (2026-12-24), seçim saklanmaz.
+  **Logo en solda, düğme sağında** (2026-12-27, Fettah: "logo en solda menü de logonun sağında"; `daYanDurum`): yalnız geniş
+  ekranda; telefonda düğme en başta kalır. Klavye ve ekran okuyucu sırası görünen sırayla aynı olsun diye düğme HTML'de
+  yer değiştirir. Menü açılınca logo ve ad aynı yerde kalır (`.yan-marka` ölçüsü üst çubukla aynı), düğme menünün sağına geçer.
   Menü kapalıyken içinde Scratch düzenleyicisi (`.tw-frame`) olan sayfada `.wrap` 1280 px sınırına takılmaz, bütün
   genişliğe yayılır (`scratch.html`, portfolyo Atölye). Telefonda (≤900 px) `body.yan-acik` eskisi gibi çalışır, saklanmaz.
 - **Kural**: sayfanın genel gezinmesi yalnız sol menüde; sayfaya özel
@@ -2766,7 +2769,7 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 
 İstek (Fettah): "Can ekle, kırma süresi ekle, sayfayı kolaylaştır, malzeme toplama ekle, … birbirine vurma, eşya kırma, çarşı meydan vs, ortak buluşma ev yapma, hangi tuş hangi işi yapacak
 özelleştirme, eğilme ekle, bloklar sonsuz olmasın"; "Zombiler vs de ekle orijinal minecraftaki özellikleri araştır ve hepsini ekle"; "Blok zıplayıp koymak lazım, blok ayaklarının altına koymaman lazim".
-**Durum: canlıda değil, Fettah'ın onayı bekleniyor.** Çizimler ve adlar bizimdir; yaratıklar genel masal yaratıklarıdır, başka oyunun kendi karakteri (patlayan yeşil yaratık gibi) eklenmez.
+**Durum: canlıda** (2026-12-27, Fettah "Dördünü de al"). Çizimler ve adlar bizimdir; yaratıklar genel masal yaratıklarıdır, başka oyunun kendi karakteri (patlayan yeşil yaratık gibi) eklenmez.
 
 - **Bloklar sınırlı** (`X.acik`): sınıfta ve tek başına varsayılan budur. Blok basılı tutunca kırılır (`PCKural.sure(blok, alet)`), yere düşer, yanına gidince toplanır; koyunca eksilir. Düşen eşya kaybolmaz, 75 saniyede kendiliğinden
   çantaya gelir. Alet eskir ve kırılır (`DAYAN`, `MC.d`). Başlangıç çantası: ekmek, meşale, tahta, para, balta. Sınırsız: öğretmen bütün sınıfa, tek başına oynayan kendine (Menü › Ayarlar) açar; o zaman can, yaratık ve yere düşen eşya da yoktur.
@@ -2982,7 +2985,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- PolatCraft can ve çarşı paketi (74, 6.58.4): Fettah'ın onayı bekleniyor. Sonra SQL 74 canlıya, PR main'e; ilk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
+- PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
 
 - PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) da
   canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Haftanın görevi (6.58.3) canlıda. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
@@ -3069,7 +3072,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; onay bekliyor).
+- **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; canlıda).
+- **2026-12-27** · Bilgisayar görünümünde logo üst çubuğun en solunda, menü düğmesi hemen sağında; telefon aynı (Fettah'ın isteği; 6.10, SQL yok).
 - **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).
 - **2026-12-27** · Yarışma takviminden tek seferde birden çok takım kurulur, başka yarışmadaki takım getirilir; hiçbir şubede olmayan öğrenci eklenir; seçilen öğrenciler davet edilir, öğrenci kendi sayfasında yanıtlar (Fettah'ın isteği; 6.66, `supabase/72_yarisma_davet.sql`; canlıda).
 - **2026-12-27** · Ders ve teneffüs zili: ders programına göre öğretmenin ve girişli öğrencinin bilgisayarında çalar, teneffüsün kalan süresini gösterir, sunucu saatiyle çalışır; öğretmen ders ders açıp kapatır, sesini seçer (Fettah'ın isteği; 6.65, `supabase/71_ders_zili.sql`; canlıda, Fettah "al", PR #73; canlı veritabanında geri alınan denemede çalıştı, gerçek girişle ve okul bilgisayarında denenmedi).
