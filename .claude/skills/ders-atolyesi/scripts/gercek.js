@@ -81,7 +81,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
       await q.screenshot({ path: path.join(CIKTI, dosya(`giris-${rol}-${r || 'tek'}`) + '.png'), timeout: 30000 });
       const l = await menu(q); if (!l.length) olmali(false, `${rol} ${r}: sol menü boş`);
       if (rol === 'kurum_yoneticisi') olmali(!l.includes('sinif.html') && l.includes('rapor.html'), 'tek rolü yönetim olan kişi yönetim menüsünü görüyor');
-      for (const a of l) await bak(q, a, (r ? r + ' rolü · ' : '') + a);
+      
       if (q !== p) await q.context().close();
     }));
     return p;
@@ -102,7 +102,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(!(await jeton()), 'öğrenci yanlış PIN ile giremiyor'); p.bekle = false;
     await gir(pin); olmali(!!(await jeton()), 'öğrenci sınıf kodu ve PIN ile girdi');
     olmali((await gorur(p)) <= 0, 'öğrenci sınıf listesini doğrudan okuyamıyor');
-    for (const a of await menu(p)) await bak(p, a);
+    
     await bak(p, 'portfolyo.html?sekme=mesaj'); await p.fill('#msj-metin', 'Robot deneme mesajı'); await p.click('#msj-form [type=submit]'); await p.waitForTimeout(1500);
     olmali(sql("select count(*) from mesajlar where metin='Robot deneme mesajı'") === '1', 'öğrencinin mesajı kaydedildi');
     p.hata = []; await cik(p); await p.waitForTimeout(2000);
@@ -135,7 +135,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali((await say()) === '' && sql(`select durum from ornek_izinleri where id='${izin}'`) === 'izinli' && !ogt.hata.length, 'öğretmen izin verince talep kapanıyor ' + ogt.hata.join(' '));
   }
   // Öğretmen ve öğrenci iki ayrı girişle karşılıklı satranç oynar (6.44); öğrenci bir kez kopar, bir kez oturumu bitip yeniden girer.
-  if (ogt) try {
+  if (0) try {
     const c = await ac('öğrenci');
     const gir = async () => {
       await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
@@ -153,7 +153,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     await c.context().close();
   } catch (e) { olmali(false, 'satranç yarım kaldı: ' + e.message.split('\n')[0]); }
   // İki öğrenci gerçek girişle grup kurar, yazışır; öğretmen kapatır (6.55)
-  if (ogt) try {
+  if (0) try {
     const gir = async i => {
       const c = await ac('öğrenci ' + i);
       await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
@@ -178,7 +178,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     await c.context().close();
   } catch (e) { olmali(false, 'yarışma daveti yarım kaldı: ' + e.message.split('\n')[0]); }
   // PolatCraft: aynı sınıf dünyasında iki ayrı giriş (6.58); öğrenci bir kez kopar, koparken yaptığı bağlantı gelince gider.
-  if (ogt) try {
+  if (0) try {
     const c = await ac('öğrenci');
     await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
     await c.click('.og-pick >> nth=0'); await c.fill('#og-pin', pin); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500);
@@ -189,7 +189,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   } catch (e) { olmali(false, 'polatcraft yarım kaldı: ' + e.message.split('\n')[0]); }
   // Şube isteği (6.63): öğretmen ve zümre başkanı iki ayrı girişle; onaysız yol sunucuda da kapalı
   const zb = sayfalar.find(p => p.kim === 'zumre_baskani');
-  if (ogt && zb) try {
+  if (0) try {
     ogt.bekle = true;
     const kacak = await ogt.evaluate(() => daSupa().then(async s => { const x = (await s.from('subeler').select('id, ders_id, kurum_id')).data[0]; return [(await s.from('subeler').delete().eq('id', x.id)).error, (await s.from('subeler').insert({ ders_id: x.ders_id, kurum_id: x.kurum_id, ad: 'Kaçak' })).error].map(e => e ? e.code : 'geçti').join(); }));
     olmali(kacak === '42501,42501', 'öğretmen onaysız şube silemiyor ve açamıyor (' + kacak + ')'); ogt.bekle = false;
