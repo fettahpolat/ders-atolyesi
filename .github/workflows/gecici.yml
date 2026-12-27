@@ -1,0 +1,20 @@
+# GEÇİCİ: yalnız bu dalda çalışır, main'e girmez.
+name: Sube kurum gecici
+on: {push: {branches: [claude/sube-kurum-gecici]}}
+permissions: {contents: read}
+concurrency: {group: sube-kurum-gecici, cancel-in-progress: true}
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy: {fail-fast: false, matrix: {ekran: [masa, tel]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash .claude/skills/ders-atolyesi/scripts/kur.sh
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium >/dev/null
+      - run: EKRAN=${{ matrix.ekran }} NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=500000 node .claude/skills/ders-atolyesi/scripts/tarayici.js .claude/skills/ders-atolyesi/scripts/sube-kurum.js
+      - if: always()
+        run: cd /tmp/da-deneme/resim && tar cf - . | base64 -w 6000 | sed 's/^/@@/'
