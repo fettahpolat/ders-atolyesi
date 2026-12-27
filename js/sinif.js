@@ -468,13 +468,12 @@ function initSinif() {
   function ciz() {
     var h = [];
     if (oniz) h.push(onizBanner(oniz));
-    h.push('<section class="pkart"><div class="pbas"><h1>Sınıflarım</h1><span style="flex:1"></span>' +
-      '</div>' +
-      '<details class="kvkk"><summary>KVKK: öğrenci bilgilerini kimler görür?</summary>Ad-soyad, doğum tarihi/yaş, veli telefon numarası, ön bilgi ve yarışma geçmişi yalnızca yetkili öğretmen ve yöneticilere görünür. Öğrenci giriş ekranında (<code>portfolyo.html</code>) veli telefonu ve doğum tarihi kesinlikle paylaşılmaz.</details></section>');
+    var kvkk = '<details class="kvkk"><summary>KVKK: öğrenci bilgilerini kimler görür?</summary>Ad-soyad, doğum tarihi/yaş, veli telefon numarası, ön bilgi ve yarışma geçmişi yalnızca yetkili öğretmen ve yöneticilere görünür. Öğrenci giriş ekranında (<code>portfolyo.html</code>) veli telefonu ve doğum tarihi kesinlikle paylaşılmaz.</details>';
 
     var s = sube();
-    // Şube seçici (kuruma göre gruplu), altında işlemler simge simge
-    if (V.subeler.length) {
+    // Başlıkla aynı kartta şube seçici (kuruma göre gruplu), altında işlemler simge simge
+    if (!V.subeler.length) h.push('<section class="pkart"><div class="pbas"><h1>Sınıflarım</h1></div>' + kvkk + '</section>');
+    else {
       var kurL = V.benimKurum.slice();
       V.subeler.forEach(function (x) { if (x.kurum_id && kurL.indexOf(x.kurum_id) < 0) kurL.push(x.kurum_id); });
       if (V.subeler.some(function (x) { return !x.kurum_id; })) kurL.push('');
@@ -488,9 +487,9 @@ function initSinif() {
             (gunAd && x.ad.indexOf(gunAd) < 0 ? ' (' + gunAd + ')' : '') + (okn ? ' · ' + okn + ' yeni mesaj' : '') + '</option>';
         }).join('') + '</optgroup>';
       }).join('');
-      h.push('<section class="pkart sb-kart"><div class="sb-bar">' +
+      h.push('<section class="pkart sb-kart"><div class="sb-bar"><h1>Sınıflarım</h1>' +
         '<label class="sb-sec"><span>Şube</span><select id="sube-sec" aria-label="Şube seç">' + secenek + '</select></label>' +
-        (s ? subeOzet(s) : '') + '<span class="sb-bosluk"></span>' + (s ? buHaftaDugmeleri(s) : '') + '</div></section>' + (s ? islemMasasi() : ''));
+        (s ? subeOzet(s) : '') + '<span class="sb-bosluk"></span>' + (s ? buHaftaDugmeleri(s) : '') + '</div>' + kvkk + '</section>' + (s ? islemMasasi() : ''));
     }
     if (!V.subeler.length || (S.sekme === 'yeni' && !s)) {
       h.push('<section class="pkart"><h2>Şubelerim</h2>' + (!V.subeler.length ? '<p class="pbos">' + (V.kurumSec ? hx(kurumAd(V.kurumSec)) + ' kurumunda henüz şuben yok. Başka kurumunu sol menüden seçebilirsin.' : 'Henüz sana atanmış şube yok.') + '</p>' : '') + yeniSubeFormu() + '</section>');
