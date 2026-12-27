@@ -107,7 +107,7 @@ function initPolatcraft() {
     if (is === 'gor') { GOR[+b.dataset.i] = +b.dataset.k; ayarSakla(); SON = ''; ciz(); return; }
     if (is === 'yerel') return basla({ tur: 'yerel' }, +b.dataset.d);
     if (is === 'sinif') return basla({ tur: 'ogrenci' }, +b.dataset.d);
-    if (is === 'ogt-gir') return basla({ tur: 'ogretmen', sube: b.dataset.s }, 0);
+    if (is === 'ogt-gir') return basla({ tur: 'ogretmen', sube: b.dataset.s }, PC.KASABA);
     if (is === 'ac') { b.disabled = true; rpc('ogt_pc_ac', { p_sube: b.dataset.s, p_dk: +b.dataset.dk }).then(function (r) { S.ogt = r; S.hata = ''; }, function (x) { S.hata = hataYaz(x); }).then(function () { SON = ''; ciz(); }); }
   });
 

@@ -1,10 +1,11 @@
 // PolatCraft haftanın görevi, gerçek ekranda, tek başına dünyada (MIMARI 6.58.3). polatcraft-tarayici.js kullanır.
 // p: girişsiz sayfa · git(p, adres) · olmali(kosul, ad) · foto(p, ad)
+const { gir0 } = require('./polatcraft-ortak.js');
 module.exports = async ({ p, git, olmali: ol_, foto }) => {
   const olmali = (k, ad) => ol_(k, 'polatcraft görev: ' + ad); p.setDefaultTimeout(20000);
-  await p.addInitScript(() => { window.DA_DENE = 1; if (origin !== 'null') { localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1, gor: [2, 1, 4, 0] })); if (!sessionStorage.pcgrv) { localStorage.removeItem('da_pc_yerel_0'); localStorage.removeItem('da_pc_mac_y'); localStorage.removeItem('da_pc_grv_y'); } sessionStorage.pcgrv = 1; } });
+  await p.addInitScript(() => { window.DA_DENE = 1; if (origin !== 'null') { localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1, gor: [2, 1, 4, 0] })); if (!sessionStorage.pcgrv) { localStorage.removeItem('da_pc_yerel_0'); localStorage.setItem('da_pc_mac_y', '{"b":0}'); localStorage.removeItem('da_pc_grv_y'); } sessionStorage.pcgrv = 1; } });
   const bek = async (f, a, ms = 9000) => { for (const s = Date.now() + ms; Date.now() < s; await p.waitForTimeout(120)) if (await p.evaluate(f, a).catch(() => false)) return true; return false; };
-  const gir = async () => { await p.click('[data-is=yerel][data-d="0"]'); return bek(() => window.DA_PC && DA_PC.hazir && DA_PC.M.eksik === 0, null, 60000); }, kutu = () => p.evaluate(() => { const k = document.querySelector('.pc-gorev'); return k.hidden ? '' : k.innerText; });
+  const gir = async () => { await gir0(p); return bek(() => window.DA_PC && DA_PC.hazir && DA_PC.M.eksik === 0, null, 60000); }, kutu = () => p.evaluate(() => { const k = document.querySelector('.pc-gorev'); return k.hidden ? '' : k.innerText; });
   const adimda = (n, ad) => bek(n => new RegExp('Adım ' + n + ' /').test(document.querySelector('.pc-gorev').innerText), n).then(k => olmali(k, ad)), koy = l => p.evaluate(l => DA_PC.koy(l), l), kapat = () => p.click('.pc-kutu header [data-is=kapat]');
   await git(p, 'polatcraft.html'); olmali(await gir(), 'dünya açıldı'); olmali(await kutu() === '' && await p.evaluate(() => document.querySelector('.pc-pan').hidden), 'hafta bilinmiyorsa kendiliğinden açılmaz');
   await p.evaluate(() => { DA_PC.saatSabit = 330; DA_PC.havaSabit = { tur: 0, guc: 0 }; DA_PC.git({ x: 60, y: 80, z: 60, yon: 0, uc: true }); }); olmali(await bek(() => DA_PC.hazir && DA_PC.M.eksik === 0 && [[48, 48], [48, 73], [73, 48], [73, 73]].every(a => DA_PC.M.var_(a[0], a[1])), null, 30000), 'deneme alanı yüklendi'); // eksik bir kare geç sayılır; alan gelmeden temizlenirse kalan ağaç şekli bozar
