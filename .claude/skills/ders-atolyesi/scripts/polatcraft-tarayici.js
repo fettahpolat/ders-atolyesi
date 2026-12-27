@@ -29,12 +29,16 @@ module.exports = async ({ ac, git }) => {
     try { await require('./polatcraft-gorev-ekran.js')({ p: g, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft görev yarım kaldı: ' + e.message.split('\n')[0]); }
     await g.context().close();
+    const k = await ac(0, null, { width: 1000, height: 640 }); k.on('pageerror', e => kusur.push('polatcraft çarşı | sayfa hatası: ' + e.message)); // can, çarşı, tuşlar, gece yaratıkları
+    try { await require('./polatcraft-carsi-ekran.js')({ p: k, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
+    catch (e) { kusur.push('polatcraft çarşı yarım kaldı: ' + e.message.split('\n')[0]); }
+    await k.context().close();
     // girişli öğrenci: haftanın konusu kendiliğinden gelir, sayfada yazar, dünyaya girince görev en üstte açılır (6.58.3)
     const h = await ac(1, null, { width: 1000, height: 640 }); h.on('pageerror', e => kusur.push('polatcraft hafta | sayfa hatası: ' + e.message));
     try {
       await h.addInitScript(() => { window.DA_DENE = 1; if (origin === 'null') return; localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1 })); localStorage.setItem('da_ogr_ozet', JSON.stringify({ ders: 'robotik', dersAd: 'Robotik', hafta: { hafta: '', simdi: { no: 28, kod: 'robotik-28', baslik: 'Buton ile LED Yakma' }, konular: [] } })); });
       await git(h, 'polatcraft.html', 2500); await h.evaluate(() => { const o = JSON.parse(localStorage.getItem('da_ogr_ozet')); o.hafta.hafta = daHaftaAralik()[0]; localStorage.setItem('da_ogr_ozet', JSON.stringify(o)); });
-      bek(/görevi: Eğer, değilse/.test(await h.innerText('#pc')), 'polatcraft hafta: giriş sayfasında haftanın görevi yazıyor'); await h.click('[data-is=yerel][data-d="0"]');
+      bek(/görevi: Eğer, değilse/.test(await h.innerText('#pc')), 'polatcraft hafta: giriş sayfasında haftanın görevi yazıyor'); await require('./polatcraft-ortak.js').gir0(h);
       await h.waitForSelector('.pc-grv li.ust', { timeout: 60000 }); const y = await h.innerText('.pc-kutu'); bek(/Bu haftanın görevi/.test(y) && /Buton ile LED/.test(y) && /Serbest oyna/.test(y) && !await h.locator('.pc-hsec').count(), 'polatcraft hafta: girince görev en üstte, serbest oyun yanında');
       await h.click('.pc-grv li.ust [data-is=g-basla]'); bek(/Adım 1/.test(await h.innerText('.pc-gorev')), 'polatcraft hafta: öğrenci göreve başlıyor'); await h.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/gorev-ogrenci.png' });
     } catch (e) { kusur.push('polatcraft hafta yarım kaldı: ' + e.message.split('\n')[0]); }
@@ -42,5 +46,5 @@ module.exports = async ({ ac, git }) => {
   }
   console.log(`\nPolatCraft: ${n} denetim yapıldı, ${kusur.length} kusur var.`);
   kusur.forEach(k => console.log('KALDI ' + k));
-  if (kusur.length || n < 60) process.exit(1);
+  if (kusur.length || n < 85) process.exit(1);
 };
