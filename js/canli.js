@@ -167,7 +167,7 @@
       if (!w.daKalemIc) { kalemGetir(b); return; }
       /* Çerçeve öğretmenin penceresi kadardır; yalnız slayt alanı (stage) görünür ve ekrana sığacak kadar küçülür */
       var W = kat.clientWidth, H = kat.clientHeight, s = Math.min(W / e.sg, H / e.sh);
-      var c1 = 'width:' + e.g + 'px;height:' + e.h + 'px;transform-origin:0 0;transform:translate(' + (W - e.sg * s) / 2 + 'px,' + ((H - e.sh * s) / 2 - e.sy * s) + 'px) scale(' + s + ');clip-path:inset(' + e.sy + 'px 0px ' + Math.max(0, e.h - e.sy - e.sh) + 'px 0px)';
+      var c1 = 'max-width:none;max-height:none;width:' + e.g + 'px;height:' + e.h + 'px;transform-origin:0 0;transform:translate(' + (W - e.sg * s) / 2 + 'px,' + ((H - e.sh * s) / 2 - e.sy * s) + 'px) scale(' + s + ');clip-path:inset(' + e.sy + 'px 0px ' + Math.max(0, e.h - e.sy - e.sh) + 'px 0px)';
       if (cer.dataset.yer !== c1 || !cer.style.width) {
         cer.dataset.yer = c1; cer.style.cssText = c1; st.style.cssText = 'position:absolute;left:0;top:' + e.sy + 'px;width:' + e.sg + 'px;height:' + e.sh + 'px;flex:none';
         w.dispatchEvent(new Event('resize'));
