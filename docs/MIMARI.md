@@ -279,7 +279,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   açılmış mı (`scripts/kapi.txt` ile karşılaştırır); ziyaretçi, öğrenci, öğretmen ve zümre başkanı ekranları
   masaüstünde ve telefonda hatasız, taşmadan açılıyor mu (`scripts/duman.js`). İşlem ve Algoritma Atölyesi'nin
   208 görevi ve Kod Tuvali'nin 50 haftalık görevi aynı anda çalışan ayrı `atolye` işinde çözülür (6.61, 6.64), PolatCraft da çizimi ağır olduğu için ayrı
-  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); paneldeki hafta ve tatiller `deneme` işinin sonunda (6.67); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy.
+  `polatcraft` işinde denenir (6.58, `scripts/polatcraft-tarayici.js`); paneldeki hafta ve tatiller `deneme` işinin sonunda (6.67); uzun yeni denemeyi `duman.js`'e değil böyle ayrı işe koy. Canlı derste video `canli` işinde (6.47, `scripts/canli-ders.js`): yerel sınıf programıyla bir öğretmen ve dört ekran boyunda öğrenci; aynı betik `girisli` işinde gerçek girişle koşar.
 - **Neye dokunmaz:** canlı siteye ve canlı veritabanına bağlanmaz, uydurma kişi kullanır. Yalnız depoyu okur,
   gizli anahtar kullanmaz. Ekran görüntüleri 7 gün PR'ın "ekranlar" ekinde durur.
 - **Gerçek giriş** (`girisli` işi, `scripts/gercek.sh`, `gercek.sql`, `gercek.js`): GitHub makinesinde sitenin tek
@@ -2453,6 +2453,11 @@ tam ekranda kalsınlar. Bu bölüm çevrim içi moddur; internetsiz hâli 6.51'd
   (`localStorage.da_canli_ogt`). Kalem çizimi, kura, süre ve PDF sunumlar öğrenciye gitmez.
 - **Öğrenci**: hangi sayfada olursa olsun ders katmanı açılır; altındaki sayfa kapanmaz, yazdığı kaybolmaz. "Derse katıl" bir kez basılır
   (tarayıcı tam ekran için dokunuş ister). Sunum tahta sayfasının kendisidir: iframe, `izle=1` (`daIzle`), dokunulamaz. Video sessiz oynar.
+- **Video öğrencide ekranı kaplar** (2026-12-27, SQL yok): öğretmen oynatınca büyür, durdurunca kare büyük kalır, video bitince ya da sayfa
+  değişince slayt geri gelir. Öğretmenin videoyu kendi ekranında büyütüp küçültmesi öğrenciye gitmez, gerek de yoktur. Büyütme çerçevenin
+  içinde CSS iledir (`kapla`, `.cnl-tam`): tarayıcının video tam ekranı öğrencinin dokunuşunu ister ve `pencere` ("ayrıldı") saydırırdı.
+  Videolu slayt yalnız Dijital Dünya ve Tasarım tahtalarındadır; panelden eklenen konunun tahtasında (`ders.html`) video yoktur, konuya eklenen
+  YouTube bağlantısı da tahtada açılmaz. Böyle bir slayt eklenirse `<video>` ise kendiliğinden büyür, YouTube çerçevesi büyümez.
 - **Kilidin sınırı**: site pencereyi kapatmayı ya da küçültmeyi yasaklayamaz. Yapılan: katman altı `inert`, tuşlar kapalı,
   `navigator.keyboard.lock` (Chrome/Edge, tam ekranda), kapatırken soru, öğretmene haber. Kesin kilit Windows kiosk ayarıdır.
 - **Durumlar** (`canli_katilim.durum`): `katildi`, `pencere` (tam ekrandan çıktı), `arka` (başka pencere), `kapatti` (30 sn ses yok; arkadaysa 100 sn).
@@ -3036,6 +3041,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Canlı derste öğretmen videoyu açınca öğrencinin ekranını kaplar, bitince slayta döner; önceden slaydın içinde küçük kalıyordu (Fettah bildirdi; 6.47, `js/canli.js`, SQL yok).
 - **2026-12-27** · Panelde eğitim yılının kaçıncı haftası, her şubenin takvime göre olması gereken oturumu, yaklaşan tatiller ve o gün yapılmayacak dersler (Fettah'ın isteği; 6.67, `js/yakin-tatil.js`, SQL yok).
 - **2026-12-27** · Yarışma takviminden tek seferde birden çok takım kurulur, başka yarışmadaki takım getirilir; hiçbir şubede olmayan öğrenci eklenir; seçilen öğrenciler davet edilir, öğrenci kendi sayfasında yanıtlar (Fettah'ın isteği; 6.66, `supabase/72_yarisma_davet.sql`; canlıda).
 - **2026-12-27** · Ders ve teneffüs zili: ders programına göre öğretmenin ve girişli öğrencinin bilgisayarında çalar, teneffüsün kalan süresini gösterir, sunucu saatiyle çalışır; öğretmen ders ders açıp kapatır, sesini seçer (Fettah'ın isteği; 6.65, `supabase/71_ders_zili.sql`; canlıda, Fettah "al", PR #73; canlı veritabanında geri alınan denemede çalıştı, gerçek girişle ve okul bilgisayarında denenmedi).
