@@ -159,7 +159,7 @@ function PCYasam(A) {
   Y.topGeldi = function (o, ok) { mermi.push({ x: o.x - Math.sin(o.a) * 0.5, y: o.y + 1.4, z: o.z - Math.cos(o.a) * 0.5, vx: -Math.sin(o.a) * (ok ? 26 : 18), vy: 2.5, vz: -Math.cos(o.a) * (ok ? 26 : 18), ok: ok ? 1 : 0, gor: 1, t: 0 }); };
   /* oyuncunun yayı: koyma tuşu basılı tutuldukça gerilir, bırakınca atar. Dokunmatikte dokununca orta güçte atar. Arkadaşa ok yalnız vurmanın serbest olduğu yerde değer */
   var yay = null; function gerSure() { return 0.95 * (1 - 0.2 * A.guc().derece(341, 'hiz')); }
-  Y.yayBas = function () { if (yay || O.baygin) return; if (!X.var_(342)) return haber('Okun yok. Tahta ve taştan ok yap.', 2.5); yay = { t: 0 }; hisir(1100, 0.2, 0.08); if (!A.tutuyor()) yayBirak(0.75); };
+  Y.yayBas = function () { if (yay || O.baygin) return; if (!X.var_(342)) return haber('Okun yok. Tahta ve taştan ok yap.', 2.5); yay = { t: 0, an: Date.now() }; hisir(1100, 0.2, 0.08); if (!A.tutuyor()) yayBirak(0.75); };
   Y.yayGer = function () { return yay ? Math.min(1, yay.t / gerSure()) : 0; };
   function yayBirak(k) { yay = null; if (el() !== 341) return; var v = bakis(), h = 15 + 19 * k; X.harca(342); X.eskit(341); G_sil(); mermi.push({ x: P.x + v[0] * 0.5, y: P.y + A.goz() + v[1] * 0.5, z: P.z + v[2] * 0.5, vx: v[0] * h, vy: v[1] * h + 1, vz: v[2] * h, benim: 1, ok: 1, guc: Math.round(2 + 5 * k + 2 * A.guc().derece(341, 'kes') + (A.guc().et('guc') ? 2 : 0)), t: 0 }); O.elt = 0; hisir(2400, 0.1, 0.25); nota(300 + 160 * k, 0, 0.09, 0.09, 'triangle'); X.olayVer(8); }
   function G_sil() { A.guc().sil('gizli'); }
@@ -176,7 +176,8 @@ function PCYasam(A) {
   /* ================================================================ her kare */
   var gectiGece = false;
   Y.kare = function (v, dt, dusen) {
-    if (yay) { yay.t += dt; if (el() !== 341 || A.panelAcik() || O.baygin) yay = null; else if (!A.tutuyor()) yayBirak(A.kilitli() ? Math.max(0.25, Y.yayGer()) : 0.75); }
+    if (yay) { yay.t = (Date.now() - yay.an) / 1000; // gerçek zaman: yavaş bilgisayarda da bir saniyede gerilir
+      if (el() !== 341 || A.panelAcik() || O.baygin) yay = null; else if (!A.tutuyor()) yayBirak(A.kilitli() ? Math.max(0.25, Y.yayGer()) : 0.75); }
     if (A.panelAcik()) koruma = Math.max(koruma, Date.now() + 700); // çanta ya da menü açıkken saldırılmaz
     if (acik() && O.hazir && !O.baygin && !P.uc) { ortam(dt); }
     if (acik()) duseAdim(dt); else if (duse.length) duse = []; var gece = A.geceMi();

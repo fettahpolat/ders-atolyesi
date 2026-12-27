@@ -8,12 +8,13 @@ function PCGuc(A) {
   'use strict';
   var K = PCKural, P = A.P, O = A.O, X = A.X, M = A.M, haber = A.haber, nota = A.nota, hx = A.hx, G = {}, sevEl = A.kap.querySelector('.pc-sev'), etkEl = A.kap.querySelector('.pc-etki'), uykuEl = A.kap.querySelector('.pc-uyku');
   function MC() { return X.MC(); }
+  function parla(renk, n) { M.serp(P.x - Math.sin(P.yon) * 2.2 - 0.5, P.y + 0.6, P.z - Math.cos(P.yon) * 2.2 - 0.5, renk, n); } // önünde: göze yakın parça ekranı kaplar
 
   /* ================================================================ DENEYİM VE SEVİYE */
   var sonSev = '';
   G.xp = function (n) {
     if (!X.acik || !n) return; var m = MC(), o = K.seviye(m.xp), y; m.xp = Math.min(200000, m.xp + n); y = K.seviye(m.xp); X.sakla(); G.ciz(); if (y <= o) return;
-    [523, 659, 784, 1047].forEach(function (f, i) { nota(f, 0.05 + i * 0.09, 0.3, 0.1); }); M.serp(P.x - 0.5, P.y + 1.4, P.z - 0.5, [255, 211, 90], 26); haber('Seviye ' + y + '! Bir güç puanın oldu.' + (y === 1 ? ' Güç masasında eşyanı güçlendirirsin.' : ''), 4); if (y >= 10) X.basari('seviye');
+    [523, 659, 784, 1047].forEach(function (f, i) { nota(f, 0.05 + i * 0.09, 0.3, 0.1); }); parla([255, 211, 90], 26); haber('Seviye ' + y + '! Bir güç puanın oldu.' + (y === 1 ? ' Güç masasında eşyanı güçlendirirsin.' : ''), 4); if (y >= 10) X.basari('seviye');
   };
   G.puan = function () { return Math.max(0, K.seviye(MC().xp) - MC().hp); };
   G.ciz = function () {
@@ -52,7 +53,7 @@ function PCGuc(A) {
   G.sil = function (k) { if (et[k]) { if (G.et(k)) haber('Gizlenmen bitti.', 1.6); delete et[k]; } };
   G.ic = function (n) {
     var i = K.IKSIR[n]; if (!X.acik) return haber('İksir bloklar sınırlıyken işe yarar.', 2.5); if (!X.adet(n)) return; if (i[0] === 'sifa') { if (!A.yasam().iyiles(10)) return haber('Canın zaten tam.', 2); } else et[i[0]] = Date.now() + i[1] * 1000;
-    X.harca(n); X.ver(343, 1, true); X.basari('iksirci'); [330, 392, 494].forEach(function (f, k) { nota(f, k * 0.12, 0.14, 0.09, 'sine'); }); A.hisir(700, 0.3, 0.2); var c = parseInt(i[2].slice(1), 16); M.serp(P.x - 0.5, P.y + 1.2, P.z - 0.5, [c >> 16, c >> 8 & 255, c & 255], 18); haber(PC.nes(n).ad + ' içtin.' + (i[1] ? ' ' + i[1] + ' saniye sürer.' : ''), 2.5);
+    X.harca(n); X.ver(343, 1, true); X.basari('iksirci'); [330, 392, 494].forEach(function (f, k) { nota(f, k * 0.12, 0.14, 0.09, 'sine'); }); A.hisir(700, 0.3, 0.2); var c = parseInt(i[2].slice(1), 16); parla([c >> 16, c >> 8 & 255, c & 255], 18); haber(PC.nes(n).ad + ' içtin.' + (i[1] ? ' ' + i[1] + ' saniye sürer.' : ''), 2.5);
   };
   function etkiCiz() {
     var n = Date.now(), h = ''; if (X.acik) Object.keys(K.IKSIR).forEach(function (e) { var i = K.IKSIR[e], s = Math.ceil(((et[i[0]] || 0) - n) / 1000); if (s > 0) h += '<span style="--r:' + i[2] + '"><img src="' + PCDoku.ikon(+e, 32) + '" alt=""><b>' + ETAD[i[0]] + '</b> ' + (s > 59 ? Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) : s) + '</span>'; });
@@ -80,7 +81,7 @@ function PCGuc(A) {
 
   /* ================================================================ her kare */
   var say = 0;
-  G.kare = function (dt) { say += dt; if (say > 0.25) { say = 0; etkiCiz(); uykuAdim(); } };
+  G.kare = function () { var n = Date.now(); if (n - say > 250 || n < say) { say = n; etkiCiz(); uykuAdim(); } };
   G.temizle = function () { et = {}; etkiCiz(); };
   G.ciz(); return G;
 }
