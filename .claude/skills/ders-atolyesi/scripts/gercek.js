@@ -4,11 +4,13 @@ const { chromium } = require('playwright'), fs = require('fs'), http = require('
 const KOK = path.resolve(__dirname, '../../../..'), D = '/tmp/da-gercek', oku = f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'));
 const AYAR = oku('ayar.json'), HESAP = oku('hesap.json'), CIKTI = process.env.CIKTI || '/tmp/da-deneme/resim', PORT = +process.env.PORT || 8176, SITE = `http://localhost:${PORT}/`;
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(AYAR.url)) { console.log('Bu deneme yalnız yerel kopyada çalışır.'); process.exit(1); }
-const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
 http.createServer((q, r) => {
   const y = decodeURIComponent(q.url.split('?')[0]), f = path.join(KOK, y === '/' ? 'index.html' : y);
   fs.readFile(f, (e, d) => {
     if (!e && y === '/js/ayarlar.js') d = d.toString() + `\nwindow.DA_AYAR=${JSON.stringify({ url: AYAR.url, key: AYAR.key })};`;
+    const ar = !e && /^bytes=(\d+)-(\d*)$/.exec(q.headers.range || ''); // videoda ileri sarma parça ister
+    if (ar) { const son = Math.min(ar[2] ? +ar[2] : d.length, d.length - 1); r.writeHead(206, { 'content-type': TUR[path.extname(f)] || 'application/octet-stream', 'accept-ranges': 'bytes', 'content-range': `bytes ${ar[1]}-${son}/${d.length}` }); return r.end(d.subarray(+ar[1], son + 1)); }
     r.writeHead(e ? 404 : 200, { 'content-type': TUR[path.extname(f)] || 'application/octet-stream' }); r.end(d);
   });
 }).listen(PORT);
@@ -20,8 +22,8 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   setTimeout(() => { console.log('SÜRE DOLDU'); process.exit(1); }, 600000);
   fs.mkdirSync(CIKTI, { recursive: true });
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); // WebGL yazılımla çizilir
-  async function ac(ad, oturumu) {
-    const c = await b.newContext({ viewport: { width: 1280, height: 900 }, storageState: oturumu }), p = await c.newPage();
+  async function ac(ad, oturumu, tarayici = b) {
+    const c = await tarayici.newContext({ viewport: { width: 1280, height: 900 }, storageState: oturumu }), p = await c.newPage();
     p.setDefaultTimeout(12000); p.kim = ad; p.hata = []; p.bekle = false;
     p.on('dialog', d => d.accept());
     p.on('pageerror', e => p.hata.push('sayfa hatası: ' + e.message.split('\n')[0]));
@@ -55,13 +57,15 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   const cik = async p => { if (!(await p.isVisible('[data-yan-cikis]'))) await p.click('.yan-ac'); await p.click('[data-yan-cikis]'); };
   // Bilgisayarda logo en solda, düğme sağında; menü açılınca logo yerinden oynamaz, düğme menünün hemen sağına geçer (6.10).
   const logoYeri = async p => {
+    // Yorgun makinede yarım saniye yetmez (menü hiç kıpırdamamış görünür): öğe beklenen yere gelip durana kadar bekle; gelmezse ölçüm yine kusur verir.
+    const dursun = async (s, enaz, encok) => { await p.waitForFunction(([s, a, b]) => { const e = document.querySelector(s), x = e ? e.getBoundingClientRect().left : -1e9, es = window.__yer; window.__yer = x; return x >= a && x < b && x === es; }, [s, enaz, encok], { timeout: 6000, polling: 150 }).catch(() => {}); await p.evaluate(() => { delete window.__yer; }); };
     const yer = s => p.evaluate(x => { const r = document.querySelector(x).getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round((r.top + r.bottom) / 2), g: Math.round(r.width), son: Math.round(r.right) }; }, s), ayni = (a, b) => ['x', 'y', 'g'].every(k => Math.abs(a[k] - b[k]) <= 1);
     const l = await yer('.top .brand img'), y = await yer('.top .bname'), d = await yer('.yan-ac');
     await p.focus('.top .brand'); await p.keyboard.press('Tab'); const sira = await p.evaluate(() => document.activeElement.className);
-    await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+    await p.keyboard.press('Enter'); await dursun('.yan-marka img', 0, 60);
     const l2 = await yer('.yan-marka img'), y2 = await yer('.yan-marka b'), d2 = await yer('.yan-ac'), acik = await p.getAttribute('.yan-ac', 'aria-expanded');
     await p.screenshot({ path: path.join(CIKTI, dosya('menu-acik-' + p.kim) + '.png') });
-    await p.click('.yan-ac'); await p.waitForTimeout(500);
+    await p.click('.yan-ac'); await dursun('.yan-ac', d.x - 1, d.x + 2);
     const d3 = await yer('.yan-ac'), tamam = l.x < 30 && d.x >= y.son && /yan-ac/.test(sira) && acik === 'true' && ayni(l, l2) && ayni(y, y2) && d2.x >= 248 && d2.x < 290 && ayni(d, d3);
     olmali(tamam, `${p.kim}: logo solda, menü düğmesi sağında, açılıp kapanınca logo yerinde` + (tamam ? '' : ' ' + JSON.stringify([l, l2, y, y2, d, d2, d3, sira, acik])));
   };
@@ -169,6 +173,13 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
         await c.evaluate(() => localStorage.removeItem('da_ogr_token')); await gir(); c.bekle = false;
       } });
     olmali(!ogt.hata.length && !c.hata.length, 'satranç: iki ekranda da hata yok ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
+    // Bulmaca (6.44.1): öğrenci çözer, kayıt sunucuya yazılır, öğretmen listesinde görür
+    ogt.hata = []; c.hata = []; await c.goto(SITE + 'satranc.html#bulmaca=al-1'); await c.reload(); await c.waitForSelector('.st-tahta.acik');
+    const u = await c.evaluate(() => { const m = DA_BULMACA.al[0].split('|')[1]; return [daSatranc.kare(m), daSatranc.kare(m.slice(2))]; });
+    for (const i of u) await c.click(`[data-k="${i}"]`); await c.waitForSelector('.sbm-durum.bitti'); await c.waitForTimeout(1500);
+    olmali(sql('select kod || yardimsiz from satranc_bulmacalari') === 'al-1true', 'bulmaca: çözülen sunucuya yazıldı');
+    await ogt.goto(SITE + 'satranc.html'); await ogt.click('[data-sb="sinif"]'); await ogt.waitForTimeout(1500);
+    olmali(/Çınar Deneme\s+1 \/ \d+\s+1/.test(await ogt.evaluate(() => document.querySelector('#st').innerText)) && !ogt.hata.length && !c.hata.length, 'bulmaca: öğretmen öğrencisinin çözdüğünü görüyor ' + [...ogt.hata, ...c.hata].slice(0, 3).join(' | '));
     await c.context().close();
   } catch (e) { olmali(false, 'satranç yarım kaldı: ' + e.message.split('\n')[0]); }
   // İki öğrenci gerçek girişle grup kurar, yazışır; öğretmen kapatır (6.55)
@@ -185,6 +196,16 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     olmali(![...ogt.hata, ...ku.hata, ...da.hata].length, 'sohbet grubu: ekranlarda hata yok ' + [...ogt.hata, ...ku.hata, ...da.hata].slice(0, 3).join(' | '));
     await ku.context().close(); await da.context().close();
   } catch (e) { olmali(false, 'sohbet grubu yarım kaldı: ' + e.message.split('\n')[0]); }
+  // Canlı ders ve video (6.47): şube bir süreliğine videolu derse alınır. Site videoları H.264 olduğu için Google Chrome ile açılır.
+  if (ogt) try {
+    const ders = d => sql(`update subeler set ders_id = (select id from dersler where kod = '${d}') where id = '00000000-0000-4000-8000-0000000000a1'`), kr = await chromium.launch({ channel: 'chrome' }); ders('dijital');
+    const o = await ac('ogretmen', await ogt.context().storageState(), kr), c = await ac('öğrenci', undefined, kr);
+    await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
+    await c.click('.og-pick >> nth=0'); await c.fill('#og-pin', pin); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500); o.hata = []; c.hata = [];
+    await require('./canli-ders.js')({ ogt: o, ogrler: [{ p: c, ad: 'giriş' }], olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(1500); }, foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, dosya('giris-' + ad) + '.png') }) });
+    olmali(!o.hata.length && !c.hata.length, 'canlı ders: iki ekranda da hata yok ' + [...o.hata, ...c.hata].slice(0, 3).join(' | '));
+    ders('robotik'); await kr.close();
+  } catch (e) { olmali(false, 'canlı ders yarım kaldı: ' + e.message.split('\n')[0]); }
   // Takvimden takım kurma, dışarıdan öğrenci, davet ve öğrencinin yanıtı (6.66)
   if (ogt) try {
     const c = await ac('öğrenci');
