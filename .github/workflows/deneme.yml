@@ -175,7 +175,11 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Zili öğretmende ve öğrencide çaldır
-        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=600000 node "$DUZENEK/tarayici.js" "$DUZENEK/ders-zili-tarayici.js"
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SES_IZNI=1 SURE=600000 node "$DUZENEK/tarayici.js" "$DUZENEK/ders-zili-tarayici.js"
+
+      - name: GEÇİCİ görüntüleri günlüğe yaz
+        if: always()
+        run: cd /tmp/da-deneme/resim && tar cf - . | base64 -w 6000 | sed 's/^/Z @@/'
 
       - name: Ekran görüntülerini sakla
         if: always()

@@ -1,5 +1,5 @@
 // Ders zili gerçek tarayıcıda, gerçek saatle (6.65): ayar ekranı, tahta, öğrenci bilgisayarı, saati ve saat dilimi yanlış bilgisayar, iki sekme.
-// Önce kur.sh. SURE=600000 node tarayici.js ders-zili-tarayici.js   (yaklaşık 4 dakika; zil saatleri dakikalık olduğundan beklenir)
+// Önce kur.sh. SURE=600000 node tarayici.js ders-zili-tarayici.js, başına SES_IZNI=1   (yaklaşık 4 dakika; zil saatleri dakikalık olduğundan beklenir)
 // İstanbul'da gece 23.45-01.30 arası çalışmaz: dersler gece yarısını aşamaz.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 module.exports = async ({ ac, git, tas, foto, sql }) => {
@@ -55,8 +55,10 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
   await saatBoz(ogr, 37 * 60000, 'America/New_York'); await saatBoz(ogt, -3 * 3600000, 'Asia/Tokyo');
   const ogr2 = await ogr.context().newPage(); await saatBoz(ogr2, 37 * 60000);
   for (const p of [ogt, ogr, ogr2, tel, kilitli]) izle(p);
+  // Düzenek jetonu her açılışta geri koyar; oturumu biten ya da çıkan öğrencide koymasın
+  for (const p of [ogr, tel]) await p.addInitScript(() => { if (origin !== 'null' && localStorage.getItem('deneme_bitti')) localStorage.removeItem('da_ogr_token'); });
   await Promise.all([git(ogt, 'tahta-robotik-1.html', 2000), git(ogr, 'index.html', 2000), git(tel, 'oyunlar.html', 2000), git(kilitli, 'index.html', 2000)]); await git(ogr2, 'yarismalarim.html', 1500);
-  console.log('dokunmadan önce', JSON.stringify({ acildi: (await durum(kilitli)).acildi, cip: await yazi(kilitli, '#dz-cip') }));
+  bek(!(await durum(kilitli)).acildi && /Sesi açmak için dokun/.test(await yazi(kilitli, '#dz-cip')), 'dokunulmamış sayfada hatırlatma', await yazi(kilitli, '#dz-cip'));
   await kilitli.screenshot({ path: '/tmp/da-deneme/resim/zil-kilitli.png' });
   for (const p of [ogt, ogr, ogr2, tel]) await p.mouse.click(5, 5); // dokunma: tarayıcı sese izin verir
   await ogr.bringToFront();
@@ -72,10 +74,10 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     await p.screenshot({ path: `/tmp/da-deneme/resim/zil-an-${ad.replace('ö', 'o').replace('ğ', 'g')}.png` });
   }
   const st = [await durum(ogt), await durum(ogr), await durum(ogr2), await durum(tel), await durum(kilitli)].map(x => x.say); console.log('çalan sekmeler', st);
-  bek(st[0] === 1 && st[3] === 1, 'öğretmende ve öğrencide çaldı', st); bek(st[1] + st[2] === 1, 'aynı bilgisayarda iki sekmeden yalnız biri çaldı', st);
+  bek(st[0] === 1 && st[3] === 1 && st[4] === 0, 'öğretmende ve öğrencide çaldı, dokunulmamış sayfada ses yok', st); bek(st[1] + st[2] === 1, 'aynı bilgisayarda iki sekmeden yalnız biri çaldı', st);
   bek(/^Teneffüs/.test(await yazi(kilitli, '#dz-kart')), 'ses izni yokken de kart çıkıyor');
   await ogr.click('#dz-kart [data-dz=kapat]'); await ogr.waitForTimeout(300); bek(/Teneffüs 00:[45]\d/.test(await yazi(ogr, '#dz-cip')), 'kart kapanınca kalan süre köşede', await yazi(ogr, '#dz-cip')); await ogr.screenshot({ path: '/tmp/da-deneme/resim/zil-cip.png' });
-  await git(tel, 'satranc.html', 2500); bek(/^Teneffüs 00:/.test(await yazi(tel, '#dz-kart')), 'teneffüste açılan sayfada süre görünüyor'); bek((await durum(tel)).say === 0, 'sayfa değişince ikinci kez çalmıyor');
+  await git(tel, 'satranc.html', 2500); bek(/^Teneffüs 00:/.test(await yazi(tel, '#dz-kart')), 'teneffüste açılan sayfada süre görünüyor'); bek((await durum(tel)).say === 0, 'sayfa değişince ikinci kez çalmıyor'); await tel.mouse.click(5, 5);
   // Saat sayfa açıkken 20 dakika ileri alındı
   await ogt.evaluate(() => { window.__kay += 20 * 60000; }); await kala(35);
   const d2 = await durum(ogt); bek(Math.abs(d2.fark - (3 * 3600000 - 20 * 60000)) < 3000 && d2.say === 1, 'sayfa açıkken bozulan saat düzeltildi, yanlış zil çalmadı', [d2.fark, d2.say]);
@@ -83,13 +85,14 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
   bek((await durum(ogt)).say === 2, 'ders zili öğretmende çaldı');
   // Öğretmen bugün için susturur; telefondaki öğrencinin oturumu biter (kendi çıkmadı): zil sürer
   await ogt.click('#dz-kart [data-dz=kapat]'); await ogt.click('#dz-tahta'); await ogt.check('[data-dz-sus]'); await ogt.click('#dz-tahta');
-  await q(`delete from ogrenci_oturumlari where anahtar='jeton2'`);
+  await tel.evaluate(() => localStorage.setItem('deneme_bitti', '1')); await q(`delete from ogrenci_oturumlari where anahtar='jeton2'`);
+  await tel.evaluate(() => { localStorage.removeItem('da_ogr_token'); location.href = 'portfolyo.html?sure=1'; }); await tel.waitForTimeout(3500); bek(/PIN|sınıf kodu|Kurum/i.test(await yazi(tel, 'main')), 'oturumu biten öğrenci giriş ekranında'); console.log('bağlantıyla geçilen sayfada ses izni', (await durum(tel) || {}).acildi); await tel.mouse.click(5, 5);
   await kala(123.5); const son = [await yazi(ogr, '#dz-kart'), await yazi(ogt, '#dz-kart'), await yazi(tel, '#dz-kart')];
   bek(son.every(y => /^Teneffüs 04:5\d 5 dakika/.test(y)), 'ders sonunda sıradaki derse kadar beş dakika', son);
-  bek((await durum(ogt)).say === 2 && (await durum(tel)).say >= 1, 'susturulan bilgisayarda ses yok, oturumu biten öğrencide var', [(await durum(ogt)).say, (await durum(tel)).say]);
+  bek((await durum(ogt)).say === 2 && (await durum(tel)).say === 1, 'susturulan bilgisayarda ses yok, oturumu biten öğrencide var', [(await durum(ogt)).say, (await durum(tel)).say]);
   // Kendi çıkan öğrencinin bilgisayarında zil kalmaz
-  await ogr2.close(); await ogr.evaluate(() => { daYanCikis('ogrenci'); }); await ogr.waitForTimeout(3000);
-  bek(await ogr.evaluate(() => { localStorage.removeItem('da_ogr_token'); return !localStorage.getItem('da_dzil'); }), 'çıkış yapınca bilinen ziller silindi');
+  await ogr2.close(); await ogr.evaluate(() => { localStorage.setItem('deneme_bitti', '1'); daYanCikis('ogrenci'); }); await ogr.waitForTimeout(3000);
+  bek(await ogr.evaluate(() => { return !localStorage.getItem('da_dzil'); }), 'çıkış yapınca bilinen ziller silindi');
   for (const p of [ogt, ogr, tel, kilitli]) await p.context().close();
   console.log(`\n${n} denetim, ${kusur.length} kusur`); kusur.forEach(k => console.log('KALDI ' + k)); if (kusur.length) process.exitCode = 1;
 };
