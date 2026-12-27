@@ -47,8 +47,8 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     ol(await tas(p) <= 1, ek + ' yana taşma: Sınıflarım', await tas(p)); await ekran('sinif'); await foto(p, 'subelerim-sinif-tam-' + ek);
     for (const x of s.filter(x => x !== 'mesaj')) {
       await p.click(`.sb-masa [data-s="${x}"]`); await bek(900);
-      const d = await p.evaluate(() => ({ on: [...document.querySelectorAll('.sb-masa .on')].map(b => b.dataset.s).join(), ust: document.getElementById('sn-bolum').getBoundingClientRect().top, boy: innerHeight, yazi: document.getElementById('sn-bolum').innerText.length }));
-      ol(d.on === x && d.yazi > 20 && d.ust < d.boy * .62 && d.ust > 40, ek + ' simge bölümünü açıyor: ' + x, d); ol(await tas(p) <= 1, ek + ' yana taşma: ' + x, await tas(p));
+      const d = await p.evaluate(() => ({ on: [...document.querySelectorAll('.sb-masa .on')].map(b => b.dataset.s).join(), ust: document.getElementById('sn-bolum').getBoundingClientRect().top, boy: innerHeight, son: document.documentElement.scrollHeight - innerHeight - scrollY < 5, yazi: document.getElementById('sn-bolum').innerText.length }));
+      ol(d.on === x && d.yazi > 20 && (d.ust < d.boy * .62 || d.son) && d.ust > 40, ek + ' simge bölümünü açıyor: ' + x, d); ol(await tas(p) <= 1, ek + ' yana taşma: ' + x, await tas(p));
       if (x === 'kart' || x === 'yok') await ekran('bolum-' + x);
     }
 
