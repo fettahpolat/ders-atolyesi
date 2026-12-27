@@ -1861,7 +1861,7 @@
         }
       } else if (a === 'cikis') {
         var tok = S.token;
-        oturumuTemizle();
+        oturumuTemizle(); try { localStorage.removeItem('da_dzil'); } catch (e) {} // zil de sussun (6.65)
         S.dogrulanmis = null; S.secOgrId = ''; S.hata = ''; S.mesaj = ''; S.gosterSc = false; S.gosterTk = false;
         if (tok) rpc('ogr_cikis', { p_token: tok }).catch(function () {});
         kurumlarıGetir().then(ciz);
