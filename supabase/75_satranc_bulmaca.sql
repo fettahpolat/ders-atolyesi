@@ -1,4 +1,4 @@
--- 74 · Satranç bulmacaları: öğrencinin çözdükleri (docs/MIMARI.md 6.44.1). İki kez çalıştırılabilir, var olan hiçbir kayda dokunmaz.
+-- 75 · Satranç bulmacaları: öğrencinin çözdükleri (docs/MIMARI.md 6.44.1). İki kez çalıştırılabilir, var olan hiçbir kayda dokunmaz.
 -- Bulmacalar ve doğru hamleler js/satranc-bulmaca-veri.js içindedir; burada yalnız hangi öğrencinin hangisini çözdüğü durur.
 -- Not değildir, öğrenciler arasında sıralama yapılmaz. Tabloya doğrudan erişim yok; her şey iki işlevden geçer.
 

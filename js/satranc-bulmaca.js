@@ -2,7 +2,7 @@
    Öğrencinin tek başına çözdüğü 8 basamak. Bulmacalar js/satranc-bulmaca-veri.js içindedir (kaynak/satranc/ üretir ve denetler).
    daSatrancBulmaca(k) → satranç sayfasının (js/satranc.js) bulmaca bölümü. k: {S, hx, ciz, rpc, tahta, cagri}
    - Kural bilgisi daSatranc'tadır; doğru hamle tektir. Mat bulmacasının son adımında mat eden her hamle doğru sayılır.
-   - Kayıt: öğrencide sunucuda (ogr_satranc_bulmaca, SQL 74), öteki herkeste bu tarayıcıda. SQL 74 yoksa ya da internet kesikse
+   - Kayıt: öğrencide sunucuda (ogr_satranc_bulmaca, SQL 75), öteki herkeste bu tarayıcıda. SQL 75 yoksa ya da internet kesikse
      öğrencinin çözdüğü bu tarayıcıda bekler, sonraki açılışta gönderilir. Not değildir, sıralama yoktur. */
 var DA_BULMACA_BASAMAK = [
   { k: 'al', ad: 'Bedava taşı al', ne: 'Rakip bir taşını korumayı unutmuş. Bul ve al.' },

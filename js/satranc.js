@@ -1,4 +1,4 @@
-/* Ders Atölyesi · Satranç (satranc.html, SQL 49, 62 ve 74, docs/MIMARI.md 6.44)
+/* Ders Atölyesi · Satranç (satranc.html, SQL 49, 62 ve 75, docs/MIMARI.md 6.44)
    - Öğrenci (da_ogr_token): sınıf arkadaşını çağırır, iki ekranda canlı oynar. Hamleyi sunucu denetler (ogr_satranc_hamle).
    - Öğretmen (62): kendi şubesinde o an sitede olan öğrencisini çağırır, iki ekranda karşılıklı oynar (ogt_satranc_salon, _davet, _hamle…).
    - Personel: gördüğü şubelerin oyunlarını izler (ogt_satranc, ogt_satranc_bak).

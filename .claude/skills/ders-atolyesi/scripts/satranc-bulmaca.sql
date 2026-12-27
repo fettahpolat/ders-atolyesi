@@ -1,4 +1,4 @@
--- Satranç bulmacası kaydı (74, MIMARI 6.44.1). Önce kur.sh. Her şey geri alınır:  psql -X -h /tmp -p 5499 -U postgres -d deneme -f satranc-bulmaca.sql
+-- Satranç bulmacası kaydı (75, MIMARI 6.44.1). Önce kur.sh. Her şey geri alınır:  psql -X -h /tmp -p 5499 -U postgres -d deneme -f satranc-bulmaca.sql
 -- 03 öğretmen, 08 zümre başkanı, 04 başka kurumun öğretmeni
 \set ON_ERROR_STOP 1
 begin;
