@@ -9,6 +9,8 @@ if [ "${1:-}" = kapat ]; then supabase stop --no-backup --workdir "$D" >/dev/nul
 [ ! -e "$D" ] || { echo "Eski kopya duruyor. Önce: bash $0 kapat"; exit 1; }
 umask 077; mkdir -p "$D"; cd "$D"
 supabase init --workdir "$D" >/dev/null </dev/null
+# Varsayılan 543xx kapıları, makinenin geçici bağlantılara dağıttığı aralıktadır (32768 üstü); biri kapılmışsa kopya başlamaz. 243xx o aralığın dışındadır.
+sed -i -E 's/\b543([23][0-9])\b/243\1/g' "$D/supabase/config.toml"
 cp -r "$KOK/supabase/functions" "$D/supabase/"
 printf '\n[functions.mufredat-dosya]\nverify_jwt = false\n' >> "$D/supabase/config.toml"
 supabase start --workdir "$D" -x studio,imgproxy,mailpit,logflare,vector,supavisor,postgres-meta >"$D/log" 2>&1 || { echo "HATA: kopya başlamadı"; grep -iE 'error|fail' "$D/log" | head -5; exit 1; }
