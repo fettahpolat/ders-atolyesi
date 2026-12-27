@@ -53,6 +53,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Deneme düzeneği
 
+- **PolatCraft'ta oyun saati** kare başına en çok 0,05 sn ilerler; yavaş çizen bilgisayarda gerçek saatten geri kalır. Yaratığın davranışını beklerken 8 sn değil 30 sn ver.
 - **Cloudflare kuryesi** (6.73) `miniflare@4` ile denenir; 5. sürümün ayar biçimi başkadır. `dispatchFetch` gövdeye `content-length` koymaz, tarayıcı da garanti etmez: parçanın boyu adresle (`n`) gider.
 - Liste dönen işlevler (`returns setof/table`) tarayıcıya dizi gitmeli; `tarayici.js` bunu `proretset` ile anlar.
 - `tarayici.js` her sayfa açılışında `da_rol`'ü yeniden yazar; rol değişimi denenecekse değeri `sessionStorage`'da sakla.
