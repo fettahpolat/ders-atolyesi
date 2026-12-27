@@ -134,15 +134,26 @@
         setTimeout(video, 60);
       } catch (e) { cer.src = u; }
     }
-    /* Öğretmen videoyu oynatınca öğrencide de sessiz oynar (ses tahtadan gelir) */
+    /* Öğretmen videoyu oynatınca öğrencide de sessiz oynar (ses tahtadan gelir) ve ders ekranını kaplar.
+       Durdurunca kare büyük kalır; video bitince ya da sayfa değişince slayt geri gelir. */
     function video() {
-      if (!D || !cer) return; var v; try { v = cer.contentDocument.querySelector('.slide.on video'); } catch (e) {} if (!v) return;
+      if (!D || !cer) return; var b, v; try { b = cer.contentDocument; v = b.querySelector('.slide.on video'); } catch (e) {} if (!b) return;
+      if (!v) return kapla(b, null);
+      if (!v.dataset.cnl) { v.dataset.cnl = '1'; ['loadedmetadata', 'ended', 'error'].forEach(function (x) { v.addEventListener(x, video); }); }
       v.muted = true; var x = D.video;
-      if (!x) { if (!v.paused) v.pause(); return; }
-      var sn = x.sn + (x.oynar ? (Date.now() - geldi) / 1000 : 0);
-      if (v.duration && sn > v.duration) { v.pause(); return; }
-      if (Math.abs(v.currentTime - sn) > 1.2) v.currentTime = sn;
+      if (!x) { if (!v.paused) v.pause(); return kapla(b, null); }
+      var sn = x.sn + (x.oynar ? (Date.now() - geldi) / 1000 : 0), sure = v.duration || 0, uzak = Math.abs(v.currentTime - sn) > 1.2;
+      if (sure && (sn > sure - 0.3 || (v.ended && !uzak))) { if (!v.paused) v.pause(); return kapla(b, null); }
+      kapla(b, sure && !v.error ? v : null); // video henüz inmediyse kara ekran yerine slayt durur
+      if (uzak) v.currentTime = sn;
       if (x.oynar && v.paused) { var p = v.play(); if (p) p.catch(function () {}); } else if (!x.oynar && !v.paused) v.pause();
+    }
+    /* Tarayıcının kendi video tam ekranı öğrencinin dokunuşunu ister ve "ayrıldı" saydırır; video bu yüzden çerçevenin içinde büyütülür */
+    function kapla(b, v) {
+      kat.classList.toggle('video', !!v);
+      var es = b.querySelector('.cnl-tam'); if (es === v) return;
+      if (es) { es.classList.remove('cnl-tam'); es.controls = true; }
+      if (v) { v.classList.add('cnl-tam'); v.controls = false; } else cer.contentWindow.dispatchEvent(new Event('resize')); // slayt videosuyla yeniden sığdırılır (daSigdir)
     }
     function bitir(m) {
       if (!D) return; D = null; katildi = false; sonDurum = '';
