@@ -189,6 +189,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/saha-motor.js`, `js/saha.js`, `css/saha.css` | Görev Sahası (`gorev-sahasi.html`): robot, saha ve puan motoru `daSaha` (ekransız, Node'da da çalışır); ekran, bloklar, maç, düzen (6.56) |
 | `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, `css/orman.css` | Yağmur Ormanı (`yagmur-ormani.html`): dört rollü saha motoru `daOrman`, Python benzeri dil `daOrmanDil` (ikisi de Node'da çalışır); ekran ve bloklar; başvuru ve hazırlık rehberi (6.59) |
 | `js/tuval-motor.js`, `js/tuval-proje.js`, `js/tuval.js`, `css/tuval.css` | Kod Tuvali (`kod-tuvali.html`): sanal parçalar ve aynı anda çalışan programlar `daTuval`, blok kaydından ağaca çeviri ve 12 proje `daTuvalProje` (ikisi de Node'da çalışır); ekran ve bloklar (6.62) |
+| `js/hafta-konu.js`, `js/hafta-dizin.js` | Haftanın görevi (6.64): öğrencinin bu haftaki konusu `daHaftaKonum()` (oyunların ortak parçası), derslerin haftalık başlıkları `DA_HAFTA` (`kaynak/hafta_dizin.py` üretir) |
 | `js/ekran-motor.js`, `js/ekran.js`, `css/ekran.css` | Bilgisayarda yapılan etkinlikler (`ekran.html`, 6.61): 16 görev türünün denetimi `EkranMotor` (ekransız, Node'da da çalışır); çizim, dokunma, sürükleme, kayıt |
 | `kaynak/etkinlik/atolye.py`, `atolye_mufredat.py`, `atolye_uret.py`, `atolye_sablon.sql`, `dizin.py` | İşlem ve Algoritma Atölyesi'nin etkinlikleri, 32 oturumun metni ve üretici: `js/etkinlik/atolye.json`, `js/etkinlik-dizin.js`, `assets/etkinlik/simge.webp`, `supabase/68_…sql` |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
@@ -196,6 +197,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/pc-dunya.js` | PolatCraft'ın blok tablosu, beş dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
 | `js/pc-motor.js` | PolatCraft'ın WebGL çizimi, dokuları (kodla çizilir), karakterleri ve hayvanları (6.58) |
 | `js/pc-macera.js` | PolatCraft'ın tarla, düzenek, taşıt, hayvan, hava ve macera işleri; kurallar `PCKural` (6.58.2) |
+| `js/pc-gorev.js` | PolatCraft'ta haftanın görevi: 38 görev ve denetimleri `PCGorevK`, oyundaki kutu ve liste `PCGorev` (6.58.3) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
@@ -2707,7 +2709,8 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 Çizimler, adlar ve kurallar yine bizimdir; başka oyundan doku, ses, karakter ya da metin alınmaz.
 
 - **`js/pc-macera.js`** iki parçadır: `PCKural` (tarif, düşen eşya, düzenek hesabı, hava, alışveriş; sayfasız, Node'da denenir) ve `PCMacera(A)` (oyuna bağlanan işler).
-  Sunucuya **yeni istek yoktur**: blok değişikliği eski eşleşmeyle gider; taşıt ve evcil hayvan `p_yol`'un ilk örneğine eklenen iki sayıdır (`durumYaz`, havai fişek).
+  Sunucuya **yeni istek yoktur**: blok değişikliği eski eşleşmeyle gider; taşıt ve evcil hayvan `p_yol`'un ilk örneğine eklenen iki sayıdır (`durumYaz`, havai fişek). Havai fişek
+  2,6 saniye yinelenir, alan bir kez oynatır; yoksa iki eş arasında kaybolabiliyordu.
 - **Bloklar 212-249**: tarla, üç ekin (üçer boy), fidan, ray, kablo, kol, düğme, basma levhası, düzenek lambası, VE, DEĞİL, fişek kutusu, asansör, iki tablo, kamp ateşi, çalışma masası.
   **250-254 boş, 255 kullanılamaz** (doğal hal). Yer azaldı: yeni blok gerçekten gerekliyse eklenir. Dünya üretimi değişmedi (`polatcraft-kural.js` özetle denetler).
 - **Tarla**: çapa toprağı tarla yapar, tohum ekilir, sulama kabı her seferinde bir boy büyütür (saat tutulmaz, sunucu işi yok). Olgun ekin sağ tıkla toplanır, başa döner. Fidan sulanınca ağaç olur.
@@ -2724,6 +2727,21 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 - **Köylüler**: tohumdaki yapıların önünde durur (`yapiYeri`), altı meslek; macerada alışveriş, serbestte selam. **Olta**, **havai fişek**, **asansör**, **24 başarı** (yalnız kendisi görür, sıralama yok).
 - **Deneme**: `scripts/polatcraft-kural.js` (Node, 1300'den çok denetim), `scripts/polatcraft.sql` (78), `scripts/polatcraft-macera.js` (tek başına 36 adım), `scripts/polatcraft.js` (iki ekranda düzenek, at, kedi, fişek).
 - **Denenmedi**: eski HP, akıllı tahta, gerçek telefon ve tablet, belediye ağı, ses, canlı gerçek sınıf, kalabalıkta düzenek.
+
+#### 6.58.3 Haftanın görevi (`js/pc-gorev.js`, 2026-12-26)
+
+İstek (Fettah): "serbest mod olsa işte normal bide ilgili hafta konusu olacak şekilde görevli adım adım". **Durum: canlıda** (Fettah "Görevleri canlıya al", 2026-12-27). SQL yok.
+
+- **Serbest oyun değişmedi.** Görev istenince başlar, istenince bırakılır; kaldığı adımdan sürer. Not, süre, sıralama yok; ilerleme tarayıcıda (`da_pc_grv_<anahtar>`, çantayla aynı anahtar), öğretmen görmez.
+- **38 görev, 178 adım** (`PCGorevK.G`). Her görevde `konu: [[ders kodu, oturum no, …]]`: 6 dersin 188 haftasından 111'i bağlı. Siber zorbalık, sunum hazırlama gibi oyuna uymayan haftaya
+  **zorlama görev yazılmaz**; o hafta liste "uygun görev yok, serbest oyna" der. Yeni görev: `G`'ye ekle, `scripts/polatcraft-gorev.js`'teki `COZ`'e çözümünü yaz (çözümü olmayan görev denemeden geçmez).
+- **Adım** ya bir denetimdir (`f(c)` → [yapılan, gereken]), ya kısa bir soru (yanlışta ceza yok, yeniden seçilir), ya da "Anlattım" düğmesi.
+  Denetim yalnız öğrencinin **görev sırasında kendi koyduğu** bloklara bakar (en çok 600); arkadaşınınki sayılmaz. Şekil dört yöne ve aynasına, "esnek" ise engebeye de uyar.
+  Olaylar (kol açıldı, lamba yandı, ekin toplandı…) blok değişikliğinden çıkar (`olaylar`), taşıt ve asansör yoldan sayılır.
+- **Hangi hafta**: öğrencide `daHaftaKonum()` (6.64, `js/hafta-konu.js`); dünyaya ilk girişte haftanın görevi en üstte açılır, giriş sayfasında da yazar. Öğretmen ve girişsiz kişi dersi ve haftayı listeden seçer (`js/hafta-dizin.js`).
+- **Tuş**: G görev listesi ya da soru, H ipucu. Görev serbest biçimde yapılır; macera seçilirse görev bekler. Başlayınca gerekenler çubuğa gelir, bitince eski çubuk döner.
+- **Deneme**: `scripts/polatcraft-gorev.js` (Node: her görev gerçek düzenek hesabıyla baştan sona çözülür, çözülmeden bitmediği de bakılır), `scripts/polatcraft-gorev-ekran.js` (gerçek ekran).
+- **Denenmedi**: gerçek öğrenciyle anlaşılırlık ve süre, akıllı tahta, eski HP.
 
 ### 6.59 Yağmur Ormanı: dört rollü takım, yapay zekâ seti ve rehber (`yagmur-ormani.html`, `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, 2026-12-26)
 
@@ -2813,6 +2831,13 @@ Fettah'ın isteği: şube ekleme ve silmeyi öğretmen yapabilsin, onayı zümre
   silebiliyordu (ekranda düğmesi yoktu). 70 bu izni kaldırır. Boş şubeyi yetkilinin kalıcı silmesi (`kurum_sube_sil`, 17) sürer.
 - **Deneme**: `scripts/sube-istek.sql` (67 izin ve kural denetimi, geri alınır), `scripts/sube-istek.js` (öğretmen, başkan, öğrenci ekranda; `duman.js` ve `gercek.js`).
 
+### 6.64 Haftanın görevi: oyunda dersin konusuna uygun adım adım görev (`js/hafta-konu.js`, `js/hafta-dizin.js`, 2026-12-26)
+
+Fettah: "ilgili haftanın konusu ile ilgili görev verilse, serbest mod da olsa". İki oyunda istedi: PolatCraft 6.58.3'te, Kod Tuvali'ninki ayrı PR'da (#71) onay bekliyor. Serbest mod hiçbir yerde kalkmaz.
+
+- **Konuyu bulmak** (`daHaftaKonum()`, ortak parça): `{ders, dersAd, no, kod, baslik, tatil, eski}` ya da `null`. Yalnız portfolyonun yazdığı `da_ogr_ozet.hafta`'yı (6.38) ya da öğretmenin açtığı öğrenci görünümünü okur, **sunucuya gitmez**; oyunu açmak öğrenciyi "bugün girdi" yapmaz. Özet geçen haftadansa `eski: true` gelir, ekran "Portfolyom'u bir kez aç" der. `js/site.js`'ten sonra yüklenir, başka şeye bağlı değildir. Yeni oyun: betiği ekle, `ders` ve `no` ile kendi görev tablona bak.
+- **Başlık listesi** (`DA_HAFTA`): `[{kod, ad, h: [oturum başlıkları]}]`; katalog ve `kaynak/etkinlik/` müfredatından üretilir. Oturum adı ya da sırası değişince `python3 kaynak/hafta_dizin.py` çalıştır ve oyunların hafta tablosunu gözden geçir.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -2841,7 +2866,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 8. Açık işler
 
 - PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) da
-  canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
+  canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Haftanın görevi (6.58.3) canlıda. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
 
 - Görev Sahası (6.56): öğrencinin puanını öğretmene gösterme (SQL gerekir), kalan 7 görev, yapay zekâ setiyle yapılan yeni sürüm, gerçek akıllı tahtada ve gerçek robotla karşılaştırma yapılmadı.
 - Oyun atölyesi (38, 6.27): canlıda. Sonraki adaylar: kelime
@@ -2925,6 +2950,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-26** · PolatCraft'ta haftanın konusuna uygun adım adım görevler: 38 görev, serbest oyun yanında (Fettah'ın isteği; 6.58.3, `js/pc-gorev.js`, SQL yok; 2026-12-27'de canlıda).
 - **2026-12-26** · Öğretmen Derslerim'den şube açma ve silme isteği gönderir, zümre başkanı panelden onaylar ya da reddeder; silinen şube arşive kalkar, öğrenci kayıtları durur, geri alınabilir. Öğretmenin tabloya doğrudan ekleme ve silme izni kapandı (Fettah'ın isteği; 6.63, `supabase/70_sube_istekleri.sql`; canlıda).
 - **2026-12-26** · Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştıran serbest tuval, 12 proje, resmî Coding Canvas bağlantısı (Fettah'ın isteği; 6.62, SQL yok).
 - **2026-12-26** · İşlem ve Algoritma Atölyesi (2. ve 3. sınıf): 32 oturum ve bilgisayarda yapılan 64 etkinlik, tahta sunumu, öğretmen tablosu (Fettah'ın isteği; 6.61, `supabase/68_islem_algoritma_atolyesi.sql`, canlıda; ders taslak durur, yayına Fettah alır).
