@@ -166,7 +166,7 @@ function PCMacera(A) {
   X.ver = function (b, n, sessiz) { if (!X.acik) return; MC.e[b] = Math.min(999, (MC.e[b] || 0) + n); MC.t[b] = 1; if (b === 328) basari('maden'); if (MC.c.indexOf(b) < 0) { var i = MC.c.findIndex(function (x) { return !x || !MC.e[x]; }); if (i >= 0) MC.c[i] = b; } sakla(); A.cubukCiz(); if (!sessiz) haber('+' + n + ' ' + PC.nes(b).ad, 1.4); };
   X.liste = function () { return Object.keys(MC.e).map(Number).filter(function (n) { return PC.nes(n); }); };
   function hedef() { for (var i = 0; i < K.HEDEF.length; i++) if (!K.HEDEF[i][0].some(function (n) { return MC.t[n]; })) return K.HEDEF[i][1]; return ''; }
-  X.hedef = function () { return X.acik ? hedef() : ''; };
+  X.hedef = function () { var h = X.acik ? hedef() : ''; return /ağacın gövdesine/.test(h) && O.dunya === PC.KASABA && PC.arsaNo(Math.floor(P.x), Math.floor(P.z)) ? 'Yoldan kasabanın dışına çık, bir ağacın gövdesine basılı tut.' : h; };
 
   /* ---------- kırılan bloktan düşen eşya yere dökülür, yanına gidince çantaya girer (js/pc-yasam.js) */
   X.eskit = function (n, k) { // aletin ömrü azalır; bitince kırılır
