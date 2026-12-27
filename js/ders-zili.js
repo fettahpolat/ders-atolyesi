@@ -57,7 +57,7 @@
   }
   function dinlen() { setTimeout(function () { if (AC && !calan && AC.state === 'running' && dokunuldu()) AC.suspend().catch(function () {}); }, 1500); } // boşta işlemci harcamasın
   function dokunuldu() { return navigator.userActivation ? navigator.userActivation.hasBeenActive : acildi; }
-  function dokun() { if (acildi) return; var c = hazirla(); if (c && c.state !== 'running') c.resume().catch(function () {}); }
+  function dokun() { if (acildi || !D.olay.length) return; var c = hazirla(); if (c && c.state !== 'running') c.resume().catch(function () {}); }
   ['pointerdown', 'keydown', 'touchend'].forEach(function (o) { document.addEventListener(o, dokun, true); });
 
   /* Kendi müziği: yalnız bu tarayıcıda durur (IndexedDB), siteye yüklenmez */
@@ -181,6 +181,7 @@
   }
   /* Birkaç sekme açıksa yalnız biri çalar: önce görünen ve sesi açık olan. Haber kartı görünen her sekmede çıkar. */
   function cagir(e) {
+    if (!e.bitis && +oku(SON) >= e.t && simdi() - e.t > 4000) return; // zilden sonra açılan sayfada "Ders başladı" yeniden çıkmasın
     D.demo = null; D.kart = e; D.kartT = simdi(); if (document.pointerLockElement) document.exitPointerLock(); ciz();
     var bekle = !acildi ? 1500 : document.hidden ? 200 : 0;
     setTimeout(function () {
@@ -210,7 +211,7 @@
       if (e.tur === 'cikis' && e.bitis ? e.bitis <= n : n - D.kartT > 15000 && !calan) e = D.kart = null;
     }
     if (!e && t && kapali !== String(t.t)) e = t; // teneffüste yeni sayfa açıldı
-    if (e && !D.demo && e.bitis && kapali === String(e.t)) e = null;
+    if (e && !D.demo && kapali === String(e.t)) e = null;
     /* kart */
     var anahtar = [e && e.t, e && e.tur, !!calan, t && t.t, acildi, susuk(), D.olay.length].join('|');
     if (anahtar !== cizili) {
@@ -255,12 +256,12 @@
       '<label class="dz-an"><input type="checkbox" data-dz-sus' + (susuk() ? ' checked' : '') + '> <span>Bugün bu bilgisayarda sustur</span></label><div class="dz-dug2"><button type="button" class="btn" data-dz="demo">Zili dene</button> <a class="btn" href="' + daKok() + 'program.html#zil" target="_blank" rel="noopener">Zil ayarları</a></div>';
   }
   function turAd(x) { return x.tur === 'giris' ? 'ders başlıyor' : x.bitis ? 'teneffüs (' + Math.round((x.bitis - x.t) / 60000) + ' dk)' : 'ders bitiyor'; }
-  function demo() { var n = simdi(), a = (D.veri && D.veri.ayar) || {}; D.demo = { t: n, tur: 'cikis', bitis: n + 300000 }; cizili = ''; kur(); ciz(); return cal(a.cikis, a.seviye, a.soyle ? 'Teneffüs' : ''); }
+  function demo(tur) { var n = simdi(), a = (D.veri && D.veri.ayar) || {}, g = tur === 'giris'; D.demo = { t: n, tur: g ? 'giris' : 'cikis', bitis: n + (g ? 12000 : 300000) }; cizili = ''; kur(); ciz(); return cal(g ? a.giris : a.cikis, a.seviye, a.soyle && !g ? 'Teneffüs' : ''); }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-dz]'); if (!b) return;
     var is = b.dataset.dz;
     if (is === 'sus') sus();
-    else if (is === 'kapat') { sus(); var t = D.demo ? null : D.kart || ara(); if (t && t.bitis) yaz(KAPAT, String(t.t)); D.kart = D.demo = null; cizili = ''; ciz(); }
+    else if (is === 'kapat') { sus(); var t = D.demo ? null : D.kart || ara(); if (t) yaz(KAPAT, String(t.t)); D.kart = D.demo = null; cizili = ''; ciz(); }
     else if (is === 'ac') { yaz(KAPAT, null); cizili = ''; ciz(); }
     else if (is === 'dokun') dokun();
     else if (is === 'panel') panel();
@@ -374,6 +375,6 @@
     });
   }
 
-  window.daDersZili = { basla: function () { bak(); setInterval(bak, 5000); }, ayar: ayarAc, olaylar: olaylar, SES: SES, dene: demo,
+  window.daDersZili = { basla: function () { bak(); setInterval(bak, 5000); }, ayar: ayarAc, olaylar: olaylar, SES: SES, dene: demo, cal: cal, sus: sus,
     durum: function () { return { kim: D.kim && D.kim.tip, olay: D.olay, say: D.say, acildi: acildi, calan: !!calan, fark: D.fark, yok: D.yok }; } };
 })();

@@ -51,6 +51,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Storage, sunucu işlevleri ve tabloya doğrudan yazma yerelde denenmez. Bunu PR'da yaz.
 - **Realtime** `REALTIME=1` ile gerçek sunucudan denenir. Düzenekteki sahte personel anahtarını Realtime reddeder; kanal oturumsuz ayrı istemciyle açılırsa (`js/canli.js` `kanalAc`) çalışır.
 - Aynı yerel veritabanını kullanan iki deneme aynı anda koşarsa birbirini bozar (şube, ders satırı). Veriyi paylaşanları sırayla çalıştır.
+- Playwright'ın `evaluate`'i tarayıcıda kullanıcı dokunması sayılır: ses izni gibi "dokunulmadı" durumu ancak `console` ile okunur (`scripts/ders-zili-tarayici.js`). `SES_IZNI=1` gerçek Chrome kuralını açar.
 - Tarayıcı denemesinde `document.hasFocus()` hep doğrudur; "başka pencereye geçti" durumu `hasFocus` ezilip `blur` gönderilerek denenir. `sendBeacon` ezilip yazdığı okunur.
 
 - Yerel sınıf programı (`yerel/`, 6.51) Windows sürümü burada Wine ile denenebilir: `apt-get install wine wine64`, sonra

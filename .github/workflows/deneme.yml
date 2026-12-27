@@ -177,10 +177,6 @@ jobs:
       - name: Zili öğretmende ve öğrencide çaldır
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SES_IZNI=1 SURE=600000 node "$DUZENEK/tarayici.js" "$DUZENEK/ders-zili-tarayici.js"
 
-      - name: GEÇİCİ görüntüleri günlüğe yaz
-        if: always()
-        run: cd /tmp/da-deneme/resim && tar cf - . | base64 -w 6000 | sed 's/^/Z @@/'
-
       - name: Ekran görüntülerini sakla
         if: always()
         uses: actions/upload-artifact@v4
