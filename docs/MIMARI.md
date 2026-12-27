@@ -63,6 +63,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ayarlar.js` | Supabase URL ve herkese açık anahtar (build üretir) |
 | `js/site.js` | Ortak: Supabase bağlantısı, oturum, yetki yardımcıları, "Bu haftam" |
 | `js/hesap.js` | Giriş/kayıt ekranı ve panel (sekmeler, onaylar, yetki atama) |
+| `js/sertifika.js` | Konu ve ders sertifikasının çizimi, yoklamadan hak, yazdırma; ekranı `js/sinif.js` çizer (6.71) |
 | `js/yakin-tatil.js` | Panelde kaçıncı hafta ve yaklaşan tatillerin hesabı; ekranı `js/hesap.js` çizer (6.67) |
 | `js/mesaj.js` | Öğrenci mesajları sayfası (`mesajlar.html`): şube → öğrenci → sohbet (6.7); "Şubeye toplu mesaj" (6.14) |
 | `js/istek.js` | İstek ve öneri sayfası (`istek.html`): personel ve öğrenci gönderir, oneri_yonet yanıtlar (6.14) |
@@ -3053,6 +3054,21 @@ Fettah'ın isteği: adresi bilen herkes ders sayfasını girişsiz açamasın. S
   Bedeli: yayın yeri değişir, yerel sınıf programının güncellemesi (açık depodan indirir) ve otomatik denemeler (gizli depoda dakika sınırı) yeniden kurulur; bugüne kadar indirilmiş kopyalar geri alınamaz.
 - **Deneme**: `scripts/ders-kapisi.js` (ayrı `kapi` işi: bütün ders sayfaları girişsiz, her rolde örnekler, internetsiz, geçersiz giriş, yerel sınıf, onaysız hesap); `gercek.js` gerçek girişle dönüşü ve canlı derste öğrencinin çerçevede tahtayı gördüğünü (6.47) dener.
 
+### 6.71 Sertifikalar (`js/sertifika.js`, `js/sinif.js` `bolumSert`, 2026-12-27)
+
+Fettah'ın görevi: her ders ve her konu için öğrenciye sertifika, yoklamada derse gelenlere toplu, yazdırılabilir. SQL yok, yeni kayıt yok.
+
+- **Yeri**: Sınıflarım › Tüm işlemler › Sertifikalar (`sinif.html?sube=ID&sekme=sert`; izin `yoklama_al` ya da `sinif_yonet`). Yoklaması kayıtlı konunun
+  altında da "Sertifikaları hazırla" düğmesi çıkar (`sertDugme`).
+- **Konu sertifikası**: seçilen oturumun bu şubedeki yoklamasında **var** ya da **geç** olan öğrenci alır; yok ve izinli almaz, elle de seçilemez (önce yoklama
+  düzeltilir). Aynı oturum iki kez işlendiyse birine gelmek yeter. Üstündeki tarih öğrencinin geldiği dersin tarihidir. Yoklaması olmayan konuda uyarı çıkar.
+- **Ders sertifikası**: şubenin bütün yoklamalarına göre katılım oranı seçilen sınırı (hazır %70) geçen öğrenci alır; tarih bugündür. Her konunun yoklaması
+  yoksa "ders henüz bitmemiş" uyarısı çıkar, yazdırmayı engellemez.
+- **Çizim**: tek SVG (`daSertifika.svg`), önizleme ile baskı aynıdır. Logo, öğrencinin adı, ders, konu, tarih, öğretmenin adı ve imza çizgisi yazar; kurum ve belediye adı
+  yazmaz (6.23'teki kural). Uzun ad küçülür, uzun konu satırlara bölünür.
+- **Baskı**: `kartYazdir` ile aynı yol: `#sert-baski` gövdenin sonuna konur, `body.sert-bas` kalanını gizler. Sayfada 1 (A4 yatay) ya da 2 (A4 dikey, ortadan kesilir).
+- **Deneme**: `scripts/sertifika-ekran.js` (hak, uyarılar, gerçek baskının sayfa sayısı, masaüstü ve telefon; her PR'da `deneme` işinde).
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3166,6 +3182,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-27** · Öğretmen, yoklamada derse gelenlere konu sertifikasını, katılımı yetenlere ders sertifikasını toplu ya da tek tek yazdırır (Fettah'ın görevi; 6.71, `js/sertifika.js`, SQL yok; canlıda değil).
 - **2026-12-27** · Ders sayfaları (konu, tahta, öğrenci adımları, atölye, ek etkinlik ve ders araçları) yalnız girişle açılır; giriş yapan açtığı sayfaya döner; oyunlar ve ortak araçlar girişsiz kalır (Fettah'ın isteği; 6.69, SQL yok).
 - **2026-12-27** · PolatCraft'ta iskelet ok atar, şişip patlayan patpat geldi, açlık on elmayla görünür (Fettah'ın isteği; 6.58.4, SQL yok; canlıda).
 - **2026-12-27** · PolatCraft'a can, kırma süresi, malzeme toplama, sınırlı blok, gece yaratıkları, yastık savaşı, Çarşı Kasabası, ev arsası, buluşma çağrısı, eğilme, tuş seçme ve sade giriş sayfası (Fettah'ın isteği; 6.58.4, `supabase/74_polatcraft_carsi.sql`; canlıda).

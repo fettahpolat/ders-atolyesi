@@ -1,0 +1,87 @@
+/* Ders Atölyesi · Sertifikalar (6.71): konu ve ders sertifikasının çizimi, kimin alacağı, yazdırma.
+   Ekranı js/sinif.js çizer (Sınıflarım › Sertifikalar). Sertifika tek SVG'dir: ekrandaki önizleme ile kâğıda basılan aynıdır.
+   Hiçbir kayıt tutulmaz; hak, yoklamadan her seferinde yeniden hesaplanır. */
+var daSertifika = (function () {
+  var EN = 1123, BOY = 794; // A4 yatay, 96 nokta; A5 yatayın oranı da aynıdır (sayfada iki sertifika)
+  var YAZI = 'Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, Arial, sans-serif';
+  var LOGO = [['#0b4f8c', 'M6 5H32A27 27 0 0 1 46.65 54.68L34 14H26L12 59H6Z'],
+    ['#f2a541', 'M30 27.5L39.8 59H20.2Z'],
+    ['#0f2a47', 'M85.81 45.5C94.3 45.5 99.47 40.17 99.47 31.66C99.47 23.17 94.25 17.86 85.94 17.86L76.06 17.86L76.06 45.5ZM81.78 40.69L81.78 22.66L85.58 22.66C91.08 22.66 93.72 25.84 93.72 31.66C93.72 37.48 91.11 40.69 85.52 40.69ZM111.52 45.95C116.27 45.95 120.05 43.23 120.77 39.34L115.79 39.34C115.29 40.86 113.82 41.84 111.69 41.84C108.82 41.84 107.14 39.97 107.05 37.08L120.99 37.08L120.99 35.61C120.99 29.64 117.1 25.45 111.33 25.45C105.71 25.45 101.72 29.75 101.72 35.72C101.72 41.67 105.58 45.95 111.52 45.95ZM107.08 33.59C107.38 31.14 108.99 29.61 111.44 29.61C113.91 29.61 115.55 31.14 115.82 33.59ZM123.92 45.5L129.39 45.5L129.39 34.89C129.39 31.94 131.05 30.38 133.28 30.38C134.22 30.38 135.23 30.45 135.64 30.47L135.64 25.81C135.2 25.8 134.66 25.78 134.03 25.78C131.45 25.78 129.97 26.89 129.23 29.25L129.19 29.25L129.19 25.91L123.92 25.91ZM146.23 45.98C151.36 45.98 154.92 43.42 154.92 39.5C154.92 36.62 153.09 34.92 149.14 34.14L145.44 33.42C143.94 33.11 143.06 32.45 143.06 31.45C143.06 30.28 144.19 29.38 146.06 29.38C148 29.38 149.33 30.55 149.38 32.12L154.44 32.12C154.33 28.05 150.98 25.5 145.92 25.5C140.81 25.5 137.61 27.95 137.61 31.66C137.61 34.7 139.62 36.62 143.44 37.38L146.86 38.05C148.45 38.36 149.41 38.97 149.41 40C149.41 41.22 148.16 42.06 146.14 42.06C144 42.06 142.75 41.05 142.55 39.34L137.16 39.34C137.5 43.55 141.14 45.98 146.23 45.98ZM164.23 45.5L170.39 45.5L172.39 39.47L182.73 39.47L184.66 45.5L190.98 45.5L181.28 17.86L173.94 17.86ZM173.94 34.91L174.88 32.05C175.77 29.23 176.62 26.41 177.62 22.97C178.61 26.41 179.47 29.23 180.31 32.05L181.25 34.91ZM204.36 25.91L200.36 25.91L200.36 20.56L194.89 20.56L194.89 25.91L191.5 25.91L191.5 30.19L194.89 30.19L194.89 40.3C194.89 43.86 196.88 45.5 201.17 45.5L204.36 45.5L204.36 41.22L202.27 41.22C200.78 41.22 200.36 40.78 200.36 39.45L200.36 30.19L204.36 30.19ZM216.2 45.95C222.16 45.95 226.16 41.86 226.16 35.72C226.16 29.58 222.16 25.45 216.2 25.45C210.26 25.45 206.26 29.58 206.26 35.72C206.26 41.86 210.26 45.95 216.2 45.95ZM216.2 41.52C213.55 41.52 211.77 39.36 211.77 35.72C211.77 32.06 213.57 29.89 216.2 29.89C218.85 29.89 220.65 32.06 220.65 35.72C220.65 39.36 218.87 41.52 216.2 41.52ZM212.07 23.38C213.8 23.38 215.09 22.16 215.09 20.5C215.09 18.84 213.8 17.61 212.07 17.61C210.35 17.61 209.07 18.84 209.07 20.5C209.07 22.16 210.35 23.38 212.07 23.38ZM220.34 23.38C222.07 23.38 223.35 22.16 223.35 20.5C223.35 18.84 222.07 17.61 220.34 17.61C218.62 17.61 217.34 18.84 217.34 20.5C217.34 22.16 218.62 23.38 220.34 23.38ZM234.65 17.86L229.18 17.86L229.18 45.5L234.65 45.5ZM238.98 53.25L242.61 53.25C245.66 53.25 247.55 51.8 248.78 48.53L257.42 25.91L251.73 25.91L248.44 35.59C247.97 36.98 247.55 38.41 247.12 39.83C246.7 38.41 246.27 37 245.81 35.59L242.53 25.91L236.8 25.91L244.33 45.42L243.8 46.86C243.28 48.36 242.78 48.94 241.48 48.94L238.98 48.94ZM268.49 45.95C273.24 45.95 277.02 43.23 277.74 39.34L272.76 39.34C272.26 40.86 270.79 41.84 268.66 41.84C265.79 41.84 264.12 39.97 264.02 37.08L277.96 37.08L277.96 35.61C277.96 29.64 274.07 25.45 268.3 25.45C262.68 25.45 258.7 29.75 258.7 35.72C258.7 41.67 262.55 45.95 268.49 45.95ZM264.05 33.59C264.35 31.14 265.96 29.61 268.41 29.61C270.88 29.61 272.52 31.14 272.79 33.59ZM289.03 45.98C294.16 45.98 297.72 43.42 297.72 39.5C297.72 36.62 295.89 34.92 291.94 34.14L288.23 33.42C286.73 33.11 285.86 32.45 285.86 31.45C285.86 30.28 286.98 29.38 288.86 29.38C290.8 29.38 292.12 30.55 292.17 32.12L297.23 32.12C297.12 28.05 293.78 25.5 288.72 25.5C283.61 25.5 280.41 27.95 280.41 31.66C280.41 34.7 282.42 36.62 286.23 37.38L289.66 38.05C291.25 38.36 292.2 38.97 292.2 40C292.2 41.22 290.95 42.06 288.94 42.06C286.8 42.06 285.55 41.05 285.34 39.34L279.95 39.34C280.3 43.55 283.94 45.98 289.03 45.98ZM300.65 45.5L306.12 45.5L306.12 25.91L300.65 25.91ZM303.37 23.44C305.17 23.44 306.5 22.19 306.5 20.53C306.5 18.86 305.17 17.61 303.37 17.61C301.57 17.61 300.26 18.86 300.26 20.53C300.26 22.19 301.57 23.44 303.37 23.44ZM308.05 45.5 ']];
+
+  var tuval;
+  function en(metin, boy, kalin) { // yazının genişliği; tuval yoksa (Node denemesi) yaklaşık
+    try {
+      tuval = tuval || document.createElement('canvas').getContext('2d');
+      tuval.font = (kalin ? '700 ' : '400 ') + boy + 'px "Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif';
+      return tuval.measureText(metin).width;
+    } catch (e) { return String(metin).length * boy * (kalin ? 0.6 : 0.54); }
+  }
+  function satirlar(metin, boy, sinir) {
+    var l = [], s = '';
+    String(metin).split(/\s+/).forEach(function (k) {
+      if (s && en(s + ' ' + k, boy) > sinir) { l.push(s); s = k; } else s = s ? s + ' ' + k : k;
+    });
+    if (s) l.push(s);
+    return l.length > 1 && s.length < 14 && sinir > 500 ? satirlar(metin, boy, sinir - 60) : l; // son satırda tek kelime kalmasın
+  }
+  function sigdir(metin, boy, enAz, sinir) { while (boy > enAz && en(metin, boy, true) > sinir) boy -= 2; return boy; }
+  function yazi(x, y, boy, metin, ek) { return '<text x="' + x + '" y="' + y + '" font-size="' + boy + '"' + (ek || '') + '>' + hx(metin) + '</text>'; }
+
+  function cumle(b) {
+    return b.konu ? b.ders + ' dersinin “' + b.konu + '” konusunu tamamladığı için bu sertifikayı almıştır.'
+      : b.ders + ' dersini tamamladığı için bu sertifikayı almıştır.';
+  }
+  /* b: {ad, ders, konu (boşsa ders sertifikası), tarih: 'gg.aa.yyyy', ogretmen} */
+  function svg(b) {
+    var SOL = 98, adBoy = sigdir(b.ad, 54, 30, 860), govde = 25, l = satirlar(cumle(b), govde, 820);
+    if (l.length > 4) { govde = 21; l = satirlar(cumle(b), govde, 900); }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + EN + ' ' + BOY + '" role="img" aria-label="' + hx(b.ad + ': ' + cumle(b)) + '" font-family="' + YAZI + '" fill="#0f1b2d">' +
+      '<rect width="' + EN + '" height="' + BOY + '" fill="#fff"/>' +
+      '<g transform="translate(660 61) scale(6.2)"><path fill="#edf3f9" d="' + LOGO[0][1] + '"/><path fill="#fdf1df" d="' + LOGO[1][1] + '"/></g>' +
+      '<rect x="37" y="37" width="' + (EN - 74) + '" height="' + (BOY - 74) + '" fill="none" stroke="#0b4f8c" stroke-width="3"/>' +
+      '<g transform="translate(' + (SOL - 5) + ' 84) scale(.92)">' + LOGO.map(function (p) { return '<path fill="' + p[0] + '" d="' + p[1] + '"/>'; }).join('') + '</g>' +
+      yazi(SOL - 3, 270, 74, 'Sertifika', ' font-weight="700"') +
+      yazi(SOL, 384, adBoy, b.ad, ' font-weight="700" fill="#0b4f8c"') +
+      '<rect x="' + SOL + '" y="412" width="72" height="5" fill="#f2a541"/>' +
+      l.map(function (s, i) { return yazi(SOL, 466 + i * Math.round(govde * 1.5), govde, s); }).join('') +
+      yazi(SOL, 666, 23, b.tarih, ' font-weight="600"') + yazi(SOL, 696, 18, 'Tarih', ' fill="#475569"') +
+      '<path d="M725 634H1025" stroke="#0f1b2d" stroke-width="1.5"/>' +
+      yazi(725, 666, sigdir(b.ogretmen || '', 23, 15, 300), b.ogretmen || '', ' font-weight="600"') + yazi(725, 696, 18, 'Ders öğretmeni', ' fill="#475569"') +
+      '</svg>';
+  }
+
+  /* Yoklamadan hak: yoklamalar [{id, tarih, oturum_id}], kayitlar [{yoklama_id, ogrenci_id, durum}].
+     Dönen: {ogrenci_id: {geldi, ders, oran, son}}; oturum verilirse yalnız o konunun dersleri sayılır.
+     "Geldi" = var ya da geç. Aynı konu iki kez işlendiyse birine gelmek yeter; son = geldiği son dersin tarihi. */
+  function hak(yoklamalar, kayitlar, ogrIds, oturum) {
+    var y = {}, n = 0, r = {};
+    yoklamalar.forEach(function (x) { if (!oturum || x.oturum_id === oturum) { y[x.id] = x; n++; } });
+    ogrIds.forEach(function (id) { r[id] = { geldi: 0, ders: n, oran: 0, son: '' }; });
+    kayitlar.forEach(function (k) {
+      var x = y[k.yoklama_id], o = r[k.ogrenci_id];
+      if (!x || !o || (k.durum !== 'var' && k.durum !== 'gec')) return;
+      o.geldi++; if (x.tarih > o.son) o.son = x.tarih;
+    });
+    ogrIds.forEach(function (id) { r[id].oran = n ? Math.round(100 * r[id].geldi / n) : 0; });
+    return r;
+  }
+
+  /* Yalnız sertifikalar basılır: gövdenin sonuna konur, sayfanın kalanı baskıda gizlenir (.sert-bas, css/site.css).
+     adet 1: A4 yatay, her sayfada bir; 2: A4 dikey, alt alta iki (ortadan kesilir) */
+  function kagit(liste, adet) {
+    var c = liste.map(svg), h = '';
+    for (var i = 0; i < c.length; i += adet) h += '<div class="sert-sayfa">' + c.slice(i, i + adet).join('') + '</div>';
+    return h;
+  }
+  function yazdir(liste, adet) {
+    var eski = document.getElementById('sert-baski'); if (eski) eski.parentNode.removeChild(eski);
+    var e = document.createElement('div'); e.id = 'sert-baski'; e.className = adet === 2 ? 'sert-iki' : 'sert-tek';
+    e.innerHTML = kagit(liste, adet === 2 ? 2 : 1);
+    document.body.appendChild(e); document.body.classList.add('sert-bas');
+    window.addEventListener('afterprint', function bitti() {
+      window.removeEventListener('afterprint', bitti); document.body.classList.remove('sert-bas'); if (e.parentNode) e.parentNode.removeChild(e);
+    });
+    window.print();
+  }
+  return { svg: svg, hak: hak, kagit: kagit, yazdir: yazdir, cumle: cumle };
+})();

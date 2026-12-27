@@ -827,6 +827,35 @@ body:not(.tmode) .flow{display:none}
   .no-print{display:none!important}
 }
 
+/* ---------- Sertifikalar (6.71, js/sertifika.js, js/sinif.js) ---------- */
+.st-sert-tur{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.st-sert-ayar label{display:grid;gap:4px;font-size:13.5px;color:var(--mut);min-width:0}
+.st-sert-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 8px}
+.st-sert-ust p{margin:0}
+.st-sert{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+.st-sert-liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.st-sert-liste li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.st-sert-liste label{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:52px;cursor:pointer}
+.st-sert-liste input{flex:none;width:20px;height:20px;accent-color:var(--marka)}
+.st-sert-liste b{display:block;overflow-wrap:anywhere}.st-sert-liste small{color:var(--mut);font-size:13.5px}
+.st-sert-yok label{cursor:default}.st-sert-yok b{color:var(--mut);font-weight:500}
+.st-sert-oniz{margin:0;position:sticky;top:76px}
+.st-sert-oniz svg{display:block;width:100%;height:auto;border:1px solid var(--line2)}
+@media(max-width:900px){.st-sert{grid-template-columns:minmax(0,1fr)}.st-sert-oniz{position:static;order:-1}}
+#sert-baski{display:none}
+@page sertyatay{size:A4 landscape;margin:0}
+@page sertdikey{size:A4 portrait;margin:0}
+@media print{
+  body.sert-bas>*:not(#sert-baski){display:none!important}
+  body.sert-bas{display:block;margin:0;padding:0;background:#fff}
+  body.sert-bas #sert-baski{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #sert-baski.sert-tek{page:sertyatay}#sert-baski.sert-iki{page:sertdikey}
+  .sert-sayfa{break-after:page;break-inside:avoid;overflow:hidden}.sert-sayfa:last-child{break-after:auto}
+  .sert-sayfa svg{display:block;width:100%}
+  .sert-tek .sert-sayfa{width:297mm;height:209.5mm}.sert-tek svg{height:209.5mm}
+  .sert-iki .sert-sayfa{width:210mm;height:296.5mm}.sert-iki svg{height:148.2mm}
+}
+
 /* ---------- ogrenci tam kayit formu ve duzenleme karti ---------- */
 .ogr-form-kutu{background:#f8fbff;border:1px solid #d5e3f3;border-radius:14px;padding:16px 18px;margin-bottom:16px}
 .ogr-form-kutu label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink)}

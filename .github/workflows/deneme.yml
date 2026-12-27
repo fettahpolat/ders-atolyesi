@@ -99,6 +99,9 @@ jobs:
       - name: Şubeler sayfasında sınıfa başka ders ekleme
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/sinif-dersleri-ekran.js"
 
+      - name: Sertifikalar, yoklamadan hak ve baskı sayfaları (6.71)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/sertifika-ekran.js"
+
       # Takvimi bugüne göre yeniden kurar, bu yüzden en son çalışır (6.67)
       - name: Kaçıncı hafta ve yaklaşan tatiller
         run: |

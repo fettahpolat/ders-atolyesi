@@ -1,0 +1,53 @@
+// Sertifikalar (MIMARI 6.71): yoklamada gelene konu sertifikası, katılıma göre ders sertifikası, baskı sayfaları.
+// PORT=8181 node tarayici.js sertifika-ekran.js   (önce kur.sh). Kendi şubesini (Sertifika Deneme) kurar, sonunda siler.
+const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
+module.exports = async ({ ac, git, m, tas, foto, sql }) => {
+  let hata = 0;
+  const olmali = (k, ad) => { console.log((k ? '  ✓ ' : '  ✗ ') + ad); if (!k) hata++; };
+  const A = K + 'e8', yazi = p => m(p, '#sn', 6000);
+  const [kh] = await sql(`set session_replication_role=replica;
+    insert into subeler(id,ders_id,ogretmen_id,ad,kurum_id) select '${A}',(select id from dersler where kod='robotik'),'${K}03','Sertifika Deneme',(select id from kurumlar where ad='Deneme Bilgi Evi');
+    insert into ogrenciler(id,sube_id,etiket,ad_soyad,pin) select ('${K}f'||n)::uuid,'${A}','Ö0'||n,(array['Defne Örnek','Kaan Deneme','Muhammed Abdurrahman Karaosmanoğlu Örnek'])[n],'1111' from generate_series(1,3) n;
+    insert into yoklamalar(id,sube_id,tarih,oturum_id,islendi) select ('${K}d'||o.no)::uuid,'${A}',date '2026-12-01'+7*o.no::int,o.id,true from oturumlar o join dersler d on d.id=o.ders_id where d.kod='robotik' and o.no<4;
+    insert into yoklama_kayit(yoklama_id,ogrenci_id,durum) select ('${K}d'||y)::uuid,('${K}f'||o)::uuid,case o when 1 then 'var' when 2 then (array['gec','izinli','yok'])[y] else 'var' end from generate_series(1,3) y, generate_series(1,3) o`);
+  if (kh) throw new Error('kurulum: ' + kh);
+  const adres = 'sinif.html?sube=' + A + '&sekme=sert';
+  const yazdir = async (p, sec) => { // window.print yerine kâğıt okunur; PDF sayfa sayısı gerçek baskıdan
+    await p.evaluate(() => { window.print = () => { window.kagitSvg = document.querySelectorAll('#sert-baski svg').length; }; });
+    await p.click(sec);
+    const pdf = (await p.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1');
+    const r = { svg: await p.evaluate(() => window.kagitSvg), sayfa: (pdf.match(/\/Type\s*\/Page\b/g) || []).length, kutu: (pdf.match(/\/MediaBox\s*\[([^\]]+)\]/) || [])[1] || '' };
+    await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    return r;
+  };
+  try {
+    const p = await ac(0, K + '03');
+    await git(p, adres, 3000);
+    let y = await yazi(p);
+    olmali(/2 öğrenci sertifika alıyor/.test(y) && /1 öğrenci almıyor/.test(y), 'son konuda gelen iki öğrenci');
+    olmali(await p.$$eval('.st-sert-liste input:disabled', l => l.length) === 1, 'gelmeyen seçilemiyor');
+    olmali(await tas(p) <= 1, 'masaüstünde yana taşma yok');
+    olmali(await p.evaluate(() => { const c = document.querySelector('.st-sert-oniz svg').getBoundingClientRect(); return [...document.querySelectorAll('.st-sert-oniz text')].every(t => t.getBoundingClientRect().right < c.right - c.width * .05); }), 'yazılar çerçevenin içinde');
+    await foto(p, 'sertifika-konu');
+    let b = await yazdir(p, '.st-sert-ust [data-a="sert-yazdir"]');
+    olmali(b.svg === 2 && b.sayfa === 2, 'toplu baskı: öğrenci başına bir sayfa (' + JSON.stringify(b) + ')');
+    await p.selectOption('[data-sert="adet"]', '2');
+    b = await yazdir(p, '.st-sert-ust [data-a="sert-yazdir"]');
+    olmali(b.svg === 2 && b.sayfa === 1, 'sayfada iki sertifika tek kâğıtta (' + JSON.stringify(b) + ')');
+    b = await yazdir(p, '.st-sert-liste [data-a="sert-yazdir"]');
+    olmali(b.svg === 1 && b.sayfa === 1, 'tek öğrenci');
+    await p.click('[data-a="sert-tur"][data-t="ders"]');
+    y = await yazi(p);
+    olmali(/Ders henüz bitmemiş görünüyor/.test(y) && /1 \/ 3 ders, %33/.test(y), 'ders sertifikası: uyarı ve katılım oranı');
+    await foto(p, 'sertifika-ders');
+    const t = await ac(0, K + '03', TEL);
+    await git(t, adres, 3000);
+    olmali(await tas(t) <= 1, 'telefonda yana taşma yok');
+    olmali(await t.$eval('.st-sert-ust .btn', e => e.getBoundingClientRect().height) >= 40, 'telefonda düğme basılacak büyüklükte');
+    await foto(t, 'sertifika-tel');
+    if (hata) console.log('  ekranda: ' + (await yazi(p)).slice(0, 900));
+  } finally {
+    await sql(`set session_replication_role=replica; delete from yoklama_kayit where yoklama_id in (select id from yoklamalar where sube_id='${A}'); delete from yoklamalar where sube_id='${A}'; delete from ogrenciler where sube_id='${A}'; delete from subeler where id='${A}'`);
+  }
+  if (hata) throw new Error(hata + ' denetim tutmadı');
+};
