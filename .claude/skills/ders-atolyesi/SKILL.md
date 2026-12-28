@@ -38,6 +38,23 @@ Fettah iki Claude hesabı kullanır. Öbür hesabın ne yaptığı yalnız GitHu
    Kökteki `*.html` çakışırsa elle düzeltme: `kaynak/`, `js/`, `css/` çakışmasını çöz, yeniden derle.
 5. **Öğrendiğini depoya yaz** (`references/ogrenilenler.md`, MIMARI "8. Açık işler"); hesabın hafızasında kalan bilgi öbür hesaba ulaşmaz.
 
+## Yerel modeller (Ollama)
+
+Fettah'ın isteği (2026-12-28): yerel Ollama ve yerel modeller mutlaka kullanılır. Ollama Fettah'ın Mac'inde çalışır (`http://127.0.0.1:11434`).
+
+- **Bağlan**: bulut oturumunda `list_computer_folders` → `request_computer_folder` (`ai-yonlendirici`), sonra komutu `_host` ile Mac'te çalıştır. Mac kapalıysa bunu Fettah'a söyle, işi onsuz sürdür.
+- **Ne verilir**: çocuk metni, soru ve çeldirici, ödev ve oyun içeriği, özet, etiketleme, küçük bağımsız işlev taslağı. Bütün depoyu gerektiren iş (birkaç dosyalık değişiklik, SQL, yetki) verilmez.
+- **Çıktı taslaktır**: metin ve doğru şık okunur, kod çalıştırılarak denenir; denetlenmeden depoya girmez.
+- **Hangi model** (tek ölçüm, 2026-12-28, 3 örnek iş; listeyi `/api/tags` ile tazele):
+
+| İş | Model | Not |
+|---|---|---|
+| Çocuk metni, soru | `gemma4:26b-mlx` | En temiz Türkçe, 5-7 sn |
+| Kod taslağı, uzun iş | `qwen4:35b-a3b-nvfp4` | Türkçe harf işinde tek doğru kod; metninde araya İngilizce sözcük kaçtı |
+| İkinci görüş | `gemma4:31b-mlx` | Temiz, üç kat yavaş (13 sn) |
+
+- `/api/chat`'e `"think": false`, JSON istenirse `"format": "json"`, `"stream": false` ver. Modeller 18-35 GB, bellek 48 GB: aynı anda tek model çalıştır, işleri modele göre sırala. Toplu üretimin örneği `kaynak/klavye_uret.py`.
+
 ## Derleme
 
 ```bash
