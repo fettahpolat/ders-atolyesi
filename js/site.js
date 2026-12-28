@@ -645,11 +645,11 @@ function daYanCiz() {
        (zümre başkanı, kurum yöneticisi, koordinatör, şef, geliştirici) idari işleri görür.
        Rol değiştirme bu menünün "Rolüm" bölümündedir (birden çok rolü olana). Yetki yine veritabanında. */
     var rol = DA.profil && DA.profil._rol, idari = !!rol && rol !== 'ogretmen', P = DA.profil;
-    var roller = daYanRoller();
+    var tumRol = daYanRoller(), roller = daRolMenu(tumRol, rol);
     /* Rolüm (2026-12-21): tek düğme; tıklanınca açılır menüde roller. Şef rolü olan "Öğrenci" rolünü de
        seçebilir: şube ve öğrenci seçilir, site o öğrencinin gözüyle salt okunur açılır (6.13 görünümü). */
     var sefMi = roller.some(function (r) { return r.id === 'sef'; });
-    var rolSimdi = roller.find(function (r) { return r.id === rol; });
+    var rolSimdi = tumRol.find(function (r) { return r.id === rol; });
     var rolOge = roller.length > 1 || sefMi ? '<div class="yan-grup yan-roller">' +
       '<button type="button" class="yan-oge yan-rol-ac" data-yan-rolac="1" aria-haspopup="true" aria-expanded="false">' + daIkon('rol') +
         '<span>Rolüm<small class="yan-ek">' + daHx(rolSimdi ? rolSimdi.ad : (rol ? (P && P._rolAd) || rol : 'Seçilmedi')) + '</small></span><i class="yan-ok" aria-hidden="true">▾</i></button>' +
@@ -939,6 +939,14 @@ function daOgrRolSec() {
   });
 }
 /* Görebildiği roller (paneller tablosundan; sol menünün Rolüm bölümü için tarayıcıda saklanır). */
+var DA_UNVAN_ROL = { ogretmen: 'ogretmen', zumre_baskani: 'zumre', kurum_yoneticisi: 'kurum', koordinator: 'koordinator', sef: 'sef', yazilim_gelistirici: 'gelistirici' };
+/* Rolüm menüsünde görünen roller (6.1): Yazılım geliştirici rolü de olan kişide kendi unvanı dışındaki kurum yöneticisi, koordinatör ve şef
+   yalnız Yazılım geliştirici rolündeyken görünür. O rolü olmayanın menüsünden bir şey eksilmez. */
+function daRolMenu(roller, rol) {
+  if (rol === 'gelistirici' || !roller.some(function (r) { return r.id === 'gelistirici'; })) return roller;
+  var kendi = DA_UNVAN_ROL[(DA.gercek || {}).unvan];
+  return roller.filter(function (r) { return ['kurum', 'koordinator', 'sef'].indexOf(r.id) < 0 || r.id === kendi; });
+}
 function daYanRoller() {
   try {
     var c = JSON.parse(localStorage.getItem('da_yan_roller') || 'null');

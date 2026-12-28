@@ -878,12 +878,12 @@ kurum olayı girilir.
 
 ### 6.1 Panel sekmeleri (`js/hesap.js`)
 
-**Rol seçimi (Dec 17)**: görünen her panel bir roldür. Birden çok rolü olan
-kişi girişten sonra `panel.html?rolsec=1` adresinde "Hangi rolle devam etmek
-istersin?" kartlarını görür; seçim `localStorage.da_rol` = `{kisi, kod, ad}`
-(yalnız o kişi için; `daRolOku/daRolYaz/daRolSil`, `js/site.js`). Her girişte
-ve Çıkış yap'ta silinir. Tek rolü olan seçmez; girişten gelen `geri` adresi
-varsa oraya döner. Seçili rolde panel yalnız o rolün sayfasını çizer; sol
+**Rol seçimi (Dec 17; 2026-12-28'den beri sorulmaz)**: görünen her panel bir roldür. Girişte "hangi rol" sorulmaz (Fettah'ın isteği): öğretmen
+rolü varsa o açılır, yoksa kişinin unvanının paneli (`rolKur`, `DA_UNVAN_ROL`). Seçim `localStorage.da_rol` = `{kisi, kod, ad}`
+(yalnız o kişi için; `daRolOku/daRolYaz/daRolSil`, `js/site.js`). Her girişte ve Çıkış yap'ta silinir; yani her giriş varsayılan rolle başlar.
+Girişten gelen `geri` adresi varsa oraya dönülür. **Menüde üç rol** (`daRolMenu`): Yazılım geliştirici rolü de olan zümre başkanı yalnız Öğretmen, Zümre
+başkanı ve Yazılım geliştirici'yi görür; Kurum yöneticisi, Koordinatör, Şef ve Öğrenci, Yazılım geliştirici rolündeyken çıkar. Geliştirici rolü olmayan
+koordinatörün ya da şefin menüsü değişmez. Seçili rolde panel yalnız o rolün sayfasını çizer; sol
 menüdeki **Rolüm** düğmesi (2026-12-21'den beri tek düğme, altında şu anki rol; tıklanınca açılır menüde roller, dışarı tıklayınca ya da Esc ile kapanır; `daYanRolKapat`) rol değiştirir. Rolleri arasında **Şef** olan kişide menüde **Öğrenci** de var: kurum → şube → öğrenci seçilir (`daOgrRolSec`, liste kişinin kendi satır kurallarıyla `subeler`, `kurumlar`, `dersler`, `ogrenciler`den okunur), aynı sekmede 6.13'teki salt okunur öğrenci görünümü (`portfolyo.html?gorunum=<id>`) açılır; "Görünümü kapat" geldiği sayfaya döner (`sessionStorage.da_gorunum_donus`). `da_rol` değişmez. Şef'in tek rolü olsa da Rolüm görünür (uyarı kutusundaki başka panel
 bağlantısı da). Başlıkta "Şu an: … rolü" rozeti. `daRolProfil`:
 **ogretmen** rolünde yetkiler `DA_OGRETMEN_YETKI` ile öğretmen yetkilerine
@@ -3351,6 +3351,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · Girişte rol sorulmaz, öğretmen rolüyle başlar; Rolüm menüsünde üç rol, ötekiler yalnız Yazılım geliştirici rolünde (Fettah'ın isteği; 6.1, `js/site.js`, `js/hesap.js`; SQL yok).
 - **2026-12-28** · İş takibi: koordinatör ve zümre başkanı arasında iş ve talep, herkesin kendi iş listesi, son gün ve bitti işareti (Fettah'ın isteği; 6.75, `supabase/82_is_takibi.sql`, `isler.html`, `js/isler.js`). Canlıda.
 - **2026-12-28** · Veli girişi, bilgilendirme ve ayrı ayrı izinler; öğrenci dosyası yalnız velisi izin verirse taşınır (Fettah'ın isteği; 6.74, `supabase/81_veli_izinleri.sql`, `veli.html`, `kurye/`). Canlıda değil.
 - **2026-12-28** · Öğrenci projesi, mesaj eki ve sesli mesajın şifrelenip Google Drive'a taşınması hazırlandı (Fettah'ın isteği; 6.73.1, `supabase/80_ogrenci_dosyalari_sifreli.sql`, `kurye/`). SQL ve kurye canlıda, taşıma kapalı.

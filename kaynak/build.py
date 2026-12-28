@@ -2486,10 +2486,6 @@ HESAP_CSS = """<style>
 .pkatlar button:focus-visible{outline:2px solid #0b4f8c;outline-offset:-2px}
 .picerik{min-width:0}
 .pbolum[hidden],.pkatlar[hidden],.palt[hidden]{display:none}
-.rolsec .rol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
-.rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
-.rol-kart:hover{border-color:#0b4f8c;background:#f3f7fc}
-.rol-kart b{font-size:17px;color:#0b4f8c}.rol-kart small{color:#5b6b80}
 /* telefon: ana başlıklar iki sütun, bölümler sarılır; yana kayma yok */
 @media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px;padding:8px}.prol{border-right:0;padding-right:0}
 .prol select{flex:1;min-width:0}

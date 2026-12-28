@@ -60,7 +60,7 @@ function initGiris() {
       sb.auth.signInWithPassword({ email: f.eposta.value.trim(), password: f.sifre.value })
         .then(function (r) {
           if (r.error) { yaz(hataMetni(r.error), true); return; }
-          /* Her girişte rol yeniden seçilir: birden çok paneli olan kişi panelde "Hangi rolle?" ekranını görür */
+          /* Rol sorulmaz: her giriş varsayılan rolle başlar (panelde rolKur), sonra sol menüdeki Rolüm'den değişir */
           daRolSil();
           location.replace('panel.html?rolsec=1' + (geri !== 'panel.html' ? '&geri=' + encodeURIComponent(geri) : ''));
         });
@@ -185,8 +185,8 @@ function initHesapPanel() {
       if (ONIZ) onizSuz(); else rolKur();
       return daKurumGetir(P).then(function (K) { V.K = K; V.kurumSec = K.id; V.kurumYok = !!K.yok; V.kurumBek = daKurumBekleyen(K); }); // sol menüdeki kurum (50)
     }).then(function () {
-      /* Girişten gelen ve seçecek rolü olmayan kişi doğrudan istediği sayfaya döner */
-      if (!ONIZ && ROLSEC && GERI && ROLLER.length <= 1 && GERCEK.durum === 'aktif') { location.replace(GERI); return new Promise(function () {}); }
+      /* Girişten gelen kişi doğrudan istediği sayfaya döner */
+      if (!ONIZ && ROLSEC && GERI && GERCEK.durum === 'aktif') { location.replace(GERI); return new Promise(function () {}); }
       return Promise.all([uyariVerisi(), baglantiRaporu(), katalogEsitle(), sunumAlani(), mesajOzeti(), cevrimiciOzeti(), denetimOzeti()]);
     }).then(adlariGetir).then(ciz);
   }
@@ -542,23 +542,19 @@ function initHesapPanel() {
       .map(function (p) { return { id: p.kod, ad: p.kod === 'zumre' ? yonetimAdi() : p.ad, aciklama: p.aciklama || '' }; });
     var r = daRolOku(GERCEK);
     ROL = r && ROLLER.some(function (x) { return x.id === r.kod; }) ? r.kod : '';
-    if (ROLLER.length === 1) ROL = ROLLER[0].id;
-    /* Tek rolü yönetim olan (ör. kurum yöneticisi) rol seçmez; yazılmazsa sol menü ona öğretmen menüsünü gösterir. */
-    if (ROLLER.length === 1 && ROL !== 'ogretmen' && !(r && r.kod === ROL)) daRolYaz(GERCEK, ROL, ROLLER[0].ad);
+    /* Rol seçilmemişse sorulmaz: öğretmen rolü varsa o, yoksa kişinin unvanının paneli, o da yoksa ilk panel.
+       Yazılmazsa sol menü yönetim rolündekine de öğretmen menüsünü gösterir. */
+    if (!ROL && ROLLER.length) {
+      var v = ['ogretmen', DA_UNVAN_ROL[GERCEK.unvan]].find(function (k) { return ROLLER.some(function (x) { return x.id === k; }); });
+      ROL = v || ROLLER[0].id;
+      daRolYaz(GERCEK, ROL, rolAd(ROL));
+    }
     if (!ROL) daRolSil();
     P = ROL ? daRolProfil(GERCEK) : GERCEK;
     try { localStorage.setItem('da_yan_roller', JSON.stringify({ kisi: GERCEK.id, liste: ROLLER.map(function (x) { return { id: x.id, ad: x.ad }; }) })); } catch (e) {}
     if (typeof daYanCiz === 'function') { DA.profil = P; daYanCiz(); }
   }
   function rolAd(id) { var r = ROLLER.find(function (x) { return x.id === id; }); return r ? r.ad : id; }
-  function rolSecimHtml() {
-    return '<section class="pkart rolsec"><h2>Hangi rolle devam etmek istersin?</h2>' +
-      '<p class="note">Birden çok görevin var. Seçtiğin rolün paneli açılır; istediğin an soldaki ana menünün <b>Rolüm</b> bölümünden değiştirebilirsin.</p>' +
-      '<div class="rol-grid">' + ROLLER.map(function (x) {
-        return '<button type="button" class="rol-kart" data-rol="' + hx(x.id) + '"><b>' + hx(x.ad) + '</b>' +
-          (x.aciklama ? '<small>' + hx(x.aciklama) + '</small>' : '') + '</button>';
-      }).join('') + '</div></section>';
-  }
   function rolSec(kod) {
     daRolYaz(GERCEK, kod, rolAd(kod));
     if (GERI) { location.replace(GERI); return; }
@@ -637,8 +633,7 @@ function initHesapPanel() {
       'Kendi hesabının verileriyle gösterilir; düğmeler kapalı, hiçbir şey kaydedilmez. ' +
       '<button class="btn" type="button" data-oniz="">Kendi görünümüme dön</button></section>');
     /* Çıkış ve şu anki rol sol menüde; uyarı yoksa ayrı kutu yerine başlıkta küçük rozet */
-    var rolEkrani = !ONIZ && P.durum === 'aktif' && ROLLER.length > 1 && (!ROL || ROLSEC);
-    var uyari = rolEkrani ? '' : bolumUyari();
+    var uyari = bolumUyari();
     h.push('<section class="pkart pkarsi"><div class="pbas"><h1>Merhaba, ' + hx(P.ad_soyad || ben.email) + '</h1>' +
       (P.durum !== 'aktif' ? durumRozet(P.durum) : (P.unvan ? rozet(unvanAd(P.unvan)) : '')) +
       (Y('yetki_yonet') ? ' ' + rozet('Tam yetkili') : '') +
@@ -646,11 +641,9 @@ function initHesapPanel() {
       (uyari === 'yok' ? '<span style="flex:1"></span>' + rozet(V.kurumSec ? 'Bu kurumda uyarı yok' : 'Derslerde uyarı yok', 'ok')
         : uyari ? '<span style="flex:1"></span><button type="button" class="uyari-ac" data-uyari="git" hidden>Dikkat: ' + uyari.match(/data-n="(\d+)"/)[1] + ' uyarı</button>' : '') +
       (P.durum !== 'aktif' ? '<span style="flex:1"></span><button class="btn" data-a="cikis" type="button">Çıkış yap</button>' : '') + '</div>' +
-      (P.durum === 'aktif' && !rolEkrani ? haftaSatiri() : '') + '</section>');
+      (P.durum === 'aktif' ? haftaSatiri() : '') + '</section>');
 
-    if (rolEkrani) {
-      h.push(rolSecimHtml());
-    } else if (P.durum === 'beklemede') {
+    if (P.durum === 'beklemede') {
       h.push('<section class="pkart"><h2>Hesabın onay bekliyor</h2><p class="note">Hesabın onaylanınca derslerini seçebileceksin. Onaylandıktan sonra bu sayfayı yenile.</p>' +
         (ONIZ ? '' : '<p class="note">Beklerken ders verdiğin kurumları işaretleyebilirsin; zümre başkanın hesabını onaylarken görür.</p><button class="btn primary" type="button" data-kurum-sor="1">Kurumlarımı seç</button>') + '</section>');
     } else if (P.durum === 'pasif') {
@@ -1917,8 +1910,6 @@ function initHesapPanel() {
     if (t) { e.preventDefault(); sekmeAc(t.dataset.sekme); return; }
     var bo = e.target.closest('button[data-bolum]');
     if (bo) { bolumAc(bo.dataset.sayfa, bo.dataset.bolum); return; }
-    var ro = e.target.closest('button[data-rol]');
-    if (ro && !ONIZ) { rolSec(ro.dataset.rol); return; }
     var o = e.target.closest('button[data-oniz]');
     if (o && daYetki(GERCEK, 'gelistirici')) {
       var k = o.dataset.oniz, deger = null;

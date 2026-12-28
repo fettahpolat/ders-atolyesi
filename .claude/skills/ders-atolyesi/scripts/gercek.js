@@ -18,6 +18,12 @@ const sql = q => execFileSync('psql', ['-X', '-At', AYAR.db, '-c', q], { encodin
 const kusur = []; let sayfaSay = 0, denetim = 0;
 const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.log((kosul ? 'TAMAM ' : 'KALDI ') + ad); };
 
+// Sol menüdeki Rolüm ile aynı: rolü yazar, paneli o rolle açar (menüde her rol görünmez, MIMARI 6.1)
+async function rolGec(q, r) {
+  await q.goto(SITE + 'panel.html'); await q.waitForFunction(() => localStorage.getItem('da_yan_roller'), null, { timeout: 12000 });
+  await q.evaluate(k => { const y = JSON.parse(localStorage.getItem('da_yan_roller')), x = y.liste.find(z => z.id === k); if (x) localStorage.setItem('da_rol', JSON.stringify({ kisi: y.kisi, kod: k, ad: x.ad })); }, r);
+  await q.goto(SITE + 'panel.html#' + r); await q.reload();
+}
 (async () => {
   setTimeout(() => { console.log('SÜRE DOLDU'); process.exit(1); }, 600000);
   fs.mkdirSync(CIKTI, { recursive: true });
@@ -98,13 +104,15 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     const n = await gorur(p);
     if (rol === 'ogretmen') olmali(n === 2, 'öğretmen kendi sınıfının 2 öğrencisini görüyor');
     if (rol === 'ogretmen2') olmali(n === 0, 'öğretmen başka öğretmenin öğrencisini görmüyor');
-    await p.waitForSelector('.pkarsi', { timeout: 12000 }).catch(() => {}); // rol kartları karşılamayla birlikte çizilir; erken okunursa roller atlanır
-    const roller = await p.$$eval('.rol-kart', l => l.map(x => x.dataset.rol));
+    await p.waitForSelector('.pkarsi', { timeout: 12000 }).catch(() => {}); // roller karşılamadan önce yazılır; erken okunursa atlanır
+    olmali(!/Hangi rolle/.test(await p.evaluate(() => document.body.innerText)), rol + ': girişte rol sorulmuyor');
+    let roller = await p.evaluate(() => (JSON.parse(localStorage.getItem('da_yan_roller') || '{}').liste || []).map(x => x.id)); if (roller.length < 2) roller = [];
+    if (roller.includes('ogretmen')) olmali(await p.evaluate(() => JSON.parse(localStorage.getItem('da_rol')).kod) === 'ogretmen', rol + ': öğretmen rolüyle başlıyor');
     // Birden çok rolü olanın her rolü, aynı oturumla ayrı pencerede ve aynı anda gezilir.
     const durum = await p.context().storageState();
     await Promise.all((roller.length ? roller : ['']).map(async r => {
       const q = r ? await ac(rol, durum) : p;
-      if (r) { await q.goto(SITE + 'panel.html?rolsec=1'); await q.click(`.rol-kart[data-rol="${r}"]`); await q.waitForTimeout(2500); }
+      if (r) { await rolGec(q, r); await q.waitForTimeout(2500); }
       await q.screenshot({ path: path.join(CIKTI, dosya(`giris-${rol}-${r || 'tek'}`) + '.png'), timeout: 30000 });
       await q.waitForSelector('.pkarsi', { timeout: 12000 }).catch(() => {});
       const pn = (await q.evaluate(() => (document.querySelector('main') || document.body).innerText)).replace(/\s+/g, ' '); // 6.67: yıl içinde hafta, yazın yılın başı ya da sonu
@@ -160,7 +168,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
   const sayfalar = isler.slice(2).filter(x => x.value).map(x => x.value), ogt = sayfalar.find(p => p.kim === 'ogretmen');
   if (ogt) {
     const id = sql("select id from ogrenciler where etiket='Ö01'");
-    await ogt.goto(SITE + 'panel.html?rolsec=1'); await ogt.waitForTimeout(1500);
+    await ogt.goto(SITE + 'panel.html'); await ogt.waitForTimeout(1500);
     await ogt.goto(SITE + 'mesajlar.html?ogr=' + id); await ogt.waitForTimeout(3000);
     olmali((await ogt.evaluate(() => document.body.innerText)).includes('Robot deneme mesajı'), 'öğretmen öğrencinin mesajını okuyor');
     // Öğrenci talepleri (6.54): istek kendi sayfasında görünür, menüde sayısı durur, izin verilince ikisi de değişir.
@@ -283,7 +291,7 @@ const olmali = (kosul, ad) => { denetim++; if (!kosul) kusur.push(ad); console.l
     ogt.bekle = true;
     const kacak = await ogt.evaluate(() => daSupa().then(async s => { const x = (await s.from('subeler').select('id, ders_id, kurum_id')).data[0]; return [(await s.from('subeler').delete().eq('id', x.id)).error, (await s.from('subeler').insert({ ders_id: x.ders_id, kurum_id: x.kurum_id, ad: 'Kaçak' })).error].map(e => e ? e.code : 'geçti').join(); }));
     olmali(kacak === '42501,42501', 'öğretmen onaysız şube silemiyor ve açamıyor (' + kacak + ')'); ogt.bekle = false;
-    await zb.goto(SITE + 'panel.html?rolsec=1'); await zb.waitForTimeout(2000); if (await zb.locator('.rol-kart[data-rol=zumre]').count()) await zb.click('.rol-kart[data-rol=zumre]'); await zb.waitForTimeout(2000);
+    await zb.goto(SITE + 'panel.html'); await zb.waitForTimeout(2000); await rolGec(zb, 'zumre'); await zb.waitForTimeout(2000);
     ogt.hata = []; zb.hata = [];
     await require('./sube-istek.js')({ ogt, baskan: zb, baskanAd: 'Deneme zumre', olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(2500); },
       foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, 'giris-' + ad + '.png'), fullPage: true }), tas: p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth) });
