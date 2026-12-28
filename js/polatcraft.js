@@ -1,6 +1,6 @@
 /* Ders Atölyesi · PolatCraft (polatcraft.html, SQL 65-69 ve 74, docs/MIMARI.md 6.58; çanta, taşıt, düzenek, tarla: js/pc-macera.js; can, yaratık, vurma: js/pc-yasam.js; çarşı, arsa, buluşma: js/pc-carsi.js; tuşlar: js/pc-tus.js)
    - Öğrenci (da_ogr_token): öğretmeni açınca şubesinin dünyasına girer (ogr_pc_*). Öğretmen kendi şubesinin dünyasını açar, girer, yönetir (ogt_pc_*).
-   - Herkes: "Tek başına" dünyaları; yalnız bu tarayıcıda durur (localStorage da_pc_yerel_N), sunucuya gitmez, girişsiz ve yerel sınıfta da çalışır.
+   - Herkes: "Tek başına" dünyaları (da_pc_yerel_N; çantası da_pc_mac_y, görevi da_pc_grv_y): girişli kişide hesabında, girişsiz ve yerel sınıfta bu bilgisayarda durur (js/ilerleme.js, 6.77).
    - Eşleşme: saniyede bir tek RPC (…_es). Kendi yolum ve blok değişikliklerim gider, başkalarınınki gelir; arkadaşlar yaklaşık iki saniye geriden,
      ama akıcı görünür. Realtime kullanılmaz: ücretsiz sınır (saniyede 100 mesaj) 20 kişilik sınıfa yetmez, canlı ders ve satrançla ortaktır.
    - Yazışma yok; 8 hazır işaret var. Kan ve ölüm yok: canı biten bayılır, çantasıyla uyanır. Hayvanlar sevilir, onlara vurulmaz. */
@@ -10,8 +10,9 @@ function initPolatcraft() {
   var ISARET = ['', 'Selam!', 'Süper oldu!', 'Yardım eder misin?', 'Buraya gelin!', 'Teşekkürler', 'Çok güldüm', 'Meydanda buluşalım!', 'Yanıma gelin!'];
   var AYAR = oku('da_pc_ayar') || {}, GOR = AYAR.gor || [Math.floor(Math.random() * 8), Math.floor(Math.random() * 7), 1 + Math.floor(Math.random() * 7), Math.floor(Math.random() * 7)];
   var SERBEST = AYAR.cubuk || [54, 16, 18, 77, 109, 143, 168, 172, 31], CUBUK = SERBEST; // macerada CUBUK o dünyanın çantasından gelir
-  function oku(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-  function sakla(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function depo(k) { return typeof daKayit !== 'undefined' && /^da_pc_(yerel_\d|mac_y|grv_y)$/.test(k) ? daKayit : localStorage; } // ayar ve sınıf kopyaları bu bilgisayarda
+  function oku(k) { try { return JSON.parse(depo(k).getItem(k) || 'null'); } catch (e) { return null; } }
+  function sakla(k, v) { try { depo(k).setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function ayarSakla() { AYAR.gor = GOR; AYAR.cubuk = SERBEST; sakla('da_pc_ayar', AYAR); if (OY && OY.X) OY.X.sakla(); }
   var TUS = PCTus(AYAR, ayarSakla);
   function hx(s) { return daHx(s); }
@@ -52,7 +53,7 @@ function initPolatcraft() {
     var sinif = S.kim === 'ogrenci' && !S.yok && S.durum && S.durum.kalan > 0, h = '<section class="pc-bas"><canvas id="pc-afis" width="960" height="170" aria-hidden="true"></canvas><div><h1>PolatCraft</h1><p>Topla, yap, evini kur, çarşıda arkadaşlarınla buluş.</p></div></section>' +
       (S.hata || S.cikis ? '<p class="hmsg hata" role="alert">' + hx(S.hata || S.cikis) + '</p>' : '');
     if (S.kim === 'ogretmen' && !S.yok) h += ogtHtml(); h += oynaHtml(sinif) + haftaHtml();
-    h += bolum('dun', 'Başka dünyadan başla', sinif ? '<p class="note">Sınıfının dünyaları:</p>' + dunyaSec('data-is="sinif"') + '<p class="note">Tek başına, yalnız bu bilgisayarda:</p>' + dunyaSec('data-is="yerel"') : dunyaSec('data-is="yerel"')) + bolum('kar', 'Karakterin', karakterHtml()) + bolum('tus', 'Nasıl oynanır, tuşlar', nasilHtml());
+    h += bolum('dun', 'Başka dünyadan başla', sinif ? '<p class="note">Sınıfının dünyaları:</p>' + dunyaSec('data-is="sinif"') + '<p class="note">Tek başına:</p>' + dunyaSec('data-is="yerel"') : dunyaSec('data-is="yerel"')) + bolum('kar', 'Karakterin', karakterHtml()) + bolum('tus', 'Nasıl oynanır, tuşlar', nasilHtml());
     if (h === SON) return; SON = h; kok.innerHTML = h; afis(); yuzCiz();
   }
   TUS.yenile = function () { if (OY) OY.tusYenile(); else { SON = ''; ciz(); } };
@@ -146,7 +147,7 @@ function initPolatcraft() {
     function simdi() { return Date.now() + fark; }
     var hs = 0; function haber(m, sn) { hbr.textContent = m; hbr.classList.add('on'); clearTimeout(hs); hs = setTimeout(function () { hbr.classList.remove('on'); }, (sn || 3) * 1000); }
 
-    /* ---------- tek başına: değişen bloklar bu tarayıcıda */
+    /* ---------- tek başına: yalnız değişen bloklar saklanır */
     var YD = null, ys = 0;
     function yerelAc(d) { AYAR.sonY = d; O.kural = AYAR.yk || 0; YD = oku(YER + d); if (!YD || !YD.tohum) YD = { tohum: Math.floor(Math.random() * 1e9), d: {}, yildiz: [] }; M.dunyaAc(d, YD.tohum); CR.yerelAc(YD); X.yukle('y'); GV.yukle('y'); X.guncelle(true); O.yildiz = YD.yildiz; var l = []; Object.keys(YD.d).forEach(function (k) { var a = k.split(','), v = YD.d[k]; for (var i = 0; i < v.length; i += 2) l.push(+a[0] * 16 + (v[i] & 15), v[i] >> 8, +a[1] * 16 + (v[i] >> 4 & 15), v[i + 1]); }); M.koy(l, true); }
     function yerelYaz(l) { for (var i = 0; i < l.length; i += 4) { var k = (l[i] >> 4) + ',' + (l[i + 2] >> 4), n = l[i + 1] * 256 + (l[i + 2] & 15) * 16 + (l[i] & 15), v = YD.d[k] = YD.d[k] || [], j = -1; for (var a = 0; a < v.length; a += 2) if (v[a] === n) { j = a; break; } if (j < 0) v.push(n, l[i + 3]); else v[j + 1] = l[i + 3]; } yerelSakla(); }
@@ -637,7 +638,7 @@ function initPolatcraft() {
     function cik(m) { // son değişiklikler gitmeden çıkma
       if (bitti || cikiyor) return; cikiyor = true; YS.temizle(); var gonder = ag.tur !== 'yerel' && !m; if (gonder && bekleyen.length) haber('Kaydediliyor…');
       var son_ = gonder ? Promise.race([Promise.all([bekleyen.length ? es().catch(function () {}) : 0, cantaGonder(true)]), new Promise(function (t) { setTimeout(t, 3000); })]) : Promise.resolve(); // internet yanıt vermese de çıkılır
-      son_.then(function () { if (bitti) return; bitir(); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); S.hata = ''; S.cikis = m || ''; SON = ''; ciz(); if (m) setTimeout(function () { if (S.cikis === m) { S.cikis = ''; if (!OY) ciz(); } }, 12000); /* sayfa tazelenince silinmesin, okunsun */ window.scrollTo(0, 0); getir(); });
+      son_.then(function () { if (bitti) return; bitir(); if (typeof daKayit !== 'undefined' && daKayit.simdi) daKayit.simdi(); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); S.hata = ''; S.cikis = m || ''; SON = ''; ciz(); if (m) setTimeout(function () { if (S.cikis === m) { S.cikis = ''; if (!OY) ciz(); } }, 12000); /* sayfa tazelenince silinmesin, okunsun */ window.scrollTo(0, 0); getir(); });
     }
     function cubukVer(l) { CUBUK = l || SERBEST; cubukCiz(); }
     var X = PCMacera({ P: P, M: M, O: O, tus: tus, tz: tz, kap: kap, pan: pan, ayar: AYAR, oku: oku, sakla: sakla, ayarSakla: ayarSakla, hx: hx, haber: haber, nota: nota, hisir: hisir, notaCal: notaCal, blokSes: blokSes, ses: function () { return sesAcik ? SES : null; }, cubuk: function () { return CUBUK; }, sec: function () { return sec; }, cubukVer: cubukVer, cubukCiz: cubukCiz,
