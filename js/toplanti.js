@@ -1,12 +1,12 @@
 /* Ders Atölyesi · Toplantı akışı (toplanti.html, docs/MIMARI.md 6.45, SQL 58)
-   Zümre başkanı şef, koordinatör ve eğitim danışmanı toplantılarını buradan hazırlar. Her muhatabın kendi gündemi vardır;
+   Zümre başkanı şef, koordinatör, eğitim danışmanı ve zümre öğretmenleri (86) toplantılarını buradan hazırlar. Her muhatabın kendi gündemi vardır;
    maddelerin verisi siteden kendiliğinden gelir (toplanti_veri, daIdariOzet, takvim_durumu, yarışma kataloğu).
    Aynı gündem sunum olarak açılır ve PDF olur. Kapanan toplantıda o günün verisi donar; sonraki toplantı onunla karşılaştırılır.
    Öğrenci adı hiçbir görünümde yer almaz. */
 function initToplanti() {
   var kok = document.getElementById('tpl'), yuk = document.getElementById('tpl-yuk'), hx = daHx;
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
-  var sb, P, Z = '', DONEM = null, L = [], K = [], CANLI = null, S = { id: '', yeni: '', karar: '', ekle: false }, MSG = null, mesgul = false, SUN = null, SIRA = Promise.resolve();
+  var sb, P, Z = '', DONEM = null, L = [], K = [], CANLI = null, DEFTER = null, EVSAY = 0, S = { id: '', yeni: '', karar: '', ekle: false }, MSG = null, mesgul = false, SUN = null, SIRA = Promise.resolve();
   var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
   /* ---------- Muhataplar: ne duymak ister, hangi maddeler hangi sırayla, kaç dakika */
@@ -16,7 +16,9 @@ function initToplanti() {
     koordinator: { ad: 'Koordinatör', ile: 'Koordinatörle toplantı', ne: 'İşleyiş: dersler yürüyor mu, hangi bilgi evinde sorun var, takvimde ne geliyor.',
       akis: [['karar', 5], ['ozet', 3], ['ev', 5], ['devam', 5], ['kadro', 4], ['ders', 5], ['sinav', 4], ['takvim', 4], ['ihtiyac', 3], ['kapanis', 2]] },
     danisman: { ad: 'Eğitim danışmanı', ile: 'Eğitim danışmanıyla toplantı', ne: 'Eğitim niteliği: müfredat nerede, öğrenci ne kadar öğreniyor, hangi konu zor geliyor.',
-      akis: [['karar', 4], ['ilerleme', 8], ['ogrenme', 10], ['sinav', 5], ['devam', 4], ['yarisma', 4], ['ihtiyac', 3], ['kapanis', 2]] }
+      akis: [['karar', 4], ['ilerleme', 8], ['ogrenme', 10], ['sinav', 5], ['devam', 4], ['yarisma', 4], ['ihtiyac', 3], ['kapanis', 2]] },
+    zumre: { ad: 'Zümre öğretmenleri', ile: 'Zümre toplantısı', ne: 'Birlikte ilerleme: kim hangi konuda, hangi konu öğrenilemedi, ne yapıyoruz.',
+      akis: [['karar', 5], ['ilerleme', 8], ['ogrenme', 6], ['destek', 6], ['geribildirim', 6], ['ilke', 5], ['isleyis', 5], ['egitim', 4], ['yilsonu', 5], ['yarisma', 3], ['kapanis', 4]] }
   };
   /* ad, soyle: muhataba göre ne anlatılacağı ('' = hepsi), kaynak: verinin düzeltileceği sayfa, ciz: veri → html */
   var MADDE = {
@@ -27,11 +29,17 @@ function initToplanti() {
     devam: { ad: 'Devamı düşen gruplar', soyle: { danisman: 'Düşüşün dersten mi, saatten mi kaynaklandığını konuş; içerikte ne değişebilir?', '': 'Hangi gruplarda öğrenci azaldı, veliler arandı mı, grup birleştirilecek mi?' }, kaynak: ['panel.html?bolum=idari-isler.gruplar', 'Gruplar'], ciz: vDevam },
     sinav: { ad: 'Kayıt, kontenjan ve sınavlar', soyle: { danisman: 'Sınava katılımı ve sonuçtan ne öğrendiğini söyle.', '': 'Katılım oranını ve sıradaki sınavın hazırlığını söyle.' }, kaynak: ['panel.html?bolum=idari-isler.kayit-ve-sinavlar', 'Kayıt ve sınavlar'], ciz: vSinav },
     ders: { ad: 'Ders ve yoklama kayıtları', soyle: { '': 'Kaydı eksik şubeleri söyle; ders mi yapılmadı, yoklama mı girilmedi ayır.' }, kaynak: ['takip.html', 'Ders takibi'], ciz: vDers },
-    ilerleme: { ad: 'Müfredat ilerlemesi', soyle: { '': 'Plana göre geride kalan şubeleri ve telafi planını anlat.' }, kaynak: ['takip.html', 'Ders takibi'], ciz: vIlerleme },
-    ogrenme: { ad: 'Öğrenme durumu', soyle: { '': 'Zorlanılan konuyu bir örnekle anlat ve anlatım önerisi iste.' }, kaynak: ['rapor.html', 'Raporlar'], ciz: vOgrenme },
+    ilerleme: { ad: 'Müfredat ilerlemesi', soyle: { zumre: 'Her öğretmen hangi konuda olduğunu söylesin. Kimse öne geçmez, geride kalan yetiştirilir.', '': 'Plana göre geride kalan şubeleri ve telafi planını anlat.' }, kaynak: ['takip.html', 'Ders takibi'], ciz: vIlerleme },
+    ogrenme: { ad: 'Öğrenme durumu', soyle: { zumre: 'En çok zorlanılan konuyu aç, iyi öğreten öğretmen nasıl anlattığını göstersin.', '': 'Zorlanılan konuyu bir örnekle anlat ve anlatım önerisi iste.' }, kaynak: ['rapor.html', 'Raporlar'], ciz: vOgrenme },
     yarisma: { ad: 'Yarışmalar', soyle: { '': 'Hangi yarışmaya kaç öğrenciyle girileceğini ve yaklaşan son günü söyle.' }, kaynak: ['yarisma-takvimi.html', 'Yarışma takvimi'], ciz: vYarisma },
     takvim: { ad: 'Önümüzdeki 60 gün', soyle: { '': 'Ders yapılmayacak günleri ve hazırlık isteyen tarihleri söyle.' }, kaynak: ['panel.html?bolum=mufredat-ve-takvim', 'Akademik takvim'], ciz: vTakvim },
     ihtiyac: { ad: 'İhtiyaç ve istekler', soyle: { sef: 'Her isteği neden ve ne zamana kadar gerektiğiyle söyle, onay iste.', danisman: 'İçerik, eğitim ve materyal desteği iste.', '': 'Çözemediğin işi ve beklediğin desteği söyle.' }, yaz: 'Örneğin: 2 öğretmen, 10 robot seti, salon' },
+    destek: { ad: 'Konuyu öğrenemeyen öğrenciler', soyle: { '': 'Hangi sınıfta kaç öğrenci geride, onlar için ne yapılıyor, kim rehberliğe yönlendirilecek? Adları sözlü konuş, buraya yazma.' }, yaz: 'Örneğin: 2 sınıfta döngü konusu tekrar edilecek' },
+    geribildirim: { ad: 'Müfredat geri bildirimi', soyle: { '': 'Konu konu sor: hangisi işlenemedi, neden, ne kadar öğretilebildi, nasıl anlatılmalı?' }, yaz: 'Örneğin: 6. konu iki derse bölünsün' },
+    ilke: { ad: 'Zümre ilkeleri', soyle: { '': 'Ortak kuralları hatırlat. Her öğretmen bu hafta birini nasıl uyguladığını anlatsın.' }, kaynak: ['zumre-takibi.html?sekme=ilke', 'Zümre takibi'], ciz: vIlke },
+    isleyis: { ad: 'Ders işleyişi ve şikâyetler', soyle: { '': 'Dersin akışını bozan sorunları ve gelen şikâyetleri dinle, çözümü birlikte belirle.' }, yaz: 'Örneğin: Cumartesi grubunda bilgisayar eksik' },
+    egitim: { ad: 'Öğretmenlerin eğitim istekleri', soyle: { '': 'Her öğretmene hangi eğitimi almak istediğini sor, listeyi koordinatöre ilet.' }, yaz: 'Örneğin: 3 öğretmen robotik eğitimi istiyor' },
+    yilsonu: { ad: 'Yıl sonu etkinliği', soyle: { '': 'Her dersten bir etkinlik iste: öğrenci ne öğrendiğini velisine nasıl gösterecek?' }, kaynak: ['zumre-takibi.html?sekme=etkinlik', 'Zümre takibi'], ciz: vYilsonu },
     kapanis: { ad: 'Yeni kararlar', soyle: { '': 'Kararları yüksek sesle oku: ne yapılacak, kim yapacak, ne zamana kadar.' } }
   };
 
@@ -87,10 +95,19 @@ function initToplanti() {
       rpc('toplanti_veri', { p_zumre: Z }),
       Promise.all([sec(sb.from('donemler').select('*')), sec(sb.from('kurumlar').select('id, ad, tur, aktif')), sec(sb.from('profiller').select('ad_soyad, durum, zumre_id'))]).then(function (a) {
         DONEM = a[0].find(function (d) { return d.aktif; }) || a[0][0] || null;
+        EVSAY = a[1].filter(function (k) { return k.aktif && k.tur === 'bilgi_evi'; }).length;
         return daIdariOzet(sb, { zumre: Z, donemler: a[0], kurumlar: a[1].filter(function (k) { return k.aktif && k.tur === 'bilgi_evi'; }).sort(function (x, y) { return x.ad.localeCompare(y.ad, 'tr'); }), kisiler: a[2] });
-      }).catch(function () { return null; }) // idari tablolar okunamazsa sayfa öbür verilerle açılır
+      }).catch(function () { return null; }), // idari tablolar okunamazsa sayfa öbür verilerle açılır
+      sec(sb.from('takvim_olaylari').select('*').is('kurum_id', null)).catch(function () { return []; })
     ]).then(function (a) {
+      /* Zümre takibinin (6.78) bu dönemki kayıtları; 86 canlı değilse null kalır */
+      var h = DONEM && window.daYakinTatil && daYakinTatil.hafta([DONEM], a[2], bugun());
+      return (h ? rpc('zumre_defter_listesi', { p_zumre: Z, p_donem: DONEM.id, p_yari: h.durum === 'bitti' || h.donem === 2 ? 2 : 1 }).catch(function () { return null; }) : Promise.resolve(null)).then(function (d) { return a.slice(0, 2).concat([d]); });
+    }).then(function (a) {
       var v = a[0]; v.idari = a[1];
+      DEFTER = a[2] ? { ev: a[2].filter(function (x) { return x.tur === 'kurum' && x.program === 'geldi'; }).length } : null;
+      v.ilke = (a[2] || []).filter(function (x) { return x.tur === 'ilke'; }).map(function (x) { return { ad: x.ad, not: x.not }; });
+      v.etkinlik = (a[2] || []).filter(function (x) { return x.tur === 'etkinlik'; }).map(function (x) { return { ad: x.ad, ders: x.ders, sorumlu: x.sorumlu, durum: x.durum }; });
       return daTakvim(sb, v.subeler.map(function (s) { return s.id; })).then(function (T) {
         v.subeler.forEach(function (s) {
           var t = T[s.id]; s.plan = t && !t.baslangic_yok && t.plan_no ? t.plan_no : null;
@@ -183,6 +200,12 @@ function initToplanti() {
     if (!v.takvim.length) return bos('Akademik takvimde önümüzdeki 60 gün için olay yok.');
     return tablo(['Tarih', 'Olay', 'Ders'], v.takvim.map(function (o) { return [gunYaz(o.bas) + (o.bit !== o.bas ? ' – ' + gunYaz(o.bit) : ''), hx(o.ad) + (o.kurum ? ' <small>(' + hx(o.kurum) + ')</small>' : ''), o.ders_yok ? 'yok' : 'var']; }), 'solhep');
   }
+  function vIlke(v) { return v.ilke && v.ilke.length ? '<ul class="tpl-kl">' + v.ilke.map(function (x) { return '<li><b>' + hx(x.ad) + '</b>' + (x.not ? '<small>' + hx(x.not) + '</small>' : '') + '</li>'; }).join('') + '</ul>' : bos('Zümre takibinde ilke yazılmamış.'); }
+  function vYilsonu(v) {
+    if (!v.etkinlik || !v.etkinlik.length) return bos('Zümre takibinde etkinlik yazılmamış.');
+    var D = { fikir: 'Fikir', planlandi: 'Planlandı', hazir: 'Hazır', yapildi: 'Yapıldı' };
+    return tablo(['Etkinlik', 'Ders', 'Sorumlu', 'Durum'], v.etkinlik.map(function (x) { return [hx(x.ad), hx(x.ders || '–'), hx(x.sorumlu || '–'), D[x.durum] || '']; }), 'solhep');
+  }
   function kararListe(l) {
     return l.length ? '<ul class="tpl-kl">' + l.map(function (k) {
       var g = k.durum === 'acik' && k.son_gun && k.son_gun < bugun();
@@ -220,6 +243,7 @@ function initToplanti() {
     ek(y, '<b>' + y + ' şubede</b> 8 gündür yoklama yok.', 'takip.html', 'Ders takibi');
     ek(g, '<b>' + g + ' şube</b> plandan 2 konu ya da daha çok geride.', 'takip.html', 'Ders takibi');
     ek(v.program.girmeyen, '<b>' + v.program.girmeyen + ' öğretmen</b> ders programını girmemiş.', 'program.html', 'Programlar');
+    ek(DEFTER ? Math.max(0, EVSAY - DEFTER.ev) : 0, '<b>' + (DEFTER ? EVSAY - DEFTER.ev : 0) + ' bilgi evinin</b> ders programı toplanmadı.', 'zumre-takibi.html', 'Zümre takibi');
     var o = v.onay.hesap + v.onay.ders + v.onay.kurum; ek(o, '<b>' + o + ' onay</b> seni bekliyor (hesap, ders ya da kurum).', 'panel.html?bolum=onaylar', 'Onayla');
     return l;
   }
@@ -260,7 +284,7 @@ function initToplanti() {
     var x = KIME[t.kime], kap = t.durum === 'yapildi', l = t.maddeler, kapali = l.filter(function (m) { return m.ac === false; });
     var yok = Object.keys(MADDE).filter(function (k) { return !l.some(function (m) { return m.k === k; }); }), n = 0;
     var h = '<section class="pkart"><div class="dp-tbas"><h1>' + x.ile + '</h1>' + dugme('geri', '‹ Bütün toplantılar') + '</div><p class="note">' + x.ne + '</p>' +
-      (kap ? '<p><b>' + gunYaz(t.tarih, true) + ' ' + gunAd(t.tarih) + (t.saat ? ', ' + t.saat.replace(':', '.') : '') + '</b>' + (t.yer ? ' · ' + hx(t.yer) : '') + ' · <span class="rozet ok">Yapıldı</span></p><p class="note">Sayılar toplantı günündeki hâliyle saklandı.</p>'
+      (kap ? '<p><b>' + gunYaz(t.tarih, true) + ' ' + gunAd(t.tarih) + (t.saat ? ', ' + t.saat.replace(':', '.') : '') + '</b>' + (t.yer ? ' · ' + hx(t.yer) : '') + ' · <span class="rozet ok">Yapıldı</span></p>' + (t.veri ? '<p class="note">Sayılar toplantı günündeki hâliyle saklandı.</p>' : '')
         : '<div class="tpl-bilgi"><label>Tarih<input type="date" data-alan="tarih" value="' + t.tarih + '"></label><label>Saat<input type="time" data-alan="saat" value="' + (t.saat || '') + '"></label><label>Yer<input type="text" data-alan="yer" maxlength="80" value="' + hx(t.yer || '') + '"></label></div>') +
       '<div class="tpl-dug">' + dugme('sun', 'Sunumu başlat', '', 'btn primary') + dugme('pdf', 'PDF al') + (kap ? dugme('yeniden', 'Yeniden aç') : dugme('kapat', 'Toplantı yapıldı')) + dugme('sil', 'Sil', '', 'btn tpl-sil') + '</div>' +
       '<p class="tpl-sure"><b>' + acikMadde(t).length + ' madde, ' + sure(t) + ' dakika</b> <span id="tpl-durum" role="status"></span></p></section><ol class="tpl-akis">';
@@ -276,7 +300,7 @@ function initToplanti() {
       else h += '<div class="tpl-veri">' + icerik(m, t) + '</div>';
       if (kap) h += notu(m);
       else if (m.k !== 'kapanis') h += '<label class="tpl-n">Notum<textarea data-not="' + i + '" rows="2" maxlength="2000" placeholder="' + hx(d.yaz ? d.yaz + '. Boş kalırsa sunumda çıkmaz.' : 'Söylemek istediğini yaz; sunumda ve PDF’te görünür') + '">' + hx(m.not || '') + '</textarea></label>';
-      if (d.kaynak && !kap) h += '<p class="tpl-not">Sayı yanlışsa <a href="' + d.kaynak[0] + '">' + d.kaynak[1] + '</a> sayfasından düzelt.</p>';
+      if (d.kaynak && !kap) h += '<p class="tpl-not">Yanlış varsa <a href="' + d.kaynak[0] + '">' + d.kaynak[1] + '</a> sayfasından düzelt.</p>';
       h += '</li>';
     });
     h += '</ol>';
@@ -307,7 +331,8 @@ function initToplanti() {
   function durum(m, kotu) { var e = document.getElementById('tpl-durum'); if (e) { e.textContent = m; e.className = kotu ? 'hata' : ''; } }
   function maddeKaydet(t) { kaydet(t, { maddeler: t.maddeler }); }
   function yeniMaddeler(kime) {
-    var son = L.find(function (t) { return t.kime === kime; });
+    // yalnız serbest nottan oluşan toplantı (sonradan işlenen tutanak) düzen örneği olmaz
+    var son = L.find(function (t) { return t.kime === kime && t.maddeler.some(function (m) { return MADDE[m.k] && MADDE[m.k].ciz; }); });
     return son && son.maddeler.length ? son.maddeler.map(function (m) { var x = kopya(m); delete x.not; return x; }) : KIME[kime].akis.map(function (a) { return { k: a[0], dk: a[1] }; });
   }
 

@@ -1979,9 +1979,13 @@ def build_program():
     return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram", not_html='<div id="dpr-zil"></div><div id="dpr-son"></div>')
 
 def build_toplanti():
-    """Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, kararları (js/toplanti.js, SQL 58, 6.45)."""
+    """Toplantı akışı: şef, koordinatör, eğitim danışmanı ve zümre toplantılarının gündemi, verisi, kararları (js/toplanti.js, SQL 58, 6.45)."""
     return _hesap_sayfa("Toplantı akışı", [("Panel", "panel.html"), ("Toplantı akışı", None)], "tpl", "toplanti.js", "initToplanti",
-                        ek_js='<script src="js/excel.js"></script><script src="js/idari.js"></script><script src="js/yarisma-katalog.js"></script>')
+                        ek_js='<script src="js/yakin-tatil.js"></script><script src="js/excel.js"></script><script src="js/idari.js"></script><script src="js/yarisma-katalog.js"></script>')
+
+def build_zumre_takibi():
+    """Zümre takibi: bilgi evleri, haftalık dağılım, malzeme, yıl sonu etkinliği, ilkeler (js/zumre-takibi.js, SQL 86, 6.78)."""
+    return _hesap_sayfa("Zümre takibi", [("Panel", "panel.html"), ("Zümre takibi", None)], "zt", "zumre-takibi.js", "initZumreTakibi", ek_js='<script src="js/yarisma.js"></script><script src="js/yarisma-katalog.js"></script><script src="js/yakin-tatil.js"></script>')
 
 def build_isler():
     """İş takibi: kendi listem, bana gelenler, taleplerim, verdiğim işler (js/isler.js, SQL 82, 6.75)."""
@@ -3073,6 +3077,7 @@ def main():
     files["program.html"] = build_program()
     files["toplanti.html"] = build_toplanti()
     files["isler.html"] = build_isler()
+    files["zumre-takibi.html"] = build_zumre_takibi()
     files["rapor.html"] = build_rapor()
     files["portfolyo.html"] = build_portfolyo()
     files["veli.html"] = build_veli()
@@ -3097,7 +3102,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     for name in list(files):
         if not name.endswith(".html"):
             continue
