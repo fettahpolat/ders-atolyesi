@@ -175,7 +175,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/77_canli_kalem_kura.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Canlı derste tahtadaki kalem ve kura öğrencide (6.47): `canli_tahta`, `canli_cizim` (yalnız RPC), `ogt_canli_cizim`, `ogt_canli_kura`, `ogr_canli_tahta`; `canli_json`'a `tahta` eklendi. 60'tan sonra |
 | `supabase/78_polatcraft_guc.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** PolatCraft'a yay, güç masası, iksir ve sınıfça uyuma (6.58.5): `pc_dunya.kayma`, `pc_sabah`, `ogr_pc_sabah`, `ogt_pc_sabah`; `pc_blok_olur`, `pc_esya_olur`, `pc_es`, `pc_gir` yenilenir (imzaları aynı, eski sayfa da çalışır). Önce 65, 66, 67, 69, 74; 74 yeniden çalışırsa ardından bu da |
 | `supabase/79_dosya_kuryesi.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Dosya kuryesi (6.73): `dosyalar`, `dosya_yukle_izni`, `dosya_kaydet`, `dosya_bul`, `dosya_kaynak_bul`, `dosya_kaldir`, `dosya_ozet`; konu kaynağında `dosya` türü ve büyüyen boyut sınırları |
-| `supabase/80_ogrenci_dosyalari_sifreli.sql` | **Henüz canlıda değil.** Öğrenci dosyaları Drive'da şifreli (6.73.1): `gizli_dosyalar`, `dosya_cop`, `dosya_ayar`; kuryenin çağırdığı `kurye_isler`, `kurye_icerik`, `kurye_tasindi`, `kurye_silindi`; panelden `kurye_tasi_ayarla`; öğretmene `ogt_proje_dosya`; içerik sütunları boş olabilir |
+| `supabase/80_ogrenci_dosyalari_sifreli.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Öğrenci dosyaları Drive'da şifreli (6.73.1): `gizli_dosyalar`, `dosya_cop`, `dosya_ayar`; kuryenin çağırdığı `kurye_isler`, `kurye_icerik`, `kurye_tasindi`, `kurye_silindi`; panelden `kurye_tasi_ayarla`; öğretmene `ogt_proje_dosya`; içerik sütunları boş olabilir |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -3162,7 +3162,7 @@ Tarayıcı ──dosya──▶ Kurye (Cloudflare Worker, dosya.fettahpolat.dev)
 #### 6.73.1 Öğrenci dosyaları Drive'da şifreli (80, 2026-12-28)
 
 Fettah'ın kararı: öğrenci projesi, mesaj eki ve sesli mesaj da Drive'a gitsin ama **şifreli**. Drive'a bakan (hesap sahibi dahil) yalnız
-`proje-1a2b3c4d.kilitli` gibi adsız, okunmaz dosyalar görür. **SQL 80, kuryenin yeni hâli ve taşıma henüz canlıda değil; her biri ayrı onay ister.**
+`proje-1a2b3c4d.kilitli` gibi adsız, okunmaz dosyalar görür. **SQL 80 ve kurye canlıda (2026-12-28); taşıma kapalı, Fettah panelden başlatır.**
 
 - **Yazma değişmedi**: öğrenci kaydedince dosya yine veritabanına yazılır; hızlıdır, içerik denetimleri aynı yerdedir ve kurye dursa da çalışır.
 - **Taşıma**: kurye 15 dakikada bir (`wrangler.jsonc` `crons`) `kurye_isler`'e sorar. Bir günden eski içerik AES-GCM ile şifrelenir, Drive'a konur,
@@ -3208,7 +3208,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Öğrenci dosyaları Drive'da şifreli (80, 6.73.1)**: hazır, denendi; canlıda değil. Sıra: gizlilik sayfası → SQL 80 → kurye → yedek anahtarı saklama → panelden başlatma. Veli onay metninde Google Drive'ın geçip geçmediğine Fettah bakacak.
+- **Öğrenci dosyaları Drive'da şifreli (80, 6.73.1)**: SQL, kurye ve site canlıda. Kalan: Fettah yedek anahtarı saklar, panelden başlatır; ilk dosyalar gerçek Drive'da birlikte denenir. Veli onay metninde Google Drive'ın geçip geçmediğine Fettah bakacak.
 
 - PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
 - PolatCraft yay, seviye, iksir ve uyuma paketi (78, 6.58.5): canlıda, gerçek sınıfta denenmedi.
@@ -3297,7 +3297,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-28** · Öğrenci projesi, mesaj eki ve sesli mesajın şifrelenip Google Drive'a taşınması hazırlandı (Fettah'ın isteği; 6.73.1, `supabase/80_ogrenci_dosyalari_sifreli.sql`, `kurye/`). Canlıda değil.
+- **2026-12-28** · Öğrenci projesi, mesaj eki ve sesli mesajın şifrelenip Google Drive'a taşınması hazırlandı (Fettah'ın isteği; 6.73.1, `supabase/80_ogrenci_dosyalari_sifreli.sql`, `kurye/`). SQL ve kurye canlıda, taşıma kapalı.
 - **2026-12-27** · Panelden yüklenen dosyalar için Google Drive deposu ve kurye; konu kaynaklarına her türden dosya eklenebilmesi (Fettah'ın isteği; 6.73, `supabase/79_dosya_kuryesi.sql`, `kurye/`, `js/dosya.js`). SQL ve kurye canlıda, site kuryeyi kullanıyor.
 - **2026-12-28** · PolatCraft'a yay ve ok, seviye ve güç masası, sekiz iksir, gece sınıfça uyuyup sabaha geçme (Fettah "Hazırla", "Canlıya al"; 6.58.5, SQL 78; canlıda).
 - **2026-12-27** · Sol menü işe göre yeniden gruplandı: tekrar eden şube listesi kalktı, Sınıflarım en üste çıktı, robot ve kod sayfaları oyunlardan ayrıldı (Fettah'ın isteği; 6.72, SQL yok).
