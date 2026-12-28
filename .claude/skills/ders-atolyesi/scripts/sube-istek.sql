@@ -73,7 +73,7 @@ select sube_istek_karar(pg_temp.s('e1'),true) is null;
 select pg_temp.hata('aynı isteğe ikinci kez karar verilemez',$$select sube_istek_karar(pg_temp.s('e1'),false)$$,'kapanmış');
 select pg_temp.kim('03');
 select pg_temp.ol('onaylanınca şube öğretmenin oldu',(select count(*) from subeler where ad='5-A Cuma' and ogretmen_id=auth.uid() and ders_gunu=5 and guncel_oturum_id is not null and baslangic is not null)=1);
-select pg_temp.ol('öğretmen onaylandığını görür, kimin onayladığı dönmez',sube_isteklerim()#>>'{istekler,0,durum}'='onaylandi' and sube_isteklerim()::text !~ '(karar_veren|Başkan)');
+select pg_temp.ol('öğretmen onaylandığını görür, kimin onayladığı dönmez',sube_isteklerim()#>>'{istekler,0,durum}'='onaylandi' and (sube_isteklerim()->'istekler')::text !~ '(karar_veren|Başkan)');
 insert into s select 'e2',sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),'6-B')->>'id'; insert into s select 'e3',sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),'6-C')->>'id';
 insert into s select 'e4',sube_ekle_iste(pg_temp.s('kurum'),pg_temp.s('robotik'),'6-D')->>'id';
 select sube_istek_vazgec(pg_temp.s('e3')) is null;

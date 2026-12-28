@@ -48,6 +48,38 @@ function initDersPlan() {
      Boş şube yoksa yeni şube, işi biten şube için silme isteği gönderir; zümre başkanı onaylar (SQL 70, MIMARI 6.63). */
   function istekTarih(t) { return new Date(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }); }
   function kayitYazi(k) { return !k ? '' : (k.ogrenci || 0) + ' öğrenci, ' + (k.yoklama || 0) + ' ders kaydı' + (k.proje ? ', ' + k.proje + ' proje' : ''); }
+  function bekleyen(SI, s) { return SI && SI.istekler.find(function (x) { return x.tur !== 'ekle' && x.durum === 'bekliyor' && x.sube_id === s.id; }); }
+  /* Şubeyi başka öğretmene devretme (SQL 88, MIMARI 6.80): öğrenci, yoklama, konu yeri, program saati ve kodlar olduğu gibi geçer */
+  function devirKutusu(g, SI, ders) {
+    var ben = g.S.every(function (s) { return SI.dogrudan.indexOf(s.ders_id) >= 0; });
+    var burada = SI.kisiler.filter(function (k) { return k.kurumlar.indexOf(g.id) >= 0; }), obur = SI.kisiler.filter(function (k) { return k.kurumlar.indexOf(g.id) < 0; });
+    var op = function (l) { return l.map(function (k) { return '<option value="' + hx(k.id) + '">' + hx(k.ad) + '</option>'; }).join(''); };
+    return '<section class="pkart" id="dp-devir"><h2>Şubeni başka öğretmene devret</h2><p class="note">Kurumun değişince kullan. Öğrenciler, yoklamalar, işlenen konular, projeler, ödevler, mesajlar ve ders saati yeni öğretmene geçer. Öğrenciler aynı sınıf kodu ve PIN ile girer.' +
+      (ben ? '' : ' İsteğin zümre başkanına gider; onaylayana kadar şube sende kalır.') + '</p>' +
+      (!SI.kisiler.length ? '<p class="note"><b>Zümrende devredebileceğin başka öğretmen yok.</b> Yeni öğretmen siteye kayıt olup hesabı onaylanınca burada görünür.</p></section>' :
+      '<fieldset class="dp-dev"><legend>Hangi şubeler?</legend>' + g.S.map(function (s) {
+        var b = bekleyen(SI, s), k = SI.subeler[s.id] || {};
+        return '<label><input type="checkbox" name="dev-sube" value="' + hx(s.id) + '"' + (b ? ' disabled' : g.S.length === 1 ? ' checked' : '') + '><span><b>' + hx(s.ad) + '</b> · ' + hx(ders(s.ders_id).ad || 'Ders') + '<small>' +
+          (b ? (b.tur === 'devir' ? 'Devir' : 'Silme') + ' onayı bekliyor' : hx(kayitYazi(k))) + '</small></span></label>';
+      }).join('') + '</fieldset>' +
+      '<div class="dp-al-satir"><label>Yeni öğretmen<select id="dev-kisi"><option value="">Öğretmen seç</option>' + (burada.length ? '<optgroup label="Bu kurumda">' + op(burada) + '</optgroup>' : '') +
+      (obur.length ? '<optgroup label="Zümredeki öbür öğretmenler">' + op(obur) + '</optgroup>' : '') + '</select></label>' +
+      '<label>Not (isteğe bağlı)<input id="dev-not" type="text" maxlength="300" autocomplete="off" placeholder="Örnek: 3. haftada kaldık, 2 set eksik"></label>' +
+      '<button class="btn primary" type="button" data-dp="devir">' + (ben ? 'Şubeyi devret' : 'Devir isteği gönder') + '</button></div><p class="note" id="dp-devir-durum" role="status"></p>' +
+      '<p class="note">Öğretmen listede yoksa önce siteye kayıt olmalı ve hesabı onaylanmalı.</p></section>');
+  }
+  /* Yeni öğretmenin gördüğü: ona devredilen şubeler, 30 gün */
+  function gelenKutusu(SI) {
+    if (!SI || !(SI.gelen || []).length) return '';
+    return '<section class="pkart" id="dp-gelen"><h2>Sana devredilen şubeler</h2><ul class="dp-istek">' + SI.gelen.map(function (x) {
+      var s = x.sonuc || {};
+      return '<li><div><b>' + hx(x.ad) + '</b><small>' + hx([x.ders, x.kurum, istekTarih(x.karar_tarihi)].filter(Boolean).join(' · ')) + '</small><small>' + hx((x.veren ? 'Devreden: ' + x.veren + ' · ' : '') + kayitYazi(x)) + '</small>' +
+        (x.aciklama ? '<small>Not: ' + hx(x.aciklama) + '</small>' : '') +
+        (s.cakisan ? '<small class="dp-uyar">Programında o saatte başka dersin olduğu için ' + s.cakisan + ' ders saati eklenmedi. <a href="program.html">Ders programına kendin ekle.</a></small>' : '') +
+        (s.mufredat === 'kendi' ? '<small>Bu derste kendi müfredatın olduğu için ona göre ilerlersin.</small>' : '') +
+        '</div><a class="btn" href="dersplan.html?sube=' + encodeURIComponent(x.sube_id) + '">Planı aç</a></li>';
+    }).join('') + '</ul></section>';
+  }
   /* g: açık kurum, dersler: burada verebildikleri, SI: sube_isteklerim yanıtı */
   function istekBolumu(g, dersler, SI, ders) {
     var dogrudan = function (id) { return SI.dogrudan.indexOf(id) >= 0; }, h = '';
@@ -60,23 +92,24 @@ function initDersPlan() {
       (hepsiBen ? '' : '<div class="dp-al-satir"><label>Not (isteğe bağlı)<input id="yeni-not" type="text" maxlength="300" autocomplete="off" placeholder="Örnek: 15 öğrencilik yeni grup"></label></div>') +
       '<p class="note">Kurumda başka derse giren bir sınıfı (örnek: 5A) kendi dersine de almak için aynı adı yaz: öğrenci listesi o sınıftan gelir, sınıf kodun ayrı olur.</p>' +
       '<div class="dp-al-satir"><button class="btn primary" type="button" data-dp="yeni">' + (hepsiBen ? 'Şubeyi aç' : 'Zümre başkanına gönder') + '</button></div><p class="note" id="dp-yeni-durum" role="status"></p></section>';
+    if (g.S.length && SI.kisiler) h += devirKutusu(g, SI, ders);
     if (g.S.length) h += '<section class="pkart" id="dp-sil"><h2>Şube sil</h2><p class="note">' + (hepsiBen ? '' : 'İsteğin zümre başkanına gider; onaylayana kadar şuben olduğu gibi kalır. ') +
       'Silinen şube arşive kalkar: öğrencileri giriş yapamaz, ama yoklama, puan ve projeler silinmez. Zümre başkanı gerekirse geri alır.</p>' +
       '<div class="dp-al-satir"><label>Şube<select id="sil-sube">' + g.S.map(function (s) { return '<option value="' + hx(s.id) + '">' + hx(s.ad) + ' · ' + hx(ders(s.ders_id).ad || 'Ders') + ' · ' + ((SI.subeler[s.id] || {}).ogrenci || 0) + ' öğrenci</option>'; }).join('') + '</select></label>' +
       (hepsiBen ? '' : '<label>Neden (isteğe bağlı)<input id="sil-not" type="text" maxlength="300" autocomplete="off" placeholder="Örnek: Grup birleşti"></label>') +
       '<button class="btn tehlike" type="button" data-dp="sil">' + (hepsiBen ? 'Şubeyi sil' : 'Silme isteği gönder') + '</button></div><p class="note" id="dp-sil-durum" role="status"></p></section>';
     if (l.length) h += '<section class="pkart" id="dp-istek"><h2>Şube isteklerim</h2><ul class="dp-istek">' + l.map(function (x) {
-      return '<li><div><b>' + (x.tur === 'ekle' ? 'Yeni şube: ' : 'Şube silme: ') + hx(x.ad) + '</b><small>' + hx([x.ders, x.ders_gunu ? DA_GUN[x.ders_gunu] : '', istekTarih(x.olusturma)].filter(Boolean).join(' · ')) + '</small>' +
+      return '<li><div><b>' + ({ ekle: 'Yeni şube: ', sil: 'Şube silme: ', devir: 'Şube devri: ' }[x.tur] || '') + hx(x.ad) + (x.hedef ? ' → ' + hx(x.hedef) : '') + '</b><small>' + hx([x.ders, x.ders_gunu ? DA_GUN[x.ders_gunu] : '', istekTarih(x.olusturma)].filter(Boolean).join(' · ')) + '</small>' +
         (x.red_nedeni ? '<small>Neden: ' + hx(x.red_nedeni) + '</small>' : '') + '</div><span class="rozet ' + ({ bekliyor: 'bek', onaylandi: 'ok', reddedildi: 'red' }[x.durum] || '') + '">' +
         ({ bekliyor: 'Onay bekliyor', onaylandi: 'Onaylandı', reddedildi: 'Reddedildi' }[x.durum] || '') + '</span>' +
         (x.durum === 'bekliyor' ? '<button class="btn" type="button" data-dp="vazgec" data-id="' + hx(x.id) + '" aria-label="' + hx(x.ad) + ' isteğinden vazgeç">Vazgeç</button>' : '') + '</li>';
     }).join('') + '</ul></section>';
     return h;
   }
-  /* Sol menüdeki "Şube işlemleri" bağlantıları (6.71): dersplan.html#dp-yeni, #dp-al, #dp-sil ilgili kutuya götürür */
+  /* Sol menüdeki "Şube işlemleri" bağlantıları (6.71): dersplan.html#dp-yeni, #dp-al, #dp-devir, #dp-sil ilgili kutuya götürür */
   var hedefBakildi = false;
   function hedefeGit() {
-    var e = /^#dp-(yeni|al|sil)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+    var e = /^#dp-(yeni|al|devir|sil)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
     kok.querySelectorAll('.dp-hedef').forEach(function (x) { x.classList.remove('dp-hedef'); });
     if (!e) return;
     e.classList.add('dp-hedef'); e.tabIndex = -1; e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'start' });
@@ -142,7 +175,7 @@ function initDersPlan() {
               var dersler = x.S.map(function (s) { return ders(s.ders_id).ad; }).filter(function (v, i, l) { return v && l.indexOf(v) === i; });
               var alt = x.S.length ? x.S.length + ' şube' + (dersler.length ? ' · ' + dersler.join(', ') : '') : 'Henüz şuben yok';
               if (x.bos.length) alt += ' · ' + x.bos.length + ' boş şube';
-              return '<a class="dp-sk" href="dersplan.html?kurum=' + encodeURIComponent(x.id) + (/^#dp-(yeni|al|sil)$/.test(location.hash) ? location.hash : '') + '"><b>' + hx(x.ad) + '</b><span>' + hx(alt) + '</span></a>';
+              return '<a class="dp-sk" href="dersplan.html?kurum=' + encodeURIComponent(x.id) + (/^#dp-(yeni|al|devir|sil)$/.test(location.hash) ? location.hash : '') + '"><b>' + hx(x.ad) + '</b><span>' + hx(alt) + '</span></a>';
             }).join('') + '</div></section>';
           if (acik.length) h += '<section class="pkart"><h2>Şubesi olmayan derslerin</h2><p class="note">Bir kuruma girip bu derslere şube alabilirsin.</p><div class="dp-secim">' + acik.map(function (d) {
             return '<a class="dp-sk" href="dersplan.html?ders=' + encodeURIComponent(d.kod) + '"><b>' + hx(d.ad) + '</b><span>' + hx(d.sinif || '') + ' · şubesi yok</span></a>';
@@ -155,7 +188,7 @@ function initDersPlan() {
                 var d = ders(s.ders_id);
                 return '<a class="dp-sk" href="dersplan.html?sube=' + encodeURIComponent(s.id) + '" style="--ac:' + hx(d.renk || 'var(--marka)') + '"><b>' + hx(d.ad || 'Ders') + '</b><span>' +
                   hx(s.ad) + (PR[s.id] ? ' · ' + hx(PR[s.id].metin) : s.ders_gunu ? ' · ' + DA_GUN[s.ders_gunu] : '') + (d.sinif ? ' · ' + hx(d.sinif) : '') + '</span>' +
-                  (SI && SI.istekler.some(function (x) { return x.tur === 'sil' && x.durum === 'bekliyor' && x.sube_id === s.id; }) ? '<span class="dp-bek">Silme onayı bekliyor</span>' : '') + '</a>';
+                  (bekleyen(SI, s) ? '<span class="dp-bek">' + (bekleyen(SI, s).tur === 'devir' ? 'Devir' : 'Silme') + ' onayı bekliyor</span>' : '') + '</a>';
               }).join('') + '</div>' : '<p class="note">Bu kurumda henüz şuben yok. ' + (SI ? 'Aşağıdan boş bir şubeyi alabilir ya da yeni şube isteyebilirsin.' : 'Aşağıdan dersini ve şubeni seçip kendine al.') + '</p>') + '</section>';
           if (SEC && g.uye) {
             h += '<section class="pkart" id="dp-al"><h2>Kendine şube al</h2>';
@@ -177,12 +210,13 @@ function initDersPlan() {
             if (SI) h += istekBolumu(g, verilen.filter(function (d) { return kurumaUyar(g.id, d); }), SI, ders);
           }
         }
-        kok.innerHTML = h + ortak; yuk.hidden = true; kok.hidden = false;
+        kok.innerHTML = gelenKutusu(SI) + h + ortak; yuk.hidden = true; kok.hidden = false;
+        if (SI && (SI.gelen || []).length) sb.rpc('sube_devir_gordum').then(function (r) { if (!r.error) daZilIstek('devir', 0); }, function () {});
         if (!hedefBakildi) { hedefBakildi = true; hedefeGit(); }
         kok.onclick = function (e) {
           var bt = e.target.closest('button[data-dp]');
           if (!bt || bt.disabled) return;
-          var ne = bt.getAttribute('data-dp'), yer = ne === 'yeni' ? 'dp-yeni-durum' : ne === 'sil' ? 'dp-sil-durum' : 'dp-al-durum', durum = document.getElementById(yer), is;
+          var ne = bt.getAttribute('data-dp'), yer = ne === 'yeni' ? 'dp-yeni-durum' : ne === 'sil' ? 'dp-sil-durum' : ne === 'devir' ? 'dp-devir-durum' : 'dp-al-durum', durum = document.getElementById(yer), is;
           var al = function (id) { var e2 = document.getElementById(id); return e2 ? e2.value.trim() : ''; };
           if (ne === 'yeni') {
             if (!al('yeni-ad')) { durum.textContent = 'Önce şubenin adını yaz.'; document.getElementById('yeni-ad').focus(); return; }
@@ -192,6 +226,13 @@ function initDersPlan() {
             if (!confirm('"' + ss.ad + '" şubesi ' + (ben2 ? 'silinsin mi?' : 'için silme isteği gönderilsin mi?') + '\n\nŞubede ' + kayitYazi(SI.subeler[ss.id]) + ' var. ' +
               (ben2 ? 'Şube arşive kalkar, kayıtlar silinmez; öğrenciler giriş yapamaz.' : 'Zümre başkanı onaylayana kadar hiçbir şey değişmez.'))) return;
             is = sb.rpc('sube_sil_iste', { p_sube: ss.id, p_aciklama: al('sil-not') || null });
+          } else if (ne === 'devir') {
+            var ds = g.S.filter(function (x) { return Array.prototype.some.call(kok.querySelectorAll('[name=dev-sube]:checked'), function (c) { return c.value === x.id; }); }), ks = document.getElementById('dev-kisi');
+            if (!ds.length) { durum.textContent = 'Önce devredeceğin şubeyi işaretle.'; return; }
+            if (!ks.value) { durum.textContent = 'Yeni öğretmeni seç.'; ks.focus(); return; }
+            var ben3 = ds.every(function (x) { return SI.dogrudan.indexOf(x.ders_id) >= 0; }), kAd = ks.options[ks.selectedIndex].text;
+            if (!confirm(ds.map(function (x) { return '"' + x.ad + '" (' + kayitYazi(SI.subeler[x.id]) + ')'; }).join(', ') + '\n\n' + kAd + (ben3 ? ' adlı öğretmene devredilsin mi? Şube hemen geçer, sende görünmez.' : ' adlı öğretmene devredilmesi için istek gönderilsin mi? Zümre başkanı onaylayana kadar şube sende kalır.'))) return;
+            is = sb.rpc('sube_devir_iste', { p_subeler: ds.map(function (x) { return x.id; }), p_hedef: ks.value, p_aciklama: al('dev-not') || null });
           } else if (ne === 'vazgec') {
             is = sb.rpc('sube_istek_vazgec', { p_istek: bt.getAttribute('data-id') });
           } else if (ne === 'al') {
@@ -208,6 +249,7 @@ function initDersPlan() {
               var d2 = document.getElementById(yer) || document.getElementById('dp-al-durum'), hemen = r.data && r.data.durum === 'onaylandi';
               if (d2) d2.textContent = { al: 'Şube sana atandı; eğitim yılına göre bu haftanın konusundan açıldı.', birak: 'Şube bırakıldı.', vazgec: 'İstek geri çekildi.',
                 yeni: hemen ? 'Şube açıldı ve sana atandı.' : 'İsteğin zümre başkanına gitti. Sonucu aşağıda, "Şube isteklerim" bölümünde görürsün.',
+                devir: hemen ? 'Şube devredildi.' : 'Devir isteğin zümre başkanına gitti. Sonucu aşağıda, "Şube isteklerim" bölümünde görürsün.',
                 sil: hemen ? 'Şube arşive kaldırıldı.' : 'Silme isteğin zümre başkanına gitti. Sonucu aşağıda görürsün.' }[ne];
             });
           }).catch(function (er) { bt.disabled = false; if (durum) durum.textContent = hataYaz(er); });

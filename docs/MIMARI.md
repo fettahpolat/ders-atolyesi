@@ -182,6 +182,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/83_oyun_ilerlemesi.sql` | **Canlıda (2026-12-28).** `ilerlemeler` (yer ve sürüm; içerik Drive'da şifreli); `ilerleme_yer`, `ilerleme_yazildi`, `ilerleme_kim` (6.77) |
 | `supabase/84_polatcraft_ilerleme.sql` | **Canlıda (2026-12-28).** `ilerlemeler.oyun` kuralına PolatCraft'ın tek başına kayıtları eklenir; siteden önce çalıştırılır (6.77) |
 | `supabase/85_polatcraft_sinif_gorevi.sql` | **Canlıda (2026-12-28).** Aynı kurala sınıf dünyasının görevi (`pc_grv_x`) eklenir; siteden önce çalıştırılır (6.77) |
+| `supabase/87_karar_is.sql` | **Canlıda (2026-12-28).** Toplantı kararı iş takibine bağlanır: `isler.karar_id`, `is_karar_ekle`, `is_kararlari`, iki yönlü durum tetikleri; 58 ve 82'den sonra (6.79) |
+| `supabase/88_sube_devri.sql` | **Canlıda (2026-12-28).** Şube devri isteği: `sube_istekleri` `devir` türü, `sube_devir_iste`, `sube_devret`; 70'in dört işlevini yeniler, 87'den bağımsız (6.80) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -730,7 +732,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
@@ -2490,7 +2492,8 @@ Fettah'ın isteği: öğrenci satrançta tek başına da çalışsın (önerilen
   elle yazılmaz; her maddenin altında düzeltileceği sayfanın bağlantısı vardır. **Öğrenci adı dönmez ve gösterilmez.**
 - **Toplantıdan önce tamamla**: zümre başkanının takip edeceği eksikler (boş sayı, öğretmensiz grup, hesabı olmayan öğretmen, yoklamasız ve geride
   şube, girilmemiş program, bekleyen onay).
-- **Kararlar**: karar, sorumlu, son gün. Açık karar aynı kişiyle sonraki toplantının ilk maddesine gelir; ana ekranda hepsi durur.
+- **Kararlar**: karar, sorumlu, son gün. Her karar alındığı toplantının tarihi altında durur; açık olanlar aynı kişiyle sonraki toplantının ilk maddesinde
+  kendi tarihiyle hatırlatılır, yeni kararlar yeni tarihe yazılır. İş takibine eklenir (6.79).
 - **Toplantı yapıldı**: o günün verisi `toplantilar.veri`'de saklanır; sonraki toplantıda ▲▼ ile değişim görünür. Kapalı toplantı değişmez, yeniden açılabilir.
 - **Sunum** tam ekran, ok tuşları ve kaydırma, madde süresi; **PDF** A4 dikey. Yazılmamış ihtiyaç ve boş karar maddesi ikisinde de çıkmaz.
 - 58 canlı değilse sayfa "Toplantı akışı henüz açılmadı." der.
@@ -2961,7 +2964,7 @@ Fettah'ın isteği: şube ekleme ve silmeyi öğretmen yapabilsin, onayı zümre
 
 - **Öğretmen** (Derslerim, seçili kurum): "Yeni şube aç" (ders, ad, gün, not) ve "Şube sil" (şube, neden) istek gönderir; "Şube isteklerim"de
   durumu, red nedenini görür, bekleyeni geri çeker (kararlar 60 gün durur). Yalnız öğretmeni olduğu kurum, onaylı dersi ve kendi şubesi. Boş şubeyi
-  alma ve bırakma (19) onaysız kalır: ikisi de şube açıp silmez.
+  alma ve bırakma (19) onaysız kalır: ikisi de şube açıp silmez. Üçüncü tür istek devirdir (6.80).
 - **Kime düşer** (`sube_onaylar_mi`): dersin zümresinde `sube_yonet` yetkisi olan kişi ya da tam yetkili. Kurum yöneticisi ve başka zümrenin başkanı
   karar veremez. Zümre başkanı kuruma değil zümreye bağlıdır; kurumda üyeliği olmasa da istek ona düşer. Zümrenin başkanı yoksa tam yetkili yanıtlar.
 - **Öğretmen aynı zamanda karar verecek kişiyse** istek açılmaz, iş hemen yapılır; silmeden önce öğrenci sayısı yine sorulur.
@@ -3227,7 +3230,7 @@ ayrı ayrı iş listesi olsun; işin tanımlandığı gün, süresi ve bitip bit
 - **Kim görür**: yalnız veren ve alan. Öbür koordinatör, zümre başkanı ya da tam yetkili başkasının kaydını göremez.
 - **Bildirim**: zilde ve menüdeki sayıda, karşı taraftan gelen yenilik (`is_yeni_sayi`) ve son günü gelen iş (`is_gunu_sayi`).
 - **Hesabı olmayan üst**: talep gönderilecek kimse yoksa sayfa söyler; iş kendi listesine "İlgili kişi" adıyla yazılır.
-- **Toplantı kararlarından farkı** (6.45): orada sorumlu serbest yazıdır ve kararı yalnız zümre başkanı görür; burada iki hesap aynı kaydı görür.
+- **Toplantı kararlarından farkı** (6.45): orada sorumlu serbest yazıdır ve kararı yalnız zümre başkanı görür; burada iki hesap aynı kaydı görür. Karar, zümre başkanının kendi listesine bağlanabilir (6.79).
 - **Deneme**: `scripts/isler.js`.
 
 ### 6.76 Site adresi: atolye.fettahpolat.dev (`CNAME`, 2026-12-28; canlıda)
@@ -3282,6 +3285,35 @@ Fettah'ın isteği: eğitim danışmanının toplantıda söyledikleri zümre ba
 - **Yetki**: `idari_yetkim` (kendi zümresinin başkanı, tam yetkili). Tabloya doğrudan erişim yok. Öğrenci adı ya da rehberlik kaydı tutulmaz.
 - **Depo herkese açıktır**: toplantı notları ve kişi adları yalnız veritabanına yazılır, dosyaya konmaz.
 - **Deneme**: `scripts/zumre-takibi.js`.
+
+### 6.79 Toplantı kararı iş takibinde (87, `js/toplanti.js`, `js/isler.js`, 2026-12-28)
+
+Fettah'ın isteği: kararlar alındığı toplantının tarihi altında dursun, iş takibine taşınabilsin ya da oradan seçilebilsin; kendi işlerimde kiminle halledeceğimi seçeyim.
+
+- **Toplantı akışı**: "Toplantılar ve kararları" listesinde her toplantı bir karttır, kararları içindedir; en yeni toplantı açık gelir, kapanan kararlar altta katlıdır.
+- **Ekleme**: kararın yanındaki "İş takibine ekle", toplantının "N kararı iş takibine ekle" düğmesi, karar yazarken "İş takibime de ekle" kutusu ya da İş takibi › Kendi işlerim'de
+  "Karar seç ve ekle" (toplantı tarihine göre gruplu, çoklu seçim). Aynı karar bir kişinin listesine bir kez girer (`isler.karar_id`).
+- **Tek durum**: iş bitince karar da biter, karar kapanınca iş de kapanır; son gün de iki yönlü yazılır (tetikler `is_karar_yansit`, `karar_is_yansit`). İş silinirse karar kalır, karar silinirse iş bağsız kalır.
+- **Kiminle?**: satırdaki açılır liste `isler.ilgili`'yi yazar: siteyi kullananlar, zümre öğretmenleri, bilgi evi yöneticileri, toplantılarda sorumlu yazılanlar, daha önce yazılanlar ya da yeni bir ad.
+  Liste kişiye göre süzülür. Yalnız nottur: seçilen kişiye iş ya da bildirim gitmez (onun için "Verdiğim işler").
+- **Yetki**: kararı gören kişi (`idari_yetkim`) ekleyebilir; `is_kararlari` başkasına boş döner. 87 canlı değilse düğmeler çıkmaz, iki sayfa eskisi gibi çalışır.
+- **Deneme**: `scripts/karar-is.js`.
+
+### 6.80 Şube devri (88, `js/plan.js`, `js/hesap.js`, 2026-12-28)
+
+Fettah'ın isteği: öğretmenin kurumu değişince ders şubesini yeni gelen öğretmene olduğu gibi devretsin, onay zümre başkanına düşsün.
+
+- **Öğretmen** (Derslerim › "Şubeni başka öğretmene devret"; sol menü › Şube devret; "Kurumlarımı düzenle" penceresinde bağlantı): açık kurumdaki şubelerinden birini ya da birkaçını işaretler,
+  dersin zümresindeki aktif öğretmenlerden birini seçer. Listede yalnız ad görünür, unvan yazmaz (4.3). Birinde engel varsa hiçbiri gitmez.
+- **Onay**: 6.63'teki şube istekleriyle aynı yer ve aynı kişi (`sube_onaylar_mi`); öğretmen, yeni öğretmen, öğrenci ve kayıt sayısı görünür. Koşullar onay anında yeniden denetlenir (`sube_devir_engeli`).
+  Devreden zaten karar verecek kişiyse beklemez. Yeni öğretmenden ayrıca onay istenmez.
+- **Olduğu gibi** (`sube_devret`): `subeler` satırının yalnız öğretmeni değişir. Öğrenci, yoklama, kazanım, konu yeri, proje, ödev, sınav, mesaj, sınıf kodu, PIN ve açık öğrenci oturumu şubeye bağlı olduğu için kalır.
+  Öğretmene bağlı olanlar ayrıca taşınır: programdaki saat (yeni öğretmenin o saatte dersi varsa eklenmez, ona söylenir), eski öğretmenin o kurumdaki kendi müfredatının kopyası
+  (yeni öğretmenin kendi müfredatı varsa o geçerlidir), şubeye verilmiş oyunların kopyası (oyun ancak set sahibinin şubesinde açılır; sonuçlar kalır). Yeni öğretmen kuruma ve derse eklenir.
+- **Taşınmayan**: öğretmenin yüklediği sunumlar ve yalnız kendine açık konu kaynakları; paylaştıkları zaten zümreye açıktır. Eski öğretmen kurumdan kendiliğinden çıkmaz, "Kurumlarımı düzenle"den çıkar.
+- **Yeni öğretmen**: zilde "Sana devredilen şube", Derslerim'in başında 30 gün "Sana devredilen şubeler".
+- `sube_ata` (17) sürer: yetkili öğretmeni doğrudan değiştirebilir, ama program, müfredat ve oyun taşımaz.
+- **Deneme**: `scripts/sube-devir.js`. 87 ve 88 canlıda.
 
 ## 7. Test yöntemi
 
@@ -3410,6 +3442,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · Şube devri: öğretmen şubesini yeni öğretmene olduğu gibi devreder, zümre başkanı onaylar (Fettah'ın isteği; 6.80, `supabase/88_sube_devri.sql`, `js/plan.js`, `js/hesap.js`). Canlıda.
+- **2026-12-28** · Toplantı kararları kendi tarihinin altında ve iş takibinde; işlerde "Kiminle?" seçimi (Fettah'ın isteği; 6.79, `supabase/87_karar_is.sql`, `js/toplanti.js`, `js/isler.js`). Canlıda.
 - **2026-12-28** · Zümre takibi sayfası ve zümre toplantısı gündemi (Fettah'ın isteği; 6.78, `supabase/86_zumre_takibi.sql`, `js/zumre-takibi.js`, `js/toplanti.js`). SQL canlıda.
 - **2026-12-28** · Skill'e yerel Ollama kuralı: hangi iş hangi yerel modele verilir (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.
 - **2026-12-28** · PolatCraft'ın sınıf dünyasındaki görev ilerlemesi de hesapta (Fettah'ın isteği; 6.77, `supabase/85_polatcraft_sinif_gorevi.sql`, `js/polatcraft.js`). Canlıda.

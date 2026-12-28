@@ -49,6 +49,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - plpgsql denemesinde `f() is not null and not exists(select …)` tek anlık görüntüyle çalışır, `f`'nin yazdığını görmez; çağrıyı ayrı satıra al.
 - Denemede `f(x) between a and b` yazan işlevi **iki kez** çağırır; `(select … from (select f(x) v offset 0) q)` yaz. Değişken adı (`o`) sorgudaki tablo takma adıyla aynıysa plpgsql "ambiguous" der; gövdeyi kopyalayıp değişken eklerken `v_` ile başlat.
 - Öğrenci oturumunun bitişi tek yerden sınırlanır: `ogrenci_oturumlari` tetikleyicisi (6.70). Yeni bir yol `bitis`i uzatırsa ders sonu yine geçerlidir; `ogr_nabiz`i değiştiren `kalan_sn`, `ders_sn`, `ders` alanlarını korumalı.
+- **Şubenin öğretmeni değişince** kayıtların çoğu `sube_id` ile kalır; öğretmene bağlı üçü kopar: program saati, öğretmenin kendi müfredatı, verilen oyun (`oyun_acik_mi` set sahibine bakar). Yeni bir modül kaydı öğretmene bağlarsa `sube_devret`'e (88) eklenir.
 - **Tek liste**: öğretmen bilgisi site hesaplarından gelir; modül kendi öğretmen listesini tutmaz.
 
 ## Deneme düzeneği
@@ -90,6 +91,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Öğretmen rolünde öğretmensiz (boş) şubeyi ve öğrencilerini göremez; böyle sayımları `security definer` bir `pg_temp` yardımcısıyla yap, yoksa denetim yanlış "tutmadı" der.
 - `subeler.html` yetkili sayfasıdır: tarayıcı denemesinde `da_rol`'ü `zumre` yap (`tarayici.js` öğretmen rolüyle açar, sayfa "Şubeleri kurum yetkilisi açar" der). Denemeyi `Deneme 1`'e bağlama; `duman.js` onu arşivleyip geri alır, kendi şubeni kur ve sil.
 - Tetikleyicinin yaptığı ekleme yeniden yayılmasın diye `pg_trigger_depth() > 1` ise dur (73'teki ortak öğrenci listesi).
+
+- **Açılan sorulara cevap**: `tarayici.js` `confirm`/`prompt`'u kendisi onaylar, yazılı cevap gitmez; metin gerekiyorsa sayfada `window.prompt` değiştirilir.
 
 ## Yayın
 

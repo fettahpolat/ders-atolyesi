@@ -1103,13 +1103,13 @@ function initHesapPanel() {
   function bolumSubeIstek() {
     if (!V.sistek || !YH(['sube_yonet', 'yetki_yonet'])) return '';
     var satir = V.sistek.map(function (x) {
-      return '<tr><td><b>' + hx(x.ogretmen) + '</b><br><small>' + hx(tarih(x.olusturma)) + '</small></td><td>' + rozet(x.tur === 'ekle' ? 'Yeni şube' : 'Şube silme', x.tur === 'ekle' ? 'ok' : 'red') + ' <b>' + hx(x.ad) + '</b><br><small>' +
+      return '<tr><td><b>' + hx(x.ogretmen) + '</b><br><small>' + hx(tarih(x.olusturma)) + '</small></td><td>' + rozet({ ekle: 'Yeni şube', devir: 'Şube devri' }[x.tur] || 'Şube silme', { ekle: 'ok', devir: 'bek' }[x.tur] || 'red') + ' <b>' + hx(x.ad) + '</b>' + (x.tur === 'devir' ? ' → <b>' + hx(x.hedef) + '</b>' : '') + '<br><small>' +
         hx([x.ders, x.kurum, x.ders_gunu ? DA_GUN[x.ders_gunu] : ''].filter(Boolean).join(' · ')) + '</small>' + (x.aciklama ? '<br><small>Not: ' + hx(x.aciklama) + '</small>' : '') +
-        (x.tur === 'sil' && x.ogrenci != null ? '<br>Şubede <b>' + hx(subeIstekKayit(x)) + '</b> var.' : '') + (x.engel ? '<br><small class="hata">Onaylanamaz: ' + hx(x.engel) + '</small>' : '') + '</td><td class="act">' +
+        (x.tur !== 'ekle' && x.ogrenci != null ? '<br>Şubede <b>' + hx(subeIstekKayit(x)) + '</b> var.' : '') + (x.hedef_yeni && !x.engel ? '<br><small>' + hx(x.hedef) + ' bu kurumda kayıtlı değil; onaylayınca kuruma da eklenir.</small>' : '') + (x.engel ? '<br><small class="hata">Onaylanamaz: ' + hx(x.engel) + '</small>' : '') + '</td><td class="act">' +
         (x.engel ? '' : '<button class="btn primary" data-a="sube-karar" data-id="' + x.id + '" data-onay="1" type="button">Onayla</button> ') +
         '<button class="btn" data-a="sube-karar" data-id="' + x.id + '" data-onay="0" type="button">Reddet</button></td></tr>';
     }).join('');
-    return '<section class="pkart"><h2>Şube istekleri</h2><p class="note">Yeni şubeyi onaylayınca açılır ve isteyen öğretmene atanır. Silmeyi onaylayınca şube arşive kalkar: öğrencileri giriş yapamaz, yoklama, puan ve projeler silinmez. <a href="subeler.html">Şubeler</a> sayfasındaki arşivden geri alabilirsin.</p>' +
+    return '<section class="pkart"><h2>Şube istekleri</h2><p class="note">Yeni şubeyi onaylayınca açılır ve isteyen öğretmene atanır. Devri onaylayınca şube öğrencileri ve bütün kayıtlarıyla yeni öğretmene geçer. Silmeyi onaylayınca şube arşive kalkar: öğrencileri giriş yapamaz, yoklama, puan ve projeler silinmez. <a href="subeler.html">Şubeler</a> sayfasındaki arşivden geri alabilirsin.</p>' +
       (satir ? '<table class="ptab"><tr><th>Öğretmen</th><th>İstek</th><th></th></tr>' + satir + '</table>' : '<p class="pbos">Bekleyen şube isteği yok.</p>') + '</section>';
   }
 
@@ -1327,7 +1327,7 @@ function initHesapPanel() {
   function bolumKayit() {
     if (!Y('kayit_gor') || !V.kayit.length) return '';
     var NE = { hesap_durumu: 'Hesap durumu değişti', yetki_ver: 'Yetki değişti', unvan_kaydet: 'Unvan şablonu kaydedildi',
-      ders_secimi_karar: 'Ders seçimi karara bağlandı', kurum_istegi: 'Öğretmen kurum seçti', kurum_istegi_red: 'Kurum isteği reddedildi', kurumdan_ayril: 'Öğretmen kurumdan ayrıldı', sube_istek: 'Şube isteği geldi', sube_istek_karar: 'Şube isteği karara bağlandı', sube_istek_ac: 'Şube açıldı', sube_arsivle: 'Şube arşive kaldırıldı', sube_geri_al: 'Şube arşivden geri alındı', ilk_yonetici: 'Sistem kuruldu', rol_ver: 'Rol değişti (eski sistem)', yonetici_yap: 'Yöneticilik değişti (eski sistem)',
+      ders_secimi_karar: 'Ders seçimi karara bağlandı', kurum_istegi: 'Öğretmen kurum seçti', kurum_istegi_red: 'Kurum isteği reddedildi', kurumdan_ayril: 'Öğretmen kurumdan ayrıldı', sube_istek: 'Şube isteği geldi', sube_istek_karar: 'Şube isteği karara bağlandı', sube_istek_ac: 'Şube açıldı', sube_arsivle: 'Şube arşive kaldırıldı', sube_geri_al: 'Şube arşivden geri alındı', sube_devret: 'Şube devredildi', ilk_yonetici: 'Sistem kuruldu', rol_ver: 'Rol değişti (eski sistem)', yonetici_yap: 'Yöneticilik değişti (eski sistem)',
       kurum_kaydet: 'Bilgi evi kaydedildi', kurum_sil: 'Bilgi evi çıkarıldı', kuruma_ekle: 'Bilgi evine eklendi', kurumdan_cikar: 'Bilgi evinden çıkarıldı',
       ogretmen_ekle: 'Yeni öğretmen eklendi', ogretmen_cikar: 'Öğretmen çıkarıldı', ogretmen_guncelle: 'Öğretmen düzenlendi', ogretmen_sil: 'Öğretmen hesabı silindi',
       ders_arsivle: 'Müfredat arşive alındı', ders_arsiv_cikar: 'Müfredat arşivden çıkarıldı',
@@ -1346,7 +1346,7 @@ function initHesapPanel() {
         (a.kurum && a.kurum !== a.eski_kurum ? ' → ' + hx(kurum(a.kurum).ad) : '') + (a.ogretmen && a.ogretmen !== a.eski_ogretmen ? ' · öğretmen: ' + kisiAd(kisi(a.ogretmen)) : '');
       else if (r.ne === 'yetki_ver') ayr = kisiAd(kisi(r.hedef)) + ': ' + hx(unvanAd(a.yeni_unvan) || '—') +
         ((a.eklenen || []).length ? ' · eklendi: ' + adlar(a.eklenen) : '') + ((a.cikan || []).length ? ' · çıkarıldı: ' + adlar(a.cikan) : '');
-      else if (/^sube_(istek|istek_karar|istek_ac|arsivle|geri_al)$/.test(r.ne)) ayr = hx(a.ad || '') + (a.ogretmen ? ' · ' + kisiAd(kisi(a.ogretmen)) : '') + (r.ne === 'sube_istek_karar' ? ' · ' + (a.onay ? 'onaylandı' : 'reddedildi') : '');
+      else if (/^sube_(istek|istek_karar|istek_ac|arsivle|geri_al|devret)$/.test(r.ne)) ayr = hx(a.ad || '') + (a.ogretmen ? ' · ' + kisiAd(kisi(a.ogretmen)) : '') + (r.ne === 'sube_istek_karar' ? ' · ' + (a.onay ? 'onaylandı' : 'reddedildi') : '');
       else if (r.ne === 'unvan_kaydet' || r.ne === 'kurum_kaydet' || r.ne === 'kurum_sil') ayr = hx(a.ad || r.hedef);
       else if (/^ogretmen_(ekle|cikar|guncelle|sil)$/.test(r.ne)) ayr = hx(a.ad || a.eposta || r.hedef);
       else if (r.ne === 'ders_arsivle' || r.ne === 'ders_arsiv_cikar') ayr = hx(a.ad || a.kod || r.hedef) + (a.not ? ' · ' + hx(a.not) : '');
@@ -2068,6 +2068,7 @@ function initHesapPanel() {
     else if (a === 'sube-karar') {
       var si = (V.sistek || []).find(function (x) { return x.id === id; }) || {}, sOnay = b.dataset.onay === '1', sNeden = null;
       if (sOnay && si.tur === 'sil' && !confirm('“' + si.ad + '” şubesi arşive kalksın mı?\n\nŞubede ' + subeIstekKayit(si) + ' var. Öğrenciler giriş yapamaz; kayıtlar silinmez, şubeyi arşivden geri alabilirsin.')) { b.disabled = false; return; }
+      if (sOnay && si.tur === 'devir' && !confirm('“' + si.ad + '” şubesi ' + si.hedef + ' adlı öğretmene geçsin mi?\n\nŞubede ' + subeIstekKayit(si) + ' var; hepsi olduğu gibi geçer. ' + si.ogretmen + ' bu şubeyi artık görmez.')) { b.disabled = false; return; }
       if (!sOnay) { sNeden = prompt('“' + (si.ad || 'Bu istek') + '” isteğini reddediyorsun.\nNedenini yazarsan öğretmen görür (isteğe bağlı):', ''); if (sNeden === null) { b.disabled = false; return; } }
       sonra(rpc('sube_istek_karar', { p_istek: id, p_onay: sOnay, p_neden: sNeden || null }));
     }
