@@ -110,6 +110,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Görünüm
 
+- Karanlık mod css'i derlemede üretilir (`kaynak/koyu.py`, 6.81). JS'te satır içi sabit renk yazma: üretici onu görmez, yazı koyu zeminde kaybolur; `var(--ink)`, `var(--marka-y)` kullan. Yeni sayfayı `KOYU_SAYFA`'ya ekle.
 - Taşmayı `scrollWidth` ile ölçmek yetmez: `html, body` yatay taşmayı gizler, sayfa sessizce kesilir ya da küçülür. Her öğenin sağ kenarını ekran genişliğiyle karşılaştır.
 - Boş veriyle bakılan ekran sorunsuz görünür. Uzun ders adı, uzun şube adı, çok uyarı ve çok günlü program içeren uydurma veriyle bak.
 - Sayfa içi stil (`build.py` `HESAP_CSS`) `site.css`'ten sonra gelir; aynı seçiciyi geçmek için başına `main` yaz.

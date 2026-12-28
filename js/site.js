@@ -1112,6 +1112,39 @@ function daTalepYaz() {
   if (e) { e.textContent = n > 99 ? '99+' : String(n || ''); e.hidden = !n; }
   daYanTopla();
 }
+/* ---------- Karanlık mod (MIMARI 6.81): üst çubukta güneş/ay düğmesi. Seçim bu cihazda durur; ilk açılış aydınlıktır ----------
+   Yalnız build.py'nin data-koyu yazdığı sayfalarda çıkar. Baskı ve sunum her zaman aydınlıktır (css ekran içindir). */
+var DA_TEMA_IK = { koyu: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', acik: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>' };
+function daTemaUygula(koyu) {
+  var h = document.documentElement, l = document.getElementById('koyu-css'), b = document.getElementById('da-tema');
+  var logo = document.querySelector('header.top .brand img[data-koyu]');
+  if (logo) { if (!logo.dataset.acik) logo.dataset.acik = logo.getAttribute('src'); logo.src = koyu ? logo.dataset.koyu : logo.dataset.acik; }
+  var bitir = function () { h.classList.toggle('koyu', koyu); };
+  if (koyu && !l) { // css gelmeden sınıf konmaz, yarım renkli an görünmesin
+    l = document.createElement('link'); l.id = 'koyu-css'; l.rel = 'stylesheet'; l.media = 'screen'; l.onload = bitir; l.href = h.dataset.koyu; document.head.appendChild(l);
+  } else bitir();
+  if (b) {
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + DA_TEMA_IK[koyu ? 'koyu' : 'acik'] + '</svg>';
+    b.title = koyu ? 'Aydınlık moda geç' : 'Karanlık moda geç'; b.setAttribute('aria-label', b.title);
+  }
+}
+/* Tam ekran toplantı sunumu açıkken sayfa aydınlığa döner, kapanınca seçime */
+function daTemaSunum(acik) {
+  var k = false; try { k = localStorage.getItem('da_tema') === 'koyu'; } catch (e) {}
+  if (document.getElementById('koyu-css')) document.documentElement.classList.toggle('koyu', k && !acik);
+}
+function daTemaKur() {
+  var h = document.documentElement, yer = document.querySelector('header.top .tctl');
+  if (!h.dataset.koyu || !yer || document.getElementById('da-tema')) return;
+  var b = document.createElement('button'); b.type = 'button'; b.id = 'da-tema'; b.className = 'tema-dug';
+  yer.appendChild(b); daTemaUygula(h.classList.contains('koyu'));
+  b.addEventListener('click', function () {
+    var k = !h.classList.contains('koyu');
+    try { localStorage.setItem('da_tema', k ? 'koyu' : 'acik'); } catch (e) {}
+    daTemaUygula(k);
+  });
+  window.addEventListener('storage', function (e) { if (e.key === 'da_tema') daTemaUygula(e.newValue === 'koyu'); }); // öbür sekmeler
+}
 function daZilIstekSay() { return DA_ZIL_ISTEK.reduce(function (t, x) { return t + x.n; }, 0); }
 function daZilPanelSay() { return DA_ZIL_ISTEK.reduce(function (t, x) { return t + (x.panel || x.dis ? x.n : 0); }, 0); } // mesajlar sayfasında değil başka sayfada yanıtlananlar
 function daZilKur() {
@@ -1574,6 +1607,7 @@ function daDersZiliYukle() {
 function initTeacherBar() {
   if (daIzle()) { document.body.classList.add('izle'); daCanliDosya().catch(function () {}); }
   else daOgrSureKur();
+  daTemaKur();
   daCanliYukle(); daDersZiliYukle();
   daDersKilidi();
   daYanCiz();
