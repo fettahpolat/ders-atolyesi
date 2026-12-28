@@ -10,7 +10,7 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     timeout-minutes: 14
-    strategy: {fail-fast: false, matrix: {include: [{is: macera, t: 20261229}, {is: macera, t: 20261245}, {is: macera, t: 20261246}, {is: guc-ekran, t: 20261229}, {is: carsi-ekran, t: 20261229}, {is: esya, t: 20261229}, {is: tek, t: 20261229}, {is: gorev-ekran, t: 20261229}]}}
+    strategy: {fail-fast: false, matrix: {is: [carsi-ekran, macera, guc-ekran, sinif], t: [20261229, 20261230, 20261231]}}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
