@@ -25,7 +25,7 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
       insert into program_dersleri(gun_id,bas,bit,ad) values('${K}f2','13:30','14:30','Başka ders');
       insert into mufredatlar(id,kurum_id,ders_id,ogretmen_id,aciklama) select '${K}e1',kurum_id,ders_id,ogretmen_id,'' from subeler where id='${S}';
       insert into mufredat_haftalari(mufredat_id,sira,baslik) values('${K}e1',1,'Tanışma haftası'),('${K}e1',2,'İkinci hafta');
-      insert into oyun_setleri(id,ogretmen_id,baslik,tur,icerik,madde) select '${K}e2','${K}03','Robot soruları',(regexp_match(pg_get_constraintdef(oid),'''([a-z_]+)'''))[1],'{"maddeler":[1]}',1 from pg_constraint where conrelid='oyun_setleri'::regclass and pg_get_constraintdef(oid) like '%tur%' limit 1;
+      insert into oyun_setleri(id,ogretmen_id,baslik,tur,icerik,madde) values('${K}e2','${K}03','Robot soruları','cift','{"maddeler":[1]}',1);
       insert into oyun_atamalari(id,set_id,sube_id,oyunlar) values('${K}e3','${K}e2','${S}',array['x'])`);
     const once=await ozet(),satir=()=>q(`select (to_jsonb(s)-'ogretmen_id')::text from subeler s where id='${S}'`),satir0=await satir();
 
