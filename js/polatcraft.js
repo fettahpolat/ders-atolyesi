@@ -275,7 +275,7 @@ function initPolatcraft() {
       if (P.arac === 'planor') X.planor(dt); else if (P.uc) P.vy += (((tus.zipla ? 1 : 0) - (tus.in_ ? 1 : 0)) * 9 - P.vy) * Math.min(1, 9 * dt);
       else if (tirman) P.vy = tus.zipla || iz < -0.1 ? 3.2 : tus.in_ ? -3 : Math.max(P.vy * 0.8, -1.4);
       else if (su) { P.vy += (tus.zipla ? 9 : -5) * dt; P.vy *= 1 - Math.min(1, 2.4 * dt); if (tus.zipla && PC.T[B(0.9)] !== 3) P.vy = Math.max(P.vy, 5.4); }
-      else { P.vy -= 25 * g * dt; if (P.vy < -46) P.vy = -46; if ((CUBUK[sec] === 304 || GC.et('tuy')) && P.vy < -2.4) P.vy = -2.4; if (tus.zipla && P.yerde) { P.vy = (g < 0.5 ? 6.4 : 8.1) * (GC.et('zipla') ? 1.45 : guclu() || P.arac === 'at' ? 1.25 : 1); P.yerde = false; } }
+      else { P.vy -= 25 * g * dt; if (P.vy < -46) P.vy = -46; if ((CUBUK[sec] === 304 || GC.et('tuy')) && P.vy < -2.4) P.vy = -2.4; if ((tus.zipla || ziplaT) && P.yerde) { P.vy = (g < 0.5 ? 6.4 : 8.1) * (GC.et('zipla') ? 1.45 : guclu() || P.arac === 'at' ? 1.25 : 1); P.yerde = false; } }
       if (P.yerde && alt === 31 && !tus.in_) { P.vy = g < 0.5 ? 11 : 17; P.yerde = false; nota(220, 0, 0.1, 0.1, 'sine'); nota(440, 0.06, 0.16, 0.1, 'sine'); }
       var once = P.vy, m = Math.max(1, Math.ceil(Math.max(Math.abs(P.vx), Math.abs(P.vy), Math.abs(P.vz)) * dt / 0.24)), h = dt / m; P.yerde = false;
       for (var i = 0; i < m; i++) {
@@ -483,12 +483,13 @@ function initPolatcraft() {
     function eylem(t, tekrar) {
       if (/^(ileri|geri|sol|sag|zipla|in_|kos)$/.test(t)) {
         var s = performance.now(); if (t === 'zipla' && !tekrar) { if (X.ziplaBas()) { sonBosluk = 0; tus[t] = false; return; } if (!X.acik && s - sonBosluk < 300) { ucDegis(); sonBosluk = 0; } else sonBosluk = s; }
-        if (t === 'ileri' && !tekrar) { if (s - sonIleri < 280) tus.cift = true; sonIleri = s; } tus[t] = true; return;
+        if (t === 'ileri' && !tekrar) { if (s - sonIleri < 280) tus.cift = true; sonIleri = s; } tus[t] = true; if (t === 'zipla' && !tekrar) ziplaT = true; return;
       }
       if (tekrar) return; if (t === 'kir') { basili = 1; isYap(1); } else if (t === 'koy') { basili = O.doldur ? 0 : 2; isYap(2); } else if (t === 'sec') isYap(3); else if (t === 'gor3') O.gor3 = !O.gor3; else if (t === 'uc') ucDegis(); else if (t === 'doldur') { if (X.acik) haber('Doldur yalnız bloklar sınırsızken çalışır.', 2); else doldurDegis(); } else if (t === 'geri_al') geriAl(); else if (t === 'foto') fotoCek(); else if (t === 'gorev') GV.ac(); else if (t === 'ipucu') GV.ipucu(); else if (t === 'git') CR.cagriyaGit(); else panel(t);
     }
+    var ziplaT = false; // kısa basış iki kare arasında başlayıp biterse de zıplatır (yavaş bilgisayar)
     function tusBirak(e) { var t = TUS.eylem(e.code); if (t) tus[t] = false; if (t === 'ileri') tus.cift = false; if (t === 'kir' || t === 'koy') { basili = 0; tutBirak(); } }
-    function birak() { Object.keys(tus).forEach(function (k) { tus[k] = false; }); basili = 0; egilT = false; tutBirak(); }
+    function birak() { Object.keys(tus).forEach(function (k) { tus[k] = false; }); ziplaT = false; basili = 0; egilT = false; tutBirak(); }
     function fareIn(e) { if (e.pointerType === 'touch') return; sesHazir(); sonGirdi = Date.now(); tuval.focus({ preventScroll: true }); if (!kilitli()) { kilitle(); suruk = { x: e.clientX, y: e.clientY, id: e.pointerId, b: e.button, git: 0, t: son }; return; } var t = TUS.eylem('M' + e.button); if (t) eylem(t); }
     var suruk = null, kilitYok = false;
     function kilitle() { if (kilitYok || dokun || !tuval.requestPointerLock) { return; } try { var r = tuval.requestPointerLock(); if (r && r.catch) r.catch(function () { if (O.kilitOldu) haber('Oyuna dönmek için ekrana tıkla.'); else kilitYok = true; }); } catch (e) { kilitYok = true; } }
@@ -506,7 +507,7 @@ function initPolatcraft() {
     }
     function dokunIs(x, y, uzun) { parmakta(x, y, function (hd) { if (uzun) kir(hd, false, true); else if (YS.hedef(hd) || (kip === 'kir' && !(hd && etkilesir(hd.b)) && CUBUK[sec] !== 302 && CUBUK[sec] !== 303 && !X.aletMi(CUBUK[sec]))) kir(hd, false); else koy(hd); }); }
     function dokGuncel() { q('[data-t=kip]').textContent = kip === 'kir' ? 'Kır' : 'Koy'; q('[data-t=kip]').classList.toggle('koy', kip === 'koy'); q('[data-t=in]').hidden = !P.uc && !P.arac; q('[data-t=egil]').hidden = P.uc || !!P.arac; q('[data-t=egil]').classList.toggle('on', egilT); q('[data-t=uc]').hidden = !!X.acik; q('[data-t=uc]').classList.toggle('on', P.uc); }
-    q('.pc-sag').addEventListener('pointerdown', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); sonGirdi = Date.now(); var t = b.dataset.t; if (t === 'zipla') { if (!X.ziplaBas()) tus.zipla = true; } else if (t === 'in') tus.in_ = true; else if (t === 'egil') { egilT = !egilT; tus.in_ = egilT; dokGuncel(); } else if (t === 'uc') ucDegis(); else { kip = kip === 'kir' ? 'koy' : 'kir'; dokGuncel(); } });
+    q('.pc-sag').addEventListener('pointerdown', function (e) { var b = e.target.closest('button'); if (!b) return; e.preventDefault(); sonGirdi = Date.now(); var t = b.dataset.t; if (t === 'zipla') { if (!X.ziplaBas()) tus.zipla = ziplaT = true; } else if (t === 'in') tus.in_ = true; else if (t === 'egil') { egilT = !egilT; tus.in_ = egilT; dokGuncel(); } else if (t === 'uc') ucDegis(); else { kip = kip === 'kir' ? 'koy' : 'kir'; dokGuncel(); } });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (o) { q('.pc-sag').addEventListener(o, function () { tus.zipla = false; tus.in_ = egilT; }); });
     var tp = q('.pc-topuz'), tpi = tp.firstChild;
     function topuz(e) { var r = tp.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width * 0.38), y = (e.clientY - r.top - r.height / 2) / (r.width * 0.38), L = Math.max(1, Math.hypot(x, y)); tz.x = Math.abs(x / L) < 0.15 ? 0 : x / L; tz.y = Math.abs(y / L) < 0.15 ? 0 : y / L; tpi.style.transform = 'translate(' + tz.x * r.width * 0.3 + 'px,' + tz.y * r.width * 0.3 + 'px)'; }
@@ -611,7 +612,7 @@ function initPolatcraft() {
     function kare(ts) {
       if (bitti) return; requestAnimationFrame(kare); if (document.hidden) { son = ts; return; } var ms = ts - son, dt = Math.min(0.05, ms / 1000); son = ts; if (ms <= 0) return; if (O.hazir && !panAd && ms < 400) M.olcum(ms);
       if (!O.hazir && M.hazir >= Math.min(9, M.R * 2) && Date.now() - O.gecis > 250) { O.hazir = true; yuklemeGoster(false); if (!AYAR.gordu) { AYAR.gordu = 1; ayarSakla(); haber(kaba ? 'Soldaki topuzla yürü. Kırmak için parmağını basılı tut, koymak için dokun.' : 'Ekrana tıkla, fareyle bak. ' + TUS.ad('ileri') + ' ' + TUS.ad('sol') + ' ' + TUS.ad('geri') + ' ' + TUS.ad('sag') + ' ile yürü. Kırmak için ' + TUS.ad('kir').toLocaleLowerCase('tr') + ' basılı tut, koymak için ' + TUS.ad('koy').toLocaleLowerCase('tr') + '.', 9); } else haber(PC.DUNYA[O.dunya].soz, 3); if (GV.karsila()) panel('gorev'); }
-      if (kilitli() && document.getElementById('da-canli')) document.exitPointerLock(); if (!O.baygin) adim(dt); if (!panAd) { if (basili === 2 && ts - sonIs > (P.yerde ? 230 : 70)) isYap(2, true); if (basili === 1 || (kilitYok && suruk && suruk.git < 6 && TUS.eylem('M' + suruk.b) === 'kir' && X.acik && ts - suruk.t > 180)) kirTut(dt, ts); else Object.keys(dk).some(function (n) { var d = dk[n]; if (d.tut) parmakta(d.x, d.y, function () { kirTut(dt, ts); }); return d.tut; }); }
+      if (kilitli() && document.getElementById('da-canli')) document.exitPointerLock(); if (!O.baygin) adim(dt); ziplaT = false; if (!panAd) { if (basili === 2 && ts - sonIs > (P.yerde ? 230 : 70)) isYap(2, true); if (basili === 1 || (kilitYok && suruk && suruk.git < 6 && TUS.eylem('M' + suruk.b) === 'kir' && X.acik && ts - suruk.t > 180)) kirTut(dt, ts); else Object.keys(dk).some(function (n) { var d = dk[n]; if (d.tut) parmakta(d.x, d.y, function () { kirTut(dt, ts); }); return d.tut; }); }
       if (ts - sonOrnek > 250) { sonOrnek = ts; yol.push([Math.round(P.x * 10), Math.round(P.y * 10), Math.round(P.z * 10), Math.round(((P.yon % 6.2832) + 6.2832) % 6.2832 * 40.58)]); if (yol.length > 8) yol.shift(); if (panAd === 'harita') { var bn = pan.querySelector('.ben'); if (bn) { bn.style.left = yuzde(P.x); bn.style.top = yuzde(P.z); } } }
       var gr_ = YS.yayGer(); if (gr_ > 0) { vurEl.hidden = false; vurEl.classList.add('yay'); vurEl.firstChild.style.width = Math.round(gr_ * 100) + '%'; } else if (vurEl.classList.contains('yay')) { vurEl.classList.remove('yay'); vurEl.hidden = true; }
       if (ts - sonBilgi > 300) { sonBilgi = ts; bilgiYaz(); }

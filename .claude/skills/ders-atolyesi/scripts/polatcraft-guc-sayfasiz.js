@@ -32,6 +32,8 @@ await ic(348);ol(G.et('gece'),'gece görüşü');await ic(351);{O.git({x:60.5,y:
 await ic(349);{const l=[];for(let y=yy+1;y<yy+5;y++)for(let x=58;x<63;x++)for(let z=72;z<77;z++)l.push(x,y,z,10);O.koy(l);O.git({x:60.5,y:yy+1.02,z:74.5});X.MC().can=20;O.tusVer('in_',true);await S.kos(18);ol(P.suda&&X.MC().can===20,'su altında nefes bitmiyor '+X.MC().can+' '+P.suda);O.tusVer('in_',false);O.koy(l.map((v,i)=>i%4===3?0:v))}
 await ic(352);{O.kuralVer(0);O.gok=900;alan();await S.kos(3);YS.temizle();X.MC().can=20;const e=YS.yarat(1,60.5,yy+1.02,69.3);await S.kos(4,()=>{if(!G.et('gizli'))return false});ol(X.MC().can===20,'gizliyken yaratık vurmuyor '+X.MC().can);alan();if(!X.adet(334))X.ver(334,1);O.elde(334);const f=YS.yarat(1,60.5,yy+1.02,68.4);bak(f.x,f.y+0.8,f.z);O.kir(null);ol(!G.et('gizli'),'vurunca gizlenme biter')}
 O.kuralVer(8);await S.kos(0.5);if(O.baygin){kapat();await S.kos(0.6)}await S.kos(70);ol(!G.et('hiz'),'hız süresi bitti');
+// yavaş bilgisayar: Boşluk iki kare arasında basılıp bırakılsa da zıplanır
+{O.kuralVer(8);O.gok=300;alan();await S.kos(3);const y0=P.y;S.tus('Space');S.tus('Space',false);await S.kos(0.15);ol(P.y>y0+0.5,'kısa basışta da zıplıyor '+(P.y-y0));await S.kos(1.5);ol(Math.abs(P.y-y0)<0.05,'bir kez zıplıyor '+(P.y-y0))}
 // fare kilidi geç gelirse açık panoda kalmaz: Kapat'a basıp hemen çantayı açan fareyi kaybetmez
 {O.panel('canta');S.document.pointerLockElement=S.kap().querySelector('.pc-tuval');S.document._ol('pointerlockchange');ol(!S.document.pointerLockElement&&!S.pan().hidden,'açık çantada fare kilitlenmiyor');kapat();S.document.exitPointerLock()}
 // tek başına uyuma eskisi gibi
