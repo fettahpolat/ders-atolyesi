@@ -3385,6 +3385,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · Skill'e yerel Ollama kuralı: hangi iş hangi yerel modele verilir (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.
 - **2026-12-28** · PolatCraft'ın tek başına dünyaları da hesapta (Fettah'ın isteği; 6.77, `supabase/84_polatcraft_ilerleme.sql`, `js/polatcraft.js`, `js/ilerleme.js`). Canlıda.
 - **2026-12-28** · Site adresi atolye.fettahpolat.dev oldu; tarayıcıdaki ilerleme bir kez taşınır (6.76, `CNAME`, `js/site.js`, `robots.txt`, `sitemap.xml`; SQL yok).
 - **2026-12-28** · Oyun ilerlemesi hesapta, Drive'da şifreli (Fettah'ın kararı; 6.77, `supabase/83_oyun_ilerlemesi.sql`, `js/ilerleme.js`, `kurye/kurye.js`). Canlıda. İki Claude hesabının birlikte çalışma kuralları (`CLAUDE.md`, SKILL.md).

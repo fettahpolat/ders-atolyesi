@@ -122,6 +122,10 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Sayfanın yalnız bir bölümünü yazdırmak** için `visibility` numarası boş sayfa çıkarır. İçerik `body`'nin doğrudan altındaki ayrı bir kâğıda konur, ötekiler baskıda `display:none` olur (6.60, `kagit`). Site baskısı yataydır; dikey isteyen sayfa kendi `@page` satırını yazar.
 - **`.ptab` satır başlığı** (`th scope=row`) sitede küçük ve gri görünür; okunacak tabloda 16 px ve koyu yapılır (`css/turnuva.css`).
 
+## Yerel modeller
+
+- Türkçe arama işlevi istenen dört yerel modelden üçü hatalı kod verdi ve hepsi doğruymuş gibi sundu: `'İpek'.toLowerCase()` görünmez bir nokta (U+0307) bırakır, "ipek" bulunmaz; biri de ı ile i'yi eşitlemedi. Yerel modelin kodunu Işık, IŞIK, İpek ile çalıştırıp dene.
+
 ## Araştırma
 
 - FIRST/LEGO yarışma belgeleri (assets.education.lego.com, firstinspires.blob.core.windows.net, bilimkahramanlari.org) `curl` ile iner, `pdftotext -layout` ile okunur; çizim ve yerleşim metne gelmez. Bilim Kahramanları alt sayfaları `.php` ile açılır. Görev puanını iki belgeden (kural kitabı ve güncellemeler) karşılaştır; aynı derneğin şartnamesi ile toplantı sunumu çelişebilir, çelişkiyi yaz ve "sor"a koy.
