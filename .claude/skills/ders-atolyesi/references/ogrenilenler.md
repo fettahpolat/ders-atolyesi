@@ -146,3 +146,4 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Rapor önce estetik PDF, sonra sunum olarak alınabilsin.
 - Oyunlarda serbest mod kalsın, yanında o haftanın ders konusuna uygun adım adım görev olsun (2026-12-26; ortak parça `js/hafta-konu.js`, MIMARI 6.64). Konusu uymayan haftaya zorlama görev konmaz.
 - **Oyun kaydı `localStorage`'a doğrudan yazılmaz** (83, 6.77): oyun `daKayit` kullanır, sayfa `_hesap_sayfa(..., kayit=("da_ad",))` ile kurulur, adı 83'teki `oyun` kuralına eklenir. Fettah tarayıcıda çalışma kalmasını istemiyor.
+- **Denemede "şu kadar ms bekle, sonra bak" yazma; sonucu bekle** (`waitForFunction`). PolatCraft'ta kare 50 ms'yi aşınca oyun zamanı yavaşlar; sabit 1,1 sn beklenen basamak denetimi yavaş makinede kaldı (`polatcraft-esya.js`, 2026-12-28).

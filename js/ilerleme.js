@@ -1,5 +1,5 @@
 /* Ders Atölyesi · Oyun ilerlemesi hesapta (docs/MIMARI.md 6.77; supabase/83_oyun_ilerlemesi.sql, kurye/kurye.js GET|PUT /ilerleme)
-   Kod Tuvali, Görev Sahası, Yağmur Ormanı, Turnuva Yolu ve Blok Atölyesi kaydını localStorage yerine daKayit'ten okur, ona yazar.
+   Kod Tuvali, Görev Sahası, Yağmur Ormanı, Turnuva Yolu, Blok Atölyesi ve PolatCraft (tek başına, 84) kaydını localStorage yerine daKayit'ten okur, ona yazar.
    - Giriş yapan (öğrenci ya da personel): kayıt Google Drive'da şifreli durur. Tarayıcıda kalmaz; yalnız gönderilmemiş son değişiklik
      sekme kapanana kadar sessionStorage'dadır.
    - Giriş yoksa, 83 canlıda değilse ya da kuryeye ulaşılamıyorsa: eskisi gibi bu bilgisayarda (localStorage).
@@ -39,7 +39,8 @@ var daKayit = { getItem: function (k) { return localStorage.getItem(k); }, setIt
       if (!y) { var h = new Error('Oturum yok.'); h.kod = 401; throw h; }
       var bit = window.AbortController ? new AbortController() : null, s = kapan ? 0 : setTimeout(function () { if (bit) bit.abort(); }, yontem === 'GET' ? 10000 : 30000);
       /* Sayfa kapanırken 64 KB'a kadar istek tarayıcı tarafından tamamlanır */
-      return fetch(KURYE + '/ilerleme?oyun=' + encodeURIComponent(k.replace(/^da_/, '')) + (ek || ''), { method: yontem, headers: { authorization: y }, body: govde, cache: 'no-store', keepalive: !!kapan && govde.length < 20000, signal: bit ? bit.signal : undefined })
+      return fetch(KURYE + '/ilerleme?oyun=' + encodeURIComponent(k.replace(/^da_/, '')) + (ek || ''), { method: yontem, headers: { authorization: y }, body: govde, cache: 'no-store', keepalive: !!kapan && govde.length < 20000, // büyüğü için aşağıda beforeunload sorar
+        signal: bit ? bit.signal : undefined })
         .then(function (r) {
           clearTimeout(s);
           if (r.ok) return r;
@@ -56,12 +57,13 @@ var daKayit = { getItem: function (k) { return localStorage.getItem(k); }, setIt
     if (x.yolda) { x.sonra = true; return; }
     var v = x.v; x.yolda = true;
     iste('PUT', k, '&surum=' + x.surum, v, kapan).then(function (r) { return r.json(); }).then(function (d) {
-      x.yolda = false; x.surum = d.surum; x.hata = 0; x.kirli = x.v !== v; tamponYaz(k); bilgi('Kaydedildi');
+      x.yolda = false; if (x.hata || !/^da_pc_/.test(k)) bilgi('Kaydedildi'); /* oyunun ortasında her kayıtta yazı çıkmasın */
+      x.surum = d.surum; x.hata = 0; x.kirli = x.v !== v; tamponYaz(k);
       if (x.kirli) { x.sonra ? gonder(k) : kur(k); } x.sonra = false;
     }, function (e) {
       x.yolda = false; x.sonra = false; x.hata = (x.hata || 0) + 1;
       if (e.kod === 409) { x.dur = true; bizim(k); return; }
-      if (e.kod === 413) { x.dur = true; bilgi('Bu çalışma hesaba sığmıyor. Dosya olarak kaydet.', true); return; }
+      if (e.kod === 413) { x.dur = true; bilgi('Bu çalışma hesaba sığmayacak kadar büyüdü; son değişiklikler kaydedilmiyor.', true); return; }
       if (e.kod === 401 || e.kod === 403) { x.dur = true; bilgi('Oturumun kapandı, son değişiklikler kaydedilmedi. Yeniden giriş yap.', true); return; }
       bilgi('Kaydedilemedi, yeniden denenecek. Sayfayı kapatma.', true); kur(k, Math.min(ARA * x.hata, 60000));
     });
@@ -87,7 +89,7 @@ var daKayit = { getItem: function (k) { return localStorage.getItem(k); }, setIt
     if (x.v === v) return;
     x.v = v; if (k) return; // öğrenci görünümü: yalnız bellekte
     x.kirli = true; tamponYaz(a); kapaniyor ? gonder(a, true) : kur(a);
-  } }; }
+  }, simdi: function () { if (!k) Object.keys(K).forEach(function (a) { gonder(a); }); } }; } // simdi: oyundan çıkınca beklemeden gönder
   function hepsi() { kapaniyor = true; Object.keys(K).forEach(function (k) { gonder(k, true); }); }
   function yerel(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   /* Boş açılıp kapanan oyunun kaydı "çalışma" sayılmaz; boşuna sorulmasın */
@@ -95,6 +97,7 @@ var daKayit = { getItem: function (k) { return localStorage.getItem(k); }, setIt
     try {
       var d = JSON.parse(v) || {}, n = function (o) { return o && typeof o === 'object' ? Object.keys(o).length : 0; };
       if (/^da_blok_/.test(k)) return (d.kuklalar || []).concat(d.sahne || {}).some(function (s) { return n((s.bloklar || {}).blocks && s.bloklar.blocks.blocks) > 0; });
+      if (/^da_pc_/.test(k)) return n(d.d) + n(d.e) + n(d.g) + (d.xp || 0) > 0;
       return n(d.ok) + n(d.mac) + n(d.bitti) + n(d.soru) + n(d.defter) > 0 || n(d.p) > 1;
     } catch (e) { return false; }
   }
@@ -130,7 +133,9 @@ var daKayit = { getItem: function (k) { return localStorage.getItem(k); }, setIt
       }).then(function () {
         daKayit = bellek(false);
         addEventListener('pagehide', hepsi); addEventListener('pageshow', function () { kapaniyor = false; });
-        document.addEventListener('visibilitychange', function () { if (document.hidden) { hepsi(); kapaniyor = false; } });
+        document.addEventListener('visibilitychange', function () { if (document.hidden) { hepsi(); setTimeout(function () { kapaniyor = false; }); } }); // oyunların kendi saklaması bizden sonra çalışır
+        /* Büyük kayıt kapanan sayfadan yetişmez: gönderilmemişse tarayıcı "çıkılsın mı" diye sorar, o arada gider */
+        addEventListener('beforeunload', function (e) { if (Object.keys(K).some(function (k) { return K[k].kirli && !K[k].dur && K[k].v.length >= 20000; })) { hepsi(); kapaniyor = false; e.preventDefault(); e.returnValue = ''; } });
       }, function (e) {
         K = {}; if (e.kod !== 404 && e.kod !== 401 && e.kod !== 403) bilgi('Hesabına ulaşılamadı. Çalışman şimdilik bu bilgisayarda duruyor.', true);
       });
