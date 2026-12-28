@@ -94,7 +94,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/kalem.js`, `css/kalem.css` | Tahta kalemi (6.4.2): çizim, otomatik düzeltme, şekil, yazı; yalnız personele `js/site.js` yükler (elle) |
 | `js/dosya.js` | Dosya yükleme, açma, silme: bütün paneller buradan geçer; kurye açıksa Drive, kapalıysa Supabase deposu (6.73). `daDosya()` ile yüklenir |
-| `kurye/` | Dosya kuryesi: Cloudflare Worker (`kurye.js`), ayarı (`wrangler.jsonc`), kurulum adımları (`OKU.md`) (6.73). **Yayında (2026-12-28, `dosya.fettahpolat.dev`); Google hesabı henüz bağlanmadı** |
+| `kurye/` | Dosya kuryesi: Cloudflare Worker (`kurye.js`), ayarı (`wrangler.jsonc`), kurulum adımları (`OKU.md`) (6.73). **Yayında (2026-12-28, `dosya.fettahpolat.dev`); Google hesabı bağlı** |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
 | `LICENSE`, `lisanslar.html` | Hak notu (tüm hakları saklı) ve hazır parçaların lisans listesi; sayfayı `build.py` `build_lisanslar` üretir (6.34) |
@@ -3140,7 +3140,7 @@ Tarayıcı ──dosya──▶ Kurye (Cloudflare Worker, dosya.fettahpolat.dev)
                    Supabase RPC (79), isteği yapanın kendi oturumuyla
 ```
 
-- **Anahtar**: `kaynak/data.py` `dosya_kuryesi`. Boşken (şu an) her şey eskisi gibi Supabase deposuna gider; doluyken yeni dosyalar Drive'a.
+- **Anahtar**: `kaynak/data.py` `dosya_kuryesi`. Boşken her şey eskisi gibi Supabase deposuna gider; doluyken (2026-12-28'den beri) yeni dosyalar Drive'a. Sorunda boşaltıp yeniden yayınlamak yeni yüklemeleri Supabase'e döndürür.
   Eskiden yüklenmiş dosya kuryede bulunmazsa Supabase'den açılır ve silinir, taşıma gerekmez.
 - **Neler geçer**: öğretmen sunumları, konu kaynakları (resim, video ve yeni **Dosya** türü: Word, PowerPoint, zip, Scratch…), tanıtım sayfası
   görsel ve videoları, altbilgi logosu. Dosyayı kullanan yer `daDosya().then(d => d.yukle(sb, kova, yol, blob, {tur, ad, durum}))` çağırır;
@@ -3185,7 +3185,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Dosya kuryesi (79, 6.73)**: SQL 79 ve kurye canlıda (2026-12-28), site henüz kullanmıyor. Kalan sıra: Google izni (Fettah, `kurye/OKU.md`), gerçek dosyayla deneme (yükle, aç, sil, tahtada kalem), sonra `dosya_kuryesi` adresi.
+- **Dosya kuryesi (79, 6.73)**: SQL 79 ve kurye canlıda (2026-12-28), Google hesabı bağlı, site kuryeyi kullanıyor. Kalan: gerçek dosyayla deneme (yükle, aç, sil, tahtada kalem).
 
 - PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
 - PolatCraft yay, seviye, iksir ve uyuma paketi (78, 6.58.5): canlıda, gerçek sınıfta denenmedi.
@@ -3274,7 +3274,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-27** · Panelden yüklenen dosyalar için Google Drive deposu ve kurye; konu kaynaklarına her türden dosya eklenebilmesi (Fettah'ın isteği; 6.73, `supabase/79_dosya_kuryesi.sql`, `kurye/`, `js/dosya.js`). SQL ve kurye canlıda; site tarafı kapalı duruyor.
+- **2026-12-27** · Panelden yüklenen dosyalar için Google Drive deposu ve kurye; konu kaynaklarına her türden dosya eklenebilmesi (Fettah'ın isteği; 6.73, `supabase/79_dosya_kuryesi.sql`, `kurye/`, `js/dosya.js`). SQL ve kurye canlıda, site kuryeyi kullanıyor.
 - **2026-12-28** · PolatCraft'a yay ve ok, seviye ve güç masası, sekiz iksir, gece sınıfça uyuyup sabaha geçme (Fettah "Hazırla", "Canlıya al"; 6.58.5, SQL 78; canlıda).
 - **2026-12-27** · Sol menü işe göre yeniden gruplandı: tekrar eden şube listesi kalktı, Sınıflarım en üste çıktı, robot ve kod sayfaları oyunlardan ayrıldı (Fettah'ın isteği; 6.72, SQL yok).
 - **2026-12-27** · Menü düğmesi üst çubuktan sol menünün kenarına çıkıntı olarak taşındı (telefonda aynı); sol menüde "Şubelerim" başlığı şubeleri ve bütün şube işlerini toplar; Sınıflarım'daki işlemler ana sayfadaki gibi simge simge (Fettah'ın isteği; 6.10, 6.71, SQL yok).
