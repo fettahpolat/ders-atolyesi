@@ -305,7 +305,7 @@ function initHesapPanel() {
       g.adet + ' dosya Drive\'da (' + (g.bayt / 1048576).toFixed(1).replace('.', ',') + ' MB), ' + g.bekleyen + ' dosya veritabanında. ';
     b.type = 'button'; b.className = 'btn'; b.textContent = g.acik ? 'Taşımayı durdur' : 'Taşımayı başlat';
     b.addEventListener('click', function () {
-      if (!g.acik && !confirm('Velisi izin veren öğrencilerin bir günden eski projeleri, mesaj ekleri ve sesli mesajları şifrelenip Google Drive\'a taşınacak. Drive\'daki kilitli dosyaları elle silme; silinen dosya geri gelmez. Başlasın mı?')) return;
+      if (!g.acik && !confirm((V.veliVar ? 'Velisi izin veren öğrencilerin' : 'Bütün öğrencilerin') + ' bir günden eski projeleri, mesaj ekleri ve sesli mesajları şifrelenip Google Drive\'a taşınacak. Drive\'daki kilitli dosyaları elle silme; silinen dosya geri gelmez. Başlasın mı?')) return;
       b.disabled = true;
       daDosya().then(function (d) { return d.tasi(sb, !g.acik); }).then(function (r) { g.acik = r.acik; s.remove(); gizliYaz(el, g); })
         .catch(function (e) { b.disabled = false; alert(e.message); });
@@ -314,6 +314,7 @@ function initHesapPanel() {
     /* 81: veli formunun durumu; SQL yoksa satır çıkmaz */
     if (!V.veliMetin) V.veliMetin = rpc('veli_metni', {}).catch(function () { return null; });
     V.veliMetin.then(function (m) {
+      V.veliVar = !!m;
       if (!m || !s.isConnected) return;
       var v = document.createElement('span');
       v.innerHTML = '<br><b>Veli formu:</b> ' + (m.yayin ? 'yayında. Yalnız velisi izin veren öğrencinin dosyası taşınır. ' : 'taslak, yayında değil' + (m.eksik ? '; ' + m.eksik + ' yer doldurulacak' : '') + '. Yayınlanana kadar öğrenci dosyası taşınmaz. ') + '<a class="btn" href="veli.html?taslak=1">Formu gör</a>';
