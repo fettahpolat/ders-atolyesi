@@ -189,6 +189,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/egitim.js` | Ücretsiz eğitimler (`egitimler.html`): öğretmenlerin ortak bağlantı listesi (6.42) |
 | `js/toplanti.js` | Toplantı akışı (`toplanti.html`): şef, koordinatör, eğitim danışmanı gündemi, sunum, PDF, karar takibi (6.45) |
 | `js/isler.js` | İş takibi (`isler.html`): kendi listem, bana gelenler, taleplerim, verdiğim işler (6.75) |
+| `js/zumre-takibi.js` | Zümre takibi (`zumre-takibi.html`): bilgi evleri, haftalık dağılım, malzeme, yıl sonu etkinliği, ilkeler (6.78) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `js/grup.js` | Öğrencinin sohbet grupları: kurma, davet, yazışma, ayrılma (Sınıf Arkadaşlarım sekmesinde, 6.55) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
@@ -728,7 +729,9 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+
+86 yazıldı (2026-12-28, zümre takibi); **canlıda değil**. Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
 77 yazıldı (2026-12-27, canlı derste kalem ve kura) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 77_canli_kalem_kura). Canlı kontrol: altı işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_canli_tahta`'yı çağırabilir, tablolar kapalı ve RLS açık; satır sayıları değişmedi; geri alınan denemede öğretmen çizdi ve kura çekti, öğrenci ikisini gördü, çıkan ad aynıydı, başka şubenin öğrencisi havuza girmedi, ders bitince kayıt kalmadı. Eski sayfa 77 ile de çalışır.
 
@@ -3257,6 +3260,25 @@ Fettah'ın kararı: ilerleme tarayıcıda değil, Google Drive'da durur. Kapsam:
   20.000 karakteri geçen kayıt kapanan sayfadan yetişmez; gönderilmemişse tarayıcı "çıkılsın mı" diye sorar. Sınıf dünyası zaten veritabanındadır; sınıf dünyasındaki **görev ilerlemesi** (`da_pc_grv_x…`) hâlâ yalnız tarayıcıdadır (açık iş).
 - Deneme: `scripts/ilerleme.js` (kurye ve ekran birlikte).
 
+### 6.78 Zümre takibi (86, `zumre-takibi.html`, `js/zumre-takibi.js`, 2026-12-28)
+
+Fettah'ın isteği: eğitim danışmanının toplantıda söyledikleri zümre başkanının sayfalarına yerleşsin, eksik sayfa eklensin; yalnız zümre başkanı görsün.
+
+- **Ne nerede**: karar ve netleşecek soru → Toplantı akışı (6.45); iş ve talep → İş takibi (6.75); kayıt, grup, sınav → İdari işler (6.30); tarih → akademik takvim;
+  ücretsiz eğitim → 6.42; yarışma → 6.37. Bunların yeri olduğundan yenisi yapılmadı. Yeri olmayan beş şey bu sayfadadır.
+- **Bölümler**: *Bilgi evleri* (yönetici, ders programı toplanacak / istendi / geldi, dersler doğrulandı mı, not; alan değişince kaydedilir), *Haftalık dağılım* (gün, öğretmen,
+  bilgi evi, saat; programını siteye giren öğretmen `program_ekip`'ten kendiliğinden gelir, hesabı olmayanı zümre başkanı yazar; aynı kişinin çakışan saati söylenir),
+  *Malzeme* (toplam, geldi mi, bilgi evi başına verilen, kalan; dağıtılan toplamı aşamaz), *Yıl sonu etkinliği* (etkinliği yazılmamış dersler sayılır), *Zümre ilkeleri*.
+- **Dönem**: her kayıt eğitim yılı ve yarıyıla (`yari`) bağlıdır. 2. dönem yarıyıl tatili bitince açılır ve boş başlar; eskisi "Dönem" kutusundan görünür ve değiştirilebilir.
+  "Önceki dönemden getir" yönetici, malzeme, ilke ve yapılmamış etkinliği taşır; program durumu yeniden "toplanacak" olur, haftalık dağılım taşınmaz. Yalnız boş döneme taşınır.
+- **Ders haftası** = eğitim yılının haftası (6.67) eksi tam tatil haftaları. Zümrenin "13. hafta" dediği sayı budur; panelde yazan takvim haftası ara tatil kadar öndedir.
+- **Zümre toplantısı** (6.45'e dördüncü muhatap): önceki kararlar, müfredat ilerlemesi, öğrenme, konuyu öğrenemeyenler (ad yazılmaz), müfredat geri bildirimi, ilkeler, işleyiş ve
+  şikâyetler, eğitim istekleri, yıl sonu etkinliği. İlke ve etkinlik bu sayfadan gelir. "Toplantıdan önce tamamla" programı gelmeyen bilgi evlerini de sayar.
+  Yalnız serbest nottan oluşan toplantı (sonradan işlenen tutanak) sonraki toplantının düzenine örnek olmaz.
+- **Yetki**: `idari_yetkim` (kendi zümresinin başkanı, tam yetkili). Tabloya doğrudan erişim yok. Öğrenci adı ya da rehberlik kaydı tutulmaz.
+- **Depo herkese açıktır**: toplantı notları ve kişi adları yalnız veritabanına yazılır, dosyaya konmaz.
+- **Deneme**: `scripts/zumre-takibi.js`.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3385,6 +3407,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · Zümre takibi sayfası ve zümre toplantısı gündemi (Fettah'ın isteği; 6.78, `supabase/86_zumre_takibi.sql`, `js/zumre-takibi.js`, `js/toplanti.js`). SQL canlıda değil.
 - **2026-12-28** · Skill'e yerel Ollama kuralı: hangi iş hangi yerel modele verilir (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.
 - **2026-12-28** · PolatCraft'ın tek başına dünyaları da hesapta (Fettah'ın isteği; 6.77, `supabase/84_polatcraft_ilerleme.sql`, `js/polatcraft.js`, `js/ilerleme.js`). Canlıda.
 - **2026-12-28** · Site adresi atolye.fettahpolat.dev oldu; tarayıcıdaki ilerleme bir kez taşınır (6.76, `CNAME`, `js/site.js`, `robots.txt`, `sitemap.xml`; SQL yok).

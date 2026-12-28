@@ -138,6 +138,7 @@ jobs:
           - {dosya: subelerim, ekran: tel}
           - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
           - {dosya: isler, ekran: hepsi} # 6.75
+          - {dosya: zumre-takibi, ekran: hepsi} # 6.78
           - {dosya: rol-ekran, ekran: hepsi} # 6.1
     steps:
       - uses: actions/checkout@v4

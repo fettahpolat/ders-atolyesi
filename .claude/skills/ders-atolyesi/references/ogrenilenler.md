@@ -62,6 +62,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Yetkili hesap paneli açınca katalog eşitlenir; ilk açılış yavaştır, 2,5 saniye bekle.
 - `addInitScript` sayfadaki bütün çerçevelerde çalışır. Scratch'in korumalı çerçevesinde `localStorage` yoktur; betik `origin==='null'` ise hiçbir şey yapmadan dönmeli, yoksa site bozukmuş gibi hata görünür.
 - GitHub'daki denemenin yazılı sonucu `gh api .../actions/jobs/NO/logs` ile okunur; ekran görüntüsü eki bazı ortamlarda indirilemez, sonucu yazıya dök.
+- Tam yetkili hesap (08) öğretmen rolüyle açılır (6.1); zümre sayfasını denerken aşağıdaki gibi rolü seç. Menü bağlantısının `href`'i tam adrestir: seçicide `[href$="sayfa.html"]` yaz.
 - `da_rol`'ü zümre yapmak için sayfa açılmadan `addInitScript` ile değerin `kod`'u `zumre` yapılır; menüde olmayan bağlantı çoğunlukla bundan eksiktir.
 - `window.print` ve pano denenirken `addInitScript` ile yerine kendi işlevini koy; baskıyı `page.pdf({ preferCSSPageSize: true })` ile gör.
 - Kimlik 09 (başka başkan) kurumsuz olduğundan sayfayı kurum seçme penceresi örter; tıklama denemesini 03 ile yap.
@@ -124,6 +125,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Yerel modeller
 
+- Kısa gündem cümlesinde `gemma4:26b-mlx` anlamı kaydırdı: "yaptırarak" → "yaptırıma dayalı", "konuyu öğrenemeyen" → "öğrenme güçlüğü çeken" (tanı adı). Eğitim metninde bu sözcüklere bak.
 - Türkçe arama işlevi istenen dört yerel modelden üçü hatalı kod verdi ve hepsi doğruymuş gibi sundu: `'İpek'.toLowerCase()` görünmez bir nokta (U+0307) bırakır, "ipek" bulunmaz; biri de ı ile i'yi eşitlemedi. Yerel modelin kodunu Işık, IŞIK, İpek ile çalıştırıp dene.
 
 ## Araştırma
@@ -144,6 +146,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Fettah'ın tercihleri
 
+- **Not ya da rapor "siteye yerleştir" denince**: önce her maddenin sitede yeri var mı bak (toplantı, iş, program, idari işler); yalnız yeri olmayana sayfa aç. İçindeki adlar depoya değil veritabanına gider (6.78).
 - Sık kullanılan düğme bir tıkla ulaşılır, estetik ve kolay anlaşılır olsun; ayarlar panelden değişebilsin.
 - Aynı bilgi iki yerde yönetilmesin, tek yerden yönetilsin.
 - Öğrencinin silme gibi geri alınması zor işi öğretmen onayından geçsin.
