@@ -2743,7 +2743,7 @@ main.hesap{padding-top:12px}
 .masa-i button.on{background:#e8f0fa;color:var(--marka);box-shadow:inset 0 0 0 2px var(--marka)}
 .masa-i small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--mut)}
 .sb-masa{margin:18px 0}
-#sn-bolum,#dp-al,#dp-yeni,#dp-sil{scroll-margin-top:74px}
+#sn-bolum,#dp-al,#dp-yeni,#dp-devir,#dp-sil{scroll-margin-top:74px}
 .dp-hedef{border-color:var(--marka)!important;box-shadow:0 0 0 2px var(--marka)}.dp-hedef:focus{outline:0}
 @media (min-width:1100px){.sb-masa{grid-template-columns:5fr 7fr}}
 .masa-var #ana-kapi{display:none}
