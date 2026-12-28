@@ -181,6 +181,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/82_is_takibi.sql` | **Canlıda (2026-12-28).** `isler`, `is_hareketleri` (yalnız RPC); `is_kisiler`, `is_listesi`, `is_kaydet`, `is_durum`, `is_not_ekle`, `is_goruldu`, `is_sil`, `is_yeni_sayi`, `is_gunu_sayi` (6.75) |
 | `supabase/83_oyun_ilerlemesi.sql` | **Canlıda (2026-12-28).** `ilerlemeler` (yer ve sürüm; içerik Drive'da şifreli); `ilerleme_yer`, `ilerleme_yazildi`, `ilerleme_kim` (6.77) |
 | `supabase/84_polatcraft_ilerleme.sql` | **Canlıda (2026-12-28).** `ilerlemeler.oyun` kuralına PolatCraft'ın tek başına kayıtları eklenir; siteden önce çalıştırılır (6.77) |
+| `supabase/85_polatcraft_sinif_gorevi.sql` | **Yazıldı, canlıda değil.** Aynı kurala sınıf dünyasının görevi (`pc_grv_x`) eklenir; siteden önce çalıştırılır (6.77) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -3254,7 +3255,10 @@ Fettah'ın kararı: ilerleme tarayıcıda değil, Google Drive'da durur. Kapsam:
 - **Canlıya alma**: 83 → kurye (`kurye.js`) → site. Taşıma bir kez açılmış olmalı (`dosya_ayar.kurye_ozet`), canlıda açık. Sıra tersine dönerse oyunlar eskisi gibi bilgisayara yazar.
 - **Açık**: öğretmen öğrencinin ilerlemesini görmez. Veli izni (81) canlıya alınırken ilerleme dosyaları için de karar gerekir; şimdi izne bakılmaz.
 - **PolatCraft** (84, canlıda): altı "Tek başına" dünyası, çantası ve görevi ayrı kayıtlardır. Sıra 84 → site; ters olursa kayıt reddedilir. Kurye değişmez. "Çık" denince beklemeden gönderilir.
-  20.000 karakteri geçen kayıt kapanan sayfadan yetişmez; gönderilmemişse tarayıcı "çıkılsın mı" diye sorar. Sınıf dünyası zaten veritabanındadır; sınıf dünyasındaki **görev ilerlemesi** (`da_pc_grv_x…`) hâlâ yalnız tarayıcıdadır (açık iş).
+  20.000 karakteri geçen kayıt kapanan sayfadan yetişmez; gönderilmemişse tarayıcı "çıkılsın mı" diye sorar. Sınıf dünyası zaten veritabanındadır.
+- **Sınıf dünyasının görevi** (85, canlıda değil): kişinin bütün sınıf dünyaları tek kayıttır, `da_pc_grv_x` = `{ anahtar: görev }`, en çok 20 dünya. Anahtarı `pc_gir` verir, dünyaya ve kişiye özeldir;
+  bilgisayarda kalmış eski `da_pc_grv_<anahtar>` bu yüzden sorulmadan sahibine geçer, hesapta görülünce silinir. Hesaba ulaşılamayan günden kalan kopya daha yeniyse (`an`) o alınır. Sıra 85 → site; kurye değişmez.
+  Tarayıcıda kalan: ayar ve karakter (`da_pc_ayar`), sınıf çantasının kopyası (`da_pc_mac_<anahtar>`; aslı `pc_canta`).
 - Deneme: `scripts/ilerleme.js` (kurye ve ekran birlikte).
 
 ## 7. Test yöntemi
@@ -3385,6 +3389,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · PolatCraft'ın sınıf dünyasındaki görev ilerlemesi de hesapta (Fettah'ın isteği; 6.77, `supabase/85_polatcraft_sinif_gorevi.sql`, `js/polatcraft.js`). Canlıda değil.
 - **2026-12-28** · PolatCraft'ın tek başına dünyaları da hesapta (Fettah'ın isteği; 6.77, `supabase/84_polatcraft_ilerleme.sql`, `js/polatcraft.js`, `js/ilerleme.js`). Canlıda.
 - **2026-12-28** · Site adresi atolye.fettahpolat.dev oldu; tarayıcıdaki ilerleme bir kez taşınır (6.76, `CNAME`, `js/site.js`, `robots.txt`, `sitemap.xml`; SQL yok).
 - **2026-12-28** · Oyun ilerlemesi hesapta, Drive'da şifreli (Fettah'ın kararı; 6.77, `supabase/83_oyun_ilerlemesi.sql`, `js/ilerleme.js`, `kurye/kurye.js`). Canlıda. İki Claude hesabının birlikte çalışma kuralları (`CLAUDE.md`, SKILL.md).
