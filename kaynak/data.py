@@ -24,6 +24,9 @@ SITE = {
     # buraya ASLA yazilmaz). Bos ise ogretmen girisi kapali kalir.
     "supabase_url": "https://ncinqbhxxrqsgsebanjm.supabase.co",
     "supabase_key": "sb_publishable_RYYc7dV-zTGxr6vnq7ZbZQ_yeRcpAA7",
+    # Dosya kuryesi (docs/MIMARI.md 6.73). Dolu olunca panelden yüklenen dosyalar Google Drive'a gider:
+    # "https://dosya.fettahpolat.dev". Boşken Supabase deposuna gider.
+    "dosya_kuryesi": "https://dosya.fettahpolat.dev",
 }
 
 # ---------------------------------------------------------------- DERSLER

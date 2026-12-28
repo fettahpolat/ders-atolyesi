@@ -17,6 +17,8 @@ fs.mkdirSync(CIKTI,{recursive:true});
   
   p.on('pageerror',e=>console.log('SAYFA HATASI',e.message));p.on('dialog',d=>{console.log(' soru:',d.message().replace(/\n+/g,' / ').slice(0,140));d.accept(d.type()==='prompt'?process.env.CEVAP||'':undefined)});
   const pre=uid?`set t.uid='${uid}'; set role authenticated; `:'set role anon; ';
+  /* deneme canlı dosya kuryesine gitmez; kurye-ekran.js kendi sahte kuryesini bağlar */
+  await c.route(/js\/ayarlar\.js/,r=>r.fulfill({contentType:'text/javascript',body:require('fs').readFileSync(path.join(__dirname,'../../../../js/ayarlar.js'),'utf8').replace(/"kurye": "[^"]*"/,'"kurye": ""')}));await c.route(/dosya\.fettahpolat\.dev/,r=>r.abort());
   await c.route(/supabase\.co/,async r=>{const q=r.request();if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:H});const u=new URL(q.url()),ok=(d,s=200)=>r.fulfill({status:s,headers:H,contentType:'application/json',body:JSON.stringify(d)});
    if(u.pathname.includes('/auth/'))return ok({id:uid,email:'o@o.o',aud:'authenticated',app_metadata:{},user_metadata:{}});
    const f=u.pathname.split('/').pop();
@@ -32,6 +34,6 @@ fs.mkdirSync(CIKTI,{recursive:true});
   }else if(rol)await c.addInitScript(n=>{if(origin==='null')return;localStorage.setItem('da_ogr_token','jeton'+n);localStorage.setItem('da_ogr_bas',String(Date.now()))},rol);
   return p}
  const git=async(p,y,ms)=>{await p.goto('http://localhost:'+(process.env.PORT||8175)+'/'+y);await p.waitForTimeout(ms||2200)},t=(p,x)=>p.waitForTimeout(x||1100),m=(p,x,n)=>p.$eval(x,e=>e.innerText.replace(/\s*\n+\s*/g,' / ')).then(s=>s.slice(0,n||400)).catch(()=>'-'),
-  tas=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),foto=(p,n)=>p.screenshot({path:path.join(CIKTI,n+'.png'),fullPage:true,timeout:30000});
+  tas=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),foto=(p,n)=>p.screenshot({path:path.join(CIKTI,n+'.png'),fullPage:true,timeout:90000});
  await require(path.resolve(process.argv[2]))({ac,git,t,m,tas,foto,sql});
  clearTimeout(S0);await b.close();process.exit()})().catch(e=>{console.log('KOPTU',e.message.slice(0,500));process.exit(1)});

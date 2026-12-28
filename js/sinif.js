@@ -693,7 +693,7 @@ function initSinif() {
       '<input type="file" id="sn-dosya" accept="application/pdf,.pdf,.ppt,.pptx">' +
       '<label><input type="checkbox" id="sn-paylas"> Bu dersi veren diğer öğretmenler de kullanabilsin</label>' +
       '<button class="btn primary" data-a="sunum-yukle" type="button">Yükle</button>' +
-      '<p class="note" id="sn-durum" style="margin:0">PDF yükle, en çok 50 MB. PowerPoint sunumunu önce Dosya &gt; Farklı Kaydet &gt; PDF ile kaydet. ' +
+      '<p class="note" id="sn-durum" style="margin:0">PDF yükle, en çok ' + daDosyaMB('sunumlar') + ' MB. PowerPoint sunumunu önce Dosya &gt; Farklı Kaydet &gt; PDF ile kaydet. ' +
       'Yüklediğin sunum tahtada tam ekran açılır; sayfalar ok tuşlarıyla ya da tahtaya dokunarak geçer, kalem ve süre sayacı da vardır.</p></div>' +
       (satir ? '<table class="ptab"><tr><th>Sunum</th><th>Oturum</th><th>Kim görür</th><th></th></tr>' + satir + '</table>'
         : '<p class="pbos">Bu ders için henüz sunum yok.</p>') +

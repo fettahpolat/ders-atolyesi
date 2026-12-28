@@ -1,6 +1,8 @@
 islev benim_zumrem()
 islev ders_bana_acik(d uuid)
 islev ders_zumresi(d uuid)
+islev dosya_bul(p_kova text, p_yol text, p_is text)
+islev dosya_kaynak_bul(p_kaynak uuid, p_token text, p_ogrenci uuid)
 islev modul_acik(k text)
 islev ogr_anlama(p_token text, p_kod text)
 islev ogr_anlama_kaydet(p_token text, p_kod text, p_parca integer, p_durum text, p_baslik text, p_yanlis integer)

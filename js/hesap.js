@@ -288,6 +288,15 @@ function initHesapPanel() {
     if (ONIZ || !daHerhangi(GERCEK, ['gelistirici', 'yetki_yonet'])) return Promise.resolve();
     return rpc('sunum_alani', {}).then(function (d) { V.alan = d; }, function () { V.alan = null; });
   }
+  /* 79: Drive'daki yer (6.73). Panel bunu beklemez; Google yavaşsa yalnız bu satır geç dolar. */
+  function depoYaz(el) {
+    if (!V.depo) V.depo = daDosya().then(function (d) { return d.durum(sb); }).catch(function (e) { return { bagli: false, neden: e.message }; });
+    V.depo.then(function (d) {
+      var gb = function (b) { return (b / 1073741824).toFixed(1).replace('.', ',') + ' GB'; };
+      el.textContent = d.bagli ? d.adet + ' dosya, ' + mb(d.bayt) + '. Drive\'ın tamamında ' + gb(d.dolu) + (d.sinir ? ' / ' + gb(d.sinir) : '') + ' dolu.' +
+        (d.sinir && d.dolu > d.sinir * 0.85 ? ' Yer azalıyor: Drive\'da ya da Gmail\'de yer aç.' : '') : 'bağlı değil. ' + (d.neden || '');
+    });
+  }
   /* 14: öğrenci mesajlarının özeti (kendi şubeleri); işlev yoksa ya da önizlemedeyse bölüm çıkmaz */
   function mesajOzeti() {
     V.msjOzet = null;
@@ -651,6 +660,7 @@ function initHesapPanel() {
         if (b) { bolumAc(b.dataset.sayfaB, b.dataset.bid); window.scrollTo({ top: Math.max(0, kok.querySelector('.pmenu').offsetTop - 80) }); }
       }
     });
+    if (!ONIZ && daKurye()) kok.querySelectorAll('[data-depo]').forEach(depoYaz);
     if (!ONIZ && window.daAltbilgiYonet) kok.querySelectorAll('[data-ab-kok]').forEach(function (el) { daAltbilgiYonet(el, sb); });
     yuk.hidden = true; kok.hidden = false;
   }
@@ -1381,7 +1391,8 @@ function initHesapPanel() {
         V.baglanti.sorunlu + ' sorunlu.' : 'rapor henüz yok (GitHub her pazartesi çalıştırır).') +
       ' <b>Katalog:</b> ' + (!V.katalog ? 'bu hesap eşitlemez.' : V.katalog.durum === 'ayni' ? 'veritabanı sitedeki son hâliyle aynı.'
         : V.katalog.durum === 'esitlendi' ? 'az önce eşitlendi.' : 'eşitlenemedi: ' + hx(V.katalog.mesaj)) +
-      (V.alan ? ' <b>Sunumlar:</b> ' + V.alan.adet + ' dosya, ' + mb(V.alan.bayt) + ' / ' + mb(V.alan.sinir) + ' (ücretsiz plan).' : '') + '</p>' +
+      (daKurye() ? ' <b>Dosya deposu (Google Drive):</b> <span data-depo>bakılıyor…</span>' : '') +
+      (V.alan && !daKurye() ? ' <b>Sunumlar:</b> ' + V.alan.adet + ' dosya, ' + mb(V.alan.bayt) + ' / ' + mb(V.alan.sinir) + ' (ücretsiz plan).' : '') + '</p>' +
       '<h3 style="margin:14px 0 6px">Yetki kataloğu</h3><table class="ptab"><tr><th>Kod</th><th>Ad</th><th>Panel</th><th>Ne sağlar</th><th>Kişi</th></tr>' + katalog + '</table></section>';
   }
 

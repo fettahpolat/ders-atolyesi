@@ -190,6 +190,39 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # Dosya kuryesi (6.73): Cloudflare programı gerçek motorunda, sahte Google Drive ile. Gerçek Drive'a ve canlıya bağlanmaz.
+  kurye:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deneme veritabanını kur
+        run: bash "$DUZENEK/kur.sh"
+
+      - name: Araçları hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0 miniflare@4.20260730.0
+          npx playwright install --with-deps chromium
+
+      - name: Yükleme, kopunca sürdürme, izinler, silme
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$DUZENEK/kurye.js"
+
+      - name: Öğretmenin eklediği dosya öğrencide açılıyor mu
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/kurye-ekran.js"
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekranlar-kurye
+          path: /tmp/da-deneme/resim
+          retention-days: 7
+          if-no-files-found: ignore
+
   # Canlı derste video, kalem ve kura (6.47): internetsiz sınıf programıyla bir öğretmen ve dört ekran boyunda öğrenci. Gerçek girişli hâli "girisli" işinde.
   canli:
     runs-on: ubuntu-latest

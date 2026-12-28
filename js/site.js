@@ -1475,6 +1475,28 @@ function daCanliYukle() {
   daCanliDosya().then(function (c) { c[kim](kod); }, function () { DA_CANLI = ''; });
 }
 
+/* ---------- Dosya deposu (79, docs/MIMARI.md 6.73) ----------
+   Kurye adresi doluysa panelden yüklenen dosyalar Google Drive'da durur; boşsa Supabase deposunda. İş js/dosya.js'tedir. */
+function daKurye() { return ((window.DA_AYAR && DA_AYAR.kurye) || '').replace(/\/$/, ''); }
+/* Dosya başına sınır (MB). Kurye açıkken 79'daki dosya_siniri ile aynı; kapalıyken Supabase'in ücretsiz sınırı. */
+function daDosyaMB(kova) { return daKurye() ? { sunumlar: 200, mufredat: 500, tanitim: 200 }[kova] : 50; }
+/* Herkese açık dosya (tanıtım sayfası, altbilgi logosu) */
+function daAcikDosya(kova, ad) {
+  if (!ad || !window.DA_AYAR) return '';
+  return (daKurye() ? daKurye() + '/a/' : DA_AYAR.url.replace(/\/$/, '') + '/storage/v1/object/public/') + kova + '/' + encodeURIComponent(ad);
+}
+function daDosya() {
+  if (!DA._dosya) DA._dosya = new Promise(function (ok, no) {
+    /* ?v= eki site.js'ten alınır; build.py bu eki js/dosya.js'ten de hesaplar */
+    var sc = document.querySelector('script[src*="js/site.js"]'), el = document.createElement('script');
+    el.src = (sc ? sc.src : daKok() + 'js/site.js').replace('js/site.js', 'js/dosya.js');
+    el.onload = function () { ok(window.daDosyaIs); };
+    el.onerror = function () { DA._dosya = null; el.remove(); no(new Error('Sayfanın dosya bölümü yüklenemedi. Sayfayı yenile.')); };
+    document.head.appendChild(el);
+  });
+  return DA._dosya;
+}
+
 /* ---------- Ders ve teneffüs zili (71, docs/MIMARI.md 6.65) ----------
    js/ders-zili.js yalnız gerekene yüklenir: girişli öğretmen, girişli öğrenci ve oturum süresi yeni dolmuş öğrencinin bilgisayarı.
    Sayfa içindeki çerçevelerde çalışmaz, yoksa zil iki kez çalar. */
@@ -1778,8 +1800,7 @@ function daAltbilgiHtml(v, oniz) {
     var dis = /^https:/.test(a);
     return '<a' + (sinif ? ' class="' + sinif + '"' : '') + ' href="' + daHx(dis ? a : daKok() + a) + '"' + (dis ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + ic + '</a>';
   }
-  var h = '', src = /^blob:/.test(oniz || '') ? oniz : /^[0-9a-f-]{36}\.(png|jpg|webp)$/.test(v.logo || '') && window.DA_AYAR
-    ? DA_AYAR.url.replace(/\/$/, '') + '/storage/v1/object/public/altbilgi/' + v.logo : '';
+  var h = '', src = /^blob:/.test(oniz || '') ? oniz : /^[0-9a-f-]{36}\.(png|jpg|webp)$/.test(v.logo || '') ? daAcikDosya('altbilgi', v.logo) : '';
   if (src) h += bag(v.logo_url, '<img class="flogo fl-' + (/^(kucuk|orta|buyuk)$/.test(v.logo_boy) ? v.logo_boy : 'orta') + '" src="' + daHx(src) + '" alt="' + daHx(v.logo_ad || 'Logo') + '">');
   if (String(v.metin || '').trim()) h += '<span class="fsub">' + daHx(String(v.metin).trim()).replace(/\n/g, '<br>') + '</span>';
   var l = (Array.isArray(v.baglantilar) ? v.baglantilar : []).filter(function (b) { return b && b.ad && daAltbilgiAdres(b.url); }).slice(0, 6);
