@@ -3,8 +3,6 @@
 
 var HESAP_AD = { beklemede: 'Onay bekliyor', aktif: 'Aktif', pasif: 'Pasif' };
 var GRUP_AD = { ogretmen: 'Öğretmen', yonetim: 'Yönetim', gelistirici: 'Yazılım geliştirici' };
-// Haftalık bağlantı denetiminin sonucu GitHub Pages'te durur (artifact kopyasında eski kalabilir)
-var DA_PAGES = 'https://fettahpolat.github.io/ders-atolyesi/';
 var DURUM_AD = { beklemede: 'Onay bekliyor', onaylandi: 'Onaylandı', reddedildi: 'Reddedildi' };
 var DURUM_SINIF = { beklemede: 'bek', onaylandi: 'ok', reddedildi: 'red' };
 
@@ -259,7 +257,7 @@ function initHesapPanel() {
       return fetch(adres + (adres.indexOf('?') < 0 ? '?t=' : '&t=') + Date.now(), { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     }
-    return al(DA_PAGES + 'durum/baglantilar.json').catch(function () { return al('durum/baglantilar.json'); })
+    return al('durum/baglantilar.json')
       .then(function (j) { V.baglanti = j; }, function () { V.baglanti = null; });
   }
   /* Otomatik yayın: site yayınlanınca katalog.json değişir; katalog yetkilisi paneli açınca

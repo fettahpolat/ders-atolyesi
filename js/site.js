@@ -1,5 +1,33 @@
 /* Ders Atolyesi */
 
+/* ---------- eski adresten taşıma (6.76) ----------
+   Site fettahpolat.dev/ders-atolyesi/ adresindeydi. Tarayıcı kaydı adrese bağlıdır: oyun ilerlemesi ve taslaklar yeni adrese
+   ilk gelişte bir kez alınır. Yazma işi yenilenen sayfanın başında yapılır; açık oyun kapanırken üstüne yazamaz. */
+(function () {
+  if (location.origin !== 'https://atolye.fettahpolat.dev' || window.top !== window) return;
+  var ESKI = 'https://fettahpolat.dev', L, bas = Date.now();
+  try {
+    L = localStorage;
+    var d = JSON.parse(L.getItem('da_tasinan') || 'null');
+    if (d) { L.removeItem('da_tasinan'); Object.keys(d).forEach(function (k) { try { L.setItem(k, d[k]); } catch (e) {} }); }
+    if (L.getItem('da_tasindi')) return;
+  } catch (e) { return; }
+  if (/access_token|[?&]code=/.test(location.search + location.hash)) return;
+  var c = document.createElement('iframe');
+  addEventListener('message', function al(e) {
+    if (e.origin !== ESKI || e.source !== c.contentWindow || !e.data || !e.data.da_tasi) return;
+    removeEventListener('message', al); c.remove();
+    if (Date.now() - bas > 5000) return; // geç geldi, kişi yazmaya başlamış olabilir: sonraki sayfada yeniden denenir
+    var v = {}, n = 0;
+    Object.keys(e.data.da_tasi).forEach(function (k) {
+      if (/^(da_|dl:|dfs:)/.test(k) && !/^da_(ogr_|veli|rol|yan_|canli_|kurum_|tasin)/.test(k) && typeof e.data.da_tasi[k] === 'string') { v[k] = e.data.da_tasi[k]; n++; }
+    });
+    try { if (n) L.setItem('da_tasinan', JSON.stringify(v)); L.setItem('da_tasindi', '1'); } catch (x) { return; }
+    if (n) location.reload();
+  });
+  c.hidden = true; c.title = ''; c.src = ESKI + '/tasi.html'; document.body.appendChild(c);
+})();
+
 /* ---------- kopyala dugmeleri ---------- */
 document.addEventListener('click', function (e) {
   var b = e.target.closest('.cbtn');

@@ -34,7 +34,7 @@ def esc(s): return html.escape(str(s), quote=False)
 def search_meta(text):
     return f'<meta name="claude:search" content="{html.escape(text)}">'
 
-SITE_KOK = "https://fettahpolat.dev/ders-atolyesi/"
+SITE_KOK = "https://atolye.fettahpolat.dev/"
 
 def standart_adres(ad, icerik):
     """Google'a sayfanin asil adresini bildirir (canonical). noindex sayfalara eklenmez."""

@@ -180,7 +180,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/81_veli_izinleri.sql` | **Canlıda değil.** Veli kodu, girişi ve izinleri (6.74); `kurye_isler` yalnız velisi izin verenin dosyasını taşır, izin geri alınınca `kurye_geri` ile döndürür |
 | `supabase/82_is_takibi.sql` | **Canlıda (2026-12-28).** `isler`, `is_hareketleri` (yalnız RPC); `is_kisiler`, `is_listesi`, `is_kaydet`, `is_durum`, `is_not_ekle`, `is_goruldu`, `is_sil`, `is_yeni_sayi`, `is_gunu_sayi` (6.75) |
 | `supabase/83_oyun_ilerlemesi.sql` | **Canlıda (2026-12-28).** `ilerlemeler` (yer ve sürüm; içerik Drive'da şifreli); `ilerleme_yer`, `ilerleme_yazildi`, `ilerleme_kim` (6.77) |
-| `supabase/84_polatcraft_ilerleme.sql` | **Yazıldı, canlıda değil.** `ilerlemeler.oyun` kuralına PolatCraft'ın tek başına kayıtları eklenir; siteden önce çalıştırılır (6.77) |
+| `supabase/84_polatcraft_ilerleme.sql` | **Canlıda (2026-12-28).** `ilerlemeler.oyun` kuralına PolatCraft'ın tek başına kayıtları eklenir; siteden önce çalıştırılır (6.77) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -286,8 +286,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   reddetti, elle bakılmalı) · `acilmiyor` (diğer hatalar).
 - `durum/baglantilar.json`: `{zaman, toplam, sorunlu, hepsi:[{url,
   oturumlar, durum, kod, hata, son_basarili}]}`.
-- Panel bu dosyayı önce `fettahpolat.github.io/ders-atolyesi/durum/...`
-  adresinden, olmazsa göreli yoldan okur; `gelistirici` ve
+- Panel bu dosyayı göreli yoldan okur; `gelistirici` ve
   `katalog_duzenle` yetkililerine uyarı olarak gösterir.
 - Deneme internetten yapılır; **belediye/okul ağındaki engelleri
   bilemez.** Bu ortamın (Claude) ağı dış sitelere kapalı olduğu için ilk
@@ -3227,6 +3226,19 @@ ayrı ayrı iş listesi olsun; işin tanımlandığı gün, süresi ve bitip bit
 - **Toplantı kararlarından farkı** (6.45): orada sorumlu serbest yazıdır ve kararı yalnız zümre başkanı görür; burada iki hesap aynı kaydı görür.
 - **Deneme**: `scripts/isler.js`.
 
+### 6.76 Site adresi: atolye.fettahpolat.dev (`CNAME`, 2026-12-28)
+
+Eski adres `fettahpolat.dev/ders-atolyesi/`. Adres `CNAME` (GitHub Pages özel alan adı) ve `kaynak/build.py` `SITE_KOK` (canonical) içinde durur; sayfalar göreli yol kullanır.
+
+- **Geçiş sırası**: Supabase Auth yönlendirme listesi → kurye `SITELER` (iki adres birden) → Cloudflare DNS `CNAME atolye → fettahpolat.github.io` (gri bulut) →
+  bu değişikliğin birleştirilmesi → GitHub Pages'te adresin ve HTTPS'in görülmesi → portfolyo (bağlantılar, `tasi.html`, `404.html`).
+  DNS kaydı birleştirmeden hemen önce açılır; sahipsiz bekleyen kayıt başkasının deposuna bağlanabilir.
+- **Tarayıcı kaydı**: `localStorage` adrese bağlıdır. `js/site.js` başındaki taşıma, ilk gelişte portfolyodaki `tasi.html`'i gizli çerçevede açar;
+  `da_`, `dl:`, `dfs:` kayıtlarını (Kod Tuvali, Görev Sahası, Yağmur Ormanı, blok, turnuva, taslaklar) bir kez alır, sayfayı yeniler. İki yanda da adres denetlenir.
+  Giriş, rol ve veli kaydı taşınmaz: herkes bir kez yeniden girer. Deneme: `scripts/tasima.js`.
+- **Eski bağlantılar**: GitHub eski yolu yönlendirmezse portfolyodaki `404.html` aynı sayfaya gönderir.
+- **Geri dönüş**: `CNAME` silinir, `SITE_KOK` eski hâline alınır, DNS kaydı kaldırılır.
+
 ### 6.77 Oyun ilerlemesi hesapta (83, `js/ilerleme.js`, kurye `/ilerleme`, 2026-12-28; canlıda)
 
 Fettah'ın kararı: ilerleme tarayıcıda değil, Google Drive'da durur. Kapsam: Kod Tuvali, Görev Sahası (serbest ve dersler), Yağmur Ormanı, Turnuva Yolu, Blok Atölyesi.
@@ -3239,7 +3251,7 @@ Fettah'ın kararı: ilerleme tarayıcıda değil, Google Drive'da durur. Kapsam:
 - **Eski kayıt**: bilgisayarda dolu bir kayıt varsa girişte "senin mi" diye sorulur; evet denirse hesaba alınır ve bilgisayardan silinir.
 - **Canlıya alma**: 83 → kurye (`kurye.js`) → site. Taşıma bir kez açılmış olmalı (`dosya_ayar.kurye_ozet`), canlıda açık. Sıra tersine dönerse oyunlar eskisi gibi bilgisayara yazar.
 - **Açık**: öğretmen öğrencinin ilerlemesini görmez. Veli izni (81) canlıya alınırken ilerleme dosyaları için de karar gerekir; şimdi izne bakılmaz.
-- **PolatCraft** (84, canlıda değil): altı "Tek başına" dünyası, çantası ve görevi ayrı kayıtlardır. Sıra 84 → site; ters olursa kayıt reddedilir. Kurye değişmez. "Çık" denince beklemeden gönderilir.
+- **PolatCraft** (84, canlıda): altı "Tek başına" dünyası, çantası ve görevi ayrı kayıtlardır. Sıra 84 → site; ters olursa kayıt reddedilir. Kurye değişmez. "Çık" denince beklemeden gönderilir.
   20.000 karakteri geçen kayıt kapanan sayfadan yetişmez; gönderilmemişse tarayıcı "çıkılsın mı" diye sorar. Sınıf dünyası zaten veritabanındadır; sınıf dünyasındaki **görev ilerlemesi** (`da_pc_grv_x…`) hâlâ yalnız tarayıcıdadır (açık iş).
 - Deneme: `scripts/ilerleme.js` (kurye ve ekran birlikte).
 
@@ -3371,7 +3383,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-28** · PolatCraft'ın tek başına dünyaları da hesapta (Fettah'ın isteği; 6.77, `supabase/84_polatcraft_ilerleme.sql`, `js/polatcraft.js`, `js/ilerleme.js`). Canlıda değil.
+- **2026-12-28** · PolatCraft'ın tek başına dünyaları da hesapta (Fettah'ın isteği; 6.77, `supabase/84_polatcraft_ilerleme.sql`, `js/polatcraft.js`, `js/ilerleme.js`). Canlıda.
+- **2026-12-28** · Site adresi atolye.fettahpolat.dev'e hazırlandı; tarayıcıdaki ilerleme bir kez taşınır (6.76, `CNAME`, `js/site.js`, `robots.txt`, `sitemap.xml`; SQL yok).
 - **2026-12-28** · Oyun ilerlemesi hesapta, Drive'da şifreli (Fettah'ın kararı; 6.77, `supabase/83_oyun_ilerlemesi.sql`, `js/ilerleme.js`, `kurye/kurye.js`). Canlıda. İki Claude hesabının birlikte çalışma kuralları (`CLAUDE.md`, SKILL.md).
 - **2026-12-28** · Girişte rol sorulmaz, öğretmen rolüyle başlar; Rolüm menüsünde üç rol, ötekiler yalnız Yazılım geliştirici rolünde (Fettah'ın isteği; 6.1, `js/site.js`, `js/hesap.js`; SQL yok).
 - **2026-12-28** · İş takibi: koordinatör ve zümre başkanı arasında iş ve talep, herkesin kendi iş listesi, son gün ve bitti işareti (Fettah'ın isteği; 6.75, `supabase/82_is_takibi.sql`, `isler.html`, `js/isler.js`). Canlıda.
