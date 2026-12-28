@@ -23,7 +23,7 @@ module.exports=async({ac,git,t,tas,foto,sql})=>{
   const gor={};let kotu=0,yazi=0;const T=(a,k,e)=>{if(!k){kotu++;console.log('KALDI '+a+(e?' → '+e:''))}};
   const EK=process.env.EKRAN==='tel'?'tel':'masa',vp=EK==='tel'?{width:390,height:844}:undefined;
   const tara=async(p,l,kim)=>{for(const u of l){
-    await git(p,u,1800);await p.waitForFunction(()=>![...document.querySelectorAll('.da-yuk')].some(e=>e.offsetParent),null,{timeout:12000}).catch(()=>T(kim+' '+u+' yüklenmedi',false));await t(p,500);const A=await p.evaluate(olc);await p.evaluate(()=>new Promise(r=>{if(!document.documentElement.dataset.koyu)return r();daTemaUygula(true);const b=()=>document.documentElement.classList.contains('koyu')?setTimeout(r,350):setTimeout(b,30);b()}));
+    await git(p,u,1800);await p.waitForFunction(()=>![...document.querySelectorAll('.da-yuk')].some(e=>e.offsetParent),null,{timeout:12000}).catch(()=>T(kim+' '+u+' yüklenmedi',false));await t(p,500);const A=await p.evaluate(olc);await p.evaluate(()=>new Promise(r=>{if(!document.documentElement.dataset.koyu)return r();daTemaUygula(true);const b=()=>document.documentElement.classList.contains('koyu')?requestAnimationFrame(()=>requestAnimationFrame(()=>Promise.all(document.getAnimations().filter(x=>x instanceof CSSTransition).map(x=>x.finished.catch(()=>{}))).then(()=>setTimeout(r,200)))):setTimeout(b,30);b()}));
     if(!await p.evaluate(()=>!!document.documentElement.dataset.koyu)){T(kim+' '+u+' karanlık mod yok',false,p.url());continue}
     const B=await p.evaluate(olc);for(const k in B){const b=B[k],a=A[k];if(b.t==='yazi')yazi++;if(b.t==='bos'&&!(a&&a.ad===b.ad&&a.bos&&!b.bos))continue;const bozuk=b.t!=='yazi'||(b.o<4.5&&(!a||b.o<Math.min(a.o,4.5)*.92));if(bozuk){const an=b.t+' '+b.ad;(gor[an]=gor[an]||{n:0,u:kim+' '+u,d:(b.o||'')+' '+b.d}).n++}}
     await foto(p,'kr-'+EK+'-'+kim+'-'+u.replace(/\W+/g,'-').slice(0,40));await p.evaluate(()=>daTemaUygula(false));
@@ -34,7 +34,7 @@ module.exports=async({ac,git,t,tas,foto,sql})=>{
   // Açılır pencereler: sol menü, zil, kurum seçimi
   const w=await ac_(K+'03');
   for(const [ad,ac_yap] of [['menü',()=>w.click('.yan-ac')],['zil',()=>w.click('#da-zil .zil')],['kurum',()=>w.evaluate(()=>daKurumSor())]]){
-    await git(w,'index.html',1500);await ac_yap().catch(e=>T(ad+' açılmadı',false,e.message.split('\n')[0]));await t(w,900);const a=await w.evaluate(olc);await w.evaluate(()=>new Promise(r=>{daTemaUygula(true);setTimeout(r,900)}));const b=await w.evaluate(olc);
+    await git(w,'index.html',1500);await ac_yap().catch(e=>T(ad+' açılmadı',false,e.message.split('\n')[0]));await t(w,900);const a=await w.evaluate(olc);await w.evaluate(()=>new Promise(r=>{daTemaUygula(true);setTimeout(()=>Promise.all(document.getAnimations().filter(x=>x instanceof CSSTransition).map(x=>x.finished.catch(()=>{}))).then(r),900)}));const b=await w.evaluate(olc);
     for(const k in b){const y=b[k];if(y.t==='yazi')yazi++;if(y.t==='zemin'||(y.t==='yazi'&&y.o<4.5&&(!a[k]||y.o<Math.min(a[k].o,4.5)*.92)))(gor[y.t+' '+y.ad]=gor[y.t+' '+y.ad]||{n:0,u:ad,d:(y.o||'')+' '+y.d}).n++}
     await foto(w,'kr-'+EK+'-pencere-'+ad.replace('ü','u'));await w.evaluate(()=>daTemaUygula(false))}
   // Düğme: geçer, hatırlar, geri döner; sunum ve oyun sayfasında yoktur
