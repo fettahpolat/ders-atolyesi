@@ -182,8 +182,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/83_oyun_ilerlemesi.sql` | **Canlıda (2026-12-28).** `ilerlemeler` (yer ve sürüm; içerik Drive'da şifreli); `ilerleme_yer`, `ilerleme_yazildi`, `ilerleme_kim` (6.77) |
 | `supabase/84_polatcraft_ilerleme.sql` | **Canlıda (2026-12-28).** `ilerlemeler.oyun` kuralına PolatCraft'ın tek başına kayıtları eklenir; siteden önce çalıştırılır (6.77) |
 | `supabase/85_polatcraft_sinif_gorevi.sql` | **Canlıda (2026-12-28).** Aynı kurala sınıf dünyasının görevi (`pc_grv_x`) eklenir; siteden önce çalıştırılır (6.77) |
-| `supabase/87_karar_is.sql` | **Yazıldı, canlıda değil.** Toplantı kararı iş takibine bağlanır: `isler.karar_id`, `is_karar_ekle`, `is_kararlari`, iki yönlü durum tetikleri; 58 ve 82'den sonra (6.79) |
-| `supabase/88_sube_devri.sql` | **Yazıldı, canlıda değil.** Şube devri isteği: `sube_istekleri` `devir` türü, `sube_devir_iste`, `sube_devret`; 70'in dört işlevini yeniler, 87'den bağımsız (6.80) |
+| `supabase/87_karar_is.sql` | **Canlıda (2026-12-28).** Toplantı kararı iş takibine bağlanır: `isler.karar_id`, `is_karar_ekle`, `is_kararlari`, iki yönlü durum tetikleri; 58 ve 82'den sonra (6.79) |
+| `supabase/88_sube_devri.sql` | **Canlıda (2026-12-28).** Şube devri isteği: `sube_istekleri` `devir` türü, `sube_devir_iste`, `sube_devret`; 70'in dört işlevini yeniler, 87'den bağımsız (6.80) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -3313,7 +3313,7 @@ Fettah'ın isteği: öğretmenin kurumu değişince ders şubesini yeni gelen ö
 - **Taşınmayan**: öğretmenin yüklediği sunumlar ve yalnız kendine açık konu kaynakları; paylaştıkları zaten zümreye açıktır. Eski öğretmen kurumdan kendiliğinden çıkmaz, "Kurumlarımı düzenle"den çıkar.
 - **Yeni öğretmen**: zilde "Sana devredilen şube", Derslerim'in başında 30 gün "Sana devredilen şubeler".
 - `sube_ata` (17) sürer: yetkili öğretmeni doğrudan değiştirebilir, ama program, müfredat ve oyun taşımaz.
-- **Deneme**: `scripts/sube-devir.js`. 87 ve 88 yazıldı, canlıda değil.
+- **Deneme**: `scripts/sube-devir.js`. 87 ve 88 canlıda.
 
 ## 7. Test yöntemi
 
@@ -3442,8 +3442,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-28** · Şube devri: öğretmen şubesini yeni öğretmene olduğu gibi devreder, zümre başkanı onaylar (Fettah'ın isteği; 6.80, `supabase/88_sube_devri.sql`, `js/plan.js`, `js/hesap.js`). Canlıda değil.
-- **2026-12-28** · Toplantı kararları kendi tarihinin altında ve iş takibinde; işlerde "Kiminle?" seçimi (Fettah'ın isteği; 6.79, `supabase/87_karar_is.sql`, `js/toplanti.js`, `js/isler.js`). Canlıda değil.
+- **2026-12-28** · Şube devri: öğretmen şubesini yeni öğretmene olduğu gibi devreder, zümre başkanı onaylar (Fettah'ın isteği; 6.80, `supabase/88_sube_devri.sql`, `js/plan.js`, `js/hesap.js`). Canlıda.
+- **2026-12-28** · Toplantı kararları kendi tarihinin altında ve iş takibinde; işlerde "Kiminle?" seçimi (Fettah'ın isteği; 6.79, `supabase/87_karar_is.sql`, `js/toplanti.js`, `js/isler.js`). Canlıda.
 - **2026-12-28** · Zümre takibi sayfası ve zümre toplantısı gündemi (Fettah'ın isteği; 6.78, `supabase/86_zumre_takibi.sql`, `js/zumre-takibi.js`, `js/toplanti.js`). SQL canlıda.
 - **2026-12-28** · Skill'e yerel Ollama kuralı: hangi iş hangi yerel modele verilir (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.
 - **2026-12-28** · PolatCraft'ın sınıf dünyasındaki görev ilerlemesi de hesapta (Fettah'ın isteği; 6.77, `supabase/85_polatcraft_sinif_gorevi.sql`, `js/polatcraft.js`). Canlıda.
