@@ -1,6 +1,6 @@
 /* Ders Atölyesi · PolatCraft (polatcraft.html, SQL 65-69 ve 74, docs/MIMARI.md 6.58; çanta, taşıt, düzenek, tarla: js/pc-macera.js; can, yaratık, vurma: js/pc-yasam.js; çarşı, arsa, buluşma: js/pc-carsi.js; tuşlar: js/pc-tus.js)
    - Öğrenci (da_ogr_token): öğretmeni açınca şubesinin dünyasına girer (ogr_pc_*). Öğretmen kendi şubesinin dünyasını açar, girer, yönetir (ogt_pc_*).
-   - Herkes: "Tek başına" dünyaları (da_pc_yerel_N; çantası da_pc_mac_y, görevi da_pc_grv_y): girişli kişide hesabında, girişsiz ve yerel sınıfta bu bilgisayarda durur (js/ilerleme.js, 6.77).
+   - Herkes: "Tek başına" dünyaları (da_pc_yerel_N; çantası da_pc_mac_y, görevi da_pc_grv_y): girişli kişide hesabında, girişsiz ve yerel sınıfta bu bilgisayarda durur (js/ilerleme.js, 6.77). Sınıf dünyasındaki görev de hesaptadır (da_pc_grv_x, 85).
    - Eşleşme: saniyede bir tek RPC (…_es). Kendi yolum ve blok değişikliklerim gider, başkalarınınki gelir; arkadaşlar yaklaşık iki saniye geriden,
      ama akıcı görünür. Realtime kullanılmaz: ücretsiz sınır (saniyede 100 mesaj) 20 kişilik sınıfa yetmez, canlı ders ve satrançla ortaktır.
    - Yazışma yok; 8 hazır işaret var. Kan ve ölüm yok: canı biten bayılır, çantasıyla uyanır. Hayvanlar sevilir, onlara vurulmaz. */
@@ -10,9 +10,23 @@ function initPolatcraft() {
   var ISARET = ['', 'Selam!', 'Süper oldu!', 'Yardım eder misin?', 'Buraya gelin!', 'Teşekkürler', 'Çok güldüm', 'Meydanda buluşalım!', 'Yanıma gelin!'];
   var AYAR = oku('da_pc_ayar') || {}, GOR = AYAR.gor || [Math.floor(Math.random() * 8), Math.floor(Math.random() * 7), 1 + Math.floor(Math.random() * 7), Math.floor(Math.random() * 7)];
   var SERBEST = AYAR.cubuk || [54, 16, 18, 77, 109, 143, 168, 172, 31], CUBUK = SERBEST; // macerada CUBUK o dünyanın çantasından gelir
-  function depo(k) { return typeof daKayit !== 'undefined' && /^da_pc_(yerel_\d|mac_y|grv_y)$/.test(k) ? daKayit : localStorage; } // ayar ve sınıf kopyaları bu bilgisayarda
-  function oku(k) { try { return JSON.parse(depo(k).getItem(k) || 'null'); } catch (e) { return null; } }
-  function sakla(k, v) { try { depo(k).setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function depo(k) { return typeof daKayit !== 'undefined' && /^da_pc_(yerel_\d|mac_y|grv_y)$/.test(k) ? daKayit : localStorage; } // ayar ve sınıf çantasının kopyası bu bilgisayarda
+  /* Sınıf dünyasının görevi (85): hepsi hesapta tek kayıtta durur, { anahtar: görev }. Anahtarı sunucu verir ve kişiye özeldir; bu yüzden bilgisayarda
+     kalmış eski kayıt sorulmadan sahibine geçer. Hesaba ulaşılamayan günden kalan daha yeni kopya varsa o alınır */
+  var SGRV = 'da_pc_grv_x';
+  function sinifGrv(k) { var m = /^da_pc_grv_([0-9a-f]{12})$/.exec(k); return m && typeof daKayit !== 'undefined' && daKayit.simdi ? m[1] : ''; }
+  function sinifHepsi() { try { return JSON.parse(daKayit.getItem(SGRV) || 'null') || {}; } catch (e) { return {}; } }
+  function buradaki(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  if (typeof daKayit !== 'undefined' && daKayit.simdi) { var H0 = sinifHepsi(); Object.keys(H0).forEach(function (a) { var k = 'da_pc_grv_' + a, b = buradaki(k); if (b && (b.an || 0) <= (H0[a].an || 0)) localStorage.removeItem(k); }); } // hesaba ulaşmış olanın kopyası silinir
+  function oku(k) {
+    var a = sinifGrv(k); if (a) { var h = sinifHepsi()[a] || null, b = buradaki(k); return b && (!h || (b.an || 0) > (h.an || 0)) ? b : h; }
+    try { return JSON.parse(depo(k).getItem(k) || 'null'); } catch (e) { return null; }
+  }
+  function sakla(k, v) {
+    var a = sinifGrv(k); if (/^da_pc_grv_/.test(k)) v = Object.assign({}, v, { an: Date.now() });
+    if (a) { var H = sinifHepsi(); H[a] = v; Object.keys(H).sort(function (x, y) { return (H[y].an || 0) - (H[x].an || 0); }).slice(20).forEach(function (x) { delete H[x]; }); daKayit.setItem(SGRV, JSON.stringify(H)); return true; }
+    try { depo(k).setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; }
+  }
   function ayarSakla() { AYAR.gor = GOR; AYAR.cubuk = SERBEST; sakla('da_pc_ayar', AYAR); if (OY && OY.X) OY.X.sakla(); }
   var TUS = PCTus(AYAR, ayarSakla);
   function hx(s) { return daHx(s); }
@@ -58,7 +72,7 @@ function initPolatcraft() {
   }
   TUS.yenile = function () { if (OY) OY.tusYenile(); else { SON = ''; ciz(); } };
   function oynaHtml(sinif) {
-    var d = S.durum, tek = '<button type="button" class="btn' + (sinif ? '' : ' primary pc-oyna') + '" data-is="yerel" data-d="' + yerelD() + '">' + (sinif || S.kim === 'ogrenci' ? 'Tek başına oyna' : 'Oyna') + '</button>', not = '<p class="note">Tek başına dünyan yalnız bu bilgisayarda durur, kaldığın yerden devam edersin.</p>';
+    var d = S.durum, tek = '<button type="button" class="btn' + (sinif ? '' : ' primary pc-oyna') + '" data-is="yerel" data-d="' + yerelD() + '">' + (sinif || S.kim === 'ogrenci' ? 'Tek başına oyna' : 'Oyna') + '</button>', not = '<p class="note">Tek başına dünyan ' + (typeof daKayit !== 'undefined' && daKayit.simdi ? 'hesabında durur, her bilgisayarda' : 'yalnız bu bilgisayarda durur,') + ' kaldığın yerden devam edersin.</p>';
     if (S.kim === 'ogrenci' && !S.yok) {
       if (!d) return '<section class="pkart pc-oy"><h2>Sınıfının dünyası</h2><p class="note">Yükleniyor…</p></section>';
       if (!sinif) return '<section class="pkart pc-oy"><h2>Sınıfının dünyası</h2><p>Şu an kapalı. Öğretmenin açınca burada Oyna düğmesi çıkar.</p><div class="pc-oyd">' + tek + '</div>' + not + '</section>';
