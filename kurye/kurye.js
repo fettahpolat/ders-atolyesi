@@ -284,6 +284,14 @@ async function tasiAyarla(env, istek) {
   const ozet = onalti(await crypto.subtle.digest('SHA-256', yaz.encode((await anahtarlar(env)).db)));
   return { acik: await rpc(env, istek, 'kurye_tasi_ayarla', { p_ozet: ozet, p_acik: !!g.acik }) };
 }
+/* Velisi artık izin vermeyen dosya veritabanına döner (81); Drive'daki kopya sonraki turda silinir */
+async function geriGetir(env, x) {
+  const p_anahtar = (await anahtarlar(env)).db, k = await kayitDenetle(env, x), r = await drive(env, 'files/' + encodeURIComponent(k.drive_id) + '?alt=media');
+  if (!r.ok) { if (r.body) await r.body.cancel(); throw new Error('Drive ' + r.status); }
+  const t = new Uint8Array(await r.arrayBuffer());
+  const veri = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: t.subarray(1, 13), additionalData: yaz.encode(k.id) }, (await anahtarlar(env)).dosya, t.subarray(13));
+  await rpc(env, null, 'kurye_geri', { p_anahtar, p_id: k.id, p_icerik: oku.decode(veri) });
+}
 async function birTasi(env, x) {
   const p_anahtar = (await anahtarlar(env)).db, id = crypto.randomUUID();
   const ham = new Uint8Array(await rpc(env, null, 'kurye_icerik', { p_anahtar, p_tur: x.tur, p_kayit: x.kayit }, true));
@@ -314,6 +322,11 @@ async function zamanli(env) {
   }
   if (silindi.length) await rpc(env, null, 'kurye_silindi', { p_anahtar, p_idler: silindi });
   let top = 0;
+  for (const x of is.geri || []) {
+    if (top && top + x.boyut > 2e6) continue;
+    top += x.boyut;
+    try { await geriGetir(env, x); } catch (e) { console.error('Geri getirilemedi', e.message); }
+  }
   for (const x of is.tasi) {
     if (top && top + x.boyut > 2e6) continue; // bir turda az iş: ücretsiz planın işlemci süresi kısa
     top += x.boyut;

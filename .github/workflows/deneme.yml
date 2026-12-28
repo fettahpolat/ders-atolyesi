@@ -217,6 +217,9 @@ jobs:
       - name: Taşınan proje ve mesaj eki ekranda iniyor mu
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/kurye-gizli-ekran.js"
 
+      - name: Veli kodu, izin formu ve izinlerin etkisi
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/veli-ekran.js"
+
       - name: Öğretmenin eklediği dosya öğrencide açılıyor mu
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/kurye-ekran.js"
 

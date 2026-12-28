@@ -808,6 +808,9 @@ body:not(.tmode) .flow{display:none}
 .pin-kart dd{margin:0;font-weight:700;font-size:18px;color:var(--ink)}
 .pin-kart dd.pin{color:var(--marka);letter-spacing:.12em;font-variant-numeric:tabular-nums}
 .gk-adres{overflow-wrap:anywhere}
+.vl-ust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.vl-ust .note{margin:0;flex-basis:100%}
+.gk-veli{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px}
+.veli-mektup{padding:12mm 14mm;font-size:12.5pt;line-height:1.5}.veli-mektup h2{margin:2mm 0;font-size:16pt}.veli-mektup li{margin:2mm 0}.vm-kod{font-size:17pt;letter-spacing:.08em}
 .gk-dug{display:flex;gap:6px;margin-top:10px}.gk-dug .btn{flex:1;padding:6px 8px;font-size:13.5px}
 .gk-ust{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:6px 0}
 .gk-kod{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px}.gk-kod small{grid-column:1/-1;color:var(--mut)}
@@ -821,7 +824,9 @@ body:not(.tmode) .flow{display:none}
   body.kart-bas{display:block;padding:0;background:#fff}
   body.kart-bas #kart-baski{display:grid;page:kart;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0}
   #kart-baski .pin-kart{break-inside:avoid;min-height:44mm}
-  #kart-baski .gk-dug{display:none}
+  #kart-baski .gk-dug,#kart-baski .gk-veli{display:none}
+  body.kart-bas #kart-baski.veli{display:block}
+  #kart-baski .veli-mektup{box-sizing:border-box;height:136mm;break-inside:avoid;border-bottom:1px dashed #94a3b8}
 }
 @media print{
   .no-print{display:none!important}

@@ -3,6 +3,7 @@ islev ders_bana_acik(d uuid)
 islev ders_zumresi(d uuid)
 islev dosya_bul(p_kova text, p_yol text, p_is text)
 islev dosya_kaynak_bul(p_kaynak uuid, p_token text, p_ogrenci uuid)
+islev kurye_geri(p_anahtar text, p_id uuid, p_icerik text)
 islev kurye_icerik(p_anahtar text, p_tur text, p_kayit uuid)
 islev kurye_isler(p_anahtar text)
 islev kurye_silindi(p_anahtar text, p_idler text[])
@@ -103,6 +104,10 @@ islev sube_sinif_kodu_hazirla()
 islev sunum_sabit()
 islev tanitim_bolum_denetle()
 islev tanitim_yoneticisi()
+islev veli_cikis(p_token text)
+islev veli_form(p_token text)
+islev veli_giris(p_kod text)
+islev veli_kaydet(p_token text, p_surum integer, p_ad text, p_yakinlik text, p_izinler jsonb)
 tablo altbilgi SELECT
 tablo dersler SELECT
 tablo donemler SELECT
