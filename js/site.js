@@ -704,7 +704,7 @@ function daYanCiz() {
         { href: 'dersplan.html#dp-sil', ad: 'Şube sil', ek: 'Arşive kaldırılır', ik: 'arsiv', esle: /^dersplan\.html.*#dp-sil$/ }] : [], subeYetki && !rol ? [subeOge] : []);
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: rol === 'zumre' ? /^panel\.html(?!.*bolum=idari-isler)/ : /^panel\.html/ }, isOge].concat(
-          rol === 'zumre' && daHerhangi(P, ['zumre_gor', 'yetki_yonet']) ? [{ href: 'panel.html?bolum=idari-isler', ad: 'İdari işler', ek: 'Kayıt, grup, sınav', ik: 'odev', esle: /^panel\.html.*bolum=idari-isler/ }, { href: 'toplanti.html', ad: 'Toplantı akışı', ek: 'Şef, koordinatör, danışman', ik: 'toplanti', esle: /^toplanti\.html/ }] : [], [egitimOge])) +
+          rol === 'zumre' && daHerhangi(P, ['zumre_gor', 'yetki_yonet']) ? [{ href: 'panel.html?bolum=idari-isler', ad: 'İdari işler', ek: 'Kayıt, grup, sınav', ik: 'odev', esle: /^panel\.html.*bolum=idari-isler/ }, { href: 'toplanti.html', ad: 'Toplantı akışı', ek: 'Danışman, koordinatör, zümre', ik: 'toplanti', esle: /^toplanti\.html/ }, { href: 'zumre-takibi.html', ad: 'Zümre takibi', ek: 'Bilgi evi, program, malzeme', ik: 'takip', esle: /^zumre-takibi\.html/ }] : [], [egitimOge])) +
         grup('Müfredat', (daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ? [mufOge] : []).concat(yeniMuf, [ekOge]), 'mufredat') +
         grup('Kurum ve kadro', [].concat(
           daHerhangi(P, ['zumre_gor', 'tum_gor', 'kurum_gor', 'yetki_yonet']) ? [{ href: 'ogretmenler.html', ad: 'Öğretmenler', ik: 'denetim', esle: /^ogretmenler\.html/ }] : [],

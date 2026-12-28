@@ -2849,3 +2849,12 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
 .itk-kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:2px 14px;max-height:280px;overflow:auto;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .itk-kisi legend{font-size:14.5px;font-weight:600}.itk-kisi small{display:block;color:var(--mut);font-weight:400}
 @media(max-width:640px){.itk-oge{padding:12px}.itk-sek{display:grid;grid-template-columns:1fr 1fr}.itk-sek button{padding:8px 6px}.itk-sek button:only-child{grid-column:1/-1}.itk-tar{display:grid}}
+/* Zümre takibi (6.78): itk- bileşenleri, burada yalnız farkı */
+.zt-ust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:4px 0 14px}.zt-ust p{margin:0}.zt-ust label{display:flex;align-items:center;gap:10px;font-weight:600}
+.zt-ust select{min-height:44px;padding:8px 10px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.zt-not{flex:1 1 300px;margin:0}.zt-yazi{margin:8px 0 0;white-space:pre-wrap}#zt .itk-bas h2{flex:1;min-width:0;margin:0;font-size:18px}#zt .itk-bas{flex-wrap:wrap}#zt .tpl-cip{margin-top:8px}
+.zt-kart{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}.zt-kf{margin:12px 0 8px}
+.zt-gun{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:12px;align-items:start}.zt-gun>li{margin:0;min-width:0}.zt-gun h2{margin:0}.zt-gun h2 em{font-style:normal;font-weight:400;color:var(--mut)}
+.zt-gun ul{list-style:none;margin:8px 0 0;padding:0}.zt-gun ul>li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.zt-gun ul>li>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.zt-gun ul form{flex:1}.zt-gun small{display:block;color:var(--ink2);font-size:14px}
+.zt-gun .btn{flex:none;min-height:44px}.zt-saat{flex:0 0 92px;font-size:14.5px;font-variant-numeric:tabular-nums}.zt-gun .cakis strong{color:#a4231a}
+.zt-dag{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));align-items:end;gap:10px;margin:0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px}.zt-dag legend{font-size:14.5px;font-weight:600}.zt-dag .btn{min-height:46px}
