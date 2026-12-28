@@ -304,7 +304,9 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
       await p.click('[data-is="calistir"]'); bek('ders: sıra', await tamam('sira'), await D());
       for (const k of ['dongu', 'kosul']) { await ders(k); bek('ders: ' + k, await tamam(k), await p.innerText('#or-haber')); }
       await ders('degisken'); await p.waitForFunction(() => /kapısı sana bakıyor/.test(document.getElementById('or-opnot').textContent), null, { timeout: 15000 });
-      for (let i = 0; i < 4; i++) { await p.click('[data-is="firlat"]'); await p.waitForTimeout(1600); }
+      // Atıştan sonra saat değil oyunun kendi süresi beklenir: yavaş makinede oyun geride kalınca atış "fırlatıcı kuruluyor" diye boşa gidiyordu. Üç kaynak tepeye çıkana kadar, en çok 8 atış
+      const tepe = () => p.evaluate(() => +(/tepede (\d+)/.exec(JSON.stringify(daOrmanDurum().puan)) || [0, 0])[1]);
+      for (let i = 0; i < 8 && await tepe() < 3; i++) { const t = (await D()).t; await p.click('[data-is="firlat"]'); await p.waitForFunction(t => daOrmanDurum().t > t + 1.5, t, { timeout: 15000 }).catch(() => {}); }
       bek('ders: değişken (elle atış, programla asansör)', await tamam('degisken'), await D()); await foto(p, 'orman-agac-' + ekran);
       await p.click('[data-is="durdur"]'); await p.click('[data-sek="zeka"]'); await p.click('[data-is="zkart"]');
       for (let i = 0; i < 24; i++) await p.click(`[data-et="${i}:${await p.evaluate(i => { const c = document.querySelectorAll('.or-c svg')[i]; return c.querySelectorAll('circle[r="2"]').length >= 5 ? 'ist' : 'yer'; }, i)}"]`);
