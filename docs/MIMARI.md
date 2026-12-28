@@ -3226,7 +3226,7 @@ ayrı ayrı iş listesi olsun; işin tanımlandığı gün, süresi ve bitip bit
 - **Toplantı kararlarından farkı** (6.45): orada sorumlu serbest yazıdır ve kararı yalnız zümre başkanı görür; burada iki hesap aynı kaydı görür.
 - **Deneme**: `scripts/isler.js`.
 
-### 6.76 Site adresi: atolye.fettahpolat.dev (`CNAME`, 2026-12-28)
+### 6.76 Site adresi: atolye.fettahpolat.dev (`CNAME`, 2026-12-28; canlıda)
 
 Eski adres `fettahpolat.dev/ders-atolyesi/`. Adres `CNAME` (GitHub Pages özel alan adı) ve `kaynak/build.py` `SITE_KOK` (canonical) içinde durur; sayfalar göreli yol kullanır.
 
@@ -3236,7 +3236,9 @@ Eski adres `fettahpolat.dev/ders-atolyesi/`. Adres `CNAME` (GitHub Pages özel a
 - **Tarayıcı kaydı**: `localStorage` adrese bağlıdır. `js/site.js` başındaki taşıma, ilk gelişte portfolyodaki `tasi.html`'i gizli çerçevede açar;
   `da_`, `dl:`, `dfs:` kayıtlarını (Kod Tuvali, Görev Sahası, Yağmur Ormanı, blok, turnuva, taslaklar) bir kez alır, sayfayı yeniler. İki yanda da adres denetlenir.
   Giriş, rol ve veli kaydı taşınmaz: herkes bir kez yeniden girer. Deneme: `scripts/tasima.js`.
-- **Eski bağlantılar**: GitHub eski yolu yönlendirmezse portfolyodaki `404.html` aynı sayfaya gönderir.
+- **Eski bağlantılar**: GitHub `fettahpolat.dev/ders-atolyesi/...` ve `github.io` yolunu yeni adrese yönlendirir; portfolyodaki `404.html` yedektir.
+- **HTTPS**: Pages ayarındaki "Enforce HTTPS" açıktır. Kapalıyken yönlendirme `http`'ye gider, kurye de `http` kökenini tanımaz.
+- **Kurye `SITELER`**: iki adres birden durur; eski adreste açık kalmış sekmeler kaydını göndermeyi sürdürür.
 - **Geri dönüş**: `CNAME` silinir, `SITE_KOK` eski hâline alınır, DNS kaydı kaldırılır.
 
 ### 6.77 Oyun ilerlemesi hesapta (83, `js/ilerleme.js`, kurye `/ilerleme`, 2026-12-28; canlıda)
@@ -3384,7 +3386,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-28** · PolatCraft'ın tek başına dünyaları da hesapta (Fettah'ın isteği; 6.77, `supabase/84_polatcraft_ilerleme.sql`, `js/polatcraft.js`, `js/ilerleme.js`). Canlıda.
-- **2026-12-28** · Site adresi atolye.fettahpolat.dev'e hazırlandı; tarayıcıdaki ilerleme bir kez taşınır (6.76, `CNAME`, `js/site.js`, `robots.txt`, `sitemap.xml`; SQL yok).
+- **2026-12-28** · Site adresi atolye.fettahpolat.dev oldu; tarayıcıdaki ilerleme bir kez taşınır (6.76, `CNAME`, `js/site.js`, `robots.txt`, `sitemap.xml`; SQL yok).
 - **2026-12-28** · Oyun ilerlemesi hesapta, Drive'da şifreli (Fettah'ın kararı; 6.77, `supabase/83_oyun_ilerlemesi.sql`, `js/ilerleme.js`, `kurye/kurye.js`). Canlıda. İki Claude hesabının birlikte çalışma kuralları (`CLAUDE.md`, SKILL.md).
 - **2026-12-28** · Girişte rol sorulmaz, öğretmen rolüyle başlar; Rolüm menüsünde üç rol, ötekiler yalnız Yazılım geliştirici rolünde (Fettah'ın isteği; 6.1, `js/site.js`, `js/hesap.js`; SQL yok).
 - **2026-12-28** · İş takibi: koordinatör ve zümre başkanı arasında iş ve talep, herkesin kendi iş listesi, son gün ve bitti işareti (Fettah'ın isteği; 6.75, `supabase/82_is_takibi.sql`, `isler.html`, `js/isler.js`). Canlıda.
