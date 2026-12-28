@@ -79,7 +79,18 @@
     if (!KURYE) return eski();
     return iste(sb, 'POST', '/ac', Object.assign({ kaynak: id }, kim)).catch(function (e) { if (e.kod === 404) return eski(); throw e; });
   }
+  /* Öğrenci dosyası (80): işlevin kendisi kuryeden sorulur, içerik base64 metin gelir */
+  function gizli(sb, is, p) {
+    return kimlik(sb).then(function (b) {
+      b['content-type'] = 'application/json';
+      return fetch(KURYE + '/gizli', { method: 'POST', headers: b, body: JSON.stringify({ is: is, p: p }) });
+    }).then(function (r) {
+      if (r.ok) return r.text();
+      return r.json().catch(function () { return {}; }).then(function (d) { throw new Error(d.hata || 'Dosya deposu yanıt vermedi (' + r.status + ').'); });
+    }, function () { throw new Error('Dosya deposuna ulaşılamadı. İnternet bağlantısını kontrol et.'); });
+  }
+  function tasi(sb, acik) { return iste(sb, 'POST', '/tasi', { acik: acik }); }
   function durum(sb) { return KURYE ? iste(sb, 'GET', '/durum') : Promise.resolve(null); }
 
-  window.daDosyaIs = { yukle: yukle, sil: sil, adres: adres, indir: indir, kaynak: kaynak, durum: durum };
+  window.daDosyaIs = { yukle: yukle, sil: sil, adres: adres, indir: indir, kaynak: kaynak, durum: durum, gizli: gizli, tasi: tasi };
 })();

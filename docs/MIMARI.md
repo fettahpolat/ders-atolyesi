@@ -175,6 +175,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/77_canli_kalem_kura.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Canlı derste tahtadaki kalem ve kura öğrencide (6.47): `canli_tahta`, `canli_cizim` (yalnız RPC), `ogt_canli_cizim`, `ogt_canli_kura`, `ogr_canli_tahta`; `canli_json`'a `tahta` eklendi. 60'tan sonra |
 | `supabase/78_polatcraft_guc.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** PolatCraft'a yay, güç masası, iksir ve sınıfça uyuma (6.58.5): `pc_dunya.kayma`, `pc_sabah`, `ogr_pc_sabah`, `ogt_pc_sabah`; `pc_blok_olur`, `pc_esya_olur`, `pc_es`, `pc_gir` yenilenir (imzaları aynı, eski sayfa da çalışır). Önce 65, 66, 67, 69, 74; 74 yeniden çalışırsa ardından bu da |
 | `supabase/79_dosya_kuryesi.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Dosya kuryesi (6.73): `dosyalar`, `dosya_yukle_izni`, `dosya_kaydet`, `dosya_bul`, `dosya_kaynak_bul`, `dosya_kaldir`, `dosya_ozet`; konu kaynağında `dosya` türü ve büyüyen boyut sınırları |
+| `supabase/80_ogrenci_dosyalari_sifreli.sql` | **Henüz canlıda değil.** Öğrenci dosyaları Drive'da şifreli (6.73.1): `gizli_dosyalar`, `dosya_cop`, `dosya_ayar`; kuryenin çağırdığı `kurye_isler`, `kurye_icerik`, `kurye_tasindi`, `kurye_silindi`; panelden `kurye_tasi_ayarla`; öğretmene `ogt_proje_dosya`; içerik sütunları boş olabilir |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -495,6 +496,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `takvim_olaylari` | Akademik takvim olayı (13): tarih aralığı (20 ile en çok 370 gün), tür (20 ile `takvim_turleri.kod`, yabancı anahtar), `ders_yok`, 20 ile `ders_var` (telafi: o gün ek ders, tek gün, ders_yok ile birlikte olmaz) ve `yerine_gun` (telafi yalnız o ders günündeki şubelere; boşsa kapsamdaki bütün şubeler), `donem_id` (20 ile tetikleyici başlangıcı kapsayan yıla bağlar), kapsam: genel (kurum ve şube boş), `kurum_id` ya da `sube_id` |
 | `takvim_turleri` | Olay türleri (20): `kod`, `ad`, `renk` (#rrggbb), `ders_yok` (yeni olayda hazır seçim), `sira`, `yerlesik` (8 yerleşik tür silinmez: resmi_tatil, ara_tatil, yariyil, hava, zorunlu, etkinlik, telafi, diger). Giriş yapan herkes okur, yazma yalnız RPC |
 | `mufredatlar`, `mufredat_haftalari` | Kurum müfredatı (26): kurum × ders tekil; haftalar `sira` (1..200, tekil, ertelenmiş denetim), `oturum_id` (boşsa ek hafta), `baslik` (1–160), `aciklama`, `kazanim`, `arac`, `aktif`. 30 ile `mufredatlar.ogretmen_id` (boş = kurum müfredatı, kurum × ders tekil; dolu = öğretmenin kendi müfredatı, kurum × ders × öğretmen tekil; iki kısmi tekil dizin) ve `mufredat_haftalari.kopya_kaynagi` (kopyalanan ek haftanın ilk haftası; hafta anahtarı). Doğrudan erişim yok, yalnız RPC |
+| `gizli_dosyalar`, `dosya_cop`, `dosya_ayar` | Şifrelenip Drive'a taşınan öğrenci dosyalarının yeri (80): `tur` (proje, mesaj, ses) × `kayit` tekil, `drive_id`, `imza`; kaydı silinmiş ya da yenilenmiş dosyaların Drive'dan silinme sırası; kuryenin parola özeti ve taşıma anahtarı (`acik`). Yalnız RPC |
 | `dosyalar` | Kuryeyle yüklenen dosyanın Drive'daki yeri (79): `kova`, `yol` (öbür tablolardaki yolla aynı), `drive_id`, `imza` (kuryenin), `ad`, `tur`, `boyut`, `yukleyen`. Yalnız RPC |
 | `mufredat_kaynaklari` | Konu kaynağı (30): ders, konu (`oturum_id` ya da ek hafta için `hafta_anahtar`, ikisinden biri), `ekleyen`, `herkes`, `tur` (video/resim/site/uygulama/youtube), `baslik`, `url` (http/https) ya da `dosya_yolu` (`mufredat` kovasında `<ekleyen>/<uuid>.<uzantı>`), `dosya_tur`, `boyut`. Yalnız RPC |
 | `konu_islendi` | İşledim tiki (30): şube × konu (`oturum_id` ya da `hafta_anahtar`), `isaretleyen`, `zaman`; yoklama ve kazanımdan ayrı. Yalnız RPC |
@@ -719,7 +721,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 
 77 yazıldı (2026-12-27, canlı derste kalem ve kura) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 77_canli_kalem_kura). Canlı kontrol: altı işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_canli_tahta`'yı çağırabilir, tablolar kapalı ve RLS açık; satır sayıları değişmedi; geri alınan denemede öğretmen çizdi ve kura çekti, öğrenci ikisini gördü, çıkan ad aynıydı, başka şubenin öğrencisi havuza girmedi, ders bitince kayıt kalmadı. Eski sayfa 77 ile de çalışır.
 
@@ -3145,8 +3147,7 @@ Tarayıcı ──dosya──▶ Kurye (Cloudflare Worker, dosya.fettahpolat.dev)
 - **Neler geçer**: öğretmen sunumları, konu kaynakları (resim, video ve yeni **Dosya** türü: Word, PowerPoint, zip, Scratch…), tanıtım sayfası
   görsel ve videoları, altbilgi logosu. Dosyayı kullanan yer `daDosya().then(d => d.yukle(sb, kova, yol, blob, {tur, ad, durum}))` çağırır;
   yeni bir yükleme yeri eklenince kovası `dosyalar.kova`, `dosya_siniri`, `dosya_yazabilir_mi`, `dosya_tur_uygun`, `dosya_bul` ve kuryedeki `ALT`'a eklenir.
-- **Geçmeyenler**: öğrenci projeleri, mesaj ekleri, sesli mesajlar ve profil resimleri veritabanında kalır (2026-12-27'de toplam 34 MB / 500 MB).
-  Çocuklara ait dosyalardır, kişisel bir Drive hesabına taşınması ayrı karar ister.
+- **Öğrenci dosyaları** (proje, mesaj eki, sesli mesaj) ayrı yoldan, şifreli geçer: 6.73.1. Profil resimleri veritabanında kalır (küçük, sayıca az).
 - **Sınırlar**: sunum 200 MB, konu kaynağı 500 MB, tanıtım 200 MB, logo 1 MB (`dosya_siniri`; ekranda `daDosyaMB`). Drive ücretsiz 15 GB, Gmail ve
   Fotoğraflar ile ortaktır. Cloudflare ücretsiz: günde 100.000 istek, indirme trafiği ücretsiz. Program dosyaları (exe, bat, js…) yüklenmez.
 - **Yükleme** 8 MB'lık parçalarla gider, bağlantı koparsa Drive'a nerede kaldığı sorulup sürdürülür. **Silinen** dosya Drive'ın çöpünde 30 gün durur.
@@ -3156,7 +3157,29 @@ Tarayıcı ──dosya──▶ Kurye (Cloudflare Worker, dosya.fettahpolat.dev)
 - **Girişsiz iki kapı** (`kapi.txt`): `dosya_bul` (yalnız `tanitim` ve `altbilgi` için yanıt verir) ve `dosya_kaynak_bul` (geçerli öğrenci jetonu ister).
 - **Panelde**: Yazılım geliştirici > Sistem, Drive'ın doluluğunu ve bağlantının kopup kopmadığını yazar; %85'i geçince uyarır.
 - **Kurulum** adımları `kurye/OKU.md`'dedir. Deneme: `scripts/kurye.js` (gerçek Workers motoru, sahte Drive, yerel veritabanı) ve `scripts/kurye-ekran.js`.
-  Gerçek Google Drive ile henüz denenmedi.
+  Gerçek Drive ile 2026-12-28'de Fettah PDF yükledi, açtı, sildi.
+
+#### 6.73.1 Öğrenci dosyaları Drive'da şifreli (80, 2026-12-28)
+
+Fettah'ın kararı: öğrenci projesi, mesaj eki ve sesli mesaj da Drive'a gitsin ama **şifreli**. Drive'a bakan (hesap sahibi dahil) yalnız
+`proje-1a2b3c4d.kilitli` gibi adsız, okunmaz dosyalar görür. **SQL 80, kuryenin yeni hâli ve taşıma henüz canlıda değil; her biri ayrı onay ister.**
+
+- **Yazma değişmedi**: öğrenci kaydedince dosya yine veritabanına yazılır; hızlıdır, içerik denetimleri aynı yerdedir ve kurye dursa da çalışır.
+- **Taşıma**: kurye 15 dakikada bir (`wrangler.jsonc` `crons`) `kurye_isler`'e sorar. Bir günden eski içerik AES-GCM ile şifrelenir, Drive'a konur,
+  Drive'ın verdiği md5 karşılaştırılır; `kurye_tasindi` içeriği ancak hâlâ aynıysa boşaltır (`icerik_b64 = null`). Kopya eksikse, Drive doluysa ya da
+  öğrenci bu arada yeniden kaydettiyse veri veritabanında kalır, sonra yeniden denenir. Eski dosyalar da aynı yoldan taşınır.
+- **Okuma**: kural değişmedi. Var olan işlevler (`ogr_proje_indir`, `ogr_mesaj_dosya`, `ogr_arkadas_ses`, öğretmendeki karşılıkları) içerik boşsa `kurye`
+  alanında dosyanın yerini de verir; sayfada `daGizliRpc` bunu görünce aynı işlevi kuryeye sordurur, kurye de isteği yapanın oturumuyla
+  veritabanına sorup çözer. Dosya veren yeni işlev bu kalıba uyar ve kuryedeki `GIZLI_IS` listesine eklenir.
+- **Silme**: proje, mesaj ya da ses silinince, proje yeniden kaydedilince (tetikleyici `gizli_birak`) Drive'daki dosya `dosya_cop`'a düşer, sonraki turda
+  çöpe uğramadan silinir. Sesli mesajın 30 günlük silinmesi de böyle geçer.
+- **Aç / kapat**: Yazılım geliştirici > Sistem > Taşımayı başlat. Durdurunca yeni dosya taşınmaz, taşınmışlar açılmaya devam eder.
+- **Anahtar**: şifre kuryenin deposundaki `gizli`'den türer; veritabanında ve Drive'da yoktur. **Kaybolursa taşınmış dosyalar açılmaz.** Yedeği
+  `/kurulum` sayfasında, kurulum şifresiyle "Yedek anahtarı göster"; depo silinirse aynı sayfaya yedek yazılıp bağlanınca dosyalar açılır.
+- **Girişsiz dört kapı** (`kapi.txt`): `kurye_isler`, `kurye_icerik`, `kurye_tasindi`, `kurye_silindi`. Hepsi kuryenin parolasını ister (`kurye_denetle`;
+  veritabanında yalnız özeti durur). Parola ilk açışta tanınır, sonra panelden değiştirilemez: yönetici de kendini kurye gibi tanıtıp okuyamaz.
+- **Sınır**: Cloudflare ücretsiz planında bir turun işlemci süresi kısadır; turda en çok 8 dosya ve yaklaşık 2 MB taşınır.
+- **Deneme**: `scripts/kurye-gizli.js` (taşıma, izinler, yarışma durumu, bozuk kopya, silme, yedek anahtar) ve `scripts/kurye-gizli-ekran.js`.
 
 ## 7. Test yöntemi
 
@@ -3185,7 +3208,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Dosya kuryesi (79, 6.73)**: SQL 79 ve kurye canlıda (2026-12-28), Google hesabı bağlı, site kuryeyi kullanıyor. Kalan: gerçek dosyayla deneme (yükle, aç, sil, tahtada kalem).
+- **Öğrenci dosyaları Drive'da şifreli (80, 6.73.1)**: hazır, denendi; canlıda değil. Sıra: gizlilik sayfası → SQL 80 → kurye → yedek anahtarı saklama → panelden başlatma. Veli onay metninde Google Drive'ın geçip geçmediğine Fettah bakacak.
 
 - PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
 - PolatCraft yay, seviye, iksir ve uyuma paketi (78, 6.58.5): canlıda, gerçek sınıfta denenmedi.
@@ -3274,6 +3297,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · Öğrenci projesi, mesaj eki ve sesli mesajın şifrelenip Google Drive'a taşınması hazırlandı (Fettah'ın isteği; 6.73.1, `supabase/80_ogrenci_dosyalari_sifreli.sql`, `kurye/`). Canlıda değil.
 - **2026-12-27** · Panelden yüklenen dosyalar için Google Drive deposu ve kurye; konu kaynaklarına her türden dosya eklenebilmesi (Fettah'ın isteği; 6.73, `supabase/79_dosya_kuryesi.sql`, `kurye/`, `js/dosya.js`). SQL ve kurye canlıda, site kuryeyi kullanıyor.
 - **2026-12-28** · PolatCraft'a yay ve ok, seviye ve güç masası, sekiz iksir, gece sınıfça uyuyup sabaha geçme (Fettah "Hazırla", "Canlıya al"; 6.58.5, SQL 78; canlıda).
 - **2026-12-27** · Sol menü işe göre yeniden gruplandı: tekrar eden şube listesi kalktı, Sınıflarım en üste çıktı, robot ve kod sayfaları oyunlardan ayrıldı (Fettah'ın isteği; 6.72, SQL yok).

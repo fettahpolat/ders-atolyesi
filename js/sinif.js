@@ -76,6 +76,12 @@ function saatYaz(iso) {
   if (!iso) return '';
   try { return new Date(iso).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
 }
+/* 80 canlı değilse eski yol: dosya tablodan okunur */
+function projeDosyasi(sb, id) {
+  return daGizliRpc(sb, 'ogt_proje_dosya', { p_proje: id }).then(function (r) {
+    return r.error && r.error.code === 'PGRST202' ? sb.from('ogrenci_proje_dosya').select('icerik_b64').eq('proje_id', id).maybeSingle() : r;
+  });
+}
 function indirB64(b64, ad) {
   var bin = atob(b64), len = bin.length, arr = new Uint8Array(len);
   for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
@@ -1402,7 +1408,7 @@ function initSinif() {
     if (a === 'msj-dosya-kaldir') { S.msjDosya = null; S.msjB64 = ''; ciz(); return; }
     if (a === 'msj-indir') {
       b.disabled = true;
-      sb.rpc('ogt_mesaj_dosya', { p_mesaj_id: id }).then(function (r) {
+      daGizliRpc(sb, 'ogt_mesaj_dosya', { p_mesaj_id: id }).then(function (r) {
         b.disabled = false; if (r.error) throw r.error;
         indirB64(r.data.b64, r.data.ad);
       }).catch(function (er) { b.disabled = false; hata(er); });
@@ -1482,7 +1488,7 @@ function initSinif() {
       mesaj = degisen.length + ' öğrencinin Tinkercad kullanıcı adı kaydedildi ✓';
     } else if (a === 'pr-indir') {
       var pr = (V.projeler || []).find(function (x) { return x.id === id; });
-      sb.from('ogrenci_proje_dosya').select('icerik_b64').eq('proje_id', id).maybeSingle().then(function (r) {
+      projeDosyasi(sb, id).then(function (r) {
         b.disabled = false;
         if (r.error) throw r.error;
         if (!r.data || !r.data.icerik_b64) { alert('Bu projede indirilebilir dosya yok.'); return; }
@@ -1499,7 +1505,7 @@ function initSinif() {
         baslik: po.baslik, ogrenci: (ogO ? ogrAd(ogO) : '') + (ogP ? ' ve ' + ogrAd(ogP) : ''),
         mevcut: { seviye: po.seviye, not: po.ogretmen_notu, rozet: po.rozet, puan: po.puan },
         getir: function () {
-          return sb.from('ogrenci_proje_dosya').select('icerik_b64').eq('proje_id', id).maybeSingle()
+          return projeDosyasi(sb, id)
             .then(function (r) { if (r.error) throw r.error; return r.data && r.data.icerik_b64; });
         },
         kaydet: daYetki(P, 'kazanim_gir') ? function (d) {

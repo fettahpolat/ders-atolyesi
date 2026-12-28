@@ -295,7 +295,22 @@ function initHesapPanel() {
       var gb = function (b) { return (b / 1073741824).toFixed(1).replace('.', ',') + ' GB'; };
       el.textContent = d.bagli ? d.adet + ' dosya, ' + mb(d.bayt) + '. Drive\'ın tamamında ' + gb(d.dolu) + (d.sinir ? ' / ' + gb(d.sinir) : '') + ' dolu.' +
         (d.sinir && d.dolu > d.sinir * 0.85 ? ' Yer azalıyor: Drive\'da ya da Gmail\'de yer aç.' : '') : 'bağlı değil. ' + (d.neden || '');
+      if (d.gizli) gizliYaz(el, d.gizli);
     });
+  }
+  /* 80: öğrenci dosyalarını şifreli taşıma */
+  function gizliYaz(el, g) {
+    var s = document.createElement('span'), b = document.createElement('button');
+    s.innerHTML = '<br><b>Öğrenci dosyaları (proje, mesaj eki, ses):</b> ' + (g.acik ? 'şifrelenip Drive\'a taşınıyor. ' : 'taşıma kapalı. ') +
+      g.adet + ' dosya Drive\'da (' + (g.bayt / 1048576).toFixed(1).replace('.', ',') + ' MB), ' + g.bekleyen + ' dosya veritabanında. ';
+    b.type = 'button'; b.className = 'btn'; b.textContent = g.acik ? 'Taşımayı durdur' : 'Taşımayı başlat';
+    b.addEventListener('click', function () {
+      if (!g.acik && !confirm('Bir günden eski öğrenci projeleri, mesaj ekleri ve sesli mesajlar şifrelenip Google Drive\'a taşınacak. Drive\'daki kilitli dosyaları elle silme; silinen dosya geri gelmez. Başlasın mı?')) return;
+      b.disabled = true;
+      daDosya().then(function (d) { return d.tasi(sb, !g.acik); }).then(function (r) { g.acik = r.acik; s.remove(); gizliYaz(el, g); })
+        .catch(function (e) { b.disabled = false; alert(e.message); });
+    });
+    s.appendChild(b); el.appendChild(s);
   }
   /* 14: öğrenci mesajlarının özeti (kendi şubeleri); işlev yoksa ya da önizlemedeyse bölüm çıkmaz */
   function mesajOzeti() {

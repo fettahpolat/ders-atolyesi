@@ -56,6 +56,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Kuryeyi Cloudflare bağlantısından yayınlamak**: kod isteğin içinde metin olarak gider; yüklemeden önce SHA-256'sı depodaki dosyayla karşılaştırılır, tutmazsa yüklenmez. Yeniden yayınlarken gizli ayarlar silinmesin diye `keep_bindings: ['secret_text']` ver.
 - **PolatCraft'ta oyun saati** kare başına en çok 0,05 sn ilerler; yavaş çizen bilgisayarda gerçek saatten geri kalır. Yaratığın davranışını beklerken 8 sn değil 30 sn ver.
 - **Cloudflare kuryesi** (6.73) `miniflare@4` ile denenir; 5. sürümün ayar biçimi başkadır. `dispatchFetch` gövdeye `content-length` koymaz, tarayıcı da garanti etmez: parçanın boyu adresle (`n`) gider.
+- **Öğrenci dosyasının içeriği boş olabilir** (80): `icerik_b64` null ise dosya Drive'da şifrelidir. Tablodan ya da işlevden doğrudan okuma; sayfada `daGizliRpc` kullan (6.73.1). `kurye*.js` denemeleri aynı veritabanında aynı anda çalıştırılmaz.
 - Liste dönen işlevler (`returns setof/table`) tarayıcıya dizi gitmeli; `tarayici.js` bunu `proretset` ile anlar.
 - `tarayici.js` her sayfa açılışında `da_rol`'ü yeniden yazar; rol değişimi denenecekse değeri `sessionStorage`'da sakla.
 - Yetkili hesap paneli açınca katalog eşitlenir; ilk açılış yavaştır, 2,5 saniye bekle.
