@@ -25,6 +25,19 @@ Bu dosya nasıl çalışılacağını anlatır. İkisi çelişirse koda ve MIMAR
 4. Commit, push, taslak PR. PR'da ne değişti, ne denendi, ne denenmedi yazar.
 5. Fettah'a kısa anlat (önce ne işe yaradığı, somut örnek), canlıya alma onayını sor.
 
+## İki hesap birlikte
+
+Fettah iki Claude hesabı kullanır. Öbür hesabın ne yaptığı yalnız GitHub'dan görülür; **açık taslak PR = "bu iş alındı"**.
+
+1. **Başlamadan bak**: `git fetch origin` ve açık PR'lar (`gh api "repos/fettahpolat/ders-atolyesi/pulls?state=open"`): başlığı, açıklaması, değiştirdiği dosyalar.
+   Aynı iş ya da aynı dosyalar açıksa başlama; Fettah'a "bu iş öbür hesapta açık" de.
+2. **İşi al**: ilk commit'ten hemen sonra, iş bitmeden taslak PR aç. Açıklamanın başına şunu yaz:
+   `İş: … · Dokunduğu yerler: … · SQL: NN (yoksa "yok") · MIMARI: 6.NN`. Numara, main ile açık PR'lardakilerin en büyüğünün bir fazlasıdır.
+3. **Kendi dalında kal**: öbür hesabın dalına gönderme, PR'ını birleştirme, kapatma. Yarım kalmış işini ancak Fettah isterse devral.
+4. **Canlı işler tek tek**: SQL, kurye yayını ve birleştirme öncesi main'i yeniden al. Main ilerlediyse kendi dalına birleştir, derle, dene; sonra çık.
+   Kökteki `*.html` çakışırsa elle düzeltme: `kaynak/`, `js/`, `css/` çakışmasını çöz, yeniden derle.
+5. **Öğrendiğini depoya yaz** (`references/ogrenilenler.md`, MIMARI "8. Açık işler"); hesabın hafızasında kalan bilgi öbür hesaba ulaşmaz.
+
 ## Derleme
 
 ```bash
