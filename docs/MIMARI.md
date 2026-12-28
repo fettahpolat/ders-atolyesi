@@ -178,12 +178,14 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/79_dosya_kuryesi.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Dosya kuryesi (6.73): `dosyalar`, `dosya_yukle_izni`, `dosya_kaydet`, `dosya_bul`, `dosya_kaynak_bul`, `dosya_kaldir`, `dosya_ozet`; konu kaynağında `dosya` türü ve büyüyen boyut sınırları |
 | `supabase/80_ogrenci_dosyalari_sifreli.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Öğrenci dosyaları Drive'da şifreli (6.73.1): `gizli_dosyalar`, `dosya_cop`, `dosya_ayar`; kuryenin çağırdığı `kurye_isler`, `kurye_icerik`, `kurye_tasindi`, `kurye_silindi`; panelden `kurye_tasi_ayarla`; öğretmene `ogt_proje_dosya`; içerik sütunları boş olabilir |
 | `supabase/81_veli_izinleri.sql` | **Canlıda değil.** Veli kodu, girişi ve izinleri (6.74); `kurye_isler` yalnız velisi izin verenin dosyasını taşır, izin geri alınınca `kurye_geri` ile döndürür |
+| `supabase/82_is_takibi.sql` | **Canlıda değil.** `isler`, `is_hareketleri` (yalnız RPC); `is_kisiler`, `is_listesi`, `is_kaydet`, `is_durum`, `is_not_ekle`, `is_goruldu`, `is_sil`, `is_yeni_sayi`, `is_gunu_sayi` (6.75) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
 | `js/egitim.js` | Ücretsiz eğitimler (`egitimler.html`): öğretmenlerin ortak bağlantı listesi (6.42) |
 | `js/toplanti.js` | Toplantı akışı (`toplanti.html`): şef, koordinatör, eğitim danışmanı gündemi, sunum, PDF, karar takibi (6.45) |
+| `js/isler.js` | İş takibi (`isler.html`): kendi listem, bana gelenler, taleplerim, verdiğim işler (6.75) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `js/grup.js` | Öğrencinin sohbet grupları: kurma, davet, yazışma, ayrılma (Sınıf Arkadaşlarım sekmesinde, 6.55) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
@@ -3204,6 +3206,24 @@ Fettah'ın isteği: veli siteye kendi girsin, gizlilik izinlerini kendi versin; 
 - **Girişsiz beş kapı** (`kapi.txt`): `veli_giris`, `veli_form`, `veli_kaydet`, `veli_cikis` (kod ya da jeton ister) ve `kurye_geri` (kuryenin parolasını ister).
 - **Deneme**: `scripts/veli-ekran.js`; taşımaya etkisi `scripts/kurye-gizli.js`.
 
+### 6.75 İş takibi (82, `isler.html`, `js/isler.js`, 2026-12-28)
+
+Fettah'ın isteği: koordinatör zümre başkanına iş versin, zümre başkanı koordinatörden talepte bulunsun, ikisi de takip edilsin; zümre başkanının ve öğretmenin
+ayrı ayrı iş listesi olsun; işin tanımlandığı gün, süresi ve bitip bitmediği görünsün. **SQL canlıda değil.**
+
+- **Zincir** (`is_sira`): şef, koordinatör, kurum yöneticisi, zümre başkanı, öğretmen. İş aşağı verilir, talep yukarı gider (`is_ust_mu`). Zümre başkanı yalnız kendi
+  zümresinin, kurum yöneticisi yalnız kendi kurumunun öğretmenine iş verir. Zincirde olmayan unvan yalnız kendi listesini kullanır.
+- **Dört liste**: Kendi işlerim, Bana gelenler, Taleplerim, Verdiğim işler. Kendi listesi role göre ayrıdır (`liste`): ders veren zümre başkanı öğretmen rolünde
+  yalnız öğretmenlik listesini görür, tek dokunuşla yönetim listesine geçer.
+- **Tarih**: tanımlandığı gün, son gün (3 gün, 1 hafta, 2 hafta, 30 gün düğmeleri), kalan ya da geciken gün; kapanınca kaç günde bittiği. Verilen işte tanım günü bugündür, kendi listesinde değiştirilebilir.
+- **Durum**: işi yapan "Başladım" ve "Bitti" der; talebi alan kabul eder, karşılar ya da nedenini yazarak karşılanamaz der. Veren kendisi bitti diyemez; vazgeçer ya da eksiği yazıp yeniden açar.
+- **Kayıt**: her değişiklik ve not `is_hareketleri`'nde zamanıyla durur. Verilen iş ve talep silinmez; yalnız kendi listesindeki iş silinir.
+- **Kim görür**: yalnız veren ve alan. Öbür koordinatör, zümre başkanı ya da tam yetkili başkasının kaydını göremez.
+- **Bildirim**: zilde ve menüdeki sayıda, karşı taraftan gelen yenilik (`is_yeni_sayi`) ve son günü gelen iş (`is_gunu_sayi`).
+- **Hesabı olmayan üst**: talep gönderilecek kimse yoksa sayfa söyler; iş kendi listesine "İlgili kişi" adıyla yazılır.
+- **Toplantı kararlarından farkı** (6.45): orada sorumlu serbest yazıdır ve kararı yalnız zümre başkanı görür; burada iki hesap aynı kaydı görür.
+- **Deneme**: `scripts/isler.js`.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3321,6 +3341,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · İş takibi: koordinatör ve zümre başkanı arasında iş ve talep, herkesin kendi iş listesi, son gün ve bitti işareti (Fettah'ın isteği; 6.75, `supabase/82_is_takibi.sql`, `isler.html`, `js/isler.js`). Canlıda değil.
 - **2026-12-28** · Veli girişi, bilgilendirme ve ayrı ayrı izinler; öğrenci dosyası yalnız velisi izin verirse taşınır (Fettah'ın isteği; 6.74, `supabase/81_veli_izinleri.sql`, `veli.html`, `kurye/`). Canlıda değil.
 - **2026-12-28** · Öğrenci projesi, mesaj eki ve sesli mesajın şifrelenip Google Drive'a taşınması hazırlandı (Fettah'ın isteği; 6.73.1, `supabase/80_ogrenci_dosyalari_sifreli.sql`, `kurye/`). SQL ve kurye canlıda, taşıma kapalı.
 - **2026-12-27** · Panelden yüklenen dosyalar için Google Drive deposu ve kurye; konu kaynaklarına her türden dosya eklenebilmesi (Fettah'ın isteği; 6.73, `supabase/79_dosya_kuryesi.sql`, `kurye/`, `js/dosya.js`). SQL ve kurye canlıda, site kuryeyi kullanıyor.

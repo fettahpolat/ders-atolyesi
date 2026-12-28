@@ -130,7 +130,7 @@ var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: nul
    (yalnız şubenin kendi öğretmeni). Bu sekmede site öğrenci gibi görünür, hiçbir şey yazılmaz.
    Personel sayfası açılınca görünüm kendiliğinden biter. */
 var DA_GOR_ANAHTAR = 'da_gorunum';
-var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|takimlar|yarisma-takvimi|program|toplanti|egitimler|okuldan|talepler)\.html$/;
+var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|takimlar|yarisma-takvimi|program|toplanti|egitimler|okuldan|talepler|isler)\.html$/;
 function daGorunum() {
   try { var g = JSON.parse(sessionStorage.getItem(DA_GOR_ANAHTAR) || 'null'); return g && g.id ? g : null; } catch (e) { return null; }
 }
@@ -658,6 +658,7 @@ function daYanCiz() {
           (r.id === rol ? ' aria-current="true"' : '') + '>' + daIkon(r.id === 'ogretmen' ? 'sinif' : 'rol') + '<span>' + daHx(r.ad) + '</span></button>';
       }).join('') + (sefMi ? '<button type="button" role="menuitem" class="yan-oge" data-yan-ogrrol="1">' + daIkon('kisi') + '<span>Öğrenci<small class="yan-ek">Öğrencinin gözüyle</small></span></button>' : '') +
       '</div></div>' : '';
+    var isOge = { href: 'isler.html', ad: 'İş takibi', ek: 'İşler, talepler, son günler', ik: 'odev', id: 'yan-is', say: 1, esle: /^isler\.html/ }; // 6.75
     var subeYetki = daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']);
     var ekipOge = { href: 'ekip.html', ad: 'Ekip mesajları', ik: 'ekip', id: 'yan-pm', say: 1, esle: /^ekip\.html/ }, istekOge = { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ };
     var ogrOge = [{ href: 'ogrenciler.html', ad: 'Öğrenci listesi', ek: 'Yaşa ve sınıfa göre', ik: 'kisi', esle: /^ogrenciler\.html/ }, { href: 'yarismalar.html', ad: 'Yarışmalar', ek: 'Bilgi ve katılma istekleri', ik: 'kupa', esle: /^yarismalar\.html/ }, { href: 'takimlar.html', ad: 'Takımlar', ek: 'Takım kur, öğrenci ekle', ik: 'takim', esle: /^takimlar\.html/ }, { href: 'yarisma-takvimi.html', ad: 'Yarışma takvimi', ek: 'Son günler', ik: 'takvim', esle: /^yarisma-takvimi\.html/ }];
@@ -674,7 +675,7 @@ function daYanCiz() {
         { href: 'dersplan.html#dp-al', ad: 'Şube al ya da bırak', ek: 'Boş şubeyi kendine al', ik: 'kurum', esle: /^dersplan\.html.*#dp-al$/ },
         { href: 'dersplan.html#dp-sil', ad: 'Şube sil', ek: 'Arşive kaldırılır', ik: 'arsiv', esle: /^dersplan\.html.*#dp-sil$/ }] : [], subeYetki && !rol ? [subeOge] : []);
     if (idari) {
-      h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: rol === 'zumre' ? /^panel\.html(?!.*bolum=idari-isler)/ : /^panel\.html/ }].concat(
+      h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: rol === 'zumre' ? /^panel\.html(?!.*bolum=idari-isler)/ : /^panel\.html/ }, isOge].concat(
           rol === 'zumre' && daHerhangi(P, ['zumre_gor', 'yetki_yonet']) ? [{ href: 'panel.html?bolum=idari-isler', ad: 'İdari işler', ek: 'Kayıt, grup, sınav', ik: 'odev', esle: /^panel\.html.*bolum=idari-isler/ }, { href: 'toplanti.html', ad: 'Toplantı akışı', ek: 'Şef, koordinatör, danışman', ik: 'toplanti', esle: /^toplanti\.html/ }] : [], [egitimOge])) +
         grup('Müfredat', (daHerhangi(P, ['mufredat_yonet', 'yetki_yonet', 'zumre_gor', 'tum_gor', 'kurum_gor']) ? [mufOge] : []).concat(yeniMuf, [ekOge]), 'mufredat') +
         grup('Kurum ve kadro', [].concat(
@@ -691,7 +692,7 @@ function daYanCiz() {
       // Derslerim tek bağlantı: dersplan.html önce kurum, sonra ders/şube seçtirir, sonra dersin haftalık planı açılır.
       // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' },
-        { href: 'sinif.html', ad: 'Sınıflarım', ek: 'Şube, yoklama, ders', ik: 'sinif', esle: snEs(function (y) { return y.sekme !== 'ayar' && y.sekme !== 'takvim'; }) }]) +
+        { href: 'sinif.html', ad: 'Sınıflarım', ek: 'Şube, yoklama, ders', ik: 'sinif', esle: snEs(function (y) { return y.sekme !== 'ayar' && y.sekme !== 'takvim'; }) }, isOge]) +
         grup('Öğrenci takibi', ogrOge.slice(0, 1).concat([{ href: 'talepler.html', ad: 'Öğrenci talepleri', ek: 'Ortak proje, örnek dosya', ik: 'talep', say: 1, id: 'yan-talep' }, // 6.54
           { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' }, raporOge]), 'takip') +
         grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'ders', esle: /^dersplan\.html(?!.*#dp-)/ }, { href: 'program.html', ad: 'Ders programım', ek: 'Gün, saat, şube', ik: 'takvim', esle: /^program\.html/ }].concat(
@@ -1019,7 +1020,9 @@ var DA_ZIL_ISTEK = [
   { kod: 'sube', rpc: 'sube_istek_sayi', n: 0, ad: 'Şube isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.sube-istekleri#zumre' }, // 70
   { kod: 'yarisma', n: 0, ad: 'Yaklaşan yarışma', alt: 'Son başvuru günü yakın', dis: 1, bag: 'yarisma-takvimi.html' }, // 6.37, daYarismaZil
   { kod: 'yaristek', rpc: 'ogt_yarisma_istek_sayi', n: 0, ad: 'Yarışmaya katılma isteği', alt: 'Öğrencilerin yanıt bekliyor', dis: 1, bag: 'yarismalar.html#istekler' }, // 6.52
-  { kod: 'yardavet', rpc: 'ogt_yarisma_davet_sayi', n: 0, ad: 'Yarışma davetine yanıt', alt: 'Öğrencilerin yanıtladı', dis: 1, bag: 'takimlar.html' } // 6.66
+  { kod: 'yardavet', rpc: 'ogt_yarisma_davet_sayi', n: 0, ad: 'Yarışma davetine yanıt', alt: 'Öğrencilerin yanıtladı', dis: 1, bag: 'takimlar.html' }, // 6.66
+  { kod: 'isyeni', rpc: 'is_yeni_sayi', is: 1, n: 0, ad: 'İş ve taleplerde yenilik', alt: 'Yeni iş, talep, not ya da yanıt', dis: 1, bag: 'isler.html' }, // 6.75
+  { kod: 'isgun', rpc: 'is_gunu_sayi', is: 1, n: 0, ad: 'Son günü gelen iş', alt: 'Bugün bitmeli ya da gecikti', dis: 1, bag: 'isler.html' }
 ];
 /* Yaklaşan yarışmalar (6.37): günde bir kez katalog ve kişinin takip/gizle seçimi okunur, sonuç localStorage 'da_yr_zil' =
    {gun, kisi, l: [{k, ad, olay, t}], gor: ['kod|gün']} içinde durur. Takvimi açınca görülmüş sayılır, sayı düşer. */
@@ -1066,6 +1069,8 @@ function daTalepKurumSay(sb, rpc, hepsi) {
 /* Menüdeki "Öğrenci talepleri" düğmesinin sayısı */
 function daTalepYaz() {
   var e = document.querySelector('#yan-talep .yan-say'), n = DA_ZIL_ISTEK.reduce(function (t, x) { return t + (x.liste ? x.n : 0); }, 0);
+  if (e) { e.textContent = n > 99 ? '99+' : String(n || ''); e.hidden = !n; }
+  e = document.querySelector('#yan-is .yan-say'); n = DA_ZIL_ISTEK.reduce(function (t, x) { return t + (x.is ? x.n : 0); }, 0); // İş takibi (6.75)
   if (e) { e.textContent = n > 99 ? '99+' : String(n || ''); e.hidden = !n; }
   daYanTopla();
 }
