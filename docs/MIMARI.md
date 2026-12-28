@@ -731,7 +731,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 
-86 yazıldı (2026-12-28, zümre takibi); **canlıda değil**. Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
+86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
 77 yazıldı (2026-12-27, canlı derste kalem ve kura) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 77_canli_kalem_kura). Canlı kontrol: altı işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_canli_tahta`'yı çağırabilir, tablolar kapalı ve RLS açık; satır sayıları değişmedi; geri alınan denemede öğretmen çizdi ve kura çekti, öğrenci ikisini gördü, çıkan ad aynıydı, başka şubenin öğrencisi havuza girmedi, ders bitince kayıt kalmadı. Eski sayfa 77 ile de çalışır.
 
@@ -3407,7 +3407,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-28** · Zümre takibi sayfası ve zümre toplantısı gündemi (Fettah'ın isteği; 6.78, `supabase/86_zumre_takibi.sql`, `js/zumre-takibi.js`, `js/toplanti.js`). SQL canlıda değil.
+- **2026-12-28** · Zümre takibi sayfası ve zümre toplantısı gündemi (Fettah'ın isteği; 6.78, `supabase/86_zumre_takibi.sql`, `js/zumre-takibi.js`, `js/toplanti.js`). SQL canlıda.
 - **2026-12-28** · Skill'e yerel Ollama kuralı: hangi iş hangi yerel modele verilir (Fettah'ın isteği; `.claude/skills/ders-atolyesi/`). Site ve veritabanı değişmedi.
 - **2026-12-28** · PolatCraft'ın tek başına dünyaları da hesapta (Fettah'ın isteği; 6.77, `supabase/84_polatcraft_ilerleme.sql`, `js/polatcraft.js`, `js/ilerleme.js`). Canlıda.
 - **2026-12-28** · Site adresi atolye.fettahpolat.dev oldu; tarayıcıdaki ilerleme bir kez taşınır (6.76, `CNAME`, `js/site.js`, `robots.txt`, `sitemap.xml`; SQL yok).
