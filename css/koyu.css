@@ -1406,3 +1406,7 @@ html.koyu .kt-yazi.koyu{background:rgba(15,27,45,.55)}
 html.koyu .kt-yazi::placeholder{color:currentColor}
 html.koyu{color-scheme:dark;--paper:#0d1520;--card:#162130;--ink:#e8eef6;--ink2:#c6d1df;--mut:#9fb0c4;--muted:#9fb0c4;--line:#2a394b;--line2:#3c4e64;--acs:#1b3048;--yan:#0a1a2d;--koyu-zemin:#31445b;--marka-y:#8cc0f5}
 /* Karanlık modda hesabın tutmadığı yerler (kaynak/koyu.py, MIMARI 6.81) */
+/* Zemini css'te yazılmamış kutular tarayıcının gri-kahve rengine kalmasın; ipucu yazısı okunsun */
+html.koyu :where(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),textarea,select){background-color:#101b29;color:var(--ink)}
+html.koyu :is(input,textarea)::placeholder{color:#93a4b8;opacity:1}
+html.koyu :where(input[type=checkbox],input[type=radio]){accent-color:#5aa2ea}
