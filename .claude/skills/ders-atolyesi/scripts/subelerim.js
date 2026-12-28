@@ -19,7 +19,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     const baslik = async ad => { await menu(); const b = p.locator('.yan-bas', { hasText: ad }); if (await b.getAttribute('aria-expanded') !== 'true') { await b.click(); await bek(200); } };
     const grup = ad => p.evaluate(a => [...document.querySelectorAll('.yan-ak')].filter(g => g.querySelector('.yan-bas span').textContent === a).flatMap(g => [...g.querySelectorAll('.yan-ic a')].map(x => x.querySelector('span').firstChild.textContent)), ad);
     const sec = async (ad, s, ms) => { await p.evaluate(([u, i]) => localStorage.setItem('da_kurum_ogt', JSON.stringify({ kisi: u, id: i, gun: daKurumGun() })), [K + '03', ad ? id[ad] : '']); await git(p, s, ms || 2600); };
-    const IS = ['Şube ayarları', 'Takvim planı', 'Yeni şube aç', 'Şube al ya da bırak', 'Şube sil'];
+    const IS = ['Şube ayarları', 'Takvim planı', 'Yeni şube aç', 'Şube al ya da bırak', 'Şube devret', 'Şube sil'];
     await git(p, 'talepler.html', 1500);
 
     // Çıkıntı: bilgisayarda sol kenarda, telefonda üst çubuğun başında
@@ -69,7 +69,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     await git(p, 'panel.html', 2500); await baslik('Şube işlemleri'); await p.locator('.yan-ic a', { hasText: 'Takvim planı' }).click(); await bek(3500); t = await y('#sn-bolum'); ol(/^Takvim planı/.test(t), ek + ' başka sayfadan takvim planı', t || p.url());
 
     // Derslerim'deki kutular
-    for (const [ad, kt, bas] of [['Yeni şube aç', 'dp-yeni', 'Yeni şube aç'], ['Şube sil', 'dp-sil', 'Şube sil'], ['Şube al ya da bırak', 'dp-al', 'Kendine şube al']]) {
+    for (const [ad, kt, bas] of [['Yeni şube aç', 'dp-yeni', 'Yeni şube aç'], ['Şube devret', 'dp-devir', 'Şubeni başka öğretmene devret'], ['Şube sil', 'dp-sil', 'Şube sil'], ['Şube al ya da bırak', 'dp-al', 'Kendine şube al']]) {
       await baslik('Şube işlemleri'); await p.locator('.yan-ic a', { hasText: ad }).click(); await bek(3000);
       const d = await p.evaluate(i => { const e = document.getElementById(i); return e && { y: e.getBoundingClientRect().top, h: e.classList.contains('dp-hedef'), t: e.innerText.slice(0, 40), son: document.documentElement.scrollHeight - innerHeight - scrollY }; }, kt);
       ol(d && d.h && d.t.startsWith(bas) && d.y > 40 && (d.y < 160 || d.son < 5), ek + ' ' + ad + ' kutusuna gitti', d || p.url()); await ekran(kt);
