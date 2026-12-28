@@ -1,2 +1,4 @@
 // PolatCraft tarayıcı denemelerinin ortak adımı: dünyalar kapalı duran "Başka dünyadan başla" bölümündedir, önce o açılır.
-exports.gir0 = async (p, tur = 'yerel', d = 0) => { await p.waitForSelector('[data-ac=dun]'); await p.evaluate(() => { document.querySelector('[data-ac=dun]').open = true; }); await p.click('[data-ac=dun] [data-is=' + tur + '][data-d="' + d + '"]'); };
+// Tek başına dünyaların tohumu denemede sabittir. Rastgele olunca onda bir dünyada deneme yeri göğe yakın dağa, yüzde iki üçünde doğal yapıya düşüyor ve deneme boşuna kalıyordu. Başka tohumla: TOHUM=123
+const tohumla = p => p.evaluate(t => { for (let d = 0; d < 5; d++) if (!localStorage['da_pc_yerel_' + d]) localStorage['da_pc_yerel_' + d] = JSON.stringify({ tohum: t, d: {}, yildiz: [] }); }, +process.env.TOHUM || 20261229);
+exports.gir0 = async (p, tur = 'yerel', d = 0) => { await p.waitForSelector('[data-ac=dun]'); await tohumla(p); await p.evaluate(() => { document.querySelector('[data-ac=dun]').open = true; }); await p.click('[data-ac=dun] [data-is=' + tur + '][data-d="' + d + '"]'); };
