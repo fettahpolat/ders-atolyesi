@@ -140,6 +140,7 @@ jobs:
           - {dosya: isler, ekran: hepsi} # 6.75
           - {dosya: zumre-takibi, ekran: hepsi} # 6.78
           - {dosya: karar-is, ekran: hepsi} # 6.79
+          - {dosya: sube-devir, ekran: hepsi} # 6.80
           - {dosya: rol-ekran, ekran: hepsi} # 6.1
     steps:
       - uses: actions/checkout@v4

@@ -701,6 +701,7 @@ function daYanCiz() {
       { href: 'sinif.html?sekme=takvim', ad: 'Takvim planı', ek: 'Haftalar ve tatiller', ik: 'takvim', esle: snEs(function (y) { return y.sekme === 'takvim'; }) }].concat(
       daHerhangi(P, ['sinif_yonet']) ? [{ href: 'dersplan.html#dp-yeni', ad: 'Yeni şube aç', ek: 'İstek gönder, sonucunu gör', ik: 'arti', esle: /^dersplan\.html.*#dp-yeni$/ },
         { href: 'dersplan.html#dp-al', ad: 'Şube al ya da bırak', ek: 'Boş şubeyi kendine al', ik: 'kurum', esle: /^dersplan\.html.*#dp-al$/ },
+        { href: 'dersplan.html#dp-devir', ad: 'Şube devret', ek: 'Yeni öğretmene olduğu gibi', ik: 'ekip', esle: /^dersplan\.html.*#dp-devir$/ },
         { href: 'dersplan.html#dp-sil', ad: 'Şube sil', ek: 'Arşive kaldırılır', ik: 'arsiv', esle: /^dersplan\.html.*#dp-sil$/ }] : [], subeYetki && !rol ? [subeOge] : []);
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: rol === 'zumre' ? /^panel\.html(?!.*bolum=idari-isler)/ : /^panel\.html/ }, isOge].concat(
@@ -1054,6 +1055,7 @@ var DA_ZIL_ISTEK = [
   { kod: 'silme', rpc: 'ogt_silme_sayi', liste: 'ogt_silme_istekler', n: 0, ad: 'Ortak projeyi silme isteği', alt: 'Öğrencilerin izin bekliyor', dis: 1, bag: 'talepler.html' },
   { kod: 'kurum', rpc: 'kurum_istek_sayi', n: 0, ad: 'Kurum isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.kurum-istekleri#zumre' }, // 50
   { kod: 'sube', rpc: 'sube_istek_sayi', n: 0, ad: 'Şube isteği', alt: 'Öğretmenlerin onayını bekliyor', panel: 'zumre', bag: 'panel.html?bolum=onaylar.sube-istekleri#zumre' }, // 70
+  { kod: 'devir', rpc: 'sube_devir_sayi', n: 0, ad: 'Sana devredilen şube', alt: 'Öğrencileri ve kayıtlarıyla geldi', dis: 1, bag: 'dersplan.html' }, // 88
   { kod: 'yarisma', n: 0, ad: 'Yaklaşan yarışma', alt: 'Son başvuru günü yakın', dis: 1, bag: 'yarisma-takvimi.html' }, // 6.37, daYarismaZil
   { kod: 'yaristek', rpc: 'ogt_yarisma_istek_sayi', n: 0, ad: 'Yarışmaya katılma isteği', alt: 'Öğrencilerin yanıt bekliyor', dis: 1, bag: 'yarismalar.html#istekler' }, // 6.52
   { kod: 'yardavet', rpc: 'ogt_yarisma_davet_sayi', n: 0, ad: 'Yarışma davetine yanıt', alt: 'Öğrencilerin yanıtladı', dis: 1, bag: 'takimlar.html' }, // 6.66
@@ -1738,6 +1740,7 @@ function daKurumSor() {
       return '<label><input type="checkbox" value="' + daHx(k.id) + '"' + (k.uye || k.sube || k.istek === 'beklemede' ? ' checked' : '') + (k.sube || !k.aktif ? ' disabled' : '') + '> <span>' +
         daHx(k.ad) + '</span>' + (durum ? '<small' + (k.istek && !k.uye ? ' class="' + k.istek + '"' : '') + '>' + durum + '</small>' : '') + '</label>';
     }).join('') || '<p class="pbos">Açık kurum yok.</p>';
+    if (L.some(function (k) { return k.sube; })) d.querySelector('.ks-liste').insertAdjacentHTML('beforeend', '<p class="note">Şuben olan kurumdan ayrılmak için önce <a href="' + daKok() + 'dersplan.html#dp-devir">şubeni yeni öğretmene devret</a>.</p>');
     kay.disabled = !L.length;
   }).catch(function (e) { d.querySelector('.ks-liste').innerHTML = ''; msj((e && e.message) || 'Kurumlar okunamadı.'); });
   kay.addEventListener('click', function () {

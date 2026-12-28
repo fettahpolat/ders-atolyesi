@@ -1468,7 +1468,11 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .dp-al-satir{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px}
 .dp-al-satir label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--ink-2,var(--ink));min-width:220px;flex:1}
 .dp-al-satir select{padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
-.dp-al-satir .btn{min-height:44px}#dp-yeni-durum,#dp-sil-durum{margin-top:10px}
+/* Şube devri (6.80) */
+.dp-dev{border:1px solid var(--line);border-radius:10px;margin:12px 0 0;padding:4px 12px 8px}.dp-dev legend{font-weight:700;padding:0 4px}
+.dp-dev label{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 0;cursor:pointer}.dp-dev label+label{border-top:1px solid var(--line)}
+.dp-dev input{width:22px;height:22px;flex:none}.dp-dev span{min-width:0;overflow-wrap:anywhere}.dp-dev small{display:block;color:var(--mut);font-size:14px}.dp-istek .dp-uyar{color:#8a4d00;font-weight:600}
+.dp-al-satir .btn{min-height:44px}#dp-yeni-durum,#dp-devir-durum,#dp-sil-durum{margin-top:10px}
 .dp-al-satir input{padding:8px 10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;width:100%;box-sizing:border-box}
 /* Şube istekleri (6.63) */
 .dp-sk .dp-bek{align-self:flex-start;padding:2px 8px;border-radius:99px;background:#fff4e0;color:#8a4d00;font-weight:700;font-size:13px}
