@@ -1,15 +1,15 @@
 /* Ders Atölyesi · Sıfırdan Turnuvaya ekranı (sifirdan-turnuvaya.html, js/turnuva-adim.js, css/turnuva.css, docs/MIMARI.md 6.60)
-   Hiç bilmeyen birini ilk günden turnuva gününe götüren 17 adım. Girişsiz açılır, SQL yoktur; ilerleme bu tarayıcıda durur (localStorage.da_turnuva).
+   Hiç bilmeyen birini ilk günden turnuva gününe götüren 17 adım. Girişsiz açılır; ilerleme girişli kişide hesabında, girişsizde bu bilgisayarda durur (js/ilerleme.js, da_turnuva).
    Adres: #adim=kod, #plan, #sozluk, #kaynak. Adım, soruları doğru cevaplanınca (kod adımlarında sanal saha dersleri de bitince) biter. */
 function initTurnuva() {
   'use strict';
   var kap = document.getElementById('ty'), hx = daHx, ANAHTAR = 'da_turnuva', ogr = typeof daYanKim === 'function' && daYanKim() === 'ogrenci', zaman = null;
   document.getElementById('ty-yuk').remove(); kap.hidden = false;
-  function oku(k) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+  function oku(k) { try { var v = JSON.parse(daKayit.getItem(k) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
   function nesne(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
   var S = oku(ANAHTAR); ['soru', 'liste', 'puan', 'cikis', 'oz', 'defter'].forEach(function (k) { S[k] = nesne(S[k]); }); S.koc = S.koc === undefined ? !ogr : !!S.koc; S.son = String(S.son || '');
   if (!isFinite(S.jeton) || S.jeton < 0 || S.jeton > 6) S.jeton = 6; if (S.denetim === undefined) S.denetim = true;
-  function sakla() { try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
+  function sakla() { try { daKayit.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
   var DERS = (window.daSahaDers || { DERS: [] }).DERS;
   function dersBitti() { return nesne(oku('da_saha_ders').bitti); }
   function adimda(kod) { for (var i = 0; i < TY_ADIM.length; i++) if (TY_ADIM[i].kod === kod) return i; return -1; }
@@ -31,7 +31,7 @@ function initTurnuva() {
       (siradaki ? '<button type="button" class="btn primary" data-adim="' + siradaki.kod + '">' + (n || S.son ? 'Devam et: ' : 'Başla: ') + hx(siradaki.ad) + '</button>' : '<span class="ty-hepsi">Bütün yolu bitirdin. Artık anlatma sırası sende.</span>') + '</div>' +
       TY_GRUP.map(function (g) { return '<section class="ty-grup"><h2>' + g[1] + ' <small>' + g[2] + '</small></h2><ol class="ty-liste">' + TY_ADIM.map(function (a, i) { if (a.grup !== g[0]) return ''; var b = bitti(a, d), ds = (a.ders || []).filter(function (k) { return d[k]; }).length;
         return '<li><a href="#adim=' + a.kod + '" class="ty-kart' + (b ? ' bitti' : '') + '"><span class="ty-no">' + (i + 1) + '</span><span><b>' + hx(a.ad) + '</b><small>' + hx(a.ozet) + '</small><em>' + (b ? 'Bitti' : a.ders ? ds + ' / ' + a.ders.length + ' ders' : a.dk + ' dk') + '</em></span></a></li>'; }).join('') + '</ol></section>'; }).join('') +
-      '<p class="note ty-hak">Ders Atölyesi bu yolu kendi cümleleri ve kendi çizimleriyle hazırladı; resmî bir ürün değildir. Bilgiler ' + TY_BAKIS + ' günü resmî belgelerden okundu. İlerlemen yalnız bu tarayıcıda saklanır. FIRST® is a registered trademark of FIRST® (www.firstinspires.org). LEGO® is a registered trademark of the LEGO Group. FIRST® LEGO® League is a jointly held trademark of FIRST and the LEGO Group, neither of which is overseeing, involved with, or responsible for this activity, product, or service.</p>';
+      '<p class="note ty-hak">Ders Atölyesi bu yolu kendi cümleleri ve kendi çizimleriyle hazırladı; resmî bir ürün değildir. Bilgiler ' + TY_BAKIS + ' günü resmî belgelerden okundu. İlerlemen giriş yaptıysan hesabında, yapmadıysan bu bilgisayarda saklanır. FIRST® is a registered trademark of FIRST® (www.firstinspires.org). LEGO® is a registered trademark of the LEGO Group. FIRST® LEGO® League is a jointly held trademark of FIRST and the LEGO Group, neither of which is overseeing, involved with, or responsible for this activity, product, or service.</p>';
   }
 
   /* ---------- Bir adım ---------- */

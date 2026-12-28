@@ -1,0 +1,53 @@
+// Oyun ilerlemesi (83, 6.77): kurye sahte Drive'la, ekran gerçek tarayıcıda. tarayici.js ile, miniflare@4 gerekir; önce kur.sh.
+const {Miniflare}=require('miniflare'),{dis,G}=require('./kurye-sahte'),fs=require('fs'),path=require('path');
+const KOK=path.resolve(__dirname,'../../../..'),U=n=>'00000000-0000-4000-8000-0000000000'+n;
+module.exports=async({ac,git,t,tas,foto,sql})=>{
+  let kotu=0;const T=(a,k,e)=>{console.log((k?'  ✓ ':'  ✗ ')+a+(k?'':' → '+JSON.stringify(e)));if(!k)kotu++};
+  const site='http://localhost:'+(process.env.PORT||8175),q=async s=>{const [e,o]=await sql(s);if(e)throw new Error(e);return o};
+  await q('delete from ilerlemeler; delete from dosya_cop; update dosya_ayar set kurye_ozet=null, acik=false where tek');
+  const mf=new Miniflare({modules:true,script:fs.readFileSync(KOK+'/kurye/kurye.js','utf8'),compatibilityDate:'2026-06-01',kvNamespaces:['DEPO'],bindings:{SUPABASE_URL:'https://x.supabase.co',SUPABASE_ANAHTAR:'k',SITELER:site,GOOGLE_KIMLIK:'g',GOOGLE_GIZLI:'s',KURULUM_SIFRESI:'cok-uzun-sifre-1'},outboundService:dis});
+  const depo=await mf.getKVNamespace('DEPO');await depo.put('gizli','deneme');await depo.put('yenileme','x');const kurye=(await mf.ready).origin;
+  const jwt=n=>'Bearer x.'+Buffer.from(JSON.stringify({sub:U(n)})).toString('base64url')+'.y';
+  const f=async(m,oyun,kim,surum,b)=>{const r=await mf.dispatchFetch(kurye+'/ilerleme?oyun='+oyun+(surum===undefined?'':'&surum='+surum),{method:m,body:b,headers:{origin:site,...(kim?{authorization:kim}:{})}});return{s:r.status,t:await r.text(),n:+r.headers.get('x-surum'),k:r.headers.get('x-kisi')}};
+  const O1='Ogrenci jeton1',O2='Ogrenci jeton2',dosya=()=>Object.values(G.f).filter(x=>/^ilerleme-/.test(x.name||''));
+  // kurye
+  let r=await f('PUT','tuval',O1,0,'{"a":1}');T('parola tanınmadan yazılmaz',r.s===403&&!dosya().length,r);
+  await mf.dispatchFetch(kurye+'/tasi',{method:'POST',body:'{"acik":true}',headers:{origin:site,authorization:jwt('08')}});
+  r=await f('GET','tuval',O1);T('kayıt yokken boş',r.s===200&&r.t===''&&r.n===0&&!!r.k,r);
+  r=await f('PUT','tuval',O1,0,'{"a":"çalışma"}');T('ilk kayıt',r.s===200&&JSON.parse(r.t).surum===1,r);
+  r=await f('GET','tuval',O1);T('geri okunur',r.t==='{"a":"çalışma"}'&&r.n===1,r);
+  T('Drive\'da okunmaz, adı kişiyi söylemez',dosya().length===1&&!dosya()[0].b.includes('çalışma')&&/^ilerleme-[0-9a-f]{8}\.kilitli$/.test(dosya()[0].name));
+  T('başka öğrenci göremez',(await f('GET','tuval',O2)).t==='');T('girişsiz olmaz',(await f('GET','tuval')).s===403);T('uydurma jeton olmaz',(await f('GET','tuval','Ogrenci yok')).s===403);
+  T('bilinmeyen oyun yazılmaz',(await f('PUT','baska',O1,0,'x')).s===403&&dosya().length===1);
+  T('eski sürüm üstüne yazamaz',(await f('PUT','tuval',O1,0,'x')).s===409);
+  r=await f('PUT','tuval',O1,1,'{"a":2}');await new Promise(k=>setTimeout(k,900));T('yeni kayıtta eski dosya silinir',JSON.parse(r.t).surum===2&&dosya().length===1&&await q('select count(*) from dosya_cop')==='0',dosya().length);
+  const iki=await Promise.all([f('PUT','tuval',O1,2,'b1'),f('PUT','tuval',O1,2,'b2')]);T('aynı anda iki kayıttan biri geçer',iki.map(x=>x.s).sort().join()==='200,409',iki);
+  G.kirp=true;r=await f('PUT','tuval',O1,3,'bozuk');G.kirp=false;T('eksik kopya kabul edilmez',r.s===502&&/^b[12]$/.test((await f('GET','tuval',O1)).t),r);
+  T('çok büyük kayıt',(await f('PUT','tuval',O1,3,'x'.repeat(4000001))).s===413);
+  T('parolasız işlev',(await sql("set role anon; select ilerleme_yazildi('x','jeton1','tuval',3,gen_random_uuid(),'aaaaaaaaaaaa','i',5)"))[0]!=='');T('tablo kapalı',(await sql('set role anon; select * from ilerlemeler'))[0]!=='');
+  await q('delete from ilerlemeler');T('kayıt silinince çöpe yazılır',await q('select count(*) from dosya_cop')==='1');await q('delete from dosya_cop');
+  // ekran
+  const kur=async(p)=>{await p.context().route(/js\/ayarlar\.js/,x=>x.fulfill({contentType:'text/javascript',body:fs.readFileSync(KOK+'/js/ayarlar.js','utf8').replace(/"kurye": "[^"]*"/,'"kurye": "'+kurye+'"')}));return p};
+  const hazir=p=>p.waitForFunction(()=>window.daTuvalDurum,null,{timeout:20000}),say=p=>p.evaluate(()=>JSON.parse(daKayit.getItem('da_tuval')||'{"p":[]}').p.length),yerel=p=>p.evaluate(()=>localStorage.getItem('da_tuval'));
+  let p=await kur(await ac(1));await git(p,'kod-tuvali.html',500);await hazir(p);await p.click('[data-is="yeni"]').catch(()=>{});await t(p,900);
+  await p.evaluate(()=>{const d=JSON.parse(daKayit.getItem('da_tuval')||'{}');d.x=1;daKayit.setItem('da_tuval',JSON.stringify(d));dispatchEvent(new Event('pagehide'))});await t(p,2500);
+  T('öğrenci: tarayıcıda kayıt yok',await yerel(p)===null);T('öğrenci: hesaba yazıldı',+await q("select count(*) from ilerlemeler where oyun='tuval' and ogrenci_id is not null")===1);
+  const n=await say(p),p2=await kur(await ac(1,null,{width:390,height:844}));await git(p2,'kod-tuvali.html',500);await hazir(p2);T('başka bilgisayarda aynı çalışma',await say(p2)===n&&n>0,[n,await say(p2)]);T('telefonda yana taşma yok',await tas(p2)<=1);
+  await p2.reload();await hazir(p2);await t(p2,3500);T('yenileyince soru çıkmaz',await p2.locator('.ilr-dug').count()===0);
+  // iki yerde birden
+  await p2.context().close();await p.reload();await hazir(p);await t(p,2500);const su=await f('GET','tuval',O1),oteki=JSON.parse(su.t);oteki.ok={kare:1};T('öteki bilgisayar yazdı',(await f('PUT','tuval',O1,su.n,JSON.stringify(oteki))).s===200);
+  await p.evaluate(()=>{const d=JSON.parse(daKayit.getItem('da_tuval'));d.haf=null;d.fark=1;daKayit.setItem('da_tuval',JSON.stringify(d));dispatchEvent(new Event('pagehide'))});await p.waitForSelector('.ilr-dug',{timeout:8000}).catch(()=>{});
+  T('iki yerde değişince sorar',await p.locator('.ilr-dug').count()===1);await foto(p,'ilerleme-cakisma');await p.click('.ilr-dug [data-c="1"]').catch(()=>{});await t(p,1500);await hazir(p);T('oradaki kaldı',/"kare":1/.test(await p.evaluate(()=>daKayit.getItem('da_tuval'))));
+  // bu bilgisayarda kalan eski çalışma
+  await q('delete from ilerlemeler');const eski='{"p":[],"ok":{"kare":1},"isaret":1}';
+  const p3=await kur(await ac(2));await p3.addInitScript(v=>{if(origin!=='null'&&!sessionStorage.getItem('kondu')){localStorage.setItem('da_tuval',v);sessionStorage.setItem('kondu','1')}},eski);
+  await git(p3,'kod-tuvali.html',500);await p3.waitForSelector('.ilr-dug',{timeout:12000}).catch(()=>{});await foto(p3,'ilerleme-eski');T('eski çalışma sorulur',/senin mi|Sana aitse/.test(await p3.locator('.ilr-dug').innerText().catch(()=>'')));
+  await p3.click('.ilr-dug [data-c="1"]').catch(()=>{});await hazir(p3);T('hesaba alındı, bilgisayardan silindi',await yerel(p3)===null&&await q("select count(*) from ilerlemeler where oyun='tuval'")==='1',await yerel(p3));
+  // ziyaretçi, öğretmen, ulaşılamayan kurye, öteki oyunlar
+  const z=await kur(await ac(0));await git(z,'kod-tuvali.html',500);await hazir(z);await z.evaluate(()=>daKayit.setItem('da_tuval','{"p":[]}'));T('girişsiz: bu bilgisayarda durur',await yerel(z)==='{"p":[]}');
+  const o=await kur(await ac(0,U('03')));await git(o,'kod-tuvali.html',500);await hazir(o);await o.evaluate(()=>{daKayit.setItem('da_tuval','{"p":[],"o":1}');dispatchEvent(new Event('pagehide'))});await t(o,2000);T('öğretmen kendi hesabına yazar',await q("select count(*) from ilerlemeler where hesap_id is not null")==='1'&&await yerel(o)===null);
+  for(const [s,k,d] of [['gorev-sahasi','da_saha','daSahaDurum'],['yagmur-ormani','da_orman','daOrmanDurum'],['sifirdan-turnuvaya','da_turnuva','daTurnuvaDurum']]){await git(p,s+'.html',500);const var1=await p.waitForFunction(x=>window[x],d,{timeout:15000}).then(()=>true,()=>false);await p.evaluate(x=>{daKayit.setItem(x,'{"deneme":1}');dispatchEvent(new Event('pagehide'))},k);await t(p,1800);T(s+' hesaba yazar',var1&&await q(`select count(*) from ilerlemeler where oyun='${k.slice(3)}'`)==='1'&&await p.evaluate(x=>localStorage.getItem(x),k)===null)}
+  const y=await ac(2);await y.context().route(/js\/ayarlar\.js/,x=>x.fulfill({contentType:'text/javascript',body:fs.readFileSync(KOK+'/js/ayarlar.js','utf8').replace(/"kurye": "[^"]*"/,'"kurye": "http://localhost:1"')}));
+  await git(y,'kod-tuvali.html',500);await hazir(y);T('kurye yokken oyun açılır, uyarır',/bu bilgisayarda duruyor/.test(await y.locator('.ilr-cip').innerText().catch(()=>'')));
+  await mf.dispose();console.log(kotu?kotu+' hata':'HEPSİ TAMAM');if(kotu)process.exitCode=1;
+};

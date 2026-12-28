@@ -1,6 +1,6 @@
 /* Ders Atölyesi · Yağmur Ormanı ekranı (yagmur-ormani.html; js/orman-motor.js, js/orman-dil.js, js/orman-rehber.js, css/orman.css, docs/MIMARI.md 6.59)
    - Dört rollü robot takımı: çalışma, 2,5 dakikalık maç, kod (simge blok, kelime blok, metin), sınıflandırma atölyesi, rehber.
-   - Her şey tarayıcıda çalışır; kamera açılmaz, veri gönderilmez. Kayıt yalnız localStorage.da_orman.
+   - Her şey tarayıcıda çalışır; kamera açılmaz. Kayıt: girişli kişide hesabı, girişsizde bu bilgisayar (js/ilerleme.js, da_orman).
    - Saha çizimi, yerleşim ve adlar bizimdir. Resmî mat, model, logo ya da kitap cümlesi eklenmez (6.56 hak sınırı). */
 function initOrman() {
   'use strict';
@@ -116,8 +116,8 @@ function initOrman() {
   function kayitDuzelt(k) { k = k && typeof k === 'object' ? k : {}; var p = (Array.isArray(k.p) ? k.p : []).slice(0, EN_COK).map(programDuzelt).filter(Boolean); if (!p.length) p = [{ ad: 'İlk sürüş', t: 'blok', b: kayit(DERS[0].b()), m: '' }];
     return { p: p, sec: Math.min(Math.max(0, k.sec | 0), p.length - 1), gor: k.gor === 'simge' || k.gor === 'metin' ? k.gor : 'kelime', kum: k.kum === 'tek' ? 'tek' : 'iki', ok: k.ok && typeof k.ok === 'object' ? k.ok : {}, liste: k.liste && typeof k.liste === 'object' ? k.liste : {}, ornek: ornekDuzelt(k.ornek),
       mac: (Array.isArray(k.mac) ? k.mac : []).filter(function (m) { return m && isFinite(m.p) && isFinite(m.t); }).slice(-20).map(function (m) { return { t: +m.t, p: +m.p, rol: ROLAD[m.rol] ? m.rol : '' }; }) }; }
-  var S; try { S = kayitDuzelt(JSON.parse(localStorage.getItem(ANAHTAR) || 'null')); } catch (e) { S = kayitDuzelt(null); }
-  function sakla() { try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
+  var S; try { S = kayitDuzelt(JSON.parse(daKayit.getItem(ANAHTAR) || 'null')); } catch (e) { S = kayitDuzelt(null); }
+  function sakla() { try { daKayit.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
   var G = { sek: 'calisma', rol: 'surucu', W: null, kos: [], mac: '', ist: 0, kilik: false, ark: false, otoKoy: true, gor: 'yari', nisan: { a: -39.8, g: 27.7, t: 'kaynak' }, tus: {}, ped: {}, son: 0, bir: 0, not: 0, acik: '', kart: {}, cikti: [], macIst: 1, macKilik: false };
   function yeniDunya(mac) { G.kos = []; G.W = M.dunya({ mac: !!mac, ist: mac ? G.macIst : G.ist, kilik: mac ? G.macKilik : G.kilik, ortakIst: 2, model: S.ornek.length ? S.ornek : null }); G.not = 0; G.bir = 0; arkadas(); }
   function T() { return G.W.tak[0]; }

@@ -179,6 +179,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/80_ogrenci_dosyalari_sifreli.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Öğrenci dosyaları Drive'da şifreli (6.73.1): `gizli_dosyalar`, `dosya_cop`, `dosya_ayar`; kuryenin çağırdığı `kurye_isler`, `kurye_icerik`, `kurye_tasindi`, `kurye_silindi`; panelden `kurye_tasi_ayarla`; öğretmene `ogt_proje_dosya`; içerik sütunları boş olabilir |
 | `supabase/81_veli_izinleri.sql` | **Canlıda değil.** Veli kodu, girişi ve izinleri (6.74); `kurye_isler` yalnız velisi izin verenin dosyasını taşır, izin geri alınınca `kurye_geri` ile döndürür |
 | `supabase/82_is_takibi.sql` | **Canlıda (2026-12-28).** `isler`, `is_hareketleri` (yalnız RPC); `is_kisiler`, `is_listesi`, `is_kaydet`, `is_durum`, `is_not_ekle`, `is_goruldu`, `is_sil`, `is_yeni_sayi`, `is_gunu_sayi` (6.75) |
+| `supabase/83_oyun_ilerlemesi.sql` | **Yazıldı, canlıda değil.** `ilerlemeler` (yer ve sürüm; içerik Drive'da şifreli); `ilerleme_yer`, `ilerleme_yazildi`, `ilerleme_kim` (6.77) |
+| `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -2725,7 +2727,7 @@ Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem ya
 - **Sapma**: her çıkışta ve harekette küçük rastgele hata (yok, az, çok). "10 kez dene" aynı programı ekransız 10 ayrı sapmayla koşturur ve görev başına kaç kez tuttuğunu gösterir. Gerçek robottan ölçülmedi, tahmindir.
 - **Maç**: süre durmaz, robot eve dönünce başka program çıkar, dışarıda elle almak 1 jeton götürür. Son 20 maç saklanır.
 - **Sahayı düzenle**: koç parçaları kendi matındaki yerlerine taşır; düzen `#duzen=…` bağlantısıyla paylaşılır (yalnız yer ve yön, `duzenDuzelt` denetler).
-- **Saklama**: `localStorage.da_saha` (programlar, düzen, maçlar); dosyaya kaydet / dosyadan aç. Ortak bilgisayarda herkes aynı kaydı görür, bu yüzden sayfa dosyaya kaydetmeyi söyler. Öğretmen öğrencinin puanını **görmez** (açık iş).
+- **Saklama** (girişli kişide hesabı, 6.77): `da_saha` (programlar, düzen, maçlar); dosyaya kaydet / dosyadan aç. Girişsiz kullanımda ortak bilgisayarda herkes aynı kaydı görür. Öğretmen öğrencinin puanını **görmez** (açık iş).
 - **Menü**: öğrenci, öğretmen ve yerel sınıfta Oyunlar altında; yönetim rollerinde Yarışmalar altında.
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/saha.js` her görevi çözer, ters durumları ve rastgele programları dener (`AYRINTI=1` sapmayla başarı oranı). `duman.js` sayfayı gerçek tarayıcıda, 6 kat yavaşlatılmış işlemciyle de dener.
 
@@ -2898,7 +2900,7 @@ Fettah'ın isteği: FLL'nin yapay zekâ setli yeni yarışmasının (Future Edit
   Gerçek kamera açılmaz. Dersin sahası `kilik: 'hep'` ile kurulur; yoksa bazı kurulumlarda aranan istilacı hiç gelmez.
 - **Rehber** (`OR_BAKIS` son bakılan gün): başvuru, takvim, malzeme, roller, 16 buluşma, proje, jüri sayacı, turnuva günü, gelecek sezon. Program 2026-27'de ilk ve son kez uygulanıyor; sezon bitince Başvuru ve Takvim bölümü güncellenir ya da kaldırılır.
   Yarışma takviminde `fll-future` ve `fll-future-ilkokul` kayıtları vardır (6.37); tarih değişirse iki yer birlikte düzeltilir.
-- **Saklama**: `localStorage.da_orman` (programlar, ders durumu, model örnekleri, son 20 maç, rehber işaretleri). Öğretmen öğrencinin sonucunu **görmez** (açık iş).
+- **Saklama** (girişli kişide hesabı, 6.77): `da_orman` (programlar, ders durumu, model örnekleri, son 20 maç, rehber işaretleri). Öğretmen öğrencinin sonucunu **görmez** (açık iş).
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/orman.js` motoru ve dili; `duman.js` beş dersi, bütün blokların Python'a çevrilip geri okunmasını, maçı ve rehberi masaüstünde ve telefonda dener.
 
 ### 6.60 Sıfırdan Turnuvaya: öğrenme yolu ve sanal saha dersleri (`sifirdan-turnuvaya.html`, `js/turnuva-yolu.js`, `js/turnuva-adim.js`, `js/saha-ders.js`, 2026-12-26)
@@ -2913,7 +2915,7 @@ FLL **Challenge** içindir; Future Edition'ın rehberi 6.59'dadır, ilk adım or
   Ayrı sekmelerde 12 buluşmalık plan (turnuva seçilince geri sayım), sözlük ve resmî belgeler.
 - **Dersler** (`js/saha-ders.js`, `gorev-sahasi.html?ders=N`): 14 küçük ders. Her ders açılış programı, hedef, ipuçları, çözüm ve `olcut` denetimi taşır; program bitince kendisi denetlenir. `karar` ve `saglam` dersleri ayrıca
   10 ayrı sapmayla denenir (en az 8). Ders kendi yerleşimini (`duzen`) kullanır, öğrencinin kendi programlarına ve düzenine dokunmaz.
-- **Saklama**: `localStorage.da_turnuva` (cevap, liste, puan, defter), `localStorage.da_saha_ders` (biten ders, ders programı). Öğretmen öğrencinin ilerlemesini **görmez** (açık iş).
+- **Saklama** (girişli kişide hesabı, 6.77): `da_turnuva` (cevap, liste, puan, defter), `localStorage.da_saha_ders` (biten ders, ders programı). Öğretmen öğrencinin ilerlemesini **görmez** (açık iş).
 - **Yeni sezonda**: `TY_BAKIS`, `TY_KAYNAK`, `TY_TURNUVA`, `TY_GOREV` ve "katil", "malzeme", "sonra" adımları resmî belgeden yeniden okunur. Bilgiler 26.12.2026'da şartname, turnuva takvimi, kural kitabı, güncellemeler, jüri akışı ve değerlendirme formlarından alındı.
 - **Hak sınırı** 6.56 ile aynıdır: kitaptan cümle, resmî çizim, logo konmaz; altta bağımsızlık notu durur.
 - **Deneme**: `scripts/saha.js` her dersin çözümünün geçtiğine, açılıştaki hâlinin geçmediğine ve yol verisinin tutarlılığına bakar. `duman.js` 14 dersi ve 17 adımı masaüstü ve telefonda gerçekten bitirir.
@@ -2946,7 +2948,7 @@ Fettah "Coding Canvas uygulamasını birebir ekle" dedi; birebir kopya konamayac
 - **Programlar** (`daTuval.kosucu`): beş olay bloğu (başlayınca, düğme, renk, kumanda kolu, haber). Hepsi yan yana yürüyen üreteçtir; olay yeniden gelince kendi programı baştan başlar. Değişkenler ortaktır. Aynı parçaya gelen yeni komut eskisini bitirir. Olaylı program ya da sürekli dönen motor varsa çalışma "Durdur"a kadar açık kalır.
 - **Ağaç**: `daTuvalProje.oku()` Blockly **kayıt JSON'unu** çevirir, Blockly nesnesine dokunmaz; çözümler bu yüzden Node'da denenir. Ağaç 6.59'daki biçimdedir, Python metnini `daOrmanDil.yaz` üretir. Python burada yalnız okunur. "Gerçek sete taşı" yalnız "program başlayınca" ile başlayan tek programda olur (`tasinir`); indirilen dosya gerçek sette **denenmedi**.
 - **Projeler** (`daTuvalProje.PROJE`): 12 proje, her birinde 2 ya da 3 kendiliğinden işaretlenen adım, ipucu, ayrı tuvalde açılan çözüm ve iki "şimdi değiştir" sorusu. Yeni proje eklerken `b` (çözüm) ve gerekiyorsa `dene` (olay zamanları) yaz; boş programla hiçbir adım tamamlanmamalı.
-- **Saklama**: `localStorage.da_tuval` (en çok 60 tuval, biten projeler, seçilen ders ve hafta) ve `.kodtuvali.json` dosyası. Açılan dosyada yalnız `kt_` blokları kabul edilir. Öğretmen öğrencinin sonucunu **görmez** (açık iş).
+- **Saklama** (girişli kişide hesabı, 6.77): `da_tuval` (en çok 60 tuval, biten projeler, seçilen ders ve hafta) ve `.kodtuvali.json` dosyası. Açılan dosyada yalnız `kt_` blokları kabul edilir. Öğretmen öğrencinin sonucunu **görmez** (açık iş).
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/tuval.js` motoru, çeviriyi ve 12 çözümü; `duman.js` içinden `tuval-ekran.js` projeleri gerçek düğme, sürükleme ve kumandayla iki ekranda dener.
 
 ### 6.63 Öğretmenin şube isteği ve şube arşivi (70, `js/plan.js`, `js/hesap.js`, `js/subeler.js`, 2026-12-26)
@@ -3224,6 +3226,20 @@ ayrı ayrı iş listesi olsun; işin tanımlandığı gün, süresi ve bitip bit
 - **Toplantı kararlarından farkı** (6.45): orada sorumlu serbest yazıdır ve kararı yalnız zümre başkanı görür; burada iki hesap aynı kaydı görür.
 - **Deneme**: `scripts/isler.js`.
 
+### 6.77 Oyun ilerlemesi hesapta (83, `js/ilerleme.js`, kurye `/ilerleme`, 2026-12-28; canlıda değil)
+
+Fettah'ın kararı: ilerleme tarayıcıda değil, Google Drive'da durur. Kapsam: Kod Tuvali, Görev Sahası (serbest ve dersler), Yağmur Ormanı, Turnuva Yolu, Blok Atölyesi.
+
+- **Yol**: oyun `daKayit.getItem/setItem` çağırır. Son değişiklikten en çok 15 sn sonra ve sayfa gizlenince `PUT /ilerleme?oyun=AD&surum=N`; açılışta `GET`. Kişi başına, oyun başına
+  bir şifreli dosya (80'deki anahtar; adı `ilerleme-xxxxxxxx.kilitli`, kişiyi söylemez). Her kayıt yeni dosyadır, eskisi hemen silinir; silinemezse `dosya_cop`. Sınır 4 MB, kişi başına 60 kayıt, günde 2000 yazma.
+- **Kim**: öğrenci `authorization: Ogrenci JETON`, personel kendi oturumu. Herkes yalnız kendi kaydını görür. Yazmak için ayrıca kuryenin parolası gerekir; elle çağrılamaz.
+- **İki bilgisayar**: sürüm tutmazsa 409; ekran "Oradaki kalsın / Buradaki kalsın" diye sorar. Sunucudaki, sekmenin kendi son yazdığıysa sorulmaz (sayfa yenilenirken yolda kalan kayıt).
+- **Tarayıcıda kalan**: gönderilmemiş son değişiklik sekme kapanana kadar `sessionStorage` `da_ilr_*`. Giriş yoksa, 83 ya da kurye yeni sürümü canlıda değilse, kuryeye ulaşılamıyorsa kayıt eskisi gibi `localStorage`'dadır.
+- **Eski kayıt**: bilgisayarda dolu bir kayıt varsa girişte "senin mi" diye sorulur; evet denirse hesaba alınır ve bilgisayardan silinir.
+- **Canlıya alma**: 83 → kurye (`kurye.js`) → site. Taşıma bir kez açılmış olmalı (`dosya_ayar.kurye_ozet`), canlıda açık. Sıra tersine dönerse oyunlar eskisi gibi bilgisayara yazar.
+- **Açık**: öğretmen öğrencinin ilerlemesini görmez. Veli izni (81) canlıya alınırken ilerleme dosyaları için de karar gerekir; şimdi izne bakılmaz.
+- Deneme: `scripts/ilerleme.js` (kurye ve ekran birlikte).
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3351,6 +3367,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · Oyun ilerlemesi hesapta, Drive'da şifreli (Fettah'ın kararı; 6.77, `supabase/83_oyun_ilerlemesi.sql`, `js/ilerleme.js`, `kurye/kurye.js`; canlıda değil). İki Claude hesabının birlikte çalışma kuralları (`CLAUDE.md`, SKILL.md).
 - **2026-12-28** · Girişte rol sorulmaz, öğretmen rolüyle başlar; Rolüm menüsünde üç rol, ötekiler yalnız Yazılım geliştirici rolünde (Fettah'ın isteği; 6.1, `js/site.js`, `js/hesap.js`; SQL yok).
 - **2026-12-28** · İş takibi: koordinatör ve zümre başkanı arasında iş ve talep, herkesin kendi iş listesi, son gün ve bitti işareti (Fettah'ın isteği; 6.75, `supabase/82_is_takibi.sql`, `isler.html`, `js/isler.js`). Canlıda.
 - **2026-12-28** · Veli girişi, bilgilendirme ve ayrı ayrı izinler; öğrenci dosyası yalnız velisi izin verirse taşınır (Fettah'ın isteği; 6.74, `supabase/81_veli_izinleri.sql`, `veli.html`, `kurye/`). Canlıda değil.
