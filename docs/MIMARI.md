@@ -283,8 +283,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   reddetti, elle bakılmalı) · `acilmiyor` (diğer hatalar).
 - `durum/baglantilar.json`: `{zaman, toplam, sorunlu, hepsi:[{url,
   oturumlar, durum, kod, hata, son_basarili}]}`.
-- Panel bu dosyayı önce `fettahpolat.github.io/ders-atolyesi/durum/...`
-  adresinden, olmazsa göreli yoldan okur; `gelistirici` ve
+- Panel bu dosyayı göreli yoldan okur; `gelistirici` ve
   `katalog_duzenle` yetkililerine uyarı olarak gösterir.
 - Deneme internetten yapılır; **belediye/okul ağındaki engelleri
   bilemez.** Bu ortamın (Claude) ağı dış sitelere kapalı olduğu için ilk
@@ -3224,6 +3223,19 @@ ayrı ayrı iş listesi olsun; işin tanımlandığı gün, süresi ve bitip bit
 - **Toplantı kararlarından farkı** (6.45): orada sorumlu serbest yazıdır ve kararı yalnız zümre başkanı görür; burada iki hesap aynı kaydı görür.
 - **Deneme**: `scripts/isler.js`.
 
+### 6.76 Site adresi: atolye.fettahpolat.dev (`CNAME`, 2026-12-28)
+
+Eski adres `fettahpolat.dev/ders-atolyesi/`. Adres `CNAME` (GitHub Pages özel alan adı) ve `kaynak/build.py` `SITE_KOK` (canonical) içinde durur; sayfalar göreli yol kullanır.
+
+- **Geçiş sırası**: Supabase Auth yönlendirme listesi → kurye `SITELER` (iki adres birden) → Cloudflare DNS `CNAME atolye → fettahpolat.github.io` (gri bulut) →
+  bu değişikliğin birleştirilmesi → GitHub Pages'te adresin ve HTTPS'in görülmesi → portfolyo (bağlantılar, `tasi.html`, `404.html`).
+  DNS kaydı birleştirmeden hemen önce açılır; sahipsiz bekleyen kayıt başkasının deposuna bağlanabilir.
+- **Tarayıcı kaydı**: `localStorage` adrese bağlıdır. `js/site.js` başındaki taşıma, ilk gelişte portfolyodaki `tasi.html`'i gizli çerçevede açar;
+  `da_`, `dl:`, `dfs:` kayıtlarını (Kod Tuvali, Görev Sahası, Yağmur Ormanı, blok, turnuva, taslaklar) bir kez alır, sayfayı yeniler. İki yanda da adres denetlenir.
+  Giriş, rol ve veli kaydı taşınmaz: herkes bir kez yeniden girer. Deneme: `scripts/tasima.js`.
+- **Eski bağlantılar**: GitHub eski yolu yönlendirmezse portfolyodaki `404.html` aynı sayfaya gönderir.
+- **Geri dönüş**: `CNAME` silinir, `SITE_KOK` eski hâline alınır, DNS kaydı kaldırılır.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3251,6 +3263,9 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
+- **Oyun ilerlemesi hesapta tutulsun, tarayıcıda kalmasın** (Fettah, 2026-12-28). Yalnız tarayıcıya kaydedenler: blok (`da_blok_*`), Kod Tuvali (`da_tuval`),
+  Görev Sahası (`da_saha`, `da_saha_ders`), Yağmur Ormanı (`da_orman`), Turnuva Yolu (`da_turnuva`). Ortak bilgisayarda herkes aynı kaydı görüyor.
+  Klavye, anlama soruları, satranç bulmacası, oyunlar, etkinlikler ve PolatCraft zaten hesaba yazar. Depo yeri (veritabanı mı Drive mı) onay bekliyor; yazılmadı.
 - **Yarışma daveti veliye de gitsin (Fettah'ın isteği, 2026-12-28; başlanmadı)**: öğrenci yarışmaya davet edilince velisine e-posta ve WhatsApp mesajı da gönderilsin,
   gönderilen davetlerin kaydı tutulsun, kabul etti ya da etmedi görünsün.
   - Hazır olan: `yarisma_davetleri` (72, 6.66) davet edeni, durumu ve yanıt zamanını tutar; öğrenci sitede yanıtlar. Sitedeki öğrencide veli telefonu alanı da vardır (`veli_telefon`).
@@ -3351,6 +3366,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · Site adresi atolye.fettahpolat.dev'e hazırlandı; tarayıcıdaki ilerleme bir kez taşınır (6.76, `CNAME`, `js/site.js`, `robots.txt`, `sitemap.xml`; SQL yok).
 - **2026-12-28** · Girişte rol sorulmaz, öğretmen rolüyle başlar; Rolüm menüsünde üç rol, ötekiler yalnız Yazılım geliştirici rolünde (Fettah'ın isteği; 6.1, `js/site.js`, `js/hesap.js`; SQL yok).
 - **2026-12-28** · İş takibi: koordinatör ve zümre başkanı arasında iş ve talep, herkesin kendi iş listesi, son gün ve bitti işareti (Fettah'ın isteği; 6.75, `supabase/82_is_takibi.sql`, `isler.html`, `js/isler.js`). Canlıda.
 - **2026-12-28** · Veli girişi, bilgilendirme ve ayrı ayrı izinler; öğrenci dosyası yalnız velisi izin verirse taşınır (Fettah'ın isteği; 6.74, `supabase/81_veli_izinleri.sql`, `veli.html`, `kurye/`). Canlıda değil.
