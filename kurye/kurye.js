@@ -17,11 +17,13 @@
      GET    /durum                                               → Drive'daki yer (yalnız geliştirici)
      POST   /gizli              {is, p}                          → öğrenci dosyası, şifresi çözülmüş (base64 metin; 80)
      POST   /tasi               {acik}                           → öğrenci dosyalarını taşımayı aç/kapat (yalnız geliştirici)
+     GET|PUT /ilerleme?oyun=AD[&surum=N]                         → oyun ilerlemesi, kişinin kendi kaydı (83)
      GET|POST /kurulum, GET /kurulum/donus                       → Google hesabını bağlama; yedek anahtar
    Zamanlı iş (wrangler.jsonc "crons"): öğrenci dosyalarını şifreleyip taşır, silinenleri Drive'dan siler (supabase/80). */
 
 const PARCA = 8 * 1024 * 1024;              // Drive 256 KB'nin katını ister; Cloudflare tek istekte 100 MB'a izin verir
 const ACMA_SURE = 6 * 3600, YUKLEME_SURE = 24 * 3600, KURULUM_SURE = 600;
+const ILERLEME_SINIR = 4e6; // bayt
 const KLASOR = 'Ders Atölyesi Dosyaları';
 const ALT = { sunumlar: 'Sunumlar', mufredat: 'Konu kaynakları', tanitim: 'Tanıtım sayfası', altbilgi: 'Logo', gizli: 'Öğrenci dosyaları (kilitli, silme)' };
 const ACIK_KOVA = /^(tanitim|altbilgi)$/;
@@ -267,6 +269,13 @@ async function kilitle(env, id, veri) {
   const t = new Uint8Array(13 + s.length); t[0] = 1; t.set(iv, 1); t.set(s, 13);
   return t;
 }
+async function driveKoy(env, ad, kilitli) {
+  const ust = await klasor(env, 'gizli', ALT.gizli, await klasor(env, 'kok', KLASOR)), sinir = 'da' + crypto.randomUUID();
+  const bas = yaz.encode('--' + sinir + '\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify({ name: ad, mimeType: 'application/octet-stream', parents: [ust] }) +
+    '\r\n--' + sinir + '\r\ncontent-type: application/octet-stream\r\n\r\n'), son = yaz.encode('\r\n--' + sinir + '--');
+  const govde = new Uint8Array(bas.length + kilitli.length + son.length); govde.set(bas); govde.set(kilitli, bas.length); govde.set(son, bas.length + kilitli.length);
+  return driveJson(env, YUKLE + '?uploadType=multipart&fields=id,md5Checksum', { method: 'POST', headers: { 'content-type': 'multipart/related; boundary=' + sinir }, body: govde });
+}
 /* Kim görebilir kararı yine veritabanında: aynı işlev, isteği yapanın oturumuyla sorulur */
 async function gizliVer(env, istek) {
   const g = await istek.json().catch(() => ({}));
@@ -296,12 +305,8 @@ async function birTasi(env, x) {
   const p_anahtar = (await anahtarlar(env)).db, id = crypto.randomUUID();
   const ham = new Uint8Array(await rpc(env, null, 'kurye_icerik', { p_anahtar, p_tur: x.tur, p_kayit: x.kayit }, true));
   if (ham.length < 3 || ham[0] !== 34 || ham[ham.length - 1] !== 34 || ham.includes(92)) throw new Error('içerik beklenen biçimde değil'); // "…" ve kaçışsız
-  const veri = ham.subarray(1, -1), kilitli = await kilitle(env, id, veri), sinir = 'da' + id;
-  const ust = await klasor(env, 'gizli', ALT.gizli, await klasor(env, 'kok', KLASOR));
-  const bas = yaz.encode('--' + sinir + '\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify({ name: x.tur + '-' + id.slice(0, 8) + '.kilitli', mimeType: 'application/octet-stream', parents: [ust] }) +
-    '\r\n--' + sinir + '\r\ncontent-type: application/octet-stream\r\n\r\n'), son = yaz.encode('\r\n--' + sinir + '--');
-  const govde = new Uint8Array(bas.length + kilitli.length + son.length); govde.set(bas); govde.set(kilitli, bas.length); govde.set(son, bas.length + kilitli.length);
-  const d = await driveJson(env, YUKLE + '?uploadType=multipart&fields=id,md5Checksum', { method: 'POST', headers: { 'content-type': 'multipart/related; boundary=' + sinir }, body: govde });
+  const veri = ham.subarray(1, -1), kilitli = await kilitle(env, id, veri);
+  const d = await driveKoy(env, x.tur + '-' + id.slice(0, 8) + '.kilitli', kilitli);
   const at = () => drive(env, 'files/' + d.id, { method: 'DELETE' }).then(r => r.body && r.body.cancel()).catch(() => {});
   /* Veritabanındaki asıl silineceği için Drive'a eksiksiz ulaştığına bakılır */
   if (d.md5Checksum !== onalti(await crypto.subtle.digest('MD5', kilitli))) { await at(); throw new Error('Drive\'daki kopya aynı değil'); }
@@ -332,6 +337,47 @@ async function zamanli(env) {
     top += x.boyut;
     try { await birTasi(env, x); } catch (e) { console.error('Taşınamadı', x.tur, e.message); }
   }
+}
+
+/* ------------------------------------------------------------------ oyun ilerlemesi (83): kişi başına, oyun başına bir şifreli dosya
+   Her kayıt yeni dosyadır, eskisi sonra silinir: yarıda kalan yazma eldeki kaydı bozmaz. Öğrenci "authorization: Ogrenci JETON" ile gelir. */
+async function ilerleme(env, istek, u, ctx) {
+  const oyun = u.searchParams.get('oyun') || '', ogr = /^Ogrenci (.{1,200})$/.exec(istek.headers.get('authorization') || ''), p_token = ogr ? ogr[1] : null, kim = ogr ? null : istek;
+  let y;
+  try { y = await rpc(env, kim, 'ilerleme_yer', { p_token, p_oyun: oyun }); }
+  catch (e) { throw /^Could not find/.test(e.message) ? new Hata(404, 'İlerleme deposu henüz açılmadı.') : e; }
+  if (istek.method === 'GET') {
+    const h = { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-surum': String(y.surum), 'x-kisi': y.kisi };
+    if (!y.surum) return new Response('', { headers: h });
+    const k = await kayitDenetle(env, y), r = await drive(env, 'files/' + encodeURIComponent(k.drive_id) + '?alt=media');
+    if (!r.ok) {
+      if (r.body) await r.body.cancel();
+      if (r.status === 404) return new Response('', { headers: { ...h, 'x-kayip': '1' } }); // Drive'dan elle silinmiş: baştan başlanabilsin
+      console.error('İlerleme alınamadı', r.status); throw new Hata(502, 'Kayıtlı çalışma şu an açılamıyor.');
+    }
+    const t = new Uint8Array(await r.arrayBuffer());
+    try { return new Response(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: t.subarray(1, 13), additionalData: yaz.encode(k.id) }, (await anahtarlar(env)).dosya, t.subarray(13)), { headers: h }); }
+    catch (e) { console.error('Şifre çözülemedi', k.id); throw new Hata(500, 'Kayıtlı çalışma bozulmuş görünüyor.'); }
+  }
+  const surum = Number(u.searchParams.get('surum'));
+  if (surum !== y.surum) throw new Hata(409, 'Çalışman başka bir yerde değişmiş.');
+  if (Number(istek.headers.get('content-length') || 0) > ILERLEME_SINIR) throw new Hata(413, 'Çalışma hesaba sığmayacak kadar büyük.');
+  const veri = new Uint8Array(await istek.arrayBuffer());
+  if (!veri.length) throw new Hata(400, 'Boş kayıt.');
+  if (veri.length > ILERLEME_SINIR) throw new Hata(413, 'Çalışma hesaba sığmayacak kadar büyük.');
+  const id = y.id || crypto.randomUUID(), kilitli = await kilitle(env, id, veri), d = await driveKoy(env, 'ilerleme-' + id.slice(0, 8) + '.kilitli', kilitli);
+  const at = () => drive(env, 'files/' + d.id, { method: 'DELETE' }).then(r => r.body && r.body.cancel()).catch(() => {});
+  if (d.md5Checksum !== onalti(await crypto.subtle.digest('MD5', kilitli))) { await at(); throw new Hata(502, 'Kayıt tamamlanamadı.'); }
+  let yeni;
+  try { yeni = await rpc(env, kim, 'ilerleme_yazildi', { p_anahtar: (await anahtarlar(env)).db, p_token, p_oyun: oyun, p_surum: surum, p_id: id, p_drive_id: d.id, p_imza: await imzala(env, { id, drive_id: d.id }), p_boyut: kilitli.length }); }
+  catch (e) { if (e.kod !== 502) await at(); throw e; } // 502: kayıt yapılmış olabilir, dosya silinmez
+  if (!yeni) { await at(); throw new Hata(409, 'Çalışman başka bir yerde değişmiş.'); }
+  /* Eski dosya hemen silinir; olmazsa çöp listesinde kalır, zamanlı iş siler */
+  if (y.drive_id) ctx.waitUntil(drive(env, 'files/' + encodeURIComponent(y.drive_id), { method: 'DELETE' }).then(async r => {
+    if (r.body) await r.body.cancel();
+    if (r.ok || r.status === 404) await rpc(env, null, 'kurye_silindi', { p_anahtar: (await anahtarlar(env)).db, p_idler: [y.drive_id] });
+  }).catch(e => console.error('Eski ilerleme silinemedi', e.message)));
+  return { surum: yeni };
 }
 
 /* ------------------------------------------------------------------ Google hesabını bağlama (yalnız kurulum şifresini bilen) */
@@ -405,7 +451,7 @@ export default {
       else if (/^(GET|HEAD) \/d\//.test(y)) r = await dosyaVer(env, istek, await biletCoz(env, 'ac', u.pathname.slice(3)), 'private, max-age=3600');
       else if (/^(GET|HEAD) \/a\//.test(y)) r = await acikVer(env, istek, u, ctx);
       else {
-        const is = { 'POST /yukle': yuklemeBasla, 'PUT /yukle': parcaKoy, 'GET /yukle': nerede, 'POST /ac': ac, 'POST /sil': sil, 'GET /durum': durum, 'POST /gizli': gizliVer, 'POST /tasi': tasiAyarla }[y];
+        const is = { 'POST /yukle': yuklemeBasla, 'PUT /yukle': parcaKoy, 'GET /yukle': nerede, 'POST /ac': ac, 'POST /sil': sil, 'GET /durum': durum, 'POST /gizli': gizliVer, 'POST /tasi': tasiAyarla, 'GET /ilerleme': ilerleme, 'PUT /ilerleme': ilerleme }[y];
         if (!is) throw new Hata(404, 'Böyle bir adres yok.');
         r = await is(env, istek, u, ctx);
         if (!(r instanceof Response)) r = Response.json(r, { headers: { 'cache-control': 'no-store' } });
@@ -420,7 +466,7 @@ export default {
     r = new Response(r.body, r);
     r.headers.set('x-content-type-options', 'nosniff'); r.headers.set('referrer-policy', 'no-referrer');
     r.headers.append('vary', 'Origin');
-    if (k) { r.headers.set('access-control-allow-origin', k); r.headers.set('access-control-expose-headers', 'content-length, content-range'); }
+    if (k) { r.headers.set('access-control-allow-origin', k); r.headers.set('access-control-expose-headers', 'content-length, content-range, x-surum, x-kisi, x-kayip'); }
     return r;
   }
 };
