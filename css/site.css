@@ -808,6 +808,9 @@ body:not(.tmode) .flow{display:none}
 .pin-kart dd{margin:0;font-weight:700;font-size:18px;color:var(--ink)}
 .pin-kart dd.pin{color:var(--marka);letter-spacing:.12em;font-variant-numeric:tabular-nums}
 .gk-adres{overflow-wrap:anywhere}
+.vl-ust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.vl-ust .note{margin:0;flex-basis:100%}
+.gk-veli{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px}
+.veli-mektup{padding:12mm 14mm;font-size:12.5pt;line-height:1.5}.veli-mektup h2{margin:2mm 0;font-size:16pt}.veli-mektup li{margin:2mm 0}.vm-kod{font-size:17pt;letter-spacing:.08em}
 .gk-dug{display:flex;gap:6px;margin-top:10px}.gk-dug .btn{flex:1;padding:6px 8px;font-size:13.5px}
 .gk-ust{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:6px 0}
 .gk-kod{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px}.gk-kod small{grid-column:1/-1;color:var(--mut)}
@@ -821,7 +824,9 @@ body:not(.tmode) .flow{display:none}
   body.kart-bas{display:block;padding:0;background:#fff}
   body.kart-bas #kart-baski{display:grid;page:kart;grid-template-columns:repeat(3,1fr);gap:4mm;margin:0}
   #kart-baski .pin-kart{break-inside:avoid;min-height:44mm}
-  #kart-baski .gk-dug{display:none}
+  #kart-baski .gk-dug,#kart-baski .gk-veli{display:none}
+  body.kart-bas #kart-baski.veli{display:block}
+  #kart-baski .veli-mektup{box-sizing:border-box;height:136mm;break-inside:avoid;border-bottom:1px dashed #94a3b8}
 }
 @media print{
   .no-print{display:none!important}
@@ -2811,3 +2816,36 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
 .tat-ic li{border-top:0}
 @media (max-width:640px){.tat-ic li small{display:block}}
 .sb-sinif h3{margin:0 0 6px}.sb-sinif-liste{margin:6px 0 0;padding-left:18px}.sb-sinif-liste li{margin:6px 0;line-height:1.6}.sb-sinif-liste .btn{margin-left:6px}
+
+/* İş takibi (isler.html, 6.75) */
+.itk-sek{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.itk-sek button,.itk-sec button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.itk-sek button{position:relative;flex:0 1 auto}.itk-sek em{font-style:normal;color:var(--mut)}
+.itk-sek [aria-selected=true],.itk-sec [aria-pressed=true]{border-color:var(--marka);background:var(--marka);color:#fff}.itk-sek [aria-selected=true] em{color:#fff}
+.itk-nok{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#c2261c;border:2px solid #fff}
+.itk-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.itk-arac{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.itk-sec{display:flex;gap:6px}.itk-arac>.btn{min-height:44px}
+.itk-gec{margin:12px 0 0;padding:10px 14px;border-radius:8px;background:#fdecea;color:#8f1d15;font-weight:600}
+.itk-rol{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;background:var(--acs)}.itk-rol .btn{min-height:44px}
+.itk-liste{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.itk-bos{margin:18px 4px}
+.itk-oge{min-width:0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow-wrap:anywhere;scroll-margin-top:84px}
+.itk-oge.gec{border-color:#d9776e}.itk-oge.yakin{border-color:#d9a03c}
+.itk-bas{display:flex;align-items:center;gap:12px}.itk-bas .btn{flex:none;min-height:44px}
+.itk-ad{flex:1;min-width:0;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.itk-ad b{font-size:17px;line-height:1.35}.itk-ad:hover b{text-decoration:underline}
+.itk-rz{padding:3px 9px;border-radius:5px;background:#eef2f6;color:#334155;font-size:13px;font-weight:600}.itk-rz.suruyor{background:#e3effb;color:#0b4f8c}.itk-rz.bitti{background:#e7f5ec;color:#1e6b3a}
+.itk-rz.red,.itk-rz.onemli{background:#fdecea;color:#8f1d15}.itk-rz.yeni{background:#c2261c;color:#fff}
+.itk-kim,.itk-tar{margin:2px 0 0;font-size:14.5px;color:var(--ink2)}.itk-tar{display:flex;flex-wrap:wrap;gap:2px 18px}
+.itk-oge.gec .itk-sure{color:#a4231a}.itk-oge.yakin .itk-sure{color:#8a4b00}
+.itk-ic{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.itk-ac,.itk-har p{margin:0 0 10px;white-space:pre-wrap}
+.itk-har{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.itk-har li{padding:8px 12px;border-radius:8px;background:#f1f5f9}.itk-har li.ben{background:var(--acs)}
+.itk-har small,.itk-har b{display:block}.itk-har small{color:var(--mut);font-size:13.5px}.itk-har p{margin:2px 0 0}
+.itk-form,.itk-yaz{display:grid;gap:12px;min-width:0}.pkart>.itk-form{margin-top:14px;padding:16px;border-radius:10px;background:#f4f7fb}.itk-form h2,.itk-form p{margin:0}
+.itk-form label,.itk-yaz label{display:grid;gap:5px;min-width:0;font-size:14.5px;font-weight:600}
+.itk-form :is(input:not([type=checkbox]),select,textarea),.itk-yaz textarea{width:100%;min-width:0;min-height:46px;padding:9px 11px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.itk-iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.itk-sureler,.itk-dug{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.itk-sureler span{font-size:14.5px;font-weight:600}.itk-sureler .btn,.itk-dug .btn{min-height:44px}
+.itk-form .itk-tik,.itk-kisi label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.itk-form [type=checkbox]{width:22px;height:22px;flex:none}
+.itk-kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:2px 14px;max-height:280px;overflow:auto;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.itk-kisi legend{font-size:14.5px;font-weight:600}.itk-kisi small{display:block;color:var(--mut);font-weight:400}
+@media(max-width:640px){.itk-oge{padding:12px}.itk-sek{display:grid;grid-template-columns:1fr 1fr}.itk-sek button{padding:8px 6px}.itk-sek button:only-child{grid-column:1/-1}.itk-tar{display:grid}}

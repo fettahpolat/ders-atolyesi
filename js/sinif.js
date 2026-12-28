@@ -436,20 +436,68 @@ function initSinif() {
         (s.sinif_kodu ? '<button class="btn" type="button" data-a="kod-kopya">Kopyala</button>' : '') + '</div>' +
       '<label class="gk-ara">Öğrenci bul<input type="search" id="gk-ara" placeholder="Adını yaz" autocomplete="off"></label>' +
       '<button class="btn primary" type="button" data-a="kart-yazdir">Bütün kartları yazdır (' + l.length + ')</button></div>' +
-      '<p class="note">Kartlarda öğrencinin PIN\'i yazar; bu ekranı tahtaya yansıtma.</p>' +
+      '<p class="note">Kartlarda öğrencinin PIN\'i yazar; bu ekranı tahtaya yansıtma.</p>' + veliUst(l) +
       '<div class="pin-kartlar">' + l.map(function (o) {
         return '<div class="pin-kart" data-kart="' + o.id + '" data-ad="' + hx(araDuz(ogrTamAd(o) + ' ' + (o.etiket || ''))) + '"><small>' + hx(s.ad) + '</small><b>' + hx(ogrTamAd(o)) + '</b>' +
           '<dl><div><dt>Sınıf kodu</dt><dd>' + hx(s.sinif_kodu || '—') + '</dd></div><div><dt>PIN</dt><dd class="pin">' + hx(o.pin || '----') + '</dd></div></dl>' +
           '<small class="gk-adres">' + hx(kartAdres().replace(/^https?:\/\//, '')) + '</small>' +
           '<div class="gk-dug"><button class="btn" type="button" data-a="kart-kopya" data-o="' + o.id + '" aria-label="' + hx(ogrTamAd(o)) + ' giriş bilgisini kopyala">Kopyala</button>' +
-          '<button class="btn" type="button" data-a="kart-yazdir" data-o="' + o.id + '" aria-label="' + hx(ogrTamAd(o)) + ' kartını yazdır">Yazdır</button></div></div>';
+          '<button class="btn" type="button" data-a="kart-yazdir" data-o="' + o.id + '" aria-label="' + hx(ogrTamAd(o)) + ' kartını yazdır">Yazdır</button></div>' + veliSatir(o) + '</div>';
       }).join('') + '</div><p class="pbos" id="gk-yok" hidden>Bu adla öğrenci yok.</p>';
+  }
+  /* Veli mektubu ve izin durumu (81, 6.74). Form yayında değilse hiçbiri görünmez. */
+  function veliDurum() {
+    var id = S.sube;
+    if (!V.veli) V.veli = {};
+    if (V.veli[id] || oniz) return;
+    V.veli[id] = { bek: 1 };
+    sb.rpc('ogt_veli_durum', { p_sube: id }).then(function (r) {
+      var d = r.data; if (r.error || !d) return;
+      V.veli[id] = d; if (S.sekme === 'kart' && S.sube === id && d.yayinda) ciz();
+    }, function () {});
+  }
+  function veliBilgi(o) { var d = (V.veli || {})[S.sube]; return d && d.yayinda ? d.ogrenciler.find(function (x) { return x.id === o.id; }) || {} : null; }
+  function veliUst(l) {
+    veliDurum();
+    var d = (V.veli || {})[S.sube]; if (!d || !d.yayinda) return '';
+    var yok = l.filter(function (o) { return !veliBilgi(o).kod; }).length, yanit = l.filter(function (o) { return veliBilgi(o).zaman; }).length;
+    return '<div class="vl-ust"><b>Veli izinleri: ' + yanit + ' / ' + l.length + ' yanıtlandı</b>' +
+      (yok && d.yazar ? '<button class="btn" type="button" data-a="veli-mektup">Mektubu olmayanlara yazdır (' + yok + ')</button>' : '') +
+      '<span class="note">Mektupta velinin kendi giriş kodu yazar. Kapalı ver, öğrenciye söyleme.</span></div>';
+  }
+  function veliSatir(o) {
+    var v = veliBilgi(o); if (!v) return '';
+    return '<div class="gk-veli"><small>' + (v.zaman ? 'Veli yanıtladı: ' + [['drive', 'Drive'], ['foto', 'fotoğraf'], ['ses', 'ses']].map(function (x) {
+      return x[1] + (v.izinler[x[0]] ? ' ✓' : ' ✗'); }).join(' · ') : v.kod ? 'Veli mektubu verildi, yanıt yok' : 'Veli mektubu yok') + '</small>' +
+      (!V.veli[S.sube].yazar ? '' : '<button class="hlink" type="button" data-a="veli-mektup" data-o="' + o.id + '">' + (v.kod ? 'Yeni mektup' : 'Mektup yazdır') + '</button>') + '</div>';
+  }
+  function veliMektup(id, b) {
+    var l = subeOgr(true).filter(function (o) { return id ? o.id === id : !veliBilgi(o).kod; });
+    if (id && veliBilgi(l[0]).kod && !confirm('Yeni mektup basılınca eskisindeki kod çalışmaz. Devam edilsin mi?')) return;
+    b.disabled = true;
+    sb.rpc('veli_kodu_uret', { p_idler: l.slice(0, 60).map(function (o) { return o.id; }) }).then(function (c) {
+      if (c.error) throw c.error;
+      var r = c.data;
+      delete V.veli[S.sube]; ciz();
+      bas(r.map(function (x) {
+        var o = l.find(function (y) { return y.id === x.id; }), e = document.createElement('div'); e.className = 'veli-mektup';
+        e.innerHTML = '<small>' + hx(sube().ad) + '</small><h2>Sayın veli,</h2><p><b>' + hx(ogrTamAd(o)) + '</b> derslerde Ders Atölyesi sitesini kullanıyor. Hangi bilgilerin tutulduğunu okumanız ve izinlerinizi vermeniz için size özel bir sayfa hazırladık.</p>' +
+          '<ol><li>Şu adresi açın: <b>' + hx((daKok() + 'veli.html').replace(/^https?:\/\//, '')) + '</b></li><li>Bu kodu yazın: <b class="vm-kod">' + hx(x.kod) + '</b></li><li>Metni okuyun, her soruya ayrı ayrı evet ya da hayır deyin.</li></ol>' +
+          '<p>Hayır demeniz çocuğunuzun derse katılmasını etkilemez. Kararınızı aynı kodla istediğiniz zaman değiştirebilirsiniz. Kod size özeldir, çocuğunuzla paylaşmayın. Kaybederseniz öğretmenden yeni mektup isteyin.</p>';
+        return e;
+      }), 'veli');
+    }).catch(function (e) { b.disabled = false; hata(e); });
   }
   /* Yalnız kartlar basılır: seçilenler gövdenin sonuna kopyalanır, sayfanın kalanı baskıda gizlenir (.kart-bas) */
   function kartYazdir(id) {
+    var l = [];
+    kok.querySelectorAll('.pin-kart').forEach(function (k) { if (!id || k.dataset.kart === id) { var c = k.cloneNode(true); c.hidden = false; l.push(c); } });
+    bas(l, 'pin-kartlar');
+  }
+  function bas(l, sinif) {
     var eski = document.getElementById('kart-baski'); if (eski) eski.parentNode.removeChild(eski);
-    var e = document.createElement('div'); e.id = 'kart-baski'; e.className = 'pin-kartlar';
-    kok.querySelectorAll('.pin-kart').forEach(function (k) { if (!id || k.dataset.kart === id) { var c = k.cloneNode(true); c.hidden = false; e.appendChild(c); } });
+    var e = document.createElement('div'); e.id = 'kart-baski'; e.className = sinif;
+    l.forEach(function (c) { e.appendChild(c); });
     document.body.appendChild(e); document.body.classList.add('kart-bas');
     window.addEventListener('afterprint', function bitti() {
       window.removeEventListener('afterprint', bitti); document.body.classList.remove('kart-bas'); if (e.parentNode) e.parentNode.removeChild(e);
@@ -1416,6 +1464,7 @@ function initSinif() {
     }
     if (a === 'tarih') { S.tarih = b.dataset.t; if (b.dataset.o !== undefined) S.konu = b.dataset.o; if (S.sekme === 'bitti') S.kayit = {}; sekmeGetir().then(ciz).catch(hata); return; }
     if (a === 'kart-yazdir') { kartYazdir(b.dataset.o || ''); return; }
+    if (a === 'veli-mektup') { veliMektup(b.dataset.o || '', b); return; }
     if (a === 'kart-kopya') { kopyala(kartMetni(V.ogrenciler.find(function (o) { return o.id === b.dataset.o; })), b); return; }
     if (a === 'kod-kopya') { kopyala(sube().sinif_kodu, b); return; }
     if (a === 'ogr-duzen') { S.duzenOgr = S.duzenOgr === id ? null : id; ciz(); return; }

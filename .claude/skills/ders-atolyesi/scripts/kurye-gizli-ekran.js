@@ -16,6 +16,7 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
   await sql("update ogrenci_projeleri set guncelleme=now()-interval '2 days'");
   const [,mid]=await sql(`insert into mesajlar(sube_id,ogrenci_id,yon,dosya_ad,dosya_tur,dosya_boyut,olusturma) values('${sube}','${ogr}','ogr','taşınan.pdf','pdf',9,now()-interval '2 days') returning id`);
   await sql(`insert into mesaj_dosya values('${mid}','${Buffer.from('mesaj eki').toString('base64')}')`);
+  await sql("insert into veli_izinleri(ogrenci_id,surum,ad,yakinlik,izinler) select id,1,'Deneme Veli','anne','{\"drive\":true,\"foto\":true,\"ses\":true}' from ogrenciler");
   // geliştirici panelinden başlat
   for(const [ad,ekran] of [['masa',{width:1280,height:900}],['telefon',{width:390,height:844}]]){
     const s=await kur(await ac(0,U('08'),ekran));

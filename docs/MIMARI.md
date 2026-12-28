@@ -94,6 +94,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/kalem.js`, `css/kalem.css` | Tahta kalemi (6.4.2): çizim, otomatik düzeltme, şekil, yazı; yalnız personele `js/site.js` yükler (elle) |
 | `js/dosya.js` | Dosya yükleme, açma, silme: bütün paneller buradan geçer; kurye açıksa Drive, kapalıysa Supabase deposu (6.73). `daDosya()` ile yüklenir |
+| `js/veli.js` | Veli sayfası `veli.html`: mektuptaki kodla giriş, bilgilendirme, ayrı ayrı izinler; `?taslak=1` geliştiriciye önizleme ve yayınlama (6.74) |
 | `kurye/` | Dosya kuryesi: Cloudflare Worker (`kurye.js`), ayarı (`wrangler.jsonc`), kurulum adımları (`OKU.md`) (6.73). **Yayında (2026-12-28, `dosya.fettahpolat.dev`); Google hesabı bağlı** |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
@@ -175,13 +176,16 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/77_canli_kalem_kura.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Canlı derste tahtadaki kalem ve kura öğrencide (6.47): `canli_tahta`, `canli_cizim` (yalnız RPC), `ogt_canli_cizim`, `ogt_canli_kura`, `ogr_canli_tahta`; `canli_json`'a `tahta` eklendi. 60'tan sonra |
 | `supabase/78_polatcraft_guc.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** PolatCraft'a yay, güç masası, iksir ve sınıfça uyuma (6.58.5): `pc_dunya.kayma`, `pc_sabah`, `ogr_pc_sabah`, `ogt_pc_sabah`; `pc_blok_olur`, `pc_esya_olur`, `pc_es`, `pc_gir` yenilenir (imzaları aynı, eski sayfa da çalışır). Önce 65, 66, 67, 69, 74; 74 yeniden çalışırsa ardından bu da |
 | `supabase/79_dosya_kuryesi.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Dosya kuryesi (6.73): `dosyalar`, `dosya_yukle_izni`, `dosya_kaydet`, `dosya_bul`, `dosya_kaynak_bul`, `dosya_kaldir`, `dosya_ozet`; konu kaynağında `dosya` türü ve büyüyen boyut sınırları |
-| `supabase/80_ogrenci_dosyalari_sifreli.sql` | **Henüz canlıda değil.** Öğrenci dosyaları Drive'da şifreli (6.73.1): `gizli_dosyalar`, `dosya_cop`, `dosya_ayar`; kuryenin çağırdığı `kurye_isler`, `kurye_icerik`, `kurye_tasindi`, `kurye_silindi`; panelden `kurye_tasi_ayarla`; öğretmene `ogt_proje_dosya`; içerik sütunları boş olabilir |
+| `supabase/80_ogrenci_dosyalari_sifreli.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Öğrenci dosyaları Drive'da şifreli (6.73.1): `gizli_dosyalar`, `dosya_cop`, `dosya_ayar`; kuryenin çağırdığı `kurye_isler`, `kurye_icerik`, `kurye_tasindi`, `kurye_silindi`; panelden `kurye_tasi_ayarla`; öğretmene `ogt_proje_dosya`; içerik sütunları boş olabilir |
+| `supabase/81_veli_izinleri.sql` | **Canlıda değil.** Veli kodu, girişi ve izinleri (6.74); `kurye_isler` yalnız velisi izin verenin dosyasını taşır, izin geri alınınca `kurye_geri` ile döndürür |
+| `supabase/82_is_takibi.sql` | **Canlıda (2026-12-28).** `isler`, `is_hareketleri` (yalnız RPC); `is_kisiler`, `is_listesi`, `is_kaydet`, `is_durum`, `is_not_ekle`, `is_goruldu`, `is_sil`, `is_yeni_sayi`, `is_gunu_sayi` (6.75) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
 | `js/program.js` | Ders programı (`program.html`): gün, kurum, saat, şube; yönetimde ekibin programı (6.41) |
 | `js/egitim.js` | Ücretsiz eğitimler (`egitimler.html`): öğretmenlerin ortak bağlantı listesi (6.42) |
 | `js/toplanti.js` | Toplantı akışı (`toplanti.html`): şef, koordinatör, eğitim danışmanı gündemi, sunum, PDF, karar takibi (6.45) |
+| `js/isler.js` | İş takibi (`isler.html`): kendi listem, bana gelenler, taleplerim, verdiğim işler (6.75) |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `js/grup.js` | Öğrencinin sohbet grupları: kurma, davet, yazışma, ayrılma (Sınıf Arkadaşlarım sekmesinde, 6.55) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
@@ -497,6 +501,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `takvim_turleri` | Olay türleri (20): `kod`, `ad`, `renk` (#rrggbb), `ders_yok` (yeni olayda hazır seçim), `sira`, `yerlesik` (8 yerleşik tür silinmez: resmi_tatil, ara_tatil, yariyil, hava, zorunlu, etkinlik, telafi, diger). Giriş yapan herkes okur, yazma yalnız RPC |
 | `mufredatlar`, `mufredat_haftalari` | Kurum müfredatı (26): kurum × ders tekil; haftalar `sira` (1..200, tekil, ertelenmiş denetim), `oturum_id` (boşsa ek hafta), `baslik` (1–160), `aciklama`, `kazanim`, `arac`, `aktif`. 30 ile `mufredatlar.ogretmen_id` (boş = kurum müfredatı, kurum × ders tekil; dolu = öğretmenin kendi müfredatı, kurum × ders × öğretmen tekil; iki kısmi tekil dizin) ve `mufredat_haftalari.kopya_kaynagi` (kopyalanan ek haftanın ilk haftası; hafta anahtarı). Doğrudan erişim yok, yalnız RPC |
 | `gizli_dosyalar`, `dosya_cop`, `dosya_ayar` | Şifrelenip Drive'a taşınan öğrenci dosyalarının yeri (80): `tur` (proje, mesaj, ses) × `kayit` tekil, `drive_id`, `imza`; kaydı silinmiş ya da yenilenmiş dosyaların Drive'dan silinme sırası; kuryenin parola özeti ve taşıma anahtarı (`acik`). Yalnız RPC |
+| `veli_metinleri`, `veli_kodlari`, `veli_oturumlari`, `veli_izinleri` | Veli formu (81): sürümlü metin (yayınlanan değişmez), kodun ve oturumun yalnız özeti, her kayıt yeni satır olan izinler (metin sürümü, ad, yakınlık, zaman). Dördü de tarayıcıya kapalı, yalnız işlevlerle |
 | `dosyalar` | Kuryeyle yüklenen dosyanın Drive'daki yeri (79): `kova`, `yol` (öbür tablolardaki yolla aynı), `drive_id`, `imza` (kuryenin), `ad`, `tur`, `boyut`, `yukleyen`. Yalnız RPC |
 | `mufredat_kaynaklari` | Konu kaynağı (30): ders, konu (`oturum_id` ya da ek hafta için `hafta_anahtar`, ikisinden biri), `ekleyen`, `herkes`, `tur` (video/resim/site/uygulama/youtube), `baslik`, `url` (http/https) ya da `dosya_yolu` (`mufredat` kovasında `<ekleyen>/<uuid>.<uzantı>`), `dosya_tur`, `boyut`. Yalnız RPC |
 | `konu_islendi` | İşledim tiki (30): şube × konu (`oturum_id` ya da `hafta_anahtar`), `isaretleyen`, `zaman`; yoklama ve kazanımdan ayrı. Yalnız RPC |
@@ -721,7 +726,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 
 77 yazıldı (2026-12-27, canlı derste kalem ve kura) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 77_canli_kalem_kura). Canlı kontrol: altı işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_canli_tahta`'yı çağırabilir, tablolar kapalı ve RLS açık; satır sayıları değişmedi; geri alınan denemede öğretmen çizdi ve kura çekti, öğrenci ikisini gördü, çıkan ad aynıydı, başka şubenin öğrencisi havuza girmedi, ders bitince kayıt kalmadı. Eski sayfa 77 ile de çalışır.
 
@@ -3162,7 +3167,7 @@ Tarayıcı ──dosya──▶ Kurye (Cloudflare Worker, dosya.fettahpolat.dev)
 #### 6.73.1 Öğrenci dosyaları Drive'da şifreli (80, 2026-12-28)
 
 Fettah'ın kararı: öğrenci projesi, mesaj eki ve sesli mesaj da Drive'a gitsin ama **şifreli**. Drive'a bakan (hesap sahibi dahil) yalnız
-`proje-1a2b3c4d.kilitli` gibi adsız, okunmaz dosyalar görür. **SQL 80, kuryenin yeni hâli ve taşıma henüz canlıda değil; her biri ayrı onay ister.**
+`proje-1a2b3c4d.kilitli` gibi adsız, okunmaz dosyalar görür. **SQL 80 ve kurye canlıda (2026-12-28); taşıma kapalı, Fettah panelden başlatır.**
 
 - **Yazma değişmedi**: öğrenci kaydedince dosya yine veritabanına yazılır; hızlıdır, içerik denetimleri aynı yerdedir ve kurye dursa da çalışır.
 - **Taşıma**: kurye 15 dakikada bir (`wrangler.jsonc` `crons`) `kurye_isler`'e sorar. Bir günden eski içerik AES-GCM ile şifrelenir, Drive'a konur,
@@ -3180,6 +3185,44 @@ Fettah'ın kararı: öğrenci projesi, mesaj eki ve sesli mesaj da Drive'a gitsi
   veritabanında yalnız özeti durur). Parola ilk açışta tanınır, sonra panelden değiştirilemez: yönetici de kendini kurye gibi tanıtıp okuyamaz.
 - **Sınır**: Cloudflare ücretsiz planında bir turun işlemci süresi kısadır; turda en çok 8 dosya ve yaklaşık 2 MB taşınır.
 - **Deneme**: `scripts/kurye-gizli.js` (taşıma, izinler, yarışma durumu, bozuk kopya, silme, yedek anahtar) ve `scripts/kurye-gizli-ekran.js`.
+
+### 6.74 Veli girişi ve izinleri (81, `veli.html`, `js/veli.js`, 2026-12-28)
+
+Fettah'ın isteği: veli siteye kendi girsin, gizlilik izinlerini kendi versin; öğrenci dosyası ancak ondan sonra Drive'a gitsin.
+**SQL ve kurye canlıda değil; metin taslak, kurumun KVKK sorumlusu onaylamadan yayınlanmaz.**
+
+- **Giriş**: öğretmen Sınıflarım > Giriş kartları'ndan veli mektubu basar. Mektupta 10 harf ve rakamlık, öğrencinin PIN'inden ayrı bir kod yazar;
+  öğrenci kendi iznini veremesin. Kodun yalnız özeti saklanır, yeni mektup eskisini geçersiz kılar. Kodu yalnız şubenin öğretmeni üretir, kimin ürettiği kaydedilir.
+- **Form**: önce bilgilendirme (onay istenmez), sonra ayrı ayrı izinler: Drive, profil fotoğrafı, arkadaşa sesli mesaj. Hiçbiri önceden seçili gelmez.
+  Her kayıt yeni satırdır (metin sürümü, ad, yakınlık, zaman); geçerli olan son satırdır. Veli aynı kodla istediği zaman değiştirir.
+- **Etkisi**: fotoğrafa hayır denirse yüklü fotoğraf silinir, yenisi yüklenemez; sese hayır denirse yeni sesli mesaj gitmez. Yanıt vermeyen velinin çocuğu
+  bu ikisini eskisi gibi kullanır. Drive'da ise açık bir "evet" şarttır (`drive_izinli`): ortak projede iki veli de izin vermelidir, izin geri alınınca
+  kurye dosyayı veritabanına döndürür (`kurye_geri`) ve Drive'dakini siler.
+- **Yayın kilidi**: metinde `[DOLDUR` kaldıkça `veli_metin_yayinla` çalışmaz; yayın yoksa kod üretilmez, giriş açılmaz, hiçbir dosya taşınmaz. Yayınlanan metin
+  değişmez, değişiklik yeni sürüm olarak eklenir. Önizleme: Yazılım geliştirici > Sistem > Formu gör (`veli.html?taslak=1`).
+- **Yurt dışına aktarım**: 6698 sayılı Kanun m. 9/6 açık rızayı yalnız arızi (süreklilik göstermeyen) aktarımda kabul eder; m. 9/7 bunu kamu kurumlarının kamu hukukuna
+  tabi faaliyetlerine uygulamaz. Bu yüzden veli izni Drive için tek başına yetmez; kurumun m. 9/4'teki güvencelerden birini (örneğin standart sözleşme)
+  sağlaması gerekir. Aynı soru Supabase veritabanı için de vardır. Dayanağı kurum yazar.
+- **Girişsiz beş kapı** (`kapi.txt`): `veli_giris`, `veli_form`, `veli_kaydet`, `veli_cikis` (kod ya da jeton ister) ve `kurye_geri` (kuryenin parolasını ister).
+- **Deneme**: `scripts/veli-ekran.js`; taşımaya etkisi `scripts/kurye-gizli.js`.
+
+### 6.75 İş takibi (82, `isler.html`, `js/isler.js`, 2026-12-28)
+
+Fettah'ın isteği: koordinatör zümre başkanına iş versin, zümre başkanı koordinatörden talepte bulunsun, ikisi de takip edilsin; zümre başkanının ve öğretmenin
+ayrı ayrı iş listesi olsun; işin tanımlandığı gün, süresi ve bitip bitmediği görünsün. SQL 2026-12-28'den beri canlıda.
+
+- **Zincir** (`is_sira`): şef, koordinatör, kurum yöneticisi, zümre başkanı, öğretmen. İş aşağı verilir, talep yukarı gider (`is_ust_mu`). Zümre başkanı yalnız kendi
+  zümresinin, kurum yöneticisi yalnız kendi kurumunun öğretmenine iş verir. Zincirde olmayan unvan yalnız kendi listesini kullanır.
+- **Dört liste**: Kendi işlerim, Bana gelenler, Taleplerim, Verdiğim işler. Kendi listesi role göre ayrıdır (`liste`): ders veren zümre başkanı öğretmen rolünde
+  yalnız öğretmenlik listesini görür, tek dokunuşla yönetim listesine geçer.
+- **Tarih**: tanımlandığı gün, son gün (3 gün, 1 hafta, 2 hafta, 30 gün düğmeleri), kalan ya da geciken gün; kapanınca kaç günde bittiği. Verilen işte tanım günü bugündür, kendi listesinde değiştirilebilir.
+- **Durum**: işi yapan "Başladım" ve "Bitti" der; talebi alan kabul eder, karşılar ya da nedenini yazarak karşılanamaz der. Veren kendisi bitti diyemez; vazgeçer ya da eksiği yazıp yeniden açar.
+- **Kayıt**: her değişiklik ve not `is_hareketleri`'nde zamanıyla durur. Verilen iş ve talep silinmez; yalnız kendi listesindeki iş silinir.
+- **Kim görür**: yalnız veren ve alan. Öbür koordinatör, zümre başkanı ya da tam yetkili başkasının kaydını göremez.
+- **Bildirim**: zilde ve menüdeki sayıda, karşı taraftan gelen yenilik (`is_yeni_sayi`) ve son günü gelen iş (`is_gunu_sayi`).
+- **Hesabı olmayan üst**: talep gönderilecek kimse yoksa sayfa söyler; iş kendi listesine "İlgili kişi" adıyla yazılır.
+- **Toplantı kararlarından farkı** (6.45): orada sorumlu serbest yazıdır ve kararı yalnız zümre başkanı görür; burada iki hesap aynı kaydı görür.
+- **Deneme**: `scripts/isler.js`.
 
 ## 7. Test yöntemi
 
@@ -3208,7 +3251,18 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Öğrenci dosyaları Drive'da şifreli (80, 6.73.1)**: hazır, denendi; canlıda değil. Sıra: gizlilik sayfası → SQL 80 → kurye → yedek anahtarı saklama → panelden başlatma. Veli onay metninde Google Drive'ın geçip geçmediğine Fettah bakacak.
+- **Yarışma daveti veliye de gitsin (Fettah'ın isteği, 2026-12-28; başlanmadı)**: öğrenci yarışmaya davet edilince velisine e-posta ve WhatsApp mesajı da gönderilsin,
+  gönderilen davetlerin kaydı tutulsun, kabul etti ya da etmedi görünsün.
+  - Hazır olan: `yarisma_davetleri` (72, 6.66) davet edeni, durumu ve yanıt zamanını tutar; öğrenci sitede yanıtlar. Sitedeki öğrencide veli telefonu alanı da vardır (`veli_telefon`).
+    Eksik olan: veli e-postası, veliye gönderim ve gönderim kaydı.
+  - Kayıtta olacaklar: kime, hangi yolla (e-posta, WhatsApp), ne zaman, kim gönderdi; gitti mi; velinin yanıtı ve zamanı; yanıt gelmediyse yeniden gönder.
+  - Karar bekleyen: WhatsApp hazır mesajı açıp öğretmen mi göndersin (ücretsiz) yoksa kendiliğinden mi gitsin (WhatsApp Business hesabı ve ücret ister); e-posta hangi hizmetten
+    gitsin; veli yanıtı tek kullanımlık bağlantıdan mı versin.
+  - Önce: veli telefonu ve e-postasının tutulması ve bu hizmetlere verilmesi bilgilendirme metnine eklenir (6.74), kurumun dayanağı sorulur. Bugünkü kural "site dışarıdaki
+    öğrenciye hiçbir şey göndermez" (6.66) o zaman değişir.
+
+- **Öğrenci dosyaları Drive'da şifreli (80, 6.73.1)**: SQL, kurye ve site canlıda. Taşıma 2026-12-28'de başladı. Kalan: taşınan bir proje siteden indirilip denenir. Veli onay metninde Google Drive'ın geçip geçmediğine Fettah bakacak.
+- **Veli sayfası (81, 6.74)**: hazır, canlıda değil. Kalan: kurumun KVKK sorumlusu dört boş yeri ve metni onaylar, yurt dışına aktarımın dayanağını sağlar; sonra SQL 81, kurye, site, yayın. 80'in taşımasını Fettah 2026-12-28'de başlattı; 81 canlıya alınana kadar taşıma veli iznine bakmaz.
 
 - PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
 - PolatCraft yay, seviye, iksir ve uyuma paketi (78, 6.58.5): canlıda, gerçek sınıfta denenmedi.
@@ -3297,7 +3351,9 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-28** · Öğrenci projesi, mesaj eki ve sesli mesajın şifrelenip Google Drive'a taşınması hazırlandı (Fettah'ın isteği; 6.73.1, `supabase/80_ogrenci_dosyalari_sifreli.sql`, `kurye/`). Canlıda değil.
+- **2026-12-28** · İş takibi: koordinatör ve zümre başkanı arasında iş ve talep, herkesin kendi iş listesi, son gün ve bitti işareti (Fettah'ın isteği; 6.75, `supabase/82_is_takibi.sql`, `isler.html`, `js/isler.js`). Canlıda.
+- **2026-12-28** · Veli girişi, bilgilendirme ve ayrı ayrı izinler; öğrenci dosyası yalnız velisi izin verirse taşınır (Fettah'ın isteği; 6.74, `supabase/81_veli_izinleri.sql`, `veli.html`, `kurye/`). Canlıda değil.
+- **2026-12-28** · Öğrenci projesi, mesaj eki ve sesli mesajın şifrelenip Google Drive'a taşınması hazırlandı (Fettah'ın isteği; 6.73.1, `supabase/80_ogrenci_dosyalari_sifreli.sql`, `kurye/`). SQL ve kurye canlıda, taşıma kapalı.
 - **2026-12-27** · Panelden yüklenen dosyalar için Google Drive deposu ve kurye; konu kaynaklarına her türden dosya eklenebilmesi (Fettah'ın isteği; 6.73, `supabase/79_dosya_kuryesi.sql`, `kurye/`, `js/dosya.js`). SQL ve kurye canlıda, site kuryeyi kullanıyor.
 - **2026-12-28** · PolatCraft'a yay ve ok, seviye ve güç masası, sekiz iksir, gece sınıfça uyuyup sabaha geçme (Fettah "Hazırla", "Canlıya al"; 6.58.5, SQL 78; canlıda).
 - **2026-12-27** · Sol menü işe göre yeniden gruplandı: tekrar eden şube listesi kalktı, Sınıflarım en üste çıktı, robot ve kod sayfaları oyunlardan ayrıldı (Fettah'ın isteği; 6.72, SQL yok).

@@ -33,6 +33,10 @@ const ac=()=>new Miniflare({modules:true,script:fs.readFileSync(path.resolve(__d
  let r=await J('/tasi',{acik:true},'08');T('geliştirici açar',r.s===200&&r.d.acik===true,r.t);
  T('başka anahtarla tanıtılamaz',(await sql(`set t.uid='${K('08')}'; set role authenticated; select kurye_tasi_ayarla('${'a'.repeat(64)}',true)`))[0]!=='');
  T('parolasız iş listesi yok',(await sql(`set role anon; select kurye_isler('x')`))[0]!=='');T('parolasız içerik yok',(await sql(`set role anon; select kurye_icerik(null,'proje','${pid}')`))[0]!=='');
+ // veli izni (81): yanıt yokken ve hayır denince taşınmaz
+ const izin=(o,d)=>q(`insert into veli_izinleri(ogrenci_id,surum,ad,yakinlik,izinler) values('${o}',1,'Deneme Veli','anne','{"drive":${d},"foto":true,"ses":true}')`);
+ await dolas(2);T('veli yanıtı yokken taşınmaz',kilitli().length===0);await izin(oid,false);await dolas(1);T('veli hayır deyince taşınmaz',kilitli().length===0);
+ await q("insert into veli_izinleri(ogrenci_id,surum,ad,yakinlik,izinler) select id,1,'Deneme Veli','anne','{\"drive\":true,\"foto\":true,\"ses\":true}' from ogrenciler");
  // bozuk yükleme ve dolu Drive: veri yerinde kalır
  G.kirp=true;await dolas(1);G.kirp=false;T('eksik kopyada veri kalır',!await bos('ogrenci_proje_dosya','proje_id',pid)&&kilitli().length===0);
  G.dolu=true;await dolas(1);G.dolu=false;T('Drive doluyken veri kalır',!await bos('mesaj_dosya','mesaj_id',mid));
@@ -61,6 +65,13 @@ const ac=()=>new Miniflare({modules:true,script:fs.readFileSync(path.resolve(__d
  let say=kilitli().length;await kaydet(b64,pid);await dolas(1);T('yeni sürümde eskisi silinir',kilitli().length===say-1);
  T('yeni sürüm hemen açılır',(await oku('ogr_proje_indir',{p_token:'jeton1',p_proje_id:pid})).t===b64);
  say=kilitli().length;await q(`delete from mesajlar where id='${mid}'`);await q(`delete from arkadas_mesajlar where id='${aid}'`);await dolas(1);T('silinen mesaj ve ses Drive\'dan gider',kilitli().length===say-2&&await q('select count(*) from dosya_cop')==='0',kilitli().length);
+ // izin geri alınınca dosya veritabanına döner, yeniden verilince yine taşınır; ortağın velisi de izin vermeli
+ await eskit();await dolas(2);T('izinliyken taşındı',await bos('ogrenci_proje_dosya','proje_id',pid));
+ await izin(oid,false);await dolas(3);T('izin geri alınınca aynen döner',await q(`select icerik_b64='${b64}' from ogrenci_proje_dosya where proje_id='${pid}'`)==='t'&&await q(`select count(*) from gizli_dosyalar where kayit='${pid}'`)==='0'&&await q('select count(*) from dosya_cop')==='0');
+ T('dönen dosya açılır',(await oku('ogr_proje_indir',{p_token:'jeton1',p_proje_id:pid})).t===b64);
+ await izin(oid,true);await q(`delete from proje_ortaklari where proje_id='${pid}'; insert into proje_ortaklari(proje_id,ogrenci_id,sube_id,durum) values('${pid}','${alici}','${sid}','onayli')`);await izin(alici,false);
+ await dolas(2);T('ortağın velisi hayır dediyse taşınmaz',!await bos('ogrenci_proje_dosya','proje_id',pid));await q(`delete from proje_ortaklari where proje_id='${pid}'`);
+ T('parolasız geri yazılamaz',(await sql(`set role anon; select kurye_geri('x','${pid}','AAAA')`))[0]!=='');
  // kapatma
  await J('/tasi',{acik:false},'08');await eskit();await dolas(1);T('durdurulunca taşınmaz',!await bos('ogrenci_proje_dosya','proje_id',pid));
  await J('/tasi',{acik:true},'08');await dolas(2);T('yeniden taşınır',await bos('ogrenci_proje_dosya','proje_id',pid));

@@ -128,6 +128,16 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Siteyi kaynağından oku**: arama özeti belge ve ücret bilgisinde yanılıyor (Boenstitü "ücretsiz sertifika" diye çıkar, eğitimin sayfasında belge ücretli yazar). Her eğitimin kendi sayfasına bakılır.
 - BTK Akademi ve Turkcell sayfaları `curl` ile boş gelir, Playwright ile okunur. Udemy ve IIENSTITU otomatik erişimi engeller; aşmaya çalışma, arama sonucunu kullan ve bunu söyle.
 
+## Rol ve deneme
+
+- `tarayici.js` her sayfaya önce `da_rol` = öğretmen yazar; yönetim ekranı denenecekse `ac`'den sonra `addInitScript` ile rol yeniden yazılır (`scripts/isler.js` `gir`).
+- Aynı kişi iki rolde çalışır (zümre başkanı aynı zamanda öğretmen): kişisel liste tutan yeni sayfa iki rolün verisini karıştırmamalı (MIMARI 6.75).
+
+## Öğrenci verisi ve KVKK
+
+- Veli izni, belediyenin öğrenci verisini düzenli olarak yurt dışındaki bir hizmette tutmasına tek başına dayanak olmaz (6698 m. 9/6 ve 9/7; 2026-12-28'de mevzuat metninden okundu). Yeni bir yurt dışı hizmete öğrenci verisi gidecekse önce kurumun dayanağı sorulur (MIMARI 6.74).
+- `kisiler.sql`'deki 09 yöneticidir: `subeyi_kurar_mi` ona her şubede doğru döner. "İlgisiz öğretmen" denemesinde bunu hesaba kat.
+
 ## Fettah'ın tercihleri
 
 - Sık kullanılan düğme bir tıkla ulaşılır, estetik ve kolay anlaşılır olsun; ayarlar panelden değişebilsin.

@@ -36,7 +36,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     // Başlıklar işe göre; şubeler menüde sıralanmaz, Sınıflarım başlığa gömülmez (6.72)
     const BAS = ['Öğrenci takibi', 'Ders ve müfredat', 'Şube işlemleri', 'Kodlama ve robotik', 'Oyunlar', 'Yarışmalar', 'İletişim'];
     let g = await p.$$eval('.yan-bas span', l => l.map(e => e.textContent)); ol(g.join() === BAS.join(), ek + ' başlıklar ve sırası', g);
-    g = await p.$$eval('.yan-nav > .yan-grup:not(.yan-ak):not(.yan-roller) a span', l => l.map(e => e.firstChild.textContent)); ol(g.join() === 'Ana sayfa,Panel,Sınıflarım', ek + ' başlıksız bağlantılar', g);
+    g = await p.$$eval('.yan-nav > .yan-grup:not(.yan-ak):not(.yan-roller) a span', l => l.map(e => e.firstChild.textContent)); ol(g.join() === 'Ana sayfa,Panel,Sınıflarım,İş takibi', ek + ' başlıksız bağlantılar', g);
     g = await p.$$eval('.yan-nav a', l => l.map(a => a.getAttribute('href'))); ol(new Set(g).size === g.length && !g.some(x => /[?&]sube=/.test(x)), ek + ' hiçbir bağlantı iki kez yok, şube listesi yok', g);
     g = await grup('Şube işlemleri'); ol(g.join() === IS.join(), ek + ' Şube işlemleri', g);
     for (const b of BAS) { await baslik(b); ol(await p.locator('.yan-ak.acik').count() === 1 && await tas(p) <= 1, ek + ' tek başlık açık: ' + b); }
