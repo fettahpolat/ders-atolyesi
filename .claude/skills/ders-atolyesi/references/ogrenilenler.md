@@ -53,6 +53,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Deneme düzeneği
 
+- **Kuryeyi Cloudflare bağlantısından yayınlamak**: kod isteğin içinde metin olarak gider; yüklemeden önce SHA-256'sı depodaki dosyayla karşılaştırılır, tutmazsa yüklenmez. Yeniden yayınlarken gizli ayarlar silinmesin diye `keep_bindings: ['secret_text']` ver.
 - **PolatCraft'ta oyun saati** kare başına en çok 0,05 sn ilerler; yavaş çizen bilgisayarda gerçek saatten geri kalır. Yaratığın davranışını beklerken 8 sn değil 30 sn ver.
 - **Cloudflare kuryesi** (6.73) `miniflare@4` ile denenir; 5. sürümün ayar biçimi başkadır. `dispatchFetch` gövdeye `content-length` koymaz, tarayıcı da garanti etmez: parçanın boyu adresle (`n`) gider.
 - Liste dönen işlevler (`returns setof/table`) tarayıcıya dizi gitmeli; `tarayici.js` bunu `proretset` ile anlar.

@@ -94,7 +94,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/profil.js` | Profilim sayfası (`profil.html`): ad, telefon, fotoğraf kırpma (256 px JPEG, profilde saklanır), şifre değiştirme |
 | `js/kalem.js`, `css/kalem.css` | Tahta kalemi (6.4.2): çizim, otomatik düzeltme, şekil, yazı; yalnız personele `js/site.js` yükler (elle) |
 | `js/dosya.js` | Dosya yükleme, açma, silme: bütün paneller buradan geçer; kurye açıksa Drive, kapalıysa Supabase deposu (6.73). `daDosya()` ile yüklenir |
-| `kurye/` | Dosya kuryesi: Cloudflare Worker (`kurye.js`), ayarı (`wrangler.jsonc`), kurulum adımları (`OKU.md`) (6.73). **Yazıldı, yayında değil** |
+| `kurye/` | Dosya kuryesi: Cloudflare Worker (`kurye.js`), ayarı (`wrangler.jsonc`), kurulum adımları (`OKU.md`) (6.73). **Yayında (2026-12-28, `dosya.fettahpolat.dev`); Google hesabı henüz bağlanmadı** |
 | `js/sunum.js` | PDF sunum yükleme/silme ve `sunum.html` tahta görünümü |
 | `js/pdfjs/` | pdf.js 3.11.174 legacy (Mozilla, Apache-2.0); sitenin içinde, CDN'e bağlı değil. Okul ağı dış CDN'i engellese de çalışır |
 | `LICENSE`, `lisanslar.html` | Hak notu (tüm hakları saklı) ve hazır parçaların lisans listesi; sayfayı `build.py` `build_lisanslar` üretir (6.34) |
@@ -173,7 +173,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/75_satranc_bulmaca.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Öğrencinin çözdüğü satranç bulmacaları (6.44.1): `satranc_bulmacalari` (yalnız RPC), `ogr_satranc_bulmaca`, `ogt_satranc_bulmaca`. Var olan tablo ve işlevlere dokunmaz. 49 ve 70'ten sonra |
 | `supabase/76_ders_sonu_oturum.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Ders bitince o şubenin açık öğrenci oturumları kapanır (6.70): `zil_ayar.oturum_kapat`, `ogrenci_oturumlari.ders_sonu` ve tetikleyicisi; `ders_sonu_ayarim`, `ders_sonu_kaydet` (öğretmen); `ogr_nabiz` (62'deki gövde) ve `ogr_sure_durum` (35'teki gövde) kalan süreyi ve ders sonunu da verir. 35, 60, 62, 71'den sonra; bunlardan biri yeniden çalışırsa ardından bu da |
 | `supabase/77_canli_kalem_kura.sql` | **Canlıda (2026-12-27, Fettah'ın onayıyla).** Canlı derste tahtadaki kalem ve kura öğrencide (6.47): `canli_tahta`, `canli_cizim` (yalnız RPC), `ogt_canli_cizim`, `ogt_canli_kura`, `ogr_canli_tahta`; `canli_json`'a `tahta` eklendi. 60'tan sonra |
-| `supabase/79_dosya_kuryesi.sql` | **Yazıldı, canlıda değil.** Dosya kuryesi (6.73): `dosyalar`, `dosya_yukle_izni`, `dosya_kaydet`, `dosya_bul`, `dosya_kaynak_bul`, `dosya_kaldir`, `dosya_ozet`; konu kaynağında `dosya` türü ve büyüyen boyut sınırları (78 PolatCraft'a ayrıldı) |
+| `supabase/78_polatcraft_guc.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** PolatCraft'a yay, güç masası, iksir ve sınıfça uyuma (6.58.5): `pc_dunya.kayma`, `pc_sabah`, `ogr_pc_sabah`, `ogt_pc_sabah`; `pc_blok_olur`, `pc_esya_olur`, `pc_es`, `pc_gir` yenilenir (imzaları aynı, eski sayfa da çalışır). Önce 65, 66, 67, 69, 74; 74 yeniden çalışırsa ardından bu da |
+| `supabase/79_dosya_kuryesi.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Dosya kuryesi (6.73): `dosyalar`, `dosya_yukle_izni`, `dosya_kaydet`, `dosya_bul`, `dosya_kaynak_bul`, `dosya_kaldir`, `dosya_ozet`; konu kaynağında `dosya` türü ve büyüyen boyut sınırları |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
 | `js/yarisma-takvim.js` | Yarışma takvimi (`yarisma-takvimi.html`) (6.37) |
@@ -214,6 +215,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/pc-yasam.js` | PolatCraft'ta can, yere düşen eşya, gece yaratıkları ve vuruş (6.58.4) |
 | `js/pc-carsi.js` | PolatCraft'ta dükkâncılar, arsa, Buluş panosu ve çağrı (6.58.4) |
 | `js/pc-tus.js` | PolatCraft'ta tuş seçme (6.58.4) |
+| `js/pc-guc.js` | PolatCraft'ta seviye, güç masası, iksir ve sınıfça uyuma (6.58.5) |
 | `kaynak/oyun_data.py` | Hazır oyunların içeriği (19 paket). Herkese açıktır; konu sınavı sorusu buraya yazılmaz |
 | `oyunlar.json` | `build.py` çıktısı: hazır oyunlar |
 | `katalog.json` | `build.py` çıktısı: ders/modül/oturum kataloğu + sürüm özeti (panel veritabanına yazar) |
@@ -717,7 +719,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `79` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
 
 77 yazıldı (2026-12-27, canlı derste kalem ve kura) ve Fettah'ın onayıyla ("Canlıya al") **canlıya uygulandı** (migration 77_canli_kalem_kura). Canlı kontrol: altı işlevin gövdesi yereldekiyle aynı (md5); anon yalnız `ogr_canli_tahta`'yı çağırabilir, tablolar kapalı ve RLS açık; satır sayıları değişmedi; geri alınan denemede öğretmen çizdi ve kura çekti, öğrenci ikisini gördü, çıkan ad aynıydı, başka şubenin öğrencisi havuza girmedi, ders bitince kayıt kalmadı. Eski sayfa 77 ile de çalışır.
 
@@ -2795,7 +2797,7 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
   Sunucuya **yeni istek yoktur**: blok değişikliği eski eşleşmeyle gider; taşıt ve evcil hayvan `p_yol`'un ilk örneğine eklenen iki sayıdır (`durumYaz`, havai fişek). Havai fişek
   2,6 saniye yinelenir, alan bir kez oynatır; yoksa iki eş arasında kaybolabiliyordu.
 - **Bloklar 212-249**: tarla, üç ekin (üçer boy), fidan, ray, kablo, kol, düğme, basma levhası, düzenek lambası, VE, DEĞİL, fişek kutusu, asansör, iki tablo, kamp ateşi, çalışma masası.
-  **250-254 boş, 255 kullanılamaz** (doğal hal). Yer azaldı: yeni blok gerçekten gerekliyse eklenir. Dünya üretimi değişmedi (`polatcraft-kural.js` özetle denetler).
+  **250 ve 251 6.58.5'te kullanıldı, 252-254 boş, 255 kullanılamaz** (doğal hal). Yer azaldı: yeni blok gerçekten gerekliyse eklenir. Dünya üretimi değişmedi (`polatcraft-kural.js` özetle denetler).
 - **Tarla**: çapa toprağı tarla yapar, tohum ekilir, sulama kabı her seferinde bir boy büyütür (saat tutulmaz, sunucu işi yok). Olgun ekin sağ tıkla toplanır, başa döner. Fidan sulanınca ağaç olur.
 - **Düzenek**: kol, düğme (2,5 saniyede kapanır) ve levha kaynaktır; kablo taşır, bir basamak çıkar iner. VE ile DEĞİL girişi yandan alır, çıkışı üstünden verir; kabloları birleştirmek VEYA'dır.
   Lamba, kapı, çit kapısı, ocak ve televizyon çalışır; nota taşı çalar, fişek kutusu atar (`tetik`, herkesin ekranında). `PCKural.devre` değişen yerin çevresini hesaplar, 700 parçadan büyüğüne dokunmaz.
@@ -2851,11 +2853,28 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 - **Çanta sunucuda** (`pc_canta`): yarım dakikada bir ve çıkarken yazılır, girişte yenisi (`sv`) geçerlidir. Serbest yazı girmez (biçim denetimi), en çok 6000 karakter, başkası okuyamaz; bir yıl açılmayan ve silinen öğrencininki temizlenir.
 - **Tuşlar** (`PCTus`): 21 iş, klavye ya da fare; çakışan yer değiştirir. Seçim bu tarayıcıda (`da_pc_ayar.tus`). Ok tuşları, 1-9 ve Esc değişmez.
 - **Sayfa**: tek büyük Oyna düğmesi; başka dünya, karakter ve tuşlar açılır bölümlerde. Oyunda menü ile ayarlar ayrıldı.
-- **Orijinal oyundan kalanlar** (araştırıldı, bu pakette yok): seviye ve büyüleme, iksir, öteki boyut ve büyük canavar, sınıfça uyuyup geceyi geçirme, zırh çeşitleri, oyuncunun yayı, akan su.
+- **Orijinal oyundan kalanlar** (araştırıldı, bu pakette yok): öteki boyut ve büyük canavar, zırh çeşitleri, akan su. Yay, seviye, güçlendirme, iksir ve sınıfça uyuma 6.58.5'te geldi.
 - **Deneme**: `scripts/polatcraft-sayfasiz.js` (gerçek oyun kodu, taklit tarayıcı `polatcraft-taklit.js`: 59 denetim), `scripts/polatcraft-iki-sayfasiz.js` (iki öğrenci, yerel veritabanı: arsa, çağrı, yastık, ortak zombi, çanta),
   `scripts/polatcraft-carsi-ekran.js` (gerçek ekran, telefon boyu), `scripts/polatcraft.js` (öğretmen ve öğrenci), `scripts/polatcraft.sql` (119), `scripts/polatcraft-kural.js` (2700). Tarayıcı denemelerinde eski dünyalara `polatcraft-ortak.js` girer.
 - **Denenmedi**: eski HP, akıllı tahta, gerçek telefon ve tablet, belediye ağı, ses, kalabalık sınıfta yaratık yükü, canlı gerçek giriş.
 - Dünya kapanınca öğrenci bekleme sayfasında "Öğretmenin dünyayı kapattı" yazısını 12 saniye görür (`S.cikis`; sayfanın kendi hatası `S.hata` tazelenince silinir). Kapanışı hangi istek yakalarsa yakalasın yazı aynıdır.
+
+#### 6.58.5 Yay, seviye, güç masası, iksir ve sınıfça uyuma (78, `js/pc-guc.js`, 2026-12-27)
+
+İstek (Fettah): "minecrafta ne kadar özellik varsa ekle"; kalanlardan bu dördü için "Hazırla". **Durum: canlıda** (2026-12-28, Fettah "Canlıya al"). Çizimler, adlar ve kurallar bizimdir.
+
+- **Yay ve ok** (eşya 341, 342): basılı tutunca gerilir, bırakınca atar. Bir saniyede tam gerilir (gerçek saatle ölçülür, yavaş bilgisayarda da aynıdır). Yere düşen ok geri toplanır, iskelet de ok düşürür. Telefonda dokunmak yarım gerilmiş ok atar.
+  Oyuncuya yalnız vurmanın açık olduğu yerde, yaratığa her yerde değer. Yolda 8 numaralı olaydır (`yolYaz`), yeni istek yoktur.
+- **Seviye** (`PCKural.seviye`, `MC.xp`): maden, ekin, yaratık, balık, eşya ve iksir yapma deneyim verir; toprak ve taş vermez. Seviye n için toplam 2n(n+4). Yalnız artar, **not değildir, başkası görmez, sıralama yoktur**.
+- **Güç masası** (blok 250): her seviye bir güç puanıdır, puan ve kristalle alet güçlenir (`GUC`, `GUCLU`, en çok 3 derece): Hızlı, Bereketli, Sağlam, Keskin, Koruyan, Şanslı. Güç eşyanın türünde kalır (`MC.g`), eşya kırılsa da yenisi güçlü olur.
+- **İksir** (blok 251 kazan; eşya 343-352): şişe suya daldırılır, kazanın yanında çantanın Eşya yap sekmesinde yapılır, sağ tıkla içilir. Sekiz iksir: şifa, hız, zıplama, gece görüşü, su altı, kuvvet, tüy, gizlenme. Süre ekranda yazar; oyundan çıkınca biter, boş şişe geri gelir.
+- **Sınıfça uyuma**: gece yatağa sağ tıklanınca yatılır (yolun durum sayısında 8). O dünyadakilerin **en az yarısı** yatınca sunucu saati sabaha alır (`pc_sabah`, `pc_dunya.kayma`, herkese `ky` ile gider). Öğretmen Sınıfı yönet'teki düğmeyle geceyi tek başına bitirir.
+  Yer altı dünyasında (4) gece yoktur. Kalk düğmesi ya da yürümek uyandırır, canı yanan da uyanır. Tek başına oynayınca hemen sabah olur.
+- Yavaş bilgisayarda Boşluk iki kare arasında basılıp bırakılabilir; `ziplaT` bu kısa basışı bir sonraki kareye taşır, zıplama kaçmaz.
+- Denemelerde tek başına dünyaların tohumu sabittir (`polatcraft-ortak.js`, `TOHUM=`): rastgele tohumda deneme yeri dağa ya da doğal yapıya düşebiliyordu.
+- Fare kilidini tarayıcı geç verebilir (panoyu kapatıp hemen yenisini açınca). `kilitOlay` açık panoda ya da uyurken gelen kilidi hemen bırakır, yoksa fare kaybolur ve düğmelere basılamaz.
+- **Deneme**: `scripts/polatcraft-guc-sayfasiz.js` (46 denetim), `scripts/polatcraft-guc-ekran.js` (gerçek ekran, telefon boyu), `polatcraft-iki-sayfasiz.js` (iki öğrenci uyur), `polatcraft.sql` (133), `polatcraft-kural.js`.
+- **Denenmedi**: gerçek sınıf, eski HP, akıllı tahta, gerçek telefon, belediye ağı, ses. Kalabalık sınıfta yarısının aynı anda yatması.
 
 ### 6.59 Yağmur Ormanı: dört rollü takım, yapay zekâ seti ve rehber (`yagmur-ormani.html`, `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, 2026-12-26)
 
@@ -3166,9 +3185,10 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Dosya kuryesi (79, 6.73)**: yazıldı. Sıra: SQL 79, kuryenin yayını, Google izni (Fettah, `kurye/OKU.md`), gerçek dosyayla deneme (yükle, aç, sil, tahtada kalem), sonra `dosya_kuryesi` adresi.
+- **Dosya kuryesi (79, 6.73)**: SQL 79 ve kurye canlıda (2026-12-28), site henüz kullanmıyor. Kalan sıra: Google izni (Fettah, `kurye/OKU.md`), gerçek dosyayla deneme (yükle, aç, sil, tahtada kalem), sonra `dosya_kuryesi` adresi.
 
 - PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
+- PolatCraft yay, seviye, iksir ve uyuma paketi (78, 6.58.5): canlıda, gerçek sınıfta denenmedi.
 
 - PolatCraft (65, 6.58): canlıda. İlk iş eski HP'de ve akıllı tahtada bir sınıfla denemek. Kapı, sandık ve ev eşyası (67, 6.58.1) da
   canlıda, aynı denemede bakılır. Tarla, düzenek, taşıt ve macera (69, 6.58.2) da canlıda. Haftanın görevi (6.58.3) canlıda. Sonraki adaylar: yapı yarışması konuları, sınıfın dünyasının resmini portfolyoya kaydetme.
@@ -3254,7 +3274,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-27** · Panelden yüklenen dosyalar için Google Drive deposu ve kurye; konu kaynaklarına her türden dosya eklenebilmesi (Fettah'ın isteği; 6.73, `supabase/79_dosya_kuryesi.sql`, `kurye/`, `js/dosya.js`). Yazıldı, kapalı duruyor.
+- **2026-12-27** · Panelden yüklenen dosyalar için Google Drive deposu ve kurye; konu kaynaklarına her türden dosya eklenebilmesi (Fettah'ın isteği; 6.73, `supabase/79_dosya_kuryesi.sql`, `kurye/`, `js/dosya.js`). SQL ve kurye canlıda; site tarafı kapalı duruyor.
+- **2026-12-28** · PolatCraft'a yay ve ok, seviye ve güç masası, sekiz iksir, gece sınıfça uyuyup sabaha geçme (Fettah "Hazırla", "Canlıya al"; 6.58.5, SQL 78; canlıda).
 - **2026-12-27** · Sol menü işe göre yeniden gruplandı: tekrar eden şube listesi kalktı, Sınıflarım en üste çıktı, robot ve kod sayfaları oyunlardan ayrıldı (Fettah'ın isteği; 6.72, SQL yok).
 - **2026-12-27** · Menü düğmesi üst çubuktan sol menünün kenarına çıkıntı olarak taşındı (telefonda aynı); sol menüde "Şubelerim" başlığı şubeleri ve bütün şube işlerini toplar; Sınıflarım'daki işlemler ana sayfadaki gibi simge simge (Fettah'ın isteği; 6.10, 6.71, SQL yok).
 - **2026-12-27** · Canlı derste öğretmenin kalemle çizdikleri ve kura öğrencilerin ekranında da görünür, öğretmen kapatınca kapanır (Fettah'ın isteği; 6.47, `supabase/77_canli_kalem_kura.sql`, `js/canli.js`, `js/kalem.js`, `js/site.js`, `yerel/ders.go`; canlıda).

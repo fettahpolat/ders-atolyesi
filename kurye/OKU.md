@@ -33,5 +33,5 @@ Bağlantı bir gün koparsa aynı adresten, aynı Google hesabıyla yeniden bağ
 
 ## Yayınlama (geliştirici)
 
-`cd kurye && npx wrangler deploy`. KV deposu (`DEPO`) ilk yayında kendiliğinden açılır ve silinmez: içindeki `gizli` kaybolursa eski dosyaların
+`cd kurye && npx wrangler deploy`. KV deposu (`DEPO`, `dosya-kuryesi-depo`) silinmez: içindeki `gizli` kaybolursa eski dosyaların
 imzası tutmaz ve açılmazlar. Sıra: 79 numaralı SQL → kurye → bağlama → deneme → `kaynak/data.py` içinde `dosya_kuryesi` adresi.

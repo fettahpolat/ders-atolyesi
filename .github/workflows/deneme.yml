@@ -65,6 +65,7 @@ jobs:
           node "$DUZENEK/polatcraft-kural.js"
           node "$DUZENEK/polatcraft-gorev.js"
           node "$DUZENEK/polatcraft-sayfasiz.js"
+          node "$DUZENEK/polatcraft-guc-sayfasiz.js"
           node "$DUZENEK/polatcraft-iki-sayfasiz.js"
 
       - name: Satranç bulmacaları, her çözüm ve kayıt izni (6.44.1)
