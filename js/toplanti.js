@@ -6,7 +6,7 @@
 function initToplanti() {
   var kok = document.getElementById('tpl'), yuk = document.getElementById('tpl-yuk'), hx = daHx;
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
-  var sb, P, Z = '', DONEM = null, L = [], K = [], CANLI = null, DEFTER = null, EVSAY = 0, S = { id: '', yeni: '', karar: '', ekle: false }, MSG = null, mesgul = false, SUN = null, SIRA = Promise.resolve();
+  var sb, P, Z = '', DONEM = null, L = [], K = [], BAG = null, CANLI = null, DEFTER = null, EVSAY = 0, S = { id: '', yeni: '', karar: '', ekle: false, ac: {}, isle: false }, MSG = null, mesgul = false, SUN = null, SIRA = Promise.resolve();
   var AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
   /* ---------- Muhataplar: ne duymak ister, hangi maddeler hangi sırayla, kaç dakika */
@@ -89,7 +89,12 @@ function initToplanti() {
     var m = (e && e.message) || String(e);
     yuk.textContent = /toplanti_|schema cache/.test(m) ? 'Toplantı akışı henüz açılmadı.' : m;
   });
-  function listele() { return rpc('toplanti_listesi', { p_zumre: Z }).then(function (r) { L = r.toplantilar; K = r.kararlar; }); }
+  function listele() {
+    return Promise.all([rpc('toplanti_listesi', { p_zumre: Z }), rpc('is_kararlari').catch(function () { return null; })]).then(function (a) {
+      L = a[0].toplantilar; K = a[0].kararlar; BAG = null; // BAG: iş takibime bağlı kararlar (87); işlev yoksa null, düğmeler çıkmaz
+      if (a[1]) { BAG = {}; a[1].bagli.forEach(function (b) { BAG[b.karar_id] = b; }); }
+    });
+  }
   function veriGetir() {
     return Promise.all([
       rpc('toplanti_veri', { p_zumre: Z }),
@@ -211,22 +216,29 @@ function initToplanti() {
       var g = k.durum === 'acik' && k.son_gun && k.son_gun < bugun();
       return '<li class="' + k.durum + (g ? ' gecti' : '') + '"><b>' + hx(k.metin) + '</b><small>' + [k.sorumlu && hx(k.sorumlu), k.son_gun && gunYaz(k.son_gun) + (g ? ' (günü geçti)' : ''), k.durum === 'tamam' ? 'Yapıldı' : k.durum === 'iptal' ? 'Vazgeçildi' : 'Sürüyor'].filter(Boolean).join(' · ') + '</small></li>'; }).join('') + '</ul>' : '';
   }
+  /* Kararlar alındıkları toplantının tarihi altında, yeniden eskiye */
+  function tarihli(l, ciz) {
+    return L.map(function (t) { var x = l.filter(function (k) { return k.toplanti_id === t.id; }); return x.length ? '<h4 class="tpl-gun">' + gunYaz(t.tarih, true) + ' kararları</h4>' + ciz(x) : ''; }).join('') +
+      ciz(l.filter(function (k) { return !bul(k.toplanti_id); }));
+  }
   function kararlari(t) { return K.filter(function (k) { return k.toplanti_id === t.id; }); }
   /* Maddenin verisi (düğmesiz): sunum ve PDF */
   function icerik(m, t) {
-    if (m.k === 'karar') return kararListe(t.durum === 'yapildi' && t.veri && t.veri.karar ? t.veri.karar : oncekiKararlar(t)) || bos('Önceki toplantıdan karar yok.');
+    if (m.k === 'karar') return tarihli(t.durum === 'yapildi' && t.veri && t.veri.karar ? t.veri.karar : oncekiKararlar(t), kararListe) || bos('Önceki toplantıdan karar yok.');
     if (m.k === 'kapanis') return kararListe(kararlari(t)) || bos('Bu toplantıda henüz karar yazılmadı.');
     var d = MADDE[m.k]; return d && d.ciz ? d.ciz(veri(t), t) : '';
   }
   /* Sunum ve PDF: söylenecek bir şeyi olmayan madde (yazılmamış ihtiyaç, kararı olmayan karar) gösterilmez */
   function gosterilen(t, yeniKarar) {
-    return acikMadde(t).filter(function (m) {
+    var l = acikMadde(t); if (kararlari(t).length && !kararYeri(t)) l = l.concat([{ k: 'kapanis', ad: 'Alınan kararlar', dk: 5 }]);
+    return l.filter(function (m) {
       if (m.not) return true;
       if (m.k === 'karar') return !!(t.durum === 'yapildi' && t.veri && t.veri.karar ? t.veri.karar : oncekiKararlar(t)).length;
       if (m.k === 'kapanis') return yeniKarar || kararlari(t).length > 0;
       return !!(MADDE[m.k] && MADDE[m.k].ciz);
     });
   }
+  function kararYeri(t) { return acikMadde(t).some(function (m) { return m.k === 'kapanis'; }); }
   function notu(m) { return m.not ? '<div class="tpl-notum">' + hx(m.not).replace(/\n/g, '<br>') + '</div>' : ''; }
 
   /* ---------- Ana ekran */
@@ -248,7 +260,7 @@ function initToplanti() {
     return l;
   }
   function ana() {
-    var E = eksikler(), acik = acikKararlar(), b = bugun();
+    var E = eksikler(), b = bugun();
     var h = '<section class="pkart"><h1>Toplantı akışı</h1><p class="note">Kiminle görüşeceğini seç. Gündem o kişinin sorumluluğuna göre gelir, sayılar siteden kendiliğinden dolar. Sen notunu eklersin; sunum olarak açar ya da PDF alırsın.</p><div class="tpl-kime">' +
       Object.keys(KIME).map(function (k) {
         var x = KIME[k], haz = L.filter(function (t) { return t.kime === k && t.durum === 'hazirlik'; }), son = L.find(function (t) { return t.kime === k && t.durum === 'yapildi'; }), n = acikKararlar(k).length;
@@ -258,24 +270,36 @@ function initToplanti() {
       }).join('') + '</div></section>';
     h += '<section class="pkart"><h2>Toplantıdan önce tamamla' + (E.length ? ' <span class="rozet">' + E.length + '</span>' : '') + '</h2>' + (E.length ? '<p class="note">Bunlar eksik kalırsa toplantıda söyleyeceğin sayılar da eksik olur.</p><ul class="tpl-eksik">' + E.map(function (x) {
       return '<li><span>' + x[0] + '</span><a class="btn" href="' + x[1] + '">' + x[2] + '</a></li>'; }).join('') + '</ul>' : '<p class="pbos">Eksik yok, toplantıya hazırsın.</p>') + '</section>';
-    h += '<section class="pkart"><h2>Açık kararlar' + (acik.length ? ' <span class="rozet">' + acik.length + '</span>' : '') + '</h2>' + (acik.length ? kararTakip(acik, true) : '<p class="pbos">Takip edilecek açık karar yok. Toplantıda yazdığın kararlar yapılana kadar burada durur.</p>') + '</section>';
-    if (L.length) h += '<section class="pkart"><h2>Toplantılar</h2><ul class="tpl-gecmis">' + L.map(function (t) {
-      var n = kararlari(t).length;
-      return '<li><button type="button" data-is="ac" data-id="' + t.id + '"><b>' + KIME[t.kime].ad + '</b><span>' + gunYaz(t.tarih, true) + (n ? ' · ' + n + ' karar' : '') + '</span><span class="rozet' + (t.durum === 'yapildi' ? ' ok' : '') + '">' + (t.durum === 'yapildi' ? 'Yapıldı' : 'Hazırlanıyor') + '</span></button></li>'; }).join('') + '</ul></section>';
+    h += '<section class="pkart"><h2>Toplantılar ve kararları</h2>' + (L.length ? '<p class="note">Her karar alındığı toplantının altında durur. Soldaki kutu “yapıldı” demektir.</p>' + L.map(toplantiKart).join('') : '<p class="pbos">Henüz toplantı yok. Toplantıda yazdığın kararlar burada, o günün altında durur.</p>') + '</section>';
     return h;
   }
   /* Kararın takip satırı: yapıldı işaretle, düzenle */
-  function kararTakip(l, kimle) {
-    return '<ul class="tpl-kt">' + l.map(function (k) {
+  function kararTakip(l) {
+    return !l.length ? '' : '<ul class="tpl-kt">' + l.map(function (k) {
       if (S.karar === k.id) return '<li>' + kararForm(k) + '</li>';
-      var t = bul(k.toplanti_id), g = k.durum === 'acik' && k.son_gun && k.son_gun < bugun();
+      var is = BAG && BAG[k.id], g = k.durum === 'acik' && k.son_gun && k.son_gun < bugun();
       return '<li class="' + k.durum + (g ? ' gecti' : '') + '"><label><input type="checkbox" data-tamam="' + k.id + '"' + (k.durum === 'tamam' ? ' checked' : '') + '><span><b>' + hx(k.metin) + '</b><small>' +
-        [kimle && KIME[t.kime].ad + ', ' + gunYaz(t.tarih), k.sorumlu && hx(k.sorumlu), k.son_gun && 'son gün ' + gunYaz(k.son_gun) + (g ? ' (geçti)' : ''), k.durum === 'iptal' && 'vazgeçildi'].filter(Boolean).join(' · ') + '</small></span></label>' +
-        dugme('karar-duzenle', 'Düzenle', 'data-id="' + k.id + '" aria-label="' + hx(k.metin) + ' kararını düzenle"') + '</li>'; }).join('') + '</ul>';
+        [k.sorumlu && hx(k.sorumlu), k.son_gun && 'son gün ' + gunYaz(k.son_gun) + (g ? ' (geçti)' : ''), k.durum === 'iptal' && 'vazgeçildi'].filter(Boolean).join(' · ') + '</small></span></label><span class="tpl-kd">' +
+        (is ? (k.durum === 'acik' ? '<a class="tpl-is" href="isler.html?sekme=kendi&amp;is=' + is.is_id + '">İş takibinde' + (is.durum === 'suruyor' ? ', sürüyor' : '') + '</a>' : '') : BAG && k.durum === 'acik' ? dugme('karar-is', 'İş takibine ekle', 'data-id="' + k.id + '" aria-label="' + hx(k.metin) + ' kararını iş takibine ekle"') : '') +
+        dugme('karar-duzenle', 'Düzenle', 'data-id="' + k.id + '" aria-label="' + hx(k.metin) + ' kararını düzenle"') + '</span></li>'; }).join('') + '</ul>';
+  }
+  function eklenecek(t) { return BAG ? kararlari(t).filter(function (k) { return k.durum === 'acik' && !BAG[k.id]; }) : []; }
+  function hepsiDugme(t) { var n = eklenecek(t).length; return n > 1 ? dugme('karar-hepsi', n + ' kararı iş takibine ekle', 'data-id="' + t.id + '"') : ''; }
+  /* Toplantının kendi kararları: açıklar üstte, bitenler kapalı durur */
+  function kararBolum(t) {
+    var l = kararlari(t), a = l.filter(function (k) { return k.durum === 'acik'; }), b = l.filter(function (k) { return k.durum !== 'acik'; });
+    return kararTakip(a) + (b.length ? '<details class="tpl-biten" data-ac="b' + t.id + '"' + (S.ac['b' + t.id] ? ' open' : '') + '><summary>Kapanan ' + b.length + ' karar</summary>' + kararTakip(b) + '</details>' : '');
+  }
+  function toplantiKarar(t) { return (hepsiDugme(t) ? '<div class="tpl-dug">' + hepsiDugme(t) + '</div>' : '') + kararBolum(t) + kararForm(); }
+  function toplantiKart(t, i) {
+    var l = kararlari(t), n = l.filter(function (k) { return k.durum === 'acik'; }).length, id = 't' + t.id, acik = S.ac[id] == null ? i === 0 : S.ac[id];
+    return '<details class="tpl-top" data-ac="' + id + '"' + (acik ? ' open' : '') + '><summary><b>' + gunYaz(t.tarih, true) + '</b><span>' + KIME[t.kime].ad + '</span><span>' + (l.length ? n ? n + ' açık karar' : 'Bütün kararlar kapandı' : 'Karar yok') + '</span><span class="rozet' + (t.durum === 'yapildi' ? ' ok' : '') + '">' + (t.durum === 'yapildi' ? 'Yapıldı' : 'Hazırlanıyor') + '</span></summary>' +
+      '<div class="tpl-dug">' + dugme('ac', 'Toplantıyı aç', 'data-id="' + t.id + '"') + hepsiDugme(t) + '</div>' + (l.length ? kararBolum(t) : '<p class="pbos">Bu toplantıya karar yazılmadı.</p>') + '</details>';
   }
   function kararForm(k) {
     k = k || {};
     return '<form data-form="karar" data-id="' + (k.id || '') + '" class="tpl-kf"><label class="tam">Karar<input type="text" name="metin" required maxlength="300" value="' + hx(k.metin || '') + '" placeholder="Ne yapılacak?"></label><label>Sorumlu<input type="text" name="sorumlu" maxlength="80" value="' + hx(k.sorumlu || '') + '" placeholder="Kim yapacak?"></label><label>Son gün<input type="date" name="son_gun" value="' + (k.son_gun || '') + '"></label>' +
+      (!k.id && BAG ? '<label class="tpl-tik"><input type="checkbox" name="isle"' + (S.isle ? ' checked' : '') + '> İş takibime de ekle</label>' : '') +
       '<div class="tpl-dug"><button class="btn primary" type="submit">' + (k.id ? 'Kaydet' : 'Kararı ekle') + '</button>' + (k.id ? dugme('karar-vaz', 'Vazgeç') + (k.durum === 'iptal' ? '' : dugme('karar-iptal', 'Karardan vazgeçildi', 'data-id="' + k.id + '"')) + dugme('karar-sil', 'Sil', 'data-id="' + k.id + '"', 'btn tpl-sil') : '') + '</div></form>';
   }
 
@@ -295,8 +319,8 @@ function initToplanti() {
       h += '<li class="pkart" data-m="' + i + '"><div class="tpl-mb"><span class="tpl-no">' + n + '</span><h2>' + ad + '</h2>' + (kap ? '<span class="tpl-dk">' + m.dk + ' dk</span>' :
         '<label class="tpl-dk"><input type="number" min="1" max="120" data-dk="' + i + '" value="' + m.dk + '" aria-label="' + ad + ' süresi, dakika"> dk</label><span class="tpl-tas">' + dugme('yukari', '↑', ek + 'yukarı taşı"' + (n === 1 ? ' disabled' : '')) + dugme('asagi', '↓', ek + 'aşağı taşı"' + (n === acikMadde(t).length ? ' disabled' : '')) + dugme('cikar', 'Çıkar', ek + 'gündemden çıkar"') + '</span>') + '</div>' +
         (soyle(m, t.kime) ? '<p class="tpl-soyle">' + soyle(m, t.kime) + '</p>' : '');
-      if (m.k === 'karar') { var ok = kap && t.veri && t.veri.karar; var kl = ok ? t.veri.karar : oncekiKararlar(t); h += ok ? icerik(m, t) : kl.length ? kararTakip(kl) : bos('Önceki toplantıdan karar yok.'); }
-      else if (m.k === 'kapanis') h += (kararlari(t).length ? kararTakip(kararlari(t)) : '') + kararForm();
+      if (m.k === 'karar') { var ok = kap && t.veri && t.veri.karar; var kl = ok ? t.veri.karar : oncekiKararlar(t); h += ok ? icerik(m, t) : kl.length ? tarihli(kl, kararTakip) : bos('Önceki toplantıdan karar yok.'); }
+      else if (m.k === 'kapanis') h += toplantiKarar(t);
       else h += '<div class="tpl-veri">' + icerik(m, t) + '</div>';
       if (kap) h += notu(m);
       else if (m.k !== 'kapanis') h += '<label class="tpl-n">Notum<textarea data-not="' + i + '" rows="2" maxlength="2000" placeholder="' + hx(d.yaz ? d.yaz + '. Boş kalırsa sunumda çıkmaz.' : 'Söylemek istediğini yaz; sunumda ve PDF’te görünür') + '">' + hx(m.not || '') + '</textarea></label>';
@@ -304,6 +328,7 @@ function initToplanti() {
       h += '</li>';
     });
     h += '</ol>';
+    if (!kararYeri(t)) h += '<section class="pkart"><h2>Bu toplantının kararları</h2>' + toplantiKarar(t) + '</section>';
     if (!kap) h += '<section class="pkart"><h2>Gündeme madde ekle</h2><div class="tpl-ekle">' + kapali.map(function (m) { return dugme('geri-al', '+ ' + hx(maddeAd(m)), 'data-i="' + l.indexOf(m) + '"'); }).join('') + yok.map(function (k) { return dugme('madde', '+ ' + MADDE[k].ad, 'data-k="' + k + '"'); }).join('') +
       '</div><form data-form="ozel" class="tpl-ozel"><label>Kendi maddeni yaz<input type="text" name="ad" maxlength="80" required placeholder="Örneğin: Yıl sonu sergisi"></label><button class="btn" type="submit">Ekle</button></form><p class="tpl-not">Bu toplantıda yaptığın sıra, süre ve madde seçimi, aynı kişiyle bir sonraki toplantıya aynen gelir.</p></section>';
     return h;
@@ -344,10 +369,12 @@ function initToplanti() {
       t.maddeler.splice(sonYer(t), 0, { k: 'ozel', ad: f.ad.value.trim(), dk: 5 }); maddeKaydet(t); ciz();
     } else if (f.dataset.form === 'karar') {
       var id = f.dataset.id || null, eski = id && K.find(function (k) { return k.id === id; });
-      calis(function () { return rpc('toplanti_karar_kaydet', { p_id: id, p_toplanti: id ? null : t.id, p_metin: f.metin.value, p_sorumlu: f.sorumlu.value, p_son_gun: f.son_gun.value || null, p_durum: eski ? eski.durum : 'acik' }); }, '', function () { S.karar = ''; })
+      if (f.isle) S.isle = f.isle.checked;
+      calis(function () { return rpc('toplanti_karar_kaydet', { p_id: id, p_toplanti: id ? null : t.id, p_metin: f.metin.value, p_sorumlu: f.sorumlu.value, p_son_gun: f.son_gun.value || null, p_durum: eski ? eski.durum : 'acik' }).then(function (y) { return !id && f.isle && S.isle ? rpc('is_karar_ekle', { p_kararlar: [y] }) : y; }); }, '', function () { S.karar = ''; })
         .then(function (ok) { if (ok && !id) { var y = kok.querySelector('form[data-form="karar"][data-id=""] [name=metin]'); if (y) y.focus(); } });
     }
   });
+  kok.addEventListener('toggle', function (e) { if (e.target.dataset.ac) S.ac[e.target.dataset.ac] = e.target.open; }, true);
   /* Yeni madde "Yeni kararlar"dan önce gelir */
   function sonYer(t) { var i = t.maddeler.findIndex(function (m) { return m.k === 'kapanis' && m.ac !== false; }); return i < 0 ? t.maddeler.length : i; }
   function kararDurum(id, d) { var k = K.find(function (x) { return x.id === id; }); return calis(function () { return rpc('toplanti_karar_kaydet', { p_id: id, p_toplanti: null, p_metin: k.metin, p_sorumlu: k.sorumlu, p_son_gun: k.son_gun, p_durum: d }); }, '', function () { S.karar = ''; }); }
@@ -390,6 +417,10 @@ function initToplanti() {
       var x = is === 'madde' ? { k: b.dataset.k, dk: 5 } : t.maddeler.splice(i, 1)[0]; delete x.ac;
       t.maddeler.splice(x.k === 'kapanis' ? t.maddeler.length : x.k === 'karar' ? 0 : sonYer(t), 0, x); maddeKaydet(t); ciz();
     } else if (is === 'karar-duzenle') { S.karar = b.dataset.id; ciz(); }
+    else if (is === 'karar-is' || is === 'karar-hepsi') {
+      var kl = is === 'karar-is' ? [b.dataset.id] : eklenecek(bul(b.dataset.id)).map(function (k) { return k.id; });
+      calis(function () { return rpc('is_karar_ekle', { p_kararlar: kl }); }, kl.length > 1 ? kl.length + ' karar iş takibine eklendi. Kiminle yapacağını orada seçebilirsin.' : 'Karar iş takibine eklendi.');
+    }
     else if (is === 'karar-vaz') { S.karar = ''; ciz(); }
     else if (is === 'karar-iptal') kararDurum(b.dataset.id, 'iptal');
     else if (is === 'karar-sil') { if (confirm('Karar silinsin mi? Yapılmayacaksa “Karardan vazgeçildi” demek kaydını korur.')) calis(function () { return rpc('toplanti_karar_sil', { p_id: b.dataset.id }); }, 'Karar silindi.', function () { S.karar = ''; }); }

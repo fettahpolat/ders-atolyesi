@@ -2568,13 +2568,12 @@ a.yr-kart{text-decoration:none}
 :is(.tpl-yeni,.tpl-kf,.tpl-bilgi,.tpl-ozel) input,.tpl-n textarea{width:100%;min-width:0;min-height:44px;padding:8px 10px;font:inherit;font-size:16px;font-weight:400;border:1px solid var(--line2);border-radius:6px;background:#fff;color:inherit}
 .tpl-n{margin-top:14px}.tpl-n textarea{resize:vertical}
 .tpl-dug{display:flex;flex-wrap:wrap;gap:8px}.tpl-dug .btn,.tpl-ekle .btn,.tpl-ozel .btn{min-height:44px}.tpl-sil{color:#991b1b}
-.tpl-eksik,.tpl-kt,.tpl-gecmis,.tpl-kl{list-style:none;margin:10px 0 0;padding:0}
+.tpl-eksik,.tpl-kt,.tpl-kl{list-style:none;margin:10px 0 0;padding:0}
 .tpl-eksik li,.tpl-kt li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
 .tpl-eksik li:first-child,.tpl-kt li:first-child{border-top:0}.tpl-eksik span{min-width:0}.tpl-eksik .btn,.tpl-kt .btn{flex:none}.tpl-kt li>form{flex:1;min-width:0;margin:0}
 .tpl-kt label{display:flex;gap:12px;align-items:flex-start;flex:1;min-width:0;min-height:44px;cursor:pointer}.tpl-kt input[type=checkbox]{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--marka)}
 .tpl-kt b,.tpl-kl b{font-weight:600;overflow-wrap:anywhere}.tpl-kt small,.tpl-kl small{display:block;color:var(--mut);font-size:14px}.tpl-kt .tamam b{text-decoration:line-through;color:var(--mut)}.tpl-kt .gecti small,.tpl-kl .gecti small{color:#991b1b}
 .tpl-kl li{padding:8px 0;border-top:1px solid var(--line)}.tpl-kl li:first-child{border-top:0}
-.tpl-gecmis button{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;width:100%;min-height:48px;padding:8px 10px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.tpl-gecmis button:hover{background:var(--acs)}.tpl-gecmis .rozet{margin-left:auto}
 .tpl-sure{margin:14px 0 0}#tpl-durum{color:var(--mut);margin-left:8px;font-size:14.5px}#tpl-durum.hata{color:#991b1b}
 .tpl-akis{list-style:none;margin:0;padding:0}.tpl-mb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.tpl-mb h2{flex:1 1 200px;margin:0;min-width:0}
 .tpl-no{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--marka);color:#fff;font-weight:700}
@@ -2849,6 +2848,14 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
 .itk-kisi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:2px 14px;max-height:280px;overflow:auto;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .itk-kisi legend{font-size:14.5px;font-weight:600}.itk-kisi small{display:block;color:var(--mut);font-weight:400}
 @media(max-width:640px){.itk-oge{padding:12px}.itk-sek{display:grid;grid-template-columns:1fr 1fr}.itk-sek button{padding:8px 6px}.itk-sek button:only-child{grid-column:1/-1}.itk-tar{display:grid}}
+/* Toplantı kararı iş takibinde, kiminle seçimi (6.79) */
+.itk-kmn,.itk-suz label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14.5px;font-weight:600}.itk-kmn{margin:4px 0}.itk-suz{margin-top:12px}
+.itk-kmn select,.itk-suz select{flex:0 1 300px;min-width:0;min-height:44px;padding:7px 10px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.itk-form .itk-kar{grid-template-columns:minmax(0,1fr);max-height:420px}.itk-kar .hep{border-bottom:1px solid var(--line)}.itk-form .itk-kar label{font-weight:400}.itk-form [hidden]{display:none}
+.tpl-top{border-top:1px solid var(--line)}.tpl-top>summary,.tpl-biten>summary{min-height:48px;cursor:pointer;padding:12px 4px}.tpl-top>summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}.tpl-top>summary::before{content:"";flex:none;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg)}.tpl-top[open]>summary::before{transform:rotate(45deg)}.tpl-top>summary::-webkit-details-marker{display:none}
+.tpl-top>summary b{font-size:17px}.tpl-top>summary .rozet{margin-left:auto}.tpl-top[open]{padding-bottom:14px}.tpl-top .tpl-dug{margin:0 0 4px}.tpl-gun{margin:14px 0 0;font-size:15.5px}
+.tpl-kd{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px}.tpl-is{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:14.5px}.tpl-kf .tpl-tik{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.tpl-kf .tpl-tik input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--marka)}
+@media(max-width:640px){.tpl-kt li{flex-wrap:wrap}.tpl-kt li>label{flex-basis:100%}.tpl-kd{width:100%;justify-content:flex-start;padding-left:34px}}
 /* Zümre takibi (6.78): itk- bileşenleri, burada yalnız farkı */
 .zt-ust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:4px 0 14px}.zt-ust p{margin:0}.zt-ust label{display:flex;align-items:center;gap:10px;font-weight:600}
 .zt-ust select{min-height:44px;padding:8px 10px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
