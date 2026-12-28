@@ -33,6 +33,10 @@ module.exports = async ({ ac, git }) => {
     try { await require('./polatcraft-carsi-ekran.js')({ p: k, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft çarşı yarım kaldı: ' + e.message.split('\n')[0]); }
     await k.context().close();
+    const u = await ac(0, null, { width: 1000, height: 640 }); u.on('pageerror', e => kusur.push('polatcraft güç | sayfa hatası: ' + e.message)); // yay, seviye, güç masası, iksir, uyuma
+    try { await require('./polatcraft-guc-ekran.js')({ p: u, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
+    catch (e) { kusur.push('polatcraft güç yarım kaldı: ' + e.message.split('\n')[0]); }
+    await u.context().close();
     // girişli öğrenci: haftanın konusu kendiliğinden gelir, sayfada yazar, dünyaya girince görev en üstte açılır (6.58.3)
     const h = await ac(1, null, { width: 1000, height: 640 }); h.on('pageerror', e => kusur.push('polatcraft hafta | sayfa hatası: ' + e.message));
     try {
