@@ -2,7 +2,7 @@
    Scratch benzeri, siteye gömülü kendi blok kodlama uygulamamız (blok.html).
    - Blok düzenleyici: Blockly 12 (js/blockly/, Apache-2.0, depoda; dış servise bağlı değil).
    - Bloklar, çalıştırıcı, sahne, kuklalar, sesler ve kayıt bu dosyada yazıldı.
-   - Proje biçimi: JSON (.blok). Tarayıcıda kendiliğinden saklanır (localStorage "da_blok_<k>").
+   - Proje biçimi: JSON (.blok). Kendiliğinden saklanır (js/ilerleme.js, "da_blok_<k>").
    - Üst sayfa aynı kökenden window.BlokAtolye ile projeyi alır/verir (portfolyo kaydı, devam et). */
 (function () {
   'use strict';
@@ -1158,7 +1158,7 @@
     E.degisti();
   };
 
-  /* Değişince tarayıcıya kendiliğinden saklanır (sayfa yenilense de iş kaybolmaz). */
+  /* Değişince kendiliğinden saklanır (6.77). */
   var ANAHTAR = 'da_blok_' + ((location.search.match(/[?&]k=([A-Za-z0-9_-]{1,60})/) || [])[1] || 'genel');
   var saklaZaman = null;
   E.degisti = function () {
@@ -1168,7 +1168,7 @@
   E.sakla = function () {
     if (OYNAT) return;   // oynatıcı (proje sayfası) tarayıcıya yazmaz
     E.kaydet();
-    try { localStorage.setItem(ANAHTAR, JSON.stringify(temizProje())); durum(''); }
+    try { daKayit.setItem(ANAHTAR, JSON.stringify(temizProje())); durum(''); }
     catch (e) { durum('Proje bu tarayıcıya sığmadı; Bilgisayara Kaydet ile dosya olarak sakla.'); }
   };
   /* Çalışma anı alanlarını (kopya, balon, etki) dışarıda bırakan proje kopyası. */
@@ -1736,7 +1736,7 @@
     tanimla();
     var p = null;
     if (OYNAT) document.body.classList.add('oynat');
-    try { var s = OYNAT ? null : localStorage.getItem(ANAHTAR); if (s) p = projeDuzelt(JSON.parse(s)); } catch (e) { p = null; }
+    try { var s = OYNAT ? null : daKayit.getItem(ANAHTAR); if (s) p = projeDuzelt(JSON.parse(s)); } catch (e) { p = null; }
     proje = p || yeniProje();
     E.ws = Blockly.inject('ba-blockly', {
       toolbox: aracKutusu(false), renderer: 'zelos', theme: tema(), media: 'js/blockly/media/', sounds: true,
@@ -1797,5 +1797,6 @@
     anahtar: ANAHTAR,
     _R: R, _derle: function (st) { sayac = 0; return govde({ block: st }); }
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baslat); else baslat();
+  function ac() { daIlerleme([ANAHTAR], baslat); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ac); else ac();
 })();

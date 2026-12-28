@@ -1,6 +1,6 @@
 /* Ders Atölyesi · Kod Tuvali ekranı (kod-tuvali.html; js/tuval-motor.js, js/tuval-proje.js, js/orman-dil.js yalnız yaz(), css/tuval.css, docs/MIMARI.md 6.62; haftanın görevi js/tuval-hafta.js, js/hafta-konu.js, js/hafta-dizin.js, 6.64)
    - Masaya sanal araba, motor, renk sensörü ve kumanda konur; blok program onları çalıştırır. Set gerekmez, Bluetooth kullanılmaz.
-   - Her şey tarayıcıda çalışır, veri gönderilmez. Kayıt localStorage.da_tuval ve indirilen dosyadır.
+   - Her şey tarayıcıda çalışır. Kayıt: girişli kişide hesabı, girişsizde bu bilgisayar (js/ilerleme.js, da_tuval) ve indirilen dosya.
    - Çizimler, adlar ve projeler bizimdir. Resmî uygulamanın görünümü, simgesi, logosu ya da ders metni eklenmez (6.56 hak sınırı). */
 function initTuval() {
   'use strict';
@@ -80,8 +80,8 @@ function initTuval() {
   function kayitDuzelt(k) { k = k && typeof k === 'object' ? k : {}; var p = (Array.isArray(k.p) ? k.p : []).slice(0, EN_COK).map(progDuzelt).filter(Boolean), ok = {}; if (!p.length) p = [projeProg(PR[0])]; Object.keys(PRJ).forEach(function (q) { if (k.ok && k.ok[q]) ok[q] = 1; }); return { haf: haftaDuzelt(k.haf), p: p, sec: Math.min(Math.max(0, k.sec | 0), p.length - 1), gor: k.gor === 'simge' || k.gor === 'metin' ? k.gor : 'kelime', ses: k.ses !== false, ok: ok }; }
   function haftaDuzelt(h) { var d = h && DA_HAFTA.filter(function (x) { return x.kod === h.d; })[0]; return d && d.h[h.no - 1] ? { d: d.kod, no: +h.no } : null; }
   function projeProg(q, coz) { var y = coz || !q.on ? q.b() : q.on(); return { ad: (coz ? q.ad + ' çözümü' : q.ad).slice(0, 30), b: R.kayit(coz || q.on ? y : [[y[0][0]]]), par: q.par.slice(), yer: M.yerDuzelt(q.yer), prj: q.kod }; }
-  var S; try { S = kayitDuzelt(JSON.parse(localStorage.getItem(ANAHTAR) || 'null')); } catch (e) { S = kayitDuzelt(null); }
-  function sakla() { try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} } function sakGec() { clearTimeout(G.sakT); G.sakT = setTimeout(sakla, 400); }
+  var S; try { S = kayitDuzelt(JSON.parse(daKayit.getItem(ANAHTAR) || 'null')); } catch (e) { S = kayitDuzelt(null); }
+  function sakla() { try { daKayit.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} } function sakGec() { clearTimeout(G.sakT); G.sakT = setTimeout(sakla, 400); }
   var G = { sek: 'tuval', W: null, K: null, cikti: [], adim: {}, ped: {}, tus: {}, tut: null, son: 0, bir: 0, vur: [] };
   function P() { return S.p[S.sec]; }
   function kur() { G.basT = null; G.W = M.dunya(P().par, P().yer); if (G.ped.l || G.ped.r) kumVer(); }
@@ -101,7 +101,7 @@ function initTuval() {
     $('prog').innerHTML = '<label class="tv-sc">Tuval<select id="tv-sec">' + S.p.map(function (q, i) { return '<option value="' + i + '"' + (i === S.sec ? ' selected' : '') + '>' + hx(q.ad) + '</option>'; }).join('') + '</select></label>' + btn('yeni', 'Boş tuval', 'arti');
     $('gorbar').innerHTML = '<label class="tv-ad">Adı<input type="text" id="tv-adi" maxlength="30" value="' + hx(p.ad) + '"></label><span class="tv-uc" role="group" aria-label="Görünüm">' + [['simge', 'Simge'], ['kelime', 'Kelime'], ['metin', 'Python']].map(function (g) { return '<button type="button" data-gor="' + g[0] + '"' + (g[0] === gor ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + g[1] + '</button>'; }).join('') + '</span>';
     $('blok').hidden = gor === 'metin'; $('metin').hidden = gor !== 'metin'; if (gor === 'metin') metinCiz();
-    $('dosya').innerHTML = btn('indir', 'Dosya olarak indir', 'indir') + btn('dosyaac', 'Dosyadan aç', 'yukle') + btn('tasi', 'Gerçek sete taşı', 'robot') + (S.p.length > 1 ? btn('sil', 'Tuvali sil') : '') + '<p class="note">Tuvallerin bu tarayıcıda saklanır. Başka bilgisayarda açmak için dosya olarak indir.</p>'; }
+    $('dosya').innerHTML = btn('indir', 'Dosya olarak indir', 'indir') + btn('dosyaac', 'Dosyadan aç', 'yukle') + btn('tasi', 'Gerçek sete taşı', 'robot') + (S.p.length > 1 ? btn('sil', 'Tuvali sil') : '') + '<p class="note">Tuvallerin kendiliğinden saklanır: giriş yaptıysan hesabında, yapmadıysan bu bilgisayarda. İstersen dosya olarak da indir.</p>'; }
   function metinCiz() { var pr = R.oku(P().b); $('metin').textContent = pr.length ? R.python(pr, D.yaz) : 'Tuvalde olay bloğu yok.'; }
   var ws = null, yuklu = false;
   function wsAc() { simge = S.gor === 'simge'; if (ws) ws.dispose(); $('blok').innerHTML = '';

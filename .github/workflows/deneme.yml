@@ -225,6 +225,9 @@ jobs:
       - name: Veli kodu, izin formu ve izinlerin etkisi
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/veli-ekran.js"
 
+      - name: Oyun ilerlemesi hesaba yazılıyor mu (6.77)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/ilerleme.js"
+
       - name: Öğretmenin eklediği dosya öğrencide açılıyor mu
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/kurye-ekran.js"
 
