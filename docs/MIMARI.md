@@ -3251,8 +3251,18 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Öğrenci dosyaları Drive'da şifreli (80, 6.73.1)**: SQL, kurye ve site canlıda. Kalan: Fettah yedek anahtarı saklar, panelden başlatır; ilk dosyalar gerçek Drive'da birlikte denenir. Veli onay metninde Google Drive'ın geçip geçmediğine Fettah bakacak.
-- **Veli sayfası (81, 6.74)**: hazır, canlıda değil. Kalan: kurumun KVKK sorumlusu dört boş yeri ve metni onaylar, yurt dışına aktarımın dayanağını sağlar; sonra SQL 81, kurye, site, yayın. **O zamana kadar 80'in taşıması başlatılmaz.**
+- **Yarışma daveti veliye de gitsin (Fettah'ın isteği, 2026-12-28; başlanmadı)**: öğrenci yarışmaya davet edilince velisine e-posta ve WhatsApp mesajı da gönderilsin,
+  gönderilen davetlerin kaydı tutulsun, kabul etti ya da etmedi görünsün.
+  - Hazır olan: `yarisma_davetleri` (72, 6.66) davet edeni, durumu ve yanıt zamanını tutar; öğrenci sitede yanıtlar. Sitedeki öğrencide veli telefonu alanı da vardır (`veli_telefon`).
+    Eksik olan: veli e-postası, veliye gönderim ve gönderim kaydı.
+  - Kayıtta olacaklar: kime, hangi yolla (e-posta, WhatsApp), ne zaman, kim gönderdi; gitti mi; velinin yanıtı ve zamanı; yanıt gelmediyse yeniden gönder.
+  - Karar bekleyen: WhatsApp hazır mesajı açıp öğretmen mi göndersin (ücretsiz) yoksa kendiliğinden mi gitsin (WhatsApp Business hesabı ve ücret ister); e-posta hangi hizmetten
+    gitsin; veli yanıtı tek kullanımlık bağlantıdan mı versin.
+  - Önce: veli telefonu ve e-postasının tutulması ve bu hizmetlere verilmesi bilgilendirme metnine eklenir (6.74), kurumun dayanağı sorulur. Bugünkü kural "site dışarıdaki
+    öğrenciye hiçbir şey göndermez" (6.66) o zaman değişir.
+
+- **Öğrenci dosyaları Drive'da şifreli (80, 6.73.1)**: SQL, kurye ve site canlıda. Taşıma 2026-12-28'de başladı. Kalan: taşınan bir proje siteden indirilip denenir. Veli onay metninde Google Drive'ın geçip geçmediğine Fettah bakacak.
+- **Veli sayfası (81, 6.74)**: hazır, canlıda değil. Kalan: kurumun KVKK sorumlusu dört boş yeri ve metni onaylar, yurt dışına aktarımın dayanağını sağlar; sonra SQL 81, kurye, site, yayın. 80'in taşımasını Fettah 2026-12-28'de başlattı; 81 canlıya alınana kadar taşıma veli iznine bakmaz.
 
 - PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
 - PolatCraft yay, seviye, iksir ve uyuma paketi (78, 6.58.5): canlıda, gerçek sınıfta denenmedi.
