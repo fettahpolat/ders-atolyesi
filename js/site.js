@@ -1485,6 +1485,16 @@ function daAcikDosya(kova, ad) {
   if (!ad || !window.DA_AYAR) return '';
   return (daKurye() ? daKurye() + '/a/' : DA_AYAR.url.replace(/\/$/, '') + '/storage/v1/object/public/') + kova + '/' + encodeURIComponent(ad);
 }
+/* Öğrenci dosyasını veren işlev (80). Dosya Drive'a taşındıysa içeriği kuryeden getirir; yanıtın biçimi değişmez. */
+function daGizliRpc(sb, ad, p) {
+  return Promise.resolve(sb.rpc(ad, p)).then(function (r) {
+    var d = r.data;
+    if (r.error || !d || !d.kurye || d.icerik_b64 || d.b64) return r;
+    return daDosya().then(function (x) { return x.gizli(sb, ad, p); }).then(function (t) {
+      d['b64' in d ? 'b64' : 'icerik_b64'] = t; return r;
+    }, function (e) { return { data: null, error: e }; });
+  });
+}
 function daDosya() {
   if (!DA._dosya) DA._dosya = new Promise(function (ok, no) {
     /* ?v= eki site.js'ten alınır; build.py bu eki js/dosya.js'ten de hesaplar */

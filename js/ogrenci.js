@@ -175,14 +175,14 @@
     S.gorunum = (typeof daGorunum === 'function' && daGorunum()) ? daGorunum().id : '';
     var GOR_YAZMA = /^ogr_(giris|cikis|proje_kaydet|proje_sil|mesaj_gonder|hesap_kaydet|sube_dogrula|kurumlar|odev_teslim|istek_gonder|klavye_kaydet|arkadas_mesaj_gonder|arkadas_mesajlar|ortak_iste|ortak_vazgec|silme_iste|silme_vazgec|pin_degistir|foto_kaydet|arkadas_ses_gonder|arkadas_ses|arkadas_sikayet|arama_baslat|arama_bak|arama_cevapla|arama_bitir)$/;
     function rpc(ad, args) {
-      if (!S.gorunum) return sb.rpc(ad, args);
+      if (!S.gorunum) return /^ogr_(proje_indir|mesaj_dosya|arkadas_ses)$/.test(ad) ? daGizliRpc(sb, ad, args) : sb.rpc(ad, args);
       if (GOR_YAZMA.test(ad)) return Promise.resolve({ data: null, error: new Error('Öğrenci görünümü salt okunurdur; burada hiçbir şey kaydedilmez.') });
       var g = S.gorunum;
       if (ad === 'ogr_profil') return sb.rpc('ogt_ogrenci_profil', { p_ogrenci_id: g });
       if (ad === 'ogr_mesajlar') return sb.rpc('ogt_ogrenci_mesajlar', { p_ogrenci_id: g });
       if (ad === 'ogr_mesaj_okunmamis') return sb.rpc('ogt_ogrenci_mesajlar', { p_ogrenci_id: g }).then(function (r) { return { data: r.data ? r.data.okunmamis || 0 : 0, error: r.error }; });
-      if (ad === 'ogr_mesaj_dosya') return sb.rpc('ogt_mesaj_dosya', { p_mesaj_id: args.p_mesaj_id });
-      if (ad === 'ogr_proje_indir') return sb.rpc('ogt_ogrenci_proje_indir', { p_ogrenci_id: g, p_proje_id: args.p_proje_id });
+      if (ad === 'ogr_mesaj_dosya') return daGizliRpc(sb, 'ogt_mesaj_dosya', { p_mesaj_id: args.p_mesaj_id });
+      if (ad === 'ogr_proje_indir') return daGizliRpc(sb, 'ogt_ogrenci_proje_indir', { p_ogrenci_id: g, p_proje_id: args.p_proje_id });
       if (ad === 'ogr_ortaklarim') return sb.rpc('ogt_ogrenci_ortaklar', { p_ogrenci_id: g });
       if (ad === 'ogr_profilim') return sb.rpc('ogt_ogrenci_profilim', { p_ogrenci_id: g });
       if (ad === 'ogr_konularim') return sb.rpc('ogt_ogrenci_konularim', { p_ogrenci_id: g });

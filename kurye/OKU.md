@@ -31,7 +31,13 @@ Kurye yayınlandıktan sonra **Workers & Pages → dosya-kuryesi → Settings �
 <https://dosya.fettahpolat.dev/kurulum> → kurulum şifresi → Google'da izin ver. "Drive bağlandı" yazınca biter.
 Bağlantı bir gün koparsa aynı adresten, aynı Google hesabıyla yeniden bağlanır; dosyalar kaybolmaz.
 
+## 4. Yedek anahtar (bir kez, önemli)
+
+Öğrenci dosyaları Drive'da kilitlidir; kilidin anahtarı yalnız kuryededir. Anahtar kaybolursa o dosyalar bir daha açılmaz.
+<https://dosya.fettahpolat.dev/kurulum> → kurulum şifresi → **Yedek anahtarı göster** → çıkan yazıyı şifrelerini sakladığın yere kaydet.
+Kuryenin deposu bir gün silinirse aynı sayfada çıkan "Yedek anahtar" kutusuna yazıp Google ile bağla.
+
 ## Yayınlama (geliştirici)
 
-`cd kurye && npx wrangler deploy`. KV deposu (`DEPO`, `dosya-kuryesi-depo`) silinmez: içindeki `gizli` kaybolursa eski dosyaların
+`cd kurye && npx wrangler deploy` (zamanlı iş `crons` da bununla kurulur). KV deposu (`DEPO`, `dosya-kuryesi-depo`) silinmez: içindeki `gizli` kaybolursa eski dosyaların
 imzası tutmaz ve açılmazlar. Sıra: 79 numaralı SQL → kurye → bağlama → deneme → `kaynak/data.py` içinde `dosya_kuryesi` adresi.

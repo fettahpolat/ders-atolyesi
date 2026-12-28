@@ -453,7 +453,7 @@ function initMesajlar() {
     var sd = e.target.closest('[data-ark-ses]');
     if (sd) {
       sd.disabled = true;
-      sb.rpc('ogt_arkadas_ses', { p_mesaj: sd.dataset.arkSes }).then(function (r) { if (r.error) throw r.error; daSesCal(r.data.b64, r.data.tur, sd); }).catch(function (er) { sd.textContent = hataYaz(er); });
+      daGizliRpc(sb, 'ogt_arkadas_ses', { p_mesaj: sd.dataset.arkSes }).then(function (r) { if (r.error) throw r.error; daSesCal(r.data.b64, r.data.tur, sd); }).catch(function (er) { sd.textContent = hataYaz(er); });
       return;
     }
     if (e.target.closest('[data-kayit]')) {
@@ -491,7 +491,7 @@ function initMesajlar() {
     var d = e.target.closest('[data-indir]');
     if (d) {
       d.disabled = true;
-      sb.rpc('ogt_mesaj_dosya', { p_mesaj_id: d.dataset.indir }).then(function (r) {
+      daGizliRpc(sb, 'ogt_mesaj_dosya', { p_mesaj_id: d.dataset.indir }).then(function (r) {
         d.disabled = false; if (r.error) throw r.error;
         if (daSesMi(r.data.ad)) daSesCal(r.data.b64, r.data.ad.split('.').pop(), d); else b64Indir(r.data.b64, r.data.ad);
       }).catch(function (er) { d.disabled = false; hataGoster(hataYaz(er)); });

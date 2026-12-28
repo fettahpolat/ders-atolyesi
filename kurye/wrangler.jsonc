@@ -6,6 +6,7 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "routes": [{ "pattern": "dosya.fettahpolat.dev", "custom_domain": true }],
+  "triggers": { "crons": ["7,22,37,52 * * * *"] },
   "observability": { "enabled": true },
   "kv_namespaces": [{ "binding": "DEPO", "id": "9547c059689a48739094077047d94208" }],
   "vars": {

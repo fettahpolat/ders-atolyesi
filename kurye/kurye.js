@@ -15,12 +15,15 @@
      GET    /a/KOVA/YOL                                          → herkese açık dosya (tanitim, altbilgi)
      POST   /sil                {kova, yol}
      GET    /durum                                               → Drive'daki yer (yalnız geliştirici)
-     GET|POST /kurulum, GET /kurulum/donus                       → Google hesabını bağlama */
+     POST   /gizli              {is, p}                          → öğrenci dosyası, şifresi çözülmüş (base64 metin; 80)
+     POST   /tasi               {acik}                           → öğrenci dosyalarını taşımayı aç/kapat (yalnız geliştirici)
+     GET|POST /kurulum, GET /kurulum/donus                       → Google hesabını bağlama; yedek anahtar
+   Zamanlı iş (wrangler.jsonc "crons"): öğrenci dosyalarını şifreleyip taşır, silinenleri Drive'dan siler (supabase/80). */
 
 const PARCA = 8 * 1024 * 1024;              // Drive 256 KB'nin katını ister; Cloudflare tek istekte 100 MB'a izin verir
 const ACMA_SURE = 6 * 3600, YUKLEME_SURE = 24 * 3600, KURULUM_SURE = 600;
 const KLASOR = 'Ders Atölyesi Dosyaları';
-const ALT = { sunumlar: 'Sunumlar', mufredat: 'Konu kaynakları', tanitim: 'Tanıtım sayfası', altbilgi: 'Logo' };
+const ALT = { sunumlar: 'Sunumlar', mufredat: 'Konu kaynakları', tanitim: 'Tanıtım sayfası', altbilgi: 'Logo', gizli: 'Öğrenci dosyaları (kilitli, silme)' };
 const ACIK_KOVA = /^(tanitim|altbilgi)$/;
 /* Tarayıcıda açılabilen türler; kalanı hep indirilir (HTML ve SVG burada bilerek yok) */
 const ICERDE = /^(image\/(jpeg|png|webp|gif)|video\/(mp4|webm)|audio\/(mpeg|mp4|webm|ogg|wav)|application\/pdf)$/;
@@ -42,7 +45,9 @@ async function anahtarlar(env) {
   const ozet = await crypto.subtle.digest('SHA-256', yaz.encode('bilet|' + g));
   return B.anahtar = {
     bilet: await crypto.subtle.importKey('raw', ozet, 'AES-GCM', false, ['encrypt', 'decrypt']),
-    imza: await crypto.subtle.importKey('raw', yaz.encode('imza|' + g), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify'])
+    imza: await crypto.subtle.importKey('raw', yaz.encode('imza|' + g), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']),
+    dosya: await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', yaz.encode('dosya|' + g)), 'AES-GCM', false, ['encrypt', 'decrypt']),
+    db: b64(await crypto.subtle.digest('SHA-256', yaz.encode('db|' + g))) // veritabanı kuryeyi bununla tanır
   };
 }
 async function biletYap(env, tur, veri, sure) {
@@ -69,12 +74,13 @@ async function imzaTamam(env, d) {
 }
 
 /* ------------------------------------------------------------------ veritabanı (isteği yapanın oturumuyla) */
-async function rpc(env, istek, ad, p) {
+async function rpc(env, istek, ad, p, ham) {
   const yetki = istek && istek.headers.get('authorization');
   const r = await fetch(env.SUPABASE_URL + '/rest/v1/rpc/' + ad, {
     method: 'POST', body: JSON.stringify(p),
     headers: { apikey: env.SUPABASE_ANAHTAR, 'content-type': 'application/json', ...(yetki ? { authorization: yetki } : {}) }
   });
+  if (r.ok && ham) return r.arrayBuffer();
   const d = await r.json().catch(() => null);
   if (r.ok) return d;
   if (r.status >= 500) throw new Hata(502, 'Veritabanına ulaşılamadı. Biraz sonra yeniden dene.');
@@ -251,11 +257,75 @@ async function durum(env, istek) {
   } catch (e) { return { ...o, bagli: false, neden: e.message }; }
 }
 
+/* ------------------------------------------------------------------ öğrenci dosyaları (80): Drive'da şifreli durur
+   Dosya: 1 bayt sürüm + 12 bayt iv + AES-GCM. İçerik veritabanındaki base64 metnidir; çevrilmez, işlemci süresi harcanmasın. */
+const GIZLI_IS = /^(ogr_proje_indir|ogr_mesaj_dosya|ogr_arkadas_ses|ogt_ogrenci_proje_indir|ogt_proje_dosya|ogt_mesaj_dosya|ogt_arkadas_ses)$/;
+const onalti = u => [...new Uint8Array(u)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function kilitle(env, id, veri) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const s = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: yaz.encode(id) }, (await anahtarlar(env)).dosya, veri));
+  const t = new Uint8Array(13 + s.length); t[0] = 1; t.set(iv, 1); t.set(s, 13);
+  return t;
+}
+/* Kim görebilir kararı yine veritabanında: aynı işlev, isteği yapanın oturumuyla sorulur */
+async function gizliVer(env, istek) {
+  const g = await istek.json().catch(() => ({}));
+  if (!GIZLI_IS.test(g.is || '')) throw new Hata(404, 'Böyle bir adres yok.');
+  const d = await rpc(env, istek, g.is, g.p || {}) || {}, basla = { 'content-type': 'text/plain', 'cache-control': 'no-store' };
+  if (d.icerik_b64 || d.b64) return new Response(d.icerik_b64 || d.b64, { headers: basla });
+  const k = await kayitDenetle(env, d.kurye), r = await drive(env, 'files/' + encodeURIComponent(k.drive_id) + '?alt=media');
+  if (!r.ok) { if (r.body) await r.body.cancel(); console.error('Öğrenci dosyası alınamadı', r.status); throw r.status === 404 ? new Hata(404, 'Dosya Drive\'da yok; silinmiş olabilir.') : new Hata(502, 'Dosya şu an açılamıyor. Biraz sonra yeniden dene.'); }
+  const t = new Uint8Array(await r.arrayBuffer());
+  try { return new Response(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: t.subarray(1, 13), additionalData: yaz.encode(k.id) }, (await anahtarlar(env)).dosya, t.subarray(13)), { headers: basla }); }
+  catch (e) { console.error('Şifre çözülemedi', k.id); throw new Hata(500, 'Dosya bozulmuş görünüyor. Öğretmenine haber ver.'); }
+}
+async function tasiAyarla(env, istek) {
+  const g = await istek.json().catch(() => ({}));
+  const ozet = onalti(await crypto.subtle.digest('SHA-256', yaz.encode((await anahtarlar(env)).db)));
+  return { acik: await rpc(env, istek, 'kurye_tasi_ayarla', { p_ozet: ozet, p_acik: !!g.acik }) };
+}
+async function birTasi(env, x) {
+  const p_anahtar = (await anahtarlar(env)).db, id = crypto.randomUUID();
+  const ham = new Uint8Array(await rpc(env, null, 'kurye_icerik', { p_anahtar, p_tur: x.tur, p_kayit: x.kayit }, true));
+  if (ham.length < 3 || ham[0] !== 34 || ham[ham.length - 1] !== 34 || ham.includes(92)) throw new Error('içerik beklenen biçimde değil'); // "…" ve kaçışsız
+  const veri = ham.subarray(1, -1), kilitli = await kilitle(env, id, veri), sinir = 'da' + id;
+  const ust = await klasor(env, 'gizli', ALT.gizli, await klasor(env, 'kok', KLASOR));
+  const bas = yaz.encode('--' + sinir + '\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify({ name: x.tur + '-' + id.slice(0, 8) + '.kilitli', mimeType: 'application/octet-stream', parents: [ust] }) +
+    '\r\n--' + sinir + '\r\ncontent-type: application/octet-stream\r\n\r\n'), son = yaz.encode('\r\n--' + sinir + '--');
+  const govde = new Uint8Array(bas.length + kilitli.length + son.length); govde.set(bas); govde.set(kilitli, bas.length); govde.set(son, bas.length + kilitli.length);
+  const d = await driveJson(env, YUKLE + '?uploadType=multipart&fields=id,md5Checksum', { method: 'POST', headers: { 'content-type': 'multipart/related; boundary=' + sinir }, body: govde });
+  const at = () => drive(env, 'files/' + d.id, { method: 'DELETE' }).then(r => r.body && r.body.cancel()).catch(() => {});
+  /* Veritabanındaki asıl silineceği için Drive'a eksiksiz ulaştığına bakılır */
+  if (d.md5Checksum !== onalti(await crypto.subtle.digest('MD5', kilitli))) { await at(); throw new Error('Drive\'daki kopya aynı değil'); }
+  /* Yanıt yolda kaybolursa Drive'daki silinmez: kayıt yapılmış olabilir */
+  const tamam = await rpc(env, null, 'kurye_tasindi', { p_anahtar, p_tur: x.tur, p_kayit: x.kayit, p_ozet: onalti(await crypto.subtle.digest('MD5', veri)), p_id: id, p_drive_id: d.id, p_imza: await imzala(env, { id, drive_id: d.id }), p_boyut: kilitli.length });
+  if (tamam === false) await at();
+}
+async function zamanli(env) {
+  if (!await env.DEPO.get('yenileme')) return;
+  const p_anahtar = (await anahtarlar(env)).db;
+  let is;
+  try { is = await rpc(env, null, 'kurye_isler', { p_anahtar }); } catch (e) { if (e.kod === 403) return; throw e; } // taşıma hiç açılmamış
+  const silindi = [];
+  for (const id of is.sil) {
+    const r = await drive(env, 'files/' + encodeURIComponent(id), { method: 'DELETE' });
+    if (r.ok || r.status === 404) silindi.push(id); else console.error('Drive\'dan silinemedi', r.status);
+    if (r.body) await r.body.cancel();
+  }
+  if (silindi.length) await rpc(env, null, 'kurye_silindi', { p_anahtar, p_idler: silindi });
+  let top = 0;
+  for (const x of is.tasi) {
+    if (top && top + x.boyut > 2e6) continue; // bir turda az iş: ücretsiz planın işlemci süresi kısa
+    top += x.boyut;
+    try { await birTasi(env, x); } catch (e) { console.error('Taşınamadı', x.tur, e.message); }
+  }
+}
+
 /* ------------------------------------------------------------------ Google hesabını bağlama (yalnız kurulum şifresini bilen) */
 const h = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function sayfa(ic, kod = 200, ek = {}) {
   return new Response('<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dosya deposu</title>' +
-    '<style>body{font:17px/1.6 system-ui,sans-serif;max-width:34rem;margin:8vh auto;padding:0 1.2rem;color:#1d2733}h1{font-size:1.5rem}input,button{font:inherit;padding:.7rem 1rem;border-radius:.6rem;border:1px solid #9aa7b5;width:100%;box-sizing:border-box;margin:.4rem 0}button{background:#1f5fbf;color:#fff;border:0;cursor:pointer}</style>' + ic + '</html>',
+    '<style>body{font:17px/1.6 system-ui,sans-serif;max-width:34rem;margin:8vh auto;padding:0 1.2rem;color:#1d2733}h1{font-size:1.5rem}code{overflow-wrap:anywhere;font-size:1.1rem}input,button{font:inherit;padding:.7rem 1rem;border-radius:.6rem;border:1px solid #9aa7b5;width:100%;box-sizing:border-box;margin:.4rem 0}button{background:#1f5fbf;color:#fff;border:0;cursor:pointer}</style>' + ic + '</html>',
     { status: kod, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'", 'referrer-policy': 'same-origin', 'x-content-type-options': 'nosniff', ...ek } });
 }
 async function ayni(a, b) {
@@ -291,19 +361,28 @@ async function kurulum(env, istek, u) {
     if (istek.headers.get('origin') !== u.origin) throw new Hata(403, 'İstek bu sayfadan gelmedi.');
     const f = await istek.formData();
     if (!await ayni(String(f.get('sifre') || ''), env.KURULUM_SIFRESI)) { await new Promise(k => setTimeout(k, 1500)); return sayfa('<h1>Şifre yanlış</h1><p><a href="/kurulum">Yeniden dene</a></p>', 403); }
-    if (!await env.DEPO.get('gizli')) { await env.DEPO.put('gizli', b64(crypto.getRandomValues(new Uint8Array(32)))); B.anahtar = null; }
+    const yedek = String(f.get('yedek') || '').trim(), var_ = await env.DEPO.get('gizli');
+    if (f.get('is') === 'yedek') return var_ ? sayfa('<h1>Yedek anahtar</h1><p><code>' + h(var_) + '</code></p><p>Bunu şifrelerini sakladığın yere kaydet; fotoğrafını çekme, kimseye gönderme. Kuryenin deposu bir gün silinirse Drive\'daki öğrenci dosyaları yalnız bununla açılır.</p><p><a href="/kurulum">Geri dön</a></p>')
+      : sayfa('<h1>Henüz anahtar yok</h1><p>Önce Google\'ı bağla.</p><p><a href="/kurulum">Geri dön</a></p>', 409);
+    if (!var_) {
+      if (yedek && !/^[\w-]{43}$/.test(yedek)) return sayfa('<h1>Yedek anahtar hatalı</h1><p>43 karakter olmalı.</p><p><a href="/kurulum">Yeniden dene</a></p>', 400);
+      await env.DEPO.put('gizli', yedek || b64(crypto.getRandomValues(new Uint8Array(32)))); B.anahtar = null;
+    }
     const c = b64(crypto.getRandomValues(new Uint8Array(24)));
     return new Response(null, { status: 303, headers: {
       location: 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: env.GOOGLE_KIMLIK, redirect_uri: donus, response_type: 'code', scope: 'https://www.googleapis.com/auth/drive.file', access_type: 'offline', prompt: 'consent', state: await biletYap(env, 'kurulum', { c }, KURULUM_SURE) }),
       'set-cookie': `__Host-kurulum=${c}; Path=/; Max-Age=${KURULUM_SURE}; Secure; HttpOnly; SameSite=Lax`, 'cache-control': 'no-store' } });
   }
   return sayfa('<h1>Google Drive\'ı bağla</h1><p>' + (await env.DEPO.get('yenileme') ? 'Drive şu an bağlı. Bağlantı koptuysa aynı hesapla yeniden bağla.' : 'Kurulum şifreni yaz, sonra Google\'da izin ver.') +
-    '</p><form method="post"><input type="password" name="sifre" required autocomplete="off" aria-label="Kurulum şifresi" placeholder="Kurulum şifresi"><button>Google ile bağla</button></form><p>Kurye yalnız kendi yüklediği dosyaları görür, Drive\'daki öbür dosyalarına erişemez.</p>');
+    '</p><form method="post"><input type="password" name="sifre" required autocomplete="off" aria-label="Kurulum şifresi" placeholder="Kurulum şifresi">' +
+    (await env.DEPO.get('gizli') ? '' : '<input name="yedek" autocomplete="off" aria-label="Yedek anahtar" placeholder="Yedek anahtar (ilk kurulumda boş bırak)">') +
+    '<button>Google ile bağla</button><button name="is" value="yedek">Yedek anahtarı göster</button></form><p>Kurye yalnız kendi yüklediği dosyaları görür, Drive\'daki öbür dosyalarına erişemez.</p>');
 }
 
 /* ------------------------------------------------------------------ giriş */
 function koken(env, istek) { const k = istek.headers.get('origin'); return k && (env.SITELER || '').split(' ').includes(k) ? k : ''; }
 export default {
+  async scheduled(olay, env, ctx) { ctx.waitUntil(zamanli(env).catch(e => console.error('Zamanlı iş', e.message))); },
   async fetch(istek, env, ctx) {
     const u = new URL(istek.url), y = istek.method + ' ' + u.pathname, k = koken(env, istek);
     let r;
@@ -313,9 +392,10 @@ export default {
       else if (/^(GET|HEAD) \/d\//.test(y)) r = await dosyaVer(env, istek, await biletCoz(env, 'ac', u.pathname.slice(3)), 'private, max-age=3600');
       else if (/^(GET|HEAD) \/a\//.test(y)) r = await acikVer(env, istek, u, ctx);
       else {
-        const is = { 'POST /yukle': yuklemeBasla, 'PUT /yukle': parcaKoy, 'GET /yukle': nerede, 'POST /ac': ac, 'POST /sil': sil, 'GET /durum': durum }[y];
+        const is = { 'POST /yukle': yuklemeBasla, 'PUT /yukle': parcaKoy, 'GET /yukle': nerede, 'POST /ac': ac, 'POST /sil': sil, 'GET /durum': durum, 'POST /gizli': gizliVer, 'POST /tasi': tasiAyarla }[y];
         if (!is) throw new Hata(404, 'Böyle bir adres yok.');
-        r = Response.json(await is(env, istek, u, ctx), { headers: { 'cache-control': 'no-store' } });
+        r = await is(env, istek, u, ctx);
+        if (!(r instanceof Response)) r = Response.json(r, { headers: { 'cache-control': 'no-store' } });
       }
     } catch (e) {
       if (!(e instanceof Hata)) console.error(e && e.stack || e);
