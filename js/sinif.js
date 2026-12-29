@@ -13,6 +13,7 @@ function bugun() {
 }
 function trTarih(s) { var p = String(s).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : s; }
 function yuzde(a, b) { return b ? Math.round(100 * a / b) : null; }
+var EPOSTA_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i; // 89: veli e-postası (veritabanındaki kuralla aynı)
 function gunEkle(s, n) { // 'YYYY-AA-GG' + n gün
   var p = String(s).split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
   return d.toISOString().slice(0, 10);
@@ -152,6 +153,11 @@ function initSinif() {
       var ogrQ = sIds.length
         ? sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, ad_soyad, dogum_tarihi, veli_telefon, onceki_bilgiler, yarismalar, pin, aktif, olusturma').in('sube_id', sIds).order('etiket'))
             .then(function (r) { V.ogrDetayVar = true; return r; })
+            .then(function (r) { // 89: veli e-postası; sütun yoksa alan çıkmaz
+              return sec(sb.from('ogrenciler').select('id, veli_eposta').in('sube_id', sIds)).then(function (e) {
+                var m = {}; e.forEach(function (x) { m[x.id] = x.veli_eposta; }); r.forEach(function (o) { o.veli_eposta = m[o.id] || null; }); V.epostaVar = true; return r;
+              }, function () { V.epostaVar = false; return r; });
+            })
             .catch(function () {
               V.ogrDetayVar = false;
               return sec(sb.from('ogrenciler').select('id, sube_id, etiket, gorunen_ad, pin, aktif, olusturma').in('sube_id', sIds).order('etiket'))
@@ -887,6 +893,7 @@ function initSinif() {
           '<label>Tam Doğum Tarihi <span id="ogr-yas-oniz" class="rozet" style="margin-left:6px;display:none"></span>' +
             '<input type="date" id="ogr-dogum" max="' + bugun() + '"></label>' +
           '<label>Veli Telefon Numarası<input type="tel" id="ogr-tel" maxlength="25" placeholder="Örn. 0532 123 45 67"></label>' +
+          (V.epostaVar ? '<label>Veli E-posta Adresi<input type="email" id="ogr-eposta" maxlength="120" placeholder="Örn. veli@eposta.com"></label>' : '') +
         '</div>' +
         '<div class="ogr-grid2">' +
           '<label>Daha Önce Neler Öğrenmiş?<input type="text" id="ogr-onceki" maxlength="500" placeholder="Örn. Scratch başlangıç, Code.org, Tinkercad">' +
@@ -934,6 +941,7 @@ function initSinif() {
             '<label>Tam Doğum Tarihi' + (yas !== null ? ' <small>(' + yas + ' yaş)</small>' : '') +
               '<input type="date" data-dogum="' + o.id + '" max="' + bugun() + '" value="' + hx(o.dogum_tarihi || '') + '"></label>' +
             '<label>Veli Telefon Numarası<input type="tel" data-tel="' + o.id + '" maxlength="25" value="' + hx(o.veli_telefon || '') + '" placeholder="05XX XXX XX XX"></label>' +
+            (V.epostaVar ? '<label>Veli E-posta Adresi<input type="email" data-eposta="' + o.id + '" maxlength="120" value="' + hx(o.veli_eposta || '') + '" placeholder="ornek@eposta.com"></label>' : '') +
           '</div>' +
           '<div class="ogr-grid2">' +
             '<label>Daha Önce Neler Öğrenmiş?<input type="text" id="d-onceki-' + o.id + '" data-onceki="' + o.id + '" maxlength="500" value="' + hx(o.onceki_bilgiler || '') + '">' +
@@ -1644,6 +1652,8 @@ function initSinif() {
       var yarisma = (document.getElementById('ogr-yarisma').value || '').trim();
       if (adSoy.length < 2 || adSoy.length > 80) { alert('Öğrencinin adını ve soyadını yaz (en az 2 karakter).'); b.disabled = false; return; }
       if (tel && (tel.length < 7 || tel.length > 25)) { alert('Veli telefon numarası 7–25 karakter olmalıdır.'); b.disabled = false; return; }
+      var epY = document.getElementById('ogr-eposta'), eposta = epY ? epY.value.trim() : '';
+      if (eposta && !EPOSTA_RE.test(eposta)) { alert('Veli e-posta adresini kontrol et (ör. ornek@eposta.com).'); b.disabled = false; return; }
       var yeniOgr = {
         sube_id: S.sube,
         etiket: sonrakiKodlar(1)[0],
@@ -1654,6 +1664,7 @@ function initSinif() {
         onceki_bilgiler: onceki || null,
         yarismalar: yarisma || null
       };
+      if (epY) yeniOgr.veli_eposta = eposta || null;
       is = sec(sb.from('ogrenciler').insert([yeniOgr]).select('id'));
       mesaj = adSoy + ' eklendi ✓';
     } else if (a === 'ogr-ekle-toplu' || a === 'ogr-ekle') {
@@ -1675,6 +1686,7 @@ function initSinif() {
       var pinEl = kok.querySelector('input[data-pin="' + id + '"]');
       var dgEl = kok.querySelector('input[data-dogum="' + id + '"]');
       var tlEl = kok.querySelector('input[data-tel="' + id + '"]');
+      var epEl = kok.querySelector('input[data-eposta="' + id + '"]');
       var onEl = kok.querySelector('input[data-onceki="' + id + '"]');
       var yrEl = kok.querySelector('input[data-yarisma="' + id + '"]');
       if (adEl) {
@@ -1694,6 +1706,11 @@ function initSinif() {
           var tv = tlEl.value.trim();
           if (tv && (tv.length < 7 || tv.length > 25)) { alert('Veli telefon numarası 7–25 karakter olmalıdır.'); b.disabled = false; return; }
           upd.veli_telefon = tv || null;
+        }
+        if (epEl) {
+          var ev = epEl.value.trim();
+          if (ev && !EPOSTA_RE.test(ev)) { alert('Veli e-posta adresini kontrol et (ör. ornek@eposta.com).'); b.disabled = false; return; }
+          upd.veli_eposta = ev || null;
         }
         if (onEl) upd.onceki_bilgiler = onEl.value.trim() || null;
         if (yrEl) upd.yarismalar = yrEl.value.trim() || null;
@@ -2051,6 +2068,7 @@ function initRapor() {
         var profilEk = [];
         if (yas !== null) profilEk.push(yas + ' yaş');
         if (g.o.veli_telefon) profilEk.push('<a href="tel:' + hx(telClean) + '" style="color:var(--marka-y);text-decoration:none">' + daSg('telefon') + hx(g.o.veli_telefon) + '</a>');
+        if (g.o.veli_eposta) profilEk.push('<a href="mailto:' + hx(g.o.veli_eposta) + '" style="color:var(--marka-y);text-decoration:none">' + hx(g.o.veli_eposta) + '</a>');
         var metaEk = '';
         if (g.o.onceki_bilgiler) metaEk += '<div class="ogr-meta"><b>Ön bilgi:</b> ' + hx(g.o.onceki_bilgiler) + '</div>';
         if (g.o.yarismalar) metaEk += '<div class="ogr-meta"><b>' + daSg('kupa') + 'Yarışma:</b> ' + hx(g.o.yarismalar) + '</div>';

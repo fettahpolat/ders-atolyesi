@@ -160,3 +160,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Oyun kaydı `localStorage`'a doğrudan yazılmaz** (83, 6.77): oyun `daKayit` kullanır, sayfa `_hesap_sayfa(..., kayit=("da_ad",))` ile kurulur, adı 83'teki `oyun` kuralına eklenir. Fettah tarayıcıda çalışma kalmasını istemiyor.
 - **Denemede "şu kadar ms bekle, sonra bak" yazma; sonucu bekle** (`waitForFunction`). PolatCraft'ta kare 50 ms'yi aşınca oyun zamanı yavaşlar; sabit 1,1 sn beklenen basamak denetimi yavaş makinede kaldı (`polatcraft-esya.js`, 2026-12-28).
 - Supabase Auth yönlendirme listesi (Redirect URLs) her site adresini ayrı ister; eksik adres hata vermez, kullanıcıyı Site URL'e atar. Sınama: `/auth/v1/verify` geçersiz token ve `redirect_to` ile çağrılır, 303'ün gittiği yere bakılır. Ayar birkaç dakika geç yansıyabilir.
+
+## Veliye gönderim ve PDF
+- **WhatsApp bağlantısı** (`wa.me/<numara>?text=`) yalnız telefon numarasıyla açılır; kullanıcı adı ve dosya eki almaz. PDF'i bağlantıyla ver, telefonda `navigator.share({files})` ile ek olur.
+- **IP ve tarayıcı** veritabanında `current_setting('request.headers', true)::jsonb` ile okunur (`cf-connecting-ip`, `x-forwarded-for`'un ilki, `user-agent`); `veli_izin_kanit` örneği.
+- **PDF tarayıcıda**: `js/tanitim-pdf.js` (pdf-lib + fontkit + DejaVu Sans; standart yazı tipleri Türkçe harfi basmaz). Bu ortamda tarayıcı yoksa `global.PDFLib = require(...)` ile Node'da çalıştırıp `pdftotext`/`pdftoppm` ile bakılır.

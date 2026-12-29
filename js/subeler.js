@@ -76,7 +76,12 @@ function initSubeler() {
       sec(sb.from('subeler').select('sinif_kodu').eq('id', sid)).catch(function () { return []; }),
       // 73: aynı sınıfın (aynı kurumda aynı ad) diğer dersleri; işlev yoksa bölüm gizlenir
       sb.rpc('sinif_dersleri', { p_sube: sid }).then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; })
-    ]).then(function (a) { V.ogr = a[0] || []; V.kod = (a[1] && a[1][0] && a[1][0].sinif_kodu) || ''; V.sinif = a[2]; });
+    ]).then(function (a) { V.ogr = a[0] || []; V.kod = (a[1] && a[1][0] && a[1][0].sinif_kodu) || ''; V.sinif = a[2];
+      // 89: veli e-postası; sütun yoksa alan çıkmaz
+      return sec(sb.from('ogrenciler').select('id, veli_eposta').eq('sube_id', sid)).then(function (e) {
+        var m = {}; e.forEach(function (x) { m[x.id] = x.veli_eposta; }); V.ogr.forEach(function (o) { o.veli_eposta = m[o.id] || null; }); V.epostaVar = true;
+      }, function () { V.epostaVar = false; });
+    });
   }
   function subeAc(id) {
     S.sube = V.subeler.some(function (x) { return x.id === id; }) ? id : '';
@@ -255,7 +260,7 @@ function initSubeler() {
         var satir = '<tr' + (x.aktif === false ? ' class="pasif"' : '') + '><td><b>' + h(ogrAd(x)) + '</b> <small class="pbos">(' + h(x.etiket) + ')</small>' +
             (x.aktif === false ? ' <span class="rozet red">Çıktı</span>' : '') + '</td>' +
           '<td>' + (x.dogum_tarihi ? h(trT(x.dogum_tarihi)) + (y !== null ? ' <span class="rozet">' + y + ' yaş</span>' : '') : '—') + '</td>' +
-          '<td>' + (x.veli_telefon ? '<a href="tel:' + h(x.veli_telefon.replace(/[^0-9+]/g, '')) + '">' + h(x.veli_telefon) + '</a>' : '—') + '</td>' +
+          '<td>' + (x.veli_telefon ? '<a href="tel:' + h(x.veli_telefon.replace(/[^0-9+]/g, '')) + '">' + h(x.veli_telefon) + '</a>' : '—') + (x.veli_eposta ? '<br><small><a href="mailto:' + h(x.veli_eposta) + '">' + h(x.veli_eposta) + '</a></small>' : '') + '</td>' +
           '<td><small>' + (ek.join('<br>') || '—') + '</small></td>' +
           '<td><code>' + h(x.pin || '—') + '</code></td>' +
           '<td class="act"><button class="btn' + (acik ? ' primary' : '') + '" type="button" data-a="ogr-duzen" data-id="' + x.id + '">' + (acik ? 'Kapat' : 'Düzenle') + '</button> ' +
@@ -266,7 +271,8 @@ function initSubeler() {
           '<label>Kod<input type="text" id="e-kod" maxlength="8" value="' + h(x.etiket) + '"></label>' +
           '<label>4 haneli PIN<input type="text" id="e-pin" maxlength="4" inputmode="numeric" value="' + h(x.pin || '') + '"></label>' +
           '<label>Doğum tarihi<input type="date" id="e-dogum" max="' + bugunT() + '" value="' + h(x.dogum_tarihi || '') + '"></label>' +
-          '<label>Veli telefonu<input type="tel" id="e-tel" maxlength="25" value="' + h(x.veli_telefon || '') + '"></label></div>' +
+          '<label>Veli telefonu<input type="tel" id="e-tel" maxlength="25" value="' + h(x.veli_telefon || '') + '"></label>' +
+          (V.epostaVar ? '<label>Veli e-postası<input type="email" id="e-eposta" maxlength="120" value="' + h(x.veli_eposta || '') + '"></label>' : '') + '</div>' +
           '<div class="ogr-grid2"><label>Daha önce neler öğrenmiş?<input type="text" id="e-onceki" maxlength="500" value="' + h(x.onceki_bilgiler || '') + '">' + cipler('e-onceki') + '</label>' +
           '<label>Katıldığı yarışmalar<input type="text" id="e-yarisma" maxlength="500" value="' + h(x.yarismalar || '') + '"></label></div>' +
           '<div class="ad-duzen" style="margin-top:10px"><button class="btn primary" type="button" data-a="ogr-kaydet" data-id="' + x.id + '">Bilgileri kaydet</button>' +
@@ -398,8 +404,14 @@ function initSubeler() {
       if (!/^[0-9]{4}$/.test(pin)) { alert('PIN tam 4 rakam olmalı (örnek: 4821).'); return; }
       if (adE && (adE.length < 2 || adE.length > 80)) { alert('Ad soyad 2–80 karakter olmalı.'); return; }
       if (telE && (telE.length < 7 || telE.length > 25)) { alert('Veli telefonu 7–25 karakter olmalı.'); return; }
-      is = sec(sb.from('ogrenciler').update({ etiket: kod, pin: pin, ad_soyad: adE || null, gorunen_ad: adE ? adE.slice(0, 24) : null,
-        dogum_tarihi: deger('e-dogum') || null, veli_telefon: telE || null, onceki_bilgiler: deger('e-onceki') || null, yarismalar: deger('e-yarisma') || null })
+      var guncel = { etiket: kod, pin: pin, ad_soyad: adE || null, gorunen_ad: adE ? adE.slice(0, 24) : null,
+        dogum_tarihi: deger('e-dogum') || null, veli_telefon: telE || null, onceki_bilgiler: deger('e-onceki') || null, yarismalar: deger('e-yarisma') || null };
+      if (document.getElementById('e-eposta')) {
+        var epE = deger('e-eposta');
+        if (epE && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(epE)) { alert('Veli e-postasını kontrol et (ör. ornek@eposta.com).'); return; }
+        guncel.veli_eposta = epE || null;
+      }
+      is = sec(sb.from('ogrenciler').update(guncel)
         .eq('id', id).select('id')).then(function () { S.duzen = null; });
       mesaj = 'Öğrenci bilgileri kaydedildi';
     } else if ((a === 'ogr-cikar' || a === 'ogr-geri') && s) {

@@ -110,6 +110,7 @@ islev veli_cikis(p_token text)
 islev veli_form(p_token text)
 islev veli_giris(p_kod text)
 islev veli_kaydet(p_token text, p_surum integer, p_ad text, p_yakinlik text, p_izinler jsonb)
+islev yarisma_tanitim(p_kod text)
 tablo altbilgi SELECT
 tablo dersler SELECT
 tablo donemler SELECT

@@ -26,7 +26,7 @@ function initVeli() {
         '<h1>' + hx(F.ogrenci) + '</h1><p class="note">' + hx(F.sube) + '</p>' +
         (TAMAM ? '<p class="hmsg" role="status" tabindex="-1" id="vl-tamam"><b>Kaydedildi.</b> Teşekkür ederiz. Kararınızı aynı kodla istediğiniz zaman değiştirebilirsiniz.</p>' : '') +
         (son ? '<p class="note">Son kaydınız: ' + tarih(son.zaman) + ', ' + hx(son.ad) + (son.surum !== F.surum ? '. <b>Metin o günden sonra yenilendi; lütfen yeniden okuyup onaylayın.</b>' : '') + '</p>' : '')) +
-      kutu('<h2>1. Bilgilendirme</h2><p class="note">Bu bölüm bilgi içindir, onay gerekmez.</p><dl class="vl-metin"><dt>Bilgilerden sorumlu kurum</dt><dd>' + hx(m.sorumlu) + '</dd>' +
+      kutu('<h2>1. Bilgilendirme</h2><p class="note">Bu bölüm bilgi içindir, onay gerekmez.</p><dl class="vl-metin"><dt>Bilgilerden sorumlu (veri sorumlusu)</dt><dd>' + hx(m.sorumlu) + '</dd>' +
         m.bolumler.map(function (b) { return '<dt>' + hx(b.b) + '</dt><dd>' + hx(b.p) + '</dd>'; }).join('') + '</dl>') +
       '<form id="vl-form">' + kutu('<h2>2. İzinleriniz</h2><p class="note">Her soruya ayrı yanıt verin. Hayır demeniz çocuğunuzun derse katılmasını etkilemez.</p>' +
         m.izinler.map(function (z) {

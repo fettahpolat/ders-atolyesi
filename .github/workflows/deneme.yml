@@ -88,6 +88,9 @@ jobs:
       - name: Yarışma takımı, dışarıdan öğrenci ve davet izinleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/yarisma-davet.sql"
 
+      - name: Yarışma davetini veliye gönderme izinleri ve onay kanıtı (6.82)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/veli-davet.sql"
+
       - name: Bir sınıfın birden çok dersi ve ortak liste
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sinif-dersleri.sql" | tee /tmp/sinif.txt && grep -q "HEPSİ GEÇTİ" /tmp/sinif.txt
 
@@ -105,6 +108,9 @@ jobs:
 
       - name: Şubeler sayfasında sınıfa başka ders ekleme
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/sinif-dersleri-ekran.js"
+
+      - name: Veliye davet paneli, WhatsApp ve tanıtım sayfası (6.82)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/veli-davet-ekran.js"
 
       # Takvimi bugüne göre yeniden kurar, bu yüzden en son çalışır (6.67)
       - name: Kaçıncı hafta ve yaklaşan tatiller
@@ -139,7 +145,7 @@ jobs:
           - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
           - {dosya: isler, ekran: hepsi} # 6.75
           - {dosya: zumre-takibi, ekran: hepsi} # 6.78
-          - {dosya: karar-is, ekran: hepsi} # 6.79
+          - {dosya: karar-is, ekran: hepsi} # 6.82
           - {dosya: sube-devir, ekran: hepsi} # 6.80
           - {dosya: karanlik, ekran: masa} # 6.81
           - {dosya: karanlik, ekran: tel}
