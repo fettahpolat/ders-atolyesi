@@ -2361,6 +2361,7 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 **Haftanın konusu.** Eskiden panel `guncel_oturum_id`'yi gösterirdi; konu "işlendi" olunca şube sonraki konuya geçtiği için aynı hafta yanlış konu görünürdü.
 - `daHaftaKonusu(s, O, Y, T)`: bu hafta (pazartesi–pazar) ders kaydı varsa o kaydın konusu, hafta bitene kadar; altında "Sıradaki". Kayıt yoksa şubenin şu anki konusu. Hafta tatilse ve kayıt yoksa "Bu hafta ders yok: neden" ve sıradaki konu.
 - Plana göre geride/önde hesabı da bu hafta işlenen derse bakar (`daHaftaGecikme`).
+- **Şu anki konu işlenmiş konunun gerisinde kalırsa** (2026-12-29, 5D'de görüldü: Oturum 13 işlendi, şu anki konu 13'te kaldı, panel "1 geride" dedi): Sınıflarım > şube ayarında uyarı ve "Oturum N'e geç" düğmesi (`sonIslenen`). Şube ayarındaki Kaydet (tarih, gün) oturum seçimine dokunulmadıysa `guncel_oturum_id` yazmaz; başka cihazda açık kalmış eski sayfa ilerleyen konuyu geri çekemez. Geri ya da seçimle işlenmiş bir konuya dönülürse onay sorulur (`islenmiseGeriOnay`). Konunun kendisi (`ders_bitti`) ve hesap değişmedi; değişiklik kaydı tutulmadığı için 5D'de konunun nasıl geri kaldığı kesin bilinmiyor.
 - Görüldüğü yerler: panelde "Bu haftam"; zümre başkanı ve koordinatörde yeni ilk bölüm "Bu hafta" (`bolumHafta`); Kurumum; ana sayfa ve ders sayfası; Sınıflarım şube özeti; öğrencide portfolyo ve ana sayfa.
 - Öğrencinin ana sayfası `da_ogr_ozet.hafta`'yı okur (portfolyo açılınca yazılır). Ana sayfa `ogr_profil` çağırmaz, çünkü o işlev öğrenciyi "bugün girdi" diye işaretler.
 - Durağan "Bu hafta" kartları (`week_cards`, `week_banner`) girişli kişide gizlenir; bir şubeye bağlı değildirler.
@@ -3456,6 +3457,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-29** · Şu anki konu işlenmiş konunun gerisinde kalınca uyarı ve tek düğmeyle düzeltme; şube ayarındaki Kaydet konuyu geri çekmez (Fettah'ın isteği, 5D; 6.38, `js/sinif.js`; SQL yok). Canlıda (2026-12-29, Fettah'ın onayıyla).
 - **2026-12-28** · Karanlık mod: üst çubukta güneş/ay düğmesi (Fettah'ın isteği; 6.81, `kaynak/koyu.py`, `js/site.js`; SQL yok). Canlıda değil.
 - **2026-12-28** · Şube devri: öğretmen şubesini yeni öğretmene olduğu gibi devreder, zümre başkanı onaylar (Fettah'ın isteği; 6.80, `supabase/88_sube_devri.sql`, `js/plan.js`, `js/hesap.js`). Canlıda.
 - **2026-12-28** · Toplantı kararları kendi tarihinin altında ve iş takibinde; işlerde "Kiminle?" seçimi (Fettah'ın isteği; 6.79, `supabase/87_karar_is.sql`, `js/toplanti.js`, `js/isler.js`). Canlıda.
