@@ -44,7 +44,7 @@ function initVeli() {
       F = { ogrenci: 'Öğrencinin adı', sube: 'Şubesi', surum: d.surum, metin: d.metin }; form();
       var not = d.metin.kurum_notu || [], e = document.createElement('div');
       e.innerHTML = kutu('<h2>' + (d.yayin ? 'Yayında: ' + tarih(d.yayin) : 'Taslak, veliler henüz göremez') + '</h2>' +
-        (d.eksik ? '<p><b>' + d.eksik + ' yer doldurulacak.</b> Aşağıda [DOLDUR ile başlayan yerleri kurumun KVKK sorumlusu tamamlar.</p>' : '') +
+        (d.eksik ? '<p><b>' + d.eksik + ' yer doldurulacak.</b> Aşağıda [DOLDUR ile başlayan yerleri veri sorumlusu (projenin sahibi) tamamlar.</p>' : '') +
         (not.length ? '<p class="note">Kuruma notlar (veli görmez):</p><ul>' + not.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + '</ul>' : '') +
         '<div class="ad-duzen"><button class="btn" type="button" data-a="yazdir">Yazdır ya da PDF yap</button>' +
         (d.yayin || d.eksik ? '' : '<button class="btn primary" type="button" data-a="yayinla">Yayınla</button>') + '</div>', 'gelistirici');
@@ -79,7 +79,7 @@ function initVeli() {
     var b = e.target.closest('[data-a]'); if (!b) return;
     if (b.dataset.a === 'cik') { rpc('veli_cikis', { p_token: jeton() }).catch(function () {}); jeton(''); F = null; HATA = ''; TAMAM = false; giris(); }
     if (b.dataset.a === 'yazdir') window.print();
-    if (b.dataset.a === 'yayinla' && confirm('Kurumun onayladığı metin bu mu? Yayınlanan metin değiştirilemez, değişiklik yeni sürüm olur.')) {
+    if (b.dataset.a === 'yayinla' && confirm('Yayınlanacak son metin bu mu? Yayınlanan metin değiştirilemez, değişiklik yeni sürüm olur.')) {
       b.disabled = true; rpc('veli_metin_yayinla', { p_surum: F.surum }).then(taslakAc).catch(function (x) { b.disabled = false; alert(hataMetni(x)); });
     }
   });

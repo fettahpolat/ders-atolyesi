@@ -38,7 +38,7 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
     T(ad+': taşmaz',await tas(v)<=0,await tas(v));await foto(v,'veli-'+ad);
     if(ad==='masa'){
       await v.locator('#vl-form [type=submit]').click();await t(v,500);T('yanıtsız kaydedilmez',await q('select count(*) from veli_izinleri')==='0');
-      await v.locator('[name=iz-drive][value="1"]').check();await v.locator('[name=iz-foto][value="0"]').check();await v.locator('[name=iz-ses][value="0"]').check();
+      await v.locator('[name=iz-drive][value="1"]').check();await v.locator('[name=iz-foto][value="0"]').check();await v.locator('[name=iz-ses][value="0"]').check();await v.locator('[name=iz-iletisim][value="1"]').check();
       await v.locator('#vl-ad').fill('Deneme Veli');await v.locator('#vl-yakin').selectOption('anne');await v.locator('#vl-form [type=submit]').click();await t(v,1500);
       T('kaydedildi',/Kaydedildi/.test(await m(v,'#veli')),await m(v,'#veli'));T('kayıt doğru',await q(`select izinler->>'drive'||(izinler->>'foto')||(izinler->>'ses')||surum||yakinlik from veli_izinleri`)==='truefalsefalse1anne');
     } else {T('telefonda son yanıtlar gelir',await v.locator('[name=iz-foto][value="0"]').isChecked());await v.locator('[data-a=cik]').click();await t(v,700);T('çıkış oturumu siler',await v.locator('#vl-kod').count()===1&&await q('select count(*) from veli_oturumlari')==='1')}
@@ -50,8 +50,8 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
   T('yanıtsız velinin çocuğu eskisi gibi yükler',!(await sql(`set role anon; select ogr_foto_kaydet('jeton2',${PNG})`))[0]);
   const jt=await q(`set role anon; select veli_giris('${kod}')`),kay=(s,iz)=>`set role anon; select veli_kaydet('${jt}',${s},'Deneme Veli','anne','${iz}')`;
   T('eksik yanıt reddedilir',await red(kay(1,'{"drive":true}'),/Her soruya/));T('eski metne onay reddedilir',await red(kay(9,'{"drive":true,"foto":true,"ses":true}'),/Metin yenilendi/));
-  await q(kay(1,'{"drive":true,"foto":true,"ses":true,"baska":true}'));T('fazla alan saklanmaz',await q("select izinler ? 'baska' from veli_izinleri order by id desc limit 1")==='f');
-  T('izin verince foto yüklenir',!(await sql(`set role anon; select ogr_foto_kaydet('jeton1',${PNG})`))[0]);await q(kay(1,'{"drive":true,"foto":false,"ses":true}'));T('geri alınca foto silinir',await q(`select count(*) from ogrenci_foto where ogrenci_id='${O}'`)==='0');
+  await q(kay(1,'{"drive":true,"foto":true,"ses":true,"iletisim":true,"baska":true}'));T('fazla alan saklanmaz',await q("select izinler ? 'baska' from veli_izinleri order by id desc limit 1")==='f');
+  T('izin verince foto yüklenir',!(await sql(`set role anon; select ogr_foto_kaydet('jeton1',${PNG})`))[0]);await q(kay(1,'{"drive":true,"foto":false,"ses":true,"iletisim":true}'));T('geri alınca foto silinir',await q(`select count(*) from ogrenci_foto where ogrenci_id='${O}'`)==='0');
   await git(h,'sinif.html?sube='+SB+'&sekme=kart',3000);T('öğretmen yanıtı görür',/1 \/ \d+ yanıtlandı/.test(await m(h,'.vl-ust'))&&/Drive ✓ · fotoğraf ✗ · ses ✓/.test(await m(h,`[data-kart="${O}"]`)),await m(h,'.vl-ust'));await foto(h,'veli-durum');
   await q(`update veli_oturumlari set bitis=now()-interval '1 minute'`);T('süre bitince kapanır',await red(`set role anon; select veli_form('${jt}')`,/Süre doldu/));
   await sql(`delete from veli_izinleri; delete from veli_oturumlari; delete from veli_kodlari; delete from ogrenci_foto where ogrenci_id in ('${O}','${U('b2')}'); update veli_metinleri set yayin=null, yayinlayan=null, metin='${asil.replace(/'/g,"''")}'::jsonb where surum=1`);

@@ -473,7 +473,7 @@ function initSinif() {
   }
   function veliSatir(o) {
     var v = veliBilgi(o); if (!v) return '';
-    return '<div class="gk-veli"><small>' + (v.zaman ? 'Veli yanıtladı: ' + [['drive', 'Drive'], ['foto', 'fotoğraf'], ['ses', 'ses']].map(function (x) {
+    return '<div class="gk-veli"><small>' + (v.zaman ? 'Veli yanıtladı: ' + [['drive', 'Drive'], ['foto', 'fotoğraf'], ['ses', 'ses'], ['iletisim', 'yarışma daveti']].filter(function (x) { return x[0] in v.izinler; }).map(function (x) {
       return x[1] + (v.izinler[x[0]] ? ' ✓' : ' ✗'); }).join(' · ') : v.kod ? 'Veli mektubu verildi, yanıt yok' : 'Veli mektubu yok') + '</small>' +
       (!V.veli[S.sube].yazar ? '' : '<button class="hlink" type="button" data-a="veli-mektup" data-o="' + o.id + '">' + (v.kod ? 'Yeni mektup' : 'Mektup yazdır') + '</button>') + '</div>';
   }
