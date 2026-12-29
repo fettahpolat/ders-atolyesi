@@ -2314,8 +2314,8 @@ def build_veli():
 def build_yarisma_tanitim():
     """Velinin davet mesajındaki bağlantıyla girişsiz açtığı yarışma tanıtımı (docs/MIMARI.md 6.82)."""
     body = f"""{header(0, [("Yarışma tanıtımı", None)])}
-<main class="wrap hesap yt" id="yt">
-  {YUK('yt-yuk')}
+<main class="wrap hesap ytn" id="ytn">
+  {YUK('ytn-yuk')}
 </main>
 {FOOT}"""
     return page("Yarışma tanıtımı", body, extra_head=EK_CSS + HESAP_CSS + '<meta name="robots" content="noindex">',

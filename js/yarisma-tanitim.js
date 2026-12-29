@@ -1,7 +1,7 @@
 /* Ders Atölyesi · Yarışma tanıtım sayfası (yarisma-tanitim.html?k=<kod>, docs/MIMARI.md 6.82, SQL 89)
    Velinin davet mesajındaki bağlantıyla girişsiz açtığı sayfa: yarışmanın bilgisi ve tanıtım PDF'ini indirme. Öğrenci bilgisi yoktur. */
 function initYarismaTanitim() {
-  var kok = document.getElementById('yt'), hx = daHx, Y = null;
+  var kok = document.getElementById('ytn'), hx = daHx, Y = null;
   var kod = (new URLSearchParams(location.search).get('k') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   function kutu(ic) { return '<section class="pkart">' + ic + '</section>'; }
   function tarih(t) { return t ? new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) : ''; }
@@ -12,9 +12,9 @@ function initYarismaTanitim() {
     var y = Y, boy = y.en_az && y.en_cok ? (y.en_az === y.en_cok ? y.en_az : y.en_az + '-' + y.en_cok) + ' kişilik takım' : y.en_cok ? 'En çok ' + y.en_cok + ' kişi' : y.en_az ? 'En az ' + y.en_az + ' kişi' : '';
     var bil = [['Düzenleyen', hx(y.duzenleyen)], ['Son başvuru', tarih(y.son_basvuru)], ['Yarışma günü', tarih(y.tarih)], ['Takım', boy],
       ['Site', y.baglanti && /^https?:\/\//i.test(y.baglanti) ? '<a href="' + hx(y.baglanti) + '" target="_blank" rel="noopener noreferrer">Yarışmanın sitesini aç</a>' : '']].filter(function (x) { return x[1]; });
-    function bol(b, p) { return p ? '<h2>' + b + '</h2><p class="yt-metin">' + hx(p) + '</p>' : ''; }
+    function bol(b, p) { return p ? '<h2>' + b + '</h2><p class="ytn-metin">' + hx(p) + '</p>' : ''; }
     kok.innerHTML = kutu('<p class="note">Yarışma tanıtımı</p><h1>' + hx(y.ad) + '</h1>' +
-      (bil.length ? '<dl class="yt-bilgi">' + bil.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>' : '') +
+      (bil.length ? '<dl class="ytn-bilgi">' + bil.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>' : '') +
       bol('Bu yarışma nedir?', y.nedir) + bol('Nasıl katılınır?', y.katilim) + bol('Ek bilgi', y.notlar) +
       '<p><button type="button" class="btn primary" data-a="pdf">Tanıtım PDF\'ini indir</button></p>' +
       '<p class="note">Çocuğunuzun katılıp katılmayacağını öğretmene yanıt olarak yazmanız yeterli.</p>');
