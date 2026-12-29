@@ -381,8 +381,8 @@ function yrEkran(TS) { // TS: Takımlar sayfası
     if (v.hata) return '<div class="yr-veli"><p class="hmsg hata">' + hx(v.hata) + '</p></div>';
     var izin = v.dis ? true : v.izin === true, YOL = { eposta: 'E-posta', whatsapp: 'WhatsApp açıldı', paylas: 'Paylaşıldı', kopya: 'Kopyalandı' }, DR = { gitti: 'gitti', hata: 'gitmedi', bekliyor: 'gönderiliyor', acildi: '' };
     var izinYazi = v.dis ? 'Sitede hesabı yok: yazıyı sen gönderirsin, kişiyi WhatsApp\'ta sen seçersin.' :
-      !v.yayinda ? 'Veli sayfası henüz açılmadı. Velinin izni gelmeden veliye bir şey gönderilmez.' :
       v.izin === true ? 'Velisi yarışma davetlerine izin verdi.' : v.izin === false ? 'Velisi yarışma davetlerine izin vermedi. Davet yalnız öğrencinin sayfasında görünür.' :
+      !v.yayinda ? 'Veli sayfası henüz açılmadı. Velinin izni gelmeden veliye bir şey gönderilmez.' :
       'Velisi veli sayfasında henüz yanıt vermedi. İzin gelmeden veliye bir şey gönderilmez.';
     var paylasir = !!(navigator.canShare && window.File && navigator.canShare({ files: [new File([''], 'a.pdf', { type: 'application/pdf' })] }));
     return '<div class="yr-veli" data-veli="' + d.id + '"><p class="note' + (izin ? '' : ' yr-uyari') + '">' + hx(izinYazi) + '</p>' +

@@ -35,7 +35,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     olmali(/Cumartesi buluşalım/.test(await o.inputValue(`[data-veli="${D1}"] [data-metin]`)), 'düzenlenen mesaj yeniden çizimde kaybolmuyor');
     await o.locator(`[data-yazi="${D1}"]`).click(); await o.locator(`[data-yazi="${D2}"]`).click(); await o.waitForTimeout(1500);
     const p2 = await m(o, `[data-veli="${D2}"]`, 2000);
-    olmali(/henüz yanıt vermedi/.test(p2) && !/WhatsApp'ta aç/.test(p2), 'izin vermemiş veliye gönderim düğmesi yok');
+    olmali(/henüz yanıt vermedi|henüz açılmadı/.test(p2) && !/WhatsApp'ta aç/.test(p2), 'izin vermemiş veliye gönderim düğmesi yok');
     await o.setViewportSize(TEL); await o.waitForTimeout(400); olmali(await tas(o) <= 1, 'telefonda yana taşmıyor'); await foto(o, 'veli-davet-tel');
 
     const v = await ac(0, null, TEL);
