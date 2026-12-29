@@ -106,6 +106,9 @@ jobs:
       - name: Şubeler sayfasında sınıfa başka ders ekleme
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/sinif-dersleri-ekran.js"
 
+      - name: Şu anki konu işlenmiş konunun gerisinde kalınca
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/konu-geride-ekran.js"
+
       # Takvimi bugüne göre yeniden kurar, bu yüzden en son çalışır (6.67)
       - name: Kaçıncı hafta ve yaklaşan tatiller
         run: |
