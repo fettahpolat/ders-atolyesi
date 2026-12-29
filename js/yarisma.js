@@ -386,7 +386,7 @@ function yrEkran(TS) { // TS: Takımlar sayfası
       'Velisi veli sayfasında henüz yanıt vermedi. İzin gelmeden veliye bir şey gönderilmez.';
     var paylasir = !!(navigator.canShare && window.File && navigator.canShare({ files: [new File([''], 'a.pdf', { type: 'application/pdf' })] }));
     return '<div class="yr-veli" data-veli="' + d.id + '"><p class="note' + (izin ? '' : ' yr-uyari') + '">' + hx(izinYazi) + '</p>' +
-      (izin ? '<label>E-posta konusu<input type="text" maxlength="150" data-konu value="' + hx('“' + y.ad + '” yarışmasına davet') + '"></label>' +
+      (izin ? (v.dis ? '' : '<label>E-posta konusu<input type="text" maxlength="150" data-konu value="' + hx('“' + y.ad + '” yarışmasına davet') + '"></label>') +
         '<label class="yr-yazi">Mesaj (değiştirebilirsin)<textarea rows="14" maxlength="4000" data-metin>' + hx(YAZI[d.id] != null ? YAZI[d.id] : davetMetni(d)) + '</textarea></label>' +
         '<div class="ad-duzen yr-gonder">' +
         (v.dis || v.telefon ? '<button type="button" class="btn primary" data-vg="wa">WhatsApp\'ta aç' + (v.telefon ? ' (' + hx(v.telefon) + ')' : '') + '</button>' : '<span class="note">Kartta geçerli veli telefonu yok.</span>') +
@@ -400,7 +400,11 @@ function yrEkran(TS) { // TS: Takımlar sayfası
       }).join(' · ') + '</p>' : '') + '</div>';
   }
   function veliOku(id) {
-    return rpc('ogt_davet_veli', { p_davet: id }).then(function (v) { VD[id] = v; }).catch(function (x) { VD[id] = { hata: T.hata(x), gonderimler: [] }; }).then(yerinde);
+    return rpc('ogt_davet_veli', { p_davet: id }).then(function (v) { VD[id] = v; }).catch(function (x) { VD[id] = { hata: T.hata(x), gonderimler: [] }; }).then(function () {
+      var em = document.getElementById('yr-msg'), eski = em && !em.hidden ? [em.textContent, em.className] : null; // panel dolunca görünen mesaj kaybolmasın
+      yerinde();
+      if (eski) { var ym = document.getElementById('yr-msg'); ym.textContent = eski[0]; ym.className = eski[1]; ym.hidden = false; }
+    });
   }
   function pdfBayt(d) {
     var y = Y.find(function (x) { return x.id === d.yarisma_id; });
