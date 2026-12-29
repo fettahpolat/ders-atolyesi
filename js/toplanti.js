@@ -446,6 +446,7 @@ function initToplanti() {
       else if (e.key === 'Escape') sunKapat();
       else if (e.key === 'Tab') { var b = d.querySelectorAll('button:not([disabled])'), ilk = b[0], son = b[b.length - 1]; if (e.shiftKey ? document.activeElement === ilk || document.activeElement === d : document.activeElement === son) { e.preventDefault(); (e.shiftKey ? son : ilk).focus(); } }
     }, say: setInterval(sunSaat, 1000) };
+    daTemaSunum(true);
     document.body.appendChild(d); document.documentElement.style.overflow = 'hidden'; document.addEventListener('keydown', SUN.tus);
     var x0 = null; d.addEventListener('touchstart', function (e) { x0 = e.target.closest('.tpl-tab') ? null : e.touches[0].clientX; }, { passive: true });
     d.addEventListener('touchend', function (e) { if (x0 == null) return; var f = e.changedTouches[0].clientX - x0; if (Math.abs(f) > 60) sunGit(f < 0 ? 1 : -1); });
@@ -455,6 +456,7 @@ function initToplanti() {
     document.addEventListener('fullscreenchange', SUN.fs = function () { if (!document.fullscreenElement && SUN) sunKapat(); });
   }
   function sunKapat() {
+    daTemaSunum(false);
     if (!SUN) return; var s = SUN; SUN = null;
     clearInterval(s.say); document.removeEventListener('keydown', s.tus); document.removeEventListener('fullscreenchange', s.fs);
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});

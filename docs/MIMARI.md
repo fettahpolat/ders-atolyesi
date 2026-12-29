@@ -60,6 +60,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `kaynak/ogretmen_verisi.py` | Öğretmen notları (depoda **yok**, gitignore) |
 | `*.html` (kök) | `build.py` çıktısı; elle düzenlenmez |
 | `css/site.css` | Genel stil (elle) |
+| `kaynak/koyu.py`, `kaynak/koyu_ek.css` | Karanlık mod (6.81): aydınlık css'lerden `css/koyu.css` ve `css/koyu-hesap.css` üretir; elle düzeltme `koyu_ek.css`'e yazılır |
 | `js/ayarlar.js` | Supabase URL ve herkese açık anahtar (build üretir) |
 | `js/site.js` | Ortak: Supabase bağlantısı, oturum, yetki yardımcıları, "Bu haftam" |
 | `js/hesap.js` | Giriş/kayıt ekranı ve panel (sekmeler, onaylar, yetki atama) |
@@ -3315,6 +3316,19 @@ Fettah'ın isteği: öğretmenin kurumu değişince ders şubesini yeni gelen ö
 - `sube_ata` (17) sürer: yetkili öğretmeni doğrudan değiştirebilir, ama program, müfredat ve oyun taşımaz.
 - **Deneme**: `scripts/sube-devir.js`. 87 ve 88 canlıda.
 
+### 6.81 Karanlık mod (`kaynak/koyu.py`, `js/site.js` `daTemaKur`, 2026-12-28)
+
+Fettah'ın isteği: sitede karanlık ve aydınlık yapan düğme olsun.
+
+- **Düğme**: üst çubuğun sağında güneş/ay; tek dokunuş. Seçim o cihazda durur (`localStorage` `da_tema`), açık öbür sekmeler de döner. İlk açılış aydınlıktır, cihazın ayarına bakılmaz.
+- **Hangi sayfalar**: ana sayfa, panel, sınıf, öğrenci, müfredat, yarışma ve ders sayfaları (`build.py` `KOYU_SAYFA` ve ders kodları). Sayfa `<html data-koyu>` taşır; taşımayanda düğme çıkmaz.
+- **Hep aydınlık**: tahta ve öğrenci sunumları (`boardpage`), tam ekran toplantı sunumu (`daTemaSunum`), baskı ve PDF (`media="screen"`), oyunlar, düzenleyiciler, atölye ve ek etkinlik sayfaları.
+- **Renkler elle ikinci kez yazılmaz**: `koyu.py` derlemede her renk kuralını okur, rengin işine (zemin, yazı, kenar) göre koyusunu hesaplar, başına `html.koyu` ekler. Yeni css kuralı kendiliğinden koyulaşır.
+  Tutmayan yer `koyu_ek.css`'te düzeltilir. Canlı renkli düğme zemini ve üstündeki yazı değişmez. `HESAP_CSS` taşıyan sayfa `koyu-hesap.css`'i, öbürleri `koyu.css`'i alır.
+- **Satır içi renk**: JS'te `style="color:#…"` yazılmaz, değişken kullanılır; marka renginde yazı `var(--marka-y)`, zemin `var(--marka)`.
+- **Yanıp sönmez**: css, sayfa çizilmeden `<head>` betiğiyle yüklenir; aydınlıkta hiç indirilmez.
+- **Deneme**: `scripts/karanlik.js` sayfalardaki her yazının zeminiyle karşıtlığını ve kalan açık kutuları ölçer. Canlıda değil.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3442,6 +3456,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-28** · Karanlık mod: üst çubukta güneş/ay düğmesi (Fettah'ın isteği; 6.81, `kaynak/koyu.py`, `js/site.js`; SQL yok). Canlıda değil.
 - **2026-12-28** · Şube devri: öğretmen şubesini yeni öğretmene olduğu gibi devreder, zümre başkanı onaylar (Fettah'ın isteği; 6.80, `supabase/88_sube_devri.sql`, `js/plan.js`, `js/hesap.js`). Canlıda.
 - **2026-12-28** · Toplantı kararları kendi tarihinin altında ve iş takibinde; işlerde "Kiminle?" seçimi (Fettah'ın isteği; 6.79, `supabase/87_karar_is.sql`, `js/toplanti.js`, `js/isler.js`). Canlıda.
 - **2026-12-28** · Zümre takibi sayfası ve zümre toplantısı gündemi (Fettah'ın isteği; 6.78, `supabase/86_zumre_takibi.sql`, `js/zumre-takibi.js`, `js/toplanti.js`). SQL canlıda.

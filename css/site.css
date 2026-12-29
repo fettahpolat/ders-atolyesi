@@ -3,7 +3,7 @@
   --paper:#f4f6f9; --ink:#0f1b2d; --ink2:#334155; --mut:#64748b;
   --line:#e2e8f0; --line2:#cbd5e1; --card:#ffffff;
   --ac:#0b4f8c; --acs:#e8f0f9;
-  --marka:#0b4f8c; --marka2:#083b69; --yan:#0f2a47;
+  --marka:#0b4f8c; --marka-y:#0b4f8c; --marka2:#083b69; --yan:#0f2a47;
   --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
   --serif:var(--sans);
   --ik-fikir:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.6.6-1 1.2-1 2v.5h-5v-.5c0-.8-.4-1.4-1-2z'/%3E%3C/svg%3E");
@@ -1333,6 +1333,10 @@ a.yan-kim:hover{background:rgba(255,255,255,.08)}
 .zil{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;padding:0}
 .zil:hover{border-color:var(--line2);color:var(--ink)}
 .zil svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+/* Karanlık mod düğmesi (6.81) */
+.tema-dug{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer;padding:0}
+.tema-dug:hover{border-color:var(--line2);color:var(--ink)}.tema-dug svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+@media print{.tema-dug{display:none!important}}
 .zil.var{color:var(--marka);border-color:#b6cde6}
 .zil .zil-say{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#dc2626;color:#fff;font:700 11px/18px var(--sans);font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}
 .zil-pan{position:absolute;right:0;top:calc(100% + 8px);width:min(340px,92vw);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(15,27,45,.16);z-index:60;overflow:hidden}

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import os, re, hashlib, html, base64, json, shutil, unicodedata
+import koyu
 import data
 import klavye_data
 import oyun_data
@@ -53,6 +54,23 @@ def _ders_araclari():
 GIRIS_BETIK = ("<script>(function(){if(window.DA_YEREL)return;try{for(var i=0;i<localStorage.length;i++)"
                "if(/^(da_ogr_token|sb-.*-auth-token)$/.test(localStorage.key(i)))return}catch(e){}"
                "document.documentElement.classList.add('giris-bekle')})()</script>")
+
+# Karanlık mod (6.81): sunum, oyun, düzenleyici ve basılan etkinlik sayfaları aydınlık kalır
+KOYU_SAYFA = {"index", "panel", "profil", "sinif", "subeler", "mesajlar", "ekip", "odevler", "sinav", "rapor", "takip", "talepler", "isler", "toplanti", "zumre-takibi",
+              "ogretmen", "ogretmenler", "ogrenciler", "giris", "ders", "dersplan", "program", "mufredat", "portfolyo", "veli", "istek", "lisanslar", "egitimler", "okuldan",
+              "yarismalar", "yarismalarim", "yarisma-takvimi", "takimlar", "defter"}
+KOYU_CSS = ("css/site.css", "css/ek.css", "css/canli.css", "css/ders-zili.css", "css/kalem.css")
+
+def koyu_mod(ad, icerik, css):
+    """Sayfaya karanlık modu açar: seçim bu cihazda durur (da_tema), css yalnız koyu seçiliyse yüklenir. Düğmeyi js/site.js daTema çizer."""
+    k = ad[:-5]
+    if 'class="boardpage' in icerik or not (k in KOYU_SAYFA or k in COURSES or re.fullmatch(r"([a-z]+)-\d+", k) and k.split("-")[0] in COURSES):
+        return icerik
+    betik = ("<script>(function(d){try{if(localStorage.getItem('da_tema')!=='koyu')return;d.documentElement.classList.add('koyu');"
+             "document.write('<link id=\"koyu-css\" rel=\"stylesheet\" media=\"screen\" href=\"'+d.documentElement.dataset.koyu+'\">')}catch(e){}})(document)</script>")
+    # HESAP_CSS taşımayan sayfada onun koyu hâli de yüklenmez (.pkart gibi ortak adlar boyanmasın)
+    yol = "css/koyu-hesap.css" if "\n.hkart,.pkart{" in icerik else "css/koyu.css"
+    return icerik.replace('<html lang="tr"', f'<html lang="tr" data-koyu="{yol}?v={hashlib.sha1(css[yol].encode("utf-8")).hexdigest()[:8]}"', 1).replace("</head>", betik + "\n</head>", 1)
 
 def giris_kapisi(ad, icerik, araclar):
     m = re.match(r"(?:ogrenci-|tahta-|atolye-|ek-)?([a-z]+)-\d+\.html$", ad)
@@ -3103,13 +3121,18 @@ def main():
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
     varliklar = ["js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    def oku(yol):
+        with open(os.path.join(kok, yol), encoding="utf-8") as f: return f.read()
+    ortak = [oku(y) for y in KOYU_CSS]
+    files["css/koyu.css"] = koyu.uret(ortak, oku("kaynak/koyu_ek.css"))
+    files["css/koyu-hesap.css"] = koyu.uret(ortak + [re.sub(r"</?style>", "", HESAP_CSS)], oku("kaynak/koyu_ek.css"))
     for name in list(files):
         if not name.endswith(".html"):
             continue
         c = files[name]
         for v in varliklar:
             c = re.sub(r'((?:href|src)="(?:\.\./)*' + re.escape(v) + r')"', lambda m: m.group(1) + "?v=" + surum(v) + '"', c)
-        files[name] = giris_kapisi(name, standart_adres(name, c), araclar)
+        files[name] = koyu_mod(name, giris_kapisi(name, standart_adres(name, c), araclar), files)
     for name, content in files.items():
         os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
