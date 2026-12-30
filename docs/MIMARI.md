@@ -187,7 +187,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/88_sube_devri.sql` | **Canlıda (2026-12-28).** Şube devri isteği: `sube_istekleri` `devir` türü, `sube_devir_iste`, `sube_devret`; 70'in dört işlevini yeniler, 87'den bağımsız (6.80) |
 | `supabase/89_veli_davet.sql` | **Canlıda değil.** Yarışma davetini veliye gönderme (6.82): `ogrenciler.veli_eposta`, yarışmanın tanıtım alanları ve kodu, `davet_gonderimleri`, veli onayının IP ve tarayıcı kanıtı, 81'in taslak metninde veri sorumlusu ve "Yarışma davetleri" izni; 73'ün iki tetikleyicisini yeniler. 72 ve 81'den sonra |
 | `supabase/90_takip_dosyalari.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Kurumların ders takip Excel'inin Drive bağlantısı (6.83): tablo `zumre_takip_dosyalari` (doğrudan erişim yok), `takip_dosyasi_listesi`, `takip_dosyasi_kaydet` (zümre başkanı), `sube_takip_dosyasi` (şubenin öğretmeni). Var olan tabloya ve satıra dokunmaz |
-| `supabase/91_is_rehberi.sql` | **Canlıda değil.** İş takibinde kişi rehberi (6.84): `is_rehber` (yalnız RPC, yalnız sahibi görür); `is_rehber_listesi`, `is_rehber_kaydet`, `is_rehber_sil`; 82'den sonra |
+| `supabase/91_is_rehberi.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** İş takibinde kişi rehberi (6.84): `is_rehber` (yalnız RPC, yalnız sahibi görür); `is_rehber_listesi`, `is_rehber_kaydet`, `is_rehber_sil`; 82'den sonra |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -3392,6 +3392,7 @@ yeni sekmede açan düğme; yoklama ve öğrenci değerlendirme sayfa içinde a�
 ### 6.84 İş takibinde kişi rehberi (91, `js/isler.js`, 2026-12-30)
 
 Fettah'ın isteği: iş takibinde kişilerin e-postası ve telefonu dursun, eklenip değiştirilebilsin.
+**SQL 91 ve site 2026-12-30'da Fettah'ın onayıyla canlıda.** Canlı veritabanında kaydetme, ad değişikliği ve gizlilik geri alınan bir denemeyle sınandı.
 
 - **Yeri**: İş takibi › **Kişiler** sekmesi (ekle, değiştir, sil) ve kendi işlerimde "Kiminle?"nin hemen altı: seçilen kişinin e-postası ve telefonu dokununca açılan bağlantıdır,
   yanında "Bilgiyi değiştir" ya da "E-posta ve telefon ekle" vardır. Bilgisi yazılmamış, açık işte adı geçen kişiler Kişiler sekmesinde önerilir.
@@ -3523,7 +3524,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-30** · İş takibinde kişi rehberi: Kişiler sekmesi, işin satırında e-posta ve telefon (Fettah'ın isteği; 6.84, `supabase/91_is_rehberi.sql`, `js/isler.js`). Canlıda değil.
+- **2026-12-30** · İş takibinde kişi rehberi: Kişiler sekmesi, işin satırında e-posta ve telefon (Fettah'ın isteği; 6.84, `supabase/91_is_rehberi.sql`, `js/isler.js`). Canlıda.
 - **2026-12-30** · Konunun altında dört düğme: konu, kazanım ve etkinliği kopyalayıp kurumun Drive'daki Excel'ini açma, yoklama ve değerlendirmeyi sayfa içinde açma, konuyu işlendi yapma; kurum bağlantıları zümre başkanının Profilim sayfasında (Fettah'ın isteği; 6.83, `supabase/90_takip_dosyalari.sql`, `js/konu-is.js`, `js/plan.js`, `js/profil.js`). Canlıda (2026-12-30, Fettah'ın onayıyla).
 - **2026-12-29** · Yarışma davetini veliye gönderme: öğrenci kartında veli e-postası, düzenlenebilir mesaj, WhatsApp'ta hazır sohbet, siteden PDF ekli e-posta, velinin girişsiz tanıtım sayfası, veli onayının IP ve tarayıcı kanıtı (Fettah'ın isteği; 6.82, `supabase/89_veli_davet.sql`, `supabase/functions/davet-eposta`, `js/yarisma.js`, `js/tanitim-pdf.js`). Canlıda değil.
 - **2026-12-29** · Şu anki konu işlenmiş konunun gerisinde kalınca uyarı ve tek düğmeyle düzeltme; şube ayarındaki Kaydet konuyu geri çekmez (Fettah'ın isteği, 5D; 6.38, `js/sinif.js`; SQL yok). Canlıda (2026-12-29, Fettah'ın onayıyla).

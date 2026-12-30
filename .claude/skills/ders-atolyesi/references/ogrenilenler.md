@@ -56,6 +56,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Deneme düzeneği
 
+- PR'da `girisli` "kopya başlamadı … Data limit exceeded" derse kusur bizde değildir (paket deposunun indirme sınırı): işi `gh api -X POST …/actions/jobs/NO/rerun` ile yeniden çalıştır.
+  PR'da hiç deneme başlamıyorsa dal main ile çakışıyordur; önce main'i birleştir.
 - Renk ya da konum ölçmeden önce css geçişinin bitmesini bekle (`document.getAnimations()` içindeki `CSSTransition`ların `finished`ı); sabit süre GitHub'ın yoğun makinesinde yetmez, ara rengi kusur sanır.
 - **Kuryeyi Cloudflare bağlantısından yayınlamak**: kod isteğin içinde metin olarak gider; yüklemeden önce SHA-256'sı depodaki dosyayla karşılaştırılır, tutmazsa yüklenmez. Yeniden yayınlarken gizli ayarlar silinmesin diye `keep_bindings: ['secret_text']` ver.
 - **PolatCraft'ta oyun saati** kare başına en çok 0,05 sn ilerler; yavaş çizen bilgisayarda gerçek saatten geri kalır. Yaratığın davranışını beklerken 8 sn değil 30 sn ver.
