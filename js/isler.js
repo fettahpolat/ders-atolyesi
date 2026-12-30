@@ -1,14 +1,15 @@
-/* Ders Atölyesi · İş takibi (isler.html) · SQL 82 ve 87, docs/MIMARI.md 6.75, 6.79
+/* Ders Atölyesi · İş takibi (isler.html) · SQL 82, 87 ve 91, docs/MIMARI.md 6.75, 6.79, 6.84
    Kendi listem (yalnız sahibi görür), bana gelenler, üstlerimden taleplerim, alttakilere verdiğim işler.
    Kim kime iş verir ya da talep gönderir kuralını veritabanı uygular (is_ust_mu). Ortak iskelet: js/yarisma.js yrTemel. */
 function initIsler() {
   var T = yrTemel('İş takibi', 'itk', 'isler.html'), hx = T.hx;
-  var L = [], KIM = [], KAR = null, S = { sekme: 'kendi', biten: false, form: '', ac: '', sor: '', kisi: '' }, mesgul = false, LISTE = 'yonetim', yalnizKendi = false;
+  var L = [], KIM = [], KAR = null, REH = null, S = { sekme: 'kendi', biten: false, form: '', ac: '', sor: '', kisi: '' }, mesgul = false, LISTE = 'yonetim', yalnizKendi = false;
   var SEKME = {
     kendi: { ad: 'Kendi işlerim', yeni: 'İş ekle', bos: 'Listen boş. Yapacağın ilk işi ekle.', not: 'Bu listeyi yalnız sen görürsün.' },
     gelen: { ad: 'Bana gelenler', bos: 'Sana gelen açık iş ya da talep yok.', not: 'Üstlerinin verdiği işler ve sana gelen talepler.' },
     talep: { ad: 'Taleplerim', yeni: 'Talep gönder', bos: 'Açık talebin yok.', not: 'Koordinatöründen ve öbür üstlerinden istediklerin.' },
-    verdim: { ad: 'Verdiğim işler', yeni: 'İş ver', bos: 'Takip ettiğin açık iş yok.', not: 'Verdiğin işleri kim, ne zaman bitirdi buradan görürsün.' }
+    verdim: { ad: 'Verdiğim işler', yeni: 'İş ver', bos: 'Takip ettiğin açık iş yok.', not: 'Verdiğin işleri kim, ne zaman bitirdi buradan görürsün.' },
+    kisiler: { ad: 'Kişiler', not: 'İş yürüttüğün kişilerin e-postası ve telefonu. Bu rehberi yalnız sen görürsün.' }
   };
 
   T.basla(function () {
@@ -25,8 +26,9 @@ function initIsler() {
     return /is_\w+/.test(m) && /could not find|does not exist|schema cache/i.test(m) ? 'İş takibi henüz açılmadı.' : T.hata(e);
   }
   function rpc(ad, p) { return T.sec(T.sb.rpc(ad, p)); }
-  function getir() { return Promise.all([rpc('is_listesi'), rpc('is_kisiler'), rpc('is_kararlari').catch(function () { return null; })]).then(function (a) {
-    L = a[0]; KIM = a[1]; KAR = a[2]; // 87 yoksa null: karar düğmesi çıkmaz, kişi önerileri azalır
+  function getir() { return Promise.all([rpc('is_listesi'), rpc('is_kisiler'), rpc('is_kararlari').catch(function () { return null; }), rpc('is_rehber_listesi').catch(function () { return null; })]).then(function (a) {
+    L = a[0]; KIM = a[1]; KAR = a[2]; REH = a[3]; // REH null: 91 yok, Kişiler sekmesi ve iletişim satırı çıkmaz
+    // 87 yoksa null: karar düğmesi çıkmaz, kişi önerileri azalır
     (KAR ? KAR.bagli : []).forEach(function (b) { var i = bul(b.is_id); if (i) i.karar = b; });
   }); }
   function kucuk(s) { return String(s || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('tr'); }
@@ -36,6 +38,7 @@ function initIsler() {
       l = l.filter(function (x) { var k = kucuk(x.ad); if (!k || g[k]) return false; g[k] = 1; return true; }).sort(function (a, b) { return a.ad.localeCompare(b.ad, 'tr'); });
       if (l.length) h += '<optgroup label="' + ad + '">' + l.map(function (x) { return '<option value="' + hx(x.ad) + '"' + (kucuk(x.ad) === kucuk(secili) ? ' selected' : '') + '>' + hx(x.ad + (x.ek ? ' · ' + x.ek : '')) + '</option>'; }).join('') + '</optgroup>';
     }, al = function (k) { return (KAR ? KAR.kisiler : []).filter(function (x) { return x.grup === k; }); };
+    ek('Rehberim', (REH || []).map(function (k) { return { ad: k.ad, ek: k.gorev }; }));
     ek('Siteyi kullananlar', KIM.map(function (k) { return { ad: k.ad, ek: k.unvan }; }));
     ek('Öğretmenler', al('ogretmen')); ek('Bilgi evi yöneticileri', al('yonetici')); ek('Toplantılarda adı geçenler', al('toplanti'));
     ek('Daha önce yazdıkların', L.filter(function (i) { return i.tur === 'kendi' && i.ilgili; }).map(function (i) { return { ad: i.ilgili }; }));
@@ -52,13 +55,14 @@ function initIsler() {
   function bul(id) { return L.find(function (i) { return i.id === id; }); }
   function kisiler(ust) { return KIM.filter(function (k) { return k.ust === ust; }); }
   function sekmeler() {
-    if (yalnizKendi) return ['kendi'];
-    return ['kendi', 'gelen', 'talep', 'verdim'].filter(function (k) {
+    if (yalnizKendi) return REH ? ['kendi', 'kisiler'] : ['kendi'];
+    return ['kendi', 'gelen', 'talep', 'verdim', 'kisiler'].filter(function (k) {
+      if (k === 'kisiler') return !!REH;
       var var1 = L.some(function (i) { return yer(i) === k; });
       return k === 'verdim' ? var1 || kisiler(false).length : k === 'talep' ? var1 || kisiler(true).length || T.P.unvan === 'zumre_baskani' || T.P.unvan === 'kurum_yoneticisi' : true;
     });
   }
-  function say(k) { return L.filter(function (i) { return yer(i) === k && acik(i); }).length; }
+  function say(k) { return k === 'kisiler' ? REH.length : L.filter(function (i) { return yer(i) === k && acik(i); }).length; }
 
   function durumAd(i) {
     var t = i.tur === 'talep';
@@ -87,6 +91,7 @@ function initIsler() {
       var yeni = L.some(function (i) { return i.yeni && yer(i) === k; });
       return '<button type="button" role="tab" aria-selected="' + (k === S.sekme) + '" data-a="sekme" data-k="' + k + '">' + SEKME[k].ad + ' <em>' + say(k) + '</em>' + (yeni ? '<i class="itk-nok" title="Yeni"><span class="itk-gizli">yeni var</span></i>' : '') + '</button>';
     }).join('') + '</div>';
+    if (S.sekme === 'kisiler') { T.kok.innerHTML = h + kisiSayfa(); return; }
     h += '<p class="note">' + sk.not + '</p><div class="itk-arac"><div class="itk-sec" role="group" aria-label="Göster">' +
       [[false, 'Açık', ac.length], [true, 'Kapanan', hepsi.length - ac.length]].map(function (x) { return '<button type="button" aria-pressed="' + (S.biten === x[0]) + '" data-a="biten" data-k="' + (x[0] ? 1 : '') + '">' + x[1] + ' (' + x[2] + ')</button>'; }).join('') + '</div>' +
       (sk.yeni && !S.form ? '<button type="button" class="btn primary" data-a="yeni">' + sk.yeni + '</button>' : '') + '</div>';
@@ -96,6 +101,40 @@ function initIsler() {
     h += '</section>';
     h += l.length ? '<ul class="itk-liste">' + l.map(satir).join('') + '</ul>' : S.form === 'yeni' ? '' : '<p class="pbos itk-bos">' + (S.biten ? 'Kapanan kayıt yok.' : sk.bos) + '</p>';
     T.kok.innerHTML = h;
+  }
+  /* Kişi rehberi (91, 6.84): işe ad üzerinden bağlanır, "Kiminle?" seçilince satırda e-posta ve telefon çıkar */
+  function rehber(ad) { var k = kucuk(ad); return k ? (REH || []).find(function (r) { return kucuk(r.ad) === k; }) : null; }
+  function ulas(r) {
+    return (r.eposta ? '<a class="btn" href="mailto:' + hx(encodeURIComponent(r.eposta).replace(/%40/g, '@')) + '">' + hx(r.eposta) + '</a>' : '') +
+      (r.telefon ? '<a class="btn" href="tel:' + hx(r.telefon.replace(/[^0-9+]/g, '')) + '">' + hx(r.telefon) + '</a>' : '');
+  }
+  function kisiSayfa() {
+    var g = {}, eksik = L.filter(function (i) { var k = kucuk(i.ilgili); if (i.tur !== 'kendi' || i.liste !== LISTE || !acik(i) || !k || g[k] || rehber(k)) return false; g[k] = 1; return true; }).map(function (i) { return i.ilgili; });
+    eksik.sort(function (a, b) { return a.localeCompare(b, 'tr'); });
+    var h = '<p class="note">' + SEKME.kisiler.not + '</p>' + (S.form === 'kisi' ? kisiForm({ ad: S.ad }) : '<div class="itk-arac"><button type="button" class="btn primary" data-a="kisiyeni">Kişi ekle</button></div>');
+    if (eksik.length && S.form !== 'kisi') h += '<p class="note">Açık işlerinde adı geçen, bilgisi henüz yazılmamış kişiler:</p><div class="itk-dug">' + eksik.map(function (a) { return '<button type="button" class="btn" data-a="kisiyeni" data-k="' + hx(a) + '">' + hx(a) + ': bilgi ekle</button>'; }).join('') + '</div>';
+    h += '</section>';
+    var l = REH.slice().sort(function (a, b) { return a.ad.localeCompare(b.ad, 'tr'); });
+    return h + (l.length ? '<ul class="itk-liste">' + l.map(function (r) {
+      if (S.form === 'k:' + r.id) return '<li class="itk-oge duz">' + kisiForm(r) + '</li>';
+      return '<li class="itk-oge" data-kisi="' + r.id + '"><b>' + hx(r.ad) + '</b>' + (r.gorev ? '<p class="itk-kim">' + hx(r.gorev) + '</p>' : '') + '<div class="itk-dug itk-kbil">' + ulas(r) +
+        '<button type="button" class="btn" data-a="kisiduz" data-k="' + r.id + '">Değiştir</button><button type="button" class="btn" data-a="kisisil" data-k="' + r.id + '">Sil</button></div></li>';
+    }).join('') + '</ul>' : S.form === 'kisi' ? '' : '<p class="pbos itk-bos">Rehberin boş. İlk kişiyi ekle.</p>');
+  }
+  function kisiForm(r) {
+    return '<form class="itk-form" data-f="kisi" data-id="' + hx(r.id || '') + '"><h2>' + (r.id ? 'Kişiyi değiştir' : 'Kişi ekle') + '</h2><div class="itk-iki">' +
+      '<label>Adı soyadı<input name="ad" required minlength="2" maxlength="80" autocomplete="off" value="' + hx(r.ad || '') + '"></label>' +
+      '<label>Görevi (isteğe bağlı)<input name="gorev" maxlength="80" autocomplete="off" value="' + hx(r.gorev || '') + '" placeholder="Örnek: Koordinatör"></label>' +
+      '<label>E-posta<input name="eposta" type="email" maxlength="160" autocomplete="off" value="' + hx(r.eposta || '') + '"></label>' +
+      '<label>Telefon<input name="telefon" type="tel" maxlength="20" autocomplete="off" value="' + hx(r.telefon || '') + '" placeholder="0500 000 00 00"></label></div>' +
+      (r.id ? '<p class="note">Adını değiştirirsen kendi listendeki işlerde de değişir.</p>' : '') + '<p class="hmsg hata" data-hata role="alert" hidden></p>' +
+      '<div class="itk-dug"><button class="btn primary">Kaydet</button><button type="button" class="btn" data-a="vazgec">Vazgeç</button></div></form>';
+  }
+  /* İşin satırında, "Kiminle?"nin altında */
+  function kisiSatir(i) {
+    if (!REH || i.tur !== 'kendi' || !i.ilgili) return '';
+    var r = rehber(i.ilgili); if (S.form === 'i:' + i.id) return kisiForm(r || { ad: i.ilgili });
+    return r || acik(i) ? '<div class="itk-dug itk-kbil">' + (r ? ulas(r) : '') + (acik(i) ? dg('iskisi', r ? 'Bilgiyi değiştir' : 'E-posta ve telefon ekle', i) : '') + '</div>' : '';
   }
   /* Kararların tarihi altında çoklu seçim; seçilen, Kendi işlerim listesine girer */
   var KIMLE = { sef: 'Şef', koordinator: 'Koordinatör', danisman: 'Eğitim danışmanı', zumre: 'Zümre' };
@@ -133,6 +172,7 @@ function initIsler() {
       (i.karar ? '<p class="itk-kim"><a href="toplanti.html?t=' + i.karar.toplanti_id + '">' + hx(kararAd(i.karar)) + '</a> kararı</p>' : '') +
       (sec ? '<label class="itk-kmn">Kiminle?<select data-kiminle="' + i.id + '">' + kiminle(i.ilgili) + '</select></label>' : '') +
       (kim ? '<p class="itk-kim">' + hx(kim) + '</p>' : '') +
+      kisiSatir(i) +
       '<p class="itk-tar"><span>Tanımlandı: ' + T.tarih(i.tanim) + '</span><span>Son gün: ' + (i.son_gun ? T.tarih(i.son_gun) + (g > 0 ? ' (' + g + ' gün süre)' : ' (aynı gün)') : 'yok') + '</span>' + (sureAd(i) ? '<b class="itk-sure">' + sureAd(i) + '</b>' : '') + '</p>' +
       (ac ? ayrinti(i) : '') + '</li>';
   }
@@ -200,6 +240,10 @@ function initIsler() {
       var kl = [].map.call(f.querySelectorAll('[name=karar]:checked'), function (x) { return x.value; });
       yap(function () { return rpc('is_karar_ekle', { p_kararlar: kl }).then(function () { S.form = ''; }); }, kl.length + ' karar listene eklendi. Kiminle yapacağını seçebilirsin.', f); return;
     }
+    if (f.dataset.f === 'kisi') {
+      var kv = { ad: e.ad.value, gorev: e.gorev.value, eposta: e.eposta.value, telefon: e.telefon.value };
+      yap(function () { return rpc('is_rehber_kaydet', { p_id: id, p: kv }).then(function () { S.form = ''; S.kisi = ''; }); }, kv.ad.trim() + ' rehberine kaydedildi.', f); return;
+    }
     var v = { tur: f.dataset.tur, liste: LISTE, baslik: e.baslik.value, aciklama: e.aciklama.value, son_gun: e.son_gun.value, onemli: e.onemli.checked };
     if (e.tanim) { v.tanim = e.tanim.value; v.ilgili = e.kisi.value === '*' ? e.ilgili.value : e.kisi.value; }
     if (!id && v.tur !== 'kendi') v.alanlar = v.tur === 'talep' ? [e.alan.value] : [].map.call(f.querySelectorAll('[name=alan]:checked'), function (x) { return x.value; });
@@ -227,10 +271,14 @@ function initIsler() {
     else if (a === 'yeni') { S.form = 'yeni'; S.ac = ''; ciz(); odak(); }
     else if (a === 'kararsec') { S.form = 'karar'; S.ac = ''; ciz(); odak(); }
     else if (a === 'vazgec') { S.form = ''; ciz(); }
+    else if (a === 'kisiyeni') { S.form = 'kisi'; S.ad = k || ''; ciz(); odak(); }
+    else if (a === 'kisiduz') { S.form = 'k:' + k; ciz(); odak(); }
+    else if (a === 'kisisil') { var r1 = REH.find(function (x) { return x.id === k; }); if (r1 && confirm('“' + r1.ad + '” rehberinden silinsin mi? İşlerdeki adı durur, e-postası ve telefonu silinir.')) yap(function () { return rpc('is_rehber_sil', { p_id: k }); }, 'Kişi silindi.'); }
     else if (a === 'sure') f.elements.son_gun.value = ekle((f.elements.tanim && f.elements.tanim.value) || (f.dataset.id && (bul(f.dataset.id) || {}).tanim) || bugun(), +k);
     else if (a === 'rol') { var r = yonetimRolu(); daRolYaz(DA.gercek, r.id, r.ad); location.href = 'isler.html'; }
     else if (!i) return;
     else if (a === 'ac') { S.ac = S.ac === i.id ? '' : i.id; S.sor = ''; S.form = ''; if (S.ac) goruldu(i); ciz(); T.kok.querySelector('[data-a=ac][data-id="' + i.id + '"]').focus(); }
+    else if (a === 'iskisi') { S.form = 'i:' + i.id; S.ac = ''; ciz(); odak(); }
     else if (a === 'duzenle') { S.form = i.id; ciz(); odak(); }
     else if (a === 'sor') { S.sor = k; ciz(); T.kok.querySelector('[data-f=sor] textarea').focus(); }
     else if (a === 'sorma') { S.sor = ''; ciz(); }
