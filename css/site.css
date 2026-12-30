@@ -790,6 +790,10 @@ body:not(.tmode) .flow{display:none}
 .sc-cubuk-ad{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
 .sc-cubuk .ad-duzen{flex:none;margin-left:auto}
 .sc3-durum{flex:1;min-width:0;font-size:14px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc3-konu{font-size:14px;font-weight:600;color:var(--ink2)}
+.sc3-konu:empty{display:none}
+.sc3-konu:has(.sc3-dolu){font-weight:400;flex-basis:100%;order:5}
+.sc3-dolu{color:#a15c00}
 .sc3-durum:has(.sc3-kotu){white-space:normal}
 .sc3-kotu{color:#b42318}
 .tw-fullbar{gap:14px}
