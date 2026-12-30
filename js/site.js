@@ -617,7 +617,7 @@ function daIkon(k) {
 function daSg(k) { return daIkon(k).replace('yan-ik', 'yan-ik sg'); }
 var DA_YAN = { kurulu: false, sayac: 0 };
 function daYanUygun() {
-  return !!document.querySelector('header.top') && !document.body.classList.contains('boardpage');
+  return !daGomme() && !!document.querySelector('header.top') && !document.body.classList.contains('boardpage');
 }
 function daYanKim() {
   if (daYerel()) return 'yerel';
@@ -1526,6 +1526,8 @@ function daGezinKur() {
 /* ---------- Canlı ders (60, js/canli.js, docs/MIMARI.md 6.47) ----------
    Öğrencinin ekranındaki sunum aynı tahta sayfasıdır, iframe içinde izle=1 ile açılır: orada süre, nabız ve ders dinleme çalışmaz. */
 function daIzle() { try { return window.self !== window.top && /[?&]izle=1(&|$)/.test(location.search); } catch (e) { return false; } }
+/* Sayfa başka bir sayfanın penceresinde mi açıldı (js/konu-is.js daIsPencere, 6.83)? Menü, üst çubuk ve altbilgi gizlenir. */
+function daGomme() { try { return window.self !== window.top && /[?&]pencere=1(&|$)/.test(location.search); } catch (e) { return false; } }
 /* Bu sayfa hangi konunun tahtası? ('robotik-1' ya da '') */
 function daTahtaKodu() {
   var m = location.pathname.match(/\/tahta-([a-z]+-\d+)\.html$/), u = new URLSearchParams(location.search);
@@ -1608,7 +1610,8 @@ function initTeacherBar() {
   if (daIzle()) { document.body.classList.add('izle'); daCanliDosya().catch(function () {}); }
   else daOgrSureKur();
   daTemaKur();
-  daCanliYukle(); daDersZiliYukle();
+  if (daGomme()) document.body.classList.add('gomme');
+  else { daCanliYukle(); daDersZiliYukle(); }
   daDersKilidi();
   daYanCiz();
   var btn = document.getElementById('tbtn');
@@ -1630,7 +1633,7 @@ function initTeacherBar() {
     daYanCiz(); daYanSayGetir(); daZilZamanla(); daRollerGetir(); daKurumBaslat();
     paintTeacher(); paintStudentBar(); daGorunumSerit();
     document.dispatchEvent(new CustomEvent('dahazir'));
-    daCanliYukle(); daDersZiliYukle();
+    if (!daGomme()) { daCanliYukle(); daDersZiliYukle(); }
   }, function () { DA.hazir = true; daGorunumBitir(); daYanCiz(); paintTeacher(); paintStudentBar(); daGorunumSerit(); });
 }
 

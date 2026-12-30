@@ -298,6 +298,24 @@ async function rolGec(q, r) {
     olmali(sql("select count(*) from ogrenciler o join subeler s on s.id=o.sube_id where s.ad='Deneme 1' and s.ogretmen_id is not null") === '2', 'şube isteği: öğrenciler kaybolmadı');
     olmali(![...ogt.hata, ...zb.hata].length, 'şube isteği: ekranlarda hata yok ' + [...ogt.hata, ...zb.hata].slice(0, 3).join(' | '));
   } catch (e) { olmali(false, 'şube isteği yarım kaldı: ' + e.message.split('\n')[0]); }
+  // Bu konunun işleri (6.83): başkan bağlantıyı girer; öğretmen konunun altındaki pencereden yoklamayı gerçekten kaydeder, değerlendirir, işlendi yapar
+  if (ogt && zb) try {
+    ogt.hata = []; zb.hata = [];
+    await zb.goto(SITE + 'profil.html'); await zb.locator('#pf-excel label', { hasText: 'Deneme Bilgi Evi' }).locator('input').fill('https://docs.google.com/spreadsheets/d/deneme/edit');
+    await zb.click('[data-p=excel]'); await zb.waitForFunction(() => /kaydedildi/.test((document.querySelector('#pf-msg-excel') || {}).textContent));
+    const sb = sql("select id from subeler where ad='Deneme 1' and ogretmen_id is not null");
+    await ogt.goto(SITE + 'robotik-7.html?sube=' + sb); await ogt.waitForSelector('#konu-is [data-ki=excel]');
+    const f = ogt.frameLocator('.kni-pen iframe');
+    await ogt.click('[data-ki=yok]'); await f.locator('[data-a=yok-kaydet]').click(); await f.locator('#sn-msg').waitFor({ state: 'visible' });
+    await ogt.screenshot({ path: path.join(CIKTI, 'giris-konu-is-yoklama.png') }); await ogt.click('[data-kapat]');
+    await ogt.waitForFunction(() => /tarihinde alındı/.test(document.querySelector('#konu-is').innerText));
+    await ogt.click('[data-ki=kaz]'); await f.locator('input[type=radio][value="3"]').first().check(); await f.locator('[data-a=kaz-kaydet]').click(); await f.locator('#sn-msg').waitFor({ state: 'visible' }); await ogt.click('[data-kapat]');
+    await ogt.waitForSelector('.kni-ort', { state: 'detached' }); await ogt.waitForTimeout(1500);
+    await ogt.click('[data-ki=islendi]'); await ogt.waitForSelector('#konu-is .kni-ok');
+    const s = sql(`select y.islendi, (select count(*) from yoklama_kayit where yoklama_id=y.id), (select count(*) from kazanimlar k where k.oturum_id=o.id and seviye=3), (select g.no from subeler x join oturumlar g on g.id=x.guncel_oturum_id where x.id=y.sube_id) >= 8 from yoklamalar y join oturumlar o on o.id=y.oturum_id where o.kod='robotik-7' and y.sube_id='${sb}'`);
+    olmali(s === 't|2|1|t', 'konunun altından yoklama, değerlendirme ve işlendi kaydedildi (' + s + ')');
+    olmali(!ogt.hata.length && !zb.hata.length, 'konunun işleri: ekranlarda hata yok ' + [...ogt.hata, ...zb.hata].slice(0, 3).join(' | '));
+  } catch (e) { olmali(false, 'konunun işleri yarım kaldı: ' + e.message.split('\n').slice(0, 3).join(' ')); }
   await Promise.all(sayfalar.map(p => cikis(p).catch(e => olmali(false, p.kim + ': çıkış, ' + e.message.split('\n')[0]))));
   console.log(`\n${sayfaSay} sayfa girişli açıldı, ${denetim} denetim yapıldı, ${kusur.length} kusur var.`);
   process.exit(kusur.length ? 1 : 0);

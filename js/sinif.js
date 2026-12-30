@@ -218,7 +218,7 @@ function initSinif() {
       if (!urlUygulandi) {
         urlUygulandi = true;
         var us = URLP.get('sube'), uk = URLP.get('sekme'), uo = URLP.get('ogr');
-        if (us && V.subeler.some(function (s) { return s.id === us; })) { S.sube = us; if (uk) S.sekme = uk; if (uk === 'mesaj' && uo) S.msjOgr = uo; if (uk === 'portfolyo' && uo) S.prOgr = uo; }
+        if (us && V.subeler.some(function (s) { return s.id === us; })) { S.sube = us; if (uk) S.sekme = uk; S.urlKonu = URLP.get('konu') || ''; if (uk === 'mesaj' && uo) S.msjOgr = uo; if (uk === 'portfolyo' && uo) S.prOgr = uo; }
         else if (!us && uk) S.sekme = uk; // sol menüden "Şube ayarları", "Takvim planı": şubeyi sayfa seçer
       }
       if (S.sube && !V.subeler.some(function (s) { return s.id === S.sube; })) S.sube = null;
@@ -227,6 +227,10 @@ function initSinif() {
         S.sube = (V.subeler.find(function (x) { return dersGunu(x) === bgun; }) || V.subeler[0]).id;
       }
       if (S.sube && !ilkTarihVerildi) { ilkTarihVerildi = true; S.tarih = sonDersTarihi(sube()); }
+      if (S.urlKonu) { // 6.83: konunun altındaki düğmeden gelindi; konunun yoklaması varsa o günün kaydı açılır
+        if (konular().some(function (o) { return o.id === S.urlKonu; })) { S.konu = S.urlKonu; var uy = oturumYoklamasi(S.konu); if (uy) S.tarih = uy.tarih; }
+        S.urlKonu = '';
+      }
       return mesajOzetGetir();
     }).then(function () {
       if (!S.sekme) S.sekme = ilkSekme();
@@ -1845,6 +1849,7 @@ function initSinif() {
     }
     if (is) is.then(yukle).then(function () {
       var m = document.getElementById('sn-msg'); if (m) { m.textContent = mesaj; m.hidden = false; setTimeout(function () { m.hidden = true; }, 2400); }
+      document.dispatchEvent(new Event('sn-kaydedildi')); // pencerede açıksa üst sayfa yenilenir (js/konu-is.js)
     }).catch(function (er) { b.disabled = false; hata(er); });
   });
 }

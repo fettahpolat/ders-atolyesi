@@ -276,9 +276,9 @@ function initDersPlan() {
     });
   }
 
-  function subeAc(id) {
-    var V = {};
-    return sec(sb.from('subeler').select('id, ad, ders_id, kurum_id, ders_gunu, baslangic, guncel_oturum_id, donem_id').eq('id', id)).then(function (S) {
+  function subeAc(id, konuIs) {
+    var V = { konuIs: konuIs };
+    return sec(sb.from('subeler').select('id, ad, ders_id, kurum_id, ders_gunu, baslangic, guncel_oturum_id, donem_id, ogretmen_id').eq('id', id)).then(function (S) {
       V.s = S[0];
       if (!V.s) { bilgi('Ders planı', 'Bu şube bulunamadı ya da görme iznin yok.', '<a class="btn" href="dersplan.html">Derslerim</a>'); return; }
       var s = V.s;
@@ -328,12 +328,14 @@ function initDersPlan() {
   function konuHtml(o, bag) {
     if (!o) return '';
     var hazir = daMateryalVar(o.kod);
-    return bag && hazir ? '<a href="' + daSayfa(o.kod) + '">' + hx(o.baslik) + '</a>' : hx(o.baslik);
+    return bag && hazir ? '<a href="' + konuAdres(o.kod) + '">' + hx(o.baslik) + '</a>' : hx(o.baslik);
   }
+  /* Konu sayfası şubeyi bilsin: altındaki yoklama ve değerlendirme bu şubeyle açılır (6.83) */
+  function konuAdres(kod) { var a = daSayfa(kod); return a + (a.indexOf('?') < 0 ? '?' : '&amp;') + 'sube=' + encodeURIComponent(subeId); }
   function oturumDugme(o) {
     if (!o) return '';
     var hazir = daMateryalVar(o.kod);
-    return hazir ? '<a class="btn primary" href="' + daTahta(o.kod) + '">Tahta sunumu</a> <a class="btn" href="' + daSayfa(o.kod) + '">Oturum sayfası</a>'
+    return hazir ? '<a class="btn primary" href="' + daTahta(o.kod) + '">Tahta sunumu</a> <a class="btn" href="' + konuAdres(o.kod) + '">Oturum sayfası</a>'
       : '<span class="dp-yok">Bu oturumun materyali henüz hazır değil.</span>';
   }
 
@@ -352,8 +354,8 @@ function initDersPlan() {
       kok.innerHTML = ust + '<section class="pkart"><h2>Haftalık plan</h2><p class="note">' +
         (T && T.baslangic_yok ? 'Derse başlama tarihi girilmediği için akademik takvime göre plan hesaplanamıyor.'
           : 'Akademik takvim şu an okunamadı (modül kapalı olabilir).') +
-        '</p><a class="btn primary" href="sinif.html?sube=' + hx(s.id) + '&amp;sekme=ayar">Başlama tarihini ve ders gününü gir</a></section>';
-      yuk.hidden = true; kok.hidden = false; return;
+        '</p><a class="btn primary" href="sinif.html?sube=' + hx(s.id) + '&amp;sekme=ayar">Başlama tarihini ve ders gününü gir</a></section>' + konuIsYeri(V);
+      yuk.hidden = true; kok.hidden = false; konuIsKur(V, []); return;
     }
 
     var H = T.haftalar || [];
@@ -441,10 +443,29 @@ function initDersPlan() {
     }).join('') + '</ul>' : '<p class="note">Bu dönem için takvimde olay yok.</p>') + '</section>';
 
     kok.innerHTML = ust + '<div class="dp-kartlar">' + k1 + k2 + k3 + '</div>' +
-      (durum ? '<section class="pkart dp-durum"><p>' + durum + '</p></section>' : '') + tablo + oHtml;
+      (durum ? '<section class="pkart dp-durum"><p>' + durum + '</p></section>' : '') + tablo + oHtml + konuIsYeri(V);
     yuk.hidden = true; kok.hidden = false;
+    konuIsKur(V, H, bu && bu.durum !== 'tatil' && dersVar(bu) ? bu : sonrakiDers);
     var b = kok.querySelector('tr.dp-bu');
     if (b && b.scrollIntoView) { var k = kok.querySelector('.dp-kay'); if (k) k.scrollTop = Math.max(0, b.offsetTop - 120); }
+  }
+  /* En altta: seçilen konu için Excel, yoklama, değerlendirme ve "işlendi" (js/konu-is.js, 6.83). Yalnız öğretmen rolünde, kendi şubesinde. */
+  function konuIsYeri(V) { return daKurumRolu(P) && V.s.ogretmen_id === P.id && V.O.length ? '<section class="pkart kni" id="konu-is"></section>' : ''; }
+  function konuIsKur(V, H, ilk) {
+    var el = document.getElementById('konu-is'); if (!el) return;
+    var l = [], gor = {}, bas = V.konuIs || {};
+    H.forEach(function (h) {
+      if (h.durum === 'tatil' || !dersVar(h)) return;
+      var o = h.no ? oturum(V, h.no) : null, a = o ? o.id : 'ek:' + h.tarih, ad = h.baslik || (o || {}).baslik || '';
+      if (h === ilk) ilk = a;
+      if (gor[a]) return; gor[a] = 1;
+      l.push({ anahtar: a, id: o && o.id, no: o && o.no, baslik: ad, etiket: etiket(h) + ' · ' + ad + ' (' + tarihOrta(h.tarih) + ')' });
+    });
+    if (!l.length) l = V.O.map(function (o) { return { anahtar: o.id, id: o.id, no: o.no, baslik: o.baslik, etiket: 'Oturum ' + o.no + ' · ' + o.baslik }; });
+    var konu = [bas.konu, ilk, V.s.guncel_oturum_id, l[0].anahtar].find(function (a) { return l.some(function (x) { return x.anahtar === a; }); });
+    daKonuIs(el, { sb: sb, P: P, sube: V.s.id, subeler: [{ id: V.s.id, ad: V.s.ad }], konu: konu, konular: l, bas: bas.ileti,
+      yenile: function (k, ileti) { return subeAc(V.s.id, { konu: k, ileti: ileti }); } });
+    if (V.konuIs) el.scrollIntoView({ block: 'end' });
   }
   function kart(baslik, alt, icerik, dugme) {
     return '<section class="pkart dp-kart"><div class="dp-kb"><b>' + hx(baslik) + '</b><!--ne--></div>' + (alt ? '<span class="dp-alt">' + hx(alt) + '</span>' : '') +
