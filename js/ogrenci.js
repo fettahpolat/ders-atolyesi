@@ -897,7 +897,7 @@
               '<div class="tw-fullbar"><b>Scratch · ' + hx(P.ogrenci.gorunen_ad) + '</b><span class="sc3-durum">' + sc3DurumHtml() + '</span>' +
                 '<span><button class="btn primary" type="button" data-a="kaydet-git">' + daSg('kaydet') + 'Şimdi Kaydet</button> ' +
                 '<button class="btn" type="button" data-a="tw-tam">Tam Ekrandan Çık (ESC)</button></span></div>' +
-              '<iframe id="sc3-frame" class="tw-frame blok-frame" src="scratch3/index.html?s=2" title="Scratch düzenleyicisi" allow="fullscreen; microphone; camera"></iframe>' +
+              '<iframe id="sc3-frame" class="tw-frame blok-frame" src="scratch3/index.html?s=3" title="Scratch düzenleyicisi" allow="fullscreen; microphone; camera"></iframe>' +
             '</div></section>'
         : '';
       var ust = S.motor === 'scratch3'
@@ -1439,7 +1439,7 @@
     function sc3Degisti(api) { return api.degistiMi() || !!(S.devam && S.devam.sc3 && api.ad().trim().length > 1 && api.ad().trim().slice(0, 120).trim() !== S.devam.baslik); }
     function sc3Bekleyen() {
       var api = S.motor === 'scratch3' && !S.gorunum && S.sekme === 'atolye' && S.profil ? sc3Api() : null;
-      return !!(api && api.vm() && api.anlik && !SK.cakisma && sc3Degisti(api));
+      return !!(api && api.vm() && api.anlik && !(api.mesgul && api.mesgul()) && !SK.cakisma && sc3Degisti(api));
     }
     /* Kayıtlar sıraya girer. Söz, dosya alınınca (gönderilmesi beklenmeden) döner: düzenleyici ondan sonra kapanabilir. */
     function sc3Yakala(elle) {
@@ -1467,6 +1467,7 @@
       var acik = hedef || SK.kimlik[no] || null, profil = S.profil;
       sc3Durum('Kaydediliyor…');
       return daSb3Incele(buf.slice(0)).then(function (oz) {
+        if (oz && !oz.dekor) throw new Error('Proje boş görünüyor, üstüne yazılmadı.'); // her Scratch projesinde en az bir dekor olur
         var p = acik ? (profil.projeler || []).find(function (x) { return x.id === acik.id; }) || {} : {}, eskiOz = p.ozet || {};
         var ozet = Object.assign({}, oz || {}, { uygulama: 'scratch3' });
         ['talimat', 'notlar', 'ek_ogrenme'].forEach(function (k) { if (eskiOz[k] != null) ozet[k] = eskiOz[k]; });

@@ -354,7 +354,7 @@ function initScratchOgretmen() {
     kapi.hidden = true; ic.hidden = false; daEkranaSigdir();
     /* Scratch'in kendi düzenleyicisi (scratch3/); Blok Atölyesi 2026-12-22'de kaldırıldı (Fettah'ın isteği) */
     var fr = document.getElementById('sc-frame');
-    if (fr && !fr.getAttribute('src')) fr.setAttribute('src', 'scratch3/index.html?s=2');
+    if (fr && !fr.getAttribute('src')) fr.setAttribute('src', 'scratch3/index.html?s=3');
     var m = location.search.match(/[?&]oturum=([a-z0-9-]+)/);
     var geri = document.getElementById('sc-geri');
     if (m && geri) { geri.href = m[1] + '.html'; geri.hidden = false; }
