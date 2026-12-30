@@ -91,7 +91,11 @@
   function acilisBitti() {
     try { return /^SHOWING/.test(window.daScratchStore.getState().scratchGui.projectState.loadingState); } catch (e) { return false; }
   }
+  /* Proje değişirken (Dosya > Yeni, dosyadan yükleme, Devam et) düzenleyici bir an boştur. O an kayıt alınırsa boş dosya
+     öğrencinin projesinin üstüne yazılır; yükleme bitene kadar "değişti" denmez ve dosya verilmez. */
+  function mesgul() { var vm = window.daScratchVM; return !vm || icAcma || !acilisBitti() || !vm.runtime.getTargetForStage(); }
   var api = {
+    mesgul: mesgul,
     vm: function () { return window.daScratchVM || null; },
     kaydet: function () { var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.')); return vm.saveProjectSb3(); },
     ac: function (buf) {
@@ -104,6 +108,7 @@
        kayıt olmazsa üst sayfa degistir() ile geri kaldırır, olursa temizle() der. */
     anlik: function () {
       var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.'));
+      if (mesgul()) return Promise.reject(new Error('Proje açılıyor, birazdan yeniden dene.'));
       var metin = vm.toJSON(); degisti = false;
       return vm.saveProjectSb3().then(function (b) { return { metin: metin, blob: b }; }, function (e) { degisti = true; throw e; });
     },
@@ -113,7 +118,7 @@
     /* Menüdeki proje adı kutusu: portfolyodaki başlık ve bilgisayara inen dosyanın adı */
     ad: function () { try { return String(window.daScratchStore.getState().scratchGui.projectTitle || ''); } catch (e) { return ''; } },
     adYaz: function (t) { gonder({ type: 'projectTitle/SET_PROJECT_TITLE', title: String(t || '') }); },
-    degistiMi: function () { return degisti; },
+    degistiMi: function () { return degisti && !mesgul(); },
     kapak: function () {
       try { var c = document.querySelector('canvas'); return c ? c.toDataURL('image/jpeg', 0.7) : null; } catch (e) { return null; }
     }

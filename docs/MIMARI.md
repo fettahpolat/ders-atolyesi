@@ -3414,6 +3414,8 @@ Fettah'ın isteği: Scratch tam ekran tuşuna basmadan yüksekliğe tam sığsı
   yenisi ayrı kaydedilir. Yükleme formu yalnız başlığında adı yazan projenin üstüne yazar (`data-ustune`).
 - **Kayıp olmasın**: sekme değişince, çıkışta ve sayfa gizlenince son değişiklik hemen gider (`sc3Yakala`, `daScratchBitir`). Bağlantı kopunca çubukta yazar, aralığı açarak yeniden dener.
   Çıkışta bellekteki kopya silinir; aynı bilgisayardaki sıradaki öğrenci öncekinin projesini görmez.
+- **Boş an**: proje değişirken (Dosya > Yeni, dosyadan yükleme, Devam et) düzenleyici bir an boştur. `api.mesgul()` doğruyken kayıt alınmaz; ayrıca dekoru olmayan dosya
+  gönderilmez. İlk yayında (2026-12-30) bu koruma yoktu, eski projenin üstüne boş dosya yazılabiliyordu; canlıda etkilenen kayıt olmadan düzeltildi.
 - **Ortak proje**: arkadaşı bu arada kaydettiyse (DA409) otomatik kayıt durur, üstüne yazmaz; öğrenci "Benimkini ayrı proje yap" diyebilir.
 - **Kim**: yalnız öğrenci. Öğretmenin öğrenci görünümü ve `scratch.html` hiçbir şey kaydetmez.
 - SQL yok. `scratch3/index.html`'e yeni işlev eklenince çerçeve adresindeki `?s=` artırılır; yoksa tarayıcıdaki eski kopya yeni `ogrenci.js` ile açılır.
@@ -3446,7 +3448,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Scratch ekrana sığar, kendiliğinden kaydeder (6.85)**: yazıldı, canlıda değil. Kalan: Fettah'ın onayı; gerçek sınıfta aynı anda çalışan öğrencilerle ve gerçek telefonda bakmak.
+- **Scratch ekrana sığar, kendiliğinden kaydeder (6.85)**: canlıda (2026-12-30, Fettah'ın onayıyla). Kalan: gerçek sınıfta aynı anda çalışan öğrencilerle ve gerçek telefonda bakmak.
 
 - **Bu konunun işleri (90, 6.83)**: canlıda. Kalan: zümre başkanı rolünde her kurumun Excel bağlantısını girmesi; gerçek telefonda Excel'e yapıştırmayı denemek.
 
@@ -3544,7 +3546,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-30** · Scratch tam ekran tuşuna basmadan ekrana sığar, öğrencinin projesi 5 saniyede bir kendiliğinden kaydedilir, Dosya menüsü bilgisayara kaydeder (Fettah'ın isteği; 6.85, `js/ogrenci.js`, `js/site.js`, `scratch3/index.html`). Canlıda değil.
+- **2026-12-30** · Scratch tam ekran tuşuna basmadan ekrana sığar, öğrencinin projesi 5 saniyede bir kendiliğinden kaydedilir, Dosya menüsü bilgisayara kaydeder (Fettah'ın isteği; 6.85, `js/ogrenci.js`, `js/site.js`, `scratch3/index.html`). Canlıda.
 - **2026-12-30** · İş takibinde kişi rehberi: Kişiler sekmesi, işin satırında e-posta ve telefon (Fettah'ın isteği; 6.84, `supabase/91_is_rehberi.sql`, `js/isler.js`). Canlıda.
 - **2026-12-30** · Konunun altında dört düğme: konu, kazanım ve etkinliği kopyalayıp kurumun Drive'daki Excel'ini açma, yoklama ve değerlendirmeyi sayfa içinde açma, konuyu işlendi yapma; kurum bağlantıları zümre başkanının Profilim sayfasında (Fettah'ın isteği; 6.83, `supabase/90_takip_dosyalari.sql`, `js/konu-is.js`, `js/plan.js`, `js/profil.js`). Canlıda (2026-12-30, Fettah'ın onayıyla).
 - **2026-12-29** · Yarışma davetini veliye gönderme: öğrenci kartında veli e-postası, düzenlenebilir mesaj, WhatsApp'ta hazır sohbet, siteden PDF ekli e-posta, velinin girişsiz tanıtım sayfası, veli onayının IP ve tarayıcı kanıtı (Fettah'ın isteği; 6.82, `supabase/89_veli_davet.sql`, `supabase/functions/davet-eposta`, `js/yarisma.js`, `js/tanitim-pdf.js`). Canlıda değil.

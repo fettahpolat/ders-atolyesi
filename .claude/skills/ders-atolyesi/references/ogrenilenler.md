@@ -40,7 +40,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
   internet kesikken `DA.ben` boş gelir, öğretmenin dersi ortasında kapanır.
 
 - **Scratch çerçevesi** (6.85): `ciz()` sayfayı yeniden kurunca iframe de baştan yüklenir. Çerçevede işi olan düğme önce `sc3Yakala` ile dosyayı alır. `PROJECT_LOADED` yalnız `api.ac` dışından gelirse
-  öğrenci başka proje açmıştır; bağ koparılmazsa boş proje eskisinin üstüne yazılır.
+  öğrenci başka proje açmıştır; bağ koparılmazsa boş proje eskisinin üstüne yazılır. Yükleme sırasında da düzenleyici boştur: `api.mesgul()`e bakmadan dosya alma (deneme yalnız makine yavaşken yakaladı).
 
 ## Veritabanı
 
