@@ -40,6 +40,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Veritabanı
 
+- "Panelde N geride" şikâyetinde önce canlıda `takvim_durumu`'nu öğretmen olarak (`set local role authenticated` + `request.jwt.claims`, `begin read only`) çağır; `guncel_no` ile `haftalar[].durum = islendi` karşılaştır. `subeler`'de değişiklik kaydı yok; API günlüğü yalnız son 24 saati tutar.
 - **Dosya yükleyen yeni yer** `sb.storage`'ı doğrudan çağırmaz, `daDosya()` kullanır (6.73); yoksa dosya Drive yerine Supabase'i doldurur.
 - **WHERE'siz UPDATE** canlıda "UPDATE requires a WHERE clause" ile reddedilir, yerelde geçer.
 - **Eski dosyayı yeniden çalıştırmak** kuralları geri alır: 05'ten sonra 01 ve 04 çalıştırılmaz; 05 çalışırsa ardından 07.

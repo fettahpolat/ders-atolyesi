@@ -320,6 +320,25 @@ function initSinif() {
     var w = m.find(function (x) { return x.oturum_id === o.id; });
     return w ? w.poz : 1000 + o.no;
   }
+  /* Şubede "işlendi" işaretli en ileri ders kaydı ve ondan sonraki konu. Şu anki konu bunun gerisinde kalırsa panel şubeyi
+     plana göre geride gösterir (docs/MIMARI.md 6.38). */
+  function sonIslenen(s) {
+    var k = konularSirali(), son = null;
+    (V.yoklamalar || []).forEach(function (y) {
+      if (y.sube_id !== s.id || !y.islendi || !y.oturum_id) return;
+      var o = konular().find(function (x) { return x.id === y.oturum_id; });
+      if (o && (!son || konuSira(o) > konuSira(son.o))) son = { o: o, y: y };
+    });
+    if (son) son.sonraki = k.find(function (o) { return konuSira(o) > konuSira(son.o); }) || null;
+    return son;
+  }
+  /* Şu anki konu işlenmiş bir konuya çekilecekse sorar. true: devam. */
+  function islenmiseGeriOnay(s, hedef) {
+    var si = sonIslenen(s);
+    if (!hedef || !si || konuSira(hedef) > konuSira(si.o)) return true;
+    return confirm('Oturum ' + si.o.no + ' ' + trTarih(si.y.tarih) + ' tarihinde işlendi olarak kayıtlı.\n\nŞubenin şu anki konusu Oturum ' + hedef.no +
+      ' olsun mu? Böyle olursa panel bu şubeyi plana göre geride gösterir.');
+  }
   function konuEtiket(o) {
     return (o.hafta ? 'Hafta ' + o.hafta + ' · ' : '') + 'Oturum ' + o.no + ': ' + hx(o.mBaslik || o.baslik);
   }
@@ -581,6 +600,10 @@ function initSinif() {
     var gunSec = V.gunVar ? ' <label>Ders günü <select id="ilr-gun"><option value="">Başlama tarihinin günü</option>' +
       [1, 2, 3, 4, 5, 6, 7].map(function (g) { return '<option value="' + g + '"' + (s.ders_gunu === g ? ' selected' : '') + '>' + DA_GUN[g] + '</option>'; }).join('') +
       '</select></label>' : '';
+    var si = sonIslenen(s), geriUyari = go && si && si.sonraki && konuSira(go) <= konuSira(si.o) && daYetki(P, 'sinif_yonet')
+      ? '<p class="mf-uyari" style="margin:8px 0 0">Oturum ' + si.o.no + ' ' + trTarih(si.y.tarih) + ' tarihinde işlendi, ama şu anki konu hâlâ Oturum ' + go.no +
+        '. Bu yüzden panel şubeyi plana göre geride gösteriyor. <button class="btn primary" type="button" data-a="konu-sec" data-id="' + si.sonraki.id + '">Oturum ' + si.sonraki.no + '’e geç</button></p>'
+      : '';
     var tkTemiz = (s.tinkercad_sinif_kodu || '').replace(/[^A-Za-z0-9]/g, '');
     var kodKutu = s.sinif_kodu
       ? '<div class="ad-duzen" style="margin-top:10px;padding-top:10px;border-top:1px solid #d5e3f3">' +
@@ -599,7 +622,7 @@ function initSinif() {
           : '');
     return '<div class="ilerleme"><div class="ad-duzen"><b>Şu anki konu:</b> ' +
       '<button class="btn" type="button" data-a="ilerle" data-y="-1" title="Bir oturum geri"' + (!go || konuSira(go) <= konuSira(k[0]) ? ' disabled' : '') + '>◀ Geri</button>' +
-      '<select id="ilr-oturum" aria-label="Şu anki oturum"><option value="">Oturum seç</option>' + k.map(function (o) {
+      '<select id="ilr-oturum" aria-label="Şu anki oturum" data-ilk="' + hx(s.guncel_oturum_id || '') + '"><option value="">Oturum seç</option>' + k.map(function (o) {
         return '<option value="' + o.id + '"' + (o.id === s.guncel_oturum_id ? ' selected' : '') + '>' + konuEtiket(o) + '</option>';
       }).join('') + (go && !k.some(function (o) { return o.id === go.id; }) ? '<option value="' + go.id + '" selected>Oturum ' + go.no + ': ' + hx(go.baslik) + ' (müfredatta kapalı)</option>' : '') + '</select>' +
       '<button class="btn" type="button" data-a="ilerle" data-y="1" title="Bir oturum ileri">İleri ▶</button>' +
@@ -607,7 +630,7 @@ function initSinif() {
       (go ? oturumSunumlari(go.id).slice(0, 3).map(function (x) {
         return '<a class="btn primary" href="sunum.html?id=' + x.id + '" title="' + hx(x.baslik) + '">' + (x.ogretmen_id === P.id ? 'Sunumum' : 'Paylaşılan sunum') +
           (oturumSunumlari(go.id).length > 1 ? ': ' + hx(x.baslik.slice(0, 24)) : '') + '</a>';
-      }).join('') : '') + '</div>' +
+      }).join('') : '') + '</div>' + geriUyari +
       '<div class="ad-duzen" style="margin-top:8px"><label>Derse başlama tarihi <input type="date" id="ilr-bas" value="' + hx(s.baslangic || '') + '"></label>' + gunSec +
       '<button class="btn" type="button" data-a="ilerleme-kaydet">Kaydet</button></div><p class="note" style="margin:8px 0 0">' + bilgi +
       ' Konu işlenince şube sonraki oturuma geçer; panelde ve ana sayfada bu hafta işlediğin konu pazar gününe kadar görünür.</p>' + kodKutu + '</div>';
@@ -1603,12 +1626,17 @@ function initSinif() {
         if (r.error) throw r.error;
         mesaj = 'Değerlendirme ve kazanım kaydedildi ✓';
       });
+    } else if (a === 'konu-sec') {
+      is = sec(sb.from('subeler').update({ guncel_oturum_id: id }).eq('id', S.sube).select('id'));
+      mesaj = 'Şu anki konu değişti';
     } else if (a === 'ilerle' || a === 'ilerleme-kaydet') {
-      var k = konularSirali(), sv = document.getElementById('ilr-oturum').value, ix = -1;
+      var isel = document.getElementById('ilr-oturum'), k = konularSirali(), sv = isel.value, ix = -1;
       if (sv && !k.some(function (o) { return o.id === sv; })) { var kd = konular().find(function (o) { return o.id === sv; }); if (kd) k = k.concat([kd]); }
       k.forEach(function (o, i) { if (o.id === sv) ix = i; });
       if (a === 'ilerle') ix = ix < 0 ? 0 : Math.max(0, Math.min(k.length - 1, ix + parseInt(b.dataset.y, 10)));
-      var deg = { guncel_oturum_id: ix >= 0 && k[ix] ? k[ix].id : null };
+      // Kaydet tarih ve gün içindir: oturum seçimine dokunulmadıysa şu anki konu yazılmaz (başka cihazda ilerleyen konu geri dönmesin)
+      var deg = a === 'ilerle' || sv !== (isel.dataset.ilk || '') ? { guncel_oturum_id: ix >= 0 && k[ix] ? k[ix].id : null } : {};
+      if ('guncel_oturum_id' in deg && deg.guncel_oturum_id && !islenmiseGeriOnay(sube(), k[ix])) { b.disabled = false; return; }
       if (a === 'ilerleme-kaydet') {
         deg.baslangic = document.getElementById('ilr-bas').value || null;
         var gEl = document.getElementById('ilr-gun');

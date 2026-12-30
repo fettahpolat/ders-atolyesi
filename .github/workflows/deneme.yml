@@ -112,6 +112,9 @@ jobs:
       - name: Veliye davet paneli, WhatsApp ve tanıtım sayfası (6.82)
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/veli-davet-ekran.js"
 
+      - name: Şu anki konu işlenmiş konunun gerisinde kalınca
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/konu-geride-ekran.js"
+
       # Takvimi bugüne göre yeniden kurar, bu yüzden en son çalışır (6.67)
       - name: Kaçıncı hafta ve yaklaşan tatiller
         run: |
