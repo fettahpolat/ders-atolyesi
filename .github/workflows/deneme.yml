@@ -147,6 +147,7 @@ jobs:
           - {dosya: subelerim, ekran: tel}
           - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
           - {dosya: isler, ekran: hepsi} # 6.75
+          - {dosya: is-rehber, ekran: hepsi} # 6.84
           - {dosya: zumre-takibi, ekran: hepsi} # 6.78
           - {dosya: karar-is, ekran: hepsi} # 6.82
           - {dosya: sube-devir, ekran: hepsi} # 6.80
