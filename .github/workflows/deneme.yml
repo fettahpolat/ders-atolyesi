@@ -94,6 +94,9 @@ jobs:
       - name: Kurumların ders takip Excel'i, kim yazar kim okur (6.83)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/takip-dosyasi.sql"
 
+      - name: Konu başına 5 Scratch projesi, konudan bağımsızda sınırsız (6.85.1)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/konu-siniri.sql"
+
       - name: Bir sınıfın birden çok dersi ve ortak liste
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sinif-dersleri.sql" | tee /tmp/sinif.txt && grep -q "HEPSİ GEÇTİ" /tmp/sinif.txt
 
@@ -164,6 +167,7 @@ jobs:
           - {dosya: scratch-ekran, ekran: kayit}
           - {dosya: scratch-ekran, ekran: proje}
           - {dosya: scratch-ekran, ekran: ortak}
+          - {dosya: scratch-ekran, ekran: konu} # 6.85.1
     steps:
       - uses: actions/checkout@v4
         with:
