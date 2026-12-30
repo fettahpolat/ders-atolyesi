@@ -1,4 +1,4 @@
-// Scratch atölyesi (6.85): ekran yüksekliğine sığma, 5 saniyelik otomatik kayıt, Dosya > Bilgisayarına kaydet. tarayici.js ile; BOLUM=boy|kayit|proje|ortak (boşsa hepsi).
+// Scratch atölyesi (6.85): ekran yüksekliğine sığma, 5 saniyelik otomatik kayıt, Dosya > Bilgisayarına kaydet. tarayici.js ile; BOLUM=boy|kayit|proje|ortak|konu (boşsa hepsi).
 const K='00000000-0000-4000-8000-0000000000',EKRAN={width:1366,height:650};
 module.exports=async({ac,git,t,m,tas,foto,sql})=>{
   let kotu=0;const T=(a,k,e)=>{console.log((k?'  ✓ ':'  ✗ ')+a+(k?'':' → '+JSON.stringify(e===undefined?'':e)));if(!k)kotu++};
@@ -90,6 +90,23 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
     const h=await ac(0,K+'03',EKRAN);let yaz=0;h.on('request',r=>{if(/ogr_proje_kaydet/.test(r.url()))yaz++});const [,sb]=await sql(`select sube_id from ogrenciler where id='${id}'`);
     await git(h,'portfolyo.html?gorunum='+id+'&sube='+sb+'&sekme=atolye',3000);if(await h.locator('#sc3-frame').count()){await hazir(h);await kaydir(h,3);await t(h,7000);T('öğretmenin öğrenci görünümünde kayıt yok',yaz===0,yaz)}else T('öğretmen görünümü açıldı',false,await m(h,'main'));
     await sql(`delete from ogrenci_projeleri where baslik like 'Ortak deneme%'`);await h.context().close();
+  }
+  // konudan açılınca konu başına 5, bağımsızda sınırsız (92, 6.85.1)
+  if(bol('konu')){
+    const id=await ogr(3);await temiz(id);const kn=async()=>JSON.parse((await sql(`select coalesce(json_agg(json_build_object('b',p.baslik,'k',o.kod) order by p.olusturma),'[]') from ogrenci_projeleri p left join oturumlar o on o.id=p.oturum_id where p.ogrenci_id='${id}'`))[1]);
+    const konu=p=>p.$eval('.sc-cubuk .sc3-konu',e=>e.innerText).catch(()=>'');
+    for(let i=1;i<=4;i++)await sql(`select ogr_proje_kaydet('jeton3','robotik-2','Eski ${i}','a.sb3','sb3',60,'{}',repeat('QUJD',20))`);
+    const p=await ac(3,null,EKRAN);await git(p,'portfolyo.html?oturum=robotik-2&sekme=atolye',500);await hazir(p);T('konudan açılınca konusu yazıyor',/Oturum 2 \(4\/5/.test(await konu(p)),await konu(p));
+    await kaydir(p,3);await bekle(p,/kaydedildi ✓/);await t(p,1200);let l=await kn();T('beşinci proje konuya kaydediliyor',l.length===5&&l[4].k==='robotik-2',l);T('sayı güncelleniyor',/5\/5/.test(await konu(p)),await konu(p));
+    await kaydir(p,4);await t(p,7000);T('beşinciye çalışmak sürüyor',(await kn()).length===5&&!/dolu/.test(await konu(p)),await konu(p));
+    await menu(p,/^Yeni$/);await t(p,2500);T('konu dolunca söyleniyor',/5 projen dolu/.test(await konu(p)),await konu(p));await p.screenshot({path:'/tmp/da-deneme/resim/scratch-konu-dolu.png',timeout:90000});
+    await kaydir(p,6);await bekle(p,/kaydedildi ✓/);l=await kn();T('altıncı çalışma kaybolmuyor, konudan bağımsız kaydediliyor',l.length===6&&l[5].k===null&&l.filter(q=>q.k==='robotik-2').length===5,l);await p.context().close();
+    const r=await ac(3,null,EKRAN);await git(r,'portfolyo.html?sekme=atolye',500);await hazir(r);T('menüden açılınca bağımsız',/Konudan bağımsız/.test(await konu(r)),await konu(r));await kaydir(r,7);await bekle(r,/kaydedildi ✓/);l=await kn();T('menüden açılan konuya yazılmıyor',l.length===7&&l[6].k===null,l);
+    // başka bilgisayarda dolmuş konu: site bilmeden gönderir, veritabanı durdurur
+    await sql(`delete from ogrenci_projeleri where ogrenci_id='${id}' and baslik in ('Eski 1','Eski 2')`);await git(r,'portfolyo.html?oturum=robotik-2&sekme=atolye',500);await hazir(r);
+    for(let i=1;i<=2;i++)await sql(`select ogr_proje_kaydet('jeton3','robotik-2','Araya ${i}','a.sb3','sb3',60,'{}',repeat('QUJD',20))`);
+    await kaydir(r,8);T('araya dolan konuda da kaydediliyor',!!await bekle(r,/kaydedildi ✓/,20),await durum(r));l=await kn();T('araya dolan konuda 5 kalıyor',l.filter(q=>q.k==='robotik-2').length===5&&l.filter(q=>q.k===null).length===3,l);
+    await r.context().close();await temiz(id);
   }
   if(kotu){console.log(kotu+' hata');process.exit(1)}console.log('Scratch atölyesi tamam');
 };

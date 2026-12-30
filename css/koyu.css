@@ -291,6 +291,8 @@ html.koyu .tw-frame{border:0;background:#162230}
 html.koyu .tw-wrap.full{border-radius:0;background:#0f172a}
 html.koyu .sc-cubuk-ad{color:var(--ink)}
 html.koyu .sc3-durum{color:var(--ink2)}
+html.koyu .sc3-konu{color:var(--ink2)}
+html.koyu .sc3-dolu{color:#f1cc9c}
 html.koyu .sc3-kotu{color:#ee928b}
 html.koyu .tw-fullbar .sc3-durum{color:#cbd5e1}
 html.koyu .tw-fullbar .sc3-kotu,html.koyu .tw-fullbar .hlink{color:#fecaca}
