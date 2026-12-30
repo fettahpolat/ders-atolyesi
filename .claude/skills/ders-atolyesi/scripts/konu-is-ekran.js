@@ -6,6 +6,8 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
   let kotu = 0; const T = (a, k, e) => { console.log((k ? '  ✓ ' : '  ✗ ') + a + (k ? '' : ' → ' + JSON.stringify(e))); if (!k) kotu++; };
   const rol = (p, u, kod) => p.addInitScript(([u, k]) => localStorage.setItem('da_rol', JSON.stringify({ kisi: u, kod: k, ad: k })), [u, kod]);
   const excel = async p => { await p.context().grantPermissions(['clipboard-read', 'clipboard-write']); await p.context().route(/docs\.google\.com/, r => r.fulfill({ contentType: 'text/html', body: '<h1>Deneme Excel</h1>' })); };
+  // Bölümün yazısı, uzun konu listesi olmadan
+  const is = p => p.$eval('#konu-is', e => [...e.querySelectorAll('.kni-konu,.kni-dug,.kni-msg,.kni-not')].map(x => x.innerText).join(' / '));
   const pano = p => p.evaluate(() => navigator.clipboard.readText());
   const o14 = await q("select id from oturumlar where kod='robotik-14'"), kz = await q("select icerik->'notebook'->>'kazanim' from oturumlar where kod='robotik-3'");
   await q(`update subeler set baslangic='2026-09-22', ders_gunu=2 where id='${SUBE}'; delete from yoklamalar where sube_id='${SUBE}'; delete from zumre_takip_dosyalari`);
@@ -19,7 +21,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
 
   // Bağlantı yokken öğretmen
   let p = await ac(0, K + '03'); await excel(p); await git(p, 'dersplan.html?sube=' + SUBE, 3500);
-  T('bağlantı yokken: yalnız kopyalar, nedenini yazar', /henüz girilmedi/.test(await m(p, '#konu-is', 900)) && !(await p.$('[data-ki=excel]')) && !!(await p.$('[data-ki=kopya]')), await m(p, '#konu-is', 900));
+  T('bağlantı yokken: yalnız kopyalar, nedenini yazar', /henüz girilmedi/.test(await is(p)) && !(await p.$('[data-ki=excel]')) && !!(await p.$('[data-ki=kopya]')), await is(p));
   await foto(p, 'konu-is-baglanti-yok');
 
   await kutu.fill('https://docs.google.com/spreadsheets/d/deneme/edit#gid=0'); await b.click('[data-p=excel]'); await b.waitForTimeout(900);
@@ -61,14 +63,14 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     // Yoklaması olan konu işlendi yapılır, şube ilerler
     await q(`insert into yoklamalar(id,sube_id,tarih,oturum_id) values ('${K}e1','${SUBE}','2026-10-06','${o3}'); insert into yoklama_kayit(yoklama_id,ogrenci_id,durum) select '${K}e1',id,'var' from ogrenciler where sube_id='${SUBE}'`);
     await p.selectOption('[data-ki=konu]', o14); await p.waitForTimeout(800); await p.selectOption('[data-ki=konu]', o3); await p.waitForTimeout(1200);
-    T(ad + ': yoklamanın tarihi yazıyor', /06\.10\.2026/.test(await m(p, '#konu-is', 900)));
+    T(ad + ': yoklamanın tarihi yazıyor', /06\.10\.2026/.test(await is(p)));
     await p.click('[data-ki=islendi]'); await p.waitForTimeout(4000);
     const s = await q(`select y.islendi, o.no, (select count(*) from yoklama_kayit where yoklama_id=y.id and durum='var') from yoklamalar y join subeler s on s.id=y.sube_id left join oturumlar o on o.id=s.guncel_oturum_id where y.id='${K}e1'`);
     T(ad + ': konu işlendi, şube Oturum 4e geçti, yoklama değişmedi', s === 't|4|3', s);
-    T(ad + ': işlendi yazıyor, düğme kalkıyor', /Konu işlendi ✓/.test(await m(p, '#konu-is', 900)) && !(await p.$('[data-ki=islendi]')) && /Oturum 4 konusuna geçti/.test(await m(p, '.kni-msg')), await m(p, '#konu-is', 900));
+    T(ad + ': işlendi yazıyor, düğme kalkıyor', /Konu işlendi ✓/.test(await is(p)) && !(await p.$('[data-ki=islendi]')) && /Oturum 4 konusuna geçti/.test(await m(p, '.kni-msg')), await is(p));
     // Konunun kendi sayfası
     await git(p, 'robotik-3.html?sube=' + SUBE, 3500);
-    T(ad + ': konu sayfasında da en altta', /Kısayol Tuşları/.test(await m(p, '#konu-is', 900)) && (await p.evaluate(() => document.querySelector('#konu-is').nextElementSibling.className === 'snav')), await m(p, '#konu-is', 900));
+    T(ad + ': konu sayfasında da en altta', /Kısayol Tuşları/.test(await is(p)) && (await p.evaluate(() => document.querySelector('#konu-is').nextElementSibling.className === 'snav')), await is(p));
     T(ad + ': konu sayfasında taşma yok', (await tas(p)) <= 0, await tas(p)); await (await p.$('#konu-is')).screenshot({ path: '/tmp/da-deneme/resim/konu-is-konu-' + ad + '.png' });
     await p.context().close();
   }
@@ -78,7 +80,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
   // SQL 90 canlıda değilken sayfa eskisi gibi çalışır
   await q('alter function sube_takip_dosyasi(uuid) rename to sube_takip_dosyasi_yok; alter function takip_dosyasi_listesi(uuid) rename to takip_dosyasi_listesi_yok');
   try {
-    p = await ac(0, K + '03'); await git(p, 'dersplan.html?sube=' + SUBE, 3500); T('90 yokken: kopyalar, bağlantıdan söz etmez', !!(await p.$('[data-ki=kopya]')) && !/henüz girilmedi/.test(await m(p, '#konu-is', 900))); await p.context().close();
+    p = await ac(0, K + '03'); await git(p, 'dersplan.html?sube=' + SUBE, 3500); T('90 yokken: kopyalar, bağlantıdan söz etmez', !!(await p.$('[data-ki=kopya]')) && !/henüz girilmedi/.test(await is(p))); await p.context().close();
     p = await ac(0, K + '08'); await rol(p, K + '08', 'zumre'); await git(p, 'profil.html', 2500); T('90 yokken: Profilim eskisi gibi', await p.locator('#pf-excel').isHidden() && /Bilgilerim/.test(await m(p, 'main', 900)));
   } finally { await q('alter function sube_takip_dosyasi_yok(uuid) rename to sube_takip_dosyasi; alter function takip_dosyasi_listesi_yok(uuid) rename to takip_dosyasi_listesi'); }
   await q(`delete from yoklamalar where sube_id='${SUBE}'; delete from zumre_takip_dosyalari; update subeler set guncel_oturum_id=null, baslangic=null, ders_gunu=null where id='${SUBE}'`);
