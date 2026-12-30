@@ -178,14 +178,14 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/78_polatcraft_guc.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** PolatCraft'a yay, güç masası, iksir ve sınıfça uyuma (6.58.5): `pc_dunya.kayma`, `pc_sabah`, `ogr_pc_sabah`, `ogt_pc_sabah`; `pc_blok_olur`, `pc_esya_olur`, `pc_es`, `pc_gir` yenilenir (imzaları aynı, eski sayfa da çalışır). Önce 65, 66, 67, 69, 74; 74 yeniden çalışırsa ardından bu da |
 | `supabase/79_dosya_kuryesi.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Dosya kuryesi (6.73): `dosyalar`, `dosya_yukle_izni`, `dosya_kaydet`, `dosya_bul`, `dosya_kaynak_bul`, `dosya_kaldir`, `dosya_ozet`; konu kaynağında `dosya` türü ve büyüyen boyut sınırları |
 | `supabase/80_ogrenci_dosyalari_sifreli.sql` | **Canlıda (2026-12-28, Fettah'ın onayıyla).** Öğrenci dosyaları Drive'da şifreli (6.73.1): `gizli_dosyalar`, `dosya_cop`, `dosya_ayar`; kuryenin çağırdığı `kurye_isler`, `kurye_icerik`, `kurye_tasindi`, `kurye_silindi`; panelden `kurye_tasi_ayarla`; öğretmene `ogt_proje_dosya`; içerik sütunları boş olabilir |
-| `supabase/81_veli_izinleri.sql` | **Canlıda değil.** Veli kodu, girişi ve izinleri (6.74); `kurye_isler` yalnız velisi izin verenin dosyasını taşır, izin geri alınınca `kurye_geri` ile döndürür |
+| `supabase/81_veli_izinleri.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Veli kodu, girişi ve izinleri (6.74); `kurye_isler` yalnız velisi izin verenin dosyasını taşır, izin geri alınınca `kurye_geri` ile döndürür |
 | `supabase/82_is_takibi.sql` | **Canlıda (2026-12-28).** `isler`, `is_hareketleri` (yalnız RPC); `is_kisiler`, `is_listesi`, `is_kaydet`, `is_durum`, `is_not_ekle`, `is_goruldu`, `is_sil`, `is_yeni_sayi`, `is_gunu_sayi` (6.75) |
 | `supabase/83_oyun_ilerlemesi.sql` | **Canlıda (2026-12-28).** `ilerlemeler` (yer ve sürüm; içerik Drive'da şifreli); `ilerleme_yer`, `ilerleme_yazildi`, `ilerleme_kim` (6.77) |
 | `supabase/84_polatcraft_ilerleme.sql` | **Canlıda (2026-12-28).** `ilerlemeler.oyun` kuralına PolatCraft'ın tek başına kayıtları eklenir; siteden önce çalıştırılır (6.77) |
 | `supabase/85_polatcraft_sinif_gorevi.sql` | **Canlıda (2026-12-28).** Aynı kurala sınıf dünyasının görevi (`pc_grv_x`) eklenir; siteden önce çalıştırılır (6.77) |
 | `supabase/87_karar_is.sql` | **Canlıda (2026-12-28).** Toplantı kararı iş takibine bağlanır: `isler.karar_id`, `is_karar_ekle`, `is_kararlari`, iki yönlü durum tetikleri; 58 ve 82'den sonra (6.79) |
 | `supabase/88_sube_devri.sql` | **Canlıda (2026-12-28).** Şube devri isteği: `sube_istekleri` `devir` türü, `sube_devir_iste`, `sube_devret`; 70'in dört işlevini yeniler, 87'den bağımsız (6.80) |
-| `supabase/89_veli_davet.sql` | **Canlıda değil.** Yarışma davetini veliye gönderme (6.82): `ogrenciler.veli_eposta`, yarışmanın tanıtım alanları ve kodu, `davet_gonderimleri`, veli onayının IP ve tarayıcı kanıtı, 81'in taslak metninde veri sorumlusu ve "Yarışma davetleri" izni; 73'ün iki tetikleyicisini yeniler. 72 ve 81'den sonra |
+| `supabase/89_veli_davet.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Yarışma davetini veliye gönderme (6.82): `ogrenciler.veli_eposta`, yarışmanın tanıtım alanları ve kodu, `davet_gonderimleri`, veli onayının IP ve tarayıcı kanıtı, 81'in taslak metninde veri sorumlusu ve "Yarışma davetleri" izni; 73'ün iki tetikleyicisini yeniler. 72 ve 81'den sonra |
 | `supabase/90_takip_dosyalari.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Kurumların ders takip Excel'inin Drive bağlantısı (6.83): tablo `zumre_takip_dosyalari` (doğrudan erişim yok), `takip_dosyasi_listesi`, `takip_dosyasi_kaydet` (zümre başkanı), `sube_takip_dosyasi` (şubenin öğretmeni). Var olan tabloya ve satıra dokunmaz |
 | `supabase/91_is_rehberi.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** İş takibinde kişi rehberi (6.84): `is_rehber` (yalnız RPC, yalnız sahibi görür); `is_rehber_listesi`, `is_rehber_kaydet`, `is_rehber_sil`; 82'den sonra |
 | `supabase/92_konu_proje_siniri.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Konu başına en çok 5 Scratch projesi, konudan bağımsızda sınırsız (6.85.1): `ogr_proje_kaydet` (45'tekinin yerine), iç `konu_proje_dolu`. 09 ya da 45 yeniden çalışırsa ardından bu da çalışmalı |
@@ -3206,7 +3206,7 @@ Fettah'ın kararı: öğrenci projesi, mesaj eki ve sesli mesaj da Drive'a gitsi
 ### 6.74 Veli girişi ve izinleri (81, `veli.html`, `js/veli.js`, 2026-12-28)
 
 Fettah'ın isteği: veli siteye kendi girsin, gizlilik izinlerini kendi versin; öğrenci dosyası ancak ondan sonra Drive'a gitsin.
-**SQL ve kurye canlıda değil; metin taslak, kurumun KVKK sorumlusu onaylamadan yayınlanmaz.**
+**SQL ve kurye canlıda (2026-12-30); metin taslak, `[DOLDUR` yerleri dolup yayınlanmadan veli girişi açılmaz.** Yayın yokken hiçbir veli izni yoktur; bu yüzden Drive'daki dosyalar (`gizli_dosyalar`, o gün 44) kurye her turda dörder dörder veritabanına döner.
 
 - **Giriş**: öğretmen Sınıflarım > Giriş kartları'ndan veli mektubu basar. Mektupta 10 harf ve rakamlık, öğrencinin PIN'inden ayrı bir kod yazar;
   öğrenci kendi iznini veremesin. Kodun yalnız özeti saklanır, yeni mektup eskisini geçersiz kılar. Kodu yalnız şubenin öğretmeni üretir, kimin ürettiği kaydedilir.
@@ -3342,7 +3342,7 @@ Fettah'ın isteği: öğrenci profilinde veli e-postası; yarışmaya davette ve
 yarışmanın ne olduğunu ve nasıl katılınacağını anlatan tanıtım PDF'i ek olarak. Kararlar (Fettah, 2026-12-29): WhatsApp öğretmenin kendi hesabından
 (sohbet hazır açılır, öğretmen yalnız Gönder'e basar), e-posta siteden (Resend), PDF'i site yarışmanın bilgilerinden hazırlar, veli onayı veli sayfasında (81),
 veri sorumlusu projenin sahibidir (belediye ya da kurum değil), velinin onayı verdiği zaman, IP ve tarayıcıyla kanıtlanır.
-**SQL, sunucu işlevi ve site canlıda değil; 81 ile birlikte çıkar.**
+**Site ve SQL canlıda (2026-12-30, Fettah'ın onayıyla); sunucu işlevi `davet-eposta` ve Resend değil.** Veli metni yayınlanana kadar gönderim düğmeleri izin yok der.
 
 - **Veli e-postası**: Sınıflarım öğrenci kartında ve Şubeler'de "Veli e-postası" (telefonun yanında). Biçimi veritabanında da denetlenir. Telefon gibi yalnız
   personel görür, kardeş şubelere yayılır (73'ün tetikleyicileri 89'da yenilenir). 89 canlı değilken alan çıkmaz.
@@ -3467,12 +3467,12 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 - **Bu konunun işleri (90, 6.83)**: canlıda. Kalan: zümre başkanı rolünde her kurumun Excel bağlantısını girmesi; gerçek telefonda Excel'e yapıştırmayı denemek.
 
-- **Yarışma daveti veliye de gitsin (89, 6.82)**: yazıldı, canlıda değil. Kalan: 81 ile birlikte canlıya alma; Resend hesabı ve alan adı doğrulaması;
+- **Yarışma daveti veliye de gitsin (89, 6.82)**: site ve SQL canlıda (2026-12-30). Kalan: Resend hesabı ve alan adı doğrulaması;
   veli metnindeki `[DOLDUR` yerleri (veri sorumlusu bilgisi, hukuki dayanak, yurt dışı aktarımın dayanağı, saklama süresi); öğretmene veli onay geçmişini
   (`ogt_veli_gecmis`) gösteren ekran. Velinin yanıtı (katılacak mı) hâlâ öğretmene e-posta ya da WhatsApp ile gelir, öğretmen işaretler.
 
 - **Öğrenci dosyaları Drive'da şifreli (80, 6.73.1)**: SQL, kurye ve site canlıda. Taşıma 2026-12-28'de başladı. Kalan: taşınan bir proje siteden indirilip denenir. Veli onay metninde Google Drive'ın geçip geçmediğine Fettah bakacak.
-- **Veli sayfası (81, 6.74)**: hazır, canlıda değil. Kalan: kurumun KVKK sorumlusu dört boş yeri ve metni onaylar, yurt dışına aktarımın dayanağını sağlar; sonra SQL 81, kurye, site, yayın. 80'in taşımasını Fettah 2026-12-28'de başlattı; 81 canlıya alınana kadar taşıma veli iznine bakmaz.
+- **Veli sayfası (81, 6.74)**: SQL, kurye ve site canlıda (2026-12-30). Kalan: Fettah (veri sorumlusu) dört boş yeri doldurur, yurt dışına aktarımın dayanağını sağlar, metni yayınlar. 80'in taşımasını Fettah 2026-12-28'de başlattı; 81 canlıya alınana kadar taşıma veli iznine bakmaz.
 
 - PolatCraft can ve çarşı paketi (74, 6.58.4): canlıda. İlk derste yaratık ve vurma kuralı sınıfa göre ayarlanır. Orijinalden kalan özellikler 6.58.4'te sıralı.
 - PolatCraft yay, seviye, iksir ve uyuma paketi (78, 6.58.5): canlıda, gerçek sınıfta denenmedi.
@@ -3561,6 +3561,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-30** · Veli sayfası (81) ve veliye yarışma daveti (89) veritabanında canlıya alındı (Fettah'ın onayıyla; 6.74, 6.82). Supabase'in geçiş onayı telefona ulaşmadığı için SQL geçiş kaydı olmadan doğrudan çalıştırıldı (`schema_migrations`'ta yok). Canlı kontrol: 181 öğrenci, 22 şube, 44 Drive dosyası öncesiyle aynı; 29 işlevin gövdesi yereldekiyle aynı; girişsiz kapılar yereldekiyle aynı; geri alınan denemede izin, WhatsApp numarası ve tanıtım çalıştı, iz kalmadı. Veli metni taslak; e-posta için Resend ve `davet-eposta` bekliyor.
 - **2026-12-30** · Konudan açılan Scratch'te konu başına en çok 5 proje, konudan bağımsızda sınırsız (Fettah'ın kuralı; 6.85.1, `supabase/92_konu_proje_siniri.sql`, `js/ogrenci.js`). Canlıda.
 - **2026-12-30** · Scratch tam ekran tuşuna basmadan ekrana sığar, öğrencinin projesi 5 saniyede bir kendiliğinden kaydedilir, Dosya menüsü bilgisayara kaydeder (Fettah'ın isteği; 6.85, `js/ogrenci.js`, `js/site.js`, `scratch3/index.html`). Canlıda.
 - **2026-12-30** · İş takibinde kişi rehberi: Kişiler sekmesi, işin satırında e-posta ve telefon (Fettah'ın isteği; 6.84, `supabase/91_is_rehberi.sql`, `js/isler.js`). Canlıda.

@@ -108,6 +108,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Yayın
 
+- Supabase `apply_migration` canlıda onay sorusu sorabilir; soru Fettah'ın telefonuna ulaşmadı, üç denemede de zaman aşımı oldu. Fettah "kendin yap" deyince SQL `execute_sql` ile `begin; … commit;` içinde çalıştırıldı; o zaman `schema_migrations`'a kayıt düşmez, MIMARI günlüğüne yazılır.
 - Birleştikten sonra dosyaların bir kısmı yeni, bir kısmı eski gelebilir. Yayın sürüyordur; bekle ve hepsini yeniden karşılaştır.
 - Main ile çakışan PR'da otomatik deneme hiç başlamaz, eski sonuç kalır. Yeni gönderimde koşu görünmüyorsa önce main'i birleştir.
 - Aynı anda birkaç oturum çalışır; SQL numarası ve MIMARI bölüm numarası çakışabilir. Birleştirmeden hemen önce yeniden bak; canlıda uygulanmış SQL adlarına da (`list_migrations`), çünkü başka oturum dosyasını PR birleşmeden uygulamış olabilir.
