@@ -2880,7 +2880,7 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
 .zt-dag{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));align-items:end;gap:10px;margin:0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px}.zt-dag legend{font-size:14.5px;font-weight:600}.zt-dag .btn{min-height:46px}
 
 /* ---------- Bu konunun işleri (js/konu-is.js, docs/MIMARI.md 6.83) ---------- */
-.kni h2{margin:0 0 6px}
+.kni h2{margin:0 0 6px;font-size:19px}
 .kni-sec{display:flex;flex-wrap:wrap;gap:10px}
 .kni-sec label{display:flex;flex-direction:column;gap:4px;flex:1 1 260px;min-width:0;font-size:14px;color:var(--mut)}
 .kni-sec select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
@@ -2902,6 +2902,7 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
 .kni-pen iframe{flex:1;width:100%;min-height:0;border:0;background:var(--card)}
 /* Pencerede açılan sayfa: yalnız istenen bölüm */
 body.gomme>.top,body.gomme>.foot,body.gomme #sn>:not(#sn-bolum){display:none}
+body.gomme{background:var(--card)}
 body.gomme .wrap{padding:12px 16px 32px;max-width:none}
 body.gomme #sn-bolum{margin:0;border:0;box-shadow:none;padding:4px 0}
 body.gomme #sn-bolum .sb-bas h2{display:none}

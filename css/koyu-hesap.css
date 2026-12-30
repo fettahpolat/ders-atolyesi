@@ -1321,6 +1321,7 @@ html.koyu .kni-ort{background:rgba(10,25,45,.5)}
 html.koyu .kni-pen{background:var(--card)}
 html.koyu .kni-ust{border-bottom:1px solid var(--line)}
 html.koyu .kni-pen iframe{border:0;background:var(--card)}
+html.koyu body.gomme{background:var(--card)}
 html.koyu body.gomme #sn-bolum{border:0}
 @media (max-width:640px){html.koyu .kni-pen{border-radius:0}}
 html.koyu .ek-bilgi li{background:color-mix(in srgb,var(--ac) 24%,#162130)}
