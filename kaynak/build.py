@@ -2336,10 +2336,9 @@ def build_scratch():
     <p id="sc-kapi-b" hidden><a class="btn primary" href="giris.html?geri=scratch.html">Öğretmen Girişi Yap</a></p>
   </section>
   <div id="sc-ic" hidden>
-    <section class="pkart">
-      <div class="tw-head">
-        <div><h2 style="margin:0">Scratch · Öğretmen</h2>
-          <p class="note" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı); ilk açılış biraz sürebilir. Çalışman kendiliğinden saklanmaz: <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p></div>
+    <section class="sc-ekran" data-ekrana-sigdir>
+      <div class="sc-cubuk">
+        <h2 class="sc-cubuk-ad">Scratch · Öğretmen</h2>
         <div class="ad-duzen">
           <a id="sc-geri" class="btn" href="#" hidden>&larr; Oturuma dön</a>
           <button class="btn" type="button" id="sc-tam">Tam Ekran</button>
@@ -2350,7 +2349,10 @@ def build_scratch():
         <div class="tw-fullbar"><b>Scratch · Öğretmen</b><button class="btn" type="button" id="sc-tam2">Tam Ekrandan Çık (ESC)</button></div>
         <iframe id="sc-frame" class="tw-frame blok-frame" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone; camera"></iframe>
       </div>
-      <p class="note" style="margin-top:8px">Düzenleyici, Scratch Vakfı'nın açık kaynak kodunun değiştirilmiş hâlidir (AGPL-3.0). <a href="lisanslar.html#scratch" target="_blank" rel="noopener">Kaynak kodu ve lisans</a></p>
+    </section>
+    <section class="pkart">
+      <p class="note" style="margin:0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı); ilk açılış biraz sürebilir. Buradaki çalışman kendiliğinden saklanmaz: <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p>
+      <p class="note" style="margin:8px 0 0">Düzenleyici, Scratch Vakfı'nın açık kaynak kodunun değiştirilmiş hâlidir (AGPL-3.0). <a href="lisanslar.html#scratch" target="_blank" rel="noopener">Kaynak kodu ve lisans</a></p>
     </section>
     <section class="pkart">
       <h2 style="margin:0 0 6px">Kendi scratch.mit.edu hesabım</h2>

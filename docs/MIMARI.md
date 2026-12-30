@@ -1220,13 +1220,12 @@ yoksa Öğrenciler.
   Nano, Tera, Giga çıkar (41 kayıt); `onVmInit` içinde `window.daScratchVM` açılır; yalnız Türkçe/İngilizce eğitim
   resimleri kalır. `index.html` menü logosunu bizimkiyle değiştirir (MutationObserver), logoya tıklamayı durdurur,
   `window.Scratch3Api` (kaydet → sb3 Blob, ac(ArrayBuffer), degistiMi, kaydedildi) verir ve üst sayfada
-  `daScratch3Hazir(api)` çağırır. Portfolyoda gömülüyken (üst sayfada `daScratch3Kaydet` varsa) Dosya menüsündeki
-  "Bilgisayarına kaydet" yazısı **💾 Portfolyoma kaydet** olur ve tıklayınca (ya da Ctrl/Cmd+S) proje doğrudan
-  portfolyoya/galeriye kaydedilir; öğretmen sayfasında menü olduğu gibi kalır (bilgisayara indirir).
+  `daScratch3Hazir(api)` çağırır. Dosya menüsü her yerde Scratch'teki gibidir, "Bilgisayarına kaydet" dosyayı indirir
+  (2026-12-30'a kadar portfolyoda "Portfolyoma kaydet" oluyordu); portfolyoya kayıt kendiliğindendir, Ctrl/Cmd+S hemen kaydeder (6.85).
 - **Portfolyo** (`js/ogrenci.js`): `sc3Kaydet` projeyi `.sb3` (tür `sb3`, `ozet.uygulama = 'scratch3'`, Kodlama dersi
-  olmayanda `ek_ogrenme`) olarak `ogr_proje_kaydet` ile saklar; ilk kayıttan sonra düğme "Üstüne Kaydet" olur.
-  Sayfa yeniden çizilince iframe yeniden yüklendiği için değişiklik varsa 10 sn'de bir bellekte yedek (`S.sc3Yedek`)
-  alınır ve yeniden yüklenince açılır; kaydetmeden çıkarken tarayıcı uyarır. Galerideki `.sb3` projede "Devam et"
+  olmayanda `ek_ogrenme`) olarak `ogr_proje_kaydet` ile saklar; 2026-12-30'dan beri 5 saniyede bir kendiliğinden (6.85).
+  Sayfa yeniden çizilince iframe yeniden yüklendiği için son kaydın kopyası bellekte durur (`S.sc3Yedek`)
+  ve yeniden yüklenince açılır; kaydedilmemiş değişiklik varken çıkılırsa tarayıcı uyarır. Galerideki `.sb3` projede "Devam et"
   sormadan sitedeki Scratch'te açar; sonraki kayıt aynı projenin üstüne yazar.
 - **2026-12-23 kütüphane hatası (Fettah: "kütüphaneden seçilen kukla eklenmiyor")**: varlık indirme işçisi
   (fetch-worker) kök yoldan `/chunks/...` yüklenmeye çalışıp 404 alıyordu; indirme sözleri hiç bitmediği için kütüphane
@@ -1240,7 +1239,7 @@ yoksa Öğrenciler.
   sürekli döngüler kare beklemez (yalnız deneme ortamında). `gui.js?v=20261223b`.
 - **Bilinen sınırlar**: düzenleyici ~17 MB `gui.js` + parçalar (toplam ~70 MB klasör, ilk açılış yavaş); hazır
   kukla/dekor/ses görselleri çalışırken `assets.scratch.mit.edu`'dan gelir (belediye ağında engellenirse kütüphane
-  boş görünür); çalışma tarayıcıda kendiliğinden saklanmaz; gerçek tarayıcıda ve telefonda henüz denenmedi.
+  boş görünür); gerçek telefonda henüz denenmedi.
   Claude'daki kopyaya konmadı (yalnız GitHub Pages).
 
 ### 6.6.2 Oynat ve değerlendir (`js/sc-oynat.js`, `js/sc-degerlendir.js`)
@@ -3401,6 +3400,25 @@ Fettah'ın isteği: iş takibinde kişilerin e-postası ve telefonu dursun, ekle
 - **Depo herkese açıktır**: gerçek ad, adres ve numara yalnız veritabanına yazılır.
 - 91 canlıda değilse sekme ve satır çıkmaz, sayfa eskisi gibi çalışır. **Deneme**: `scripts/is-rehber.js`.
 
+### 6.85 Scratch ekrana sığar, kendiliğinden kaydeder (`js/ogrenci.js`, `js/site.js`, `scratch3/index.html`, 2026-12-30)
+
+Fettah'ın isteği: Scratch tam ekran tuşuna basmadan yüksekliğe tam sığsın, öğrenci çalışmaya başlayınca 5 saniyede bir kendiliğinden kaydetsin, Dosya'dan bilgisayara kaydedilsin.
+
+- **Yükseklik**: Atölye sekmesinde ve `scratch.html`'de düzenleyici üst çubuğun hemen altındadır (`.sc-ekran`): tek satır düğme, kalanı Scratch. Öğrencinin adı, sekmeler, hesap
+  şeridi, açıklama ve yükleme formu altına indi. `daEkranaSigdir` (`site.js`) `[data-ekrana-sigdir]` bölümünü ekranın altına kadar uzatır; üst çubuğu ve telefondaki alt çubuğu ölçer.
+  Düzenleyicinin kendi 640 piksellik alt sınırı kaldırıldı; 640'tan alçak alanda sahne küçük boyla açılır (`sahneSigdir`), alan büyüyünce eski boyuna döner.
+- **Otomatik kayıt**: 5 saniyede bir bakılır; değişiklik varsa proje `ogr_proje_kaydet` ile portfolyoya gider. Değişmediyse gönderilmez, bir kayıt bitmeden öbürü başlamaz. İlk
+  değişiklikte portfolyoda proje açılır; adı Scratch'in menüsündeki ad kutusudur, boşsa oturumun adı ya da "Scratch projem". Yalnız açıp bakmak proje oluşturmaz.
+- **Büyük proje**: 300 KB'yi geçen 15, 1 MB'yi geçen 30 saniyede bir gider (2026-12-30'da 41 projenin ortancası 27 KB, %90'ı 111 KB'nin altında, en büyüğü 758 KB). 4 MB üstü kaydedilmez, söylenir.
+- **Hangi proje**: her açık projenin sırası `SK.no`, portfolyodaki kaydı `SK.kimlik[no]`'dur. Dosya > Yeni, Bilgisayarından yükle ve "+ Yeni proje" sırayı artırır: eski proje yerinde kalır,
+  yenisi ayrı kaydedilir. Yükleme formu yalnız başlığında adı yazan projenin üstüne yazar (`data-ustune`).
+- **Kayıp olmasın**: sekme değişince, çıkışta ve sayfa gizlenince son değişiklik hemen gider (`sc3Yakala`, `daScratchBitir`). Bağlantı kopunca çubukta yazar, aralığı açarak yeniden dener.
+  Çıkışta bellekteki kopya silinir; aynı bilgisayardaki sıradaki öğrenci öncekinin projesini görmez.
+- **Ortak proje**: arkadaşı bu arada kaydettiyse (DA409) otomatik kayıt durur, üstüne yazmaz; öğrenci "Benimkini ayrı proje yap" diyebilir.
+- **Kim**: yalnız öğrenci. Öğretmenin öğrenci görünümü ve `scratch.html` hiçbir şey kaydetmez.
+- SQL yok. `scratch3/index.html`'e yeni işlev eklenince çerçeve adresindeki `?s=` artırılır; yoksa tarayıcıdaki eski kopya yeni `ogrenci.js` ile açılır.
+- **Deneme**: `scripts/scratch-ekran.js` (`BOLUM=boy|kayit|proje|ortak`).
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3427,6 +3445,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- **Scratch ekrana sığar, kendiliğinden kaydeder (6.85)**: yazıldı, canlıda değil. Kalan: Fettah'ın onayı; gerçek sınıfta aynı anda çalışan öğrencilerle ve gerçek telefonda bakmak.
 
 - **Bu konunun işleri (90, 6.83)**: canlıda. Kalan: zümre başkanı rolünde her kurumun Excel bağlantısını girmesi; gerçek telefonda Excel'e yapıştırmayı denemek.
 
@@ -3524,6 +3544,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-30** · Scratch tam ekran tuşuna basmadan ekrana sığar, öğrencinin projesi 5 saniyede bir kendiliğinden kaydedilir, Dosya menüsü bilgisayara kaydeder (Fettah'ın isteği; 6.85, `js/ogrenci.js`, `js/site.js`, `scratch3/index.html`). Canlıda değil.
 - **2026-12-30** · İş takibinde kişi rehberi: Kişiler sekmesi, işin satırında e-posta ve telefon (Fettah'ın isteği; 6.84, `supabase/91_is_rehberi.sql`, `js/isler.js`). Canlıda.
 - **2026-12-30** · Konunun altında dört düğme: konu, kazanım ve etkinliği kopyalayıp kurumun Drive'daki Excel'ini açma, yoklama ve değerlendirmeyi sayfa içinde açma, konuyu işlendi yapma; kurum bağlantıları zümre başkanının Profilim sayfasında (Fettah'ın isteği; 6.83, `supabase/90_takip_dosyalari.sql`, `js/konu-is.js`, `js/plan.js`, `js/profil.js`). Canlıda (2026-12-30, Fettah'ın onayıyla).
 - **2026-12-29** · Yarışma davetini veliye gönderme: öğrenci kartında veli e-postası, düzenlenebilir mesaj, WhatsApp'ta hazır sohbet, siteden PDF ekli e-posta, velinin girişsiz tanıtım sayfası, veli onayının IP ve tarayıcı kanıtı (Fettah'ın isteği; 6.82, `supabase/89_veli_davet.sql`, `supabase/functions/davet-eposta`, `js/yarisma.js`, `js/tanitim-pdf.js`). Canlıda değil.

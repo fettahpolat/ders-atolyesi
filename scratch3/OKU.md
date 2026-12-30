@@ -16,7 +16,8 @@ Hepsi `kaynak/scratch3_hazirla.py` ile yapılır ve bu depoda herkese açıktır
 2. Kukla ve kılık kütüphanesinden markalı karakterler (kedi, Gobo, Pico, Nano, Tera, Giga) çıkarıldı.
 3. Portfolyoya kaydetmek için düzenleyicinin sanal makinesi `window.daScratchVM` olarak açıldı.
 4. Yalnız Türkçe ve İngilizce eğitim resimleri bırakıldı.
-5. `index.html` bizim yazdığımız kabuktur: menü logosu ve sekme simgesi Ders Atölyesi'nindir, logo başka siteye götürmez.
+5. `index.html` bizim yazdığımız kabuktur: menü logosu ve sekme simgesi Ders Atölyesi'nindir, logo başka siteye götürmez. Düzenleyici
+   çerçevesinin yüksekliğine sığar (640 piksellik alt sınır yok, alçak ekranda sahne küçük boyla açılır).
 
 "Scratch" adı, Scratch logosu, Scratch Kedisi, Gobo, Pico, Nano, Tera ve Giga MIT'nin markasıdır; bu sayfa
 Scratch Vakfı tarafından onaylanmış ya da desteklenmiş değildir.

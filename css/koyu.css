@@ -289,6 +289,11 @@ html.koyu .og-bar.low span{background:#b42318}
 html.koyu .tw-wrap{border:1px solid var(--line2);background:#0f172a}
 html.koyu .tw-frame{border:0;background:#162230}
 html.koyu .tw-wrap.full{border-radius:0;background:#0f172a}
+html.koyu .sc-cubuk-ad{color:var(--ink)}
+html.koyu .sc3-durum{color:var(--ink2)}
+html.koyu .sc3-kotu{color:#ee928b}
+html.koyu .tw-fullbar .sc3-durum{color:#cbd5e1}
+html.koyu .tw-fullbar .sc3-kotu,html.koyu .tw-fullbar .hlink{color:#fecaca}
 html.koyu .tw-fullbar{background:#0f172a;color:#fff}
 html.koyu .dropz{border:2px dashed #395c84;background:#172639}
 html.koyu .dropz.over{background:#1c2e45;border-color:#3c6edd}
