@@ -186,6 +186,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/87_karar_is.sql` | **Canlıda (2026-12-28).** Toplantı kararı iş takibine bağlanır: `isler.karar_id`, `is_karar_ekle`, `is_kararlari`, iki yönlü durum tetikleri; 58 ve 82'den sonra (6.79) |
 | `supabase/88_sube_devri.sql` | **Canlıda (2026-12-28).** Şube devri isteği: `sube_istekleri` `devir` türü, `sube_devir_iste`, `sube_devret`; 70'in dört işlevini yeniler, 87'den bağımsız (6.80) |
 | `supabase/89_veli_davet.sql` | **Canlıda değil.** Yarışma davetini veliye gönderme (6.82): `ogrenciler.veli_eposta`, yarışmanın tanıtım alanları ve kodu, `davet_gonderimleri`, veli onayının IP ve tarayıcı kanıtı, 81'in taslak metninde veri sorumlusu ve "Yarışma davetleri" izni; 73'ün iki tetikleyicisini yeniler. 72 ve 81'den sonra |
+| `supabase/90_takip_dosyalari.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Kurumların ders takip Excel'inin Drive bağlantısı (6.83): tablo `zumre_takip_dosyalari` (doğrudan erişim yok), `takip_dosyasi_listesi`, `takip_dosyasi_kaydet` (zümre başkanı), `sube_takip_dosyasi` (şubenin öğretmeni). Var olan tabloya ve satıra dokunmaz |
 | `supabase/91_is_rehberi.sql` | **Canlıda değil.** İş takibinde kişi rehberi (6.84): `is_rehber` (yalnız RPC, yalnız sahibi görür); `is_rehber_listesi`, `is_rehber_kaydet`, `is_rehber_sil`; 82'den sonra |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -196,6 +197,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/toplanti.js` | Toplantı akışı (`toplanti.html`): şef, koordinatör, eğitim danışmanı gündemi, sunum, PDF, karar takibi (6.45) |
 | `js/isler.js` | İş takibi (`isler.html`): kendi listem, bana gelenler, taleplerim, verdiğim işler (6.75) |
 | `js/zumre-takibi.js` | Zümre takibi (`zumre-takibi.html`): bilgi evleri, haftalık dağılım, malzeme, yıl sonu etkinliği, ilkeler (6.78) |
+| `js/konu-is.js` | Bu konunun işleri (6.83): ders planının ve konu sayfasının altındaki Excel, yoklama, değerlendirme ve işlendi düğmeleri; sayfa içi pencere `daIsPencere` |
 | `js/ses.js` | Ses kaydı penceresi, kayıt oynatma, sesli arama (WebRTC) (6.33) |
 | `js/grup.js` | Öğrencinin sohbet grupları: kurma, davet, yazışma, ayrılma (Sınıf Arkadaşlarım sekmesinde, 6.55) |
 | `supabase/46_ogrenci_profilim.sql` | **Canlıda** (2026-12-24, Fettah'ın onayıyla). Öğrencinin Profilim sekmesi: `ogrenci_foto` tablosu, PIN ve fotoğraf RPC'leri (6.32) |
@@ -489,6 +491,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `kurum_istekleri` | öğretmenin seçtiği, onay bekleyen ya da reddedilen kurumlar (50) |
 | `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri` | Sitede hesabı olmayan yarışma öğrencisi (72): ad soyad, okul sınıfı, isteğe bağlı doğum tarihi ve okul, ekleyen; ve takımı. Telefon, adres, kimlik sütunu yoktur. Yalnız RPC |
 | `yarisma_davetleri` | Yarışma daveti (72): yarışma, takım (boş olabilir), öğrenci ya da dış öğrenci, durum bekliyor/kabul/red/geri, not, davet eden. Yalnız RPC |
+| `zumre_takip_dosyalari` | Kurumun ders takip Excel'inin Drive bağlantısı (90, 6.83): zümre × kurum tekil, `url` (yalnız docs/drive.google.com), yazan, zaman. Yalnız RPC |
 | `davet_gonderimleri` | Davetin veliye gönderimi (89): davet, yol (eposta/whatsapp/paylas/kopya), durum, hata, gönderen, zaman. Yalnız RPC ve `davet-eposta` işlevi |
 | `satranc_bulmacalari` | Öğrencinin çözdüğü satranç bulmacası (75): kod (`catal-7`), yardımsız mı, zaman. Not değildir. Yalnız RPC |
 | `canli_tahta`, `canli_cizim` | Süren dersin tahtasındaki çizim ve kura (77). Ders bitince ya da konu değişince silinir; kurada ad değil öğrenci kimliği durur. Yalnız RPC |
@@ -736,7 +739,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `91` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
@@ -3367,6 +3370,25 @@ veri sorumlusu projenin sahibidir (belediye ya da kurum değil), velinin onayı 
 - **Deneme**: `scripts/veli-davet.sql` (izin, kanıt, kapılar, sınırlar), `scripts/veli-davet-ekran.js` (panel, WhatsApp kaydı, tanıtım sayfası, PDF). E-posta işlevi
   yerelde denenmez.
 
+### 6.83 Bu konunun işleri: Excel, yoklama, değerlendirme, işlendi (90, `js/konu-is.js`, `js/plan.js`, `js/profil.js`, 2026-12-30)
+
+Fettah'ın isteği: Derslerim'de ders ve konu seçilince sayfanın en altında, konu, etkinlik ve kazanımı kopyalayıp kurumun Drive'daki dijital ders takip Excel'ini
+yeni sekmede açan düğme; yoklama ve öğrenci değerlendirme sayfa içinde açılsın; konu işlendi düğmesi olsun; yalnız öğretmen rolünde. Bağlantıyı her kurum için zümre başkanı profilinden ekler.
+**SQL 90 ve site 2026-12-30'da Fettah'ın onayıyla canlıda.** Canlı veritabanında yetkiler ve kaydetme geri alınan bir denemeyle sınandı; hiçbir kurumun bağlantısı henüz girilmedi.
+
+- **Nerede**: ders planının (`dersplan.html?sube=`) en altında, konu kutudan seçilir (açılışta bu haftanın konusu); konunun kendi sayfasının en altında (`#konu-is`, panelden eklenen derste `ders.html`),
+  birden çok şubede şube seçilir. Ders planındaki konu bağlantıları şubeyi (`?sube=`) taşır. `daKurumRolu` ve şubenin öğretmeni değilse çizilmez; öğrenci, ziyaretçi ve yönetim rolü görmez.
+- **Kopyala ve Excel'i aç**: pano iki hücredir (sekme ile ayrılmış): konu, sonra "Kazanım: … Etkinlik: …". Kurumların çizelgesinde "İşlenen konu" ve "Kazanım / Etkinlik" sütunları yan yanadır.
+  Kopyalama `execCommand('copy')` ile, sekme açılmadan biter; sekmeyi `<a target="_blank">` açar, telefonda engellenmez. Tarayıcı izin vermezse yazı kutuda seçili gelir. Bağlantı yoksa düğme yalnız kopyalar ve nedenini yazar.
+- **Yoklama al / Öğrencileri değerlendir**: Sınıflarım'ın `yok` ve `kaz` ekranları pencerede açılır (`sinif.html?pencere=1&sube=&sekme=&konu=`). `daGomme()` menüyü, üst çubuğu ve altbilgiyi gizler, zil ve canlı ders yüklenmez.
+  Konunun yoklaması varsa o günün kaydı açılır. Kapat, Esc ve telefonun geri tuşu pencereyi kapatır; kaydedilmemiş işaret varsa sorar. Kayıttan sonra `sn-kaydedildi` olayıyla alttaki sayfa yenilenir.
+- **Konuyu işlendi yap**: yoklaması olan kaydı `ders_bitti` ile işlendi yapar, şube sıradaki konuya geçer (6.3 ile aynı kural). Yoklama yoksa önce yoklama penceresi açılır.
+- **Kurumun ek haftası** (26): yalnız adı kopyalanır, öbür düğmeler çıkmaz.
+- **Profilim › Kurumların Excel bağlantıları**: zümre başkanı rolünde, açık her kurum için bir satır. Yalnız `https://docs.google.com/` ve `https://drive.google.com/`; aynı denetim veritabanında da vardır. Bağlantı zümreye ve kuruma
+  bağlıdır (`idari_yetkim`); öğretmen yalnız kendi şubesinin kurumununkini okur. Dosyayı kimin açabildiğini Drive'daki paylaşım belirler.
+- 90 canlı değilken bölüm Profilim'de çıkmaz, ders planındaki düğme yalnız kopyalar.
+- **Deneme**: `scripts/takip-dosyasi.sql` (19 denetim), `scripts/konu-is-ekran.js` (masaüstü, telefon, roller, 90 yokken), `gercek.js` (gerçek girişle yoklama, değerlendirme ve işlendi kaydı).
+
 ### 6.84 İş takibinde kişi rehberi (91, `js/isler.js`, 2026-12-30)
 
 Fettah'ın isteği: iş takibinde kişilerin e-postası ve telefonu dursun, eklenip değiştirilebilsin.
@@ -3404,6 +3426,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- **Bu konunun işleri (90, 6.83)**: canlıda. Kalan: zümre başkanı rolünde her kurumun Excel bağlantısını girmesi; gerçek telefonda Excel'e yapıştırmayı denemek.
 
 - **Yarışma daveti veliye de gitsin (89, 6.82)**: yazıldı, canlıda değil. Kalan: 81 ile birlikte canlıya alma; Resend hesabı ve alan adı doğrulaması;
   veli metnindeki `[DOLDUR` yerleri (veri sorumlusu bilgisi, hukuki dayanak, yurt dışı aktarımın dayanağı, saklama süresi); öğretmene veli onay geçmişini
@@ -3500,6 +3524,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-30** · İş takibinde kişi rehberi: Kişiler sekmesi, işin satırında e-posta ve telefon (Fettah'ın isteği; 6.84, `supabase/91_is_rehberi.sql`, `js/isler.js`). Canlıda değil.
+- **2026-12-30** · Konunun altında dört düğme: konu, kazanım ve etkinliği kopyalayıp kurumun Drive'daki Excel'ini açma, yoklama ve değerlendirmeyi sayfa içinde açma, konuyu işlendi yapma; kurum bağlantıları zümre başkanının Profilim sayfasında (Fettah'ın isteği; 6.83, `supabase/90_takip_dosyalari.sql`, `js/konu-is.js`, `js/plan.js`, `js/profil.js`). Canlıda (2026-12-30, Fettah'ın onayıyla).
 - **2026-12-29** · Yarışma davetini veliye gönderme: öğrenci kartında veli e-postası, düzenlenebilir mesaj, WhatsApp'ta hazır sohbet, siteden PDF ekli e-posta, velinin girişsiz tanıtım sayfası, veli onayının IP ve tarayıcı kanıtı (Fettah'ın isteği; 6.82, `supabase/89_veli_davet.sql`, `supabase/functions/davet-eposta`, `js/yarisma.js`, `js/tanitim-pdf.js`). Canlıda değil.
 - **2026-12-29** · Şu anki konu işlenmiş konunun gerisinde kalınca uyarı ve tek düğmeyle düzeltme; şube ayarındaki Kaydet konuyu geri çekmez (Fettah'ın isteği, 5D; 6.38, `js/sinif.js`; SQL yok). Canlıda (2026-12-29, Fettah'ın onayıyla).
 - **2026-12-28** · Karanlık mod: üst çubukta güneş/ay düğmesi (Fettah'ın isteği; 6.81, `kaynak/koyu.py`, `js/site.js`; SQL yok). Canlıda değil.

@@ -76,8 +76,9 @@ function initDers() {
       kutu('Ödev', c.odev && liste(c.odev)) + '<section class="panel konu-kaynak" id="konu-kaynak" data-konu="' + hx(o.kod) + '" hidden></section>' +
       (kim.ogr ? '<div id="dr-anl"></div><div id="dr-snv"></div>' : '') +
       (kim.ogt ? kutu('Ders akışı <small class="note">(öğretmen için)</small>', c.akis && liste(c.akis), 'dr-ogt') + kutu('Sınıf defteri <small class="note">(öğretmen için)</small>', c.defter && '<p>' + hx(c.defter) + '</p>', 'dr-ogt') + '<div id="dr-kay"></div><div id="dr-not"></div>' : '') +
-      '<nav class="dr-gez">' + (on ? '<a class="btn" href="' + daSayfa(on.kod) + '">&larr; ' + hx(on.baslik) + '</a>' : '<span></span>') + (so ? '<a class="btn" href="' + daSayfa(so.kod) + '">' + hx(so.baslik) + ' &rarr;</a>' : '') + '</nav>';
+      '<nav class="dr-gez">' + (on ? '<a class="btn" href="' + daSayfa(on.kod) + '">&larr; ' + hx(on.baslik) + '</a>' : '<span></span>') + (so ? '<a class="btn" href="' + daSayfa(so.kod) + '">' + hx(so.baslik) + ' &rarr;</a>' : '') + '</nav>' + (kim.ogt ? '<section class="pkart kni" id="konu-is" data-konu="' + hx(o.kod) + '" hidden></section>' : '');
     goster(h);
+    if (kim.ogt) daKonuIsSayfa(); // 6.83
     if (typeof daKonuKaynak === 'function') daKonuKaynak();
     if (kim.ogt) notGetir(o.kod).then(function (n) { if (n) document.getElementById('dr-not').innerHTML = kutu('Öğretmen notu <small class="note">(öğrenci görmez)</small>', n, 'dr-ogt'); });
     if (kim.ogt) sb.rpc('ders_konu_kaynaklari', { p_oturum: o.id }).then(function (r) {

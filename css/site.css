@@ -2878,3 +2878,40 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
 .zt-gun ul{list-style:none;margin:8px 0 0;padding:0}.zt-gun ul>li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.zt-gun ul>li>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.zt-gun ul form{flex:1}.zt-gun small{display:block;color:var(--ink2);font-size:14px}
 .zt-gun .btn{flex:none;min-height:44px}.zt-saat{flex:0 0 92px;font-size:14.5px;font-variant-numeric:tabular-nums}.zt-gun .cakis strong{color:#a4231a}
 .zt-dag{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));align-items:end;gap:10px;margin:0;padding:10px 12px 12px;border:1px solid var(--line);border-radius:8px}.zt-dag legend{font-size:14.5px;font-weight:600}.zt-dag .btn{min-height:46px}
+
+/* ---------- Bu konunun işleri (js/konu-is.js, docs/MIMARI.md 6.83) ---------- */
+.kni h2{margin:0 0 6px;font-size:19px}
+.kni-sec{display:flex;flex-wrap:wrap;gap:10px}
+.kni-sec label{display:flex;flex-direction:column;gap:4px;flex:1 1 260px;min-width:0;font-size:14px;color:var(--mut)}
+.kni-sec select{width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.kni-konu{margin:12px 0 10px;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.kni-konu span{color:var(--marka-y,var(--marka));margin-right:4px}
+.kni-dug{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kni-dug .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.kni-ok{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;background:#dcfce7;color:#166534;font-weight:700}
+.kni-msg{margin:10px 0 0;font-weight:600;color:#1e6b3a}.kni-msg.hata{color:#b3261e}.kni-msg:empty{display:none}
+.kni-not{margin:12px 0 0;padding-left:20px;color:var(--mut);font-size:14.5px;line-height:1.5}
+.kni details{margin-top:10px}.kni summary{cursor:pointer;font-weight:600;min-height:32px}
+.kni textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.kni-gizli{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px}
+.kni-acik,.kni-acik body{overflow:hidden}
+.kni-ort{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,25,45,.5)}
+.kni-pen{display:flex;flex-direction:column;width:100%;max-width:1040px;height:100%;max-height:900px;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.kni-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.kni-ust h2{margin:0;font-size:18px;min-width:0;overflow-wrap:anywhere}.kni-ust .btn{min-height:44px;flex:none}
+.kni-pen iframe{flex:1;width:100%;min-height:0;border:0;background:var(--card)}
+/* Pencerede açılan sayfa: yalnız istenen bölüm */
+body.gomme>.top,body.gomme>.foot,body.gomme #sn>:not(#sn-bolum){display:none}
+body.gomme{background:var(--card)}
+body.gomme .wrap{padding:12px 16px 32px;max-width:none}
+body.gomme #sn-bolum{margin:0;border:0;box-shadow:none;padding:4px 0}
+body.gomme #sn-bolum .sb-bas h2{display:none}
+/* Kurumların Excel bağlantıları (Profilim) */
+.pf-excel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 10px;align-items:end}
+.pf-excel input{width:100%;box-sizing:border-box;min-height:44px}
+.pf-excel .btn{min-height:44px;margin:0;display:inline-flex;align-items:center}
+@media (max-width:640px){
+  .kni-dug>*{flex:1 1 100%;justify-content:center;box-sizing:border-box}
+  .kni-ort{padding:0}.kni-pen{max-height:none;border-radius:0}
+}
+@media print{.kni,.kni-ort{display:none!important}}

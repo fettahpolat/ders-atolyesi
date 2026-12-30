@@ -20,6 +20,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Yarışma kataloğuna satır** eklenince öğrenciler de görür: `js/yarisma-cocuk.js`'e çocuk diliyle anlatımı yaz. Düzenleyenin sayfasında olmayanı (ödül, dil, ücret) kesin gibi yazma.
 - **Öğrenci okumayan yeni personel sayfası**: `yrTemel(...).basla(is, true)` girişi, onay durumunu ve mesajı hazır verir (`js/egitim.js` örnek).
 
+- **Var olan ekranı pencerede açmak**: `daIsPencere(başlık, 'sinif.html?pencere=1&…')` (6.83); sayfa `daGomme()` ile menüsüz çizilir. Pano ve yeni sekme birlikteyse önce eşzamanlı kopyala, sekmeyi bağlantının kendisi açsın; `window.open`'ı `then` içinde çağırma, telefonda engellenir.
 - **iframe içinde `#n`**: `cerceve.contentWindow.location.replace('#3')` adresi dış sayfaya göre çözer ve çerçeveyi yanlış sayfaya götürür. Tam adres yaz.
 - **Slaytın üstüne konan şey başka ekranda kayar**: slayt yazıları ekran ölçüsüyle (vh/vw, `--olcek`) dizilir. Yeri ekrandan ekrana taşınacaksa çerçeveyi kaynağın ölçüsünde açıp `transform: scale` ile küçült (`js/canli.js` `cizim`).
 - SQL'de `least(10000, null)` 10000 döner: sınırlamadan önce `coalesce` yaz.
@@ -60,6 +61,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **PolatCraft'ta oyun saati** kare başına en çok 0,05 sn ilerler; yavaş çizen bilgisayarda gerçek saatten geri kalır. Yaratığın davranışını beklerken 8 sn değil 30 sn ver.
 - **Cloudflare kuryesi** (6.73) `miniflare@4` ile denenir; 5. sürümün ayar biçimi başkadır. `dispatchFetch` gövdeye `content-length` koymaz, tarayıcı da garanti etmez: parçanın boyu adresle (`n`) gider.
 - **Öğrenci dosyasının içeriği boş olabilir** (80): `icerik_b64` null ise dosya Drive'da şifrelidir. Tablodan ya da işlevden doğrudan okuma; sayfada `daGizliRpc` kullan (6.73.1). `kurye*.js` denemeleri aynı veritabanında aynı anda çalıştırılmaz.
+- `innerText` açılır listenin bütün seçeneklerini de verir; uzun listeli bölümde `m(p, seçici, n)` yazının sonunu keser. Listenin dışındaki parçaları ayrı oku (`konu-is-ekran.js` `is`).
 - Liste dönen işlevler (`returns setof/table`) tarayıcıya dizi gitmeli; `tarayici.js` bunu `proretset` ile anlar.
 - `tarayici.js` her sayfa açılışında `da_rol`'ü yeniden yazar; rol değişimi denenecekse değeri `sessionStorage`'da sakla.
 - Yetkili hesap paneli açınca katalog eşitlenir; ilk açılış yavaştır, 2,5 saniye bekle.

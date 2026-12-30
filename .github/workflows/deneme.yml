@@ -91,6 +91,9 @@ jobs:
       - name: Yarışma davetini veliye gönderme izinleri ve onay kanıtı (6.82)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/veli-davet.sql"
 
+      - name: Kurumların ders takip Excel'i, kim yazar kim okur (6.83)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/takip-dosyasi.sql"
+
       - name: Bir sınıfın birden çok dersi ve ortak liste
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sinif-dersleri.sql" | tee /tmp/sinif.txt && grep -q "HEPSİ GEÇTİ" /tmp/sinif.txt
 
@@ -114,6 +117,9 @@ jobs:
 
       - name: Şu anki konu işlenmiş konunun gerisinde kalınca
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/konu-geride-ekran.js"
+
+      - name: Konunun altında Excel, yoklama, değerlendirme ve işlendi (6.83)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=300000 node "$DUZENEK/tarayici.js" "$DUZENEK/konu-is-ekran.js"
 
       # Takvimi bugüne göre yeniden kurar, bu yüzden en son çalışır (6.67)
       - name: Kaçıncı hafta ve yaklaşan tatiller

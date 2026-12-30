@@ -1309,6 +1309,21 @@ html.koyu .zt-gun ul>li{border-top:1px solid var(--line)}
 html.koyu .zt-gun small{color:var(--ink2)}
 html.koyu .zt-gun .cakis strong{color:#ee9892}
 html.koyu .zt-dag{border:1px solid var(--line)}
+html.koyu .kni-sec label{color:var(--mut)}
+html.koyu .kni-sec select{border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+html.koyu .kni-konu span{color:var(--marka-y)}
+html.koyu .kni-ok{background:#1c452a;color:#b0eec7}
+html.koyu .kni-msg{color:#afe9c4}
+html.koyu .kni-msg.hata{color:#ec938d}
+html.koyu .kni-not{color:var(--mut)}
+html.koyu .kni textarea{border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+html.koyu .kni-ort{background:rgba(10,25,45,.5)}
+html.koyu .kni-pen{background:var(--card)}
+html.koyu .kni-ust{border-bottom:1px solid var(--line)}
+html.koyu .kni-pen iframe{border:0;background:var(--card)}
+html.koyu body.gomme{background:var(--card)}
+html.koyu body.gomme #sn-bolum{border:0}
+@media (max-width:640px){html.koyu .kni-pen{border-radius:0}}
 html.koyu .ek-bilgi li{background:color-mix(in srgb,var(--ac) 24%,#162130)}
 html.koyu .ek-bilgi b{color:color-mix(in srgb,var(--ac) 45%,#fff)}
 html.koyu .ek-resim{background:#162230;border:1px solid var(--line)}
