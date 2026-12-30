@@ -3,7 +3,7 @@
 // Bakılanlar: sayfa hatası, yana taşma, boş sayfa, ekrana sızan "undefined / NaN / [object Object]". Doğruluğa değil açılışa bakar.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
-  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
+  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'yarisma-tanitim', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
   ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
   ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'mufredat', 'mesajlar', 'talepler', 'isler', 'takimlar', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'scratch']],
   baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'takimlar', 'yarisma-takvimi', 'toplanti', 'zumre-takibi', 'isler', 'mufredat']],

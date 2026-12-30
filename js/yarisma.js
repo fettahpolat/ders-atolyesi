@@ -362,6 +362,93 @@ function yrEkran(TS) { // TS: Takımlar sayfası
       [y.duzenleyen ? 'Düzenleyen: ' + y.duzenleyen : '', y.son_basvuru ? 'Son başvuru: ' + T.tarih(y.son_basvuru) : '', y.tarih ? 'Yarışma günü: ' + T.tarih(y.tarih) : '', y.baglanti ? 'Bilgi: ' + y.baglanti : ''].filter(Boolean).join('\n'),
       'Katılması için velisinin onayı gerekiyor. Katılıp katılmayacağını bana yazar mısınız?', sen].filter(Boolean).join('\n\n');
   }
+  /* ---------- Veliye gönderim (89, 6.82): öğretmenin düzenlediği metin; WhatsApp sohbeti velinin numarasıyla açılır, e-posta site üzerinden PDF ekli gider */
+  var VD = {}, YAZI = {}; // VD: davetin veli durumu (ogt_davet_veli) · YAZI: öğretmenin düzenlediği metin
+  function v89() { return Y.some(function (x) { return 'tanitim_kod' in x; }); }
+  var SABLON = 'Merhaba,\n\n{ogrenci} adlı öğrencimizi “{yarisma}” yarışmasına davet ediyorum.{takim}\n\n{bilgi}\n\nYarışmanın ne olduğunu ve nasıl katılınacağını anlatan tanıtım: {tanitim}\n\nKatılması için onayınız gerekiyor. Katılıp katılmayacağını bana yazar mısınız?\n\n{ogretmen}';
+  function davetMetni(d) {
+    var y = Y.find(function (x) { return x.id === d.yarisma_id; }), t = TK.find(function (x) { return x.id === d.takim_id; }), v = VD[d.id] || {};
+    var bilgi = [y.duzenleyen ? 'Düzenleyen: ' + y.duzenleyen : '', y.son_basvuru ? 'Son başvuru: ' + T.tarih(y.son_basvuru) : '', y.tarih ? 'Yarışma günü: ' + T.tarih(y.tarih) : ''].filter(Boolean).join('\n');
+    var yer = { ogrenci: d.ad, yarisma: y.ad, takim: t ? ' Takımı: ' + t.ad + '.' : '', bilgi: bilgi, tanitim: v.tanitim_kod ? daTanitimAdres(v.tanitim_kod) : '', ogretmen: T.P.ad_soyad || '', not: d.notu || '' };
+    var m = (y.davet_metni || SABLON).replace(/\{(\w+)\}/g, function (a, k) { return yer[k] != null ? yer[k] : a; });
+    if (v.tanitim_kod && m.indexOf(yer.tanitim) < 0) m += '\n\nTanıtım: ' + yer.tanitim; // öğretmenin metninde bağlantı yoksa sona eklenir
+    if (d.notu && !/\{not\}/.test(y.davet_metni || '') && m.indexOf(d.notu) < 0) m = m.replace(/\n\n(Katılması|Katılıp)/, '\n\n' + d.notu + '\n\n$1');
+    return m.replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function veliPanel(d) {
+    var v = VD[d.id], y = Y.find(function (x) { return x.id === d.yarisma_id; });
+    if (!v) return '<div class="yr-veli"><p class="note">Velinin bilgisi okunuyor…</p></div>';
+    if (v.hata) return '<div class="yr-veli"><p class="hmsg hata">' + hx(v.hata) + '</p></div>';
+    var izin = v.dis ? true : v.izin === true, YOL = { eposta: 'E-posta', whatsapp: 'WhatsApp açıldı', paylas: 'Paylaşıldı', kopya: 'Kopyalandı' }, DR = { gitti: 'gitti', hata: 'gitmedi', bekliyor: 'gönderiliyor', acildi: '' };
+    var izinYazi = v.dis ? 'Sitede hesabı yok: yazıyı sen gönderirsin, kişiyi WhatsApp\'ta sen seçersin.' :
+      v.izin === true ? 'Velisi yarışma davetlerine izin verdi.' : v.izin === false ? 'Velisi yarışma davetlerine izin vermedi. Davet yalnız öğrencinin sayfasında görünür.' :
+      !v.yayinda ? 'Veli sayfası henüz açılmadı. Velinin izni gelmeden veliye bir şey gönderilmez.' :
+      'Velisi veli sayfasında henüz yanıt vermedi. İzin gelmeden veliye bir şey gönderilmez.';
+    var paylasir = !!(navigator.canShare && window.File && navigator.canShare({ files: [new File([''], 'a.pdf', { type: 'application/pdf' })] }));
+    return '<div class="yr-veli" data-veli="' + d.id + '"><p class="note' + (izin ? '' : ' yr-uyari') + '">' + hx(izinYazi) + '</p>' +
+      (izin ? (v.dis ? '' : '<label>E-posta konusu<input type="text" maxlength="150" data-konu value="' + hx('“' + y.ad + '” yarışmasına davet') + '"></label>') +
+        '<label class="yr-yazi">Mesaj (değiştirebilirsin)<textarea rows="14" maxlength="4000" data-metin>' + hx(YAZI[d.id] != null ? YAZI[d.id] : davetMetni(d)) + '</textarea></label>' +
+        '<div class="ad-duzen yr-gonder">' +
+        (v.dis || v.telefon ? '<button type="button" class="btn primary" data-vg="wa">WhatsApp\'ta aç' + (v.telefon ? ' (' + hx(v.telefon) + ')' : '') + '</button>' : '<span class="note">Kartta geçerli veli telefonu yok.</span>') +
+        (!v.dis ? (v.eposta ? '<button type="button" class="btn primary" data-vg="eposta">E-postayla gönder (PDF ekli)</button>' : '<span class="note">Kartta veli e-postası yok.</span>') : '') +
+        (paylasir ? '<button type="button" class="btn" data-vg="paylas">PDF ile paylaş</button>' : '') +
+        '<button type="button" class="btn" data-vg="pdf">Tanıtım PDF\'ini gör</button><button type="button" class="btn" data-vg="kopya">Yazıyı kopyala</button>' +
+        (YAZI[d.id] != null ? '<button type="button" class="btn" data-vg="sifirla">Hazır metne dön</button>' : '') + '</div>' +
+        '<p class="note">WhatsApp sohbeti velinin numarasıyla, mesaj yazılı olarak açılır; sen yalnız Gönder\'e basarsın. WhatsApp bağlantısında PDF ek olamaz, mesajdaki tanıtım bağlantısından açılır. E-posta siteden gider, yanıtı senin e-postana gelir.</p>' : '') +
+      (v.gonderimler.length ? '<p class="note"><b>Gönderilenler:</b> ' + v.gonderimler.map(function (g) {
+        return hx(YOL[g.yol] + (DR[g.durum] ? ' ' + DR[g.durum] : '') + ', ' + new Date(g.zaman).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (g.hata ? ' <small>(' + hx(g.hata) + ')</small>' : '');
+      }).join(' · ') + '</p>' : '') + '</div>';
+  }
+  function veliOku(id) {
+    return rpc('ogt_davet_veli', { p_davet: id }).then(function (v) { VD[id] = v; }).catch(function (x) { VD[id] = { hata: T.hata(x), gonderimler: [] }; }).then(function () {
+      var em = document.getElementById('yr-msg'), eski = em && !em.hidden ? [em.textContent, em.className] : null; // panel dolunca görünen mesaj kaybolmasın
+      yerinde();
+      if (eski) { var ym = document.getElementById('yr-msg'); ym.textContent = eski[0]; ym.className = eski[1]; ym.hidden = false; }
+    });
+  }
+  function pdfBayt(d) {
+    var y = Y.find(function (x) { return x.id === d.yarisma_id; });
+    return daTanitimPdf(y).then(function (b) { return { bayt: b, ad: daTanitimDosyaAdi(y) }; });
+  }
+  function b64(bayt) { var s = '', i, n = 0x8000; for (i = 0; i < bayt.length; i += n) s += String.fromCharCode.apply(null, bayt.subarray(i, i + n)); return btoa(s); }
+  function veliGonder(b, yol) {
+    var li = b.closest('[data-veli]'), id = li.dataset.veli, d = EK.davet.find(function (x) { return x.id === id; }), metin = li.querySelector('[data-metin]').value.trim();
+    if (metin.length < 10) { T.mesaj('Mesajı yaz.', true); return; }
+    if (yol === 'wa') {
+      var w = window.open('', '_blank'); // açılır pencere engellenmesin diye tıklanınca açılır
+      b.disabled = true;
+      rpc('ogt_davet_whatsapp', { p_davet: id }).then(function (n) {
+        var u = 'https://wa.me/' + (n || '') + '?text=' + encodeURIComponent(metin);
+        if (w) w.location.href = u; else location.href = u;
+        return veliOku(id);
+      }).catch(function (x) { if (w) w.close(); sorun(x); }).then(function () { b.disabled = false; });
+    } else if (yol === 'eposta') {
+      var konu = li.querySelector('[data-konu]').value.trim();
+      if (!confirm('Mesaj ve tanıtım PDF\'i velinin e-posta adresine (' + VD[id].eposta + ') gönderilsin mi?')) return;
+      b.disabled = true; b.textContent = 'Gönderiliyor…';
+      pdfBayt(d).then(function (p) {
+        return T.sb.functions.invoke('davet-eposta', { body: { davet: id, konu: konu, metin: metin, pdf: b64(p.bayt), pdf_ad: p.ad } });
+      }).then(function (r) {
+        if (r.error) return (r.error.context && r.error.context.json ? r.error.context.json() : Promise.resolve({})).then(function (j) { throw new Error(j && j.hata || 'E-posta gönderilemedi.'); });
+        T.mesaj('E-posta veliye gönderildi.');
+      }).catch(sorun).then(function () { return veliOku(id); });
+    } else if (yol === 'paylas') {
+      b.disabled = true;
+      pdfBayt(d).then(function (p) {
+        return navigator.share({ text: metin, files: [new File([p.bayt], p.ad, { type: 'application/pdf' })] });
+      }).then(function () { return rpc('ogt_davet_paylasildi', { p_davet: id, p_yol: 'paylas' }).then(function () { return veliOku(id); }); })
+        .catch(function (x) { if (!x || x.name !== 'AbortError') sorun(x); }).then(function () { b.disabled = false; });
+    } else if (yol === 'pdf') {
+      var pw = window.open('', '_blank'); b.disabled = true;
+      pdfBayt(d).then(function (p) { var u = URL.createObjectURL(new Blob([p.bayt], { type: 'application/pdf' })); if (pw) pw.location.href = u; else location.href = u; })
+        .catch(function (x) { if (pw) pw.close(); sorun(x); }).then(function () { b.disabled = false; });
+    } else if (yol === 'kopya') {
+      var bitti = function () { b.textContent = 'Kopyalandı ✓'; rpc('ogt_davet_paylasildi', { p_davet: id, p_yol: 'kopya' }).catch(function () {}); };
+      var ta = li.querySelector('[data-metin]');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(metin).then(bitti, function () { ta.select(); if (document.execCommand('copy')) bitti(); });
+      else { ta.select(); if (document.execCommand('copy')) bitti(); }
+    } else if (yol === 'sifirla') { delete YAZI[id]; yerinde(); }
+  }
   function davetSatir(y, l) {
     var D1 = { bekliyor: ['Yanıt bekliyor', 'bek'], kabul: ['Kabul etti', 'ok'], red: ['Katılmayacak', ''] }, yer = {}, bt = takimlar(y.id).filter(benim);
     takimlar(y.id).forEach(function (t) { uyeler(t.id).concat(disUye(t.id)).forEach(function (o) { yer[o] = t.ad; }); });
@@ -370,8 +457,10 @@ function yrEkran(TS) { // TS: Takımlar sayfası
       var h = '<li><div class="yi-ust"><b>' + hx(d.ad) + '</b><span>' + (d.yeni ? '<span class="rozet yc-yeni">Yeni yanıt</span> ' : '') + (t ? '<span class="rozet ok">Takımda</span>' : '<span class="rozet ' + r[1] + '">' + r[0] + '</span>') + '</span></div>' +
         '<small>' + hx([d.dis_id ? 'Dışarıdan' : [d.sube, d.kurum].filter(Boolean).join(' · '), t ? 'Takımı: ' + t : tk ? 'Davet edildiği takım: ' + tk.ad : '', d.durum === 'kabul' && d.ogrenci_id && d.aile ? 'ailesine söylemiş' : ''].filter(Boolean).join(' · ')) + '</small><div class="ad-duzen">';
       if (!t && d.durum === 'kabul' && bt.length) h += '<label class="yr-takima">Takıma ekle<select data-takima="' + d.id + '">' + T.secenek([['', 'Takım seç']].concat(bt.map(function (x) { return [x.id, x.ad]; })), '') + '</select></label>';
-      if (d.benim && !t && d.durum === 'bekliyor') h += (d.dis_id ? '<button type="button" class="btn" data-dv="kabul" data-id="' + d.id + '">Kabul etti</button><button type="button" class="btn" data-dv="red" data-id="' + d.id + '">Katılmayacak</button><button type="button" class="btn" data-yazi="' + d.id + '">' + (S.yazi === d.id ? 'Yazıyı kapat' : 'Davet yazısı') + '</button>' : '') +
+      if (d.benim && !t && d.durum === 'bekliyor') h += (d.dis_id ? '<button type="button" class="btn" data-dv="kabul" data-id="' + d.id + '">Kabul etti</button><button type="button" class="btn" data-dv="red" data-id="' + d.id + '">Katılmayacak</button>' : '') +
+        (d.dis_id || v89() ? '<button type="button" class="btn" data-yazi="' + d.id + '">' + (S.yazi === d.id ? 'Kapat' : v89() ? 'Veliye gönder' : 'Davet yazısı') + '</button>' : '') +
         '<button type="button" class="btn" data-dv="geri" data-id="' + d.id + '">Daveti geri çek</button>';
+      if (S.yazi === d.id && v89()) return h + '</div>' + veliPanel(d) + '</li>';
       return h + '</div>' + (S.yazi === d.id ? '<label class="yr-yazi">Bu yazıyı velisine sen gönder; site dışarıya bir şey göndermez<textarea rows="15" readonly>' + hx(davetYazisi(d)) + '</textarea></label><button type="button" class="btn primary" data-kopya="1">Yazıyı kopyala</button>' : '') + '</li>';
     }).join('') + '</ul>';
   }
@@ -379,7 +468,7 @@ function yrEkran(TS) { // TS: Takımlar sayfası
   function davetSayfa(y) {
     var l = davetler(y.id), n = { bekliyor: 0, kabul: 0, red: 0 }; l.forEach(function (d) { n[d.durum]++; });
     return geri('Takımlar') + '<section class="pkart" id="davetler"><div class="pbas"><h1>Davetler</h1>' + (l.length ? '<span class="rozet">' + n.kabul + ' kabul · ' + n.bekliyor + ' bekliyor' + (n.red ? ' · ' + n.red + ' katılmıyor' : '') + '</span>' : '') + '</div><p class="yr-yaris">' + hx(y.ad) + '</p>' +
-      '<p class="note">Sitedeki öğrenci daveti kendi “Yarışmalar” sayfasında görür, kabul edince seçtiğin takıma girer. Hesabı olmayan öğrenci için velisine gönderebileceğin davet yazısı çıkar.</p>' +
+      '<p class="note">Sitedeki öğrenci daveti kendi “Yarışmalar” sayfasında görür, kabul edince seçtiğin takıma girer. ' + (v89() ? '“Veliye gönder” ile velisine WhatsApp\'tan ya da e-postayla tanıtım PDF\'i ekli davet gönderirsin; velisi izin vermediyse gönderilmez.' : 'Hesabı olmayan öğrenci için velisine gönderebileceğin davet yazısı çıkar.') + '</p>' +
       (l.length ? davetSatir(y, l) : '') + '</section>' +
       (EK && T.acar && y.durum !== 'tamamlandi' ? '<section class="pkart"><h2>Öğrenci davet et</h2>' + secici(y) + '</section>' : '');
   }
@@ -392,6 +481,11 @@ function yrEkran(TS) { // TS: Takımlar sayfası
       '<label>Durum<select name="durum">' + T.secenek(Object.keys(DURUM).map(function (k) { return [k, DURUM[k][0]]; }), y.durum || 'planlandi') + '</select></label>' +
       al('baglanti', 'Yarışmanın sitesi', 'url', 'maxlength="500" placeholder="https://"') + '</div>' +
       '<label>Not<textarea name="notlar" rows="3" maxlength="1000" placeholder="Kategori, malzeme, kurallar">' + hx(y.notlar) + '</textarea></label>' +
+      (v89() ? '<fieldset class="yr-tanitim"><legend>Veliye giden tanıtım</legend><p class="note">Tanıtım PDF\'i ve velinin açtığı tanıtım sayfası bu bilgilerden hazırlanır. Öğrenci bilgisi içermez.</p>' +
+        '<label>Bu yarışma nedir?<textarea name="tanitim_nedir" rows="4" maxlength="2000" placeholder="Yarışmanın konusu, kimler katılabilir, ne kazanılır">' + hx(y.tanitim_nedir) + '</textarea></label>' +
+        '<label>Nasıl katılınır?<textarea name="tanitim_katilim" rows="4" maxlength="2000" placeholder="Başvuru adımları, gerekenler, çalışma günleri">' + hx(y.tanitim_katilim) + '</textarea></label>' +
+        '<label>Veliye davet mesajı (boş kalırsa hazır metin kullanılır)<textarea name="davet_metni" rows="6" maxlength="2000" placeholder="{ogrenci}, {yarisma}, {takim}, {bilgi}, {tanitim}, {not}, {ogretmen} yerine kendiliğinden yazılır">' + hx(y.davet_metni) + '</textarea></label>' +
+        (y.tanitim_kod ? '<p class="note"><a href="' + hx(daTanitimAdres(y.tanitim_kod)) + '" target="_blank" rel="noopener">Velinin göreceği tanıtım sayfasını aç</a></p>' : '') + '</fieldset>' : '') +
       '<div class="ad-duzen"><button class="btn primary">Kaydet</button><button type="button" class="btn" data-a="form-kapat">Vazgeç</button></div></form>';
   }
   function detay(y) {
@@ -546,7 +640,7 @@ function yrEkran(TS) { // TS: Takımlar sayfası
       return;
     }
     if (d.form) {
-      var y = {}; ['ad', 'duzenleyen', 'son_basvuru', 'tarih', 'baglanti', 'durum', 'notlar'].forEach(function (k) { y[k] = f.elements[k].value.trim() || null; });
+      var y = {}; ['ad', 'duzenleyen', 'son_basvuru', 'tarih', 'baglanti', 'durum', 'notlar', 'tanitim_nedir', 'tanitim_katilim', 'davet_metni'].forEach(function (k) { if (f.elements[k]) y[k] = f.elements[k].value.trim() || null; });
       ['en_az', 'en_cok'].forEach(function (k) { y[k] = f.elements[k].value ? +f.elements[k].value : null; });
       if (y.en_az && y.en_cok && y.en_az > y.en_cok) { T.mesaj('En az kişi sayısı, en çok kişi sayısından büyük olamaz.', true); bit(); return; }
       yap(d.form === 'yeni' ? T.sb.from('yarismalar').insert(y).select('id') : T.sb.from('yarismalar').update(y).eq('id', d.form).select('id'))
@@ -575,6 +669,9 @@ function yrEkran(TS) { // TS: Takımlar sayfası
   });
   function secAc(id) { S.takim = id; S.secici = false; S.isaret = {}; S.q = S.yas = S.sinif = S.sube = ''; S.uy = '1'; S.not = S.dt = ''; S.dis = null; S.baska = false; }
 
+  T.kok.addEventListener('input', function (e) {
+    var ta = e.target.closest('[data-metin]'); if (ta) YAZI[ta.closest('[data-veli]').dataset.veli] = ta.value;
+  });
   T.kok.addEventListener('click', function (e) {
     var a1 = e.target.closest('a[data-git], a[data-davet]');
     if (a1 && TS) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (a1.dataset.davet) git(a1.dataset.davet, 'davet'); else git(TK.find(function (x) { return x.id === a1.dataset.git; }).yarisma_id, a1.dataset.git); return; }
@@ -585,7 +682,8 @@ function yrEkran(TS) { // TS: Takımlar sayfası
     else if (d.disAc != null) { S.dis = d.disAc || null; yerinde(); var di = T.kok.querySelector('.yr-dis [name=ad]'); if (di) di.focus({ preventScroll: true }); }
     else if (d.disSil) { if (confirm('“' + T.ad(D[d.disSil]) + '” kaydı silinsin mi? Takımlardan ve davetlerden de çıkar. Geri alınamaz.')) sonra(rpc('ogt_yarisma_dis_sil', { p_id: d.disSil }), 'Öğrencinin kaydı silindi.'); }
     else if (d.disCikar) { b.disabled = true; sonra(rpc('ogt_yarisma_dis_takim', { p_takim: d.t, p_dis: [d.disCikar], p_ekle: false }), 'Öğrenci takımdan çıkarıldı.'); }
-    else if (d.yazi) { S.yazi = S.yazi === d.yazi ? '' : d.yazi; yerinde(); }
+    else if (d.yazi) { S.yazi = S.yazi === d.yazi ? '' : d.yazi; yerinde(); if (S.yazi && v89()) veliOku(S.yazi); }
+    else if (d.vg) veliGonder(b, d.vg);
     else if (d.kopya) {
       var yz = b.closest('li').querySelector('textarea'), oldu = function () { b.textContent = 'Kopyalandı ✓'; };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(yz.value).then(oldu, function () { yz.select(); if (document.execCommand('copy')) oldu(); });
@@ -625,7 +723,7 @@ function yrEkran(TS) { // TS: Takımlar sayfası
       b.disabled = true;
       rpc('ogt_yarisma_davet', { p_yarisma: y.id, p_takim: nt || null, p_ogrenciler: dl.ic, p_dis: dl.dis, p_not: S.not.trim() || null }).then(function (r) {
         secAc(S.takim); return yenile().then(function () {
-          var ilk = dl.dis.length && davetler(y.id).find(function (x) { return x.dis_id === dl.dis[0] && x.durum === 'bekliyor'; }); if (ilk) { S.yazi = ilk.id; ciz(); }
+          var ilk = dl.dis.length && davetler(y.id).find(function (x) { return x.dis_id === dl.dis[0] && x.durum === 'bekliyor'; }); if (ilk) { S.yazi = ilk.id; ciz(); if (v89()) veliOku(ilk.id); }
           var db = document.getElementById('davetler'); if (db) db.scrollIntoView();
           T.mesaj([r.davet ? r.davet + ' öğrenci davet edildi.' : '', r.katildi ? r.katildi + ' öğrenci zaten istemişti, isteği kabul edildi.' : '', r.atlanan ? r.atlanan + ' öğrenci atlandı (takımda ya da daveti var).' : '', ilk ? 'Dışarıdaki öğrencinin davet yazısı aşağıda.' : ''].filter(Boolean).join(' '));
         });

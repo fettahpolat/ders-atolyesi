@@ -2430,6 +2430,11 @@ a.mf-cip{text-decoration:none}
 .yr-uyeler li.genis{grid-column:1/-1;display:block;padding:0;border:0}.yr-uyeler li>.ad-duzen{margin:0;flex:none}
 .yr-davet{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
 .yr-davet>li{padding:14px 16px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}.yr-davet small{color:var(--mut);font-size:14px}.yr-davet .ad-duzen{margin-top:10px;align-items:end}.yr-davet .ad-duzen:empty{display:none}.yr-yazi{margin:12px 0 10px}.yr-yazi textarea{line-height:1.5}
+.yr-veli{margin:12px 0 4px;padding-top:12px;border-top:1px dashed var(--line2)}.yr-veli>label{display:grid;gap:5px;font-size:14px;font-weight:600;margin:10px 0;min-width:0}
+.yr-veli :is(input,textarea){width:100%;min-width:0;box-sizing:border-box;font:inherit;font-weight:400;font-size:16px;line-height:1.5;padding:9px 11px;min-height:44px;border:1px solid var(--line2);border-radius:6px;background:#fff;color:var(--ink)}
+.yr-veli .yr-gonder{flex-wrap:wrap;gap:8px}.yr-veli .yr-gonder .btn{min-height:44px}.yr-uyari{border-left:4px solid #d97706;padding-left:10px}
+.yr-tanitim{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}.yr-tanitim legend{font-weight:700;padding:0 6px}.yr-tanitim label{display:grid;gap:5px;margin:8px 0}
+.ytn-bilgi{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:14px 0}.ytn-bilgi dt{font-weight:700}.ytn-bilgi dd{margin:0;overflow-wrap:anywhere}.ytn-metin{white-space:pre-wrap;line-height:1.6}
 .yr-kur .btn,.yr-secici .btn,.yr-davet .btn,#davetler>.pbas .btn,.yt-tdg .btn{min-height:44px}.yt-tdg{margin-top:14px}#davetler,#yt-takim,.yr-takim{scroll-margin-top:124px}.yt-tdg a.btn,.yc-davet a.btn{display:inline-flex;align-items:center}
 #yr :is(.yr-kur,.yr-dis,.yr-yazi,.yr-secici) :is(input,textarea),#yt .yr-kur input{font-weight:400;font-size:16px}
 @media(max-width:640px){.yr-secici .yr-suz{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.yr-secici .yr-suz>label:first-child,.yr-secici .yr-dayar>label{grid-column:1/-1}}

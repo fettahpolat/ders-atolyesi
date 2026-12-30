@@ -185,6 +185,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/85_polatcraft_sinif_gorevi.sql` | **Canlıda (2026-12-28).** Aynı kurala sınıf dünyasının görevi (`pc_grv_x`) eklenir; siteden önce çalıştırılır (6.77) |
 | `supabase/87_karar_is.sql` | **Canlıda (2026-12-28).** Toplantı kararı iş takibine bağlanır: `isler.karar_id`, `is_karar_ekle`, `is_kararlari`, iki yönlü durum tetikleri; 58 ve 82'den sonra (6.79) |
 | `supabase/88_sube_devri.sql` | **Canlıda (2026-12-28).** Şube devri isteği: `sube_istekleri` `devir` türü, `sube_devir_iste`, `sube_devret`; 70'in dört işlevini yeniler, 87'den bağımsız (6.80) |
+| `supabase/89_veli_davet.sql` | **Canlıda değil.** Yarışma davetini veliye gönderme (6.82): `ogrenciler.veli_eposta`, yarışmanın tanıtım alanları ve kodu, `davet_gonderimleri`, veli onayının IP ve tarayıcı kanıtı, 81'in taslak metninde veri sorumlusu ve "Yarışma davetleri" izni; 73'ün iki tetikleyicisini yeniler. 72 ve 81'den sonra |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -487,12 +488,13 @@ kurum_gor ve kurum_yonet eklendi).
 | `kurum_istekleri` | öğretmenin seçtiği, onay bekleyen ya da reddedilen kurumlar (50) |
 | `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri` | Sitede hesabı olmayan yarışma öğrencisi (72): ad soyad, okul sınıfı, isteğe bağlı doğum tarihi ve okul, ekleyen; ve takımı. Telefon, adres, kimlik sütunu yoktur. Yalnız RPC |
 | `yarisma_davetleri` | Yarışma daveti (72): yarışma, takım (boş olabilir), öğrenci ya da dış öğrenci, durum bekliyor/kabul/red/geri, not, davet eden. Yalnız RPC |
+| `davet_gonderimleri` | Davetin veliye gönderimi (89): davet, yol (eposta/whatsapp/paylas/kopya), durum, hata, gönderen, zaman. Yalnız RPC ve `davet-eposta` işlevi |
 | `satranc_bulmacalari` | Öğrencinin çözdüğü satranç bulmacası (75): kod (`catal-7`), yardımsız mı, zaman. Not değildir. Yalnız RPC |
 | `canli_tahta`, `canli_cizim` | Süren dersin tahtasındaki çizim ve kura (77). Ders bitince ya da konu değişince silinir; kurada ad değil öğrenci kimliği durur. Yalnız RPC |
 | `sube_istekleri` | Öğretmenin şube açma (`ekle`) ve silme (`sil`) isteği (70): kurum, ders, şube, ad, gün, not, durum bekliyor/onaylandi/reddedildi/vazgecildi, red nedeni, karar veren (öğretmene dönmez). Yalnız RPC |
 | `sube_arsivi` | Arşivdeki şubeler (70): şube (tekil), eski öğretmeni, programdaki dersleri, zaman, kim. Satırı olan şube hiçbir listede görünmez, değiştirilemez, silinemez. Yalnız RPC |
 | `sunumlar` | Öğretmen PDF'i: ders, (isteğe bağlı) oturum, başlık, `yol` = `<öğretmen>/<id>.pdf`, boyut, sayfa, `paylas` |
-| `ogrenciler` | Veli KVKK onaylı öğrenci kaydı: kısa kod (`etiket`: Ö01), `ad_soyad`, `gorunen_ad`, `dogum_tarihi`, `veli_telefon`, `onceki_bilgiler`, `yarismalar` ve 4 haneli `pin` (09–10; `anon` erişemez) |
+| `ogrenciler` | Veli KVKK onaylı öğrenci kaydı: kısa kod (`etiket`: Ö01), `ad_soyad`, `gorunen_ad`, `dogum_tarihi`, `veli_telefon`, `veli_eposta` (89), `onceki_bilgiler`, `yarismalar` ve 4 haneli `pin` (09–10; `anon` erişemez) |
 | `ogrenci_hesaplari` | Öğrencinin kayıtlı Scratch (kullanıcı adı, şifre) ve Tinkercad (sınıf kodu, takma ad, e-posta, şifre) bilgileri; `anon` doğrudan okuyamaz, yalnızca öğrenci token RPC'leri (`ogr_profil`, `ogr_hesap_kaydet`) ve şube öğretmeni erişir (12) |
 | `ogrenci_oturumlari` | Öğrenci giriş token'ları (14 gün geçerli, yalnızca SECURITY DEFINER RPC'lerle erişilir) (09) |
 | `ogrenci_giris_yoklama` | Öğrenci profilini açtığında otomatik oluşan günlük giriş kaydı; öğretmen `sinif.html`'de onaylar (09) |
@@ -733,7 +735,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
@@ -3048,7 +3050,7 @@ Fettah: "yarışma takviminde yarışmalarda birden çok takım seçmemi ve kurm
   Yanıt davet edenin zilinde "Yarışma davetine yanıt" olur, sayfa açılınca görülmüş sayılır.
 - **Katılma isteğiyle bağı** (6.52): öğrenci o yarışmaya zaten istek göndermişse davet beklemez, isteği kabul edilir ve takıma girer (isteği yanıtlama yetkisi olan
   davet ederse). Davetliyken istek formu yerine davet çıkar. "Olmaz" denmiş öğrenci yeniden davet edilebilir. Yaşı uymayan ya da öğretmenin gizlediği yarışma da davetle görünür.
-- **Dışarıdaki öğrenciye site hiçbir şey göndermez**: velisine öğretmenin kendisinin göndereceği "Davet yazısı" çıkar (kopyalanır); yanıtı öğretmen işaretler.
+- **Dışarıdaki öğrenciye site hiçbir şey göndermez**: velisine öğretmenin kendisinin göndereceği "Davet yazısı" çıkar (kopyalanır); yanıtı öğretmen işaretler. 89 canlıyken bu yazı "Veliye gönder" panelinde düzenlenir, WhatsApp'ta kişiyi öğretmen seçer (6.82).
 - Tamamlanmış yarışmaya davet olmaz, bekleyen davet öğrenciden kalkar. Modül `yarisma_istek` kapalıyken sitedeki öğrenci davet edilemez.
 - 72 canlı değilken: takımlar eski yoldan (tek tek satır) kurulur; dışarıdan öğrenci, davet, takım getirme ve zil satırı çıkmaz.
 - **Deneme**: `scripts/yarisma-davet.sql` (izin ve kurallar), `scripts/yarisma-davet.js` (gerçek girişle öğretmen ve öğrenci, `gercek.js` içinde).
@@ -3330,6 +3332,40 @@ Fettah'ın isteği: sitede karanlık ve aydınlık yapan düğme olsun.
 - **Yanıp sönmez**: css, sayfa çizilmeden `<head>` betiğiyle yüklenir; aydınlıkta hiç indirilmez.
 - **Deneme**: `scripts/karanlik.js` sayfalardaki her yazının zeminiyle karşıtlığını ve kalan açık kutuları ölçer. Canlıda değil.
 
+### 6.82 Yarışma davetini veliye gönderme (89, `js/yarisma.js`, `js/tanitim-pdf.js`, `yarisma-tanitim.html`, işlev `davet-eposta`, 2026-12-29)
+
+Fettah'ın isteği: öğrenci profilinde veli e-postası; yarışmaya davette veliye e-posta ve WhatsApp ile gidecek, öğretmenin düzenleyebileceği hazır metin;
+yarışmanın ne olduğunu ve nasıl katılınacağını anlatan tanıtım PDF'i ek olarak. Kararlar (Fettah, 2026-12-29): WhatsApp öğretmenin kendi hesabından
+(sohbet hazır açılır, öğretmen yalnız Gönder'e basar), e-posta siteden (Resend), PDF'i site yarışmanın bilgilerinden hazırlar, veli onayı veli sayfasında (81),
+veri sorumlusu projenin sahibidir (belediye ya da kurum değil), velinin onayı verdiği zaman, IP ve tarayıcıyla kanıtlanır.
+**SQL, sunucu işlevi ve site canlıda değil; 81 ile birlikte çıkar.**
+
+- **Veli e-postası**: Sınıflarım öğrenci kartında ve Şubeler'de "Veli e-postası" (telefonun yanında). Biçimi veritabanında da denetlenir. Telefon gibi yalnız
+  personel görür, kardeş şubelere yayılır (73'ün tetikleyicileri 89'da yenilenir). 89 canlı değilken alan çıkmaz.
+- **Tanıtım**: yarışma formunda "Bu yarışma nedir?", "Nasıl katılınır?" ve "Veliye davet mesajı" (yer tutucular `{ogrenci}`, `{yarisma}`, `{takim}`, `{bilgi}`,
+  `{tanitim}`, `{not}`, `{ogretmen}`). Her yarışmaya tahmin edilemeyen 12 harflik `tanitim_kod` verilir. Velinin açtığı `yarisma-tanitim.html?k=` girişsiz
+  çalışır (`yarisma_tanitim`, kapı listesinde), yalnız yarışmanın bilgisini döner, tamamlanan yarışmada boştur. PDF tarayıcıda pdf-lib ile, Türkçe harfli
+  DejaVu Sans ile hazırlanır (`js/pdflib/`, yalnız gerektiğinde yüklenir); öğrenci bilgisi içermez.
+- **Veliye gönder** (Takımlar › Davetler, bekleyen kendi davetinde): düzenlenebilir mesaj ve e-posta konusu; düzenleme yeniden çizimde kaybolmaz.
+  - WhatsApp: `ogt_davet_whatsapp` izni ve numarayı denetler (0532… → 90532…), `https://wa.me/<numara>?text=` açılır. WhatsApp bağlantısı kullanıcı adı ve ek
+    almaz; PDF mesajdaki tanıtım bağlantısından açılır. Dışarıdaki öğrencide numara yoktur, kişiyi öğretmen seçer.
+  - E-posta: tarayıcı PDF'i hazırlar, `davet-eposta` işlevine yollar; işlev öğretmenin oturumuyla `ogt_davet_eposta_hazirla` çağırır (izin, adres, günde 40,
+    aynı veliye 10 dakikada bir), Resend ile PDF ekli gönderir, sonucu yalnız service_role'ün çağırdığı `davet_eposta_sonuc` yazar. Adres tarayıcıya dönmez;
+    yanıt öğretmenin e-postasına gelir (reply_to).
+  - Telefonda "PDF ile paylaş" (dosya paylaşımı olan tarayıcıda), "Tanıtım PDF'ini gör", "Yazıyı kopyala".
+  - Her gönderim `davet_gonderimleri`'ne yazılır (yol, durum, zaman, gönderen); panelde "Gönderilenler".
+- **İzin**: sitedeki öğrencinin velisi veli sayfasında "Yarışma davetleri" (`iletisim`) iznine evet demediyse hiçbir yol açılmaz; davet öğrencinin sayfasında kalır.
+  Davet yanıtlandıysa ya da geri çekildiyse, öğrenci öğretmenin listesinden çıktıysa gönderilmez. Yalnız daveti gönderen öğretmen kullanır.
+- **Onayın kanıtı**: `veli_izinleri`'ne eklenen her satıra tetikleyici PostgREST istek başlıklarından IP (`cf-connecting-ip`, `x-real-ip`, `x-forwarded-for`'un ilki)
+  ve tarayıcı bilgisini yazar; tarayıcı bunları değiştiremez. Zaman 81'de zaten vardı. Şubenin öğretmeni `ogt_veli_gecmis` ile bütün kayıtları görür
+  (ekranı henüz yok). Veli metninde bu kayıt ayrı bölümde anlatılır.
+- **Veli metni** (81'in taslağı, yayınlanmışsa dokunulmaz): veri sorumlusu projenin sahibi, e-posta adresi, Resend, WhatsApp'ı öğretmenin kendi hesabından
+  göndermesi ve yeni izin eklendi; kurum notunda yurt dışı aktarım (m. 9) ve VERBİS kontrolü.
+- **Canlıya alırken**: 81 ve 89 SQL; Resend hesabı ve alan adı doğrulaması (DNS); `RESEND_API_KEY`, `DAVET_GONDEREN` gizli değerleri; `davet-eposta` işlevi
+  (verify_jwt açık kalabilir). Fettah veli metnindeki `[DOLDUR` yerlerini doldurup yayınlar.
+- **Deneme**: `scripts/veli-davet.sql` (izin, kanıt, kapılar, sınırlar), `scripts/veli-davet-ekran.js` (panel, WhatsApp kaydı, tanıtım sayfası, PDF). E-posta işlevi
+  yerelde denenmez.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3357,15 +3393,9 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Yarışma daveti veliye de gitsin (Fettah'ın isteği, 2026-12-28; başlanmadı)**: öğrenci yarışmaya davet edilince velisine e-posta ve WhatsApp mesajı da gönderilsin,
-  gönderilen davetlerin kaydı tutulsun, kabul etti ya da etmedi görünsün.
-  - Hazır olan: `yarisma_davetleri` (72, 6.66) davet edeni, durumu ve yanıt zamanını tutar; öğrenci sitede yanıtlar. Sitedeki öğrencide veli telefonu alanı da vardır (`veli_telefon`).
-    Eksik olan: veli e-postası, veliye gönderim ve gönderim kaydı.
-  - Kayıtta olacaklar: kime, hangi yolla (e-posta, WhatsApp), ne zaman, kim gönderdi; gitti mi; velinin yanıtı ve zamanı; yanıt gelmediyse yeniden gönder.
-  - Karar bekleyen: WhatsApp hazır mesajı açıp öğretmen mi göndersin (ücretsiz) yoksa kendiliğinden mi gitsin (WhatsApp Business hesabı ve ücret ister); e-posta hangi hizmetten
-    gitsin; veli yanıtı tek kullanımlık bağlantıdan mı versin.
-  - Önce: veli telefonu ve e-postasının tutulması ve bu hizmetlere verilmesi bilgilendirme metnine eklenir (6.74), kurumun dayanağı sorulur. Bugünkü kural "site dışarıdaki
-    öğrenciye hiçbir şey göndermez" (6.66) o zaman değişir.
+- **Yarışma daveti veliye de gitsin (89, 6.82)**: yazıldı, canlıda değil. Kalan: 81 ile birlikte canlıya alma; Resend hesabı ve alan adı doğrulaması;
+  veli metnindeki `[DOLDUR` yerleri (veri sorumlusu bilgisi, hukuki dayanak, yurt dışı aktarımın dayanağı, saklama süresi); öğretmene veli onay geçmişini
+  (`ogt_veli_gecmis`) gösteren ekran. Velinin yanıtı (katılacak mı) hâlâ öğretmene e-posta ya da WhatsApp ile gelir, öğretmen işaretler.
 
 - **Öğrenci dosyaları Drive'da şifreli (80, 6.73.1)**: SQL, kurye ve site canlıda. Taşıma 2026-12-28'de başladı. Kalan: taşınan bir proje siteden indirilip denenir. Veli onay metninde Google Drive'ın geçip geçmediğine Fettah bakacak.
 - **Veli sayfası (81, 6.74)**: hazır, canlıda değil. Kalan: kurumun KVKK sorumlusu dört boş yeri ve metni onaylar, yurt dışına aktarımın dayanağını sağlar; sonra SQL 81, kurye, site, yayın. 80'in taşımasını Fettah 2026-12-28'de başlattı; 81 canlıya alınana kadar taşıma veli iznine bakmaz.
@@ -3457,6 +3487,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-29** · Yarışma davetini veliye gönderme: öğrenci kartında veli e-postası, düzenlenebilir mesaj, WhatsApp'ta hazır sohbet, siteden PDF ekli e-posta, velinin girişsiz tanıtım sayfası, veli onayının IP ve tarayıcı kanıtı (Fettah'ın isteği; 6.82, `supabase/89_veli_davet.sql`, `supabase/functions/davet-eposta`, `js/yarisma.js`, `js/tanitim-pdf.js`). Canlıda değil.
 - **2026-12-29** · Şu anki konu işlenmiş konunun gerisinde kalınca uyarı ve tek düğmeyle düzeltme; şube ayarındaki Kaydet konuyu geri çekmez (Fettah'ın isteği, 5D; 6.38, `js/sinif.js`; SQL yok). Canlıda (2026-12-29, Fettah'ın onayıyla).
 - **2026-12-28** · Karanlık mod: üst çubukta güneş/ay düğmesi (Fettah'ın isteği; 6.81, `kaynak/koyu.py`, `js/site.js`; SQL yok). Canlıda değil.
 - **2026-12-28** · Şube devri: öğretmen şubesini yeni öğretmene olduğu gibi devreder, zümre başkanı onaylar (Fettah'ın isteği; 6.80, `supabase/88_sube_devri.sql`, `js/plan.js`, `js/hesap.js`). Canlıda.

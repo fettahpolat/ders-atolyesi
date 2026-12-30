@@ -1059,6 +1059,10 @@ html.koyu .yr-dis{border:1px solid var(--line);background:#162230}
 html.koyu .yr-uyeler li.genis{border:0}
 html.koyu .yr-davet>li{border:1px solid var(--line)}
 html.koyu .yr-davet small{color:var(--mut)}
+html.koyu .yr-veli{border-top:1px dashed var(--line2)}
+html.koyu .yr-veli :is(input,textarea){border:1px solid var(--line2);background:#162230;color:var(--ink)}
+html.koyu .yr-uyari{border-left:4px solid #dd923c}
+html.koyu .yr-tanitim{border:1px solid var(--line)}
 html.koyu .yr-alt{border:1px solid var(--marka-y);background:#162230}
 html.koyu a.yr-kart{text-decoration:none}
 html.koyu .rozet.mlz{background:#2a1a40;color:#bf9ee3}

@@ -58,7 +58,7 @@ GIRIS_BETIK = ("<script>(function(){if(window.DA_YEREL)return;try{for(var i=0;i<
 # Karanlık mod (6.81): sunum, oyun, düzenleyici ve basılan etkinlik sayfaları aydınlık kalır
 KOYU_SAYFA = {"index", "panel", "profil", "sinif", "subeler", "mesajlar", "ekip", "odevler", "sinav", "rapor", "takip", "talepler", "isler", "toplanti", "zumre-takibi",
               "ogretmen", "ogretmenler", "ogrenciler", "giris", "ders", "dersplan", "program", "mufredat", "portfolyo", "veli", "istek", "lisanslar", "egitimler", "okuldan",
-              "yarismalar", "yarismalarim", "yarisma-takvimi", "takimlar", "defter"}
+              "yarismalar", "yarismalarim", "yarisma-takvimi", "yarisma-tanitim", "takimlar", "defter"}
 KOYU_CSS = ("css/site.css", "css/ek.css", "css/canli.css", "css/ders-zili.css", "css/kalem.css")
 
 def koyu_mod(ad, icerik, css):
@@ -1982,11 +1982,11 @@ def build_ogrenciler():
 
 def build_yarismalar():
     """Yarışmalar: yarışma ekle, öğrencilerin katılma istekleri (js/yarisma.js, SQL 51, 6.36)."""
-    return _hesap_sayfa("Yarışmalar", [("Panel", "panel.html"), ("Yarışmalar", None)], "yr", "yarisma.js", "initYarismalar", ek_js='<script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
+    return _hesap_sayfa("Yarışmalar", [("Panel", "panel.html"), ("Yarışmalar", None)], "yr", "yarisma.js", "initYarismalar", ek_js='<script src="js/tanitim-pdf.js"></script><script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
 
 def build_takimlar():
     """Takımlar: yarışma takımı kur, öğrenci ekle, davet et (js/yarisma.js, SQL 72, 6.66)."""
-    return _hesap_sayfa("Takımlar", [("Panel", "panel.html"), ("Takımlar", None)], "yr", "yarisma.js", "initTakimlar", ek_js='<script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
+    return _hesap_sayfa("Takımlar", [("Panel", "panel.html"), ("Takımlar", None)], "yr", "yarisma.js", "initTakimlar", ek_js='<script src="js/tanitim-pdf.js"></script><script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
 
 def build_yarismalarim():
     """Öğrencinin yarışmaları: yaşına ve sınıfına uyanlar, katılma isteği (js/yarismalarim.js, SQL 61, 6.52)."""
@@ -2070,6 +2070,9 @@ def build_lisanslar():
         ("MediaPipe Face Detection", "Scratch'in yüz algılama eklentisi", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google-ai-edge/mediapipe"),
         ("Blockly 12.5.1", "Görev Sahası'nın, Yağmur Ormanı'nın ve eski blok projelerinin blokları", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google/blockly"),
         ("PDF.js 3.11.174", "PDF sunumları gösterir", "Apache-2.0", "js/pdfjs/LICENSE", "https://github.com/mozilla/pdf.js"),
+        ("pdf-lib 1.17.1", "Yarışma tanıtım PDF'ini hazırlar", "MIT", "js/pdflib/pdf-lib-LICENSE.md", "https://github.com/Hopding/pdf-lib"),
+        ("@pdf-lib/fontkit 1.1.1", "PDF'e Türkçe harfli yazı tipini gömer", "MIT", "js/pdflib/fontkit-LICENSE", "https://github.com/Hopding/fontkit"),
+        ("DejaVu Sans 2.37", "Yarışma tanıtım PDF'inin yazı tipi", "Bitstream Vera / DejaVu", "js/pdflib/DejaVu-LICENSE", "https://github.com/dejavu-fonts/dejavu-fonts"),
         ("Noto Color Emoji", "Bilgisayarda yapılan etkinliklerin küçük resimleri", "SIL OFL 1.1", "assets/etkinlik/simge-LICENSE.txt", "https://github.com/googlefonts/noto-emoji"),
         ("three.js 0.188.0", "3 boyutlu satranç tahtası", "MIT", "js/three/LICENSE", "https://github.com/mrdoob/three.js"),
         ("supabase-js 2.120.0", "Giriş ve veri bağlantısı", "MIT", "js/supabase.LICENSE.txt", "https://github.com/supabase/supabase-js"),
@@ -2307,6 +2310,16 @@ def build_veli():
 {FOOT}"""
     return page("Veli sayfası", body, extra_head=EK_CSS + HESAP_CSS + '<meta name="robots" content="noindex">',
                 script='<script src="js/veli.js"></script><script>initVeli();</script>')
+
+def build_yarisma_tanitim():
+    """Velinin davet mesajındaki bağlantıyla girişsiz açtığı yarışma tanıtımı (docs/MIMARI.md 6.82)."""
+    body = f"""{header(0, [("Yarışma tanıtımı", None)])}
+<main class="wrap hesap ytn" id="ytn">
+  {YUK('ytn-yuk')}
+</main>
+{FOOT}"""
+    return page("Yarışma tanıtımı", body, extra_head=EK_CSS + HESAP_CSS + '<meta name="robots" content="noindex">',
+                script='<script src="js/tanitim-pdf.js"></script><script src="js/yarisma-tanitim.js"></script><script>initYarismaTanitim();</script>')
 
 def build_scratch():
     """Ogretmenin ogrenciden bagimsiz Scratch atolyesi (js/site.js initScratchOgretmen).
@@ -3099,6 +3112,7 @@ def main():
     files["rapor.html"] = build_rapor()
     files["portfolyo.html"] = build_portfolyo()
     files["veli.html"] = build_veli()
+    files["yarisma-tanitim.html"] = build_yarisma_tanitim()
     files["sunum.html"] = build_sunum()
     files["oku.html"] = build_oku()
     files["scratch.html"] = build_scratch()
@@ -3120,7 +3134,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     def oku(yol):
         with open(os.path.join(kok, yol), encoding="utf-8") as f: return f.read()
     ortak = [oku(y) for y in KOYU_CSS]
