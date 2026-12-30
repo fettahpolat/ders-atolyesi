@@ -160,6 +160,10 @@ jobs:
           - {dosya: karanlik, ekran: masa} # 6.81
           - {dosya: karanlik, ekran: tel}
           - {dosya: rol-ekran, ekran: hepsi} # 6.1
+          - {dosya: scratch-ekran, ekran: boy} # 6.85
+          - {dosya: scratch-ekran, ekran: kayit}
+          - {dosya: scratch-ekran, ekran: proje}
+          - {dosya: scratch-ekran, ekran: ortak}
     steps:
       - uses: actions/checkout@v4
         with:

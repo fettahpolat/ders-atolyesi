@@ -39,6 +39,9 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Ders sayfası girişle açılır** (6.69): ders sayfasını deneyen betikte `ac(0)` boş kapı görür, `ac(1)` ya da personel kullan. "Giriş var mı" sorusunu `DA.ben` ile değil `daGirisIzi()` ile sor:
   internet kesikken `DA.ben` boş gelir, öğretmenin dersi ortasında kapanır.
 
+- **Scratch çerçevesi** (6.85): `ciz()` sayfayı yeniden kurunca iframe de baştan yüklenir. Çerçevede işi olan düğme önce `sc3Yakala` ile dosyayı alır. `PROJECT_LOADED` yalnız `api.ac` dışından gelirse
+  öğrenci başka proje açmıştır; bağ koparılmazsa boş proje eskisinin üstüne yazılır.
+
 ## Veritabanı
 
 - "Panelde N geride" şikâyetinde önce canlıda `takvim_durumu`'nu öğretmen olarak (`set local role authenticated` + `request.jwt.claims`, `begin read only`) çağır; `guncel_no` ile `haftalar[].durum = islendi` karşılaştır. `subeler`'de değişiklik kaydı yok; API günlüğü yalnız son 24 saati tutar.
@@ -55,6 +58,9 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Tek liste**: öğretmen bilgisi site hesaplarından gelir; modül kendi öğretmen listesini tutmaz.
 
 ## Deneme düzeneği
+
+- Playwright'ın tarayıcısı inmiyorsa npm'deki `@sparticuz/chromium` paketi Chromium'u kendi içinde getirir; `executablePath` ile verilir, `tarayici.js` olduğu gibi çalışır (Scratch ve WebGL dahil).
+- Scratch'te blok listesindeki ilk öğe ekranın dışında olabilir; bloğu türüyle seç (`.blocklyFlyout .motion_movesteps`). Kuklayı taşımak için `daScratchVM.postSpriteInfo({x})` "değişti" olayını da yollar.
 
 - PR'da `girisli` "kopya başlamadı … Data limit exceeded" derse kusur bizde değildir (paket deposunun indirme sınırı): işi `gh api -X POST …/actions/jobs/NO/rerun` ile yeniden çalıştır.
   PR'da hiç deneme başlamıyorsa dal main ile çakışıyordur; önce main'i birleştir.

@@ -14,6 +14,9 @@
   /* Scratch sitesine bağlı, burada işe yaramayan düğmeler: paylaş, proje sayfası, hesap, Eşyalarım */
   [class*="menu-bar_account-info-group"], [class*="menu-bar_mystuff"], [class*="share-button_share-button"],
   [class*="community-button_community-button"], [class*="menu-bar_feedback"] { display: none !important; }
+  /* Düzenleyici çerçevesinin yüksekliğine sığar (MIMARI 6.85): kendi 640 piksellik alt sınırı kısa ekranda alt kısmı taşırıyordu.
+     Alçak ekranda sahne küçük boyla açılır (aşağıda sahneSigdir), kukla bölümüne yer kalır. */
+  html, body, body > [class*="index_app"] { min-height: 0 !important; height: 100%; }
   /* Tanı kipi (?tani=1): WebGL'i olmayan deneme tarayıcısında uyarıyı gizler, düzenleyici yine kullanılabilir */
   html.da-tani .ReactModal__Overlay:has([class*="webgl-modal"]) { display: none !important; }
 </style>
@@ -73,7 +76,10 @@
   }, true);
 
   /* Üst sayfa (portfolyo) ile köprü: düzenleyici hazır olunca window.parent.daScratch3Hazir(api) çağrılır. */
-  var degisti = false;
+  var degisti = false, icAcma = false;
+  function gonder(o) { try { window.daScratchStore.dispatch(o); } catch (e) { /* düzenleyici henüz yok */ } }
+  /* Scratch'in kendi "değişti" işareti: kapalıyken sayfadan çıkarken ve Dosya > Yeni'de boşuna sormaz */
+  function temizle() { if (!degisti) gonder({ type: 'scratch-gui/project-changed/SET_PROJECT_CHANGED', changed: false }); }
   /* Üst sayfadan gelen ArrayBuffer başka pencerenin türüdür; düzenleyici onu tanımaz ("Non-ascii character…").
      Baytlar bu pencerenin ArrayBuffer'ına kopyalanır. Metin (JSON) olduğu gibi geçer. */
   function yerelBuf(b) {
@@ -88,8 +94,25 @@
   var api = {
     vm: function () { return window.daScratchVM || null; },
     kaydet: function () { var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.')); return vm.saveProjectSb3(); },
-    ac: function (buf) { var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.')); return vm.loadProject(yerelBuf(buf)).then(function () { degisti = false; }); },
-    kaydedildi: function () { degisti = false; },
+    ac: function (buf) {
+      var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.'));
+      icAcma = true;
+      return vm.loadProject(yerelBuf(buf)).then(function () { icAcma = false; degisti = false; temizle(); }, function (e) { icAcma = false; throw e; });
+    },
+    kaydedildi: function () { degisti = false; temizle(); },
+    /* Otomatik kayıt: o anki hâlin dosyası ve metni. İşaret burada iner ki kayıt sürerken yapılan değişiklik kaybolmasın;
+       kayıt olmazsa üst sayfa degistir() ile geri kaldırır, olursa temizle() der. */
+    anlik: function () {
+      var vm = window.daScratchVM; if (!vm) return Promise.reject(new Error('Düzenleyici henüz hazır değil.'));
+      var metin = vm.toJSON(); degisti = false;
+      return vm.saveProjectSb3().then(function (b) { return { metin: metin, blob: b }; }, function (e) { degisti = true; throw e; });
+    },
+    metin: function () { var vm = window.daScratchVM; return vm ? vm.toJSON() : ''; },
+    degistir: function () { degisti = true; },
+    temizle: temizle,
+    /* Menüdeki proje adı kutusu: portfolyodaki başlık ve bilgisayara inen dosyanın adı */
+    ad: function () { try { return String(window.daScratchStore.getState().scratchGui.projectTitle || ''); } catch (e) { return ''; } },
+    adYaz: function (t) { gonder({ type: 'projectTitle/SET_PROJECT_TITLE', title: String(t || '') }); },
     degistiMi: function () { return degisti; },
     kapak: function () {
       try { var c = document.querySelector('canvas'); return c ? c.toDataURL('image/jpeg', 0.7) : null; } catch (e) { return null; }
@@ -108,11 +131,26 @@
   }
   api.gorunum = gorunum;
   window.Scratch3Api = api;
+  /* 640 pikselden alçak alanda sahne küçük boya geçer, alan büyüyünce (tam ekran) eski boyuna döner. Öğrenci boyu kendisi seçerse karışmaz. */
+  var kucultuk = false;
+  function sahneSigdir() {
+    var h = window.innerHeight, boy; if (!h) return;
+    try { boy = window.daScratchStore.getState().scratchGui.stageSize.stageSize; } catch (e) { return; }
+    if (h < 640 && !kucultuk) { kucultuk = true; if (boy === 'large') gonder({ type: 'scratch-gui/StageSize/SET_STAGE_SIZE', stageSize: 'small' }); }
+    else if (h >= 640 && kucultuk) { kucultuk = false; if (boy === 'small') gonder({ type: 'scratch-gui/StageSize/SET_STAGE_SIZE', stageSize: 'large' }); }
+  }
   var n = 0, t = setInterval(function () {
     var vm = window.daScratchVM;
     if (vm && (acilisBitti() || n > 300)) {
       clearInterval(t);
       vm.on('PROJECT_CHANGED', function () { degisti = true; });
+      /* Dosya > Yeni ya da Bilgisayarından yükle: artık başka bir projedir, üst sayfa eskisinin üstüne yazmasın */
+      vm.runtime.on('PROJECT_LOADED', function () {
+        if (icAcma || OYNAT) return;
+        degisti = false;
+        try { if (window.parent !== window && typeof window.parent.daScratch3Yeni === 'function') window.parent.daScratch3Yeni(api); } catch (e) { /* farklı köken */ }
+      });
+      if (!OYNAT) { sahneSigdir(); window.addEventListener('resize', sahneSigdir); }
       if (OYNAT) {
         gorunum(true);
         var d = document.createElement('button'); d.id = 'da-gor'; d.type = 'button'; d.textContent = '🔍 Kodlara bak'; d.dataset.oyna = '1';
@@ -125,32 +163,14 @@
       try { if (window.parent !== window && typeof window.parent[cb] === 'function') window.parent[cb](api); } catch (e) { /* farklı köken */ }
     } else if (++n > 600) clearInterval(t);
   }, 100);
-  /* Portfolyoda: Dosya menüsündeki "Bilgisayarına kaydet" -> "Portfolyoma kaydet" (Ctrl+S de aynı) */
+  /* Portfolyoda Ctrl+S hemen portfolyoya kaydeder. Dosya menüsü Scratch'teki gibidir: "Bilgisayarına kaydet" dosyayı indirir (6.85). */
   function ustKaydet() { if (OYNAT) return null; try { return typeof window.parent.daScratch3Kaydet === 'function' && window.parent !== window ? window.parent.daScratch3Kaydet : null; } catch (e) { return null; } }
-  var KAYDET = /^(bilgisayar[ıi]na kaydet|save to your computer)$/i;
-  function menuDegistir() {
-    if (!ustKaydet()) return;
-    Array.prototype.forEach.call(document.querySelectorAll('[class*="menu_menu-item"], [role="menuitem"]'), function (li) {
-      var t = (li.textContent || '').trim();
-      if (KAYDET.test(t)) {   /* React yazıyı yenilerse yeniden değiştir */
-        li.dataset.daKaydet = '1';
-        var sp = li.querySelector('span') || li; sp.textContent = '💾 Portfolyoma kaydet';
-      }
-    });
-  }
-  /* DOM değiştikçe (en çok karede bir) logo ve menü yazısı */
+  /* DOM değiştikçe (en çok karede bir) logo */
   var bekliyor = false;
   new MutationObserver(function () {
     if (bekliyor) return; bekliyor = true;
-    requestAnimationFrame(function () { bekliyor = false; logoDegistir(); menuDegistir(); });
+    requestAnimationFrame(function () { bekliyor = false; logoDegistir(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
-  document.addEventListener('click', function (e) {
-    var li = e.target && e.target.closest && e.target.closest('[data-da-kaydet]'), fn = ustKaydet();
-    if (!li || !fn) return;
-    e.preventDefault(); e.stopPropagation();
-    document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));   // açık menüyü kapat
-    fn();
-  }, true);
   document.addEventListener('keydown', function (e) {
     var fn = ustKaydet();
     if (fn && (e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); e.stopPropagation(); fn(); }

@@ -330,6 +330,19 @@ function daScratchBaglantilari(on) {
   });
 }
 
+/* [data-ekrana-sigdir] bölümü, bulunduğu yerden ekranın altına kadar uzanır (6.85): Scratch tam ekran tuşuna basmadan yüksekliğe sığar.
+   Üst çubuk, duyuru şeridi ya da telefondaki alt çubuk ölçülür, sabit sayı yazılmaz. */
+function daEkranaSigdir() {
+  var el = document.querySelector('[data-ekrana-sigdir]'); if (!el || !el.offsetParent) return;
+  if (!daEkranaSigdir.kurulu) {
+    daEkranaSigdir.kurulu = true;
+    window.addEventListener('resize', daEkranaSigdir);
+    var ust = document.querySelector('.top');
+    if (ust && window.ResizeObserver) new ResizeObserver(daEkranaSigdir).observe(ust);
+  }
+  var dok = document.querySelector('.dok'), alt = dok ? dok.offsetHeight : 0;
+  el.style.height = Math.max(440, Math.floor(window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - alt - 8)) + 'px';
+}
 /* scratch.html: ogretmen ogrenciden bagimsiz Scratch atolyesini (Scratch'in kendi duzenleyicisi, scratch3/) acar.
    Yalnizca ogretmen hesabiyla; kendi Scratch kullanici adi yalnizca bu tarayicida (localStorage) tutulur, sifre tutulmaz. */
 function initScratchOgretmen() {
@@ -338,10 +351,10 @@ function initScratchOgretmen() {
   if (!kapi || !ic) return;
   function kapali(metin) { km.textContent = metin; kb.hidden = false; }
   function ac() {
-    kapi.hidden = true; ic.hidden = false;
+    kapi.hidden = true; ic.hidden = false; daEkranaSigdir();
     /* Scratch'in kendi düzenleyicisi (scratch3/); Blok Atölyesi 2026-12-22'de kaldırıldı (Fettah'ın isteği) */
     var fr = document.getElementById('sc-frame');
-    if (fr && !fr.getAttribute('src')) fr.setAttribute('src', 'scratch3/index.html');
+    if (fr && !fr.getAttribute('src')) fr.setAttribute('src', 'scratch3/index.html?s=2');
     var m = location.search.match(/[?&]oturum=([a-z0-9-]+)/);
     var geri = document.getElementById('sc-geri');
     if (m && geri) { geri.href = m[1] + '.html'; geri.hidden = false; }
@@ -1216,6 +1229,9 @@ function daYanCikis(kim) {
   if (kim === 'yerel') { fetch('/yerel/cik', { method: 'POST' }).then(function () { location.href = '/yerel/gir'; }); return; }
   if (kim === 'gorunum') { daGorunumKapat(); return; }
   if (kim === 'ogrenci') {
+    if (typeof window.daScratchBitir === 'function' && !daYanCikis.bitti) { // atölyedeki son değişiklik oturum kapanmadan kaydedilsin (6.85)
+      daYanCikis.bitti = true; window.daScratchBitir().then(function () { daYanCikis(kim); }); return;
+    }
     var tok = ''; try { tok = localStorage.getItem('da_ogr_token') || ''; localStorage.removeItem('da_ogr_token'); localStorage.removeItem('da_ogr_ozet'); localStorage.removeItem('da_ogr_bas'); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); localStorage.removeItem('da_dzil'); } catch (e) {}
     var git = function () { location.href = daKok() + 'portfolyo.html'; };
     if (!daAcik() || !tok) { git(); return; }
