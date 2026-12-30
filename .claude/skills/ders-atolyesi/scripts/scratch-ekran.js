@@ -63,9 +63,10 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
     // sayfa yenilenip galeriden devam
     await git(p,'portfolyo.html?sekme=projeler',2500);await p.locator(`[data-a=pr-devam][data-id="${ilk.id}"]`).first().click();await hazir(p);await t(p,1500);T('Devam et projeyi açıyor',await x(p)===42,await x(p));
     await kaydir(p,50);await bekle(p,/kaydedildi ✓/);l=await liste(id);T('devam edilen projenin üstüne kaydediyor',l.length===1&&l[0].id===ilk.id,l);
-    // Dosya > Yeni eski projeyi ezmez
+    // Dosya > Yeni eski projeyi ezmez. Düzenleyici eski projeyi boşaltıp yenisini açarken gelen kayıt da (en kötü an) boş dosya yazmamalı
+    await p.evaluate(()=>{const w=document.getElementById('sc3-frame').contentWindow,v=w.daScratchVM,a=v.clear;v.clear=function(){a.apply(v,arguments);w.Scratch3Api.degistir();window.bosAn=(window.bosAn||0)+1;window.daScratch3Kaydet()}});
     await menu(p,/^Yeni$/);await t(p,3000);T('Yeni boş proje açıyor',await x(p)===0,await x(p));await kaydir(p,5);await bekle(p,/kaydedildi ✓/);l=await liste(id);T('Dosya > Yeni ayrı proje oluyor',l.length===2,l);
-    const eski=(await sql(`select icerik_b64 from ogrenci_proje_dosya where proje_id='${ilk.id}'`))[1];T('eski proje yerinde',eski.length>1000&&l[0].id===ilk.id,l);
+    const eski=(await sql(`select icerik_b64 from ogrenci_proje_dosya where proje_id='${ilk.id}'`))[1];T('eski proje yerinde, boşken kaydedilmedi',eski.length>1000&&l[0].id===ilk.id&&await p.evaluate(()=>window.bosAn>0),l);
     // yükleme formu otomatik kaydedilen projenin üstüne yazmaz
     await p.setInputFiles('#pr-dosya',{name:'baska.sb3',mimeType:'application/octet-stream',buffer:Buffer.from(eski,'base64')});await t(p,1500);
     T('form çizilince hangi projenin üstüne yazacağını söylüyor',/yeni hâlini kaydet/.test(await m(p,'#yukle-kutu h2')),await m(p,'#yukle-kutu h2'));
