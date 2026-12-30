@@ -188,7 +188,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/89_veli_davet.sql` | **Canlıda değil.** Yarışma davetini veliye gönderme (6.82): `ogrenciler.veli_eposta`, yarışmanın tanıtım alanları ve kodu, `davet_gonderimleri`, veli onayının IP ve tarayıcı kanıtı, 81'in taslak metninde veri sorumlusu ve "Yarışma davetleri" izni; 73'ün iki tetikleyicisini yeniler. 72 ve 81'den sonra |
 | `supabase/90_takip_dosyalari.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Kurumların ders takip Excel'inin Drive bağlantısı (6.83): tablo `zumre_takip_dosyalari` (doğrudan erişim yok), `takip_dosyasi_listesi`, `takip_dosyasi_kaydet` (zümre başkanı), `sube_takip_dosyasi` (şubenin öğretmeni). Var olan tabloya ve satıra dokunmaz |
 | `supabase/91_is_rehberi.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** İş takibinde kişi rehberi (6.84): `is_rehber` (yalnız RPC, yalnız sahibi görür); `is_rehber_listesi`, `is_rehber_kaydet`, `is_rehber_sil`; 82'den sonra |
-| `supabase/92_konu_proje_siniri.sql` | Yazıldı, canlıda değil. Konu başına en çok 5 Scratch projesi, konudan bağımsızda sınırsız (6.85.1): `ogr_proje_kaydet` (45'tekinin yerine), iç `konu_proje_dolu`. 09 ya da 45 yeniden çalışırsa ardından bu da çalışmalı |
+| `supabase/92_konu_proje_siniri.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Konu başına en çok 5 Scratch projesi, konudan bağımsızda sınırsız (6.85.1): `ogr_proje_kaydet` (45'tekinin yerine), iç `konu_proje_dolu`. 09 ya da 45 yeniden çalışırsa ardından bu da çalışmalı |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -3461,7 +3461,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Konu başına 5 Scratch projesi (92, 6.85.1)**: yazıldı, canlıda değil. Kalan: Fettah'ın onayı; önce 92, sonra site.
+- **Konu başına 5 Scratch projesi (92, 6.85.1)**: canlıda. Kalan: gerçek sınıfta bir öğrenciyle bakmak.
 
 - **Scratch ekrana sığar, kendiliğinden kaydeder (6.85)**: canlıda (2026-12-30, Fettah'ın onayıyla). Kalan: gerçek sınıfta aynı anda çalışan öğrencilerle ve gerçek telefonda bakmak.
 
@@ -3561,7 +3561,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-30** · Konudan açılan Scratch'te konu başına en çok 5 proje, konudan bağımsızda sınırsız (Fettah'ın kuralı; 6.85.1, `supabase/92_konu_proje_siniri.sql`, `js/ogrenci.js`). Canlıda değil.
+- **2026-12-30** · Konudan açılan Scratch'te konu başına en çok 5 proje, konudan bağımsızda sınırsız (Fettah'ın kuralı; 6.85.1, `supabase/92_konu_proje_siniri.sql`, `js/ogrenci.js`). Canlıda.
 - **2026-12-30** · Scratch tam ekran tuşuna basmadan ekrana sığar, öğrencinin projesi 5 saniyede bir kendiliğinden kaydedilir, Dosya menüsü bilgisayara kaydeder (Fettah'ın isteği; 6.85, `js/ogrenci.js`, `js/site.js`, `scratch3/index.html`). Canlıda.
 - **2026-12-30** · İş takibinde kişi rehberi: Kişiler sekmesi, işin satırında e-posta ve telefon (Fettah'ın isteği; 6.84, `supabase/91_is_rehberi.sql`, `js/isler.js`). Canlıda.
 - **2026-12-30** · Konunun altında dört düğme: konu, kazanım ve etkinliği kopyalayıp kurumun Drive'daki Excel'ini açma, yoklama ve değerlendirmeyi sayfa içinde açma, konuyu işlendi yapma; kurum bağlantıları zümre başkanının Profilim sayfasında (Fettah'ın isteği; 6.83, `supabase/90_takip_dosyalari.sql`, `js/konu-is.js`, `js/plan.js`, `js/profil.js`). Canlıda (2026-12-30, Fettah'ın onayıyla).
