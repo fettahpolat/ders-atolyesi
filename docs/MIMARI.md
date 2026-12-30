@@ -490,6 +490,7 @@ kurum_gor ve kurum_yonet eklendi).
 | `kurum_istekleri` | öğretmenin seçtiği, onay bekleyen ya da reddedilen kurumlar (50) |
 | `yarisma_dis_ogrenciler`, `yarisma_dis_uyeleri` | Sitede hesabı olmayan yarışma öğrencisi (72): ad soyad, okul sınıfı, isteğe bağlı doğum tarihi ve okul, ekleyen; ve takımı. Telefon, adres, kimlik sütunu yoktur. Yalnız RPC |
 | `yarisma_davetleri` | Yarışma daveti (72): yarışma, takım (boş olabilir), öğrenci ya da dış öğrenci, durum bekliyor/kabul/red/geri, not, davet eden. Yalnız RPC |
+| `zumre_takip_dosyalari` | Kurumun ders takip Excel'inin Drive bağlantısı (90, 6.83): zümre × kurum tekil, `url` (yalnız docs/drive.google.com), yazan, zaman. Yalnız RPC |
 | `davet_gonderimleri` | Davetin veliye gönderimi (89): davet, yol (eposta/whatsapp/paylas/kopya), durum, hata, gönderen, zaman. Yalnız RPC ve `davet-eposta` işlevi |
 | `satranc_bulmacalari` | Öğrencinin çözdüğü satranç bulmacası (75): kod (`catal-7`), yardımsız mı, zaman. Not değildir. Yalnız RPC |
 | `canli_tahta`, `canli_cizim` | Süren dersin tahtasındaki çizim ve kura (77). Ders bitince ya da konu değişince silinir; kurada ad değil öğrenci kimliği durur. Yalnız RPC |
@@ -737,7 +738,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
