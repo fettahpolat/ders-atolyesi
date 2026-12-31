@@ -189,6 +189,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/90_takip_dosyalari.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Kurumların ders takip Excel'inin Drive bağlantısı (6.83): tablo `zumre_takip_dosyalari` (doğrudan erişim yok), `takip_dosyasi_listesi`, `takip_dosyasi_kaydet` (zümre başkanı), `sube_takip_dosyasi` (şubenin öğretmeni). Var olan tabloya ve satıra dokunmaz |
 | `supabase/91_is_rehberi.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** İş takibinde kişi rehberi (6.84): `is_rehber` (yalnız RPC, yalnız sahibi görür); `is_rehber_listesi`, `is_rehber_kaydet`, `is_rehber_sil`; 82'den sonra |
 | `supabase/92_konu_proje_siniri.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Konu başına en çok 5 Scratch projesi, konudan bağımsızda sınırsız (6.85.1): `ogr_proje_kaydet` (45'tekinin yerine), iç `konu_proje_dolu`. 09 ya da 45 yeniden çalışırsa ardından bu da çalışmalı |
+| `supabase/93_ogrenci_tanima.sql` | **Canlıda** (2026-12-31, Fettah'ın onayıyla; modül **kapalı**). Girişte bilişim soruları (6.86): `ogrenci_tanima` tablosu (yalnız RPC), `ogrenci_tanima` modülü (**kapalı gelir**); `ogr_tanima`, `ogr_tanima_kaydet`, `ogt_ogrenci_tanima`, `ogt_tanima_listesi`; yayınlanmamış veli metnine iki cümle. 73 ve 89'dan sonra |
+| `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
 | `js/yarismalarim.js`, `js/yarisma-cocuk.js` | Öğrencinin yarışmaları (`yarismalarim.html`) ve yarışmaların çocuk diliyle anlatımı (6.52) |
@@ -3434,6 +3436,26 @@ Fettah'ın kuralı: Scratch bir konudan açıldıysa öğrencinin o konuda en ç
 - **Canlıya alma**: 92 → site. Site önce çıkarsa da çalışır (5 sınırını ekran uygular, toplam 60 sınırı kalkmamış olur).
 - **Deneme**: `scripts/konu-siniri.sql`, `scripts/scratch-ekran.js` (`BOLUM=konu`).
 
+### 6.86 Girişte bilişim soruları ve “Kim hangi yarışmaya uygun” (93, `js/tanima.js`, `js/uygunluk.js`, `uygunluk.html`, 2026-12-31)
+
+Fettah'ın isteği: “Öğrenci sisteme her girildiğinde cevaplamadığı soruları sor, mesela çocuk bilişimden neler biliyor, yapay zekâda ne kullanıyor; buna göre yarışmalara hangi öğrenci uygun karar veririz.”
+**Canlıda (2026-12-31), modül kapalı.** Veli metni (6.74) bu soruları anlatarak yayınlanmadan açılmamalıdır.
+
+- **Sorular** (`js/tanima.js` `SORU`, 12 tane): okul sınıfı (öğretmen yazdıysa sorulmaz), kod yazdığı araçlar, kullandığı yapay zekâ araçları, ilgisini çeken yarışmalar (en çok 3), kodlama düzeyi,
+  yapay zekâyla yaptıkları, çalıştığı robotlar, robotik düzeyi, 3 boyutlu tasarım, güvenlik ve şifre, takımla mı tek mi, yarışma deneyimi. Hepsi seçmelidir; **serbest yazı yoktur**, çocuk ad, telefon yazamaz.
+  “Hiç” diyene düzeyi sorulmaz (`eger`). Evde bilgisayar var mı gibi aileyle ilgili soru bilerek yoktur. Yeni soru sona eklenir, kod değişmez; cevaplamamış herkese sonraki girişinde sorulur.
+- **Pencere** (`js/site.js` `daTanimaSor`): her girişte bir kez, cevaplanmamışlardan sıradaki 3 soru; hangi sayfaya girdiyse orada, tahta dışında. Her cevap hemen kaydedilir. “Şimdi değil” ya da Esc ile kapanır, o girişte bir daha çıkmaz;
+  sonunda “Devam et” kalanları sorar. Girişin damgası `localStorage` `da_tanima`. Canlı ders ekranı üstte kalır.
+- **Profilim**: “Bilişim kartım” cevapları gösterir, değiştirir. Öğretmenin öğrenci görünümünde salt okunur.
+- **Öğretmen** (`uygunluk.html`, menüde Yarışmalar altında): *Yarışmaya göre* yaşı ve sınıfı uyan öğrencileri Güçlü aday (istiyor ve düzeyi en az 2), Uygun olabilir, Önce hazırlık, Şimdilik istemiyor diye ayırır, nedenini öğrencinin kendi cevabıyla yazar;
+  bu alanda cevabı olmayan ayrı durur, uygun değil sayılmaz. *Öğrenciye göre* cevapları ve öne çıkan en çok 4 yarışmayı gösterir. Yalnız bilişim ve robotik yarışmaları (`ugDallar`; katalogda `bil` işareti varsa o, yoksa alana ve ada bakar); yalnız okulların girebildiği (`kk: "okul"`) çıkmaz. Sayfa hiçbir şey kaydetmez ve karar vermez; takım ve davet takvimdedir.
+  Okul sınıfı yazılmamış öğrencide kendi yazdığı sınıf kullanılır ve “kendi yazdı” diye belirtilir; `ogrenciler.okul_sinifi` değişmez.
+- **İzin** (93): öğrenci yalnız kendi cevabını okur, yazar, siler. Personelde şubenin öğretmeni, zümresini ya da kurumunu gören yönetici (`subeyi_gorur_mu`); yalnız şube kurma yetkisi olan cevabı görmez. Tabloya doğrudan erişim yoktur.
+  Aynı sınıfın birden çok dersinde (73) bir kez sorulur, en yeni cevap geçerlidir. Öğrenci silinince cevapları da silinir.
+- **Kişisel veri**: çocuğun beyanı yeni bir veri ve yeni bir amaçtır. 93, yayınlanmamış veli metnine “hangi bilgiler” ve “ne için” satırlarını ekler; yayınlanmış metne dokunmaz (o durumda yeni sürüm gerekir).
+- **Canlıya alma**: 93 → site → veli metni yayını → Modüller'den “Girişte bilişim soruları” açılır. Site önce çıkarsa bozulmaz: pencere ve kart çıkmaz, sayfa güncellemeyi bekler.
+- **Deneme**: `scripts/tanima.sql` (izin, sınır, kardeş şube), `scripts/tanima-ekran.js` (pencere, Profilim, öğretmen sayfası, telefon, modül kapalı, SQL yok).
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3460,6 +3482,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
    panel tarayıcıda açılıp hata olmadığı görülür.
 
 ## 8. Açık işler
+
+- **Girişte bilişim soruları (93, 6.86)**: canlıda, modül kapalı (2026-12-31). Kalan: veli metninin yayını, sonra Fettah'ın ayrı onayıyla modülün açılması; gerçek sınıfta denemek.
 
 - **Konu başına 5 Scratch projesi (92, 6.85.1)**: canlıda. Kalan: gerçek sınıfta bir öğrenciyle bakmak.
 
@@ -3561,6 +3585,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-31** · Öğrenciye her girişte cevaplamadığı bilişim soruları sorulur; öğretmen “Kim hangi yarışmaya uygun” sayfasında adayları nedeniyle görür (Fettah'ın isteği; 6.86, `supabase/93_ogrenci_tanima.sql`, `js/tanima.js`, `js/uygunluk.js`, `js/site.js`, `js/ogrenci.js`). Canlıda, modül kapalı.
 - **2026-12-30** · Veli sayfası (81) ve veliye yarışma daveti (89) veritabanında canlıya alındı (Fettah'ın onayıyla; 6.74, 6.82). Supabase'in geçiş onayı telefona ulaşmadığı için SQL geçiş kaydı olmadan doğrudan çalıştırıldı (`schema_migrations`'ta yok). Canlı kontrol: 181 öğrenci, 22 şube, 44 Drive dosyası öncesiyle aynı; 29 işlevin gövdesi yereldekiyle aynı; girişsiz kapılar yereldekiyle aynı; geri alınan denemede izin, WhatsApp numarası ve tanıtım çalıştı, iz kalmadı. Veli metni taslak; e-posta için Resend ve `davet-eposta` bekliyor.
 - **2026-12-30** · Konudan açılan Scratch'te konu başına en çok 5 proje, konudan bağımsızda sınırsız (Fettah'ın kuralı; 6.85.1, `supabase/92_konu_proje_siniri.sql`, `js/ogrenci.js`). Canlıda.
 - **2026-12-30** · Scratch tam ekran tuşuna basmadan ekrana sığar, öğrencinin projesi 5 saniyede bir kendiliğinden kaydedilir, Dosya menüsü bilgisayara kaydeder (Fettah'ın isteği; 6.85, `js/ogrenci.js`, `js/site.js`, `scratch3/index.html`). Canlıda.
