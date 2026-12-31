@@ -2354,7 +2354,15 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - `boy` ([en az, en çok] kişi) yalnız kuralı bilinen yarışmada vardır; "Takım kur" bunu takım boyuna yazar.
 - **Sayfa** (`yarisma-takvimi.html?g=yaklasan|ay|hepsi`, `?k=<kod>`): yaklaşanlar, ay görünümü, bütün yarışmalar; süzgeçler; tek yarışma sayfası.
   "Takım kur" Yarışmalar'da (6.36) `katalog_kod` bağlı kayıt açar; takımlar aynı sayfada tek seferde kurulur (6.66).
-- **Bildirim**: zilde "Yaklaşan yarışma". `evet`/`sart` olanların son başvurusu, takip edilenlerin bütün günleri `YR_UYARI_GUN` (21) gün kala düşer; gizlenen düşmez.
+- **Tarama yerleri**: düzenleyenlerin sayfaları esastır. Yeni yarışma aramaya robotyarisi.com.tr, trbl.org.tr, yarismarehberi.com ve hubcup.educathub.com.tr listeleriyle başla; listede yazan, düzenleyenin sayfasından doğrulanmadan kataloğa girmez.
+- **Bilişim ve ücret** (2026-12-31, Fettah'ın isteği): `bil: 1` bilişim alanı (kodlama, algoritma, siber güvenlik, yapay zekâ, robotik, dron, bilgisayarla tasarım ve mühendislik).
+  Takvim ilk açılışta yalnız bunları gösterir ("Yalnız bilişim" / "Bütün alanlar" düğmesi); öbür alanlar silinmedi. `ucretli: 1` kayıt, sınav ya da zorunlu set için para ödenir, `bedava: true` ücretsiz,
+  ikisi de yoksa "Ücreti bilinmiyor" (nereye bakıldığı `ucret`'te). Düğmelerdeki sayı, öbür süzgeçler dururken kaç yarışma çıkacağıdır. Adres: `u=ucretli|bedava|yok`, `b=hepsi`.
+- **Kurum koşulu** (2026-12-31, Fettah'ın kuralı: kurum belediyeye bağlı, yalnız MEB okulu, özel okul ya da Deneyap diyen yarışmaya giremez): `kk: "okul"` yalnız okul üzerinden,
+  `kk: "serbest"` okul şartı yok, yoksa kuralda yazmıyor; `kkn` dayanağı. "Öğrenci okulda okuyor olmalı" kuralı kurumu dışlamaz. `okul` olanlar ilk açılışta gizlidir, sayısı yazar, "Göster" ile açılır.
+  Yalnız bilişim satırlarına bakıldı. Öğrencinin sayfasında (6.52) görünmeye devam ederler: öğrenci kendi okulundan girebilir.
+- Takip edilen yarışma alan ve kurum süzgecine takılmaz.
+- **Bildirim**: zilde "Yaklaşan yarışma". Bilişim alanındaki, okullara özel olmayan `evet`/`sart` yarışmaların son başvurusu, takip edilenlerin bütün günleri `YR_UYARI_GUN` (21) gün kala düşer; gizlenen düşmez.
   Günde bir kez hesaplanır (localStorage `da_yr_zil`), takvim açılınca görülmüş sayılır.
 - 52 canlı değilse takvim ve bildirim çalışır; takip, gizleme ve takım düğmeleri çıkmaz. Öğrenci bu sayfayı görmez, ama katalog dosyası herkese açıktır.
 
@@ -3599,6 +3607,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2026-12-31** · Oyun ilerlemesi velinin Drive iznine bağlandı; ayrılandan 1 yıl, izin kaydından 3 yıl sonra silme kapalı olarak kuruldu (Fettah'ın isteği, veli metniyle uyum; 6.77, 6.87, `supabase/94_ilerleme_veli_izni.sql`, `supabase/95_saklama_suresi.sql`, `kurye/kurye.js`, `js/hesap.js`). Canlıda değil.
+- **2026-12-31** · Yarışma takvimi yalnız bilişim yarışmalarıyla açılır, ücretli ve ücretsizler tek düğmeyle süzülür, yalnız okulların girebildikleri gizlenir; zil ve toplantı sayfası da bilişime bakar. 17 yeni bilişim yarışması, ilk açılıştaki kayıtlara düzenleyenin sayfasından iki kez bakıldı, 28 kaydın tarihi, ücreti ya da koşulu düzeltildi (Fettah'ın isteği; 6.37, `js/yarisma-katalog.js`, `js/yarisma-takvim.js`, SQL yok). Canlıda (Fettah'ın onayıyla).
 - **2026-12-31** · Öğrenciye her girişte cevaplamadığı bilişim soruları sorulur; öğretmen “Kim hangi yarışmaya uygun” sayfasında adayları nedeniyle görür (Fettah'ın isteği; 6.86, `supabase/93_ogrenci_tanima.sql`, `js/tanima.js`, `js/uygunluk.js`, `js/site.js`, `js/ogrenci.js`). Canlıda, modül kapalı.
 - **2026-12-30** · Veli sayfası (81) ve veliye yarışma daveti (89) veritabanında canlıya alındı (Fettah'ın onayıyla; 6.74, 6.82). Supabase'in geçiş onayı telefona ulaşmadığı için SQL geçiş kaydı olmadan doğrudan çalıştırıldı (`schema_migrations`'ta yok). Canlı kontrol: 181 öğrenci, 22 şube, 44 Drive dosyası öncesiyle aynı; 29 işlevin gövdesi yereldekiyle aynı; girişsiz kapılar yereldekiyle aynı; geri alınan denemede izin, WhatsApp numarası ve tanıtım çalıştı, iz kalmadı. Veli metni taslak; e-posta için Resend ve `davet-eposta` bekliyor.
 - **2026-12-30** · Konudan açılan Scratch'te konu başına en çok 5 proje, konudan bağımsızda sınırsız (Fettah'ın kuralı; 6.85.1, `supabase/92_konu_proje_siniri.sql`, `js/ogrenci.js`). Canlıda.
