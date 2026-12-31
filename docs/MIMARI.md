@@ -193,6 +193,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/94_ilerleme_veli_izni.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Oyun ilerlemesi de velinin Drive iznine bağlı (6.77): `ilerlemeler.icerik_b64`, `ilerleme_drive_izinli`, `ilerleme_db_yaz`; `ilerleme_yer` ve `ilerleme_yazildi` yenilenir. Drive'daki eski kayıtlara dokunmaz. Kurye ile birlikte çıkar |
 | `supabase/95_veli_izin_kaniti.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Veli onayının kanıtı şifreli Drive'da (6.74): `veli_izinleri.kanit_*`, `kurye_isler` kanıtları da verir, `kurye_kanit_tasindi` adı, IP'yi ve tarayıcıyı siler; `ogt_veli_gecmis` yenilenir, `ogt_veli_kanit` (kuryeden açılır). Evet/hayır cevapları veritabanında kalır |
 | `supabase/96_saklama_suresi.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Saklama süresi (6.87): `ogrenciler.ayrilma` (pasife alınınca tetikleyici yazar), `veli_izin_arsivi` (yalnız RPC), `saklama_listesi`, `saklama_sil` (geliştirici, modül `saklama_silme` açıkken). Modül kapalı gelir, zamanlanmış iş yok |
+| `supabase/97_kagit_portfolyo.sql` | **Yazıldı, canlıda değil.** Çalışma kâğıtları portfolyoda (6.88): `ogr_etkinlik_portfolyo(token)` (anon ve oturum açan), `ogt_ogrenci_etkinlik_portfolyo(ogrenci)` (`ogrenciyi_gorur_mu`), iç işlev `etkinlik_portfolyo` (kapalı). Yalnız okur; tablo, yetki kuralı ve kayıt değişmez |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -225,6 +226,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/saha-motor.js`, `js/saha.js`, `css/saha.css` | Görev Sahası (`gorev-sahasi.html`): robot, saha ve puan motoru `daSaha` (ekransız, Node'da da çalışır); ekran, bloklar, maç, düzen (6.56) |
 | `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, `css/orman.css` | Yağmur Ormanı (`yagmur-ormani.html`): dört rollü saha motoru `daOrman`, Python benzeri dil `daOrmanDil` (ikisi de Node'da çalışır); ekran ve bloklar; başvuru ve hazırlık rehberi (6.59) |
 | `js/tuval-motor.js`, `js/tuval-proje.js`, `js/tuval.js`, `css/tuval.css` | Kod Tuvali (`kod-tuvali.html`): sanal parçalar ve aynı anda çalışan programlar `daTuval`, blok kaydından ağaca çeviri ve 12 proje `daTuvalProje` (ikisi de Node'da çalışır); ekran ve bloklar (6.62) |
+| `kaynak/etkinlik/algoritma_tahta.py`, `js/etkinlik/algoritma-tahta.json`, `js/sunum-ders.js`, `css/sunum-ders.css` | Panelden eklenen derslerde zengin tahta sunumu (6.88): sayfaların içeriği, derlemenin çıktısı, ders sayfasında açılışı ve döngü denemesi (`daDonguYol`, `daDonguEn` Node'da da çalışır) |
+| `js/etkinlik-ciz.js`, `js/kagit-portfolyo.js`, `css/kagit-portfolyo.css` | Kâğıdın üstündeki işin çizimi `DA_KAGIT` (kâğıt sayfası ve küçük resim aynı kodu kullanır); portfolyodaki “Çalışma kâğıtlarım” bölümü (6.88) |
 | `js/hafta-konu.js`, `js/hafta-dizin.js`, `js/tuval-hafta.js` | Haftanın görevi (6.64): öğrencinin bu haftaki konusu `daHaftaKonum()` (oyunların ortak parçası), derslerin haftalık başlıkları `DA_HAFTA` (`kaynak/hafta_dizin.py` üretir), Kod Tuvali görevleri ve hafta tablosu `daTuvalHafta` |
 | `js/ekran-motor.js`, `js/ekran.js`, `css/ekran.css` | Bilgisayarda yapılan etkinlikler (`ekran.html`, 6.61): 16 görev türünün denetimi `EkranMotor` (ekransız, Node'da da çalışır); çizim, dokunma, sürükleme, kayıt |
 | `kaynak/etkinlik/atolye.py`, `atolye_mufredat.py`, `atolye_uret.py`, `atolye_sablon.sql`, `dizin.py` | İşlem ve Algoritma Atölyesi'nin etkinlikleri, 32 oturumun metni ve üretici: `js/etkinlik/atolye.json`, `js/etkinlik-dizin.js`, `assets/etkinlik/simge.webp`, `supabase/68_…sql` |
@@ -2424,6 +2427,7 @@ Fettah'ın isteği (2026-12-24): öğrenci profilinde yalnız ad soyad, sınıf 
 - **Sınır:** doğru cevaplar `js/etkinlik/algoritma.json` içinde, yani herkese açık; puan öğrencinin tarayıcısında hesaplanır. Not vermek için değil, kendini denemek içindir.
 - **Üretim:** kâğıt tanımı `kaynak/etkinlik/algoritma.py`, kendi kâğıtlarımız `ek_kagitlar.html`; `cd kaynak/etkinlik && python3 uret.py <kitapçık.pdf>`. Kitapçık depoda durmaz. Konu metinleri `mufredat.py`, `python3 uret_sql.py` 54'ü yazar (şablon `54_sablon.sql`).
 - Kitapçıktaki eksikler: 5-3'te 10 adım gerekir, 7 kutu vardı (3 eklendi); 6-2'de 13 gerekir, 12 vardı (2 eklendi); 6-1 ve 6-2'de kart yetmez ("Çoğalt"). 23-2'deki ek soru BATI değil BAPĞ verir, denetlenmez. Şifre kâğıtları 29 harfli alfabeyle: +3'te A→Ç.
+- **Anında kontrol, boş baskı, portfolyo, zengin tahta (2026-12-31):** 6.88.
 - Deneme (2026-12-25): yerel Postgres 16'da 54 iki kez, 24 izin ve sınır denetimi. Ekranda sahte veriyle 1366 ve 360 px: 67 kâğıdın hepsi doğru cevapla açıldı; kesme, sürükleme, çizim, eşleştirme, yazı, boya, silgi, teslim, öğretmen notu, baskı. Gerçek hesapla denenmedi.
 
 ### 6.43 Üç seviyeli robotik müfredat taslağı (`robotik-yeni*.html`, 2026-12-23)
@@ -3507,6 +3511,20 @@ Fettah'ın kararı (veli metni, 4B): öğrenci kurstan ayrıldıktan 1 yıl sonr
 - **Silme** (`saklama_sil`): yalnız modül `saklama_silme` açıkken, geliştiricinin onayıyla. Öğrencinin izin kayıtları önce `veli_izin_arsivi`'ne alınır (silinme günüyle), sonra öğrenci silinir (bağlı her şey gider; başkasına yazdığı mesajlar `on delete set null` ile kalır). Geçerli (son) izin hiç silinmez. Arşiv 3 yıl sonra silinir.
 - **Açık**: zamanlanmış iş yok; Fettah isterse aylık bir çalıştırma eklenir. Deneme: `scripts/saklama.sql`.
 
+### 6.88 İşlem ve Algoritma: zengin tahta sunumu, anında kontrol, boş baskı, portfolyoda kâğıtlar (97, `js/sunum-ders.js`, `js/kagit-portfolyo.js`, 2026-12-31)
+
+Fettah'ın isteği (Oturum 13): tahta Tasarım Odaklı Düşünme'deki gibi görünsün ve çalışsın, kâğıt cevabı anında kontrol etsin, öğretmen kâğıdı basabilsin, öğrencinin çizdiği ve yerleştirdiği her şey portfolyosu olsun. **Yazıldı, canlıda değil.**
+
+- **Tahta.** İşlem ve Algoritma panelden eklenen bir ders: sayfası `ders.html`, metni veritabanında. `kaynak/etkinlik/algoritma_tahta.py` içinde oturum numarasıyla sunum yazılırsa (`S = {13: [...]}`) derleme onu `build.py` `slide_html` ile çizer, `js/etkinlik/algoritma-tahta.json`'a koyar; `ders.html?k=…&tahta=1` düz yazı yerine bunu açar. Süre, kura, kalem, tam ekran, yazdır ve canlı ders öbür tahtalarla aynı koddan gelir (`initBoard`, `initTools`). Sunumu olmayan oturum eskisi gibi açılır.
+- **Yeni sayfa türleri:** `adim` (basınca açılan basamaklar), `dene` (robot: `[ ]` içi ve sayı değişir, robot yolu adım adım gider), `soru` (cevabı gizli). Oklar `▲▼◀▶` yazılır; `okla()` hepsini aynı çizimle basar, çünkü tablet ◀ ▶'yi emoji yapar..
+- **Öğrenci sayfası.** “Konuyu öğren” kutusu aynı sunumu evde açar (öğretmen araçları görünmez).
+- **Anında kontrol** (`js/etkinlik.js` `anlikBak`; kâğıt tanımında `an`). Bölüm dolunca ✓ ya da ✗ ve ipucu çıkar, alttaki şerit kaç yerin doğru olduğunu söyler; şerit ekranda kalır. İpucu doğru cevabı söylemez. Şimdi yalnız 13-1'de açık; başka kâğıda `an` yazılınca açılır.
+- **Yazdırma.** Öğretmenin konu sayfasında her kâğıdın yanında “Boş kâğıdı yazdır” (`etkinlik.html?…&yazdir=1`): öğrenci işi ve ✓ ✗ olmadan, tek sayfa. Öğrencinin doldurduğu kâğıt da yazdırılır.
+- **Kayıt ve portfolyo.** Kayıt yeri değişmedi: `etkinlik_kagitlari` (54), her değişiklikten 3,5 saniye sonra. 97 yalnız okutur. Öğrenci Portfolyo Galerim'de “Çalışma kâğıtlarım” altında küçük resmini, tarihini, kaç doğrusu olduğunu ve öğretmen notunu görür; öğretmen öğrencinin portfolyosunda aynısını görür (`ogrenciyi_gorur_mu`). Kâğıdı hiç açmayan öğrencide bölüm görünmez; 97 yoksa da görünmez, sayfa bozulmaz.
+- **Veli metni.** Yayında olmayan metnin (1. sürüm) “Hangi bilgiler tutulur?” bölümünde çalışma kâğıdına çizilen, yazılan ve yerleştirilenler geçmiyor; yayından önce eklenmeli.
+- **Sınır.** Robot denemesi canlı derste öğrencinin ekranına yansımaz, yalnız sayfa yansır. Video yok.
+- **Deneme:** `scripts/kagit-portfolyo.sql` (yetki, başka öğrencinin kâğıdı, boş durum), `scripts/oturum13-ekran.js` (tahta, telefon, kâğıt, baskı, portfolyo); ikisi de her PR'da çalışır.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3534,6 +3552,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
+- **İşlem ve Algoritma Oturum 13 (97, 6.88)**: yazıldı, canlıda değil; site ve SQL 97 Fettah'ın onayını bekler. Kalan: gerçek sınıfta ve akıllı tahtada bakmak; veli metnine çalışma kâğıtlarını eklemek; istenirse öbür oturumlara aynı sunumu ve anında kontrolü yazmak.
 - **KVKK uyumu (94, 95, 96; 6.74, 6.77, 6.87)**: 94, 95, 96, kurye ve site canlıda (2026-12-31). SQL `execute_sql` ile uygulandı, `schema_migrations`'a yazılmadı. Kalan: silme modülünü açmak ayrıca onay ister.
 - **Oturum 14'ün yeni anlatımı (6.9.2)**: canlıda (2026-12-31). Kalan: gerçek sınıfta bakmak; hazır örnek dosya (`hafta14_araba_yarisi.sb2`, veritabanında) eski sürüm; aynı kusurlar öbür oturumlarda duruyor.
 
@@ -3639,10 +3658,11 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-31** · İşlem ve Algoritma Oturum 13: konuyu anlatan 12 sayfalık tahta sunumu (süre, kura, kalem, robot denemesi), cevabı anında kontrol eden kâğıt, öğretmene boş kâğıt baskısı, çalışma kâğıtları portfolyoda (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `js/sunum-ders.js`, `js/etkinlik.js`, `js/kagit-portfolyo.js`, `supabase/97_kagit_portfolyo.sql`). Canlıda değil.
 - **2026-12-31** · Veli onayının kanıtı (ad, IP, tarayıcı) Supabase'de kalmaz, şifreli Drive'da durur (Fettah'ın kararı; 6.74, `supabase/95_veli_izin_kaniti.sql`, `kurye/kurye.js`, `js/veli.js`). Canlıda (2026-12-31).
 - **2026-12-31** · Oyun ilerlemesi velinin Drive iznine bağlandı; ayrılandan 1 yıl, izin kaydından 3 yıl sonra silme kapalı olarak kuruldu (Fettah'ın isteği, veli metniyle uyum; 6.77, 6.87, `supabase/94_ilerleme_veli_izni.sql`, `supabase/96_saklama_suresi.sql`, `kurye/kurye.js`, `js/hesap.js`). Canlıda (2026-12-31).
 - **2026-12-31** · Oturum 14 (Proje Çalışması I) baştan yazıldı: değişken ve sahne betikleri önce, yeni bloğun yanında “Yeni kod bloğu”, her kartta “Dene”, projenin amacı; ayının 2. kostümü ve düzgün dekorlar (Fettah'ın isteği; 6.9.2, `kaynak/robotik_ornekler_data.py`, `kaynak/build.py`, `css/site.css`, `js/site.js`). SQL yok. Canlıda.
-- **2026-12-31** · Derslerim'deki ders planı haftanın konusunu takvimden saymak yerine şubenin gerçek konusundan gösterir; alttaki "Bu konunun işleri" de o konuyla açılır (Fettah'ın bildirdiği hata: Oturum 14 yerine 12; 6.11, `js/plan.js`; SQL yok). Canlıda değil.
+- **2026-12-31** · Derslerim'deki ders planı haftanın konusunu takvimden saymak yerine şubenin gerçek konusundan gösterir; alttaki "Bu konunun işleri" de o konuyla açılır (Fettah'ın bildirdiği hata: Oturum 14 yerine 12; 6.11, `js/plan.js`; SQL yok). Canlıda.
 - **2026-12-31** · Yarışma takvimi yalnız bilişim yarışmalarıyla açılır, ücretli ve ücretsizler tek düğmeyle süzülür, yalnız okulların girebildikleri gizlenir; zil ve toplantı sayfası da bilişime bakar. 17 yeni bilişim yarışması, ilk açılıştaki kayıtlara düzenleyenin sayfasından iki kez bakıldı, 28 kaydın tarihi, ücreti ya da koşulu düzeltildi (Fettah'ın isteği; 6.37, `js/yarisma-katalog.js`, `js/yarisma-takvim.js`, SQL yok). Canlıda (Fettah'ın onayıyla).
 - **2026-12-31** · Öğrenciye her girişte cevaplamadığı bilişim soruları sorulur; öğretmen “Kim hangi yarışmaya uygun” sayfasında adayları nedeniyle görür (Fettah'ın isteği; 6.86, `supabase/93_ogrenci_tanima.sql`, `js/tanima.js`, `js/uygunluk.js`, `js/site.js`, `js/ogrenci.js`). Canlıda, modül kapalı.
 - **2026-12-30** · Veli sayfası (81) ve veliye yarışma daveti (89) veritabanında canlıya alındı (Fettah'ın onayıyla; 6.74, 6.82). Supabase'in geçiş onayı telefona ulaşmadığı için SQL geçiş kaydı olmadan doğrudan çalıştırıldı (`schema_migrations`'ta yok). Canlı kontrol: 181 öğrenci, 22 şube, 44 Drive dosyası öncesiyle aynı; 29 işlevin gövdesi yereldekiyle aynı; girişsiz kapılar yereldekiyle aynı; geri alınan denemede izin, WhatsApp numarası ve tanıtım çalıştı, iz kalmadı. Veli metni taslak; e-posta için Resend ve `davet-eposta` bekliyor.

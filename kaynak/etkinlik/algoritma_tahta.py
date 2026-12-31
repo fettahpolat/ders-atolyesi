@@ -8,8 +8,8 @@ YON = {'▲': ('u', 'yukarı'), '▼': ('d', 'aşağı'), '◀': ('l', 'sola'), 
 MAVI, YES, TUR, KOY, GRI = '#2b6fab', '#16a34a', '#d9480f', '#111', '#7d746a'
 
 def okla(h):
-    """Etiketlerin içine dokunmadan metindeki okları çizime çevirir; “3 x [ … ]” satır sonunda bölünmez."""
-    h = re.sub(r'(\d+ x \[[^\]<]*\])', r'<span class="okc-k">\1</span>', h)
+    """Etiketlerin içine dokunmadan metindeki okları çizime çevirir; “3 x [ … ]” ve art arda oklar satır sonunda bölünmez."""
+    h = re.sub(r'(\d+ x \[[^\]<]*\]|[▲▼◀▶](?: [▲▼◀▶])+)', r'<span class="okc-k">\1</span>', h)
     def tek(m): return ''.join('<i class="okc %s" role="img" aria-label="%s"></i>' % YON[c] for c in m.group(0) if c in YON)
     return ''.join(p if p.startswith('<') else re.sub(r'[▲▼◀▶]', tek, p) for p in re.split(r'(<[^>]+>)', h))
 
@@ -63,7 +63,7 @@ def cocuk(x, kol, zip_=0, r=KOY):
             + ''.join(cz(x, 98 + y, x + a, 98 + b + y, r, 6) for a, b in kol) + cz(x, 138 + y, x - 20, 180 + y, r, 6) + cz(x, 138 + y, x + 20, 180 + y, r, 6))
 OYUN = svg(520, 260, 'Zıplayan ve el çırpan çocuk, döngü oku ve 3 kez yazısı',
     cocuk(120, [(-34, -30), (34, -30)], 26), cz(88, 198, 152, 198, GRI, 4, 'stroke-dasharray="8 8"'), yz('zıpla', 120, 236, 24, MAVI),
-    cocuk(290, [(30, 16), (-30, 16)]), cz(320, 114, 294, 122, KOY, 6), cz(260, 114, 286, 122, KOY, 6), ''.join(cz(290 + a, 122 + b, 290 + 1.7 * a, 122 + 1.7 * b, TUR, 4) for a, b in ((-11, -13), (11, -13))), yz('el çırp', 290, 236, 24, MAVI),
+    cocuk(290, [(30, 16), (-30, 16)]), cz(320, 114, 294, 122, KOY, 6), cz(260, 114, 286, 122, KOY, 6), yz('el çırp', 290, 236, 24, MAVI),
     cz(172, 120, 226, 120, GRI, 6), '<path d="M 244 120 L 224 109 L 224 131 Z" fill="%s"/>' % GRI,
     '<path d="M 392 150 A 46 46 0 1 1 446 158" fill="none" stroke="%s" stroke-width="8" stroke-linecap="round"/>' % TUR, '<path d="M 430 176 L 454 164 L 434 144 Z" fill="%s"/>' % TUR,
     yz('3', 420, 134, 46, TUR), yz('kez', 420, 236, 24, TUR))
