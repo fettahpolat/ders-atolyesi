@@ -3,7 +3,10 @@
    Sayfa sıralar ve nedenini yazar; seçimi öğretmen yapar. Hiçbir şey kaydetmez. */
 
 /* Yarışmanın dalları: yalnız bilişim ve robotik. Boş dönerse yarışma bu sayfada çıkmaz */
+var UG_BIL = null;
 function ugDallar(y) {
+  if (UG_BIL == null) UG_BIL = YR_KATALOG.some(function (x) { return x.bil; });
+  if (UG_BIL && !y.bil) return []; // katalogdaki bilişim işareti (6.37); henüz yoksa alana ve ada bakılır
   var t = (y.ad + ' ' + (y.kategori || '')).toLocaleLowerCase('tr'), l = [];
   function ek(d) { if (l.indexOf(d) < 0) l.push(d); }
   if (y.alan === 'Robotik' || y.alan === 'Drone / İHA') ek('robot');
@@ -17,9 +20,9 @@ function ugDallar(y) {
     if (/tinkercad|3 ?b(oyutlu)? /.test(t)) ek('tasarim');
     if (/kodlama|yazılım|scratch|uygulama geliştir|mobil uygulama|app\b|technovation|coolest|space apps|robot/.test(t)) ek('kod');
     if (/yapay zek/.test(t)) ek('yz');
-    if (l.length || y.bilisim || /teknoloji|teknofest|steam|stem|makeathon|inovasyon|arge/.test(t)) ek('proje');
+    if (l.length || y.bil || /teknoloji|teknofest|steam|stem|makeathon|inovasyon|arge/.test(t)) ek('proje');
   }
-  if (!l.length && y.bilisim) ek('proje');
+  if (!l.length && y.bil) ek('proje');
   return l;
 }
 var UG_DAL = { robot: 'Robotik', kod: 'Kodlama', oyun: 'Oyun tasarımı', yz: 'Yapay zekâ', siber: 'Siber güvenlik', tasarim: '3 boyutlu tasarım', proje: 'Proje' };
@@ -84,7 +87,7 @@ function initUygunluk() {
       C = a[0].data; var giz = {}; ((a[1] && a[1].data) || []).forEach(function (x) { if (x.karar === 'gizle') giz[x.kod] = 1; });
       T.ogr.forEach(function (o) { o.v = C && C[o.id] || null; o.beyan = !o.okul_sinifi && o.v && o.v.sinif ? +o.v.sinif[0] : 0; });
       Y = YR_KATALOG.filter(function (y) {
-        if (y.uygun === 'kapali' || giz[y.kod]) return false;
+        if (y.uygun === 'kapali' || y.kk === 'okul' || giz[y.kod]) return false; // kk okul: yalnız okullar girebiliyor (6.37)
         y._d = yrDurum(y, BUGUN); if (!DURUM[y._d.k] || !ugDallar(y).length) return false;
         y._say = T.ogr.filter(function (o) { var u = yas(y, o); return u.k !== 'hayir'; }).length;
         return y._say > 0;
@@ -140,7 +143,7 @@ function initUygunluk() {
     L.sort(function (a, b) { return b.r.puan - a.r.puan || T.ad(a.o).localeCompare(T.ad(b.o), 'tr'); });
     var bos = L.filter(function (x) { return x.r.grup === 'cevapsiz'; });
     return '<section class="pkart"><label class="ugn-sec">Yarışma<select id="ugn-k">' + (acik.length ? '<optgroup label="Başvurusu açık">' + op(acik) + '</optgroup>' : '') + (son.length ? '<optgroup label="Daha sonra">' + op(son) + '</optgroup>' : '') + '</select></label>' +
-      '<p class="ugn-bilgi">' + ugDallar(y).map(function (d) { return '<span class="rozet">' + UG_DAL[d] + '</span>'; }).join(' ') + ' <span>' + hx(DURUM[y._d.k] + (y._d.son ? ', ' + gunYaz(y) : '') + (y.boy ? ' · ' + (y.boy[1] === 1 ? 'tek kişi' : y.boy[0] + '-' + y.boy[1] + ' kişilik takım') : '')) + '</span></p>' +
+      '<p class="ugn-bilgi">' + ugDallar(y).map(function (d) { return '<span class="rozet">' + UG_DAL[d] + '</span>'; }).join(' ') + (y.ucretli ? ' <span class="rozet bek">Ücretli</span>' : y.bedava ? ' <span class="rozet ok">Ücretsiz</span>' : '') + ' <span>' + hx(DURUM[y._d.k] + (y._d.son ? ', ' + gunYaz(y) : '') + (y.boy ? ' · ' + (y.boy[1] === 1 ? 'tek kişi' : y.boy[0] + '-' + y.boy[1] + ' kişilik takım') : '')) + '</span></p>' +
       '<div class="ad-duzen"><a class="btn primary" href="yarisma-takvimi.html?k=' + y.kod + '">Takvimde aç, takım kur ya da davet et</a></div></section>' +
       GRUP.map(function (g) {
         var l = L.filter(function (x) { return x.r.grup === g[0]; }); if (!l.length) return '';

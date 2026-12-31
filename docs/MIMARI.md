@@ -3448,7 +3448,7 @@ Fettah'ın isteği: “Öğrenci sisteme her girildiğinde cevaplamadığı soru
   sonunda “Devam et” kalanları sorar. Girişin damgası `localStorage` `da_tanima`. Canlı ders ekranı üstte kalır.
 - **Profilim**: “Bilişim kartım” cevapları gösterir, değiştirir. Öğretmenin öğrenci görünümünde salt okunur.
 - **Öğretmen** (`uygunluk.html`, menüde Yarışmalar altında): *Yarışmaya göre* yaşı ve sınıfı uyan öğrencileri Güçlü aday (istiyor ve düzeyi en az 2), Uygun olabilir, Önce hazırlık, Şimdilik istemiyor diye ayırır, nedenini öğrencinin kendi cevabıyla yazar;
-  bu alanda cevabı olmayan ayrı durur, uygun değil sayılmaz. *Öğrenciye göre* cevapları ve öne çıkan en çok 4 yarışmayı gösterir. Yalnız bilişim ve robotik yarışmaları (`ugDallar`). Sayfa hiçbir şey kaydetmez ve karar vermez; takım ve davet takvimdedir.
+  bu alanda cevabı olmayan ayrı durur, uygun değil sayılmaz. *Öğrenciye göre* cevapları ve öne çıkan en çok 4 yarışmayı gösterir. Yalnız bilişim ve robotik yarışmaları (`ugDallar`; katalogda `bil` işareti varsa o, yoksa alana ve ada bakar); yalnız okulların girebildiği (`kk: "okul"`) çıkmaz. Sayfa hiçbir şey kaydetmez ve karar vermez; takım ve davet takvimdedir.
   Okul sınıfı yazılmamış öğrencide kendi yazdığı sınıf kullanılır ve “kendi yazdı” diye belirtilir; `ogrenciler.okul_sinifi` değişmez.
 - **İzin** (93): öğrenci yalnız kendi cevabını okur, yazar, siler. Personelde şubenin öğretmeni, zümresini ya da kurumunu gören yönetici (`subeyi_gorur_mu`); yalnız şube kurma yetkisi olan cevabı görmez. Tabloya doğrudan erişim yoktur.
   Aynı sınıfın birden çok dersinde (73) bir kez sorulur, en yeni cevap geçerlidir. Öğrenci silinince cevapları da silinir.
