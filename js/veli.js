@@ -25,7 +25,7 @@ function initVeli() {
     kok.innerHTML = kutu((taslak ? '' : '<button class="hlink vl-cik" type="button" data-a="cik">Çıkış</button>') +
         '<h1>' + hx(F.ogrenci) + '</h1><p class="note">' + hx(F.sube) + '</p>' +
         (TAMAM ? '<p class="hmsg" role="status" tabindex="-1" id="vl-tamam"><b>Kaydedildi.</b> Teşekkür ederiz. Kararınızı aynı kodla istediğiniz zaman değiştirebilirsiniz.</p>' : '') +
-        (son ? '<p class="note">Son kaydınız: ' + tarih(son.zaman) + ', ' + hx(son.ad) + (son.surum !== F.surum ? '. <b>Metin o günden sonra yenilendi; lütfen yeniden okuyup onaylayın.</b>' : '') + '</p>' : '')) +
+        (son ? '<p class="note">Son kaydınız: ' + tarih(son.zaman) + (son.ad ? ', ' + hx(son.ad) : '') + (son.surum !== F.surum ? '. <b>Metin o günden sonra yenilendi; lütfen yeniden okuyup onaylayın.</b>' : '') + '</p>' : '')) +
       kutu('<h2>1. Bilgilendirme</h2><p class="note">Bu bölüm bilgi içindir, onay gerekmez.</p><dl class="vl-metin"><dt>Bilgilerden sorumlu (veri sorumlusu)</dt><dd>' + hx(m.sorumlu) + '</dd>' +
         m.bolumler.map(function (b) { return '<dt>' + hx(b.b) + '</dt><dd>' + hx(b.p) + '</dd>'; }).join('') + '</dl>') +
       '<form id="vl-form">' + kutu('<h2>2. İzinleriniz</h2><p class="note">Her soruya ayrı yanıt verin. Hayır demeniz çocuğunuzun derse katılmasını etkilemez.</p>' +
@@ -35,7 +35,7 @@ function initVeli() {
               return '<label><input type="radio" name="iz-' + hx(z.kod) + '" value="' + x[0] + '" required' + (z.kod in eski && eski[z.kod] === (x[0] === '1') ? ' checked' : '') + '> ' + x[1] + '</label>';
             }).join('') + '</div></fieldset>';
         }).join('')) +
-      kutu('<h2>3. Siz kimsiniz?</h2><div class="hform vl-dar"><label>Adınız soyadınız<input id="vl-ad" autocomplete="name" minlength="3" maxlength="80" required value="' + hx(son ? son.ad : '') + '"></label>' +
+      kutu('<h2>3. Siz kimsiniz?</h2><div class="hform vl-dar"><label>Adınız soyadınız<input id="vl-ad" autocomplete="name" minlength="3" maxlength="80" required value="' + hx(son && son.ad || '') + '"></label>' +
         '<label>Yakınlığınız<select id="vl-yakin" required><option value="">Seçin…</option>' + YAKIN.map(function (y) { return '<option value="' + y[0] + '"' + (son && son.yakinlik === y[0] ? ' selected' : '') + '>' + y[1] + '</option>'; }).join('') + '</select></label>' +
         (taslak ? '' : '<button class="btn primary" type="submit">Kaydet</button>') + '</div>' + (HATA ? '<p class="hmsg hata" role="alert">' + hx(HATA) + '</p>' : '')) + '</form>';
   }

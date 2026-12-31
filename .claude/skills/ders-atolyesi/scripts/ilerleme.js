@@ -4,7 +4,9 @@ const KOK=path.resolve(__dirname,'../../../..'),U=n=>'00000000-0000-4000-8000-00
 module.exports=async({ac,git,t,tas,foto,sql})=>{
   let kotu=0;const T=(a,k,e)=>{console.log((k?'  ✓ ':'  ✗ ')+a+(k?'':' → '+JSON.stringify(e)));if(!k)kotu++};
   const site='http://localhost:'+(process.env.PORT||8175),q=async s=>{const [e,o]=await sql(s);if(e)throw new Error(e);return o};
-  await q('delete from ilerlemeler; delete from dosya_cop; update dosya_ayar set kurye_ozet=null, acik=false where tek');
+  await q('delete from ilerlemeler; delete from dosya_cop; delete from veli_izinleri; update dosya_ayar set kurye_ozet=null, acik=false where tek');
+  const izin=(j,e)=>q(`insert into veli_izinleri(ogrenci_id,surum,ad,yakinlik,izinler) select v_ogr,1,'Deneme Veli','anne','{"drive":${e}}' from ilerleme_kim('${j}')`);
+  await izin('jeton1',true); // 94: Drive'a yalnız velisi izin veren öğrencinin ilerlemesi gider
   const mf=new Miniflare({modules:true,script:fs.readFileSync(KOK+'/kurye/kurye.js','utf8'),compatibilityDate:'2026-06-01',kvNamespaces:['DEPO'],bindings:{SUPABASE_URL:'https://x.supabase.co',SUPABASE_ANAHTAR:'k',SITELER:site,GOOGLE_KIMLIK:'g',GOOGLE_GIZLI:'s',KURULUM_SIFRESI:'cok-uzun-sifre-1'},outboundService:dis});
   const depo=await mf.getKVNamespace('DEPO');await depo.put('gizli','deneme');await depo.put('yenileme','x');const kurye=(await mf.ready).origin;
   const jwt=n=>'Bearer x.'+Buffer.from(JSON.stringify({sub:U(n)})).toString('base64url')+'.y';
@@ -25,6 +27,14 @@ module.exports=async({ac,git,t,tas,foto,sql})=>{
   G.kirp=true;r=await f('PUT','tuval',O1,3,'bozuk');G.kirp=false;T('eksik kopya kabul edilmez',r.s===502&&/^b[12]$/.test((await f('GET','tuval',O1)).t),r);
   T('çok büyük kayıt',(await f('PUT','tuval',O1,3,'x'.repeat(4000001))).s===413);
   T('parolasız işlev',(await sql("set role anon; select ilerleme_yazildi('x','jeton1','tuval',3,gen_random_uuid(),'aaaaaaaaaaaa','i',5)"))[0]!=='');T('tablo kapalı',(await sql('set role anon; select * from ilerlemeler'))[0]!=='');
+  // 94: velisi Drive'a izin vermeyen öğrenci veritabanında
+  const dn=dosya().length,yer=()=>q("select (drive_id is null)::text||'/'||(icerik_b64 is null)::text from ilerlemeler where oyun='orman' and ogrenci_id=(select v_ogr from ilerleme_kim('jeton2'))");
+  r=await f('PUT','orman',O2,0,'{"b":"veritabanı"}');T('izinsiz: veritabanına yazılır, Drive\'a gitmez',r.s===200&&JSON.parse(r.t).surum===1&&dosya().length===dn&&await yer()==='true/false',[r,dosya().length,await yer()]);
+  r=await f('GET','orman',O2);T('izinsiz: geri okunur',r.t==='{"b":"veritabanı"}'&&r.n===1,r);
+  await izin('jeton2',true);r=await f('PUT','orman',O2,1,'{"b":2}');T('izin gelince sonraki kayıt Drive\'a',r.s===200&&dosya().length===dn+1&&await yer()==='false/true'&&(await f('GET','orman',O2)).t==='{"b":2}',[r,await yer()]);
+  await izin('jeton2',false);r=await f('PUT','orman',O2,2,'{"b":3}');T('izin geri alınınca veritabanına, Drive\'daki çöpe',r.s===200&&await yer()==='true/false'&&await q('select count(*) from dosya_cop')==='1'&&(await f('GET','orman',O2)).t==='{"b":3}',[r,await yer()]);
+  T('izinsiz: eski sürüm üstüne yazamaz',(await f('PUT','orman',O2,2,'x')).s===409);
+  await q("delete from ilerlemeler where oyun='orman'");T('veritabanındaki kayıt silinince çöpe bir şey yazılmaz',await q('select count(*) from dosya_cop')==='1');await q('delete from dosya_cop');
   await q('delete from ilerlemeler');T('kayıt silinince çöpe yazılır',await q('select count(*) from dosya_cop')==='1');await q('delete from dosya_cop');
   // ekran
   const kur=async(p)=>{await p.context().route(/js\/ayarlar\.js/,x=>x.fulfill({contentType:'text/javascript',body:fs.readFileSync(KOK+'/js/ayarlar.js','utf8').replace(/"kurye": "[^"]*"/,'"kurye": "'+kurye+'"')}));return p};
