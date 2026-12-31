@@ -58,7 +58,7 @@ GIRIS_BETIK = ("<script>(function(){if(window.DA_YEREL)return;try{for(var i=0;i<
 # Karanlık mod (6.81): sunum, oyun, düzenleyici ve basılan etkinlik sayfaları aydınlık kalır
 KOYU_SAYFA = {"index", "panel", "profil", "sinif", "subeler", "mesajlar", "ekip", "odevler", "sinav", "rapor", "takip", "talepler", "isler", "toplanti", "zumre-takibi",
               "ogretmen", "ogretmenler", "ogrenciler", "giris", "ders", "dersplan", "program", "mufredat", "portfolyo", "veli", "istek", "lisanslar", "egitimler", "okuldan",
-              "yarismalar", "yarismalarim", "yarisma-takvimi", "yarisma-tanitim", "takimlar", "defter"}
+              "yarismalar", "yarismalarim", "yarisma-takvimi", "yarisma-tanitim", "takimlar", "uygunluk", "defter"}
 KOYU_CSS = ("css/site.css", "css/ek.css", "css/canli.css", "css/ders-zili.css", "css/kalem.css")
 
 def koyu_mod(ad, icerik, css):
@@ -1996,6 +1996,10 @@ def build_yarismalarim():
     """Öğrencinin yarışmaları: yaşına ve sınıfına uyanlar, katılma isteği (js/yarismalarim.js, SQL 61, 6.52)."""
     return _hesap_sayfa("Yarışmalar", [("Yarışmalar", None)], "yc", "yarismalarim.js", "initYarismalarim", ek_js='<script src="js/yarisma-katalog.js"></script><script src="js/yarisma-cocuk.js"></script>')
 
+def build_uygunluk():
+    """Kim hangi yarışmaya uygun: öğrencinin girişteki cevapları, yaşı ve sınıfı (js/uygunluk.js, SQL 93, 6.86)."""
+    return _hesap_sayfa("Kim hangi yarışmaya uygun", [("Panel", "panel.html"), ("Kim hangi yarışmaya uygun", None)], "ugn", "uygunluk.js", "initUygunluk", ek_js='<script src="js/yarisma.js"></script><script src="js/yarisma-katalog.js"></script><script src="js/tanima.js"></script>')
+
 def build_program():
     """Ders programı: gün, kurum, saat, şube; yönetimde ekibin programı (js/program.js, SQL 56, 6.41)."""
     return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram", not_html='<div id="dpr-zil"></div><div id="dpr-son"></div>')
@@ -3109,6 +3113,7 @@ def main():
     files["takimlar.html"] = build_takimlar()
     files["yarismalarim.html"] = build_yarismalarim()
     files["yarisma-takvimi.html"] = build_yarisma_takvimi()
+    files["uygunluk.html"] = build_uygunluk()
     files["egitimler.html"] = build_egitimler()
     files["dersplan.html"] = build_dersplan()
     files["program.html"] = build_program()
@@ -3136,11 +3141,11 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         if yol == "js/site.js":  # kalem, canli ders ve ders zili dosyalarini site.js kendi ?v= ekiyle yukler (6.4.2, 6.47, 6.65)
-            for ek in ("js/kalem.js", "css/kalem.css", "js/canli.js", "css/canli.css", "js/ders-zili.js", "css/ders-zili.css", "js/dosya.js"):
+            for ek in ("js/kalem.js", "css/kalem.css", "js/canli.js", "css/canli.css", "js/ders-zili.js", "css/ders-zili.css", "js/dosya.js", "js/tanima.js"):
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["js/konu-is.js", "js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["js/konu-is.js", "js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "js/tanima.js", "js/uygunluk.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     def oku(yol):
         with open(os.path.join(kok, yol), encoding="utf-8") as f: return f.read()
     ortak = [oku(y) for y in KOYU_CSS]
