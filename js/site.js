@@ -138,7 +138,7 @@ function initBoard() {
     if (!isNaN(n) && n - 1 !== i) show(n - 1);
   });
   document.querySelector('.stage').addEventListener('click', function (e) {
-    if (e.target.closest('a,button,video,.pentools')) return;
+    if (e.target.closest('a,button,video,.pentools,[data-dokun]')) return;
     if (document.body.classList.contains('drawing')) return;
     show(e.clientX > window.innerWidth / 2 ? i + 1 : i - 1);
   });
@@ -2651,7 +2651,7 @@ function initTools() {
   }
   function sayfaKodu() {
     var m = (location.pathname.split('/').pop() || '').match(/^(?:tahta|ogrenci)-(.+)\.html$/);
-    return m ? m[1] : '';
+    return m ? m[1] : daTahtaKodu();
   }
   /* Bugunku listeyi getirir: aktif ogrenciler, bugunku yoklama, bugunku girisler */
   function kSubeYukle(sb, id) {

@@ -10,6 +10,7 @@ from anlama_data import ANLAMA
 from dd_kur import DD
 import okuldan_data as okl
 import mbot_sayfa as mbt
+from etkinlik import algoritma_tahta as alt_tahta
 
 OUT = "out"
 # Ogretmen notlarinin SQL dosyasi buraya yazilir (herkese acik depoya girmez).
@@ -2278,13 +2279,13 @@ def build_mufredat():
 
 def build_ders():
     """Panelden eklenen dersin sayfası: ders, konu ve tahta; veritabanından çizilir (js/ders.js, SQL 48, 6.18.2)."""
-    return _hesap_sayfa("Ders", [("Ders", None)], "dr", "ders.js", "initDers", ek_js='<link rel="stylesheet" href="css/etkinlik.css"><link rel="stylesheet" href="css/ekran.css"><script src="js/kaynak.js"></script><script src="js/konu-is.js"></script><script src="js/etkinlik-dizin.js"></script>'
-        + "<script>var DA_EK=" + json.dumps({k: [e["ad"], e["sure"], e["amac"]] for k, e in okl.EK.items() if okl.ders_no(k)[0] not in COURSES}, ensure_ascii=False) + ";</script>")
+    return _hesap_sayfa("Ders", [("Ders", None)], "dr", "ders.js", "initDers", ek_js='<link rel="stylesheet" href="css/etkinlik.css"><link rel="stylesheet" href="css/ekran.css"><link rel="stylesheet" href="css/sunum-ders.css"><script src="js/sunum-ders.js"></script><script src="js/kaynak.js"></script><script src="js/konu-is.js"></script><script src="js/etkinlik-dizin.js"></script>'
+        + "<script>var DA_EK=" + json.dumps({k: [e["ad"], e["sure"], e["amac"]] for k, e in okl.EK.items() if okl.ders_no(k)[0] not in COURSES}, ensure_ascii=False) + ";var DA_SUNUM=" + json.dumps(alt_tahta.tanit(), ensure_ascii=False) + ";</script>")
 
 def build_etkinlik():
     """Ekranda yapılan çalışma kâğıdı: kes, yapıştır, çiz, yaz, kontrol et (js/etkinlik.js, SQL 54, 6.39)."""
     return _hesap_sayfa("Çalışma kâğıdı", [("Çalışma kâğıdı", None)], "et", "etkinlik.js", "initEtkinlik",
-        ek_js='<link rel="stylesheet" href="css/etkinlik.css"><script src="js/etkinlik-dizin.js"></script>')
+        ek_js='<link rel="stylesheet" href="css/etkinlik.css"><script src="js/etkinlik-dizin.js"></script><script src="js/etkinlik-ciz.js"></script>')
 
 def build_ekran():
     """Bilgisayarda yapılan etkinlik: küçük görevler, kendi kendini kontrol eder (js/ekran.js, js/ekran-motor.js, kayıt SQL 54, 6.61)."""
@@ -2427,7 +2428,7 @@ def build_portfolyo():
 </main>
 {FOOT}"""
     return page("Öğrenci Profili & Scratch Portfolyosu", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/ortak.js"></script><script src="js/kirp.js"></script><script src="js/ses.js"></script><script src="js/grup.js"></script><script src="js/ogrenci.js"></script><script src="js/sc-degerlendir.js"></script><script>initOgrenci();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/ortak.js"></script><script src="js/kirp.js"></script><script src="js/ses.js"></script><script src="js/grup.js"></script><link rel="stylesheet" href="css/kagit-portfolyo.css"><script src="js/etkinlik-dizin.js"></script><script src="js/etkinlik-ciz.js"></script><script src="js/kagit-portfolyo.js"></script><script src="js/ogrenci.js"></script><script src="js/sc-degerlendir.js"></script><script>initOgrenci();</script>')
 
 def build_veli():
     """Velinin kendi koduyla girip bilgilendirmeyi okuduğu ve izinlerini verdiği sayfa (docs/MIMARI.md 6.74)."""
@@ -3215,6 +3216,7 @@ def main():
     files["mufredat.html"] = build_mufredat()
     files["ders.html"] = build_ders()
     files["etkinlik.html"] = build_etkinlik()
+    files["js/etkinlik/algoritma-tahta.json"] = json.dumps(alt_tahta.uret(slide_html), ensure_ascii=False, separators=(",", ":"))
     files["ekran.html"] = build_ekran()
     files["klavye.html"] = build_klavye()
     files["kitap.html"] = build_kitap()
@@ -3265,7 +3267,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["js/konu-is.js", "js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "js/tanima.js", "js/uygunluk.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["js/konu-is.js", "js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "js/tanima.js", "js/uygunluk.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "js/etkinlik-ciz.js", "js/kagit-portfolyo.js", "css/kagit-portfolyo.css", "js/sunum-ders.js", "css/sunum-ders.css", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     def oku(yol):
         with open(os.path.join(kok, yol), encoding="utf-8") as f: return f.read()
     ortak = [oku(y) for y in KOYU_CSS]

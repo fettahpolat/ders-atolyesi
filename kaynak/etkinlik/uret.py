@@ -15,6 +15,7 @@ def kagit(i):
     v = dict(k=s.kod, o=s.o, ad=s.ad, ip=s.ipucu, w=595.3, h=s.h, K=s.K, Y=s.Y, T=s.T, M=s.M, P=s.P, L=s.L, R=s.R)
     if s.ozel: v['oz'] = s.ozel
     if s.cok: v['cok'] = 1
+    if s.an: v['an'] = s.an
     return v
 def denetim(v):
     im = Image.open(os.path.join(IM, v['k'] + '.webp')).convert('RGBA'); q = im.width / v['w']; k = Image.new('RGBA', im.size); d = ImageDraw.Draw(k)

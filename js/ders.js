@@ -43,7 +43,7 @@ function initDers() {
         return sb.from('oturumlar').select('icerik').eq('id', o.id).maybeSingle().then(function (r2) {
           if (r2.error) throw r2.error;
           o.icerik = (r2.data && r2.data.icerik) || {}; document.title = o.baslik + ' · ' + D.ad;
-          if (tahta) return tahtaVeri(o).then(function (v) { tahtaCiz(o, v); }); konuCiz(o, kim);
+          if (tahta) return sunumVeri(o).then(function (l) { if (l) sunumAc(o, l); else return tahtaVeri(o).then(function (v) { tahtaCiz(o, v); }); }); konuCiz(o, kim);
         });
       });
     }).catch(function (e) { bilgi('Ders açılamadı', (e && e.message) || String(e), '<a class="btn" href="index.html">Ana sayfa</a>'); });
@@ -71,6 +71,7 @@ function initDers() {
     if (kim.ogr && so && so.durum !== 'hazir') so = null; if (kim.ogr && on && on.durum !== 'hazir') on = null;
     var h = '<section class="dr-bas"><span><a href="' + daSayfa(dk) + '">' + hx(D.ad) + '</a>' + (M[o.modul_id] ? ' · ' + hx(M[o.modul_id]) : '') + '</span><h1>Oturum ' + o.no + ': ' + hx(o.baslik) + '</h1>' +
       (o.arac ? '<p>Araç: ' + hx(o.arac) + '</p>' : '') + (kim.ogt ? '<div class="ad-duzen"><a class="btn primary" href="' + daTahta(o.kod) + '">Tahta sunumunu aç</a> <a class="btn" href="sinav.html?k=' + encodeURIComponent(o.kod) + '">Konu sınavını önizle</a></div>' : '') + '</section>' +
+      (kim.ogr && sunumMu(o) ? kutu('Konuyu öğren', '<p>' + hx(DA_SUNUM[o.kod]) + '</p><div class="ad-duzen"><a class="btn primary" href="' + daTahta(o.kod) + '">Konu anlatımını aç</a></div>') : '') +
       (bos && !kagitVar(o).length ? '<section class="pkart"><p class="pbos">Bu konunun açıklaması henüz yazılmadı.</p></section>' : '') +
       (ekranMi() ? kagitlar(o, kim) : '') + kutu('Bu derste ne öğreneceğiz?', c.aim && liste(c.aim)) + kutu('Gerekenler', c.malzeme && liste(c.malzeme)) + kutu('Etkinlik: adım adım', c.etkinlik && !(ekranMi() && kim.ogr) && liste(c.etkinlik, true)) + (ekranMi() ? '' : kagitlar(o, kim)) + ekKutu(o) +
       kutu('Ödev', c.odev && liste(c.odev)) + '<section class="panel konu-kaynak" id="konu-kaynak" data-konu="' + hx(o.kod) + '" hidden></section>' +
@@ -101,7 +102,7 @@ function initDers() {
     if (ekranMi()) return kutu('Bilgisayar etkinlikleri', '<p class="note">' + (kim.ogt ? 'Tahtada açıp birlikte deneyebilir, sonra öğrencilere kendi bilgisayarlarında yaptırabilirsin. Ekran cevabı kendisi kontrol eder.' : 'Bir etkinlik seç ve başla. Yaptıkların kaydedilir.') + '</p><ul class="etk-liste">' + l.map(function (x) {
       return '<li><a class="ekr-tas" href="' + kagitAdres(o, x[0]) + '"><span>' + daSimge(x[2], DA_ETKINLIK[dk].simge) + '</span><b>' + hx(x[1]) + '</b><small data-etk="' + x[0] + '">' + x[3] + ' görev</small></a></li>'; }).join('') + '</ul>' + (kim.ogt ? '<div id="dr-etk"></div>' : ''));
     return kutu(kim.ogt ? 'Çalışma kâğıtları' : 'Çalışma kâğıtların', '<p class="note">' + (kim.ogt ? 'Tahtada açıp birlikte yapabilir, yazdırabilir ya da öğrencilere kendi ekranlarında yaptırabilirsin.' : 'Kâğıdı aç: kartları kes, yapıştır, çiz ve yaz. Yaptıkların kaydedilir.') + '</p><ul class="etk-liste">' + l.map(function (x) {
-      return '<li><a href="' + kagitAdres(o, x[0]) + '"><img src="assets/etkinlik/' + DA_ETKINLIK[dk].dosya + '/' + x[0] + '.webp" alt="" loading="lazy"><b>' + hx(x[1]) + '</b><small data-etk="' + x[0] + '">' + (x[2].indexOf('k') >= 0 ? 'Kes ve yapıştır' : x[2].indexOf('p') >= 0 ? 'Boya ve yaz' : 'Yaz ve çiz') + '</small></a></li>'; }).join('') + '</ul>' + (kim.ogt ? '<div id="dr-etk"></div>' : ''));
+      return '<li><a href="' + kagitAdres(o, x[0]) + '"><img src="assets/etkinlik/' + DA_ETKINLIK[dk].dosya + '/' + x[0] + '.webp" alt="" loading="lazy"><b>' + hx(x[1]) + '</b><small data-etk="' + x[0] + '">' + (x[2].indexOf('k') >= 0 ? 'Kes ve yapıştır' : x[2].indexOf('p') >= 0 ? 'Boya ve yaz' : 'Yaz ve çiz') + '</small></a>' + (kim.ogt ? '<a class="btn etk-bosyaz" target="_blank" rel="noopener" href="' + kagitAdres(o, x[0], '&yazdir=1') + '">Boş kâğıdı yazdır</a>' : '') + '</li>'; }).join('') + '</ul>' + (kim.ogr ? '<p class="note"><a href="portfolyo.html?sekme=projeler">Yaptığın kâğıtlar portfolyonda durur.</a></p>' : '') + (kim.ogt ? '<div id="dr-etk"></div>' : ''));
   }
   function kagitDurum(o, kim) {
     function yaz(x) { return (x.teslim ? '✓ Verildi' : 'Başlandı') + (x.toplam ? ' · ' + x.puan + '/' + x.toplam : '') + (x.not ? ' · Not var' : ''); }
@@ -154,6 +155,15 @@ function initDers() {
   function tahtaVeri(o) {
     if (!ekranMi()) return Promise.resolve(null);
     return fetch('js/etkinlik/' + DA_ETKINLIK[dk].dosya + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) { var n = (o.kod.match(/-(\d+)$/) || [])[1]; return v && v.tahta[n] ? { t: v.tahta[n], s: v.simge } : null; }, function () { return null; });
+  }
+  /* Zengin sunum (6.88): Tasarım Odaklı Düşünme'nin tahtasıyla aynı görünüm ve araçlar. DA_SUNUM ders.html'e derlemede yazılır; dosya açılmazsa düz sunum gelir. */
+  function sunumMu(o) { return typeof DA_SUNUM !== 'undefined' && !!DA_SUNUM[o.kod]; }
+  function sunumVeri(o) {
+    if (!sunumMu(o)) return Promise.resolve(null);
+    return fetch('js/etkinlik/algoritma-tahta.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) { return (v && v[(o.kod.match(/-(\d+)$/) || [])[1]]) || null; }, function () { return null; });
+  }
+  function sunumAc(o, l) {
+    goster(''); daSunumKur({ sayfa: l, ad: o.baslik, no: o.no, renk: D.renk, acik: D.renk_acik, geri: sube ? 'sinif.html?sube=' + encodeURIComponent(sube) : daSayfa(o.kod), geriAd: sube ? 'Sınıflarım' : 'Oturum sayfası', kagit: function (k) { return kagitAdres(o, k); } });
   }
   /* Tahta sunumu: konunun yazılarından büyük yazılı sayfalar; ok tuşları, tıklama, Esc */
   function tahtaCiz(o, V) {
