@@ -202,6 +202,7 @@ function initEtkinlik() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) geriAl(ileri, geri); else geriAl(geri, ileri); }
       else if (e.key === 'Escape' && sec >= 0) { sec = -1; ciz(); } else if ((e.key === 'Delete' || e.key === 'Backspace') && sec >= 0) { e.preventDefault(); secimIs('koy'); }
     });
+    if (V.an) el.kat.addEventListener('focusout', function (e) { if (e.target.dataset && e.target.dataset.t != null) setTimeout(anlikBak, 0); });
     window.addEventListener('resize', function () { var o = olc <= sig + .001; if (o) sigdir(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden && kay.bek && tok) kaydet(false); });
     window.addEventListener('beforeprint', baskiOnce); window.addEventListener('afterprint', function () { bosBitti(); sigdir(); });
@@ -303,9 +304,9 @@ function initEtkinlik() {
   function ikil(n) { return ('00000' + n.toString(2)).slice(-5); }
   /* Sonuç satırı: [x, y, durum] durum: 1 doğru, 0 yanlış, -1 boş. Tek doğrusu olmayan yer sayılmaz. */
   function denetle() {
-    var L = [], c, dolu = 0, i; function ekle(r, d, z) { L.push([r[0] + r[2], r[1], d, z]); }
-    V.Y.forEach(function (y, zi) { c = S.k.find(function (q) { return q.z === zi; }); if (c) dolu++; if (Array.isArray(y[4])) ekle(y, !c ? -1 : y[4].some(function (i) { return i === c.i || (V.K[i][4] === V.K[c.i][4]); }) ? 1 : 0, zi); });
-    V.T.forEach(function (t, i) { var v = String(S.t[i] || '').trim(); if (v && !t[5]) dolu++; if (Array.isArray(t[4])) ekle(t, !v ? -1 : dogruMu(v, t[4]) ? 1 : 0); });
+    var L = [], c, dolu = 0, i; function ekle(r, d, z, iz) { L.push([r[0] + r[2], r[1], d, z, iz]); } // z: V.an anahtarı, iz: değişince ipucunun yenilendiği içerik
+    V.Y.forEach(function (y, zi) { c = S.k.find(function (q) { return q.z === zi; }); if (c) dolu++; if (Array.isArray(y[4])) ekle(y, !c ? -1 : y[4].some(function (i) { return i === c.i || (V.K[i][4] === V.K[c.i][4]); }) ? 1 : 0, 'y' + zi, c && c.i); });
+    V.T.forEach(function (t, i) { var v = String(S.t[i] || '').trim(); if (v && !t[5]) dolu++; if (Array.isArray(t[4])) ekle(t, !v ? -1 : dogruMu(v, t[4]) ? 1 : 0, 't' + i, v); });
     var g = {}; V.M.forEach(function (m, i) { (g[m[4]] = g[m[4]] || []).push(i); }); Object.keys(g).forEach(function (q) { var a = g[q], s = a.filter(function (i) { return S.m.indexOf(i) >= 0; }), d = a.find(function (i) { return V.M[i][5] === 1; }); if (s.length) dolu++; if (d != null) ekle(V.M[s.length ? s[0] : d], !s.length ? -1 : s.length === 1 && s[0] === d ? 1 : 0); });
     var pg = {}; V.P.forEach(function (p, i) { if (S.p[i]) dolu++; if (p[5]) (pg[p[4]] = pg[p[4]] || []).push(i); }); Object.keys(pg).forEach(function (q) { var a = pg[q], bos0 = !a.some(function (i) { return S.p[i]; }), y = a.filter(function (i) { return !!S.p[i] !== (V.P[i][5] === 1); }); if (bos0) ekle(V.P[a[0]], -1); else if (!y.length) ekle(V.P[a[0]], 1); else y.slice(0, 12).forEach(function (i) { ekle(V.P[i], 0); }); });
     V.L.forEach(function (e) {
@@ -313,6 +314,9 @@ function initEtkinlik() {
       if (v.length) dolu++; ekle(e[0], !v.length ? -1 : v.every(function (q) { return ic(e[1], q[0], q[1]) || ic(e[1], q[2], q[3]); }) ? 1 : 0);
     });
     V.R.forEach(function (r) { var s = yuru(r); if (s.bos) { ekle(V.Y[r.y[0]], -1); return; } if (s.tam) { ekle(r.h[r.z[r.z.length - 1]], 1); return; } ekle(s.hata != null ? V.Y[r.y[s.hata]] : r.h[s.son], 0); });
+    if (V.oz === 'dans') [[4, 0, 2], [5, 1, 1]].forEach(function (q) { var v = String(S.t[q[0]] || '').trim(), n = +(kartAd(q[1]).match(/\d+/) || [0])[0]; ekle(V.T[q[0]], !v || !n ? -1 : +v === n * q[2] ? 1 : 0, 't' + q[0], v + '/' + n); }); // toplam = seçilen döngü x hareket sayısı
+    if (V.oz === 'robi') { var by = V.P.filter(function (_, i) { return S.p[i]; }).length; ekle(V.P[2], by === V.P.length ? 1 : -1, 'p', by); }
+    if (V.oz === 'kedi') kedi().forEach(function (d, i) { c = S.k.find(function (q) { return q.i === i; }); var k = V.K[i]; ekle(c ? [c.x, c.y, k[2] * c.s] : k, d, 'k' + i, c && [c.x, c.y, c.a, c.s].join()); });
     if (V.oz === 'parti') { c = V.Y.map(function (_, z) { return S.k.find(function (q) { return q.z === z; }); }); var su = c.find(Boolean); V.Y.forEach(function (y, z) { ekle(y, !c[z] ? -1 : c[z].i % 4 === su.i % 4 && c[z].i >> 2 === z ? 1 : 0); }); }
     if (V.oz === 'mantik') for (i = 0; i < 4; i++) { var a = kartAd(2 * i), b = kartAd(2 * i + 1); if (!a || !b) { ekle(V.Y[2 * i], -1); continue; } [/gözlüklü/.test(a) && /beyaz ayakkabı/.test(b), /kız/.test(a) || /mavi tişört/.test(b)].forEach(function (d, j) { var m = V.M.map(function (_, x) { return x; }).filter(function (x) { return V.M[x][4] === V.M[4 * i + 2 * j][4]; }), s = m.filter(function (x) { return S.m.indexOf(x) >= 0; }); ekle(V.M[s.length ? s[0] : m[0]], !s.length ? -1 : (s[0] === m[0]) === !!d ? 1 : 0); }); }
     if (V.oz === 'rle' && V.P.some(function (_, i) { return i < 64 && S.p[i]; })) for (i = 0; i < 8; i++) { var v = String(S.t[3 + i] || ''); ekle(V.T[3 + i], !v.trim() ? -1 : sade(v).replace(/\+/g, '').toUpperCase() === boyaKod(8 * i) ? 1 : 0); }
@@ -321,22 +325,35 @@ function initEtkinlik() {
     if (V.oz === 'yildiz') for (i = 0; i < 4; i++) { var y = S.m.filter(function (j) { return j >= 15 * i && j < 15 * i + 15; }), tp = y.reduce(function (n, j) { return n + j % 5 + 1; }, 0), yz = String(S.t[5 + 3 * i] || '').trim(); if (y.length || yz) ekle(V.T[5 + 3 * i], !yz || y.length < 3 ? -1 : +yz === tp ? 1 : 0); }
     return { l: L, top: L.length, dogru: L.filter(function (x) { return x[2] === 1; }).length, bos: L.filter(function (x) { return x[2] < 0; }).length, dolu: dolu };
   }
+  /* Tangram kedisi: parçanın gövdeye göre yeri; kedi büyük de küçük de yapılabilir. Kulakların yeri değişebilir, kuyruk iki yanda da olur. */
+  function kedi() {
+    function o(i) { var c = S.k.find(function (q) { return q.i === i; }), k = V.K[i]; return c && { x: c.x + k[2] * c.s / 2, y: c.y + k[3] * c.s / 2, b: k[2] * c.s, a: c.a || 0 }; }
+    var P = [0, 1, 2, 3, 4].map(o), G = P[0], alan = [297, 210, 557, 378], yan = {};
+    return P.map(function (q, i) {
+      if (!q) return -1; if (i === 0) return q.x > alan[0] && q.x < alan[2] && q.y > alan[1] && q.y < alan[3] && Math.min(q.a % 90, 90 - q.a % 90) < 8 ? 1 : 0;
+      if (!G) return -1; var x = (q.x - G.x) / G.b, y = (q.y - G.y) / G.b;
+      if (i === 1) return Math.abs(x) < .45 && y < -.55 && y > -1.75 ? 1 : 0;
+      if (i === 4) return Math.abs(x) > .45 && Math.abs(x) < 2 && Math.abs(y) < 1 ? 1 : 0;
+      var s = x < 0 ? 'l' : 'r', d = Math.abs(x) > .12 && Math.abs(x) < 1.3 && y < -.65 && y > -2.3 && !yan[s]; if (d) yan[s] = 1; return d ? 1 : 0;
+    });
+  }
   function kartAd(z) { var c = S.k.find(function (q) { return q.z === z; }); return c ? V.K[c.i][4].toLocaleLowerCase('tr') : ''; }
   function isaretSil() { if (el.isaret.innerHTML) { el.isaret.innerHTML = ''; el.sonuc.hidden = true; } }
   function isaretKoy(l) { el.isaret.innerHTML = l.map(function (x) { return '<span class="et-is ' + (x[2] > 0 ? 'd' : x[2] ? 'b' : 'y') + '" style="left:' + x[0] / V.w * 100 + '%;top:' + x[1] / V.h * 100 + '%">' + (x[2] > 0 ? '✓' : x[2] ? '?' : '✗') + '</span>'; }).join(''); }
   /* Anında kontrol (6.88): V.an olan kâğıtta cevap yerine konur konmaz ✓ ya da ✗ çıkar, yanlışta o yerin ipucu yazılır. Boş yer yanlış sayılmaz.
-     V.an[yer] = [yanlışta ipucu, doğruda açıklama] */
+     V.an = {anahtar: [yanlışta ipucu, doğruda açıklama]}; anahtar y0 yapıştırma yeri, t4 yazı, k1 kart, p boya (denetle) */
   function anlikBak() {
-    if (!V.an) return; var s = denetle(), y = {}, z = null, m = '';
-    isaretKoy(s.l.filter(function (x) { return x[2] >= 0; })); S.k.forEach(function (c) { if (c.z >= 0) y[c.z] = c.i; });
-    function durumu(q) { var x = s.l.find(function (x) { return x[3] === q; }); return x ? x[2] : -1; }
-    if (an) Object.keys(y).forEach(function (q) { if (an.y[q] !== y[q]) z = +q; });
-    if (z == null && an && an.z != null && durumu(an.z) >= 0) z = an.z; // çizim ya da yazı araya girince ipucu kaybolmaz
-    if (z == null) { z = V.Y.findIndex(function (_, q) { return durumu(q) === 0; }); if (z < 0) z = null; } // yeniden açılınca ilk yanlış yerin ipucu
-    an = { y: y, z: z };
-    var r = z == null ? null : s.l.find(function (x) { return x[3] === z; }), tam = s.top && s.dogru === s.top;
+    if (!V.an) return; var s = denetle(), z = null, m = '', iz = {};
+    s.l.forEach(function (x) { if (x[2] === 0 && x[3][0] === 't' && el.T[+x[3].slice(1)] === document.activeElement) x[2] = -1; iz[x[3]] = String(x[4]); }); // yazarken “1” için ✗ çıkmasın, kutudan çıkınca bakılır
+    isaretKoy(s.l.filter(function (x) { return x[2] >= 0; }));
+    function satir(q) { return s.l.find(function (x) { return x[3] === q; }); }
+    if (an) { var dg = s.l.filter(function (x) { return x[2] >= 0 && (an.iz[x[3]] !== iz[x[3]] || an.d[x[3]] !== x[2]); }), kotu = dg.filter(function (x) { return !x[2]; }); if (dg.length) z = (kotu[0] || dg[dg.length - 1])[3]; }
+    if (z == null && an && an.z != null && satir(an.z) && satir(an.z)[2] >= 0) z = an.z; // çizim araya girince ipucu kaybolmaz
+    if (z == null) { var ilk = s.l.find(function (x) { return x[2] === 0; }); if (ilk) z = ilk[3]; } // yeniden açılınca ilk yanlış yerin ipucu
+    var dr = {}; s.l.forEach(function (x) { dr[x[3]] = x[2]; }); an = { iz: iz, z: z, d: dr };
+    var r = z == null ? null : satir(z), tam = s.top && s.dogru === s.top, boya = satir('p');
     if (tam) m = oku ? '' : 'Hepsi doğru, eline sağlık!' + (tok && !bilgi0.kapali ? bilgi0.teslim ? ' Kâğıdın öğretmeninde.' : ' Şimdi “Öğretmenime ver”e bas.' : '');
-    else if (r) m = r[2] > 0 ? V.an[z][1] : V.an[z][0]; else if (!s.dolu && !oku) m = 'Kartı yerine bırak; doğru mu, hemen görürsün.';
+    else if (r) m = V.an[z][r[2] > 0 ? 1 : 0]; else if (boya && boya[4]) m = boya[4] + ' kare boyandı, devam et.'; else if (!s.dolu && !oku) m = 'Kartı yerine bırak; doğru mu, hemen görürsün.';
     el.anlik.className = 'et-anlik' + (tam ? ' tam' : r && r[2] === 0 ? ' yanlis' : ''); el.anlik.children[0].innerHTML = s.l.map(function (x) { return '<i class="' + (x[2] > 0 ? 'd' : x[2] ? '' : 'y') + '"></i>'; }).join('');
     el.anlik.children[1].textContent = s.dogru + ' / ' + s.top + ' doğru'; el.anlik.children[2].textContent = m;
   }
