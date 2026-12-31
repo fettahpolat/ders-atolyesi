@@ -195,3 +195,5 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Paralel ekran denemeleri aynı öğrenciyle yazmasın.** İki deneme aynı kâğıda yazınca biri öbürünü bozar; her denemeye ayrı örnek öğrenci.
 - **Actions'taki ekran resmi indirilemiyorsa** resimler geçici bir dala konup oradan okunur; dal iş bitince silinir.
 - **Deneme veritabanında `jit` kapalıdır** (`kur.sh`), canlıda da kapalı. Açıkken iç içe işlevli küçük sorgu 20 ms yerine 0,5-2,5 sn sürer (`mufredat_kapsam`), yavaş makinede sayfa 12 sn'de açılmaz ve deneme sebepsiz kalır.
+- **Sunum metnine sonradan eklenen etiket svg'nin içine girmesin.** `3 x [ … ]` svg yazısında ya da `aria-label`'da geçince çizim bozuldu; `okla` svg'yi atlar, deneme çizimlerin bütün olduğuna bakar.
+- **Kâğıtta kart yapıştırmak iki geri alma basamağıdır** (kes, yapıştır); denemede kart yerine dönene kadar geri alınır.

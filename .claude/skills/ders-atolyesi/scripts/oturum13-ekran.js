@@ -7,7 +7,7 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
   const s=async q=>{const[e,o]=await sql(q);if(e)T('SQL',false,e);return o},gor=(p,ad)=>p.screenshot({path:path.join(R,ad+'.png')});
   T('3 x [sağa, yukarı] altı adım',JSON.stringify(yol('ru',3,[0,5]))==='[[0,5],[1,5],[1,4],[2,4],[2,3],[3,3],[3,2]]');
   T('robot haritadan çıkmaz',['r','ru','rru'].every(p=>yol(p,en(p,[0,5],9,6),[0,5]).every(k=>k[0]<9&&k[1]>=0)));
-  const KD=JSON.parse(fs.readFileSync(path.join(__dirname,'../../../../js/etkinlik/algoritma.json'),'utf8')).kagit;T('ipucu her yere var',KD.filter(x=>x.an).every(x=>x.an.length===x.Y.length&&x.an.every(y=>y.length===2)));
+  const KD=JSON.parse(fs.readFileSync(path.join(__dirname,'../../../../js/etkinlik/algoritma.json'),'utf8')).kagit;T('ipucu her yere var',KD.filter(x=>x.an).every(x=>x.Y.every((y,i)=>!Array.isArray(y[4])||x.an['y'+i])&&Object.values(x.an).every(y=>y.length===2)));
   // Ders ve 32 konusu 54'ten; 4A şubesi, öğrenci b8 (jeton8, kâğıt) ve b9 (jeton9, telefon)
   await s(`insert into dersler(kod,zumre_id,ad,sinif,renk,renk_acik,aktif,panelden,kurum_turu) select '${DERS}',zumre_id,'İşlem ve algoritma','4. Sınıf','#2b6fab','#e6eef5',true,true,'bilgi_evi' from dersler where kod='robotik' on conflict do nothing`);
   await s(fs.readFileSync(path.join(__dirname,'../../../../supabase/54_etkinlik_kagitlari.sql'),'utf8'));
@@ -73,7 +73,7 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
     T('küçük resimde 5 kart ve çizim',await p.locator('.etk-kucuk .et-k').count()===5&&await p.locator('.etk-kucuk .et-svg path').count()===1);T('sekmede sayı',/Portfolyo Galerim \(1\)/.test(await m(p,'.psekme',900)));await t(p,600);await foto(p,'o13-portfolyo');await p.locator('.etk-port li').first().screenshot({path:path.join(R,'o13-kucuk.png')});
     await p.setViewportSize(TEL);await t(p,500);T('telefonda portfolyo taşmaz',await tas(p)<=0,await tas(p));await foto(p,'o13-portfolyo-tel');
     // eski kâğıtta anında kontrol yok, eskisi gibi çizilir
-    await p.setViewportSize(TAH);await git(p,`etkinlik.html?k=${DERS}-14&e=14-1`,2500);T('öbür kâğıtta anında kontrol yok',await p.locator('#et-kagit').count()===1&&await p.locator('#et-anlik').count()===0);await p.context().close();
+    await p.setViewportSize(TAH);await git(p,`etkinlik.html?k=${DERS}-17&e=17-1`,2500);T('öbür kâğıtta anında kontrol yok',await p.locator('#et-kagit').count()===1&&await p.locator('#et-anlik').count()===0);await p.context().close();
 
     const g=await ac(0,K+'03',TAH);dinle(g);await g.addInitScript(()=>{window.BASKI=[];window.print=()=>{window.BASKI.push([document.querySelectorAll('.et-k').length,document.querySelectorAll('.et-is').length,[...document.querySelectorAll('.et-t')].filter(x=>x.value).length]);if(window.OTO!==0)setTimeout(()=>window.dispatchEvent(new Event('afterprint')),50)}});
     await git(g,`ders.html?k=${KOD}`,3500);T('öğretmen tabloda görür',/Deneme Öğrenci.*Verildi.*5\/5.*Örnek Çocuk/.test(await m(g,'#dr-etk',600)),await m(g,'#dr-etk',600));await g.locator('.etk-tablo a').first().click();await g.waitForSelector('#et-anlik');await t(g,900);T('öğretmen öğrencinin kâğıdını işaretli görür',await g.locator('.et-is.d').count()===5&&await g.locator('#et-svg path').count()===1);T('öğrencinin kâğıdında boş baskı yok, Yazdır var',await g.locator('#et-bosyaz').count()===0&&await g.locator('#et-yaz').count()===1);await foto(g,'o13-ogretmen-kagit');
