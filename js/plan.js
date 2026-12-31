@@ -4,6 +4,56 @@
    ve o şubenin bütün dönem takvimi (haftalar + tatiller + telafi günleri). Hesap veritabanındaki takvim_durumu (SQL 13, 20;
    docs/MIMARI.md §5.5) ile yapılır; yeni tablo yoktur. Veri, kişinin kendi satır kurallarıyla okunur. */
 
+/* Takvim, haftanın konusunu ders haftalarını sayarak bulur; şube tatili telafi edip öne geçtiyse ya da geride kaldıysa bu sayı
+   sınıftaki konu değildir (6.11). Burada tarihler takvimden, konular şubeden gelir: yoklaması olan derste yoklamanın konusu,
+   bu haftadan sonra şubenin şu anki konusu ve ardından sırayla gelenler. Kaydı olmayan geçmiş hafta takvimdeki gibi kalır.
+   Hiç konu işlenmemişse ya da şu anki konu yoksa takvim olduğu gibi döner. T değişmez, kopyası döner.
+   T: takvim_durumu, O: dersin oturumları, Y: yoklamalar {tarih, oturum_id, islendi}, guncel: oturum id,
+   muf: sube_mufredat_haftalari (yalnız T.mufredat ise), bugun: 'YYYY-AA-GG'. Deneme: scripts/ilerleyen-plan.js */
+function daIlerleyenPlan(T, O, Y, guncel, muf, bugun) {
+  var L = T && T.mufredat ? muf || [] : O.map(function (o) { return { no: o.no, oturum_id: o.id }; });
+  var sira = function (id) { return L.findIndex(function (x) { return x.oturum_id && x.oturum_id === id; }); };
+  var kay = (Y || []).filter(function (y) { return y.oturum_id && sira(y.oturum_id) >= 0; }), g = guncel ? sira(guncel) : -1;
+  if (!T || !T.haftalar || g < 0 || !kay.some(function (y) { return y.islendi; })) return T;
+  function pzt(t) { var d = new Date(t + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); }
+  // Haftanın ders günleri, her gün o gün işlenen konuların sırası; işlendi denen yoksa yoklaması alınanlar
+  var hafta = {};
+  kay.map(function (y) { return y.tarih; }).sort().filter(function (t, i, l) { return l.indexOf(t) === i; }).forEach(function (t) {
+    var l = kay.filter(function (y) { return y.tarih === t; }), i = l.filter(function (y) { return y.islendi; });
+    (hafta[pzt(t)] = hafta[pzt(t)] || []).push((i.length ? i : l).map(function (y) { return sira(y.oturum_id); }));
+  });
+  var bu = pzt(bugun), p = -1, bos = 0, son = '', kacinci = 0, bitis = null, H = T.haftalar;
+  function yaz(h, l) { // l: konuların listedeki yeri
+    var x = L[l[l.length - 1]], y = Object.assign({}, h, { no: x ? x.no : null, ozel: !!(x && x.ozel) });
+    delete y.baslik; delete y.hafta_no; delete y.nolar;
+    if (x && x.baslik) y.baslik = x.baslik;
+    if (l.length > 1) y.nolar = l.map(function (i) { return L[i].no; });
+    if (l[l.length - 1] === L.length - 1) bitis = h.tarih;
+    return y;
+  }
+  var yeni = H.map(function (h, i) {
+    if (h.durum === 'tatil') return h;
+    var w = pzt(h.tarih), gun = hafta[w] || [];
+    kacinci = w === son ? kacinci + 1 : 0; son = w;
+    // Haftanın son dersi, planda satırı olmayan ders günlerini de alır
+    var sonDers = !H.slice(i + 1).some(function (x) { return x.durum !== 'tatil' && pzt(x.tarih) === w; });
+    var l = [].concat.apply([], sonDers ? gun.slice(kacinci) : gun.slice(kacinci, kacinci + 1)).filter(function (x, j, a) { return a.indexOf(x) === j; }).sort(function (a, b) { return a - b; });
+    if (l.length) { bos = 0; return yaz(h, l); }
+    if (w < bu) { bos++; return h; }
+    if (p < 0) {
+      var buHafta = [].concat.apply([], hafta[bu] || []);
+      if (buHafta.indexOf(g) >= 0) p = g + 1; // bu haftanın dersinde şu anki konu vardı
+      else if (g === L.length - 1 && kay.some(function (y) { return y.islendi && y.oturum_id === guncel; })) p = L.length; // son konu da bitti
+      else { // hemen önündeki ek haftalar, onlara ayrılan hafta geçmediyse
+        var ek = 0; while (g - ek - 1 >= 0 && L[g - ek - 1].ozel) ek++;
+        p = g - Math.max(0, ek - bos);
+      }
+    }
+    return yaz(h, [p++]);
+  });
+  return Object.assign({}, T, { haftalar: yeni, ilerleyen: true }, p < 0 ? {} : { tahmini_bitis: bitis, yetmiyor: Math.max(0, L.length - p) });
+}
+
 function initDersPlan() {
   var kok = document.getElementById('dp'), yuk = document.getElementById('dp-yuk');
   if (!daAcik()) { yuk.textContent = 'Öğretmen girişi henüz kurulmadı.'; return; }
@@ -294,15 +344,20 @@ function initDersPlan() {
             .or('kurum_id.is.null,kurum_id.eq.' + s.kurum_id).order('baslangic')); })
           .catch(function () { return null; }),
         sec(sb.from('takvim_turleri').select('kod, ad')).catch(function () { return []; }),
-        daProgramGetir(P)
+        daProgramGetir(P),
+        sec(sb.from('yoklamalar').select('tarih, oturum_id, islendi').eq('sube_id', s.id)).catch(function () { return []; })
       ]).then(function (a) {
+        var t = (a[4] || {})[s.id];
+        return t && t.mufredat ? sb.rpc('sube_mufredat_haftalari', { p_sube: s.id }).then(function (r) { a.push(r.error ? null : r.data); return a; }, function () { return a; }) : a;
+      }).then(function (a) {
         V.pr = (a[7] || {})[s.id]; V.d = a[0][0] || {}; V.O = a[1]; V.k = a[2][0] || {};
         // Şubenin eğitim yılı, veritabanındaki sube_donem_id ile aynı sırayla: kendi yılı → başlangıcını kapsayan yıl → etkin yıl
         V.donem = a[3].find(function (x) { return x.id === s.donem_id; }) ||
           (s.baslangic && a[3].find(function (x) { return x.baslangic && x.bitis && x.baslangic <= s.baslangic && x.bitis >= s.baslangic; })) ||
           a[3].find(function (x) { return x.aktif; }) || a[3][0] || null;
         (a[6] || []).forEach(function (t) { TUR_AD[t.kod] = t.ad; });
-        V.T = (a[4] || {})[s.id] || null;
+        V.takvim = (a[4] || {})[s.id] || null;
+        V.T = daIlerleyenPlan(V.takvim, V.O, a[8], s.guncel_oturum_id, a[9], bugunStr());
         V.olay = a[5] == null ? null : a[5].filter(function (o) {
           return (!o.sube_id || o.sube_id === s.id) && !(o.ders_var && o.yerine_gun && o.yerine_gun !== s.ders_gunu); // başka gün şubelerinin telafisi gösterilmez
         });
@@ -314,8 +369,10 @@ function initDersPlan() {
   function oturum(V, no) { return V.O.find(function (o) { return o.no === no; }); }
   /* Kurum müfredatı (SQL 26): hafta.baslik kurumun başlığıdır, hafta.ozel ana müfredatta olmayan ek haftadır. */
   function dersVar(h) { return !!(h && (h.no || h.ozel)); }
-  function etiket(h) { return h.ozel ? 'Ek hafta' : 'Oturum ' + h.no; }
+  function nolar(h) { return h.nolar || [h.no]; } // bir derste birden çok konu işlenmiş olabilir
+  function etiket(h) { return h.ozel ? 'Ek hafta' : 'Oturum ' + nolar(h).join(', '); }
   function konuH(V, h, bag) {
+    if (h.nolar) return h.nolar.map(function (n) { return konuHtml(oturum(V, n), bag); }).join('<br>');
     if (h.ozel) return hx(h.baslik || '');
     var o = oturum(V, h.no);
     if (!o) return hx(h.baslik || '');
@@ -419,7 +476,7 @@ function initDersPlan() {
       satir.push('<tr class="' + (i === bi ? 'dp-bu ' : '') + (h.durum === 'tatil' ? 'dp-t' : '') + (h.tarih < bugun && i !== bi ? ' dp-gecmis' : '') + '">' +
         '<td class="dp-no">' + (h.telafi ? '' : (donemHaftasi(V, h.tarih) || '')) + '</td>' +
         '<td>' + tarihOrta(h.tarih) + ' <small>' + DA_GUN[gunNo(h.tarih)] + '</small></td>' +
-        '<td class="dp-no">' + (h.durum === 'tatil' ? '–' : h.ozel ? 'Ek' : (h.no || '')) + '</td>' +
+        '<td class="dp-no">' + (h.durum === 'tatil' ? '–' : h.ozel ? 'Ek' : h.no ? nolar(h).join(', ') : '') + '</td>' +
         '<td>' + konu + '</td>' +
         '<td><span class="dp-chip ' + dd[1] + '">' + (i === bi && h.durum !== 'tatil' && h.durum !== 'islendi' ? 'Bu hafta' : dd[0]) + '</span></td></tr>');
     });
@@ -431,6 +488,7 @@ function initDersPlan() {
       '<div class="dp-kay"><table class="dp-tab"><thead><tr><th>Dönem haftası</th><th>Ders tarihi</th><th>Oturum</th><th>Konu</th><th>Durum</th></tr></thead><tbody>' +
       satir.join('') + '</tbody></table></div>' +
       (T.mufredat ? '<p class="note">Bu plan kurumun kendi müfredatına göre: kapalı haftalar atlanır, ek haftalar araya girer. <a href="mufredat.html?kurum=' + encodeURIComponent(s.kurum_id || '') + '&amp;ders=' + encodeURIComponent(s.ders_id || '') + '">Müfredatı aç</a></p>' : '') +
+      (T.ilerleyen ? '<p class="note">Yoklaması alınan derste o gün işlenen konu yazar. Bu haftadan sonrası şubenin şu anki konusundan sırayla devam eder. Yoklaması olmayan geçmiş haftada takvime göre beklenen konu durur.</p>' : '') +
       '<p class="note">Tatil ya da ders yapılamayan haftada oturum numarası ilerlemez; o haftanın oturumu bir sonraki ders haftasına kayar. Koordinatörün eklediği telafi günü ek ders olarak araya girer. Şubeye özel iptal (hastalık, yağış) Sınıflarım › Takvim planı’ndan eklenir.</p></section>';
 
     var olaylar = (V.olay || []).filter(function (o) {
@@ -454,13 +512,19 @@ function initDersPlan() {
   function konuIsKur(V, H, ilk) {
     var el = document.getElementById('konu-is'); if (!el) return;
     var l = [], gor = {}, bas = V.konuIs || {};
-    H.forEach(function (h) {
-      if (h.durum === 'tatil' || !dersVar(h)) return;
-      var o = h.no ? oturum(V, h.no) : null, a = o ? o.id : 'ek:' + h.tarih, ad = h.baslik || (o || {}).baslik || '';
+    function ekle(h, no, gunlu) {
+      var o = no ? oturum(V, no) : null, a = o ? o.id : 'ek:' + h.tarih, ad = !h.nolar && h.baslik || (o || {}).baslik || '';
       if (h === ilk) ilk = a;
-      if (gor[a]) return; gor[a] = 1;
-      l.push({ anahtar: a, id: o && o.id, no: o && o.no, baslik: ad, etiket: etiket(h) + ' · ' + ad + ' (' + tarihOrta(h.tarih) + ')' });
-    });
+      var x = { anahtar: a, id: o && o.id, no: o && o.no, baslik: ad, bos: h.durum === 'kayitsiz', etiket: (o ? 'Oturum ' + o.no : 'Ek hafta') + ' · ' + ad + (gunlu ? ' (' + tarihOrta(h.tarih) + ')' : '') };
+      // Kaydı olmayan geçmiş haftanın tahmini konusu sonra gerçek günüyle gelirse gerçek gün yazılır
+      if (!gor[a]) l.push(gor[a] = x); else if (gor[a].bos && !x.bos) l[l.indexOf(gor[a])] = gor[a] = x;
+    }
+    H.forEach(function (h) { if (h.durum !== 'tatil' && dersVar(h)) nolar(h).slice().reverse().forEach(function (no) { ekle(h, no, true); }); });
+    // Plan şubenin konusundan ilerlerken arada kalan konular da seçilebilsin (yoklaması geç girilecek ders)
+    if (V.T && V.T.ilerleyen) {
+      V.takvim.haftalar.forEach(function (h) { if (h.no) { var o = oturum(V, h.no); if (o && !gor[o.id]) ekle(h, h.no, false); } });
+      if (!V.T.mufredat) l.sort(function (x, y) { return x.no - y.no; });
+    }
     if (!l.length) l = V.O.map(function (o) { return { anahtar: o.id, id: o.id, no: o.no, baslik: o.baslik, etiket: 'Oturum ' + o.no + ' · ' + o.baslik }; });
     var konu = [bas.konu, ilk, V.s.guncel_oturum_id, l[0].anahtar].find(function (a) { return l.some(function (x) { return x.anahtar === a; }); });
     daKonuIs(el, { sb: sb, P: P, sube: V.s.id, subeler: [{ id: V.s.id, ad: V.s.ad }], konu: konu, konular: l, bas: bas.ileti,
@@ -472,3 +536,4 @@ function initDersPlan() {
       icerik + (dugme ? '<div class="dp-kd">' + dugme + '</div>' : '') + '</section>';
   }
 }
+if (typeof module !== 'undefined') module.exports = { daIlerleyenPlan: daIlerleyenPlan };
