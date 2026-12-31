@@ -17,6 +17,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - `position:sticky` bir ızgara (`display:grid`) öğesinde kendi hücresinden çıkamaz; altta duracak çubuk ızgaranın dışına konur.
 - **Boş durum**: onay bekleyen kişiye "kurumunu seç" denmesi gibi yanlış yönlendirmeler çıkıyor. "Yok", "bekliyor" ve "yetkin yok" durumlarını ayrı yaz.
 - **Yarışma kataloğunu tararken**: yılı sayfadan doğrula (düzenleyen eski sezonun sayfasını yayında tutar), adı kısaltılmış yarışmayı da ara (Fettah'ın "root"u Rokodemi'nin ROOT turnuvasıydı). Final kaydı gibi yalnız geçenleri ilgilendiren günü `son` değil `tes` yaz.
+- **Yarışmada kurum koşulu**: Fettah'ın kurumu belediyeye bağlı. Yalnız MEB okulu, özel okul ya da Deneyap üzerinden girilen yarışma `kk: 'okul'`; "öğrenci okulda okuyor olmalı" bunu gerektirmez. Şartname ile yarışma sayfası ayrı şey söyleyebilir (STEAM Club şartnamesi değil, sayfası "yalnızca okul üzerinden" diyor): ikisine de bak. Yalnız bilişim alanı ilgisini çekiyor (`bil: 1`); yeni satıra `bil`, `ucretli`/`bedava` ve `kk` yaz.
 - **Yarışma kataloğuna satır** eklenince öğrenciler de görür: `js/yarisma-cocuk.js`'e çocuk diliyle anlatımı yaz. Düzenleyenin sayfasında olmayanı (ödül, dil, ücret) kesin gibi yazma.
 - **Öğrenci okumayan yeni personel sayfası**: `yrTemel(...).basla(is, true)` girişi, onay durumunu ve mesajı hazır verir (`js/egitim.js` örnek).
 
