@@ -320,7 +320,7 @@ function initHesapPanel() {
     });
     saklamaYaz(s);
   }
-  /* 95: saklama süresi dolanlar. Liste hiçbir şeyi değiştirmez; silme yalnız modül açıkken ve onayla. SQL yoksa satır çıkmaz. */
+  /* 96: saklama süresi dolanlar. Liste hiçbir şeyi değiştirmez; silme yalnız modül açıkken ve onayla. SQL yoksa satır çıkmaz. */
   function saklamaYaz(el) {
     rpc('saklama_listesi', {}).then(function (l) {
       if (!l || !el.isConnected) return;

@@ -261,7 +261,7 @@ async function durum(env, istek) {
 
 /* ------------------------------------------------------------------ öğrenci dosyaları (80): Drive'da şifreli durur
    Dosya: 1 bayt sürüm + 12 bayt iv + AES-GCM. İçerik veritabanındaki base64 metnidir; çevrilmez, işlemci süresi harcanmasın. */
-const GIZLI_IS = /^(ogr_proje_indir|ogr_mesaj_dosya|ogr_arkadas_ses|ogt_ogrenci_proje_indir|ogt_proje_dosya|ogt_mesaj_dosya|ogt_arkadas_ses)$/;
+const GIZLI_IS = /^(ogr_proje_indir|ogr_mesaj_dosya|ogr_arkadas_ses|ogt_ogrenci_proje_indir|ogt_proje_dosya|ogt_mesaj_dosya|ogt_arkadas_ses|ogt_veli_kanit)$/;
 const onalti = u => [...new Uint8Array(u)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function kilitle(env, id, veri) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -314,6 +314,17 @@ async function birTasi(env, x) {
   const tamam = await rpc(env, null, 'kurye_tasindi', { p_anahtar, p_tur: x.tur, p_kayit: x.kayit, p_ozet: onalti(await crypto.subtle.digest('MD5', veri)), p_id: id, p_drive_id: d.id, p_imza: await imzala(env, { id, drive_id: d.id }), p_boyut: kilitli.length });
   if (tamam === false) await at();
 }
+/* Veli onayının kanıtı (95): ad, IP, tarayıcı, cevaplar ve zaman şifreli Drive'a; veritabanında yalnız yeri kalır.
+   Dosyada kanıtın base64'ü durur (öbür gizli dosyalar gibi), veritabanı aynı metnin özetiyle karşılaştırır. */
+async function kanitTasi(env, x) {
+  const p_anahtar = (await anahtarlar(env)).db, id = crypto.randomUUID(), ham = yaz.encode(x.v);
+  let b = ''; for (let i = 0; i < ham.length; i += 0x8000) b += String.fromCharCode.apply(null, ham.subarray(i, i + 0x8000));
+  const kilitli = await kilitle(env, id, yaz.encode(btoa(b))), d = await driveKoy(env, 'onay-' + id.slice(0, 8) + '.kilitli', kilitli);
+  const at = () => drive(env, 'files/' + d.id, { method: 'DELETE' }).then(r => r.body && r.body.cancel()).catch(() => {});
+  if (d.md5Checksum !== onalti(await crypto.subtle.digest('MD5', kilitli))) { await at(); throw new Error('Drive\'daki kopya aynı değil'); }
+  const tamam = await rpc(env, null, 'kurye_kanit_tasindi', { p_anahtar, p_izin: x.id, p_ozet: onalti(await crypto.subtle.digest('MD5', ham)), p_id: id, p_drive_id: d.id, p_imza: await imzala(env, { id, drive_id: d.id }) });
+  if (tamam === false) await at();
+}
 async function zamanli(env) {
   if (!await env.DEPO.get('yenileme')) return;
   const p_anahtar = (await anahtarlar(env)).db;
@@ -336,6 +347,9 @@ async function zamanli(env) {
     if (top && top + x.boyut > 2e6) continue; // bir turda az iş: ücretsiz planın işlemci süresi kısa
     top += x.boyut;
     try { await birTasi(env, x); } catch (e) { console.error('Taşınamadı', x.tur, e.message); }
+  }
+  for (const x of is.kanit || []) { // küçük metinler, dosyalardan sonra
+    try { await kanitTasi(env, x); } catch (e) { console.error('Onay kanıtı taşınamadı', e.message); }
   }
 }
 

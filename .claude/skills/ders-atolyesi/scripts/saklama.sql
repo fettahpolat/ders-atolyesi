@@ -1,4 +1,4 @@
--- Saklama süresi (95, 6.87): ayrılma günü, liste, kapalı modül, silme, arşiv. Yalnız uydurma veri; geri alınır.
+-- Saklama süresi (96, 6.87): ayrılma günü, liste, kapalı modül, silme, arşiv. Yalnız uydurma veri; geri alınır.
 begin;
 create function pg_temp.kim(u text) returns void language plpgsql as $$ begin execute 'reset role'; perform set_config('t.uid','00000000-0000-4000-8000-0000000000'||u,false); execute 'set role authenticated'; end $$;
 create temp table s (k text primary key, d text); grant all on s to authenticated;

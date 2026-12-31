@@ -13,7 +13,7 @@ const ac=()=>new Miniflare({modules:true,script:fs.readFileSync(path.resolve(__d
  const cron=async()=>{await (await mf.getWorker()).scheduled({cron:'* * * * *'});await new Promise(k=>setTimeout(k,300))};
  const dolas=async(n=4)=>{for(let i=0;i<n;i++)await cron()};
  const q=async(s)=>{const [e,o]=await sql(s);if(e)throw new Error(e+' | '+s.slice(0,120));return o};
- const kilitli=()=>Object.entries(G.f).filter(([,x])=>/kilitli$/.test(x.name));
+ const kilitli=()=>Object.entries(G.f).filter(([,x])=>/kilitli$/.test(x.name)&&!/^onay-/.test(x.name)),onay=()=>Object.values(G.f).filter(x=>/^onay-[0-9a-f]{8}\.kilitli$/.test(x.name||''));
  await q('delete from gizli_dosyalar; delete from dosya_cop; update dosya_ayar set kurye_ozet=null, acik=false where tek'); // önceki denemeden kalan
  T('bağlandı',/Drive bağlandı/.test(await bagla()));
  // öğrenci bugünkü gibi yazar
@@ -78,6 +78,10 @@ const ac=()=>new Miniflare({modules:true,script:fs.readFileSync(path.resolve(__d
  // yedek anahtar: kuryenin deposu silinse de dosyalar açılır
  T('yanlış şifreyle yedek yok',(await form({sifre:'x',is:'yedek'})).status===403);
  const yedek=/<code>([\w-]{43})<\/code>/.exec(await (await form({is:'yedek'})).text())?.[1];T('yedek anahtar',!!yedek);
+ // veli onayının kanıtı (95): ad ve IP veritabanından çıkar, şifreli Drive'da durur, öğretmen kuryeden açar
+ await dolas(2);T('onay kanıtı Drive\'a taşındı',await q("select count(*) from veli_izinleri where ad is not null or ip is not null")==='0'&&onay().length>0&&!onay().some(x=>String(x.b).includes('Deneme Veli')),onay().length);
+ const zid=await q(`select id from veli_izinleri where ogrenci_id='${oid}' order by id desc limit 1`),kn=await oku('ogt_veli_kanit',{p_izin:+zid},'03');
+ T('öğretmen kanıtı açar',kn.s===200&&JSON.parse(Buffer.from(kn.t,'base64').toString()).ad==='Deneme Veli',kn.t.slice(0,80));T('başkası açamaz',(await oku('ogt_veli_kanit',{p_izin:+zid},'09')).s!==200);
  await mf.dispose();mf=ac();T('bozuk yedek',(await form({yedek:'abc'})).status===400);await bagla({yedek});
  T('yedekle geri açılır',(await oku('ogr_proje_indir',{p_token:'jeton1',p_proje_id:pid})).t===b64);
  await mf.dispose();mf=ac();await bagla();T('başka anahtarla açılmaz',(await oku('ogr_proje_indir',{p_token:'jeton1',p_proje_id:pid})).s===404);T('başka anahtar taşıyamaz',(await J('/tasi',{acik:true},'08')).s===403);

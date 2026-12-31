@@ -101,7 +101,9 @@ jobs:
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/tanima.sql"
       - name: Oyun ilerlemesi velinin Drive iznine bağlı mı (94)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/ilerleme-izin.sql"
-      - name: Saklama süresi dolanlar doğru seçiliyor mu (95)
+      - name: Veli onayının kanıtı Drive'a taşınıyor mu (95)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/veli-kanit.sql"
+      - name: Saklama süresi dolanlar doğru seçiliyor mu (96)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/saklama.sql"
 
       - name: Bir sınıfın birden çok dersi ve ortak liste
