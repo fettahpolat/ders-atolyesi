@@ -190,9 +190,9 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/91_is_rehberi.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** İş takibinde kişi rehberi (6.84): `is_rehber` (yalnız RPC, yalnız sahibi görür); `is_rehber_listesi`, `is_rehber_kaydet`, `is_rehber_sil`; 82'den sonra |
 | `supabase/92_konu_proje_siniri.sql` | **Canlıda (2026-12-30, Fettah'ın onayıyla).** Konu başına en çok 5 Scratch projesi, konudan bağımsızda sınırsız (6.85.1): `ogr_proje_kaydet` (45'tekinin yerine), iç `konu_proje_dolu`. 09 ya da 45 yeniden çalışırsa ardından bu da çalışmalı |
 | `supabase/93_ogrenci_tanima.sql` | **Canlıda** (2026-12-31, Fettah'ın onayıyla; modül **kapalı**). Girişte bilişim soruları (6.86): `ogrenci_tanima` tablosu (yalnız RPC), `ogrenci_tanima` modülü (**kapalı gelir**); `ogr_tanima`, `ogr_tanima_kaydet`, `ogt_ogrenci_tanima`, `ogt_tanima_listesi`; yayınlanmamış veli metnine iki cümle. 73 ve 89'dan sonra |
-| `supabase/94_ilerleme_veli_izni.sql` | **Canlıda değil.** Oyun ilerlemesi de velinin Drive iznine bağlı (6.77): `ilerlemeler.icerik_b64`, `ilerleme_drive_izinli`, `ilerleme_db_yaz`; `ilerleme_yer` ve `ilerleme_yazildi` yenilenir. Drive'daki eski kayıtlara dokunmaz. Kurye ile birlikte çıkar |
-| `supabase/95_veli_izin_kaniti.sql` | **Canlıda değil.** Veli onayının kanıtı şifreli Drive'da (6.74): `veli_izinleri.kanit_*`, `kurye_isler` kanıtları da verir, `kurye_kanit_tasindi` adı, IP'yi ve tarayıcıyı siler; `ogt_veli_gecmis` yenilenir, `ogt_veli_kanit` (kuryeden açılır). Evet/hayır cevapları veritabanında kalır |
-| `supabase/96_saklama_suresi.sql` | **Canlıda değil.** Saklama süresi (6.87): `ogrenciler.ayrilma` (pasife alınınca tetikleyici yazar), `veli_izin_arsivi` (yalnız RPC), `saklama_listesi`, `saklama_sil` (geliştirici, modül `saklama_silme` açıkken). Modül kapalı gelir, zamanlanmış iş yok |
+| `supabase/94_ilerleme_veli_izni.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Oyun ilerlemesi de velinin Drive iznine bağlı (6.77): `ilerlemeler.icerik_b64`, `ilerleme_drive_izinli`, `ilerleme_db_yaz`; `ilerleme_yer` ve `ilerleme_yazildi` yenilenir. Drive'daki eski kayıtlara dokunmaz. Kurye ile birlikte çıkar |
+| `supabase/95_veli_izin_kaniti.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Veli onayının kanıtı şifreli Drive'da (6.74): `veli_izinleri.kanit_*`, `kurye_isler` kanıtları da verir, `kurye_kanit_tasindi` adı, IP'yi ve tarayıcıyı siler; `ogt_veli_gecmis` yenilenir, `ogt_veli_kanit` (kuryeden açılır). Evet/hayır cevapları veritabanında kalır |
+| `supabase/96_saklama_suresi.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Saklama süresi (6.87): `ogrenciler.ayrilma` (pasife alınınca tetikleyici yazar), `veli_izin_arsivi` (yalnız RPC), `saklama_listesi`, `saklama_sil` (geliştirici, modül `saklama_silme` açıkken). Modül kapalı gelir, zamanlanmış iş yok |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -3263,7 +3263,7 @@ Fettah'ın isteği: veli siteye kendi girsin, gizlilik izinlerini kendi versin; 
   tabi faaliyetlerine uygulamaz. Bu yüzden veli izni Drive için tek başına yetmez; kurumun m. 9/4'teki güvencelerden birini (örneğin standart sözleşme)
   sağlaması gerekir. Aynı soru Supabase veritabanı için de vardır. Dayanağı kurum yazar.
 - **Girişsiz beş kapı** (`kapi.txt`): `veli_giris`, `veli_form`, `veli_kaydet`, `veli_cikis` (kod ya da jeton ister) ve `kurye_geri` (kuryenin parolasını ister).
-- **Kanıt Drive'da** (95, canlıda değil; Fettah'ın kararı 2026-12-31): veli kaydedince ad, IP ve tarayıcı önce veritabanına yazılır; taşıma açıksa sonraki kurye turunda (en çok 15 dk) bunlar, cevaplar, zaman ve metin sürümüyle tek bir JSON olarak şifrelenip Drive'a (`onay-xxxxxxxx.kilitli`) konur, veritabanındaki ad, IP ve tarayıcı silinir. Kayıt arada değiştiyse (özet tutmazsa) taşınmaz. Evet/hayır cevapları ve yakınlık veritabanında kalır, çünkü izinlere her işlemde bakılır. Şubenin öğretmeni kanıtı kuryeden `ogt_veli_kanit` ile açar, her açılış `islem_kaydi`'ne yazılır. Kayıt silinince dosya da silinir; 96'nın arşivine alınmışsa arşivden silinene kadar kalır. Deneme: `scripts/veli-kanit.sql`, `scripts/kurye-gizli.js`.
+- **Kanıt Drive'da** (95, canlıda 2026-12-31; Fettah'ın kararı 2026-12-31): veli kaydedince ad, IP ve tarayıcı önce veritabanına yazılır; taşıma açıksa sonraki kurye turunda (en çok 15 dk) bunlar, cevaplar, zaman ve metin sürümüyle tek bir JSON olarak şifrelenip Drive'a (`onay-xxxxxxxx.kilitli`) konur, veritabanındaki ad, IP ve tarayıcı silinir. Kayıt arada değiştiyse (özet tutmazsa) taşınmaz. Evet/hayır cevapları ve yakınlık veritabanında kalır, çünkü izinlere her işlemde bakılır. Şubenin öğretmeni kanıtı kuryeden `ogt_veli_kanit` ile açar, her açılış `islem_kaydi`'ne yazılır. Kayıt silinince dosya da silinir; 96'nın arşivine alınmışsa arşivden silinene kadar kalır. Deneme: `scripts/veli-kanit.sql`, `scripts/kurye-gizli.js`.
 - **Deneme**: `scripts/veli-ekran.js`; taşımaya etkisi `scripts/kurye-gizli.js`.
 
 ### 6.75 İş takibi (82, `isler.html`, `js/isler.js`, 2026-12-28)
@@ -3311,7 +3311,7 @@ Fettah'ın kararı: ilerleme tarayıcıda değil, Google Drive'da durur. Kapsam:
 - **Eski kayıt**: bilgisayarda dolu bir kayıt varsa girişte "senin mi" diye sorulur; evet denirse hesaba alınır ve bilgisayardan silinir.
 - **Canlıya alma**: 83 → kurye (`kurye.js`) → site. Taşıma bir kez açılmış olmalı (`dosya_ayar.kurye_ozet`), canlıda açık. Sıra tersine dönerse oyunlar eskisi gibi bilgisayara yazar.
 - **Açık**: öğretmen öğrencinin ilerlemesini görmez.
-- **Veli izni** (94, canlıda değil): öğrencinin ilerlemesi Drive'a yalnız velisi Drive'a evet dediyse gider (`ilerleme_yer` → `drive`); yoksa kurye `ilerleme_db_yaz` ile veritabanına (`icerik_b64`) yazar ve okurken oradan verir. Personel eskisi gibi Drive'dadır. Drive'daki eski kayıt taşınmaz; izinsiz öğrenci yeniden kaydedince yeni sürüm veritabanına yazılır, eski Drive dosyası her güncellemedeki gibi çöpe (`dosya_cop`) gider. Sıra 94 → kurye; kurye önce çıkarsa `drive` gelmez, eskisi gibi Drive'a yazar. Deneme: `scripts/ilerleme-izin.sql`, `scripts/ilerleme.js`.
+- **Veli izni** (94, canlıda 2026-12-31): öğrencinin ilerlemesi Drive'a yalnız velisi Drive'a evet dediyse gider (`ilerleme_yer` → `drive`); yoksa kurye `ilerleme_db_yaz` ile veritabanına (`icerik_b64`) yazar ve okurken oradan verir. Personel eskisi gibi Drive'dadır. Drive'daki eski kayıt taşınmaz; izinsiz öğrenci yeniden kaydedince yeni sürüm veritabanına yazılır, eski Drive dosyası her güncellemedeki gibi çöpe (`dosya_cop`) gider. Sıra 94 → kurye; kurye önce çıkarsa `drive` gelmez, eskisi gibi Drive'a yazar. Deneme: `scripts/ilerleme-izin.sql`, `scripts/ilerleme.js`.
 - **PolatCraft** (84, canlıda): altı "Tek başına" dünyası, çantası ve görevi ayrı kayıtlardır. Sıra 84 → site; ters olursa kayıt reddedilir. Kurye değişmez. "Çık" denince beklemeden gönderilir.
   20.000 karakteri geçen kayıt kapanan sayfadan yetişmez; gönderilmemişse tarayıcı "çıkılsın mı" diye sorar. Sınıf dünyası zaten veritabanındadır.
 - **Sınıf dünyasının görevi** (85, canlıda): kişinin bütün sınıf dünyaları tek kayıttır, `da_pc_grv_x` = `{ anahtar: görev }`, en çok 20 dünya. Anahtarı `pc_gir` verir, dünyaya ve kişiye özeldir;
@@ -3500,7 +3500,7 @@ Fettah'ın isteği: “Öğrenci sisteme her girildiğinde cevaplamadığı soru
 
 ### 6.87 Saklama süresi (96, `js/hesap.js` `saklamaYaz`, 2026-12-31)
 
-Fettah'ın kararı (veli metni, 4B): öğrenci kurstan ayrıldıktan 1 yıl sonra bilgileri, veli izin kayıtları 3 yıl sonra silinir. **Canlıda değil; modül kapalı gelir, kendiliğinden silmez.**
+Fettah'ın kararı (veli metni, 4B): öğrenci kurstan ayrıldıktan 1 yıl sonra bilgileri, veli izin kayıtları 3 yıl sonra silinir. **Canlıda (2026-12-31); modül kapalı, kendiliğinden silmez.** 15 pasif öğrencinin ayrılma tarihi o gün yazıldı, en erken 2027-12-31'de listeye girerler.
 
 - **Ayrılma günü** (`ogrenciler.ayrilma`): öğrenci pasife alınınca tetikleyici yazar, geri alınınca boşaltır; elle değiştirilemez. 95'ten önce pasif olanlar için kurulum günü sayılır (gerçek günleri bilinmiyor).
 - **Liste** (`saklama_listesi`, geliştirici): pasif ve ayrılalı 1 yılı geçen öğrenciler (şube, kod, gün); yerine yenisi gelmiş, 3 yıldan eski izin kayıtları; 3 yılı dolan arşiv. Panel: Yazılım geliştirici > Sistem, "Saklama süresi" satırı.
@@ -3534,7 +3534,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **KVKK uyumu (94, 95, 96; 6.74, 6.77, 6.87)**: yazıldı, canlıda değil. 95 veli onayının kanıtını Drive'a taşır. Kalan: Fettah'ın onayıyla 94, 95, 96 → kurye → site; silme modülünü açmak ayrıca onay ister.
+- **KVKK uyumu (94, 95, 96; 6.74, 6.77, 6.87)**: 94, 95, 96, kurye ve site canlıda (2026-12-31). SQL `execute_sql` ile uygulandı, `schema_migrations`'a yazılmadı. Kalan: silme modülünü açmak ayrıca onay ister.
 - **Oturum 14'ün yeni anlatımı (6.9.2)**: canlıda (2026-12-31). Kalan: gerçek sınıfta bakmak; hazır örnek dosya (`hafta14_araba_yarisi.sb2`, veritabanında) eski sürüm; aynı kusurlar öbür oturumlarda duruyor.
 
 - **Girişte bilişim soruları (93, 6.86)**: canlıda, modül kapalı (2026-12-31). Kalan: veli metninin yayını, sonra Fettah'ın ayrı onayıyla modülün açılması; gerçek sınıfta denemek.
@@ -3639,8 +3639,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-31** · Veli onayının kanıtı (ad, IP, tarayıcı) Supabase'de kalmaz, şifreli Drive'da durur (Fettah'ın kararı; 6.74, `supabase/95_veli_izin_kaniti.sql`, `kurye/kurye.js`, `js/veli.js`). Canlıda değil.
-- **2026-12-31** · Oyun ilerlemesi velinin Drive iznine bağlandı; ayrılandan 1 yıl, izin kaydından 3 yıl sonra silme kapalı olarak kuruldu (Fettah'ın isteği, veli metniyle uyum; 6.77, 6.87, `supabase/94_ilerleme_veli_izni.sql`, `supabase/96_saklama_suresi.sql`, `kurye/kurye.js`, `js/hesap.js`). Canlıda değil.
+- **2026-12-31** · Veli onayının kanıtı (ad, IP, tarayıcı) Supabase'de kalmaz, şifreli Drive'da durur (Fettah'ın kararı; 6.74, `supabase/95_veli_izin_kaniti.sql`, `kurye/kurye.js`, `js/veli.js`). Canlıda (2026-12-31).
+- **2026-12-31** · Oyun ilerlemesi velinin Drive iznine bağlandı; ayrılandan 1 yıl, izin kaydından 3 yıl sonra silme kapalı olarak kuruldu (Fettah'ın isteği, veli metniyle uyum; 6.77, 6.87, `supabase/94_ilerleme_veli_izni.sql`, `supabase/96_saklama_suresi.sql`, `kurye/kurye.js`, `js/hesap.js`). Canlıda (2026-12-31).
 - **2026-12-31** · Oturum 14 (Proje Çalışması I) baştan yazıldı: değişken ve sahne betikleri önce, yeni bloğun yanında “Yeni kod bloğu”, her kartta “Dene”, projenin amacı; ayının 2. kostümü ve düzgün dekorlar (Fettah'ın isteği; 6.9.2, `kaynak/robotik_ornekler_data.py`, `kaynak/build.py`, `css/site.css`, `js/site.js`). SQL yok. Canlıda.
 - **2026-12-31** · Derslerim'deki ders planı haftanın konusunu takvimden saymak yerine şubenin gerçek konusundan gösterir; alttaki "Bu konunun işleri" de o konuyla açılır (Fettah'ın bildirdiği hata: Oturum 14 yerine 12; 6.11, `js/plan.js`; SQL yok). Canlıda değil.
 - **2026-12-31** · Yarışma takvimi yalnız bilişim yarışmalarıyla açılır, ücretli ve ücretsizler tek düğmeyle süzülür, yalnız okulların girebildikleri gizlenir; zil ve toplantı sayfası da bilişime bakar. 17 yeni bilişim yarışması, ilk açılıştaki kayıtlara düzenleyenin sayfasından iki kez bakıldı, 28 kaydın tarihi, ücreti ya da koşulu düzeltildi (Fettah'ın isteği; 6.37, `js/yarisma-katalog.js`, `js/yarisma-takvim.js`, SQL yok). Canlıda (Fettah'ın onayıyla).
