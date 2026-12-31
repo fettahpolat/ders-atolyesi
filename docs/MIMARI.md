@@ -1709,6 +1709,11 @@ da telafi satırını etiketler.
 - **Dersin akademik takvimi**: ay ayırıcılı tablo (dönem haftası, ders
   tarihi, oturum, konu, durum); bu hafta vurgulu, geçmiş soluk, tatil
   sarı. Dönem haftası = dönem başlangıcının pazartesisinden sayılır.
+- **Haftanın konusu şubeden gelir** (2026-12-31, `daIlerleyenPlan`): takvim haftaları sayar, tatile gelen dersi telafi edip öne geçen
+  ya da geride kalan şubede bu sayı sınıftaki konu değildir. Tarihler `takvim_durumu`'ndan, konular şubeden alınır: yoklaması olan
+  derste o gün işlenen konu; bu haftadan sonra `guncel_oturum_id` ve sırayla gelenler; yoklaması olmayan geçmiş haftada takvimin
+  konusu. Hiç "işlendi" kaydı ya da şu anki konusu olmayan şubede plan eskisi gibi takvimdir. "Takvime göre bu hafta Oturum N, M oturum
+  önde" cümlesi, panel ve Sınıflarım › Takvim planı takvimi göstermeyi sürdürür. Deneme: `scripts/ilerleyen-plan.js`, `ilerleyen-plan-ekran.js`.
 - **Takvimdeki tatil ve etkinlikler**: genel, kurum ve şube olayları.
 
 ### 6.13 Öğretmenin öğrenci görünümü (18, `js/site.js`, `js/ogrenci.js`, `js/sinif.js`)
@@ -3593,6 +3598,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2026-12-31** · Derslerim'deki ders planı haftanın konusunu takvimden saymak yerine şubenin gerçek konusundan gösterir; alttaki "Bu konunun işleri" de o konuyla açılır (Fettah'ın bildirdiği hata: Oturum 14 yerine 12; 6.11, `js/plan.js`; SQL yok). Canlıda değil.
 - **2026-12-31** · Yarışma takvimi yalnız bilişim yarışmalarıyla açılır, ücretli ve ücretsizler tek düğmeyle süzülür, yalnız okulların girebildikleri gizlenir; zil ve toplantı sayfası da bilişime bakar. 17 yeni bilişim yarışması, ilk açılıştaki kayıtlara düzenleyenin sayfasından iki kez bakıldı, 28 kaydın tarihi, ücreti ya da koşulu düzeltildi (Fettah'ın isteği; 6.37, `js/yarisma-katalog.js`, `js/yarisma-takvim.js`, SQL yok). Canlıda (Fettah'ın onayıyla).
 - **2026-12-31** · Öğrenciye her girişte cevaplamadığı bilişim soruları sorulur; öğretmen “Kim hangi yarışmaya uygun” sayfasında adayları nedeniyle görür (Fettah'ın isteği; 6.86, `supabase/93_ogrenci_tanima.sql`, `js/tanima.js`, `js/uygunluk.js`, `js/site.js`, `js/ogrenci.js`). Canlıda, modül kapalı.
 - **2026-12-30** · Veli sayfası (81) ve veliye yarışma daveti (89) veritabanında canlıya alındı (Fettah'ın onayıyla; 6.74, 6.82). Supabase'in geçiş onayı telefona ulaşmadığı için SQL geçiş kaydı olmadan doğrudan çalıştırıldı (`schema_migrations`'ta yok). Canlı kontrol: 181 öğrenci, 22 şube, 44 Drive dosyası öncesiyle aynı; 29 işlevin gövdesi yereldekiyle aynı; girişsiz kapılar yereldekiyle aynı; geri alınan denemede izin, WhatsApp numarası ve tanıtım çalıştı, iz kalmadı. Veli metni taslak; e-posta için Resend ve `davet-eposta` bekliyor.

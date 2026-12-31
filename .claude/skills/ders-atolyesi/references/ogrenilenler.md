@@ -51,6 +51,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Tek işlemde art arda yazılan satırlarda `now()` aynıdır; “en yenisi geçerli” diyen kural `clock_timestamp()` ister.
 
 - "Panelde N geride" şikâyetinde önce canlıda `takvim_durumu`'nu öğretmen olarak (`set local role authenticated` + `request.jwt.claims`, `begin read only`) çağır; `guncel_no` ile `haftalar[].durum = islendi` karşılaştır. `subeler`'de değişiklik kaydı yok; API günlüğü yalnız son 24 saati tutar.
+- **Takvimin konusu sınıfın konusu değildir**: `takvim_durumu` `haftalar[].no` ve `plan_no` yalnız ders haftası sayar. Ekranda "bu hafta hangi konu" gerekiyorsa `daHaftaKonusu` (6.38) ya da `daIlerleyenPlan` (6.11) kullan; `plan_no`'yu yalnız "takvime göre beklenen" diye göster.
 - **Dosya yükleyen yeni yer** `sb.storage`'ı doğrudan çağırmaz, `daDosya()` kullanır (6.73); yoksa dosya Drive yerine Supabase'i doldurur.
 - **WHERE'siz UPDATE** canlıda "UPDATE requires a WHERE clause" ile reddedilir, yerelde geçer.
 - **Eski dosyayı yeniden çalıştırmak** kuralları geri alır: 05'ten sonra 01 ve 04 çalıştırılmaz; 05 çalışırsa ardından 07.
