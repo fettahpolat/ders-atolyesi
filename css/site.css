@@ -2472,6 +2472,9 @@ a.yr-kart{text-decoration:none}
 .yt-say:hover,.yt-say:focus-visible{border-color:var(--marka)}
 .yt-say b{font-size:28px;line-height:1.1;color:var(--marka)}.yt-say span{font-size:14.5px}
 .yt-kip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.yt-cipler{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}.yt-cipler>b{flex:0 0 52px;font-size:14.5px;color:var(--ink2)}
+.yt-cip{min-height:44px}.yt-cip span{margin-left:4px;font-weight:700}.yt-gizli{margin:0 0 14px}.yt-gizli .tk-link{min-height:44px}
+.rozet.yt-ucretli{background:#fff1e0;color:#7a4100}
 .yt-b{margin:0 0 8px;font-size:19px}
 .yt-liste,.yt-tarih{list-style:none;margin:0;padding:0}
 .yt-liste li+li{border-top:1px solid var(--line)}
@@ -2482,7 +2485,7 @@ a.yr-kart{text-decoration:none}
 .yt-satir.acil .yt-gun{background:#fdecea;color:#9f1d14}.yt-satir.acil .yt-gun small{color:inherit}
 .yt-orta b{display:block;overflow-wrap:anywhere}
 .yt-orta small{display:block;color:var(--mut);font-size:14px;margin-top:3px;overflow-wrap:anywhere}
-.yt-sag{display:grid;justify-items:end;gap:4px}.yt-sag small{font-size:14px;font-weight:600;color:var(--ink2)}
+.yt-sag{display:grid;justify-items:end;gap:4px}.yt-sag .yt-rz{justify-content:flex-end}.yt-sag small{font-size:14px;font-weight:600;color:var(--ink2)}
 .yt-tur{font-style:normal;font-size:13px;font-weight:700;margin-right:8px;color:#334155}
 .yt-tur.son{color:#9f1d14}.yt-tur.tes{color:#8a4b00}.yt-tur.bas{color:#1e6b3a}.yt-tur.gun{color:#0b4f8c}
 .tk-cip.yt-son{background:#fdecea;color:#9f1d14;border-left-color:#d93025;--tkr:#d93025}
@@ -2543,7 +2546,7 @@ a.yr-kart{text-decoration:none}
 .yt-dis{margin-top:14px}.yt-dis summary{cursor:pointer;font-weight:600}
 @media(max-width:640px){
   .yt-ozet{grid-template-columns:1fr 1fr}
-  .yt-suz{grid-template-columns:1fr 1fr}.yt-suz label:nth-child(-n+2){grid-column:1/-1}.yt-ay .tk-bas{padding:7px 0}
+  .yt-cipler>b{flex-basis:100%}.yt-suz{grid-template-columns:1fr 1fr}.yt-suz label:nth-child(-n+3){grid-column:1/-1}.yt-ay .tk-bas{padding:7px 0}
   .yt-satir{grid-template-columns:46px minmax(0,1fr);gap:4px 12px;padding:11px 0}.yt-gun{grid-row:1/3;align-self:start}
   .yt-sag{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .yt-tarih li,.yt-bilgi div{grid-template-columns:minmax(0,1fr)}

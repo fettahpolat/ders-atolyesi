@@ -1076,6 +1076,8 @@ html.koyu .rozet.mlz{background:#2a1a40;color:#bf9ee3}
 html.koyu .yt-say{color:var(--ink2);border:1px solid var(--line);background:#162230}
 html.koyu .yt-say:hover,html.koyu .yt-say:focus-visible{border-color:var(--marka-y)}
 html.koyu .yt-say b{color:var(--marka-y)}
+html.koyu .yt-cipler>b{color:var(--ink2)}
+html.koyu .rozet.yt-ucretli{background:#42311b;color:#f3d2ab}
 html.koyu .yt-liste li+li{border-top:1px solid var(--line)}
 html.koyu .yt-satir{color:var(--ink);text-decoration:none}
 html.koyu .yt-satir:hover{background:color-mix(in srgb,var(--ac) 24%,#162130)}

@@ -123,8 +123,16 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     try {
       await git(o, 'yarisma-takvimi.html', 2000); const sonra = o.locator('#da-kurum-sor .btn[data-ks-kapat]'); if (await sonra.count()) await sonra.click(); // kurumu olmayana ilk girişte sorulan soru düğmeleri örter
       await o.click('[data-kip="hepsi"]'); await o.fill('[data-s="q"]', 'root'); await o.waitForTimeout(500);
+      /* Bilişim, ücret ve kurum süzgeci (6.37): ilk açılışta yalnız bilişim; okullara özel olanlar gizli; ücretli düğmesi yalnız ücretlileri getirir */
+      const kod = () => o.locator('.yr-kart').evaluateAll(l => l.map(a => YR_KATALOG.find(y => a.href.endsWith('k=' + y.kod)))), dg = (k, v) => o.click(`[data-cip="${k}"][data-v="${v}"]`), say = async (k, v) => +(await o.locator(`[data-cip="${k}"][data-v="${v}"] span`).innerText());
       bek('Root bulunmuyor', await o.locator('.yr-kart[href$="k=root"]').count()); console.log(`yarışma-${ekran} | root araması: ${await o.locator('#yt-govde').innerText()}`.replace(/\s+/g, ' ').slice(0, 300)); await foto(o, 'yarisma-root-' + ekran);
-      await o.fill('[data-s="q"]', ''); await o.selectOption('[data-s="kademe"]', 'l'); await o.waitForTimeout(500);
+      await o.fill('[data-s="q"]', ''); await o.waitForTimeout(300);
+      let y = await kod(); bek('ilk açılışta bilişim dışı yarışma var', y.length > 20 && y.every(x => x.bil)); bek('okullara özel yarışma gizlenmemiş', y.every(x => x.kk !== 'okul')); await foto(o, 'yarisma-bilisim-' + ekran); bek('süzgeç yana taşıyor', await tas(o) <= 1);
+      const uc = await say('uc', 'ucretli'); await dg('uc', 'ucretli'); y = await kod(); bek('ücretli düğmesi yanlış', y.length === uc && uc > 5 && y.every(x => x.ucretli && !x.bedava)); await foto(o, 'yarisma-ucretli-' + ekran);
+      await o.reload(); await o.waitForTimeout(1500); bek('ücretli süzgeci adreste kalmıyor', (await kod()).length === uc);
+      await dg('uc', ''); await o.click('[data-a="okullar"]'); y = await kod(); bek('okullara özel liste yanlış', y.length > 3 && y.every(x => x.kk === 'okul')); await o.selectOption('[data-s="kurum"]', 'gizle');
+      const alanN = await say('bil', ''); await dg('bil', ''); y = await kod(); bek('bütün alanlar açılmıyor', y.length === alanN && y.some(x => !x.bil)); await dg('bil', '1');
+      await o.selectOption('[data-s="kademe"]', 'l'); await o.waitForTimeout(500);
       bek('Lise süzgeci boş', await o.locator('.yr-kart').count() > 20); await foto(o, 'yarisma-lise-' + ekran); console.log(`yarışma-${ekran} | lise: ${await o.locator('#yt-govde .note').first().innerText()}, sayfa boyu ${await o.evaluate(() => document.documentElement.scrollHeight)}`); bek('takvim yana taşıyor', await tas(o) <= 1);
       await o.click('[data-kip="ay"]'); await o.waitForTimeout(500); await foto(o, 'yarisma-ay-' + ekran); bek('ay görünümü yana taşıyor', await tas(o) <= 1);
       await git(o, 'yarisma-takvimi.html?k=root', 1500); await foto(o, 'yarisma-root-sayfa-' + ekran); bek('Root sayfası yana taşıyor', await tas(o) <= 1);
