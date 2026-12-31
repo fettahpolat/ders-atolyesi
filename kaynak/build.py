@@ -555,7 +555,8 @@ def _sb_is_cap(cat, txt):
 
 def render_blocks(blocks, asama=None, kart_asama=1):
     """asama(cat, txt) -> blogun eklenecegi ders adimi (1, 2, 3). Kartin adimindan
-    sonraki adima ait bloklar soluk ve "N. adımda" etiketiyle cizilir."""
+    sonraki adima ait bloklar soluk ve "N. adımda" etiketiyle cizilir.
+    Blokta 4. deger True ise yanina "YENİ KOD BLOĞU" yazilir (6.9.2)."""
     if not blocks:
         return ""
     # Duz (cat, txt, ind) listesini gercek ic ice Scratch 3.0 C-blok agacina cevir
@@ -566,7 +567,7 @@ def render_blocks(blocks, asama=None, kart_asama=1):
     def cur_list():
         return stack[-1][2] if stack else root
 
-    for cat, txt, ind in blocks:
+    for cat, txt, ind, *ek in blocks:
         low = txt.strip().lower()
         # Kapanis ("end" / "son")
         if cat == "end" or low == "son":
@@ -586,11 +587,11 @@ def render_blocks(blocks, asama=None, kart_asama=1):
             stack.pop()
 
         if _sb_is_c_open(cat, txt):
-            node = {"type": "c", "cat": cat, "txt": txt, "body": [], "else_body": None}
+            node = {"type": "c", "cat": cat, "txt": txt, "body": [], "else_body": None, "yeni": bool(ek and ek[0])}
             cur_list().append(node)
             stack.append((node, ind, node["body"]))
         else:
-            node = {"type": "blk", "cat": cat, "txt": txt}
+            node = {"type": "blk", "cat": cat, "txt": txt, "yeni": bool(ek and ek[0])}
             cur_list().append(node)
 
     # Adim isaretleme: kartin adimindan sonraki bloklar "sonra" olur
@@ -651,6 +652,9 @@ def render_blocks(blocks, asama=None, kart_asama=1):
             sn = nd.get("sonra", 0)
             scls = " sb-sonra" if (sn and sn != ust_sonra) else ""
             set_ = sonra_html(nd) if (sn and sn != ust_sonra) else ""
+            if nd.get("yeni"):
+                scls += " sb-yeni"
+                set_ += '<span class="sb-yeni-et">Yeni kod bloğu</span>'
             if nd["type"] == "c":
                 loop_cls = " sb-loop" if _sb_is_loop(txt) else ""
                 cap_cls = " sb-cap" if _sb_is_cap(nd["cat"], txt) else ""
@@ -868,7 +872,7 @@ def assets_pack_html(skey, d):
     for a in assets:
         tur = a["tur"]
         cls = "dekor" if tur == "Dekor" else "kukla"
-        fname = os.path.basename(a["dosya"])
+        fname = a.get("indir") or os.path.basename(a["dosya"])
         ext = os.path.splitext(fname)[1].lower() or ".svg"
         cards.append(f"""<article class="acard ac-{cls}">
       <div class="athumb"><img src="{esc(a['dosya'])}" alt="{esc(a['ad'])}" loading="lazy"></div>
@@ -879,6 +883,14 @@ def assets_pack_html(skey, d):
         <a class="btn" href="{esc(a['dosya'])}" download="{esc(fname)}">{esc(tur)} İndir ({esc(ext)})</a>
       </div>
     </article>""")
+    if d.get("assets_not"):  # adları koda uyan paket: kütüphaneden seçmek adı bozar (6.9.2)
+        return f"""<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note">Hepsini şimdi indir. Hangisini nereye yükleyeceğin aşağıdaki kartlarda yazıyor.</p>
+    <p class="note"><b>Dikkat:</b> {esc(d["assets_not"])}</p>
+    <div class="agrid">{''.join(cards)}</div>
+  </section>
+"""
     return f"""<section class="panel" id="varliklar">
     <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
     <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları Scratch kütüphanesinden seçebilir ya da tek tıkla bilgisayarına indirip yükleyebilirsin.
@@ -888,11 +900,11 @@ def assets_pack_html(skey, d):
   </section>
 """
 
-def _why_html(nedenler):
+def _why_html(nedenler, baslik="Neden Bu Komutları Ekledik?"):
     if not nedenler:
         return ""
-    lis = "".join(f'<li><b>{esc(k)}:</b> {esc(v)}</li>' for k, v in nedenler)
-    return f'<div class="sg-why"><h5>Neden Bu Komutları Ekledik?</h5><ul>{lis}</ul></div>'
+    lis = "".join(f'<li><b>{esc(k)}{"" if k.endswith("?") else ":"}</b> {esc(v)}</li>' for k, v in nedenler)
+    return f'<div class="sg-why"><h5>{esc(baslik)}</h5><ul>{lis}</ul></div>'
 
 def _scenario_html(sc, sb_file, skey):
     if not sc:
@@ -921,10 +933,98 @@ def _scenario_html(sc, sb_file, skey):
       {bonus_html}
     </div>"""
 
+def _amac_html(am):
+    """Projenin amacı: neden yapıyoruz, ne katacak, bitince ne olacak (6.9.2)."""
+    if not am:
+        return ""
+    kz = "".join(f"<li><b>{esc(k)}.</b> {esc(v)}</li>" for k, v in am["kazan"])
+    pr = "".join(f"<span>{esc(x)}</span>" for x in am["parcalar"])
+    return f"""<section class="panel pj-amac" id="amac">
+    <h3>Bu projeyi neden yapıyoruz?</h3>
+    <p>{esc(am["neden"])}</p>
+    <div class="pj-iki"><div><h4>Sana ne katacak?</h4><ul>{kz}</ul></div>
+    <div><h4>Bitince elinde ne olacak?</h4><p>{esc(am["sonuc"])}</p><h4>Oyunun parçaları</h4><div class="sp-specs">{pr}</div></div></div>
+  </section>
+"""
+
+def _yap_html(g, sinif="yapli"):
+    return f'<ol class="{sinif}">{"".join(f"<li>{esc(x)}</li>" for x in g["yap"])}</ol>' if g.get("yap") else ""
+
+def _dene_html(g):
+    return f'<p class="sdene"><b>▶ Dene:</b> {esc(g["dene"])}</p>' if g.get("dene") else ""
+
+def _gorsel_html(g, d):
+    """Kartta kullanılacak resimler; dosya kartın içinden, koda uyan adıyla iner."""
+    ad = {os.path.basename(a["dosya"]): a for a in d.get("assets") or []}
+    return ('<div class="sgor">' + "".join(
+        f'<figure><img src="{esc(ad[f]["dosya"])}" alt="{esc(a)}" loading="lazy"><figcaption>{esc(a)}</figcaption>'
+        f'<a class="btn" href="{esc(ad[f]["dosya"])}" download="{esc(ad[f]["indir"])}" aria-label="{esc(a)} dosyasını indir">İndir</a></figure>'
+        for f, a in g["gorsel"]) + "</div>") if g.get("gorsel") else ""
+
+def _tablo_html(g):
+    if g.get("degiskenler"):
+        bas, sat = ["Değişken", "Başlangıç", "Görevi"], [[v["ad"], v["baslangic"], v["gorev"]] for v in g["degiskenler"]]
+    elif g.get("tablo"):
+        bas, sat = g["tablo"]
+    else:
+        return ""
+    return ('<div class="vr-kay"><table class="vr-tab"><tr>' + "".join(f"<th>{esc(b)}</th>" for b in bas) + "</tr>"
+            + "".join("<tr>" + "".join(f"<td>{'<b>' + esc(h) + '</b>' if i == 0 else esc(h)}</td>" for i, h in enumerate(r)) + "</tr>" for r in sat)
+            + "</table></div>")
+
+def _betik_html(g):
+    """Akışlı oturumda betikler: yeni betik mi, var olana ekleme mi, başlıkta yazar."""
+    out = ""
+    for ad, blk in g.get("scripts") or []:
+        ekle = any(len(b) > 3 and b[3] for b in blk)
+        et = ('<span class="sb-yeni-et">Yeni kod bloğu</span> yazanları ekle, öbürleri zaten var' if ekle else "Yeni betik: hepsini sıfırdan diz")
+        out += f'<div class="sg-script ak-kod"><div class="sg-stitle">{esc(ad)}<span class="sg-durum">{et}</span></div>{render_blocks(blk)}</div>'
+    return out
+
+def akis_html(skey, d):
+    """Akışını kendi veren oturum (guide'larda "asama"): kartlar yazıldığı sırayla dizilir (6.9.2)."""
+    guides, kart = d["sprite_guides"], []
+    for i, g in enumerate(guides, 1):
+        if g.get("asama"):
+            a = g["asama"]
+            kart.append(f'<div class="sg-asama a{(a["no"] - 1) % 3 + 1}"><span class="sg-asama-no">{a["no"]}. ADIM</span><b>{esc(a["baslik"])}</b><p>{esc(a["metin"])}</p></div>')
+        ay = g.get("ayarlar")
+        ayar = f'<div class="sp-specs"><span><b>Büyüklük:</b> {esc(ay["boyut"])}</span><span><b>Yeri:</b> {esc(ay["konum"])}</span></div>' if ay else ""
+        kart.append(f"""<article class="sgcard sg-{esc(g['kind'])}">
+      <div class="sghead"><span class="sgno">{i}</span><div><h4>{esc(g['adim'])}</h4><span class="sgtarget">{esc(g['hedef'])}</span></div></div>
+      <p class="sgdesc">{esc(g['aciklama'])}</p>{_yap_html(g)}{_gorsel_html(g, d)}{ayar}{_tablo_html(g)}{_betik_html(g)}{_dene_html(g)}{_why_html(g.get("nedenler"), "Neden böyle yaptık?")}
+    </article>""")
+    son = {}  # her betiğin son hâli: çocuk kendi kodunu bununla karşılaştırır
+    for g in guides:
+        for ad, blk in g.get("scripts") or []:
+            son[ad] = [b[:3] for b in blk]
+    tum = "".join(f'<div class="sg-script ak-kod"><div class="sg-stitle">{esc(ad)}</div>{render_blocks(b)}</div>' for ad, b in son.items())
+    basliklar = "".join(f'<li><b>{esc(g["asama"]["baslik"])}</b></li>' for g in guides if g.get("asama"))
+    ornek = (" " + ornek_btn(d["sb3_file"], "Hazır Örnek İndir", skey)) if d.get("sb3_file") else ""
+    onot = f'<p class="note">{esc(d["ornek_notu"])}</p>' if d.get("ornek_notu") else ""
+    return f"""<section class="panel" id="adim-kod">
+    <h3>Oyunu adım adım kur</h3>
+    <p class="note">Yukarıdan aşağı sırayla git. Her karttan sonra <b>▶ Dene</b> satırına bak; orada yazanı görmeden sonrakine geçme. Yanında <span class="sb-yeni-et">Yeni kod bloğu</span> yazan bloğu o kartta sen ekleyeceksin.</p>
+    {_scenario_html(d.get("game_scenario"), d.get("sb3_file"), skey)}{onot}
+    <ol class="ak-yol">{basliklar}</ol>
+    <div class="sglist">{''.join(kart)}</div>
+    <details class="k-ozet" id="tum-kod"><summary>Bütün kodların son hâli (kendi kodunla karşılaştır)</summary><p class="note">Muz2 ve Muz3 aynı kodu kullanır; yalnız -2 yerine -5 ve -7 yazar.</p>{tum}</details>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni kaydet. Haftaya kaldığın yerden devam edeceksin.
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch Aç &amp; Portfolyoma Kaydet</a>{ornek}
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
+"""
+
 def sprite_guides_html(skey, d):
     guides = d.get("sprite_guides")
     if not guides:
         return ""
+    if any(g.get("asama") for g in guides):
+        return akis_html(skey, d)
     sc_html = _scenario_html(d.get("game_scenario"), d.get("sb3_file"), skey)
     # Adim adim ders akisi: 1) kuklalar hareket etsin 2) dekor + sahne 3) degiskenler
     degiskenler = [v["ad"] for g in guides for v in (g.get("degiskenler") or [])]
@@ -1025,6 +1125,8 @@ def code_panel_html(skey, d):
     has_b = bool(d.get("blocks"))
     has_a = bool(d.get("arduino_code"))
     if not has_b and not has_a and not d.get("code_note"):
+        return ""
+    if d.get("amac"):  # akışlı oturumda bütün kodlar zaten "son hâli" kutusunda (6.9.2)
         return ""
     if d.get("sprite_guides") and has_b and not has_a:
         note = f'<p class="code-note">{esc(d["code_note"])}</p>' if d.get("code_note") else ""
@@ -1343,7 +1445,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{mbt.oturum_html(skey) if d["course"] == mbt.DERS else ""}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{plan60_html(d)}{ek_panel(skey)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{mbt.oturum_html(skey) if d["course"] == mbt.DERS else ""}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{_amac_html(d.get("amac"))}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{plan60_html(d)}{ek_panel(skey)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -1409,6 +1511,21 @@ def ses_attr(skey, i):
         return f'data-a="{f}"'
     return 'data-tts="1"'
 
+def akis_adimi(skey, d, s, i, n):
+    """Akışlı oturumun öğrenci adımı: solda anlatım, sağda resim ve kod; ekrana sığmazsa kaydırılır (6.9.2)."""
+    g = s["akis"]
+    sag = _gorsel_html(g, d) + _tablo_html(g) + _betik_html(g)
+    ay = g.get("ayarlar")
+    ayar = f'<div class="sp-specs"><span><b>Büyüklük:</b> {esc(ay["boyut"])}</span><span><b>Yeri:</b> {esc(ay["konum"])}</span></div>' if ay else ""
+    neden = "".join(f'<p class="sstuck"><b>{esc(k)}{"" if k.endswith("?") else ":"}</b> {esc(v)}</p>' for k, v in g.get("nedenler") or [])
+    return f"""<section class="sstep sakis" data-i="{i}">
+  <span class="sno">Adım {i} / {n}{' · ' + esc(s['asama']) if s.get('asama') else ''}</span>
+  <div class="sa-bas"><h2>{esc(s['t'])}</h2>
+  <button class="say" type="button" {ses_attr(skey, i)}>
+    <span class="sayi">▶</span> Dinle</button></div>
+  <div class="sa-iki{'' if sag else ' tek'}"><div class="sa-sol"><p class="slead">{esc(s['d'])}</p>{_yap_html(g)}{ayar}{_dene_html(g)}{neden}</div>{f'<div class="sa-sag">{sag}</div>' if sag else ''}</div>
+</section>"""
+
 def build_student(skey):
     st = STUDENT[skey]
     d = SESSIONS[skey]
@@ -1434,6 +1551,9 @@ def build_student(skey):
             art_html = mbt.adim_sanat(s, i)
         else:
             art_html = f'<div class="sart">{s["svg"]}</div>'
+        if s.get("akis"):
+            cards.append(akis_adimi(skey, d, s, i, len(st["steps"])))
+            continue
         cards.append(f"""<section class="sstep" data-i="{i}">
   <span class="sno">Adım {i} / {len(st['steps'])}</span>
   <h2>{esc(s['t'])}</h2>

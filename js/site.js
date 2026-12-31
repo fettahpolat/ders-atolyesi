@@ -68,7 +68,7 @@ function fallback(txt, cb) {
 function daSigdir() {
   var el = document.querySelector('.slide.on .sl') || document.querySelector('.sstep.on');
   if (!el || !el.clientHeight) return;
-  if (el.classList.contains('anl-kart')) { el.style.setProperty('--olcek', '1'); return; } /* konu kontrolü kaydırılır, küçültülmez */
+  if (el.classList.contains('anl-kart') || el.classList.contains('sakis')) { el.style.setProperty('--olcek', '1'); return; } /* konu kontrolü kaydırılır, küçültülmez */
   var o = 1;
   el.style.setProperty('--olcek', '1');
   /* Telefonda yazı okunur kalsın: en çok 0,85'e iner, sığmayan kısım kaydırılır (6.48) */
@@ -2346,8 +2346,8 @@ function initSteps() {
       /* Hazir ses dosyasi yoksa tarayicinin kendi Turkce sesi okur. */
       if (!window.speechSynthesis) { olmadi(); return; }
       var kart = b.closest('.sstep'), parca = [];
-      ['h2', '.slead', '.sstuck'].forEach(function (q) {
-        var el = kart && kart.querySelector(q); if (el) parca.push(el.textContent);
+      ['h2', '.slead', '.yapli li', '.sdene', '.sstuck'].forEach(function (q) {
+        if (kart) kart.querySelectorAll(q).forEach(function (el) { parca.push(el.textContent); });
       });
       var u = new SpeechSynthesisUtterance(parca.join('. '));
       u.lang = 'tr-TR'; u.rate = 0.95;

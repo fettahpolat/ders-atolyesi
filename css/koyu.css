@@ -391,6 +391,17 @@ html.koyu .sg-asama-yer{color:var(--mut,#667)}
 html.koyu .sb-sonra{outline:2px dashed #94a3b8}
 html.koyu .sb-sonra .sb-sonra{outline:0}
 html.koyu .sb-sonra-et{background:#162230;color:#bfcad9}
+html.koyu .sb-yeni-et{background:#fde047;color:#3b2f00;border:2px solid #dd9b3c}
+html.koyu .sb-blk.sb-yeni,html.koyu .sb-c.sb-yeni{outline:3px solid #ddbc3c}
+html.koyu .sg-durum{color:var(--ink2)}
+html.koyu .yapli li::before{background:color-mix(in srgb,var(--ac) 24%,#162130);color:color-mix(in srgb,var(--ac) 45%,#fff)}
+html.koyu .sdene{background:#1a3f29;border:1px solid #3d8f5b;border-left:5px solid #3cdd77;color:#c1edd6}
+html.koyu .sgor figure{background:#162230;border:1px solid var(--line)}
+html.koyu .sgor figcaption{color:var(--ink2)}
+html.koyu .pj-amac h4{color:color-mix(in srgb,var(--ac) 45%,#fff)}
+html.koyu .ak-yol li{background:#162230;border:1px solid var(--line)}
+html.koyu .ak-yol li::before{background:var(--ac,#2563eb);color:#fff}
+html.koyu .sstep.sakis .slead{color:var(--ink)}
 html.koyu .btn.msj-bas{border-color:#3c6edd;color:#8ba5ee}
 html.koyu .top{background:#162230}
 html.koyu .btn{background:#162230;border:1px solid var(--line2);color:var(--ink)}

@@ -870,7 +870,7 @@ ANLAMA = {
     "n": "Kazanma ve kaybetme ekranları oyunun nasıl bittiğini gösterir, bu yüzden temel parçadır."
    },
    "adim": [
-    1
+    17
    ]
   },
   {
@@ -890,8 +890,8 @@ ANLAMA = {
     "n": "Çizgiler yukarıdan aşağı kaydığı için 3, 2, 1 sırası arabayı ileri gidiyor gibi gösterir."
    },
    "adim": [
-    2,
-    3
+    4,
+    5
    ]
   },
   {
@@ -911,7 +911,8 @@ ANLAMA = {
     "n": "Asfalt yol x -90 ile 90 arasındadır, bu sınır muzların çimenlere düşmesini engeller."
    },
    "adim": [
-    8
+    12,
+    13
    ]
   }
  ],
