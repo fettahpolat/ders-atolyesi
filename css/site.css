@@ -1016,6 +1016,48 @@ img,video,iframe{max-width:100%}
 .sb-sonra .sb-sonra{opacity:1;outline:0}
 .sb-sonra-et{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;background:#fff;color:#334155;border-radius:999px;padding:1px 8px;letter-spacing:.3px;opacity:1}
 @media print{.sb-sonra{opacity:1;outline:0}.sb-sonra-et{border:1px solid #333}}
+/* Akışlı oturum (6.9.2): yeni eklenen blok soluk değil, yanında "Yeni kod bloğu" yazar */
+.sb-yeni-et{display:inline-block;flex:none;background:#fde047;color:#3b2f00;border:2px solid #a16207;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800;line-height:1.35;text-shadow:none;white-space:nowrap}
+.sb-blk.sb-yeni,.sb-c.sb-yeni{outline:3px solid #facc15;outline-offset:3px;border-radius:8px;z-index:6}
+.sb-yeni{margin-top:7px;margin-bottom:7px}
+.sb-c.sb-yeni>.sb-c-head>.sb-yeni-et,.sb-blk.sb-yeni>.sb-yeni-et{margin-left:8px}
+.sg-durum{display:block;margin-top:3px;font-weight:500;color:var(--ink2);font-size:13px}
+.yapli{margin:0 0 10px;padding-left:0;list-style:none;counter-reset:yap;display:grid;gap:7px;text-align:left}
+.yapli li{counter-increment:yap;position:relative;padding:2px 0 0 36px;min-height:26px;font-size:15.5px;line-height:1.5}
+.yapli li::before{content:counter(yap);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;background:var(--acs,#dbeafe);color:var(--ac,#2563eb);font-weight:800;display:grid;place-items:center;font-size:14px}
+.sdene{margin:12px 0 0;background:#ecfdf3;border:1px solid #86efac;border-left:5px solid #16a34a;border-radius:11px;padding:10px 14px;font-size:15.5px;line-height:1.5;text-align:left;color:#14432a}
+.sgor{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+.sgor figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px;text-align:center;flex:0 1 150px}
+.sgor img{height:92px;max-width:100%;object-fit:contain}
+.sgor figcaption{font-size:13px;font-weight:700;margin-top:4px;color:var(--ink2);overflow-wrap:anywhere}
+.sgor .btn{display:block;margin-top:7px;padding:7px 8px;font-size:14px;min-height:0;text-align:center}
+.vr-kay{overflow-x:auto;margin:8px 0 10px}.vr-tab{text-align:left}
+.pj-amac p{font-size:16px;line-height:1.6;margin:0 0 12px}
+.pj-amac h4{margin:0 0 6px;font-size:15.5px;color:var(--ac,#2563eb)}
+.pj-amac ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15.5px;line-height:1.5}
+.pj-iki{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.ak-yol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;counter-reset:ak;margin:14px 0 0;padding:0}
+.ak-yol li{counter-increment:ak;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+.ak-yol li::before{content:counter(ak);background:var(--ac,#2563eb);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.sakis{overflow-y:auto!important}
+.sa-iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px;width:100%;max-width:1180px;text-align:left;align-items:start}
+.sa-iki.tek{grid-template-columns:minmax(0,760px);justify-content:center}
+.sstep.sakis{padding-top:14px;gap:8px}
+.sstep.sakis .sno{font-size:13px;padding:.35em .9em}
+.sa-bas{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.sstep.sakis h2{font-size:min(3vw,4.4vh)}
+.sstep.sakis .slead{font-size:clamp(17px,min(1.7vw,2.7vh),24px);line-height:1.45;max-width:none;margin:0 0 12px;color:var(--ink)}
+.sstep.sakis .yapli li{font-size:clamp(16px,min(1.5vw,2.4vh),21px)}
+.sstep.sakis .sdene,.sstep.sakis .sstuck{font-size:clamp(15.5px,min(1.4vw,2.2vh),19px);max-width:none}
+.sstep.sakis .sstuck{margin-top:10px}
+.sstep.sakis .say{font-size:16px;padding:.35em 1.1em}
+.sstep.sakis .sart-code{max-height:none}
+@media(min-width:861px){.sa-sag .sb-c,.ak-kod .sb-c{width:max-content;max-width:none}.sa-sag .sb-c-body,.ak-kod .sb-c-body{max-width:none}
+  .sa-sag .sb-blk,.sa-sag .sb-c-head,.ak-kod .sb-blk,.ak-kod .sb-c-head{flex-wrap:nowrap;white-space:nowrap;max-width:none}
+  .sa-sag .sb-stack{padding:12px 16px}.sa-sag .sb-blk,.sa-sag .sb-c-head{min-height:32px;padding-top:4px;padding-bottom:5px;font-size:13.2px}.sa-sag .sb-c-foot{height:16px}
+  .sa-sag .sg-script{margin-top:0}}
+@media(max-width:860px){.pj-iki,.sa-iki,.sa-iki.tek{grid-template-columns:minmax(0,1fr)}.sstep.sakis h2{font-size:25px}}
+@media print{.sstep.sakis{height:auto}}
 /* Öğrenci başlığındaki "Öğretmenime Yaz" düğmesi */
 .btn.msj-bas{border-color:#2563eb;color:#1d4ed8;font-weight:600}
 .btn.msj-bas .msj-say{margin-left:4px}

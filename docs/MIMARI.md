@@ -1462,6 +1462,30 @@ yoksa Öğrenciler.
   bloklar soluk ve kesik çizgili gösterilir, üstünde "N. adımda" yazar.
   Bir betikte anlamlı blok kalmıyorsa betiğin tamamı o adıma kayar.
 - Öğrenci robotik sayfaları ve `robotik-yeni` taslağı değişmedi.
+- Oturum 14 bu sırayı kullanmaz, akışı kendi verisindedir (6.9.2).
+
+### 6.9.2 Akışını kendi veren oturum: Oturum 14 (`kaynak/build.py` `akis_html`, `akis_adimi`, 2026-12-31)
+
+Fettah'ın isteği: önce değişkenler ve sahne betikleri gelsin, yeni kod soluk değil yanında "Yeni kod bloğu" yazsın, anlatım çocuğa
+ne yapacağını ve neden yaptığını söylesin. Şimdilik yalnız `robotik-14`; 6-13 ve 15 eski sırayla (6.9) çalışır.
+
+- **Açılışı**: `robotik_ornekler_data.py`'de bir `guides` kaydında `"asama": {no, baslik, metin}` varsa oturum akışlıdır; kartlar yazıldığı
+  sırayla dizilir, 6.9'un sıralaması ve soluk bloğu uygulanmaz.
+- **Kart alanları**: `yap` (numaralı işler), `dene` (bayrağa basınca ne görülmeli), `gorsel` (kartın içinden inen dosyalar), `tablo`, `ayarlar`
+  (`boyut`, `konum`), `nedenler`. Oturumda `amac` ("Bu projeyi neden yapıyoruz?"), `assets_not`, `ornek_notu`.
+- **Yeni blok**: betik satırının 4. değeri `True` ise `render_blocks` blok ya da C bloğun yanına `.sb-yeni-et` koyar. Aynı adlı betik kart kart
+  büyür; son hâlleri sayfanın altındaki "Bütün kodların son hâli" kutusunda ve tahtada kullanılır.
+- **Dosya adı = kukla/dekor adı**: Scratch adı dosyadan alır. `assets` kaydındaki `indir`, inen dosyanın adıdır (`Araba.png` → Araba); kod bu adı arar.
+- **Öğrenci adımı** `.sakis`: solda anlatım, sağda resim ve kod, küçültülmez kaydırılır (`daSigdir` atlar). "Dinle" işleri ve Dene satırını da okur.
+- **Bağlı veriler**: konu sınavı (canlı `sinav_sorulari`) ve `anlama_data.py` şu değerleri sorar; biri değişirse hepsi değişir: 0.01 saniye,
+  3-2-1 sırası, x -90..90, y < -175, 100 puan, 3 can. `anlama_data.py`'deki `adim`, öğrenci sayfasının adım numarasıdır.
+- **Düzeltilenler**: ayının 2. kostümü pakette yoktu; ayı ve muz dosyası çizimden küçüktü (ayı kesiliyordu); bitiş ekranlarının yazısı sahnenin dışındaydı;
+  yol dekorları 413 piksel yüksekti (altta beyaz şerit); kod `Kukla1` arıyordu, yüklenen kukla `kukla_araba` oluyordu; kod 0.05, anlatım 0.01 saniye diyordu;
+  `Puan = 100` iki muz aynı karede yakalanınca kaçıyordu (99 → 101), `Puan > 99` oldu.
+- **Deneme** (sitedeki gerçek düzenleyicide): dosyalar yükleme düğmelerinden yüklendi, sayfadaki bloklar birebir Scratch bloğuna çevrilip oynatıldı:
+  başlangıç, yol sırası, dört tuş, iki kostüm, hızlar, can, puan, iki bitiş ekranı, yeniden başlama. Gerçek sınıfta ve öğrenci girişiyle denenmedi.
+- **Öbür oturumlarda duran aynı kusurlar**: soluk blok ve kukla önce sırası 8-13 ve 15; bitiş ekranında yazı yok ya da kesik 9, 11, 12, 15; pakette
+  tek kostüm (kod "sonraki kostüm" kullanıyor) 6, 7, 13; kesilen kukla 6 (ayı, güvercin) ve 15 (güvercin).
 
 ### 6.9.1 Çocuk Üniversitesi 4 yıllık yol paneli (`kaynak/build.py` `yol_html`)
 
@@ -3511,6 +3535,8 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 8. Açık işler
 
 - **KVKK uyumu (94, 95, 96; 6.74, 6.77, 6.87)**: yazıldı, canlıda değil. 95 veli onayının kanıtını Drive'a taşır. Kalan: Fettah'ın onayıyla 94, 95, 96 → kurye → site; silme modülünü açmak ayrıca onay ister.
+- **Oturum 14'ün yeni anlatımı (6.9.2)**: canlıda (2026-12-31). Kalan: gerçek sınıfta bakmak; hazır örnek dosya (`hafta14_araba_yarisi.sb2`, veritabanında) eski sürüm; aynı kusurlar öbür oturumlarda duruyor.
+
 - **Girişte bilişim soruları (93, 6.86)**: canlıda, modül kapalı (2026-12-31). Kalan: veli metninin yayını, sonra Fettah'ın ayrı onayıyla modülün açılması; gerçek sınıfta denemek.
 
 - **Konu başına 5 Scratch projesi (92, 6.85.1)**: canlıda. Kalan: gerçek sınıfta bir öğrenciyle bakmak.
@@ -3615,6 +3641,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 - **2026-12-31** · Veli onayının kanıtı (ad, IP, tarayıcı) Supabase'de kalmaz, şifreli Drive'da durur (Fettah'ın kararı; 6.74, `supabase/95_veli_izin_kaniti.sql`, `kurye/kurye.js`, `js/veli.js`). Canlıda değil.
 - **2026-12-31** · Oyun ilerlemesi velinin Drive iznine bağlandı; ayrılandan 1 yıl, izin kaydından 3 yıl sonra silme kapalı olarak kuruldu (Fettah'ın isteği, veli metniyle uyum; 6.77, 6.87, `supabase/94_ilerleme_veli_izni.sql`, `supabase/96_saklama_suresi.sql`, `kurye/kurye.js`, `js/hesap.js`). Canlıda değil.
+- **2026-12-31** · Oturum 14 (Proje Çalışması I) baştan yazıldı: değişken ve sahne betikleri önce, yeni bloğun yanında “Yeni kod bloğu”, her kartta “Dene”, projenin amacı; ayının 2. kostümü ve düzgün dekorlar (Fettah'ın isteği; 6.9.2, `kaynak/robotik_ornekler_data.py`, `kaynak/build.py`, `css/site.css`, `js/site.js`). SQL yok. Canlıda.
 - **2026-12-31** · Derslerim'deki ders planı haftanın konusunu takvimden saymak yerine şubenin gerçek konusundan gösterir; alttaki "Bu konunun işleri" de o konuyla açılır (Fettah'ın bildirdiği hata: Oturum 14 yerine 12; 6.11, `js/plan.js`; SQL yok). Canlıda değil.
 - **2026-12-31** · Yarışma takvimi yalnız bilişim yarışmalarıyla açılır, ücretli ve ücretsizler tek düğmeyle süzülür, yalnız okulların girebildikleri gizlenir; zil ve toplantı sayfası da bilişime bakar. 17 yeni bilişim yarışması, ilk açılıştaki kayıtlara düzenleyenin sayfasından iki kez bakıldı, 28 kaydın tarihi, ücreti ya da koşulu düzeltildi (Fettah'ın isteği; 6.37, `js/yarisma-katalog.js`, `js/yarisma-takvim.js`, SQL yok). Canlıda (Fettah'ın onayıyla).
 - **2026-12-31** · Öğrenciye her girişte cevaplamadığı bilişim soruları sorulur; öğretmen “Kim hangi yarışmaya uygun” sayfasında adayları nedeniyle görür (Fettah'ın isteği; 6.86, `supabase/93_ogrenci_tanima.sql`, `js/tanima.js`, `js/uygunluk.js`, `js/site.js`, `js/ogrenci.js`). Canlıda, modül kapalı.
