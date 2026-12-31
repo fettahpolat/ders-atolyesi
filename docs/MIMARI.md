@@ -3524,7 +3524,7 @@ Fettah'ın isteği (Oturum 13): tahta Tasarım Odaklı Düşünme'deki gibi gör
 - **Veli metni.** Yayında olmayan metnin (1. sürüm) “Hangi bilgiler tutulur?” bölümünde çalışma kâğıdına çizilen, yazılan ve yerleştirilenler geçmiyor; yayından önce eklenmeli.
 - **Sınır.** Robot denemesi canlı derste öğrencinin ekranına yansımaz, yalnız sayfa yansır. Video yok.
 - **Deneme:** `scripts/kagit-portfolyo.sql` (yetki, başka öğrencinin kâğıdı, boş durum), `scripts/oturum13-ekran.js` (tahta, telefon, kâğıt, baskı, portfolyo), `scripts/oturum14-16-ekran.js` (üç tahta, denemeler, altı kâğıt); hepsi her PR'da çalışır.
-- **Yarıyıla kadar (2026-12-31, Fettah'ın isteği):** 4A'nın kalan dersleri 7, 14 ve 21 Ocak: Oturum 14, 15, 16. Her birine 13 sayfalık sunum yazıldı. **Yazıldı, canlıda değil.** SQL yok. 17 ve sonrası eski düz sunumla açılır.
+- **Yarıyıla kadar (2026-12-31, Fettah'ın isteği):** 4A'nın kalan dersleri 7, 14 ve 21 Ocak: Oturum 14, 15, 16. Her birine 13 sayfalık sunum yazıldı. **Canlıda (2026-12-31, Fettah'ın onayıyla).** SQL yok. 17 ve sonrası eski düz sunumla açılır.
 - **Kitapçıktaki baskı hataları** (`kaynak/etkinlik/duzelt.py`, `uret.py` çağırır): 14-1, 15-1, 16-1'de basılı “2026” “20__” oldu, yılı `yil` alanı doldurur; “OOMUZ SALLA”, “ETRAFINDADÖN” (14-1), “1 meşhur 4” (15-2) ve `**` işaretleri (15-1) düzeltildi. Basılı 2026, 17 ve sonrasındaki kâğıtlarda duruyor.
 
 ## 7. Test yöntemi
@@ -3554,7 +3554,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **İşlem ve Algoritma Oturum 13 (97, 6.88)**: canlıda (2026-12-31, "bittiği gibi canlıya al"); SQL 97 `execute_sql` ile uygulandı. Kalan: gerçek sınıfta ve akıllı tahtada bakmak; veli metnine çalışma kâğıtlarını eklemek; Oturum 14, 15, 16 yazıldı, Fettah'ın onayını bekliyor; istenirse 1-12 ve 17-32'ye de aynısı.
+- **İşlem ve Algoritma Oturum 13 (97, 6.88)**: canlıda (2026-12-31, "bittiği gibi canlıya al"); SQL 97 `execute_sql` ile uygulandı. Kalan: gerçek sınıfta ve akıllı tahtada bakmak; veli metnine çalışma kâğıtlarını eklemek; Oturum 14, 15, 16 da canlıda; istenirse 1-12 ve 17-32'ye de aynısı.
 - **KVKK uyumu (94, 95, 96; 6.74, 6.77, 6.87)**: 94, 95, 96, kurye ve site canlıda (2026-12-31). SQL `execute_sql` ile uygulandı, `schema_migrations`'a yazılmadı. Kalan: silme modülünü açmak ayrıca onay ister.
 - **Oturum 14'ün yeni anlatımı (6.9.2)**: canlıda (2026-12-31). Kalan: gerçek sınıfta bakmak; hazır örnek dosya (`hafta14_araba_yarisi.sb2`, veritabanında) eski sürüm; aynı kusurlar öbür oturumlarda duruyor.
 
@@ -3660,7 +3660,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2026-12-31** · İşlem ve Algoritma Oturum 14, 15 ve 16 (yarıyıl tatiline kadarki dersler): 13'er sayfalık tahta sunumu, dans kodlama, iç içe döngüyle boyama ve zarlı oyun denemeleri, altı kâğıtta anında kontrol ve ipucu (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/etkinlik/algoritma.py`, `js/sunum-ders.js`, `js/etkinlik.js`). SQL yok. Canlıda değil.
+- **2026-12-31** · İşlem ve Algoritma Oturum 14, 15 ve 16 (yarıyıl tatiline kadarki dersler): 13'er sayfalık tahta sunumu, dans kodlama, iç içe döngüyle boyama ve zarlı oyun denemeleri, altı kâğıtta anında kontrol ve ipucu (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/etkinlik/algoritma.py`, `js/sunum-ders.js`, `js/etkinlik.js`). SQL yok. Canlıda.
 - **2026-12-31** · İşlem ve Algoritma Oturum 13: konuyu anlatan 12 sayfalık tahta sunumu (süre, kura, kalem, robot denemesi), cevabı anında kontrol eden kâğıt, öğretmene boş kâğıt baskısı, çalışma kâğıtları portfolyoda (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `js/sunum-ders.js`, `js/etkinlik.js`, `js/kagit-portfolyo.js`, `supabase/97_kagit_portfolyo.sql`). Canlıda.
 - **2026-12-31** · Veli onayının kanıtı (ad, IP, tarayıcı) Supabase'de kalmaz, şifreli Drive'da durur (Fettah'ın kararı; 6.74, `supabase/95_veli_izin_kaniti.sql`, `kurye/kurye.js`, `js/veli.js`). Canlıda (2026-12-31).
 - **2026-12-31** · Oyun ilerlemesi velinin Drive iznine bağlandı; ayrılandan 1 yıl, izin kaydından 3 yıl sonra silme kapalı olarak kuruldu (Fettah'ın isteği, veli metniyle uyum; 6.77, 6.87, `supabase/94_ilerleme_veli_izni.sql`, `supabase/96_saklama_suresi.sql`, `kurye/kurye.js`, `js/hesap.js`). Canlıda (2026-12-31).
