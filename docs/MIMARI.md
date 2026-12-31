@@ -3525,6 +3525,7 @@ Fettah'ın isteği (Oturum 13): tahta Tasarım Odaklı Düşünme'deki gibi gör
 - **Sınır.** Robot denemesi canlı derste öğrencinin ekranına yansımaz, yalnız sayfa yansır. Video yok.
 - **Deneme:** `scripts/kagit-portfolyo.sql` (yetki, başka öğrencinin kâğıdı, boş durum), `scripts/oturum13-ekran.js` (tahta, telefon, kâğıt, baskı, portfolyo), `scripts/oturum14-16-ekran.js` (üç tahta, denemeler, altı kâğıt); hepsi her PR'da çalışır.
 - **Yarıyıla kadar (2026-12-31, Fettah'ın isteği):** 4A'nın kalan dersleri 7, 14 ve 21 Ocak: Oturum 14, 15, 16. Her birine 13 sayfalık sunum yazıldı. **Yazıldı, canlıda değil.** SQL yok. 17 ve sonrası eski düz sunumla açılır.
+- **Kitapçıktaki baskı hataları** (`kaynak/etkinlik/duzelt.py`, `uret.py` çağırır): 14-1, 15-1, 16-1'de basılı “2026” “20__” oldu, yılı `yil` alanı doldurur; “OOMUZ SALLA”, “ETRAFINDADÖN” (14-1), “1 meşhur 4” (15-2) ve `**` işaretleri (15-1) düzeltildi. Basılı 2026, 17 ve sonrasındaki kâğıtlarda duruyor.
 
 ## 7. Test yöntemi
 

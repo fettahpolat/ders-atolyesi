@@ -28,7 +28,7 @@ class S:
     def yazi(s, a, n=0):
         x, y, w, h = O[str(s.sayfa[n])]['k'][a] if isinstance(a, int) else a
         t = [q for q in O[str(s.sayfa[n])]['w'] if x - 1 <= q[0] + q[2] / 2 <= x + w + 1 and y - 1 <= q[1] + q[3] / 2 <= y + h + 1]
-        return ' '.join(q[4] for q in t)
+        return ' '.join(q[4] for q in t).replace('OOMUZ', 'OMUZ').replace('ETRAFINDADÖN', 'ETRAFINDA DÖN')  # baskı hatası, resimde duzelt.py düzeltir
     def k(s, *a, n=0, tip='', ad=None, sek=None):
         for i in a:
             s.ki[i] = len(s.K); s.K.append(s.r(i, n) + [ad or s.yazi(i, n), tip, sek or ''])
@@ -170,7 +170,7 @@ a.an = [  # anında kontrol (6.88): yer sırasıyla [yanlışta ipucu, doğruda 
 ]
 a = S('14-1', 14, 'Algoritmik Dans Koreografisi', 26, 'Mavi döngü kartlarını ve mor hareket kartlarını yapıştır, dansını kodla.')
 d, h = [35, 37, 39, 41, 42, 44, 46, 48], [50, 52, 54, 56, 57, 59, 61, 63]
-a.bas(('u2', 'u3'), diger=('u1',)).k(*d, *h).ys((18, 28), [d, d]).ys((19, 20, 29), [h, h, h]).ts(('u4', 'u5'))
+a.bas(('u2', 'u3'), diger=('u1',)).k(*d, *h).ys((18, 28), [d, d]).ys((19, 20, 29), [h, h, h]).ts(('u4', 'u5')).t((500.6, 53.4, 12.5, 11), tur='yil')
 a.ozel = 'dans'  # toplam, seçilen döngü kartına göre hesaplanır
 HR = "Buraya mor hareket kartı gelir: alkış, zıpla, dön gibi."
 a.an = {
@@ -187,7 +187,7 @@ a.an = [
     ["Kedili kısma dön. Sarı işaretli satırları tek tek say.", "Doğru! Kedinin sesi 4 kez tekrar ediyor."],
 ]
 a = S('15-1', 15, 'Süper Robot Izgara Boyama', 28, 'Kod kartlarını yapıştır, robotun boyadığı kareleri boya.')
-a.bas(('u3', 'u4'), diger=('u1', 'u2')).k(*R(36, 41)).ys((9, 19, 24, 25, 32), [[36], [37], [38], [39], [40]]).p((11, 13, 15, 16, 20, 21, 27, 29, 31)).t('c1', '9')
+a.bas(('u3', 'u4'), diger=('u1', 'u2')).k(*R(36, 41)).ys((9, 19, 24, 25, 32), [[36], [37], [38], [39], [40]]).p((11, 13, 15, 16, 20, 21, 27, 29, 31)).t('c1', '9').t((502.7, 71.1, 12.5, 11), tur='yil')
 a.ozel = 'robi'  # dokuz kare de boyanınca doğru
 a.an = {
     'y0': ["En dıştaki döngü satırları sayar. Üstünde SATIR yazan döngü kartını ara.", "Doğru! Dış döngü 3 satır için döner."],
@@ -207,7 +207,7 @@ a.an = [
     ["Kural yalnız sütuna bakıyor. 2. ve 4. sütun yukarıdan aşağıya siyah olmalı.", "Doğru! 2. ve 4. sütun siyah: dikey çizgiler."],
 ]
 a = S('16-1', 16, 'Kendi Masaüstü Oyununu Kodla', 30, 'Kartları akış şemasına yapıştır. Oyun yolunu boş yere çizebilirsin.')
-a.bas(('u4', 'u5'), diger=('u1', 'u2', 'u3')).k(19, 21, 22, 24, 26, 28).ys((12, 13, 14, 15, 16), [[19], [21], [22, 26], [24], [28]])
+a.bas(('u4', 'u5'), diger=('u1', 'u2', 'u3')).k(19, 21, 22, 24, 26, 28).ys((12, 13, 14, 15, 16), [[19], [21], [22, 26], [24], [28]]).t((515.9, 58.7, 12.5, 11), tur='yil')
 a.an = [
     ["Akış şemasının ilk kutusu oyunu başlatır.", "Doğru! Her akış “Başla” ile açılır."],
     ["Oyun başladı. Piyonun ilerlemesi için önce ne yaparsın?", "Doğru! Zar atılır, piyon ilerler."],
