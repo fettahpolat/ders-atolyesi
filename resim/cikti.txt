@@ -1,0 +1,141 @@
+  geçti 2 x [a, b] + 3 x [c] yedi hareket, sırası doğru 
+  geçti 3 x 3 dokuz kare; en sola dönmezse 2. satırda dışarı çıkar 
+  geçti oyunun her karesi ve her zarı doğru 
+  geçti 14: 13 sayfa 
+  geçti 14: çizimler bütün 
+  geçti 14: sayfa 1 sığıyor 
+  geçti 14: sayfa 2 sığıyor 
+  geçti 14-1 yılı bilgisayarın saatinden 
+  geçti 14-1 başta 0/7 
+  geçti 14: sayfa 3 sığıyor 
+  geçti döngü yerine hareket kartı ✗ 
+  geçti 14: sayfa 4 sığıyor 
+  geçti 14: öğrencide konu anlatımı düğmesi 
+  geçti 14: sayfa 5 sığıyor 
+  geçti 14: sayfa 6 sığıyor 
+  geçti kartlar yerinde 
+  geçti yazarken ✗ çıkmaz 
+  geçti 14: telefonda sayfa 1 yana taşmaz 
+  geçti 14: sayfa 7 sığıyor 
+  geçti yanlış toplam ✗ ve ipucu 
+  geçti 14: telefonda sayfa 2 yana taşmaz 
+  geçti doğru toplam hemen ✓ 
+  geçti 14: sayfa 8 sığıyor 
+  geçti 14: telefonda sayfa 3 yana taşmaz 
+  geçti 14: telefonda sayfa 4 yana taşmaz 
+  geçti 14: sayfa 9 sığıyor 
+  geçti 14: telefonda sayfa 5 yana taşmaz 
+  geçti 14-1: hepsi doğru 7/7 
+  geçti 14: sayfa 10 sığıyor 
+  geçti 14: telefonda sayfa 6 yana taşmaz 
+  geçti 14: telefonda sayfa 7 yana taşmaz 
+  geçti 14: sayfa 11 sığıyor 
+  geçti 14: telefonda sayfa 8 yana taşmaz 
+  geçti 14: sayfa 12 sığıyor 
+  geçti 14: telefonda sayfa 9 yana taşmaz 
+  geçti 14: telefonda sayfa 10 yana taşmaz 
+  geçti 14: sayfa 13 sığıyor 
+  geçti 14: telefonda sayfa 11 yana taşmaz 
+  geçti dans: başta 2 ve 3 
+  geçti 14: telefonda sayfa 12 yana taşmaz 
+  geçti hareket değişir 
+  geçti 14: telefonda sayfa 13 yana taşmaz 
+  geçti dans oynuyor 
+  geçti 14-2 joker ✗ ve ipucu 
+  geçti 14-2: hepsi doğru 2/2 
+  geçti 15: öğrencide konu anlatımı düğmesi 
+  geçti 15-1 iç ve dış karışırsa ✗ 
+  geçti 15: telefonda sayfa 1 yana taşmaz 
+  geçti 15: telefonda sayfa 2 yana taşmaz 
+  geçti 15: telefonda sayfa 3 yana taşmaz 
+  geçti 15: telefonda sayfa 4 yana taşmaz 
+  geçti 15: telefonda sayfa 5 yana taşmaz 
+  geçti 15: telefonda sayfa 6 yana taşmaz 
+  geçti beş kart doğru 
+  geçti 15: telefonda sayfa 7 yana taşmaz 
+  geçti yarım boya yanlış sayılmaz 
+  geçti toplam 7 hareket 
+  geçti 14: denemede sayfa çevrilmedi 
+  geçti 14: kâğıt bağlantıları 
+  geçti 15: telefonda sayfa 8 yana taşmaz 
+  geçti dokuz kare boyandı 
+  geçti 15: telefonda sayfa 9 yana taşmaz 
+  geçti 14: baskıda hiçbir sayfa kesilmez 
+  geçti 14: baskıda 13 sayfa 
+  geçti 15-1: hepsi doğru 7/7 
+  geçti 15: telefonda sayfa 10 yana taşmaz 
+  geçti 15: telefonda sayfa 11 yana taşmaz 
+  geçti 15: telefonda sayfa 12 yana taşmaz 
+  geçti 15: telefonda sayfa 13 yana taşmaz 
+  geçti 15-2 joker desen ✗ 
+  geçti 15: 13 sayfa 
+  geçti 15: çizimler bütün 
+  geçti 15: sayfa 1 sığıyor 
+  geçti 15: sayfa 2 sığıyor 
+  geçti 15: sayfa 3 sığıyor 
+  geçti 16: öğrencide konu anlatımı düğmesi 
+  geçti 15: sayfa 4 sığıyor 
+  geçti 15-2: hepsi doğru 4/4 
+  geçti 15: sayfa 5 sığıyor 
+  geçti 16: telefonda sayfa 1 yana taşmaz 
+  geçti 15: sayfa 6 sığıyor 
+  geçti 16: telefonda sayfa 2 yana taşmaz 
+  geçti 16: telefonda sayfa 3 yana taşmaz 
+  geçti 15: sayfa 7 sığıyor 
+  geçti 16: telefonda sayfa 4 yana taşmaz 
+  geçti 15: sayfa 8 sığıyor 
+  geçti 16: telefonda sayfa 5 yana taşmaz 
+  geçti 16: telefonda sayfa 6 yana taşmaz 
+  geçti 15: sayfa 9 sığıyor 
+  geçti 16-1 koşul yerine döngü ✗ 
+  geçti 16: telefonda sayfa 7 yana taşmaz 
+  geçti 15: sayfa 10 sığıyor 
+  geçti 16: telefonda sayfa 8 yana taşmaz 
+  geçti 16: telefonda sayfa 9 yana taşmaz 
+  geçti 15: sayfa 11 sığıyor 
+  geçti 16: telefonda sayfa 10 yana taşmaz 
+  geçti 15: sayfa 12 sığıyor 
+  geçti 16: telefonda sayfa 11 yana taşmaz 
+  geçti 16: telefonda sayfa 12 yana taşmaz 
+  geçti 15: sayfa 13 sığıyor 
+  geçti 16: telefonda sayfa 13 yana taşmaz 
+  geçti 16-1: hepsi doğru 5/5 
+  geçti iç ve dış tur sayılıyor 
+  geçti 16-2 gövde yokken kafa yanlış sayılmaz 
+  geçti gövde ve kafa yerinde 
+  geçti yanlış yerdeki kulak ✗ 
+  geçti 16-2: hepsi doğru 5/5 
+  geçti kayıttan aynı açılır 
+  geçti altı kâğıt kaydedildi ve verildi 
+  geçti dönme silinince robot dışarıda 
+  geçti sayı değişince baştan 
+  geçti 15: denemede sayfa çevrilmedi 
+  geçti 15: kâğıt bağlantıları 
+  geçti 15: baskıda hiçbir sayfa kesilmez 
+  geçti 15: baskıda 13 sayfa 
+  geçti portfolyoda altı kâğıt 
+  geçti 16: 13 sayfa 
+  geçti 16: çizimler bütün 
+  geçti 16: sayfa 1 sığıyor 
+  geçti 16: sayfa 2 sığıyor 
+  geçti 16: sayfa 3 sığıyor 
+  geçti 16: sayfa 4 sığıyor 
+  geçti 16: sayfa 5 sığıyor 
+  geçti 16: sayfa 6 sığıyor 
+  geçti 16: sayfa 7 sığıyor 
+  geçti 16: sayfa 8 sığıyor 
+  geçti 16: sayfa 9 sığıyor 
+  geçti 16: sayfa 10 sığıyor 
+  geçti 16: sayfa 11 sığıyor 
+  geçti 16: sayfa 12 sığıyor 
+  geçti 16: sayfa 13 sığıyor 
+  geçti zar atılırken düğme kapalı 
+  geçti akışta EĞER yanar 
+  geçti mor karede 2 zar daha: 7+1, sonra kırmızı 10, geri 8 
+  geçti oyun biter 
+  geçti 16: denemede sayfa çevrilmedi 
+  geçti 16: kâğıt bağlantıları 
+  geçti 16: baskıda hiçbir sayfa kesilmez 
+  geçti 16: baskıda 13 sayfa 
+  geçti sayfa hatası yok 
+Oturum 14-16: HEPSİ GEÇTİ
