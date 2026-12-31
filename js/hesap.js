@@ -318,6 +318,35 @@ function initHesapPanel() {
       v.innerHTML = '<br><b>Veli formu:</b> ' + (m.yayin ? 'yayında. Yalnız velisi izin veren öğrencinin dosyası taşınır. ' : 'taslak, yayında değil' + (m.eksik ? '; ' + m.eksik + ' yer doldurulacak' : '') + '. Yayınlanana kadar öğrenci dosyası taşınmaz. ') + '<a class="btn" href="veli.html?taslak=1">Formu gör</a>';
       s.appendChild(v);
     });
+    saklamaYaz(s);
+  }
+  /* 95: saklama süresi dolanlar. Liste hiçbir şeyi değiştirmez; silme yalnız modül açıkken ve onayla. SQL yoksa satır çıkmaz. */
+  function saklamaYaz(el) {
+    rpc('saklama_listesi', {}).then(function (l) {
+      if (!l || !el.isConnected) return;
+      var d = document.createElement('div'), n = l.ogrenciler.length, tr = function (t) { return new Date(t).toLocaleDateString('tr-TR'); };
+      d.className = 'sak'; d.setAttribute('data-saklama', '');
+      d.innerHTML = '<b>Saklama süresi:</b> ' + (l.acik ? 'silme açık. ' : 'silme kapalı (Modüller). ') + n + ' öğrencinin kurstan ayrılmasının üstünden 1 yıl geçti; ' +
+        l.eski_izin + ' eski veli izni ve ' + l.arsiv + ' arşivlenmiş izin 3 yılı geçti.';
+      if (n) {
+        var ay = document.createElement('details'), u = document.createElement('ul');
+        ay.innerHTML = '<summary>Silinecek öğrenciler</summary>';
+        l.ogrenciler.forEach(function (o) { var li = document.createElement('li'); li.textContent = o.sube + ' · ' + o.etiket + ' · ayrıldı: ' + tr(o.ayrilma); u.appendChild(li); });
+        ay.appendChild(u); d.appendChild(ay);
+      }
+      if (l.acik && (n || l.eski_izin || l.arsiv)) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn'; b.textContent = 'Süresi dolanları sil';
+        b.addEventListener('click', function () {
+          if (!confirm(n + ' öğrencinin bütün bilgileri (projeleri, yazışmaları, ilerlemesi) ve süresi dolan izin kayıtları kalıcı olarak silinecek. Geri alınamaz. Silinsin mi?')) return;
+          b.disabled = true;
+          rpc('saklama_sil', {}).then(function (r) { alert(r.ogrenci + ' öğrenci, ' + r.eski_izin + ' eski izin, ' + r.arsiv + ' arşiv kaydı silindi.'); d.remove(); saklamaYaz(el); })
+            .catch(function (e) { b.disabled = false; alert(e.message); });
+        });
+        d.appendChild(b);
+      }
+      el.appendChild(d);
+    }).catch(function () {});
   }
   /* 14: öğrenci mesajlarının özeti (kendi şubeleri); işlev yoksa ya da önizlemedeyse bölüm çıkmaz */
   function mesajOzeti() {

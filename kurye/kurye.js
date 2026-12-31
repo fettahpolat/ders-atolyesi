@@ -340,7 +340,8 @@ async function zamanli(env) {
 }
 
 /* ------------------------------------------------------------------ oyun ilerlemesi (83): kişi başına, oyun başına bir şifreli dosya
-   Her kayıt yeni dosyadır, eskisi sonra silinir: yarıda kalan yazma eldeki kaydı bozmaz. Öğrenci "authorization: Ogrenci JETON" ile gelir. */
+   Her kayıt yeni dosyadır, eskisi sonra silinir: yarıda kalan yazma eldeki kaydı bozmaz. Öğrenci "authorization: Ogrenci JETON" ile gelir.
+   94: velisi Drive iznini vermemiş öğrencinin kaydı Drive'a değil veritabanına yazılır (ilerleme_yer → drive: false). */
 async function ilerleme(env, istek, u, ctx) {
   const oyun = u.searchParams.get('oyun') || '', ogr = /^Ogrenci (.{1,200})$/.exec(istek.headers.get('authorization') || ''), p_token = ogr ? ogr[1] : null, kim = ogr ? null : istek;
   let y;
@@ -349,6 +350,7 @@ async function ilerleme(env, istek, u, ctx) {
   if (istek.method === 'GET') {
     const h = { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-surum': String(y.surum), 'x-kisi': y.kisi };
     if (!y.surum) return new Response('', { headers: h });
+    if (y.icerik) return new Response(Uint8Array.from(atob(y.icerik), c => c.charCodeAt(0)), { headers: h }); // 94: izinsiz öğrencinin kaydı veritabanında
     const k = await kayitDenetle(env, y), r = await drive(env, 'files/' + encodeURIComponent(k.drive_id) + '?alt=media');
     if (!r.ok) {
       if (r.body) await r.body.cancel();
@@ -365,6 +367,12 @@ async function ilerleme(env, istek, u, ctx) {
   const veri = new Uint8Array(await istek.arrayBuffer());
   if (!veri.length) throw new Hata(400, 'Boş kayıt.');
   if (veri.length > ILERLEME_SINIR) throw new Hata(413, 'Çalışma hesaba sığmayacak kadar büyük.');
+  if (y.drive === false) { // 94: velisi Drive'a izin vermemiş öğrenci; Drive'daki eski sürümü veritabanı çöpe yazar
+    let b = ''; for (let i = 0; i < veri.length; i += 0x8000) b += String.fromCharCode.apply(null, veri.subarray(i, i + 0x8000));
+    const yeni = await rpc(env, kim, 'ilerleme_db_yaz', { p_anahtar: (await anahtarlar(env)).db, p_token, p_oyun: oyun, p_surum: surum, p_icerik: btoa(b) });
+    if (!yeni) throw new Hata(409, 'Çalışman başka bir yerde değişmiş.');
+    return { surum: yeni };
+  }
   const id = y.id || crypto.randomUUID(), kilitli = await kilitle(env, id, veri), d = await driveKoy(env, 'ilerleme-' + id.slice(0, 8) + '.kilitli', kilitli);
   const at = () => drive(env, 'files/' + d.id, { method: 'DELETE' }).then(r => r.body && r.body.cancel()).catch(() => {});
   if (d.md5Checksum !== onalti(await crypto.subtle.digest('MD5', kilitli))) { await at(); throw new Hata(502, 'Kayıt tamamlanamadı.'); }
