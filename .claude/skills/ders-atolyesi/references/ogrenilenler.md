@@ -66,6 +66,9 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 ## Deneme düzeneği
 
 - Playwright'ın tarayıcısı inmiyorsa npm'deki `@sparticuz/chromium` paketi Chromium'u kendi içinde getirir; `executablePath` ile verilir, `tarayici.js` olduğu gibi çalışır (Scratch ve WebGL dahil).
+- Scratch'e verilecek kukla/dekor dosyası: Scratch 2'den çıkan svg'nin `width/height` değeri çizimden küçük olabilir, yüklenince kesilir (`getBBox` ile bak); dekor tam 480×360 olmalı;
+  yazıda `text-anchor` kullanma, düzenleyicide kayar. Kukla adı dosya adıdır, kod o adı arar (6.9.2).
+- Playwright `setInputFiles` Türkçe harfli yolu bu makinede sessizce yüklemez; `{name, mimeType, buffer}` ver.
 - Scratch'te blok listesindeki ilk öğe ekranın dışında olabilir; bloğu türüyle seç (`.blocklyFlyout .motion_movesteps`). Kuklayı taşımak için `daScratchVM.postSpriteInfo({x})` "değişti" olayını da yollar.
 
 - PR'da `girisli` "kopya başlamadı … Data limit exceeded" derse kusur bizde değildir (paket deposunun indirme sınırı): işi `gh api -X POST …/actions/jobs/NO/rerun` ile yeniden çalıştır.
@@ -169,6 +172,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Fettah'ın tercihleri
 
+- **Kodlama anlatımı** (2026-12-31): çocuk okumadan dalıyor. Önce değişken ve sahne betikleri; yeni blok soluk değil, yanında “Yeni kod bloğu”; her adımda ne görmesi gerektiği; projenin neden yapıldığı ve ne kattığı yazsın.
 - **Not ya da rapor "siteye yerleştir" denince**: önce her maddenin sitede yeri var mı bak (toplantı, iş, program, idari işler); yalnız yeri olmayana sayfa aç. İçindeki adlar depoya değil veritabanına gider (6.78).
 - Sık kullanılan düğme bir tıkla ulaşılır, estetik ve kolay anlaşılır olsun; ayarlar panelden değişebilsin.
 - Aynı bilgi iki yerde yönetilmesin, tek yerden yönetilsin.
