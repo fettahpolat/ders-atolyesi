@@ -175,7 +175,7 @@
        oturumuyla salt okunur ogt_ogrenci_* RPC'lerini çağırır; öğrencinin token'ı ve PIN'i kullanılmaz,
        localStorage'a dokunulmaz, hiçbir yazma çağrısı gönderilmez. */
     S.gorunum = (typeof daGorunum === 'function' && daGorunum()) ? daGorunum().id : '';
-    var GOR_YAZMA = /^ogr_(giris|cikis|proje_kaydet|proje_sil|mesaj_gonder|hesap_kaydet|sube_dogrula|kurumlar|odev_teslim|istek_gonder|klavye_kaydet|arkadas_mesaj_gonder|arkadas_mesajlar|ortak_iste|ortak_vazgec|silme_iste|silme_vazgec|pin_degistir|foto_kaydet|arkadas_ses_gonder|arkadas_ses|arkadas_sikayet|arama_baslat|arama_bak|arama_cevapla|arama_bitir)$/;
+    var GOR_YAZMA = /^ogr_(giris|cikis|proje_kaydet|proje_sil|mesaj_gonder|hesap_kaydet|sube_dogrula|kurumlar|odev_teslim|istek_gonder|klavye_kaydet|arkadas_mesaj_gonder|arkadas_mesajlar|ortak_iste|ortak_vazgec|silme_iste|silme_vazgec|pin_degistir|foto_kaydet|arkadas_ses_gonder|arkadas_ses|arkadas_sikayet|arama_baslat|arama_bak|arama_cevapla|arama_bitir|tanima_kaydet)$/;
     function rpc(ad, args) {
       if (!S.gorunum) return /^ogr_(proje_indir|mesaj_dosya|arkadas_ses)$/.test(ad) ? daGizliRpc(sb, ad, args) : sb.rpc(ad, args);
       if (GOR_YAZMA.test(ad)) return Promise.resolve({ data: null, error: new Error('Öğrenci görünümü salt okunurdur; burada hiçbir şey kaydedilmez.') });
@@ -190,6 +190,7 @@
       if (ad === 'ogr_konularim') return sb.rpc('ogt_ogrenci_konularim', { p_ogrenci_id: g });
       if (ad === 'ogr_anlamalarim') return sb.rpc('ogt_ogrenci_anlama', { p_ogrenci: g });
       if (ad === 'ogr_yarismalarim') return sb.rpc('ogt_ogrenci_yarismalar', { p_ogrenci_id: g });
+      if (ad === 'ogr_tanima') return sb.rpc('ogt_ogrenci_tanima', { p_ogrenci_id: g });
       if (ad === 'ogr_sinavlarim') return sb.rpc('ogt_ogrenci_sinav', { p_ogrenci: g });
       return Promise.resolve({ data: null, error: new Error('Bu işlem öğrenci görünümünde yok.') });
     }
@@ -272,8 +273,21 @@
           '<label>Yeni PIN (tekrar)<input id="pd-2" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></label></div>' +
           '<p class="note">Kolay tahmin edilen bir PIN seçme (1111 ya da 1234 gibi) ve kimseye söyleme. Unutursan öğretmenin bakabilir.</p>' +
           '<button class="btn primary" type="submit">PIN\'imi değiştir</button></form><p class="pf-msg" id="og-msg-pin" role="status" hidden></p></section>') +
-        '</div></div>';
+        '<section class="pkart" id="tnm-kart" hidden></section></div></div>';
     }
+    /* Bilişim kartım (93, MIMARI 6.86): girişte sorulan sorulara verdiği cevaplar; ciz() sonrası doldurulur. Modül kapalıysa çıkmaz */
+    S.tan = { kim: '', veri: null };
+    function tanimaKarti() {
+      var el = document.getElementById('tnm-kart'), kim = S.gorunum || S.token;
+      if (!el || typeof daTanimaDosya !== 'function' || !(S.moduller || []).some(function (m) { return m.kod === 'ogrenci_tanima' && m.aktif !== false; })) return;
+      if (S.tan.kim === kim) { if (S.tan.veri) daTanima.kart(el, S.tan.veri, { sb: sb, jeton: S.token, salt: !!S.gorunum, degisti: function (b) { S.tan.veri = b; tanimaKarti(); } }); return; }
+      S.tan = { kim: kim, veri: null };
+      Promise.all([rpc('ogr_tanima', { p_token: S.token }), daTanimaDosya()]).then(function (a) {
+        if (S.tan.kim !== kim || a[0].error || !a[0].data) return;
+        S.tan.veri = a[0].data; tanimaKarti();
+      }).catch(function () { S.tan.kim = ''; });
+    }
+    document.addEventListener('datanima', function (e) { if (!S.gorunum && S.token) { S.tan = { kim: S.token, veri: e.detail }; tanimaKarti(); } });
     function pfMesaj(id, metin, iyi) { var e = document.getElementById(id); if (e) { e.textContent = metin; e.className = 'pf-msg ' + (iyi ? 'ok' : 'hata'); e.hidden = !metin; } }
     /* Kaydeden işlev güncel profili döner */
     function profilimYaz(ad, arg, yer, tamam) {
@@ -1561,6 +1575,7 @@
       kok.innerHTML = S.profil ? profilHtml() : girisHtml();
       yuk.hidden = true; kok.hidden = false;
       if (S.gorunum) saltOkunur(); else baglaDrop();
+      if (S.sekme === 'profil') tanimaKarti();
       if (typeof daEkranaSigdir === 'function') daEkranaSigdir();
     }
     /* Öğrenci görünümü: formlar kapalı, kaydetme/silme/çıkış düğmeleri yok (asıl engel: yazma RPC'si çağrılmaz). */
@@ -1678,6 +1693,7 @@
           oturumuKaydet(r.data.token, r.data.profil);
           if (geri && !/^(portfolyo|giris|panel)\.html/.test(geri)) { location.replace(geri); return; }
           if (typeof daOgrSureKur === 'function') daOgrSureKur();
+          if (typeof daTanimaSor === 'function') setTimeout(daTanimaSor, 300); // cevaplamadığı sorular (6.86)
           if (!S.oturumKod) S.oturumKod = (haftaKonu(r.data.profil) || {}).kod || '';
           return ortakGetir().then(function () { daOrtakBirlestir(S.profil, S.ort); ciz(); okunmamisGetir(); arkOkunmamis(); profilimGetir(); });
         }).catch(function (er) { S.hata = hataMetni(er); ciz(); });

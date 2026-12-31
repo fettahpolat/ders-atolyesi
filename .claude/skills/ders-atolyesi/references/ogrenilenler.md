@@ -42,7 +42,12 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Scratch çerçevesi** (6.85): `ciz()` sayfayı yeniden kurunca iframe de baştan yüklenir. Çerçevede işi olan düğme önce `sc3Yakala` ile dosyayı alır. `PROJECT_LOADED` yalnız `api.ac` dışından gelirse
   öğrenci başka proje açmıştır; bağ koparılmazsa boş proje eskisinin üstüne yazılır. Yükleme sırasında da düzenleyici boştur: `api.mesgul()`e bakmadan dosya alma (deneme yalnız makine yavaşken yakaladı).
 
+- **Metin kutusunda `change`** odak çıkınca da gelir: liste hem `input` hem `change` ile çizilirse açılan satır ilk tıklamada kapanır. Aramayı yalnız `input` ile çiz (`js/uygunluk.js`).
+
 ## Veritabanı
+
+- **`yarisma_ogrencim_mi` geniştir**: yalnız şube kurma yetkisi olan başka zümrenin başkanı da öğrencinin adını görür. Öğrencinin kendi beyanı gibi daha özel bilgide `subeyi_gorur_mu` kullan (93).
+- Tek işlemde art arda yazılan satırlarda `now()` aynıdır; “en yenisi geçerli” diyen kural `clock_timestamp()` ister.
 
 - "Panelde N geride" şikâyetinde önce canlıda `takvim_durumu`'nu öğretmen olarak (`set local role authenticated` + `request.jwt.claims`, `begin read only`) çağır; `guncel_no` ile `haftalar[].durum = islendi` karşılaştır. `subeler`'de değişiklik kaydı yok; API günlüğü yalnız son 24 saati tutar.
 - **Dosya yükleyen yeni yer** `sb.storage`'ı doğrudan çağırmaz, `daDosya()` kullanır (6.73); yoksa dosya Drive yerine Supabase'i doldurur.

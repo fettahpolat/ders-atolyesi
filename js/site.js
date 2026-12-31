@@ -158,7 +158,7 @@ var DA = { t: false, ben: null, profil: null, hazir: false, _sb: null, _sbp: nul
    (yalnız şubenin kendi öğretmeni). Bu sekmede site öğrenci gibi görünür, hiçbir şey yazılmaz.
    Personel sayfası açılınca görünüm kendiliğinden biter. */
 var DA_GOR_ANAHTAR = 'da_gorunum';
-var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|takimlar|yarisma-takvimi|program|toplanti|egitimler|okuldan|talepler|isler)\.html$/;
+var DA_PERSONEL_SAYFA = /^(panel|sinif|rapor|mesajlar|dersplan|profil|ogretmen|giris|defter|scratch|sunum|subeler|ogretmenler|odevler|ekip|istek|ogrenciler|yarismalar|takimlar|yarisma-takvimi|uygunluk|program|toplanti|egitimler|okuldan|talepler|isler)\.html$/;
 function daGorunum() {
   try { var g = JSON.parse(sessionStorage.getItem(DA_GOR_ANAHTAR) || 'null'); return g && g.id ? g : null; } catch (e) { return null; }
 }
@@ -702,7 +702,7 @@ function daYanCiz() {
     var isOge = { href: 'isler.html', ad: 'İş takibi', ek: 'İşler, talepler, son günler', ik: 'odev', id: 'yan-is', say: 1, esle: /^isler\.html/ }; // 6.75
     var subeYetki = daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet']);
     var ekipOge = { href: 'ekip.html', ad: 'Ekip mesajları', ik: 'ekip', id: 'yan-pm', say: 1, esle: /^ekip\.html/ }, istekOge = { href: 'istek.html', ad: 'İstek ve öneri', ik: 'istek', esle: /^istek\.html/ };
-    var ogrOge = [{ href: 'ogrenciler.html', ad: 'Öğrenci listesi', ek: 'Yaşa ve sınıfa göre', ik: 'kisi', esle: /^ogrenciler\.html/ }, { href: 'yarismalar.html', ad: 'Yarışmalar', ek: 'Bilgi ve katılma istekleri', ik: 'kupa', esle: /^yarismalar\.html/ }, { href: 'takimlar.html', ad: 'Takımlar', ek: 'Takım kur, öğrenci ekle', ik: 'takim', esle: /^takimlar\.html/ }, { href: 'yarisma-takvimi.html', ad: 'Yarışma takvimi', ek: 'Son günler', ik: 'takvim', esle: /^yarisma-takvimi\.html/ }];
+    var ogrOge = [{ href: 'ogrenciler.html', ad: 'Öğrenci listesi', ek: 'Yaşa ve sınıfa göre', ik: 'kisi', esle: /^ogrenciler\.html/ }, { href: 'yarismalar.html', ad: 'Yarışmalar', ek: 'Bilgi ve katılma istekleri', ik: 'kupa', esle: /^yarismalar\.html/ }, { href: 'takimlar.html', ad: 'Takımlar', ek: 'Takım kur, öğrenci ekle', ik: 'takim', esle: /^takimlar\.html/ }, { href: 'yarisma-takvimi.html', ad: 'Yarışma takvimi', ek: 'Son günler', ik: 'takvim', esle: /^yarisma-takvimi\.html/ }, { href: 'uygunluk.html', ad: 'Kim hangi yarışmaya uygun', ek: 'Öğrencinin cevaplarına göre', ik: 'hedef', esle: /^uygunluk\.html/ }];
     var egitimOge = { href: 'egitimler.html', ad: 'Ücretsiz eğitimler', ek: 'Öğretmenler için', ik: 'egitim', esle: /^egitimler\.html/ }; // 6.42
     var ekOge = { href: 'okuldan.html', ad: 'Ek etkinlikler', ek: 'Yapay zekâ, tasarım, kodlama', ik: 'etkinlik', esle: /^okuldan\.html/ }; // 6.46
     var subeOge = { href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }, raporOge = { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, mufOge = { href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ };
@@ -1447,6 +1447,35 @@ function daOgrNabiz() {
   }, function () {});
 }
 
+/* Girişte bilişim soruları (93, 6.86): öğrenci girince cevaplamadığı sorular pencerede sorulur (js/tanima.js), her girişte bir kez.
+   localStorage 'da_tanima' = sorulmuş girişin damgası; çıkıp yeniden girince değişir. 93 canlı değilse ya da modül kapalıysa hiçbir şey çıkmaz.
+   Tahtada ve öğretmen görünümünde sorulmaz. portfolyo.html'de girişten hemen sonra js/ogrenci.js de çağırır. */
+function daTanimaDosya() {
+  var sc = document.querySelector('script[src*="js/site.js"]'), kaynak = sc ? sc.src : daKok() + 'js/site.js';
+  return new Promise(function (ok, no) {
+    if (window.daTanima) return ok(window.daTanima);
+    var el = document.createElement('script'); el.src = kaynak.replace('js/site.js', 'js/tanima.js');
+    el.onload = function () { ok(window.daTanima); }; el.onerror = function () { el.remove(); no(new Error('Sorular yüklenemedi')); }; document.head.appendChild(el);
+  });
+}
+function daTanimaSor() {
+  if (!daAcik() || daIzle() || daGorunumAktif() || daTahtaKodu() || daPersonelGibi()) return;
+  var tok = '', damga; try { tok = localStorage.getItem('da_ogr_token') || ''; damga = tok.slice(-12); if (!tok || localStorage.getItem('da_tanima') === damga || sessionStorage.getItem('da_tanima_yok')) return; } catch (e) { return; }
+  function sordu() { try { localStorage.setItem('da_tanima', damga); } catch (e) {} }
+  daSupa().then(function (sb) {
+    return daModuller(sb).then(function (M) {
+      if (!M.length) return;
+      if (!M.some(function (m) { return m.kod === 'ogrenci_tanima' && m.aktif !== false; })) { try { sessionStorage.setItem('da_tanima_yok', '1'); } catch (e) {} return; }
+      return Promise.all([sb.rpc('ogr_tanima', { p_token: tok }), daTanimaDosya()]).then(function (a) {
+        var simdi = ''; try { simdi = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
+        if (a[0].error || !a[0].data || simdi !== tok || DA.ben) return;
+        if (!a[1].kalan(a[0].data).length) { sordu(); return; }
+        a[1].pencere(sb, tok, a[0].data, function (b) { sordu(); document.dispatchEvent(new CustomEvent('datanima', { detail: b })); });
+      });
+    });
+  }).catch(function () {});
+}
+
 /* Satranç çağrısı (49): arkadaşı çağırınca öğrenci hangi sayfadaysa sağ altta haber çıkar (nabızla, en geç 1 dakikada) */
 function daSatrancCagri(ad) {
   var e = document.getElementById('da-stcagri');
@@ -1624,7 +1653,7 @@ function daDersZiliYukle() {
 
 function initTeacherBar() {
   if (daIzle()) { document.body.classList.add('izle'); daCanliDosya().catch(function () {}); }
-  else daOgrSureKur();
+  else { daOgrSureKur(); if (!daGomme()) setTimeout(daTanimaSor, 600); }
   daTemaKur();
   if (daGomme()) document.body.classList.add('gomme');
   else { daCanliYukle(); daDersZiliYukle(); }
@@ -1731,7 +1760,7 @@ function daKurumYanHtml() {
 /* Menü kapalıyken de hangi kurumda olduğu görünsün: kuruma uyan sayfalarda üst çubuğun altında ince satır */
 function daKurumSerit() {
   var K = DA_KURUM.k, e = document.getElementById('da-kurum-serit'), top = document.querySelector('header.top');
-  var var1 = K && K.cok && top && daKurumRolu(DA.profil) && !daTahtaKodu() && /^(panel|sinif|odevler|dersplan|rapor|mufredat|talepler|oyunlar|polatcraft|ders|yarismalar|takimlar|yarisma-takvimi|index)?(\.html)?$/.test(location.pathname.split('/').pop());
+  var var1 = K && K.cok && top && daKurumRolu(DA.profil) && !daTahtaKodu() && /^(panel|sinif|odevler|dersplan|rapor|mufredat|talepler|oyunlar|polatcraft|ders|yarismalar|takimlar|yarisma-takvimi|uygunluk|index)?(\.html)?$/.test(location.pathname.split('/').pop());
   if (!var1) { if (e) e.parentNode.removeChild(e); return; }
   if (!e) { e = document.createElement('div'); e.id = 'da-kurum-serit'; e.className = 'kurum-serit'; top.parentNode.insertBefore(e, top.nextSibling); }
   e.innerHTML = '<span>Kurum: <b>' + daHx(daKurumAd(K) || 'Tüm kurumlarım') + '</b></span> <button type="button" data-kurum-ac="1">Değiştir</button>';

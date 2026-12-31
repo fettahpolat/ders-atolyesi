@@ -1331,6 +1331,30 @@ html.koyu .kni-pen iframe{border:0;background:var(--card)}
 html.koyu body.gomme{background:var(--card)}
 html.koyu body.gomme #sn-bolum{border:0}
 @media (max-width:640px){html.koyu .kni-pen{border-radius:0}}
+html.koyu .tnm{background:rgba(15,23,42,.62)}
+html.koyu .tnm-ic{background:#162230;outline:0}
+html.koyu .tnm-ust span{color:var(--ink2)}
+html.koyu .tnm-not{color:var(--ink2)}
+html.koyu .tnm-sec{border:0}
+html.koyu .tnm-ip{color:var(--ink2)}
+html.koyu .tnm-sec label{border:1px solid var(--line);background:#162230}
+html.koyu .tnm-sec label:hover{border-color:var(--marka-y)}
+html.koyu .tnm-sec label:has(:checked){border-color:var(--marka-y);background:color-mix(in srgb,var(--ac) 24%,#162130)}
+html.koyu .tnm-sec label:has(:focus-visible){outline:3px solid var(--marka-y)}
+html.koyu .tnm-alt{border-top:1px solid var(--line);background:#162230}
+html.koyu .tnm-liste>div{border-top:1px solid var(--line)}
+html.koyu .tnm-liste>div:first-child{border-top:0}
+html.koyu .tnm-liste dt{color:var(--ink2)}
+@media(max-width:640px){html.koyu .tnm-ic{border-radius:16px 16px 0 0}}
+html.koyu .ugn-uyar{background:#40341a}
+html.koyu .ugn-soru summary,html.koyu .ugn-kalan summary,html.koyu .ugn-l summary{color:var(--marka-y)}
+html.koyu .ugn-soru small{color:var(--ink2)}
+html.koyu .ugn-sec select{border:1px solid var(--line);background:#162230}
+html.koyu .ugn-l>li{border:1px solid var(--line)}
+html.koyu #ugn small{color:var(--ink2)}
+html.koyu .ugn-dik{background:#40341a}
+html.koyu .ugn-ks li{border:1px solid var(--line)}
+html.koyu .ugn-o{border-top:1px solid var(--line)}
 html.koyu .ek-bilgi li{background:color-mix(in srgb,var(--ac) 24%,#162130)}
 html.koyu .ek-bilgi b{color:color-mix(in srgb,var(--ac) 45%,#fff)}
 html.koyu .ek-resim{background:#162230;border:1px solid var(--line)}
