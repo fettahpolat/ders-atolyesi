@@ -25,11 +25,11 @@ def kutu(x, y, w, h, r=KOY, d='none', s=5, ek=''): return '<rect x="%s" y="%s" w
 def cz(x1, y1, x2, y2, r=KOY, s=3, ek=''): return '<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round" %s/>' % (x1, y1, x2, y2, r, s, ek)
 def svg(w, h, ad, *ic): return '<svg viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>' % (w, h, html.escape(ad, quote=True), ''.join(ic))
 
-UZUN_KISA = svg(560, 230, 'Solda on satır “sağa adım at”, sağda tek satır: 10 x [ sağa ]',
+UZUN_KISA = svg(560, 230, 'Solda on satır “sağa adım at”, sağda tek satır için soru işareti',
     kutu(20, 14, 190, 202, KOY, '#fff', 4),
     ''.join(ok('▶', 46, 32 + i * 18.5, 13) + cz(64, 32 + i * 18.5, 186, 32 + i * 18.5, GRI, 5) for i in range(10)),
     cz(232, 115, 282, 115, GRI, 6), '<path d="M 300 115 L 280 104 L 280 126 Z" fill="%s"/>' % GRI,
-    kutu(322, 76, 218, 78, YES, '#dcfce7', 5), yz('10 x [', 385, 126, 32, KOY), ok('▶', 458, 115, 34), yz(']', 493, 126, 32, KOY),
+    kutu(322, 76, 218, 78, YES, '#dcfce7', 5), yz('?', 431, 132, 50, YES),
     yz('tek satır', 431, 190, 21, YES))
 PARCA = svg(520, 200, 'Sağa ve yukarı oklarından oluşan parça üç kez tekrar ediyor',
     ''.join(kutu(22 + i * 164, 50, 148, 76, TUR, '#fff4ec', 5, 'stroke-dasharray="11 7"') + dizi('▶▲', 66 + i * 164, 88, 60, 42) + yz('%d.' % (i + 1), 96 + i * 164, 34, 22, TUR) for i in range(3)),
@@ -63,7 +63,7 @@ def cocuk(x, kol, zip_=0, r=KOY):
             + ''.join(cz(x, 98 + y, x + a, 98 + b + y, r, 6) for a, b in kol) + cz(x, 138 + y, x - 20, 180 + y, r, 6) + cz(x, 138 + y, x + 20, 180 + y, r, 6))
 OYUN = svg(520, 260, 'Zıplayan ve el çırpan çocuk, döngü oku ve 3 kez yazısı',
     cocuk(120, [(-34, -30), (34, -30)], 26), cz(88, 198, 152, 198, GRI, 4, 'stroke-dasharray="8 8"'), yz('zıpla', 120, 236, 24, MAVI),
-    cocuk(290, [(30, 16), (-30, 16)]), cz(320, 114, 294, 122, KOY, 6), cz(260, 114, 286, 122, KOY, 6), ''.join(cz(290 + a, 122 + b, 290 + 1.7 * a, 122 + 1.7 * b, TUR, 4) for a, b in ((-13, 14), (0, 20), (13, 14))), yz('el çırp', 290, 236, 24, MAVI),
+    cocuk(290, [(30, 16), (-30, 16)]), cz(320, 114, 294, 122, KOY, 6), cz(260, 114, 286, 122, KOY, 6), ''.join(cz(290 + a, 122 + b, 290 + 1.7 * a, 122 + 1.7 * b, TUR, 4) for a, b in ((-11, -13), (11, -13))), yz('el çırp', 290, 236, 24, MAVI),
     cz(172, 120, 226, 120, GRI, 6), '<path d="M 244 120 L 224 109 L 224 131 Z" fill="%s"/>' % GRI,
     '<path d="M 392 150 A 46 46 0 1 1 446 158" fill="none" stroke="%s" stroke-width="8" stroke-linecap="round"/>' % TUR, '<path d="M 430 176 L 454 164 L 434 144 Z" fill="%s"/>' % TUR,
     yz('3', 420, 134, 46, TUR), yz('kez', 420, 236, 24, TUR))

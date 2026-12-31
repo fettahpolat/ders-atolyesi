@@ -62,8 +62,9 @@ function initEtkinlik() {
       '<span class="et-grup"><button type="button" class="btn" data-z="-1" aria-label="Küçült">−</button><button type="button" class="btn" data-z="0">Sığdır</button><button type="button" class="btn" data-z="1" aria-label="Büyüt">+</button></span>' +
       '<span class="et-grup et-son">' + V.R.map(function (r, i) { return '<button type="button" class="btn et-yesil" data-kos="' + i + '">▶ Çalıştır' + (V.R.length > 1 ? ' ' + (i ? 'C' : 'A') : '') + '</button>'; }).join('') + (V.oz === 'karistir' && !oku ? '<button type="button" class="btn et-yesil" id="et-cek">🂠 Kart çek</button>' : '') +
       '<button type="button" class="btn" id="et-kontrol">✓ Kontrol et</button><button type="button" class="btn" id="et-yaz">Yazdır</button>' + (ogtMi() ? '<button type="button" class="btn" id="et-bosyaz">Boş kâğıdı yazdır</button>' : '') + (cizim ? '<button type="button" class="btn" id="et-bas">Baştan başla</button>' : '') + (tok && !bilgi0.kapali ? '<button type="button" class="btn primary" id="et-ver">Öğretmenime ver</button>' : '') + '</span></div>' +
-      '<p class="et-durum" id="et-durum" role="status"></p>' + (V.an ? '<div class="et-anlik" id="et-anlik"><span class="et-ann" aria-hidden="true"></span><b></b><span class="et-anm" role="status"></span></div>' : '') + '<div id="et-sonuc" hidden></div>' + (bilgi0.not && !oku ? '<section class="et-not"><b>Öğretmeninin notu:</b> ' + hx(bilgi0.not) + '</section>' : '') +
+      '<p class="et-durum" id="et-durum" role="status"></p>' + '<div id="et-sonuc" hidden></div>' + (bilgi0.not && !oku ? '<section class="et-not"><b>Öğretmeninin notu:</b> ' + hx(bilgi0.not) + '</section>' : '') +
       '<div class="et-masa" id="et-masa"><div class="et-kagit" id="et-kagit" style="aspect-ratio:' + V.w + '/' + V.h + '"><img src="' + resim() + '" alt="' + hx(V.ad) + ' çalışma kâğıdı" draggable="false"><div id="et-kat"></div></div></div>' +
+      (V.an ? '<div class="et-anlik" id="et-anlik"><span class="et-ann" aria-hidden="true"></span><b></b><span class="et-anm" role="status"></span></div>' : '') +
       (oku ? '<section class="pkart"><h2>Öğrenciye not</h2><label class="note" for="et-ogt">Öğrenci bu notu kâğıdının üstünde görür.</label><textarea id="et-ogt" class="uinp" rows="3" maxlength="500">' + hx(bilgi0.not || '') + '</textarea><div class="ad-duzen"><button type="button" class="btn primary" id="et-notver">Notu gönder</button></div><p class="note" id="et-notd" role="status"></p></section>' : '') +
       '<div class="et-secim" id="et-secim" hidden></div>';
     ['masa', 'kagit', 'kat', 'durum', 'sonuc', 'secim', 'anlik'].forEach(function (q) { el[q] = document.getElementById('et-' + q); });
@@ -191,7 +192,7 @@ function initEtkinlik() {
       if (d.arac) aracSec(d.arac); else if (d.r) { renk = d.r; aracCiz(); if (arac === 'silgi' || (arac === 'el' && !V.P.length)) aracSec('kalem'); } else if (d.z) { if (d.z === '0') sigdir(); else buyut(olc * (d.z === '1' ? 1.25 : .8)); } else if (d.s) secimIs(d.s); else if (d.kos) calistir(+d.kos);
       else if (b.id === 'et-geri') geriAl(geri, ileri); else if (b.id === 'et-ileri') geriAl(ileri, geri); else if (b.id === 'et-kontrol') kontrol(); else if (b.id === 'et-yaz') yazdir(); else if (b.id === 'et-bosyaz') bosYazdir(); else if (b.id === 'et-cek') kartCek();
       else if (b.id === 'et-bas') { if (confirm('Bu kâğıtta yaptıkların silinip baştan başlansın mı?')) { anla(); S = bos(); onDoldur(); sec = -1; degisti(); durum('Kâğıt baştan başladı. Vazgeçersen “Geri al”a bas.'); } }
-      else if (b.id === 'et-ver') { b.disabled = true; kaydet(true).then(function (o) { b.disabled = false; if (o) bilgi0.teslim = true; }); }
+      else if (b.id === 'et-ver') { b.disabled = true; kaydet(true).then(function (o) { b.disabled = false; if (o) { bilgi0.teslim = true; anlikBak(); } }); }
       else if (b.id === 'et-notver') { var n = document.getElementById('et-ogt').value.trim(), q = document.getElementById('et-notd'); b.disabled = true; sb.rpc('ogt_etkinlik_not', { p_ogrenci: OGR, p_kod: KOD, p_kagit: KG, p_not: n }).then(function (r) { b.disabled = false; q.textContent = r.error ? r.error.message : n ? 'Not gönderildi.' : 'Not kaldırıldı.'; }, function () { b.disabled = false; q.textContent = 'Gönderilemedi, tekrar dene.'; }); }
       else if (b.id === 'et-kapat') { el.sonuc.hidden = true; isaretSil(); anlikBak(); }
     });
@@ -328,9 +329,13 @@ function initEtkinlik() {
   function anlikBak() {
     if (!V.an) return; var s = denetle(), y = {}, z = null, m = '';
     isaretKoy(s.l.filter(function (x) { return x[2] >= 0; })); S.k.forEach(function (c) { if (c.z >= 0) y[c.z] = c.i; });
-    if (an) Object.keys(y).forEach(function (q) { if (an[q] !== y[q]) z = +q; }); an = y;
+    function durumu(q) { var x = s.l.find(function (x) { return x[3] === q; }); return x ? x[2] : -1; }
+    if (an) Object.keys(y).forEach(function (q) { if (an.y[q] !== y[q]) z = +q; });
+    if (z == null && an && an.z != null && durumu(an.z) >= 0) z = an.z; // çizim ya da yazı araya girince ipucu kaybolmaz
+    if (z == null) { z = V.Y.findIndex(function (_, q) { return durumu(q) === 0; }); if (z < 0) z = null; } // yeniden açılınca ilk yanlış yerin ipucu
+    an = { y: y, z: z };
     var r = z == null ? null : s.l.find(function (x) { return x[3] === z; }), tam = s.top && s.dogru === s.top;
-    if (tam) m = oku ? '' : 'Hepsi doğru, eline sağlık!' + (tok && !bilgi0.kapali ? ' Şimdi “Öğretmenime ver”e bas.' : '');
+    if (tam) m = oku ? '' : 'Hepsi doğru, eline sağlık!' + (tok && !bilgi0.kapali ? bilgi0.teslim ? ' Kâğıdın öğretmeninde.' : ' Şimdi “Öğretmenime ver”e bas.' : '');
     else if (r) m = r[2] > 0 ? V.an[z][1] : V.an[z][0]; else if (!s.dolu && !oku) m = 'Kartı yerine bırak; doğru mu, hemen görürsün.';
     el.anlik.className = 'et-anlik' + (tam ? ' tam' : r && r[2] === 0 ? ' yanlis' : ''); el.anlik.children[0].innerHTML = s.l.map(function (x) { return '<i class="' + (x[2] > 0 ? 'd' : x[2] ? '' : 'y') + '"></i>'; }).join('');
     el.anlik.children[1].textContent = s.dogru + ' / ' + s.top + ' doğru'; el.anlik.children[2].textContent = m;

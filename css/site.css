@@ -2867,7 +2867,7 @@ main .msj-kutu textarea{border:0;padding:4px 0;min-height:0;background:none;box-
   .dok .masa-say{top:0;left:calc(50% + 4px);min-width:18px;height:18px;line-height:18px;font-size:11px}
   /* Alt çubuğun arkasında içerik ya da düğme kalmaz */
   body.dok-var{padding-bottom:calc(61px + env(safe-area-inset-bottom))}
-  .dok-var :is(.et-secim,.yr-toplu,.yr-alt,.st-haber,.ogr-sure-uyari,.kaydedildi){bottom:calc(74px + env(safe-area-inset-bottom))}
+  .dok-var :is(.et-secim,.et-anlik,.yr-toplu,.yr-alt,.st-haber,.ogr-sure-uyari,.kaydedildi){bottom:calc(74px + env(safe-area-inset-bottom))}
   .dok-var .oy-kaydet{bottom:calc(61px + env(safe-area-inset-bottom))}
   .yaziyor .dok{display:none}
   body.dok-var.yaziyor{padding-bottom:0}
