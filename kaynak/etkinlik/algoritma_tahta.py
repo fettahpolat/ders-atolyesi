@@ -8,10 +8,12 @@ YON = {'▲': ('u', 'yukarı'), '▼': ('d', 'aşağı'), '◀': ('l', 'sola'), 
 MAVI, YES, TUR, KOY, GRI = '#2b6fab', '#16a34a', '#d9480f', '#111', '#7d746a'
 
 def okla(h):
-    """Etiketlerin içine dokunmadan metindeki okları çizime çevirir; “3 x [ … ]” ve art arda oklar satır sonunda bölünmez."""
-    h = re.sub(r'(\d+ x \[[^\]<]*\]|[▲▼◀▶](?: [▲▼◀▶])+)', r'<span class="okc-k">\1</span>', h)
+    """Etiketlerin ve svg'nin içine dokunmadan metindeki okları çizime çevirir; “3 x [ … ]” (iç içe de olsa) ve art arda oklar satır sonunda bölünmez."""
     def tek(m): return ''.join('<i class="okc %s" role="img" aria-label="%s"></i>' % YON[c] for c in m.group(0) if c in YON)
-    return ''.join(p if p.startswith('<') else re.sub(r'[▲▼◀▶]', tek, p) for p in re.split(r'(<[^>]+>)', h))
+    def metin(p):
+        p = re.sub(r'(\d+ x \[(?:[^\[\]]|\[[^\]]*\])*\]|[▲▼◀▶](?: [▲▼◀▶])+)', r'<span class="okc-k">\1</span>', p)
+        return re.sub(r'[▲▼◀▶]', tek, p)
+    return ''.join(p if p.startswith('<') else metin(p) for p in re.split(r'(<svg.*?</svg>|<[^>]+>)', h, flags=re.S))
 
 # ------------------------------------------------------------ çizim
 def ok(c, x, y, b=30, r=MAVI):
@@ -129,8 +131,8 @@ SATIR = svg(520, 250, '3 x 3 kare; robot kareleri soldan sağa, satır satır 1�
     izgara(130, 14, 3, 76, lambda i, j: 1, lambda i, j: str(i * 3 + j + 1)), ''.join(okcuk(92, 48 + i * 76, 122, 48 + i * 76, MAVI) for i in range(3)), ''.join('<path d="M 368 %s h 46 v 38" fill="none" stroke="%s" stroke-width="5" stroke-dasharray="9 7"/>' % (48 + i * 76, TUR) + ok('▼', 414, 92 + i * 76, 22, TUR) for i in range(2)), yz('satır', 462, 82, 22, TUR), yz('sonu', 462, 108, 22, TUR))
 UNUTTU = svg(520, 220, 'Robot satır sonunda en sola dönmeyi unuttu, ikinci satırda tahtanın dışında',
     izgara(40, 14, 3, 66, lambda i, j: i == 0), okcuk(60, 44, 256, 44, MAVI), ok('▼', 272, 78, 24, TUR), kutu(252, 94, 44, 38, KOY, '#fff', 5), '<circle cx="265" cy="110" r="4" fill="#111"/><circle cx="283" cy="110" r="4" fill="#111"/>', cz(266, 122, 282, 122, KOY, 3), carpi(330, 113), yz('Tahtanın', 420, 108, 23, '#dc2626'), yz('dışına çıktı!', 420, 136, 23, '#dc2626'), yz('En sola dönmedi.', 412, 188, 21, KOY))
-KURAL = svg(520, 250, '3 x 3 kare, satır ve sütun numaraları; toplamı 4 olan kareler boyalı',
-    ''.join(yz(str(j + 1), 88 + j * 66, 30, 24, MAVI) + yz(str(j + 1), 32, 82 + j * 66, 24, TUR) for j in range(3)), izgara(58, 42, 3, 66, lambda i, j: i + j == 2, lambda i, j: str(i + j + 2)), yz('Kural:', 388, 72, 24, KOY), yz('satır + sütun', 388, 108, 25, MAVI), yz('4 ise boya', 388, 142, 25, TUR), yz('değilse boş bırak', 388, 190, 22, GRI))
+KURAL = svg(520, 250, '3 x 3 kare, satır ve sütun numaraları; ilk iki satırda toplamı 4 olan kareler boyalı, son satır soru işaretli',
+    ''.join(yz(str(j + 1), 88 + j * 66, 30, 24, MAVI) + yz(str(j + 1), 32, 82 + j * 66, 24, TUR) for j in range(3)), izgara(58, 42, 3, 66, lambda i, j: i < 2 and i + j == 2, lambda i, j: str(i + j + 2) if i < 2 else '?'), yz('Kural:', 388, 72, 24, KOY), yz('satır + sütun', 388, 108, 25, MAVI), yz('4 ise boya', 388, 142, 25, TUR), yz('değilse boş bırak', 388, 190, 22, GRI))
 INSAN = svg(520, 240, 'Kodu okuyan programcı ve yerdeki 3 x 3 karede yürüyen robot çocuk',
     cocuk(70, [(30, 10), (-24, 24)]), kutu(92, 88, 40, 50, MAVI, '#e6eef5', 4), yz('programcı', 80, 226, 22, MAVI), izgara(250, 34, 3, 58, lambda i, j: i == 0 or (i == 1 and j == 0)), '<g transform="translate(270 24)">' + cocuk(66, [(28, 12), (-28, 12)]) + '</g>', yz('robot', 462, 130, 22, TUR))
 KAGIT15A = svg(520, 220, 'Dıştan içe: satır döngüsü, kare döngüsü, iki komut, satır sonu', ''.join(kutu(x, y, w, 36, r, d, 4, 'stroke-dasharray="10 6"') + yz(t, x + w / 2, y + 25, 19, r) for x, y, w, r, d, t in (
@@ -154,7 +156,7 @@ DONKARE = svg(520, 220, 'Mor kare: 3 kez zar at ve ilerle. Zarlar 2, 1 ve 4.',
     kutu(12, 62, 96, 96, MOR, MOR, 5), yz('3 x', 60, 122, 34, '#fff'), okcuk(120, 110, 164, 110), ''.join(zar(212 + i * 92, 110, n, 66) for i, n in enumerate((2, 1, 4))), yz('3 kez tekrar et: zar at, ilerle', 260, 204, 24, MOR), yz('1. tur', 212, 58, 20, GRI), yz('2. tur', 304, 58, 20, GRI), yz('3. tur', 396, 58, 20, GRI))
 AKIS = svg(520, 330, 'Akış şeması: başla, zar at ve ilerle, kırmızı mı, bitişe geldin mi, bitir',
     hap(170, 26, 150, 42, YES, '#dcfce7'), yz('Başla', 170, 34, 22), okcuk(170, 48, 170, 70, GRI, 4), kutu(80, 72, 180, 44, MAVI, '#e6eef5', 5), yz('Zar at, ilerle', 170, 101, 21), okcuk(170, 118, 170, 136, GRI, 4),
-    dortgen(170, 172, 196, 70, TUR, '#fff4ec'), yz('Kırmızı mı?', 170, 179, 20), okcuk(270, 172, 338, 172, GRI, 4), yz('evet', 300, 162, 18, TUR), kutu(342, 150, 160, 44, '#dc2626', '#fef2f2', 5), yz('2 geri git', 422, 179, 21), okcuk(170, 208, 170, 226, GRI, 4), yz('hayır', 204, 224, 18, TUR),
+    dortgen(170, 172, 196, 70, TUR, '#fff4ec'), yz('Kırmızı mı?', 170, 179, 20), okcuk(270, 172, 338, 172, GRI, 4), yz('evet', 300, 162, 18, TUR), kutu(342, 150, 160, 44, '#dc2626', '#fef2f2', 5), yz('2 geri git', 422, 179, 21), okcuk(170, 208, 170, 226, GRI, 4), yz('hayır', 136, 226, 18, TUR),
     dortgen(170, 258, 196, 62, MOR, '#f3ecff'), yz('Bitiş mi?', 170, 265, 20), '<path d="M 72 258 H 30 V 94 H 60" fill="none" stroke="%s" stroke-width="4"/>' % GRI + ok('▶', 68, 94, 20, GRI), yz('hayır', 40, 284, 18, MOR), okcuk(270, 258, 338, 258, GRI, 4), yz('evet', 300, 248, 18, MOR), hap(422, 258, 150, 42, YES, '#dcfce7'), yz('Bitir', 422, 266, 22),
     '<path d="M 422 196 V 226 H 176" fill="none" stroke="%s" stroke-width="4" stroke-dasharray="8 6"/>' % GRI)
 TAHTA16 = svg(520, 250, 'Kıvrılan kareli oyun yolu; kırmızı ve mor kareler, başlangıç ve bitiş',
@@ -202,7 +204,7 @@ S = {
   dict(kind='adim', kno='Nasıl yapılır?', title='Toplam Hareketi Hesapla', svg=TOPLAM,
        steps=['Ayracın içindeki hareketleri say.', 'Döngünün sayısıyla çarp.', 'İki döngü varsa sonuçları topla.'], note='Çalışma kâğıdında her bölümün toplamını ayrı yazacaksın.'),
   dict(kind='adim', kno='Sınıf oyunu', title='Algoritmik Dans', svg=SAHNE,
-       steps=['Dört gruba ayrılın.', '3 hareket ve 2 döngü seçin.', 'Dansınızı prova edin.', 'Sahnede oynayın, biri kodu okusun.', 'İzleyenler baksın: Sayı tuttu mu? Sıra doğru mu?'], note='Sahneye çıkmak istemeyen kod okuyucu ya da denetçi olur.'),
+       steps=['Dört gruba ayrılın.', 'Üç hareket ve iki döngü seçin.', 'Dansınızı prova edin.', 'Sahnede oynayın, biri kodu okusun.', 'İzleyenler baksın: Sayı tuttu mu? Sıra doğru mu?'], note='Sahneye çıkmak istemeyen kod okuyucu ya da denetçi olur.'),
   dict(kind='kavram', no=4, name='Tekrar Eden Sözü Kısalt', definition='Art arda gelen aynı sözü bir kez yaz, başına kaç kez söyleneceğini koy.', svg=SOZ,
        examples=['Uzun hâli 4 satır, kısa hâli 1 satır.', 'Söz de sayı da değişmez, yalnız yazımı kısalır.'], ask='“Hop hop!” 6 kez söylenecekse neyi değiştiririz?'),
   dict(kind='soru', kno='Birlikte çözelim', title='Bu Dansı Nasıl Kodlarız?',
@@ -222,7 +224,7 @@ S = {
   dict(kind='kavram', no=2, name='Saat Gibi Çalışır', definition='Saniye ibresi tam bir tur dönünce yelkovan bir dakika ilerler.', svg=SAAT,
        examples=['Saniye ibresi iç döngüdür: hızlı, 60 adım.', 'Yelkovan dış döngüdür: yavaş, 1 adım.'], ask='Yelkovan 2 dakika ilerleyince saniye ibresi kaç tur döner?'),
   dict(kind='adim', kno='Nasıl çalışır?', title='Robot Tahtayı Satır Satır Boyar', svg=SATIR,
-       steps=['1 kare boya, sağa geç. Bunu 3 kez yap.', 'Satır bitti: alt satıra geç, en sola dön.', 'Hepsini 3 satır için tekrar et.'], note='3 satır, her satırda 3 kare: 3 x 3 = 9 kare boyanır.'),
+       steps=['Bir kare boya, sağa geç. Bunu 3 kez yap.', 'Satır bitti: alt satıra geç, en sola dön.', 'Hepsini 3 satır için tekrar et.'], note='3 satır, her satırda 3 kare: 3 x 3 = 9 kare boyanır.'),
   dict(kind='dene', ne='izgara', kno='Deneyelim', title='Boyama Robotunu Çalıştır', ask='Sayıları değiştir ama çalıştırma. Kaç kare boyanır?'),
   dict(kind='kavram', no=3, name='Unutulan Adım: En Sola Dön', definition='Robot satır sonunda başa dönmezse tahtanın dışına çıkar.', svg=UNUTTU,
        examples=['Bu adım iç döngünün dışındadır.', 'Ama dış döngünün içindedir: her satırda 1 kez çalışır.'], ask='Bu adımı iç döngünün içine yazsaydık ne olurdu?'),
@@ -235,7 +237,7 @@ S = {
   dict(kind='adim', kno='1. görev', title='Çalışma Kâğıdı: Süper Robot', svg=KAGIT15A, kagit='15-1',
        steps=['Döngü kartlarını dıştan içe doğru yapıştır.', 'İçteki iki komutu sırayla koy.', 'Robot gibi ilerle, kareleri boya.', 'Toplam kaç kare boyandığını yaz.'], note='Bir kart kullanılmayacak, dikkat et.'),
   dict(kind='adim', kno='2. görev', title='Çalışma Kâğıdı: Matris Desenleri', svg=KAGIT15B, kagit='15-2',
-       steps=['EĞER satırındaki kuralı oku.', '1. satırdaki dört kareyi tek tek dene.', 'Bu satırı desenlerle karşılaştır.', 'Doğru deseni kes, görevin altına yapıştır.', 'Bitince “Öğretmenime ver”e bas.'], note='VEYA: ikisinden biri doğruysa boyanır.'),
+       steps=['EĞER satırındaki kuralı oku.', 'İlk satırdaki dört kareyi tek tek dene.', 'Bu satırı desenlerle karşılaştır.', 'Doğru deseni kes, görevin altına yapıştır.', 'Bitince “Öğretmenime ver”e bas.'], note='VEYA: ikisinden biri doğruysa boyanır.'),
   dict(kind='kontrol', items=['Dış döngüyle iç döngüyü ayırt edebiliyorum.', 'Dış döngünün her turunda iç döngünün baştan çalıştığını biliyorum.', '3 x [ 5 x [ boya ] ] kaç kare eder, bulabiliyorum.', 'Satır ve sütun kuralından deseni bulabiliyorum.'],
        extra='Erken bitirdiysen kendi 4 x 4 desenini boya, kuralını yanına yaz.'),
   dict(kind='gunluk', ad='Günün sorusu', question='Evde ya da okulda iç içe iki döngü bul. Hangisi dış, hangisi iç döngü?', closing='Ödev: Kareli deftere 4 x 4 satranç deseni boya. Kuralını bir cümleyle yaz.'),
@@ -254,7 +256,7 @@ S = {
   dict(kind='adim', kno='Kural yaz', title='Oyunun Akış Şeması', svg=AKIS,
        steps=['Başla: piyonları ilk kareye koy.', 'Zar at, zar kadar ilerle.', 'Kırmızıdaysan 2 adım geri git.', 'Bitişe gelmediysen yeniden zar at.', 'Bitişe ilk gelen kazanır.'], note='Parmağınla okları izle, oyunu bir tur oyna.'),
   dict(kind='adim', kno='Grup projesi', title='Kendi Masaüstü Oyununu Yap', svg=TAHTA16,
-       steps=['3 kişilik grup kurun, oyununuza ad verin.', 'A3 kartona kareli yol çizin.', 'En az 2 EĞER karesi, 1 döngü karesi koyun.', 'Kuralları akış şemasına dizin.', 'Başka grupla değiştirip oynayın.'], note='Süreler: tasarım 30 dakika, akış şeması 10 dakika, oynama 15 dakika.'),
+       steps=['Üçer kişilik grup kurun, oyununuza ad verin.', 'A3 kartona kareli yol çizin.', 'En az 2 EĞER karesi, 1 döngü karesi koyun.', 'Kuralları akış şemasına dizin.', 'Başka grupla değiştirip oynayın.'], note='Süreler: tasarım 30 dakika, akış şeması 10 dakika, oynama 15 dakika.'),
   dict(kind='kavram', no=4, name='İyi Kural Soru Sordurmaz', definition='Ne zaman, ne yapılacak, kaç kez? Üçü de kuralda yazmalı.', svg=NETLIK,
        examples=['“Geri git” eksik: Ne zaman? Kaç adım?', 'Bilgisayar gibi düşün: yalnız yazanı yap.'], ask='“Bir tur bekle” kuralında eksik olan ne?'),
   dict(kind='adim', kno='1. görev', title='Çalışma Kâğıdı: Oyununu Kodla', svg=KAGIT16A, kagit='16-1',
@@ -279,6 +281,7 @@ def sayfa(s, slide_html):
         h = '<div class="sl sl-soru"><span class="kno">%s</span><h2>%s</h2><ol class="drt-soru">%s</ol><p class="note">%s</p></div>' % (e(s['kno']), e(s['title']),
             ''.join('<li><span class="drt-uz">%s</span><button type="button" class="btn" data-cevap>Cevabı göster</button><span class="drt-cv" hidden><b>%s</b><small>%s</small></span></li>' % tuple(e(x) for x in q) for q in s['sorular']), e(s['note']))
     else: h = slide_html(s)
+    if s['kind'] == 'kontrol': h = re.sub(r'<li>(<span class="box"></span>)(.*?)</li>', r'<li>\1<span>\2</span></li>', h, flags=re.S)  # li esnek kutu, yazısı tek parça kalsın
     return okla(h)
 
 # Öğrencinin konu sayfasındaki kutunun yazısı (ders.html DA_SUNUM)
