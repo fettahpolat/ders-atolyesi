@@ -191,6 +191,8 @@
       if (ad === 'ogr_anlamalarim') return sb.rpc('ogt_ogrenci_anlama', { p_ogrenci: g });
       if (ad === 'ogr_yarismalarim') return sb.rpc('ogt_ogrenci_yarismalar', { p_ogrenci_id: g });
       if (ad === 'ogr_tanima') return sb.rpc('ogt_ogrenci_tanima', { p_ogrenci_id: g });
+      if (ad === 'ogr_etkinlik_portfolyo') return sb.rpc('ogt_ogrenci_etkinlik_portfolyo', { p_ogrenci: g });
+      if (ad === 'ogr_etkinlik_al') return sb.rpc('ogt_etkinlik_al', { p_ogrenci: g, p_kod: args.p_kod, p_kagit: args.p_kagit });
       if (ad === 'ogr_sinavlarim') return sb.rpc('ogt_ogrenci_sinav', { p_ogrenci: g });
       return Promise.resolve({ data: null, error: new Error('Bu işlem öğrenci görünümünde yok.') });
     }
@@ -1115,7 +1117,10 @@
       }).catch(function (er) { dug.disabled = false; if (d) d.textContent = hataMetni(er); });
     }
 
-    function sekmeProjeler(P) {
+    /* Çalışma kâğıtları (97, 6.88): js/kagit-portfolyo.js */
+    var KP = daKagitPortfolyo({ rpc: rpc, kim: function () { return S.gorunum || S.token; }, token: function () { return S.token; }, gorunum: function () { return S.gorunum; }, yenile: function () { if (S.profil && (S.sekme === 'projeler' || S.sekme === 'dersler')) ciz(); } });
+    function sekmeProjeler(P) { var k = KP.html(), p = projelerHtml(P); return (P.projeler || []).length ? p + k : k + p; }
+    function projelerHtml(P) {
       var liste = P.projeler || [];
       if (!liste.length) {
         return '<section class="pkart"><h2>Portfolyo Galerim</h2>' +
@@ -1360,7 +1365,7 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', daSg('ders') + 'Ders & Konu Takibim'], ['odev', daSg('odev') + 'Ödevlerim'], ['mesaj', daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', daSg('ekip') + 'Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', daSg('blok') + 'Scratch Atölyesi & Yükle'], ['scratch', daSg('etkinlik') + 'Scratch Sayfam'], ['projeler', daSg('kupa') + 'Portfolyo Galerim (' + pr.length + ')'], ['hesaplar', daSg('anahtar') + 'Hesaplarım'], ['profil', daSg('kisi') + 'Profilim']].filter(function (t) {
+        [['dersler', daSg('ders') + 'Ders & Konu Takibim'], ['odev', daSg('odev') + 'Ödevlerim'], ['mesaj', daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', daSg('ekip') + 'Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', daSg('blok') + 'Scratch Atölyesi & Yükle'], ['scratch', daSg('etkinlik') + 'Scratch Sayfam'], ['projeler', daSg('kupa') + 'Portfolyo Galerim (' + (pr.length + KP.sayi()) + ')'], ['hesaplar', daSg('anahtar') + 'Hesaplarım'], ['profil', daSg('kisi') + 'Profilim']].filter(function (t) {
           if (t[0] === 'mesaj') return daModulAcik(S.moduller, 'mesaj');
           if (t[0] === 'arkadas') return daModulAcik(S.moduller, 'arkadas_mesaj') && !S.gorunum && !S.ark.yok;
           if (t[0] === 'odev') return daModulAcik(S.moduller, 'odev') && !S.gorunum;
@@ -1576,6 +1581,7 @@
       yuk.hidden = true; kok.hidden = false;
       if (S.gorunum) saltOkunur(); else baglaDrop();
       if (S.sekme === 'profil') tanimaKarti();
+      if (S.sekme === 'projeler' && S.profil) KP.bagla();
       if (typeof daEkranaSigdir === 'function') daEkranaSigdir();
     }
     /* Öğrenci görünümü: formlar kapalı, kaydetme/silme/çıkış düğmeleri yok (asıl engel: yazma RPC'si çağrılmaz). */

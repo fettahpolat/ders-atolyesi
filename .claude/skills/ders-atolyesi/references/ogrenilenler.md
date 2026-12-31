@@ -188,3 +188,10 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **WhatsApp bağlantısı** (`wa.me/<numara>?text=`) yalnız telefon numarasıyla açılır; kullanıcı adı ve dosya eki almaz. PDF'i bağlantıyla ver, telefonda `navigator.share({files})` ile ek olur.
 - **IP ve tarayıcı** veritabanında `current_setting('request.headers', true)::jsonb` ile okunur (`cf-connecting-ip`, `x-forwarded-for`'un ilki, `user-agent`); `veli_izin_kanit` örneği.
 - **PDF tarayıcıda**: `js/tanitim-pdf.js` (pdf-lib + fontkit + DejaVu Sans; standart yazı tipleri Türkçe harfi basmaz). Bu ortamda tarayıcı yoksa `global.PDFLib = require(...)` ile Node'da çalıştırıp `pdftotext`/`pdftoppm` ile bakılır.
+
+## Tahta sunumu ve baskı
+- **◀ ▶ işaretleri tablette emoji olur.** Ok, yazı yerine çizimle basılır (`algoritma_tahta.py` `okla`).
+- **`@page` bütün sayfaya uygulanır.** `ders.html` kâğıdın CSS'ini de yükler, onun dikey kuralı tahta baskısını bozar; sunum kendi adlı sayfasını kullanır (`@page sunum`).
+- **Paralel ekran denemeleri aynı öğrenciyle yazmasın.** İki deneme aynı kâğıda yazınca biri öbürünü bozar; her denemeye ayrı örnek öğrenci.
+- **Actions'taki ekran resmi indirilemiyorsa** resimler geçici bir dala konup oradan okunur; dal iş bitince silinir.
+- **Deneme veritabanında `jit` kapalıdır** (`kur.sh`), canlıda da kapalı. Açıkken iç içe işlevli küçük sorgu 20 ms yerine 0,5-2,5 sn sürer (`mufredat_kapsam`), yavaş makinede sayfa 12 sn'de açılmaz ve deneme sebepsiz kalır.

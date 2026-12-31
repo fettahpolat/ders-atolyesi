@@ -11,7 +11,7 @@ class S:
         s.kod, s.o, s.ad, s.ipucu = kod, oturum, ad, ipucu
         s.sayfa = sayfa if isinstance(sayfa, list) else [sayfa]
         s.K, s.Y, s.T, s.M, s.P, s.L, s.R, s.E = [], [], [], [], [], [], [], []
-        s.ki, s.yi, s.pi, s.ozel, s.cok = {}, {}, {}, None, 0
+        s.ki, s.yi, s.pi, s.ozel, s.cok, s.an = {}, {}, {}, None, 0, None
         s.boy, s.kay = [], []
         t = 0
         for i, p in enumerate(s.sayfa):  # sayfanın altındaki boşluk kırpılır
@@ -161,6 +161,13 @@ a = S('12-1', 12, 'Soru Sor ve Çöz: Akış Şemaları', [23, 24], 'Eksik adım
 a.bas3(3).ts((14, 17)).ts((3, 7), n=1)
 a = S('13-1', 13, 'Kod Sıkıştırma ve Döngüler', 25, 'Uzun ok dizisinin kısa hâlini bul, kes ve yanına yapıştır.')
 a.bas3(3).k(*R(25, 30)).ys((13, 15, 17, 19, 21), [[25], [26], [27], [28], [29]])
+a.an = [  # anında kontrol (6.88): yer sırasıyla [yanlışta ipucu, doğruda açıklama]
+    ["Hep aynı ok yazılmış. Kaç tane olduğunu say, o sayıyla başlayan karta bak.", "Doğru! Yukarı oku 4 kez tekrar ediyor."],
+    ["Okun yönüne ve sayısına yeniden bak.", "Doğru! Aşağı oku 6 kez tekrar ediyor."],
+    ["Burada iki ok birlikte tekrar ediyor. Önce o parçayı bul, sonra kaç kez geldiğini say.", "Doğru! İki oklu parça 3 kez geliyor."],
+    ["Yine iki oklu bir parça var. İlk iki oka bak, sonra aynı ikili kaç kez geliyor, say.", "Doğru! İki oklu parça 4 kez geliyor."],
+    ["Bu kez parça üç oktan oluşuyor. İlk üç oku daire içine al, sonra say.", "Doğru! Üç oklu parça 3 kez geliyor."],
+]
 a = S('14-1', 14, 'Algoritmik Dans Koreografisi', 26, 'Mavi döngü kartlarını ve mor hareket kartlarını yapıştır, dansını kodla.')
 d, h = [35, 37, 39, 41, 42, 44, 46, 48], [50, 52, 54, 56, 57, 59, 61, 63]
 a.bas(('u2', 'u3'), diger=('u1',)).k(*d, *h).ys((18, 28), [d, d]).ys((19, 20, 29), [h, h, h]).ts(('u4', 'u5'))

@@ -99,6 +99,8 @@ jobs:
 
       - name: Girişte bilişim soruları, kim yazar kim okur (6.86)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/tanima.sql"
+      - name: Çalışma kâğıtları portfolyoda, kim görür (97)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/kagit-portfolyo.sql"
       - name: Oyun ilerlemesi velinin Drive iznine bağlı mı (94)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/ilerleme-izin.sql"
       - name: Veli onayının kanıtı Drive'a taşınıyor mu (95)
@@ -171,6 +173,7 @@ jobs:
           - {dosya: subelerim, ekran: tel}
           - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
           - {dosya: tanima-ekran, ekran: hepsi} # 6.86
+          - {dosya: oturum13-ekran, ekran: hepsi} # 6.88
           - {dosya: isler, ekran: hepsi} # 6.75
           - {dosya: is-rehber, ekran: hepsi} # 6.84
           - {dosya: zumre-takibi, ekran: hepsi} # 6.78
