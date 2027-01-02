@@ -44,7 +44,7 @@ function daIlerleyenPlan(T, O, Y, guncel, muf, bugun) {
     if (w < bu) {
       bos++;
       var ileri = haftalar.find(function (x) { return x > w; });
-      if (oncesi >= 0 && ileri && oncesi + 1 < Math.min.apply(null, [].concat.apply([], hafta[ileri]))) return yaz(h, [++oncesi]);
+      if (oncesi >= 0 && ileri && oncesi + 1 < Math.max.apply(null, [].concat.apply([], hafta[ileri]))) return yaz(h, [++oncesi]);
       return h;
     }
     if (p < 0) {
