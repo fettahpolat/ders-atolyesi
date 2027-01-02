@@ -225,7 +225,12 @@ async function rolGec(q, r) {
     await c.goto(SITE + 'portfolyo.html'); await c.selectOption('#og-kurum', kurum); await c.fill('#og-kod', kod); await c.click('#og-kod-form [type=submit]');
     await c.click('.og-pick >> nth=0'); await c.fill('#og-pin', pin); await c.click('#og-pin-form [type=submit]'); await c.waitForTimeout(2500); o.hata = []; c.hata = [];
     const cd = { ogt: o, ogrler: [{ p: c, ad: 'giriş' }], olmali, git: async (p, y) => { await p.goto(SITE + y); await p.waitForTimeout(1500); }, foto: (p, ad) => p.screenshot({ path: path.join(CIKTI, dosya('giris-' + ad) + '.png') }) };
-    await require('./canli-ders.js')(cd); await require('./canli-tahta.js')({ ...cd, isimli: true });
+    await require('./canli-ders.js')(cd);
+    /* Kurada yalnız derste olanlar çıkar (98): giriş yapan derse katıldı, ikincisi yoklamada "var" işaretlenir */
+    sql(`with y as (insert into yoklamalar(sube_id, tarih, oturum_id) select '00000000-0000-4000-8000-0000000000a1', (now() at time zone 'Europe/Istanbul')::date, id from oturumlar where kod = 'dijital-1' returning id)
+      insert into yoklama_kayit(yoklama_id, ogrenci_id, durum) select y.id, g.id, 'var' from y, ogrenciler g where g.etiket = 'Ö02' and g.sube_id = '00000000-0000-4000-8000-0000000000a1'`);
+    await require('./canli-tahta.js')({ ...cd, isimli: true });
+    sql(`delete from yoklamalar where sube_id = '00000000-0000-4000-8000-0000000000a1' and oturum_id = (select id from oturumlar where kod = 'dijital-1')`);
     olmali(!o.hata.length && !c.hata.length, 'canlı ders: iki ekranda da hata yok ' + [...o.hata, ...c.hata].slice(0, 3).join(' | '));
     ders('robotik'); await kr.close();
   } catch (e) { olmali(false, 'canlı ders yarım kaldı: ' + e.message.split('\n')[0]); }
