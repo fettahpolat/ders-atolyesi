@@ -1,4 +1,4 @@
-// PolatCraft tek başına: çıkış, kapı, basamak, geri al, doldur, fotoğraf (MIMARI 6.58). duman.js çağırır; girişsiz sayfa yeter.
+// PolatCraft tek başına: çıkış, kapı, basamak, geri al, doldur, fotoğraf (MIMARI 6.58). duman.js çağırır; öğretmen girişi gerekir (6.58.6).
 const { gir0 } = require('./polatcraft-ortak.js');
 module.exports = async ({ p, git, olmali, foto }) => {
   p.setDefaultTimeout(25000); await p.addInitScript(() => { window.DA_DENE = 1; if (origin !== 'null') { if (!localStorage.da_pc_ayar) localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1, gor: [2, 1, 4, 0] })); if (!localStorage.da_pc_mac_y) localStorage.setItem('da_pc_mac_y', '{"b":0}'); } });
@@ -26,7 +26,7 @@ module.exports = async ({ p, git, olmali, foto }) => {
   await p.evaluate(() => DA_PC.geriAl()); olmali(await blok(30, Y + 2, 22) === 0, 'polatcraft: geri al bütün duvarı kaldırdı');
   // fotoğraf iner
   const [d] = await Promise.all([p.waitForEvent('download').catch(() => null), p.evaluate(() => DA_PC.panel('menu')).then(() => foto(p, 'polatcraft-menu')).then(() => p.click('[data-is=foto]'))]);
-  olmali(d && /^polatcraft-.*\.png$/.test(d.suggestedFilename()) && require('fs').statSync(await d.path()).size > 20000, 'polatcraft: fotoğraf indi, boş değil');
+  olmali(d && /^blok-istanbul-.*\.png$/.test(d.suggestedFilename()) && require('fs').statSync(await d.path()).size > 20000, 'polatcraft: fotoğraf indi, boş değil');
   // görüntü ayarı oyunu yeniden açar, çıkış ise kapatır ve kapalı kalır
   await p.evaluate(() => DA_PC.panel('ayar')); await p.click('[data-is=kalite][data-n="1"]'); await hazir(); await p.waitForTimeout(900);
   olmali(await p.locator('.pc-oyun').count() === 1, 'polatcraft: görüntü ayarından sonra tek oyun açık');

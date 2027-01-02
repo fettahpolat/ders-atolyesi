@@ -19,7 +19,7 @@ const document=El('document');Object.assign(document,{body:El('body'),documentEl
 document.querySelector=s=>/script/.test(s)?{src:'x'}:El('div');
 const window=El('window');const hata=[];
 const g={document,window,Date:D,performance:{now:()=>t-1.75e12},setTimeout:st,clearTimeout:ct,setInterval:()=>0,clearInterval(){},requestAnimationFrame:f=>{raf.push(f)},navigator:{hardwareConcurrency:4,deviceMemory:8},localStorage:{getItem:k=>k in depo?depo[k]:null,setItem:(k,v)=>{depo[k]=String(v)},removeItem:k=>{delete depo[k]}},atob:s=>Buffer.from(s,'base64').toString('latin1'),URL,console,Math,JSON,Promise,Image:function(){},
- daHx:s=>String(s),daSg:()=>'<svg>',daAcik:()=>!!o.rpc,daSupa:()=>Promise.resolve({rpc:o.rpc}),daBen:()=>Promise.resolve({ben:o.ogt,profil:{durum:'aktif'}}),DA:{_sb:{rpc:o.rpc}},matchMedia:()=>({matches:false}),daHaftaKonum:()=>o.hafta||null};
+ daHx:s=>String(s),daGeriEk:()=>'',daSg:()=>'<svg>',daAcik:()=>!!o.rpc,daSupa:()=>Promise.resolve({rpc:o.rpc}),daBen:()=>Promise.resolve({ben:o.ogt,profil:{durum:'aktif'}}),DA:{_sb:{rpc:o.rpc}},matchMedia:()=>({matches:false}),daHaftaKonum:()=>o.hafta||null};
 Object.assign(window,{DA_DENE:1,matchMedia:g.matchMedia,devicePixelRatio:1,scrollTo(){},addEventListener:window.addEventListener});
 const c=vm.createContext(g);
 ['pc-dunya','pc-motor','pc-macera','pc-yasam','pc-guc','pc-carsi','pc-tus','hafta-dizin','pc-gorev','polatcraft'].forEach(f=>vm.runInContext(fs.readFileSync(K+'/js/'+f+'.js','utf8'),c,{filename:f+'.js'}));

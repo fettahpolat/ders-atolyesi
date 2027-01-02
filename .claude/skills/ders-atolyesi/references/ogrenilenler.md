@@ -80,6 +80,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
   PR'da hiç deneme başlamıyorsa dal main ile çakışıyordur; önce main'i birleştir.
 - Renk ya da konum ölçmeden önce css geçişinin bitmesini bekle (`document.getAnimations()` içindeki `CSSTransition`ların `finished`ı); sabit süre GitHub'ın yoğun makinesinde yetmez, ara rengi kusur sanır.
 - **Kuryeyi Cloudflare bağlantısından yayınlamak**: kod isteğin içinde metin olarak gider; yüklemeden önce SHA-256'sı depodaki dosyayla karşılaştırılır, tutmazsa yüklenmez. Yeniden yayınlarken gizli ayarlar silinmesin diye `keep_bindings: ['secret_text']` ver.
+- **Tarayıcısız oyun denemesi** (`polatcraft-taklit.js` + `polatcraft-db.js`): gerçek oyun kodu yerel veritabanıyla, Chromium olmadan çalışır; iki öğrenci ve öğretmen aynı anda açılır. Tarayıcı inmeyen ortamda önce bununla dene.
 - **PolatCraft'ta oyun saati** kare başına en çok 0,05 sn ilerler; yavaş çizen bilgisayarda gerçek saatten geri kalır. Yaratığın davranışını beklerken 8 sn değil 30 sn ver.
 - **Cloudflare kuryesi** (6.73) `miniflare@4` ile denenir; 5. sürümün ayar biçimi başkadır. `dispatchFetch` gövdeye `content-length` koymaz, tarayıcı da garanti etmez: parçanın boyu adresle (`n`) gider.
 - **Öğrenci dosyasının içeriği boş olabilir** (80): `icerik_b64` null ise dosya Drive'da şifrelidir. Tablodan ya da işlevden doğrudan okuma; sayfada `daGizliRpc` kullan (6.73.1). `kurye*.js` denemeleri aynı veritabanında aynı anda çalıştırılmaz.

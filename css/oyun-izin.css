@@ -1,0 +1,8 @@
+/* Oyunları açma kapama (js/oyun-izin.js, 6.58.9) */
+main.oi-kapi>*:not(.oi-kapali){display:none!important}
+.oi-kapali{text-align:center;padding:36px 20px}.oi-dug{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.oi-sat{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:8px 0}.oi-sat>span,.oi-ad{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.oi-ad small,.oi-sube>small{display:block;color:var(--mut);font-size:14px}
+.oi-hep{margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.oi-sube{border-top:1px solid var(--line);padding:6px 0}.oi-ac>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}.oi-ac>summary::before{content:"▸"}.oi-ac[open]>summary::before{content:"▾"}.oi-sube .oi-ac{padding-left:14px}
+.oi-sec{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}.oi-sec button{min-height:44px;padding:6px 14px;border:0;border-left:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}.oi-sec button:first-child{border-left:0}
+.oi-sec button.on{background:#15803d;color:#fff}.oi-sec button.on.ders{background:#b45309}.oi-sec button.on.kapali{background:#b91c1c}.oi-sec button:focus-visible{outline:3px solid var(--marka);outline-offset:-3px}

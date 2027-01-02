@@ -201,6 +201,10 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/100_islenen_konular.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** `islenen_konular` (şube, tarih, oturum): yoklaması alınmamış derste işlenen konular, örneğin bir haftada iki konu (6.11). Şubeyi gören okur, siteden yazılmaz; yoklama, devam ve öğrenci sayfası bakmaz |
 | `supabase/101_sertifika.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** Sertifika teması ve öğrencinin sertifikaları (6.89): `sube_sertifika` (yalnız RPC); `sertifika_ayar`, `sertifika_ayar_kaydet`, `ogr_sertifikalarim` (anon, oturum anahtarıyla), `ogt_ogrenci_sertifikalar`. |
 | `supabase/102_tamamlama_belgesi.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** 4 oturumluk tamamlama belgesi (6.89): `sube_sertifika.dort`, `dort_en_az`; 9 değerli `sertifika_ayar_kaydet` (7 değerli eskisi önbellekteki sayfa için durur), `sertifikalar` artık `dortler` ve `kurum` da döner. |
+| `supabase/103_oyun_izni.sql` | **Yazıldı, canlıda değil.** Öğretmen blok oyununu kendi şubesinde açar, kapatır ya da yalnız ders saatinde kapalı tutar (6.58.6): `pc_izin` (yalnız RPC); `ogt_pc_izin`, `ogr_pc_izin` (anon, oturum anahtarıyla), iç `pc_izni`, `pc_ders_sonu`; `ogr_pc_durum` ve `ogt_pc_subeler`'e izin eklendi. |
+| `supabase/104_ogrenci_sunucusu.sql` | **Yazıldı, canlıda değil.** Öğrenci kendi sınıfı içinde süreli sunucu açar, arkadaş çağırır (6.58.7): `pc_oyun.kuran`, `pc_davet` (yalnız RPC); `ogr_pc_sunucu`, `ogr_pc_s` (anon, oturum anahtarıyla), `ogt_pc_s`, `ogt_pc_sunucu_kapat`, iç `pc_oyun_is`, `pc_sunucum`, `pc_temizle`. 103'ten sonra çalışır |
+| `supabase/105_blok_istanbul.sql` | **Yazıldı, canlıda değil.** Oyunun görünen adı Blok İstanbul olur: `sistem_modulleri.ad` ve işlevlerdeki hata yazıları (6.58.8). 104'ten sonra çalışır |
+| `supabase/106_oyun_izinleri.sql` | **Yazıldı, canlıda değil.** Öğretmen bütün oyunları açar, kapatır (6.58.9): `oyun_izin` (yalnız RPC); `ogt_oyun_izinleri`, `ogt_oyun_izin`, `ogr_oyun_izni` (anon, oturum anahtarıyla), iç `oyun_izni`, `oyun_kodlari`; `pc_izni`, `satranc_ogrenci`, `ogr_oyun_ac` buna bakar. 105'ten sonra çalışır |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -241,6 +245,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/satranc-bulmaca.js`, `js/satranc-bulmaca-veri.js` | Satranç bulmacaları: ekran ve kayıt; bulmacalar (`kaynak/satranc/` üretir) (6.44.1) |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `js/polatcraft.js`, `css/polatcraft.css` | PolatCraft sayfası (`polatcraft.html`): giriş ekranı, oyun, ağ, çanta, harita, öğretmenin yönetimi (6.58) |
+| `js/oyun-izin.js`, `css/oyun-izin.css` | Öğretmenin bütün oyunları açma kapama kutusu ve oyun sayfalarının kapısı (6.58.9) |
 | `js/pc-dunya.js` | PolatCraft'ın blok tablosu, altı dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
 | `js/pc-motor.js` | PolatCraft'ın WebGL çizimi, dokuları (kodla çizilir), karakterleri ve hayvanları (6.58) |
 | `js/pc-macera.js` | PolatCraft'ın tarla, düzenek, taşıt, hayvan, hava ve macera işleri; kurallar `PCKural` (6.58.2) |
@@ -755,7 +760,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` → `100` → `101` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` → `100` → `101` → `102` → `103` → `104` → `105` → `106` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
@@ -883,7 +888,7 @@ Deneme: `scripts/hafta-sonu-tatil.sql`, `hafta-sonu-tatil-ekran.js`.
 | `yagmur-ormani.html` | herkes | Yağmur Ormanı: dört rollü robot takımı için sanal saha, yapay zekâ atölyesi, başvuru rehberi. Sunucu kullanmaz (6.59) |
 | `kod-tuvali.html`, `?proje=<kod>`, `?ders=<kod>&hafta=<no>` | herkes | Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştırma, 12 proje, haftanın görevi (6.64). Sunucu kullanmaz (6.62) |
 | `satranc.html` | herkes | Satranç: öğrenci sınıf arkadaşıyla, öğretmen kendi öğrencisiyle iki ekranda oynar; personel gördüğü şubeleri izler; aynı ekranda iki kişi girişsiz de oynanır (6.44); tek başına bulmaca (6.44.1) |
-| `polatcraft.html` | herkes | PolatCraft: öğretmen sınıfının blok dünyasını açar, şube aynı dünyada birlikte yapar; tek başına oynamak girişsizdir (6.58) |
+| `polatcraft.html` | herkes | Blok İstanbul (eski adı PolatCraft, 6.58.8): öğretmen sınıfının blok dünyasını açar, şube aynı dünyada birlikte yapar, oyunu şubesinde açıp kapatır; oynamak için giriş gerekir (6.58, 6.58.6) |
 | `klavye.html` | herkes | Klavye Kütüphanesi: 12 kurs, dersler ve oyunlar; öğrenci girişliyse sonuç kaydedilir (6.28) |
 | `portfolyo.html?sekme=odev` | öğrenci | Ödevlerim: şubenin açık ödevleri, teslim ve öğretmen notu (6.14) |
 | `sunum.html?id=` | sunumu görebilen | Öğretmen PDF'i tahta sunumu olarak (tam ekran, ok tuşları, dokunma, kalem, süre) |
@@ -2822,7 +2827,7 @@ Fettah'ın isteği: "fll lego similasyon yapıp görevleri ekleyip bir sistem ya
 - **Menü**: öğrenci, öğretmen ve yerel sınıfta Oyunlar altında; yönetim rollerinde Yarışmalar altında.
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/saha.js` her görevi çözer, ters durumları ve rastgele programları dener (`AYRINTI=1` sapmayla başarı oranı). `duman.js` sayfayı gerçek tarayıcıda, 6 kat yavaşlatılmış işlemciyle de dener.
 
-### 6.58 PolatCraft: sınıfça oynanan blok dünyası (65, 66, 67, 69, 74, `polatcraft.html`, `js/polatcraft.js`, `js/pc-dunya.js`, `js/pc-motor.js`, `js/pc-macera.js`, 2026-12-26)
+### 6.58 Blok İstanbul (eski adı PolatCraft): sınıfça oynanan blok dünyası (65, 66, 67, 69, 74, `polatcraft.html`, `js/polatcraft.js`, `js/pc-dunya.js`, `js/pc-motor.js`, `js/pc-macera.js`, 2026-12-26)
 
 İstek (Fettah, öğrencilerinin adına): adı PolatCraft olsun, haritası büyük olsun, bütün sınıf aynı haritada, birden çok dünya ve özellik.
 **Durum: canlıda** (2026-12-26, Fettah "PolatCraft'ı al"). Can, gece yaratıkları, toplama ve çarşı 6.58.4'tedir; eski bölümlerde "yok" denen yerde 6.58.4 geçerlidir. Minecraft ile bağı yoktur.
@@ -2975,6 +2980,57 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
 - Fare kilidini tarayıcı geç verebilir (panoyu kapatıp hemen yenisini açınca). `kilitOlay` açık panoda ya da uyurken gelen kilidi hemen bırakır, yoksa fare kaybolur ve düğmelere basılamaz.
 - **Deneme**: `scripts/polatcraft-guc-sayfasiz.js` (46 denetim), `scripts/polatcraft-guc-ekran.js` (gerçek ekran, telefon boyu), `polatcraft-iki-sayfasiz.js` (iki öğrenci uyur), `polatcraft.sql` (133), `polatcraft-kural.js`.
 - **Denenmedi**: gerçek sınıf, eski HP, akıllı tahta, gerçek telefon, belediye ağı, ses. Kalabalık sınıfta yarısının aynı anda yatması.
+
+#### 6.58.6 Öğretmen oyunu açar, kapatır (103, `js/polatcraft.js`, 2027-01-02)
+
+İstek (Fettah): "oyunu öğretmen kapatıp açabilsin kendi şubelerinde, çünkü derste ders dinlemeyip oynuyorlar". **Durum: canlıda değil.**
+
+- **Sorun neydi**: sınıf dünyası zaten yalnız öğretmen açınca açılıyordu. Derste oynanan "Tek başına" dünyaydı; onu kapatan bir şey yoktu, girişsiz de açılıyordu.
+- **Üç durum**, şube şube ya da "Hepsinde": *Açık*, *Derste kapalı* (ders saatinde kapanır; uzun dersin içindeki teneffüste ve ders dışında açık), *Kapalı*. Kayıt yoksa Açık'tır, yani kimse seçmeden bir şey değişmez.
+- **Kapanınca**: tek başına oynayan sayfa 10 saniyede bir `ogr_pc_izin`'e sorar; kapalıysa kaydedip çıkar, nedenini ve biliniyorsa açılacağı saati yazar. İnternet kesilirse oyun sürer, bağlantı gelince kapanır.
+  Tek başına oyun tarayıcıda yürüdüğünden bu, sayfanın kodunu değiştiren birini durdurmaz; sınıf dünyasının kuralı ise sunucudadır.
+- **Öğretmenin süreyle açtığı sınıf dünyası bunun dışındadır** (bilerek açmıştır). "Kapalı" seçilince o an açık olan sınıf dünyası da kapanır, sonra yeniden açılabilir.
+- **Ders saati** `zil_gunluk`'tan (6.65): tatil ve iptal günü ders sayılmaz. Canlı ders (6.47) sürüyorsa program olmasa da ders vardır. Programda yoksa ekranda yazar.
+- **Aynı sınıfın öbür dersi** (6.68): öğrenci öteki dersin koduyla girip kaçamasın diye kardeş şubenin yasağı o dersin saatinde geçerlidir; iki dersin öğretmeni aynıysa "Kapalı" her zaman.
+- **Girişsiz oynanmaz**: yoksa kapalıyken çıkış yapmak yeterdi. Giriş kartı çıkar; bilgisayarda kalmış eski dünya girişte "senin mi" diye sorulup hesaba alınır (6.77). Yerel sınıf programı ve öğretmenin öğrenci görünümü etkilenmez.
+- 103 canlıda değilken düğmeler çıkmaz, oyun eskisi gibi açıktır (giriş kuralı siteyle gelir).
+- **Deneme**: `scripts/oyun-izni.sql` (29), `scripts/oyun-izni-sayfasiz.js` (gerçek oyun kodu, tarayıcısız), `scripts/oyun-izni-ekran.js` (iki ekran boyu), `scripts/polatcraft.js`'in sonu (gerçek girişle de).
+  Tek başına denemeler artık öğretmen hesabıyla açılır.
+- **Denenmedi**: gerçek sınıf, belediye ağı, gerçek telefon.
+
+#### 6.58.7 Öğrencinin sunucusu (104, `js/polatcraft.js`, 2027-01-02)
+
+İstek (Fettah): "öğrenciler kendi sınıfları içinde sunucu açıp aynı haritada oynayabilsin, sunucu süresi belirleyip arkadaş davet etsin". **Durum: canlıda değil.**
+
+- **Nasıl**: giriş ekranında "Arkadaşlarınla oyna": süre (20, 40, 60 dakika) ve sınıf listesinden arkadaş seçilir. Çağrılan "… seni sunucusuna çağırdı" kartını ve Katıl düğmesini görür; tek başına oynuyorsa oyunun içinde haber gelir.
+- **Kuran** oyunun içindeki Sunucu düğmesinden çağrı ekler, çıkarır (çıkarılan birkaç saniyede düşer), süreyi değiştirir, kapatır. Süre bitince kapanır, dünya durur; yeniden açınca kaldığı yerden sürer.
+- **Yalnız kendi şubesi**: liste ve çağrı aynı şubedendir, başka sınıf görünmez. Ekranda sınıftaki ad yazar, serbest sohbet yoktur (6.58'deki hazır sözler geçer). Çağrılmayan giremez; kural `pc_ogrenci`'dedir.
+- **Öğretmen** şube kartında açık sunucuları, kuranı ve içeridekilerin sayısını görür; girip bakar ya da kapatır. Oyun kapalıysa ya da derste kapalı durumundaysa (6.58.6) sunucu açılmaz, açık olanlar da kapanır. Öğretmenin süreyle açtığı sınıf dünyasındaki ders istisnası öğrenci sunucusunda yoktur.
+- **Kayıt**: her sunucu `pc_oyun`'da bir satırdır, `kuran` dolu olur; sınıf dünyasınınki boştur. Öğrenci başına bir sunucu. Blok, çanta, sandık, arsa sınıf dünyasının tablolarında, sunucuya ayrı tutulur. Öğrenci silinince sunucusu da silinir; kapalı duran sunucu kendiliğinden silinmez (boş dünya yer tutmaz, yalnız konan bloklar yazılır).
+- **Tek kapı**: sınıf dünyasının işlevleri `p_oyun` ile çalıştığından sunucu için hepsi `ogr_pc_s` / `ogt_pc_s` → `pc_oyun_is`'ten geçer; yeni oyun işi eklenirse oraya da yazılır.
+- **Ücretsiz sınır**: şubede aynı anda en çok 10 sunucu; içeride yalnızsa eşitleme 2,5 saniyede bir; aylık payın %60'ı dolunca yeni sunucu açılmaz, sınıf dünyasına yer kalır.
+- **Deneme**: `scripts/ogrenci-sunucusu.sql` (49), `scripts/ogrenci-sunucusu-sayfasiz.js` (gerçek oyun kodu, üç öğrenci ve öğretmen), `scripts/ogrenci-sunucusu-ekran.js` (iki ekran boyu).
+- **Denenmedi**: gerçek sınıf, belediye ağı, gerçek telefon, aynı anda birçok sunucu.
+
+#### 6.58.8 Oyunun adı: Blok İstanbul (105, 2027-01-02)
+
+Fettah: "Oyunun adı blok İstanbul olsun". **Durum: canlıda değil.** Ekranda, menüde, sekme başlığında, modül listesinde, hata yazılarında ve indirilen fotoğrafın adında yeni ad yazar.
+
+- **Değişmeyenler**: `polatcraft.html` adresi, `js/polatcraft.js` ve `pc_` dosya ve tablo adları, `polatcraft` modül kodu, tarayıcıdaki `da_pc_*` kayıtları. Böylece eski bağlantı, sık kullanılan ve bütün dünyalar aynen çalışır. Bu belgede ve kodda geçen PolatCraft bu oyundur.
+- Ad değişirse yerler: `js/polatcraft.js` (başlık, tuval etiketi, fotoğraf), `js/site.js` menüsü, `kaynak/build.py` `build_polatcraft`, `sistem_modulleri.ad`.
+- Aynı adlı bir oyun aramada çıkmadı (2026 sonu, web ve marka bülteni); resmî sicile bakılmadı.
+
+#### 6.58.9 Bütün oyunları aç, kapat (106, `js/oyun-izin.js`, 2027-01-02)
+
+İstek (Fettah): "ve tüm oyunları kapatıp açmayı ekle". **Durum: canlıda değil.** 6.58.6'daki kural (Açık, Derste kapalı, Kapalı; ders saati; aynı sınıfın öbür dersi) sekiz oyuna yayılır.
+
+- **Oyunlar** (`DA_OYUN_IZIN`, `oyun_kodlari()`): Blok İstanbul, Oyun atölyesi, Satranç, Klavye Kütüphanesi, Kod Tuvali, Görev Sahası, Yağmur Ormanı, Sıfırdan Turnuvaya. Scratch, mBlock ve ders sayfalarındaki etkinlikler oyun sayılmaz. Yeni oyun eklenirse iki listeye, `oyun_izin` kuralına ve `build.py`'de `_oyun_kapisi`'na yazılır.
+- **Öğretmen**: Oyun atölyesi sayfasının başındaki kutuda bir basışla bütün şubelerde bütün oyunlar; altında şube şube, onun altında oyun oyun (örneğin hepsi kapalı, Klavye açık).
+- **Öğrenci**: kapalı oyunun sayfasında oyun yerine "Oyun şu an kapalı" kartı ve biliniyorsa açılacağı saat çıkar. Açık sayfa 10 saniyede bir `ogr_oyun_izni`'ne sorar, açılınca sayfa baştan kurulur.
+  Satranç (bütün öğrenci işlemleri) ve öğretmenin verdiği oyunu açmak veritabanında da durur; ötekiler tarayıcıda yürür, sayfanın kodunu değiştiren birini durdurmaz.
+- **Girişsiz**: bu oyunlar ziyaretçiye ve akıllı tahtaya açık kalır. Son 30 günde öğrenci girişi yapılmış cihazda (`da_ogr_cihaz`) oynamak için giriş istenir; yoksa çıkış yapan öğrenci kapalı oyuna girerdi. Blok İstanbul'da giriş her yerde gerekir.
+- **Kayıt**: blok oyununun durumu `pc_izin`'de, ötekiler `oyun_izin`'dedir; kural tek yerde `oyun_izni`'dedir, `pc_izni` onu çağırır. 106 canlıda değilken hiçbir şey görünmez.
+- **Deneme**: `scripts/oyun-izni.sql`'in sonu, `scripts/oyun-kapisi-ekran.js` (iki ekran boyu, yedi sayfa). **Denenmedi**: gerçek sınıf, belediye ağı, gerçek telefon.
 
 ### 6.59 Yağmur Ormanı: dört rollü takım, yapay zekâ seti ve rehber (`yagmur-ormani.html`, `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, 2026-12-26)
 
@@ -3209,7 +3265,7 @@ Fettah'ın isteği: şubeler hem Sınıflarım'da hem menüdeki "Şubelerim"de s
   - Ders ve müfredat: Derslerim, Ders programım, herkese açık dersler, Müfredat, Ek etkinlikler, Sıfırdan Zirveye, Ücretsiz eğitimler.
   - Şubenin işleri başlık değildir: Şube ayarları tek bağlantıdır (6.71).
   - Kodlama ve robotik (`kodGrup`): Scratch, Sıfırdan Turnuvaya, Kod Tuvali, Görev Sahası, Yağmur Ormanı. Öğrencide, yönetimde ve yerel sınıfta da vardır.
-  - Oyunlar (`oyunGrup`): Oyun atölyesi, PolatCraft, Satranç, Klavye Kütüphanesi.
+  - Oyunlar (`oyunGrup`): Oyun atölyesi, Blok İstanbul, Satranç, Klavye Kütüphanesi.
   - Yarışmalar, İletişim.
 - **Ana sayfadaki simgeler** menünün sırasıyla gelir, ayrıca sıralanmaz. "Uygulamalar" ve "Sınıf" başlıkları kalktı; hiçbir sayfa kalkmadı, adres değişmedi.
 - **Deneme**: `scripts/subelerim.js` (başlıklar, sıra, tekrar eden bağlantı).
@@ -3220,7 +3276,7 @@ Fettah'ın isteği: adresi bilen herkes ders sayfasını girişsiz açamasın. S
 
 - **Kapalı sayfalar**: `(ogrenci-|tahta-|atolye-|ek-)?<ders>-<no>.html` ve `DA_DERS_ARAC`'taki ders araçları (Dijital'in sekiz aracı, `mbot-rehber.html`).
   Derleme bunları `<html data-giris="1">` ile işaretler. Yeni ders kendiliğinden kapsanır; adı bu kalıba uymayan yeni ders aracı `DA_DERS_ARAC`'a yazılır, derleme listeyi oradan okur.
-- **Girişsiz açık kalanlar**: tanıtım ana sayfası, giriş sayfaları, lisanslar; oyunlar, satranç, PolatCraft, Görev Sahası, Yağmur Ormanı, Sıfırdan Turnuvaya, Kod Tuvali, klavye;
+- **Girişsiz açık kalanlar**: tanıtım ana sayfası, giriş sayfaları, lisanslar; oyunlar, satranç, PolatCraft (sayfası; oynamak giriş ister, 6.58.6), Görev Sahası, Yağmur Ormanı, Sıfırdan Turnuvaya, Kod Tuvali, klavye;
   hiçbir derse bağlı olmayan başvuru ve araçlar (kitap, blok sözlüğü, blok ve mBlock atölyesi). Ders listeleri ve `ders.html`, `ekran.html`, `etkinlik.html` zaten girişliydi.
 - **Kim girer**: açık öğrenci girişi (`da_ogr_token`) ya da personel girişi olan. Hesabı onaylanmamış personele "Hesabın henüz onaylanmadı" çıkar. Hangi dersin kime açık olduğu değişmedi (6.0, 6.38).
 - **Nasıl**: sayfanın başındaki kısa betik (`GIRIS_BETIK`) tarayıcıda giriş izi yoksa `giris-bekle` sınıfını koyar; içerik hiç çizilmez, çıktısı da boştur. Kutuyu `daDersKilidi` çizer.
@@ -3730,6 +3786,10 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2027-01-02** · Öğretmen sekiz oyunun hepsini şubelerinde tek basışla ya da oyun oyun açar, kapatır, derste kapalı tutar (Fettah'ın isteği; 6.58.9, `supabase/106_oyun_izinleri.sql`, `js/oyun-izin.js`, `css/oyun-izin.css`). Canlıda değil.
+- **2027-01-02** · Blok oyununun adı Blok İstanbul oldu; adres, kayıt ve modül kodu aynı (Fettah'ın isteği; 6.58.8, `supabase/105_blok_istanbul.sql`). Canlıda değil.
+- **2027-01-02** · Öğrenci blok oyununda kendi sınıfı içinde süreli sunucu açar, arkadaşlarını çağırır, aynı haritada oynarlar; öğretmen görür, girer, kapatır (Fettah'ın isteği; 6.58.7, `supabase/104_ogrenci_sunucusu.sql`, `js/polatcraft.js`, `css/polatcraft.css`). Canlıda değil.
+- **2027-01-02** · Öğretmen blok oyununu şubesinde açar, kapatır ya da yalnız ders saatinde kapalı tutar; kapanınca açık oyun da birkaç saniyede kapanır. Oynamak için giriş gerekir (Fettah'ın isteği; 6.58.6, `supabase/103_oyun_izni.sql`, `js/polatcraft.js`, `css/polatcraft.css`). Canlıda değil.
 - **2027-01-02** · Belgede Çocuk Üniversitesi logosu ve adı, başlıkta ders adı var; Ders Atölyesi logosu ve "sertifika" sözü kalktı, 4 oturumluk tamamlama belgesi eklendi (Fettah'ın isteği; 6.89, `supabase/102_tamamlama_belgesi.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Öğretmen, yoklamada derse gelenlere konu sertifikasını, katılımı yetenlere ders sertifikasını toplu ya da tek tek yazdırır (Fettah'ın görevi; 6.89, `js/sertifika.js`). 8 tema; öğretmenin seçtiği tema öğrencinin "Sertifikalarım" sekmesinde de görünür (`supabase/101_sertifika.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Sol menüdeki "Şube işlemleri" başlığı kalktı, altı şube işi Şube ayarları sayfasında toplandı; Derslerim'de dersin akademik takvimi dört düğme: önceki, bu, gelecek hafta ve bütün haftalar (Fettah'ın isteği; 6.11, 6.71, `js/sube-is.js`, `js/plan.js`, `js/sinif.js`, `js/site.js`). SQL yok. Canlıda (Fettah'ın onayıyla).

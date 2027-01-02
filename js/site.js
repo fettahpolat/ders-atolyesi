@@ -673,7 +673,7 @@ function daYanCiz() {
   var h = '', kitapOge = { href: 'kitap.html', ad: 'Sıfırdan Zirveye', ek: 'Kitap', ik: 'defter', esle: /^kitap\.html/ };
   /* İki ortak başlık (6.72): oyunlar ayrı, kod yazılan yerler ayrı. `once`: o kişide başa gelen bağlantılar (Scratch) */
   function oyunGrup() { return grup('Oyunlar', [{ href: 'oyunlar.html', ad: 'Oyun atölyesi', ik: 'oyun', esle: /^oyunlar\.html/ },
-    { href: 'polatcraft.html', ad: 'PolatCraft', ek: 'Sınıfça blok dünyası', ik: 'polatcraft', esle: /^polatcraft\.html/ },
+    { href: 'polatcraft.html', ad: 'Blok İstanbul', ek: 'Sınıfça blok dünyası', ik: 'polatcraft', esle: /^polatcraft\.html/ },
     { href: 'satranc.html', ad: 'Satranç', ik: 'satranc', esle: /^satranc\.html/ },
     { href: 'klavye.html', ad: 'Klavye Kütüphanesi', ik: 'klavye', esle: /^klavye\.html/ }], 'oyun'); }
   function kodGrup(once) { return grup('Kodlama ve robotik', (once || []).concat([{ href: 'sifirdan-turnuvaya.html', ad: 'Sıfırdan Turnuvaya', ek: 'Robot yarışmasına hazırlık', ik: 'hedef', esle: /^sifirdan-turnuvaya\.html/ },
@@ -1279,6 +1279,7 @@ function daOgrSureBak() {
   try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) { return; }
   if (!tok) { daOgrSureKapat(); return; }
   daCanliYukle(); daDersZiliYukle(); DA_OGR_SURE.vardi = true;
+  try { localStorage.setItem('da_ogr_cihaz', String(Date.now())); } catch (e) {} // öğrencinin kullandığı cihaz: çıkış yapılınca oyunlar giriş ister (6.58.9, js/oyun-izin.js)
   if (!bas || bas > Date.now()) { bas = Date.now(); try { localStorage.setItem('da_ogr_bas', String(bas)); } catch (e) {} }
   var bitis = daOgrSureBitis(bas), kalan = bitis - Date.now(), ders = daOgrDersSonu(bas), dersle = ders > 0 && bitis > ders - 10000;
   /* Ders sonunda 3 saniye beklenir: çıkış zili (6.65) çalmaya başlasın */

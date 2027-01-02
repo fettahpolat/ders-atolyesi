@@ -3,9 +3,9 @@
 const K = '00000000-0000-4000-8000-0000000000';
 module.exports = async ({ ac, git }) => {
   const kusur = []; let n = 0;
-  // PolatCraft tek başına (6.58): çıkınca kapalı kalır; kapı, basamak, geri al, doldur, fotoğraf.
+  // PolatCraft tek başına (6.58; girişsiz oynanmaz, 6.58.6; öğretmen hesabıyla): çıkınca kapalı kalır; kapı, basamak, geri al, doldur, fotoğraf.
   {
-    const o = await ac(0, null, { width: 900, height: 600 }); o.on('pageerror', e => kusur.push('polatcraft tek | sayfa hatası: ' + e.message));
+    const o = await ac(0, K + '03', { width: 900, height: 600 }); o.on('pageerror', e => kusur.push('polatcraft tek | sayfa hatası: ' + e.message));
     try { await require('./polatcraft-tek.js')({ p: o, git: (q, y) => git(q, y, 1200), olmali: (ok, ad) => { n++; if (!ok) kusur.push(ad); }, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft tek yarım kaldı: ' + e.message.split('\n')[0]); }
     await o.context().close();
@@ -17,23 +17,23 @@ module.exports = async ({ ac, git }) => {
     try { await require('./polatcraft.js')({ ogt: o, ogr: c, ad: 'Çınar Deneme', git: (q, y) => git(q, y, 1800), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft yarım kaldı: ' + e.message.split('\n')[0]); }
     for (const x of [o, c]) await x.context().close();
-    const t = await ac(0, null, { width: 800, height: 560 }); t.on('pageerror', e => kusur.push('polatcraft eşya | sayfa hatası: ' + e.message)); // tek başına: kapı, sandık, ev eşyası
+    const t = await ac(0, K + '03', { width: 800, height: 560 }); t.on('pageerror', e => kusur.push('polatcraft eşya | sayfa hatası: ' + e.message)); // tek başına: kapı, sandık, ev eşyası
     try { await require('./polatcraft-esya.js')({ p: t, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft eşya yarım kaldı: ' + e.message.split('\n')[0]); }
     await t.context().close();
-    const m = await ac(0, null, { width: 900, height: 600 }); m.on('pageerror', e => kusur.push('polatcraft macera | sayfa hatası: ' + e.message)); // tek başına: tarla, düzenek, taşıt, hayvan, macera biçimi
+    const m = await ac(0, K + '03', { width: 900, height: 600 }); m.on('pageerror', e => kusur.push('polatcraft macera | sayfa hatası: ' + e.message)); // tek başına: tarla, düzenek, taşıt, hayvan, macera biçimi
     try { await require('./polatcraft-macera.js')({ p: m, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft macera yarım kaldı: ' + e.message.split('\n')[0]); }
     await m.context().close();
-    const g = await ac(0, null, { width: 1000, height: 640 }); g.on('pageerror', e => kusur.push('polatcraft görev | sayfa hatası: ' + e.message)); // haftanın görevi
+    const g = await ac(0, K + '03', { width: 1000, height: 640 }); g.on('pageerror', e => kusur.push('polatcraft görev | sayfa hatası: ' + e.message)); // haftanın görevi
     try { await require('./polatcraft-gorev-ekran.js')({ p: g, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft görev yarım kaldı: ' + e.message.split('\n')[0]); }
     await g.context().close();
-    const k = await ac(0, null, { width: 1000, height: 640 }); k.on('pageerror', e => kusur.push('polatcraft çarşı | sayfa hatası: ' + e.message)); // can, çarşı, tuşlar, gece yaratıkları
+    const k = await ac(0, K + '03', { width: 1000, height: 640 }); k.on('pageerror', e => kusur.push('polatcraft çarşı | sayfa hatası: ' + e.message)); // can, çarşı, tuşlar, gece yaratıkları
     try { await require('./polatcraft-carsi-ekran.js')({ p: k, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft çarşı yarım kaldı: ' + e.message.split('\n')[0]); }
     await k.context().close();
-    const u = await ac(0, null, { width: 1000, height: 640 }); u.on('pageerror', e => kusur.push('polatcraft güç | sayfa hatası: ' + e.message)); // yay, seviye, güç masası, iksir, uyuma
+    const u = await ac(0, K + '03', { width: 1000, height: 640 }); u.on('pageerror', e => kusur.push('polatcraft güç | sayfa hatası: ' + e.message)); // yay, seviye, güç masası, iksir, uyuma
     try { await require('./polatcraft-guc-ekran.js')({ p: u, git: (q, y) => git(q, y, 1500), olmali: bek, foto: (q, ad) => q.screenshot({ path: (process.env.CIKTI || '/tmp/da-deneme/resim') + '/' + ad + '.png' }) }); }
     catch (e) { kusur.push('polatcraft güç yarım kaldı: ' + e.message.split('\n')[0]); }
     await u.context().close();
