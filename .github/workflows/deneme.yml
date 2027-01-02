@@ -122,7 +122,7 @@ jobs:
       - name: Bir sınıfın birden çok dersi ve ortak liste
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sinif-dersleri.sql" | tee /tmp/sinif.txt && grep -q "HEPSİ GEÇTİ" /tmp/sinif.txt
 
-      - name: Sertifika teması ve öğrencinin sertifikaları (6.89)
+      - name: Belge teması ve öğrencinin tamamlama belgeleri (6.89)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sertifika.sql" | tee /tmp/sertifika.txt && grep -q "HEPSİ GEÇTİ" /tmp/sertifika.txt
 
       - name: Tarayıcıyı hazırla
@@ -140,7 +140,7 @@ jobs:
       - name: Şubeler sayfasında sınıfa başka ders ekleme
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/sinif-dersleri-ekran.js"
 
-      - name: Sertifikalar, yoklamadan hak ve baskı sayfaları (6.89)
+      - name: Tamamlama belgeleri, yoklamadan hak ve baskı sayfaları (6.89)
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/sertifika-ekran.js"
 
       - name: Veliye davet paneli, WhatsApp ve tanıtım sayfası (6.82)
