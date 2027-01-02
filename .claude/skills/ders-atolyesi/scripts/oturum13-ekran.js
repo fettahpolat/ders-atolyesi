@@ -30,6 +30,7 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
     await g.click('.dng-harita');T('haritaya dokununca sayfa çevrilmez',await m(g,'#cnt')==='5 / 12');
     await g.click('[data-kos]');await t(g,1400);T('tur sayılıyor',/tur.*\/ 4/.test(await m(g,'.dng-tur')),await m(g,'.dng-tur'));await gor(g,'o13-robot');await g.waitForFunction(()=>/Bitti/.test(document.querySelector('.dng-tur').textContent),null,{timeout:15000});T('biter: 4 tur, 8 adım',/4 tur.*8 adım/.test(await m(g,'.dng-tur')));
     await g.click('[data-p="rru"]');T('uzun parçada sayı haritaya göre sınırlanır',+(await m(g,'.dng-n'))<=4);
+    T('soru olan sayfalarda kura düğmesi, 9. sayfada da',await g.$$eval('.drt .slide .hand',l=>l.length>2&&l.every(x=>x.querySelectorAll('.ksor').length===1))&&await g.locator('.sl-soru .note .ksor').count()===1);
     // cevap
     await g.evaluate(()=>{location.hash='#9'});await t(g,500);T('cevap başta gizli',await g.locator('.slide.on .drt-cv:visible').count()===0);await g.locator('.slide.on [data-cevap]').first().click();T('cevap açılır, sayfa çevrilmez',/7 x \[/.test(await m(g,'.slide.on .drt-soru li'))&&await m(g,'#cnt')==='9 / 12',await m(g,'.slide.on .drt-soru li'));await gor(g,'o13-cevap');
     T('kâğıt bağlantısı doğru',(await g.getAttribute('[data-kagit]','href'))===`etkinlik.html?k=${KOD}&e=13-1`,await g.getAttribute('[data-kagit]','href'));

@@ -175,6 +175,7 @@ jobs:
           - {dosya: tanima-ekran, ekran: hepsi} # 6.86
           - {dosya: oturum13-ekran, ekran: hepsi} # 6.88
           - {dosya: oturum14-16-ekran, ekran: hepsi} # 6.88
+          - {dosya: kura-soru-ekran, ekran: hepsi} # 6.4.3
           - {dosya: isler, ekran: hepsi} # 6.75
           - {dosya: is-rehber, ekran: hepsi} # 6.84
           - {dosya: zumre-takibi, ekran: hepsi} # 6.78
