@@ -202,7 +202,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/101_sertifika.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** Sertifika teması ve öğrencinin sertifikaları (6.89): `sube_sertifika` (yalnız RPC); `sertifika_ayar`, `sertifika_ayar_kaydet`, `ogr_sertifikalarim` (anon, oturum anahtarıyla), `ogt_ogrenci_sertifikalar`. |
 | `supabase/102_tamamlama_belgesi.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** 4 oturumluk tamamlama belgesi (6.89): `sube_sertifika.dort`, `dort_en_az`; 9 değerli `sertifika_ayar_kaydet` (7 değerli eskisi önbellekteki sayfa için durur), `sertifikalar` artık `dortler` ve `kurum` da döner. |
 | `supabase/107_hizli_islevler.sql` | **Canlıda** (2027-01-02). Sık çağrılan 56 küçük işlev `sql` yerine `plpgsql` (sorgu planı saklanır), `ogt_mesaj_ozet` ve `ogr_arkadaslar` tek okumayla (6.91). Sonuç, izin ve tablo değişmez. 103-106 açık oyun dallarındadır |
-| `supabase/108_toplu_istek.sql` | **Yazıldı, canlıda değil.** `ogr_toplu(p_token, p_adlar)` ve `ogt_toplu(p_adlar)`: sayfanın küçük okumaları tek istekte. Yetki taşımaz (invoker), yalnız adı yazılı işlevleri çağırır; tablo ve veri değişmez (6.92) |
+| `supabase/108_toplu_istek.sql` | **Canlıda** (2027-01-02). `ogr_toplu(p_token, p_adlar)` ve `ogt_toplu(p_adlar)`: sayfanın küçük okumaları tek istekte. Yetki taşımaz (invoker), yalnız adı yazılı işlevleri çağırır; tablo ve veri değişmez (6.92) |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -3629,7 +3629,7 @@ Fettah'ın isteği: 1000 kişi aynı anda girsin; "sınıf listesi butonuna tık
 - **Kurum listesi**: okunamayınca boş sayılıyordu; kurum kutusu çıkmıyor, sunucu da doğru sınıf kodunu "Önce kurumunu seç" diye reddediyordu (olay günü 7 dakikada 46 kez). Artık tarayıcıda 10 dakika saklanır (`da_kurumlar`), okunamazsa eskisi kullanılır, o da yoksa hata ve "Yeniden dene" çıkar.
 - **Oturum**: portfolyo açılırken sunucu meşgulse oturum siliniyordu; sınıf yeniden giriş yapıyor, kuyruk uzuyordu. Artık yalnız sunucu "oturum bitti" derse silinir (`oturumAc`).
 - **Ölçü** (yerel kopya, 1000 uydurma öğrenci 10 saniyede girer, 30 öğretmen, herkes 2 dakikada bir sayfa değiştirir): istek sayısı yarıya iner (110 / 193 istek/sn), 2 çekirdekte sayfa en geç 0,8 sn'de hazır (107 ile eski istemci 3,7), 1 çekirdekte 10,7 sn; hata yok. Giriş 1 dakikaya yayılınca 0,4 çekirdek de yetiyor (en geç 0,9 sn, hata yok); 0,2 çekirdek yetmiyor; 0,1 çekirdek 300 kişiyi hatasız alıyor. Canlı ücretsiz sunucu, olay günü 0,1 çekirdek gibi davrandı (tahmin).
-- **Deneme**: `scripts/ag-sira.js`, `scripts/toplu-istek.sql`, `scripts/ilk-tik-ekran.js` (her PR'da). **Denenmedi**: gerçek sınıf, 1000 açık yayın bağlantısı (Realtime).
+- **Deneme**: `scripts/ag-sira.js`, `scripts/toplu-istek.sql`, `scripts/ilk-tik-ekran.js` (her PR'da). Canlıda geri alınan denemede 16 öğrenci ve 15 öğretmen sorusu tek istekte cevap verdi. **Denenmedi**: gerçek sınıf, 1000 açık yayın bağlantısı (Realtime).
 
 ## 7. Test yöntemi
 
@@ -3765,7 +3765,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2027-01-02** · Sınıf listesi ve Giriş düğmesinde yalnız ilk tıklama sayılır; sayfanın küçük soruları tek istekte toplanır, meşgul sunucuda oturum silinmez, kurum listesi kaybolmaz (Fettah'ın isteği; 6.92, `js/site.js`, `js/ogrenci.js`, `supabase/108_toplu_istek.sql`). Canlıda değil.
+- **2027-01-02** · Sınıf listesi ve Giriş düğmesinde yalnız ilk tıklama sayılır; sayfanın küçük soruları tek istekte toplanır, meşgul sunucuda oturum silinmez, kurum listesi kaybolmaz (Fettah'ın isteği; 6.92, `js/site.js`, `js/ogrenci.js`, `supabase/108_toplu_istek.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Giriş, sayaç ve izin işlevleri hafifledi: aynı cevap, daha az işlemci (Fettah: "aynı anda 1000 kişi giriş yapacak"; 6.91, `supabase/107_hizli_islevler.sql`). Site dosyası değişmedi. Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · PR denemeleri canlı sunucuya anlık yayın bağlantısı açıyordu (100 dakikada yaklaşık 3000); deneme tarayıcısı artık açmaz (7, `scripts/tarayici.js`). Site dosyası ve SQL değişmedi.
 - **2027-01-02** · Sınıf aynı anda girince site tıkandı; sayfalar veritabanına artık sırayla sorar, sayaçlar seyrekleşti ve sunucu zorlanınca susar (Fettah: "siteyi acil kullanabilir hale getirmemiz lazım"; 6.90, `js/site.js`, `js/ogrenci.js`). SQL yok. Canlıda (Fettah'ın onayıyla).
