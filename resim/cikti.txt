@@ -1,0 +1,47 @@
+  ✓ 4 oturum dolmadan belge yok, ne beklendiği yazıyor, tema seçilebiliyor
+  ✓ dört oturumun en az üçüne gelen iki öğrenci
+  ✓ belgede kurum adı, konular ve dördüncü oturumun günü
+  ✓ en iri yazı ders adı
+  ✓ öğretmen ekranında "sertifika" sözü yok
+  ✓ en az 2 oturum seçilince üç öğrenci
+  ✓ son konuda gelen iki öğrenci
+  ✓ gelmeyen seçilemiyor
+  ✓ masaüstünde yana taşma yok
+  ✓ kutlama temasında uzun ad, uzun ders ve dört uzun konu sığıyor
+  ✓ uzay temasında uzun ad, uzun ders ve dört uzun konu sığıyor
+  ✓ doga temasında uzun ad, uzun ders ve dört uzun konu sığıyor
+  ✓ robot temasında uzun ad, uzun ders ve dört uzun konu sığıyor
+  ✓ klasik temasında uzun ad, uzun ders ve dört uzun konu sığıyor
+  ✓ lacivert temasında uzun ad, uzun ders ve dört uzun konu sığıyor
+  ✓ sade temasında uzun ad, uzun ders ve dört uzun konu sığıyor
+  ✓ renkli temasında uzun ad, uzun ders ve dört uzun konu sığıyor
+  ✓ yazılar çerçevenin içinde
+  ✓ büyük harfle kayıtlı ad düzgün yazılıyor
+  ✓ güzel söz var
+  ✓ Bilgi Evi dersinde Çocuk Üniversitesi logosu yok
+  ✓ öğretmenin kendi sözü önizlemede, düz yazı olarak
+  ✓ toplu baskı: öğrenci başına bir sayfa ({"svg":2,"sayfa":2,"kutu":"0 0 841.91998 594.95996","resim":false})
+  ✓ sayfada iki belge tek kâğıtta ({"svg":2,"sayfa":1,"kutu":"0 0 594.95996 841.91998","resim":false})
+  ✓ tek öğrenci
+  ✓ ders belgesi: uyarı ve katılım oranı
+  ✓ Çocuk Üniversitesi adı yazıyor
+  ✓ Çocuk Üniversitesi dersinde logo önizlemede
+  ✓ logo kâğıda basılıyor ({"svg":2,"sayfa":1,"kutu":"0 0 594.95996 841.91998","resim":true})
+  ✓ tema şubeye kaydedildi, öğrencide 4 oturumluk belge açık
+  ✓ öğrenci (masa): 4 oturumluk belge ve geldiği üç konu
+  ✓ en üstte 4 oturumluk belge
+  ✓ öğrenci ekranında "sertifika" sözü yok
+  ✓ öğretmenin teması (Uzay) ve kendi adı
+  ✓ yana taşma yok
+  ✓ öğrenci tek sayfa yazdırır ({"svg":1,"sayfa":1,"kutu":"0 0 841.91998 594.95996","resim":false})
+  ✓ öğrenci (tel): 4 oturumluk belge ve geldiği üç konu
+  ✓ en üstte 4 oturumluk belge
+  ✓ öğrenci ekranında "sertifika" sözü yok
+  ✓ öğretmenin teması (Uzay) ve kendi adı
+  ✓ yana taşma yok
+  ✓ öğrenci tek sayfa yazdırır ({"svg":1,"sayfa":1,"kutu":"0 0 841.91998 594.95996","resim":false})
+  ✓ öğretmen kapatınca öğrencide sekme yok
+  ✓ telefonda yana taşma yok
+  ✓ telefonda düğme basılacak büyüklükte
+  ✓ telefonda seçim kutuları kartın içinde
+Menü ve Sınıflarım: 74 denetim, 0 kusur
