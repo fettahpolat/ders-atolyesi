@@ -2182,7 +2182,7 @@ def build_polatcraft():
                         ek_js='<script src="js/pc-dunya.js"></script><script src="js/pc-motor.js"></script><script src="js/pc-macera.js"></script><script src="js/pc-yasam.js"></script><script src="js/pc-guc.js"></script><script src="js/pc-carsi.js"></script><script src="js/pc-tus.js"></script><script src="js/hafta-konu.js"></script><script src="js/hafta-dizin.js"></script><script src="js/pc-gorev.js"></script>').replace("</head>", '<link rel="stylesheet" href="css/polatcraft.css">\n</head>', 1)
 
 def _oyun_kapisi(sayfa, kod, ust=""):
-    """Öğretmenin açıp kapattığı oyun sayfası (js/oyun-izin.js, 6.58.9). kod: js/oyun-izin.js DA_OYUNLAR. ust: oyunun üstüne konan kutu."""
+    """Öğretmenin açıp kapattığı oyun sayfası (js/oyun-izin.js, 6.58.9). kod: js/oyun-izin.js DA_OYUN_IZIN. ust: oyunun üstüne konan kutu."""
     sayfa = sayfa.replace("</head>", '<link rel="stylesheet" href="css/oyun-izin.css">\n</head>', 1)
     if ust: sayfa = sayfa.replace('<main class="wrap hesap">', '<main class="wrap hesap">\n  ' + ust, 1)
     return sayfa.replace('<script src="js/hesap.js"></script>', f'<script src="js/hesap.js"></script><script src="js/oyun-izin.js"></script><script>daOyunKapi("{kod}");{"daOyunIzin(document.getElementById('oi'));" if ust else ""}</script>', 1)

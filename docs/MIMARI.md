@@ -3024,7 +3024,7 @@ Fettah: "Oyunun adı blok İstanbul olsun". **Durum: canlıda değil.** Ekranda,
 
 İstek (Fettah): "ve tüm oyunları kapatıp açmayı ekle". **Durum: canlıda değil.** 6.58.6'daki kural (Açık, Derste kapalı, Kapalı; ders saati; aynı sınıfın öbür dersi) sekiz oyuna yayılır.
 
-- **Oyunlar** (`DA_OYUNLAR`, `oyun_kodlari()`): Blok İstanbul, Oyun atölyesi, Satranç, Klavye Kütüphanesi, Kod Tuvali, Görev Sahası, Yağmur Ormanı, Sıfırdan Turnuvaya. Scratch, mBlock ve ders sayfalarındaki etkinlikler oyun sayılmaz. Yeni oyun eklenirse iki listeye, `oyun_izin` kuralına ve `build.py`'de `_oyun_kapisi`'na yazılır.
+- **Oyunlar** (`DA_OYUN_IZIN`, `oyun_kodlari()`): Blok İstanbul, Oyun atölyesi, Satranç, Klavye Kütüphanesi, Kod Tuvali, Görev Sahası, Yağmur Ormanı, Sıfırdan Turnuvaya. Scratch, mBlock ve ders sayfalarındaki etkinlikler oyun sayılmaz. Yeni oyun eklenirse iki listeye, `oyun_izin` kuralına ve `build.py`'de `_oyun_kapisi`'na yazılır.
 - **Öğretmen**: Oyun atölyesi sayfasının başındaki kutuda bir basışla bütün şubelerde bütün oyunlar; altında şube şube, onun altında oyun oyun (örneğin hepsi kapalı, Klavye açık).
 - **Öğrenci**: kapalı oyunun sayfasında oyun yerine "Oyun şu an kapalı" kartı ve biliniyorsa açılacağı saat çıkar. Açık sayfa 10 saniyede bir `ogr_oyun_izni`'ne sorar, açılınca sayfa baştan kurulur.
   Satranç (bütün öğrenci işlemleri) ve öğretmenin verdiği oyunu açmak veritabanında da durur; ötekiler tarayıcıda yürür, sayfanın kodunu değiştiren birini durdurmaz.

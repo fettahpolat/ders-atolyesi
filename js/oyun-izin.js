@@ -3,7 +3,7 @@
      Girişsiz kişi oynayabilir; yalnız son 30 günde öğrenci girişi yapılmış cihazda giriş istenir (da_ogr_cihaz), yoksa kapalıyken çıkış yapmak yeterdi. Akıllı tahta ve ziyaretçi etkilenmez.
    - daOyunIzin(kutu): öğretmenin düğmeleri; Oyun atölyesi sayfasının başında durur.
    Blok İstanbul kendi sayfasında sorar (js/polatcraft.js). SQL 106 canlıda değilken hiçbir şey görünmez, oyunlar eskisi gibi açıktır. */
-var DA_OYUNLAR = [['polatcraft', 'Blok İstanbul'], ['oyun', 'Oyun atölyesi'], ['satranc', 'Satranç'], ['klavye', 'Klavye Kütüphanesi'], ['tuval', 'Kod Tuvali'], ['saha', 'Görev Sahası'], ['orman', 'Yağmur Ormanı'], ['turnuva', 'Sıfırdan Turnuvaya']];
+var DA_OYUN_IZIN = [['polatcraft', 'Blok İstanbul'], ['oyun', 'Oyun atölyesi'], ['satranc', 'Satranç'], ['klavye', 'Klavye Kütüphanesi'], ['tuval', 'Kod Tuvali'], ['saha', 'Görev Sahası'], ['orman', 'Yağmur Ormanı'], ['turnuva', 'Sıfırdan Turnuvaya']];
 function daOyunYok(e) { return !!e && (e.code === 'PGRST202' || /Could not find the function|does not exist/i.test(e.message || '')); }
 function daOyunKapi(oyun) {
   if (!daAcik() || daGorunumAktif()) return;
@@ -40,7 +40,7 @@ function daOyunKapi(oyun) {
 
 function daOyunIzin(kutu) {
   if (!kutu || !daAcik() || daGorunumAktif()) return;
-  var DUR = [['acik', 'Açık'], ['ders', 'Derste kapalı'], ['kapali', 'Kapalı']], sb = null, K = null, L = null, acik = {}, hata = '', TUM = DA_OYUNLAR.map(function (o) { return o[0]; });
+  var DUR = [['acik', 'Açık'], ['ders', 'Derste kapalı'], ['kapali', 'Kapalı']], sb = null, K = null, L = null, acik = {}, hata = '', TUM = DA_OYUN_IZIN.map(function (o) { return o[0]; });
   function gorunen() { return K ? daKurumSuz(K, DA.profil, L) : L; }
   function ayni(l, f) { var d = l.length ? f(l[0]) : ''; return l.every(function (x) { return f(x) === d; }) ? d : ''; }
   function tum(s) { return ayni(TUM, function (o) { return s.izin[o]; }); }
@@ -57,7 +57,7 @@ function daOyunIzin(kutu) {
       (l.length > 1 ? '<div class="oi-sat oi-hep"><b>Bütün şubeler, bütün oyunlar</b>' + dugme('', '', ayni(l, tum), 'Bütün şubelerde bütün oyunlar') + '</div>' : '') +
       '<details class="oi-ac" data-k="l"' + (acik.l || l.length === 1 ? ' open' : '') + '><summary>Şube şube ayarla</summary>' + l.map(function (s) {
         return '<div class="oi-sube"><div class="oi-sat"><div class="oi-ad"><b>' + daHx(s.ad) + '</b><small>' + daHx(s.kurum || '') + '</small></div>' + dugme(s.id, '', tum(s), s.ad + ' şubesinde bütün oyunlar') + '</div>' + not(s) +
-          '<details class="oi-ac" data-k="' + daHx(s.id) + '"' + (acik[s.id] ? ' open' : '') + '><summary>Oyun oyun seç</summary>' + DA_OYUNLAR.map(function (o) { return '<div class="oi-sat"><span>' + daHx(o[1]) + '</span>' + dugme(s.id, o[0], s.izin[o[0]], s.ad + ' şubesinde ' + o[1]) + '</div>'; }).join('') + '</details></div>';
+          '<details class="oi-ac" data-k="' + daHx(s.id) + '"' + (acik[s.id] ? ' open' : '') + '><summary>Oyun oyun seç</summary>' + DA_OYUN_IZIN.map(function (o) { return '<div class="oi-sat"><span>' + daHx(o[1]) + '</span>' + dugme(s.id, o[0], s.izin[o[0]], s.ad + ' şubesinde ' + o[1]) + '</div>'; }).join('') + '</details></div>';
       }).join('') + '</details>';
   }
   function al(r) { if (r.error) throw r.error; L = r.data; hata = ''; }
