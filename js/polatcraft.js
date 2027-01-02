@@ -1,4 +1,4 @@
-/* Ders Atölyesi · PolatCraft (polatcraft.html, SQL 65-69 ve 74, docs/MIMARI.md 6.58; çanta, taşıt, düzenek, tarla: js/pc-macera.js; can, yaratık, vurma: js/pc-yasam.js; çarşı, arsa, buluşma: js/pc-carsi.js; tuşlar: js/pc-tus.js)
+/* Ders Atölyesi · Blok İstanbul (eski adı PolatCraft; dosya, adres ve kayıt adları aynı kaldı, 6.58.8; polatcraft.html, SQL 65-69 ve 74, docs/MIMARI.md 6.58; çanta, taşıt, düzenek, tarla: js/pc-macera.js; can, yaratık, vurma: js/pc-yasam.js; çarşı, arsa, buluşma: js/pc-carsi.js; tuşlar: js/pc-tus.js)
    - Öğrenci (da_ogr_token): öğretmeni açınca şubesinin dünyasına girer (ogr_pc_*). Öğretmen kendi şubesinin dünyasını açar, girer, yönetir (ogt_pc_*).
    - Herkes: "Tek başına" dünyaları (da_pc_yerel_N; çantası da_pc_mac_y, görevi da_pc_grv_y): girişli kişide hesabında, girişsiz ve yerel sınıfta bu bilgisayarda durur (js/ilerleme.js, 6.77). Sınıf dünyasındaki görev de hesaptadır (da_pc_grv_x, 85).
    - Eşleşme: saniyede bir tek RPC (…_es). Kendi yolum ve blok değişikliklerim gider, başkalarınınki gelir; arkadaşlar yaklaşık iki saniye geriden,
@@ -72,7 +72,7 @@ function initPolatcraft() {
   function bolum(ad, baslik, h) { return '<details class="pkart pc-det" data-ac="' + ad + '"' + (AC[ad] ? ' open' : '') + '><summary>' + baslik + '</summary>' + h + '</details>'; }
   function yerelD() { var d = AYAR.sonY; return d >= 0 && d < PC.DUNYA.length ? d : PC.KASABA; }
   function ciz() {
-    var sinif = S.kim === 'ogrenci' && !S.yok && S.durum && S.durum.kalan > 0, h = '<section class="pc-bas"><canvas id="pc-afis" width="960" height="170" aria-hidden="true"></canvas><div><h1>PolatCraft</h1><p>Topla, yap, evini kur, çarşıda arkadaşlarınla buluş.</p></div></section>' +
+    var sinif = S.kim === 'ogrenci' && !S.yok && S.durum && S.durum.kalan > 0, h = '<section class="pc-bas"><canvas id="pc-afis" width="960" height="170" aria-hidden="true"></canvas><div><h1>Blok İstanbul</h1><p>Topla, yap, evini kur, çarşıda arkadaşlarınla buluş.</p></div></section>' +
       (S.hata || S.cikis ? '<p class="hmsg hata" role="alert">' + hx(S.hata || S.cikis) + '</p>' : '');
     if (S.kim === 'ogretmen' && !S.yok) h += ogtHtml(); h += oynaHtml(sinif) + sunucuHtml() + (S.kapi ? '' : haftaHtml()); var kp = S.kapi || kapaliMi();
     if (!kp || sinif) h += bolum('dun', 'Başka dünyadan başla', sinif ? '<p class="note">Sınıfının dünyaları:</p>' + dunyaSec('data-is="sinif"') + (kp ? '' : '<p class="note">Tek başına:</p>' + dunyaSec('data-is="yerel"')) : dunyaSec('data-is="yerel"')); h += bolum('kar', 'Karakterin', karakterHtml()) + bolum('tus', 'Nasıl oynanır, tuşlar', nasilHtml());
@@ -208,7 +208,7 @@ function initPolatcraft() {
   var OY = null;
   function basla(ag, dunya) {
     if (OY) return; sesHazir(); clearTimeout(saat);
-    var kap = document.createElement('div'); kap.className = 'pc-oyun'; kap.innerHTML = '<canvas class="pc-tuval" tabindex="0" aria-label="PolatCraft oyun alanı"></canvas><div class="pc-adlar"></div><i class="pc-arti" aria-hidden="true"></i><div class="pc-vur" hidden><i></i></div>' +
+    var kap = document.createElement('div'); kap.className = 'pc-oyun'; kap.innerHTML = '<canvas class="pc-tuval" tabindex="0" aria-label="Blok İstanbul oyun alanı"></canvas><div class="pc-adlar"></div><i class="pc-arti" aria-hidden="true"></i><div class="pc-vur" hidden><i></i></div>' +
       '<div class="pc-ust"><div class="pc-sol"><div class="pc-bilgi" aria-live="off"></div><div class="pc-gorev" hidden></div></div><div class="pc-dgm"></div></div><div class="pc-cagri" hidden></div><div class="pc-hbr" role="status" aria-live="polite"></div><div class="pc-uyku" hidden></div><div class="pc-durum" hidden><div class="pc-etki" hidden></div><div class="pc-kalp" role="img"></div><div class="pc-nefes" hidden></div><div class="pc-enerji" role="img" title="Tokluk: yemek yiyince dolar" hidden></div><div class="pc-sev" role="img" title="Seviye" hidden></div></div><div class="pc-cubuk"></div>' +
       '<div class="pc-dok" hidden><div class="pc-topuz"><i></i></div><div class="pc-sag"><button type="button" data-t="uc">Uç</button><button type="button" data-t="kip"></button><button type="button" data-t="zipla">Zıpla</button><button type="button" data-t="egil">Eğil</button><button type="button" data-t="in" hidden>İn</button></div></div>' +
       '<div class="pc-pan" hidden></div><div class="pc-yukle"><b>Dünya hazırlanıyor</b><span></span></div>';
@@ -637,7 +637,7 @@ function initPolatcraft() {
     function fikirHtml() { var f = FIKIR[O.fikir = O.fikir === undefined ? Math.floor(Math.random() * FIKIR.length) : O.fikir]; return '<p class="pc-fikir"><b>' + f[0] + '</b>' + f[1] + '</p><div class="pc-sekiz"><button type="button" class="ana" data-is="kapat">Bunu yapayım</button><button type="button" data-is="fikir-yeni">Başka fikir</button></div>'; }
     function fotoCek() { O.foto = true; }
     function fotoVer() { X.basari('foto'); // çizimden hemen sonra çağrılır; adlar resimde değildir
-      tuval.toBlob(function (b) { if (!b) return haber('Fotoğraf çekilemedi.'); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'polatcraft-' + PC.DUNYA[O.dunya].kisa.toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ö/g, 'o') + '-' + Date.now().toString(36) + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); haber('Fotoğraf indirildi.'); }, 'image/png'); nota(1400, 0, 0.05, 0.1, 'square');
+      tuval.toBlob(function (b) { if (!b) return haber('Fotoğraf çekilemedi.'); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'blok-istanbul-' + PC.DUNYA[O.dunya].kisa.toLocaleLowerCase('tr').replace(/ç/g, 'c').replace(/ö/g, 'o') + '-' + Date.now().toString(36) + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); haber('Fotoğraf indirildi.'); }, 'image/png'); nota(1400, 0, 0.05, 0.1, 'square');
     }
     function evAn(d) { return (ag.tur === 'yerel' ? 'y' : ag.oyun ? 'n' + ag.oyun : ag.sube || 's') + (d === undefined ? O.dunya : d); }
     function evBul() { var e = AYAR.ev || {}, l = [O.dunya, PC.KASABA, 0, 1, 2, 3, 4]; for (var i = 0; i < l.length; i++) { var v = e[evAn(l[i])]; if (v) return { dunya: l[i], x: v[0], y: v[1], z: v[2], yon: v[3] }; } return null; } // önce bu dünyadaki ev
