@@ -533,6 +533,6 @@ function initMesajlar() {
       }
     }).catch(function () {});
   }
-  setInterval(yenile, 10000);
+  daYokla(yenile, 10000, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) yenile(); });
 }

@@ -59,7 +59,7 @@ jobs:
       - name: Giriş yapmadan ulaşılan yeni bir kapı var mı
         run: bash "$DUZENEK/kapi.sh"
 
-      - name: Veritabanı isteklerinin sırası ve toplanması (6.90, 6.92)
+      - name: Veritabanı isteklerinin sırası ve toplanması (6.90, 6.92, 6.93)
         run: node "$DUZENEK/ag-sira.js"
 
       - name: Hızlanan işlevler aynı cevabı veriyor mu (6.91)
@@ -67,6 +67,9 @@ jobs:
 
       - name: Toplu istek yalnız izin verileni okuyor mu (6.92)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/toplu-istek.sql"
+
+      - name: Gelen arama haberi (6.93)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/arama-haberi.sql"
 
       - name: PolatCraft izinleri ve kuralları
         run: |
@@ -201,6 +204,7 @@ jobs:
           - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
           - {dosya: tanima-ekran, ekran: hepsi} # 6.86
           - {dosya: ilk-tik-ekran, ekran: hepsi} # 6.92
+          - {dosya: kalabalik-ekran, ekran: hepsi} # 6.93
           - {dosya: oturum13-ekran, ekran: hepsi} # 6.88
           - {dosya: oturum14-16-ekran, ekran: hepsi} # 6.88
           - {dosya: kura-ekran, ekran: hepsi} # 6.4.1

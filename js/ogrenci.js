@@ -301,7 +301,7 @@
     }
 
     function profilGetir() {
-      return Promise.all([sabirli(function () { return rpc('ogr_profil', { p_token: S.token }); }, function (m) { yuk.textContent = m; }), ortakGetir()]).then(function (a) {
+      return Promise.all([sabirli(function () { return rpc('ogr_profil', { p_token: S.token }); }, function (m) { yuk.textContent = m; }, 180000), ortakGetir()]).then(function (a) {
         var r = a[0];
         if (r.error) throw r.error;
         oturumuKaydet(S.token, r.data);
@@ -346,22 +346,25 @@
         S.ort = r.data; S.ortD.acik = ''; S.ortD.sec = '';
       }).catch(function (er) { S.ortD.hata = { id: id, metin: hataMetni(er) }; }).then(function () { S.ortD.mesgul = false; if (S.profil) ortakCiz(); });
     }
-    setInterval(function () {
-      if (document.hidden || !S.profil || S.gorunum || !S.ort || S.ortD.acik) return;
+    daYokla(function () {
+      if (!S.profil || S.gorunum || !S.ort || S.ortD.acik) return;
       if ((S.sekme === 'projeler' || S.sekme === 'scratch') && (S.ort.projelerim.some(function (x) { return x.durum === 'bekliyor'; }) || S.ort.ortak.some(function (x) { return x.ortak_durum === 'bekliyor'; }) || S.ort.projelerim.concat(S.ort.ortak).some(function (x) { return x.silme && x.silme.durum !== 'reddedildi'; }))) ortakTazele();
-    }, 20000);
+    }, 20000, 90000);
 
-    /* Kalabalıkta sabır (6.92): sunucu yetişemezse istek kendiliğinden, araları açılarak 4 kez daha denenir; öğrenci düğmeye yeniden basmaz. */
+    /* Kalabalıkta sabır (6.92): sunucu yetişemezse istek kendiliğinden, araları açılarak 12 kez, yaklaşık 4 dakika boyunca denenir; öğrenci düğmeye yeniden basmaz.
+       Kalabalık değil de bağlantı yoksa (istek hemen kopuyorsa) boşuna bekletilmez, 4 denemeden sonra söylenir. */
     var KALABALIK = 'Site şu an kalabalık, sıradasın. Bekle…';
     function yogunMu(r) { return !!(r && r.error) && (r.status === 0 || r.status === 429 || r.status >= 500 || /^(57014|DA503|53|08|PGRST00)/.test(r.error.code || '')); }
-    function sabirli(is, haber) {
-      var n = 0;
+    function sabirli(is, haber, sure) {
+      var n = 0, kop = 0;
       function dene() {
-        return Promise.race([Promise.resolve(is()), new Promise(function (ok) { setTimeout(function () { ok({ data: null, error: { message: '' }, status: 0 }); }, 21000); })]).then(function (r) {
+        var t = Date.now();
+        return Promise.race([Promise.resolve(is()), new Promise(function (ok) { setTimeout(function () { ok({ data: null, error: { message: '' }, status: 0 }); }, sure || 21000); })]).then(function (r) {
           if (!yogunMu(r)) return r;
-          if (++n > 4) return { data: null, status: r.status, error: { code: 'DA503', message: navigator.onLine === false ? 'İnternet bağlantısı yok. Bağlantını kontrol edip yeniden dene.' : 'Site şu an çok kalabalık. Bir dakika sonra yeniden dene.' } };
+          if (r.status === 0 && Date.now() - t < 3000) kop++;
+          if (++n > 12 || kop > 4) return { data: null, status: r.status, error: { code: 'DA503', message: navigator.onLine === false || kop > 4 ? 'İnternet bağlantısı yok. Bağlantını kontrol edip yeniden dene.' : 'Site şu an çok kalabalık. Bir dakika sonra yeniden dene.' } };
           if (haber) haber(KALABALIK);
-          return new Promise(function (ok) { setTimeout(ok, 1500 * n + Math.random() * 2500 * n); }).then(dene);
+          return new Promise(function (ok) { setTimeout(ok, Math.min(8000, 1500 * n) + Math.random() * Math.min(12000, 2500 * n)); }).then(dene);
         });
       }
       return dene();
@@ -665,11 +668,11 @@
         S.msj.okunmamis = r.data || 0; msjRozet();
       }, function () {});
     }
-    setInterval(function () {
-      if (!S.profil || document.hidden || (S.sekme !== 'mesaj' && S.sekme !== 'arkadas')) return;
+    daYokla(function () {
+      if (!S.profil || (S.sekme !== 'mesaj' && S.sekme !== 'arkadas')) return;
       if (S.sekme === 'mesaj') mesajlariGetir(true); else okunmamisGetir();
       if (S.sekme === 'arkadas') { if (GRUP.secili()) GRUP.konusma(true).then(function () { return arkListeGetir(true); }); else if (S.ark.sec) arkKonusmaGetir(true); else arkListeGetir(true); } else arkOkunmamis();
-    }, 20000);
+    }, 20000, 90000);
     daSaat(function () { if (S.profil && S.sekme !== 'mesaj' && S.sekme !== 'arkadas') { okunmamisGetir(); arkOkunmamis(); } }); // yazışma açık değilken öteki sayaçlarla birlikte (6.92)
 
     function sekmeMesaj(P) {
