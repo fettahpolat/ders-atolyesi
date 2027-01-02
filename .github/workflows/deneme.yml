@@ -62,6 +62,9 @@ jobs:
       - name: Veritabanı isteklerinin sırası (6.90)
         run: node "$DUZENEK/ag-sira.js"
 
+      - name: Hızlanan işlevler aynı cevabı veriyor mu (6.91)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/hizli-islev.sql"
+
       - name: PolatCraft izinleri ve kuralları
         run: |
           psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/polatcraft.sql"
