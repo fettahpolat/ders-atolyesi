@@ -14,10 +14,10 @@ module.exports=async({ac,git,t,m,foto,sql})=>{
   await p.selectOption('#og-kurum',{label:'Deneme Bilgi Evi'});await p.fill('#og-kod','dene01');await cok(p,kod,5);await t(p,300);await cok(p,kod,5);
   let d=await dug(p,kod);T('ilk tıklamadan sonra düğme kapalı ve ne beklendiği yazılı',d.kapali&&/bekle/i.test(d.metin),JSON.stringify(d));await p.press('#og-kod','Enter');await foto(p,'ilk-tik-liste');
   await p.waitForSelector('.og-pick');T('10 tıklama ve Enter: sınıf listesi bir kez istendi',say.ogr_sube_dogrula===1,say.ogr_sube_dogrula);d=await dug(p,kod);T('liste gelince düğme açılır',!d.kapali&&/Sınıf Listesini Aç/.test(d.metin),JSON.stringify(d));
-  await p.click('.og-pick >> nth=0');await p.fill('#og-pin','9999');gec.ogr_giris=1500;await cok(p,pin,4);await t(p,300);
+  await p.click('.og-pick >> nth=0');const PIN=(await sql(`select pin from ogrenciler where id='${await p.getAttribute('.og-pick >> nth=0','data-id')}'`))[1].trim();await p.fill('#og-pin','9999');gec.ogr_giris=1500;await cok(p,pin,4);await t(p,300);
   d=await dug(p,pin);T('girişte düğme kapalı',d.kapali&&/bekle/i.test(d.metin),JSON.stringify(d));T('beklerken başka ad seçilemez',await p.locator('.og-pick').first().isDisabled());
   await p.waitForSelector('#og .hmsg.hata');T('4 tıklama: giriş bir kez denendi',say.ogr_giris===1,say.ogr_giris);d=await dug(p,pin);T('yanlış PIN sonrası düğme açılır',!d.kapali,JSON.stringify(d));
-  bozuk.ogr_giris=1;gec={};await p.fill('#og-pin','1001');await cok(p,pin,3);await t(p,700);d=await dug(p,pin);T('sunucu meşgulse sırada olduğu yazar',d.kapali&&/sıradasın/.test(d.metin),JSON.stringify(d));await foto(p,'ilk-tik-sirada');
+  bozuk.ogr_giris=1;gec={};await p.fill('#og-pin',PIN);await cok(p,pin,3);await t(p,700);d=await dug(p,pin);T('sunucu meşgulse sırada olduğu yazar',d.kapali&&/sıradasın/.test(d.metin),JSON.stringify(d));await foto(p,'ilk-tik-sirada');
   await p.waitForSelector('#og [data-a="cikis"]',{timeout:15000,state:'attached'});T('kendiliğinden yeniden denendi ve girdi',say.ogr_giris===3,say.ogr_giris);
   T('sayfanın soruları tek istekte toplandı',say.ogr_toplu>0,JSON.stringify(say));
   /* meşgul sunucuda sayfa yenilenir: oturum durur */

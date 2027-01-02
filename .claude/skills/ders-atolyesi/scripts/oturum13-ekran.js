@@ -87,7 +87,7 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
     // öğretmenin öğrenci görünümü
     await git(g,`portfolyo.html?gorunum=${K}b8&sekme=projeler`,4500);await g.waitForSelector('.etk-kucuk',{timeout:9000}).catch(()=>{});T('öğretmen portfolyoda da görür',/Çalışma kâğıtlarım \(1\)/.test(await m(g,'#kagit-port',400)),await m(g,'#og',900));T('oradan öğrencinin kâğıdı açılır',(await g.getAttribute('.etk-res','href').catch(()=>''))===`etkinlik.html?k=${KOD}&e=13-1&ogr=${K}b8`);await foto(g,'o13-ogretmen-portfolyo');await g.context().close();
     // SQL 97 canlıda yokken bölüm gizlenir, sayfa bozulmaz
-    const q=await ac(8,null,TAH);dinle(q);await q.route(/rpc\/ogr_etkinlik_portfolyo/,r=>r.fulfill({status:404,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:'{"code":"PGRST202","message":"Could not find the function"}'}));await git(q,'portfolyo.html?sekme=projeler',3500);T('97 yokken bölüm yok, portfolyo açık',await q.locator('#kagit-port').count()===0&&/Portfolyo Galerim/.test(await m(q,'#og',3000)));await q.context().close()};
+    const q=await ac(8,null,TAH);dinle(q);await sql('alter function ogr_etkinlik_portfolyo(text) rename to ogr_etkinlik_portfolyo_x');await git(q,'portfolyo.html?sekme=projeler',3500);T('97 yokken bölüm yok, portfolyo açık',await q.locator('#kagit-port').count()===0&&/Portfolyo Galerim/.test(await m(q,'#og',3000)),await m(q,'#og',900));await sql('alter function ogr_etkinlik_portfolyo_x(text) rename to ogr_etkinlik_portfolyo');await q.context().close()};
   const kosu=async(ad,f)=>{try{await f()}catch(e){T(ad+' yarım kaldı',false,e.message)}};
   await Promise.all([kosu('tahta',tahta),kosu('telefon',tel),kosu('kâğıt',kagit)]);
   T('sayfa hatası yok',!hata.length,[...new Set(hata)].join(' | '));

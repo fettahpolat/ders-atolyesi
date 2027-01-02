@@ -52,47 +52,52 @@ function initGiris() {
       if (r.data && r.data.session) location.replace(geri);
     });
 
+    /* Yalnız ilk tıklama sayılır (6.92): cevap gelene kadar düğme kapalıdır. is() true dönerse kapalı kalır, sayfa değişiyordur. */
+    function tekTik(f, is) {
+      var d = f.querySelector('[type=submit]'); if (d.disabled) return; d.disabled = true;
+      is().then(function (k) { if (k !== true) d.disabled = false; }, function (er) { d.disabled = false; yaz(hataMetni(er), true); });
+    }
     document.getElementById('f-giris').onsubmit = function (e) {
       e.preventDefault();
       var f = e.target; yaz('Giriş yapılıyor…');
-      sb.auth.signInWithPassword({ email: f.eposta.value.trim(), password: f.sifre.value })
+      tekTik(f, function () { return sb.auth.signInWithPassword({ email: f.eposta.value.trim(), password: f.sifre.value })
         .then(function (r) {
           if (r.error) { yaz(hataMetni(r.error), true); return; }
           /* Rol sorulmaz: her giriş varsayılan rolle başlar (panelde rolKur), sonra sol menüdeki Rolüm'den değişir */
           daRolSil();
-          location.replace('panel.html?rolsec=1' + (geri !== 'panel.html' ? '&geri=' + encodeURIComponent(geri) : ''));
-        });
+          location.replace('panel.html?rolsec=1' + (geri !== 'panel.html' ? '&geri=' + encodeURIComponent(geri) : '')); return true;
+        }); });
     };
     document.getElementById('f-kayit').onsubmit = function (e) {
       e.preventDefault();
       var f = e.target; yaz('Hesap açılıyor…');
-      sb.auth.signUp({
+      tekTik(f, function () { return sb.auth.signUp({
         email: f.eposta.value.trim(), password: f.sifre.value,
         options: { data: { ad_soyad: f.ad.value.trim() }, emailRedirectTo: daKok() + 'panel.html' }
       }).then(function (r) {
         if (r.error) { yaz(hataMetni(r.error), true); return; }
         f.reset();
-        if (r.data && r.data.session) { location.replace('panel.html'); return; }
+        if (r.data && r.data.session) { location.replace('panel.html'); return true; }
         yaz('Hesabın açıldı. Onaylanınca derslerini seçebilirsin.');
-      });
+      }); });
     };
     document.getElementById('f-unuttum').onsubmit = function (e) {
       e.preventDefault();
       var f = e.target; yaz('Gönderiliyor…');
-      sb.auth.resetPasswordForEmail(f.eposta.value.trim(), { redirectTo: daKok() + 'giris.html?yeni=1' })
+      tekTik(f, function () { return sb.auth.resetPasswordForEmail(f.eposta.value.trim(), { redirectTo: daKok() + 'giris.html?yeni=1' })
         .then(function (r) {
           if (r.error) { yaz(hataMetni(r.error), true); return; }
           yaz('Bu e-postayla bir hesap varsa şifre yenileme bağlantısı gönderildi.');
-        });
+        }); });
     };
     document.getElementById('f-yeni').onsubmit = function (e) {
       e.preventDefault();
       var f = e.target; yaz('Kaydediliyor…');
-      sb.auth.updateUser({ password: f.sifre.value }).then(function (r) {
+      tekTik(f, function () { return sb.auth.updateUser({ password: f.sifre.value }).then(function (r) {
         if (r.error) { yaz(hataMetni(r.error), true); return; }
         yaz('Şifren değişti. Panele yönlendiriliyorsun…');
-        setTimeout(function () { location.replace('panel.html'); }, 1200);
-      });
+        setTimeout(function () { location.replace('panel.html'); }, 1200); return true;
+      }); });
     };
   }, function (e) { yaz(hataMetni(e), true); });
 }
