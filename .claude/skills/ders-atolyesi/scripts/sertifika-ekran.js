@@ -97,6 +97,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     await git(t, adres, 3000);
     olmali(await tas(t) <= 1, 'telefonda yana taşma yok');
     olmali(await t.$eval('.st-sert-ust .btn', e => e.getBoundingClientRect().height) >= 40, 'telefonda düğme basılacak büyüklükte');
+    olmali(await t.evaluate(() => { const k = document.getElementById('sn-bolum').getBoundingClientRect().right; return [...document.querySelectorAll('#sn-bolum select, #sn-bolum .btn')].every(e => e.getBoundingClientRect().right <= k - 8); }), 'telefonda seçim kutuları kartın içinde');
     await foto(t, 'sertifika-tel');
     if (hata) console.log('  ekranda: ' + (await yazi(p)).slice(0, 900));
   } finally {

@@ -552,7 +552,7 @@ function initSinif() {
      Hak saklanmaz, her açılışta yoklamadan hesaplanır (js/sertifika.js). Tema, söz ve öğrencide görünme şubeye kaydedilir (101);
      101 canlıda değilse tema yalnız bu tarayıcıda kalır, öğrenci seçeneği çıkmaz. */
   function sertGetir() {
-    var ys = V.yoklamalar.filter(function (y) { return y.sube_id === S.sube; }), parca = [];
+    var ys = V.yoklamalar.filter(function (y) { return y.sube_id === S.sube; }).sort(function (a, b) { return a.tarih < b.tarih ? 1 : a.tarih > b.tarih ? -1 : 0; }), parca = []; // yeni ders önce
     if (S.sertSube !== S.sube) { S.sertSube = S.sube; S.sertSec = null; S.sertKonu = S.konu; }
     if (!S.sertTur) { S.sertTur = 'konu'; S.sertAdet = S.sertAdet || 1; }
     if (!S.sertKonu || !oturumYoklamasi(S.sertKonu)) { var son = ys.find(function (y) { return y.oturum_id; }); S.sertKonu = son ? son.oturum_id : S.sertKonu; }
