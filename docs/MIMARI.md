@@ -3596,6 +3596,15 @@ Sonra (2027-01-02) istedi: belgede Ders Atölyesi logosu olmasın, Çocuk Ünive
 - **Deneme**: `scripts/sertifika.sql` (izinler, hak, tema değişince öğrenci), `scripts/sertifika-ekran.js` (öğretmen seçer, öğrenci görür; hak, uyarılar, gerçek baskının sayfa sayısı, masaüstü ve telefon; her PR'da `deneme` işinde).
 
 
+### 6.90 Veritabanı isteklerinin sırası (`js/site.js` `daAg`, 2027-01-02)
+
+**Olay (2027-01-02, 14.05-14.13)**: sınıf aynı anda girerken 50 saniyede 70'ten çok giriş denemesi geldi. Her giriş portfolyoda 15 kadar istek daha açar, her sayfa da 20-30 saniyede bir sayaç sorardı. Ücretsiz sunucu yetişemedi: 171 istek süre aşımına düştü, kuyruktakiler 2,5 dakikaya kadar bekledi, site açılmadı. Kendiliğinden düzeldi. Sunucunun o anki işlemci ölçüsü görülemedi; neden isteklerin kaydından çıkarıldı.
+
+- **Sıra**: `daSupa`'nın istemcisi `daAg` ile çalışır. Sekme başına en çok 3 veritabanı isteği birlikte gider. Giriş, canlı ders, satranç ve blok oyunu (`DA_AG.HIZLI`) beklemez. 15 saniyede dönmeyen istek sırayı tutmaz.
+- **Sayaçlar** (`DA_AG.ARKA`: okunmamış mesaj, çevrimiçi, bekleyen iş sayıları) en son gider, aynısı yoldayken yenisi gönderilmez, sunucu hata verince 1-2 dakika susar. Yeni sayaç işlevi `_sayi` ya da `okunmamis` ile biterse kendiliğinden kurala girer.
+- **Aralık**: zil ve menü sayıları 30 saniye yerine 75-105, portfolyoda yazışma açık değilken 20 yerine 80 saniyede bir. Yazışma açıkken 20 saniye aynıdır. Rozet bu yüzden en çok bir buçuk dakika geç görünür.
+- **Deneme**: `scripts/ag-sira.js`. **Denenmedi**: gerçek sınıfın aynı anda girişi.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
@@ -3730,6 +3739,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2027-01-02** · Sınıf aynı anda girince site tıkandı; sayfalar veritabanına artık sırayla sorar, sayaçlar seyrekleşti ve sunucu zorlanınca susar (Fettah: "siteyi acil kullanabilir hale getirmemiz lazım"; 6.90, `js/site.js`, `js/ogrenci.js`). SQL yok. Canlıda değil.
 - **2027-01-02** · Belgede Çocuk Üniversitesi logosu ve adı, başlıkta ders adı var; Ders Atölyesi logosu ve "sertifika" sözü kalktı, 4 oturumluk tamamlama belgesi eklendi (Fettah'ın isteği; 6.89, `supabase/102_tamamlama_belgesi.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Öğretmen, yoklamada derse gelenlere konu sertifikasını, katılımı yetenlere ders sertifikasını toplu ya da tek tek yazdırır (Fettah'ın görevi; 6.89, `js/sertifika.js`). 8 tema; öğretmenin seçtiği tema öğrencinin "Sertifikalarım" sekmesinde de görünür (`supabase/101_sertifika.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Sol menüdeki "Şube işlemleri" başlığı kalktı, altı şube işi Şube ayarları sayfasında toplandı; Derslerim'de dersin akademik takvimi dört düğme: önceki, bu, gelecek hafta ve bütün haftalar (Fettah'ın isteği; 6.11, 6.71, `js/sube-is.js`, `js/plan.js`, `js/sinif.js`, `js/site.js`). SQL yok. Canlıda (Fettah'ın onayıyla).
