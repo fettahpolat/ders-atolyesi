@@ -185,7 +185,7 @@ S = {
   dict(kind='adim', kno='Sınıf oyunu', title='Beden Eğitimi Döngüsü', svg=OYUN,
        steps=['Ayağa kalk, sıranın yanında dur.', '3 x [ zıpla, el çırp ]', '5 x [ eğil, kalk ]', 'Her turu yüksek sesle say, tam sayıda dur.', 'Kurada çıkan arkadaşın yeni bir döngü söylesin.'], note='Zıplamak istemeyen, masaya vurarak da yapabilir.'),
   dict(kind='soru', kno='Birlikte çözelim', title='Bu Kodu Nasıl Kısaltırız?',
-       sorular=[('▶ ▶ ▶ ▶ ▶ ▶ ▶', '7 x [ ▶ ]', 'Tek ok, 7 kez.'), ('▲ ◀ ▲ ◀ ▲ ◀ ▲ ◀ ▲ ◀', '5 x [ ▲ ◀ ]', 'İki oklu parça, 5 kez.'), ('▼ ▼ ▶ ▼ ▼ ▶', '2 x [ ▼ ▼ ▶ ]', 'Üç oklu parça, 2 kez.')], note='Önce parmak kaldır, sonra cevabı aç.'),
+       sorular=[('▶ ▶ ▶ ▶ ▶ ▶ ▶', '7 x [ ▶ ]', 'Tek ok, 7 kez.'), ('▲ ◀ ▲ ◀ ▲ ◀ ▲ ◀ ▲ ◀', '5 x [ ▲ ◀ ]', 'İki oklu parça, 5 kez.'), ('▼ ▼ ▶ ▼ ▼ ▶', '2 x [ ▼ ▼ ▶ ]', 'Üç oklu parça, 2 kez.')], note='Önce kura çek, sonra cevabı aç.'),
   dict(kind='adim', kno='Görev', title='Çalışma Kâğıdı: Kod Sıkıştırma', svg=KAGIT, kagit='13-1',
        steps=['Uzun diziye bak, tekrar eden parçayı kalemle daire içine al.', 'Kaç kez geldiğini say.', 'Doğru kartı kes, satırın yanına bırak.', '✗ çıkarsa ipucunu oku, başka kart dene.', 'Bitince “Öğretmenime ver”e bas.'], note='Yedek kart şaşırtmacadır, dikkat et.'),
   dict(kind='kontrol', items=['Uzun dizide tekrar eden parçayı bulabiliyorum.', '4 x [ ▲ ] kodunu okuyabiliyorum.', 'Uzun bir ok dizisini döngüyle yazabiliyorum.', 'Döngünün neden işe yaradığını söyleyebiliyorum.'],
@@ -276,7 +276,7 @@ def sayfa(s, slide_html):
         h = '<div class="sl sl-gorev"><span class="kno">%s</span><h2>%s</h2><div class="krow"><ol class="steps">%s</ol><div class="art">%s</div></div><p class="note">%s</p>%s</div>' % (
             e(s['kno']), e(s['title']), ''.join('<li>%s</li>' % e(x) for x in s['steps']), s['svg'], e(s['note']), dg)
     elif s['kind'] == 'dene':
-        h = '<div class="sl sl-dene"><span class="kno">%s</span><h2>%s</h2><div class="dng" data-dene="%s"></div><p class="hand"><b>Parmak kaldır:</b> %s</p></div>' % (e(s['kno']), e(s['title']), e(s['ne']), e(s['ask']))
+        h = '<div class="sl sl-dene"><span class="kno">%s</span><h2>%s</h2><div class="dng" data-dene="%s"></div><p class="hand"><b>Kura sorusu:</b> %s</p></div>' % (e(s['kno']), e(s['title']), e(s['ne']), e(s['ask']))
     elif s['kind'] == 'soru':
         h = '<div class="sl sl-soru"><span class="kno">%s</span><h2>%s</h2><ol class="drt-soru">%s</ol><p class="note">%s</p></div>' % (e(s['kno']), e(s['title']),
             ''.join('<li><span class="drt-uz">%s</span><button type="button" class="btn" data-cevap>Cevabı göster</button><span class="drt-cv" hidden><b>%s</b><small>%s</small></span></li>' % tuple(e(x) for x in q) for q in s['sorular']), e(s['note']))
