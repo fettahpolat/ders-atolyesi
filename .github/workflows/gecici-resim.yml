@@ -1,0 +1,26 @@
+name: Geçici ekran resmi
+on:
+  push:
+    branches: [gecici/hafta-resim]
+permissions:
+  contents: write
+jobs:
+  resim:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      DUZENEK: .claude/skills/ders-atolyesi/scripts
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash "$DUZENEK/kur.sh"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium >/dev/null
+      - run: |
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000
+          (PORT=8181 node "$DUZENEK/tarayici.js" "$DUZENEK/subelerim.js"; PORT=8182 node "$DUZENEK/tarayici.js" "$DUZENEK/ilerleyen-plan-ekran.js"; PORT=8183 node "$DUZENEK/tarayici.js" resim.js) 2>&1 | tee /tmp/cikti.txt || true
+          mkdir -p resim && cp /tmp/da-deneme/resim/*.png resim/ && cp /tmp/cikti.txt resim/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A resim && git commit -qm "Geçici: ekran resimleri" && git push -q
