@@ -79,4 +79,9 @@ module.exports = async ({ ogt, ogr, ad, git, olmali, foto, kop }) => {
   // kapatınca öğrenci dışarı alınır
   await ogt.click('[data-is=kapa]'); await ogt.click('[data-is=kapa]');
   await gordu(ogr, () => !document.querySelector('.pc-oyun') && /kapattı/.test(document.querySelector('#pc').innerText), null, 'öğretmen kapatınca öğrenci çıktı');
+  // oyunu açma kapama (103, 6.58.6): öğretmen kapatınca tek başına oynayanın oyunu da kapanır
+  await ogr.waitForSelector('.pc-oyna[data-is=yerel]'); await ogr.click('.pc-oyna[data-is=yerel]'); await gordu(ogr, () => window.DA_PC && DA_PC.hazir, null, 'öğrenci tek başına oynuyor', 60000);
+  await ogt.waitForSelector('.pc-sube [data-is=izin]'); await ogt.click('.pc-sube [data-is=izin][data-v=kapali]'); await gordu(ogt, () => document.querySelector('.pc-sube [data-v=kapali]').getAttribute('aria-pressed') === 'true', null, 'öğretmen oyunu kapattı');
+  await gordu(ogr, () => !document.querySelector('.pc-oyun') && /Oyun şu an kapalı/.test(document.querySelector('#pc').innerText) && !document.querySelector('[data-is=yerel]'), null, 'tek başına oyun da kapandı, düğmesi kalktı', 40000);
+  await ogt.click('.pc-sube [data-is=izin][data-v=acik]'); await gordu(ogr, () => !!document.querySelector('.pc-oyna[data-is=yerel]'), null, 'öğretmen açınca düğme geri geldi');
 };

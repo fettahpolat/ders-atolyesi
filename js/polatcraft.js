@@ -6,7 +6,7 @@
    - Yazışma yok; 8 hazır işaret var. Kan ve ölüm yok: canı biten bayılır, çantasıyla uyanır. Hayvanlar sevilir, onlara vurulmaz. */
 function initPolatcraft() {
   'use strict';
-  var kok = document.getElementById('pc'), yuk = document.getElementById('pc-yuk'), YER = 'da_pc_yerel_', S = { kim: 'ziyaretci', sb: null, tok: '', durum: null, ogt: null, hata: '', yok: false };
+  var kok = document.getElementById('pc'), yuk = document.getElementById('pc-yuk'), YER = 'da_pc_yerel_', S = { kim: 'ziyaretci', sb: null, tok: '', durum: null, ogt: null, hata: '', yok: false, kapi: false }; // kapi: giriş gerekiyor (6.58.6)
   var ISARET = ['', 'Selam!', 'Süper oldu!', 'Yardım eder misin?', 'Buraya gelin!', 'Teşekkürler', 'Çok güldüm', 'Meydanda buluşalım!', 'Yanıma gelin!'];
   var AYAR = oku('da_pc_ayar') || {}, GOR = AYAR.gor || [Math.floor(Math.random() * 8), Math.floor(Math.random() * 7), 1 + Math.floor(Math.random() * 7), Math.floor(Math.random() * 7)];
   var SERBEST = AYAR.cubuk || [54, 16, 18, 77, 109, 143, 168, 172, 31], CUBUK = SERBEST; // macerada CUBUK o dünyanın çantasından gelir
@@ -40,17 +40,25 @@ function initPolatcraft() {
   function gorunum() { return typeof daGorunumAktif === 'function' && daGorunumAktif(); }
   function kimlik() {
     try { S.tok = localStorage.getItem('da_ogr_token') || ''; } catch (e) {}
-    if (!daAcik() || gorunum()) return Promise.resolve();
-    if (S.tok) { S.kim = 'ogrenci'; return daSupa().then(function (sb) { S.sb = sb; }); }
-    return daBen().then(function (r) { S.sb = DA._sb; if (r.ben && r.profil && r.profil.durum === 'aktif') { S.kim = 'ogretmen'; return daKurumGetir(daRolProfil(r.profil)).then(function (K) { S.K = K; }); } });
+    if (!daAcik() || gorunum()) return Promise.resolve(); S.kapi = true;
+    if (S.tok) { S.kim = 'ogrenci'; S.kapi = false; return daSupa().then(function (sb) { S.sb = sb; }); }
+    return daBen().then(function (r) { S.sb = DA._sb; if (r.ben && r.profil && r.profil.durum === 'aktif') { S.kim = 'ogretmen'; S.kapi = false; return daKurumGetir(daRolProfil(r.profil)).then(function (K) { S.K = K; }); } });
   }
   var saat = null;
   function getir() {
     clearTimeout(saat); if (S.kim === 'ziyaretci' || OY || S.yok) return Promise.resolve();
     if (document.hidden) { saat = setTimeout(getir, 4000); return Promise.resolve(); }
     return (S.kim === 'ogrenci' ? rpc('ogr_pc_durum', { p_token: S.tok }).then(function (r) { S.durum = r; }) : rpc('ogt_pc_subeler').then(function (r) { S.ogt = r; }))
-      .then(function () { S.hata = ''; }, function (e) { if (yokMu(e)) S.yok = true; else S.hata = hataYaz(e); }).then(function () { if (!OY) { ciz(); saat = setTimeout(getir, S.kim === 'ogrenci' ? 6000 : 9000); } });
+      .then(function () { S.hata = ''; }, function (e) { if (yokMu(e)) S.yok = true; else if (oturumBitti(e)) return; else S.hata = hataYaz(e); }).then(function () { if (!OY) { ciz(); saat = setTimeout(getir, S.kim === 'ogrenci' ? 6000 : 9000); } });
   }
+  /* Öğretmenin açma kapama düğmesi (103, 6.58.6). Tek başına oyun tarayıcıda yürüdüğü için sayfa sunucuya sorar; 103 canlıda değilse eskisi gibi hep açıktır.
+     Girişsiz oynanmaz: yoksa öğrenci çıkış yapıp kapalı oyuna girerdi. Kurulumu olmayan (yerel sınıf) ve öğretmenin öğrenci görünümü bunun dışındadır. */
+  function oturumBitti(e) { if (!/^Oturumun bitti/.test((e && e.message) || '')) return false; S.kim = 'ziyaretci'; S.kapi = true; S.durum = null; S.hata = ''; return true; }
+  function kapaliMi() { var i = S.kim === 'ogrenci' && S.durum && S.durum.izin; return i && !i.acik ? i : null; }
+  function saatYaz(ms) { return new Date(ms).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul' }); }
+  function kapaliYazi(i) { return i.neden === 'ders' ? 'Ders sürerken oyun kapalı.' + (i.son ? ' Saat ' + saatYaz(i.son) + ' olunca açılır.' : ' Ders bitince açılır.') : 'Öğretmenin oyunu kapattı. Açınca buradan oynarsın.'; }
+  function girisHtml() { return '<section class="pkart pc-oy"><h2>Oynamak için giriş yap</h2><p>Öğrenciysen sınıf kodun ve PIN\'inle, öğretmensen e-postanla gir. Dünyan hesabında durur, kaldığın yerden sürer.</p><div class="pc-oyd"><a class="btn primary" href="portfolyo.html' + daGeriEk() + '">Öğrenci girişi</a><a class="btn" href="giris.html?geri=polatcraft.html">Öğretmen girişi</a></div></section>'; }
+
   kimlik().catch(function (e) { S.hata = hataYaz(e); }).then(function () { yuk.hidden = true; kok.hidden = false; ciz(); getir(); });
 
   /* öğrencinin bu haftaki konusu (js/hafta-konu.js, 6.64); öğretmen ve girişsiz kişi dersi oyundaki listeden seçer */
@@ -66,31 +74,46 @@ function initPolatcraft() {
   function ciz() {
     var sinif = S.kim === 'ogrenci' && !S.yok && S.durum && S.durum.kalan > 0, h = '<section class="pc-bas"><canvas id="pc-afis" width="960" height="170" aria-hidden="true"></canvas><div><h1>PolatCraft</h1><p>Topla, yap, evini kur, çarşıda arkadaşlarınla buluş.</p></div></section>' +
       (S.hata || S.cikis ? '<p class="hmsg hata" role="alert">' + hx(S.hata || S.cikis) + '</p>' : '');
-    if (S.kim === 'ogretmen' && !S.yok) h += ogtHtml(); h += oynaHtml(sinif) + haftaHtml();
-    h += bolum('dun', 'Başka dünyadan başla', sinif ? '<p class="note">Sınıfının dünyaları:</p>' + dunyaSec('data-is="sinif"') + '<p class="note">Tek başına:</p>' + dunyaSec('data-is="yerel"') : dunyaSec('data-is="yerel"')) + bolum('kar', 'Karakterin', karakterHtml()) + bolum('tus', 'Nasıl oynanır, tuşlar', nasilHtml());
+    if (S.kim === 'ogretmen' && !S.yok) h += ogtHtml(); h += oynaHtml(sinif) + (S.kapi ? '' : haftaHtml()); var kp = S.kapi || kapaliMi();
+    if (!kp || sinif) h += bolum('dun', 'Başka dünyadan başla', sinif ? '<p class="note">Sınıfının dünyaları:</p>' + dunyaSec('data-is="sinif"') + (kp ? '' : '<p class="note">Tek başına:</p>' + dunyaSec('data-is="yerel"')) : dunyaSec('data-is="yerel"')); h += bolum('kar', 'Karakterin', karakterHtml()) + bolum('tus', 'Nasıl oynanır, tuşlar', nasilHtml());
     if (h === SON) return; SON = h; kok.innerHTML = h; afis(); yuzCiz();
   }
   TUS.yenile = function () { if (OY) OY.tusYenile(); else { SON = ''; ciz(); } };
   function oynaHtml(sinif) {
     var d = S.durum, tek = '<button type="button" class="btn' + (sinif ? '' : ' primary pc-oyna') + '" data-is="yerel" data-d="' + yerelD() + '">' + (sinif || S.kim === 'ogrenci' ? 'Tek başına oyna' : 'Oyna') + '</button>', not = '<p class="note">Tek başına dünyan ' + (typeof daKayit !== 'undefined' && daKayit.simdi ? 'hesabında durur, her bilgisayarda' : 'yalnız bu bilgisayarda durur,') + ' kaldığın yerden devam edersin.</p>';
+    if (S.kapi) return girisHtml(); var kp = kapaliMi();
     if (S.kim === 'ogrenci' && !S.yok) {
       if (!d) return '<section class="pkart pc-oy"><h2>Sınıfının dünyası</h2><p class="note">Yükleniyor…</p></section>';
+      if (kp && !sinif) return '<section class="pkart pc-oy pc-kapali"><h2>Oyun şu an kapalı</h2><p>' + hx(kapaliYazi(kp)) + '</p><p class="note">Yaptıkların duruyor, silinmedi.</p></section>';
       if (!sinif) return '<section class="pkart pc-oy"><h2>Sınıfının dünyası</h2><p>Şu an kapalı. Öğretmenin açınca burada Oyna düğmesi çıkar.</p><div class="pc-oyd">' + tek + '</div>' + not + '</section>';
-      return '<section class="pkart pc-acikk pc-oy"><h2>Sınıfının dünyası açık</h2><p>' + (d.icerde ? '<b>' + d.icerde + ' arkadaşın</b> içeride. ' : '') + 'Çarşı meydanında buluşun.</p><div class="pc-oyd"><button type="button" class="btn primary pc-oyna" data-is="sinif" data-d="' + PC.KASABA + '">Oyna</button>' + tek + '</div></section>';
+      return '<section class="pkart pc-acikk pc-oy"><h2>Sınıfının dünyası açık</h2><p>' + (d.icerde ? '<b>' + d.icerde + ' arkadaşın</b> içeride. ' : '') + 'Çarşı meydanında buluşun.</p><div class="pc-oyd"><button type="button" class="btn primary pc-oyna" data-is="sinif" data-d="' + PC.KASABA + '">Oyna</button>' + (kp ? '' : tek) + '</div>' + (kp ? '<p class="note">Tek başına oyun şu an kapalı.</p>' : '') + '</section>';
     }
     return '<section class="pkart pc-oy"><h2>' + (S.kim === 'ogretmen' ? 'Tek başına dene' : 'Hemen başla') + '</h2><div class="pc-oyd">' + tek + '</div>' + not + '</section>';
   }
+  function gorunen() { var o = S.ogt, sl = S.K ? daKurumSuz(S.K, DA.profil, o.subeler) : o.subeler; return o.subeler.filter(function (s) { return s.kalan || sl.indexOf(s) >= 0; }); }
   function ogtHtml() {
     var o = S.ogt; if (!o) return '<section class="pkart"><h2>Sınıf dünyaları</h2><p class="note">Yükleniyor…</p></section>';
     if (!o.subeler.length) return '<section class="pkart"><h2>Sınıf dünyaları</h2><p>Şuben olunca burada her sınıfın kendi dünyası çıkar.</p></section>';
-    var sl = S.K ? daKurumSuz(S.K, DA.profil, o.subeler) : o.subeler, l = o.subeler.filter(function (s) { return s.kalan || sl.indexOf(s) >= 0; }); // yalnız sol menüdeki kurum (6.35); açık dünya kapatılabilsin diye hep görünür
+    var l = gorunen(); // yalnız sol menüdeki kurum (6.35); açık dünya kapatılabilsin diye hep görünür
     if (!l.length) return '<section class="pkart"><h2>Sınıf dünyaları</h2><p>' + hx(daKurumBosYazi(S.K)) + '</p></section>';
-    var pay = Math.min(100, Math.round(o.ay_bayt / o.ayar.ay_bayt * 100));
-    return '<section class="pkart"><h2>Sınıf dünyaları</h2><p class="note">Süreyi seçince dünya açılır, öğrencilerin sayfasında giriş düğmesi çıkar. Yalnız o şubenin öğrencileri girer.</p><ul class="pc-sube">' + l.map(function (s) {
-      return '<li' + (s.kalan ? ' class="acik"' : '') + '><div><b>' + hx(s.ad) + '</b><small>' + hx(s.kurum || '') + ' · ' + s.ogrenci + ' öğrenci · yıldız ' + s.yildiz + '/100</small>' + (s.kalan ? '<small class="pc-dur">Açık, ' + sureYaz(s.kalan) + ' kaldı · içeride ' + s.icerde + ' kişi</small>' : '') + '</div><div class="pc-dug">' +
+    var izinVar = l[0].izin !== undefined, pay = Math.min(100, Math.round(o.ay_bayt / o.ayar.ay_bayt * 100));
+    return '<section class="pkart"><h2>Sınıf dünyaları</h2><p class="note">Süreyi seçince dünya açılır, öğrencilerin sayfasında giriş düğmesi çıkar. Yalnız o şubenin öğrencileri girer.</p>' + (izinVar ? izinAcikla(l) : '') + '<ul class="pc-sube">' + l.map(function (s) {
+      return '<li class="' + (s.kalan ? 'acik' : izinVar && izinKapali(s) ? 'kpl' : '') + '"><div><b>' + hx(s.ad) + '</b><small>' + hx(s.kurum || '') + ' · ' + s.ogrenci + ' öğrenci · yıldız ' + s.yildiz + '/100</small>' + (s.kalan ? '<small class="pc-dur">Açık, ' + sureYaz(s.kalan) + ' kaldı · içeride ' + s.icerde + ' kişi</small>' : '') + '</div><div class="pc-dug">' +
         (s.kalan ? '<button type="button" class="btn primary" data-is="ogt-gir" data-s="' + hx(s.id) + '">Dünyaya gir</button><button type="button" class="btn" data-is="ac" data-dk="0" data-s="' + hx(s.id) + '">Kapat</button>'
-          : '<span>Aç:</span>' + o.ayar.sure.map(function (d) { return '<button type="button" class="btn" data-is="ac" data-dk="' + d + '" data-s="' + hx(s.id) + '">' + d + ' dk</button>'; }).join('')) + '</div></li>';
+          : '<span>Aç:</span>' + o.ayar.sure.map(function (d) { return '<button type="button" class="btn" data-is="ac" data-dk="' + d + '" data-s="' + hx(s.id) + '">' + d + ' dk</button>'; }).join('')) + '</div>' + (izinVar ? izinSatir(s) : '') + '</li>';
     }).join('') + '</ul><p class="note">Bu ay kullanılan ücretsiz veri payı: %' + pay + '. Dolarsa sınıf dünyaları ay başına kadar açılmaz, sitenin kalanı etkilenmez.</p></section>';
+  }
+  /* Oyunu açma kapama: şube şube ya da hepsi birden */
+  var IZIN = [['acik', 'Açık'], ['ders', 'Derste kapalı'], ['kapali', 'Kapalı']];
+  function izinKapali(s) { return s.izin === 'kapali' || (s.izin === 'ders' && s.derste); }
+  function izinDugme(s, secili, ad) { return '<div class="pc-izin" role="group" aria-label="' + hx(ad) + '">' + IZIN.map(function (d) { return '<button type="button" data-is="izin" data-v="' + d[0] + '" data-s="' + hx(s) + '" aria-pressed="' + (secili === d[0]) + '"' + (secili === d[0] ? ' class="on ' + d[0] + '"' : '') + '>' + d[1] + '</button>'; }).join('') + '</div>'; }
+  function izinAcikla(l) {
+    var ayni = l.every(function (s) { return s.izin === l[0].izin; }) ? l[0].izin : '';
+    return '<div class="pc-hepsi"><div><b>Öğrenciler oyunu oynayabilsin mi?</b><small>Derste kapalı: ders saatinde kapanır, teneffüste ve evde açıktır. Kapatınca açık oyunlar da birkaç saniyede kapanır, yapılanlar durur.</small></div>' + (l.length > 1 ? '<div class="pc-hps"><span>Hepsinde:</span>' + izinDugme('', ayni, 'Bütün şubelerde oyun') + '</div>' : '') + '</div>';
+  }
+  function izinSatir(s) {
+    var n = s.izin === 'kapali' ? 'Öğrenciler oynayamaz. Yalnız senin süreyle açtığın sınıf dünyasına girerler.' : s.izin !== 'ders' ? '' : s.derste ? 'Şu an ders var, oyun kapalı.' : s.saatli ? 'Şu an ders yok, oyun açık.' : 'Bu şubenin ders saati programında yok; oyun yalnız canlı ders açıkken kapanır.';
+    return '<div class="pc-izs"><span>Oyun:</span>' + izinDugme(s.id, s.izin, s.ad + ' şubesinde oyun') + (n ? '<small>' + n + (s.izin === 'ders' && !s.saatli ? ' <a href="program.html">Programını gir</a>' : '') + '</small>' : '') + '</div>';
   }
   function karakterHtml() {
     function sec(ad, i, l, f) { return '<div class="pc-sec"><span>' + ad + '</span>' + l.map(function (x, k) { return '<button type="button" class="' + f + (GOR[i] === k ? ' on' : '') + '" data-is="gor" data-i="' + i + '" data-k="' + k + '"' + (f === 'pc-rk' ? ' style="background:' + x + '" aria-label="' + ad + ' ' + (k + 1) + '"' : '') + ' aria-pressed="' + (GOR[i] === k) + '">' + (f === 'pc-rk' ? '' : hx(x)) + '</button>'; }).join('') + '</div>'; }
@@ -125,6 +148,9 @@ function initPolatcraft() {
     if (is === 'yerel') return basla({ tur: 'yerel' }, +b.dataset.d);
     if (is === 'sinif') return basla({ tur: 'ogrenci' }, +b.dataset.d);
     if (is === 'ogt-gir') return basla({ tur: 'ogretmen', sube: b.dataset.s }, PC.KASABA);
+    if (is === 'izin') { // kurum süzülüyse "Hepsinde" yalnız görünen şubeleri değiştirir
+      b.disabled = true; rpc('ogt_pc_izin', { p_subeler: b.dataset.s ? [b.dataset.s] : gorunen().map(function (s) { return s.id; }), p_durum: b.dataset.v }).then(function (r) { S.ogt = r; S.hata = ''; }, function (x) { S.hata = hataYaz(x); }).then(function () { SON = ''; ciz(); }); return;
+    }
     if (is === 'ac') { b.disabled = true; rpc('ogt_pc_ac', { p_sube: b.dataset.s, p_dk: +b.dataset.dk }).then(function (r) { S.ogt = r; S.hata = ''; }, function (x) { S.hata = hataYaz(x); }).then(function () { SON = ''; ciz(); }); }
   });
 
@@ -165,6 +191,11 @@ function initPolatcraft() {
     var YD = null, ys = 0;
     function yerelAc(d) { AYAR.sonY = d; O.kural = AYAR.yk || 0; YD = oku(YER + d); if (!YD || !YD.tohum) YD = { tohum: Math.floor(Math.random() * 1e9), d: {}, yildiz: [] }; M.dunyaAc(d, YD.tohum); CR.yerelAc(YD); X.yukle('y'); GV.yukle('y'); X.guncelle(true); O.yildiz = YD.yildiz; var l = []; Object.keys(YD.d).forEach(function (k) { var a = k.split(','), v = YD.d[k]; for (var i = 0; i < v.length; i += 2) l.push(+a[0] * 16 + (v[i] & 15), v[i] >> 8, +a[1] * 16 + (v[i] >> 4 & 15), v[i + 1]); }); M.koy(l, true); }
     function yerelYaz(l) { for (var i = 0; i < l.length; i += 4) { var k = (l[i] >> 4) + ',' + (l[i + 2] >> 4), n = l[i + 1] * 256 + (l[i + 2] & 15) * 16 + (l[i] & 15), v = YD.d[k] = YD.d[k] || [], j = -1; for (var a = 0; a < v.length; a += 2) if (v[a] === n) { j = a; break; } if (j < 0) v.push(n, l[i + 3]); else v[j + 1] = l[i + 3]; } yerelSakla(); }
+    var izinSaat = 0; // tek başına oynayan öğrenci: öğretmen kapattıysa ya da ders başladıysa oyun da kapanır. İnternet yoksa sürer
+    function izinBak() {
+      clearTimeout(izinSaat); if (bitti || ag.tur !== 'yerel' || S.kim !== 'ogrenci' || !S.durum || !S.durum.izin) return;
+      izinSaat = setTimeout(function () { rpc('ogr_pc_izin', { p_token: S.tok }).then(function (i) { if (bitti || i.acik) return; S.durum.izin = i; cik((i.neden === 'ders' ? 'Ders başladı. ' : '') + kapaliYazi(i) + ' Yaptıkların saklandı.'); }, function (e) { if (!bitti && oturumBitti(e)) cik('Oturumun bitti. Yaptıkların saklandı; oynamak için yeniden giriş yap.'); }).then(izinBak); }, 10000);
+    }
     function yerelSakla() { clearTimeout(ys); ys = setTimeout(yerelHemen, 1500); }
     function yerelHemen() { clearTimeout(ys); if (!YD || ag.tur !== 'yerel') return; YD.yildiz = O.yildiz; YD.yer = [P.x, P.y, P.z, P.yon]; if (!sakla(YER + O.dunya, YD)) haber('Bu bilgisayarda yer kalmadı; son yaptıkların saklanamadı.', 6); }
 
@@ -648,7 +679,7 @@ function initPolatcraft() {
       var fc = O.foto && O.hazir; O.foto = false;
       if (O.hazir) M.ciz({ dusen: dsn, kirik: fc ? null : kr, hava: X.hava(sa), kutu: fc ? null : kt, kam: kam, aci: acG, saat: O.gok || sa % 1200, t: t, gz: GC.et('gece') ? 1 : 0, suda: P.suda, varliklar: v, hedef: h && !fc && PC.T[h.b] !== 6 ? h.k ? [h.x + h.k[0] / 16, h.y + h.k[1] / 16, h.z + h.k[2] / 16, (h.k[3] - h.k[0]) / 16, (h.k[4] - h.k[1]) / 16, (h.k[5] - h.k[2]) / 16] : [h.x, h.y, h.z] : null, el: fc || O.gor3 || panAd ? 0 : CUBUK[sec], elt: O.elt, hiz: O.hiz, elIsik: M.kare ? M.aydinlik(P.x, P.y + 1, P.z) : null }, dt); else M.ciz({ kam: kam, aci: acG, saat: sa % 1200, t: t, varliklar: [], hedef: null, el: 0 }, dt); if (fc) fotoVer();
     }
-    function bitir() { if (bitti) return; bitti = true; tur++; clearTimeout(esSaat); YS.temizle(); yerelHemen(); X.kapat(); GV.kapat(); CR.kapat(); TUS.birak(); CUBUK = SERBEST; if (kilitli()) document.exitPointerLock(); D.forEach(function (d) { d[0].removeEventListener(d[1], d[2], d[3]); }); M.yok(); kap.remove(); document.body.classList.remove('pc-acik'); OY = null; }
+    function bitir() { if (bitti) return; bitti = true; tur++; clearTimeout(esSaat); clearTimeout(izinSaat); YS.temizle(); yerelHemen(); X.kapat(); GV.kapat(); CR.kapat(); TUS.birak(); CUBUK = SERBEST; if (kilitli()) document.exitPointerLock(); D.forEach(function (d) { d[0].removeEventListener(d[1], d[2], d[3]); }); M.yok(); kap.remove(); document.body.classList.remove('pc-acik'); OY = null; }
     function cik(m) { // son değişiklikler gitmeden çıkma
       if (bitti || cikiyor) return; cikiyor = true; YS.temizle(); var gonder = ag.tur !== 'yerel' && !m; if (gonder && bekleyen.length) haber('Kaydediliyor…');
       var son_ = gonder ? Promise.race([Promise.all([bekleyen.length ? es().catch(function () {}) : 0, cantaGonder(true)]), new Promise(function (t) { setTimeout(t, 3000); })]) : Promise.resolve(); // internet yanıt vermese de çıkılır
@@ -661,7 +692,7 @@ function initPolatcraft() {
     GC = PCGuc({ P: P, M: M, O: O, X: X, kap: kap, haber: haber, nota: nota, hisir: hisir, hx: hx, cubuk: function () { return CUBUK; }, sec: function () { return sec; }, panel: panel, yasam: function () { return YS; }, geceMi: geceMi, pc: pc }); O.GC = GC;
     var CR = PCCarsi({ P: P, O: O, X: X, ag: ag, kap: kap, haber: haber, nota: nota, hx: hx, panel: panel, etiket: etiket, git: git, pc: pc, hata: hataYaz, tus: TUS, ISARET: ISARET, evVar: function () { return !!evBul(); }, yerel: function () { return YD; }, yerelSakla: yerelSakla }); O.CR = CR;
     var GV = PCGorev({ O: O, M: M, P: P, X: X, kap: kap, hx: hx, haber: haber, nota: nota, oku: oku, sakla: sakla, panel: panel, panelKapat: panelKapat, cubukVer: cubukVer, hafta: haftam(), secmeli: !haftam() }); O.GV = GV; [['panelAdi', GV.panelAdi], ['panelHtml', GV.panelHtml], ['panelAdi', YS.panelAdi], ['panelHtml', YS.panelHtml], ['panelAdi', CR.panelAdi], ['panelHtml', CR.panelHtml], ['panelAdi', GC.panelAdi], ['panelHtml', GC.panelHtml]].forEach(function (a) { Object.keys(a[1]).forEach(function (k) { X[a[0]][k] = a[1][k]; }); });
-    cubukCiz(); dokGuncel(); dunyaAc(ilkDunya); requestAnimationFrame(function (t) { son = t; requestAnimationFrame(kare); });
+    cubukCiz(); dokGuncel(); dunyaAc(ilkDunya); izinBak(); requestAnimationFrame(function (t) { son = t; requestAnimationFrame(kare); });
     O.tusYenile = function () { if (panAd === 'tuslar') panel('tuslar'); }; O.basili = function (n) { basili = n; if (n) isYap(n); else tutBirak(); }; O.tut = function () { return tut; }; O.eylem = eylem; O.geceMi = geceMi; O.goz = goz; O.kuralVer = kuralGeldi;
     O.git = git; O.cik = cik; O.koy = degistir; O.isin = isin; O.kir = kir; O.koyB = koy; O.geriAl = geriAl; O.doldurDegis = doldurDegis; O.doluMu = doluMu; O.sec = function (b) { CUBUK[sec] = b; cubukCiz(); }; O.tus = tus; O.panel = panel; O.kullan = kullan; O.sandik = sandikIste; O.sandikDurum = function () { return snd; }; O.elde = O.sec; O.dunyaAc = dunyaAc; O.bekleyen = function () { return bekleyen.length + giden.length; }; O.tusVer = function (t, a) { tus[t] = a; };
     return O;
