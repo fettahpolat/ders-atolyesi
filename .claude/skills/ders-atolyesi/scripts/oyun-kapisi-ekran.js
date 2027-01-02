@@ -19,9 +19,9 @@ module.exports = async ({ ac, git, foto, sql }) => {
     ol(!await tasan(o), ek + ': öğretmende taşma yok', await tasan(o)); ol(await o.evaluate(() => [...document.querySelectorAll('#oi button,#oi summary')].filter(b => b.offsetParent).every(b => b.getBoundingClientRect().height >= 44)), ek + ': düğmeler en az 44 piksel'); await foto(o, 'oyunkapi-ogretmen-' + ek);
     await git(c, 'klavye.html', 2500); ol(!await c.locator('.oi-kapali').count(), ek + ': öğretmenin açtığı klavye öğrencide açık');
     await git(c, 'satranc.html', 700); ol(await bek(c, kapali), ek + ': satranç hâlâ kapalı'); await o.click('#oi .oi-hep [data-oi=acik]'); ol(await bek(c, () => !document.querySelector('.oi-kapali') && !!document.querySelector('#st') && !document.querySelector('#st').hidden, null, 25000), ek + ': açınca oyun geri geldi');
-    await c.evaluate(() => localStorage.removeItem('da_ogr_token')); await git(c, 'satranc.html', 700); ol(await bek(c, () => /Oynamak için giriş yap/.test((document.querySelector('.oi-kapali') || {}).innerText || '')), ek + ': öğrenci cihazında çıkış yapınca giriş ister');
+    const iz = await c.evaluate(() => localStorage.getItem('da_ogr_cihaz')); ol(Date.now() - iz < 600000, ek + ': öğrencinin cihazı işaretlendi'); /* c'de giriş her sayfada yeniden yazılır; çıkış yapılmış cihaz z'de kurulur */ await z.evaluate(x => localStorage.setItem('da_ogr_cihaz', x), iz); await git(z, 'satranc.html', 700); ol(await bek(z, () => /Oynamak için giriş yap/.test((document.querySelector('.oi-kapali') || {}).innerText || '')), ek + ': öğrenci cihazında çıkış yapınca giriş ister');
     for (const p of [o, c, z]) await p.context().close();
   }
   await sql(`set session_replication_role=replica; delete from subeler where id in ('${K}c1','${K}c2'); delete from pc_izin where true; delete from oyun_izin where true`);
-  console.log(`\nOyun kapısı: ${n} denetim yapıldı, ${kusur.length} kusur var.`); kusur.forEach(k => console.log('KALDI ' + k)); if (kusur.length || n < 42) process.exit(1);
+  console.log(`\nOyun kapısı: ${n} denetim yapıldı, ${kusur.length} kusur var.`); kusur.forEach(k => console.log('KALDI ' + k)); if (kusur.length || n < 44) process.exit(1);
 };
