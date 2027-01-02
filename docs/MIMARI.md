@@ -3607,7 +3607,7 @@ Sonra (2027-01-02) istedi: belgede Ders Atölyesi logosu olmasın, Çocuk Ünive
 
 ## 7. Test yöntemi
 
-Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar). Deneme tarayıcısı canlı veritabanına da canlı anlık yayına da bağlanmaz (`c.route` WebSocket'i tutmaz, onu `routeWebSocket` kapatır); gerçek yayın yalnız `REALTIME=1` ile denenir.
+Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar). Deneme tarayıcısı canlı veritabanına da canlı anlık yayına da bağlanmaz (`c.route` WebSocket'i tutmaz; tarayıcı canlı sunucunun adını hiç çözmez); gerçek yayın yalnız `REALTIME=1` ile denenir.
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
    (tekrar çalışabilirlik), 06 iki kez. Yetki testi (39 kontrol) ve otomasyon
