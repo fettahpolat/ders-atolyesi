@@ -708,14 +708,10 @@ function daYanCiz() {
     var subeOge = { href: 'subeler.html', ad: 'Şubeler', ik: 'kurum', esle: /^subeler\.html/ }, raporOge = { href: 'rapor.html', ad: 'Raporlar', ik: 'rapor' }, mufOge = { href: 'mufredat.html', ad: 'Müfredat', ik: 'mufredat', esle: /^mufredat\.html/ };
     // Yeni müfredat taslağı (robotik-yeni*.html, 6.43): yalnız zümre başkanı, "Müfredat" başlığı altında
     var yeniMuf = daYeniMufGorur() ? [{ href: 'robotik-yeni.html', ad: 'Yeni müfredat', ek: '3 seviye · taslak', ik: 'ders', esle: /^robotik-yeni/ }] : [];
-    /* Şube işlemleri (6.71): şubelerin kendisi burada sıralanmaz, şube Sınıflarım'da seçilir (6.72) */
+    /* Şube ayarları (6.71): şubenin bütün işleri tek bağlantıdadır, sayfada simge simge durur; şubelerin kendisi menüde sıralanmaz, sayfada seçilir (6.72) */
+    var SUBE_IS = ['ayar', 'takvim', 'yeni', 'al', 'devir', 'sil'];
     var subeIs = !daHerhangi(P, ['sinif_yonet', 'yoklama_al', 'kazanim_gir']) ? [] : [
-      { href: 'sinif.html?sekme=ayar', ad: 'Şube ayarları', ek: 'Oturum, ders günü, sınıf kodu', ik: 'ayar', esle: snEs(function (y) { return y.sekme === 'ayar'; }) },
-      { href: 'sinif.html?sekme=takvim', ad: 'Takvim planı', ek: 'Haftalar ve tatiller', ik: 'takvim', esle: snEs(function (y) { return y.sekme === 'takvim'; }) }].concat(
-      daHerhangi(P, ['sinif_yonet']) ? [{ href: 'dersplan.html#dp-yeni', ad: 'Yeni şube aç', ek: 'İstek gönder, sonucunu gör', ik: 'arti', esle: /^dersplan\.html.*#dp-yeni$/ },
-        { href: 'dersplan.html#dp-al', ad: 'Şube al ya da bırak', ek: 'Boş şubeyi kendine al', ik: 'kurum', esle: /^dersplan\.html.*#dp-al$/ },
-        { href: 'dersplan.html#dp-devir', ad: 'Şube devret', ek: 'Yeni öğretmene olduğu gibi', ik: 'ekip', esle: /^dersplan\.html.*#dp-devir$/ },
-        { href: 'dersplan.html#dp-sil', ad: 'Şube sil', ek: 'Arşive kaldırılır', ik: 'arsiv', esle: /^dersplan\.html.*#dp-sil$/ }] : [], subeYetki && !rol ? [subeOge] : []);
+      { href: 'sinif.html?sekme=ayar', ad: 'Şube ayarları', ek: 'Takvim, şube aç, devret, sil', ik: 'ayar', esle: snEs(function (y) { return SUBE_IS.indexOf(y.sekme) >= 0; }) }].concat(subeYetki && !rol ? [subeOge] : []);
     if (idari) {
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Yönetim paneli', ik: 'panel', esle: rol === 'zumre' ? /^panel\.html(?!.*bolum=idari-isler)/ : /^panel\.html/ }, isOge].concat(
           rol === 'zumre' && daHerhangi(P, ['zumre_gor', 'yetki_yonet']) ? [{ href: 'panel.html?bolum=idari-isler', ad: 'İdari işler', ek: 'Kayıt, grup, sınav', ik: 'odev', esle: /^panel\.html.*bolum=idari-isler/ }, { href: 'toplanti.html', ad: 'Toplantı akışı', ek: 'Danışman, koordinatör, zümre', ik: 'toplanti', esle: /^toplanti\.html/ }, { href: 'zumre-takibi.html', ad: 'Zümre takibi', ek: 'Bilgi evi, program, malzeme', ik: 'takip', esle: /^zumre-takibi\.html/ }] : [], [egitimOge])) +
@@ -734,13 +730,13 @@ function daYanCiz() {
       // Derslerim tek bağlantı: dersplan.html önce kurum, sonra ders/şube seçtirir, sonra dersin haftalık planı açılır.
       // Hesap/Profilim menünün altındaki ad + fotoğraf kutusundadır (ikinci kez eklenmez).
       h = grup('', [{ href: 'index.html', ad: 'Ana sayfa', ik: 'ev' }, { href: 'panel.html', ad: 'Panel', ik: 'panel' },
-        { href: 'sinif.html', ad: 'Sınıflarım', ek: 'Şube, yoklama, ders', ik: 'sinif', esle: snEs(function (y) { return y.sekme !== 'ayar' && y.sekme !== 'takvim'; }) }, isOge]) +
+        { href: 'sinif.html', ad: 'Sınıflarım', ek: 'Şube, yoklama, ders', ik: 'sinif', esle: snEs(function (y) { return SUBE_IS.indexOf(y.sekme) < 0; }) }].concat(subeIs, [isOge])) +
         grup('Öğrenci takibi', ogrOge.slice(0, 1).concat([{ href: 'talepler.html', ad: 'Öğrenci talepleri', ek: 'Ortak proje, örnek dosya', ik: 'talep', say: 1, id: 'yan-talep' }, // 6.54
           { href: 'odevler.html', ad: 'Ödev ve sınav', ik: 'odev', esle: /^odevler\.html/ }, { href: 'defter.html', ad: 'Sınıf defteri', ik: 'defter' }, raporOge]), 'takip') +
-        grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'ders', esle: /^dersplan\.html(?!.*#dp-)/ }, { href: 'program.html', ad: 'Ders programım', ek: 'Gün, saat, şube', ik: 'takvim', esle: /^program\.html/ }].concat(
+        grup('Ders ve müfredat', [{ href: 'dersplan.html', ad: 'Derslerim', ik: 'ders', esle: /^dersplan\.html/ }, { href: 'program.html', ad: 'Ders programım', ek: 'Gün, saat, şube', ik: 'takvim', esle: /^program\.html/ }].concat(
           dersler.filter(function (d) { return daOrtakDers(d.kod); }).map(function (d) { return { href: d.href, ad: d.ad.split(':')[0], ek: 'Herkese açık ders', ik: 'ders', esle: new RegExp('^(ogrenci-|tahta-)?' + d.kod + '(-\\d+)?\\.html') }; }),
           daHerhangi(P, ['mufredat_duzenle', 'mufredat_yonet', 'yetki_yonet']) ? [mufOge] : [], yeniMuf, [ekOge, kitapOge, egitimOge]), 'mufredat') +
-        grup('Şube işlemleri', subeIs, 'kurum') + kodGrup([scratchOge]) + oyunGrup() + grup('Yarışmalar', ogrOge.slice(1), 'kupa') +
+        kodGrup([scratchOge]) + oyunGrup() + grup('Yarışmalar', ogrOge.slice(1), 'kupa') +
         grup('İletişim', [{ href: 'mesajlar.html', ad: 'Öğrenci mesajları', ik: 'mesaj', say: 1, id: 'yan-msj', esle: /^mesajlar\.html/ }, ekipOge, istekOge], 'yazis') + rolOge;
     }
   } else if (kim === 'ogrenci') {
@@ -833,7 +829,7 @@ function daYanCiz() {
    Üst çubukta her sayfanın simgesi ve adı durur; ana sayfa, sol menünün aynı başlıklarını simge simge gösterir;
    telefonda altta en sık gidilen yerler durur. Üçü de menünün modelinden (DA_YAN.model) çizilir: menüye eklenen
    bağlantı masaüstünde kendiliğinden çıkar, yetkisi olmayana görünmez. */
-var DA_RENK = { '': '#0b4f8c', 'Dersler': '#0b4f8c', 'Ders ve müfredat': '#0b4f8c', 'Müfredat': '#0b4f8c', 'Derslerim': '#0b4f8c', 'Öğrenci takibi': '#0f766e', 'Şube işlemleri': '#4d6b1f',
+var DA_RENK = { '': '#0b4f8c', 'Dersler': '#0b4f8c', 'Ders ve müfredat': '#0b4f8c', 'Müfredat': '#0b4f8c', 'Derslerim': '#0b4f8c', 'Öğrenci takibi': '#0f766e',
   'Çalışmalarım': '#0f766e', 'Kurum ve kadro': '#0f766e', 'Yarışmalar': '#a35200', 'Takip': '#a35200', 'Kodlama ve robotik': '#6a4c93', 'Oyunlar': '#a02c5a', 'İletişim': '#475569' };
 /* Menüde karşılığı olmayan sayfanın simgesi (ziyaretçi, giriş, lisanslar) */
 var DA_SAYFA_IK = { index: 'ev', giris: 'giris', portfolyo: 'giris', istek: 'istek', lisanslar: 'defter', oyunlar: 'oyun', satranc: 'satranc', polatcraft: 'polatcraft', 'gorev-sahasi': 'robot', 'kod-tuvali': 'blok', 'sifirdan-turnuvaya': 'hedef', 'yagmur-ormani': 'agac', klavye: 'klavye', scratch: 'kod', profil: 'kisi', talepler: 'talep' };
@@ -1822,7 +1818,7 @@ function daKurumSor() {
       return '<label><input type="checkbox" value="' + daHx(k.id) + '"' + (k.uye || k.sube || k.istek === 'beklemede' ? ' checked' : '') + (k.sube || !k.aktif ? ' disabled' : '') + '> <span>' +
         daHx(k.ad) + '</span>' + (durum ? '<small' + (k.istek && !k.uye ? ' class="' + k.istek + '"' : '') + '>' + durum + '</small>' : '') + '</label>';
     }).join('') || '<p class="pbos">Açık kurum yok.</p>';
-    if (L.some(function (k) { return k.sube; })) d.querySelector('.ks-liste').insertAdjacentHTML('beforeend', '<p class="note">Şuben olan kurumdan ayrılmak için önce <a href="' + daKok() + 'dersplan.html#dp-devir">şubeni yeni öğretmene devret</a>.</p>');
+    if (L.some(function (k) { return k.sube; })) d.querySelector('.ks-liste').insertAdjacentHTML('beforeend', '<p class="note">Şuben olan kurumdan ayrılmak için önce <a href="' + daKok() + 'sinif.html?sekme=devir">şubeni yeni öğretmene devret</a>.</p>');
     kay.disabled = !L.length;
   }).catch(function (e) { d.querySelector('.ks-liste').innerHTML = ''; msj((e && e.message) || 'Kurumlar okunamadı.'); });
   kay.addEventListener('click', function () {

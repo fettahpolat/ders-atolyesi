@@ -2099,7 +2099,7 @@ def build_sinif():
 </main>
 {FOOT}"""
     return page("Sınıflarım", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/excel.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/sertifika.js"></script><script src="js/sinif.js"></script><script src="js/sc-degerlendir.js"></script><script src="js/sc-oynat.js"></script><script>initSinif();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/sunum.js"></script><script src="js/excel.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/sube-is.js"></script><script src="js/sertifika.js"></script><script src="js/sinif.js"></script><script src="js/sc-degerlendir.js"></script><script src="js/sc-oynat.js"></script><script>initSinif();</script>')
 
 def build_ogrenciler():
     """Öğrenci listesi: yaşa, okul sınıfına ya da şubeye göre (js/yarisma.js, SQL 51, 6.36)."""
@@ -2364,7 +2364,7 @@ def build_turnuva():
         "</head>", '<link rel="stylesheet" href="css/turnuva.css">\n</head>', 1)
 
 def build_dersplan():
-    """Ogretmenin dersi: akademik takvime gore bu hafta, anlatma gunu, gelecek hafta, donem takvimi (js/plan.js)."""
+    """Ogretmenin dersi: akademik takvime gore onceki, bu ve gelecek hafta, donem takvimi (js/plan.js)."""
     body = f"""{header(0, [("Derslerim", "dersplan.html"), ("Ders planı", None)])}
 <main class="wrap hesap">
   {YUK('dp-yuk')}
@@ -2372,7 +2372,7 @@ def build_dersplan():
 </main>
 {FOOT}"""
     return page("Ders planı", body, extra_head=HESAP_CSS,
-                script='<script src="js/konu-is.js"></script><script src="js/plan.js"></script><script>initDersPlan();</script>')
+                script='<script src="js/konu-is.js"></script><script src="js/sube-is.js"></script><script src="js/plan.js"></script><script>initDersPlan();</script>')
 
 def _pdf_ekrani(baslik, geri, geri_ad, kur):
     """PDF ekranı: sunum.html ve oku.html (js/sunum.js, 6.4)."""
@@ -3267,7 +3267,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["js/konu-is.js", "js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "js/tanima.js", "js/uygunluk.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sertifika.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "js/etkinlik-ciz.js", "js/kagit-portfolyo.js", "css/kagit-portfolyo.css", "js/sunum-ders.js", "css/sunum-ders.css", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["js/konu-is.js", "js/sube-is.js", "js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "js/tanima.js", "js/uygunluk.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sertifika.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "js/etkinlik-ciz.js", "js/kagit-portfolyo.js", "css/kagit-portfolyo.css", "js/sunum-ders.js", "css/sunum-ders.css", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     def oku(yol):
         with open(os.path.join(kok, yol), encoding="utf-8") as f: return f.read()
     ortak = [oku(y) for y in KOYU_CSS]

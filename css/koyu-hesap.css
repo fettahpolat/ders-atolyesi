@@ -580,10 +580,7 @@ html.koyu .hogr{border-top:1px solid var(--line,#ddd)}
 html.koyu .dp-bas{border-left:5px solid var(--ac,var(--marka))}
 html.koyu .dp-bas h1 small{color:var(--muted,#5b6b7f)}
 html.koyu .dp-ust{color:var(--muted,#5b6b7f)}
-html.koyu .dp-kb b{color:var(--muted,#5b6b7f)}
-html.koyu .dp-alt{color:var(--muted,#5b6b7f)}
 html.koyu .dp-oturum{color:var(--marka-y)}
-html.koyu .dp-tatil{color:#efba91}
 html.koyu .dp-yok{color:var(--muted,#5b6b7f)}
 html.koyu .dp-kay{border:1px solid var(--line,#ddd)}
 html.koyu .dp-tab th{background:#19283d;color:var(--muted,#5b6b7f);border-bottom:1px solid var(--line,#ddd)}
@@ -600,6 +597,19 @@ html.koyu .dp-chip.tatil{background:#4d441f;color:#f1bc9c}
 html.koyu .dp-chip.tel{background:#1f4c42;color:#b2f1ed}
 html.koyu .dp-olay li{border:1px solid var(--line,#ddd)}
 html.koyu .dp-olay small{color:var(--muted,#5b6b7f)}
+html.koyu .dph-d{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+html.koyu .dph-d:hover,html.koyu .dph-liste:hover{border-color:var(--marka-y)}
+html.koyu .dph-d:focus-visible,html.koyu .dph-liste:focus-visible{outline:2px solid var(--marka-y)}
+html.koyu .dph-d[aria-pressed="true"]{border-color:var(--marka-y);background:#1a2b3f}
+html.koyu .dph-no{color:var(--marka-y)}
+html.koyu .dph-d small{color:var(--mut)}
+html.koyu .dph-ayr{border:1px solid var(--line)}
+html.koyu .dph-s+.dph-s{border-top:1px solid var(--line)}
+html.koyu .dph-gun,html.koyu .dph-yakin{color:var(--mut)}
+html.koyu .dph-liste{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+html.koyu .dph-liste small{color:var(--mut)}
+html.koyu .dph-ok{color:var(--mut)}
+html.koyu .sbi-ayri{border-top:1px solid var(--line)}
 html.koyu .tn-karsi{background:linear-gradient(135deg,var(--marka) 0%,var(--marka2) 100%);color:#fff}
 html.koyu .tn-karsi h1{color:#fff}
 html.koyu .tn-karsi .tn-metin{color:#e2ecf7}
@@ -1276,8 +1286,6 @@ html.koyu .masa-say{background:#dc2626;color:#fff}
 html.koyu .masa-i button{border:0;background:none}
 html.koyu .masa-i button.on{background:#1b2c41;color:var(--marka-y)}
 html.koyu .masa-i small{color:var(--mut)}
-html.koyu .dp-hedef{border-color:var(--marka-y)!important}
-html.koyu .dp-hedef:focus{outline:0}
 html.koyu main .psira button,html.koyu .psekme.psekme button{border:1px solid var(--line2);background:#162230;color:var(--ink)}
 html.koyu main .psira button:hover,html.koyu .psekme.psekme button:hover{border-color:var(--marka-y)}
 html.koyu main .psira button.on,html.koyu .psekme.psekme button.on{background:#1b2c41;border-color:var(--marka-y);color:var(--marka-y)}
