@@ -62,6 +62,9 @@ jobs:
       - name: Veritabanı isteklerinin sırası ve toplanması (6.90, 6.92, 6.93)
         run: node "$DUZENEK/ag-sira.js"
 
+      - name: Ana sayfadaki aramanın eşleşmesi (6.94)
+        run: node "$DUZENEK/ara.js"
+
       - name: Hızlanan işlevler aynı cevabı veriyor mu (6.91)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/hizli-islev.sql"
 
@@ -209,6 +212,7 @@ jobs:
           - {dosya: oturum14-16-ekran, ekran: hepsi} # 6.88
           - {dosya: kura-ekran, ekran: hepsi} # 6.4.1
           - {dosya: kura-soru-ekran, ekran: hepsi} # 6.4.3
+          - {dosya: hoca-talepleri-ekran, ekran: hepsi} # 6.94
           - {dosya: isler, ekran: hepsi} # 6.75
           - {dosya: is-rehber, ekran: hepsi} # 6.84
           - {dosya: zumre-takibi, ekran: hepsi} # 6.78

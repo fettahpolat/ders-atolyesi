@@ -16,7 +16,7 @@ module.exports = async ({ ac, git, t, m, tas }) => {
       });
       if (o.soru) soru++; if (o.olcek < 0.7) kucuk++;
       const tel = p.viewportSize().width < 640;
-      if ((o.soru && o.dug !== 1) || (!o.soru && o.dug && !/gorev|sl-soru/.test(o.tur)) || !o.son || o.boy < 43.5 || o.tasma[1] > 2 || (!tel && (o.tasma[0] > 2 || !o.ic))) kotu.push([i, JSON.stringify(o)]);
+      if ((o.soru && o.dug !== 1) || (!o.soru && o.dug && !/gorev|sl-soru|sl-tartis/.test(o.tur)) || !o.son || o.boy < 43.5 || o.tasma[1] > 2 || (!tel && (o.tasma[0] > 2 || !o.ic))) kotu.push([i, JSON.stringify(o)]);
     }
     T(`${ad}: ${soru} soruda düğme var, slaytlar sığıyor`, soru > 0 && !kotu.length, kotu.join(' | ')); if (kucuk) console.log('   çok küçülen sayfa', kucuk);
   };

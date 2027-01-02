@@ -260,13 +260,6 @@ function initDersPlan() {
   }
   /* Konu sayfası şubeyi bilsin: altındaki yoklama ve değerlendirme bu şubeyle açılır (6.83) */
   function konuAdres(kod) { var a = daSayfa(kod); return a + (a.indexOf('?') < 0 ? '?' : '&amp;') + 'sube=' + encodeURIComponent(subeId); }
-  function oturumDugme(o) {
-    if (!o) return '';
-    var hazir = daMateryalVar(o.kod);
-    return hazir ? '<a class="btn primary" href="' + daTahta(o.kod) + '">Tahta sunumu</a> <a class="btn" href="' + konuAdres(o.kod) + '">Oturum sayfası</a>'
-      : '<span class="dp-yok">Bu oturumun materyali henüz hazır değil.</span>';
-  }
-
   function ciz(V) {
     var s = V.s, d = V.d, T = V.T, bugun = bugunStr();
     var renk = 'style="--ac:' + hx(d.renk || '#0b4f8c') + ';--acs:' + hx(d.renk_acik || '#e8f0fa') + '"';
@@ -313,7 +306,7 @@ function initDersPlan() {
       (telSay ? ' · ' + telSay + ' telafi dersi' : '') + (T.tahmini_bitis ? ' · son oturum ' + tarihOrta(T.tahmini_bitis) : '');
     var tablo = '<section class="pkart" id="dp-takvim"><div class="dp-tbas"><h2>Dersin akademik takvimi</h2>' + (donemde ? '<span class="note">Dönemin ' + dh + '. haftası</span>' : '') + '</div>' +
       '<div class="dph" role="group" aria-label="Hafta seç">' + ['once', 'bu', 'sonra'].map(function (k) { return haftaDugme(V, k); }).join('') + '</div>' +
-      '<div class="dph-ayr" id="dp-hafta" aria-live="polite">' + haftaAyrinti(V) + '</div>' + (durum ? '<p class="dp-durum">' + durum + '</p>' : '') +
+      (durum ? '<p class="dp-durum">' + durum + '</p>' : '') +
       '<button type="button" class="dph-liste" data-dpl aria-expanded="' + !!V.listeAcik + '" aria-controls="dp-liste"><span><b>Bütün haftalar</b><small>' + ozet + '</small></span><i class="dph-ok" aria-hidden="true">▾</i></button>' +
       '<div id="dp-liste"' + (V.listeAcik ? '' : ' hidden') + '><div class="dp-kay"><table class="dp-tab"><thead><tr><th>Dönem haftası</th><th>Ders tarihi</th><th>Oturum</th><th>Konu</th><th>Durum</th></tr></thead><tbody>' +
       satir.join('') + '</tbody></table></div>' +
@@ -335,10 +328,9 @@ function initDersPlan() {
     konuIsKur(V, H, V.hf[V.hafta].ders || V.hf[V.hafta].yakin);
     document.getElementById('dp-takvim').onclick = function (e) {
       var w = e.target.closest('[data-dph]'), l = e.target.closest('[data-dpl]');
-      if (w) {
+      if (w && !e.target.closest('a')) {
         V.hafta = w.getAttribute('data-dph');
-        kok.querySelectorAll('[data-dph]').forEach(function (x) { x.setAttribute('aria-pressed', x === w); });
-        document.getElementById('dp-hafta').innerHTML = haftaAyrinti(V);
+        kok.querySelectorAll('[data-dph]').forEach(function (x) { x.classList.toggle('sec', x === w); x.querySelector('button').setAttribute('aria-pressed', x === w); });
         konuyaGec(V);
       } else if (l) {
         V.listeAcik = !V.listeAcik; l.setAttribute('aria-expanded', V.listeAcik); document.getElementById('dp-liste').hidden = !V.listeAcik;
@@ -375,26 +367,16 @@ function initDersPlan() {
   function dersChip(h) {
     var b = bugunStr();
     return h.durum === 'islendi' ? '<span class="dp-chip ok">İşlendi</span>' : h.tarih === b ? '<span class="dp-chip bu">Bugün</span>'
-      : h.tarih < b ? '<span class="dp-chip uyar">Yoklama girilmedi</span>' : '<span class="dp-chip plan">Anlatılacak</span>';
+      : h.tarih < b ? '<a class="dp-chip uyar" href="sinif.html?sube=' + hx(subeId) + '&amp;sekme=bitti">Yoklamayı gir</a>' : '<span class="dp-chip plan">Anlatılacak</span>';
   }
+  /* Haftanın kartı: konu adı oturum sayfasını açar (6.94), kartın kalanı haftayı seçer. Haftada iki ders (telafi) varsa ikisi de yazar. */
   function haftaDugme(V, k) {
-    var w = V.hf[k], h = w.ders, bos = h ? null : bosHafta(k, w);
-    return '<button type="button" class="dph-d" data-dph="' + k + '" aria-pressed="' + (V.hafta === k) + '"><span class="dph-ust"><b>' + HAFTA_AD[k] + '</b>' + (h ? dersChip(h) : '') + '</span>' +
-      '<span class="dph-no">' + (h ? etiket(h) : hx(bos[0])) + '</span><span class="dph-konu">' + (h ? konuH(V, h, false) : hx(bos[1])) + '</span>' +
-      (h ? '<small>' + gunTarih(h) + '</small>' : w.l.length ? '<small>' + gunTarih(w.l[0]) + '</small>' : '') + '</button>';
-  }
-  /* Seçili haftanın dersleri: tarih, konu bağlantısı ve işler. Ders yoksa en yakın ders gösterilir. */
-  function haftaAyrinti(V) {
-    var k = V.hafta, w = V.hf[k], l = w.l.filter(function (h) { return h.durum !== 'tatil' && dersVar(h); }), b = bugunStr(), bas = '';
-    if (!l.length) {
-      bas = '<p class="dph-bos">' + HAFTA_AD[k] + ': ' + hx(bosHafta(k, w).join(', ')) + '.</p>';
-      if (w.yakin) { l = [w.yakin]; bas += '<p class="dph-yakin">' + (k === 'once' ? 'Ondan önceki ders' : 'Sıradaki ders') + '</p>'; }
-    }
-    return bas + l.map(function (h) {
-      var o = h.no ? oturum(V, h.no) : null;
-      return '<div class="dph-s"><div><p class="dp-oturum">' + etiket(h) + (h.telafi ? ' · Telafi' : '') + '</p><p class="dp-konu">' + konuH(V, h, true) + '</p><p class="dph-gun">' + DA_GUN[gunNo(h.tarih)] + ', ' + tarihUzun(h.tarih) + '</p></div>' +
-        '<div class="dp-kd">' + (o ? oturumDugme(o) : '') + (h.tarih < b && h.durum !== 'islendi' ? ' <a class="btn" href="sinif.html?sube=' + hx(subeId) + '&amp;sekme=bitti">Yoklamayı gir</a>' : '') + '</div></div>';
-    }).join('');
+    var w = V.hf[k], h = w.ders, bos = h ? null : bosHafta(k, w), sec = V.hafta === k;
+    var l = h ? w.l.filter(function (x) { return x.durum !== 'tatil' && dersVar(x); }) : [];
+    return '<div class="dph-d' + (sec ? ' sec' : '') + '" data-dph="' + k + '"><span class="dph-ust"><button type="button" class="dph-sec" aria-pressed="' + sec + '">' + HAFTA_AD[k] + '</button>' + (l.length === 1 ? dersChip(h) : '') + '</span>' +
+      (h ? l.map(function (x) {
+        return '<span class="dph-no">' + etiket(x) + (x.telafi ? ' · Telafi' : '') + (l.length > 1 ? ' ' + dersChip(x) : '') + '</span><span class="dph-konu">' + konuH(V, x, true) + '</span><small>' + gunTarih(x) + (x.no && oturum(V, x.no) && !daMateryalVar(oturum(V, x.no).kod) ? ' · Materyali henüz hazır değil' : '') + '</small>';
+      }).join('') : '<span class="dph-no">' + hx(bos[0]) + '</span><span class="dph-konu">' + hx(bos[1]) + '</span>' + (w.l.length ? '<small>' + gunTarih(w.l[0]) + '</small>' : '')) + '</div>';
   }
   /* Seçili haftanın konusu en alttaki "Bu konunun işleri"ne de geçer */
   function konuyaGec(V) {

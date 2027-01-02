@@ -71,6 +71,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/ekip.js` | Ekip mesajları (`ekip.html`): personel ↔ personel yazışma ve toplu mesaj (6.14) |
 | `js/odev.js` | Ödev ve sınav (`odevler.html`): öğretmen ödev verir, teslimleri değerlendirir (6.14); Sınavlar sekmesinde (`?sekme=sinav`) sınav açar, puan girer (6.15) |
 | `js/denetim.js` | Öğretmenler (`ogretmenler.html`): zümre/yönetici salt okunur denetimi, kurum → öğretmen → şube → öğrenci (6.14) |
+| `js/ara.js` | Ana sayfadaki arama (6.94): menüdeki sayfalar ve konu içerikleri (`arama.json`); `bul`, `kisalt` Node'da da çalışır |
 | `js/anlama.js` | Konu kontrolü (6.17): öğrencinin "Anladım / Anlamadım" bileşeni (`daAnlamaKur`), öğretmen/yönetici şube raporu (`daAnlamaRapor`), portfolyo kartı (`daAnlamaOgrenciKart`), içerik okuyucu (`daAnlamaIcerik`, `anlama.json`) |
 | `js/sinav.js` | Konu sınavı (6.20): `sinav.html` Kahoot gibi sınav ekranı (`daSinavSayfa`; öğrenci jetonla, girişli öğretmen önizleme/tahtada oynatma), şube raporu (`daSinavRapor`), portfolyo kartı (`daSinavOgrenciKart`) |
 | `js/mufredat.js` | Müfredat modülü (`mufredat.html`): kurum seç → ders → kurumun haftalık müfredatı; oluştur, hafta ekle/düzenle/sil, sırala, aç/kapat, not, değişiklik geçmişi (6.18) |
@@ -136,6 +137,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/28_konu_sinavi.sql` | Canlıda (2026-12-21, Fettah'ın onayıyla). Konu sınavı: tablolar `sinav_sorulari` (soru bankası, cevap anahtarı yalnız burada), `konu_sinav_deneme`, `konu_sinav_cevap` (yalnız RPC); modül `konu_sinavi`; öğrenci `ogr_sinav_durum`, `ogr_sinav_basla`, `ogr_sinav_soru`, `ogr_sinav_cevap`, `ogr_sinavlarim`; personel `ogt_sinav_sube`, `ogt_ogrenci_sinav`, `ogt_sinav_onizle`, `ogt_sinav_var`; iç `sinav_bitmis`, `sinav_acik_mi`, `sinav_kapat`, `sinav_ozetleri`, `sinav_deneme_al`. Mevcut hiçbir satır değişmez (6.20). Sorular ayrı, gizli SQL ile yüklenir |
 | `supabase/18_ogrenci_gorunumu.sql` | Canlıda (2026-12-18, Fettah'ın onayıyla). Öğretmenin öğrenci görünümü için salt okunur RPC'ler: `ogt_ogrenci_profil`, `ogt_ogrenci_mesajlar`, `ogt_ogrenci_proje_indir` (yalnız şubenin kendi öğretmeni; yoklama yazmaz, mesajı okundu yapmaz; her açılış işlem kaydına düşer) (6.13) |
 | `supabase/25_konu_anlama.sql` | Canlıda (2026-12-19, Fettah'ın onayıyla). Konu kontrolü: tablo `konu_anlama` (öğrenci × oturum × alt konu son durumu; yalnız RPC), modül `konu_anlama`; öğrenci `ogr_anlama`, `ogr_anlama_kaydet`, `ogr_anlamalarim`; personel `ogt_anlama_sube`, `ogt_ogrenci_anlama`; iç `anlama_kayitlari`. `kazanimlar`'a dokunmaz, hiçbir satır silinmez ya da değişmez (6.17) |
+| `arama.json` | `build.py` çıktısı: her konunun kodu, başlığı ve aranan herkese açık metni (6.94) |
 | `anlama.json` | `build.py` çıktısı: konu kontrolü içeriği ve her konunun kontrol adresi (öğretmen raporu ve portfolyo okur) |
 | `sinav.html` | `build.py` çıktısı: konu sınavı sayfası (`?k=<oturum kodu>`), içinde soru yok; sorular sınav sırasında RPC ile birer birer gelir |
 | `supabase/32_altbilgi.sql` | **Canlıda** (2026-12-23, Fettah'ın onayıyla). Altbilgi: tek satırlık `altbilgi` tablosu, herkese açık `altbilgi` logo kovası (1 MB, png/jpg/webp), `altbilgi_yoneticisi()` (yalnız `gelistirici` yetkisi), RPC `altbilgi_kaydet`, `altbilgi_sifirla`; tanıtım karşılama yazısından belediye adını çıkarır (yalnız başlangıç metni duruyorsa) (6.23). 31 başka işe ayrıldı |
@@ -289,7 +291,7 @@ cd kaynak && python3 build.py && cp -r out/* ..
   gönderilince; her pazartesi 03.00 UTC (06.00 TR); elle "Run workflow".
 - **Ne yapar:** `build.py`'yi çalıştırır (öğretmen notları olmadan; notlar
   zaten HTML'e girmez, çıktı aynıdır), çıkan `*.html`, `js/ayarlar.js`,
-  `supabase/02_katalog.sql`, `katalog.json`, `anlama.json`, `oyunlar.json` değiştiyse depoya yazar ve
+  `supabase/02_katalog.sql`, `katalog.json`, `anlama.json`, `arama.json`, `oyunlar.json` değiştiyse depoya yazar ve
   Pages yayınını tetikler. Zamanlı ve elle çalıştırmada bağlantı bekçisini
   de çalıştırıp `durum/baglantilar.json` yazar.
 - **Anahtar:** yalnızca GitHub'ın kendi geçici `GITHUB_TOKEN`'ı; depoya
@@ -1763,10 +1765,10 @@ da telafi satırını etiketler.
 - **Üst kart**: ders, şube, kurum, ders günü, başlama tarihi, dönem;
   "Ders bitti / yoklama" (`sinif.html?sube=…&sekme=bitti`), ders sayfası,
   yazdır. Başlama tarihi yoksa Şube ayarları'na yönlendirir.
-- **Dersin akademik takvimi: dört düğme** (2027-01-02, Fettah'ın isteği; `haftaSec`, `haftaDugme`, `haftaAyrinti`): *Önceki hafta*, *Bu hafta*,
-  *Gelecek hafta* yan yana üç ızgara (700 px altında alt alta), her birinde oturum, konu, ders tarihi ve durum. Açılışta bu hafta seçilidir; seçilen
-  haftanın dersi altta ayrıntısıyla (gün, tam tarih, tahta, oturum sayfası, "Yoklamayı gir") açılır ve en alttaki "Bu konunun işleri" o konuya geçer (`konuyaGec`).
-  Haftada iki ders (telafi) varsa ayrıntıda ikisi de durur. Tatil haftası nedenini yazar, ayrıntıda ondan önceki ya da sıradaki ders görünür. Dördüncü düğme
+- **Dersin akademik takvimi: dört düğme** (2027-01-02, Fettah'ın isteği; aynı gün bir öğretmenin isteğiyle sadeleşti, 6.94; `haftaSec`, `haftaDugme`): *Önceki hafta*, *Bu hafta*,
+  *Gelecek hafta* yan yana üç ızgara (700 px altında alt alta), her birinde oturum, konu, ders tarihi ve durum. Açılışta bu hafta seçilidir; kart
+  seçilince alttaki "Bu konunun işleri" o konuya geçer (`konuyaGec`). Konu adı oturum sayfasını açan bağlantıdır, yoklaması eksik haftada etiket "Yoklamayı gir" bağlantısıdır;
+  kartların altında ayrıca ayrıntı çerçevesi yoktur. Haftada iki ders (telafi) varsa kartta ikisi de durur. Tatil haftası nedenini yazar; seçilince işler ondan önceki ya da sıradaki derse geçer. Dördüncü düğme
   *Bütün haftalar* eski tabloyu açıp kapatır: ay ayırıcılı, bu hafta vurgulu, geçmiş soluk, tatil sarı; kapalı gelir, yazdırınca her zaman basılır.
   Dönem haftası = dönem başlangıcının pazartesisinden sayılır. Eski üç kart (bu hafta, anlatma günü, gelecek hafta) kalktı.
 - **Haftanın konusu şubeden gelir** (2026-12-31, `daIlerleyenPlan`): takvim haftaları sayar, tatile gelen dersi telafi edip öne geçen
@@ -3654,6 +3656,19 @@ Fettah'ın isteği: "sistemi 1000 kişi olarak kodla ve ücretsizde kal; ileride
   Herkes girdikten sonra 0,1 çekirdekte cevaplar yeniden 0,1 saniyenin altındadır. Canlı ücretsiz sunucunun 0,1 çekirdek gibi davrandığı olay gününden tahmindir. Bir yıllık veriyle (240 bin arkadaş mesajı, 60 bin arama) soru başına süre en çok 1,5 kat arttı.
 - **Deneme**: `scripts/ag-sira.js`, `scripts/arama-haberi.sql`, `scripts/kalabalik-ekran.js` (her PR'da). Canlıda geri alınan denemede arama yokken, çalarken ve arayanda beklenen cevap geldi; gövde depodakiyle aynı (md5), izin ve satır sayıları değişmedi. **Denenmedi**: gerçek sınıf, 1000 açık yayın bağlantısı, satranç ve blok oyunu kalabalığı.
 
+### 6.94 Ders tek sunumdan yürür: araçlar sunumun içinde, sonda "Sıra sende", ana sayfada arama (`js/site.js`, `js/ara.js`, `kaynak/build.py`, 2027-01-02)
+
+Bir öğretmenin istekleri (Fettah iletti): ders anlatırken sunumdan çıkıp başka sayfa aramak gerekmesin.
+
+- **Sunuma eklenen sayfalar** (`tahta_slaytlari`): Dijital Dünya, Tasarım ve öbür derslerde konuda varsa *Tartışma soruları* (kura düğmesiyle) ve *Ek etkinlik*, Tasarım Günlüğü'nden önce; en sonda *Sıra sende* (`son`): adım adım öğrenci sayfası, "Konuyu anladın mı?", Kahoot. `data.py`'deki `slides` değişmez, sayfalar derlemede eklenir. Oturum sayfasındaki bölümler yerinde durur. İşlem ve Algoritma'nın ayrı sunumunda (6.88) bu sayfalar yoktur, yalnız ✕ vardır.
+- **Araç düğmesi** (`arac_slaytlari`): konunun aracı (Hikâye Makinesi, Yapay Zekâ Avı...) onu kullanan görev sayfasında düğmedir. Sitedeki sayfa sunumun üstünde pencerede açılır (`daTahtaPen`, `data-pen`), dış site (Tinkercad, code.org) yeni sekmede: dış siteler çerçevede açılmaz, çoğu hesap ister. `data-kalsin` olan pencere ✕ ya da Esc ile kapanınca yok edilmez, gizlenir: yarım kalan hikâye durur. Pencere açıkken ok tuşları sayfa çevirmez.
+- **Kahoot** yalnız öğretmene görünür: adres öğretmenin Kahoot hesabını ister. Canlı derste öğrencinin çerçevesinde yeri boş durur, yerleşim aynı kalır. Canlı derste öğrenci pencereleri görmez, yalnız slaytı görür.
+- **Kapatma**: son sayfada ileri oku ✕ olur ("Sunumu kapat"), geldiği sayfaya, yoksa oturum sayfasına döner. Hızlı ikinci basışla kapanmasın diye ilk 0,8 saniye tıklama sayılmaz; klavye ve sunum kumandası kapatmaz.
+- **Öğrenci köşesi** (`yalniz-ogr`): Dijital Dünya ve Tasarım'da öğretmenin oturum sayfasında görünmez, öğrencide durur: öğrenci adım sayfasına oradan girer. Robotik derslerinde öğretmende de durur: örnek dosyalar oradadır.
+- **Ana sayfa düğmesi** (`a.pnc-ev`, `daPencere`): üst çubukta her sayfada durur; 640 px altında alt çubukta zaten vardır.
+- **Arama** (`js/ara.js`, yalnız öğretmen ve yönetici): `index.html`in başında. Menüdeki sayfaları ve konuların başlık, tanım, terim, görev ve tartışma metnini arar; konu listesi öğretmenin kurumunun dersleriyle sınırlıdır. Büyük küçük harf, şapka ve Türkçe harf farkı gözetmez, bütün kelimeler geçmelidir, başlıkta geçen öne gelir. `arama.json` ilk yazışta iner. Öğrenci adı, not ve mesaj aranmaz; öğretmen notları dosyaya girmez.
+- **Deneme**: `scripts/hoca-talepleri-ekran.js` (her PR'da), `scripts/ara.js`. **Denenmedi**: gerçek akıllı tahta, gerçek sınıf, gerçek Kahoot oturumu.
+
 ## 7. Test yöntemi
 
 Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar). Deneme tarayıcısı canlı veritabanına da canlı anlık yayına da bağlanmaz (`c.route` WebSocket'i tutmaz; tarayıcı canlı sunucunun adını hiç çözmez); gerçek yayın yalnız `REALTIME=1` ile denenir.
@@ -3681,6 +3696,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
+- **Ders tek sunumdan (6.94)**: canlıya alınması Fettah'ın sözünü bekler. Kalan: gerçek sınıfta ve akıllı tahtada bakmak.
 - **Kurada yalnız derste olanlar (98, 6.4.1)**: canlıda (2027-01-02); SQL 98 `execute_sql` ile uygulandı, işlev gövdeleri yereldekiyle aynı (md5), satır sayıları değişmedi. Kalan: gerçek sınıfta bakmak.
 - **İşlem ve Algoritma Oturum 13 (97, 6.88)**: canlıda (2026-12-31, "bittiği gibi canlıya al"); SQL 97 `execute_sql` ile uygulandı. Kalan: gerçek sınıfta ve akıllı tahtada bakmak; veli metnine çalışma kâğıtlarını eklemek; Oturum 14, 15, 16 da canlıda; istenirse 1-12 ve 17-32'ye de aynısı.
 - **KVKK uyumu (94, 95, 96; 6.74, 6.77, 6.87)**: 94, 95, 96, kurye ve site canlıda (2026-12-31). SQL `execute_sql` ile uygulandı, `schema_migrations`'a yazılmadı. Kalan: silme modülünü açmak ayrıca onay ister.
@@ -3788,6 +3804,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2027-01-02** · Ders tek sunumdan yürür: araç, tartışma, ek etkinlik, adım sayfası, konu kontrolü ve Kahoot sunumun içinde; sonda ✕; Derslerim'de konu adı oturumu açar, alttaki çerçeve kalktı; üst çubukta ana sayfa düğmesi, ana sayfada arama (bir öğretmenin istekleri; 6.94, 6.11, `kaynak/build.py`, `js/site.js`, `js/ara.js`, `js/plan.js`). SQL yok.
 - **2027-01-02** · Site sunucunun gücüne kendisi uyar: yoğunken seyrek sorar, hata yerine sırada bekletir, sunucu hızlanınca ya da paket yükselince kendiliğinden hızlanır; sesli arama ayrıca yoklanmaz (Fettah'ın isteği; 6.93, `js/site.js`, `js/canli.js`, `js/ses.js`, `js/ogrenci.js`, `supabase/109_arama_haberi.sql`). Canlıda (Fettah'ın sözüyle).
 - **2027-01-02** · Sınıf listesi ve Giriş düğmesinde yalnız ilk tıklama sayılır; sayfanın küçük soruları tek istekte toplanır, meşgul sunucuda oturum silinmez, kurum listesi kaybolmaz (Fettah'ın isteği; 6.92, `js/site.js`, `js/ogrenci.js`, `supabase/108_toplu_istek.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Giriş, sayaç ve izin işlevleri hafifledi: aynı cevap, daha az işlemci (Fettah: "aynı anda 1000 kişi giriş yapacak"; 6.91, `supabase/107_hizli_islevler.sql`). Site dosyası değişmedi. Canlıda (Fettah'ın onayıyla).

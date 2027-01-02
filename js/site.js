@@ -90,16 +90,31 @@ function daSigdir() {
 function initBoard() {
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   if (!slides.length) return;
-  var i = 0, cnt = document.getElementById('cnt');
+  var i = 0, cnt = document.getElementById('cnt'), ilerle = (document.getElementById('enext') || {}).innerHTML, sonaGeldi = 0;
+  function sonda() { return i === slides.length - 1; }
+  /* Son sayfada ileri oku ✕ olur: sunumu kapatır (6.94). Oka hızlı hızlı basan kişi son sayfada yanlışlıkla kapatmasın diye ilk 0,8 saniye saymaz. */
+  function kapat() {
+    if (Date.now() - sonaGeldi < 800) return;
+    var bx = document.querySelector('.bbar .bx'), g = '';
+    try { var r = new URL(document.referrer); if (r.origin === location.origin && !/\/(giris|tahta-[^\/]*|ogrenci-[^\/]*)\.html$/.test(r.pathname)) g = r.href; } catch (e) {}
+    if (!g && !bx) return;
+    location.href = g || bx.href;
+  }
   function show(n) {
+    var once = i;
     i = Math.max(0, Math.min(slides.length - 1, n));
+    if (sonda() && once !== i) sonaGeldi = Date.now();
     slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
     if (cnt) cnt.textContent = (i + 1) + ' / ' + slides.length;
     var pb = document.getElementById('pbar');
     if (pb) pb.style.width = ((i + 1) / slides.length * 100) + '%';
     var ep = document.getElementById('eprev'), en = document.getElementById('enext');
     if (ep) ep.disabled = (i === 0);
-    if (en) en.disabled = (i === slides.length - 1);
+    if (en && en.classList.contains('bitir') !== sonda()) {
+      en.classList.toggle('bitir', sonda());
+      en.innerHTML = sonda() ? '<svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>' : ilerle;
+      en.setAttribute('aria-label', sonda() ? 'Sunumu kapat' : 'Sonraki sayfa'); en.title = sonda() ? 'Sunumu kapat' : '';
+    }
     var v = slides[i].querySelector('video');
     slides.forEach(function (s) {
       var vv = s.querySelector('video');
@@ -114,7 +129,7 @@ function initBoard() {
   function bind(id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; }
   bind('next', function () { show(i + 1); });
   bind('prev', function () { show(i - 1); });
-  bind('enext', function () { show(i + 1); });
+  bind('enext', function () { if (sonda()) kapat(); else show(i + 1); });
   bind('eprev', function () { show(i - 1); });
   document.getElementById('fs').onclick = function () {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -123,7 +138,7 @@ function initBoard() {
   document.getElementById('pr').onclick = function () { window.print(); };
 
   document.addEventListener('keydown', function (e) {
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector('.tpen:not([hidden])')) return;
     if (e.key === 'Escape') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
@@ -142,6 +157,40 @@ function initBoard() {
     if (document.body.classList.contains('drawing')) return;
     show(e.clientX > window.innerWidth / 2 ? i + 1 : i - 1);
   });
+  document.querySelector('.stage').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-pen]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault(); daTahtaPen(a.dataset.pen, a.getAttribute('href'), a.hasAttribute('data-kalsin'), a);
+  });
+}
+
+/* ---------- tahtanın üstünde açılan sayfa (6.94) ----------
+   Kura kutusu gibi sunumun üstünde durur: ders aracı, ek etkinlik, öğrencinin adım adım sayfası, konu kontrolü. Sayfa menüsüz
+   açılır (pencere=1, daGomme). kalsin: kapatınca sayfa silinmez, aynı düğme kaldığı yerden açar (Hikâye Makinesi'ndeki hikâye
+   sayfa kapanınca kaybolurdu). Adres geçmişine dokunmaz; ✕, Esc ve kutunun dışına basmak kapatır. */
+var DA_PENLER = {};
+function daTahtaPen(ad, adres, kalsin, dugme) {
+  var k = DA_PENLER[adres], u = adres.split('#'), tam = u[0] + (u[0].indexOf('?') < 0 ? '?' : '&') + 'pencere=1' + (u[1] ? '#' + u[1] : '');
+  if (!k) {
+    k = document.createElement('div'); k.className = 'tpen';
+    k.innerHTML = '<div class="tpen-ic" role="dialog" aria-modal="true" aria-label="' + daHx(ad) + '"><div class="tpen-ust"><b>' + daHx(ad) + '</b><a class="tpen-yeni" target="_blank" rel="noopener" href="' + daHx(adres) + '">Yeni sekmede aç</a>' +
+      '<button type="button" class="tpen-x" aria-label="Kapat">✕</button></div><iframe title="' + daHx(ad) + '" allow="autoplay; fullscreen; camera; microphone; clipboard-write"></iframe></div>';
+    k.kapat = function () {
+      var f = k.querySelector('iframe');
+      document.removeEventListener('keydown', k.tus, true);
+      if (kalsin) { k.hidden = true; try { f.contentDocument.querySelectorAll('audio,video').forEach(function (m) { m.pause(); }); } catch (e) {} }
+      else { k.remove(); delete DA_PENLER[adres]; }
+      if (k.dugme && document.contains(k.dugme)) k.dugme.focus({ preventScroll: true });
+    };
+    k.tus = function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); k.kapat(); } };
+    k.addEventListener('click', function (e) { if (e.target === k || e.target.closest('.tpen-x')) k.kapat(); });
+    k.querySelector('iframe').addEventListener('load', function () { try { this.contentWindow.document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !e.defaultPrevented) k.kapat(); }); } catch (e) {} });
+    k.querySelector('iframe').src = tam;
+    document.body.appendChild(k); DA_PENLER[adres] = k;
+  }
+  k.hidden = false; k.dugme = dugme;
+  document.addEventListener('keydown', k.tus, true);
+  k.querySelector('.tpen-x').focus();
 }
 
 /* ---------- ogretmen bolumu ---------- */
@@ -684,6 +733,7 @@ function paintStudentBar() {
    Menüdeki düğmeler sayfadan sayfaya değişmez; sayfaya özel düğmeler üstte ya da sağda durur.
    Kimlik: öğretmen (Supabase oturumu), öğrenci (da_ogr_token) ya da ziyaretçi. */
 var DA_IKON = {
+  ara: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21',
   ev: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
   klasor: 'M3 6h6l2 2h10v11H3z',
   etkinlik: 'M12 3.500l2.600 5.300 5.900.800-4.300 4.100 1 5.800L12 16.700l-5.200 2.800 1-5.800L3.500 9.600l5.900-.800z',
@@ -970,6 +1020,10 @@ function daPencere(kim) {
   var p = top.querySelector('.pnc-ik');
   if (!p) { p = document.createElement('span'); p.className = 'pnc-ik'; p.setAttribute('aria-hidden', 'true'); top.insertBefore(p, cr || top.querySelector('.tctl')); }
   p.innerHTML = daIkon(o ? o.ik : DA_SAYFA_IK[sayfa] || 'ders'); p.style.background = DA_RENK[g ? g.ad : ''] || '#0b4f8c';
+  /* Ana sayfa düğmesi her sayfada aynı yerde (6.94); ana sayfanın kendi simgesi zaten evdir */
+  if (sayfa !== 'index' && !top.querySelector('.pnc-ev')) {
+    var ev = document.createElement('a'); ev.className = 'pnc-ev'; ev.href = daKok() + 'index.html'; ev.title = 'Ana sayfa'; ev.setAttribute('aria-label', 'Ana sayfa'); ev.innerHTML = daIkon('ev'); top.insertBefore(ev, p);
+  }
   if (!cr) { cr = document.createElement('nav'); cr.className = 'crumbs'; cr.innerHTML = '<span></span>'; p.after(cr); cr.firstChild.textContent = 'Ana sayfa'; }
   /* Sayfanın adı menüdeki adıyla aynı yazılır; alt sayfalar (oturum, taslak hafta) kendi adını korur */
   var son = cr.lastElementChild;
@@ -1002,11 +1056,17 @@ function daMasaustu(kim, ozet) {
   hero.hidden = true; document.body.classList.add('masa-var'); document.body.classList.toggle('masa-ogr', kim === 'ogrenci' || (kim === 'yerel' && daYerel().rol === 'ogrenci'));
   var ad = kim === 'yerel' ? daYerel().ad : kim === 'ogrenci' ? (ozet && ozet.ad) || '' : (DA.gercek && DA.gercek.ad_soyad) || '';
   var gun = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  m.innerHTML = '<div class="masa-ust"><h1>Merhaba' + (ad ? ', ' + daHx(ad) : '') + '</h1><span>' + gun + '</span></div><div class="masa-gruplar' + (l.length === 4 ? ' dort' : '') + '">' + l.map(function (g) {
+  /* Menü her yenilendiğinde burası da yeniden çizilir; arama kutusu (js/ara.js) yerinde kalır, yazılan silinmez */
+  if (!m.firstChild) m.innerHTML = '<div class="masa-ust"></div><div class="masa-ara" hidden></div><div class="masa-gruplar"></div>';
+  m.children[0].innerHTML = '<h1>Merhaba' + (ad ? ', ' + daHx(ad) : '') + '</h1><span>' + gun + '</span>';
+  m.children[1].hidden = kim !== 'ogretmen';
+  m.children[2].className = 'masa-gruplar' + (l.length === 4 ? ' dort' : '');
+  m.children[2].innerHTML = l.map(function (g) {
     return '<div class="masa-g"><h2>' + daHx(g.ad || 'Başlangıç') + '</h2><div class="masa-i">' + g.liste.map(function (x) {
       return '<a href="' + daKok() + x.href + '"><i style="background:' + (DA_RENK[g.ad] || '#0b4f8c') + '">' + daIkon(x.ik) + '</i><span>' + daHx(x.ad) + '</span>' + daSayYeri(x) + '</a>';
     }).join('') + '</div></div>';
-  }).join('') + '</div>';
+  }).join('');
+  if (kim === 'ogretmen' && window.daAraKur) daAraKur(m.children[1]);
 }
 function kokYan() { return daKok(); }
 /* Menüyü aç/kapat (bilgisayarda menünün kenarındaki çıkıntı, telefonda ⋮): her sayfa menü kapalı başlar, seçim saklanmaz (2026-12-24). Geniş ekranda (901 px ve üstü)
@@ -1776,7 +1836,14 @@ function initTeacherBar() {
   if (daIzle()) { document.body.classList.add('izle'); daCanliDosya().catch(function () {}); }
   else { daOgrSureKur(); if (!daGomme()) setTimeout(daTanimaSor, 600); }
   daTemaKur();
-  if (daGomme()) document.body.classList.add('gomme');
+  if (daGomme()) {
+    document.body.classList.add('gomme');
+    /* Pencerenin içinden geçilen site sayfası da menüsüz açılsın (6.94) */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.origin !== location.origin || !/\.html$/.test(a.pathname) || a.pathname === location.pathname && a.hash) return;
+      if (!/[?&]pencere=1(&|$)/.test(a.search)) a.search += (a.search ? '&' : '?') + 'pencere=1';
+    }, true);
+  }
   else { daCanliYukle(); daDersZiliYukle(); }
   daDersKilidi();
   daYanCiz();
@@ -2260,6 +2327,8 @@ function initLinks() {
       });
       bar.innerHTML = out;
     }
+    /* Son sayfadaki Kahoot kartı (6.94): öğretmen kendi bağlantısını kaydettiyse o açılır, adımı kapattıysa kart durmaz */
+    document.querySelectorAll('.slide a[data-kahoot]').forEach(function (a) { if (L.kahoot) a.href = encodeURI(L.kahoot); if (hiddenSteps(sk).indexOf('kahoot') >= 0) a.remove(); });
     var sb = document.querySelector('.slinks');
     if (sb) {
       var o2 = '';
@@ -2873,6 +2942,7 @@ function initTools() {
     b.onclick = function () { b.blur(); kuraSor(); }; // odak düğmede kalırsa boşluk tuşu sayfayı çevirmek yerine ona da basar
     p.appendChild(document.createTextNode(' ')); p.appendChild(b); soruDug.push(b);
   });
+  stage.querySelectorAll('.slide a[data-kahoot]').forEach(function (a) { soruDug.push(a); }); // Kahoot kartı da yalnız öğretmende (6.94)
   /* Kutu nereden kapanırsa kapansın (✕, dışına basma, Esc, oturumun kapanması) öğrencide de kapanır */
   new MutationObserver(function () { tahtaDe('kura'); if (!kp.hidden) kTaze(); }).observe(kp, { attributes: true, attributeFilter: ['hidden'] });
   kin.onchange = function () {

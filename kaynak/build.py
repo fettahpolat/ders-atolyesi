@@ -266,7 +266,7 @@ def build_index():
                            "tanitim": c.get("intro", ""), "renk": c["accent"], "acik": c["accent_soft"],
                            "oturum": sum(len(s) for _, s in c["modules"])})
     tn_json = json.dumps(tn_dersler, ensure_ascii=False).replace("</", "<\\/")
-    return page("Ana sayfa", body, script=f"<script>window.DA_TANITIM_DERSLER={tn_json};</script><script src=\"js/tanitim.js\"></script><script>daMufredatKapisi('ana');daTanitimAnasayfa();</script>", extra_head=search_meta(
+    return page("Ana sayfa", body, script=f"<script>window.DA_TANITIM_DERSLER={tn_json};</script><script src=\"js/tanitim.js\"></script><script src=\"js/ara.js\"></script><script>daMufredatKapisi('ana');daTanitimAnasayfa();</script>", extra_head=search_meta(
         "Haftalık ders oturumlarının toplandığı okul ve bilgi evi sitesi: akıllı tahta sunumları, sınıf defteri "
         "metinleri, Scratch 3.0 kod blokları, Arduino kodları ve öğrenci görevleri."))
 
@@ -405,6 +405,28 @@ def slide_html(s):
 </div>"""
     if s["kind"] == "robotkod":
         return mbt.slayt_html(s)
+    if s["kind"] == "tartisma":
+        so = "".join(f"<li>{esc(q)}</li>" for q in s["sorular"])
+        return f"""<div class="sl sl-tartis">
+  <span class="kno">Birlikte konuşalım</span>
+  <h2>Tartışma soruları</h2>
+  <ul class="ex">{so}</ul>
+  <p class="note">Kura çek, çıkan kişi önce kendi düşüncesini söylesin.</p>
+</div>"""
+    if s["kind"] == "ek":
+        return f"""<div class="sl sl-ek">
+  <span class="kno">Ek etkinlik · {s['sure']} dakika</span>
+  <h2>{esc(s['ad'])}</h2>
+  <p class="lead">{esc(s['amac'])}</p>
+  <p class="note">Gerekenler: {esc(s['mlz'])}. Zaman kalırsa, Kahoot yerine ya da erken bitirenlerle yapılır.</p>
+  <p class="penler"><a class="pendug" data-pen="{esc(s['ad'])}" href="{s['adres']}">Etkinliği aç</a></p>
+</div>"""
+    if s["kind"] == "son":
+        return f"""<div class="sl sl-son">
+  <span class="kno">Dersi pekiştir</span>
+  <h2>Sıra sende</h2>
+  <div class="penkart">{s['kartlar']}</div>
+</div>"""
     if s["kind"] == "gunluk":
         return f"""<div class="sl sl-gunluk">
   <span class="kno">{esc(s.get("ad", "Tasarım Günlüğü"))}</span>
@@ -690,15 +712,78 @@ def render_arduino(code, cid="ardcode", ad="Arduino C++ · Tinkercad Circuits"):
   <pre class="ard-pre" id="{esc(cid)}">{esc(code.strip())}</pre>
 </div>"""
 
+# Öğrenci köşesindeki her şeyi tahtada bulunan dersler: köşe öğretmende gizlenir (6.94). Robotik ve mBot köşesinde örnek dosya da var, orada kalır.
+KOSESI_TAHTADA = ("dijital", "tasarim")
+
+def arac_adi(d):
+    """Görev slaytında aranacak kısa araç adı: 'Atölyeyi aç: Dosya Doktoru' -> 'Dosya Doktoru'"""
+    m = re.match(r"Atölyeyi aç: (.+)$", d.get("tool_open") or "")
+    return m.group(1) if m else d.get("tool_name") or re.split(r" \(| ve |,", d.get("tool") or "")[0]
+
+def arac_slaytlari(d):
+    """Aracın kullanıldığı görev slaytlarının sırası. Slaytta adı geçmiyorsa bütün görevlerde durur."""
+    gorev = [i for i, s in enumerate(d["slides"]) if s["kind"] == "gorev"]
+    ad = arac_adi(d).split(" ")[0].lower()
+    gecen = [i for i in gorev for s in [d["slides"][i]] if ad in " ".join([s["title"], *s["steps"], s.get("note") or ""]).lower()]
+    return gecen or gorev
+
+def pen_dugme(metin, adres, ana=True, ad=None):
+    """Tahtadan açılan sayfa: bu sitedeki araç tahtanın üstünde pencerede, başka site yeni sekmede açılır (çoğu site çerçevede açılmaz)."""
+    sinif = "pendug" if ana else "pendug iki"
+    if adres.startswith("http"):
+        return f'<a class="{sinif}" href="{esc(adres)}" target="_blank" rel="noopener">{esc(metin)}</a>'
+    return f'<a class="{sinif}" data-pen="{esc(ad or metin)}" data-kalsin href="{esc(adres)}">{esc(metin)}</a>'
+
+def arac_dugmeleri(d):
+    if d["course"] not in KOSESI_TAHTADA or not d.get("tool_url"):
+        return ""
+    short = re.sub(r"\s*\(.*?\)", "", d.get("tool") or "Araç").strip()
+    l = [pen_dugme(d.get("tool_open") or f"{short}'i aç", d["tool_url"], ad=arac_adi(d))]
+    l += [pen_dugme(t, h, False) for t, h in d.get("student_links", []) if not h.endswith((".sb3", ".sb2"))]
+    return f'<p class="penler">{" ".join(l)}</p>'
+
+def tahta_slaytlari(skey):
+    """Tahtada gösterilen sayfalar: dersin slaytları, kapanıştan önce tartışma ve ek etkinlik, en sonda pekiştirme (6.94).
+    d["slides"] değişmez: katalog ve ders akışı onu okur."""
+    d = SESSIONS[skey]
+    sl = list(d["slides"])
+    ara = []
+    if d.get("discussion"):
+        ara.append({"kind": "tartisma", "sorular": d["discussion"]})
+    e = okl.EK.get(skey)
+    if e:
+        ara.append({"kind": "ek", "ad": e["ad"], "amac": e["amac"], "sure": e["sure"], "mlz": e["mlz"], "adres": f"ek-{skey}.html"})
+    yer = len(sl) - 1 if sl[-1]["kind"] == "gunluk" else len(sl)
+    sl[yer:yer] = ara
+    k = []
+    def kart(ad, alt, adres, ek):
+        k.append(f'<a class="penk" {ek} href="{esc(adres)}"><b>{esc(ad)}</b><span>{esc(alt)}</span></a>')
+    if skey in STUDENT:
+        kart("Adım adım öğrenci sayfası", "Konuyu kendi hızında bir daha yap", f"ogrenci-{skey}.html", 'data-pen="Adım adım öğrenci sayfası"')
+    if skey in ANLAMA:
+        kart("Konuyu anladın mı?", "Her kısım için “Anladım” ya da “Anlamadım” de", anlama_url(skey), 'data-pen="Konuyu anladın mı?"')
+    if d["kahoot"].get("url"):
+        kart("Kahoot'u başlat", f"{d['kahoot']['count']} soru, yeni sekmede açılır", d["kahoot"]["url"], 'data-kahoot target="_blank" rel="noopener" hidden')
+    if k:
+        sl.append({"kind": "son", "kartlar": "".join(k)})
+    return sl
+
 def build_board(skey):
     d = SESSIONS[skey]
     c = COURSES[d["course"]]
     for s in d["slides"]:
         if s["kind"] == "video" and d.get("video"):
             s["_src"] = d["video"]
-    slides = "".join(f'<section class="slide" data-i="{i}">{slide_html(s)}</section>'
-                     for i, s in enumerate(d["slides"]))
-    n = len(d["slides"])
+    liste, arac = tahta_slaytlari(skey), arac_dugmeleri(d)
+    aracli = set(arac_slaytlari(d)) if arac else set()
+    def icerik(i, s):
+        h = slide_html(s)
+        if i in aracli:  # görev slaytı kapanıştan öncedir: sırası d["slides"] ile aynı
+            h = h[:h.rindex("</div>")] + arac + "\n</div>"
+        return h
+    slides = "".join(f'<section class="slide" data-i="{i}">{icerik(i, s)}</section>'
+                     for i, s in enumerate(liste))
+    n = len(liste)
     body = f"""<div class="board" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <div class="bbar">
     <a class="bx" href="{d['course']}-{d['no']}.html">&larr; Oturum sayfası</a>
@@ -824,7 +909,8 @@ def student_corner(skey, d):
         + (' target="_blank" rel="noopener"' if ext else "")
         + f">{esc(t)}</a>"
         for i, (t, h, ext, dl) in enumerate(links))
-    return f"""<section class="panel spanel">
+    # Öğretmende gizli: hepsi tahta sunumunun içinde (6.94). Öğrencide durur, adım adım sayfasına buradan girer.
+    return f"""<section class="panel spanel{' yalniz-ogr' if d['course'] in KOSESI_TAHTADA else ''}">
     <h3>Öğrenci köşesi</h3>
     <div class="sbtns">{btns}</div>
     <p class="note">Takılırsan parmak kaldır. Gerçek adını hiçbir siteye yazma.</p>
@@ -1416,6 +1502,16 @@ def anlama_panel(skey):
 
   """
 
+def build_arama_json():
+    """Ana sayfadaki arama (js/ara.js, 6.94): [konu kodu, başlık, [konunun içinde geçenler]]. Sınav cevabı ve öğretmen notu girmez."""
+    out = []
+    for skey, d in SESSIONS.items():
+        ic = [slide_label(s) for s in tahta_slaytlari(skey) if s["kind"] not in ("son", "kontrol", "gunluk", "tartisma")]
+        ic += [s["definition"] for s in d["slides"] if s["kind"] == "kavram"]
+        ic += [d["aim"]] + ([f"Araç: {d['tool']}"] if d.get("tool") else []) + list(d.get("discussion") or [])
+        out.append([skey, d["title"], ic])
+    return json.dumps({"dersler": {k: c["title"] for k, c in COURSES.items()}, "konular": out}, ensure_ascii=False, separators=(",", ":"))
+
 def build_anlama_json():
     out = {}
     for skey, parcalar in ANLAMA.items():
@@ -1430,7 +1526,7 @@ def build_session(skey):
     c = COURSES[d["course"]]
     sl = "".join(
         f'<li><span class="sn">{i+1}</span>{esc(slide_label(s))}</li>'
-        for i, s in enumerate(d["slides"]))
+        for i, s in enumerate(tahta_slaytlari(skey)))
     body = f"""{header(0, [(c['title'], d['course'] + '.html'), (f"Oturum {d['no']}", None)])}
 <main class="wrap" style="--ac:{c['accent']};--acs:{c['accent_soft']}">
   <section class="shead">
@@ -1501,6 +1597,9 @@ def slide_label(s):
     if k == "video": return "Video: " + s["title"]
     if k == "kontrol": return "Kontrol listesi"
     if k == "gunluk": return s.get("ad", "Tasarım günlüğü")
+    if k == "tartisma": return "Tartışma soruları"
+    if k == "ek": return "Ek etkinlik: " + s["ad"]
+    if k == "son": return "Sıra sende: adım adım sayfa, konu kontrolü" + (", Kahoot" if "data-kahoot" in s["kartlar"] else "")
     return k
 
 # ------------------------------------------------------------------ OGRENCI ADIM ADIM
@@ -3254,6 +3353,7 @@ def main():
     files["supabase/02_katalog.sql"] = build_katalog_sql()
     files["katalog.json"] = build_katalog_json()
     files["anlama.json"] = build_anlama_json()
+    files["arama.json"] = build_arama_json()
     # tarayici onbellegi eski dosyayi vermesin: css/js adreslerine surum ekle
     kok = os.path.dirname(os.path.abspath(__file__)) + "/.."
     def surum(yol):
@@ -3267,7 +3367,7 @@ def main():
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["js/konu-is.js", "js/sube-is.js", "js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "js/tanima.js", "js/uygunluk.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sertifika.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "js/etkinlik-ciz.js", "js/kagit-portfolyo.js", "css/kagit-portfolyo.css", "js/sunum-ders.js", "css/sunum-ders.css", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["js/ara.js", "js/konu-is.js", "js/sube-is.js", "js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "js/tanima.js", "js/uygunluk.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sertifika.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "js/etkinlik-ciz.js", "js/kagit-portfolyo.js", "css/kagit-portfolyo.css", "js/sunum-ders.js", "css/sunum-ders.css", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
     def oku(yol):
         with open(os.path.join(kok, yol), encoding="utf-8") as f: return f.read()
     ortak = [oku(y) for y in KOYU_CSS]
