@@ -447,7 +447,7 @@ function initMufredat() {
       '<div class="mf-dug">' + (duz ? (d.aktif ? '' : d.arsiv ? '<button type="button" class="btn primary" data-y="arsiv-cik">Arşivden çıkar</button>' : '<button type="button" class="btn primary" data-y="yayinla"' + (H.length ? '' : ' disabled title="Önce konu ekle"') + '>Yayına al</button>') +
         ' <button type="button" class="btn" data-y="bilgi">Ders bilgisi</button>' : '') + ' <a class="btn" href="' + daSayfa(d.kod) + '">Ders sayfası</a></div></div>' +
       '<ol class="mf-adim">' + adim(1, 'Ders', true, 'oluşturuldu') + adim(2, 'Konular', H.length > 0, H.length + ' konu') + adim(3, 'Yayın', d.aktif, d.aktif ? 'yayında' : 'taslak') + adim(4, 'Öğretmen', ogt > 0, ogt ? ogt + ' öğretmen' : 'aşağıdan seç') +
-        adim(5, 'Şube', M.sube_sayisi > 0, M.sube_sayisi ? M.sube_sayisi + ' şube' : 'öğretmen Derslerim\'den alır') + '</ol></section>';
+        adim(5, 'Şube', M.sube_sayisi > 0, M.sube_sayisi ? M.sube_sayisi + ' şube' : 'öğretmen Şube ayarları sayfasından alır') + '</ol></section>';
     if (S.bform) h += yBilgiForm(d);
     if (S.form) h += yKonuForm();
     if (S.toplu) h += yTopluForm();
@@ -456,7 +456,7 @@ function initMufredat() {
     h += '<section class="pkart"><h2>Dersi verecek öğretmenler</h2>' + (!d.aktif ? '<p class="note">Ders yayına alınınca buradan öğretmenlere verebilirsin.</p>' : !M.ogretmen_atar || !duz ? '<p class="note">Öğretmene ders vermek için ders onaylama yetkisi gerekir.</p>'
       : !M.ogretmenler.length ? '<p class="pbos">Bu zümrede şube yürütebilen aktif öğretmen yok.</p>' : '<form data-mf-form="y-ogt"><div class="mf-ogtler">' + M.ogretmenler.map(function (o) {
         return '<label class="mf-onay"><input type="checkbox" name="o" value="' + o.id + '"' + (o.verir || o.sube ? ' checked' : '') + (o.sube ? ' disabled' : '') + '> ' + hx(o.ad) + (o.sube ? ' <small class="note">(' + o.sube + ' şubesi var)</small>' : '') + '</label>'; }).join('') +
-        '</div><p class="note">Seçilen öğretmen bu dersi Derslerim\'de görür ve boş bir şubeyi bu dersle alabilir. Yeni şube <a href="subeler.html">Şubeler</a> sayfasından açılır.</p><button type="submit" class="btn primary">Öğretmenleri kaydet</button></form>') + '</section>';
+        '</div><p class="note">Seçilen öğretmen bu dersle boş bir şubeyi Şube ayarları sayfasından alabilir. Yeni şube <a href="subeler.html">Şubeler</a> sayfasından açılır.</p><button type="submit" class="btn primary">Öğretmenleri kaydet</button></form>') + '</section>';
     if (duz) h += '<section class="pkart"><h2>Dersi kaldır</h2><p class="note">' + (M.sube_sayisi ? 'Bu dersin şubesi var; silinemez. Arşive alırsan yeni şubelere kapanır, kayıtlar kalır.' : 'Şubesi ve kaydı olmayan ders silinebilir.') + '</p><div class="ad-duzen">' +
       (d.aktif ? '<button type="button" class="btn" data-y="arsivle">Arşive al</button>' + (M.sube_sayisi ? '' : '<button type="button" class="btn" data-y="taslak">Taslağa al</button>') : '') +
       (M.sube_sayisi ? '' : '<button type="button" class="btn mf-tehlike" data-y="ders-sil">Dersi sil</button>') + '</div></section>';

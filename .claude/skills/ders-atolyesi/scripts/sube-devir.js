@@ -46,18 +46,18 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
 
     // Öğretmen ekranı
     const sayfa=async(n,u,ekran,rol)=>{const p=await ac(0,n,ekran);if(rol)await p.addInitScript(k=>{if(origin!=='null')localStorage.setItem('da_rol',JSON.stringify({kisi:k,kod:'zumre',ad:'Zümre başkanı'}))},n);p.on('pageerror',e=>err.push(e.message));p.soru='';p.on('dialog',d=>{p.soru=d.message();d.accept().catch(()=>{})});await git(p,u,2800);return p};
-    const o=await sayfa(K+'03','dersplan.html#dp-devir'),z=await sayfa(K+'08','panel.html?bolum=onaylar.sube-istekleri#zumre',undefined,1);
+    const o=await sayfa(K+'03','sinif.html?sekme=devir'),z=await sayfa(K+'08','panel.html?bolum=onaylar.sube-istekleri#zumre',undefined,1);
     let y=await o.locator('#dp-devir').innerText();T('devir kutusunda şubeler ve kayıt sayısı',/Deneme 1/.test(y)&&/Deneme 9/.test(y)&&/3 öğrenci, 1 ders kaydı/.test(y),y);
     T('listede yeni öğretmen var, başka zümreden kişi yok',await o.locator('#dev-kisi option',{hasText:'Yeni Örnek'}).count()===1&&await o.locator('#dev-kisi option',{hasText:'Uzak Örnek'}).count()===0);
-    await o.click('[data-dp=devir]');T('şube seçilmeden gitmez',/işaretle/.test(await o.locator('#dp-devir-durum').innerText()));
-    await o.check(`[name=dev-sube][value="${S}"]`);await o.click('[data-dp=devir]');T('öğretmen seçilmeden gitmez',/öğretmeni seç/.test(await o.locator('#dp-devir-durum').innerText()));
+    await o.click('[data-dp=devir]');T('şube seçilmeden gitmez',/işaretle/.test(await o.locator('#dp-durum').innerText()));
+    await o.check(`[name=dev-sube][value="${S}"]`);await o.click('[data-dp=devir]');T('öğretmen seçilmeden gitmez',/öğretmeni seç/.test(await o.locator('#dp-durum').innerText()));
     await o.selectOption('#dev-kisi',{label:'Yeni Örnek'});await o.fill('#dev-not','3. haftada <b>kaldık');await foto(o,'sd-ogretmen');await o.click('[data-dp=devir]');await t(o,2000);
-    T('göndermeden önce sorar',/zümre başkanı onaylayana kadar/i.test(o.soru)&&/3 öğrenci/.test(o.soru),o.soru);y=await m(o,'#dp',9000);T('bekliyor yazar',/Devir onayı bekliyor/.test(await o.locator('main').innerText()));
+    T('göndermeden önce sorar',/zümre başkanı onaylayana kadar/i.test(o.soru)&&/3 öğrenci/.test(o.soru),o.soru);T('bekliyor yazar',/Devir onayı bekliyor/.test(await o.locator('main').innerText()));
     T('isteklerimde yeni öğretmenin adı',/Deneme 1 → Yeni Örnek/.test(await o.locator('#dp-istek').innerText()));T('masaüstünde taşmaz',await tas(o)<=0);
 
     // Zümre başkanı
     await z.reload();await t(z,2800);let r=z.locator('tr',{hasText:'Şube devri'});y=await r.innerText();T('başkana düşer, not ve sayılar görünür',/Deneme 1 → Yeni Örnek/.test(y)&&/3 öğrenci/.test(y)&&/<b>kaldık/.test(y)&&/kuruma da eklenir/.test(y),y);await foto(z,'sd-baskan');
-    await z.evaluate(()=>{window.prompt=()=>'Şube birleşecek'});await r.locator('[data-onay="0"]').click();await t(z,1800);await o.reload();await t(o,2600);T('ret nedeni öğretmene ulaşır, şube kalır',/Şube birleşecek/.test(await o.locator('#dp-istek').innerText())&&await o.locator('.dp-sk',{hasText:'Deneme 1'}).count()===1);
+    await z.evaluate(()=>{window.prompt=()=>'Şube birleşecek'});await r.locator('[data-onay="0"]').click();await t(z,1800);await o.reload();await t(o,2600);T('ret nedeni öğretmene ulaşır, şube kalır',/Şube birleşecek/.test(await o.locator('#dp-istek').innerText())&&await o.locator('#sube-sec option',{hasText:'Deneme 1'}).count()===1);
     await q(kim('03')+iste([S],Y,'Tekrar'));await z.reload();await t(z,2800);await z.locator('tr',{hasText:'Şube devri'}).locator('[data-onay="1"]').click();await t(z,2200);T('onaydan önce sorar',/olduğu gibi geçer/.test(z.soru),z.soru);
 
     // Olduğu gibi geçti mi
@@ -81,7 +81,7 @@ module.exports=async({ac,git,t,m,tas,foto,sql})=>{
     // Karar verecek kişi kendi şubesini devrederse beklemez
     await q(`set session_replication_role=replica; update subeler set ogretmen_id='${K}08' where id='${K}a9'`);T('zümre başkanının kendi devri hemen işlenir',/onaylandi/.test(await q(kim('08')+iste([K+'a9'],K+'03')))&&await q(`select ogretmen_id from subeler where id='${K}a9'`)===K+'03');
     // 88 canlı değilse kutu çıkmaz
-    await q('alter function sube_isteklerim() rename to x_isteklerim');try{await o.reload();await t(o,2600);T('SQL yokken sayfa çalışır',await o.locator('#dp-devir').count()===0&&/Deneme 9/.test(await o.locator('main').innerText()))}finally{await q('alter function x_isteklerim() rename to sube_isteklerim')}
+    await q('alter function sube_isteklerim() rename to x_isteklerim');try{await git(o,'sinif.html?sekme=devir',3000);T('SQL yokken sayfa çalışır',await o.locator('#dp-devir').count()===0&&/şu an kullanılamıyor/.test(await o.locator('main').innerText()))}finally{await q('alter function x_isteklerim() rename to sube_isteklerim')}
     T('sayfa hatası yok',!err.length,err.join(' | '));
   }catch(e){T('yarım kaldı',false,e.stack)}finally{await temizle()}
   console.log(kotu?kotu+' KALDI':'HEPSİ TAMAM');if(kotu)process.exitCode=1;

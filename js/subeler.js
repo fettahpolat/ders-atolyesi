@@ -1,7 +1,7 @@
 /* Ders Atölyesi · Şubeler (subeler.html)
    Kurum yetkilisi kurumu seçer; o kurumda şube açar, adını/gününü değiştirir, boş şubeyi siler
    ve şubenin öğrencilerini yönetir (tek tek, listeyle, Excel'le; düzenle, PIN, giriş kartları, çıkar).
-   Ders ve öğretmen burada atanmaz: öğretmen Derslerim'den kurumunu, dersini ve boş şubeyi seçip kendine alır (SQL 19).
+   Ders ve öğretmen burada atanmaz: öğretmen Şube ayarları'ndan kurumunu, dersini ve boş şubeyi seçip kendine alır (SQL 19).
    Veri: SQL 17 RPC'leri (kurum_sube_verisi, kurum_sube_kaydet, kurum_sube_sil), sınıf kodu için
    sube_sinif_kodu_guncelle (19); öğrenciler doğrudan ogrenciler tablosuna yazılır (ogr_kurum_yaz kuralı).
    Aynı adlı şubeler bir sınıftır (73, sinif_dersleri): "Bu sınıfa başka ders ekle" aynı adla şube açar, liste kopyalanır. */
@@ -34,7 +34,7 @@ function initSubeler() {
     P = daOnizProfil(r.profil) || daRolProfil(r.profil);
     if (P._oniz) { bilgi('Rol önizlemesinde şube yönetimi gösterilmez.'); return; }
     if (!daHerhangi(P, ['sube_kur', 'sube_yonet', 'kurum_yonet', 'yetki_yonet'])) {
-      bilgi('Şubeleri kurum yetkilisi açar. Kendi şubeni Derslerim sayfasından kurumunu ve dersini seçip alabilirsin.'); return;
+      bilgi('Şubeleri kurum yetkilisi açar. Kendi şubeni Şube ayarları sayfasından kurumunu ve dersini seçip alabilirsin.'); return;
     }
     return veriGetir().then(function () { return subeAc(S.sube); });
   }).catch(function (e) { yuk.textContent = hataYaz(e); });
@@ -121,7 +121,7 @@ function initSubeler() {
         ? '<label class="sb-kurum"><span class="note" style="margin:0 8px 0 0">Kurum</span><select id="kurum-sec" aria-label="Kurum seç">' +
           V.kurumlar.map(function (x) { return '<option value="' + x.id + '"' + (x.id === S.kurum ? ' selected' : '') + '>' + h(x.ad) + (x.aktif === false ? ' (pasif)' : '') + '</option>'; }).join('') + '</select></label>'
         : '<b>' + h(k.ad) + '</b>') + '</div>' +
-      '<p class="note">Kurumu seç, şubeleri aç ve öğrencilerini ekle. Dersi veren öğretmen şubeyi Derslerim sayfasından kendisi alır; öğretmen yalnız aldığı şubeleri görür.' +
+      '<p class="note">Kurumu seç, şubeleri aç ve öğrencilerini ekle. Dersi veren öğretmen şubeyi Şube ayarları sayfasından kendisi alır; öğretmen yalnız aldığı şubeleri görür.' +
       (daHerhangi(P, ['sube_yonet', 'yetki_yonet']) ? ' Öğretmenlerin şube açma ve silme isteklerini <a href="panel.html?bolum=onaylar.sube-istekleri#zumre">panelde</a> yanıtlarsın.' : '') + '</p></section>');
 
     out.push('<section class="pkart"><h2>' + h(k.ad) + ' şubeleri</h2>' + subeTablosu() +
@@ -167,7 +167,7 @@ function initSubeler() {
     var bos = !V.ogr.length && !(s.yoklama_sayi > 0);
     var durum = s.ogretmen_id && s.ders_id
       ? '<p class="note"><b>' + h(s.ders_ad || '') + '</b> dersini <b>' + h(s.ogretmen_ad || '') + '</b> veriyor' + (s.baslangic ? ', başlangıç ' + h(trT(s.baslangic)) : '') + '.</p>'
-      : '<p class="note">Bu şubeyi henüz bir öğretmen almadı. Dersi verecek öğretmen Derslerim sayfasında bu kurumu ve dersini seçip şubeyi kendine alır; o zamana kadar öğrenciler giriş yapamaz.</p>';
+      : '<p class="note">Bu şubeyi henüz bir öğretmen almadı. Dersi verecek öğretmen Şube ayarları sayfasında bu kurumu ve dersini seçip şubeyi kendine alır; o zamana kadar öğrenciler giriş yapamaz.</p>';
     return '<section class="pkart"><div class="pbas"><h2>' + h(s.ad) + '</h2><span style="flex:1"></span>' +
         (bos ? '<button class="btn" type="button" data-a="sube-sil">Şubeyi sil</button>' : '') + '</div>' + durum +
       '<div class="ad-duzen"><input type="text" id="d-ad" maxlength="40" value="' + h(s.ad) + '" aria-label="Şube adı">' +
@@ -191,9 +191,9 @@ function initSubeler() {
       (diger.length
         ? '<p class="note">Bu şubeden başka ' + h(s.ad) + ' adlı ' + diger.length + ' ders şubesi var. Öğrenci listesi ortaktır: buraya eklediğin öğrenci ve bilgisinde yaptığın değişiklik (ad, kod, PIN, doğum, veli telefonu) diğerlerine de işlenir. Bir dersten çıkarmak yalnız o dersi etkiler.</p><ul class="sb-sinif-liste">' + satir + '</ul>'
         : '<p class="note">' + h(s.ad) + ' şimdilik yalnız bu derse giriyor.</p>') +
-      (bosVar ? (s.ders_id ? '<p class="note">Bu sınıfın öğretmen almamış bir ders şubesi zaten var; dersi verecek öğretmen onu Derslerim\'den alır.</p>' : '')
+      (bosVar ? (s.ders_id ? '<p class="note">Bu sınıfın öğretmen almamış bir ders şubesi zaten var; dersi verecek öğretmen onu Şube ayarları sayfasından alır.</p>' : '')
         : '<div class="ad-duzen" style="margin-top:8px"><button class="btn" type="button" data-a="sinif-ders-ekle">+ Bu sınıfa başka ders ekle</button></div>' +
-          '<p class="note">Aynı adla yeni bir ders şubesi açılır, öğrenci listesi buradan gelir. Dersi verecek öğretmen onu Derslerim sayfasından kendine alır. Her dersin kendi sınıf kodu olur; aynı sınıfa aynı ders iki kez verilmez.</p>') +
+          '<p class="note">Aynı adla yeni bir ders şubesi açılır, öğrenci listesi buradan gelir. Dersi verecek öğretmen onu Şube ayarları sayfasından kendine alır. Her dersin kendi sınıf kodu olur; aynı sınıfa aynı ders iki kez verilmez.</p>') +
       '</div>';
   }
 

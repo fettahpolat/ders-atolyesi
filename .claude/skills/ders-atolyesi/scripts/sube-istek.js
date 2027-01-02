@@ -11,18 +11,21 @@ module.exports = async ({ ogt, baskan, ogr, baskanAd, git, olmali, foto, tas, ek
   const yok = async (p, re, n) => olmali(!re.test(await yazi(p)), 'şube isteği: ' + n);
   // Sorulara cevap: onay kutusunun yazısı saklanır, red nedeni yazılır
   const cevapla = (p, neden) => p.evaluate(n => { window._soru = ''; window.confirm = t => { window._soru = t; return true; }; window.prompt = t => { window._soru = t; return n; }; }, neden || '');
-  const DP = 'dersplan.html', ONAY = 'panel.html?bolum=onaylar.sube-istekleri#zumre';
+  const DP = 'dersplan.html', AYAR = 'sinif.html?sekme=yeni', ONAY = 'panel.html?bolum=onaylar.sube-istekleri#zumre';
   const iste = async (ad, gun) => { await ogt.fill('#yeni-ad', ad); await ogt.selectOption('#yeni-gun', gun); await ogt.fill('#yeni-not', '12 öğrencilik yeni grup'); await ogt.click('[data-dp=yeni]'); await gordu(ogt, /İsteğin zümre başkanına gitti/, ad + ' isteği gönderildi'); };
   const karar = async (ad, d) => { await cevapla(baskan, 'O gün salon dolu'); await baskan.click(`tr:has-text("${ad}") [data-a="sube-karar"][data-onay="${d}"]`); };
 
-  await git(ogt, DP); await gordu(ogt, /Yeni şube aç[^]*Şube sil/, 'öğretmen bölümleri görüyor');
+  const subeler = () => ogt.$$eval('#sube-sec option', l => l.map(x => x.textContent).join('|'));
+  await git(ogt, AYAR); await gordu(ogt, /Şube ayarları[^]*Yeni şube aç[^]*Şube sil[^]*Şube adı/, 'öğretmen bölümleri görüyor');
   await cevapla(ogt); await ogt.click('[data-dp=yeni]'); await gordu(ogt, /Önce şubenin adını yaz/, 'adsız istek gönderilmiyor');
   await iste('Deneme 3', '3'); await iste('Deneme 4', '5');
-  olmali(!(await ogt.$$eval('.dp-sk', l => l.map(x => x.innerText).join('|'))).includes('Deneme 3'), 'şube isteği: onaydan önce şube kartı çıkmıyor');
+  olmali(!(await subeler()).includes('Deneme 3'), 'şube isteği: onaydan önce şube listede yok');
+  await ogt.click('.sb-masa [data-s=sil]');
   await ogt.selectOption('#sil-sube', { index: 0 }); await ogt.fill('#sil-not', 'Grup birleşti'); await ogt.click('[data-dp=sil]');
-  await gordu(ogt, /Silme onayı bekliyor/, 'silme isteği gönderildi, şube yerinde');
+  await gordu(ogt, /Silme isteğin zümre başkanına gitti[^]*Şube silme: [^]*Onay bekliyor/, 'silme isteği gönderildi'); olmali((await subeler()).includes('Deneme 1'), 'şube isteği: onaya kadar şube yerinde');
   olmali(/Şubede [1-9]\d* öğrenci/.test(await ogt.evaluate(() => window._soru)), 'şube isteği: öğretmen göndermeden önce öğrenci sayısını görüyor');
   await foto(ogt, 'sube-ogretmen-bekliyor' + ek); olmali(await tas(ogt) <= 1, 'şube isteği: öğretmen ekranı yana taşmıyor');
+  await git(ogt, DP); await gordu(ogt, /Silme onayı bekliyor/, 'Derslerim kartında onay bekliyor yazıyor');
   if (ogr) { await git(ogr, 'portfolyo.html'); await gordu(ogr, /Çınar/, 'onaydan önce öğrenci giriyor'); }
 
   await git(baskan, ONAY); await gordu(baskan, /Şube istekleri[^]*Deneme 3[^]*Deneme 4[^]*Şube silme[^]*Şubede [1-9]\d* öğrenci/, 'zümre başkanı üç isteği ve öğrenci sayısını görüyor');
@@ -33,7 +36,7 @@ module.exports = async ({ ogt, baskan, ogr, baskanAd, git, olmali, foto, tas, ek
   await karar('Deneme 1', 1); await gordu(baskan, /Bekleyen şube isteği yok/, 'silme onaylandı');
 
   await git(ogt, DP); await gordu(ogt, /Deneme 3 · Çarşamba/, 'onaylanan şube öğretmende');
-  olmali(!(await ogt.$$eval('.dp-sk', l => l.map(x => x.innerText).join('|'))).includes('Deneme 1'), 'şube isteği: silinen şube kartlardan çıktı');
+  olmali(!(await ogt.$$eval('.dp-sk', l => l.map(x => x.innerText).join('|'))).includes('Deneme 1'), 'şube isteği: silinen şube kartlardan çıktı'); await git(ogt, AYAR);
   await gordu(ogt, /Neden: O gün salon dolu/, 'öğretmen red nedenini görüyor'); olmali(!(await ogt.textContent('#dp-istek')).includes(baskanAd), 'şube isteği: kararı verenin adı öğretmene görünmüyor');
   await foto(ogt, 'sube-ogretmen-sonuc' + ek);
   if (ogr) { // düzenek jetonu her açılışta geri koyduğu için sayfa giriş ekranına dönüp durur; adı hiç görünmemeli

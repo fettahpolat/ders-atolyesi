@@ -1,4 +1,4 @@
-// Sol menünün kenarındaki çıkıntı, başlıkları ve Sınıflarım'ın simgeleri (MIMARI 6.71, 6.72). EKRAN=masa|tel node tarayici.js subelerim.js
+// Sol menünün kenarındaki çıkıntı, başlıkları, Sınıflarım'ın ve Şube ayarları'nın simgeleri (MIMARI 6.71, 6.72). EKRAN=masa|tel node tarayici.js subelerim.js
 // İki kurumlu öğretmen: A (Deneme 1, Akşam şubesi), B (Öteki şube). Verisini sonunda siler.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 }, A = 'Deneme Bilgi Evi', B = 'Şubelerim Deneme Kurumu', path = require('path');
 const kur = a => `(select id from kurumlar where ad='${a}')`, rob = `(select id from dersler where kod='robotik')`;
@@ -19,7 +19,7 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     const baslik = async ad => { await menu(); const b = p.locator('.yan-bas', { hasText: ad }); if (await b.getAttribute('aria-expanded') !== 'true') { await b.click(); await bek(200); } };
     const grup = ad => p.evaluate(a => [...document.querySelectorAll('.yan-ak')].filter(g => g.querySelector('.yan-bas span').textContent === a).flatMap(g => [...g.querySelectorAll('.yan-ic a')].map(x => x.querySelector('span').firstChild.textContent)), ad);
     const sec = async (ad, s, ms) => { await p.evaluate(([u, i]) => localStorage.setItem('da_kurum_ogt', JSON.stringify({ kisi: u, id: i, gun: daKurumGun() })), [K + '03', ad ? id[ad] : '']); await git(p, s, ms || 2600); };
-    const IS = ['Şube ayarları', 'Takvim planı', 'Yeni şube aç', 'Şube al ya da bırak', 'Şube devret', 'Şube sil'];
+    const IS = ['ayar', 'takvim', 'yeni', 'al', 'devir', 'sil'], SA = '.yan-nav a[href$="sinif.html?sekme=ayar"]';
     await git(p, 'talepler.html', 1500);
 
     // Çıkıntı: bilgisayarda sol kenarda, telefonda üst çubuğun başında
@@ -34,14 +34,13 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     ol(await acik() && (tel || k2.x === 248), ek + ' menü açıldı, çıkıntı menünün kenarında', k2); ol(await p.getAttribute('.yan-ac', 'aria-expanded') === 'true', ek + ' düğme açık diyor');
 
     // Başlıklar işe göre; şubeler menüde sıralanmaz, Sınıflarım başlığa gömülmez (6.72)
-    const BAS = ['Öğrenci takibi', 'Ders ve müfredat', 'Şube işlemleri', 'Kodlama ve robotik', 'Oyunlar', 'Yarışmalar', 'İletişim'];
+    const BAS = ['Öğrenci takibi', 'Ders ve müfredat', 'Kodlama ve robotik', 'Oyunlar', 'Yarışmalar', 'İletişim'];
     let g = await p.$$eval('.yan-bas span', l => l.map(e => e.textContent)); ol(g.join() === BAS.join(), ek + ' başlıklar ve sırası', g);
-    g = await p.$$eval('.yan-nav > .yan-grup:not(.yan-ak):not(.yan-roller) a span', l => l.map(e => e.firstChild.textContent)); ol(g.join() === 'Ana sayfa,Panel,Sınıflarım,İş takibi', ek + ' başlıksız bağlantılar', g);
+    g = await p.$$eval('.yan-nav > .yan-grup:not(.yan-ak):not(.yan-roller) a span', l => l.map(e => e.firstChild.textContent)); ol(g.join() === 'Ana sayfa,Panel,Sınıflarım,Şube ayarları,İş takibi', ek + ' başlıksız bağlantılar', g);
     g = await p.$$eval('.yan-nav a', l => l.map(a => a.getAttribute('href'))); ol(new Set(g).size === g.length && !g.some(x => /[?&]sube=/.test(x)), ek + ' hiçbir bağlantı iki kez yok, şube listesi yok', g);
-    g = await grup('Şube işlemleri'); ol(g.join() === IS.join(), ek + ' Şube işlemleri', g);
     for (const b of BAS) { await baslik(b); ol(await p.locator('.yan-ak.acik').count() === 1 && await tas(p) <= 1, ek + ' tek başlık açık: ' + b); }
-    await baslik('Şube işlemleri'); await ekran('menu');
-    const masa = await p.$$eval('.masa-g', l => l.map(e => e.innerText.replace(/\s+/g, ' '))); ol(masa.length === BAS.length + 1 && /^Başlangıç .*Sınıflarım/.test(masa[0]) && masa.some(x => /^Şube işlemleri .*Şube sil/.test(x)) && !masa.some(x => /Akşam şubesi/.test(x)), ek + ' ana sayfa simgeleri', masa); await foto(p, 'subelerim-ana-' + ek);
+    await baslik('Ders ve müfredat'); await ekran('menu');
+    const masa = await p.$$eval('.masa-g', l => l.map(e => e.innerText.replace(/\s+/g, ' '))); ol(masa.length === BAS.length + 1 && /^Başlangıç .*Sınıflarım Şube ayarları/.test(masa[0]) && !masa.some(x => /Akşam şubesi/.test(x)), ek + ' ana sayfa simgeleri', masa); await foto(p, 'subelerim-ana-' + ek);
     if (tel) { await p.mouse.click(380, 400); await bek(300); } else { await p.click('.yan-ac'); await bek(400); } ol(!await acik(), ek + ' menü kapandı');
 
     // Sınıflarım: simgeler; şube işleri burada yok
@@ -60,30 +59,42 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     // Şube sayfada seçilir; menüden şube işi açılınca sayfa yeniden açılmaz, seçili şube korunur
     await p.evaluate(() => { window.__ayni = 1; });
     await p.selectOption('#sube-sec', K + 'e2'); await bek(1200); await menu(); ol(/Sınıflarım/.test(await y('.yan-oge.on')), ek + ' menüde Sınıflarım seçili');
-    await baslik('Şube işlemleri');
-    await p.locator('.yan-ic a', { hasText: 'Şube ayarları' }).click(); await bek(1200); let t = await y('#sn-bolum');
-    ol(await p.evaluate(() => window.__ayni === 1) && /Şube ayarları/.test(t) && /Akşam şubesi/.test(t) && /AKSAM1/.test(t), ek + ' şube ayarları aynı şubeyle açıldı', t); await menu(); await ekran('ayar');
-    ol(/Şube ayarları/.test(await y('.yan-oge.on')) && !await p.$('.sb-masa .on'), ek + ' menüde Şube ayarları seçili', await y('.yan-oge.on'));
-    await p.locator('.yan-nav a', { hasText: 'Sınıflarım' }).click(); await bek(1200); ol(await p.evaluate(() => window.__ayni === 1 && document.getElementById('sube-sec').value) === K + 'e2' && await p.$('.sb-masa .on'), ek + ' Sınıflarım bağlantısı şubeyi korur');
-    // Başka sayfadan: doğrudan ilgili bölüm
-    await git(p, 'panel.html', 2500); await baslik('Şube işlemleri'); await p.locator('.yan-ic a', { hasText: 'Takvim planı' }).click(); await bek(3500); t = await y('#sn-bolum'); ol(/^Takvim planı/.test(t), ek + ' başka sayfadan takvim planı', t || p.url());
+    await p.click(SA); await bek(1200); let t = await y('#sn-bolum');
+    ol(await p.evaluate(() => window.__ayni === 1) && /^Genel ayarlar/.test(t) && /Akşam şubesi/.test(t) && /AKSAM1/.test(t), ek + ' şube ayarları aynı şubeyle açıldı', t); await menu(); await ekran('ayar');
+    ol(/Şube ayarları/.test(await y('.yan-oge.on')) && await p.locator('.yan-oge.on').count() === 1, ek + ' menüde yalnız Şube ayarları seçili', await y('.yan-oge.on'));
+    if (tel) { await p.mouse.click(380, 400); await bek(300); }
 
-    // Derslerim'deki kutular
-    for (const [ad, kt, bas] of [['Yeni şube aç', 'dp-yeni', 'Yeni şube aç'], ['Şube devret', 'dp-devir', 'Şubeni başka öğretmene devret'], ['Şube sil', 'dp-sil', 'Şube sil'], ['Şube al ya da bırak', 'dp-al', 'Kendine şube al']]) {
-      await baslik('Şube işlemleri'); await p.locator('.yan-ic a', { hasText: ad }).click(); await bek(3000);
-      const d = await p.evaluate(i => { const e = document.getElementById(i); return e && { y: e.getBoundingClientRect().top, h: e.classList.contains('dp-hedef'), t: e.innerText.slice(0, 40), son: document.documentElement.scrollHeight - innerHeight - scrollY }; }, kt);
-      ol(d && d.h && d.t.startsWith(bas) && d.y > 40 && (d.y < 160 || d.son < 5), ek + ' ' + ad + ' kutusuna gitti', d || p.url()); await ekran(kt);
+    // Şubenin altı işi aynı sayfada; şube seçilince o iş açık kalır
+    s = await simge(); ol(s.join() === IS.join() && /^Şube ayarları/.test(await y('.sb-bar')), ek + ' Şube ayarları simgeleri', s);
+    for (const [x, re] of [['takvim', /^Takvim planı/], ['yeni', /^Yeni şube aç .*Şube adı/], ['al', /^Şube al ya da bırak .*Kendine şube al .*Bir şubeyi bırak/], ['devir', /^Şube devret .*Hangi şubeler/], ['sil', /^Şube sil .*arşive kalkar/], ['ayar', /^Genel ayarlar .*Şu anki konu/]]) {
+      await p.click(`.sb-masa [data-s="${x}"]`); await bek(1500); t = await y('#sn-bolum');
+      ol(re.test(t) && await p.$eval('.sb-masa .on', e => e.dataset.s) === x && await tas(p) <= 1, ek + ' Şube ayarları bölümü: ' + x, [t, await tas(p)]); await ekran('ayar-' + x); if (x === 'al' || x === 'devir') await foto(p, `subelerim-tam-${x}-${ek}`);
+      ol(/Şube ayarları/.test(await y('.yan-oge.on')), ek + ' menüde seçili kalıyor: ' + x);
     }
+    await p.click('.sb-masa [data-s="sil"]'); await bek(1200); ol(await p.$eval('#sil-sube', e => e.value) === K + 'e2', ek + ' silinecek şube olarak seçili şube gelir');
+    await p.selectOption('#sube-sec', K + 'a1'); await bek(1200); ol(/^Şube sil/.test(await y('#sn-bolum')) && await p.$eval('#sil-sube', e => e.value) === K + 'a1', ek + ' şube değişince aynı iş açık kalır', await y('#sn-bolum'));
+    await p.selectOption('#sube-sec', K + 'e2'); await bek(1200);
+    await menu(); await p.click('.yan-nav a[href$="sinif.html"]'); await bek(1200); ol(await p.evaluate(() => window.__ayni === 1 && document.getElementById('sube-sec').value) === K + 'e2' && (await simge()).includes('yok'), ek + ' Sınıflarım bağlantısı şubeyi korur');
 
-    await sec('', 'panel.html'); await baslik('Şube işlemleri');
-    // Önce kurum sorulan ekranda istenen kutu unutulmaz
-    await p.locator('.yan-ic a', { hasText: 'Yeni şube aç' }).click(); await bek(3000); await p.locator('.dp-sk', { hasText: A }).click(); await bek(3000); ol(await p.$('#dp-yeni.dp-hedef'), ek + ' kurum seçilince kutuya gitti', p.url());
+    // Eski adresler (menüdeki eski bağlantılar) yeni yerine gider
+    for (const [kt, re] of [['yeni', /^Yeni şube aç/], ['al', /^Şube al ya da bırak/], ['devir', /^Şube devret/], ['sil', /^Şube sil/]]) { await git(p, 'index.html', 600); await git(p, 'dersplan.html#dp-' + kt, 4000); ol(re.test(await y('#sn-bolum')) && /sekme=/.test(p.url()), ek + ' eski adres: ' + kt, p.url()); }
+    // Derslerim'de şube işi kalmadı, yolu var
+    await git(p, 'dersplan.html', 3000); ol(!await p.$('[data-dp]') && await p.$('#dp a[href="sinif.html?sekme=ayar"]') && await p.locator('.dp-sk', { hasText: 'Akşam şubesi' }).count() === 1, ek + ' Derslerim sade', await y('#dp')); await ekran('derslerim');
+
+    // Kurum seçili değilken form kurumu sorar; seçili şubenin kurumuyla başlar
+    await sec('', 'sinif.html?sekme=yeni', 4000); ol(await p.$$eval('#is-kurum option', l => l.length) === 2, ek + ' kurum seçilebiliyor');
+    await p.selectOption('#is-kurum', { label: B }); await bek(300); await p.click('.sb-masa [data-s="devir"]'); await bek(800); t = await y('#dp-devir'); ol(/Öteki şube/.test(t) && !/Akşam şubesi/.test(t) && await tas(p) <= 1, ek + ' seçilen kurumun şubeleri', t); await ekran('kurum');
     await p.context().close();
   }
-  // Yönetim rolünde ve öğrencide Şube işlemleri yoktur
+  // Şubesi olmayan öğretmen: Sınıflarım yol gösterir, Şube ayarları yalnız açma ve almayı verir
+  { await sql(`set session_replication_role=replica; update subeler set ogretmen_id='${K}08' where id in ('${K}a1','${K}e1','${K}e2')`); const p = await ac(0, K + '03'); p.on('pageerror', e => ol(false, 'şubesiz sayfa hatası', e.message)); const y = s => p.$eval(s, e => e.innerText.replace(/\s+/g, ' ')).catch(() => '');
+    await git(p, 'sinif.html', 3000); let t = await y('#sn'); ol(/^Sınıflarım/.test(t) && /Yeni şube aç/.test(t) && !await p.$('.sb-masa'), 'şubesiz Sınıflarım', t); await foto(p, 'subelerim-subesiz');
+    await git(p, 'sinif.html?sekme=ayar', 3500); const s = await p.$$eval('.sb-masa button', l => l.map(b => b.dataset.s).join()); ol(s === 'yeni,al' && /Kendine şube al/.test(await y('#sn-bolum')), 'şubesiz Şube ayarları', [s, await y('#sn-bolum')]); await foto(p, 'subelerim-subesiz-ayar');
+    await p.context().close(); await sql(`set session_replication_role=replica; update subeler set ogretmen_id='${K}03' where id in ('${K}a1','${K}e1','${K}e2')`); }
+  // Yönetim rolünde ve öğrencide Şube ayarları yoktur
   const z = await ac(0, K + '08'); await z.addInitScript(u => { if (origin !== 'null') localStorage.setItem('da_rol', JSON.stringify({ kisi: u, kod: 'zumre', ad: 'Zümre başkanı' })); }, K + '08'); await git(z, 'panel.html', 3000);
-  const zg = await z.$$eval('.yan-bas span', l => l.map(e => e.textContent)); ol(zg.includes('Kurum ve kadro') && zg.includes('Kodlama ve robotik') && !zg.includes('Şube işlemleri'), 'başkanda Şube işlemleri yok', zg); await z.context().close();
-  const o = await ac(1, null); await git(o, 'index.html', 2500); const og = await o.$$eval('.yan-bas span', l => l.map(e => e.textContent)); ol(og.join() === 'Derslerim,Çalışmalarım,Kodlama ve robotik,Oyunlar,İletişim' && !og.includes('Şube işlemleri'), 'öğrencide Şube işlemleri yok', og); await foto(o, 'subelerim-ogrenci'); await o.context().close();
+  const zg = await z.$$eval('.yan-bas span', l => l.map(e => e.textContent)); ol(zg.includes('Kurum ve kadro') && zg.includes('Kodlama ve robotik') && !await z.$('.yan-nav a[href*="sekme=ayar"]'), 'başkanda Şube ayarları yok', zg); await z.context().close();
+  const o = await ac(1, null); await git(o, 'index.html', 2500); const og = await o.$$eval('.yan-bas span', l => l.map(e => e.textContent)); ol(og.join() === 'Derslerim,Çalışmalarım,Kodlama ve robotik,Oyunlar,İletişim' && !await o.$('.yan-nav a[href*="sekme=ayar"]'), 'öğrencide Şube ayarları yok', og); await foto(o, 'subelerim-ogrenci'); await o.context().close();
   const [x] = await sql(SIL); ol(!x, 'veri silindi', x);
   console.log(`Menü ve Sınıflarım: ${n} denetim, ${kusur} kusur`); if (kusur) process.exit(1);
 };

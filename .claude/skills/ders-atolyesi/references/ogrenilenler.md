@@ -34,6 +34,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Menü bağlantısı `?` ya da `#` taşıyorsa** `esle` ile hangi durumda seçili olduğunu yaz, yoksa iki satır birden seçili görünür (Sınıflarım ile Şube ayarları, 6.71). Sayfa adres değiştirmeden bölüm değiştiriyorsa `DA_YAN.sn` gibi bir durumla bildirir ve `daYanCiz()` çağırır.
 - Öğretmen dersi üç yerde arar: sol menü, panel (Dersler) ve Derslerim (`dersplan.html`). Sonuncusu yalnız şubesi olan dersi listeler; yeni ders açınca üçüne de öğretmen rolüyle bak.
 - **3 boyutlu tahtayı açan tıklama** ekran kartı olmayan deneme bilgisayarında 6-7 sn sürer; `click` için 30 sn süre ver (varsayılan 7 sn yetmez). Görüntü almak iki tahta yan yana çizilirken 30 sn'yi aşabilir; `foto` 90 sn bekler.
+- **Aynı işin bölümleri menüye dağıtılmaz**: şube işleri açılır başlıkta altı satırdı, Fettah hepsini Şube ayarları sayfasına aldırdı (6.71). Yeni şube işi `sekmeListesi`, `SUBE_GRUP`, `MASA_IS` ve `js/site.js` `SUBE_IS`'e yazılır. Şube seçicisi açık işi değiştirmemeli (`subeyiAc`).
 - **Menüde tekrar istemez**: sayfanın içinde seçilen şey (şube) menüde yeniden sıralanmaz, bir bağlantı menüde bir kez geçer (Fettah, 6.72).
 - **Blockly blok listesi** değişince (`updateToolbox`) genişliği değişir, `ws.scroll(16, 8)` ilk bloğu listenin altında bırakır. Kaydırmayı ekrandaki konumdan hesapla (`js/tuval.js` `hizala`).
 
@@ -73,6 +74,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - Playwright `setInputFiles` Türkçe harfli yolu bu makinede sessizce yüklemez; `{name, mimeType, buffer}` ver.
 - Scratch'te blok listesindeki ilk öğe ekranın dışında olabilir; bloğu türüyle seç (`.blocklyFlyout .motion_movesteps`). Kuklayı taşımak için `daScratchVM.postSpriteInfo({x})` "değişti" olayını da yollar.
 
+- **Yağmur Ormanı denemesi rastgele kırılabilir** (`duman.js`, PR 119'da art arda iki farklı yerde): yapay zekâ dersinin örnek kartları `Math.random` ile gelir, model bazen dersi bitiremez; "süre doğru akıyor" makinenin yüküne bağlıdır. `orman*.js` değişmediyse işi bir kez yeniden çalıştır. Kırılınca aynı işin sonraki adımları atlanır, onları ayrıca çalıştır. Kalıcı çözüm: denemede `Math.random`'u sabit tohumla ver.
 - PR'da `girisli` "kopya başlamadı … Data limit exceeded" derse kusur bizde değildir (paket deposunun indirme sınırı): işi `gh api -X POST …/actions/jobs/NO/rerun` ile yeniden çalıştır.
   PR'da hiç deneme başlamıyorsa dal main ile çakışıyordur; önce main'i birleştir.
 - Renk ya da konum ölçmeden önce css geçişinin bitmesini bekle (`document.getAnimations()` içindeki `CSSTransition`ların `finished`ı); sabit süre GitHub'ın yoğun makinesinde yetmez, ara rengi kusur sanır.
