@@ -1,4 +1,4 @@
--- Sertifika teması ve öğrencinin sertifikaları (6.89). Önce kur.sh. Her şey geri alınır:  psql -X -h /tmp -p 5499 -U postgres -d deneme -f sertifika.sql
+-- Belge teması ve öğrencinin tamamlama belgeleri (6.89). Önce kur.sh. Her şey geri alınır:  psql -X -h /tmp -p 5499 -U postgres -d deneme -f sertifika.sql
 \set ON_ERROR_STOP 1
 begin;
 create temp table sonuc(ad text, ok boolean); grant all on sonuc to public;
@@ -9,7 +9,7 @@ create function pg_temp.ol(ad text, k boolean) returns void language sql as $$ i
 insert into auth.users(id,email,raw_user_meta_data) values(pg_temp.id('04'),'k04@deneme','{"ad_soyad":"Uzak Öğretmen"}');
 set session_replication_role=replica;
 update profiller set durum='aktif',unvan='ogretmen',yetkiler=(select yetkiler from unvanlar where kod='ogretmen') where id=pg_temp.id('04');
-insert into subeler(id,ders_id,ogretmen_id,ad,kurum_id) select pg_temp.id('e1'),(select id from dersler where kod='robotik'),pg_temp.id('03'),'Sertifika Deneme',(select id from kurumlar where ad='Deneme Bilgi Evi');
+insert into subeler(id,ders_id,ogretmen_id,ad,kurum_id) select pg_temp.id('e1'),(select id from dersler where kod='robotik'),pg_temp.id('03'),'Belge Deneme',(select id from kurumlar where ad='Deneme Bilgi Evi');
 insert into ogrenciler(id,sube_id,etiket,ad_soyad,pin) select pg_temp.id('f'||n),pg_temp.id('e1'),'Ö0'||n,'ÖĞRENCİ '||n,'1111' from generate_series(1,3) n;
 insert into ogrenci_oturumlari(anahtar,ogrenci_id) select 'sert'||n,pg_temp.id('f'||n) from generate_series(1,3) n;
 insert into yoklamalar(id,sube_id,tarih,oturum_id,islendi) select pg_temp.id('d'||x.i),pg_temp.id('e1'),x.t,(select o.id from oturumlar o join dersler d on d.id=o.ders_id where d.kod='robotik' and o.no=x.n),true
@@ -40,19 +40,44 @@ select pg_temp.ol('öğrenci öğretmenin temasını görür', ogr_sertifikalari
 select pg_temp.ol('üç konu; iki kez işlenen konu bir kez, geldiği günle', jsonb_array_length(ogr_sertifikalarim('sert1')->'konular')=3 and ogr_sertifikalarim('sert1')->'konular'->2->>'tarih'='2026-12-08');
 select pg_temp.ol('yok ve izinli konu vermez', jsonb_array_length(ogr_sertifikalarim('sert2')->'konular')=1);
 select pg_temp.ol('hiç gelmeyene yok', jsonb_array_length(ogr_sertifikalarim('sert3')->'konular')=0);
-select pg_temp.ol('ders sertifikası açılmadıkça yok', ogr_sertifikalarim('sert1')->>'ders_tarihi' is null);
+select pg_temp.ol('ders belgesi açılmadıkça yok', ogr_sertifikalarim('sert1')->>'ders_tarihi' is null);
 select pg_temp.ol('söz sırası kod sırası', ogr_sertifikalarim('sert2')->>'sira'='1');
 select pg_temp.ol('Bilgi Evi dersinde logo yok', ogr_sertifikalarim('sert1')->>'cu'='false');
 select pg_temp.kim('03');
 select sertifika_ayar_kaydet(pg_temp.id('e1'),'doga','kendim','Aferin sana',true,true,70);
 select pg_temp.kim('anon');
 select pg_temp.ol('tema değişince öğrencide de değişir', ogr_sertifikalarim('sert1')->>'tema'='doga' and ogr_sertifikalarim('sert1')->>'soz_metin'='Aferin sana');
-select pg_temp.ol('ders sertifikası: %75 alır, %25 almaz', ogr_sertifikalarim('sert1')->>'ders_tarihi' is not null and ogr_sertifikalarim('sert2')->>'ders_tarihi' is null);
+select pg_temp.ol('ders belgesi: %75 alır, %25 almaz', ogr_sertifikalarim('sert1')->>'ders_tarihi' is not null and ogr_sertifikalarim('sert2')->>'ders_tarihi' is null);
 select pg_temp.kim('03');
 select pg_temp.ol('öğrenci görünümü aynı', ogt_ogrenci_sertifikalar(pg_temp.id('f1'))->>'tema'='doga');
 select sertifika_ayar_kaydet(pg_temp.id('e1'),'doga','sira','',false,false,70);
 select pg_temp.kim('anon');
 select pg_temp.ol('öğretmen kapatınca görünmez', jsonb_array_length(ogr_sertifikalarim('sert1')->'konular')=0 and ogr_sertifikalarim('sert1')->>'ders_tarihi' is null);
+-- 4 oturumluk belge (102)
+select pg_temp.ol('üç oturum işlenmişken belge yok', jsonb_array_length(ogr_sertifikalarim('sert1')->'dortler')=0);
+reset role; set session_replication_role=replica;
+insert into yoklamalar(id,sube_id,tarih,oturum_id,islendi) select pg_temp.id('d'||x.i),pg_temp.id('e1'),x.t,(select o.id from oturumlar o join dersler d on d.id=o.ders_id where d.kod='robotik' and o.no=x.n),true
+  from (values('5',date '2026-12-29',4),('6',date '2027-01-05',5)) x(i,t,n);
+insert into yoklama_kayit(yoklama_id,ogrenci_id,durum) values(pg_temp.id('d5'),pg_temp.id('f1'),'yok'),(pg_temp.id('d5'),pg_temp.id('f2'),'var'),(pg_temp.id('d6'),pg_temp.id('f1'),'var');
+set session_replication_role=origin;
+select pg_temp.kim('anon');
+select pg_temp.ol('dördüncü işlenince 4 te 3 gelen alır, 4 te 2 gelen almaz', jsonb_array_length(ogr_sertifikalarim('sert1')->'dortler')=1 and jsonb_array_length(ogr_sertifikalarim('sert2')->'dortler')=0);
+select pg_temp.ol('dört konu sırayla, dördüncünün günüyle', ogr_sertifikalarim('sert1')->'dortler'->0->'nolar'='[1,2,3,4]' and jsonb_array_length(ogr_sertifikalarim('sert1')->'dortler'->0->'konular')=4 and ogr_sertifikalarim('sert1')->'dortler'->0->>'tarih'='2026-12-29');
+select pg_temp.ol('konu belgeleri kapalıyken 4 oturumluk görünür', jsonb_array_length(ogr_sertifikalarim('sert1')->'konular')=0);
+select pg_temp.ol('kurum adı gelir', ogr_sertifikalarim('sert1')->>'kurum'='Deneme Bilgi Evi');
+select pg_temp.kim('03');
+select pg_temp.ol('en az sayı değişir', sertifika_ayar_kaydet(pg_temp.id('e1'),'doga','sira','',false,false,70,true,2)->>'dort_en_az'='2');
+select pg_temp.ol('eski sayfanın kaydı yeni ayarı bozmaz', sertifika_ayar_kaydet(pg_temp.id('e1'),'uzay','sira','',false,false,70)->>'dort_en_az'='2');
+select pg_temp.hata('en az sayı denetlenir',$$select sertifika_ayar_kaydet(pg_temp.id('e1'),'doga','sira','',false,false,70,true,5)$$,'check constraint');
+select pg_temp.kim('04');
+select pg_temp.hata('başka öğretmen yeni işlevle de kaydedemez',$$select sertifika_ayar_kaydet(pg_temp.id('e1'),'uzay','sira','',true,false,70,true,3)$$,'yalnız şubenin öğretmeni');
+select pg_temp.kim('anon');
+select pg_temp.hata('ziyaretçi yeni işlevi çağıramaz',$$select sertifika_ayar_kaydet(pg_temp.id('e1'),'uzay','sira','',true,false,70,true,3)$$,'permission denied');
+select pg_temp.ol('4 te 2 gelen artık alır', jsonb_array_length(ogr_sertifikalarim('sert2')->'dortler')=1);
+select pg_temp.kim('03');
+select sertifika_ayar_kaydet(pg_temp.id('e1'),'doga','sira','',false,false,70,false,3);
+select pg_temp.kim('anon');
+select pg_temp.ol('öğretmen kapatınca 4 oturumluk da görünmez', jsonb_array_length(ogr_sertifikalarim('sert1')->'dortler')=0);
 reset role;
 select case when ok then '  ✓ ' else '  ✗ ' end||ad from sonuc where not ok;
 select case when bool_and(ok) then 'HEPSİ GEÇTİ ('||count(*)||')' else 'TUTMADI' end from sonuc;
