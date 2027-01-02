@@ -1,4 +1,4 @@
-// PolatCraft tek başına: çıkış, kapı, basamak, geri al, doldur, fotoğraf (MIMARI 6.58). duman.js çağırır; girişsiz sayfa yeter.
+// PolatCraft tek başına: çıkış, kapı, basamak, geri al, doldur, fotoğraf (MIMARI 6.58). duman.js çağırır; öğretmen girişi gerekir (6.58.6).
 const { gir0 } = require('./polatcraft-ortak.js');
 module.exports = async ({ p, git, olmali, foto }) => {
   p.setDefaultTimeout(25000); await p.addInitScript(() => { window.DA_DENE = 1; if (origin !== 'null') { if (!localStorage.da_pc_ayar) localStorage.setItem('da_pc_ayar', JSON.stringify({ kalite: 0, gordu: 1, gor: [2, 1, 4, 0] })); if (!localStorage.da_pc_mac_y) localStorage.setItem('da_pc_mac_y', '{"b":0}'); } });

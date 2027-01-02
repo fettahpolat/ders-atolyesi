@@ -1,7 +1,5 @@
 // PolatCraft'ta iki öğrenci aynı sınıfta, tarayıcısız, yerel deneme veritabanıyla (önce kur.sh): arsa, buluşma çağrısı, yastık savaşı, ortak yaratık, sunucudaki çanta (MIMARI 6.58.4).
-const {execFile}=require('child_process'),kur=require('./polatcraft-taklit.js');
-const lit=v=>v===null||v===undefined?'null':typeof v==='number'||typeof v==='boolean'?String(v):Array.isArray(v)?"'{"+v.join(',')+"}'::int[]":typeof v==='object'?"'"+JSON.stringify(v).replace(/'/g,"''")+"'::jsonb":"'"+String(v).replace(/'/g,"''")+"'";
-let say={};const db=(uid)=>(ad,a)=>new Promise(r=>{say[ad]=(say[ad]||0)+1;const q=(uid?`select set_config('t.uid','${uid}',false);set role authenticated;`:`select set_config('t.uid','',false);set role anon;`)+`select 'J'||coalesce(to_jsonb(public.${ad}(${Object.keys(a).map(k=>k+' => '+lit(a[k])).join(', ')}))::text,'null')`;execFile('psql',['-X','-q','-A','-t','-h','/tmp','-p','5499','-U','postgres','-d','deneme','-c',q],{maxBuffer:1e8},(e,o,er)=>{if(e)return r({error:{message:(er.match(/ERROR:\s+(.*)/)||[0,er])[1]}});const l=o.split('\n').filter(x=>x[0]==='J')[0];r({data:JSON.parse(l.slice(1))})})});
+const {execFile}=require('child_process'),kur=require('./polatcraft-taklit.js'),{db,say}=require('./polatcraft-db.js');
 const SU='00000000-0000-4000-8000-0000000000a1',OG='00000000-0000-4000-8000-000000000003';
 (async()=>{let n=0,k=0;const ol=(a,b)=>{n++;if(!a){k++;console.log('KALDI',b)}else if(process.env.V)console.log('ok',b)};const yon=db(OG);
 let r=await yon('ogt_pc_ac',{p_sube:SU,p_dk:40});if(r.error)throw Error(r.error.message);await yon('ogt_pc_kural',{p_sube:SU,p_kural:0});
