@@ -1,10 +1,12 @@
 // Tahta sunumunun içindeki araçlar, sondaki "Sıra sende", ✕, öğretmende kalkan Öğrenci köşesi, ana sayfa düğmesi ve arama (MIMARI 6.94).
 //   SURE=240000 node tarayici.js hoca-talepleri-ekran.js
 const K = '00000000-0000-4000-8000-0000000000', TAH = { width: 1366, height: 768 }, BUY = { width: 1920, height: 1080 }, TEL = { width: 390, height: 844 }, path = require('path'), R = process.env.CIKTI || '/tmp/da-deneme/resim';
-module.exports = async ({ ac, git, t, m, tas }) => {
+module.exports = async ({ ac, git, t, m, tas, sql }) => {
   let kusur = 0; const T = (ad, ok, ek) => { if (!ok) kusur++; console.log(ok ? '  geçti' : '  KUSUR', ad, ok ? '' : '→ ' + String(typeof ek === 'object' ? JSON.stringify(ek) : ek === undefined ? '' : ek).slice(0, 500)); };
   const gor = (p, ad) => p.screenshot({ path: path.join(R, 'hoca-' + ad + '.png') }), sayfa = async (p, n) => { await p.evaluate(x => { location.hash = '#' + x; }, n); await t(p, 400); };
   const son = async p => { const n = await p.locator('.slide').count(); await sayfa(p, n); return n; }, adr = p => p.url().split('/').pop();
+  /* Başkan her dersi açan kurumda, 09 yalnız Çocuk Üniversitesi'nde: üye olmadığı kurumun dersi kilitlidir (6.38) */
+  const uye = await sql(`insert into kurum_uyeleri(kisi_id,kurum_id,gorev) select '${K}08',id,'ogretmen' from kurumlar where ad='Deneme Bilgi Evi' union all select '${K}09',id,'ogretmen' from kurumlar where tur='cocuk_universitesi' on conflict do nothing`); if (uye[0]) T('kurum üyeliği', false, uye[0]);
   const p = await ac(0, K + '08', TAH); p.on('pageerror', e => T('sayfa hatası', false, e.message));
 
   // Oturum sayfası: köşe öğretmende yok; robotikte dosya indirmeleri için durur
@@ -51,7 +53,8 @@ module.exports = async ({ ac, git, t, m, tas }) => {
   await p.evaluate(() => daYanCiz()); T('menü yenilenince yazılan durdu', await p.inputValue('#ana-ara') === 'takvim'); await p.fill('#ana-ara', 'qwxz'); await t(p, 500); T('sonuç yoksa söyler', /bulunamadı/.test(await m(p, '.ara-s')));
   await p.fill('#ana-ara', 'saksı'); await t(p, 500); await p.keyboard.press('Enter'); await p.waitForURL(/tasarim-14/, { timeout: 8000 }).catch(() => {}); T('Enter ilk sonucu açtı', /^tasarim-14/.test(adr(p)), p.url());
   await p.click('.pnc-ev'); await p.waitForURL(/index\.html/, { timeout: 8000 }).catch(() => {}); T('ana sayfa düğmesi çalıştı', /index\.html/.test(p.url()), p.url());
-  const r = await ac(0, K + '03', TAH); await git(r, 'index.html', 3000); await r.fill('#ana-ara', 'hikaye'); await t(r, 1500); T('öğretmene başka kurumun dersi çıkmıyor', !/Dijital Dünya/.test(await m(r, '.ara-s')), await m(r, '.ara-s'));
+  const r = await ac(0, K + '09', TAH); await git(r, 'index.html', 3000); await r.fill('#ana-ara', 'tinkercad'); await r.locator('.ara-s a').first().waitFor({ timeout: 10000 }); await t(r, 1200);
+  const hr = await r.$$eval('.ara-s a', l => l.map(a => a.getAttribute('href'))); T('öğretmene başka kurumun dersi çıkmıyor', hr.some(x => /^tasarim-/.test(x)) && !hr.some(x => /^robotik-/.test(x)), hr);
   const tl = await ac(0, K + '08', TEL); await git(tl, 'index.html', 2500); await tl.fill('#ana-ara', 'yapay'); await t(tl, 1200); await gor(tl, '12-arama-tel'); T('telefonda taşma yok', await tas(tl) <= 0, await tas(tl));
 
   // Öğrenci: köşesi durur, Kahoot ve arama yok
