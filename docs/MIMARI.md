@@ -3673,7 +3673,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2027-01-02** · Tahtadaki “Parmak kaldır” soruları “Kura sorusu” oldu; sorunun sonunda tek basışla çeken “Kura çek” düğmesi var (Fettah'ın isteği; 6.4.3, `js/site.js`, `css/site.css`, `kaynak/build.py`, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/data.py`). SQL yok. Canlıda değil.
+- **2027-01-02** · Tahtadaki “Parmak kaldır” soruları “Kura sorusu” oldu; sorunun sonunda tek basışla çeken “Kura çek” düğmesi var (Fettah'ın isteği; 6.4.3, `js/site.js`, `css/site.css`, `kaynak/build.py`, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/data.py`). SQL yok. Canlıda (Fettah'ın onayıyla).
 - **2026-12-31** · İşlem ve Algoritma Oturum 14, 15 ve 16 (yarıyıl tatiline kadarki dersler): 13'er sayfalık tahta sunumu, dans kodlama, iç içe döngüyle boyama ve zarlı oyun denemeleri, altı kâğıtta anında kontrol ve ipucu (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/etkinlik/algoritma.py`, `js/sunum-ders.js`, `js/etkinlik.js`). SQL yok. Canlıda.
 - **2026-12-31** · İşlem ve Algoritma Oturum 13: konuyu anlatan 12 sayfalık tahta sunumu (süre, kura, kalem, robot denemesi), cevabı anında kontrol eden kâğıt, öğretmene boş kâğıt baskısı, çalışma kâğıtları portfolyoda (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `js/sunum-ders.js`, `js/etkinlik.js`, `js/kagit-portfolyo.js`, `supabase/97_kagit_portfolyo.sql`). Canlıda.
 - **2026-12-31** · Veli onayının kanıtı (ad, IP, tarayıcı) Supabase'de kalmaz, şifreli Drive'da durur (Fettah'ın kararı; 6.74, `supabase/95_veli_izin_kaniti.sql`, `kurye/kurye.js`, `js/veli.js`). Canlıda (2026-12-31).
