@@ -2,7 +2,7 @@
 const K = '00000000-0000-4000-8000-0000000000';
 module.exports = async ({ ac, git, foto, sql }) => {
   let n = 0; const kusur = [], ol = (ok, ad, ek) => { n++; if (!ok) kusur.push(ad + (ek ? ' | ' + ek : '')); };
-  await sql(`set session_replication_role=replica; insert into subeler(id,ders_id,ogretmen_id,ad,kurum_id,sinif_kodu) select ('${K}'||i)::uuid,(select id from dersler where kod=d),'${K}03',a,kurum_id,'DEN'||i from subeler, (values('c1','tasarim','5D'),('c2','dijital','Perşembe Robotik Kodlama Birinci Grup')) x(i,d,a) where id='${K}a1'`);
+  const [h] = await sql(`set session_replication_role=replica; insert into subeler(id,ders_id,ogretmen_id,ad,kurum_id,sinif_kodu) select ('${K}'||i)::uuid,(select id from dersler where kod=d),'${K}03',a,kurum_id,'DENE'||k from subeler, (values('c1','tasarim','5D','51'),('c2','dijital','Perşembe Robotik Kodlama Birinci Grup','52')) x(i,d,a,k) where id='${K}a1'`); if (h) throw new Error(h);
   const metin = p => p.innerText('#pc'), bek = async (p, f, a) => p.waitForFunction(f, a, { timeout: 15000 }).then(() => true, () => false);
   const tasan = p => p.evaluate(() => [...document.querySelectorAll('#pc *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(e).position !== 'absolute').map(e => e.className || e.tagName).slice(0, 4).join(', '));
   for (const [ek, vp] of [['masa', { width: 1280, height: 900 }], ['tel', { width: 390, height: 844 }]]) {
