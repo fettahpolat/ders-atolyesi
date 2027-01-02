@@ -48,6 +48,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Veritabanı
 
+- **Tatil hafta sonunu da kapsasın**: MEB tatili pazartesi-cuma yazar; cumartesi ve pazar şubeleri için `bitis` pazar girilir, yoksa o hafta ders sayılır (99). “Hafta kaymamış” şikâyetinde önce şubenin ders gününe bak.
 - **`yarisma_ogrencim_mi` geniştir**: yalnız şube kurma yetkisi olan başka zümrenin başkanı da öğrencinin adını görür. Öğrencinin kendi beyanı gibi daha özel bilgide `subeyi_gorur_mu` kullan (93).
 - Tek işlemde art arda yazılan satırlarda `now()` aynıdır; “en yenisi geçerli” diyen kural `clock_timestamp()` ister.
 

@@ -82,8 +82,14 @@ jobs:
       - name: Canlı derste kalem ve kura izinleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/canli-tahta.sql"
 
+      - name: Kurada yalnız derste olanlar çıkar (6.4.1)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/kura.sql"
+
       - name: Ders bitince oturum kapanması
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/ders-sonu.sql"
+
+      - name: Ara tatil ve yarıyıl hafta sonu derslerini de kapsıyor mu (99)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/hafta-sonu-tatil.sql"
 
       - name: Yarışma takımı, dışarıdan öğrenci ve davet izinleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/yarisma-davet.sql"
@@ -135,6 +141,9 @@ jobs:
       - name: Konunun altında Excel, yoklama, değerlendirme ve işlendi (6.83)
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=300000 node "$DUZENEK/tarayici.js" "$DUZENEK/konu-is-ekran.js"
 
+      - name: Cumartesi şubesinin takviminde ara tatil (99)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/hafta-sonu-tatil-ekran.js"
+
       # Takvimi bugüne göre yeniden kurar, bu yüzden sonlarda çalışır (6.11)
       - name: Derslerim'de haftanın konusu şubenin gerçek konusu
         run: |
@@ -175,6 +184,7 @@ jobs:
           - {dosya: tanima-ekran, ekran: hepsi} # 6.86
           - {dosya: oturum13-ekran, ekran: hepsi} # 6.88
           - {dosya: oturum14-16-ekran, ekran: hepsi} # 6.88
+          - {dosya: kura-ekran, ekran: hepsi} # 6.4.1
           - {dosya: kura-soru-ekran, ekran: hepsi} # 6.4.3
           - {dosya: isler, ekran: hepsi} # 6.75
           - {dosya: is-rehber, ekran: hepsi} # 6.84

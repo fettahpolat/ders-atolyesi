@@ -450,6 +450,7 @@ body.tmode .fstep.nolink .ftxt i::after{content:" · bağlantıyı aşağıdan e
 .tpre button,.tctl2 button{font:inherit;font-size:15px;font-weight:600;padding:7px 12px;border-radius:9px;
   border:1px solid var(--line2);background:#fff;cursor:pointer}
 .tpre button:hover,.tctl2 button:hover{border-color:var(--ink)}
+.kdraw.bos{opacity:.45}
 .tctl2 .tgo,.tctl2 .kdraw{background:var(--ink);color:#fff;border-color:var(--ink);min-width:96px}
 .tpanel.last .tdig{color:#d97706}
 .tpanel.over{border-color:#dc2626}
@@ -481,7 +482,7 @@ body.tmode .fstep.nolink .ftxt i::after{content:" · bağlantıyı aşağıdan e
 .kbox.isimli{width:min(860px,94vw)}
 .ksube select{font:inherit;font-size:15px;padding:5px 10px;border:1px solid var(--line2);border-radius:8px;margin-bottom:8px}
 .kn.kilitli input{background:var(--bg2,#f3f4f6);border-color:transparent;font-weight:700}
-.kbilgi{font-size:13px;color:var(--mut);margin:6px 0 0}
+.kbilgi{font-size:13px;color:var(--mut);margin:6px 0 0}.kbilgi.kbos{font-size:18px;color:var(--ink);margin:12px 0 4px}
 .knum.kad{font-size:min(12vh,76px);font-variant-numeric:normal;line-height:1.15;min-height:2.4em;
   display:flex;align-items:center;justify-content:center;word-break:break-word;padding:0 6px}
 .knum.kad.spin{color:var(--ink2);opacity:.55;filter:blur(1px)}

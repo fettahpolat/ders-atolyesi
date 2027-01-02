@@ -2578,11 +2578,9 @@ function initTools() {
   var savedM = parseInt(store('ts-m'), 10); setT(isNaN(savedM) ? 5 : savedM);
 
   /* --- kura ---
-     Ogretmen oturumu varsa: sube (URL ?sube= ya da bugun dersi olan kendi subesi) secilir,
-     sinif mevcudu subeden gelir; kura bugunku yoklamada var/gec olanlar ile bugun sisteme
-     giris yapan ogrenciler arasindan ADI SOYADI ile cekilir. Yoklamada "yok/izinli" olan cikmaz.
-     Bugun kimse yoksa tum aktif liste; oturum/sube yoksa eski numara kurasi. Isimler yalnizca
-     ogretmenin kendi oturumunda yuklenir (RLS), hicbir yere yazilmaz. */
+     Öğretmen oturumu varsa şube seçilir ve ad soyadla çekilir. Kimlerin çıkacağını sunucu söyler (kura_havuzu, SQL 98):
+     derse giriş yapanlar ve bugünkü yoklamada gelenler; "yok/izinli" çıkmaz. Kimse yoksa liste boştur, ad çıkmaz.
+     Oturum ya da şube yoksa numara kurası. İsimler yalnız öğretmenin kendi oturumunda okunur, hiçbir yere yazılmaz. */
   var kp = mk('div', 'kpanel', '' +
     '<div class="kbox"><div class="thead"><b>Kura</b><button type="button" class="tx" title="Kapat">✕</button></div>' +
     '<div class="ksube" hidden><select aria-label="Şube"></select></div>' +
@@ -2594,10 +2592,11 @@ function initTools() {
   kp.hidden = true; board.appendChild(kp);
   var kin = kp.querySelector('input'), knum = kp.querySelector('.knum'), kdone = kp.querySelector('.kdone');
   var kbilgi = kp.querySelector('.kbilgi'), ksube = kp.querySelector('.ksube'), ksel = ksube.querySelector('select');
-  var kbox = kp.querySelector('.kbox');
+  var kbox = kp.querySelector('.kbox'), kcek = kp.querySelector('.kdraw');
   kin.value = store('kura-n') || 20;
-  /* K: isim modu verisi. K.liste = [{id, ad}] (kuraya girenler), K.mevcut = aktif ogrenci sayisi */
-  var K = { yuklendi: false, yukleniyor: false, subeler: [], sube: null, liste: null, mevcut: 0, kaynak: '' };
+  /* K: isim modu verisi. K.liste = [{id, ad}] (kuraya girenler; kimse yoksa boş, numara kurasında null), K.mevcut = aktif öğrenci
+     sayısı, K.an = listenin okunduğu an, K.soz = süren tazeleme, K.ilk = ilk okuma */
+  var K = { yuklendi: false, yukleniyor: false, subeler: [], sube: null, liste: null, mevcut: 0, kaynak: '', an: 0, soz: null, ilk: null };
   /* Kutuda duran: goster = ekrandaki ad ya da numara, cek = çekilişin anı (0: çekilmedi), liste = dönerken de sonuncuyu içeren çekilenler */
   var kson = { goster: null, cek: 0, liste: null };
   function kBaskaSube() { return !!(TA.ders && K.liste && K.sube !== TA.ders); }
@@ -2609,7 +2608,7 @@ function initTools() {
     else { h.n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)); h.cekilen = d; }
     return h;
   }
-  function dkey() { return K.liste ? 'kura-d-' + K.sube : 'kura-d'; }
+  function dkey() { return K.liste ? 'kura-d-' + K.sube + '-' + bugun() : 'kura-d'; } // açık kalan tahtada önceki dersin çekilenleri sayılmaz
   function drawn() { try { return JSON.parse(sessionStorage.getItem(dkey()) || '[]'); } catch (e) { return []; } }
   function setDrawn(a) { try { sessionStorage.setItem(dkey(), JSON.stringify(a)); } catch (e) {} }
   function kAd(id) { var o = (K.liste || []).find(function (x) { return x.id === id; }); return o ? o.ad : ''; }
@@ -2629,16 +2628,17 @@ function initTools() {
       return a[0] % n;
     } catch (e) { return Math.floor(Math.random() * n); }
   }
-  function kModu() {
+  /* koru: liste tazelendi, kutuda duran ad silinmez */
+  function kModu(koru) {
     var isim = !!K.liste;
     kbox.classList.toggle('isimli', isim);
     kin.readOnly = isim;
     kin.parentNode.classList.toggle('kilitli', isim);
     if (isim) kin.value = K.mevcut;
     var not = kBaskaSube() ? 'Süren ders başka şubede; bu kura öğrencilerin ekranında görünmez.' : K.kaynak;
-    kbilgi.hidden = !not; kbilgi.textContent = not;
-    ksube.hidden = K.subeler.length < 2;
-    kSifir(); paintK(); tahtaDe('kura');
+    kbilgi.hidden = !not; kbilgi.textContent = not; kbilgi.classList.toggle('kbos', isim && !K.liste.length);
+    ksube.hidden = K.subeler.length < 2; kcek.classList.toggle('bos', isim && !K.liste.length);
+    if (koru !== true) kSifir(); paintK(); tahtaDe('kura');
   }
   function kSifir() { knum.textContent = '?'; knum.classList.remove('kad', 'kcikti'); kson = { goster: null, cek: 0, liste: null }; }
   function bugun() {
@@ -2649,56 +2649,59 @@ function initTools() {
     var m = (location.pathname.split('/').pop() || '').match(/^(?:tahta|ogrenci)-(.+)\.html$/);
     return m ? m[1] : daTahtaKodu();
   }
-  /* Bugunku listeyi getirir: aktif ogrenciler, bugunku yoklama, bugunku girisler */
+  /* Kuraya girenleri sunucudan okur (SQL 98) */
   function kSubeYukle(sb, id) {
-    var g = bugun();
-    K.sube = id; try { sessionStorage.setItem('kura-sube', id); } catch (e) {}
-    return Promise.all([
-      sb.from('ogrenciler').select('id, etiket, ad_soyad, gorunen_ad, aktif').eq('sube_id', id).eq('aktif', true),
-      sb.from('yoklamalar').select('id').eq('sube_id', id).eq('tarih', g), // 24 ile aynı gün iki oturum olabilir
-      sb.from('ogrenci_giris_yoklama').select('ogrenci_id').eq('sube_id', id).eq('tarih', g)
-    ]).then(function (a) {
-      var ogr = a[0].data || [], yk = (a[1].data || []).map(function (x) { return x.id; }), gir = (a[2].data || []).map(function (x) { return x.ogrenci_id; });
-      var p = yk.length ? sb.from('yoklama_kayit').select('ogrenci_id, durum').in('yoklama_id', yk) : Promise.resolve({ data: [] });
-      return p.then(function (r) {
-        var kayit = {}; (r.data || []).forEach(function (x) { // bugünkü derslerin birinde var/geç ise burada sayılır
-          var e = kayit[x.ogrenci_id]; if (!e || e === 'yok' || e === 'izinli') kayit[x.ogrenci_id] = x.durum;
-        });
-        function ad(o) { return (o.ad_soyad || '').trim() || (o.gorunen_ad || '').trim() || o.etiket; }
-        var burada = ogr.filter(function (o) {
-          var d = kayit[o.id];
-          if (d === 'yok' || d === 'izinli') return false;
-          return d === 'var' || d === 'gec' || gir.indexOf(o.id) >= 0;
-        });
-        K.mevcut = ogr.length;
-        if (!ogr.length) { K.liste = null; K.kaynak = 'Bu şubede öğrenci kaydı yok; numara kurası çekiliyor.'; return; }
-        if (burada.length) {
-          K.liste = burada.map(function (o) { return { id: o.id, ad: ad(o) }; });
-          K.kaynak = 'Bugün sınıfta ' + burada.length + ' öğrenci var (yoklama ve sisteme giriş). Kura onların arasından çekiliyor.';
-        } else {
-          K.liste = ogr.map(function (o) { return { id: o.id, ad: ad(o) }; });
-          K.kaynak = 'Bugün için yoklama ya da giriş kaydı yok; kura bütün sınıf listesinden çekiliyor.';
-        }
-        K.liste.sort(function (x, y) { return x.ad.localeCompare(y.ad, 'tr'); });
-      });
+    K.sube = id;
+    return sb.rpc('kura_havuzu', { p_sube: id }).then(function (r) {
+      if (K.sube !== id) return; // bu sırada başka şube seçildi
+      var v = r.data; if (r.error || !v) throw r.error || new Error('Kura listesi yok');
+      var l = v.ogrenciler, yok = l.filter(function (o) { return !o.giris; }).length; // yalnız yoklamadan gelen
+      K.an = Date.now(); K.mevcut = v.mevcut;
+      if (!v.mevcut) { K.liste = null; K.kaynak = 'Bu şubede öğrenci kaydı yok; numara kurası çekiliyor.'; return; }
+      K.liste = l.map(function (o) { return { id: o.id, ad: o.ad }; }).sort(function (x, y) { return x.ad.localeCompare(y.ad, 'tr'); });
+      K.kaynak = l.length ? (!yok ? 'Kurada derse giriş yapan ' + l.length + ' öğrenci var.'
+          : yok === l.length ? 'Kurada bugünkü yoklamada gelen ' + l.length + ' öğrenci var.'
+          : 'Kurada ' + l.length + ' öğrenci var: derse giriş yapanlar ve bugünkü yoklamada gelenler.')
+        : v.derste ? 'Derse henüz giriş yapan yok. Öğrenciler giriş yapınca ya da bugünün yoklamasını işaretleyince adları burada çıkar.'
+          : 'Şu an bu şubenin ders saati değil. Adlar, ders saatinde giriş yapılınca ya da bugünün yoklaması işaretlenince çıkar.';
     });
+  }
+  function kHata() { K.liste = null; K.kaynak = 'Sınıf listesi alınamadı; numara kurası çekiliyor.'; }
+  /* Kutu açıkken liste tazelenir: sonradan giriş yapan eklenir, "yok" işaretlenen çıkar. Bağlantı koparsa eldeki liste kalır. */
+  function kTaze() {
+    if (K.soz) return K.soz;
+    if (!K.yuklendi || !K.sube || spinning) return Promise.resolve();
+    var id = K.sube, adli = !!K.liste;
+    return K.soz = daSupa().then(function (sb) { return kSubeYukle(sb, id); }).then(function () { if (!spinning && K.sube === id) kModu(adli === !!K.liste); }, function () {})
+      .then(function () { K.soz = null; });
+  }
+  setInterval(function () { if (!kp.hidden && !document.hidden) kTaze(); }, 15000);
+  /* Son seçilen şube (bu sekmede): {id, an}. Seçimden sonra başka şubenin dersi başladıysa sayılmaz. */
+  function kSecilen(id) {
+    try {
+      if (id) sessionStorage.setItem('kura-sube', JSON.stringify({ id: id, an: Date.now() }));
+      else return JSON.parse(sessionStorage.getItem('kura-sube')) || {};
+    } catch (e) { return {}; }
   }
   function kYukle() {
     if (K.yuklendi && !spinning && TA.ders && K.sube !== TA.ders) K.yuklendi = false; // ders süren şube, önceden açılan kuradan önde gelir
-    if (K.yuklendi || K.yukleniyor) return Promise.resolve();
+    if (K.yukleniyor) return K.ilk;
+    if (K.yuklendi) return Promise.resolve();
     if (!DA.hazir || !DA.ben || !daAcik()) return Promise.resolve();
     K.yukleniyor = true;
     var sb, P = DA.profil || {}, istek = TA.ders || new URLSearchParams(location.search).get('sube');
-    var onceki = ''; try { onceki = sessionStorage.getItem('kura-sube') || ''; } catch (e) {}
-    return daSupa().then(function (s) {
+    var onceki = kSecilen();
+    return K.ilk = daSupa().then(function (s) {
       sb = s;
       return Promise.all([
         sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id, kurum_id').eq('ogretmen_id', P.id || DA.ben.id).order('ad'),
         sayfaKodu() ? sb.from('oturumlar').select('id, ders_id').eq('kod', sayfaKodu()).maybeSingle() : Promise.resolve({ data: null }),
         istek ? sb.from('subeler').select('id, ad, ders_id, ders_gunu, baslangic, guncel_oturum_id').eq('id', istek).maybeSingle() : Promise.resolve({ data: null }),
-        daKurumGetir(P)
+        daKurumGetir(P),
+        sb.rpc('kura_dersim')
       ]);
     }).then(function (a) {
+      var simdi = (a[4] && a[4].data) || null; // şu an dersi olan şube
       var hepsi = a[0].data || [], l = daKurumSuz(a[3], P, hepsi, TA.ders ? '' : istek), ot = a[1].data, tek = a[2].data; // yalnız seçili kurumun şubeleri (6.35); süren dersin şubesi seçili kurumu değiştirmez
       if (!l.length && hepsi.length && !tek) K.kaynak = daKurumAd(a[3]) + ' kurumunda şuben yok; numara kurası çekiliyor. Kurumu ana sayfada sol menüden değiştirebilirsin.';
       if (ot) { var ayni = l.filter(function (x) { return x.ders_id === ot.ders_id; }); if (ayni.length) l = ayni; }
@@ -2708,18 +2711,20 @@ function initTools() {
       var gun = new Date().getDay() || 7;
       function gunu(x) { return x.ders_gunu || (x.baslangic ? (new Date(x.baslangic + 'T12:00:00').getDay() || 7) : 0); }
       var sec = (tek && tek.id) ||
-        (l.some(function (x) { return x.id === onceki; }) ? onceki : '') ||
+        (l.some(function (x) { return x.id === onceki.id; }) && !(simdi && onceki.an < Date.parse(simdi.bas)) ? onceki.id : '') ||
+        (simdi && l.some(function (x) { return x.id === simdi.sube_id; }) ? simdi.sube_id : '') ||
         ((l.find(function (x) { return gunu(x) === gun; }) || {}).id) ||
         ((ot && l.find(function (x) { return x.guncel_oturum_id === ot.id; })) || {}).id || l[0].id;
       ksel.innerHTML = l.map(function (x) { return '<option value="' + daHx(x.id) + '">' + daHx(x.ad) + '</option>'; }).join('');
-      ksel.value = sec;
+      ksel.value = sec; kSecilen(sec);
       return kSubeYukle(sb, sec);
-    }).catch(function () { K.liste = null; K.kaynak = ''; }).then(function () {
+    }).catch(kHata).then(function () {
       K.yuklendi = true; K.yukleniyor = false; kModu();
     });
   }
   ksel.onchange = function () {
-    daSupa().then(function (sb) { return kSubeYukle(sb, ksel.value); }).catch(function () { K.liste = null; }).then(kModu);
+    var id = ksel.value; kSecilen(id);
+    daSupa().then(function (sb) { return kSubeYukle(sb, id); }).catch(function () { if (K.sube === id) kHata(); }).then(function () { if (K.sube === id) kModu(); });
   };
   document.addEventListener('dahazir', function () { if (!kp.hidden) kYukle(); });
   var kb = tbtn('Kura', 'Kura çek');
@@ -2744,7 +2749,7 @@ function initTools() {
     p.appendChild(document.createTextNode(' ')); p.appendChild(b); soruDug.push(b);
   });
   /* Kutu nereden kapanırsa kapansın (✕, dışına basma, Esc, oturumun kapanması) öğrencide de kapanır */
-  new MutationObserver(function () { tahtaDe('kura'); }).observe(kp, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(function () { tahtaDe('kura'); if (!kp.hidden) kTaze(); }).observe(kp, { attributes: true, attributeFilter: ['hidden'] });
   kin.onchange = function () {
     if (K.liste) return;
     var n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)); kin.value = n; store('kura-n', n);
@@ -2778,6 +2783,13 @@ function initTools() {
     if (b.classList.contains('tx')) { kp.hidden = true; return; }
     if (b.classList.contains('kreset')) { if (spinning) return; setDrawn([]); kSifir(); paintK(); tahtaDe('kura'); return; }
     if (!b.classList.contains('kdraw') || spinning) return;
+    /* Liste okunurken, boşsa ya da eskiyse önce yenisi beklenir, sonra çekilir */
+    if (K.yukleniyor) { K.ilk.then(kCek); return; }
+    if (K.liste && (!K.liste.length || Date.now() - K.an > 30000)) { kTaze().then(kCek); return; }
+    kCek();
+  });
+  function kCek() {
+    if (spinning || kp.hidden || (K.liste && !K.liste.length)) return;
     var d = drawn(), pool = [], hepsi, goster, k;
     if (K.liste) {
       hepsi = K.liste.map(function (x) { return x.id; });
@@ -2813,7 +2825,7 @@ function initTools() {
       if (K.liste) { knum.classList.add('kcikti'); konfeti(); beep(1); }
       d.push(pick); setDrawn(d); kson.liste = null; paintK(); spinning = false;
     })();
-  });
+  }
 
   /* --- kalem: js/kalem.js + css/kalem.css (MIMARI 6.4.2) ---
      Yalnız personele yüklenir (personelAraclari). Öğrencinin ders ekranına yalnız çizimi göstermek için iner (js/canli.js). */
