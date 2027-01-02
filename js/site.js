@@ -1279,6 +1279,7 @@ function daOgrSureBak() {
   try { tok = localStorage.getItem('da_ogr_token') || ''; bas = parseInt(localStorage.getItem('da_ogr_bas'), 10) || 0; uyari = localStorage.getItem('da_ogr_uyari') || ''; } catch (e) { return; }
   if (!tok) { daOgrSureKapat(); return; }
   daCanliYukle(); daDersZiliYukle(); DA_OGR_SURE.vardi = true;
+  try { localStorage.setItem('da_ogr_cihaz', String(Date.now())); } catch (e) {} // öğrencinin kullandığı cihaz: çıkış yapılınca oyunlar giriş ister (6.58.9, js/oyun-izin.js)
   if (!bas || bas > Date.now()) { bas = Date.now(); try { localStorage.setItem('da_ogr_bas', String(bas)); } catch (e) {} }
   var bitis = daOgrSureBitis(bas), kalan = bitis - Date.now(), ders = daOgrDersSonu(bas), dersle = ders > 0 && bitis > ders - 10000;
   /* Ders sonunda 3 saniye beklenir: çıkış zili (6.65) çalmaya başlasın */

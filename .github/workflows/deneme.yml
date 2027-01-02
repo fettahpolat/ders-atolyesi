@@ -200,6 +200,7 @@ jobs:
           - {dosya: kura-ekran, ekran: hepsi} # 6.4.1
           - {dosya: oyun-izni-ekran, ekran: hepsi} # 6.58.6
           - {dosya: ogrenci-sunucusu-ekran, ekran: hepsi} # 6.58.7
+          - {dosya: oyun-kapisi-ekran, ekran: hepsi} # 6.58.9
           - {dosya: kura-soru-ekran, ekran: hepsi} # 6.4.3
           - {dosya: isler, ekran: hepsi} # 6.75
           - {dosya: is-rehber, ekran: hepsi} # 6.84

@@ -134,6 +134,7 @@
 @media(max-width:640px){.ysat{grid-template-columns:minmax(0,1fr)}.ptab{font-size:14px}}
 </style>
 <link rel="stylesheet" href="css/oyun.css?v=fa8c6aff">
+<link rel="stylesheet" href="css/oyun-izin.css?v=7c7e80dc">
 </head>
 <body class="">
 <header class="top">
@@ -154,6 +155,7 @@
   </div>
 </header>
 <main class="wrap hesap">
+  <section class="pkart" id="oi" hidden></section>
   <div id="oy-yuk" class="note da-yuk" role="status" aria-live="polite"><span class="da-yuk-logo" aria-hidden="true"><i class="da-yuk-h1"></i><i class="da-yuk-h2"></i><i class="da-yuk-n"></i><img src="assets/logo/ders-atolyesi-simge.svg" alt=""></span><span class="da-yuk-y">Yükleniyor…</span></div>
   <div id="oy" hidden></div>
 </main>
@@ -161,8 +163,8 @@
   <span class="fsub">Ders Atölyesi · <a href="lisanslar.html">Lisanslar</a></span>
 </footer>
 <script src="js/ayarlar.js?v=6adff9e7"></script>
-<script src="js/site.js?v=715657c5"></script>
+<script src="js/site.js?v=dc516c0d"></script>
 <script>initTeacherBar();</script>
-<script src="js/hesap.js?v=40c388f1"></script><script src="js/oyun-motor.js?v=4e03f520"></script><script src="js/oyun.js?v=b9a52acf"></script><script>initOyunlar();</script>
+<script src="js/hesap.js?v=40c388f1"></script><script src="js/oyun-izin.js?v=69c2bf0d"></script><script>daOyunKapi("oyun");daOyunIzin(document.getElementById('oi'));</script><script src="js/oyun-motor.js?v=4e03f520"></script><script src="js/oyun.js?v=b9a52acf"></script><script>initOyunlar();</script>
 </body>
 </html>

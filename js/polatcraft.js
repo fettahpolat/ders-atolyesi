@@ -142,7 +142,7 @@ function initPolatcraft() {
   function izinDugme(s, secili, ad) { return '<div class="pc-izin" role="group" aria-label="' + hx(ad) + '">' + IZIN.map(function (d) { return '<button type="button" data-is="izin" data-v="' + d[0] + '" data-s="' + hx(s) + '" aria-pressed="' + (secili === d[0]) + '"' + (secili === d[0] ? ' class="on ' + d[0] + '"' : '') + '>' + d[1] + '</button>'; }).join('') + '</div>'; }
   function izinAcikla(l) {
     var ayni = l.every(function (s) { return s.izin === l[0].izin; }) ? l[0].izin : '';
-    return '<div class="pc-hepsi"><div><b>Öğrenciler oyunu oynayabilsin mi?</b><small>Derste kapalı: ders saatinde kapanır, teneffüste ve evde açıktır. Kapatınca açık oyunlar da birkaç saniyede kapanır, yapılanlar durur.</small></div>' + (l.length > 1 ? '<div class="pc-hps"><span>Hepsinde:</span>' + izinDugme('', ayni, 'Bütün şubelerde oyun') + '</div>' : '') + '</div>';
+    return '<div class="pc-hepsi"><div><b>Öğrenciler oyunu oynayabilsin mi?</b><small>Derste kapalı: ders saatinde kapanır, teneffüste ve evde açıktır. Kapatınca açık oyunlar da birkaç saniyede kapanır, yapılanlar durur. Öteki oyunlar <a href="oyunlar.html#oi">Oyun atölyesi</a> sayfasından kapatılır.</small></div>' + (l.length > 1 ? '<div class="pc-hps"><span>Hepsinde:</span>' + izinDugme('', ayni, 'Bütün şubelerde oyun') + '</div>' : '') + '</div>';
   }
   function izinSatir(s) {
     var n = s.izin === 'kapali' ? 'Öğrenciler oynayamaz. Yalnız senin süreyle açtığın sınıf dünyasına girerler.' : s.izin !== 'ders' ? '' : s.derste ? 'Şu an ders var, oyun kapalı.' : s.saatli ? 'Şu an ders yok, oyun açık.' : 'Bu şubenin ders saati programında yok; oyun yalnız canlı ders açıkken kapanır.';

@@ -204,6 +204,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/103_oyun_izni.sql` | **Yazıldı, canlıda değil.** Öğretmen blok oyununu kendi şubesinde açar, kapatır ya da yalnız ders saatinde kapalı tutar (6.58.6): `pc_izin` (yalnız RPC); `ogt_pc_izin`, `ogr_pc_izin` (anon, oturum anahtarıyla), iç `pc_izni`, `pc_ders_sonu`; `ogr_pc_durum` ve `ogt_pc_subeler`'e izin eklendi. |
 | `supabase/104_ogrenci_sunucusu.sql` | **Yazıldı, canlıda değil.** Öğrenci kendi sınıfı içinde süreli sunucu açar, arkadaş çağırır (6.58.7): `pc_oyun.kuran`, `pc_davet` (yalnız RPC); `ogr_pc_sunucu`, `ogr_pc_s` (anon, oturum anahtarıyla), `ogt_pc_s`, `ogt_pc_sunucu_kapat`, iç `pc_oyun_is`, `pc_sunucum`, `pc_temizle`. 103'ten sonra çalışır |
 | `supabase/105_blok_istanbul.sql` | **Yazıldı, canlıda değil.** Oyunun görünen adı Blok İstanbul olur: `sistem_modulleri.ad` ve işlevlerdeki hata yazıları (6.58.8). 104'ten sonra çalışır |
+| `supabase/106_oyun_izinleri.sql` | **Yazıldı, canlıda değil.** Öğretmen bütün oyunları açar, kapatır (6.58.9): `oyun_izin` (yalnız RPC); `ogt_oyun_izinleri`, `ogt_oyun_izin`, `ogr_oyun_izni` (anon, oturum anahtarıyla), iç `oyun_izni`, `oyun_kodlari`; `pc_izni`, `satranc_ogrenci`, `ogr_oyun_ac` buna bakar. 105'ten sonra çalışır |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -244,6 +245,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/satranc-bulmaca.js`, `js/satranc-bulmaca-veri.js` | Satranç bulmacaları: ekran ve kayıt; bulmacalar (`kaynak/satranc/` üretir) (6.44.1) |
 | `js/satranc3b.js`, `js/three/` | 3 boyutlu satranç tahtası (taşlar ve ağaç dokusu kodla üretilir) ve küçültülmüş three.js 0.188.0 (MIT; `paket.js` nasıl üretildiğini yazar) (6.44) |
 | `js/polatcraft.js`, `css/polatcraft.css` | PolatCraft sayfası (`polatcraft.html`): giriş ekranı, oyun, ağ, çanta, harita, öğretmenin yönetimi (6.58) |
+| `js/oyun-izin.js`, `css/oyun-izin.css` | Öğretmenin bütün oyunları açma kapama kutusu ve oyun sayfalarının kapısı (6.58.9) |
 | `js/pc-dunya.js` | PolatCraft'ın blok tablosu, altı dünyanın üreticisi ve örgüsü; tarayıcıda Web Worker'da çalışır (6.58) |
 | `js/pc-motor.js` | PolatCraft'ın WebGL çizimi, dokuları (kodla çizilir), karakterleri ve hayvanları (6.58) |
 | `js/pc-macera.js` | PolatCraft'ın tarla, düzenek, taşıt, hayvan, hava ve macera işleri; kurallar `PCKural` (6.58.2) |
@@ -758,7 +760,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` → `100` → `101` → `102` → `103` → `104` → `105` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` → `100` → `101` → `102` → `103` → `104` → `105` → `106` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
@@ -3018,6 +3020,18 @@ Fettah: "Oyunun adı blok İstanbul olsun". **Durum: canlıda değil.** Ekranda,
 - Ad değişirse yerler: `js/polatcraft.js` (başlık, tuval etiketi, fotoğraf), `js/site.js` menüsü, `kaynak/build.py` `build_polatcraft`, `sistem_modulleri.ad`.
 - Aynı adlı bir oyun aramada çıkmadı (2026 sonu, web ve marka bülteni); resmî sicile bakılmadı.
 
+#### 6.58.9 Bütün oyunları aç, kapat (106, `js/oyun-izin.js`, 2027-01-02)
+
+İstek (Fettah): "ve tüm oyunları kapatıp açmayı ekle". **Durum: canlıda değil.** 6.58.6'daki kural (Açık, Derste kapalı, Kapalı; ders saati; aynı sınıfın öbür dersi) sekiz oyuna yayılır.
+
+- **Oyunlar** (`DA_OYUNLAR`, `oyun_kodlari()`): Blok İstanbul, Oyun atölyesi, Satranç, Klavye Kütüphanesi, Kod Tuvali, Görev Sahası, Yağmur Ormanı, Sıfırdan Turnuvaya. Scratch, mBlock ve ders sayfalarındaki etkinlikler oyun sayılmaz. Yeni oyun eklenirse iki listeye, `oyun_izin` kuralına ve `build.py`'de `_oyun_kapisi`'na yazılır.
+- **Öğretmen**: Oyun atölyesi sayfasının başındaki kutuda bir basışla bütün şubelerde bütün oyunlar; altında şube şube, onun altında oyun oyun (örneğin hepsi kapalı, Klavye açık).
+- **Öğrenci**: kapalı oyunun sayfasında oyun yerine "Oyun şu an kapalı" kartı ve biliniyorsa açılacağı saat çıkar. Açık sayfa 10 saniyede bir `ogr_oyun_izni`'ne sorar, açılınca sayfa baştan kurulur.
+  Satranç (bütün öğrenci işlemleri) ve öğretmenin verdiği oyunu açmak veritabanında da durur; ötekiler tarayıcıda yürür, sayfanın kodunu değiştiren birini durdurmaz.
+- **Girişsiz**: bu oyunlar ziyaretçiye ve akıllı tahtaya açık kalır. Son 30 günde öğrenci girişi yapılmış cihazda (`da_ogr_cihaz`) oynamak için giriş istenir; yoksa çıkış yapan öğrenci kapalı oyuna girerdi. Blok İstanbul'da giriş her yerde gerekir.
+- **Kayıt**: blok oyununun durumu `pc_izin`'de, ötekiler `oyun_izin`'dedir; kural tek yerde `oyun_izni`'dedir, `pc_izni` onu çağırır. 106 canlıda değilken hiçbir şey görünmez.
+- **Deneme**: `scripts/oyun-izni.sql`'in sonu, `scripts/oyun-kapisi-ekran.js` (iki ekran boyu, yedi sayfa). **Denenmedi**: gerçek sınıf, belediye ağı, gerçek telefon.
+
 ### 6.59 Yağmur Ormanı: dört rollü takım, yapay zekâ seti ve rehber (`yagmur-ormani.html`, `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, 2026-12-26)
 
 Fettah'ın isteği: FLL'nin yapay zekâ setli yeni yarışmasının (Future Edition) başvurusu, rehberliği, teması, robotları ve kod ortamı sanala uyarlansın. SQL ve sunucu yoktur.
@@ -3772,6 +3786,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2027-01-02** · Öğretmen sekiz oyunun hepsini şubelerinde tek basışla ya da oyun oyun açar, kapatır, derste kapalı tutar (Fettah'ın isteği; 6.58.9, `supabase/106_oyun_izinleri.sql`, `js/oyun-izin.js`, `css/oyun-izin.css`). Canlıda değil.
 - **2027-01-02** · Blok oyununun adı Blok İstanbul oldu; adres, kayıt ve modül kodu aynı (Fettah'ın isteği; 6.58.8, `supabase/105_blok_istanbul.sql`). Canlıda değil.
 - **2027-01-02** · Öğrenci blok oyununda kendi sınıfı içinde süreli sunucu açar, arkadaşlarını çağırır, aynı haritada oynarlar; öğretmen görür, girer, kapatır (Fettah'ın isteği; 6.58.7, `supabase/104_ogrenci_sunucusu.sql`, `js/polatcraft.js`, `css/polatcraft.css`). Canlıda değil.
 - **2027-01-02** · Öğretmen blok oyununu şubesinde açar, kapatır ya da yalnız ders saatinde kapalı tutar; kapanınca açık oyun da birkaç saniyede kapanır. Oynamak için giriş gerekir (Fettah'ın isteği; 6.58.6, `supabase/103_oyun_izni.sql`, `js/polatcraft.js`, `css/polatcraft.css`). Canlıda değil.
