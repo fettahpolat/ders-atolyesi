@@ -3739,7 +3739,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2027-01-02** · Sınıf aynı anda girince site tıkandı; sayfalar veritabanına artık sırayla sorar, sayaçlar seyrekleşti ve sunucu zorlanınca susar (Fettah: "siteyi acil kullanabilir hale getirmemiz lazım"; 6.90, `js/site.js`, `js/ogrenci.js`). SQL yok. Canlıda değil.
+- **2027-01-02** · Sınıf aynı anda girince site tıkandı; sayfalar veritabanına artık sırayla sorar, sayaçlar seyrekleşti ve sunucu zorlanınca susar (Fettah: "siteyi acil kullanabilir hale getirmemiz lazım"; 6.90, `js/site.js`, `js/ogrenci.js`). SQL yok. Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Belgede Çocuk Üniversitesi logosu ve adı, başlıkta ders adı var; Ders Atölyesi logosu ve "sertifika" sözü kalktı, 4 oturumluk tamamlama belgesi eklendi (Fettah'ın isteği; 6.89, `supabase/102_tamamlama_belgesi.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Öğretmen, yoklamada derse gelenlere konu sertifikasını, katılımı yetenlere ders sertifikasını toplu ya da tek tek yazdırır (Fettah'ın görevi; 6.89, `js/sertifika.js`). 8 tema; öğretmenin seçtiği tema öğrencinin "Sertifikalarım" sekmesinde de görünür (`supabase/101_sertifika.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Sol menüdeki "Şube işlemleri" başlığı kalktı, altı şube işi Şube ayarları sayfasında toplandı; Derslerim'de dersin akademik takvimi dört düğme: önceki, bu, gelecek hafta ve bütün haftalar (Fettah'ın isteği; 6.11, 6.71, `js/sube-is.js`, `js/plan.js`, `js/sinif.js`, `js/site.js`). SQL yok. Canlıda (Fettah'ın onayıyla).
