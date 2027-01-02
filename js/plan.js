@@ -6,9 +6,10 @@
 
 /* Takvim, haftanın konusunu ders haftalarını sayarak bulur; şube tatili telafi edip öne geçtiyse ya da geride kaldıysa bu sayı
    sınıftaki konu değildir (6.11). Burada tarihler takvimden, konular şubeden gelir: yoklaması olan derste yoklamanın konusu,
-   bu haftadan sonra şubenin şu anki konusu ve ardından sırayla gelenler. Kaydı olmayan geçmiş hafta takvimdeki gibi kalır.
+   bu haftadan sonra şubenin şu anki konusu ve ardından sırayla gelenler. Kaydı olmayan geçmiş hafta iki kayıt arasındaysa öncekinden
+   sırayla sürer, değilse takvimdeki gibi kalır. ilerde: bu haftanın konusu takvimden kaç oturum önde (eksi: geride).
    Hiç konu işlenmemişse ya da şu anki konu yoksa takvim olduğu gibi döner. T değişmez, kopyası döner.
-   T: takvim_durumu, O: dersin oturumları, Y: yoklamalar {tarih, oturum_id, islendi}, guncel: oturum id,
+   T: takvim_durumu, O: dersin oturumları, Y: yoklamalar ve yoklamasız işlenen konular (SQL 100) {tarih, oturum_id, islendi}, guncel: oturum id,
    muf: sube_mufredat_haftalari (yalnız T.mufredat ise), bugun: 'YYYY-AA-GG'. Deneme: scripts/ilerleyen-plan.js */
 function daIlerleyenPlan(T, O, Y, guncel, muf, bugun) {
   var L = T && T.mufredat ? muf || [] : O.map(function (o) { return { no: o.no, oturum_id: o.id }; });
@@ -22,6 +23,7 @@ function daIlerleyenPlan(T, O, Y, guncel, muf, bugun) {
     var l = kay.filter(function (y) { return y.tarih === t; }), i = l.filter(function (y) { return y.islendi; });
     (hafta[pzt(t)] = hafta[pzt(t)] || []).push((i.length ? i : l).map(function (y) { return sira(y.oturum_id); }));
   });
+  var haftalar = Object.keys(hafta).sort(), oncesi = -1; // oncesi: son geçmiş dersin konusu
   var bu = pzt(bugun), p = -1, bos = 0, son = '', kacinci = 0, bitis = null, H = T.haftalar;
   function yaz(h, l) { // l: konuların listedeki yeri
     var x = L[l[l.length - 1]], y = Object.assign({}, h, { no: x ? x.no : null, ozel: !!(x && x.ozel) });
@@ -38,8 +40,13 @@ function daIlerleyenPlan(T, O, Y, guncel, muf, bugun) {
     // Haftanın son dersi, planda satırı olmayan ders günlerini de alır
     var sonDers = !H.slice(i + 1).some(function (x) { return x.durum !== 'tatil' && pzt(x.tarih) === w; });
     var l = [].concat.apply([], sonDers ? gun.slice(kacinci) : gun.slice(kacinci, kacinci + 1)).filter(function (x, j, a) { return a.indexOf(x) === j; }).sort(function (a, b) { return a - b; });
-    if (l.length) { bos = 0; return yaz(h, l); }
-    if (w < bu) { bos++; return h; }
+    if (l.length) { bos = 0; oncesi = l[l.length - 1]; return yaz(h, l); }
+    if (w < bu) {
+      bos++;
+      var ileri = haftalar.find(function (x) { return x > w; });
+      if (oncesi >= 0 && ileri && oncesi + 1 < Math.min.apply(null, [].concat.apply([], hafta[ileri]))) return yaz(h, [++oncesi]);
+      return h;
+    }
     if (p < 0) {
       var buHafta = [].concat.apply([], hafta[bu] || []);
       if (buHafta.indexOf(g) >= 0) p = g + 1; // bu haftanın dersinde şu anki konu vardı
@@ -51,7 +58,10 @@ function daIlerleyenPlan(T, O, Y, guncel, muf, bugun) {
     }
     return yaz(h, [p++]);
   });
-  return Object.assign({}, T, { haftalar: yeni, ilerleyen: true }, p < 0 ? {} : { tahmini_bitis: bitis, yetmiyor: Math.max(0, L.length - p) });
+  // Bu hafta ders yoksa şu anki konudan bir öncesi bitmiş sayılır
+  var son1 = yeni.filter(function (h) { return h.durum !== 'tatil' && h.no && pzt(h.tarih) === bu; }).pop();
+  var ilerde = T.mufredat || !T.plan_no ? {} : { ilerde: (son1 ? son1.no : p >= L.length ? L[L.length - 1].no : L[g].no - 1) - T.plan_no };
+  return Object.assign({}, T, { haftalar: yeni, ilerleyen: true }, ilerde, p < 0 ? {} : { tahmini_bitis: bitis, yetmiyor: Math.max(0, L.length - p) });
 }
 
 function initDersPlan() {
@@ -345,8 +355,12 @@ function initDersPlan() {
           .catch(function () { return null; }),
         sec(sb.from('takvim_turleri').select('kod, ad')).catch(function () { return []; }),
         daProgramGetir(P),
-        sec(sb.from('yoklamalar').select('tarih, oturum_id, islendi').eq('sube_id', s.id)).catch(function () { return []; })
+        sec(sb.from('yoklamalar').select('tarih, oturum_id, islendi').eq('sube_id', s.id)).catch(function () { return []; }),
+        // SQL 100 canlıda değilse boş: takvim eskisi gibi
+        sec(sb.from('islenen_konular').select('tarih, oturum_id').eq('sube_id', s.id)).catch(function () { return []; })
       ]).then(function (a) {
+        // Yoklaması olan günde yoklama geçerlidir
+        var y = a[8]; a[8] = y.concat(a.pop().filter(function (k) { return !y.some(function (x) { return x.tarih === k.tarih; }); }).map(function (k) { return { tarih: k.tarih, oturum_id: k.oturum_id, islendi: true }; }));
         var t = (a[4] || {})[s.id];
         return t && t.mufredat ? sb.rpc('sube_mufredat_haftalari', { p_sube: s.id }).then(function (r) { a.push(r.error ? null : r.data); return a; }, function () { return a; }) : a;
       }).then(function (a) {
@@ -366,6 +380,11 @@ function initDersPlan() {
     });
   }
 
+  /* Şube takvimin önünde mi, gerisinde mi (6.11); konusu kendi yoklamasından gelen şubede */
+  function ilerdeMetin(T) {
+    if (T.ilerde == null) return '';
+    return T.ilerde > 0 ? '<span class="dp-chip ok">' + T.ilerde + ' oturum ilerdesin</span> ' : T.ilerde < 0 ? '<span class="dp-chip uyar">' + (-T.ilerde) + ' oturum geridesin</span> ' : '<span class="dp-chip ok">Plana uygun</span> ';
+  }
   function oturum(V, no) { return V.O.find(function (o) { return o.no === no; }); }
   /* Kurum müfredatı (SQL 26): hafta.baslik kurumun başlığıdır, hafta.ozel ana müfredatta olmayan ek haftadır. */
   function dersVar(h) { return !!(h && (h.no || h.ozel)); }
@@ -463,7 +482,7 @@ function initDersPlan() {
       k3 = kart('Gelecek hafta', tarihOrta(gelecek.tarih) + ' ' + DA_GUN[gunNo(gelecek.tarih)],
         '<p class="dp-oturum">' + etiket(gelecek) + '</p><p class="dp-konu">' + konuH(V, gelecek, true) + '</p>', '');
     }
-    var durum = daTakvimMetin(T, T.guncel_no);
+    var durum = ilerdeMetin(T) + daTakvimMetin(T, T.ilerde == null ? T.guncel_no : null);
 
     // Dönem takvimi tablosu (ay ayraçlı)
     var satir = [], sonAy = '';
@@ -488,7 +507,7 @@ function initDersPlan() {
       '<div class="dp-kay"><table class="dp-tab"><thead><tr><th>Dönem haftası</th><th>Ders tarihi</th><th>Oturum</th><th>Konu</th><th>Durum</th></tr></thead><tbody>' +
       satir.join('') + '</tbody></table></div>' +
       (T.mufredat ? '<p class="note">Bu plan kurumun kendi müfredatına göre: kapalı haftalar atlanır, ek haftalar araya girer. <a href="mufredat.html?kurum=' + encodeURIComponent(s.kurum_id || '') + '&amp;ders=' + encodeURIComponent(s.ders_id || '') + '">Müfredatı aç</a></p>' : '') +
-      (T.ilerleyen ? '<p class="note">Yoklaması alınan derste o gün işlenen konu yazar. Bu haftadan sonrası şubenin şu anki konusundan sırayla devam eder. Yoklaması olmayan geçmiş haftada takvime göre beklenen konu durur.</p>' : '') +
+      (T.ilerleyen ? '<p class="note">Yoklaması alınan derste o gün işlenen konu yazar. Bu haftadan sonrası şubenin şu anki konusundan sırayla devam eder. Yoklaması olmayan geçmiş haftada sıradan beklenen konu durur.</p>' : '') +
       '<p class="note">Tatil ya da ders yapılamayan haftada oturum numarası ilerlemez; o haftanın oturumu bir sonraki ders haftasına kayar. Koordinatörün eklediği telafi günü ek ders olarak araya girer. Şubeye özel iptal (hastalık, yağış) Sınıflarım › Takvim planı’ndan eklenir.</p></section>';
 
     var olaylar = (V.olay || []).filter(function (o) {
