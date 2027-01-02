@@ -418,19 +418,19 @@
       var kim = S.gorunum || S.token;
       Promise.resolve(rpc('ogr_sertifikalarim', { p_token: S.token })).then(function (r) { return r.error ? null : r.data; }, function () { return null; }).then(function (v) {
         if (kim !== (S.gorunum || S.token) || !S.profil) return;
-        var ortak = v && { ad: daSertifika.adYaz(v.ad), ders: v.ders, ogretmen: daSertifika.adYaz(v.ogretmen), cu: v.cu, tasarim: v.tema, soz: daSertifika.soz(v.soz, v.soz_metin, v.sira) };
-        S.srt.l = !v ? [] : (v.ders_tarihi ? [Object.assign({}, ortak, { konu: '', tarih: trTarih(v.ders_tarihi) })] : []).concat((v.konular || []).map(function (k) { return Object.assign({}, ortak, { konu: k.baslik, tarih: trTarih(k.tarih) }); }));
+        var ortak = v && { ad: daSertifika.adYaz(v.ad), ders: v.ders, ogretmen: daSertifika.adYaz(v.ogretmen), cu: v.cu, kurum: daSertifika.kurumYaz(v.kurum, v.cu), tasarim: v.tema, soz: daSertifika.soz(v.soz, v.soz_metin, v.sira) };
+        S.srt.l = !v ? [] : (v.ders_tarihi ? [Object.assign({}, ortak, { konu: '', tarih: trTarih(v.ders_tarihi) })] : []).concat((v.dortler || []).map(function (k) { return Object.assign({}, ortak, { konular: k.konular, nolar: k.nolar, konu: '', tarih: trTarih(k.tarih) }); })).concat((v.konular || []).map(function (k) { return Object.assign({}, ortak, { konu: k.baslik, tarih: trTarih(k.tarih) }); }));
         S.srt.yuklendi = true; if (S.srt.acik >= S.srt.l.length) S.srt.acik = -1;
         if (S.srt.l.length || S.sekme === 'sertifika') ciz();
       });
     }
     function sekmeSertifika() {
       var L = S.srt.l, b = L[S.srt.acik];
-      if (!S.srt.yuklendi) return '<section class="pkart"><h2>Sertifikalarım</h2><p class="pbos">Yükleniyor…</p></section>';
-      return '<section class="pkart" id="srt"><h2>' + (b ? hx(b.konu || b.ders) : 'Sertifikalarım') + '</h2>' +
-        (b ? '<div class="srt-buyuk">' + daSertifika.svg(b) + '</div><div class="ad-duzen" style="margin:12px 0 0"><button class="btn primary" type="button" data-a="srt-yazdir">Yazdır ya da PDF yap</button><button class="btn" type="button" data-a="srt-ac" data-i="-1">Bütün sertifikalarım</button></div>'
-          : '<p class="note">' + L.length + ' sertifikan var. Büyütmek için üstüne dokun.</p><div class="srt-liste">' + L.map(function (x, i) {
-            return '<button type="button" data-a="srt-ac" data-i="' + i + '">' + daSertifika.svg(x).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"') + '<span><b>' + hx(x.konu || x.ders) + '</b><small>' + (x.konu ? '' : 'Ders sertifikası, ') + x.tarih + '</small></span></button>';
+      if (!S.srt.yuklendi) return '<section class="pkart"><h2>Belgelerim</h2><p class="pbos">Yükleniyor…</p></section>';
+      return '<section class="pkart" id="srt"><h2>' + (b ? hx(b.konu || daSertifika.turAdi(b)) : 'Belgelerim') + '</h2>' +
+        (b ? '<div class="srt-buyuk">' + daSertifika.svg(b) + '</div><div class="ad-duzen" style="margin:12px 0 0"><button class="btn primary" type="button" data-a="srt-yazdir">Yazdır ya da PDF yap</button><button class="btn" type="button" data-a="srt-ac" data-i="-1">Bütün belgelerim</button></div>'
+          : '<p class="note">' + L.length + ' belgen var. Büyütmek için üstüne dokun.</p><div class="srt-liste">' + L.map(function (x, i) {
+            return '<button type="button" data-a="srt-ac" data-i="' + i + '">' + daSertifika.svg(x).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"') + '<span><b>' + hx(x.konu || daSertifika.turAdi(x)) + '</b><small>' + (x.nolar ? x.nolar.join(', ') + '. oturum, ' : '') + x.tarih + '</small></span></button>';
           }).join('') + '</div>') + '</section>';
     }
     /* Sana uygun yarışmalar (61, MIMARI 6.52): sayı ve en yakın son gün; sayfası yarismalarim.html */
@@ -1391,7 +1391,7 @@
       '</section>';
 
       var sekmeler = '<div class="psekme">' +
-        [['dersler', daSg('ders') + 'Ders & Konu Takibim'], ['odev', daSg('odev') + 'Ödevlerim'], ['mesaj', daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', daSg('ekip') + 'Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', daSg('blok') + 'Scratch Atölyesi & Yükle'], ['scratch', daSg('etkinlik') + 'Scratch Sayfam'], ['projeler', daSg('kupa') + 'Portfolyo Galerim (' + (pr.length + KP.sayi()) + ')'], ['sertifika', daSg('hedef') + 'Sertifikalarım (' + S.srt.l.length + ')'], ['hesaplar', daSg('anahtar') + 'Hesaplarım'], ['profil', daSg('kisi') + 'Profilim']].filter(function (t) {
+        [['dersler', daSg('ders') + 'Ders & Konu Takibim'], ['odev', daSg('odev') + 'Ödevlerim'], ['mesaj', daSg('mesaj') + 'Öğretmenime Yaz' + msjRozetHtml()], ['arkadas', daSg('ekip') + 'Sınıf Arkadaşlarım' + arkRozetHtml()], ['atolye', daSg('blok') + 'Scratch Atölyesi & Yükle'], ['scratch', daSg('etkinlik') + 'Scratch Sayfam'], ['projeler', daSg('kupa') + 'Portfolyo Galerim (' + (pr.length + KP.sayi()) + ')'], ['sertifika', daSg('hedef') + 'Belgelerim (' + S.srt.l.length + ')'], ['hesaplar', daSg('anahtar') + 'Hesaplarım'], ['profil', daSg('kisi') + 'Profilim']].filter(function (t) {
           if (t[0] === 'mesaj') return daModulAcik(S.moduller, 'mesaj');
           if (t[0] === 'sertifika') return S.srt.l.length > 0;
           if (t[0] === 'arkadas') return daModulAcik(S.moduller, 'arkadas_mesaj') && !S.gorunum && !S.ark.yok;
