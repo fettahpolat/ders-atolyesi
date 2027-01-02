@@ -1,0 +1,46 @@
+Menü ve Sınıflarım: 137 denetim, 0 kusur
+  ✓ masa: bu hafta şubenin konusu
+  ✓ masa: gelecek hafta sıradaki
+  ✓ masa: tablo
+  ✓ masa: takvimin beklediği ve önde olduğu yazar
+  ✓ masa: alttaki işler bu konuyla açılır, arada kalan konular da seçilir
+  ✓ masa: taşma yok
+  ✓ masa: üç düğme yan yana, liste düğmesi altta
+  ✓ masa: önceki haftanın konusu
+  ✓ masa: açılışta bu hafta seçili
+  ✓ masa: önceki hafta seçilince ayrıntı ve alttaki işler
+  ✓ masa: gelecek hafta seçilince
+  ✓ masa: liste kapalı gelir
+  ✓ masa: liste açılır, bu hafta görünür
+  ✓ masa: liste kapanır
+  ✓ masa: tatil haftası nedenini yazar
+  ✓ masa: tatilden önceki ders gösterilir
+  ✓ masa: tatilden sonraki ders gösterilir
+  ✓ masa: ders başlamadıysa
+  ✓ masa: ders işlenince bu hafta aynı konu
+  ✓ masa: bir derste iki konu
+  ✓ masa: geride kalan şube
+  ✓ masa: hiç ders kaydı yoksa takvim
+  ✓ tel: bu hafta şubenin konusu
+  ✓ tel: gelecek hafta sıradaki
+  ✓ tel: tablo
+  ✓ tel: takvimin beklediği ve önde olduğu yazar
+  ✓ tel: alttaki işler bu konuyla açılır, arada kalan konular da seçilir
+  ✓ tel: taşma yok
+  ✓ tel: üç düğme alt alta, liste düğmesi altta
+  ✓ tel: önceki haftanın konusu
+  ✓ tel: açılışta bu hafta seçili
+  ✓ tel: önceki hafta seçilince ayrıntı ve alttaki işler
+  ✓ tel: gelecek hafta seçilince
+  ✓ tel: liste kapalı gelir
+  ✓ tel: liste açılır, bu hafta görünür
+  ✓ tel: liste kapanır
+  ✓ tel: tatil haftası nedenini yazar
+  ✓ tel: tatilden önceki ders gösterilir
+  ✓ tel: tatilden sonraki ders gösterilir
+  ✓ tel: ders başlamadıysa
+  ✓ tel: ders işlenince bu hafta aynı konu
+  ✓ tel: bir derste iki konu
+  ✓ tel: geride kalan şube
+  ✓ tel: hiç ders kaydı yoksa takvim
+hepsi tamam
