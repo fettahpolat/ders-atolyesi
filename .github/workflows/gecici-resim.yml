@@ -20,7 +20,7 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null
       - run: |
           export NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000
-          (PORT=8181 node "$DUZENEK/tarayici.js" "$DUZENEK/subelerim.js"; PORT=8182 node "$DUZENEK/tarayici.js" "$DUZENEK/ilerleyen-plan-ekran.js"; PORT=8183 node "$DUZENEK/tarayici.js" resim.js) 2>&1 | tee /tmp/cikti.txt || true
+          for f in sinif-dersleri-ekran konu-geride-ekran konu-is-ekran ilerleyen-plan-ekran yakin-tatil-ekran; do echo "== $f"; node "$DUZENEK/tarayici.js" "$DUZENEK/$f.js" && echo "TAMAM $f" || echo "BOZUK $f"; done 2>&1 | tee /tmp/cikti.txt
           mkdir -p resim && cp /tmp/da-deneme/resim/*.png resim/ && cp /tmp/cikti.txt resim/
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A resim && git commit -qm "Geçici: ekran resimleri" && git push -q
