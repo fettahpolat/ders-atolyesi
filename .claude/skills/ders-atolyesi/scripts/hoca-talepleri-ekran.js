@@ -6,8 +6,9 @@ module.exports = async ({ ac, git, t, m, tas, sql }) => {
   const gor = (p, ad) => p.screenshot({ path: path.join(R, 'hoca-' + ad + '.png') }), sayfa = async (p, n) => { await p.evaluate(x => { location.hash = '#' + x; }, n); await t(p, 400); };
   const son = async p => { const n = await p.locator('.slide').count(); await sayfa(p, n); return n; }, adr = p => p.url().split('/').pop();
   /* Başkan her dersi açan kurumda, 09 yalnız Çocuk Üniversitesi'nde: üye olmadığı kurumun dersi kilitlidir (6.38) */
-  const uye = await sql(`insert into kurum_uyeleri(kisi_id,kurum_id,gorev) select '${K}08',id,'ogretmen' from kurumlar where ad='Deneme Bilgi Evi' union all select '${K}09',id,'ogretmen' from kurumlar where tur='cocuk_universitesi' on conflict do nothing`); if (uye[0]) T('kurum üyeliği', false, uye[0]);
-  const p = await ac(0, K + '08', TAH); p.on('pageerror', e => T('sayfa hatası', false, e.message));
+  const uye = await sql(`insert into kurum_uyeleri(kisi_id,kurum_id,gorev) select '${K}08'::uuid,id,'ogretmen' from kurumlar where ad='Deneme Bilgi Evi' union all select '${K}09'::uuid,id,'ogretmen' from kurumlar where tur='cocuk_universitesi' on conflict do nothing`); if (uye[0]) T('kurum üyeliği', false, uye[0]);
+  const bolum = (ad, is) => is().catch(e => T(ad + ' yarıda kaldı', false, e.message));
+  await Promise.all([bolum('sunum', async () => { const p = await ac(0, K + '08', TAH); p.on('pageerror', e => T('sayfa hatası', false, e.message));
 
   // Oturum sayfası: köşe öğretmende yok; robotikte dosya indirmeleri için durur
   await git(p, 'dijital-14.html', 2500); T('öğretmende Öğrenci köşesi yok', !await p.isVisible('.spanel')); T('ana sayfa düğmesi var', await p.isVisible('.pnc-ev')); await gor(p, '1-oturum');
@@ -36,6 +37,7 @@ module.exports = async ({ ac, git, t, m, tas, sql }) => {
   await p.click('#eprev'); T('geri gidince yine ok', await p.getAttribute('#enext', 'aria-label') === 'Sonraki sayfa'); await p.click('#enext'); await p.click('#enext'); await t(p, 300); T('hızlı ikinci basış kapatmıyor', /tahta-/.test(p.url()), p.url());
   await t(p, 900); await p.click('#enext'); await p.waitForURL(/\/dijital-14\.html/, { timeout: 10000 }).catch(() => {}); T('✕ geldiği sayfaya döndü', /^dijital-14\.html/.test(adr(p)), p.url());
 
+  }), bolum('sığma', async () => {
   // Her dersin yeni sayfaları sığıyor
   const sig = async (boy, ad, l) => { const q = await ac(0, K + '08', boy), kotu = []; for (const y of l) { await git(q, 'tahta-' + y + '.html', 1700); const n = await q.locator('.slide').count();
     for (let i = 1; i <= n; i++) { if (!await q.evaluate(x => !!document.querySelectorAll('.slide')[x].querySelector('.pendug,.penk,.sl-tartis'), i - 1)) continue; await sayfa(q, i);
@@ -44,9 +46,11 @@ module.exports = async ({ ac, git, t, m, tas, sql }) => {
     if (boy === TEL) { await son(q); await gor(q, '9-tel-' + y); if (await tas(q) > 0) kotu.push(y + ' yana taştı'); } }
     T(ad + ': düğmeli sayfalar sığıyor', !kotu.length, kotu.join(' | ')); await q.context().close(); };
   await Promise.all([sig(TAH, '1366', ['dijital-1', 'dijital-8', 'dijital-11', 'dijital-32', 'dijital-10']), sig(TAH, '1366', ['tasarim-14', 'tasarim-3', 'tasarim-20', 'robotik-3', 'mbot-1']), sig(BUY, '1920', ['dijital-20', 'tasarim-28']), sig(TEL, 'telefon', ['dijital-14', 'tasarim-14'])]);
+  }), bolum('adımsız konu', async () => { const p = await ac(0, K + '08', TAH), pen = () => p.frameLocator('.tpen:not([hidden]) iframe');
   await git(p, 'tahta-dijital-11.html', 1800); await son(p); await p.click('.slide.on .penk >> nth=0'); await pen().locator('.anl-parca').first().waitFor({ timeout: 15000 }); await gor(p, '10-adimsiz-konu');
   T('adım sayfası olmayan konuda yalnız konu kontrolü görünür', !await pen().locator('.shead').isVisible());
 
+  }), bolum('arama', async () => { const p = await ac(0, K + '08', TAH);
   // Ana sayfa: arama
   await git(p, 'index.html', 3000); await p.fill('#ana-ara', 'hikaye'); await p.locator('.ara-s a').first().waitFor({ timeout: 10000 }); await t(p, 700); await gor(p, '11-arama');
   T('harf farkı gözetmeden konu buldu', /Hikâye Oluşturma/.test(await m(p, '.ara-s')), await m(p, '.ara-s')); await p.fill('#ana-ara', 'takvim'); await t(p, 500); T('menüdeki sayfayı buldu', /Sayfalar/.test(await m(p, '.ara-s')), await m(p, '.ara-s'));
@@ -57,8 +61,10 @@ module.exports = async ({ ac, git, t, m, tas, sql }) => {
   const hr = await r.$$eval('.ara-s a', l => l.map(a => a.getAttribute('href'))); T('öğretmene başka kurumun dersi çıkmıyor', hr.some(x => /^tasarim-/.test(x)) && !hr.some(x => /^robotik-/.test(x)), hr);
   const tl = await ac(0, K + '08', TEL); await git(tl, 'index.html', 2500); await tl.fill('#ana-ara', 'yapay'); await t(tl, 1200); await gor(tl, '12-arama-tel'); T('telefonda taşma yok', await tas(tl) <= 0, await tas(tl));
 
+  }), bolum('öğrenci', async () => {
   // Öğrenci: köşesi durur, Kahoot ve arama yok
   const o = await ac(1, null, TAH); await git(o, 'robotik-3.html', 2500); T('öğrencide köşe duruyor', await o.isVisible('.spanel')); await git(o, 'index.html', 2500); T('öğrencide arama yok', !await o.locator('#ana-ara').count() || !await o.isVisible('#ana-ara'));
   await git(o, 'tahta-robotik-3.html', 2500); await son(o); await t(o, 500); T('öğrencide son sayfa açılıyor, Kahoot yok', await o.isVisible('.slide.on .penk') && !await o.locator('.slide.on [data-kahoot]:visible').count()); await o.click('.slide.on .penk >> nth=0'); const of = o.frameLocator('.tpen iframe'); await of.locator('.sstep.on').waitFor({ timeout: 15000 }); await gor(o, '13-ogrenci-adim'); T('öğrencide pencere içinde adım sayfası', true);
+  })]);
   console.log(kusur ? `SONUÇ: ${kusur} KUSUR` : 'SONUÇ: HEPSİ GEÇTİ'); if (kusur) process.exit(1);
 };
