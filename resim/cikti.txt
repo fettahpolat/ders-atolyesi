@@ -1,4 +1,77 @@
-Menü ve Sınıflarım: 137 denetim, 0 kusur
+== sinif-dersleri-ekran
+  ✓ sınıf bölümü görünüyor
+  ✓ tek ders yazıyor
+  ✓ masaüstünde yana taşma yok
+ soru: Sınıf Deneme sınıfına yeni bir ders şubesi açılsın mı? Öğrenci listesi (2 öğrenci) yeni şubeye kopyalanır.
+  ✓ aynı adla öğretmensiz ders şubesi açıldı
+  ✓ öğrenci listesi kopyalandı
+  ✓ yeni şubede kardeş ders listeleniyor
+  ✓ öğretmensiz şubede yeniden ekleme düğmesi yok
+  ✓ ilk şubede öğretmensiz kardeş görünüyor
+  ✓ ikinci boş şube açtırmıyor
+  ✓ telefonda yana taşma yok
+sınıf dersleri ekranı: hepsi geçti
+TAMAM sinif-dersleri-ekran
+== konu-geride-ekran
+  ✓ masa: uyarı görünür
+  ✓ masa: taşma yok
+  ✓ Kaydet konu yazmaz
+  ✓ Geç düğmesi Oturum 3 yazar
+ soru: Oturum 2 27.12.2026 tarihinde işlendi olarak kayıtlı. / Şubenin şu anki konusu Oturum 1 olsun mu? Böyle olursa panel bu şubeyi plana göre ge
+  ✓ işlenmiş konuya geri dönerken sorar, onaylanınca yazar
+  ✓ tel: uyarı görünür
+  ✓ tel: taşma yok
+  ✓ konu ilerideyken uyarı yok
+hepsi tamam
+TAMAM konu-geride-ekran
+== konu-is-ekran
+  ✓ başkan: her kurum için bir satır
+  ✓ başkan: Drive dışı adres kabul edilmez
+  ✓ bağlantı yokken: yalnız kopyalar, nedenini yazar
+  ✓ başkan: bağlantı kaydedildi
+  ✓ başkan: taşma yok
+  ✓ başkan telefon: kayıtlı bağlantı görünür, taşma yok
+  ✓ başkan rolünde ders planında bölüm çıkmaz
+  ✓ öğretmen rolündeki başkana rol değiştirmesi söylenir
+  ✓ masa: bölüm sayfanın en altında
+  ✓ masa: Excel yeni sekmede açıldı
+  ✓ masa: konu ile kazanım ve etkinlik iki hücre olarak kopyalandı
+  ✓ masa: kopyalandığı yazıyor
+  ✓ masa: taşma yok
+  ✓ masa: pencerede yalnız yoklama var, konu seçili
+  ✓ masa: pencerede yana taşma yok
+  ✓ masa: geri tuşu pencereyi kapatır, sayfada kalır
+  ✓ masa: yoklama yoksa işlendi yapmaz, yoklamayı açar
+  ✓ masa: değerlendirmeden dönünce konu seçili kalır
+  ✓ masa: yoklamanın tarihi yazıyor
+ soru: “Kısayol Tuşları” işlendi yapılsın mı? / Şube sıradaki konuya geçer.
+  ✓ masa: konu işlendi, şube Oturum 4e geçti, yoklama değişmedi
+  ✓ masa: işlendi yazıyor, düğme kalkıyor
+  ✓ masa: konu sayfasında da en altta
+  ✓ masa: konu sayfasında taşma yok
+  ✓ tel: bölüm sayfanın en altında
+  ✓ tel: Excel yeni sekmede açıldı
+  ✓ tel: konu ile kazanım ve etkinlik iki hücre olarak kopyalandı
+  ✓ tel: kopyalandığı yazıyor
+  ✓ tel: taşma yok
+  ✓ tel: pencerede yalnız yoklama var, konu seçili
+  ✓ tel: pencerede yana taşma yok
+  ✓ tel: geri tuşu pencereyi kapatır, sayfada kalır
+  ✓ tel: yoklama yoksa işlendi yapmaz, yoklamayı açar
+  ✓ tel: değerlendirmeden dönünce konu seçili kalır
+  ✓ tel: yoklamanın tarihi yazıyor
+ soru: “Kısayol Tuşları” işlendi yapılsın mı? / Şube sıradaki konuya geçer.
+  ✓ tel: konu işlendi, şube Oturum 4e geçti, yoklama değişmedi
+  ✓ tel: işlendi yazıyor, düğme kalkıyor
+  ✓ tel: konu sayfasında da en altta
+  ✓ tel: konu sayfasında taşma yok
+  ✓ öğrenci görmez
+  ✓ ziyaretçi görmez
+  ✓ 90 yokken: kopyalar, bağlantıdan söz etmez
+  ✓ 90 yokken: Profilim eskisi gibi
+hepsi tamam
+TAMAM konu-is-ekran
+== ilerleyen-plan-ekran
   ✓ masa: bu hafta şubenin konusu
   ✓ masa: gelecek hafta sıradaki
   ✓ masa: tablo
@@ -44,3 +117,7 @@ Menü ve Sınıflarım: 137 denetim, 0 kusur
   ✓ tel: geride kalan şube
   ✓ tel: hiç ders kaydı yoksa takvim
 hepsi tamam
+TAMAM ilerleyen-plan-ekran
+== yakin-tatil-ekran
+38 denetim, 0 kusur
+TAMAM yakin-tatil-ekran
