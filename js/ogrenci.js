@@ -301,7 +301,7 @@
     }
 
     function profilGetir() {
-      return Promise.all([rpc('ogr_profil', { p_token: S.token }), ortakGetir()]).then(function (a) {
+      return Promise.all([sabirli(function () { return rpc('ogr_profil', { p_token: S.token }); }, function (m) { yuk.textContent = m; }), ortakGetir()]).then(function (a) {
         var r = a[0];
         if (r.error) throw r.error;
         oturumuKaydet(S.token, r.data);
@@ -351,10 +351,40 @@
       if ((S.sekme === 'projeler' || S.sekme === 'scratch') && (S.ort.projelerim.some(function (x) { return x.durum === 'bekliyor'; }) || S.ort.ortak.some(function (x) { return x.ortak_durum === 'bekliyor'; }) || S.ort.projelerim.concat(S.ort.ortak).some(function (x) { return x.silme && x.silme.durum !== 'reddedildi'; }))) ortakTazele();
     }, 20000);
 
+    /* Kalabalıkta sabır (6.92): sunucu yetişemezse istek kendiliğinden, araları açılarak 4 kez daha denenir; öğrenci düğmeye yeniden basmaz. */
+    var KALABALIK = 'Site şu an kalabalık, sıradasın. Bekle…';
+    function yogunMu(r) { return !!(r && r.error) && (r.status === 0 || r.status === 429 || r.status >= 500 || /^(57014|DA503|53|08|PGRST00)/.test(r.error.code || '')); }
+    function sabirli(is, haber) {
+      var n = 0;
+      function dene() {
+        return Promise.race([Promise.resolve(is()), new Promise(function (ok) { setTimeout(function () { ok({ data: null, error: { message: '' }, status: 0 }); }, 21000); })]).then(function (r) {
+          if (!yogunMu(r)) return r;
+          if (++n > 4) return { data: null, status: r.status, error: { code: 'DA503', message: navigator.onLine === false ? 'İnternet bağlantısı yok. Bağlantını kontrol edip yeniden dene.' : 'Site şu an çok kalabalık. Bir dakika sonra yeniden dene.' } };
+          if (haber) haber(KALABALIK);
+          return new Promise(function (ok) { setTimeout(ok, 1500 * n + Math.random() * 2500 * n); }).then(dene);
+        });
+      }
+      return dene();
+    }
+    /* Kurum listesi bu bilgisayarda 10 dakika saklanır. Okunamazsa eldeki eski liste kullanılır; o da yoksa hata yazılır.
+       Okunamayan liste "kurum yok" sayılmaz: sayılırsa kurum kutusu çıkmaz ve sunucu doğru sınıf kodunu da reddeder. */
     function kurumlarıGetir() {
-      return rpc('ogr_kurumlar').then(function (r) {
-        S.kurumlar = (r.data || []);
-      }).catch(function () { S.kurumlar = []; });
+      var o = null; try { o = JSON.parse(localStorage.getItem('da_kurumlar') || 'null'); } catch (e) {}
+      var eski = o && Array.isArray(o.l) && o.l.length ? o.l : null; S.kurumHata = '';
+      if (eski && Date.now() - o.t < 600000 && Date.now() >= o.t) { S.kurumlar = eski; return Promise.resolve(); }
+      return (eski ? Promise.resolve(rpc('ogr_kurumlar')) : sabirli(function () { return rpc('ogr_kurumlar'); }, function (m) { yuk.textContent = m; })).then(function (r) {
+        if (r.error) { S.kurumlar = eski || []; if (!eski && r.error.code !== 'PGRST202') S.kurumHata = hataMetni(r.error); return; }
+        S.kurumlar = r.data || [];
+        try { localStorage.setItem('da_kurumlar', JSON.stringify({ t: Date.now(), l: S.kurumlar })); } catch (e) {}
+      }, function (e) { S.kurumlar = eski || []; if (!eski) S.kurumHata = hataMetni(e); });
+    }
+    /* Kayıtlı oturumla açılış. Sunucu meşgulse oturum SİLİNMEZ: silinirse bütün sınıf yeniden giriş yapar, kuyruk daha da uzar. */
+    function oturumAc() {
+      return profilGetir().catch(function (e) {
+        if (e && e.code === 'DA503') { S.kurumHata = hataMetni(e); S.kurumlar = []; ciz(); return; }
+        oturumuTemizle();
+        return kurumlarıGetir().then(ciz);
+      });
     }
 
     daSupa().then(function (s) {
@@ -367,7 +397,7 @@
             daGorunumBitir(); S.gorunum = '';
             S.hata = 'Öğrenci görünümünü yalnız öğrencinin öğretmeni, kendi hesabıyla açabilir.';
             try { S.token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
-            return S.token ? profilGetir().catch(function () { oturumuTemizle(); return kurumlarıGetir().then(ciz); }) : kurumlarıGetir().then(ciz);
+            return S.token ? oturumAc() : kurumlarıGetir().then(ciz);
           }
           return profilGetir().catch(function (e) {
             kok.innerHTML = '<section class="pkart"><h2>Öğrenci görünümü açılamadı</h2><p class="hmsg hata">' + hx(hataMetni(e)) + '</p>' +
@@ -377,12 +407,7 @@
           });
         });
       }
-      if (S.token) {
-        return profilGetir().catch(function () {
-          oturumuTemizle();
-          return kurumlarıGetir().then(ciz);
-        });
-      }
+      if (S.token) return oturumAc();
       return kurumlarıGetir().then(ciz);
     }).catch(function (e) {
       yuk.textContent = hataMetni(e);
@@ -513,7 +538,7 @@
     }
     function arkOkunmamis() {
       if (!S.token || S.gorunum || S.sekme === 'arkadas' || !daModulAcik(S.moduller, 'arkadas_mesaj')) return;
-      if (Date.now() - (S.ark.son || 0) > 60000) { S.ark.son = Date.now(); arkListeGetir(true); return; } // sesli arama açık mı da buradan öğrenilir
+      if (Date.now() - (S.ark.son || 0) > 300000) { S.ark.son = Date.now(); arkListeGetir(true); return; } // sesli arama açık mı da buradan öğrenilir
       rpc('ogr_arkadas_okunmamis', { p_token: S.token }).then(function (r) { if (!r.error) { S.ark.okunmamis = r.data || 0; arkRozet(); } }, function () {});
     }
     function arkSolHtml() {
@@ -633,7 +658,6 @@
         if (sessiz) { msjListeyiYenile(); msjRozet(); } else { ciz(); var el = document.getElementById('msj-liste'); if (el) el.scrollTop = el.scrollHeight; }
       }).catch(function (er) { if (!sessiz) { S.msj.hata = hataMetni(er); S.msj.yuklendi = true; ciz(); } });
     }
-    S.sayTur = Math.floor(Math.random() * 4);
     function okunmamisGetir() {
       if (!S.token || S.sekme === 'mesaj') return;
       rpc('ogr_mesaj_okunmamis', { p_token: S.token }).then(function (r) {
@@ -642,10 +666,11 @@
       }, function () {});
     }
     setInterval(function () {
-      if (!S.profil || document.hidden || (S.sekme !== 'mesaj' && S.sekme !== 'arkadas' && ++S.sayTur % 4)) return; // yazışma açık değilken 80 saniyede bir (6.90)
+      if (!S.profil || document.hidden || (S.sekme !== 'mesaj' && S.sekme !== 'arkadas')) return;
       if (S.sekme === 'mesaj') mesajlariGetir(true); else okunmamisGetir();
       if (S.sekme === 'arkadas') { if (GRUP.secili()) GRUP.konusma(true).then(function () { return arkListeGetir(true); }); else if (S.ark.sec) arkKonusmaGetir(true); else arkListeGetir(true); } else arkOkunmamis();
     }, 20000);
+    daSaat(function () { if (S.profil && S.sekme !== 'mesaj' && S.sekme !== 'arkadas') { okunmamisGetir(); arkOkunmamis(); } }); // yazışma açık değilken öteki sayaçlarla birlikte (6.92)
 
     function sekmeMesaj(P) {
       if (!S.msj.yuklendi) { setTimeout(function () { mesajlariGetir(false); }, 0); return '<section class="pkart"><p class="pbos">Mesajlar yükleniyor…</p></section>'; }
@@ -720,7 +745,19 @@
     }
 
     /* ---------- GİRİŞ EKRANI */
+    /* Yalnız ilk tıklama sayılır (6.92): cevap gelene kadar düğmeler kapalıdır ve ne beklendiği üzerlerinde yazar. tip: 'kod' (sınıf listesi), 'pin' (giriş), '' (bitti). */
+    S.bekle = ''; S.bekleMetin = '';
+    function bekleYaz(tip, metin) {
+      S.bekle = tip; S.bekleMetin = metin || '';
+      Array.prototype.forEach.call(kok.querySelectorAll('#og-kod-form [type=submit], #og-pin-form [type=submit], .og-pick'), function (b) { b.disabled = !!tip; });
+      var d = tip && kok.querySelector('#og-' + tip + '-form [type=submit]'); if (d) { d.textContent = S.bekleMetin; d.setAttribute('aria-busy', 'true'); }
+    }
+    function girisDugme(tip, yazi) {
+      return '<button class="btn primary" type="submit"' + (S.bekle ? ' disabled' : '') + (S.bekle === tip ? ' aria-busy="true"' : '') + '>' + (S.bekle === tip ? hx(S.bekleMetin) : yazi) + '</button>';
+    }
     function girisHtml() {
+      if (S.kurumHata) return '<section class="pkart og-login"><span class="rozet">Öğrenci Girişi</span><h1 style="margin:8px 0 4px;font-size:25px">Sayfa şu an açılamadı</h1>' +
+        '<p class="hmsg hata">' + hx(S.kurumHata) + '</p><button class="btn primary" type="button" data-a="giris-yenile">Yeniden dene</button></section>';
       var kSec = S.kurumlar.length
         ? '<label>1. Kurumunu seç (Bilgi Evi ya da Çocuk Üniversitesi)<select id="og-kurum" required><option value="">Seç…</option>' +
           S.kurumlar.map(function (k) {
@@ -739,7 +776,7 @@
           (ogrList.length
             ? '<div class="og-step"><b>2. Listeden adını soyadını seç:</b><div class="og-list">' +
               ogrList.map(function (o) {
-                return '<button type="button" class="og-pick' + (S.secOgrId === o.id ? ' on' : '') + '" data-a="ogr-sec" data-id="' + o.id + '">' +
+                return '<button type="button" class="og-pick' + (S.secOgrId === o.id ? ' on' : '') + '" data-a="ogr-sec" data-id="' + o.id + '"' + (S.bekle ? ' disabled' : '') + '>' +
                   '<span>' + hx(o.gorunen_ad) + '</span><small>' + hx(o.etiket) + '</small></button>';
               }).join('') + '</div></div>'
             : '<p class="pbos">Bu şubede henüz öğrenci eklenmemiş. Öğretmenine haber ver.</p>');
@@ -748,7 +785,7 @@
           adim2 += '<form id="og-pin-form" class="og-step" style="margin-top:16px">' +
             '<label>3. <b>' + hx(secOgr.gorunen_ad) + '</b> için 4 haneli PIN kodunu gir:' +
             '<input id="og-pin" class="og-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" autocomplete="off" required></label>' +
-            '<button class="btn primary" type="submit">Profilimi Aç &amp; Derse Katıl</button></form>';
+            girisDugme('pin', 'Profilimi Aç &amp; Derse Katıl') + '</form>';
         }
       }
 
@@ -761,7 +798,7 @@
           kSec +
           '<label>' + (S.kurumlar.length ? '2.' : '1.') + ' Öğretmeninin verdiği Sınıf Kodu' +
             '<input id="og-kod" class="og-code" type="text" maxlength="10" placeholder="Örn. HBE4A1" value="' + hx(S.sinifKodu) + '" required></label>' +
-          '<button class="btn primary" type="submit">Sınıf Listesini Aç</button>' +
+          girisDugme('kod', 'Sınıf Listesini Aç') +
         '</form>' +
         adim2 +
         '<p class="kvkk" style="margin-top:16px"><b>Gizlilik:</b> Sınıf kodunu bilmeden hiç kimse öğrenci listesini göremez. ' +
@@ -1665,6 +1702,7 @@
       if (S.gorunum) { e.preventDefault(); return; }
       if (f.id === 'og-kod-form') {
         e.preventDefault();
+        if (S.bekle) return;
         S.hata = '';
         var kod = (document.getElementById('og-kod').value || '').trim().toUpperCase();
         var kel = document.getElementById('og-kurum');
@@ -1673,11 +1711,12 @@
         if (S.kurumlar.length && !S.secKurum) {
           S.hata = 'Önce kurumunu seç. Yanlış kurumla sınıfa girilemez.'; S.dogrulanmis = null; ciz(); return;
         }
-        rpc('ogr_sube_dogrula', { p_sinif_kodu: kod, p_kurum_id: S.secKurum || null }).then(function (r) {
+        bekleYaz('kod', 'Liste açılıyor, bekle…');
+        sabirli(function () { return rpc('ogr_sube_dogrula', { p_sinif_kodu: kod, p_kurum_id: S.secKurum || null }); }, function (m) { bekleYaz('kod', m); }).then(function (r) {
           if (r.error) throw r.error;
-          S.dogrulanmis = r.data; S.secOgrId = '';
+          S.dogrulanmis = r.data; S.secOgrId = ''; S.bekle = '';
           ciz();
-        }).catch(function (er) { S.hata = hataMetni(er); S.dogrulanmis = null; ciz(); });
+        }).catch(function (er) { S.hata = hataMetni(er); S.dogrulanmis = null; S.bekle = ''; ciz(); });
       } else if (f.id === 'msj-form') {
         e.preventDefault();
         var metin = (document.getElementById('msj-metin').value || '').trim();
@@ -1716,9 +1755,11 @@
           .catch(function (er) { pb.disabled = false; pfMesaj('og-msg-pin', er.message); });
       } else if (f.id === 'og-pin-form') {
         e.preventDefault();
+        if (S.bekle) return;
         S.hata = '';
         var pin = (document.getElementById('og-pin').value || '').trim();
-        ogrGiris(S.secOgrId, pin, S.secKurum || null).then(function (r) {
+        bekleYaz('pin', 'Giriş yapılıyor, bekle…');
+        sabirli(function () { return ogrGiris(S.secOgrId, pin, S.secKurum || null); }, function (m) { bekleYaz('pin', m); }).then(function (r) {
           if (r.error) throw r.error;
           /* Giriş anı: oturum 50 dakikayla başlar, öğrenci uyarıdan uzatabilir (site.js daOgrSureKur) */
           try { localStorage.setItem('da_ogr_bas', String(Date.now())); localStorage.removeItem('da_ogr_bitis'); localStorage.removeItem('da_ogr_uyari'); } catch (e) {}
@@ -1729,8 +1770,8 @@
           if (typeof daOgrSureKur === 'function') daOgrSureKur();
           if (typeof daTanimaSor === 'function') setTimeout(daTanimaSor, 300); // cevaplamadığı sorular (6.86)
           if (!S.oturumKod) S.oturumKod = (haftaKonu(r.data.profil) || {}).kod || '';
-          return ortakGetir().then(function () { daOrtakBirlestir(S.profil, S.ort); ciz(); okunmamisGetir(); arkOkunmamis(); profilimGetir(); });
-        }).catch(function (er) { S.hata = hataMetni(er); ciz(); });
+          return ortakGetir().then(function () { S.bekle = ''; daOrtakBirlestir(S.profil, S.ort); ciz(); okunmamisGetir(); arkOkunmamis(); profilimGetir(); });
+        }).catch(function (er) { S.hata = hataMetni(er); S.bekle = ''; ciz(); });
       } else if (f.id === 'og-yukle-form') {
         e.preventDefault();
         S.hata = ''; S.mesaj = '';
@@ -1842,7 +1883,10 @@
         sc3Yakala().then(function () { return a === 'cikis' ? window.daScratchBitir() : 0; }).then(function () { b.click(); }, function () { var q = sc3Api(); if (q) q.kaydedildi(); b.click(); });
         return;
       }
-      if (a === 'ogr-sec') {
+      if (a === 'giris-yenile') {
+        kok.hidden = true; yuk.textContent = 'Yükleniyor…'; yuk.hidden = false; S.kurumHata = '';
+        if (S.token) oturumAc(); else kurumlarıGetir().then(ciz);
+      } else if (a === 'ogr-sec') {
         S.secOgrId = b.dataset.id; S.hata = ''; ciz();
         var pi = document.getElementById('og-pin'); if (pi) pi.focus();
       } else if (a === 'sekme') {

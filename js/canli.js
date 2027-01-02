@@ -60,7 +60,7 @@
     function sonra(ms) { clearTimeout(saat); if (!dur) saat = setTimeout(bak, ms); }
     function ara() {
       var a = KAN && KAN.acik; /* kanal açıkken de seyrek yoklanır: öğretmenin haberi ulaşmayabilir */
-      return D ? (a ? 8000 : 2500) : (a ? 20000 : 10000);
+      return (D ? (a ? 8000 : 2500) : (a ? 20000 : 10000)) * (1 + Math.random() * .3); // herkes aynı anda sormasın (6.92)
     }
     function bak() {
       if (dur) return; if (ucus) { yine = true; return; }

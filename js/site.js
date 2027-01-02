@@ -248,18 +248,62 @@ function daKok() {
   var sc = document.querySelector('script[src*="js/site.js"]');
   return sc ? sc.src.replace(/js\/site\.js.*$/, '') : '';
 }
-/* Veritabanına giden istekler (6.90). Ücretsiz sunucu küçüktür; 2027-01-02'de bir sınıf aynı anda girince sayfa başına 15 istek ve yenilenen sayaçlar kuyruğu doldurdu, site 8 dakika açılmadı.
-   Sekme başına en çok 3 istek birlikte gider, gerisi sıra bekler; sayaçlar (ARKA) en sona kalır, aynısı yoldayken yenisi gönderilmez. Sunucu hata verince sayaçlar 1-2 dakika susar.
-   Giriş, canlı ders, satranç ve blok oyunu (HIZLI) sıraya girmez. */
-var DA_AG = { giden: 0, sira: [], ayni: {}, sus: 0, HIZLI: /^ogr_(giris|cikis|canli)|^ogt_canli|_pc_|satranc/, ARKA: /okunmamis$|^ogr_nabiz$|^ogt_mesaj_ozet$|_sayi$/ };
+/* Veritabanına giden istekler (6.90, 6.92). Ücretsiz sunucu küçüktür; 2027-01-02'de bir sınıf aynı anda girince sayfa başına 15 istek ve yenilenen sayaçlar kuyruğu doldurdu, site 8 dakika açılmadı.
+   Sekme başına en çok 3 istek birlikte gider, gerisi sıra bekler; sayaçlar (ARKA) en sona kalır. Sunucu hata verince sayaçlar 1-2 dakika susar.
+   Birlikte sorulan okumalar (OGR, OGT) tek istekte gider: ogr_toplu / ogt_toplu (SQL 108). O işlevler yoksa her biri eskisi gibi ayrı gider.
+   Aynı soru yoldayken yenisi gönderilmez, ikisi de aynı cevabı alır: düğmeye üst üste basmak sunucuya tek istek olarak ulaşır.
+   Giriş sıraya girmez (HIZLI). Canlı ders, satranç ve blok oyunu kendi düzeninde gider (AYRI). */
+var DA_AG = { giden: 0, sira: [], ayni: {}, sus: 0, tur: 0, top: {}, tekSon: 0,
+  HIZLI: /^ogr_(giris|cikis|sube_dogrula|kurumlar)$/, AYRI: /^og[rt]_canli|_pc_|satranc/, ARKA: /okunmamis$|^ogr_nabiz$|^ogt_mesaj_ozet$|_sayi$/,
+  OGR: /^ogr_(nabiz|mesaj_okunmamis|arkadas_okunmamis|arkadaslar|gruplarim|ortaklarim|konularim|profil|profilim|sinavlarim|sertifikalarim|yarismalarim|tanima|anlamalarim|etkinlik_portfolyo|odevler)$/,
+  OGT: /^(pm_okunmamis|ogt_mesaj_ozet|ogt_(ornek|ortak|silme|yarisma_istek|yarisma_davet)_sayi|(kurum_istek|sube_istek|sube_devir|is_yeni|is_gunu)_sayi|kurumlarim|programim|kura_dersim)$/ };
 function daAg(u, o) {
-  var m = /\/rest\/v1\/(?:rpc\/)?([a-z0-9_]+)/.exec(String((u && u.url) || u)), ad = m ? m[1] : '';
-  if (!ad || DA_AG.HIZLI.test(ad)) return fetch(u, o);
-  var arka = DA_AG.ARKA.test(ad), k = ad + '|' + ((o && o.body) || '');
-  if (!arka) return daAgSira(u, o, false);
-  if (Date.now() < DA_AG.sus) return Promise.resolve(new Response('{"code":"DA503","message":"Sunucu yoğun"}', { status: 503, headers: { 'Content-Type': 'application/json' } }));
-  if (!DA_AG.ayni[k]) { DA_AG.ayni[k] = daAgSira(u, o, true); var bitti = function () { delete DA_AG.ayni[k]; }; DA_AG.ayni[k].then(bitti, bitti); }
-  return DA_AG.ayni[k].then(function (r) { return r.clone(); });
+  var m = /\/rest\/v1\/(rpc\/)?([a-z0-9_]+)/.exec(String((u && u.url) || u)), ad = m ? m[2] : '', b = o && o.body;
+  if (!ad || DA_AG.AYRI.test(ad)) return fetch(u, o);
+  var arka = DA_AG.ARKA.test(ad), hizli = DA_AG.HIZLI.test(ad);
+  if (arka && Date.now() < DA_AG.sus) return Promise.resolve(daAgCevap({ code: 'DA503', message: 'Sunucu yoğun' }, 503));
+  if (!m[1] || (b != null && (typeof b !== 'string' || b.length > 2000))) return daAgSira(u, o, false); // tablo okuma ve dosya gönderme paylaşılmaz
+  var k = ad + '|' + (b || '') + '|' + daAgKim(o), e = DA_AG.ayni[k];
+  /* Araya başka bir iş girdiyse cevabı eskimiş olabilir, yeniden sorulur; sayaçta fark etmez */
+  if (!e || (!arka && e.tur !== DA_AG.tur)) {
+    if (!arka) DA_AG.tur++;
+    e = DA_AG.ayni[k] = { tur: DA_AG.tur, p: hizli ? fetch(u, o) : daAgToplu(ad, u, o, arka) || daAgSira(u, o, arka) };
+    var bitti = function () { clearTimeout(z); if (DA_AG.ayni[k] === e) delete DA_AG.ayni[k]; }, z = setTimeout(bitti, 20000); e.p.then(bitti, bitti);
+  }
+  return e.p.then(function (r) { return r.clone(); });
+}
+function daAgKim(o) { try { return new Headers(o && o.headers).get('Authorization') || ''; } catch (e) { return ''; } }
+function daAgCevap(v, durum) { return new Response(JSON.stringify(v === undefined ? null : v), { status: durum || 200, headers: { 'Content-Type': 'application/json' } }); }
+/* Aynı anda sorulanlar 25 ms toplanır, tek istekte gider. Toplanamıyorsa null. */
+function daAgToplu(ad, u, o, arka) {
+  var b = (o && o.body) || '{}', d = null, ogr = DA_AG.OGR.test(ad);
+  if ((!ogr && !DA_AG.OGT.test(ad)) || Date.now() < DA_AG.tekSon) return null;
+  try { d = JSON.parse(b); } catch (e) { return null; }
+  var al = Object.keys(d || {}); if (ogr ? al.length !== 1 || typeof d.p_token !== 'string' : al.length) return null;
+  var k = (ogr ? 'ogr' : 'ogt') + '|' + b + '|' + daAgKim(o), g = DA_AG.top[k];
+  if (!g) { g = DA_AG.top[k] = { u: String(u.url || u), ogr: ogr, d: d, is: [] }; setTimeout(function () { delete DA_AG.top[k]; daAgTopluGit(g); }, 25); }
+  return new Promise(function (ok, no) { g.is.push({ ad: ad, u: u, o: o, arka: arka, ok: ok, no: no }); });
+}
+function daAgTopluGit(g) {
+  function tek(x) { daAgSira(x.u, x.o, x.arka).then(x.ok, x.no); }
+  if (g.is.length < 2) { g.is.forEach(tek); return; }
+  var v = { p_adlar: g.is.map(function (x) { return x.ad; }).filter(function (x, i, l) { return l.indexOf(x) === i; }) }; if (g.ogr) v.p_token = g.d.p_token;
+  daAgSira(g.u.replace(/\/rpc\/[a-z0-9_]+/, '/rpc/' + (g.ogr ? 'ogr_toplu' : 'ogt_toplu')), Object.assign({}, g.is[0].o, { body: JSON.stringify(v) }), g.is.every(function (x) { return x.arka; })).then(function (r) {
+    if (r.status === 404) { DA_AG.tekSon = Date.now() + 600000; g.is.forEach(tek); return; } // 108 canlıda değil
+    if (!r.ok) {
+      /* Hepsi birden 3 saniyeye sığmadıysa asıl işler biraz bekleyip tek tek yeniden sorulur, sayaçlar sorulmaz */
+      g.is.forEach(function (x) { if (x.arka || r.status < 500) x.ok(r.clone()); else setTimeout(function () { tek(x); }, 1500 + Math.random() * 3500); });
+      return;
+    }
+    return r.json().then(function (c) {
+      g.is.forEach(function (x) {
+        var y = (c || {})[x.ad]; if (!y) { tek(x); return; }
+        if (!y.h) { x.ok(daAgCevap(y.d)); return; }
+        if (y.h.code === '42883') { x.ok(daAgCevap({ code: 'PGRST202', message: 'Could not find the function public.' + x.ad + ' in the schema cache' }, 404)); return; } // o işlevin SQL'i canlıda değil
+        x.ok(daAgCevap(y.h, /^(08|40|53|55|57)/.test(y.h.code) ? 503 : y.h.code === '42501' ? 403 : 400));
+      });
+    });
+  }).catch(function (e) { g.is.forEach(function (x) { x.no(e); }); });
 }
 function daAgSira(u, o, arka) {
   return new Promise(function (ok, no) {
@@ -272,6 +316,12 @@ function daAgIsle() {
     var i = DA_AG.sira.findIndex(function (x) { return !x.arka; }), x = DA_AG.sira.splice(Math.max(0, i), 1)[0];
     DA_AG.giden++; Promise.race([x.git(), new Promise(function (ok) { setTimeout(ok, 15000); })]).then(function () { DA_AG.giden--; daAgIsle(); }); // 15 saniyede dönmeyen istek sırayı tutmaz
   }
+}
+/* Sayfadaki bütün sayaçlar aynı anda yenilenir, böylece tek istekte giderler. Her sekmenin anı farklıdır (herkes birden sormasın). Arkadaki sekme sormaz. */
+var DA_SAAT = [];
+function daSaat(f) {
+  DA_SAAT.push(f); if (DA_SAAT.z) return;
+  DA_SAAT.z = setInterval(function () { if (!document.hidden) DA_SAAT.forEach(function (g) { try { g(); } catch (e) {} }); }, 60000 + Math.random() * 15000);
 }
 function daSupa() {
   if (DA._sbp) return DA._sbp;
@@ -1079,7 +1129,7 @@ function daYanSayGetir() {
    Öğretmen: okunmamış öğrenci mesajı sayısı; tek yazışmada yeni mesaj varsa tıklayınca doğrudan
    o yazışma (mesajlar.html?sube=&ogr=) açılır, birden çoksa kısa liste, hiç yoksa Öğrenci mesajları.
    Öğrenci: öğretmenden gelen okunmamış mesaj; tıklayınca portfolyo.html?sekme=mesaj.
-   Sayı yaklaşık 90 saniyede bir (sekme görünürken) yenilenir; mesajlar.html kendi yenilemesinde de günceller. */
+   Sayı yaklaşık dakikada bir (sekme görünürken, daSaat) yenilenir; mesajlar.html kendi yenilemesinde de günceller. */
 var DA_ZIL = { ozet: null, n: 0, baslik: '' };
 /* Mesaj dışında zile düşen istekler. liste: Öğrenci talepleri sayfasındakiler (talepler.html, 6.54); yalnız seçili kurum sayılır.
    dis / panel: mesajlarda değil başka sayfada yanıtlanır. yok: SQL'i canlı değil */
@@ -1244,7 +1294,7 @@ function daZilSay(n, ozet) {
 }
 function daZilZamanla() {
   if (DA_ZIL.zaman) return;
-  DA_ZIL.zaman = setInterval(function () { if (!document.hidden) daYanSayGetir(); }, 75000 + Math.random() * 30000); // herkes aynı anda sormasın (6.90)
+  DA_ZIL.zaman = true; daSaat(daYanSayGetir);
 }
 function daYanCikis(kim) {
   if (kim === 'yerel') { fetch('/yerel/cik', { method: 'POST' }).then(function () { location.href = '/yerel/gir'; }); return; }
@@ -1446,9 +1496,9 @@ function daOgrSureKur() {
   /* Başka sekmede uzatıldı ya da kapatıldıysa buradaki uyarı da kapansın */
   window.addEventListener('storage', function (e) { if (e.key === 'da_ogr_bitis' || e.key === 'da_ogr_uyari') daOgrSureBak(); else if (e.key === 'da_ogr_ders_bitti' && e.newValue && DA_OGR_SURE.vardi && !DA.ben && !daGorunumAktif()) daDersBittiPerde(); });
   daOgrNabiz();
-  setInterval(daOgrNabiz, 60000);
+  daSaat(daOgrNabiz);
 }
-/* Çevrimiçi (29): öğrenci sitede bir sayfa açıkken dakikada bir "buradayım" der (ogr_nabiz).
+/* Çevrimiçi (29): öğrenci sitede bir sayfa açıkken yaklaşık dakikada bir "buradayım" der (ogr_nabiz).
    3 dakika ses gelmezse ya da çıkış yapınca çevrimdışı sayılır. Öğretmen kendi şubesini, zümre başkanı
    zümresini, öğrenci yalnız kendi sınıfındaki arkadaşlarını çevrimiçi görür. Sekme arkadayken gönderilmez. */
 var DA_NABIZ_SON = 0;

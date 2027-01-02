@@ -202,7 +202,7 @@ function daArama(a) {
     }).catch(function () { bakiyor = false; if (C && ++hataSay >= 6) bitti('Bağlantı koptu.'); });
   }
   var son = 0;
-  setInterval(function () { if (C || Date.now() - son >= 5000) { son = Date.now(); bak(); } }, 2500);
+  setInterval(function () { if (C || Date.now() >= son) { son = Date.now() + 8000 + Math.random() * 4000; bak(); } }, 2500); // arama yokken 8-12 saniyede bir (6.92)
   window.addEventListener('pagehide', function () { if (C) sunucudaBitir(C); });
   return { ara: ara, dur: function () { if (C) { sunucudaBitir(C); bitti(''); } } };
 }
