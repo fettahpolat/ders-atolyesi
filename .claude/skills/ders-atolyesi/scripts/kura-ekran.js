@@ -21,11 +21,12 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     delete from yoklama_kayit where yoklama_id='${K}c2' and ogrenci_id='${K}${o}'; insert into yoklama_kayit(yoklama_id,ogrenci_id,durum) values('${K}c2','${K}${o}','${d}')`);
   const p = await ac(0, K + '03'); await git(p, 'tahta-robotik-1.html', 2500);
   const ac1 = () => p.locator('.bnav button.tool', { hasText: 'Kura' }).click(), bilgi = re => p.waitForFunction(r => new RegExp(r).test(document.querySelector('.kbilgi').textContent), re, { timeout: 20000 }).then(() => true, () => false);
-  const hal = () => p.evaluate(() => ({ kapali: document.querySelector('.kdraw').disabled, ad: document.querySelector('.knum').textContent, liste: [...document.querySelectorAll('.kliste li')].map(x => x.textContent), sube: document.querySelector('.ksube select').value.slice(-2), not: document.querySelector('.kbilgi').textContent }));
+  const hal = () => p.evaluate(() => ({ kapali: document.querySelector('.kdraw').classList.contains('bos'), ad: document.querySelector('.knum').textContent, liste: [...document.querySelectorAll('.kliste li')].map(x => x.textContent), sube: document.querySelector('.ksube select').value.slice(-2), not: document.querySelector('.kbilgi').textContent }));
   const cek = async () => { await p.click('.kdraw'); await p.waitForFunction(() => document.querySelector('.knum').classList.contains('kcikti'), null, { timeout: 15000 }); return hal(); };
   await ac1(); T('geçen haftanın yoklaması doluyken bile boş: nedenini yazar', await bilgi('henüz giriş yapan yok'), await hal());
-  let h = await hal(); T('o an dersi olan şubeyle açılır', h.sube === 'a1', h); T('Çek kapalı, ad yok', h.kapali && h.ad === '?' && !h.liste.length, h);
+  let h = await hal(); T('o an dersi olan şubeyle açılır', h.sube === 'a1', h); T('Çek soluk, ad yok', h.kapali && h.ad === '?' && !h.liste.length, h);
   await foto(p, 'kura-bos'); T('taşma yok', (await tas(p)) === 0);
+  await p.click('.kdraw'); await p.waitForTimeout(800); h = await hal(); T('boşken Çek\'e basınca da ad çıkmaz', h.ad === '?' && !h.liste.length, h);
   await giris('b2'); T('kutu açıkken giriş yapan kendiliğinden eklenir', await bilgi('giriş yapan 1 öğrenci'), await hal());
   h = await cek(); T('yalnız giriş yapan çıkar', h.ad === 'İpek Örnek' && h.liste.length === 1, h); await foto(p, 'kura-giris');
   await durum('b2', 'yok'); await durum('b1', 'gec'); T('yok işaretlenen çıkar, gelen eklenir', await bilgi('yoklamada gelen 1 öğrenci'), await hal());

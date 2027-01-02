@@ -749,7 +749,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
@@ -1545,9 +1545,9 @@ ne yapacağını ve neden yaptığını söylesin. Şimdilik yalnız `robotik-14
      30 dakikadan az arayla süren dersler tek derstir, bitişten 10 dakika sonrasına kadar geçer; tatil ve telafi zil ile aynı kuraldır (71).
      Canlı derse katılan her zaman derstedir. Ders saati bilinmiyorsa (şube programda yok ya da canlı ders program dışı saatte) o an sitede olan.
   2. **Bugünün yoklaması** öğretmenin sözüdür, önce gelir: `var`/`gec` giriş yapmasa da çıkar; `yok`/`izinli` giriş yapmış olsa da çıkmaz.
-  3. **İkisi de yoksa ad çıkmaz**: "Çek" kapalıdır, kutu nedenini yazar. Bütün sınıf listesine dönülmez (2027-01-02'ye kadar dönülüyordu).
+  3. **İkisi de yoksa ad çıkmaz**: "Çek" soluktur, kutu nedenini yazar; basılırsa listeye yeniden bakılır. Bütün sınıf listesine dönülmez (2027-01-02'ye kadar dönülüyordu).
   Önceki günlerin yoklaması ve girişi hiçbir durumda okunmaz.
-- **Tazelenir**: kutu açılınca, açıkken 15 saniyede bir ve liste 30 saniyeden eskiyse "Çek"ten önce (`kTaze`). Sonradan giren eklenir; duran ad ve
+- **Tazelenir**: kutu açılınca, açıkken 15 saniyede bir ve liste boşsa ya da 30 saniyeden eskiyse "Çek"ten önce (`kTaze`). Sonradan giren eklenir; duran ad ve
   çekilenler silinmez. Bağlantı koparsa eldeki liste kalır. Liste hiç okunamazsa (98 kurulu değilse de) numara kurası açılır ve kutuda yazar.
 - **Görünen ad**: `ad_soyad`, yoksa `gorunen_ad`, yoksa kod (Ö01).
   Animasyon: isimler hızlanıp yavaşlayarak döner, tık sesi, çıkan isim

@@ -450,7 +450,7 @@ body.tmode .fstep.nolink .ftxt i::after{content:" · bağlantıyı aşağıdan e
 .tpre button,.tctl2 button{font:inherit;font-size:15px;font-weight:600;padding:7px 12px;border-radius:9px;
   border:1px solid var(--line2);background:#fff;cursor:pointer}
 .tpre button:hover,.tctl2 button:hover{border-color:var(--ink)}
-.tctl2 button:disabled{opacity:.45;cursor:default}
+.kdraw.bos{opacity:.45}
 .tctl2 .tgo,.tctl2 .kdraw{background:var(--ink);color:#fff;border-color:var(--ink);min-width:96px}
 .tpanel.last .tdig{color:#d97706}
 .tpanel.over{border-color:#dc2626}

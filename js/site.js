@@ -2641,7 +2641,7 @@ function initTools() {
     if (isim) kin.value = K.mevcut;
     var not = kBaskaSube() ? 'Süren ders başka şubede; bu kura öğrencilerin ekranında görünmez.' : K.kaynak;
     kbilgi.hidden = !not; kbilgi.textContent = not; kbilgi.classList.toggle('kbos', isim && !K.liste.length);
-    ksube.hidden = K.subeler.length < 2; kcek.disabled = isim && !K.liste.length;
+    ksube.hidden = K.subeler.length < 2; kcek.classList.toggle('bos', isim && !K.liste.length);
     if (koru !== true) kSifir(); paintK(); tahtaDe('kura');
   }
   function kSifir() { knum.textContent = '?'; knum.classList.remove('kad', 'kcikti'); kson = { goster: null, cek: 0, liste: null }; }
@@ -2732,9 +2732,9 @@ function initTools() {
   };
   document.addEventListener('dahazir', function () { if (!kp.hidden) kYukle(); });
   var kb = tbtn('Kura', 'Kura çek');
-  kb.onclick = function () { kp.hidden = !kp.hidden; paintK(); if (!kp.hidden) { kYukle(); kTaze(); } };
+  kb.onclick = function () { kp.hidden = !kp.hidden; paintK(); if (!kp.hidden) kYukle(); };
   /* Kutu nereden kapanırsa kapansın (✕, dışına basma, Esc, oturumun kapanması) öğrencide de kapanır */
-  new MutationObserver(function () { tahtaDe('kura'); }).observe(kp, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(function () { tahtaDe('kura'); if (!kp.hidden) kTaze(); }).observe(kp, { attributes: true, attributeFilter: ['hidden'] });
   kin.onchange = function () {
     if (K.liste) return;
     var n = Math.max(2, Math.min(60, parseInt(kin.value, 10) || 20)); kin.value = n; store('kura-n', n);
@@ -2768,9 +2768,9 @@ function initTools() {
     if (b.classList.contains('tx')) { kp.hidden = true; return; }
     if (b.classList.contains('kreset')) { if (spinning) return; setDrawn([]); kSifir(); paintK(); tahtaDe('kura'); return; }
     if (!b.classList.contains('kdraw') || spinning) return;
-    /* Liste okunurken ya da eskiyse önce yenisi beklenir, sonra çekilir */
+    /* Liste okunurken, boşsa ya da eskiyse önce yenisi beklenir, sonra çekilir */
     if (K.yukleniyor) { K.ilk.then(kCek); return; }
-    if (K.liste && Date.now() - K.an > 30000) { kTaze().then(kCek); return; }
+    if (K.liste && (!K.liste.length || Date.now() - K.an > 30000)) { kTaze().then(kCek); return; }
     kCek();
   });
   function kCek() {
