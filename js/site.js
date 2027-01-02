@@ -252,14 +252,19 @@ function daKok() {
    Sekme başına en çok 3 istek birlikte gider, gerisi sıra bekler; sayaçlar (ARKA) en sona kalır. Sunucu hata verince sayaçlar 1-2 dakika susar.
    Birlikte sorulan okumalar (OGR, OGT) tek istekte gider: ogr_toplu / ogt_toplu (SQL 108). O işlevler yoksa her biri eskisi gibi ayrı gider.
    Aynı soru yoldayken yenisi gönderilmez, ikisi de aynı cevabı alır: düğmeye üst üste basmak sunucuya tek istek olarak ulaşır.
-   Giriş sıraya girmez (HIZLI). Canlı ders, satranç ve blok oyunu kendi düzeninde gider (AYRI). */
+   Giriş sıraya girmez (HIZLI). Canlı ders, satranç ve blok oyunu kendi düzeninde gider (AYRI).
+   Sunucu yetişemezse istek hata vermez, araları açılarak yeniden denenir (daAgYine, 6.93); alttaki küçük yazı sırada beklendiğini söyler. */
 var DA_AG = { giden: 0, sira: [], ayni: {}, sus: 0, tur: 0, top: {}, tekSon: 0,
   HIZLI: /^ogr_(giris|cikis|sube_dogrula|kurumlar)$/, AYRI: /^og[rt]_canli|_pc_|satranc/, ARKA: /okunmamis$|^ogr_nabiz$|^ogt_mesaj_ozet$|_sayi$/,
   OGR: /^ogr_(nabiz|mesaj_okunmamis|arkadas_okunmamis|arkadaslar|gruplarim|ortaklarim|konularim|profil|profilim|sinavlarim|sertifikalarim|yarismalarim|tanima|anlamalarim|etkinlik_portfolyo|odevler)$/,
   OGT: /^(pm_okunmamis|ogt_mesaj_ozet|ogt_(ornek|ortak|silme|yarisma_istek|yarisma_davet)_sayi|(kurum_istek|sube_istek|sube_devir|is_yeni|is_gunu)_sayi|kurumlarim|programim|kura_dersim)$/ };
 function daAg(u, o) {
   var m = /\/rest\/v1\/(rpc\/)?([a-z0-9_]+)/.exec(String((u && u.url) || u)), ad = m ? m[2] : '', b = o && o.body;
-  if (!ad || DA_AG.AYRI.test(ad)) return fetch(u, o);
+  if (!ad) return fetch(u, o);
+  if (DA_AG.AYRI.test(ad)) { // canlı ders ve satranç aralığını kendisi bulur (daAra); blok oyununun soruları burada yavaşlar
+    if (DA_YUK.k > 1.5 && /_pc_/.test(ad)) return new Promise(function (ok) { setTimeout(ok, Math.min(4000, (DA_YUK.k - 1) * 600)); }).then(function () { return daAgGit(u, o); });
+    return daAgGit(u, o);
+  }
   var arka = DA_AG.ARKA.test(ad), hizli = DA_AG.HIZLI.test(ad);
   if (arka && Date.now() < DA_AG.sus) return Promise.resolve(daAgCevap({ code: 'DA503', message: 'Sunucu yoğun' }, 503));
   if (!m[1] || (b != null && (typeof b !== 'string' || b.length > 2000))) return daAgSira(u, o, false); // tablo okuma ve dosya gönderme paylaşılmaz
@@ -267,8 +272,8 @@ function daAg(u, o) {
   /* Araya başka bir iş girdiyse cevabı eskimiş olabilir, yeniden sorulur; sayaçta fark etmez */
   if (!e || (!arka && e.tur !== DA_AG.tur)) {
     if (!arka) DA_AG.tur++;
-    e = DA_AG.ayni[k] = { tur: DA_AG.tur, p: hizli ? fetch(u, o) : daAgToplu(ad, u, o, arka) || daAgSira(u, o, arka) };
-    var bitti = function () { clearTimeout(z); if (DA_AG.ayni[k] === e) delete DA_AG.ayni[k]; }, z = setTimeout(bitti, 20000); e.p.then(bitti, bitti);
+    e = DA_AG.ayni[k] = { tur: DA_AG.tur, p: hizli ? daAgGit(u, o) : daAgToplu(ad, u, o, arka) || daAgSira(u, o, arka) };
+    var bitti = function () { clearTimeout(z); if (DA_AG.ayni[k] === e) delete DA_AG.ayni[k]; }, z = setTimeout(bitti, hizli ? 20000 : 180000); e.p.then(bitti, bitti);
   }
   return e.p.then(function (r) { return r.clone(); });
 }
@@ -305,12 +310,57 @@ function daAgTopluGit(g) {
     });
   }).catch(function (e) { g.is.forEach(function (x) { x.no(e); }); });
 }
-function daAgSira(u, o, arka) {
+function daAgSira(u, o, arka, n) {
   return new Promise(function (ok, no) {
-    DA_AG.sira.push({ arka: arka, git: function () { return fetch(u, o).then(function (r) { if (r.status >= 500) DA_AG.sus = Date.now() + 60000 + Math.random() * 60000; ok(r); }, no); } });
+    DA_AG.sira.push({ arka: arka, git: function () {
+      return daAgGit(u, o).then(function (r) {
+        if (r.status < 500) { ok(r); return; }
+        DA_AG.sus = Date.now() + 60000 + Math.random() * 60000;
+        if (arka) { ok(r); return; }
+        return r.clone().text().then(function (m) { if (daAgYine(u, o, m, n || 0)) daAgBekle(u, o, n || 0).then(ok, no); else ok(r); });
+      }, function (e) { if (!arka && navigator.onLine !== false && daAgYine(u, o, '', n || 0)) daAgBekle(u, o, n || 0).then(ok, no); else no(e); });
+    } });
     daAgIsle();
   });
 }
+/* Yeniden denenir mi? Bu kodlarda iş hiç başlamamış ya da bütünüyle geri alınmıştır, kayıt da güvenle yeniden gönderilir. Başka 5xx'te ve kopmada yalnız okuma yeniden denenir:
+   kayıt yerine ulaşmış olabilir. 57014 (süre aşımı) en çok iki kez: gerçekten ağır bir sorgu sunucuyu boşuna yormasın; toplu istek ise hemen tek tek sorulur. */
+function daAgYine(u, o, m, n) {
+  var a = String((u && u.url) || u), kod = (/"code"\s*:\s*"([A-Z0-9]+)"/.exec(m) || [])[1] || '', ad = (/\/rpc\/([a-z0-9_]+)/.exec(a) || [])[1];
+  if (n >= 7) return false;
+  if (kod === '57014') return !/_toplu$/.test(ad || '') && n < 2;
+  if (/^(53\d\d\d|40001|40P01|55P03|PGRST00[0-3])$/.test(kod)) return true;
+  return ad ? /_toplu$/.test(ad) || DA_AG.OGR.test(ad) || DA_AG.OGT.test(ad) : !(o && o.method) || /^(GET|HEAD)$/i.test(o.method);
+}
+function daAgBekle(u, o, n) {
+  daKalabalik(1);
+  return new Promise(function (ok) { setTimeout(ok, Math.min(15000, 1200 * Math.pow(1.8, n)) * (.6 + Math.random() * .8)); }).then(function () { daKalabalik(-1); return daAgSira(u, o, false, n + 1); });
+}
+function daKalabalik(f) {
+  DA_AG.bekleyen = Math.max(0, (DA_AG.bekleyen || 0) + f);
+  clearTimeout(DA_AG.yaz); DA_AG.yaz = setTimeout(function () {
+    var e = document.getElementById('da-sira');
+    if (!DA_AG.bekleyen) { if (e) e.remove(); return; }
+    if (e || !document.body || document.body.classList.contains('boardpage') || window.top !== window) return;
+    e = document.createElement('div'); e.id = 'da-sira'; e.className = 'da-sira'; e.setAttribute('role', 'status'); e.textContent = 'Site şu an kalabalık, sırada bekleniyor. Sayfa kendiliğinden yüklenecek.'; document.body.appendChild(e);
+  }, DA_AG.bekleyen ? 800 : 400);
+}
+/* Sunucunun hali (6.93): k = 1 rahat, 8 çok yoğun. Her cevabın süresinden ölçülür, hata gelince hemen büyür. Düzenli soran her şey aralığını daAra ile bulur:
+   sunucu yavaşlayınca herkes seyrek sorar, hızlanınca (ya da paketi yükseltilince) kendiliğinden sıklaşır. Kodda sunucuya göre ayar yoktur. */
+var DA_YUK = (function () { try { var v = JSON.parse(sessionStorage.getItem('da_yuk') || 'null'); if (v && Date.now() - v.t < 120000 && v.k >= 1 && v.k <= 8) return { k: v.k, t: 0 }; } catch (e) {} return { k: 1, t: 0 }; })();
+function daYukOlc(ms, durum) {
+  var k = DA_YUK.k; k = durum >= 500 ? Math.max(2, k * 1.5) : k * .75 + Math.max(1, ms / 700) * .25;
+  DA_YUK.k = k = Math.min(8, Math.max(1, k));
+  if (Date.now() - DA_YUK.t > 5000) { DA_YUK.t = Date.now(); try { if (k > 1.2) sessionStorage.setItem('da_yuk', JSON.stringify({ k: k, t: Date.now() })); else sessionStorage.removeItem('da_yuk'); } catch (e) {} }
+}
+function daAgGit(u, o) {
+  var t = Date.now(), b = o && o.body, buyuk = b != null && (typeof b !== 'string' || b.length > 20000); // dosya gönderirken geçen süre sunucunun yavaşlığı değildir
+  return fetch(u, o).then(function (r) { daYukOlc(buyuk ? 0 : Date.now() - t, r.status); return r; }, function (e) { if (navigator.onLine !== false) daYukOlc(0, 599); throw e; });
+}
+/* ms: sunucu rahatken beklenecek süre; en: yoğunken aşılmayacak süre. Her sekmede biraz farklıdır, herkes aynı anda sormaz. */
+function daAra(ms, en) { var s = ms * DA_YUK.k; return (en ? Math.min(en, s) : s) * (1 + Math.random() * .3); }
+/* Düzenli soru: setInterval yerine bu kullanılır. Arkadaki sekme sormaz. */
+function daYokla(f, ms, en) { (function don() { setTimeout(function () { if (!document.hidden) try { f(); } catch (e) {} don(); }, daAra(ms, en)); })(); }
 function daAgIsle() {
   while (DA_AG.giden < 3 && DA_AG.sira.length) {
     var i = DA_AG.sira.findIndex(function (x) { return !x.arka; }), x = DA_AG.sira.splice(Math.max(0, i), 1)[0];
@@ -320,8 +370,8 @@ function daAgIsle() {
 /* Sayfadaki bütün sayaçlar aynı anda yenilenir, böylece tek istekte giderler. Her sekmenin anı farklıdır (herkes birden sormasın). Arkadaki sekme sormaz. */
 var DA_SAAT = [];
 function daSaat(f) {
-  DA_SAAT.push(f); if (DA_SAAT.z) return;
-  DA_SAAT.z = setInterval(function () { if (!document.hidden) DA_SAAT.forEach(function (g) { try { g(); } catch (e) {} }); }, 60000 + Math.random() * 15000);
+  DA_SAAT.push(f); if (DA_SAAT.z) return; DA_SAAT.z = true;
+  daYokla(function () { DA_SAAT.forEach(function (g) { try { g(); } catch (e) {} }); }, 60000, 120000); // en çok 2,5 dakika: 3 dakikada ses gelmeyen öğrenci çevrimdışı sayılır
 }
 function daSupa() {
   if (DA._sbp) return DA._sbp;

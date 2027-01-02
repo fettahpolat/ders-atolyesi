@@ -119,11 +119,11 @@ function daOrnek() {
   kimBul();
   /* Öğretmenin yanıtı: beklerken 10 saniyede bir, izinliyken dakikada bir (izin geri alınmış olabilir) */
   var tur = 0;
-  setInterval(function () {
+  daYokla(function () {
     tur++;
-    if (document.hidden || S.kim !== 'ogrenci' || !S.kurulu) return;
+    if (S.kim !== 'ogrenci' || !S.kurulu) return;
     if (S.durum === 'bekliyor' || (S.durum === 'izinli' && tur % 6 === 0)) durumGetir().catch(function () {});
-  }, 10000);
+  }, 10000, 60000);
 }
 
 /* ---------- Öğretmen: istek kutusu (talepler.html): yalnız sol menüde seçili kurumun öğrencileri (site.js daTalepSuz)
@@ -193,7 +193,7 @@ function daIstekKutusu(ayar) {
   });
   document.addEventListener('dahazir', function () { getir(); });
   getir();
-  setInterval(function () { if (!document.hidden) getir(); }, 10000);
+  daYokla(function () { getir(); }, 10000, 60000);
 }
 
 /* Örnek dosya indirme izni istekleri (SQL 36) */

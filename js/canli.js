@@ -9,7 +9,7 @@
    - Tarayıcı bir sitenin pencereyi kapatmayı ya da küçültmeyi yasaklamasına izin vermez. Yapılan: tam ekran, tuş kilidi
      (Chrome/Edge), kapatırken soru ve öğretmenin ekranında ayrılanın adı. */
 (function () {
-  var KAN = null, KC = null, OGT_ANAHTAR = 'da_canli_ogt';
+  var KAN = null, KC = null, KHATA = 0, KBEK = 0, OGT_ANAHTAR = 'da_canli_ogt';
   function hx(s) { return daHx(s == null ? '' : s); }
   function oku(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function el(id) { return document.getElementById(id); }
@@ -24,7 +24,7 @@
   /* SQL 60 canlıda değilse işlev bulunamaz */
   function yokMu(e) { return !!e && (e.code === 'PGRST202' || /could not find the function|does not exist/i.test(e.message || '')); }
 
-  function kanalAc(sube, isler, durum) { /* isler: {olay adı: ne yapılacağı} */
+  function kanalAc(sube, isler, durum, sabir) { /* isler: {olay adı: ne yapılacağı} */
     if (KAN && KAN.sube === sube) return; kanalKapat();
     if (YEREL) {
       var y = KAN = { sube: sube, acik: false }, es0 = y.es = new EventSource('/yerel/olay');
@@ -33,15 +33,18 @@
       Object.keys(isler).forEach(function (o) { es0.addEventListener(o, function () { if (KAN === y) isler[o](); }); });
       return;
     }
-    if (!window.supabase) return;
+    if (!window.supabase || Date.now() < KBEK) return;
     /* Kanal ayrı ve oturumsuz istemciyle açılır: kişinin oturum anahtarı yenilenirken ya da süresi dolunca ders kopmaz */
     try { KC = KC || window.supabase.createClient(DA_AYAR.url, DA_AYAR.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'da-canli-kanal' } }); } catch (e) { return; }
     var k = KAN = { sube: sube, acik: false };
     k.c = KC.channel('ders:' + sube, { config: { broadcast: { self: false } } });
     Object.keys(isler).forEach(function (o) { k.c.on('broadcast', { event: o }, function () { if (KAN === k) isler[o](); }); });
-    k.c.subscribe(function (st) { if (KAN !== k) return; var es = k.acik; k.acik = st === 'SUBSCRIBED'; if (k.acik && k.bekleyen) { haber(k.bekleyen); k.bekleyen = ''; } if (es !== k.acik) durum(k.acik); });
+    k.c.subscribe(function (st) { if (KAN !== k) return; var es = k.acik; k.acik = st === 'SUBSCRIBED'; if (k.acik && k.bekleyen) { haber(k.bekleyen); k.bekleyen = ''; } if (es !== k.acik) durum(k.acik);
+      /* Yayın sunucusunda yer yoksa (ücretsizde 200 bağlantı) üst üste denenmez: bağlantı bırakılır, 5-10 dakika (ders sürerken 1-2) sonra yeniden denenir. Arada yoklama yürür. */
+      if (k.acik) KHATA = 0; else if (sabir && /^(CHANNEL_ERROR|TIMED_OUT)$/.test(st) && ++KHATA >= 3) { KHATA = 0; KBEK = Date.now() + sabir() * (1 + Math.random()); kanalKapat(); try { KC.realtime.disconnect(); } catch (e) {} } });
   }
   function kanalKapat() { if (KAN) { var c = KAN.c, e0 = KAN.es; KAN = null; if (e0) { e0.close(); return; } try { KC.removeChannel(c); } catch (e) {} } }
+  window.daCanliHaber = function (ad) { haber(ad); };
   function haber(ad) { if (!KAN || YEREL) return; /* yerelde haberi program verir */ if (KAN.acik) KAN.c.send({ type: 'broadcast', event: ad, payload: {} }); else if (KAN.bekleyen !== 'h') KAN.bekleyen = ad; }
 
   /* ================================================================ ÖĞRENCİ */
@@ -57,10 +60,10 @@
       if (document.hidden || !document.hasFocus()) return 'arka';
       return tamVar && document.fullscreenElement !== kat ? 'pencere' : 'katildi';
     }
-    function sonra(ms) { clearTimeout(saat); if (!dur) saat = setTimeout(bak, ms); }
+    function sonra(ms) { clearTimeout(saat); if (!dur) saat = setTimeout(bak, ms); return ms; }
     function ara() {
       var a = KAN && KAN.acik; /* kanal açıkken de seyrek yoklanır: öğretmenin haberi ulaşmayabilir */
-      return (D ? (a ? 8000 : 2500) : (a ? 20000 : 10000)) * (1 + Math.random() * .3); // herkes aynı anda sormasın (6.92)
+      return D ? daAra(a ? 8000 : 4000, 20000) : daAra(a ? 40000 : 15000, 90000); // derste en çok 26 sn: 30 saniye ses gelmeyen öğrenci ayrıldı sayılır (6.93)
     }
     function bak() {
       if (dur) return; if (ucus) { yine = true; return; }
@@ -71,17 +74,18 @@
         ucus = false; if (t !== tok()) return sonra(500);
         basarili = Date.now(); uygula(r);
         if (d && D && d !== sonDurum) { sonDurum = d; haber('d'); }
-        if (yine) bak(); else sonra(ara());
+        if (r && !YEREL) { if (r.arama) document.dispatchEvent(new Event('da-arama')); }
+        if (yine) bak(); else { var ms = sonra(ara()); window.DA_CANLI_GEC = r && !YEREL && r.arama !== undefined ? Date.now() + ms + 15000 : 0; } // ses.js bu süre içinde ayrıca sormaz
       }, function (e) {
         ucus = false; if (yokMu(e)) { dur = true; return; }
         /* Bağlantı kesildi: sunum ekranda kalır; 3 dakikada dönmezse öğrenci kilitli kalmasın */
         if (D) { pil('Bağlantı yok, yeniden deneniyor…'); if (Date.now() - basarili > 180000) bitir('İnternet bağlantısı koptu.'); }
-        sonra(4000);
+        sonra(daAra(4000, 20000));
       });
     }
     function uygula(r) {
       if (!r) { bitir(); return; }
-      if (r.kanal) kanalAc(r.kanal, { h: function () { clearTimeout(saat); saat = setTimeout(bak, 30); }, c: function () { if (D && !document.hidden) tahtaBak(); } }, function (acik) { if (acik) bak(); else sonra(3000); });
+      if (r.kanal) kanalAc(r.kanal, { h: function () { clearTimeout(saat); saat = setTimeout(bak, 30 + Math.random() * 250); }, c: function () { if (D && !document.hidden) tahtaBak(); }, a: function () { document.dispatchEvent(new Event('da-arama')); } }, function (acik) { if (acik) bak(); else sonra(daAra(3000, 15000)); }, function () { return D ? 60000 : 300000; });
       if (!r.ders) { if (D) bitir('Ders bitti. Teşekkürler!'); return; }
       if (r.kalan_sn > 0 && katildi) try { localStorage.setItem('da_ogr_bitis', oku('da_ogr_bas') + '|' + (Date.now() + r.kalan_sn * 1000)); } catch (e) {}
       var es = D; D = r.ders; geldi = Date.now();
@@ -296,8 +300,8 @@
         var giden = r.ogrenciler.filter(function (o) { return es[o.id] === 'katildi' && ayrik(o.durum); });
         L = r.ogrenciler.sort(function (a, b) { return SIRA[a.durum] - SIRA[b.durum]; }); hata = '';
         if (giden.length) bildir(giden.map(function (o) { return o.ad; }).join(', ') + ' dersten ayrıldı', true);
-        ciz(); saat = setTimeout(durum, 5000);
-      }, function () { if (D && n === no) { hata = 'Bağlantı yok, yeniden deneniyor…'; ciz(); saat = setTimeout(durum, 4000); } });
+        ciz(); saat = setTimeout(durum, daAra(5000, 20000));
+      }, function () { if (D && n === no) { hata = 'Bağlantı yok, yeniden deneniyor…'; ciz(); saat = setTimeout(durum, daAra(4000, 20000)); } });
     }
     function baslat() {
       var s = secili; if (!s || mesgul) return; mesgul = true; hata = ''; ciz();

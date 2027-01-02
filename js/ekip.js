@@ -127,12 +127,12 @@ function initEkip() {
       n.textContent = ''; return kisilerGetir().then(function () { return ac(S.kisi); });
     }).catch(function (er) { n.textContent = hata(er); });
   }
-  setInterval(function () {
-    if (document.hidden || !sb || !document.getElementById('ek-app') || S.toplu) return;
+  daYokla(function () {
+    if (!sb || !document.getElementById('ek-app') || S.toplu) return;
     var once = kisi(S.kisi), z = once && once.son_zaman;
     kisilerGetir().then(function () {
       listeCiz(); var k = kisi(S.kisi);
       if (k && (k.okunmamis || k.son_zaman !== z)) ac(S.kisi);
     }).catch(function () {});
-  }, 15000);
+  }, 15000, 60000);
 }

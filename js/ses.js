@@ -166,7 +166,7 @@ function daArama(a) {
         return cagir('ogr_arama_baslat', { p_arkadas: id, p_teklif: pc.localDescription.sdp });
       }).then(function (r) {
         if (!r) return;
-        c.id = r.id;
+        c.id = r.id; if (window.daCanliHaber) window.daCanliHaber('a');
         if (C !== c) { sunucudaBitir(c); return; }
         yaz('Aranıyor…');
       });
@@ -202,7 +202,9 @@ function daArama(a) {
     }).catch(function () { bakiyor = false; if (C && ++hataSay >= 6) bitti('Bağlantı koptu.'); });
   }
   var son = 0;
-  setInterval(function () { if (C || Date.now() >= son) { son = Date.now() + 8000 + Math.random() * 4000; bak(); } }, 2500); // arama yokken 8-12 saniyede bir (6.92)
+  /* Arama yokken sorulmaz: gelen aramayı canlı ders yoklaması ve yayın kanalı haber verir (da-arama, SQL 109). O yoksa 10 saniyede bir sorulur. */
+  setInterval(function () { if (C || (Date.now() >= son && !(window.DA_CANLI_GEC > Date.now()))) { son = Date.now() + daAra(8000, 30000); bak(); } }, 2500);
+  document.addEventListener('da-arama', function () { if (!C) setTimeout(bak, Math.random() * 600); });
   window.addEventListener('pagehide', function () { if (C) sunucudaBitir(C); });
   return { ara: ara, dur: function () { if (C) { sunucudaBitir(C); bitti(''); } } };
 }

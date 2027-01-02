@@ -898,15 +898,15 @@ function initSinif() {
       '</section>';
   }
   function msjAltaKaydir() { var el = document.getElementById('msj-liste'); if (el) el.scrollTop = el.scrollHeight; }
-  setInterval(function () {
-    if (document.hidden || S.sekme !== 'mesaj' || !sb) return;
+  daYokla(function () {
+    if (S.sekme !== 'mesaj' || !sb) return;
     var once = msjOkunmamis();
     mesajOzetGetir().then(function () { return S.msjOgr ? mesajGetir() : null; }).then(function () {
       var el = document.getElementById('msj-liste');
       if (el) { var altta = el.scrollHeight - el.scrollTop - el.clientHeight < 60; el.innerHTML = msjListeHtml(); if (altta) el.scrollTop = el.scrollHeight; }
       if (msjOkunmamis() !== once) { var ta = document.getElementById('msj-metin'); if (ta) S.msjTaslak = ta.value; ciz(); msjAltaKaydir(); }
     }).catch(function () {});
-  }, 20000);
+  }, 20000, 90000);
 
   function bolumSunum() {
     var s = sube(), k = konular();

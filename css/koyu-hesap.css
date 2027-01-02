@@ -1393,6 +1393,7 @@ html.koyu #ugn small{color:var(--ink2)}
 html.koyu .ugn-dik{background:#40341a}
 html.koyu .ugn-ks li{border:1px solid var(--line)}
 html.koyu .ugn-o{border-top:1px solid var(--line)}
+html.koyu .da-sira{background:#1f2937;color:#fff}
 html.koyu .ek-bilgi li{background:color-mix(in srgb,var(--ac) 24%,#162130)}
 html.koyu .ek-bilgi b{color:color-mix(in srgb,var(--ac) 45%,#fff)}
 html.koyu .ek-resim{background:#162230;border:1px solid var(--line)}

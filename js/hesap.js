@@ -420,7 +420,7 @@ function initHesapPanel() {
       });
     });
   }
-  setInterval(cvYenile, 60000);
+  daYokla(cvYenile, 60000, 180000);
   function bolumMesajlar() {
     if (V.msjOzet == null) return '';
     var yazan = V.msjOzet.filter(function (x) { return x.son_zaman; });

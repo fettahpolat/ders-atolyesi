@@ -205,3 +205,9 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 - **Deneme veritabanında `jit` kapalıdır** (`kur.sh`), canlıda da kapalı. Açıkken iç içe işlevli küçük sorgu 20 ms yerine 0,5-2,5 sn sürer (`mufredat_kapsam`), yavaş makinede sayfa 12 sn'de açılmaz ve deneme sebepsiz kalır.
 - **Sunum metnine sonradan eklenen etiket svg'nin içine girmesin.** `3 x [ … ]` svg yazısında ya da `aria-label`'da geçince çizim bozuldu; `okla` svg'yi atlar, deneme çizimlerin bütün olduğuna bakar.
 - **Kâğıtta kart yapıştırmak iki geri alma basamağıdır** (kes, yapıştır); denemede kart yerine dönene kadar geri alınır.
+
+## Kalabalık ve sunucu gücü
+- **Sunucuya düzenli soran kod `setInterval` kurmaz**, `daYokla` ya da `daAra` kullanır (6.93). Aralığı sabit olan tek bir soru 1000 kişide bütün sunucuyu doldurur: 10 saniyede bir soru = saniyede 100 istek.
+- **Yeniden gönderme**: PGRST003 ve 53xxx'te iş başlamamıştır, kayıt da yeniden gönderilir. Kopan bağlantıda kayıt gönderilmez, yerine ulaşmış olabilir.
+- **Olmayan işlev pahalıdır** (404, yerelde 22 ms; olağan soru 0,5 ms): önce SQL, sonra site canlıya alınır.
+- **Yük denemesi yalnız kopyada** ve sitenin gerçek `daAg` koduyla yapılır; canlıda yapılmaz, okul kullanıyor.

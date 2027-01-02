@@ -160,7 +160,7 @@ function initSatranc() {
   /* ---------- sunucuyla eşleşme: tek döngü, sekme arkadayken durur */
   var saat = null, NO = 0;
   function dongu() { clearTimeout(saat); if (S.kim === 'ziyaretci') return; tur(); }
-  function sonra(ms) { clearTimeout(saat); saat = setTimeout(tur, ms); }
+  function sonra(ms) { clearTimeout(saat); saat = setTimeout(tur, daAra(ms, Math.max(ms, 12000))); } // sunucu yoğunsa seyrek sorar (6.93)
   document.addEventListener('visibilitychange', function () { if (!document.hidden) dongu(); });
   function tur() {
     if (document.hidden || S.ekran === 'yerel' || (bulmacada() && S.kim !== 'ogrenci')) return; // bulmaca çözen öğrenciye gelen çağrı düşsün diye yoklama sürer
