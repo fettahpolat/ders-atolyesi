@@ -90,6 +90,7 @@ islev ogr_satranc_hamle(p_token text, p_oyun uuid, p_surum integer, p_hamle text
 islev ogr_satranc_islem(p_token text, p_oyun uuid, p_islem text)
 islev ogr_satranc_salon(p_token text)
 islev ogr_satranc_yanit(p_token text, p_oyun uuid, p_kabul boolean)
+islev ogr_sertifikalarim(p_token text)
 islev ogr_silme_iste(p_token text, p_proje uuid)
 islev ogr_silme_vazgec(p_token text, p_proje uuid)
 islev ogr_sinav_basla(p_token text, p_kod text)

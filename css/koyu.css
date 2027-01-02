@@ -319,6 +319,20 @@ html.koyu .gk-kod small{color:var(--mut)}
 html.koyu .gk-kod b{color:var(--marka-y)}
 html.koyu .gk-ara{color:var(--mut)}
 html.koyu .gk-ara input{border:1px solid var(--line2);color:var(--ink)}
+html.koyu .st-sert-ayar label{color:var(--mut)}
+html.koyu .st-sert-soz input{border:1px solid var(--line2);color:var(--ink)}
+html.koyu .st-sert-liste{border-top:1px solid var(--line)}
+html.koyu .st-sert-liste li{border-bottom:1px solid var(--line)}
+html.koyu .st-sert-liste small{color:var(--mut)}
+html.koyu .st-sert-yok b{color:var(--mut)}
+html.koyu .st-sert-oniz svg{border:1px solid var(--line2)}
+html.koyu .st-sert-temalar button,html.koyu .srt-liste button{border:1px solid var(--line2);background:#162230;color:var(--ink)}
+html.koyu .st-sert-temalar button:hover,html.koyu .srt-liste button:hover{border-color:var(--marka-y)}
+html.koyu .st-sert-temalar button.on{border-color:var(--marka-y);color:var(--marka-y)}
+html.koyu .st-sert-goster{border:1px solid var(--line);background:color-mix(in srgb,var(--ac) 24%,#162130)}
+html.koyu .st-sert-goster small{color:var(--ink2)}
+html.koyu .srt-liste small{color:var(--mut)}
+html.koyu .srt-buyuk svg{border:1px solid var(--line2)}
 html.koyu .ogr-form-kutu{background:#172639;border:1px solid #2e4b6c}
 html.koyu .ogr-form-kutu label{color:var(--ink)}
 html.koyu .ogr-form-kutu input[type=text],html.koyu .ogr-form-kutu input[type=date],html.koyu .ogr-form-kutu input[type=tel],html.koyu .ogr-form-kutu input[type=number]{border:1px solid var(--line2);background:#162230;color:var(--ink)}

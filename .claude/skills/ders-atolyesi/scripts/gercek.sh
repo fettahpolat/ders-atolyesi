@@ -20,9 +20,10 @@ URL=$(al API_URL); ANON=$(al ANON_KEY); SERVIS=$(al SERVICE_ROLE_KEY); DB=$(al D
 case "$URL $DB" in *127.0.0.1*127.0.0.1*|*localhost*localhost*) ;; *) echo "HATA: adres bu makine değil"; exit 1;; esac
 
 # Canlıdaki gibi: SQL dosyaları "postgres" rolüyle ve sırayla
-for f in "$KOK"/supabase/[0-9]*.sql; do
+printf '%s\n' "$KOK"/supabase/[0-9]*.sql | sort -V > "$D/sira.txt"   # 100, 12'den sonra gelsin
+while IFS= read -r f; do
   psql -X -q "$DB" -v ON_ERROR_STOP=1 -f "$f" >"$D/son.txt" 2>&1 || { echo "HATA: $(basename "$f")"; grep -m3 ERROR "$D/son.txt"; exit 1; }
-done
+done < "$D/sira.txt"
 psql -X -q "$DB" -c "notify pgrst, 'reload schema'"
 
 # Geçici personel hesapları: her unvandan bir, bir de sınıfı olmayan ikinci öğretmen

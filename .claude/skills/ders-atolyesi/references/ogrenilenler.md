@@ -68,6 +68,7 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 
 ## Deneme düzeneği
 
+- `kur.sh` ve `gercek.sh` SQL'leri sayı sırasıyla kurar (`sort -V`). Düz ad sırasında 100 ve 101, 12'den önce çalışıyordu; 101 bu yüzden "sütun yok" diye düştü.
 - Playwright'ın tarayıcısı inmiyorsa npm'deki `@sparticuz/chromium` paketi Chromium'u kendi içinde getirir; `executablePath` ile verilir, `tarayici.js` olduğu gibi çalışır (Scratch ve WebGL dahil).
 - Scratch'e verilecek kukla/dekor dosyası: Scratch 2'den çıkan svg'nin `width/height` değeri çizimden küçük olabilir, yüklenince kesilir (`getBBox` ile bak); dekor tam 480×360 olmalı;
   yazıda `text-anchor` kullanma, düzenleyicide kayar. Kukla adı dosya adıdır, kod o adı arar (6.9.2).

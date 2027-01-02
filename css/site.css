@@ -857,6 +857,51 @@ body:not(.tmode) .flow{display:none}
   .no-print{display:none!important}
 }
 
+/* ---------- Sertifikalar (6.89, js/sertifika.js, js/sinif.js) ---------- */
+.st-sert-tur{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.st-sert-ayar label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;max-width:100%;font-size:13.5px;color:var(--mut);min-width:0}
+.st-sert-ayar select{max-width:100%}.st-sert-ayar .st-sert-soz{flex:1 1 320px}
+.st-sert-soz input{width:100%;padding:9px 11px;border:1px solid var(--line2);border-radius:6px;font:inherit;font-size:16px;color:var(--ink)}
+.st-sert-ust{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 8px}
+.st-sert-ust p{margin:0}
+.st-sert{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+.st-sert-liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.st-sert-liste li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.st-sert-liste label{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:52px;cursor:pointer}
+.st-sert-liste input{flex:none;width:20px;height:20px;accent-color:var(--marka)}
+.st-sert-liste b{display:block;overflow-wrap:anywhere}.st-sert-liste small{color:var(--mut);font-size:13.5px}
+.st-sert-yok label{cursor:default}.st-sert-yok b{color:var(--mut);font-weight:500}
+.st-sert-oniz{margin:0;position:sticky;top:76px}
+.st-sert-oniz svg{display:block;width:100%;height:auto;border:1px solid var(--line2)}
+@media(max-width:900px){.st-sert{grid-template-columns:minmax(0,1fr)}.st-sert-oniz{position:static;order:-1}}
+.st-sert-temalar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.st-sert-temalar button,.srt-liste button{display:flex;flex-direction:column;min-width:0;padding:6px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.st-sert-temalar button:hover,.srt-liste button:hover{border-color:var(--marka)}
+.st-sert-temalar button.on{border-color:var(--marka);box-shadow:0 0 0 2px var(--marka);color:var(--marka)}
+.st-sert-temalar svg,.srt-liste svg{display:block;width:100%;height:auto;pointer-events:none}
+.st-sert-temalar span{padding:6px 2px 2px;font-size:14px;font-weight:600;text-align:center}
+.st-sert-goster{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:12px 0 0;padding:4px 14px;border:1px solid var(--line);border-radius:8px;background:var(--acs)}
+.st-sert-goster label{display:flex;align-items:center;gap:12px;flex:1 1 280px;min-height:52px;cursor:pointer}
+.st-sert-goster input{flex:none;width:20px;height:20px;accent-color:var(--marka)}.st-sert-goster small{display:block;color:var(--ink2);font-size:13.5px}
+.srt-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.srt-liste span{padding:8px 4px 4px}.srt-liste b{display:block;line-height:1.35;overflow-wrap:anywhere}.srt-liste small{color:var(--mut);font-size:13.5px}
+.srt-buyuk svg{display:block;width:100%;height:auto;border:1px solid var(--line2)}
+@media(max-width:1100px){.st-sert-temalar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.st-sert-temalar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#sert-baski{display:none}
+@page sertyatay{size:A4 landscape;margin:0}
+@page sertdikey{size:A4 portrait;margin:0}
+@media print{
+  body.sert-bas>*:not(#sert-baski){display:none!important}
+  body.sert-bas{display:block;margin:0;padding:0;background:#fff}
+  body.sert-bas #sert-baski{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #sert-baski.sert-tek{page:sertyatay}#sert-baski.sert-iki{page:sertdikey}
+  .sert-sayfa{break-after:page;break-inside:avoid;overflow:hidden}.sert-sayfa:last-child{break-after:auto}
+  .sert-sayfa svg{display:block;width:100%}
+  .sert-tek .sert-sayfa{width:297mm;height:209.5mm}.sert-tek svg{height:209.5mm}
+  .sert-iki .sert-sayfa{width:210mm;height:296.5mm}.sert-iki svg{height:148.2mm}
+}
+
 /* ---------- ogrenci tam kayit formu ve duzenleme karti ---------- */
 .ogr-form-kutu{background:#f8fbff;border:1px solid #d5e3f3;border-radius:14px;padding:16px 18px;margin-bottom:16px}
 .ogr-form-kutu label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink)}
@@ -2835,7 +2880,8 @@ main.hesap{padding-top:12px}
 .masa-i small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--mut)}
 .sb-masa{margin:18px 0}
 #sn-bolum{scroll-margin-top:74px}
-@media (min-width:1100px){.sb-masa{grid-template-columns:5fr 7fr}}
+/* 5 ve 8 iş: 1280 pikselde menü kapalıyken tek sıra, açılan bölüm ekranda kalır */
+@media (min-width:1100px){.sb-masa{grid-template-columns:5fr 8fr}.sb-masa:not(.sb-tek) .masa-i{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:4px 0}.sb-masa:not(.sb-tek) .masa-i button{padding:10px 2px;font-size:13px}}
 .sb-masa.sb-tek{grid-template-columns:minmax(0,1fr)}.sb-tek .masa-i{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
 .masa-var #ana-kapi{display:none}
 /* Öğrencide portfolyo zaten simgelerde: ders başlığındaki ikinci düğme gerekmez */

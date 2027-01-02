@@ -15,7 +15,9 @@ K "$B/pg_ctl" -D "$D/d" status >/dev/null || K "$B/pg_ctl" -D "$D/d" -l "$D/log"
 P="psql -X -q -h /tmp -p 5499 -U postgres -v ON_ERROR_STOP=1"
 $P -d postgres -c 'drop database if exists deneme with (force)' -c 'create database deneme' 2>/dev/null
 $P -d deneme -f "$BU/taklit.sql" 2>/dev/null
-for f in "$KOK"/supabase/[0-9]*.sql "$BU/kisiler.sql"; do
+# Sayı sırası: düz ad sırasında 100, 12'den önce gelir
+printf '%s\n' "$KOK"/supabase/[0-9]*.sql | sort -V > "$D/sira.txt"; echo "$BU/kisiler.sql" >> "$D/sira.txt"
+while IFS= read -r f; do
   $P -d deneme -f "$f" >"$D/son.txt" 2>&1 || { echo "HATA: $(basename "$f")"; grep -m3 ERROR "$D/son.txt"; exit 1; }
-done
+done < "$D/sira.txt"
 echo "Hazır: psql -h /tmp -p 5499 -U postgres -d deneme"
