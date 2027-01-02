@@ -3568,7 +3568,7 @@ Sonra (2027-01-02) istedi: belgede Ders Atölyesi logosu olmasın, Çocuk Ünive
 
 - **Söz kuralı**: belgede, ekranda, düğmede, ipucunda ve hata yazısında "sertifika" geçmez; "belge" denir. Dosya, tablo, işlev ve `sekme=sertifika` adları kodun içinde kaldı. `sertifika-ekran.js` iki ekranda da bu sözü arar.
 - **4 oturumluk belge** (hazır gelen tür): şubede yoklaması alınmış oturumlar ilk işlendiği güne göre dörder dörder ayrılır (`dortlu`; yoklama 12. oturumda başladıysa ilk dörtlü 12, 13, 14, 15).
-  Dördü de işlenince öğrencinin en az üçüne (öğretmen 2, 3 ya da 4 seçer; `dort_en_az`) var ya da geç olması yeter. Üstünde dört konu ve dördüncü oturumun günü yazar. Aynı kural
+  Dördü de işlenince öğrencinin en az üçüne (öğretmen 2, 3 ya da 4 seçer; `dort_en_az`) var ya da geç olması yeter. Üstünde dört konu ve dördüncü oturumun günü yazar. Dolmamış dörtlüde belge çıkmaz, tema yine seçilir. Aynı kural
   `sertifikalar` işlevinde de var; biri değişirse öbürü de değişir. Geçmiş bir oturumun yoklaması sonradan eklenirse dörtlüler kayar.
 
 - **Yeri**: Sınıflarım › Öğrenciler › Belgeler (`sinif.html?sube=ID&sekme=sert`; izin `yoklama_al` ya da `sinif_yonet`). Yoklaması kayıtlı konunun

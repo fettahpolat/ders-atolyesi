@@ -662,7 +662,9 @@ function initSinif() {
       '<option value="kendim"' + (S.sertSoz === 'kendim' ? ' selected' : '') + '>Kendim yazacağım</option><option value="yok"' + (S.sertSoz === 'yok' ? ' selected' : '') + '>Söz olmasın</option></select></label>' +
       (S.sertSoz === 'kendim' ? '<label class="st-sert-soz">Sözün <input type="text" id="sert-sozum" maxlength="120" value="' + hx(S.sertSozum || '') + '" placeholder="Öğrencine ne söylemek istersin?"></label>' : '') + '</div>';
     if (!l.length) return h + '<p class="pbos">Bu şubede öğrenci yok. Önce öğrenci ekle.</p><button class="btn primary" type="button" data-a="sekme" data-s="ogr">Öğrenci ekle</button>';
-    if (dort && (!grup || grup.ids.length < 4)) return h + '<p class="alinmadi"><b>' + (grup ? 'Bu dörtlünün ' + grup.ids.length + ' oturumu işlendi.' : 'Bu şubede yoklaması alınmış oturum yok.') + '</b> Dördüncü oturumun yoklaması alınınca belge hazır olur.</p>';
+    var dolmadi = dort && (!grup || grup.ids.length < 4);
+    if (dolmadi) h += '<p class="alinmadi"><b>' + (grup ? 'Bu dörtlünün ' + grup.ids.length + ' oturumu işlendi.' : 'Bu şubede yoklaması alınmış oturum yok.') + '</b> Dördüncü oturumun yoklaması alınınca belge hazır olur.' + (grup ? ' Temayı şimdiden seçebilirsin.' : '') + '</p>';
+    if (dolmadi && !grup) return h;
     if (konu && !y) return h + '<p class="alinmadi">' + (S.sertKonu ? '<b>Bu konunun yoklaması alınmamış.</b> Belge, yoklamada derse gelenlere hazırlanır. ' : 'Yoklaması alınmış bir konu seç. ') +
       (S.sertKonu && daYetki(P, 'yoklama_al') ? '<button class="btn" type="button" data-a="sekme" data-s="bitti">Yoklamayı al</button>' : '') + '</p>';
     if (!konu && !dort && islenen < ko.length) h += '<p class="alinmadi"><b>Ders henüz bitmemiş görünüyor:</b> ' + ko.length + ' konunun ' + islenen + ' tanesinin yoklaması var. Ders belgesi, dersi tamamladığını yazar.</p>';
@@ -678,6 +680,7 @@ function initSinif() {
         : ['ders', S.sertDers, 'Ders belgesini de öğrenciler görsün', 'Katılımı en az %' + S.sertOran + ' olanlar görür. Ders bitince aç.'];
       h += '<div class="st-sert-goster"><label><input type="checkbox" data-sert="' + kutu[0] + '"' + (kutu[1] ? ' checked' : '') + '><span><b>' + kutu[2] + '</b><small>' + kutu[3] + '</small></span></label><span class="note" id="sert-not" aria-live="polite">' + hx(S.sertNot || '') + '</span></div>';
     }
+    if (dolmadi) return h;
     h += '<div class="st-sert-ust"><p><b>' + hakL.length + ' öğrenci belge alıyor</b>, ' + (l.length - hakL.length) + ' öğrenci almıyor.</p>' +
       '<button class="btn primary" type="button" data-a="sert-yazdir"' + (secL.length ? '' : ' disabled') + '>Seçilenleri yazdır (' + secL.length + ')</button></div>';
     var satir = l.map(function (x) {

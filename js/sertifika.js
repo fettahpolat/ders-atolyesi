@@ -26,9 +26,9 @@ var daSertifika = (function () {
   function yazi(x, y, boy, metin, ek) { return '<text x="' + x + '" y="' + y + '" font-size="' + boy + '"' + (ek || '') + '>' + hx(metin) + '</text>'; }
 
   /* b.konular: 4 oturumluk belgenin konuları; b.konu: konu belgesi; ikisi de boşsa ders belgesi */
-  function turAdi(b) { return b.konular ? b.konular.length + ' oturumluk tamamlama belgesi' : b.konu ? 'Konu tamamlama belgesi' : 'Ders tamamlama belgesi'; }
+  function turAdi(b) { return b.konular ? '4 oturumluk tamamlama belgesi' : b.konu ? 'Konu tamamlama belgesi' : 'Ders tamamlama belgesi'; }
   function cumle(b) {
-    return (b.konular ? 'Bu dersin ' + b.konular.length + ' oturumunu' : b.konu ? '“' + b.konu + '” konusunu' : 'Bu dersi') + ' tamamladığı için bu belgeyi almıştır.';
+    return (b.konular ? 'Bu dersin 4 oturumunu' : b.konu ? '“' + b.konu + '” konusunu' : 'Bu dersi') + ' tamamladığı için bu belgeyi almıştır.';
   }
   /* Kurum adı: Çocuk Üniversitesi derslerinde hep aynı yazılır; "BilgiEvi" gibi bitişik kayıt düzgün çıkar */
   function kurumYaz(ad, cu) { return cu ? 'Çocuk Üniversitesi' : String(ad || '').trim().replace(/b[iİ]lg[iİ]\s*ev[iİ]/i, 'Bilgi Evi'); }
@@ -110,7 +110,7 @@ var daSertifika = (function () {
   function renkli(b) {
     var S = 82, X = 849, Y = 28;
     serit = serit || KARO.map(function (t, i) { return t ? karo(X + (i % 3) * S, Y + Math.floor(i / 3) * S, S, t) : ''; }).join('');
-    var t = dersBaslik(b.ders, 76, 745), ty = t.l.length > 1 ? 204 : 232, tb = ty + (t.l.length - 1) * (t.boy + 6), ab = sigdir(b.ad, 58, 28, 740), ay = Math.max(tb + 126, 374);
+    var t = dersBaslik(b.ders, 76, 745), ty = t.l.length > 1 ? 204 : 232, tb = ty + (t.l.length - 1) * (t.boy + 6), ab = Math.min(sigdir(b.ad, 58, 28, 740), t.boy), ay = Math.max(tb + 126, 374);
     var l = satirlar(cumle(b), 24, 700), k = konuListe(b, 72, ay + 62 + l.length * 34, 740), sy = ay + 62 + (l.length - 1) * 34 + (k.n ? k.n + 54 : 54);
     return serit + (b.cu ? baykus(X + S + 20, Y + 8, 126) : yildiz(X + 2 * S, Y + S, 1.3, SARI)) +
       marka(b, 70, 62, 62, 30, LACI) +
@@ -143,33 +143,33 @@ var daSertifika = (function () {
   }
   function klasik(b) {
     cerceve = cerceve || klasikCerceve();
-    var O = ' text-anchor="middle"', l = satirlar(cumle(b), 24, 830), k = konuListe(b, 561, 420 + l.length * 34, 800, O), sy = 420 + (l.length - 1) * 34 + (k.n ? k.n + 56 : 52);
+    var O = ' text-anchor="middle"', db = sigdir(b.ders, 62, 30, 860), l = satirlar(cumle(b), 24, 830), k = konuListe(b, 561, 420 + l.length * 34, 800, O), sy = 420 + (l.length - 1) * 34 + (k.n ? k.n + 56 : 52);
     return cerceve + marka(b, 561, 102, 64, 30, LACI, true) +
-      yazi(561, 226, sigdir(b.ders, 62, 30, 860), b.ders, O + ' font-weight="700" fill="' + LACI + '"') + yazi(561, 268, 26, turAdi(b), O + ' font-style="italic" fill="#475569"') +
-      yazi(561, 362, sigdir(b.ad, 58, 32, 860), b.ad, O + ' font-style="italic" font-weight="700" fill="' + MAVI + '"') + blok(l, 561, 420, 34, 24, O) + k.h +
+      yazi(561, 226, db, b.ders, O + ' font-weight="700" fill="' + LACI + '"') + yazi(561, 268, 26, turAdi(b), O + ' font-style="italic" fill="#475569"') +
+      yazi(561, 362, Math.min(sigdir(b.ad, 58, 32, 860), db), b.ad, O + ' font-style="italic" font-weight="700" fill="' + MAVI + '"') + blok(l, 561, 420, 34, 24, O) + k.h +
       blok(satirlar(b.soz, 23, 860).slice(0, 2), 561, sy, 30, 23, O + ' font-style="italic" fill="' + MAVI + '"') + imza(b, [[150, 400], [722, 972]], 640, true);
   }
 
   /* 3. Lacivert: üstte lacivert kemer, ortasında logo */
   function lacivert(b) {
-    var O = ' text-anchor="middle"', l = satirlar(cumle(b), 24, 840), k = konuListe(b, 561, 494 + l.length * 34, 820, O), sy = 494 + (l.length - 1) * 34 + (k.n ? k.n + 56 : 54), c = '';
+    var O = ' text-anchor="middle"', db = sigdir(b.ders, 64, 32, 960), l = satirlar(cumle(b), 24, 840), k = konuListe(b, 561, 494 + l.length * 34, 820, O), sy = 494 + (l.length - 1) * 34 + (k.n ? k.n + 56 : 54), c = '';
     for (var i = 0; i < 9; i++) c += 'M28 ' + (60 + i * 22) + 'Q561 ' + (180 + i * 22) + ' 1095 ' + (60 + i * 22);
     return '<path d="M28 28H1095V236Q561 356 28 236Z" fill="' + LACI + '"/><path d="M28 236Q561 356 1095 236V252Q561 372 28 252Z" fill="' + SARI + '"/><path d="' + c + '" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="2"/>' +
-      '<path d="M28 236V766H1095V236" fill="none" stroke="' + LACI + '" stroke-width="2"/>' +       yazi(561, 78, 28, b.kurum || '', O + ' font-weight="600" fill="#fff"') + yazi(561, 148, sigdir(b.ders, 64, 32, 960), b.ders, O + ' font-weight="800" letter-spacing="-1" fill="#fff"') +
+      '<path d="M28 236V766H1095V236" fill="none" stroke="' + LACI + '" stroke-width="2"/>' +       yazi(561, 78, 28, b.kurum || '', O + ' font-weight="600" fill="#fff"') + yazi(561, 148, db, b.ders, O + ' font-weight="800" letter-spacing="-1" fill="#fff"') +
       yazi(561, 190, 26, turAdi(b), O + ' font-weight="600" fill="#ffd9a0"') +
       '<circle cx="561" cy="300" r="74" fill="#fff" stroke="' + SARI + '" stroke-width="5"/>' + (b.cu ? baykus(512, 243, 98) : yildiz(561, 303, 0.95, SARI)) +
-      yazi(561, 436, sigdir(b.ad, 54, 30, 930), b.ad, O + ' font-weight="700" fill="' + MAVI + '"') + blok(l, 561, 494, 34, 24, O) + k.h +
+      yazi(561, 436, Math.min(sigdir(b.ad, 54, 30, 930), db), b.ad, O + ' font-weight="700" fill="' + MAVI + '"') + blok(l, 561, 494, 34, 24, O) + k.h +
       blok(satirlar(b.soz, 23, 880).slice(0, 2), 561, sy, 30, 23, O + ' font-weight="600" fill="#c2332f"') + imza(b, [[98, 348], [775, 1025]], 686);
   }
 
   /* ---- Ortalı temalar: aynı yazı düzeni, çevresi değişir. Köşeler ve alt orta süse ayrılmıştır; yazı 130-993 arasında kalır.
      o: {y: aşağı kayma, imza: alt çizginin yeri, baslik, ad, soz: renkler} */
   function ortali(b, o) {
-    var O = ' text-anchor="middle"', y = o.y || 0, l = satirlar(cumle(b), 24, 780), k = konuListe(b, 561, 394 + y + l.length * 34, 790, O), sy = 394 + y + (l.length - 1) * 34 + (k.n ? k.n + 58 : 54);
+    var O = ' text-anchor="middle"', y = o.y || 0, db = sigdir(b.ders, 64, 30, o.en || 850), l = satirlar(cumle(b), 24, 780), k = konuListe(b, 561, 394 + y + l.length * 34, 790, O), sy = 394 + y + (l.length - 1) * 34 + (k.n ? k.n + 58 : 54);
     return marka(b, 561, 62 + y, 60, 29, o.baslik || LACI, true) +
-      yazi(561, 200 + y, sigdir(b.ders, 64, 30, o.en || 850), b.ders, O + ' font-weight="800" letter-spacing="-1" fill="' + (o.baslik || LACI) + '"') +
+      yazi(561, 200 + y, db, b.ders, O + ' font-weight="800" letter-spacing="-1" fill="' + (o.baslik || LACI) + '"') +
       yazi(561, 241 + y, 25, turAdi(b), O + ' font-weight="600" fill="#475569"') +
-      yazi(561, 332 + y, sigdir(b.ad, 56, 30, 800), b.ad, O + ' font-weight="700" fill="' + (o.ad || MAVI) + '"') + blok(l, 561, 394 + y, 34, 24, O) + k.h +
+      yazi(561, 332 + y, Math.min(sigdir(b.ad, 56, 30, 800), db), b.ad, O + ' font-weight="700" fill="' + (o.ad || MAVI) + '"') + blok(l, 561, 394 + y, 34, 24, O) + k.h +
       blok(satirlar(b.soz, 23, 820).slice(0, 2), 561, sy, 30, 23, O + ' font-weight="600" fill="' + (o.soz || '#c2332f') + '"') + imza(b, o.cizgi || [[170, 410], [712, 952]], o.imza || 646, true);
   }
   function sac(n, tohum, f) { // her çizimde aynı kalan dağınık süs

@@ -30,7 +30,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     const p = await ac(0, K + '03');
     await git(p, adres, 3000);
     let y = await yazi(p);
-    olmali(/3 oturumu işlendi/.test(y) && !(await p.$('.st-sert-kagit')), '4 oturum dolmadan belge yok, ne beklendiği yazıyor');
+    olmali(/3 oturumu işlendi/.test(y) && !(await p.$('.st-sert-kagit')) && !(await p.$('[data-a="sert-yazdir"]')) && !!(await p.$('[data-a="sert-tema"]')), '4 oturum dolmadan belge yok, ne beklendiği yazıyor, tema seçilebiliyor');
     await foto(p, 'belge-dolmadi');
     const [dh] = await dorduncu(); if (dh) throw new Error('dördüncü: ' + dh);
     await git(p, adres, 3000);
@@ -47,6 +47,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     await p.click('[data-a="sert-tur"][data-t="konu"]');
     y = await yazi(p);
     olmali(/2 öğrenci belge alıyor/.test(y) && /1 öğrenci almıyor/.test(y), 'son konuda gelen iki öğrenci');
+    await p.selectOption('#sn-bolum select[data-k="konu"]', await p.$eval('#sn-bolum select[data-k="konu"]', e => [...e.options].filter(o => /✓/.test(o.textContent))[2].value)); // 3. konu: 1. ve 3. öğrenci geldi
     olmali(await p.$$eval('.st-sert-liste input:disabled', l => l.length) === 1, 'gelmeyen seçilemiyor');
     olmali(await tas(p) <= 1, 'masaüstünde yana taşma yok');
     // Sekiz temanın her birinde, uzun ad seçiliyken de yazı kâğıdın ve mührün dışına taşmasın
