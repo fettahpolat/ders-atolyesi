@@ -200,7 +200,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/99_hafta_sonu_tatil.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** Ara tatiller ve yarıyıl cuma yerine pazar biter (22 Kasım, 7 Şubat, 14 Mart); cumartesi ve pazar şubelerinde o hafta tatil görünür, konular kayar (5.5). Yalnız 13 ile gelen üç genel olayın `bitis` değeri değişir |
 | `supabase/100_islenen_konular.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** `islenen_konular` (şube, tarih, oturum): yoklaması alınmamış derste işlenen konular, örneğin bir haftada iki konu (6.11). Şubeyi gören okur, siteden yazılmaz; yoklama, devam ve öğrenci sayfası bakmaz |
 | `supabase/101_sertifika.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** Sertifika teması ve öğrencinin sertifikaları (6.89): `sube_sertifika` (yalnız RPC); `sertifika_ayar`, `sertifika_ayar_kaydet`, `ogr_sertifikalarim` (anon, oturum anahtarıyla), `ogt_ogrenci_sertifikalar`. |
-| `supabase/102_tamamlama_belgesi.sql` | **Canlıya alınmadı; Fettah'ın onayını bekliyor.** 4 oturumluk tamamlama belgesi (6.89): `sube_sertifika.dort`, `dort_en_az`; 9 değerli `sertifika_ayar_kaydet` (7 değerli eskisi önbellekteki sayfa için durur), `sertifikalar` artık `dortler` ve `kurum` da döner. |
+| `supabase/102_tamamlama_belgesi.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** 4 oturumluk tamamlama belgesi (6.89): `sube_sertifika.dort`, `dort_en_az`; 9 değerli `sertifika_ayar_kaydet` (7 değerli eskisi önbellekteki sayfa için durur), `sertifikalar` artık `dortler` ve `kurum` da döner. |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -3592,6 +3592,7 @@ Sonra (2027-01-02) istedi: belgede Ders Atölyesi logosu olmasın, Çocuk Ünive
 - **Güzel söz** (Fettah'ın isteği): 8 hazır söz kod sırasına göre dağılır (öğretmende ve öğrencide aynı söz); öğretmen herkese aynısını seçebilir, kendisi yazabilir (en çok 120 harf) ya da kaldırabilir.
 - **Baskı**: `kartYazdir` ile aynı yol: `#sert-baski` gövdenin sonuna konur, `body.sert-bas` kalanını gizler. Sayfada 1 (A4 yatay) ya da 2 (A4 dikey, ortadan kesilir).
 - **Canlıya alma (2027-01-02)**: beş işlevin gövdesi yereldekiyle aynı (md5), anon yalnız `ogr_sertifikalarim`'ı çağırabilir, tablo kapalı, öbür tabloların satır sayısı değişmedi; geri alınan denemede öğretmen tema seçti, öğrencisi aynı temayı ve geldiği konuları gördü, başka öğretmen seçemedi.
+- **102'yi canlıya alma (2027-01-02)**: işlev gövdeleri yereldekiyle aynı (md5), izinler ve satır sayıları değişmedi; geri alınan denemede 6 oturum işlenmiş şubede belge alan öğrenci sayısı yoklamadan elle sayılanla aynı çıktı, başka öğretmen kaydedemedi.
 - **Deneme**: `scripts/sertifika.sql` (izinler, hak, tema değişince öğrenci), `scripts/sertifika-ekran.js` (öğretmen seçer, öğrenci görür; hak, uyarılar, gerçek baskının sayfa sayısı, masaüstü ve telefon; her PR'da `deneme` işinde).
 
 
@@ -3729,7 +3730,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2027-01-02** · Belgede Çocuk Üniversitesi logosu ve adı, başlıkta ders adı var; Ders Atölyesi logosu ve "sertifika" sözü kalktı, 4 oturumluk tamamlama belgesi eklendi (Fettah'ın isteği; 6.89, `supabase/102_tamamlama_belgesi.sql`). Canlıya alınmadı, onay bekliyor.
+- **2027-01-02** · Belgede Çocuk Üniversitesi logosu ve adı, başlıkta ders adı var; Ders Atölyesi logosu ve "sertifika" sözü kalktı, 4 oturumluk tamamlama belgesi eklendi (Fettah'ın isteği; 6.89, `supabase/102_tamamlama_belgesi.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Öğretmen, yoklamada derse gelenlere konu sertifikasını, katılımı yetenlere ders sertifikasını toplu ya da tek tek yazdırır (Fettah'ın görevi; 6.89, `js/sertifika.js`). 8 tema; öğretmenin seçtiği tema öğrencinin "Sertifikalarım" sekmesinde de görünür (`supabase/101_sertifika.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Sol menüdeki "Şube işlemleri" başlığı kalktı, altı şube işi Şube ayarları sayfasında toplandı; Derslerim'de dersin akademik takvimi dört düğme: önceki, bu, gelecek hafta ve bütün haftalar (Fettah'ın isteği; 6.11, 6.71, `js/sube-is.js`, `js/plan.js`, `js/sinif.js`, `js/site.js`). SQL yok. Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Derslerim'de takvimin kaç oturum ilerisinde olunduğu etiketle yazar; yoklamasız bir haftada işlenen iki konu takvimde görünür, sonraki haftalar sırayla sürer (Fettah'ın isteği; 6.11, `supabase/100_islenen_konular.sql`, `js/plan.js`). Canlıda (Fettah'ın onayıyla; sekiz hafta sonu şubesine 16 satır yazıldı).
