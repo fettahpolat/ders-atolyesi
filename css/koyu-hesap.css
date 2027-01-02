@@ -180,6 +180,7 @@ html.koyu .kdone{color:var(--mut)}
 html.koyu .ksube select{border:1px solid var(--line2)}
 html.koyu .kn.kilitli input{background:var(--bg2,#f3f4f6);border-color:transparent}
 html.koyu .kbilgi{color:var(--mut)}
+html.koyu .kbilgi.kbos{color:var(--ink)}
 html.koyu .knum.kad.spin{color:var(--ink2)}
 html.koyu .pentools{background:#162230;border:1px solid var(--line2)}
 html.koyu .pentools button{border:1px solid var(--line2);background:#162230}

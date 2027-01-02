@@ -194,6 +194,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/95_veli_izin_kaniti.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Veli onayının kanıtı şifreli Drive'da (6.74): `veli_izinleri.kanit_*`, `kurye_isler` kanıtları da verir, `kurye_kanit_tasindi` adı, IP'yi ve tarayıcıyı siler; `ogt_veli_gecmis` yenilenir, `ogt_veli_kanit` (kuryeden açılır). Evet/hayır cevapları veritabanında kalır |
 | `supabase/96_saklama_suresi.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Saklama süresi (6.87): `ogrenciler.ayrilma` (pasife alınınca tetikleyici yazar), `veli_izin_arsivi` (yalnız RPC), `saklama_listesi`, `saklama_sil` (geliştirici, modül `saklama_silme` açıkken). Modül kapalı gelir, zamanlanmış iş yok |
 | `supabase/97_kagit_portfolyo.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Çalışma kâğıtları portfolyoda (6.88): `ogr_etkinlik_portfolyo(token)` (anon ve oturum açan), `ogt_ogrenci_etkinlik_portfolyo(ogrenci)` (`ogrenciyi_gorur_mu`), iç işlev `etkinlik_portfolyo` (kapalı). Yalnız okur; tablo, yetki kuralı ve kayıt değişmez |
+| `supabase/98_kura_havuzu.sql` | **Yazıldı, canlıda değil.** Tahta kurasında kimler çıkar (6.4.1): `kura_havuzu(şube)`, `kura_dersim()` (oturum açan personel), iç işlev `sube_dersleri_gun` (kapalı). Yalnız okur; tablo, kural ve kayıt değişmez |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -1081,7 +1082,7 @@ Açık kaydın yanında **Bu ders kaydını sil** (yoklama_al; onay sorar, şube
 Eski Yoklama ekranı aynı mantıkla tarih + konu kaydını açar ve `sube_id,tarih,oturum_id` ile yazar.
 24'ün canlı olup olmadığı `kazanimlar.otomatik` okunarak anlaşılır (`s24()`, `V.s24`); canlı
 değilse ekran eskisi gibi davranır. Tahta kurası bugünün bütün kayıtlarını okur (birinde var/geç
-olan burada sayılır).
+olan burada sayılır; 6.4.1).
 
 **Hızlı düğmeler, Tüm işlemler ve Giriş kartları** (2026-12-24): şube satırının altında hep görünen dört düğme vardır: Ders bitti,
 Giriş kartları, Öğrenciler, Mesajlar (`hizliIsler`). "Tüm işlemler ▾" üç sütunlu paneldir; her işin simgesi ve kısa açıklaması (`MENU_IS`),
@@ -1533,22 +1534,25 @@ ne yapacağını ve neden yaptığını söylesin. Şimdilik yalnız `robotik-14
 
 ### 6.4.1 Tahta kurası: isimle çekiliş (`js/site.js` `initTools`, 2026-12-18)
 
-- **Şube**: tahta adresindeki `?sube=` (Sınıflarım ve "Senin haftan"daki
-  Tahta sunumu bağlantıları bunu ekler); yoksa bu sekmede son seçilen
-  şube (`sessionStorage kura-sube`); yoksa sayfanın dersindeki
-  (`tahta-<kod>.html` → `oturumlar.kod`) kendi şubelerinden bugün ders günü
-  olan, sonra bu oturumda olan, sonra ilki. Birden çok şube varsa kura
-  kutusunda şube seçici çıkar.
+- **Şube**: canlı ders sürüyorsa onun şubesi; yoksa tahta adresindeki `?sube=` (Sınıflarım ve "Senin haftan"daki
+  Tahta sunumu bağlantıları bunu ekler); yoksa bu sekmede son seçilen şube (`sessionStorage kura-sube`, `{id, an}`; seçimden sonra
+  başka şubenin dersi başladıysa sayılmaz); yoksa programa göre o an dersi olan şube (`kura_dersim`, 98); yoksa sayfanın dersindeki
+  (`tahta-<kod>.html` → `oturumlar.kod`) kendi şubelerinden bugün ders günü olan, sonra bu oturumda olan, sonra ilki.
+  Birden çok şube varsa kura kutusunda şube seçici çıkar.
 - **Sınıf mevcudu**: şubenin aktif öğrenci sayısı; kutuda salt okunur.
-- **Kuraya girenler** (bugün, İstanbul saatiyle): bugünkü yoklamada `var`
-  ya da `gec` olanlar + bugün sisteme (portfolyo) giriş yapanlar
-  (`ogrenci_giris_yoklama`). Yoklamada `yok`/`izinli` işaretlenen giriş
-  yapmış olsa da çıkmaz. Bugün ikisi de boşsa bütün aktif liste; kutuda
-  hangisinin kullanıldığı yazar.
+- **Kuraya girenler** (`kura_havuzu(şube)`, 98, 2027-01-02, Fettah'ın isteği: "bir önceki yoklamaya göre asla gitme"). Karar sunucudadır:
+  1. **Derse giriş yapan**: o şubenin programdaki dersinden (56) 15 dakika önce ya da ders sürerken giriş yapan. Sabah evden giren sayılmaz.
+     30 dakikadan az arayla süren dersler tek derstir, bitişten 10 dakika sonrasına kadar geçer; tatil ve telafi zil ile aynı kuraldır (71).
+     Canlı derse katılan her zaman derstedir. Ders saati bilinmiyorsa (şube programda yok ya da canlı ders program dışı saatte) o an sitede olan.
+  2. **Bugünün yoklaması** öğretmenin sözüdür, önce gelir: `var`/`gec` giriş yapmasa da çıkar; `yok`/`izinli` giriş yapmış olsa da çıkmaz.
+  3. **İkisi de yoksa ad çıkmaz**: "Çek" kapalıdır, kutu nedenini yazar. Bütün sınıf listesine dönülmez (2027-01-02'ye kadar dönülüyordu).
+  Önceki günlerin yoklaması ve girişi hiçbir durumda okunmaz.
+- **Tazelenir**: kutu açılınca, açıkken 15 saniyede bir ve liste 30 saniyeden eskiyse "Çek"ten önce (`kTaze`). Sonradan giren eklenir; duran ad ve
+  çekilenler silinmez. Bağlantı koparsa eldeki liste kalır. Liste hiç okunamazsa (98 kurulu değilse de) numara kurası açılır ve kutuda yazar.
 - **Görünen ad**: `ad_soyad`, yoksa `gorunen_ad`, yoksa kod (Ö01).
   Animasyon: isimler hızlanıp yavaşlayarak döner, tık sesi, çıkan isim
   zıplar, konfeti ve tek bip. Her öğrenci bir kez çıkar; herkes çıkınca
-  baştan (`sessionStorage kura-d-<şube>`).
+  baştan (`sessionStorage kura-d-<şube>-<gün>`; açık kalan tahtada önceki günün çekilenleri sayılmaz).
 - **Kim görür (2026-12-22)**: ⏱ Süre, Kura ve ✎ Kalem yalnız personelde
   (`daTahtaAracGorur`; `initTools` sonundaki `personelAraclari`). Oturum okunana
   kadar hiçbiri görünmez. Öğrenci, girişsiz ziyaretçi, onay bekleyen hesap ve
@@ -1559,9 +1563,9 @@ ne yapacağını ve neden yaptığını söylesin. Şimdilik yalnız `robotik-14
   araçlar için öğretmen girişi gerekir.
 - **Canlı ders sürerken** kura dersin şubesinden çekilir ve öğrencilerin ekranında da görünür (6.47).
 - **Gizlilik**: isimler yalnızca öğretmenin kendi oturumunda, RLS ile
-  okunur (kendi şubesi); canlı ders dışında hiçbir yere yazılmaz. Girişsiz ya da şubesiz
-  açılışta eski numara kurası (elle mevcut) çalışır. Veritabanı
-  değişikliği yok.
+  okunur (`subeyi_gorur_mu`); canlı ders dışında hiçbir yere yazılmaz. Girişsiz ya da şubesiz
+  açılışta eski numara kurası (elle mevcut) çalışır.
+- **Deneme**: `scripts/kura.sql` (kural ve izinler), `scripts/kura-ekran.js` (tahtada), gerçek girişle `gercek.js`.
 
 ### 6.4.2 Tahta kalemi: çizim, yazı, şekil (`js/kalem.js`, `css/kalem.css`, 2026-12-22)
 
@@ -3554,6 +3558,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
+- **Kurada yalnız derste olanlar (98, 6.4.1)**: canlıda değil; Fettah'ın onayını bekliyor. Önce SQL 98, sonra site. Kalan: gerçek sınıfta bakmak.
 - **İşlem ve Algoritma Oturum 13 (97, 6.88)**: canlıda (2026-12-31, "bittiği gibi canlıya al"); SQL 97 `execute_sql` ile uygulandı. Kalan: gerçek sınıfta ve akıllı tahtada bakmak; veli metnine çalışma kâğıtlarını eklemek; Oturum 14, 15, 16 da canlıda; istenirse 1-12 ve 17-32'ye de aynısı.
 - **KVKK uyumu (94, 95, 96; 6.74, 6.77, 6.87)**: 94, 95, 96, kurye ve site canlıda (2026-12-31). SQL `execute_sql` ile uygulandı, `schema_migrations`'a yazılmadı. Kalan: silme modülünü açmak ayrıca onay ister.
 - **Oturum 14'ün yeni anlatımı (6.9.2)**: canlıda (2026-12-31). Kalan: gerçek sınıfta bakmak; hazır örnek dosya (`hafta14_araba_yarisi.sb2`, veritabanında) eski sürüm; aynı kusurlar öbür oturumlarda duruyor.
@@ -3660,6 +3665,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2027-01-02** · Tahta kurasında yalnız derse giriş yapanlar ve bugünkü yoklamada gelenler çıkar; kimse yoksa ad çıkmaz, önceki yoklamaya hiç bakılmaz (Fettah'ın isteği; 6.4.1, `supabase/98_kura_havuzu.sql`, `js/site.js`, `css/site.css`). Canlıda değil.
 - **2026-12-31** · İşlem ve Algoritma Oturum 14, 15 ve 16 (yarıyıl tatiline kadarki dersler): 13'er sayfalık tahta sunumu, dans kodlama, iç içe döngüyle boyama ve zarlı oyun denemeleri, altı kâğıtta anında kontrol ve ipucu (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/etkinlik/algoritma.py`, `js/sunum-ders.js`, `js/etkinlik.js`). SQL yok. Canlıda.
 - **2026-12-31** · İşlem ve Algoritma Oturum 13: konuyu anlatan 12 sayfalık tahta sunumu (süre, kura, kalem, robot denemesi), cevabı anında kontrol eden kâğıt, öğretmene boş kâğıt baskısı, çalışma kâğıtları portfolyoda (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `js/sunum-ders.js`, `js/etkinlik.js`, `js/kagit-portfolyo.js`, `supabase/97_kagit_portfolyo.sql`). Canlıda.
 - **2026-12-31** · Veli onayının kanıtı (ad, IP, tarayıcı) Supabase'de kalmaz, şifreli Drive'da durur (Fettah'ın kararı; 6.74, `supabase/95_veli_izin_kaniti.sql`, `kurye/kurye.js`, `js/veli.js`). Canlıda (2026-12-31).
