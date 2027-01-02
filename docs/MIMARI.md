@@ -202,6 +202,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/101_sertifika.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** Sertifika teması ve öğrencinin sertifikaları (6.89): `sube_sertifika` (yalnız RPC); `sertifika_ayar`, `sertifika_ayar_kaydet`, `ogr_sertifikalarim` (anon, oturum anahtarıyla), `ogt_ogrenci_sertifikalar`. |
 | `supabase/102_tamamlama_belgesi.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** 4 oturumluk tamamlama belgesi (6.89): `sube_sertifika.dort`, `dort_en_az`; 9 değerli `sertifika_ayar_kaydet` (7 değerli eskisi önbellekteki sayfa için durur), `sertifikalar` artık `dortler` ve `kurum` da döner. |
 | `supabase/107_hizli_islevler.sql` | **Yazıldı, canlıda değil.** Sık çağrılan 56 küçük işlev `sql` yerine `plpgsql` (sorgu planı saklanır), `ogt_mesaj_ozet` ve `ogr_arkadaslar` tek okumayla (6.91). Sonuç, izin ve tablo değişmez. 103-106 açık oyun dallarındadır |
+| `supabase/108_toplu_istek.sql` | **Yazıldı, canlıda değil.** `ogr_toplu(p_token, p_adlar)` ve `ogt_toplu(p_adlar)`: sayfanın küçük okumaları tek istekte. Yetki taşımaz (invoker), yalnız adı yazılı işlevleri çağırır; tablo ve veri değişmez (6.92) |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -756,7 +757,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` → `100` → `101` → `102` → `107` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` → `100` → `101` → `102` → `107` → `108` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
@@ -3601,9 +3602,9 @@ Sonra (2027-01-02) istedi: belgede Ders Atölyesi logosu olmasın, Çocuk Ünive
 
 **Olay (2027-01-02, 14.05-14.13)**: sınıf aynı anda girerken 50 saniyede 70'ten çok giriş denemesi geldi. Her giriş portfolyoda 15 kadar istek daha açar, her sayfa da 20-30 saniyede bir sayaç sorardı. Ücretsiz sunucu yetişemedi: 171 istek süre aşımına düştü, kuyruktakiler 2,5 dakikaya kadar bekledi, site açılmadı. Kendiliğinden düzeldi. Sunucunun o anki işlemci ölçüsü görülemedi; neden isteklerin kaydından çıkarıldı.
 
-- **Sıra**: `daSupa`'nın istemcisi `daAg` ile çalışır. Sekme başına en çok 3 veritabanı isteği birlikte gider. Giriş, canlı ders, satranç ve blok oyunu (`DA_AG.HIZLI`) beklemez. 15 saniyede dönmeyen istek sırayı tutmaz.
+- **Sıra**: `daSupa`'nın istemcisi `daAg` ile çalışır. Sekme başına en çok 3 veritabanı isteği birlikte gider. Giriş (`DA_AG.HIZLI`), canlı ders, satranç ve blok oyunu (`DA_AG.AYRI`) beklemez. 15 saniyede dönmeyen istek sırayı tutmaz.
 - **Sayaçlar** (`DA_AG.ARKA`: okunmamış mesaj, çevrimiçi, bekleyen iş sayıları) en son gider, aynısı yoldayken yenisi gönderilmez, sunucu hata verince 1-2 dakika susar. Yeni sayaç işlevi `_sayi` ya da `okunmamis` ile biterse kendiliğinden kurala girer.
-- **Aralık**: zil ve menü sayıları 30 saniye yerine 75-105, portfolyoda yazışma açık değilken 20 yerine 80 saniyede bir. Yazışma açıkken 20 saniye aynıdır. Rozet bu yüzden en çok bir buçuk dakika geç görünür.
+- **Aralık**: zil ve menü sayıları 30 saniye yerine, portfolyoda yazışma açık değilken 20 yerine yaklaşık dakikada bir (6.92 `daSaat`). Yazışma açıkken 20 saniye aynıdır. Rozet bu yüzden en çok bir buçuk dakika geç görünür.
 - **Deneme**: `scripts/ag-sira.js`. **Denenmedi**: gerçek sınıfın aynı anda girişi.
 
 ### 6.91 Sık çağrılan işlevlerin maliyeti (107, 2027-01-02)
@@ -3616,6 +3617,19 @@ Fettah'ın isteği: 1000 kişi aynı anda girsin, 1000 kişi sitedeyken yavaşla
 - **Ölçü** (yerel kopya, 60 şube, 1500 uydurma öğrenci, bağlantı sıcakken, ms): giriş 2,2 → 1,4; `ogr_nabiz` 1,07 → 0,38; `ogr_canli` 0,51 → 0,15; `ogr_arkadas_okunmamis` 1,39 → 0,20; `ogr_arkadaslar` 2,92 → 0,72; `ogr_gruplarim` 2,65 → 0,99; `ogr_sertifikalarim` 1,97 → 0,21; öğretmen sayaçlarının çoğu 2-4 kat; öğretmenin bir şubesinin öğrencileri 2,2 → 0,7.
 - **Eşitlik**: 15 öğrenci işlevi 120 öğrenciyle, 17 personel işlevi ve 13 izin denetimi 18 hesap ve 61 şubeyle eski ve yeni hâlde çalıştırıldı; fark yalnız aynı saniyede yazılmış kayıtların sırasındadır. Canlıdaki gövdeler depodakiyle aynı (md5).
 - **Deneme**: `scripts/hizli-islev.sql` (her PR'da). **Canlıda denenmedi**.
+
+### 6.92 Toplu istek ve tek tıklama (108, `js/site.js` `daAg`, `js/ogrenci.js`, 2027-01-02)
+
+Fettah'ın isteği: 1000 kişi aynı anda girsin; "sınıf listesi butonuna tıklandığında ilk tıklama dışındaki istekleri yoksay", aynısı Giriş düğmesinde.
+
+- **İlk tıklama**: `bekleYaz('kod'|'pin')` cevap gelene kadar iki düğmeyi ve ad listesini kapatır, ne beklendiğini düğmeye yazar. Sunucu meşgulse (`yogunMu`: 5xx, 57014, bağlantı yok) `sabirli` kendisi 4 kez daha dener, araları rastgele açılır, düğmede "sıradasın" yazar; öğrenci yeniden basmaz.
+- **Bütün sitede**: adı, içeriği ve oturumu aynı olan istek yoldayken yenisi gitmez, soranların hepsi aynı cevabı alır (`DA_AG.ayni`, en çok 20 sn). Araya başka bir iş girdiyse yeniden sorulur: kayıttan sonra eski liste gelmesin. Tablo okuması, 2000 harften uzun istek ve `DA_AG.AYRI` (canlı ders, satranç, blok oyunu) paylaşılmaz.
+- **Toplu istek**: 25 ms içinde sorulan okumalar (`DA_AG.OGR`, `DA_AG.OGT`) tek istekte `ogr_toplu` / `ogt_toplu` ile gider. Biri hata verirse yalnız o hata alır. 108 canlıda değilse 404 gelir ve 10 dakika eski yolla sorulur. Toplu istek süreye sığmazsa asıl işler tek tek yeniden sorulur, sayaçlar sorulmaz. **Yeni okuma işlevi** eklerken üç yere yaz: 108'deki `case`, `DA_AG.OGR`/`OGT`, `scripts/ag-sira.js`'deki sayı. Yalnız `p_token` alan (personelde hiçbir şey almayan) ve yazmayan işlev eklenir; `ogr_zil` ile `ders_zilim` eklenmez, sunucu saatini ölçerler.
+- **Tek saat**: sayaçlar `daSaat(işlev)` ile 60-75 saniyede bir hep birlikte yenilenir, böylece bir istekte giderler. Yeni sayaç kendi `setInterval`'ini kurmaz. Arkadaş ve grup listesinin tamamı 5 dakikada bir, arada yalnız okunmamış sayısı. Canlı ders yoklaması ve sesli arama bakışı rastgele aralıklıdır.
+- **Kurum listesi**: okunamayınca boş sayılıyordu; kurum kutusu çıkmıyor, sunucu da doğru sınıf kodunu "Önce kurumunu seç" diye reddediyordu (olay günü 7 dakikada 46 kez). Artık tarayıcıda 10 dakika saklanır (`da_kurumlar`), okunamazsa eskisi kullanılır, o da yoksa hata ve "Yeniden dene" çıkar.
+- **Oturum**: portfolyo açılırken sunucu meşgulse oturum siliniyordu; sınıf yeniden giriş yapıyor, kuyruk uzuyordu. Artık yalnız sunucu "oturum bitti" derse silinir (`oturumAc`).
+- **Ölçü** (yerel kopya, 1000 uydurma öğrenci 10 saniyede girer, 30 öğretmen, herkes 2 dakikada bir sayfa değiştirir): istek sayısı yarıya iner (110 / 193 istek/sn), 2 çekirdekte sayfa en geç 0,8 sn'de hazır (107 ile eski istemci 3,7), 1 çekirdekte 10,7 sn; hata yok.
+- **Deneme**: `scripts/ag-sira.js`, `scripts/toplu-istek.sql`, `scripts/ilk-tik-ekran.js` (her PR'da). **Denenmedi**: gerçek sınıf, 1000 açık yayın bağlantısı (Realtime).
 
 ## 7. Test yöntemi
 
@@ -3751,6 +3765,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2027-01-02** · Sınıf listesi ve Giriş düğmesinde yalnız ilk tıklama sayılır; sayfanın küçük soruları tek istekte toplanır, meşgul sunucuda oturum silinmez, kurum listesi kaybolmaz (Fettah'ın isteği; 6.92, `js/site.js`, `js/ogrenci.js`, `supabase/108_toplu_istek.sql`). Canlıda değil.
 - **2027-01-02** · Giriş, sayaç ve izin işlevleri hafifledi: aynı cevap, daha az işlemci (Fettah: "aynı anda 1000 kişi giriş yapacak"; 6.91, `supabase/107_hizli_islevler.sql`). Site dosyası değişmedi. Canlıda değil.
 - **2027-01-02** · PR denemeleri canlı sunucuya anlık yayın bağlantısı açıyordu (100 dakikada yaklaşık 3000); deneme tarayıcısı artık açmaz (7, `scripts/tarayici.js`). Site dosyası ve SQL değişmedi.
 - **2027-01-02** · Sınıf aynı anda girince site tıkandı; sayfalar veritabanına artık sırayla sorar, sayaçlar seyrekleşti ve sunucu zorlanınca susar (Fettah: "siteyi acil kullanabilir hale getirmemiz lazım"; 6.90, `js/site.js`, `js/ogrenci.js`). SQL yok. Canlıda (Fettah'ın onayıyla).

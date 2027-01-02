@@ -49,6 +49,8 @@ Her madde: ne olur, neden, ne yapılır. Konusunun altına ekle; yanlış çıka
 ## Veritabanı
 
 - **Yavaşlıkta önce çağrı sayısı**: `set track_functions='all'` ile `pg_stat_user_functions` hangi küçük işlevin kaç kez çağrıldığını gösterir. `sql` dilindeki `security definer` işlev her çağrıda yeniden planlanır; sık çağrılan `plpgsql` yazılır (6.91).
+- **Okunamayan liste boş liste değildir**: `catch` içinde `[]` yazmak "kayıt yok" demektir. Kurum listesi böyle boş sayılınca doğru sınıf kodu da reddedildi, meşgul sunucuda oturum silinince sınıf yeniden giriş yaptı (6.92). Meşgul sunucu (5xx, 57014, bağlantı yok) ile gerçek reddi ayır.
+- **Yeni sayaç** `daSaat` ile kurulur, yeni okuma işlevi toplu listeye eklenir (6.92); her sayfa başına tek istek 1000 kişide saniyede onlarca istek demektir.
 - Canlıda `pg_stat_statements` `min_exec_time` küçük, ortalama büyükse sorgu pahalı değil, sunucu meşguldür.
 - **Tatil hafta sonunu da kapsasın**: MEB tatili pazartesi-cuma yazar; cumartesi ve pazar şubeleri için `bitis` pazar girilir, yoksa o hafta ders sayılır (99). “Hafta kaymamış” şikâyetinde önce şubenin ders gününe bak.
 - **`yarisma_ogrencim_mi` geniştir**: yalnız şube kurma yetkisi olan başka zümrenin başkanı da öğrencinin adını görür. Öğrencinin kendi beyanı gibi daha özel bilgide `subeyi_gorur_mu` kullan (93).
