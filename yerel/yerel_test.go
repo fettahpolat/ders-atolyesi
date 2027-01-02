@@ -209,6 +209,34 @@ func TestSunucu(t *testing.T) {
 	if !strings.Contains(c.Body.String(), `"durum":"kapatti"`) {
 		t.Error("kapattı görünmedi", c.Body)
 	}
+	// tahtadaki kalem ve kura (6.47)
+	ogt := func(ad, g string) string {
+		return git("127.0.0.1", "localhost:8080", "POST", "/yerel/rpc/"+ad, strings.Replace(g, "DERS", r.Data.ID, 1), "", J...).Body.String()
+	}
+	ogr := func(g string) string {
+		return git("192.168.1.7", "x:8080", "POST", "/yerel/rpc/ogr_canli_tahta", g, cz, J...).Body.String()
+	}
+	const EK = `"p_ekran":{"g":1920,"h":1080,"sy":49,"sg":1920,"sh":1031,"g0":1920,"h0":1031}`
+	uzun := `"n":[` + strings.Repeat("[1,2],", 2000) + `[3,4]]`
+	for _, x := range [][3]string{
+		{"çizer", ogt("ogt_canli_cizim", `{"p_ders":"DERS","p_slayt":3,`+EK+`,"p_sira":[11,12],"p_yeni":[{"no":11,"t":"ciz",`+uzun+`},{"no":12,"t":"elips"}]}`), `"tamam"`},
+		{"öğrenci görür", ogr(`{}`), `"sira":[11,12]`}, {"öğrenci görür", ogr(`{}`), `"no":11`}, {"kura kapalı", ogr(`{}`), `"kura":null`},
+		{"eldeki yeniden gelmez", ogr(`{"p_bilinen":11}`), `"yeni":[{"no":12,"t":"elips"}]`},
+		{"eksik", ogt("ogt_canli_cizim", `{"p_ders":"DERS","p_slayt":3,`+EK+`,"p_sira":[11,99],"p_yeni":[]}`), `"eksik"`},
+		{"ölçüsüz", ogt("ogt_canli_cizim", `{"p_ders":"DERS","p_slayt":3,"p_sira":[11],"p_yeni":[]}`), `ölçüsü`},
+		{"başka ders", ogt("ogt_canli_cizim", `{"p_ders":"yok","p_slayt":3,`+EK+`,"p_sira":[11],"p_yeni":[]}`), `"data":null`},
+		{"kura", ogt("ogt_canli_kura", `{"p_ders":"DERS","p_kura":{"n":3,"cekilen":[2],"goster":2,"cek":7,"gecen":400}}`), `true`},
+		{"kurayı görür", ogr(`{}`), `"havuz":[1,2,3]`}, {"kurayı görür", ogr(`{}`), `"goster":2`},
+		{"kura kapanır", ogt("ogt_canli_kura", `{"p_ders":"DERS","p_kura":null}`), `true`}, {"kura kapanır", ogr(`{}`), `"kura":null`},
+		{"sayfa değişir", ogt("ogt_canli_slayt", `{"p_ders":"DERS","p_slayt":4}`), `true`}, {"eski çizim gelmez", ogr(`{}`), `"sira":[]`},
+	} {
+		if !strings.Contains(x[1], x[2]) {
+			t.Error(x[0], x[1][:min(300, len(x[1]))])
+		}
+	}
+	if c := git("192.168.1.7", "x:8080", "POST", "/yerel/rpc/ogt_canli_cizim", `{}`, cz, J...); c.Code != 404 {
+		t.Error("öğrenci çizebildi", c.Code, c.Body)
+	}
 	w.ders.Son = time.Now().Add(-4 * time.Minute)
 	c = git("192.168.1.7", "x:8080", "POST", "/yerel/rpc/ogr_canli", `{}`, cz, J...)
 	if !strings.Contains(c.Body.String(), `"ders":null`) {

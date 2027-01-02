@@ -82,7 +82,7 @@ function daAltbilgiYonet(el, sb) {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
   }
-  function dosyaSil(ad) { if (ad) return sb.storage.from('altbilgi').remove([ad]).then(function () {}, function () {}); }
+  function dosyaSil(ad) { if (ad) return daDosya().then(function (d) { return d.sil(sb, 'altbilgi', ad); }).catch(function () {}); }
   function rpc(ad, arg) { return sb.rpc(ad, arg).then(function (r) { if (r.error) throw r.error; return r.data; }); }
 
   function kaydet() {
@@ -91,8 +91,7 @@ function daAltbilgiYonet(el, sb) {
     if (kotu) { hataYaz(new Error('Her bağlantının adı ve https:// ile başlayan adresi olmalı.')); return; }
     if ((YENI || V.logo) && (V.logo_url || '').trim() && !daAltbilgiAdres(V.logo_url.trim())) { hataYaz(new Error('Logonun adresi https:// ile başlamalı.')); return; }
     var eski = KAYITLI && KAYITLI.logo, yeniAd = YENI ? uuid() + '.png' : null;
-    (YENI ? sb.storage.from('altbilgi').upload(yeniAd, YENI, { contentType: 'image/png', upsert: false, cacheControl: '31536000' })
-      .then(function (r) { if (r.error) throw r.error; }) : Promise.resolve()).then(function () {
+    (YENI ? daDosya().then(function (d) { return d.yukle(sb, 'altbilgi', yeniAd, YENI, { tur: 'image/png', ad: 'Logo.png' }); }) : Promise.resolve()).then(function () {
       var logo = yeniAd || V.logo || null;
       return rpc('altbilgi_kaydet', { p: { goster: !!V.goster, logo: logo, logo_ad: logo ? V.logo_ad : null, logo_boy: V.logo_boy,
         logo_url: logo ? V.logo_url : null, metin: V.metin, baglantilar: V.baglantilar } })

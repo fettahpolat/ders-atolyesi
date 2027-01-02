@@ -57,6 +57,7 @@ function initProfil() {
         '<label>Hesap durumu<input type="text" value="' + hx(DURUM[P.durum] || P.durum || '') + '" readonly></label>' +
         '</div><div class="ad-duzen"><button class="btn primary" type="button" data-p="bilgi">Bilgilerimi kaydet</button></div>' +
         '<p class="pf-msg" id="pf-msg-bilgi" hidden></p></section>' +
+      '<section class="pkart" id="pf-excel" hidden></section>' +
       '<section class="pkart"><h2>Şifre değiştir</h2><div class="ogr-grid pf-form">' +
         '<label>Mevcut şifre<input type="password" id="pf-s0" autocomplete="current-password"></label>' +
         '<label>Yeni şifre<input type="password" id="pf-s1" autocomplete="new-password" minlength="8"></label>' +
@@ -67,7 +68,43 @@ function initProfil() {
         '<p class="pf-msg" id="pf-msg-sifre" hidden></p></section>' +
       '</div></div>';
     yuk.hidden = true; kok.hidden = false;
+    dosyalar();
     unvanAd().then(function (a) { var el = document.getElementById('pf-unvan'); if (el) el.value = a || '—'; });
+  }
+  /* Zümre başkanı: her kurumun ders takip Excel'inin Drive bağlantısı (SQL 90, 6.83). 90 canlı değilse bölüm çıkmaz. */
+  var DRIVE = /^https:\/\/(docs|drive)\.google\.com\/[^\s<>"']+$/, EX = null;
+  function dosyalar() {
+    var el = document.getElementById('pf-excel'), rol = daRolProfil(P), Y = ['zumre_gor', 'yetki_yonet'];
+    if (P.durum !== 'aktif' || !daHerhangi(P, Y)) return;
+    if (!daHerhangi(rol, Y)) {
+      el.innerHTML = '<h2>Kurumların Excel bağlantıları</h2><p class="note">Eklemek ya da değiştirmek için sol menüdeki Rolüm düğmesinden Zümre başkanı rolüne geç.</p>'; el.hidden = false; return;
+    }
+    (P.zumre_id ? Promise.resolve(P.zumre_id) : sb.from('zumreler').select('id').then(function (r) { return ((r.data || [])[0] || {}).id; })).then(function (z) {
+      if (!z) return;
+      return sb.rpc('takip_dosyasi_listesi', { p_zumre: z }).then(function (r) {
+        if (r.error) return;
+        EX = { zumre: z, l: r.data || [] };
+        el.innerHTML = '<h2>Kurumların Excel bağlantıları</h2><p class="note">Her kurumun dijital ders takip Excel’inin Google Drive bağlantısını yapıştır. O kurumun öğretmenleri dosyayı Derslerim’de konunun altından açar. ' +
+          'Öğretmen dosyayı ancak Drive’da onunla paylaşıldıysa açabilir.</p><div class="pf-form pf-excel">' + EX.l.map(function (k) {
+            return '<label>' + hx(k.ad) + '<input type="url" inputmode="url" maxlength="600" autocomplete="off" placeholder="https://docs.google.com/…" data-kurum="' + hx(k.kurum_id) + '" value="' + hx(k.url || '') + '"></label>' +
+              (k.url ? '<a class="btn" href="' + hx(k.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + hx(k.ad) + ' Excel’ini aç">Aç</a>' : '<span></span>'); }).join('') +
+          '</div><div class="ad-duzen"><button class="btn primary" type="button" data-p="excel">Bağlantıları kaydet</button></div><p class="pf-msg" id="pf-msg-excel" role="status" hidden></p>';
+        el.hidden = false;
+      });
+    }).catch(function () {});
+  }
+  function dosyaKaydet(b) {
+    var m = document.getElementById('pf-msg-excel'), is = [], bozuk = null;
+    EX.l.forEach(function (k) {
+      var i = kok.querySelector('[data-kurum="' + k.kurum_id + '"]'), v = i.value.trim(); if (v === (k.url || '')) return;
+      if (v && !DRIVE.test(v)) { bozuk = bozuk || [k, i]; return; }
+      is.push({ p_zumre: EX.zumre, p_kurum: k.kurum_id, p_url: v });
+    });
+    if (bozuk) { mesaj(m, bozuk[0].ad + ': bağlantı https://docs.google.com ya da https://drive.google.com ile başlamalı.'); bozuk[1].focus(); return; }
+    if (!is.length) { mesaj(m, 'Değişen bağlantı yok.', true); return; }
+    b.disabled = true;
+    is.reduce(function (s, x) { return s.then(function () { return sb.rpc('takip_dosyasi_kaydet', x).then(function (r) { if (r.error) throw r.error; EX.l.find(function (k) { return k.kurum_id === x.p_kurum; }).url = x.p_url; }); }); }, Promise.resolve())
+      .then(function () { b.disabled = false; mesaj(m, is.length === 1 ? 'Bağlantı kaydedildi.' : is.length + ' bağlantı kaydedildi.', true); }, function (x) { b.disabled = false; mesaj(m, hataMetni(x)); });
   }
   function profilYaz(degis) {
     return sb.from('profiller').update(degis).eq('id', P.id).select('id').then(function (r) {
@@ -96,6 +133,7 @@ function initProfil() {
     var b = e.target.closest('button[data-p]');
     if (!b) return;
     var a = b.dataset.p;
+    if (a === 'excel') { dosyaKaydet(b); return; }
     if (a === 'foto-sec') { document.getElementById('pf-dosya').click(); return; }
     if (a === 'foto-sil') {
       if (!confirm('Profil fotoğrafın kaldırılsın mı?')) return;

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import os, re, hashlib, html, base64, json, shutil, unicodedata
+import koyu
 import data
 import klavye_data
 import oyun_data
@@ -9,6 +10,7 @@ from anlama_data import ANLAMA
 from dd_kur import DD
 import okuldan_data as okl
 import mbot_sayfa as mbt
+from etkinlik import algoritma_tahta as alt_tahta
 
 OUT = "out"
 # Ogretmen notlarinin SQL dosyasi buraya yazilir (herkese acik depoya girmez).
@@ -34,7 +36,7 @@ def esc(s): return html.escape(str(s), quote=False)
 def search_meta(text):
     return f'<meta name="claude:search" content="{html.escape(text)}">'
 
-SITE_KOK = "https://fettahpolat.dev/ders-atolyesi/"
+SITE_KOK = "https://atolye.fettahpolat.dev/"
 
 def standart_adres(ad, icerik):
     """Google'a sayfanin asil adresini bildirir (canonical). noindex sayfalara eklenmez."""
@@ -53,6 +55,23 @@ def _ders_araclari():
 GIRIS_BETIK = ("<script>(function(){if(window.DA_YEREL)return;try{for(var i=0;i<localStorage.length;i++)"
                "if(/^(da_ogr_token|sb-.*-auth-token)$/.test(localStorage.key(i)))return}catch(e){}"
                "document.documentElement.classList.add('giris-bekle')})()</script>")
+
+# Karanlık mod (6.81): sunum, oyun, düzenleyici ve basılan etkinlik sayfaları aydınlık kalır
+KOYU_SAYFA = {"index", "panel", "profil", "sinif", "subeler", "mesajlar", "ekip", "odevler", "sinav", "rapor", "takip", "talepler", "isler", "toplanti", "zumre-takibi",
+              "ogretmen", "ogretmenler", "ogrenciler", "giris", "ders", "dersplan", "program", "mufredat", "portfolyo", "veli", "istek", "lisanslar", "egitimler", "okuldan",
+              "yarismalar", "yarismalarim", "yarisma-takvimi", "yarisma-tanitim", "takimlar", "uygunluk", "defter"}
+KOYU_CSS = ("css/site.css", "css/ek.css", "css/canli.css", "css/ders-zili.css", "css/kalem.css")
+
+def koyu_mod(ad, icerik, css):
+    """Sayfaya karanlık modu açar: seçim bu cihazda durur (da_tema), css yalnız koyu seçiliyse yüklenir. Düğmeyi js/site.js daTema çizer."""
+    k = ad[:-5]
+    if 'class="boardpage' in icerik or not (k in KOYU_SAYFA or k in COURSES or re.fullmatch(r"([a-z]+)-\d+", k) and k.split("-")[0] in COURSES):
+        return icerik
+    betik = ("<script>(function(d){try{if(localStorage.getItem('da_tema')!=='koyu')return;d.documentElement.classList.add('koyu');"
+             "document.write('<link id=\"koyu-css\" rel=\"stylesheet\" media=\"screen\" href=\"'+d.documentElement.dataset.koyu+'\">')}catch(e){}})(document)</script>")
+    # HESAP_CSS taşımayan sayfada onun koyu hâli de yüklenmez (.pkart gibi ortak adlar boyanmasın)
+    yol = "css/koyu-hesap.css" if "\n.hkart,.pkart{" in icerik else "css/koyu.css"
+    return icerik.replace('<html lang="tr"', f'<html lang="tr" data-koyu="{yol}?v={hashlib.sha1(css[yol].encode("utf-8")).hexdigest()[:8]}"', 1).replace("</head>", betik + "\n</head>", 1)
 
 def giris_kapisi(ad, icerik, araclar):
     m = re.match(r"(?:ogrenci-|tahta-|atolye-|ek-)?([a-z]+)-\d+\.html$", ad)
@@ -333,7 +352,7 @@ def slide_html(s):
     <div class="art">{s['svg'] or ''}</div>
     <ul class="ex">{ex}</ul>
   </div>
-  <p class="hand"><b>Parmak kaldır:</b> {esc(s['ask'])}</p>
+  <p class="hand"><b>Kura sorusu:</b> {esc(s['ask'])}</p>
 </div>"""
     if s["kind"] == "gorev":
         st = "".join(f"<li>{esc(x)}</li>" for x in s["steps"])
@@ -366,7 +385,7 @@ def slide_html(s):
   <h2>{esc(s['title'])}</h2>
   {player}
   {note}
-  <p class="hand"><b>Parmak kaldır:</b> {esc(s['ask'])}</p>
+  <p class="hand"><b>Kura sorusu:</b> {esc(s['ask'])}</p>
 </div>"""
     if s["kind"] == "kod":
         has_b = bool(s.get("blocks"))
@@ -537,7 +556,8 @@ def _sb_is_cap(cat, txt):
 
 def render_blocks(blocks, asama=None, kart_asama=1):
     """asama(cat, txt) -> blogun eklenecegi ders adimi (1, 2, 3). Kartin adimindan
-    sonraki adima ait bloklar soluk ve "N. adımda" etiketiyle cizilir."""
+    sonraki adima ait bloklar soluk ve "N. adımda" etiketiyle cizilir.
+    Blokta 4. deger True ise yanina "YENİ KOD BLOĞU" yazilir (6.9.2)."""
     if not blocks:
         return ""
     # Duz (cat, txt, ind) listesini gercek ic ice Scratch 3.0 C-blok agacina cevir
@@ -548,7 +568,7 @@ def render_blocks(blocks, asama=None, kart_asama=1):
     def cur_list():
         return stack[-1][2] if stack else root
 
-    for cat, txt, ind in blocks:
+    for cat, txt, ind, *ek in blocks:
         low = txt.strip().lower()
         # Kapanis ("end" / "son")
         if cat == "end" or low == "son":
@@ -568,11 +588,11 @@ def render_blocks(blocks, asama=None, kart_asama=1):
             stack.pop()
 
         if _sb_is_c_open(cat, txt):
-            node = {"type": "c", "cat": cat, "txt": txt, "body": [], "else_body": None}
+            node = {"type": "c", "cat": cat, "txt": txt, "body": [], "else_body": None, "yeni": bool(ek and ek[0])}
             cur_list().append(node)
             stack.append((node, ind, node["body"]))
         else:
-            node = {"type": "blk", "cat": cat, "txt": txt}
+            node = {"type": "blk", "cat": cat, "txt": txt, "yeni": bool(ek and ek[0])}
             cur_list().append(node)
 
     # Adim isaretleme: kartin adimindan sonraki bloklar "sonra" olur
@@ -633,6 +653,9 @@ def render_blocks(blocks, asama=None, kart_asama=1):
             sn = nd.get("sonra", 0)
             scls = " sb-sonra" if (sn and sn != ust_sonra) else ""
             set_ = sonra_html(nd) if (sn and sn != ust_sonra) else ""
+            if nd.get("yeni"):
+                scls += " sb-yeni"
+                set_ += '<span class="sb-yeni-et">Yeni kod bloğu</span>'
             if nd["type"] == "c":
                 loop_cls = " sb-loop" if _sb_is_loop(txt) else ""
                 cap_cls = " sb-cap" if _sb_is_cap(nd["cat"], txt) else ""
@@ -850,7 +873,7 @@ def assets_pack_html(skey, d):
     for a in assets:
         tur = a["tur"]
         cls = "dekor" if tur == "Dekor" else "kukla"
-        fname = os.path.basename(a["dosya"])
+        fname = a.get("indir") or os.path.basename(a["dosya"])
         ext = os.path.splitext(fname)[1].lower() or ".svg"
         cards.append(f"""<article class="acard ac-{cls}">
       <div class="athumb"><img src="{esc(a['dosya'])}" alt="{esc(a['ad'])}" loading="lazy"></div>
@@ -861,6 +884,14 @@ def assets_pack_html(skey, d):
         <a class="btn" href="{esc(a['dosya'])}" download="{esc(fname)}">{esc(tur)} İndir ({esc(ext)})</a>
       </div>
     </article>""")
+    if d.get("assets_not"):  # adları koda uyan paket: kütüphaneden seçmek adı bozar (6.9.2)
+        return f"""<section class="panel" id="varliklar">
+    <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
+    <p class="note">Hepsini şimdi indir. Hangisini nereye yükleyeceğin aşağıdaki kartlarda yazıyor.</p>
+    <p class="note"><b>Dikkat:</b> {esc(d["assets_not"])}</p>
+    <div class="agrid">{''.join(cards)}</div>
+  </section>
+"""
     return f"""<section class="panel" id="varliklar">
     <h3>Dekor ve Kukla Paketi (İndir ve Scratch’e Yükle)</h3>
     <p class="note"><b>Nasıl yüklenir?</b> 1) Aşağıdaki dekor ve kuklaları Scratch kütüphanesinden seçebilir ya da tek tıkla bilgisayarına indirip yükleyebilirsin.
@@ -870,11 +901,11 @@ def assets_pack_html(skey, d):
   </section>
 """
 
-def _why_html(nedenler):
+def _why_html(nedenler, baslik="Neden Bu Komutları Ekledik?"):
     if not nedenler:
         return ""
-    lis = "".join(f'<li><b>{esc(k)}:</b> {esc(v)}</li>' for k, v in nedenler)
-    return f'<div class="sg-why"><h5>Neden Bu Komutları Ekledik?</h5><ul>{lis}</ul></div>'
+    lis = "".join(f'<li><b>{esc(k)}{"" if k.endswith("?") else ":"}</b> {esc(v)}</li>' for k, v in nedenler)
+    return f'<div class="sg-why"><h5>{esc(baslik)}</h5><ul>{lis}</ul></div>'
 
 def _scenario_html(sc, sb_file, skey):
     if not sc:
@@ -903,10 +934,98 @@ def _scenario_html(sc, sb_file, skey):
       {bonus_html}
     </div>"""
 
+def _amac_html(am):
+    """Projenin amacı: neden yapıyoruz, ne katacak, bitince ne olacak (6.9.2)."""
+    if not am:
+        return ""
+    kz = "".join(f"<li><b>{esc(k)}.</b> {esc(v)}</li>" for k, v in am["kazan"])
+    pr = "".join(f"<span>{esc(x)}</span>" for x in am["parcalar"])
+    return f"""<section class="panel pj-amac" id="amac">
+    <h3>Bu projeyi neden yapıyoruz?</h3>
+    <p>{esc(am["neden"])}</p>
+    <div class="pj-iki"><div><h4>Sana ne katacak?</h4><ul>{kz}</ul></div>
+    <div><h4>Bitince elinde ne olacak?</h4><p>{esc(am["sonuc"])}</p><h4>Oyunun parçaları</h4><div class="sp-specs">{pr}</div></div></div>
+  </section>
+"""
+
+def _yap_html(g, sinif="yapli"):
+    return f'<ol class="{sinif}">{"".join(f"<li>{esc(x)}</li>" for x in g["yap"])}</ol>' if g.get("yap") else ""
+
+def _dene_html(g):
+    return f'<p class="sdene"><b>▶ Dene:</b> {esc(g["dene"])}</p>' if g.get("dene") else ""
+
+def _gorsel_html(g, d):
+    """Kartta kullanılacak resimler; dosya kartın içinden, koda uyan adıyla iner."""
+    ad = {os.path.basename(a["dosya"]): a for a in d.get("assets") or []}
+    return ('<div class="sgor">' + "".join(
+        f'<figure><img src="{esc(ad[f]["dosya"])}" alt="{esc(a)}" loading="lazy"><figcaption>{esc(a)}</figcaption>'
+        f'<a class="btn" href="{esc(ad[f]["dosya"])}" download="{esc(ad[f]["indir"])}" aria-label="{esc(a)} dosyasını indir">İndir</a></figure>'
+        for f, a in g["gorsel"]) + "</div>") if g.get("gorsel") else ""
+
+def _tablo_html(g):
+    if g.get("degiskenler"):
+        bas, sat = ["Değişken", "Başlangıç", "Görevi"], [[v["ad"], v["baslangic"], v["gorev"]] for v in g["degiskenler"]]
+    elif g.get("tablo"):
+        bas, sat = g["tablo"]
+    else:
+        return ""
+    return ('<div class="vr-kay"><table class="vr-tab"><tr>' + "".join(f"<th>{esc(b)}</th>" for b in bas) + "</tr>"
+            + "".join("<tr>" + "".join(f"<td>{'<b>' + esc(h) + '</b>' if i == 0 else esc(h)}</td>" for i, h in enumerate(r)) + "</tr>" for r in sat)
+            + "</table></div>")
+
+def _betik_html(g):
+    """Akışlı oturumda betikler: yeni betik mi, var olana ekleme mi, başlıkta yazar."""
+    out = ""
+    for ad, blk in g.get("scripts") or []:
+        ekle = any(len(b) > 3 and b[3] for b in blk)
+        et = ('<span class="sb-yeni-et">Yeni kod bloğu</span> yazanları ekle, öbürleri zaten var' if ekle else "Yeni betik: hepsini sıfırdan diz")
+        out += f'<div class="sg-script ak-kod"><div class="sg-stitle">{esc(ad)}<span class="sg-durum">{et}</span></div>{render_blocks(blk)}</div>'
+    return out
+
+def akis_html(skey, d):
+    """Akışını kendi veren oturum (guide'larda "asama"): kartlar yazıldığı sırayla dizilir (6.9.2)."""
+    guides, kart = d["sprite_guides"], []
+    for i, g in enumerate(guides, 1):
+        if g.get("asama"):
+            a = g["asama"]
+            kart.append(f'<div class="sg-asama a{(a["no"] - 1) % 3 + 1}"><span class="sg-asama-no">{a["no"]}. ADIM</span><b>{esc(a["baslik"])}</b><p>{esc(a["metin"])}</p></div>')
+        ay = g.get("ayarlar")
+        ayar = f'<div class="sp-specs"><span><b>Büyüklük:</b> {esc(ay["boyut"])}</span><span><b>Yeri:</b> {esc(ay["konum"])}</span></div>' if ay else ""
+        kart.append(f"""<article class="sgcard sg-{esc(g['kind'])}">
+      <div class="sghead"><span class="sgno">{i}</span><div><h4>{esc(g['adim'])}</h4><span class="sgtarget">{esc(g['hedef'])}</span></div></div>
+      <p class="sgdesc">{esc(g['aciklama'])}</p>{_yap_html(g)}{_gorsel_html(g, d)}{ayar}{_tablo_html(g)}{_betik_html(g)}{_dene_html(g)}{_why_html(g.get("nedenler"), "Neden böyle yaptık?")}
+    </article>""")
+    son = {}  # her betiğin son hâli: çocuk kendi kodunu bununla karşılaştırır
+    for g in guides:
+        for ad, blk in g.get("scripts") or []:
+            son[ad] = [b[:3] for b in blk]
+    tum = "".join(f'<div class="sg-script ak-kod"><div class="sg-stitle">{esc(ad)}</div>{render_blocks(b)}</div>' for ad, b in son.items())
+    basliklar = "".join(f'<li><b>{esc(g["asama"]["baslik"])}</b></li>' for g in guides if g.get("asama"))
+    ornek = (" " + ornek_btn(d["sb3_file"], "Hazır Örnek İndir", skey)) if d.get("sb3_file") else ""
+    onot = f'<p class="note">{esc(d["ornek_notu"])}</p>' if d.get("ornek_notu") else ""
+    return f"""<section class="panel" id="adim-kod">
+    <h3>Oyunu adım adım kur</h3>
+    <p class="note">Yukarıdan aşağı sırayla git. Her karttan sonra <b>▶ Dene</b> satırına bak; orada yazanı görmeden sonrakine geçme. Yanında <span class="sb-yeni-et">Yeni kod bloğu</span> yazan bloğu o kartta sen ekleyeceksin.</p>
+    {_scenario_html(d.get("game_scenario"), d.get("sb3_file"), skey)}{onot}
+    <ol class="ak-yol">{basliklar}</ol>
+    <div class="sglist">{''.join(kart)}</div>
+    <details class="k-ozet" id="tum-kod"><summary>Bütün kodların son hâli (kendi kodunla karşılaştır)</summary><p class="note">Muz2 ve Muz3 aynı kodu kullanır; yalnız -2 yerine -5 ve -7 yazar.</p>{tum}</details>
+    <div class="sgfoot">
+      <b>Bitirdin mi?</b> Projeni kaydet. Haftaya kaldığın yerden devam edeceksin.
+      <div class="sgbtns">
+        <a class="btn primary" href="portfolyo.html?oturum={esc(skey)}&amp;sekme=atolye">Sitede Scratch Aç &amp; Portfolyoma Kaydet</a>{ornek}
+        <a class="btn" href="blok-sozlugu.html">Blok Sözlüğü</a>
+      </div>
+    </div>
+  </section>
+"""
+
 def sprite_guides_html(skey, d):
     guides = d.get("sprite_guides")
     if not guides:
         return ""
+    if any(g.get("asama") for g in guides):
+        return akis_html(skey, d)
     sc_html = _scenario_html(d.get("game_scenario"), d.get("sb3_file"), skey)
     # Adim adim ders akisi: 1) kuklalar hareket etsin 2) dekor + sahne 3) degiskenler
     degiskenler = [v["ad"] for g in guides for v in (g.get("degiskenler") or [])]
@@ -1007,6 +1126,8 @@ def code_panel_html(skey, d):
     has_b = bool(d.get("blocks"))
     has_a = bool(d.get("arduino_code"))
     if not has_b and not has_a and not d.get("code_note"):
+        return ""
+    if d.get("amac"):  # akışlı oturumda bütün kodlar zaten "son hâli" kutusunda (6.9.2)
         return ""
     if d.get("sprite_guides") and has_b and not has_a:
         note = f'<p class="code-note">{esc(d["code_note"])}</p>' if d.get("code_note") else ""
@@ -1251,6 +1372,8 @@ def kaynak_panel(skey):
     return f'<section class="panel konu-kaynak" id="konu-kaynak" data-konu="{skey}" hidden></section>'
 
 KAYNAK_JS = '<script src="js/kaynak.js"></script><script>daKonuKaynak();</script>'
+# Bu konunun isleri: Excel, yoklama, degerlendirme, islendi (js/konu-is.js, 6.83). Yalniz ogretmen rolunde cizilir.
+KONU_IS_JS = '<script src="js/konu-is.js"></script><script>daKonuIsSayfa();</script>'
 
 # ------------------------------------------------------------------ KONU SINAVI (SQL 28, js/sinav.js)
 
@@ -1323,7 +1446,7 @@ def build_session(skey):
 
   {flow_html(skey, d)}
 
-  {student_corner(skey, d)}{mbt.oturum_html(skey) if d["course"] == mbt.DERS else ""}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{plan60_html(d)}{ek_panel(skey)}{extra_boxes_html(d)}<section class="panel" id="defter">
+  {student_corner(skey, d)}{mbt.oturum_html(skey) if d["course"] == mbt.DERS else ""}{ornek_panel(skey, d)}{kaynak_panel(skey)}{anlama_panel(skey)}{yol_html(d)}{spiral_html(d)}{_amac_html(d.get("amac"))}{assets_pack_html(skey, d)}{sprite_guides_html(skey, d)}{code_panel_html(skey, d)}{flow120_html(d)}{plan60_html(d)}{ek_panel(skey)}{extra_boxes_html(d)}<section class="panel" id="defter">
     <h3>Sınıf defteri</h3>
     <div class="copyrow">
       <label>Kazanım</label>
@@ -1350,6 +1473,8 @@ def build_session(skey):
     <p><b>Çalışmazsa:</b> {backup_html(d)}</p>
   </section>
 
+  <section class="panel kni" id="konu-is" data-konu="{skey}" hidden></section>
+
   {session_nav_html(d)}
 </main>
 {FOOT}"""
@@ -1359,7 +1484,7 @@ def build_session(skey):
     if d["course"] == mbt.DERS:
         extra_js += ROBOT_JS
     return page(f"Oturum {d['no']} · {d['title']}", body, extra_head=robot_css(d),
-                script='<script>initLinks();initFlow();</script>' + KAYNAK_JS + (ORNEK_JS if d.get("sb3_file") else "") + extra_js)
+                script='<script>initLinks();initFlow();</script>' + KAYNAK_JS + KONU_IS_JS + (ORNEK_JS if d.get("sb3_file") else "") + extra_js)
 
 ROBOT_JS = '<script src="js/robot.js"></script>'
 
@@ -1387,6 +1512,21 @@ def ses_attr(skey, i):
         return f'data-a="{f}"'
     return 'data-tts="1"'
 
+def akis_adimi(skey, d, s, i, n):
+    """Akışlı oturumun öğrenci adımı: solda anlatım, sağda resim ve kod; ekrana sığmazsa kaydırılır (6.9.2)."""
+    g = s["akis"]
+    sag = _gorsel_html(g, d) + _tablo_html(g) + _betik_html(g)
+    ay = g.get("ayarlar")
+    ayar = f'<div class="sp-specs"><span><b>Büyüklük:</b> {esc(ay["boyut"])}</span><span><b>Yeri:</b> {esc(ay["konum"])}</span></div>' if ay else ""
+    neden = "".join(f'<p class="sstuck"><b>{esc(k)}{"" if k.endswith("?") else ":"}</b> {esc(v)}</p>' for k, v in g.get("nedenler") or [])
+    return f"""<section class="sstep sakis" data-i="{i}">
+  <span class="sno">Adım {i} / {n}{' · ' + esc(s['asama']) if s.get('asama') else ''}</span>
+  <div class="sa-bas"><h2>{esc(s['t'])}</h2>
+  <button class="say" type="button" {ses_attr(skey, i)}>
+    <span class="sayi">▶</span> Dinle</button></div>
+  <div class="sa-iki{'' if sag else ' tek'}"><div class="sa-sol"><p class="slead">{esc(s['d'])}</p>{_yap_html(g)}{ayar}{_dene_html(g)}{neden}</div>{f'<div class="sa-sag">{sag}</div>' if sag else ''}</div>
+</section>"""
+
 def build_student(skey):
     st = STUDENT[skey]
     d = SESSIONS[skey]
@@ -1412,6 +1552,9 @@ def build_student(skey):
             art_html = mbt.adim_sanat(s, i)
         else:
             art_html = f'<div class="sart">{s["svg"]}</div>'
+        if s.get("akis"):
+            cards.append(akis_adimi(skey, d, s, i, len(st["steps"])))
+            continue
         cards.append(f"""<section class="sstep" data-i="{i}">
   <span class="sno">Adım {i} / {len(st['steps'])}</span>
   <h2>{esc(s['t'])}</h2>
@@ -1963,21 +2106,37 @@ def build_ogrenciler():
     return _hesap_sayfa("Öğrenci listesi", [("Panel", "panel.html"), ("Öğrenci listesi", None)], "ol", "yarisma.js", "initOgrenciler", ek_js='<script src="js/excel.js"></script>')
 
 def build_yarismalar():
-    """Yarışmalar: yarışma ekle, takım kur, takıma öğrenci seç (js/yarisma.js, SQL 51, 6.36)."""
-    return _hesap_sayfa("Yarışmalar", [("Panel", "panel.html"), ("Yarışmalar", None)], "yr", "yarisma.js", "initYarismalar", ek_js='<script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
+    """Yarışmalar: yarışma ekle, öğrencilerin katılma istekleri (js/yarisma.js, SQL 51, 6.36)."""
+    return _hesap_sayfa("Yarışmalar", [("Panel", "panel.html"), ("Yarışmalar", None)], "yr", "yarisma.js", "initYarismalar", ek_js='<script src="js/tanitim-pdf.js"></script><script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
+
+def build_takimlar():
+    """Takımlar: yarışma takımı kur, öğrenci ekle, davet et (js/yarisma.js, SQL 72, 6.66)."""
+    return _hesap_sayfa("Takımlar", [("Panel", "panel.html"), ("Takımlar", None)], "yr", "yarisma.js", "initTakimlar", ek_js='<script src="js/tanitim-pdf.js"></script><script src="js/excel.js"></script><script src="js/yarisma-katalog.js"></script>')
 
 def build_yarismalarim():
     """Öğrencinin yarışmaları: yaşına ve sınıfına uyanlar, katılma isteği (js/yarismalarim.js, SQL 61, 6.52)."""
     return _hesap_sayfa("Yarışmalar", [("Yarışmalar", None)], "yc", "yarismalarim.js", "initYarismalarim", ek_js='<script src="js/yarisma-katalog.js"></script><script src="js/yarisma-cocuk.js"></script>')
+
+def build_uygunluk():
+    """Kim hangi yarışmaya uygun: öğrencinin girişteki cevapları, yaşı ve sınıfı (js/uygunluk.js, SQL 93, 6.86)."""
+    return _hesap_sayfa("Kim hangi yarışmaya uygun", [("Panel", "panel.html"), ("Kim hangi yarışmaya uygun", None)], "ugn", "uygunluk.js", "initUygunluk", ek_js='<script src="js/yarisma.js"></script><script src="js/yarisma-katalog.js"></script><script src="js/tanima.js"></script>')
 
 def build_program():
     """Ders programı: gün, kurum, saat, şube; yönetimde ekibin programı (js/program.js, SQL 56, 6.41)."""
     return _hesap_sayfa("Ders programı", [("Panel", "panel.html"), ("Ders programı", None)], "dpr", "program.js", "initProgram", not_html='<div id="dpr-zil"></div><div id="dpr-son"></div>')
 
 def build_toplanti():
-    """Toplantı akışı: şef, koordinatör ve eğitim danışmanı toplantılarının gündemi, verisi, kararları (js/toplanti.js, SQL 58, 6.45)."""
+    """Toplantı akışı: şef, koordinatör, eğitim danışmanı ve zümre toplantılarının gündemi, verisi, kararları (js/toplanti.js, SQL 58, 6.45)."""
     return _hesap_sayfa("Toplantı akışı", [("Panel", "panel.html"), ("Toplantı akışı", None)], "tpl", "toplanti.js", "initToplanti",
-                        ek_js='<script src="js/excel.js"></script><script src="js/idari.js"></script><script src="js/yarisma-katalog.js"></script>')
+                        ek_js='<script src="js/yakin-tatil.js"></script><script src="js/excel.js"></script><script src="js/idari.js"></script><script src="js/yarisma-katalog.js"></script>')
+
+def build_zumre_takibi():
+    """Zümre takibi: bilgi evleri, haftalık dağılım, malzeme, yıl sonu etkinliği, ilkeler (js/zumre-takibi.js, SQL 86, 6.78)."""
+    return _hesap_sayfa("Zümre takibi", [("Panel", "panel.html"), ("Zümre takibi", None)], "zt", "zumre-takibi.js", "initZumreTakibi", ek_js='<script src="js/yarisma.js"></script><script src="js/yarisma-katalog.js"></script><script src="js/yakin-tatil.js"></script>')
+
+def build_isler():
+    """İş takibi: kendi listem, bana gelenler, taleplerim, verdiğim işler (js/isler.js, SQL 82, 6.75)."""
+    return _hesap_sayfa("İş takibi", [("Panel", "panel.html"), ("İş takibi", None)], "itk", "isler.js", "initIsler", ek_js='<script src="js/yarisma.js"></script>')
 
 def build_egitimler():
     """Ücretsiz eğitimler: öğretmenlerin ortak listesi (js/egitim.js, SQL 57, 6.42)."""
@@ -2019,10 +2178,10 @@ def build_talepler():
 
 def build_polatcraft():
     """PolatCraft: sınıfça oynanan blok dünyası (js/pc-dunya.js üretim, js/pc-motor.js çizim, js/polatcraft.js oyun; SQL 65, 6.58)."""
-    return _hesap_sayfa("PolatCraft", [("Oyunlar", "oyunlar.html"), ("PolatCraft", None)], "pc", "polatcraft.js", "initPolatcraft",
-                        ek_js='<script src="js/pc-dunya.js"></script><script src="js/pc-motor.js"></script><script src="js/pc-macera.js"></script><script src="js/pc-yasam.js"></script><script src="js/pc-carsi.js"></script><script src="js/pc-tus.js"></script><script src="js/hafta-konu.js"></script><script src="js/hafta-dizin.js"></script><script src="js/pc-gorev.js"></script>').replace("</head>", '<link rel="stylesheet" href="css/polatcraft.css">\n</head>', 1)
+    return _hesap_sayfa("PolatCraft", [("Oyunlar", "oyunlar.html"), ("PolatCraft", None)], "pc", "polatcraft.js", "initPolatcraft", kayit=[f"da_pc_yerel_{i}" for i in range(6)] + ["da_pc_mac_y", "da_pc_grv_y", "da_pc_grv_x"],
+                        ek_js='<script src="js/pc-dunya.js"></script><script src="js/pc-motor.js"></script><script src="js/pc-macera.js"></script><script src="js/pc-yasam.js"></script><script src="js/pc-guc.js"></script><script src="js/pc-carsi.js"></script><script src="js/pc-tus.js"></script><script src="js/hafta-konu.js"></script><script src="js/hafta-dizin.js"></script><script src="js/pc-gorev.js"></script>').replace("</head>", '<link rel="stylesheet" href="css/polatcraft.css">\n</head>', 1)
 
-def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html="", ek_js=""):
+def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html="", ek_js="", kayit=()):
     body = f"""{header(0, crumbs)}
 <main class="wrap hesap">
   {YUK(kid + '-yuk')}
@@ -2030,7 +2189,7 @@ def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html="", ek_js=""):
 </main>
 {FOOT}"""
     return page(baslik, body, extra_head=HESAP_CSS,
-                script=f'<script src="js/hesap.js"></script>{ek_js}<script src="js/{js}"></script><script>{init}();</script>')
+                script=f'<script src="js/hesap.js"></script>{ek_js}<script src="js/{js}"></script>' + (f'<script src="js/ilerleme.js"></script><script>daIlerleme({json.dumps(list(kayit))},{init});</script>' if kayit else f'<script>{init}();</script>'))
 
 def build_lisanslar():
     """Lisanslar (6.34): kendi hak notumuz ve hazır parçaların listesi. Girişsiz açılır. Yeni hazır parça eklenince buraya da yazılır."""
@@ -2040,6 +2199,9 @@ def build_lisanslar():
         ("MediaPipe Face Detection", "Scratch'in yüz algılama eklentisi", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google-ai-edge/mediapipe"),
         ("Blockly 12.5.1", "Görev Sahası'nın, Yağmur Ormanı'nın ve eski blok projelerinin blokları", "Apache-2.0", "js/blockly/LICENSE", "https://github.com/google/blockly"),
         ("PDF.js 3.11.174", "PDF sunumları gösterir", "Apache-2.0", "js/pdfjs/LICENSE", "https://github.com/mozilla/pdf.js"),
+        ("pdf-lib 1.17.1", "Yarışma tanıtım PDF'ini hazırlar", "MIT", "js/pdflib/pdf-lib-LICENSE.md", "https://github.com/Hopding/pdf-lib"),
+        ("@pdf-lib/fontkit 1.1.1", "PDF'e Türkçe harfli yazı tipini gömer", "MIT", "js/pdflib/fontkit-LICENSE", "https://github.com/Hopding/fontkit"),
+        ("DejaVu Sans 2.37", "Yarışma tanıtım PDF'inin yazı tipi", "Bitstream Vera / DejaVu", "js/pdflib/DejaVu-LICENSE", "https://github.com/dejavu-fonts/dejavu-fonts"),
         ("Noto Color Emoji", "Bilgisayarda yapılan etkinliklerin küçük resimleri", "SIL OFL 1.1", "assets/etkinlik/simge-LICENSE.txt", "https://github.com/googlefonts/noto-emoji"),
         ("three.js 0.188.0", "3 boyutlu satranç tahtası", "MIT", "js/three/LICENSE", "https://github.com/mrdoob/three.js"),
         ("supabase-js 2.120.0", "Giriş ve veri bağlantısı", "MIT", "js/supabase.LICENSE.txt", "https://github.com/supabase/supabase-js"),
@@ -2117,13 +2279,13 @@ def build_mufredat():
 
 def build_ders():
     """Panelden eklenen dersin sayfası: ders, konu ve tahta; veritabanından çizilir (js/ders.js, SQL 48, 6.18.2)."""
-    return _hesap_sayfa("Ders", [("Ders", None)], "dr", "ders.js", "initDers", ek_js='<link rel="stylesheet" href="css/etkinlik.css"><link rel="stylesheet" href="css/ekran.css"><script src="js/kaynak.js"></script><script src="js/etkinlik-dizin.js"></script>'
-        + "<script>var DA_EK=" + json.dumps({k: [e["ad"], e["sure"], e["amac"]] for k, e in okl.EK.items() if okl.ders_no(k)[0] not in COURSES}, ensure_ascii=False) + ";</script>")
+    return _hesap_sayfa("Ders", [("Ders", None)], "dr", "ders.js", "initDers", ek_js='<link rel="stylesheet" href="css/etkinlik.css"><link rel="stylesheet" href="css/ekran.css"><link rel="stylesheet" href="css/sunum-ders.css"><script src="js/sunum-ders.js"></script><script src="js/kaynak.js"></script><script src="js/konu-is.js"></script><script src="js/etkinlik-dizin.js"></script>'
+        + "<script>var DA_EK=" + json.dumps({k: [e["ad"], e["sure"], e["amac"]] for k, e in okl.EK.items() if okl.ders_no(k)[0] not in COURSES}, ensure_ascii=False) + ";var DA_SUNUM=" + json.dumps(alt_tahta.tanit(), ensure_ascii=False) + ";</script>")
 
 def build_etkinlik():
     """Ekranda yapılan çalışma kâğıdı: kes, yapıştır, çiz, yaz, kontrol et (js/etkinlik.js, SQL 54, 6.39)."""
     return _hesap_sayfa("Çalışma kâğıdı", [("Çalışma kâğıdı", None)], "et", "etkinlik.js", "initEtkinlik",
-        ek_js='<link rel="stylesheet" href="css/etkinlik.css"><script src="js/etkinlik-dizin.js"></script>')
+        ek_js='<link rel="stylesheet" href="css/etkinlik.css"><script src="js/etkinlik-dizin.js"></script><script src="js/etkinlik-ciz.js"></script>')
 
 def build_ekran():
     """Bilgisayarda yapılan etkinlik: küçük görevler, kendi kendini kontrol eder (js/ekran.js, js/ekran-motor.js, kayıt SQL 54, 6.61)."""
@@ -2179,25 +2341,25 @@ def build_satranc():
 
 def build_saha():
     """Görev Sahası: robot yarışması görevlerine sanal sahada hazırlık (js/saha.js, js/saha-motor.js, 6.56). Girişsiz de açılır."""
-    return _hesap_sayfa("Görev Sahası", [("Oyunlar", "oyunlar.html"), ("Görev Sahası", None)], "sa", "saha.js", "initSaha",
+    return _hesap_sayfa("Görev Sahası", [("Oyunlar", "oyunlar.html"), ("Görev Sahası", None)], "sa", "saha.js", "initSaha", kayit=("da_saha", "da_saha_ders"),
         ek_js='<script src="js/blockly/blockly_compressed.js"></script><script src="js/blockly/tr.js"></script><script src="js/saha-motor.js"></script><script src="js/saha-ders.js"></script>').replace(
         "</head>", '<link rel="stylesheet" href="css/saha.css">\n</head>', 1)
 
 def build_orman():
     """Yağmur Ormanı: dört rollü robot takımı için sanal saha, kod, sınıflandırma atölyesi ve rehber (js/orman*.js, 6.59). Girişsiz de açılır."""
-    return _hesap_sayfa("Yağmur Ormanı", [("Oyunlar", "oyunlar.html"), ("Yağmur Ormanı", None)], "or", "orman.js", "initOrman",
+    return _hesap_sayfa("Yağmur Ormanı", [("Oyunlar", "oyunlar.html"), ("Yağmur Ormanı", None)], "or", "orman.js", "initOrman", kayit=("da_orman",),
         ek_js='<script src="js/blockly/blockly_compressed.js"></script><script src="js/blockly/tr.js"></script><script src="js/orman-motor.js"></script><script src="js/orman-dil.js"></script><script src="js/orman-rehber.js"></script>').replace(
         "</head>", '<link rel="stylesheet" href="css/saha.css">\n<link rel="stylesheet" href="css/orman.css">\n</head>', 1)
 
 def build_tuval():
     """Kod Tuvali: sanal araba, motor, renk sensörü ve kumandayı blokla çalıştıran serbest tuval, 12 proje ve haftanın görevi (js/tuval*.js, js/hafta-*.js, 6.62, 6.64). Girişsiz de açılır."""
-    return _hesap_sayfa("Kod Tuvali", [("Oyunlar", "oyunlar.html"), ("Kod Tuvali", None)], "tv", "tuval.js", "initTuval",
+    return _hesap_sayfa("Kod Tuvali", [("Oyunlar", "oyunlar.html"), ("Kod Tuvali", None)], "tv", "tuval.js", "initTuval", kayit=("da_tuval",),
         ek_js='<script src="js/blockly/blockly_compressed.js"></script><script src="js/blockly/tr.js"></script><script src="js/orman-motor.js"></script><script src="js/orman-dil.js"></script><script src="js/tuval-motor.js"></script><script src="js/tuval-proje.js"></script><script src="js/hafta-konu.js"></script><script src="js/hafta-dizin.js"></script><script src="js/tuval-hafta.js"></script>').replace(
         "</head>", '<link rel="stylesheet" href="css/saha.css">\n<link rel="stylesheet" href="css/orman.css">\n<link rel="stylesheet" href="css/tuval.css">\n</head>', 1)
 
 def build_turnuva():
     """Sıfırdan Turnuvaya: robot yarışmasını hiç bilmeyeni adım adım turnuvaya hazırlar (js/turnuva-yolu.js, js/turnuva-adim.js, 6.60). Girişsiz de açılır."""
-    return _hesap_sayfa("Sıfırdan Turnuvaya", [("Oyunlar", "oyunlar.html"), ("Sıfırdan Turnuvaya", None)], "ty", "turnuva-yolu.js", "initTurnuva",
+    return _hesap_sayfa("Sıfırdan Turnuvaya", [("Oyunlar", "oyunlar.html"), ("Sıfırdan Turnuvaya", None)], "ty", "turnuva-yolu.js", "initTurnuva", kayit=("da_turnuva", "da_saha_ders"),
         ek_js='<script src="js/saha-motor.js"></script><script src="js/saha-ders.js"></script><script src="js/turnuva-adim.js"></script>').replace(
         "</head>", '<link rel="stylesheet" href="css/turnuva.css">\n</head>', 1)
 
@@ -2210,7 +2372,7 @@ def build_dersplan():
 </main>
 {FOOT}"""
     return page("Ders planı", body, extra_head=HESAP_CSS,
-                script='<script src="js/plan.js"></script><script>initDersPlan();</script>')
+                script='<script src="js/konu-is.js"></script><script src="js/plan.js"></script><script>initDersPlan();</script>')
 
 def _pdf_ekrani(baslik, geri, geri_ad, kur):
     """PDF ekranı: sunum.html ve oku.html (js/sunum.js, 6.4)."""
@@ -2266,7 +2428,27 @@ def build_portfolyo():
 </main>
 {FOOT}"""
     return page("Öğrenci Profili & Scratch Portfolyosu", body, extra_head=HESAP_CSS,
-                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/ortak.js"></script><script src="js/kirp.js"></script><script src="js/ses.js"></script><script src="js/grup.js"></script><script src="js/sertifika.js"></script><script src="js/ogrenci.js"></script><script src="js/sc-degerlendir.js"></script><script>initOgrenci();</script>')
+                script='<script src="js/hesap.js"></script><script src="js/anlama.js"></script><script src="js/sinav.js"></script><script src="js/ortak.js"></script><script src="js/kirp.js"></script><script src="js/ses.js"></script><script src="js/grup.js"></script><link rel="stylesheet" href="css/kagit-portfolyo.css"><script src="js/etkinlik-dizin.js"></script><script src="js/etkinlik-ciz.js"></script><script src="js/kagit-portfolyo.js"></script><script src="js/sertifika.js"></script><script src="js/ogrenci.js"></script><script src="js/sc-degerlendir.js"></script><script>initOgrenci();</script>')
+
+def build_veli():
+    """Velinin kendi koduyla girip bilgilendirmeyi okuduğu ve izinlerini verdiği sayfa (docs/MIMARI.md 6.74)."""
+    body = f"""{header(0, [("Veli", None)])}
+<main class="wrap hesap veli" id="veli">
+  {YUK('vl-yuk')}
+</main>
+{FOOT}"""
+    return page("Veli sayfası", body, extra_head=EK_CSS + HESAP_CSS + '<meta name="robots" content="noindex">',
+                script='<script src="js/veli.js"></script><script>initVeli();</script>')
+
+def build_yarisma_tanitim():
+    """Velinin davet mesajındaki bağlantıyla girişsiz açtığı yarışma tanıtımı (docs/MIMARI.md 6.82)."""
+    body = f"""{header(0, [("Yarışma tanıtımı", None)])}
+<main class="wrap hesap ytn" id="ytn">
+  {YUK('ytn-yuk')}
+</main>
+{FOOT}"""
+    return page("Yarışma tanıtımı", body, extra_head=EK_CSS + HESAP_CSS + '<meta name="robots" content="noindex">',
+                script='<script src="js/tanitim-pdf.js"></script><script src="js/yarisma-tanitim.js"></script><script>initYarismaTanitim();</script>')
 
 def build_scratch():
     """Ogretmenin ogrenciden bagimsiz Scratch atolyesi (js/site.js initScratchOgretmen).
@@ -2279,10 +2461,9 @@ def build_scratch():
     <p id="sc-kapi-b" hidden><a class="btn primary" href="giris.html?geri=scratch.html">Öğretmen Girişi Yap</a></p>
   </section>
   <div id="sc-ic" hidden>
-    <section class="pkart">
-      <div class="tw-head">
-        <div><h2 style="margin:0">Scratch · Öğretmen</h2>
-          <p class="note" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı); ilk açılış biraz sürebilir. Çalışman kendiliğinden saklanmaz: <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p></div>
+    <section class="sc-ekran" data-ekrana-sigdir>
+      <div class="sc-cubuk">
+        <h2 class="sc-cubuk-ad">Scratch · Öğretmen</h2>
         <div class="ad-duzen">
           <a id="sc-geri" class="btn" href="#" hidden>&larr; Oturuma dön</a>
           <button class="btn" type="button" id="sc-tam">Tam Ekran</button>
@@ -2293,7 +2474,10 @@ def build_scratch():
         <div class="tw-fullbar"><b>Scratch · Öğretmen</b><button class="btn" type="button" id="sc-tam2">Tam Ekrandan Çık (ESC)</button></div>
         <iframe id="sc-frame" class="tw-frame blok-frame" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone; camera"></iframe>
       </div>
-      <p class="note" style="margin-top:8px">Düzenleyici, Scratch Vakfı'nın açık kaynak kodunun değiştirilmiş hâlidir (AGPL-3.0). <a href="lisanslar.html#scratch" target="_blank" rel="noopener">Kaynak kodu ve lisans</a></p>
+    </section>
+    <section class="pkart">
+      <p class="note" style="margin:0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı); ilk açılış biraz sürebilir. Buradaki çalışman kendiliğinden saklanmaz: <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p>
+      <p class="note" style="margin:8px 0 0">Düzenleyici, Scratch Vakfı'nın açık kaynak kodunun değiştirilmiş hâlidir (AGPL-3.0). <a href="lisanslar.html#scratch" target="_blank" rel="noopener">Kaynak kodu ve lisans</a></p>
     </section>
     <section class="pkart">
       <h2 style="margin:0 0 6px">Kendi scratch.mit.edu hesabım</h2>
@@ -2383,6 +2567,7 @@ def build_blok():
 <script src="js/blockly/tr.js"></script>
 <script src="js/blok-varlik.js"></script>
 <script src="js/blok-boya.js"></script>
+<script src="js/ilerleme.js"></script>
 <script src="js/blok.js"></script>
 </body>
 </html>
@@ -2468,10 +2653,6 @@ HESAP_CSS = """<style>
 .pkatlar button:focus-visible{outline:2px solid #0b4f8c;outline-offset:-2px}
 .picerik{min-width:0}
 .pbolum[hidden],.pkatlar[hidden],.palt[hidden]{display:none}
-.rolsec .rol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
-.rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
-.rol-kart:hover{border-color:#0b4f8c;background:#f3f7fc}
-.rol-kart b{font-size:17px;color:#0b4f8c}.rol-kart small{color:#5b6b80}
 /* telefon: ana başlıklar iki sütun, bölümler sarılır; yana kayma yok */
 @media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px;padding:8px}.prol{border-right:0;padding-right:0}
 .prol select{flex:1;min-width:0}
@@ -2532,7 +2713,8 @@ def kurum_of(key):
 def build_ayarlar():
     return ("/* build.py uretir. Yalnizca herkese acik Supabase adresi ve anahtari. */\n"
             "window.DA_AYAR = " + json.dumps({"url": SITE.get("supabase_url", ""),
-                                              "key": SITE.get("supabase_key", "")}) + ";\n"
+                                              "key": SITE.get("supabase_key", ""),
+                                              "kurye": SITE.get("dosya_kuryesi", "")}) + ";\n"
             "window.DA_HAZIR = " + json.dumps(sorted(SESSIONS.keys())) + ";\n"
             "window.DA_DERS_KURUM = " + json.dumps({k: kurum_of(k) for k in COURSES}, ensure_ascii=False) + ";\n")
 
@@ -3034,6 +3216,7 @@ def main():
     files["mufredat.html"] = build_mufredat()
     files["ders.html"] = build_ders()
     files["etkinlik.html"] = build_etkinlik()
+    files["js/etkinlik/algoritma-tahta.json"] = json.dumps(alt_tahta.uret(slide_html), ensure_ascii=False, separators=(",", ":"))
     files["ekran.html"] = build_ekran()
     files["klavye.html"] = build_klavye()
     files["kitap.html"] = build_kitap()
@@ -3049,14 +3232,20 @@ def main():
     files["subeler.html"] = build_subeler()
     files["ogrenciler.html"] = build_ogrenciler()
     files["yarismalar.html"] = build_yarismalar()
+    files["takimlar.html"] = build_takimlar()
     files["yarismalarim.html"] = build_yarismalarim()
     files["yarisma-takvimi.html"] = build_yarisma_takvimi()
+    files["uygunluk.html"] = build_uygunluk()
     files["egitimler.html"] = build_egitimler()
     files["dersplan.html"] = build_dersplan()
     files["program.html"] = build_program()
     files["toplanti.html"] = build_toplanti()
+    files["isler.html"] = build_isler()
+    files["zumre-takibi.html"] = build_zumre_takibi()
     files["rapor.html"] = build_rapor()
     files["portfolyo.html"] = build_portfolyo()
+    files["veli.html"] = build_veli()
+    files["yarisma-tanitim.html"] = build_yarisma_tanitim()
     files["sunum.html"] = build_sunum()
     files["oku.html"] = build_oku()
     files["scratch.html"] = build_scratch()
@@ -3074,18 +3263,23 @@ def main():
             with open(os.path.join(kok, yol), "rb") as f:
                 veri = f.read()
         if yol == "js/site.js":  # kalem, canli ders ve ders zili dosyalarini site.js kendi ?v= ekiyle yukler (6.4.2, 6.47, 6.65)
-            for ek in ("js/kalem.js", "css/kalem.css", "js/canli.js", "css/canli.css", "js/ders-zili.js", "css/ders-zili.css"):
+            for ek in ("js/kalem.js", "css/kalem.css", "js/canli.js", "css/canli.css", "js/ders-zili.js", "css/ders-zili.css", "js/dosya.js", "js/tanima.js"):
                 with open(os.path.join(kok, ek), "rb") as f:
                     veri += f.read()
         return hashlib.sha1(veri).hexdigest()[:8]
-    varliklar = ["js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sinif.js", "js/sertifika.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    varliklar = ["js/konu-is.js", "js/hafta-konu.js", "js/hafta-dizin.js", "js/tuval-hafta.js", "css/tuval.css", "js/tuval-motor.js", "js/tuval-proje.js", "js/tuval.js", "css/site.css", "css/ek.css", "js/egitim.js", "js/program.js", "js/toplanti.js", "js/isler.js", "js/zumre-takibi.js", "js/ilerleme.js", "js/yarisma.js", "js/yarisma-katalog.js", "js/yarisma-cocuk.js", "js/yarismalarim.js", "js/yarisma-takvim.js", "js/tanima.js", "js/uygunluk.js", "css/satranc.css", "css/polatcraft.css", "js/pc-dunya.js", "js/pc-motor.js", "js/pc-macera.js", "js/pc-yasam.js", "js/pc-guc.js", "js/pc-carsi.js", "js/pc-tus.js", "js/pc-gorev.js", "js/polatcraft.js", "js/satranc.js", "js/satranc-bulmaca-veri.js", "js/satranc-bulmaca.js", "css/saha.css", "js/saha.js", "js/saha-ders.js", "js/turnuva-adim.js", "js/turnuva-yolu.js", "css/turnuva.css", "js/saha-motor.js", "css/orman.css", "js/orman.js", "js/orman-motor.js", "js/orman-dil.js", "js/orman-rehber.js", "js/satranc3b.js", "js/three/three.min.js", "js/ayarlar.js", "js/site.js", "js/hesap.js", "js/yakin-tatil.js", "js/excel.js", "js/sertifika.js", "js/sinif.js", "js/mesaj.js", "js/subeler.js", "js/ogrenci.js", "js/sunum.js", "js/makine.js", "js/cizim.js", "js/oneri.js", "js/avi.js", "js/dd-atolye.js", "js/resim.js", "js/hikaye.js", "js/komut.js", "js/dogru.js", "js/profil.js", "js/kirp.js", "js/ses.js", "js/grup.js", "js/plan.js", "js/tanitim.js", "js/altbilgi.js", "js/idari.js", "js/istek.js", "js/ekip.js", "js/odev.js", "js/denetim.js", "js/takip.js", "js/mufredat.js", "js/ders.js", "js/etkinlik.js", "js/etkinlik-dizin.js", "js/etkinlik-ciz.js", "js/kagit-portfolyo.js", "css/kagit-portfolyo.css", "js/sunum-ders.js", "css/sunum-ders.css", "css/etkinlik.css", "css/ekran.css", "js/ekran.js", "js/ekran-motor.js", "js/kaynak.js", "js/veli.js", "js/tanitim-pdf.js", "js/yarisma-tanitim.js", "js/ornek.js", "js/ortak.js", "js/talep.js", "js/klavye.js", "css/oyun.css", "js/oyun-motor.js", "js/oyun.js", "js/anlama.js", "js/sinav.js", "css/robot.css", "js/robot.js", "css/blok.css", "js/blok.js", "js/blok-varlik.js", "js/blok-boya.js", "js/sc-degerlendir.js", "js/sc-oynat.js"]
+    def oku(yol):
+        with open(os.path.join(kok, yol), encoding="utf-8") as f: return f.read()
+    ortak = [oku(y) for y in KOYU_CSS]
+    files["css/koyu.css"] = koyu.uret(ortak, oku("kaynak/koyu_ek.css"))
+    files["css/koyu-hesap.css"] = koyu.uret(ortak + [re.sub(r"</?style>", "", HESAP_CSS)], oku("kaynak/koyu_ek.css"))
     for name in list(files):
         if not name.endswith(".html"):
             continue
         c = files[name]
         for v in varliklar:
             c = re.sub(r'((?:href|src)="(?:\.\./)*' + re.escape(v) + r')"', lambda m: m.group(1) + "?v=" + surum(v) + '"', c)
-        files[name] = giris_kapisi(name, standart_adres(name, c), araclar)
+        files[name] = koyu_mod(name, giris_kapisi(name, standart_adres(name, c), araclar), files)
     for name, content in files.items():
         os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:

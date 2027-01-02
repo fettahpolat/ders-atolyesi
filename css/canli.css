@@ -7,7 +7,11 @@
 .cnl-pil .k{color:#fecaca}
 .cnl.video .cnl-pil{top:14px;bottom:auto} /* alt yazının üstüne gelmesin */
 @keyframes cnl-yan{50%{opacity:.35}}
-.cnl-ort{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(15,27,45,.72)}
+/* Öğretmenin açtığı kura (77): .cnl-ort'un altında kalır; kutu küçük ekrana sığar */
+.cnl .cnl-kura{position:absolute;z-index:0;padding:12px}
+.cnl-kura .kbox{max-height:calc(100vh - 24px);box-sizing:border-box;overflow:auto}
+.cnl-kura .thead{justify-content:center;font-size:18px}
+.cnl-ort{position:absolute;z-index:1;inset:0;display:grid;place-items:center;padding:16px;background:rgba(15,27,45,.72)}
 .cnl-ort[hidden]{display:none}
 .cnl-kart{width:min(520px,100%);box-sizing:border-box;background:#fff;border-radius:18px;padding:30px 28px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35)}
 .cnl-kart h2{margin:10px 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.2;overflow-wrap:anywhere}
@@ -29,7 +33,7 @@
 .cnl-pan p{margin:10px 0;color:var(--ink2);line-height:1.45}
 .cnl-pan .cnl-hata{color:#991b1b;font-weight:600}
 .cnl-pan .cnl-uy{padding:10px 12px;border-radius:10px;background:#fffbeb;color:#78350f}
-.cnl-uy .btn{margin-top:8px}
+.cnl-uy .btn,.cnl-kr .btn{margin-top:8px}.cnl-kr .btn{display:flex;width:fit-content;max-width:100%;min-height:44px;white-space:normal;text-align:left}
 .cnl-sb{display:grid;gap:8px;margin:12px 0}
 .cnl-sb label{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border:1px solid var(--line2);border-radius:10px;cursor:pointer}
 .cnl-sb label:has(:checked){border-color:#15803d;background:#f0fdf4}

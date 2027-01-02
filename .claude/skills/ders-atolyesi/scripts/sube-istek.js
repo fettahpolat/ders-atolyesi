@@ -34,7 +34,7 @@ module.exports = async ({ ogt, baskan, ogr, baskanAd, git, olmali, foto, tas, ek
 
   await git(ogt, DP); await gordu(ogt, /Deneme 3 · Çarşamba/, 'onaylanan şube öğretmende');
   olmali(!(await ogt.$$eval('.dp-sk', l => l.map(x => x.innerText).join('|'))).includes('Deneme 1'), 'şube isteği: silinen şube kartlardan çıktı');
-  await gordu(ogt, /Neden: O gün salon dolu/, 'öğretmen red nedenini görüyor'); await yok(ogt, new RegExp(baskanAd), 'kararı verenin adı öğretmene görünmüyor');
+  await gordu(ogt, /Neden: O gün salon dolu/, 'öğretmen red nedenini görüyor'); olmali(!(await ogt.textContent('#dp-istek')).includes(baskanAd), 'şube isteği: kararı verenin adı öğretmene görünmüyor');
   await foto(ogt, 'sube-ogretmen-sonuc' + ek);
   if (ogr) { // düzenek jetonu her açılışta geri koyduğu için sayfa giriş ekranına dönüp durur; adı hiç görünmemeli
     let ad = false; await git(ogr, 'portfolyo.html').catch(() => {});

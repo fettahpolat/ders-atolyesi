@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğretmen Scratch · Ders Atölyesi</title>
-<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/scratch.html">
+<link rel="canonical" href="https://atolye.fettahpolat.dev/scratch.html">
 <link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
-<link rel="stylesheet" href="css/site.css?v=0fbdba6b">
+<link rel="stylesheet" href="css/site.css?v=08c12264">
 <style>
 .hesap{max-width:1280px}
 .hkart,.pkart{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:10px;padding:20px 24px;margin:16px 0;box-shadow:0 1px 2px rgba(15,27,45,.04)}
@@ -89,10 +89,6 @@
 .pkatlar button:focus-visible{outline:2px solid #0b4f8c;outline-offset:-2px}
 .picerik{min-width:0}
 .pbolum[hidden],.pkatlar[hidden],.palt[hidden]{display:none}
-.rolsec .rol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
-.rol-kart{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border:2px solid #dbe3ee;border-radius:14px;background:#fff;font:inherit;cursor:pointer}
-.rol-kart:hover{border-color:#0b4f8c;background:#f3f7fc}
-.rol-kart b{font-size:17px;color:#0b4f8c}.rol-kart small{color:#5b6b80}
 /* telefon: ana başlıklar iki sütun, bölümler sarılır; yana kayma yok */
 @media (max-width:820px){.pmenu{flex-direction:column;align-items:stretch;gap:8px;padding:8px}.prol{border-right:0;padding-right:0}
 .prol select{flex:1;min-width:0}
@@ -163,10 +159,9 @@
     <p id="sc-kapi-b" hidden><a class="btn primary" href="giris.html?geri=scratch.html">Öğretmen Girişi Yap</a></p>
   </section>
   <div id="sc-ic" hidden>
-    <section class="pkart">
-      <div class="tw-head">
-        <div><h2 style="margin:0">Scratch · Öğretmen</h2>
-          <p class="note" style="margin:2px 0 0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı); ilk açılış biraz sürebilir. Çalışman kendiliğinden saklanmaz: <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p></div>
+    <section class="sc-ekran" data-ekrana-sigdir>
+      <div class="sc-cubuk">
+        <h2 class="sc-cubuk-ad">Scratch · Öğretmen</h2>
         <div class="ad-duzen">
           <a id="sc-geri" class="btn" href="#" hidden>&larr; Oturuma dön</a>
           <button class="btn" type="button" id="sc-tam">Tam Ekran</button>
@@ -177,7 +172,10 @@
         <div class="tw-fullbar"><b>Scratch · Öğretmen</b><button class="btn" type="button" id="sc-tam2">Tam Ekrandan Çık (ESC)</button></div>
         <iframe id="sc-frame" class="tw-frame blok-frame" title="Scratch blok kodlama atölyesi" allow="fullscreen; microphone; camera"></iframe>
       </div>
-      <p class="note" style="margin-top:8px">Düzenleyici, Scratch Vakfı'nın açık kaynak kodunun değiştirilmiş hâlidir (AGPL-3.0). <a href="lisanslar.html#scratch" target="_blank" rel="noopener">Kaynak kodu ve lisans</a></p>
+    </section>
+    <section class="pkart">
+      <p class="note" style="margin:0">Öğrenci girişi gerekmez; tahtada örnek göstermek ya da kendi projeni hazırlamak için. Scratch'in kendi düzenleyicisi (kedi ve logo çıkarıldı); ilk açılış biraz sürebilir. Buradaki çalışman kendiliğinden saklanmaz: <b>Dosya → Bilgisayarına kaydet</b> ile <code>.sb3</code> olarak indir.</p>
+      <p class="note" style="margin:8px 0 0">Düzenleyici, Scratch Vakfı'nın açık kaynak kodunun değiştirilmiş hâlidir (AGPL-3.0). <a href="lisanslar.html#scratch" target="_blank" rel="noopener">Kaynak kodu ve lisans</a></p>
     </section>
     <section class="pkart">
       <h2 style="margin:0 0 6px">Kendi scratch.mit.edu hesabım</h2>
@@ -193,8 +191,8 @@
 <footer class="foot">
   <span class="fsub">Ders Atölyesi · <a href="lisanslar.html">Lisanslar</a></span>
 </footer>
-<script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=cbb47f8e"></script>
+<script src="js/ayarlar.js?v=6adff9e7"></script>
+<script src="js/site.js?v=07ebe765"></script>
 <script>initTeacherBar();</script>
 <script>initScratchOgretmen();</script>
 </body>

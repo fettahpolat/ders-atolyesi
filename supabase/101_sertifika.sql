@@ -1,4 +1,4 @@
--- 78 · Sertifika teması şubeye kaydedilir, öğrenci sertifikasını öğretmenin temasıyla görür (docs/MIMARI.md 6.71). İki kez çalıştırılabilir, kayıt silmez.
+-- 101 · Sertifika teması şubeye kaydedilir, öğrenci sertifikasını öğretmenin temasıyla görür (docs/MIMARI.md 6.89). İki kez çalıştırılabilir, kayıt silmez.
 --
 -- Fettah'ın isteği (2026-12-27): birden çok tema olsun, öğretmen seçsin; öğrencide de öğretmenin seçtiği tema görünsün.
 --   * Ayar şubenindir; yazan yalnız o şubenin öğretmenidir. Satır yoksa öğrencide hiçbir şey görünmez.

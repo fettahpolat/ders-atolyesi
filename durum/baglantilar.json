@@ -1,17 +1,59 @@
 {
- "zaman": "2026-12-21T10:03:43+00:00",
- "toplam": 22,
+ "zaman": "2026-12-28T10:50:34+00:00",
+ "toplam": 86,
  "sorunlu": 0,
  "hepsi": [
   {
    "url": "https://beinternetawesome.withgoogle.com/tr_all/interland",
    "oturumlar": [
-    "dijital-10"
+    "dijital-10",
+    "dijital-6",
+    "dijital-8"
    ],
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/03bf8029-5a78-4598-afad-a261155ed4b4",
+   "oturumlar": [
+    "dijital-1"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/04aac383-e647-4f80-876c-9f873e023f77",
+   "oturumlar": [
+    "dijital-9"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/06a68233-8ef8-49ea-a0ce-11b6583f1462",
+   "oturumlar": [
+    "dijital-31"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/101ec9eb-e09f-46fb-86a1-b36eb7bff229",
+   "oturumlar": [
+    "tasarim-14"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://create.kahoot.it/creator/16380060-e955-4495-a7a8-1df3036bcdb8",
@@ -21,7 +63,477 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/1ad76826-3b50-4034-9a2a-c9b4ff87c169",
+   "oturumlar": [
+    "tasarim-13"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/1fb54309-39c8-4ec9-86fc-3cd385062746",
+   "oturumlar": [
+    "tasarim-2"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/2004a42a-abc9-4680-9335-7061dd96ea63",
+   "oturumlar": [
+    "tasarim-6"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/270e1827-b6c7-49a2-bd87-9bf47a5dea37",
+   "oturumlar": [
+    "dijital-26"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/28c874ba-b942-4477-bbe6-968f8242cff8",
+   "oturumlar": [
+    "tasarim-19"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/2a0a4ed6-9b50-41bb-9428-96ec9975388e",
+   "oturumlar": [
+    "tasarim-32"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/30853924-f542-4b38-bcfb-e6ea3102622b",
+   "oturumlar": [
+    "dijital-25"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/338d6b19-7292-47b4-a86a-9b094edb4b04",
+   "oturumlar": [
+    "dijital-8"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/379507dd-5bdf-44c0-8591-3a4685bd7e60",
+   "oturumlar": [
+    "tasarim-1"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/3bbe0342-ba17-4f98-ace9-077e9a356c19",
+   "oturumlar": [
+    "dijital-22"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/3f3a1b49-47b5-430d-8710-e8dfe4759b7f",
+   "oturumlar": [
+    "dijital-7"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/418a112e-5a12-4c26-80e6-4ee0673eafeb",
+   "oturumlar": [
+    "dijital-30"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/4b7fd445-5463-4197-ad7c-4f55434cabf4",
+   "oturumlar": [
+    "tasarim-17"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/4c95a7b1-afa0-4be2-8c30-1179eee068dc",
+   "oturumlar": [
+    "tasarim-3"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/5d9385c6-156d-4565-9333-961bc682875c",
+   "oturumlar": [
+    "dijital-5"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/5efa2a65-02d0-42da-a52c-88e8bf49b291",
+   "oturumlar": [
+    "tasarim-30"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/63277829-1855-4d6e-9ae3-7b16aa300c59",
+   "oturumlar": [
+    "tasarim-28"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/65ddd0ee-b5bd-42a7-9a83-205028c027f6",
+   "oturumlar": [
+    "dijital-2"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/66421606-41c4-479c-ae94-0171fa7cf7f9",
+   "oturumlar": [
+    "tasarim-18"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/66d9289e-f219-44f7-ae37-25851bc8f3bd",
+   "oturumlar": [
+    "tasarim-7"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/6a0c26da-e54f-4294-b793-813f5900c2c7",
+   "oturumlar": [
+    "tasarim-10"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/6df9ca75-743d-4bd0-b7ce-271db97a0e7e",
+   "oturumlar": [
+    "tasarim-29"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/6e12788f-4d02-44ab-b206-6b165e87e656",
+   "oturumlar": [
+    "dijital-20"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/6e93daf1-47ff-4c24-aebe-321e0c740ce2",
+   "oturumlar": [
+    "tasarim-4"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/80c167d1-a7c2-4986-825b-b8961e6aeaac",
+   "oturumlar": [
+    "tasarim-15"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/80d59f1e-7aad-4c0f-97fc-8aab12ba6f89",
+   "oturumlar": [
+    "tasarim-16"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/869b18a8-a01a-4a40-bcf7-e13749bc0b20",
+   "oturumlar": [
+    "dijital-33"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/87dee83e-2a49-4b5a-ad38-d5a60365c114",
+   "oturumlar": [
+    "tasarim-22"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/88c4a5d2-0be9-40d3-9d72-587706e092b6",
+   "oturumlar": [
+    "tasarim-31"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/893e1303-bd8b-4bdc-a629-0f06326077a6",
+   "oturumlar": [
+    "dijital-19"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/8aad5260-db04-44ea-b190-8e7293180646",
+   "oturumlar": [
+    "dijital-29"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/92b34573-4a6f-4453-a30e-68a3d7f5ed21",
+   "oturumlar": [
+    "dijital-10"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/9cba1242-b327-412e-88f4-8a727a6abee2",
+   "oturumlar": [
+    "tasarim-9"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/a0e433e1-8bfa-4976-849d-da2280065177",
+   "oturumlar": [
+    "dijital-17"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/a21c7af0-d1ba-4f6a-91f9-4998ff47195d",
+   "oturumlar": [
+    "tasarim-34"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/a45759e7-3025-4d29-a63e-874522e8b00d",
+   "oturumlar": [
+    "dijital-3"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/a97e1f8b-a387-46ed-b34e-7cb3ddaa9bfd",
+   "oturumlar": [
+    "dijital-23"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/aee5ce74-c3fd-4d86-adda-fcbcca34ba0d",
+   "oturumlar": [
+    "dijital-16"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/b52d5b89-41c4-423b-b501-462fdef2b2dc",
+   "oturumlar": [
+    "dijital-18"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/b58c289e-e44f-4627-9316-74d52a8f1787",
+   "oturumlar": [
+    "dijital-34"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/b5b142c3-6b6a-4d52-89e7-827b5081abb4",
+   "oturumlar": [
+    "tasarim-24"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/b92b18ba-904f-4e4f-948b-8383d0ef4548",
+   "oturumlar": [
+    "tasarim-5"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/ba4868f7-e82b-4181-884d-7d09f4b91375",
+   "oturumlar": [
+    "tasarim-25"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/bc9e1ab8-5bc3-4c7f-9e8a-09bd4bb6ca6f",
+   "oturumlar": [
+    "tasarim-8"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/be2bbc24-eafb-49f9-b7b9-83457f8fb4f5",
+   "oturumlar": [
+    "dijital-21"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/c8cc61b8-c56e-43ff-8d81-eca703a736bc",
+   "oturumlar": [
+    "dijital-4"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/cc234573-e6aa-4251-b5a7-0cca9403b854",
+   "oturumlar": [
+    "dijital-13"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://create.kahoot.it/creator/ce14950e-aa4d-46d3-a866-72eeec62ac7e",
@@ -31,7 +543,67 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/d1dc4988-9fe2-4880-8bdb-58b9285cc036",
+   "oturumlar": [
+    "dijital-28"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/e05868b2-d2c8-4085-b91b-5aa06720cc47",
+   "oturumlar": [
+    "dijital-15"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/e08ffed5-f3d7-41b0-8c11-7843108804ab",
+   "oturumlar": [
+    "dijital-24"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/e19c02a9-3644-4b2d-bf60-fda7a6e745ca",
+   "oturumlar": [
+    "tasarim-27"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/e7fddf74-030f-4cd7-9b56-3731dcc7a959",
+   "oturumlar": [
+    "tasarim-23"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/e8d75475-5f51-48ed-b0b6-8df98c703a66",
+   "oturumlar": [
+    "dijital-6"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://create.kahoot.it/creator/e9d2cbc4-7815-4319-a4d6-3fac2febc7bb",
@@ -41,7 +613,17 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/e9f1af05-2cd3-4b53-a474-4740f73d0ffe",
+   "oturumlar": [
+    "tasarim-33"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://create.kahoot.it/creator/f55eff43-c82a-4474-9348-8e44673ad980",
@@ -51,7 +633,67 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/f6ad4bcf-9464-44a2-97d7-b6cdf848c9f2",
+   "oturumlar": [
+    "dijital-14"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/f80c5b5a-6007-4362-bada-9257394cf605",
+   "oturumlar": [
+    "dijital-27"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/f8b6ed47-e2cc-4757-8777-15ba5ca7d8aa",
+   "oturumlar": [
+    "tasarim-26"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/f987c8e9-0d03-4143-89fe-7eba9ea1171e",
+   "oturumlar": [
+    "tasarim-20"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/fb943757-4757-4f4d-838f-972f62909457",
+   "oturumlar": [
+    "tasarim-21"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
+  },
+  {
+   "url": "https://create.kahoot.it/creator/fe8f43a0-c5e9-4d94-8db7-a775325976e6",
+   "oturumlar": [
+    "dijital-32"
+   ],
+   "durum": "ok",
+   "kod": 200,
+   "hata": null,
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/view4018555",
@@ -61,7 +703,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/view4268411",
@@ -71,7 +713,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/watch?v=p0zx9j16j18",
@@ -81,7 +723,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/watch?v=p4xaa608a16",
@@ -91,7 +733,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/watch?v=pj9wtx29n17",
@@ -101,7 +743,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/watch?v=pm3vrsu9n17",
@@ -111,7 +753,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/watch?v=pqfkx04nt17",
@@ -121,7 +763,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/watch?v=pqz5yjfun19",
@@ -132,7 +774,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/watch?v=prnoeqokt17",
@@ -142,7 +784,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/watch?v=ptvvzsow517",
@@ -152,7 +794,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://learningapps.org/watch?v=pw8g0eeck19",
@@ -162,7 +804,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://makecode.microbit.org/",
@@ -172,7 +814,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://scratch.mit.edu/projects/editor/",
@@ -192,7 +834,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://studio.code.org/courses",
@@ -202,17 +844,18 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://studio.code.org/s/oceans",
    "oturumlar": [
-    "dijital-11"
+    "dijital-11",
+    "dijital-18"
    ],
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://www.tinkercad.com",
@@ -246,7 +889,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   },
   {
    "url": "https://www.tinkercad.com/",
@@ -269,7 +912,7 @@
    "durum": "ok",
    "kod": 200,
    "hata": null,
-   "son_basarili": "2026-12-21T10:03:43+00:00"
+   "son_basarili": "2026-12-28T10:50:34+00:00"
   }
  ]
 }

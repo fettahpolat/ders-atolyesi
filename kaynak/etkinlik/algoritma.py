@@ -11,7 +11,7 @@ class S:
         s.kod, s.o, s.ad, s.ipucu = kod, oturum, ad, ipucu
         s.sayfa = sayfa if isinstance(sayfa, list) else [sayfa]
         s.K, s.Y, s.T, s.M, s.P, s.L, s.R, s.E = [], [], [], [], [], [], [], []
-        s.ki, s.yi, s.pi, s.ozel, s.cok = {}, {}, {}, None, 0
+        s.ki, s.yi, s.pi, s.ozel, s.cok, s.an = {}, {}, {}, None, 0, None
         s.boy, s.kay = [], []
         t = 0
         for i, p in enumerate(s.sayfa):  # sayfanın altındaki boşluk kırpılır
@@ -28,7 +28,7 @@ class S:
     def yazi(s, a, n=0):
         x, y, w, h = O[str(s.sayfa[n])]['k'][a] if isinstance(a, int) else a
         t = [q for q in O[str(s.sayfa[n])]['w'] if x - 1 <= q[0] + q[2] / 2 <= x + w + 1 and y - 1 <= q[1] + q[3] / 2 <= y + h + 1]
-        return ' '.join(q[4] for q in t)
+        return ' '.join(q[4] for q in t).replace('OOMUZ', 'OMUZ').replace('ETRAFINDADÖN', 'ETRAFINDA DÖN')  # baskı hatası, resimde duzelt.py düzeltir
     def k(s, *a, n=0, tip='', ad=None, sek=None):
         for i in a:
             s.ki[i] = len(s.K); s.K.append(s.r(i, n) + [ad or s.yazi(i, n), tip, sek or ''])
@@ -161,20 +161,71 @@ a = S('12-1', 12, 'Soru Sor ve Çöz: Akış Şemaları', [23, 24], 'Eksik adım
 a.bas3(3).ts((14, 17)).ts((3, 7), n=1)
 a = S('13-1', 13, 'Kod Sıkıştırma ve Döngüler', 25, 'Uzun ok dizisinin kısa hâlini bul, kes ve yanına yapıştır.')
 a.bas3(3).k(*R(25, 30)).ys((13, 15, 17, 19, 21), [[25], [26], [27], [28], [29]])
+a.an = [  # anında kontrol (6.88): yer sırasıyla [yanlışta ipucu, doğruda açıklama]; liste yazılırsa y0, y1… olur
+    ["Hep aynı ok yazılmış. Kaç tane olduğunu say, o sayıyla başlayan karta bak.", "Doğru! Yukarı oku 4 kez tekrar ediyor."],
+    ["Okun yönüne ve sayısına yeniden bak.", "Doğru! Aşağı oku 6 kez tekrar ediyor."],
+    ["Burada iki ok birlikte tekrar ediyor. Önce o parçayı bul, sonra kaç kez geldiğini say.", "Doğru! İki oklu parça 3 kez geliyor."],
+    ["Yine iki oklu bir parça var. İlk iki oka bak, sonra aynı ikili kaç kez geliyor, say.", "Doğru! İki oklu parça 4 kez geliyor."],
+    ["Bu kez parça üç oktan oluşuyor. İlk üç oku daire içine al, sonra say.", "Doğru! Üç oklu parça 3 kez geliyor."],
+]
 a = S('14-1', 14, 'Algoritmik Dans Koreografisi', 26, 'Mavi döngü kartlarını ve mor hareket kartlarını yapıştır, dansını kodla.')
 d, h = [35, 37, 39, 41, 42, 44, 46, 48], [50, 52, 54, 56, 57, 59, 61, 63]
-a.bas(('u2', 'u3'), diger=('u1',)).k(*d, *h).ys((18, 28), [d, d]).ys((19, 20, 29), [h, h, h]).ts(('u4', 'u5'))
+a.bas(('u2', 'u3'), diger=('u1',)).k(*d, *h).ys((18, 28), [d, d]).ys((19, 20, 29), [h, h, h]).ts(('u4', 'u5')).t((500.6, 53.4, 12.5, 11), tur='yil')
+a.ozel = 'dans'  # toplam, seçilen döngü kartına göre hesaplanır
+HR = "Buraya mor hareket kartı gelir: alkış, zıpla, dön gibi."
+a.an = {
+    'y0': ["Buraya mavi döngü kartı gelir. Dansın bu bölümü kaç kez dönecek?", "1. döngün hazır. Şimdi ayracın içine iki hareket seç."],
+    'y1': ["Buraya da mavi döngü kartı gelir. 3. hareketi kaç kez yapacaksın?", "2. döngün hazır. Yanına bir hareket seç."],
+    'y2': [HR, "1. hareket hazır."], 'y3': [HR, "2. hareket hazır. Toplam hareketi de hesapla."], 'y4': [HR, "3. hareket hazır. Toplamını yanına yaz."],
+    't4': ["Her turda 2 hareket var. Döngü kartındaki sayıyı 2 ile çarp.", "Doğru! Döngü sayısı x 2 hareket."],
+    't5': ["Bu bölümde tek hareket var. Döngü kartındaki sayıya bak.", "Doğru! Tek hareket, döngü sayısı kadar yapılır."],
+}
 a = S('14-2', 14, 'Şarkı Sözü Kodlama', 27, 'Tekrar eden sözlerin döngü bloğunu kes ve 3. adıma yapıştır.')
 a.bas3(3).k(38, 39, 40, 41).ys((30, 31), [[38], [39]])
+a.an = [
+    ["Koyunlu kısma dön. Art arda gelen aynı satırı bul, kaç tane olduğunu say.", "Doğru! Koyunun sesi 2 kez tekrar ediyor."],
+    ["Kedili kısma dön. Sarı işaretli satırları tek tek say.", "Doğru! Kedinin sesi 4 kez tekrar ediyor."],
+]
 a = S('15-1', 15, 'Süper Robot Izgara Boyama', 28, 'Kod kartlarını yapıştır, robotun boyadığı kareleri boya.')
-a.bas(('u3', 'u4'), diger=('u1', 'u2')).k(*R(36, 41)).ys((9, 19, 24, 25, 32), [[36], [37], [38], [39], [40]]).p((11, 13, 15, 16, 20, 21, 27, 29, 31)).t('c1', '9')
+a.bas(('u3', 'u4'), diger=('u1', 'u2')).k(*R(36, 41)).ys((9, 19, 24, 25, 32), [[36], [37], [38], [39], [40]]).p((11, 13, 15, 16, 20, 21, 27, 29, 31)).t('c1', '9').t((502.7, 71.1, 12.5, 11), tur='yil')
+a.ozel = 'robi'  # dokuz kare de boyanınca doğru
+a.an = {
+    'y0': ["En dıştaki döngü satırları sayar. Üstünde SATIR yazan döngü kartını ara.", "Doğru! Dış döngü 3 satır için döner."],
+    'y1': ["İçteki döngü bir satırdaki kareleri sayar. KARE yazan döngü kartını ara.", "Doğru! İç döngü her satırda 3 kare için döner."],
+    'y2': ["Robot bulunduğu karede önce ne yapar?", "Doğru! Önce kareyi boyar."],
+    'y3': ["Kare boyandı. Sıradaki kareye nasıl geçer?", "Doğru! Sonra sağa bir adım atar."],
+    'y4': ["Satır bitti. Yeni satırın başına gitmek için hangi kart gerekir?", "Doğru! Alt satıra iner, en sola döner."],
+    't5': ["3 satır var, her satırda 3 kare. Boyadığın kareleri say.", "Doğru! 3 x 3 = 9 kare."],
+    'p': ["Robot hiçbir kareyi atlamaz. Boş kalanı da boya.", "Doğru! Bütün kareler boyandı."],
+}
 a = S('15-2', 15, 'Matris Desenleri ve İç İçe Döngüler', 29, 'Kodu satır satır izle, oluşan deseni kes ve altına yapıştır.')
 a.bas3(3).k(*R(24, 28)).ys((12, 13, 21, 20), [[24], [25], [26], [27]])
+a.an = [
+    ["1. satırı dene: 1 + 1 = 2 çift, siyah. 1 + 2 = 3 tek, beyaz. Hangi desen siyah, beyaz diye gidiyor?", "Doğru! Siyah ve beyaz sırayla geliyor: satranç tahtası."],
+    ["1. satırda 1. ve 4. kare siyah olur. 2. satırda hangileri siyah, onu da bul.", "Doğru! İki köşegen birleşince X oluyor."],
+    ["Kural: ilk ve son satır, ilk ve son sütun siyah. Orta kareler nasıl kalır?", "Doğru! Kenarlar siyah, ortası beyaz: çerçeve."],
+    ["Kural yalnız sütuna bakıyor. 2. ve 4. sütun yukarıdan aşağıya siyah olmalı.", "Doğru! 2. ve 4. sütun siyah: dikey çizgiler."],
+]
 a = S('16-1', 16, 'Kendi Masaüstü Oyununu Kodla', 30, 'Kartları akış şemasına yapıştır. Oyun yolunu boş yere çizebilirsin.')
-a.bas(('u4', 'u5'), diger=('u1', 'u2', 'u3')).k(19, 21, 22, 24, 26, 28).ys((12, 13, 14, 15, 16), [[19], [21], [22, 26], [24], [28]])
+a.bas(('u4', 'u5'), diger=('u1', 'u2', 'u3')).k(19, 21, 22, 24, 26, 28).ys((12, 13, 14, 15, 16), [[19], [21], [22, 26], [24], [28]]).t((515.9, 58.7, 12.5, 11), tur='yil')
+a.an = [
+    ["Akış şemasının ilk kutusu oyunu başlatır.", "Doğru! Her akış “Başla” ile açılır."],
+    ["Oyun başladı. Piyonun ilerlemesi için önce ne yaparsın?", "Doğru! Zar atılır, piyon ilerler."],
+    ["Buraya koşul gelir. EĞER ile başlayan bir kart seç.", "Doğru! Bu bir koşul: yalnız o kareye gelince çalışır."],
+    ["Buraya döngü gelir. “Tekrar et” yazan kartı ara.", "Doğru! Bu bir döngü: aynı iş 3 kez yapılır."],
+    ["Son kutu oyunu bitirir.", "Doğru! Bitişe gelen oyunu kazanır."],
+]
 a = S('16-2', 16, 'Akış Diyagramı ile Hayvanlar Tangramı', 31, 'Parçaları kes, sağdaki alana taşı. Seçili parçayı döndür ve büyüt.')
 a.bas3(3)
 for q, ad, p in ((29, 'Gövde (kare)', ''), (30, 'Kafa (büyük üçgen)', '50% 0,100% 100%,0 100%'), (31, 'Sol kulak (küçük üçgen)', '50% 0,100% 100%,0 100%'), (32, 'Sağ kulak (küçük üçgen)', '50% 0,100% 100%,0 100%'), (33, 'Kuyruk (paralelkenar)', '24% 0,100% 0,76% 100%,0 100%')): a.k(q, tip='s', ad=ad, sek=p)
+a.ozel = 'kedi'  # parçaların gövdeye göre yeri (js/etkinlik.js kedi)
+a.an = {
+    'k0': ["Kareyi sağdaki yapıştırma alanına düz koy.", "Gövde yerinde. Şimdi kafayı üstüne koy."],
+    'k1': ["Kafa, gövdenin tam üstüne gelir. Tabanı karenin üst kenarına değsin.", "Kafa yerinde. Sırada kulaklar var."],
+    'k2': ["Kulak, kafanın üst köşesine gelir: biri solda, biri sağda.", "Kulak yerinde."],
+    'k3': ["Kulak, kafanın üst köşesine gelir: biri solda, biri sağda.", "Kulak yerinde."],
+    'k4': ["Kuyruk gövdenin yanına gelir. Döndür düğmesiyle eğ.", "Kuyruk yerinde."],
+}
 # ---- II. dönem
 a = S('17-1', 17, 'Canlı Değişken Kutuları', 32, 'Değer kartlarını kutulara yapıştır, 4. komuttan sonraki değerleri yaz.')
 a.bas(('u3', 'u4'), diger=('u1', 'u2')).k(46, 47, 49, 51, 53, 54).ys((12, 13, 14), [[46], [49], [53]]).ts(('u5', 'u6', 'u7'), ('15', 'Ayşe', '2'))

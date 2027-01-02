@@ -4,13 +4,13 @@
    - Öğrenci (da_ogr_token): ogr_konu_kaynaklari. Başka şubenin öğretmeninin kaynağı gelmez (kuralı veritabanı uygular).
    - Öğrenci görünümündeki personel (6.13): ogt_ogrenci_konu_kaynaklari, kendi oturumuyla.
    - Girişsiz ziyaretçi ve normal öğretmen: kutu gizli kalır, hiçbir istek atılmaz.
-   Yüklenen resim/video özeldir: "mufredat-dosya" sunucu işlevi kuralı denetleyip 1 saatlik imzalı bağlantı verir. */
+   Yüklenen dosya özeldir: kurye (6.73; kapalıysa "mufredat-dosya" sunucu işlevi) kuralı denetleyip süreli bağlantı verir. */
 function daKonuKaynak() {
   var el = document.getElementById('konu-kaynak');
   if (!el || el.dataset.kuruldu) return;
   el.dataset.kuruldu = '1';
   var kod = el.dataset.konu || '';
-  var TUR = { youtube: 'YouTube', video: 'Video', resim: 'Resim', site: 'Site', uygulama: 'Uygulama' };
+  var TUR = { youtube: 'YouTube', video: 'Video', resim: 'Resim', site: 'Site', uygulama: 'Uygulama', dosya: 'Dosya' };
   var yuklendi = false;
 
   function h(s) {
@@ -28,7 +28,7 @@ function daKonuKaynak() {
       var tur = '<span class="kk-tur">' + h(TUR[k.tur] || k.tur) + '</span>';
       if (k.dosya) {
         s += '<li class="kk-dosya">' + tur + '<div class="kk-govde"><b>' + h(k.baslik) + '</b>' +
-          '<div class="kk-medya" data-kaynak="' + h(k.id) + '" data-tur="' + (k.tur === 'resim' ? 'resim' : 'video') + '">' +
+          '<div class="kk-medya" data-kaynak="' + h(k.id) + '" data-tur="' + (k.tur === 'resim' || k.tur === 'dosya' ? k.tur : 'video') + '">' +
           '<span class="note">Yükleniyor…</span></div></div></li>';
       } else if (k.url && /^https?:\/\//i.test(k.url)) {
         s += '<li>' + tur + '<a href="' + h(k.url) + '" target="_blank" rel="noopener noreferrer">' + h(k.baslik) + '</a></li>';
@@ -44,16 +44,13 @@ function daKonuKaynak() {
   }
 
   function dosyaGetir(sb, m, kim) {
-    var govde = kim.token ? { token: kim.token, kaynak: m.dataset.kaynak } : { ogrenci: kim.ogrenci, kaynak: m.dataset.kaynak };
-    sb.functions.invoke('mufredat-dosya', { body: govde }).then(function (r) {
-      var url = r && r.data && r.data.url;
-      if (r.error || !url || !/^https:\/\//i.test(url)) { m.innerHTML = '<span class="note">Dosya şu an açılamıyor.</span>'; return; }
-      if (m.dataset.tur === 'resim') {
-        m.innerHTML = '<img src="' + h(url) + '" alt="" loading="lazy">';
-      } else {
-        m.innerHTML = '<video src="' + h(url) + '" controls preload="metadata" playsinline></video>';
-      }
-    }, function () { m.innerHTML = '<span class="note">Dosya şu an açılamıyor.</span>'; });
+    daDosya().then(function (d) { return d.kaynak(sb, m.dataset.kaynak, kim); }).then(function (r) {
+      var url = h(r.adres);
+      if (!/^https?:\/\//i.test(r.adres)) throw new Error();
+      if (m.dataset.tur === 'resim') m.innerHTML = '<img src="' + url + '" alt="" loading="lazy">';
+      else if (m.dataset.tur === 'dosya') m.innerHTML = '<a class="btn" href="' + url + '" target="_blank" rel="noopener">Dosyayı aç' + (r.boyut ? ' (' + (r.boyut >= 1048576 ? Math.round(r.boyut / 104857.6) / 10 + ' MB' : Math.ceil(r.boyut / 1024) + ' KB').replace('.', ',') + ')' : '') + '</a>';
+      else m.innerHTML = '<video src="' + url + '" controls preload="metadata" playsinline></video>';
+    }).catch(function () { m.innerHTML = '<span class="note">Dosya şu an açılamıyor.</span>'; });
   }
 
   function yukle() {

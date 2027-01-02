@@ -1205,7 +1205,10 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
                     if g.get("kind") == "kukla":
                         break
             if first_blk:
-                blocks = first_blk
+                # Aynı betik kart kart büyüyorsa (6.9.2) özet onun son hâlidir
+                ad0 = next(t for g in sprite_guides for t, b in g.get("scripts") or [] if b is first_blk)
+                first_blk = [b for g in sprite_guides for t, b in g.get("scripts") or [] if t == ad0][-1]
+                blocks = [b[:3] for b in first_blk]
 
         slides = [{
             "kind": "acilis",
@@ -1236,6 +1239,10 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
             [f"{g['adim']} ({g['hedef']})" for g in sprite_guides]
             if orn else [f"{t}: {d}" for t, d, _ in w["steps"]]
         )
+        # Akışını kendi veren oturum (guide'larda "asama", MIMARI 6.9.2): tahtada kart adları değil adım adları yazar
+        akis = [g["asama"]["baslik"] for g in sprite_guides or [] if orn and g.get("asama")]
+        if akis:
+            gorev_adimlari = akis
         slides.append({
             "kind": "gorev",
             "no": 1,
@@ -1246,7 +1253,7 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
         })
         slides.append({
             "kind": "kontrol",
-            "items": ([g["adim"] for g in sprite_guides[:5]] if orn else [t for t, _, _ in w["steps"]]) + ["Çalışmamı test edip portfolyoma kaydettim."],
+            "items": ((akis[:6] or [g["adim"] for g in sprite_guides[:5]]) if orn else [t for t, _, _ in w["steps"]]) + ["Çalışmamı test edip portfolyoma kaydettim."],
             "extra": w["challenge"],
         })
         slides.append({
@@ -1286,6 +1293,7 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
             "spiral": SPIRAL_MAP.get(no),
             "sb3_file": sb3_file,
             "assets": assets,
+            **({"amac": orn["amac"], "assets_not": orn["assets_not"], "ornek_notu": orn["ornek_notu"]} if akis else {}),
             "game_scenario": game_scenario,
             "sprite_guides": sprite_guides,
             "blocks": blocks,
@@ -1300,7 +1308,20 @@ def register_robotik(COURSES, SESSIONS, STUDENT):
         }
 
         st_steps = []
-        if orn:
+        if akis:
+            am, sc = orn["amac"], game_scenario
+            st_steps += [
+                {"t": "Bu projeyi neden yapıyoruz?", "d": am["neden"], "stuck": "", "svg": "",
+                 "akis": {"yap": [f"{k}. {v}" for k, v in am["kazan"]], "nedenler": [("Bitince elinde ne olacak?", am["sonuc"])]}},
+                {"t": "Oyunun kuralları", "d": sc["hikaye"], "stuck": "", "svg": "",
+                 "akis": {"tablo": (["Kural", "Nasıl?"], [["Kontrol", sc["kontroller"]], ["Kazanma", sc["kazanma"]], ["Kaybetme", sc["kaybetme"]]]
+                                    + [["Parçalar", " · ".join(am["parcalar"])]])}},
+            ]
+            ad = ""
+            for g in sprite_guides:
+                ad = g["asama"]["baslik"] if g.get("asama") else ad
+                st_steps.append({"t": g["adim"], "d": g["aciklama"], "stuck": "", "svg": "", "asama": ad, "akis": g})
+        elif orn:
             sc = game_scenario
             st_steps.append({
                 "t": f"Oyunun Senaryosu: {sc['ad']}",

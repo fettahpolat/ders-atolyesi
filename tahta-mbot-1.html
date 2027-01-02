@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahta · Oturum 1 · Ders Atölyesi</title>
-<link rel="canonical" href="https://fettahpolat.dev/ders-atolyesi/tahta-mbot-1.html">
+<link rel="canonical" href="https://atolye.fettahpolat.dev/tahta-mbot-1.html">
 <link rel="icon" type="image/svg+xml" href="assets/logo/ders-atolyesi-karo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/ders-atolyesi-32.png">
 <link rel="apple-touch-icon" href="assets/logo/ders-atolyesi-180.png">
-<link rel="stylesheet" href="css/site.css?v=0fbdba6b">
+<link rel="stylesheet" href="css/site.css?v=08c12264">
 <link rel="stylesheet" href="css/robot.css?v=bbe38961">
 <script>(function(){if(window.DA_YEREL)return;try{for(var i=0;i<localStorage.length;i++)if(/^(da_ogr_token|sb-.*-auth-token)$/.test(localStorage.key(i)))return}catch(e){}document.documentElement.classList.add('giris-bekle')})()</script>
 </head>
@@ -37,7 +37,7 @@
     <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="Giriş, karar, çıkış"><g class="p"><g transform="translate(32.3 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 6 50 Q 50 6 94 50 Q 50 94 6 50 z" fill="none"/><circle cx="50" cy="50" r="14" fill="#0e7490"/></g><text x="78" y="150" text-anchor="middle" font-size="19" fill="#111">sensör</text><text x="78" y="173" text-anchor="middle" font-size="19" fill="#111">algılar</text><path d="M 144 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 158 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(189.0 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="26" width="48" height="48" rx="4" fill="#cffafe"/><path d="M 38 26 v -14 M 50 26 v -14 M 62 26 v -14 M 38 74 v 14 M 50 74 v 14 M 62 74 v 14 M 26 38 h -14 M 26 50 h -14 M 26 62 h -14 M 74 38 h 14 M 74 50 h 14 M 74 62 h 14" fill="none"/></g><text x="235" y="150" text-anchor="middle" font-size="19" fill="#111">kart karar</text><text x="235" y="173" text-anchor="middle" font-size="19" fill="#111">verir</text><path d="M 300 72 h 15" stroke="#0e7490" stroke-width="6"/><path d="M 314 63 l 13 9 l -13 9 z" fill="#0e7490"/></g><g class="p"><g transform="translate(345.7 26.0) scale(0.920)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="30" width="64" height="54" rx="8" fill="none"/><path d="M 50 30 v -14 M 36 70 h 28" fill="none"/><circle cx="50" cy="12" r="5" fill="#111"/><circle cx="36" cy="50" r="6" fill="#0e7490"/><circle cx="64" cy="50" r="6" fill="#0e7490"/></g><text x="392" y="150" text-anchor="middle" font-size="19" fill="#111">motor ve ışık</text><text x="392" y="173" text-anchor="middle" font-size="19" fill="#111">yapar</text></g></svg></div>
     <ul class="ex"><li>Giriş: uzaklık sensörü, çizgi sensörü, ışık sensörü, düğme.</li><li>Çıkış: motorlar, ışıklar, hoparlör (mBot2'de bir de ekran).</li></ul>
   </div>
-  <p class="hand"><b>Parmak kaldır:</b> Uzaklık sensörü giriş mi, çıkış mı?</p>
+  <p class="hand"><b>Kura sorusu:</b> Uzaklık sensörü giriş mi, çıkış mı?</p>
 </div></section><section class="slide" data-i="2"><div class="sl sl-kavram">
   <span class="kno">Kavram 2</span>
   <h2>İki robot, iki ayrı kart</h2>
@@ -46,7 +46,7 @@
     <div class="art"><svg viewBox="0 0 470 220" role="img" aria-label="mBot ve mBot2"><g class="p"><g transform="translate(63.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="8" width="48" height="84" rx="5" fill="none"/><path d="M 36 24 h 28 M 36 36 h 28" fill="none"/><circle cx="50" cy="70" r="7" fill="#cffafe"/></g><text x="118" y="166" text-anchor="middle" font-size="19" fill="#111">mBot: mCore</text></g><g class="p"><g transform="translate(298.5 26.0) scale(1.080)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="6" width="44" height="88" rx="8" fill="none"/><path d="M 28 20 h 44 M 28 76 h 44 M 48 85 h 4" fill="none"/></g><text x="352" y="166" text-anchor="middle" font-size="19" fill="#111">mBot2: CyberPi,</text><text x="352" y="189" text-anchor="middle" font-size="19" fill="#111">ekranlı</text></g></svg></div>
     <ul class="ex"><li>mBot'ta 2 ışık ve 2 çizgi gözü, mBot2'de 5 ışık ve 4 çizgi gözü bulunur.</li><li>Kartlar farklı olduğu için birinin kodu ötekinde çalışmaz.</li></ul>
   </div>
-  <p class="hand"><b>Parmak kaldır:</b> Elindeki robotun ekranı var mı? Öyleyse hangi robot?</p>
+  <p class="hand"><b>Kura sorusu:</b> Elindeki robotun ekranı var mı? Öyleyse hangi robot?</p>
 </div></section><section class="slide" data-i="3"><div class="sl sl-gorev">
   <span class="kno">Görev 1</span>
   <h2>Sırayla yapalım</h2>
@@ -162,8 +162,8 @@ while True:
   </button>
   <div class="prog"><span id="pbar"></span></div>
 </div>
-<script src="js/ayarlar.js?v=f1f9c1b8"></script>
-<script src="js/site.js?v=cbb47f8e"></script>
+<script src="js/ayarlar.js?v=6adff9e7"></script>
+<script src="js/site.js?v=07ebe765"></script>
 <script>initTeacherBar();</script>
 <script>initBoard();initLinks();</script><script src="js/robot.js?v=7716e418"></script>
 </body>

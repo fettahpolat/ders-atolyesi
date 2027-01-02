@@ -33,3 +33,8 @@
 @media (prefers-reduced-motion:reduce){.kart-elde .et-y{animation:none;box-shadow:0 0 0 2px rgba(37,99,235,.6) inset}.et-piyon{transition:none}}
 @media print{@page{size:A4;margin:10mm}body.et-acik header,body.et-acik footer,body.et-acik .crumbs,.et-ust,.et-arac,.et-durum,.et-sonuc,.et-not,.et-secim,#et-isaret,.et-piyon,.hesap .pkart{display:none!important}body.et-acik,.et-masa{background:#fff!important;overflow:visible!important;margin:0!important;padding:0!important}.et-kagit{box-shadow:none;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.et-t{background:none!important}.et-k,.et-kagit *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body.et-acik .top{position:static}.et-arac em{font-style:normal}#et-ogt{display:block;width:100%;box-sizing:border-box;margin:6px 0 10px}
+/* Anında kontrol (6.88) */
+.et-anlik{position:sticky;bottom:8px;z-index:25;box-shadow:0 4px 16px rgba(15,23,42,.18);display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;padding:10px 14px;margin:10px 0}.et-anlik.tam{background:#dcfce7;border-color:#4ade80}.et-anlik.yanlis{background:#fff7ed;border-color:#fdba74}.et-anlik b{font-size:18px;white-space:nowrap}.et-anm{flex:1 1 240px;min-width:0}
+.et-ann{display:flex;gap:5px}.et-ann i{width:16px;height:16px;border-radius:50%;border:2px solid #94a3b8;box-sizing:border-box;background:#fff}.et-ann i.d{background:#16a34a;border-color:#16a34a}.et-ann i.y{background:#dc2626;border-color:#dc2626}
+.etk-liste li{display:flex;flex-direction:column;gap:8px;min-width:0}.etk-liste li>a:first-child{flex:1;height:auto}.etk-liste a.etk-bosyaz{height:auto;text-align:center}
+@media print{.et-anlik{display:none!important}}

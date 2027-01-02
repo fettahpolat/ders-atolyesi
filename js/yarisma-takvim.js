@@ -6,11 +6,16 @@ function initYarismaTakvimi() {
   var DURUM = { acik: 'Başvuru açık', acilacak: 'Yakında açılıyor', kapandi: 'Kayıt bitti', sezon: 'Sezon sürüyor', bekleniyor: 'Duyuru bekleniyor', belirsiz: 'Başvurusu net değil', bitti: 'Bu sezon bitti' };
   var TUR = { son: 'Son başvuru', tes: 'Teslim', bas: 'Açılış', gun: 'Yarışma günü' };
   var KAYNAK = { resmi: 'Düzenleyenin sayfasından', kismen: 'Bir kısmı doğrulandı', ikincil: 'Resmî sayfadan doğrulanamadı' };
+  /* Kurum koşulu (katalogda kk): kurumumuz belediyeye bağlı; yalnız okul ya da Deneyap üzerinden girilen yarışma ilk açılışta gizlidir */
+  var KURUM = { gizle: 'Okullara özel gizli', serbest: 'Yalnız: okul şartı olmayan', belirsiz: 'Yalnız: kuralda yazmayan', okul: 'Yalnız: okullara özel' };
+  var UCRET = { '': 'Hepsi', ucretli: 'Ücretli', bedava: 'Ücretsiz', yok: 'Ücreti bilinmiyor' };
+  function ucret(y) { return y.ucretli ? 'ucretli' : y.bedava ? 'bedava' : 'yok'; }
+  function ucretR(y) { return y.ucretli ? '<span class="rozet yt-ucretli">Ücretli</span>' : y.bedava ? '<span class="rozet">Ücretsiz</span>' : ''; }
   var KIP = { yaklasan: 'Yaklaşanlar', ay: 'Ay görünümü', hepsi: 'Bütün yarışmalar', ogrenci: 'Öğrenciye göre' };
-  var S = { kip: 'yaklasan', k: '', ay: BUGUN.slice(0, 7), gun: '', q: '', kademe: '', uygun: 'bizim', alan: '', durum: '', ek: '', oq: '', osube: '', o: '' }, takip = {}, bagli = {}, veri = false, TK = [], U = [], EK = null, ogr = null, yarAd = {}; // ogr: null yükleniyor, 'yok' okunamadı, true hazır
+  var S = { kip: 'yaklasan', k: '', ay: BUGUN.slice(0, 7), gun: '', q: '', kademe: '', uygun: 'bizim', alan: '', durum: '', ek: '', bil: '1', uc: '', kurum: 'gizle', oq: '', osube: '', o: '' }, takip = {}, bagli = {}, veri = false, TK = [], U = [], EK = null, ogr = null, yarAd = {}; // ogr: null yükleniyor, 'yok' okunamadı, true hazır
   YR_KATALOG.forEach(function (y) { y._d = yrDurum(y, BUGUN); });
   function bul(k) { return YR_KATALOG.find(function (y) { return y.kod === k; }); }
-  function adres() { var p = new URLSearchParams(location.search); S.k = bul(p.get('k')) ? p.get('k') : ''; S.kip = KIP[p.get('g')] ? p.get('g') : 'yaklasan'; }
+  function adres() { var p = new URLSearchParams(location.search); S.k = bul(p.get('k')) ? p.get('k') : ''; S.kip = KIP[p.get('g')] ? p.get('g') : 'yaklasan'; S.uc = UCRET[p.get('u')] ? p.get('u') : ''; S.bil = p.get('b') === 'hepsi' ? '' : '1'; }
   adres();
 
   T.basla(function () {
@@ -23,7 +28,8 @@ function initYarismaTakvimi() {
       ciz(); T.goster();
       if (T.P._oniz) { ogr = 'oniz'; ogrTazele(); return; }
       daYarismaZilGordu(T.P.id, yrYaklasan(takip));
-      T.ogrenciler().then(function () { ogr = true; }, function () { ogr = 'yok'; }).then(ogrTazele);
+      T.ogrenciler().then(function () { T.ogr = T.ogr.filter(T.kurumda); ogr = true; }, // yalnız sol menüdeki kurum (6.35)
+        function () { ogr = 'yok'; }).then(ogrTazele);
     });
   }, true);
 
@@ -84,24 +90,27 @@ function initYarismaTakvimi() {
   }
   function ogrListe() {
     var l = T.ogr.filter(function (o) { return T.uyar(o, S.oq) && (!S.osube || o.sube_id === S.osube); });
-    if (!l.length) return '<p class="pbos">' + (T.ogr.length ? 'Aramana uyan öğrenci yok.' : 'Görebileceğin öğrenci yok.') + '</p>';
+    if (!l.length) return '<p class="pbos">' + (T.ogr.length ? 'Aramana uyan öğrenci yok.' : T.K.id ? hx(daKurumAd(T.K)) + ' kurumunda öğrencin yok. Başka kurumunu sol menüden seçebilirsin.' : 'Görebileceğin öğrenci yok.') + '</p>';
     return '<ul class="yt-ogr">' + l.slice(0, 100).map(function (o) { return '<li><button type="button" class="tk-link" data-ogr="' + o.id + '">' + hx(T.ad(o)) + '</button><small>' + hx(ogrBilgi(o)) + '<br><b>' + ogrYar(o).length + ' yarışma</b></small></li>'; }).join('') + '</ul>' +
       (l.length > 100 ? '<p class="note">İlk 100 öğrenci gösteriliyor; ' + (l.length - 100) + ' öğrenci daha var. Ara ya da şube seç.</p>' : '');
   }
 
   function duz(x) { return String(x || '').toLocaleLowerCase('tr').replace(/[ıçğöşü]/g, function (c) { return { 'ı': 'i', 'ç': 'c', 'ğ': 'g', 'ö': 'o', 'ş': 's', 'ü': 'u' }[c]; }); }
-  function suz() {
-    var q = duz(S.q.trim());
+  /* Takip edilen yarışma alan ve kurum süzgecine takılmaz. d: sayı için değiştirilen süzgeç */
+  function suz(d) {
+    var F = d ? Object.assign({}, S, d) : S, q = duz(F.q.trim());
     return YR_KATALOG.filter(function (y) {
       var t = takip[y.kod];
-      if (S.ek === 'gizli' ? t !== 'gizle' : t === 'gizle') return false;
-      if (S.ek === 'takip' && t !== 'takip') return false;
-      if (S.ek === 'bedava' && !y.bedava) return false;
-      if (S.ek === 'yeni' && !y.yeni) return false;
-      if (S.uygun === 'bizim' ? y.uygun !== 'evet' && y.uygun !== 'sart' && t !== 'takip' && !(S.kademe === 'l' && y.uygun === 'lise') : S.uygun && y.uygun !== S.uygun) return false;
-      if (S.kademe && (y.kademe || '').indexOf(S.kademe) < 0) return false;
-      if (S.alan && y.alan !== S.alan) return false;
-      if (S.durum && y._d.k !== S.durum) return false;
+      if (F.ek === 'gizli' ? t !== 'gizle' : t === 'gizle') return false;
+      if (F.ek === 'takip' && t !== 'takip') return false;
+      if (F.bil && !y.bil && t !== 'takip' && F.ek !== 'gizli') return false;
+      if (F.uc && ucret(y) !== F.uc) return false;
+      if (F.kurum === 'gizle' ? y.kk === 'okul' && t !== 'takip' && F.ek !== 'gizli' : F.kurum && (y.kk || 'belirsiz') !== F.kurum) return false;
+      if (F.ek === 'yeni' && !y.yeni) return false;
+      if (F.uygun === 'bizim' ? y.uygun !== 'evet' && y.uygun !== 'sart' && t !== 'takip' && !(F.kademe === 'l' && y.uygun === 'lise') : F.uygun && y.uygun !== F.uygun) return false;
+      if (F.kademe && (y.kademe || '').indexOf(F.kademe) < 0) return false;
+      if (F.alan && y.alan !== F.alan) return false;
+      if (F.durum && y._d.k !== F.durum) return false;
       return !q || duz([y.ad, y.duzenleyen, y.alan, y.yer, y.kategori, y.kod].join(' ')).indexOf(q) >= 0;
     });
   }
@@ -114,7 +123,7 @@ function initYarismaTakvimi() {
   function kalan(t) { var n = yrGunFark(t, BUGUN); return n < 0 ? 'geçti' : n === 0 ? 'bugün' : n === 1 ? 'yarın' : n + ' gün kaldı'; }
   function bitmis(y) { return y._d.k === 'kapandi' || y._d.k === 'bitti'; }
   /* Kaydı biten yarışmada "Girebiliriz" yazmak yanıltır */
-  function uygunR(y) { if (bitmis(y) && y.uygun !== 'kapali' && y.uygun !== 'malzeme' && y.uygun !== 'lise') return '<span class="rozet">Gelecek sezon</span>'; return '<span class="rozet ' + UYGUN[y.uygun][1] + '">' + UYGUN[y.uygun][0] + '</span>'; }
+  function uygunR(y) { if (y.kk === 'okul' && y.uygun !== 'kapali') return '<span class="rozet kirmizi">Yalnız okullar</span>'; if (bitmis(y) && y.uygun !== 'kapali' && y.uygun !== 'malzeme' && y.uygun !== 'lise') return '<span class="rozet">Gelecek sezon</span>'; return '<span class="rozet ' + UYGUN[y.uygun][1] + '">' + UYGUN[y.uygun][0] + '</span>'; }
   function durumAd(y) { return DURUM[y._d.k] + (y._d.k === 'acik' && !y._d.son ? ', son gün yazmıyor' : ''); }
   function sinifR(y) { var l = [['i', 'ilkokul'], ['o', 'ortaokul'], ['l', 'lise']].filter(function (x) { return (y.kademe || '').indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; }), a = l.length > 1 ? l.slice(0, -1).join(', ') + ' ve ' + l[l.length - 1] : l[0] || ''; return a && a.charAt(0).toLocaleUpperCase('tr') + a.slice(1); }
 
@@ -123,27 +132,38 @@ function initYarismaTakvimi() {
     T.kok.innerHTML = '<p id="yt-msg" class="hmsg yr-msg" role="status" hidden></p>' + (y ? detay(y) : ana());
     if (!y) govde();
   }
-  function yaz() { try { history.pushState(null, '', 'yarisma-takvimi.html' + (S.k ? '?k=' + S.k : S.kip !== 'yaklasan' ? '?g=' + S.kip : '')); } catch (e) {} }
+  function yaz() { try { history.pushState(null, '', 'yarisma-takvimi.html' + (S.k ? '?k=' + S.k : [S.kip !== 'yaklasan' && 'g=' + S.kip, S.uc && 'u=' + S.uc, !S.bil && 'b=hepsi'].filter(Boolean).join('&').replace(/^(?=.)/, '?'))); } catch (e) {} }
   window.addEventListener('popstate', function () { adres(); ciz(); });
 
   function ana() {
-    function acik(u) { return YR_KATALOG.filter(function (y) { return y.uygun === u && y._d.k === 'acik' && takip[y.kod] !== 'gizle'; }).length; }
+    function icinde(y) { return !S.bil || y.bil; }
+    function acik(u) { return YR_KATALOG.filter(function (y) { return icinde(y) && y.kk !== 'okul' && y.uygun === u && y._d.k === 'acik' && takip[y.kod] !== 'gizle'; }).length; }
     var tk = Object.keys(takip).filter(function (k) { return takip[k] === 'takip' && bul(k); }).length;
     function kutu(n, ad, k) { return '<button type="button" class="yt-say" data-kutu="' + k + '"><b>' + n + '</b><span>' + ad + '</span></button>'; }
-    var alan = {}; YR_KATALOG.forEach(function (y) { alan[y.alan] = 1; });
-    return '<section class="pkart"><div class="pbas"><h1>Yarışma takvimi</h1><span style="flex:1"></span><a class="btn" href="yarismalar.html">Takımlarımız</a></div>' +
-      '<div class="yt-ozet">' + kutu(yrYaklasan(takip).length, YR_UYARI_GUN + ' gün içinde son günü olan', 'yak') + kutu(acik('evet'), 'Girebiliriz, başvurusu açık', 'evet') + kutu(acik('sart'), 'Şartı var, başvurusu açık', 'sart') + (veri ? kutu(tk, 'Takip ettiğim', 'takip') : kutu(YR_KATALOG.length, 'Takvimdeki yarışma', 'hepsi')) + '</div>' +
+    var alan = {}; YR_KATALOG.forEach(function (y) { if (icinde(y)) alan[y.alan] = 1; });
+    if (!alan[S.alan]) S.alan = '';
+    return '<section class="pkart"><div class="pbas"><h1>Yarışma takvimi</h1><span style="flex:1"></span><a class="btn" href="takimlar.html">Takımlarımız</a></div>' +
+      '<div class="yt-ozet">' + kutu(yrYaklasan(takip, 0, '', !S.bil).length, YR_UYARI_GUN + ' gün içinde son günü olan', 'yak') + kutu(acik('evet'), 'Girebiliriz, başvurusu açık', 'evet') + kutu(acik('sart'), 'Şartı var, başvurusu açık', 'sart') + (veri ? kutu(tk, 'Takip ettiğim', 'takip') : kutu(YR_KATALOG.filter(icinde).length, 'Takvimdeki yarışma', 'hepsi')) + '</div>' +
       '<p class="note">Takvim ' + T.tarih(YR_KONTROL) + ' günü güncellendi. Başvurmadan önce tarihi yarışmanın kendi sayfasından doğrula.</p></section>' +
       '<section class="pkart"><div class="yt-kip" role="group" aria-label="Görünüm">' + Object.keys(KIP).map(function (k) { return '<button type="button" class="btn' + (S.kip === k ? ' primary' : '') + '" data-kip="' + k + '" aria-pressed="' + (S.kip === k) + '">' + KIP[k] + '</button>'; }).join('') + '</div>' +
-      '<div class="yr-suz yt-suz"><label>Ara<input type="text" data-s="q" value="' + hx(S.q) + '" placeholder="Yarışma, kurum, alan" autocomplete="off"></label>' +
+      '<div id="yt-cipler"></div><div class="yr-suz yt-suz"><label>Ara<input type="text" data-s="q" value="' + hx(S.q) + '" placeholder="Yarışma, kurum, alan" autocomplete="off"></label>' +
       sec('uygun', 'Bize uygun mu?', [['bizim', 'Evet ya da şartlı'], ['', 'Hepsi']].concat(Object.keys(UYGUN).map(function (k) { return [k, 'Yalnız: ' + UYGUN[k][0].toLocaleLowerCase('tr')]; }))) +
+      sec('kurum', 'Kurumumuz girebilir mi?', Object.keys(KURUM).map(function (k) { return [k, KURUM[k]]; }).concat([['', 'Hepsi']])) +
       sec('kademe', 'Kademe', [['', 'Hepsi'], ['i', 'İlkokul'], ['o', 'Ortaokul'], ['l', 'Lise']]) +
-      sec('alan', 'Alan', [['', 'Hepsi']].concat(Object.keys(alan).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (a) { return [a, a]; }))) +
+      sec('alan', 'Dal', [['', 'Hepsi']].concat(Object.keys(alan).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (a) { return [a, a]; }))) +
       sec('durum', 'Durum', [['', 'Hepsi']].concat(Object.keys(DURUM).map(function (k) { return [k, DURUM[k]]; }))) +
-      sec('ek', 'Göster', [['', 'Hepsi'], ['bedava', 'Ücretsiz olanlar'], ['yeni', 'Yeni eklenenler']].concat(veri ? [['takip', 'Takip ettiklerim'], ['gizli', 'Gizlediklerim']] : [])) + '</div></section><div id="yt-govde"></div>';
+      sec('ek', 'Göster', [['', 'Hepsi'], ['yeni', 'Yeni eklenenler']].concat(veri ? [['takip', 'Takip ettiklerim'], ['gizli', 'Gizlediklerim']] : [])) + '</div></section><div id="yt-govde"></div>';
   }
   function sec(k, ad, l) { return '<label>' + ad + '<select data-s="' + k + '">' + T.secenek(l, S[k]) + '</select></label>'; }
-  function govde() { var g = document.getElementById('yt-govde'), l = suz(); g.innerHTML = S.kip === 'ay' ? ayCiz(l) : S.kip === 'hepsi' ? hepsiCiz(l) : S.kip === 'ogrenci' ? ogrCiz() : yakCiz(l); }
+  /* Alan ve ücret düğmeleri; yanındaki sayı, öbür süzgeçler dururken kaç yarışma çıkacağıdır */
+  function cipler() {
+    function cip(k, v, ad) { var d = {}; d[k] = v; return '<button type="button" class="btn yt-cip' + (S[k] === v ? ' primary' : '') + '" data-cip="' + k + '" data-v="' + v + '" aria-pressed="' + (S[k] === v) + '">' + ad + ' <span>' + suz(d).length + '</span></button>'; }
+    var ok = S.kurum === 'gizle' ? suz({ kurum: 'okul' }).length : 0;
+    document.getElementById('yt-cipler').innerHTML = '<div class="yt-cipler" role="group" aria-label="Alan"><b>Alan</b>' + cip('bil', '1', 'Yalnız bilişim') + cip('bil', '', 'Bütün alanlar') + '</div>' +
+      '<div class="yt-cipler" role="group" aria-label="Ücret"><b>Ücret</b>' + Object.keys(UCRET).map(function (k) { return cip('uc', k, UCRET[k]); }).join('') + '</div>' +
+      (ok ? '<p class="note yt-gizli">Yalnız okulların girebildiği ' + ok + ' yarışma gizli. <button type="button" class="tk-link" data-a="okullar">Göster</button></p>' : '');
+  }
+  function govde() { cipler(); var g = document.getElementById('yt-govde'), l = suz(); g.innerHTML = S.kip === 'ay' ? ayCiz(l) : S.kip === 'hepsi' ? hepsiCiz(l) : S.kip === 'ogrenci' ? ogrCiz() : yakCiz(l); }
   function bos() { return '<section class="pkart"><p class="pbos">Bu süzgece uyan yarışma yok. <button type="button" class="tk-link" data-a="sifirla">Süzgeci temizle</button></p></section>'; }
 
   /* ---------- Yaklaşanlar */
@@ -152,7 +172,7 @@ function initYarismaTakvimi() {
     return '<li><a class="yt-satir' + (acil ? ' acil' : '') + '" href="yarisma-takvimi.html?k=' + o.y.kod + '" data-git="' + o.y.kod + '">' +
       '<span class="yt-gun"><b>' + d.getDate() + '</b><small>' + d.toLocaleDateString('tr-TR', { month: 'short' }) + '</small></span>' +
       '<span class="yt-orta"><b>' + hx(o.y.ad) + '</b><small><em class="yt-tur ' + o.e.tur + '">' + hx(o.e.ad) + '</em>' + hx(o.e.n || o.e.yer || '') + '</small></span>' +
-      '<span class="yt-sag">' + uygunR(o.y) + '<small>' + (o.bas <= BUGUN && o.bit > BUGUN && o.e.tur === 'gun' ? 'sürüyor' : kalan(o.t)) + '</small></span></a></li>';
+      '<span class="yt-sag"><span class="yt-rz">' + ucretR(o.y) + uygunR(o.y) + '</span><small>' + (o.bas <= BUGUN && o.bit > BUGUN && o.e.tur === 'gun' ? 'sürüyor' : kalan(o.t)) + '</small></span></a></li>';
   }
   function yakCiz(l) {
     var g = { hafta: [], iki: [], ay: [], sonra: [] }, AD = { hafta: 'Önümüzdeki 7 gün', iki: '8-14 gün sonra', ay: '15-45 gün sonra', sonra: 'Daha sonra' };
@@ -192,7 +212,7 @@ function initYarismaTakvimi() {
     l = l.slice().sort(function (a, b) { return sira[a._d.k] - sira[b._d.k] || (a._d.son || '9').localeCompare(b._d.son || '9') || a.ad.localeCompare(b.ad, 'tr'); });
     return '<p class="note" style="margin:0 0 10px">' + l.length + ' yarışma</p><div class="yr-kartlar">' + l.map(function (y) {
       var u = o && yrUygunMu(y, o, BUGUN);
-      return '<div class="yt-kk"><a class="yr-kart" href="yarisma-takvimi.html?k=' + y.kod + '" data-git="' + y.kod + '"><span class="yt-rz">' + uygunR(y) + (y.bedava ? '<span class="rozet">Ücretsiz</span>' : '') + (takip[y.kod] === 'takip' ? '<span class="rozet">Takipte</span>' : '') + (u && u.k === 'belki' ? '<span class="rozet bek">Tahmin</span>' : '') + '</span><b>' + hx(y.ad) + '</b>' +
+      return '<div class="yt-kk"><a class="yr-kart" href="yarisma-takvimi.html?k=' + y.kod + '" data-git="' + y.kod + '"><span class="yt-rz">' + uygunR(y) + ucretR(y) + (takip[y.kod] === 'takip' ? '<span class="rozet">Takipte</span>' : '') + (u && u.k === 'belki' ? '<span class="rozet bek">Tahmin</span>' : '') + '</span><b>' + hx(y.ad) + '</b>' +
         '<span>' + hx([y.alan, sinifR(y)].filter(Boolean).join(' · ')) + '</span>' + (u ? (u.ad.length ? '<span>' + hx('Kategori: ' + u.ad.join(', ')) + '</span>' : '') : y._u && y.kur && y.uygun !== 'kapali' ? '<span>' + (sayi(y) ? sayi(y) + ' öğrencimiz girebilir' : 'Uygun öğrencimiz yok') + '</span>' : '') +
         '<small>' + (y._d.ac ? kisa(y._d.ac) + ' günü açılıyor' : y._d.son ? 'Son başvuru ' + kisa(y._d.son) + ' · ' + kalan(y._d.son) : durumAd(y)) + '</small></a>' + (y.bag ? '<a class="yt-site" href="' + hx(y.bag) + '" target="_blank" rel="noopener noreferrer" aria-label="' + hx(y.ad) + ', ' + siteAd(y).toLocaleLowerCase('tr') + '">' + siteAd(y) + ' ↗</a>' : '') + '</div>';
     }).join('') + '</div>';
@@ -203,13 +223,14 @@ function initYarismaTakvimi() {
   }
 
   /* ---------- Tek yarışma */
+  var KK = { okul: 'Hayır, yalnız okullar.', serbest: 'Okul şartı yok.' };
   function detay(y) {
-    var t = takip[y.kod], bil = [['Kimler katılır', y.kimler], ['Takım', y.takim], ['Ücret', y.ucret || 'Bulunamadı; başvurmadan önce sor'], ['Kategoriler', y.kategori], ['Nasıl ilerliyor', y.surec], ['Ödül', y.odul], ['Düzenleyen', y.duzenleyen], ['Ev sahibi', y.ev], ['Yer', [y.yer, y.kapsam].filter(Boolean).join(' · ')], ['Geçen sezon', y.gecen], ['Dikkat', y.dikkat], ['İletişim', y.ilet]].filter(function (x) { return x[1]; });
+    var t = takip[y.kod], bil = [['Kimler katılır', y.kimler], ['Kurumumuz girebilir mi?', KK[y.kk] ? KK[y.kk] + ' ' + (y.kkn || '') : y.bil && y.uygun !== 'kapali' ? 'Kuralda açıkça yazmıyor, önce sor. ' + (y.kkn || '') : ''], ['Takım', y.takim], ['Ücret', y.ucret || 'Bulunamadı; başvurmadan önce sor'], ['Kategoriler', y.kategori], ['Nasıl ilerliyor', y.surec], ['Ödül', y.odul], ['Düzenleyen', y.duzenleyen], ['Ev sahibi', y.ev], ['Yer', [y.yer, y.kapsam].filter(Boolean).join(' · ')], ['Geçen sezon', y.gecen], ['Dikkat', y.dikkat], ['İletişim', y.ilet]].filter(function (x) { return x[1]; });
     var bag = (y.belge || []).slice(); if (y.bag && !bag.some(function (b) { return b[1] === y.bag; })) bag.unshift([siteAd(y), y.bag]);
     function mad(b, l, c) { return l && l.length ? '<div class="yt-mlz ' + (c || '') + '">' + (b ? '<b>' + hx(b) + '</b>' : '') + '<ul>' + l.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + '</ul></div>' : ''; }
     var mlz = (y.mlz || []).map(function (m) { return mad(m[0] || 'Getirilecekler', m[1]); }).join('') + mad('Düzenleyen veriyor', y.ver, 'ok') + mad('Yasak', y.yasak, 'red');
-    return '<p><button type="button" class="btn" data-a="geri">← Takvim</button></p><section class="pkart"><div class="yt-rz">' + uygunR(y) + '<span class="rozet">' + durumAd(y) + '</span>' + (y.bedava ? '<span class="rozet">Ücretsiz</span>' : '') + '</div><h1 class="yt-ad">' + hx(y.ad) + '</h1>' +
-      '<p class="yt-neden ' + y.uygun + '"><b>' + UYGUN[y.uygun][0] + '.</b> ' + hx(y.neden) + '</p>' +
+    return '<p><button type="button" class="btn" data-a="geri">← Takvim</button></p><section class="pkart"><div class="yt-rz">' + uygunR(y) + '<span class="rozet">' + durumAd(y) + '</span>' + ucretR(y) + (y.bil ? '<span class="rozet">Bilişim</span>' : '') + '</div><h1 class="yt-ad">' + hx(y.ad) + '</h1>' +
+      '<p class="yt-neden ' + y.uygun + '"><b>' + (y.kk === 'okul' && y.uygun !== 'kapali' ? 'Kurumumuz giremez' : UYGUN[y.uygun][0]) + '.</b> ' + hx(y.neden) + '</p>' +
       (y.sor ? '<div class="yt-sor"><b>Başvurmadan önce sor</b><ul>' + y.sor.map(function (x) { return '<li>' + hx(x) + '</li>'; }).join('') + '</ul></div>' : '') +
       '<div class="ad-duzen">' + (y.bag ? '<a class="btn primary" href="' + hx(y.bag) + '" target="_blank" rel="noopener noreferrer">' + (y.hb ? 'Haber sayfasını aç' : 'Yarışmanın sayfasını aç') + '</a>' : '') +
       (veri ? (bagli[y.kod] || T.acar && y.uygun !== 'kapali' ? '<button type="button" class="btn" data-a="takimlar">' + (takimlar(y).length ? 'Takımlarımız (' + takimlar(y).length + ')' : 'Takım kur') + '</button>' : '') +
@@ -226,7 +247,7 @@ function initYarismaTakvimi() {
       '<p class="note" style="margin:12px 0 0">' + KAYNAK[y.kaynak] + '. Son kontrol: ' + T.tarih(y.kon) + '.</p></section>';
   }
 
-  /* ---------- Takımlar (6.66): bu yarışmanın takımları, yeni takım kurma ve davet; ayrıntısı Yarışmalar sayfasında */
+  /* ---------- Takımlar (6.66): bu yarışmanın takımları, yeni takım kurma ve davet; ayrıntısı Takımlar sayfasında */
   function takimlar(y) { return bagli[y.kod] ? TK.filter(function (t) { return t.yarisma_id === bagli[y.kod]; }) : []; }
   function kisi(t) { return U.filter(function (u) { return u.takim_id === t.id; }).length + (EK ? EK.uye.filter(function (u) { return u.takim_id === t.id; }).length : 0); }
   function takimBolum(y) {
@@ -236,9 +257,9 @@ function initYarismaTakvimi() {
     var hazir = EK ? TK.filter(function (t) { return t.yarisma_id !== b && !adl[t.ad.toLocaleLowerCase('tr')] && (t.olusturan === T.P.id || daYetki(T.P, 'yetki_yonet')) && kisi(t); }).map(function (t) { return { id: t.id, ad: t.ad, alt: (yarAd[t.yarisma_id] || '') + ' · ' + kisi(t) + ' öğrenci' }; }) : [];
     var bek = EK && b ? EK.davet.filter(function (d) { return d.yarisma_id === b && d.durum === 'bekliyor'; }).length : 0;
     return '<section class="pkart" id="yt-takim"><h2 class="yt-b">Takımlarımız</h2>' + (l.length ? '<ul class="yr-uyeler yt-takimlar">' + l.map(function (t) {
-      var n = kisi(t); return '<li><span><b>' + hx(t.ad) + '</b><small>' + n + (y.boy ? ' / ' + y.boy[1] : '') + ' öğrenci' + (y.boy && n < y.boy[0] ? ' · ' + (y.boy[0] - n) + ' kişi eksik' : '') + '</small></span><a class="btn" href="yarismalar.html?y=' + b + '&t=' + t.id + '">Aç</a></li>'; }).join('') + '</ul>' : '<p class="note">Bu yarışmada henüz takım yok.' + (kur ? ' İstediğin kadar takımı tek seferde kurabilirsin.' : '') + '</p>') +
+      var n = kisi(t); return '<li><span><b>' + hx(t.ad) + '</b><small>' + n + (y.boy ? ' / ' + y.boy[1] : '') + ' öğrenci' + (y.boy && n < y.boy[0] ? ' · ' + (y.boy[0] - n) + ' kişi eksik' : '') + '</small></span><a class="btn" href="takimlar.html?y=' + b + '&t=' + t.id + '">Aç</a></li>'; }).join('') + '</ul>' : '<p class="note">Bu yarışmada henüz takım yok.' + (kur ? ' İstediğin kadar takımı tek seferde kurabilirsin.' : '') + '</p>') +
       (kur ? yrKurForm(T, hazir) : '') +
-      '<div class="ad-duzen yt-tdg">' + (kur && EK ? '<button type="button" class="btn" data-a="davet">Öğrenci davet et</button>' : '') + (b ? '<a class="btn" href="yarismalar.html?y=' + b + '">Takımları ve davetleri aç' + (bek ? ' (' + bek + ' davet bekliyor)' : '') + '</a>' : '') + '</div></section>';
+      '<div class="ad-duzen yt-tdg">' + (kur && EK ? '<button type="button" class="btn" data-a="davet">Öğrenci davet et</button>' : '') + (b ? '<a class="btn" href="takimlar.html?y=' + b + '">Takımları ve davetleri aç' + (bek ? ' (' + bek + ' davet bekliyor)' : '') + '</a>' : '') + '</div></section>';
   }
   /* Takvimdeki yarışmanın Yarışmalar'daki kaydı; yoksa açılır */
   function kayit(y) {
@@ -253,7 +274,7 @@ function initYarismaTakvimi() {
     if (!k.adlar.length && !k.kopya.length) { T.mesaj('Takımın adını yaz.', true); f.querySelector('[name=takim]').focus(); return; }
     b.disabled = true;
     kayit(y).then(function (id) { return yrKur(T, id, k); }).then(function (r) {
-      if (r.takimlar.length === 1 && !r.eklenen) { location.href = 'yarismalar.html?y=' + bagli[y.kod] + '&t=' + r.takimlar[0]; return; } // tek boş takım: hemen öğrenci seçilir
+      if (r.takimlar.length === 1 && !r.eklenen) { location.href = 'takimlar.html?y=' + bagli[y.kod] + '&t=' + r.takimlar[0]; return; } // tek boş takım: hemen öğrenci seçilir
       return Promise.all([T.sec(T.sb.from('yarisma_takimlari').select('*').order('olusturma')), T.sayfali(function () { return T.sb.from('yarisma_uyeleri').select('takim_id, ogrenci_id').order('takim_id').order('ogrenci_id'); }), T.sb.rpc('ogt_yarisma_ek')]).then(function (a) {
         TK = a[0]; U = a[1]; if (!a[2].error) EK = a[2].data; ciz(); document.getElementById('yt-takim').scrollIntoView(); T.mesaj(yrKurSonuc(r));
       });
@@ -277,7 +298,9 @@ function initYarismaTakvimi() {
       daExcelIndir('uygun_ogrenciler_' + y.kod + '.xlsx', [{ name: 'Ogrenciler', widths: [16, 26, 8, 18, 12, 24, 20, 26], rows: rows }]);
     }
     else if (d.kip) { S.kip = d.kip; S.o = ''; yaz(); ciz(); T.kok.querySelector('[data-kip=' + d.kip + ']').focus(); }
-    else if (d.a === 'sifirla') { sifir(''); ciz(); }
+    else if (d.a === 'sifirla') { sifir(''); S.bil = '1'; yaz(); ciz(); }
+    else if (d.cip) { S[d.cip] = d.v; yaz(); if (d.cip === 'bil') ciz(); else govde(); T.kok.querySelector('[data-cip="' + d.cip + '"][data-v="' + d.v + '"]').focus(); }
+    else if (d.a === 'okullar') { S.kurum = 'okul'; S.kip = 'hepsi'; yaz(); ciz(); T.kok.querySelector('[data-s="kurum"]').focus(); }
     else if (d.kutu) { sifir(d.kutu === 'hepsi' ? '' : 'bizim'); S.kip = d.kutu === 'yak' ? 'yaklasan' : 'hepsi'; if (UYGUN[d.kutu]) { S.uygun = d.kutu; S.durum = 'acik'; } if (d.kutu === 'takip') { S.uygun = ''; S.ek = 'takip'; } yaz(); ciz(); }
     else if (d.ay) {
       if (d.ay === '0') { S.ay = BUGUN.slice(0, 7); S.gun = BUGUN; } else { var n = new Date(Date.UTC(+S.ay.slice(0, 4), +S.ay.slice(5) - 1 + +d.ay, 1)); S.ay = n.toISOString().slice(0, 7); S.gun = ''; }
@@ -296,8 +319,8 @@ function initYarismaTakvimi() {
     else if (d.kurEk) yrKurEk(b);
     else if (d.a === 'davet') {
       b.disabled = true;
-      kayit(y).then(function (id) { location.href = 'yarismalar.html?y=' + id + '&t=davet'; }).catch(function (h) { b.disabled = false; T.mesaj(T.hata(h), true); });
+      kayit(y).then(function (id) { location.href = 'takimlar.html?y=' + id + '&t=davet'; }).catch(function (h) { b.disabled = false; T.mesaj(T.hata(h), true); });
     }
   });
-  function sifir(u) { S.q = S.kademe = S.alan = S.durum = S.ek = ''; S.uygun = u; }
+  function sifir(u) { S.q = S.kademe = S.alan = S.durum = S.ek = S.uc = ''; S.kurum = 'gizle'; S.uygun = u; }
 }

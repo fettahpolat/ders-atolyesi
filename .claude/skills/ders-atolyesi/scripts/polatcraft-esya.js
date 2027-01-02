@@ -36,9 +36,9 @@ module.exports = async ({ p, git, olmali, foto }) => {
   await p.evaluate(() => DA_PC.tusVer('ileri', true)); await p.waitForTimeout(500); olmali(await p.evaluate(() => { DA_PC.tusVer('ileri', false); return !DA_PC.P.otur; }), 'polatcraft: yürüyünce kalkıyor');
   await is({ dur: [55.5, Y, 53.5], bak: [55.5, Y, 51.5], el: 148 }); olmali(await blok(55, Y, 51) === 148 && await blok(55, Y, 50) === 152, 'polatcraft: yatak iki blok');
   await is({ dur: [50.5, Y, 53.5], bak: [50.5, Y, 51.5], el: 134 }); olmali(!(await blok(50, Y, 51)) && /duvara/.test(await yaz()), 'polatcraft: el merdiveni duvar istiyor');
-  // basamak zıplamadan çıkılır
-  await p.evaluate(Y => { DA_PC.koy([44, Y, 40, 113, 44, Y, 39, 16, 44, Y + 1, 39, 113, 44, Y, 38, 16, 44, Y + 1, 38, 16, 44, Y + 2, 38, 0]); DA_PC.git({ x: 44.5, y: Y, z: 42, yon: 0 }); DA_PC.tusVer('ileri', true); }, Y); await p.waitForTimeout(1100);
-  olmali(await p.evaluate(Y => { DA_PC.tusVer('ileri', false); return DA_PC.P.y > Y + 1.9; }, Y), 'polatcraft: basamaktan yürüyerek çıkılıyor');
+  // basamak zıplamadan çıkılır; süre değil sonuç beklenir: yavaş makinede (saniyede 20 kareden az) oyun zamanı da yavaşlar
+  await p.evaluate(Y => { DA_PC.koy([44, Y, 40, 113, 44, Y, 39, 16, 44, Y + 1, 39, 113, 44, Y, 38, 16, 44, Y + 1, 38, 16, 44, Y + 2, 38, 0]); DA_PC.git({ x: 44.5, y: Y, z: 42, yon: 0 }); DA_PC.tusVer('ileri', true); }, Y);
+  olmali(await p.waitForFunction(Y => DA_PC.P.y > Y + 1.9 && (DA_PC.tusVer('ileri', false), true), Y, { timeout: 15000 }).then(() => true, () => p.evaluate(() => { DA_PC.tusVer('ileri', false); return false; })), 'polatcraft: basamaktan yürüyerek çıkılıyor');
   // kapatıp açınca duruyor
   await p.waitForTimeout(1700); await p.evaluate(() => DA_PC.cik()); await p.waitForTimeout(500); await gir0(p); await hazir(); olmali(await blok(48, Y, 45) === 109 && (await p.evaluate(Y => DA_PC.sandik('bak', [48, Y, 45], 0, 0, 0).then(r => r.ic.length), Y)) === 4, 'polatcraft: sandık ve içi çıkınca duruyor');
   return { Y, hazir, is, blok };

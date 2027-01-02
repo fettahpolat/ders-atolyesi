@@ -2,7 +2,7 @@
    - Sol: saha (tuval), süre, puan, görev kartları. Sağ: bloklarla program (Blockly, js/blockly/).
    - Çalışma: süre sınırı yok, istenen kadar denenir. Maç: 2,5 dakika, 6 jeton, robot eve dönünce yeni program çıkar.
    - Dersler (?ders=N): js/saha-ders.js'deki 14 küçük ders; hedefi program bitince kendisi denetler (6.60).
-   - Programlar, düzen ve maç geçmişi yalnız bu tarayıcıda durur (localStorage.da_saha); dosyaya indirilip açılabilir. Sunucuya bir şey gitmez.
+   - Programlar, düzen ve maç geçmişi girişli kişide hesabında, girişsizde bu bilgisayarda durur (js/ilerleme.js, da_saha); dosyaya indirilip açılabilir.
    - Saha çizimi ve yerleşim bizimdir. Resmî mat, görev modeli, logo ya da kural kitabı metni buraya konmaz (6.56). */
 function initSaha() {
   'use strict';
@@ -106,11 +106,11 @@ function initSaha() {
     if (!p.length) p = [{ ad: 'Kökü uzat', c: Object.assign({}, ORNEK.kok.c), b: zincir(ORNEK.kok.b) }];
     return { p: p, sec: Math.min(Math.max(0, k.sec | 0), p.length - 1), sapma: k.sapma === 0 || k.sapma === 2 ? k.sapma : 1, duzen: k.duzen ? M.duzenDuzelt(k.duzen) : null,
       mac: (Array.isArray(k.mac) ? k.mac : []).filter(function (m) { return m && isFinite(m.toplam) && isFinite(m.t); }).slice(-20).map(function (m) { return { t: +m.t, toplam: +m.toplam, gorev: m.gorev && typeof m.gorev === 'object' ? m.gorev : {}, jeton: +m.jeton || 0 }; }) }; }
-  var S, G; try { S = kayitDuzelt(JSON.parse(localStorage.getItem(ANAHTAR) || 'null')); } catch (e) { S = kayitDuzelt(null); }
+  var S, G; try { S = kayitDuzelt(JSON.parse(daKayit.getItem(ANAHTAR) || 'null')); } catch (e) { S = kayitDuzelt(null); }
   /* Dersler: bitenler ve ders içinde yazılan programlar */
-  var DK = { bitti: {}, b: {} }; try { var dk0 = JSON.parse(localStorage.getItem(DERS_ANAHTAR) || 'null'); if (dk0 && typeof dk0 === 'object') DK = { bitti: dk0.bitti && typeof dk0.bitti === 'object' ? dk0.bitti : {}, b: dk0.b && typeof dk0.b === 'object' ? dk0.b : {} }; } catch (e) {}
-  function dersSakla() { try { localStorage.setItem(DERS_ANAHTAR, JSON.stringify(DK)); } catch (e) {} }
-  function sakla() { if (G && G.mod === 'ders') { dersSakla(); return; } try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
+  var DK = { bitti: {}, b: {} }; try { var dk0 = JSON.parse(daKayit.getItem(DERS_ANAHTAR) || 'null'); if (dk0 && typeof dk0 === 'object') DK = { bitti: dk0.bitti && typeof dk0.bitti === 'object' ? dk0.bitti : {}, b: dk0.b && typeof dk0.b === 'object' ? dk0.b : {} }; } catch (e) {}
+  function dersSakla() { try { daKayit.setItem(DERS_ANAHTAR, JSON.stringify(DK)); } catch (e) {} }
+  function sakla() { if (G && G.mod === 'ders') { dersSakla(); return; } try { daKayit.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} }
   /* Bağlantıyla gelen düzen (#duzen=…): koçun kendi matına göre taşıdığı yerleşim */
   var gelen = (location.hash.match(/^#duzen=([\w.\-~]{10,600})$/) || [])[1];
   if (gelen) { try { var gd = {}; gelen.split('~').forEach(function (a) { var x = a.split('_'); if (x.length === 4) gd[x[0]] = { x: x[1], y: x[2], yon: x[3] }; }); S.duzen = M.duzenDuzelt(gd); sakla(); } catch (e) {} }
@@ -128,7 +128,7 @@ function initSaha() {
     '<div id="sa-ders"></div><div class="sa-ana"><section class="sa-sol" aria-label="Saha"><div class="sa-gosterge"><div><small>Süre</small><b id="sa-sure"></b></div><div><small id="sa-puan-ad">Puan</small><b id="sa-puan"></b></div><div><small>Jeton</small><b id="sa-jeton" class="sa-jeton"></b></div><p id="sa-haber" role="status" aria-live="polite"></p></div>' +
     '<div class="sa-saha"><canvas id="sa-tuval" aria-label="Sanal görev sahası"></canvas><span id="sa-olcu" class="sa-olcu" hidden></span></div>' +
     '<div class="sa-tus" id="sa-tus"></div><div id="sa-alt"></div></section>' +
-    '<section class="sa-sag" aria-label="Program"><div class="sa-prog" id="sa-prog"></div><div class="sa-cikis" id="sa-cikis"></div><div id="sa-blok"></div><div class="sa-dosya"><button type="button" class="btn" data-is="indir">' + daSg('kaydet') + 'Dosyaya kaydet</button><button type="button" class="btn" data-is="ac">Dosyadan aç</button><input type="file" id="sa-dosya" accept=".json,application/json" hidden><span class="note">Programların bu bilgisayarda durur. Başka bilgisayarda çalışacaksan dosyaya kaydet.</span></div></section></div>' +
+    '<section class="sa-sag" aria-label="Program"><div class="sa-prog" id="sa-prog"></div><div class="sa-cikis" id="sa-cikis"></div><div id="sa-blok"></div><div class="sa-dosya"><button type="button" class="btn" data-is="indir">' + daSg('kaydet') + 'Dosyaya kaydet</button><button type="button" class="btn" data-is="ac">Dosyadan aç</button><input type="file" id="sa-dosya" accept=".json,application/json" hidden><span class="note">Programların giriş yaptıysan hesabında, yapmadıysan bu bilgisayarda durur.</span></div></section></div>' +
     '<div id="sa-bilgi"></div>';
   yuk.remove(); kap.hidden = false;
   function $(i) { return document.getElementById('sa-' + i); }
@@ -259,7 +259,7 @@ function initSaha() {
   function altHal(p) { return p.toplam + '|' + M.GOREV.map(function (g) { return p.gorev[g.kod].kosul.join(','); }).join('|'); }
   function macSonuc(p) { return '<div class="pkart sa-sonuc"><h2>Maç sonucu: ' + p.toplam + ' puan</h2><table class="ptab"><tbody><tr><td>Görevler</td><td><b>' + p.gorevTop + '</b></td></tr><tr><td>Kalan ' + G.W.jeton + ' jeton</td><td><b>' + p.jeton + '</b></td></tr><tr><td>Robot denetimi (burada hep alınır)</td><td><b>' + p.denetim + '</b></td></tr></tbody></table></div>'; }
   function gecmis() { var en = Math.max.apply(null, S.mac.map(function (m) { return m.toplam; }));
-    return '<div class="pkart sa-gecmis"><h2>Maçların</h2><p class="note">En iyi: <b>' + en + ' puan</b>. Son ' + S.mac.length + ' maç, yalnız bu bilgisayarda.</p><table class="ptab"><thead><tr><th>Zaman</th><th>Görev</th><th>Jeton</th><th>Toplam</th></tr></thead><tbody>' + S.mac.slice().reverse().slice(0, 8).map(function (m) { var g = 0; for (var k in m.gorev) g += +m.gorev[k] || 0; return '<tr><td>' + hx(new Date(m.t).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) + '</td><td>' + g + '</td><td>' + m.jeton + '</td><td><b>' + m.toplam + '</b></td></tr>'; }).join('') + '</tbody></table></div>'; }
+    return '<div class="pkart sa-gecmis"><h2>Maçların</h2><p class="note">En iyi: <b>' + en + ' puan</b>. Son ' + S.mac.length + ' maç.</p><table class="ptab"><thead><tr><th>Zaman</th><th>Görev</th><th>Jeton</th><th>Toplam</th></tr></thead><tbody>' + S.mac.slice().reverse().slice(0, 8).map(function (m) { var g = 0; for (var k in m.gorev) g += +m.gorev[k] || 0; return '<tr><td>' + hx(new Date(m.t).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) + '</td><td>' + g + '</td><td>' + m.jeton + '</td><td><b>' + m.toplam + '</b></td></tr>'; }).join('') + '</tbody></table></div>'; }
 
   $('bilgi').innerHTML = '<div class="sa-iki"><div class="pkart"><h2>Bu simülasyon neyi öğretir?</h2><ul><li>Yolu cm ve dereceyle planlamayı, programı parçalara bölmeyi.</li><li>Algılayıcı ve tekrar kullanmayı, aynı işi 10 kez deneyip güvenilir yapmayı.</li><li>2,5 dakikayı, çıkış sırasını ve jetonları yönetmeyi.</li></ul><h2>Neyi öğretmez?</h2><ul><li>Robotu ve aparatı yapmayı. Buradaki kol hazırdır.</li><li>Gerçek tekerlek kaymasını, pil durumunu, parçaların ağırlığını ve sıkışmasını. Buradaki “sapma” yalnız bir tahmindir.</li><li>Gerçek mattaki yerleri. Buradaki cm değerleri kendi robotunda yeniden ölçülür.</li></ul></div>' +
     '<div class="pkart"><h2>Kurallar için resmî belge</h2><p>Bu sezonda 15 görev var, burada 8’i sadeleştirilmiş olarak duruyor. 7. görevin rakip takımla alınan ek puanı burada yok. 14. görevde istasyona giren her tohum burada mata da değmiş sayılır, gerçekte bu ayrıca denenir. Puan değerleri 26 Aralık 2026’da resmî kitaptan bakıldı. Maçtan önce hep resmî belgeyi ve son güncellemeleri oku:</p><ul>' +

@@ -65,6 +65,7 @@ jobs:
           node "$DUZENEK/polatcraft-kural.js"
           node "$DUZENEK/polatcraft-gorev.js"
           node "$DUZENEK/polatcraft-sayfasiz.js"
+          node "$DUZENEK/polatcraft-guc-sayfasiz.js"
           node "$DUZENEK/polatcraft-iki-sayfasiz.js"
 
       - name: Satranç bulmacaları, her çözüm ve kayıt izni (6.44.1)
@@ -78,16 +79,48 @@ jobs:
       - name: Ders zili izinleri ve saatleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/ders-zili.sql"
 
+      - name: Canlı derste kalem ve kura izinleri
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/canli-tahta.sql"
+
+      - name: Kurada yalnız derste olanlar çıkar (6.4.1)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/kura.sql"
+
       - name: Ders bitince oturum kapanması
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/ders-sonu.sql"
+
+      - name: Ara tatil ve yarıyıl hafta sonu derslerini de kapsıyor mu (99)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/hafta-sonu-tatil.sql"
+
+      - name: Yoklamasız işlenen konuları kim okur (100)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/islenen-konular.sql"
 
       - name: Yarışma takımı, dışarıdan öğrenci ve davet izinleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/yarisma-davet.sql"
 
+      - name: Yarışma davetini veliye gönderme izinleri ve onay kanıtı (6.82)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/veli-davet.sql"
+
+      - name: Kurumların ders takip Excel'i, kim yazar kim okur (6.83)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/takip-dosyasi.sql"
+
+      - name: Konu başına 5 Scratch projesi, konudan bağımsızda sınırsız (6.85.1)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/konu-siniri.sql"
+
+      - name: Girişte bilişim soruları, kim yazar kim okur (6.86)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/tanima.sql"
+      - name: Çalışma kâğıtları portfolyoda, kim görür (97)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/kagit-portfolyo.sql"
+      - name: Oyun ilerlemesi velinin Drive iznine bağlı mı (94)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/ilerleme-izin.sql"
+      - name: Veli onayının kanıtı Drive'a taşınıyor mu (95)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/veli-kanit.sql"
+      - name: Saklama süresi dolanlar doğru seçiliyor mu (96)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/saklama.sql"
+
       - name: Bir sınıfın birden çok dersi ve ortak liste
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sinif-dersleri.sql" | tee /tmp/sinif.txt && grep -q "HEPSİ GEÇTİ" /tmp/sinif.txt
 
-      - name: Sertifika teması ve öğrencinin sertifikaları (6.71)
+      - name: Sertifika teması ve öğrencinin sertifikaları (6.89)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/sertifika.sql" | tee /tmp/sertifika.txt && grep -q "HEPSİ GEÇTİ" /tmp/sertifika.txt
 
       - name: Tarayıcıyı hazırla
@@ -99,11 +132,32 @@ jobs:
       - name: Sayfaları her rolle aç
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=900000 node "$DUZENEK/tarayici.js" "$DUZENEK/duman.js"
 
+      - name: Eski adresteki tarayıcı kaydı yeni adrese geçiyor mu (6.76)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$DUZENEK/tasima.js"
+
       - name: Şubeler sayfasında sınıfa başka ders ekleme
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/sinif-dersleri-ekran.js"
 
-      - name: Sertifikalar, yoklamadan hak ve baskı sayfaları (6.71)
+      - name: Sertifikalar, yoklamadan hak ve baskı sayfaları (6.89)
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/sertifika-ekran.js"
+
+      - name: Veliye davet paneli, WhatsApp ve tanıtım sayfası (6.82)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/veli-davet-ekran.js"
+
+      - name: Şu anki konu işlenmiş konunun gerisinde kalınca
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/konu-geride-ekran.js"
+
+      - name: Konunun altında Excel, yoklama, değerlendirme ve işlendi (6.83)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=300000 node "$DUZENEK/tarayici.js" "$DUZENEK/konu-is-ekran.js"
+
+      - name: Cumartesi şubesinin takviminde ara tatil (99)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/hafta-sonu-tatil-ekran.js"
+
+      # Takvimi bugüne göre yeniden kurar, bu yüzden sonlarda çalışır (6.11)
+      - name: Derslerim'de haftanın konusu şubenin gerçek konusu
+        run: |
+          node "$DUZENEK/ilerleyen-plan.js"
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/ilerleyen-plan-ekran.js"
 
       # Takvimi bugüne göre yeniden kurar, bu yüzden en son çalışır (6.67)
       - name: Kaçıncı hafta ve yaklaşan tatiller
@@ -120,7 +174,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # İşlem ve Algoritma Atölyesi (6.61): 208 görev; Kod Tuvali haftanın görevi (6.64): 50 görev. Masaüstünde ve telefonda dokunarak çözülür. Uzun sürdüğü için ayrı, aynı anda çalışır.
+  # İşlem ve Algoritma Atölyesi (6.61): 208 görev; Kod Tuvali haftanın görevi (6.64): 50 görev. Masaüstünde ve telefonda dokunarak çözülür. Şube seçilen ekranlar seçili kuruma uyuyor mu (6.35) da burada. Uzun sürdüğü için ayrı, aynı anda çalışır.
   atolye:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -131,7 +185,29 @@ jobs:
           - {dosya: ekran-tarayici, ekran: hepsi}
           - {dosya: tuval-hafta-ekran, ekran: masa}
           - {dosya: tuval-hafta-ekran, ekran: tel}
+          - {dosya: sube-kurum, ekran: masa}
+          - {dosya: sube-kurum, ekran: tel}
+          - {dosya: subelerim, ekran: masa} # 6.71
+          - {dosya: subelerim, ekran: tel}
           - {dosya: satranc-bulmaca-ekran, ekran: hepsi} # 6.44.1
+          - {dosya: tanima-ekran, ekran: hepsi} # 6.86
+          - {dosya: oturum13-ekran, ekran: hepsi} # 6.88
+          - {dosya: oturum14-16-ekran, ekran: hepsi} # 6.88
+          - {dosya: kura-ekran, ekran: hepsi} # 6.4.1
+          - {dosya: kura-soru-ekran, ekran: hepsi} # 6.4.3
+          - {dosya: isler, ekran: hepsi} # 6.75
+          - {dosya: is-rehber, ekran: hepsi} # 6.84
+          - {dosya: zumre-takibi, ekran: hepsi} # 6.78
+          - {dosya: karar-is, ekran: hepsi} # 6.82
+          - {dosya: sube-devir, ekran: hepsi} # 6.80
+          - {dosya: karanlik, ekran: masa} # 6.81
+          - {dosya: karanlik, ekran: tel}
+          - {dosya: rol-ekran, ekran: hepsi} # 6.1
+          - {dosya: scratch-ekran, ekran: boy} # 6.85
+          - {dosya: scratch-ekran, ekran: kayit}
+          - {dosya: scratch-ekran, ekran: proje}
+          - {dosya: scratch-ekran, ekran: ortak}
+          - {dosya: scratch-ekran, ekran: konu} # 6.85.1
     steps:
       - uses: actions/checkout@v4
         with:
@@ -146,7 +222,7 @@ jobs:
           npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium
 
-      - name: Bütün görevleri öğrenci gibi çöz
+      - name: Bütün görevleri öğrenci gibi çöz, şube seçilen ekranları dolaş
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=700000 EKRAN="${{ matrix.ekran }}" node "$DUZENEK/tarayici.js" "$DUZENEK/${{ matrix.dosya }}.js"
 
       - name: Ekran görüntülerini sakla
@@ -188,7 +264,52 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # Canlı derste video (6.47): internetsiz sınıf programıyla bir öğretmen ve dört ekran boyunda öğrenci. Gerçek girişli hâli "girisli" işinde.
+  # Dosya kuryesi (6.73): Cloudflare programı gerçek motorunda, sahte Google Drive ile. Gerçek Drive'a ve canlıya bağlanmaz.
+  kurye:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deneme veritabanını kur
+        run: bash "$DUZENEK/kur.sh"
+
+      - name: Araçları hazırla
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0 miniflare@4.20260730.0
+          npx playwright install --with-deps chromium
+
+      - name: Yükleme, kopunca sürdürme, izinler, silme
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$DUZENEK/kurye.js"
+
+      - name: Öğrenci dosyaları şifreli taşınıyor, izinler ve silme aynı mı
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$DUZENEK/kurye-gizli.js"
+
+      - name: Taşınan proje ve mesaj eki ekranda iniyor mu
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/kurye-gizli-ekran.js"
+
+      - name: Veli kodu, izin formu ve izinlerin etkisi
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/veli-ekran.js"
+
+      - name: Oyun ilerlemesi hesaba yazılıyor mu (6.77)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/ilerleme.js"
+
+      - name: Öğretmenin eklediği dosya öğrencide açılıyor mu
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/kurye-ekran.js"
+
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekranlar-kurye
+          path: /tmp/da-deneme/resim
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Canlı derste video, kalem ve kura (6.47): internetsiz sınıf programıyla bir öğretmen ve dört ekran boyunda öğrenci. Gerçek girişli hâli "girisli" işinde.
   canli:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -203,7 +324,7 @@ jobs:
           npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0
           google-chrome --version
 
-      - name: Öğretmen videoyu açar, öğrencilerde ekranı kaplar
+      - name: Öğretmenin videosu, çizimi ve kurası öğrencilerin ekranında
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node "$DUZENEK/canli-ders.js"
 
       - name: Ekran görüntülerini sakla

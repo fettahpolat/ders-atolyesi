@@ -11,6 +11,8 @@ umask 077; mkdir -p "$D"; cd "$D"
 supabase init --workdir "$D" >/dev/null </dev/null
 cp -r "$KOK/supabase/functions" "$D/supabase/"
 printf '\n[functions.mufredat-dosya]\nverify_jwt = false\n' >> "$D/supabase/config.toml"
+# 543xx kapıları makinenin giden bağlantılara rastgele dağıttığı aralıktadır; biri kapılırsa kopya "address already in use" ile başlamaz. GitHub makinesinde ayrılır.
+[ -z "${CI:-}" ] || sudo -n sysctl -q -w net.ipv4.ip_local_reserved_ports=54320-54329 || true
 supabase start --workdir "$D" -x studio,imgproxy,mailpit,logflare,vector,supavisor,postgres-meta >"$D/log" 2>&1 || { echo "HATA: kopya başlamadı"; grep -iE 'error|fail' "$D/log" | head -5; exit 1; }
 supabase status --workdir "$D" -o env >"$D/env" 2>/dev/null
 al() { sed -n "s/^$1=\"\{0,1\}\([^\"]*\)\"\{0,1\}$/\1/p" "$D/env"; }

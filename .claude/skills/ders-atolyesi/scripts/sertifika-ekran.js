@@ -1,4 +1,4 @@
-// Sertifikalar (MIMARI 6.71): yoklamada gelene konu sertifikası, katılıma göre ders sertifikası, baskı sayfaları.
+// Sertifikalar (MIMARI 6.89): yoklamada gelene konu sertifikası, katılıma göre ders sertifikası, baskı sayfaları.
 // PORT=8181 node tarayici.js sertifika-ekran.js   (önce kur.sh). Kendi şubesini (Sertifika Deneme) kurar, sonunda siler.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 module.exports = async ({ ac, git, m, tas, foto, sql }) => {
@@ -71,7 +71,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     b = await yazdir(p, '.st-sert-ust [data-a="sert-yazdir"]');
     olmali(b.resim && b.svg === 2, 'logo kâğıda basılıyor (' + JSON.stringify(b) + ')');
     await foto(p, 'sertifika-cu');
-    // Öğrenci öğretmenin seçtiği temayı kendi sayfasında görür; öğretmen kapatınca sekme kalkar (78)
+    // Öğrenci öğretmenin seçtiği temayı kendi sayfasında görür; öğretmen kapatınca sekme kalkar (101)
     const ayar = async () => JSON.parse((await sql(`select coalesce((select to_jsonb(a) from sube_sertifika a where sube_id='${A}'),'null')`))[1]);
     await p.click('[data-a="sert-tema"][data-t="uzay"]'); await p.waitForFunction(() => /Kaydedildi/.test(document.getElementById('sert-not').textContent));
     let a = await ayar();

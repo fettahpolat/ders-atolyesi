@@ -1,0 +1,5 @@
+/* Karanlık modda hesabın tutmadığı yerler (kaynak/koyu.py, MIMARI 6.81) */
+/* Zemini css'te yazılmamış kutular tarayıcının gri-kahve rengine kalmasın; ipucu yazısı okunsun */
+html.koyu :where(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),textarea,select){background-color:#101b29;color:var(--ink)}
+html.koyu :is(input,textarea)::placeholder{color:#93a4b8;opacity:1}
+html.koyu :where(input[type=checkbox],input[type=radio]){accent-color:#5aa2ea}

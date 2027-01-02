@@ -1,4 +1,4 @@
--- Sertifika teması ve öğrencinin sertifikaları (6.71). Önce kur.sh. Her şey geri alınır:  psql -X -h /tmp -p 5499 -U postgres -d deneme -f sertifika.sql
+-- Sertifika teması ve öğrencinin sertifikaları (6.89). Önce kur.sh. Her şey geri alınır:  psql -X -h /tmp -p 5499 -U postgres -d deneme -f sertifika.sql
 \set ON_ERROR_STOP 1
 begin;
 create temp table sonuc(ad text, ok boolean); grant all on sonuc to public;

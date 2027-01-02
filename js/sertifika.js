@@ -1,4 +1,4 @@
-/* Ders Atölyesi · Sertifikalar (6.71): konu ve ders sertifikasının çizimi, kimin alacağı, yazdırma.
+/* Ders Atölyesi · Sertifikalar (6.89): konu ve ders sertifikasının çizimi, kimin alacağı, yazdırma.
    Ekranı js/sinif.js çizer (Sınıflarım › Sertifikalar). Sertifika tek SVG'dir: ekrandaki önizleme ile kâğıda basılan aynıdır.
    Hiçbir kayıt tutulmaz; hak, yoklamadan her seferinde yeniden hesaplanır. */
 var daSertifika = (function () {

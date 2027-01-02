@@ -3,10 +3,10 @@
 // Bakılanlar: sayfa hatası, yana taşma, boş sayfa, ekrana sızan "undefined / NaN / [object Object]". Doğruluğa değil açılışa bakar.
 const K = '00000000-0000-4000-8000-0000000000', TEL = { width: 390, height: 844 };
 const ROLLER = {
-  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
+  ziyaretci: [0, null, ['index', 'giris', 'dijital', 'robotik', 'tasarim', 'dijital-1', 'robotik-6', 'tahta-dijital-1', 'klavye', 'oyunlar', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'lisanslar', 'yarisma-tanitim', 'mbot', 'mbot-rehber', 'mblock', 'mbot-1', 'mbot-17', 'mbot-20']],
   ogrenci: [1, null, ['index', 'portfolyo', 'yarismalarim', 'oyunlar', 'mesajlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'ogrenci-robotik-1', 'mbot', 'mbot-3']],
-  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'sinif.html?sube=' + K + 'a1&sekme=sert', 'mufredat', 'mesajlar', 'talepler', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'scratch']],
-  baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'yarisma-takvimi', 'toplanti', 'mufredat']],
+  ogretmen: [0, K + '03', ['index', 'panel', 'sinif', 'sinif.html?sube=' + K + 'a1&sekme=kart', 'sinif.html?sube=' + K + 'a1&sekme=sert', 'mufredat', 'mesajlar', 'talepler', 'isler', 'takimlar', 'uygunluk', 'takip', 'odevler', 'program', 'egitimler', 'oyunlar', 'satranc', 'gorev-sahasi', 'sifirdan-turnuvaya', 'kod-tuvali', 'yagmur-ormani', 'polatcraft', 'scratch']],
+  baskan: [0, K + '08', ['index', 'panel', 'subeler', 'ogretmenler', 'ogrenciler', 'rapor', 'yarismalar', 'takimlar', 'yarisma-takvimi', 'toplanti', 'zumre-takibi', 'isler', 'mufredat']],
 };
 // Masaüstü teması (6.50): simgeler menüyle aynı bağlantılar, telefonda alt çubuk hiçbir düğmenin üstünü kalıcı kapatmaz.
 const tema = ([ekran, rol, y]) => {
@@ -17,11 +17,11 @@ const tema = ([ekran, rol, y]) => {
     const m = [...document.querySelectorAll('.masa-i a')].map(a => a.href), eksik = [...document.querySelectorAll('.yan-nav a.yan-oge')].filter(a => !/index\.html$/.test(a.href) && !m.includes(a.href));
     if (!m.length || eksik.length) h.push('ana sayfada simgesi olmayan menü: ' + eksik.map(a => a.textContent).join(', '));
   }
-  // Bilgisayarda logo en solda, menü düğmesi hemen sağında; telefonda düğme en başta (6.10).
-  const ac = document.querySelector('header.top .yan-ac'), logo = document.querySelector('header.top .brand');
+  // Bilgisayarda logo en solda, menü düğmesi sol kenarda çıkıntı; telefonda düğme üst çubuğun başında (6.10).
+  const ac = document.querySelector('.yan-ac'), logo = document.querySelector('header.top .brand');
   if (ac) {
     const a = ac.getBoundingClientRect(), l = logo.getBoundingClientRect();
-    if (ekran === 'masa' ? ac.previousElementSibling !== logo || !l.width || l.left > 30 || a.left < l.right || a.left > l.right + 20 : ac.previousElementSibling || a.left > 16) h.push('logo ile menü düğmesinin yeri yanlış');
+    if (ekran === 'masa' ? ac.closest('header') || !l.width || l.left > 30 || a.left !== 0 || a.width > 32 || a.top < 80 : !ac.closest('header.top') || ac.previousElementSibling || a.left > 16) h.push('logo ile menü düğmesinin yeri yanlış');
   }
   if (acik) {
     scrollTo(0, document.documentElement.scrollHeight);
@@ -123,8 +123,16 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
     try {
       await git(o, 'yarisma-takvimi.html', 2000); const sonra = o.locator('#da-kurum-sor .btn[data-ks-kapat]'); if (await sonra.count()) await sonra.click(); // kurumu olmayana ilk girişte sorulan soru düğmeleri örter
       await o.click('[data-kip="hepsi"]'); await o.fill('[data-s="q"]', 'root'); await o.waitForTimeout(500);
+      /* Bilişim, ücret ve kurum süzgeci (6.37): ilk açılışta yalnız bilişim; okullara özel olanlar gizli; ücretli düğmesi yalnız ücretlileri getirir */
+      const kod = () => o.locator('.yr-kart').evaluateAll(l => l.map(a => YR_KATALOG.find(y => a.href.endsWith('k=' + y.kod)))), dg = (k, v) => o.click(`[data-cip="${k}"][data-v="${v}"]`), say = async (k, v) => +(await o.locator(`[data-cip="${k}"][data-v="${v}"] span`).innerText());
       bek('Root bulunmuyor', await o.locator('.yr-kart[href$="k=root"]').count()); console.log(`yarışma-${ekran} | root araması: ${await o.locator('#yt-govde').innerText()}`.replace(/\s+/g, ' ').slice(0, 300)); await foto(o, 'yarisma-root-' + ekran);
-      await o.fill('[data-s="q"]', ''); await o.selectOption('[data-s="kademe"]', 'l'); await o.waitForTimeout(500);
+      await o.fill('[data-s="q"]', ''); await o.waitForTimeout(300);
+      let y = await kod(); bek('ilk açılışta bilişim dışı yarışma var', y.length > 20 && y.every(x => x.bil)); bek('okullara özel yarışma gizlenmemiş', y.every(x => x.kk !== 'okul')); await foto(o, 'yarisma-bilisim-' + ekran); bek('süzgeç yana taşıyor', await tas(o) <= 1);
+      const uc = await say('uc', 'ucretli'); await dg('uc', 'ucretli'); y = await kod(); bek('ücretli düğmesi yanlış', y.length === uc && uc > 5 && y.every(x => x.ucretli && !x.bedava)); await foto(o, 'yarisma-ucretli-' + ekran);
+      await o.reload(); await o.waitForTimeout(1500); bek('ücretli süzgeci adreste kalmıyor', (await kod()).length === uc);
+      await dg('uc', ''); await o.click('[data-a="okullar"]'); y = await kod(); bek('okullara özel liste yanlış', y.length > 3 && y.every(x => x.kk === 'okul')); await o.selectOption('[data-s="kurum"]', 'gizle');
+      const alanN = await say('bil', ''); await dg('bil', ''); y = await kod(); bek('bütün alanlar açılmıyor', y.length === alanN && y.some(x => !x.bil)); await dg('bil', '1');
+      await o.selectOption('[data-s="kademe"]', 'l'); await o.waitForTimeout(500);
       bek('Lise süzgeci boş', await o.locator('.yr-kart').count() > 20); await foto(o, 'yarisma-lise-' + ekran); console.log(`yarışma-${ekran} | lise: ${await o.locator('#yt-govde .note').first().innerText()}, sayfa boyu ${await o.evaluate(() => document.documentElement.scrollHeight)}`); bek('takvim yana taşıyor', await tas(o) <= 1);
       await o.click('[data-kip="ay"]'); await o.waitForTimeout(500); await foto(o, 'yarisma-ay-' + ekran); bek('ay görünümü yana taşıyor', await tas(o) <= 1);
       await git(o, 'yarisma-takvimi.html?k=root', 1500); await foto(o, 'yarisma-root-sayfa-' + ekran); bek('Root sayfası yana taşıyor', await tas(o) <= 1);
@@ -304,7 +312,9 @@ module.exports = async ({ ac, git, tas, foto, sql }) => {
       await p.click('[data-is="calistir"]'); bek('ders: sıra', await tamam('sira'), await D());
       for (const k of ['dongu', 'kosul']) { await ders(k); bek('ders: ' + k, await tamam(k), await p.innerText('#or-haber')); }
       await ders('degisken'); await p.waitForFunction(() => /kapısı sana bakıyor/.test(document.getElementById('or-opnot').textContent), null, { timeout: 15000 });
-      for (let i = 0; i < 4; i++) { await p.click('[data-is="firlat"]'); await p.waitForTimeout(1600); }
+      // Atıştan sonra saat değil oyunun kendi süresi beklenir: yavaş makinede oyun geride kalınca atış "fırlatıcı kuruluyor" diye boşa gidiyordu. Üç kaynak tepeye çıkana kadar, en çok 8 atış
+      const tepe = () => p.evaluate(() => +(/tepede (\d+)/.exec(JSON.stringify(daOrmanDurum().puan)) || [0, 0])[1]);
+      for (let i = 0; i < 8 && await tepe() < 3; i++) { const t = (await D()).t; await p.click('[data-is="firlat"]'); await p.waitForFunction(t => daOrmanDurum().t > t + 1.5, t, { timeout: 15000 }).catch(() => {}); }
       bek('ders: değişken (elle atış, programla asansör)', await tamam('degisken'), await D()); await foto(p, 'orman-agac-' + ekran);
       await p.click('[data-is="durdur"]'); await p.click('[data-sek="zeka"]'); await p.click('[data-is="zkart"]');
       for (let i = 0; i < 24; i++) await p.click(`[data-et="${i}:${await p.evaluate(i => { const c = document.querySelectorAll('.or-c svg')[i]; return c.querySelectorAll('circle[r="2"]').length >= 5 ? 'ist' : 'yer'; }, i)}"]`);
