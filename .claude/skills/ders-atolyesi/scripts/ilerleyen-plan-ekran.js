@@ -17,7 +17,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     const bak = async () => { await git(p, 'dersplan.html?sube=' + SUBE, 3000); return oku(p); };
     await kur(7, [14, 5], [7, 6]); let x = await bak();
     T(ad + ': bu hafta şubenin konusu', /Oturum 7/.test(x.bu) && /Bugün/i.test(x.bu), x.bu); T(ad + ': gelecek hafta sıradaki', /Oturum 8/.test(x.gelecek), x.gelecek);
-    T(ad + ': tablo', x.no === '1 2 5 6 7 8 9', x.no); T(ad + ': takvimin beklediği ve önde olduğu yazar', /Oturum 5/.test(x.durum) && /2 oturum önde/.test(x.durum), x.durum);
+    T(ad + ': tablo', x.no === '1 2 5 6 7 8 9', x.no); T(ad + ': takvimin beklediği ve önde olduğu yazar', /Oturum 5/.test(x.durum) && /2 oturum ilerdesin/.test(x.durum), x.durum);
     T(ad + ': alttaki işler bu konuyla açılır, arada kalan konular da seçilir', /Oturum 7/.test(x.is) && [3, 4, 7, 8].every(n => x.sec.filter(y => y.startsWith('Oturum ' + n + ' ·')).length === 1), [x.is, x.sec.slice(0, 9)]);
     T(ad + ': taşma yok', (await tas(p)) <= 0, await tas(p)); await foto(p, 'ilerleyen-plan-' + ad);
     // Dört düğme: üç hafta yan yana (telefonda alt alta), seçilen haftanın konusu alttaki işlere geçer, dördüncüsü listeyi açar
@@ -39,7 +39,7 @@ module.exports = async ({ ac, git, m, tas, foto, sql }) => {
     await kur(8, [14, 5], [7, 6], [0, 7]); x = await bak();
     T(ad + ': ders işlenince bu hafta aynı konu', /Oturum 7/.test(x.bu) && /İşlendi/i.test(x.bu) && /Oturum 8/.test(x.gelecek) && x.no === '1 2 5 6 7 8 9', x);
     await kur(7, [7, 5], [7, 6]); x = await bak(); T(ad + ': bir derste iki konu', x.no === '1 2 3 5, 6 7 8 9', x.no);
-    await kur(3, [7, 2]); x = await bak(); T(ad + ': geride kalan şube', /Oturum 3/.test(x.bu) && /2 oturum geride/.test(x.durum), x);
+    await kur(3, [7, 2]); x = await bak(); T(ad + ': geride kalan şube', /Oturum 3/.test(x.bu) && /2 oturum geridesin/.test(x.durum), x);
     await kur(3); x = await bak(); T(ad + ': hiç ders kaydı yoksa takvim', /Oturum 5/.test(x.bu) && x.no === '1 2 3 4 5 6 7', x);
     await p.context().close();
   }

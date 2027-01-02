@@ -197,6 +197,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/97_kagit_portfolyo.sql` | **Canlıda (2026-12-31, Fettah'ın onayıyla).** Çalışma kâğıtları portfolyoda (6.88): `ogr_etkinlik_portfolyo(token)` (anon ve oturum açan), `ogt_ogrenci_etkinlik_portfolyo(ogrenci)` (`ogrenciyi_gorur_mu`), iç işlev `etkinlik_portfolyo` (kapalı). Yalnız okur; tablo, yetki kuralı ve kayıt değişmez |
 | `supabase/98_kura_havuzu.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** Tahta kurasında kimler çıkar (6.4.1): `kura_havuzu(şube)`, `kura_dersim()` (oturum açan personel), iç işlev `sube_dersleri_gun` (kapalı). Yalnız okur; tablo, kural ve kayıt değişmez |
 | `supabase/99_hafta_sonu_tatil.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** Ara tatiller ve yarıyıl cuma yerine pazar biter (22 Kasım, 7 Şubat, 14 Mart); cumartesi ve pazar şubelerinde o hafta tatil görünür, konular kayar (5.5). Yalnız 13 ile gelen üç genel olayın `bitis` değeri değişir |
+| `supabase/100_islenen_konular.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** `islenen_konular` (şube, tarih, oturum): yoklaması alınmamış derste işlenen konular, örneğin bir haftada iki konu (6.11). Şubeyi gören okur, siteden yazılmaz; yoklama, devam ve öğrenci sayfası bakmaz |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -750,7 +751,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` → `100` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
@@ -1763,9 +1764,12 @@ da telafi satırını etiketler.
   Dönem haftası = dönem başlangıcının pazartesisinden sayılır. Eski üç kart (bu hafta, anlatma günü, gelecek hafta) kalktı.
 - **Haftanın konusu şubeden gelir** (2026-12-31, `daIlerleyenPlan`): takvim haftaları sayar, tatile gelen dersi telafi edip öne geçen
   ya da geride kalan şubede bu sayı sınıftaki konu değildir. Tarihler `takvim_durumu`'ndan, konular şubeden alınır: yoklaması olan
-  derste o gün işlenen konu; bu haftadan sonra `guncel_oturum_id` ve sırayla gelenler; yoklaması olmayan geçmiş haftada takvimin
-  konusu. Hiç "işlendi" kaydı ya da şu anki konusu olmayan şubede plan eskisi gibi takvimdir. "Takvime göre bu hafta Oturum N, M oturum
-  önde" cümlesi, panel ve Sınıflarım › Takvim planı takvimi göstermeyi sürdürür. Deneme: `scripts/ilerleyen-plan.js`, `ilerleyen-plan-ekran.js`.
+  derste o gün işlenen konu; bu haftadan sonra `guncel_oturum_id` ve sırayla gelenler; yoklaması olmayan geçmiş hafta iki kayıt
+  arasındaysa öncekinden sırayla sürer, değilse takvimin konusudur. Hiç "işlendi" kaydı ya da şu anki konusu olmayan şubede plan eskisi gibi takvimdir. Panel ve Sınıflarım › Takvim planı takvimi göstermeyi sürdürür. Deneme: `scripts/ilerleyen-plan.js`, `ilerleyen-plan-ekran.js`.
+- **Kaç oturum ilerde** (2027-01-02, Fettah'ın isteği): takvimin cümlesinin başında "N oturum ilerdesin", "N oturum geridesin" ya da
+  "Plana uygun" etiketi (`T.ilerde`). Bu haftanın konusu takvimin `plan_no`'suyla karşılaştırılır; ders işlenip `guncel_oturum_id` ilerleyince sayı değişmez.
+- **Yoklamasız işlenen konular** (100, `islenen_konular`): siteden önce bir haftada iki konu işlendiyse (gelmeyen öğretmenin dersine girildi)
+  buraya yazılır, takvim o haftada ikisini gösterir. Satır yalnız SQL ile girer; yoklaması olan günde yoklama geçerlidir.
 - **Takvimdeki tatil ve etkinlikler**: genel, kurum ve şube olayları.
 
 ### 6.13 Öğretmenin öğrenci görünümü (18, `js/site.js`, `js/ogrenci.js`, `js/sinif.js`)
@@ -3688,6 +3692,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2027-01-02** · Sol menüdeki "Şube işlemleri" başlığı kalktı, altı şube işi Şube ayarları sayfasında toplandı; Derslerim'de dersin akademik takvimi dört düğme: önceki, bu, gelecek hafta ve bütün haftalar (Fettah'ın isteği; 6.11, 6.71, `js/sube-is.js`, `js/plan.js`, `js/sinif.js`, `js/site.js`). SQL yok. Canlıda (Fettah'ın onayıyla).
+- **2027-01-02** · Derslerim'de takvimin kaç oturum ilerisinde olunduğu etiketle yazar; yoklamasız bir haftada işlenen iki konu takvimde görünür, sonraki haftalar sırayla sürer (Fettah'ın isteği; 6.11, `supabase/100_islenen_konular.sql`, `js/plan.js`). Canlıda (Fettah'ın onayıyla; sekiz hafta sonu şubesine 16 satır yazıldı).
 - **2027-01-02** · Ara tatiller ve yarıyıl cumartesi, pazar derslerini de kapsar; hafta sonu şubelerinin akademik takviminde o hafta tatil görünür, konular kayar (Fettah'ın bildirdiği hata; 5.5, `supabase/99_hafta_sonu_tatil.sql`). Canlıda (Fettah'ın onayıyla; 15 olay, 29 yoklama ve 22 şube aynen).
 - **2027-01-02** · Tahta kurasında yalnız derse giriş yapanlar ve bugünkü yoklamada gelenler çıkar; kimse yoksa ad çıkmaz, önceki yoklamaya hiç bakılmaz (Fettah'ın isteği; 6.4.1, `supabase/98_kura_havuzu.sql`, `js/site.js`, `css/site.css`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Tahtadaki “Parmak kaldır” soruları “Kura sorusu” oldu; sorunun sonunda tek basışla çeken “Kura çek” düğmesi var (Fettah'ın isteği; 6.4.3, `js/site.js`, `css/site.css`, `kaynak/build.py`, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/data.py`). SQL yok. Canlıda (Fettah'ın onayıyla).
