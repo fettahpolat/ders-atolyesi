@@ -2869,7 +2869,8 @@ main.hesap{padding-top:12px}
 .sb-masa{margin:18px 0}
 #sn-bolum,#dp-al,#dp-yeni,#dp-devir,#dp-sil{scroll-margin-top:74px}
 .dp-hedef{border-color:var(--marka)!important;box-shadow:0 0 0 2px var(--marka)}.dp-hedef:focus{outline:0}
-@media (min-width:1100px){.sb-masa{grid-template-columns:5fr 7fr}}
+/* 5 ve 8 iş: 1280 pikselde menü kapalıyken tek sıra, açılan bölüm ekranda kalır */
+@media (min-width:1100px){.sb-masa{grid-template-columns:5fr 8fr}.sb-masa .masa-i{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:4px 0}.sb-masa .masa-i button{padding:10px 2px;font-size:13px}}
 .masa-var #ana-kapi{display:none}
 /* Öğrencide portfolyo zaten simgelerde: ders başlığındaki ikinci düğme gerekmez */
 .masa-ogr #ana-icerik .cghead a[href="portfolyo.html"]{display:none}
