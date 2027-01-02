@@ -88,7 +88,8 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `js/blok-varlik.js` | Blok Atölyesi'nin kendi çizdiğimiz kukla ve dekor kütüphanesi (SVG veri adresleri; Scratch'in görsellerinden alınmadı) |
 | `js/blockly/` | Blockly 12.5.1 (Apache-2.0, `LICENSE`, `KAYNAK.txt`); blok düzenleyici. Sitenin içinde, dış servise bağlı değil |
 | `css/blok.css` | Blok Atölyesi stili (elle) |
-| `js/plan.js` | Ders planı sayfası (`dersplan.html`): sol menüdeki "Derslerim"den açılır; akademik takvime göre bu hafta, anlatma günü, gelecek hafta ve şubenin dönem takvimi; öğretmen burada kurumunu, dersini ve boş şubeyi seçip kendine alır (6.11, 4.5) |
+| `js/sube-is.js` | Şubenin açılması, alınması, bırakılması, devri ve silinmesi: Şube ayarları sayfasının bölümleri (6.71); Derslerim kartları da aynı veriyi buradan okur |
+| `js/plan.js` | Ders planı sayfası (`dersplan.html`): sol menüdeki "Derslerim"den açılır; akademik takvime göre önceki, bu ve gelecek haftanın konusu ve şubenin dönem takvimi; öğretmen burada kurumunu, dersini ve boş şubeyi seçip kendine alır (6.11, 4.5) |
 | `js/tanitim.js` | Tanıtım anasayfası: girişsiz ziyaretçiye `index.html`de açık bölümleri çizer (`daTanitimAnasayfa`); zümre panelinde "Tanıtım sayfası" yönetimi (`daTanitimYonet`) (6.12) |
 | `js/idari.js` | Zümre panelinde "İdari işler": kayıt ve sınav sayıları, gruplar, kitapçık, toplantı saatleri, PDF ve Excel raporu (6.30) |
 | `js/altbilgi.js` | Altbilgi (footer) ve logo ayarı: Yazılım geliştirici paneli › Altbilgi ve logo (`daAltbilgiYonet`); gösterim `js/site.js` `daAltbilgi` (6.23) |
@@ -445,7 +446,7 @@ kurum_gor ve kurum_yonet eklendi).
   PIN giriş kartları, sınıf kodunu değiştirme. Bu sayfa ders ve öğretmen
   **atamaz**; tabloda "Ders ve öğretmen" yalnız gösterilir. Scratch/Tinkercad
   hesap bilgileri bu sayfada yoktur (yalnız şubenin öğretmeni, Sınıflarım).
-- **Öğretmen** (Sol menü › **Derslerim**, `dersplan.html?kurum=ID`):
+- **Öğretmen** (Sol menü › **Şube ayarları** › Şube al ya da bırak, `sinif.html?sekme=al`, 6.71):
   "Kendine şube al" bölümünde onaylı dersini ve kurumun **boş** şubesini
   seçer → `ogretmen_sube_al` (19). Koşullar: aktif + sinif_yonet, kurumun
   öğretmen üyesi, ders onaylı ve arşivde değil, şubede öğretmen yok, şubede
@@ -464,8 +465,7 @@ kurum_gor ve kurum_yonet eklendi).
 - **Kurallar**: şube yalnız öğrencisi ve ders kaydı yoksa silinir; öğrenci
   "Çıkar": ders kaydı yoksa silinir, varsa pasife alınır (geçmiş kaybolmaz).
   17'deki `sube_ata` RPC'si duruyor ama sayfalar artık kullanmıyor.
-- Sınıflarım'daki "Yeni şube aç" kurum yetkilisini Şubeler'e, öğretmeni
-  Derslerim'e yönlendirir. 70 ile öğretmen Derslerim'den şube açma ve silme
+- 70 ile öğretmen Şube ayarları'ndan şube açma ve silme
   **isteği** gönderir, zümre başkanı onaylar (6.63); onaysız açamaz, silemez.
 
 ### 4.3 Kurallar
@@ -1027,7 +1027,7 @@ de çalışır (yalnızca gezinme).
 
 ### 6.3 Sınıflarım sekmeleri (`js/sinif.js`)
 
-**2026-12-27'den beri** işlemler menüsü ve hızlı düğmeler yoktur: işler simge simge durur, şubenin kendi işleri sol menüdeki "Şube işlemleri" başlığındadır (6.71).
+**2026-12-27'den beri** işlemler menüsü ve hızlı düğmeler yoktur: işler simge simge durur, şubenin kendi işleri sol menüdeki "Şube ayarları" sayfasındadır (6.71).
 Aşağıda "İşlemler ▾", "Tüm işlemler" ve "Hızlı düğmeler" geçen yerler bu düzenle okunur; sekme adları ve adresler aynıdır.
 
 **Şube seçici ve İşlemler menüsü** (2026-12-17): eski Şubelerim tablosu ve
@@ -1670,7 +1670,7 @@ adım adım öğrenci sayfası bu işin dışında.
 - **Açılır başlıklar** (2026-12-24, Fettah: "sol menüde açılı menü yap"; `daYanCiz` `grup`): bağlantılar başlıkların içindedir, bir
   anda tek başlık açık durur, bulunulan sayfanın başlığı açık gelir. Kapalı başlık içindeki okunmamış toplamını gösterir
   (`daYanTopla`). İçinde tek bağlantı kalan başlık çizilmez, bağlantı doğrudan görünür. Bu düzen yukarıdaki eski sıraların yerine geçer:
-  - Öğretmen: Ana sayfa, Panel, Sınıflarım (başlıksız) · Öğrenci takibi · Ders ve müfredat · Şube işlemleri (6.71) · Kodlama ve robotik · Oyunlar · Yarışmalar · İletişim · Rolüm (6.72)
+  - Öğretmen: Ana sayfa, Panel, Sınıflarım, Şube ayarları (6.71), İş takibi (başlıksız) · Öğrenci takibi · Ders ve müfredat · Kodlama ve robotik · Oyunlar · Yarışmalar · İletişim · Rolüm (6.72)
   - Yönetim: Ana sayfa, Yönetim paneli (zümre başkanında İdari işler) · Müfredat · Kurum ve kadro · Yarışmalar · Kodlama ve robotik · Takip · İletişim · Rolüm
   - Öğrenci: Ana sayfa · Derslerim · Çalışmalarım · Kodlama ve robotik · Oyunlar · İletişim
 - **Menüyü aç/kapat** (2026-12-27, Fettah: "üst menüdeki menü butonu yerine sol menü yanında açılır kapanır bir çıkıntı"; `daYanAcKapa`, `daYanDurum`):
@@ -1717,8 +1717,8 @@ adım adım öğrenci sayfası bu işin dışında.
 **Seçim** (parametresiz, menüdeki Derslerim): 1. adım kurum kartları (şube
 sayısı, dersler, boş şube sayısı; öğretmen üyesi olunan ama şubesi olmayan
 kurumlar da) ve şubesi olmayan onaylı dersler; 2. adım `?kurum=ID` o
-kurumdaki ders/şube kartları ve **Kendine şube al** / **Bir şubeyi bırak**
-(19, 4.5). Tek kurum varsa doğrudan 2. adım. Ders
+kurumdaki ders/şube kartları ve Şube ayarları bağlantısı (şube açma, alma,
+devir ve silme 2027-01-02'den beri oradadır, 6.71). Tek kurum varsa doğrudan 2. adım. Ders
 planında "‹ Derslerim" o kuruma döner.
 
 Yeni tablo yok; 13'teki `takvim_durumu` (5.5) ile `subeler`, `oturumlar`,
@@ -1730,15 +1730,13 @@ gününün telafisi olay listesinde gösterilmez. Sınıflarım › Takvim plan�
 da telafi satırını etiketler.
 - **Üst kart**: ders, şube, kurum, ders günü, başlama tarihi, dönem;
   "Ders bitti / yoklama" (`sinif.html?sube=…&sekme=bitti`), ders sayfası,
-  yazdır. Başlama tarihi yoksa Sınıflarım › Ayarlar'a yönlendirir.
-- **Üç kart**: *Bu hafta* (dönemin kaçıncı haftası, oturum no ve konu,
-  işlendi/bugün/yoklama girilmedi; materyal hazırsa tahta ve oturum
-  düğmeleri), *Dersi anlatacağın gün* (gün adı ve tam tarih; bu hafta
-  tatilse sonraki ders günü), *Gelecek hafta* (oturum ve konu; tatilse
-  nedeni ve ondan sonraki ders).
-- **Dersin akademik takvimi**: ay ayırıcılı tablo (dönem haftası, ders
-  tarihi, oturum, konu, durum); bu hafta vurgulu, geçmiş soluk, tatil
-  sarı. Dönem haftası = dönem başlangıcının pazartesisinden sayılır.
+  yazdır. Başlama tarihi yoksa Şube ayarları'na yönlendirir.
+- **Dersin akademik takvimi: dört düğme** (2027-01-02, Fettah'ın isteği; `haftaSec`, `haftaDugme`, `haftaAyrinti`): *Önceki hafta*, *Bu hafta*,
+  *Gelecek hafta* yan yana üç ızgara (700 px altında alt alta), her birinde oturum, konu, ders tarihi ve durum. Açılışta bu hafta seçilidir; seçilen
+  haftanın dersi altta ayrıntısıyla (gün, tam tarih, tahta, oturum sayfası, "Yoklamayı gir") açılır ve en alttaki "Bu konunun işleri" o konuya geçer (`konuyaGec`).
+  Haftada iki ders (telafi) varsa ayrıntıda ikisi de durur. Tatil haftası nedenini yazar, ayrıntıda ondan önceki ya da sıradaki ders görünür. Dördüncü düğme
+  *Bütün haftalar* eski tabloyu açıp kapatır: ay ayırıcılı, bu hafta vurgulu, geçmiş soluk, tatil sarı; kapalı gelir, yazdırınca her zaman basılır.
+  Dönem haftası = dönem başlangıcının pazartesisinden sayılır. Eski üç kart (bu hafta, anlatma günü, gelecek hafta) kalktı.
 - **Haftanın konusu şubeden gelir** (2026-12-31, `daIlerleyenPlan`): takvim haftaları sayar, tatile gelen dersi telafi edip öne geçen
   ya da geride kalan şubede bu sayı sınıftaki konu değildir. Tarihler `takvim_durumu`'ndan, konular şubeden alınır: yoklaması olan
   derste o gün işlenen konu; bu haftadan sonra `guncel_oturum_id` ve sırayla gelenler; yoklaması olmayan geçmiş haftada takvimin
@@ -3012,11 +3010,11 @@ Fettah "Coding Canvas uygulamasını birebir ekle" dedi; birebir kopya konamayac
 - **Saklama** (girişli kişide hesabı, 6.77): `da_tuval` (en çok 60 tuval, biten projeler, seçilen ders ve hafta) ve `.kodtuvali.json` dosyası. Açılan dosyada yalnız `kt_` blokları kabul edilir. Öğretmen öğrencinin sonucunu **görmez** (açık iş).
 - **Deneme**: `node .claude/skills/ders-atolyesi/scripts/tuval.js` motoru, çeviriyi ve 12 çözümü; `duman.js` içinden `tuval-ekran.js` projeleri gerçek düğme, sürükleme ve kumandayla iki ekranda dener.
 
-### 6.63 Öğretmenin şube isteği ve şube arşivi (70, `js/plan.js`, `js/hesap.js`, `js/subeler.js`, 2026-12-26)
+### 6.63 Öğretmenin şube isteği ve şube arşivi (70, `js/sube-is.js`, `js/hesap.js`, `js/subeler.js`, 2026-12-26)
 
 Fettah'ın isteği: şube ekleme ve silmeyi öğretmen yapabilsin, onayı zümre başkanına düşsün.
 
-- **Öğretmen** (Derslerim, seçili kurum): "Yeni şube aç" (ders, ad, gün, not) ve "Şube sil" (şube, neden) istek gönderir; "Şube isteklerim"de
+- **Öğretmen** (Şube ayarları, 6.71): "Yeni şube aç" (ders, ad, gün, not) ve "Şube sil" (şube, neden) istek gönderir; "Şube isteklerim"de
   durumu, red nedenini görür, bekleyeni geri çeker (kararlar 60 gün durur). Yalnız öğretmeni olduğu kurum, onaylı dersi ve kendi şubesi. Boş şubeyi
   alma ve bırakma (19) onaysız kalır: ikisi de şube açıp silmez. Üçüncü tür istek devirdir (6.80).
 - **Kime düşer** (`sube_onaylar_mi`): dersin zümresinde `sube_yonet` yetkisi olan kişi ya da tam yetkili. Kurum yöneticisi ve başka zümrenin başkanı
@@ -3151,15 +3149,19 @@ Fettah'ın isteği: ders bitince oturumu açık kalan öğrencinin oturumu kapan
 - **Deneme**: `scripts/ders-sonu.sql` (iki öğretmen, üç şube, peş peşe ders, iptal, canlı ders), `scripts/ders-sonu-ekran.js` (PR'da ayrı `ders-sonu` işi, gerçek saatle:
   uyarı, perde, zil, ikinci sekme, saati yanlış bilgisayar, başka öğretmenin öğrencisi, canlı ders).
 
-### 6.71 Şube işlemleri başlığı ve Sınıflarım'ın simgeleri (`js/site.js` `subeIs`, `js/sinif.js` `islemMasasi`, `js/plan.js` `hedefeGit`, 2026-12-27)
+### 6.71 Şube ayarları sayfası ve Sınıflarım'ın simgeleri (`js/sinif.js` `islemMasasi`, `js/sube-is.js`, `js/site.js` `subeIs`, 2026-12-27, 2027-01-02)
 
-Fettah'ın isteği: "şubelerim ve şube işlemlerinin hepsi sol menüde bir açılır buton olsun", Sınıflarım'daki şube işleri de oraya taşınsın, kalan işlemler
-Sınıflarım'da masaüstü teması gibi görünsün.
+Fettah'ın ilk isteği şube işlerinin sol menüde bir açılır başlık olması, Sınıflarım'da kalanların masaüstü teması gibi görünmesiydi. 2027-01-02'de başlıktaki
+şube satırlarının hepsinin Şube ayarları'nda toplanmasını istedi; menüde tek bağlantı kaldı.
 
-- **Şube işlemleri** (öğretmen menüsü; ilk adı "Şubelerim"di): Şube ayarları, Takvim planı, Yeni şube aç, Şube al ya da bırak, Şube sil. Son üçü `sinif_yonet`
-  ister ve Derslerim'deki kutulara gider (`dersplan.html#dp-yeni`, `#dp-al`, `#dp-sil`); önce kurum seçilmesi gerekirse istenen kutu seçimden sonra açılır.
-  Yönetim rollerinde yoktur, orada "Kurum ve kadro › Şubeler" durur. Şubelerin listesi menüde yoktur (6.72).
-- **Sınıflarım açıkken** menüdeki şube işi sayfayı yeniden açmaz, seçili şube korunur (`js/sinif.js` tıklamayı kendisi işler). Hangi bölümün açık olduğunu `DA_YAN.sn` taşır.
+- **Şube ayarları** (öğretmen menüsünde Sınıflarım'ın altında, `sinif.html?sekme=ayar`): Genel ayarlar (`ayar`: şu anki konu, başlama tarihi, gün, kodlar), Takvim planı (`takvim`),
+  Yeni şube aç (`yeni`), Şube al ya da bırak (`al`), Şube devret (`devir`), Şube sil (`sil`). Sayfa Sınıflarım ile aynıdır; bu altı sekmeden biri açıkken başlık "Şube ayarları" olur ve yalnız bu altı simge
+  çizilir (`subeIsi`, `SUBE_GRUP`), Sınıflarım'ın simgeleri görünmez. Son dördü `sinif_yonet` ister. Şube değişince açık iş değişmez. Şubesi olmayan öğretmende yalnız açma ve alma vardır.
+- **Son dört bölüm** `js/sube-is.js` `daSubeIs`'tedir: `getir` (şubeler, boş şubeler, `sube_isteklerim`), `ciz`, `yap`. Kurum sol menüden gelir; "Tüm kurumlarım" seçiliyse bölümün başında sorulur ve seçili şubenin kurumuyla başlar.
+  "Şube isteklerim" listesi dördünün de altındadır. Kural ve yetki değişmedi (19, 70, 88). Derslerim'de yalnız ders kartları, "onayı bekliyor" yazısı ve "Sana devredilen şubeler" kalır.
+- **Eski adresler** (`dersplan.html#dp-yeni`, `#dp-al`, `#dp-devir`, `#dp-sil`) Şube ayarları'nın ilgili bölümüne gider.
+- Yönetim rollerinde yoktur, orada "Kurum ve kadro › Şubeler" durur.
+- **Sınıflarım açıkken** menüdeki bağlantı sayfayı yeniden açmaz, seçili şube korunur (`js/sinif.js` tıklamayı kendisi işler). Hangi bölümün açık olduğunu `DA_YAN.sn` taşır.
 - **Simgeler** (`islemMasasi`, `MASA_GRUP`): Ders (Ders bitti, Yoklama, Konu kazanımı, Sınıf defteri, Sunumlar) ve Öğrenciler (Öğrenciler, Giriş kartları, Mesajlar,
   Portfolyolar, Konu kontrolü, Konu sınavı, Tinkercad bilgileri). Ana sayfanın `.masa-i` biçimi; bağlantı değil düğmedir. Altında yalnız durum yazar (bugün yoklama alındı mı,
   öğrenci ve proje sayısı), açıklama üstüne gelince çıkar. Yeni iş eklenince `sekmeListesi`, `MASA_GRUP` ve `MASA_IS`'e yazılır. Bölümün başlığı ekranda değilse sayfa oraya kayar (`bolumeGit`).
@@ -3173,7 +3175,7 @@ Fettah'ın isteği: şubeler hem Sınıflarım'da hem menüdeki "Şubelerim"de s
 - **Sınıflarım başlığa gömülmez**, Ana sayfa ve Panel'in altında tek dokunuştadır. Her bağlantı menüde bir kez geçer. Öğretmenin başlıkları:
   - Öğrenci takibi: Öğrenci listesi, Öğrenci talepleri, Ödev ve sınav, Sınıf defteri, Raporlar. Başlık kapalıyken bekleyen talep sayısını gösterir.
   - Ders ve müfredat: Derslerim, Ders programım, herkese açık dersler, Müfredat, Ek etkinlikler, Sıfırdan Zirveye, Ücretsiz eğitimler.
-  - Şube işlemleri (6.71).
+  - Şubenin işleri başlık değildir: Şube ayarları tek bağlantıdır (6.71).
   - Kodlama ve robotik (`kodGrup`): Scratch, Sıfırdan Turnuvaya, Kod Tuvali, Görev Sahası, Yağmur Ormanı. Öğrencide, yönetimde ve yerel sınıfta da vardır.
   - Oyunlar (`oyunGrup`): Oyun atölyesi, PolatCraft, Satranç, Klavye Kütüphanesi.
   - Yarışmalar, İletişim.
@@ -3355,11 +3357,11 @@ Fettah'ın isteği: kararlar alındığı toplantının tarihi altında dursun, 
 - **Yetki**: kararı gören kişi (`idari_yetkim`) ekleyebilir; `is_kararlari` başkasına boş döner. 87 canlı değilse düğmeler çıkmaz, iki sayfa eskisi gibi çalışır.
 - **Deneme**: `scripts/karar-is.js`.
 
-### 6.80 Şube devri (88, `js/plan.js`, `js/hesap.js`, 2026-12-28)
+### 6.80 Şube devri (88, `js/sube-is.js`, `js/plan.js`, `js/hesap.js`, 2026-12-28)
 
 Fettah'ın isteği: öğretmenin kurumu değişince ders şubesini yeni gelen öğretmene olduğu gibi devretsin, onay zümre başkanına düşsün.
 
-- **Öğretmen** (Derslerim › "Şubeni başka öğretmene devret"; sol menü › Şube devret; "Kurumlarımı düzenle" penceresinde bağlantı): açık kurumdaki şubelerinden birini ya da birkaçını işaretler,
+- **Öğretmen** (Şube ayarları › Şube devret, 6.71; "Kurumlarımı düzenle" penceresinde bağlantı): açık kurumdaki şubelerinden birini ya da birkaçını işaretler,
   dersin zümresindeki aktif öğretmenlerden birini seçer. Listede yalnız ad görünür, unvan yazmaz (4.3). Birinde engel varsa hiçbiri gitmez.
 - **Onay**: 6.63'teki şube istekleriyle aynı yer ve aynı kişi (`sube_onaylar_mi`); öğretmen, yeni öğretmen, öğrenci ve kayıt sayısı görünür. Koşullar onay anında yeniden denetlenir (`sube_devir_engeli`).
   Devreden zaten karar verecek kişiyse beklemez. Yeni öğretmenden ayrıca onay istenmez.
@@ -3660,6 +3662,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2027-01-02** · Sol menüdeki "Şube işlemleri" başlığı kalktı, altı şube işi Şube ayarları sayfasında toplandı; Derslerim'de dersin akademik takvimi dört düğme: önceki, bu, gelecek hafta ve bütün haftalar (Fettah'ın isteği; 6.11, 6.71, `js/sube-is.js`, `js/plan.js`, `js/sinif.js`, `js/site.js`). SQL yok. Canlıda değil.
 - **2026-12-31** · İşlem ve Algoritma Oturum 14, 15 ve 16 (yarıyıl tatiline kadarki dersler): 13'er sayfalık tahta sunumu, dans kodlama, iç içe döngüyle boyama ve zarlı oyun denemeleri, altı kâğıtta anında kontrol ve ipucu (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/etkinlik/algoritma.py`, `js/sunum-ders.js`, `js/etkinlik.js`). SQL yok. Canlıda.
 - **2026-12-31** · İşlem ve Algoritma Oturum 13: konuyu anlatan 12 sayfalık tahta sunumu (süre, kura, kalem, robot denemesi), cevabı anında kontrol eden kâğıt, öğretmene boş kâğıt baskısı, çalışma kâğıtları portfolyoda (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `js/sunum-ders.js`, `js/etkinlik.js`, `js/kagit-portfolyo.js`, `supabase/97_kagit_portfolyo.sql`). Canlıda.
 - **2026-12-31** · Veli onayının kanıtı (ad, IP, tarayıcı) Supabase'de kalmaz, şifreli Drive'da durur (Fettah'ın kararı; 6.74, `supabase/95_veli_izin_kaniti.sql`, `kurye/kurye.js`, `js/veli.js`). Canlıda (2026-12-31).

@@ -1557,7 +1557,7 @@ function initHesapPanel() {
     }));
     function yazabilir(o) {
       if (genel) return true;
-      if (o.sube_id) return false; // şube iptali Sınıflarım > Takvim planı'ndan, şubenin öğretmeniyle
+      if (o.sube_id) return false; // şube iptali Şube ayarları > Takvim planı'ndan, şubenin öğretmeniyle
       return !!o.kurum_id && kurumYon && km.indexOf(o.kurum_id) >= 0;
     }
     return { genel: genel, km: km, kurumYon: kurumYon, kapsamlar: kapsamlar, yazabilir: yazabilir };
