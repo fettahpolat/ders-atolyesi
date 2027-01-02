@@ -3607,7 +3607,7 @@ Sonra (2027-01-02) istedi: belgede Ders Atölyesi logosu olmasın, Çocuk Ünive
 
 ## 7. Test yöntemi
 
-Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar).
+Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'leri yerelde kurar, `tarayici.js` siteyi onunla açar). Deneme tarayıcısı canlı veritabanına da canlı anlık yayına da bağlanmaz (`c.route` WebSocket'i tutmaz, onu `routeWebSocket` kapatır); gerçek yayın yalnız `REALTIME=1` ile denenir.
 
 1. **Yerel Postgres**: 01, 02, 04, eski rol verisi, 05, sonra 05 bir kez daha
    (tekrar çalışabilirlik), 06 iki kez. Yetki testi (39 kontrol) ve otomasyon
@@ -3739,6 +3739,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2027-01-02** · PR denemeleri canlı sunucuya anlık yayın bağlantısı açıyordu (100 dakikada yaklaşık 3000); deneme tarayıcısı artık açmaz (7, `scripts/tarayici.js`). Site dosyası ve SQL değişmedi.
 - **2027-01-02** · Sınıf aynı anda girince site tıkandı; sayfalar veritabanına artık sırayla sorar, sayaçlar seyrekleşti ve sunucu zorlanınca susar (Fettah: "siteyi acil kullanabilir hale getirmemiz lazım"; 6.90, `js/site.js`, `js/ogrenci.js`). SQL yok. Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Belgede Çocuk Üniversitesi logosu ve adı, başlıkta ders adı var; Ders Atölyesi logosu ve "sertifika" sözü kalktı, 4 oturumluk tamamlama belgesi eklendi (Fettah'ın isteği; 6.89, `supabase/102_tamamlama_belgesi.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Öğretmen, yoklamada derse gelenlere konu sertifikasını, katılımı yetenlere ders sertifikasını toplu ya da tek tek yazdırır (Fettah'ın görevi; 6.89, `js/sertifika.js`). 8 tema; öğretmenin seçtiği tema öğrencinin "Sertifikalarım" sekmesinde de görünür (`supabase/101_sertifika.sql`). Canlıda (Fettah'ın onayıyla).
