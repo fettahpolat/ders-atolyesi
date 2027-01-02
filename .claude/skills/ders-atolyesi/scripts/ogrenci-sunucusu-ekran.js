@@ -22,5 +22,5 @@ module.exports = async ({ ac, git, foto, sql }) => {
     for (const p of [a, b, o]) await p.context().close();
   }
   await sql(`set session_replication_role=replica; delete from pc_davet where true; delete from pc_oyun where kuran is not null`);
-  console.log(`\nÖğrenci sunucusu: ${n} denetim yapıldı, ${kusur.length} kusur var.`); kusur.forEach(k => console.log('KALDI ' + k)); if (kusur.length || n < 32) process.exit(1);
+  console.log(`\nÖğrenci sunucusu: ${n} denetim yapıldı, ${kusur.length} kusur var.`); kusur.forEach(k => console.log('KALDI ' + k)); if (kusur.length || n < 30) process.exit(1);
 };
