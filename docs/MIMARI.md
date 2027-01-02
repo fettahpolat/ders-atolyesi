@@ -203,7 +203,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/102_tamamlama_belgesi.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** 4 oturumluk tamamlama belgesi (6.89): `sube_sertifika.dort`, `dort_en_az`; 9 değerli `sertifika_ayar_kaydet` (7 değerli eskisi önbellekteki sayfa için durur), `sertifikalar` artık `dortler` ve `kurum` da döner. |
 | `supabase/107_hizli_islevler.sql` | **Canlıda** (2027-01-02). Sık çağrılan 56 küçük işlev `sql` yerine `plpgsql` (sorgu planı saklanır), `ogt_mesaj_ozet` ve `ogr_arkadaslar` tek okumayla (6.91). Sonuç, izin ve tablo değişmez. 103-106 açık oyun dallarındadır |
 | `supabase/108_toplu_istek.sql` | **Canlıda** (2027-01-02). `ogr_toplu(p_token, p_adlar)` ve `ogt_toplu(p_adlar)`: sayfanın küçük okumaları tek istekte. Yetki taşımaz (invoker), yalnız adı yazılı işlevleri çağırır; tablo ve veri değişmez (6.92) |
-| `supabase/109_arama_haberi.sql` | `ogr_canli` cevabına `arama` (çalan arama var mı) eklendi; okunmamış mesaj sayısı için iki küçük dizin (6.93). Tablo, veri ve izin değişmez |
+| `supabase/109_arama_haberi.sql` | **Canlıda** (2027-01-02). `ogr_canli` cevabına `arama` (çalan arama var mı) eklendi; okunmamış mesaj sayısı için iki küçük dizin (6.93). Tablo, veri ve izin değişmez |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -3652,7 +3652,7 @@ Fettah'ın isteği: "sistemi 1000 kişi olarak kodla ve ücretsizde kal; ileride
 | 0,1 çekirdek | 1000 kişi, 1 dakikada | 87 sn / 185 sn |
 
   Herkes girdikten sonra 0,1 çekirdekte cevaplar yeniden 0,1 saniyenin altındadır. Canlı ücretsiz sunucunun 0,1 çekirdek gibi davrandığı olay gününden tahmindir. Bir yıllık veriyle (240 bin arkadaş mesajı, 60 bin arama) soru başına süre en çok 1,5 kat arttı.
-- **Deneme**: `scripts/ag-sira.js`, `scripts/arama-haberi.sql`, `scripts/kalabalik-ekran.js` (her PR'da). **Denenmedi**: gerçek sınıf, 1000 açık yayın bağlantısı, satranç ve blok oyunu kalabalığı.
+- **Deneme**: `scripts/ag-sira.js`, `scripts/arama-haberi.sql`, `scripts/kalabalik-ekran.js` (her PR'da). Canlıda geri alınan denemede arama yokken, çalarken ve arayanda beklenen cevap geldi; gövde depodakiyle aynı (md5), izin ve satır sayıları değişmedi. **Denenmedi**: gerçek sınıf, 1000 açık yayın bağlantısı, satranç ve blok oyunu kalabalığı.
 
 ## 7. Test yöntemi
 
@@ -3788,7 +3788,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2027-01-02** · Site sunucunun gücüne kendisi uyar: yoğunken seyrek sorar, hata yerine sırada bekletir, sunucu hızlanınca ya da paket yükselince kendiliğinden hızlanır; sesli arama ayrıca yoklanmaz (Fettah'ın isteği; 6.93, `js/site.js`, `js/canli.js`, `js/ses.js`, `js/ogrenci.js`, `supabase/109_arama_haberi.sql`).
+- **2027-01-02** · Site sunucunun gücüne kendisi uyar: yoğunken seyrek sorar, hata yerine sırada bekletir, sunucu hızlanınca ya da paket yükselince kendiliğinden hızlanır; sesli arama ayrıca yoklanmaz (Fettah'ın isteği; 6.93, `js/site.js`, `js/canli.js`, `js/ses.js`, `js/ogrenci.js`, `supabase/109_arama_haberi.sql`). Canlıda (Fettah'ın sözüyle).
 - **2027-01-02** · Sınıf listesi ve Giriş düğmesinde yalnız ilk tıklama sayılır; sayfanın küçük soruları tek istekte toplanır, meşgul sunucuda oturum silinmez, kurum listesi kaybolmaz (Fettah'ın isteği; 6.92, `js/site.js`, `js/ogrenci.js`, `supabase/108_toplu_istek.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Giriş, sayaç ve izin işlevleri hafifledi: aynı cevap, daha az işlemci (Fettah: "aynı anda 1000 kişi giriş yapacak"; 6.91, `supabase/107_hizli_islevler.sql`). Site dosyası değişmedi. Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · PR denemeleri canlı sunucuya anlık yayın bağlantısı açıyordu (100 dakikada yaklaşık 3000); deneme tarayıcısı artık açmaz (7, `scripts/tarayici.js`). Site dosyası ve SQL değişmedi.
