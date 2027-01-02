@@ -633,6 +633,7 @@
         if (sessiz) { msjListeyiYenile(); msjRozet(); } else { ciz(); var el = document.getElementById('msj-liste'); if (el) el.scrollTop = el.scrollHeight; }
       }).catch(function (er) { if (!sessiz) { S.msj.hata = hataMetni(er); S.msj.yuklendi = true; ciz(); } });
     }
+    S.sayTur = Math.floor(Math.random() * 4);
     function okunmamisGetir() {
       if (!S.token || S.sekme === 'mesaj') return;
       rpc('ogr_mesaj_okunmamis', { p_token: S.token }).then(function (r) {
@@ -641,7 +642,7 @@
       }, function () {});
     }
     setInterval(function () {
-      if (!S.profil || document.hidden) return;
+      if (!S.profil || document.hidden || (S.sekme !== 'mesaj' && S.sekme !== 'arkadas' && ++S.sayTur % 4)) return; // yazışma açık değilken 80 saniyede bir (6.90)
       if (S.sekme === 'mesaj') mesajlariGetir(true); else okunmamisGetir();
       if (S.sekme === 'arkadas') { if (GRUP.secili()) GRUP.konusma(true).then(function () { return arkListeGetir(true); }); else if (S.ark.sec) arkKonusmaGetir(true); else arkListeGetir(true); } else arkOkunmamis();
     }, 20000);

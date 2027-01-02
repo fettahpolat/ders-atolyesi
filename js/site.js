@@ -248,13 +248,38 @@ function daKok() {
   var sc = document.querySelector('script[src*="js/site.js"]');
   return sc ? sc.src.replace(/js\/site\.js.*$/, '') : '';
 }
+/* Veritabanına giden istekler (6.90). Ücretsiz sunucu küçüktür; 2027-01-02'de bir sınıf aynı anda girince sayfa başına 15 istek ve yenilenen sayaçlar kuyruğu doldurdu, site 8 dakika açılmadı.
+   Sekme başına en çok 3 istek birlikte gider, gerisi sıra bekler; sayaçlar (ARKA) en sona kalır, aynısı yoldayken yenisi gönderilmez. Sunucu hata verince sayaçlar 1-2 dakika susar.
+   Giriş, canlı ders, satranç ve blok oyunu (HIZLI) sıraya girmez. */
+var DA_AG = { giden: 0, sira: [], ayni: {}, sus: 0, HIZLI: /^ogr_(giris|cikis|canli)|^ogt_canli|_pc_|satranc/, ARKA: /okunmamis$|^ogr_nabiz$|^ogt_mesaj_ozet$|_sayi$/ };
+function daAg(u, o) {
+  var m = /\/rest\/v1\/(?:rpc\/)?([a-z0-9_]+)/.exec(String((u && u.url) || u)), ad = m ? m[1] : '';
+  if (!ad || DA_AG.HIZLI.test(ad)) return fetch(u, o);
+  var arka = DA_AG.ARKA.test(ad), k = ad + '|' + ((o && o.body) || '');
+  if (!arka) return daAgSira(u, o, false);
+  if (Date.now() < DA_AG.sus) return Promise.resolve(new Response('{"code":"DA503","message":"Sunucu yoğun"}', { status: 503, headers: { 'Content-Type': 'application/json' } }));
+  if (!DA_AG.ayni[k]) { DA_AG.ayni[k] = daAgSira(u, o, true); var bitti = function () { delete DA_AG.ayni[k]; }; DA_AG.ayni[k].then(bitti, bitti); }
+  return DA_AG.ayni[k].then(function (r) { return r.clone(); });
+}
+function daAgSira(u, o, arka) {
+  return new Promise(function (ok, no) {
+    DA_AG.sira.push({ arka: arka, git: function () { return fetch(u, o).then(function (r) { if (r.status >= 500) DA_AG.sus = Date.now() + 60000 + Math.random() * 60000; ok(r); }, no); } });
+    daAgIsle();
+  });
+}
+function daAgIsle() {
+  while (DA_AG.giden < 3 && DA_AG.sira.length) {
+    var i = DA_AG.sira.findIndex(function (x) { return !x.arka; }), x = DA_AG.sira.splice(Math.max(0, i), 1)[0];
+    DA_AG.giden++; Promise.race([x.git(), new Promise(function (ok) { setTimeout(ok, 15000); })]).then(function () { DA_AG.giden--; daAgIsle(); }); // 15 saniyede dönmeyen istek sırayı tutmaz
+  }
+}
 function daSupa() {
   if (DA._sbp) return DA._sbp;
   DA._sbp = new Promise(function (ok, no) {
     if (!daAcik()) { no(new Error('kapali')); return; }
     function kur() {
       DA._sb = window.supabase.createClient(DA_AYAR.url, DA_AYAR.key, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }, global: { fetch: daAg }
       });
       ok(DA._sb);
     }
@@ -1054,7 +1079,7 @@ function daYanSayGetir() {
    Öğretmen: okunmamış öğrenci mesajı sayısı; tek yazışmada yeni mesaj varsa tıklayınca doğrudan
    o yazışma (mesajlar.html?sube=&ogr=) açılır, birden çoksa kısa liste, hiç yoksa Öğrenci mesajları.
    Öğrenci: öğretmenden gelen okunmamış mesaj; tıklayınca portfolyo.html?sekme=mesaj.
-   Sayı 30 saniyede bir (sekme görünürken) yenilenir; mesajlar.html kendi yenilemesinde de günceller. */
+   Sayı yaklaşık 90 saniyede bir (sekme görünürken) yenilenir; mesajlar.html kendi yenilemesinde de günceller. */
 var DA_ZIL = { ozet: null, n: 0, baslik: '' };
 /* Mesaj dışında zile düşen istekler. liste: Öğrenci talepleri sayfasındakiler (talepler.html, 6.54); yalnız seçili kurum sayılır.
    dis / panel: mesajlarda değil başka sayfada yanıtlanır. yok: SQL'i canlı değil */
@@ -1219,7 +1244,7 @@ function daZilSay(n, ozet) {
 }
 function daZilZamanla() {
   if (DA_ZIL.zaman) return;
-  DA_ZIL.zaman = setInterval(function () { if (!document.hidden) daYanSayGetir(); }, 30000);
+  DA_ZIL.zaman = setInterval(function () { if (!document.hidden) daYanSayGetir(); }, 75000 + Math.random() * 30000); // herkes aynı anda sormasın (6.90)
 }
 function daYanCikis(kim) {
   if (kim === 'yerel') { fetch('/yerel/cik', { method: 'POST' }).then(function () { location.href = '/yerel/gir'; }); return; }
