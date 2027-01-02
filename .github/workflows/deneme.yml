@@ -91,6 +91,9 @@ jobs:
       - name: Ara tatil ve yarıyıl hafta sonu derslerini de kapsıyor mu (99)
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/hafta-sonu-tatil.sql"
 
+      - name: Yoklamasız işlenen konuları kim okur (100)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/islenen-konular.sql"
+
       - name: Yarışma takımı, dışarıdan öğrenci ve davet izinleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/yarisma-davet.sql"
 
