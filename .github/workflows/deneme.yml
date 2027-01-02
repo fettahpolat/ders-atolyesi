@@ -85,6 +85,9 @@ jobs:
       - name: Ders bitince oturum kapanması
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/ders-sonu.sql"
 
+      - name: Ara tatil ve yarıyıl hafta sonu derslerini de kapsıyor mu (99)
+        run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/hafta-sonu-tatil.sql"
+
       - name: Yarışma takımı, dışarıdan öğrenci ve davet izinleri
         run: psql -X -q -h /tmp -p 5499 -U postgres -d deneme -f "$DUZENEK/yarisma-davet.sql"
 
@@ -134,6 +137,9 @@ jobs:
 
       - name: Konunun altında Excel, yoklama, değerlendirme ve işlendi (6.83)
         run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=300000 node "$DUZENEK/tarayici.js" "$DUZENEK/konu-is-ekran.js"
+
+      - name: Cumartesi şubesinin takviminde ara tatil (99)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" SURE=240000 node "$DUZENEK/tarayici.js" "$DUZENEK/hafta-sonu-tatil-ekran.js"
 
       # Takvimi bugüne göre yeniden kurar, bu yüzden sonlarda çalışır (6.11)
       - name: Derslerim'de haftanın konusu şubenin gerçek konusu
