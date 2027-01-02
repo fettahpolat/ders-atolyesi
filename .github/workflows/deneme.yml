@@ -69,6 +69,8 @@ jobs:
           node "$DUZENEK/polatcraft-iki-sayfasiz.js"
           psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/oyun-izni.sql"
           node "$DUZENEK/oyun-izni-sayfasiz.js"
+          psql -X -q -h /tmp -p 5499 -U postgres -d deneme -v ON_ERROR_STOP=1 -f "$DUZENEK/ogrenci-sunucusu.sql"
+          node "$DUZENEK/ogrenci-sunucusu-sayfasiz.js"
 
       - name: Satranç bulmacaları, her çözüm ve kayıt izni (6.44.1)
         run: |
@@ -197,6 +199,7 @@ jobs:
           - {dosya: oturum14-16-ekran, ekran: hepsi} # 6.88
           - {dosya: kura-ekran, ekran: hepsi} # 6.4.1
           - {dosya: oyun-izni-ekran, ekran: hepsi} # 6.58.6
+          - {dosya: ogrenci-sunucusu-ekran, ekran: hepsi} # 6.58.7
           - {dosya: kura-soru-ekran, ekran: hepsi} # 6.4.3
           - {dosya: isler, ekran: hepsi} # 6.75
           - {dosya: is-rehber, ekran: hepsi} # 6.84

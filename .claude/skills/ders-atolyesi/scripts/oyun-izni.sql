@@ -37,7 +37,7 @@ select pg_temp.kim('08'); select pg_temp.hata('zümre başkanı başkasının ş
 select pg_temp.kim('03'); select pg_temp.hata('öğretmen tabloyu okuyamaz','select * from pc_izin','permission denied'); select pg_temp.hata('uydurma durum',$$select ogt_pc_izin(array['00000000-0000-4000-8000-0000000000a1'::uuid],'belki')$$,'listeden');
 
 -- Kayıt yokken açık; kapalı; yeniden açık
-select pg_temp.kim('anon'); select pg_temp.ol('başta açık',ogr_pc_izin('jeton1')='{"acik":true}'::jsonb and ogr_pc_durum('jeton1')#>>'{izin,acik}'='true');
+select pg_temp.kim('anon'); select pg_temp.ol('başta açık',ogr_pc_izin('jeton1')->>'acik'='true' and ogr_pc_durum('jeton1')#>>'{izin,acik}'='true');
 select pg_temp.kim('03'); select ogt_pc_ac(pg_temp.id('a1'),40) is null;
 select pg_temp.ol('kapatınca açık sınıf dünyası da kapanır',(select (x->>'kalan')::int=0 and x->>'izin'='kapali' from jsonb_array_elements(ogt_pc_izin(array[pg_temp.id('a1')],'kapali')->'subeler') x where x->>'id'=pg_temp.id('a1')::text));
 select pg_temp.ol('öbür şubesi değişmez',(select x->>'izin'='acik' from jsonb_array_elements(ogt_pc_subeler()->'subeler') x where x->>'id'=pg_temp.id('a2')::text));

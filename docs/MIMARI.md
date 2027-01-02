@@ -201,6 +201,7 @@ Supabase (proje "ders-atolyesi", Frankfurt, ücretsiz plan)
 | `supabase/100_islenen_konular.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** `islenen_konular` (şube, tarih, oturum): yoklaması alınmamış derste işlenen konular, örneğin bir haftada iki konu (6.11). Şubeyi gören okur, siteden yazılmaz; yoklama, devam ve öğrenci sayfası bakmaz |
 | `supabase/101_sertifika.sql` | **Canlıda (2027-01-02, Fettah'ın onayıyla).** Sertifika teması ve öğrencinin sertifikaları (6.89): `sube_sertifika` (yalnız RPC); `sertifika_ayar`, `sertifika_ayar_kaydet`, `ogr_sertifikalarim` (anon, oturum anahtarıyla), `ogt_ogrenci_sertifikalar`. |
 | `supabase/103_oyun_izni.sql` | **Yazıldı, canlıda değil.** Öğretmen blok oyununu kendi şubesinde açar, kapatır ya da yalnız ders saatinde kapalı tutar (6.58.6): `pc_izin` (yalnız RPC); `ogt_pc_izin`, `ogr_pc_izin` (anon, oturum anahtarıyla), iç `pc_izni`, `pc_ders_sonu`; `ogr_pc_durum` ve `ogt_pc_subeler`'e izin eklendi. |
+| `supabase/104_ogrenci_sunucusu.sql` | **Yazıldı, canlıda değil.** Öğrenci kendi sınıfı içinde süreli sunucu açar, arkadaş çağırır (6.58.7): `pc_oyun.kuran`, `pc_davet` (yalnız RPC); `ogr_pc_sunucu`, `ogr_pc_s` (anon, oturum anahtarıyla), `ogt_pc_s`, `ogt_pc_sunucu_kapat`, iç `pc_oyun_is`, `pc_sunucum`, `pc_temizle`. 103'ten sonra çalışır |
 | `js/tanima.js`, `js/uygunluk.js` | Girişte sorulan sorular, penceresi ve Profilim'deki kart; “Kim hangi yarışmaya uygun” sayfası (`uygunluk.html`) (6.86) |
 | `js/ilerleme.js` | Oyun ilerlemesi: beş oyunun kaydını `daKayit` üzerinden hesaba (kurye) ya da girişsizde bu bilgisayara yazar (6.77) |
 | `js/yarisma-katalog.js` | Yarışma bilgisi (elle güncellenir) ve durum/uyarı hesabı (6.37) |
@@ -755,7 +756,7 @@ bilgilerini (şifre dahil) yalnızca şubenin kendi öğretmeni okur.
 
 ### 5.4 SQL çalıştırma sırası
 
-Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` → `100` → `101` (64 ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
+Yeni kurulum: `01` → `02` → `04` → `05` → `06` → `07` → `08` → `09` → `10` → `11` → `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19` → `20` → `21` → `22` → `23` → `24` → `25` → `26` → `27` → `28` → `29` → `30` → `32` → `33` → `34` → `35` → `36` → `37` → `38` → `39` → `40` → `41` → `42` → `43` → `44` → `45` → `46` → `47` → `48` → `49` → `50` → … → `63` → `65` → `66` → `67` → `68` → `69` → `70` → `71` → `72` → `73` → `74` → `75` → `76` → `77` → `78` → `79` → `80` → `81` → `82` → `83` → `84` → `86` → `87` → `88` → `89` → `90` → `91` → `92` → `93` → `94` → `95` → `96` → `97` → `98` → `99` → `100` → `101` → `103` → `104` (64 ayrıldı; 102 başka işe ayrıldı; 31 başka işe ayrıldı; 33, 30'dan sonra çalışır). Sunucu işlevi `mufredat-dosya` 33'ten sonra yayınlanır; `davet-eposta` 89'dan sonra, `RESEND_API_KEY` ve `DAVET_GONDEREN` gizli değerleriyle.
 
 86 **canlıda** (2026-12-28, zümre takibi). Yeni tablo `zumre_defter` ve işlevleri; `toplantilar.kime` kuralına `zumre` eklenir, başka tablo ve satıra dokunmaz.
 
@@ -2993,6 +2994,20 @@ eski HP, akıllı tahta, tablet ve kalabalık sınıfla denenmedi.
   Tek başına denemeler artık öğretmen hesabıyla açılır.
 - **Denenmedi**: gerçek sınıf, belediye ağı, gerçek telefon.
 
+#### 6.58.7 Öğrencinin sunucusu (104, `js/polatcraft.js`, 2027-01-02)
+
+İstek (Fettah): "öğrenciler kendi sınıfları içinde sunucu açıp aynı haritada oynayabilsin, sunucu süresi belirleyip arkadaş davet etsin". **Durum: canlıda değil.**
+
+- **Nasıl**: giriş ekranında "Arkadaşlarınla oyna": süre (20, 40, 60 dakika) ve sınıf listesinden arkadaş seçilir. Çağrılan "… seni sunucusuna çağırdı" kartını ve Katıl düğmesini görür; tek başına oynuyorsa oyunun içinde haber gelir.
+- **Kuran** oyunun içindeki Sunucu düğmesinden çağrı ekler, çıkarır (çıkarılan birkaç saniyede düşer), süreyi değiştirir, kapatır. Süre bitince kapanır, dünya durur; yeniden açınca kaldığı yerden sürer.
+- **Yalnız kendi şubesi**: liste ve çağrı aynı şubedendir, başka sınıf görünmez. Ekranda sınıftaki ad yazar, serbest sohbet yoktur (6.58'deki hazır sözler geçer). Çağrılmayan giremez; kural `pc_ogrenci`'dedir.
+- **Öğretmen** şube kartında açık sunucuları, kuranı ve içeridekilerin sayısını görür; girip bakar ya da kapatır. Oyun kapalıysa ya da derste kapalı durumundaysa (6.58.6) sunucu açılmaz, açık olanlar da kapanır. Öğretmenin süreyle açtığı sınıf dünyasındaki ders istisnası öğrenci sunucusunda yoktur.
+- **Kayıt**: her sunucu `pc_oyun`'da bir satırdır, `kuran` dolu olur; sınıf dünyasınınki boştur. Öğrenci başına bir sunucu. Blok, çanta, sandık, arsa sınıf dünyasının tablolarında, sunucuya ayrı tutulur. Öğrenci silinince sunucusu da silinir; kapalı duran sunucu kendiliğinden silinmez (boş dünya yer tutmaz, yalnız konan bloklar yazılır).
+- **Tek kapı**: sınıf dünyasının işlevleri `p_oyun` ile çalıştığından sunucu için hepsi `ogr_pc_s` / `ogt_pc_s` → `pc_oyun_is`'ten geçer; yeni oyun işi eklenirse oraya da yazılır.
+- **Ücretsiz sınır**: şubede aynı anda en çok 10 sunucu; içeride yalnızsa eşitleme 2,5 saniyede bir; aylık payın %60'ı dolunca yeni sunucu açılmaz, sınıf dünyasına yer kalır.
+- **Deneme**: `scripts/ogrenci-sunucusu.sql` (49), `scripts/ogrenci-sunucusu-sayfasiz.js` (gerçek oyun kodu, üç öğrenci ve öğretmen), `scripts/ogrenci-sunucusu-ekran.js` (iki ekran boyu).
+- **Denenmedi**: gerçek sınıf, belediye ağı, gerçek telefon, aynı anda birçok sunucu.
+
 ### 6.59 Yağmur Ormanı: dört rollü takım, yapay zekâ seti ve rehber (`yagmur-ormani.html`, `js/orman-motor.js`, `js/orman-dil.js`, `js/orman.js`, `js/orman-rehber.js`, 2026-12-26)
 
 Fettah'ın isteği: FLL'nin yapay zekâ setli yeni yarışmasının (Future Edition) başvurusu, rehberliği, teması, robotları ve kod ortamı sanala uyarlansın. SQL ve sunucu yoktur.
@@ -3740,6 +3755,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
+- **2027-01-02** · Öğrenci blok oyununda kendi sınıfı içinde süreli sunucu açar, arkadaşlarını çağırır, aynı haritada oynarlar; öğretmen görür, girer, kapatır (Fettah'ın isteği; 6.58.7, `supabase/104_ogrenci_sunucusu.sql`, `js/polatcraft.js`, `css/polatcraft.css`). Canlıda değil.
 - **2027-01-02** · Öğretmen blok oyununu şubesinde açar, kapatır ya da yalnız ders saatinde kapalı tutar; kapanınca açık oyun da birkaç saniyede kapanır. Oynamak için giriş gerekir (Fettah'ın isteği; 6.58.6, `supabase/103_oyun_izni.sql`, `js/polatcraft.js`, `css/polatcraft.css`). Canlıda değil.
 - **2027-01-02** · Öğretmen, yoklamada derse gelenlere konu sertifikasını, katılımı yetenlere ders sertifikasını toplu ya da tek tek yazdırır (Fettah'ın görevi; 6.89, `js/sertifika.js`). 8 tema; öğretmenin seçtiği tema öğrencinin "Sertifikalarım" sekmesinde de görünür (`supabase/101_sertifika.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Sol menüdeki "Şube işlemleri" başlığı kalktı, altı şube işi Şube ayarları sayfasında toplandı; Derslerim'de dersin akademik takvimi dört düğme: önceki, bu, gelecek hafta ve bütün haftalar (Fettah'ın isteği; 6.11, 6.71, `js/sube-is.js`, `js/plan.js`, `js/sinif.js`, `js/site.js`). SQL yok. Canlıda (Fettah'ın onayıyla).
