@@ -58,7 +58,7 @@ module.exports = async ({ ac, git, t, m, tas, sql }) => {
   await p.fill('#ana-ara', 'saksı'); await t(p, 500); await p.keyboard.press('Enter'); await p.waitForURL(/tasarim-14/, { timeout: 8000 }).catch(() => {}); T('Enter ilk sonucu açtı', /^tasarim-14/.test(adr(p)), p.url());
   await p.click('.pnc-ev'); await p.waitForURL(/index\.html/, { timeout: 8000 }).catch(() => {}); T('ana sayfa düğmesi çalıştı', /index\.html/.test(p.url()), p.url());
   const r = await ac(0, K + '09', TAH); await git(r, 'index.html', 3000); await r.fill('#ana-ara', 'tinkercad'); await r.locator('.ara-s a').first().waitFor({ timeout: 10000 }); await t(r, 1200);
-  const hr = await r.$$eval('.ara-s a', l => l.map(a => a.getAttribute('href'))); T('öğretmene başka kurumun dersi çıkmıyor', hr.some(x => /^tasarim-/.test(x)) && !hr.some(x => /^robotik-/.test(x)), hr);
+  const hr = await r.$$eval('.ara-s a', l => l.map(a => a.getAttribute('href'))); T('öğretmene başka kurumun dersi çıkmıyor', hr.some(x => /\/tasarim-/.test(x)) && !hr.some(x => /\/robotik-/.test(x)), hr);
   const tl = await ac(0, K + '08', TEL); await git(tl, 'index.html', 2500); await tl.fill('#ana-ara', 'yapay'); await t(tl, 1200); await gor(tl, '12-arama-tel'); T('telefonda taşma yok', await tas(tl) <= 0, await tas(tl));
 
   }), bolum('öğrenci', async () => {
