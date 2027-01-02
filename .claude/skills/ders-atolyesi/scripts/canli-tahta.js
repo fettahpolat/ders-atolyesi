@@ -74,6 +74,11 @@ module.exports = async ({ ogt, ogrler, git, olmali, foto, isimli }) => {
   await kura(); await bekle(kuraAyni, 'yeniden açınca aynı ad duruyor'); await ogt.click('.kreset'); await bekle(h => h.kura && h.kura.ad === '?' && !h.kura.liste.length, '"Baştan başla" öğrencide de sıfırladı');
   await ogt.click('.kdraw'); await ogt.waitForTimeout(400); await ogt.keyboard.press('Escape'); await bekle(h => !h.kura, 'dönerken Esc ile kapatınca öğrencide de kapandı'); await ogt.waitForTimeout(2300);
 
+  // --- sorunun sonundaki düğme (6.4.3): tek basış, öğrencide de döner; öğrencide düğme görünmez, slayt aynı yerde durur
+  await ogt.click('.slide.on .ksor'); await bekle((h, t) => kuraAyni(h, t) && h.kura.liste.length > 0, 'sorunun sonundaki düğme tek basışla çekti, öğrencide de aynı ad');
+  const gorunen = await hepsi(o => o.p.evaluate(() => { const l = [...document.querySelector('#da-canli iframe').contentDocument.querySelectorAll('.slide.on .ksor')]; return l.length + ' ' + l.filter(b => getComputedStyle(b).visibility !== 'hidden').length; })); olmali(gorunen.every(x => x === '1 0'), 'canlı tahta: öğrencide sorunun düğmesi görünmüyor, yeri duruyor');
+  await ogt.click('.kpanel .tx'); await bekle(h => !h.kura, 'kapatınca yine kapandı');
+
   // --- trafik: 10 saniye aralıksız çizim
   await kalem(); await arac('kalem'); const b0 = { ...istek }, t0 = Date.now(); while (Date.now() - t0 < 10000) await ciz(daire(0.3 + Math.random() * 0.4, 0.3 + Math.random() * 0.4, 0.05, 0.05)); await bekle(ayni, 'aralıksız çizimden sonra iki ekran aynı');
   console.log(`  10 sn aralıksız çizim: öğretmenden ${istek.ogt - b0.ogt} istek, bir öğrenciye ${istek.n - b0.n} istek, ${Math.round((istek.bayt - b0.bayt) / 1024)} KB`); olmali(istek.ogt - b0.ogt <= 28 && istek.n - b0.n <= 34, 'canlı tahta: saniyede en çok iki üç istek');

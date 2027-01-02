@@ -485,7 +485,7 @@ SESSIONS["dijital-10"] = {
                    "“Bilgisayarında 99 virüs var! HEMEN TIKLA”",
                    "scratch.mit.edu adresindeki indirme sayfası."],
          "svg": None,
-         "note": "Parmak kaldır ve ipucunu söyle."},
+         "note": "Kura çek, çıkan ipucunu söylesin."},
 
         {"kind": "gorev", "no": 2, "title": "Güvenli Arama Yap",
          "steps": ["Tarayıcıyı öğretmeninle birlikte aç.",

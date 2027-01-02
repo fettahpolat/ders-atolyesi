@@ -352,7 +352,7 @@ def slide_html(s):
     <div class="art">{s['svg'] or ''}</div>
     <ul class="ex">{ex}</ul>
   </div>
-  <p class="hand"><b>Parmak kaldır:</b> {esc(s['ask'])}</p>
+  <p class="hand"><b>Kura sorusu:</b> {esc(s['ask'])}</p>
 </div>"""
     if s["kind"] == "gorev":
         st = "".join(f"<li>{esc(x)}</li>" for x in s["steps"])
@@ -385,7 +385,7 @@ def slide_html(s):
   <h2>{esc(s['title'])}</h2>
   {player}
   {note}
-  <p class="hand"><b>Parmak kaldır:</b> {esc(s['ask'])}</p>
+  <p class="hand"><b>Kura sorusu:</b> {esc(s['ask'])}</p>
 </div>"""
     if s["kind"] == "kod":
         has_b = bool(s.get("blocks"))

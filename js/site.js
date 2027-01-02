@@ -2733,6 +2733,25 @@ function initTools() {
   document.addEventListener('dahazir', function () { if (!kp.hidden) kYukle(); });
   var kb = tbtn('Kura', 'Kura çek');
   kb.onclick = function () { kp.hidden = !kp.hidden; paintK(); if (!kp.hidden) kYukle(); };
+  /* --- sorunun sonundaki "Kura çek" düğmesi (6.4.3) ---
+     Kutuyu açar ve tek basışla çeker. Kimin çıkacağına karışmaz: liste kYukle'den, çekiliş kutunun kendi "Çek" düğmesinden. */
+  var soruDug = [];
+  function kuraSor() {
+    if (spinning) return;
+    kp.hidden = false; paintK();
+    kYukle().then(function cek() {
+      if (kp.hidden) return;
+      if (K.yukleniyor) { setTimeout(cek, 100); return; } // liste az önce istenmiş, daha gelmemiş
+      kp.querySelector('.kdraw').click();
+    });
+  }
+  stage.querySelectorAll('.slide .hand, .slide .qbig, .slide .note').forEach(function (p) {
+    var y = p.textContent.trim();
+    if (p.classList.contains('qbig') ? !/\?$/.test(y) : p.classList.contains('note') && !/^(Önce kura|Kura) çek/.test(y)) return;
+    var b = mk('button', 'ksor', 'Kura çek'); b.type = 'button'; b.hidden = true;
+    b.onclick = function () { b.blur(); kuraSor(); }; // odak düğmede kalırsa boşluk tuşu sayfayı çevirmek yerine ona da basar
+    p.appendChild(document.createTextNode(' ')); p.appendChild(b); soruDug.push(b);
+  });
   /* Kutu nereden kapanırsa kapansın (✕, dışına basma, Esc, oturumun kapanması) öğrencide de kapanır */
   new MutationObserver(function () { tahtaDe('kura'); if (!kp.hidden) kTaze(); }).observe(kp, { attributes: true, attributeFilter: ['hidden'] });
   kin.onchange = function () {
@@ -2839,6 +2858,10 @@ function initTools() {
   function personelAraclari() {
     var p = daTahtaAracGorur();
     tb.hidden = kb.hidden = pb.hidden = !p;
+    /* Canlı derste öğrencide düğme görünmez ama yeri durur: slayt tahtadakiyle aynı dizilsin, çizim kaymasın (6.47) */
+    var iz = daIzle(), eski = soruDug.length && soruDug[0].hidden;
+    soruDug.forEach(function (b) { b.hidden = !p && !iz; b.classList.toggle('yer', !p); });
+    if (soruDug.length && eski !== soruDug[0].hidden) daSigdir();
     if (p) { kalemYukle().catch(function () {}); return; }
     if (timer) { stopT(); left = total; paintT(); }
     tp.hidden = kp.hidden = true; tp.classList.remove('big');

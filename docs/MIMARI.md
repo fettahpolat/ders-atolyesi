@@ -1587,6 +1587,19 @@ ne yapacağını ve neden yaptığını söylesin. Şimdilik yalnız `robotik-14
 - Canlı ders sürerken çizim öğrencilere gider (6.47). Bunun dışında hiçbir şey kaydedilmez: slayt değişince silinir (önceki kalem gibi). Kapat yalnız gizler, aynı slaytta yeniden açınca
   çizim durur. Tam ekrana geçince çizim slaytla birlikte ölçeklenir.
 
+### 6.4.3 Kura sorusu: sorunun sonundaki “Kura çek” (`js/site.js` `kuraSor`, 2027-01-02)
+
+- **Fettah'ın isteği**: tahtadaki “Parmak kaldır” soruları kura sorusu olsun; sayfada soru varsa sonunda düğme çıksın, hemen çekilsin.
+- **Yazı**: kavram, video ve deneme sayfalarında soru “Kura sorusu:” diye başlar (`kaynak/build.py` `slide_html`, `kaynak/etkinlik/algoritma_tahta.py`).
+  Yardım istemek anlamındaki “Takılırsan parmak kaldır” notları değişmedi.
+- **Düğme nerede çıkar**: `.hand` soruları, açılış ve günlük sayfasının soru işaretiyle biten büyük sorusu (`.qbig`), “Kura çek” ya da
+  “Önce kura çek” diye başlayan not. HTML'de yoktur, `initTools` ekler; yeni sayfada ayrıca bir şey yazılmaz.
+- **Ne yapar**: kura kutusunu açar, listeyi bekler ve kutunun kendi “Çek” düğmesine basar. Kimin çıkacağı 6.4.1'dedir; burada ayrı kural yoktur.
+- **Kim görür**: 6.4.1 ile aynı (`daTahtaAracGorur`). Canlı derste öğrencinin çerçevesinde (`daIzle`) düğme görünmez ama yeri durur
+  (`.ksor.yer`): kalkarsa slayt tahtadakinden başka dizilir, kalem çizimi kayar (6.47).
+- Panelden açılan dersin düz sunumunda (`js/ders.js` `tahtaCiz`) araç çubuğu ve kura yoktur, düğme de çıkmaz.
+- Deneme: `scripts/kura-soru-ekran.js` (üç ekran boyu, dört ders), canlı dersteki hâli `scripts/canli-tahta.js`.
+
 ### 6.18.1 Konu kaynakları öğrencinin konu sayfasında (33, `js/kaynak.js`, sunucu işlevi `mufredat-dosya`)
 
 Fettah'ın isteği (2026-12-22): "Evet, öğrenci görsün". Öğretmenin Müfredat'ta bir konuya eklediği kaynaklar o öğretmenin
@@ -3666,6 +3679,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 ## 9. Değişiklik günlüğü
 
 - **2027-01-02** · Tahta kurasında yalnız derse giriş yapanlar ve bugünkü yoklamada gelenler çıkar; kimse yoksa ad çıkmaz, önceki yoklamaya hiç bakılmaz (Fettah'ın isteği; 6.4.1, `supabase/98_kura_havuzu.sql`, `js/site.js`, `css/site.css`). Canlıda değil.
+- **2027-01-02** · Tahtadaki “Parmak kaldır” soruları “Kura sorusu” oldu; sorunun sonunda tek basışla çeken “Kura çek” düğmesi var (Fettah'ın isteği; 6.4.3, `js/site.js`, `css/site.css`, `kaynak/build.py`, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/data.py`). SQL yok. Canlıda (Fettah'ın onayıyla).
 - **2026-12-31** · İşlem ve Algoritma Oturum 14, 15 ve 16 (yarıyıl tatiline kadarki dersler): 13'er sayfalık tahta sunumu, dans kodlama, iç içe döngüyle boyama ve zarlı oyun denemeleri, altı kâğıtta anında kontrol ve ipucu (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `kaynak/etkinlik/algoritma.py`, `js/sunum-ders.js`, `js/etkinlik.js`). SQL yok. Canlıda.
 - **2026-12-31** · İşlem ve Algoritma Oturum 13: konuyu anlatan 12 sayfalık tahta sunumu (süre, kura, kalem, robot denemesi), cevabı anında kontrol eden kâğıt, öğretmene boş kâğıt baskısı, çalışma kâğıtları portfolyoda (Fettah'ın isteği; 6.88, `kaynak/etkinlik/algoritma_tahta.py`, `js/sunum-ders.js`, `js/etkinlik.js`, `js/kagit-portfolyo.js`, `supabase/97_kagit_portfolyo.sql`). Canlıda.
 - **2026-12-31** · Veli onayının kanıtı (ad, IP, tarayıcı) Supabase'de kalmaz, şifreli Drive'da durur (Fettah'ın kararı; 6.74, `supabase/95_veli_izin_kaniti.sql`, `kurye/kurye.js`, `js/veli.js`). Canlıda (2026-12-31).

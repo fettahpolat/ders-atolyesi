@@ -170,6 +170,8 @@ html.koyu .tpanel.last .tdig{color:#eec08b}
 html.koyu .tpanel.over{border-color:#dd3c3c}
 html.koyu .tpanel.over .tdig{color:#ed8d8d}
 html.koyu .tpanel.big{border-radius:0;border:0}
+html.koyu .ksor{border:0;background:var(--ac);color:#fff}
+html.koyu .ksor:focus-visible{outline:3px solid var(--line2)}
 html.koyu .kpanel{background:rgba(22,19,15,.45)}
 html.koyu .kbox{background:#162230}
 html.koyu .kn{color:var(--ink2)}

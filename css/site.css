@@ -463,6 +463,12 @@ body.tmode .fstep.nolink .ftxt i::after{content:" · bağlantıyı aşağıdan e
 .tpanel.uzun .tdig{font-size:clamp(44px,8vh,80px)}
 .tpanel.big.uzun .tdig{font-size:min(30vh,18vw);letter-spacing:-4px}
 .tpanel.big .tpre button,.tpanel.big .tctl2 button{font-size:20px;padding:10px 18px}
+/* Sorunun sonundaki "Kura çek" (6.4.3). Yazıyla büyür; sayfa küçülünce --olcek onu da küçültür, dokunma boyu 44 pikselin altına inmez */
+.ksor{font:600 .72em/1.2 var(--sans,inherit);letter-spacing:0;vertical-align:middle;min-height:44px;margin-left:.35em;padding:.3em 1em;border:0;border-radius:8px;background:var(--ac);color:#fff;cursor:pointer;white-space:nowrap}
+.ksor:hover{filter:brightness(.92)}.ksor:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ksor[hidden]{display:none}.ksor.yer{visibility:hidden}
+.qbig .ksor{font-size:.5em}
+@media print{.ksor{display:none!important}}
 .kpanel{position:fixed;inset:0;z-index:45;background:rgba(22,19,15,.45);display:grid;place-items:center}
 .kbox{background:#fff;border-radius:18px;padding:16px 22px 18px;width:min(520px,92vw);text-align:center;
   box-shadow:0 20px 50px rgba(0,0,0,.25)}
