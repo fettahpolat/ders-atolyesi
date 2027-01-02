@@ -3696,7 +3696,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 8. Açık işler
 
-- **Ders tek sunumdan (6.94)**: canlıya alınması Fettah'ın sözünü bekler. Kalan: gerçek sınıfta ve akıllı tahtada bakmak.
+- **Ders tek sunumdan (6.94)**: canlıda (2027-01-02, Fettah'ın onayıyla). Kalan: gerçek sınıfta ve akıllı tahtada bakmak.
 - **Kurada yalnız derste olanlar (98, 6.4.1)**: canlıda (2027-01-02); SQL 98 `execute_sql` ile uygulandı, işlev gövdeleri yereldekiyle aynı (md5), satır sayıları değişmedi. Kalan: gerçek sınıfta bakmak.
 - **İşlem ve Algoritma Oturum 13 (97, 6.88)**: canlıda (2026-12-31, "bittiği gibi canlıya al"); SQL 97 `execute_sql` ile uygulandı. Kalan: gerçek sınıfta ve akıllı tahtada bakmak; veli metnine çalışma kâğıtlarını eklemek; Oturum 14, 15, 16 da canlıda; istenirse 1-12 ve 17-32'ye de aynısı.
 - **KVKK uyumu (94, 95, 96; 6.74, 6.77, 6.87)**: 94, 95, 96, kurye ve site canlıda (2026-12-31). SQL `execute_sql` ile uygulandı, `schema_migrations`'a yazılmadı. Kalan: silme modülünü açmak ayrıca onay ister.
@@ -3804,7 +3804,7 @@ Hazır düzenek: `.claude/skills/ders-atolyesi/scripts/` (`kur.sh` bütün SQL'l
 
 ## 9. Değişiklik günlüğü
 
-- **2027-01-02** · Ders tek sunumdan yürür: araç, tartışma, ek etkinlik, adım sayfası, konu kontrolü ve Kahoot sunumun içinde; sonda ✕; Derslerim'de konu adı oturumu açar, alttaki çerçeve kalktı; üst çubukta ana sayfa düğmesi, ana sayfada arama (bir öğretmenin istekleri; 6.94, 6.11, `kaynak/build.py`, `js/site.js`, `js/ara.js`, `js/plan.js`). SQL yok.
+- **2027-01-02** · Ders tek sunumdan yürür: araç, tartışma, ek etkinlik, adım sayfası, konu kontrolü ve Kahoot sunumun içinde; sonda ✕; Derslerim'de konu adı oturumu açar, alttaki çerçeve kalktı; üst çubukta ana sayfa düğmesi, ana sayfada arama (bir öğretmenin istekleri; 6.94, 6.11, `kaynak/build.py`, `js/site.js`, `js/ara.js`, `js/plan.js`). SQL yok. Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Site sunucunun gücüne kendisi uyar: yoğunken seyrek sorar, hata yerine sırada bekletir, sunucu hızlanınca ya da paket yükselince kendiliğinden hızlanır; sesli arama ayrıca yoklanmaz (Fettah'ın isteği; 6.93, `js/site.js`, `js/canli.js`, `js/ses.js`, `js/ogrenci.js`, `supabase/109_arama_haberi.sql`). Canlıda (Fettah'ın sözüyle).
 - **2027-01-02** · Sınıf listesi ve Giriş düğmesinde yalnız ilk tıklama sayılır; sayfanın küçük soruları tek istekte toplanır, meşgul sunucuda oturum silinmez, kurum listesi kaybolmaz (Fettah'ın isteği; 6.92, `js/site.js`, `js/ogrenci.js`, `supabase/108_toplu_istek.sql`). Canlıda (Fettah'ın onayıyla).
 - **2027-01-02** · Giriş, sayaç ve izin işlevleri hafifledi: aynı cevap, daha az işlemci (Fettah: "aynı anda 1000 kişi giriş yapacak"; 6.91, `supabase/107_hizli_islevler.sql`). Site dosyası değişmedi. Canlıda (Fettah'ın onayıyla).
