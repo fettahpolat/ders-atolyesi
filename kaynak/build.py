@@ -2178,7 +2178,7 @@ def build_talepler():
 
 def build_polatcraft():
     """PolatCraft: sınıfça oynanan blok dünyası (js/pc-dunya.js üretim, js/pc-motor.js çizim, js/polatcraft.js oyun; SQL 65, 6.58)."""
-    return _hesap_sayfa("PolatCraft", [("Oyunlar", "oyunlar.html"), ("PolatCraft", None)], "pc", "polatcraft.js", "initPolatcraft", kayit=[f"da_pc_yerel_{i}" for i in range(6)] + ["da_pc_mac_y", "da_pc_grv_y", "da_pc_grv_x"],
+    return _hesap_sayfa("Blok İstanbul", [("Oyunlar", "oyunlar.html"), ("Blok İstanbul", None)], "pc", "polatcraft.js", "initPolatcraft", kayit=[f"da_pc_yerel_{i}" for i in range(6)] + ["da_pc_mac_y", "da_pc_grv_y", "da_pc_grv_x"],
                         ek_js='<script src="js/pc-dunya.js"></script><script src="js/pc-motor.js"></script><script src="js/pc-macera.js"></script><script src="js/pc-yasam.js"></script><script src="js/pc-guc.js"></script><script src="js/pc-carsi.js"></script><script src="js/pc-tus.js"></script><script src="js/hafta-konu.js"></script><script src="js/hafta-dizin.js"></script><script src="js/pc-gorev.js"></script>').replace("</head>", '<link rel="stylesheet" href="css/polatcraft.css">\n</head>', 1)
 
 def _hesap_sayfa(baslik, crumbs, kid, js, init, not_html="", ek_js="", kayit=()):
